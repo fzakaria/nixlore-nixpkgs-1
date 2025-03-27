@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/73] vscode-extensions.banacorn.agda-mode: 0.5.1 -> 0.5.4
-Date: Thu, 27 Mar 2025 02:04:41 +0000
-Message-ID: <393587.patch.0e1a69215cb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/73] vscode-extensions.bierner.markdown-emoji: 0.3.0 -> 0.3.1
+Date: Thu, 27 Mar 2025 02:04:42 +0000
+Message-ID: <393587.patch.a237fe51248a@nixpkgs.nixlore.dev>
 In-Reply-To: <393587@nixpkgs.nixlore.dev>
 References: <393587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393587/commits/0e1a69215cb1b2d7c6e8a327a6b482a8e11508bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393587/commits/a237fe51248a3e5bd379e00e68d6a8cd597c9894
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 3a3a13395a46..50d0769b17bd 100644
+index 50d0769b17bd..4b5e3f75a1dc 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -490,8 +490,8 @@ let
+@@ -637,8 +637,8 @@ let
          mktplcRef = {
-           publisher = "banacorn";
-           name = "agda-mode";
--          version = "0.5.1";
--          hash = "sha256-pa0wWHumOMcOJwZY67Uj0xNGcx8pfHOagrJd45FCIgs=";
-+          version = "0.5.4";
-+          hash = "sha256-U+J1FxFMK0tfi+YueXohnommHXagoadVYsZLp5lAC3Q=";
+           name = "markdown-emoji";
+           publisher = "bierner";
+-          version = "0.3.0";
+-          hash = "sha256-rw8/HeDA8kQuiPVDpeOGw1Mscd6vn4utw1Qznsd8lVI=";
++          version = "0.3.1";
++          hash = "sha256-gfdEwKXLSu54M1gApM1Y1jofAtTdmg5UuBT8f/TUCRA=";
          };
          meta = {
-           changelog = "https://marketplace.visualstudio.com/items/banacorn.agda-mode/changelog";
+           license = lib.licenses.mit;

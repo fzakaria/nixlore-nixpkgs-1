@@ -1,26 +1,25 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SamueleFacenda" <SamueleFacenda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: add fhs version
-Date: Thu, 27 Mar 2025 13:22:08 +0000
-Message-ID: <393260.rc2016572031@nixpkgs.nixlore.dev>
-In-Reply-To: <393260.rc2016510586@nixpkgs.nixlore.dev>
-References: <393260@nixpkgs.nixlore.dev> <393260.rc2016510586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-shana: switch from buildrustpackage to mkderivation
+Date: Thu, 27 Mar 2025 13:22:52 +0000
+Message-ID: <393432.rc2016573832@nixpkgs.nixlore.dev>
+In-Reply-To: <393432.rc2015904046@nixpkgs.nixlore.dev>
+References: <393432@nixpkgs.nixlore.dev> <393432.rc2015904046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#discussion_r2016572031
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393432#discussion_r2016573832
+X-GitHub-Login: SamueleFacenda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-> @@ -36,18 +52,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      stripRoot = false;
+> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-shana/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-shana/package.nix
+> @@ -18,29 +21,32 @@ rustPlatform.buildRustPackage rec {
+>      hash = "sha256-9uie6VFyi7sO8DbthUTgpEc68MvvLA+bUwyV/DSpKkE=";
 >    };
 >  
-> -  npmDepsHash = "sha256-PLX/mN7xu8gMh2BkkyTncP3+rJ3nBmX+pHxl0ONXbe4=";
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +
+> +  useFetchCargoVendor = true;
+> +  cargoDeps = rustPlatform.fetchCargoVendor {
+> +    inherit pname version src;
+> +    hash = "sha256-oPFUQI8cRqIMGA6+apYjxJZzdeKOhhlEhiFAaUS7F1Y=";
 
-I guess your last comment is outdated now?
+Ofborg hasn't tried to build yet.

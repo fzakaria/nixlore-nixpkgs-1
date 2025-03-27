@@ -1,15 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams: fix Darwin build (#377741)
-Date: Thu, 27 Mar 2025 07:08:13 +0000
-Message-ID: <393061.c2756955074@nixpkgs.nixlore.dev>
-In-Reply-To: <393061@nixpkgs.nixlore.dev>
-References: <393061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-latest-unwrapped: 136.0 -> 136.0.1
+Date: Thu, 27 Mar 2025 07:21:07 +0000
+Message-ID: <393376.merged.1743060067@nixpkgs.nixlore.dev>
+In-Reply-To: <393376@nixpkgs.nixlore.dev>
+References: <393376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393061#issuecomment-2756955074
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393376
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ink-splatters. Looking good. Could you reword the commit message to: `teams: fix build on darwin`.
+Merged into master as 566a2355d38c646f1b2e3bc616d808dcbf121919.

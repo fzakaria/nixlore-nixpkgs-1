@@ -1,27 +1,31 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mpv: 0.39.0 -> 0.40.0
-Date: Thu, 27 Mar 2025 14:11:16 +0000
-Message-ID: <393399.rc2016764200@nixpkgs.nixlore.dev>
-In-Reply-To: <393399.rc2016304948@nixpkgs.nixlore.dev>
-References: <393399@nixpkgs.nixlore.dev> <393399.rc2016304948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copilot-language-server: add fhs version
+Date: Thu, 27 Mar 2025 14:11:40 +0000
+Message-ID: <393260.rc2016765105@nixpkgs.nixlore.dev>
+In-Reply-To: <393260.patch.cc402c508f80@nixpkgs.nixlore.dev>
+References: <393260@nixpkgs.nixlore.dev> <393260.patch.cc402c508f80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393399#discussion_r2016764200
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#discussion_r2016765105
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
-> @@ -107,16 +107,16 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
+> @@ -24,30 +25,46 @@ let
 > [...]
+>        or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
+> -in
 >  
->    postPatch = lib.concatStringsSep "\n" [
->      # Don't reference compile time dependencies or create a build outputs cycle
->      # between out and dev
->      ''
->        substituteInPlace meson.build \
-> -        --replace-fail "conf_data.set_quoted('CONFIGURATION', configuration)" \
-> +        --replace-fail "conf_data.set_quoted('CONFIGURATION', meson.build_options())" \
+> +  executableName = "copilot-language-server";
+> +  fhs =
+> +    { copilot-language-server }:
+> +    buildFHSEnv {
+> +      name = executableName;
 
-Maybe put that link into the commit, so if someone later finds the commit, that person can easier understand that change.
+```suggestion
+      name = executableName;
+```
+
+I updated this part in the patch, why not including it?

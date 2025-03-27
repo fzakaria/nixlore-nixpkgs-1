@@ -1,171 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Bohreromir" <Bohreromir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2025-03-27
-Date: Thu, 27 Mar 2025 14:43:05 +0000
-Message-ID: <393598.c2758328214@nixpkgs.nixlore.dev>
-In-Reply-To: <393598@nixpkgs.nixlore.dev>
-References: <393598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] artisan: init at 3.1.0
+Date: Thu, 27 Mar 2025 14:43:16 +0000
+Message-ID: <393753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393598#issuecomment-2758328214
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393753
+X-GitHub-Login: Bohreromir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This pr adds [Artisan Scope](https://artisan-scope.org/).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Artisan is an open-source software that helps coffee roasters record, analyze, and control roast profiles. This software can automate the creation of roasting metrics to help make decisions that influence the final coffee flavor.
 
-Command: `nixpkgs-review pr 393598`
+## Things done
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 32 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.lze
-- lua51Packages.lzextras
-- lua51Packages.orgmode
-- lua51Packages.rustaceanvim
-- lua51Packages.vusted
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.lze (lua52Packages.lze)
-- luaPackages.orgmode (lua52Packages.orgmode)
-- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
-- luaPackages.vusted (lua52Packages.vusted)
-- lua53Packages.fzf-lua
-- lua53Packages.lze
-- lua53Packages.orgmode
-- lua53Packages.rustaceanvim
-- lua53Packages.vusted
-- lua54Packages.fzf-lua
-- lua54Packages.lze
-- lua54Packages.orgmode
-- lua54Packages.rustaceanvim
-- lua54Packages.vusted
-- luajitPackages.fzf-lua
-- luajitPackages.lze
-- luajitPackages.lzextras
-- luajitPackages.orgmode
-- luajitPackages.rustaceanvim
-- luajitPackages.vusted
-- vimPlugins.fzf-lua
-- vimPlugins.lze
-- vimPlugins.lzextras
-- vimPlugins.orgmode
-- vimPlugins.rustaceanvim
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 32 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- lua51Packages.fzf-lua
-- lua51Packages.lze
-- lua51Packages.lzextras
-- lua51Packages.orgmode
-- lua51Packages.rustaceanvim
-- lua51Packages.vusted
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.lze (lua52Packages.lze)
-- luaPackages.orgmode (lua52Packages.orgmode)
-- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
-- luaPackages.vusted (lua52Packages.vusted)
-- lua53Packages.fzf-lua
-- lua53Packages.lze
-- lua53Packages.orgmode
-- lua53Packages.rustaceanvim
-- lua53Packages.vusted
-- lua54Packages.fzf-lua
-- lua54Packages.lze
-- lua54Packages.orgmode
-- lua54Packages.rustaceanvim
-- lua54Packages.vusted
-- luajitPackages.fzf-lua
-- luajitPackages.lze
-- luajitPackages.lzextras
-- luajitPackages.orgmode
-- luajitPackages.rustaceanvim
-- luajitPackages.vusted
-- vimPlugins.fzf-lua
-- vimPlugins.lze
-- vimPlugins.lzextras
-- vimPlugins.orgmode
-- vimPlugins.rustaceanvim
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 32 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.lze
-- lua51Packages.lzextras
-- lua51Packages.orgmode
-- lua51Packages.rustaceanvim
-- lua51Packages.vusted
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.lze (lua52Packages.lze)
-- luaPackages.orgmode (lua52Packages.orgmode)
-- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
-- luaPackages.vusted (lua52Packages.vusted)
-- lua53Packages.fzf-lua
-- lua53Packages.lze
-- lua53Packages.orgmode
-- lua53Packages.rustaceanvim
-- lua53Packages.vusted
-- lua54Packages.fzf-lua
-- lua54Packages.lze
-- lua54Packages.orgmode
-- lua54Packages.rustaceanvim
-- lua54Packages.vusted
-- luajitPackages.fzf-lua
-- luajitPackages.lze
-- luajitPackages.lzextras
-- luajitPackages.orgmode
-- luajitPackages.rustaceanvim
-- luajitPackages.vusted
-- vimPlugins.fzf-lua
-- vimPlugins.lze
-- vimPlugins.lzextras
-- vimPlugins.orgmode
-- vimPlugins.rustaceanvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 32 packages built:
-
-- lua51Packages.fzf-lua
-- lua51Packages.lze
-- lua51Packages.lzextras
-- lua51Packages.orgmode
-- lua51Packages.rustaceanvim
-- lua51Packages.vusted
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- luaPackages.lze (lua52Packages.lze)
-- luaPackages.orgmode (lua52Packages.orgmode)
-- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
-- luaPackages.vusted (lua52Packages.vusted)
-- lua53Packages.fzf-lua
-- lua53Packages.lze
-- lua53Packages.orgmode
-- lua53Packages.rustaceanvim
-- lua53Packages.vusted
-- lua54Packages.fzf-lua
-- lua54Packages.lze
-- lua54Packages.orgmode
-- lua54Packages.rustaceanvim
-- lua54Packages.vusted
-- luajitPackages.fzf-lua
-- luajitPackages.lze
-- luajitPackages.lzextras
-- luajitPackages.orgmode
-- luajitPackages.rustaceanvim
-- luajitPackages.vusted
-- vimPlugins.fzf-lua
-- vimPlugins.lze
-- vimPlugins.lzextras
-- vimPlugins.orgmode
-- vimPlugins.rustaceanvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/393753
+base-commit: ed8de7de5896de5b08a6a68c59065cdef8a3313f

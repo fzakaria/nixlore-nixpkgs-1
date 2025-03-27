@@ -1,18 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.setuptools-scm: roll back tomli for < 3.11 support
-Date: Thu, 27 Mar 2025 09:41:16 +0000
-Message-ID: <393122.c2757352838@nixpkgs.nixlore.dev>
-In-Reply-To: <393122@nixpkgs.nixlore.dev>
-References: <393122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] termius: 9.16.0 -> 9.17.1
+Date: Thu, 27 Mar 2025 09:42:23 +0000
+Message-ID: <393546.r2720543096@nixpkgs.nixlore.dev>
+In-Reply-To: <393546@nixpkgs.nixlore.dev>
+References: <393546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393122#issuecomment-2757352838
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393546#pullrequestreview-2720543096
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Right. The issue can be solved by either
+Approved.
 
-- changing tomli's pyproject.toml to parse with toml == 0.10.0
-- adapting pip to require toml > 0.10.0 (<- this is the better solution)
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

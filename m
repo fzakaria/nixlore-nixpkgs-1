@@ -1,19 +1,40 @@
-From: "pvvdev" <pvvdev@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/octoprint: add package option
-Date: Thu, 27 Mar 2025 18:53:17 +0000
-Message-ID: <393772.r2723113497@nixpkgs.nixlore.dev>
-In-Reply-To: <393772@nixpkgs.nixlore.dev>
-References: <393772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.54 -> 0.2.56
+Date: Thu, 27 Mar 2025 18:54:12 +0000
+Message-ID: <393796.c2759111247@nixpkgs.nixlore.dev>
+In-Reply-To: <393796@nixpkgs.nixlore.dev>
+References: <393796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393772#pullrequestreview-2723113497
-X-GitHub-Login: pvvdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393796#issuecomment-2759111247
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approve of the change in general, you can look away from the nits if you want
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: pvvdev <pvvdev@users.noreply.github.com>
+Command: `nixpkgs-review pr 393796`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code

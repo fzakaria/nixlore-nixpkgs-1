@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jellyfin-media-player: 1.11.1 -> 1.12.0
-Date: Thu, 27 Mar 2025 19:38:28 +0000
-Message-ID: <391496.merged.1743104308@nixpkgs.nixlore.dev>
-In-Reply-To: <391496@nixpkgs.nixlore.dev>
-References: <391496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuma-dp: 2.9.4 -> 2.10.0
+Date: Thu, 27 Mar 2025 19:43:34 +0000
+Message-ID: <391500.closed.1743104614@nixpkgs.nixlore.dev>
+In-Reply-To: <391500@nixpkgs.nixlore.dev>
+References: <391500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391496
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391500
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f79ac56c9c63ae58bfbdb791c1f8da3f54ff766.
+Closed without merging.

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dita-ot: 4.3 -> 4.3.1
-Date: Thu, 27 Mar 2025 10:18:02 +0000
-Message-ID: <392573.c2757500164@nixpkgs.nixlore.dev>
-In-Reply-To: <392573@nixpkgs.nixlore.dev>
-References: <392573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freerdp: drop freerdp 2.x, move to by-name
+Date: Thu, 27 Mar 2025 10:28:27 +0000
+Message-ID: <392754.c2757527246@nixpkgs.nixlore.dev>
+In-Reply-To: <392754@nixpkgs.nixlore.dev>
+References: <392754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392573#issuecomment-2757500164
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392754#issuecomment-2757527246
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Ok huh? I blundered - turns out `krdc` and `krdp` did use freerdp2?? i did grep through the repo, i really do wonder why i missed that.... Now this is awkward. Sorry, absolutely my fault! Looking into a fix (that ideally isn't just a revert here).

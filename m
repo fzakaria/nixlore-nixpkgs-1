@@ -1,19 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] SDL2: point alias to sdl2-compat
-Date: Thu, 27 Mar 2025 07:53:02 +0000
-Message-ID: <393386.c2757049078@nixpkgs.nixlore.dev>
-In-Reply-To: <393386@nixpkgs.nixlore.dev>
-References: <393386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soju: 0.8.2 -> 0.9.0
+Date: Thu, 27 Mar 2025 07:57:36 +0000
+Message-ID: <393440.r2720190025@nixpkgs.nixlore.dev>
+In-Reply-To: <393440@nixpkgs.nixlore.dev>
+References: <393440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393386#issuecomment-2757049078
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393440#pullrequestreview-2720190025
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we look into fixing the remaining few packages using SDL2_classic to not do that?
+Approved.
 
-i had intended to do that in a follow-up. As marcin-serwin pointed out, sdl2-compat is not yet always a fully adequate replacement for SDL2_classic. This means we likely will have to pin some packages back to SDL2_classic anyways, even if maybe not these particular ones.
-
-I can have a poke and fix them if they are trivial enough, but i don 't think this is immediately *necessary* to do.
+Reviewed-by: azahi <azahi@users.noreply.github.com>

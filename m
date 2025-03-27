@@ -1,31 +1,31 @@
 From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] jetbrains.plugins: update
-Date: Thu, 27 Mar 2025 09:25:02 +0000
-Message-ID: <393659.patch.418e57de6bfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] jetbrains.plugins: update
+Date: Thu, 27 Mar 2025 09:25:03 +0000
+Message-ID: <393659.patch.d795672b7fd4@nixpkgs.nixlore.dev>
 In-Reply-To: <393659@nixpkgs.nixlore.dev>
 References: <393659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393659/commits/418e57de6bfd902cf428a0d0cfc5c59220383200
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393659/commits/d795672b7fd4ec461db81f911520d4f59ac0701b
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1bb237419bf826751fbe88b1b0f045ef35e82cd9)
+(cherry picked from commit 3c3dce6368b52661231fdc76d19ffec21fdd02be)
 ---
- .../editors/jetbrains/plugins/plugins.json    | 34 +++++++++++++++++++
- 1 file changed, 34 insertions(+)
+ .../editors/jetbrains/plugins/plugins.json    | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
 
 diff --git a/pkgs/applications/editors/jetbrains/plugins/plugins.json b/pkgs/applications/editors/jetbrains/plugins/plugins.json
-index bd7dde906b55..c5541ae24e19 100644
+index c5541ae24e19..2a28f980e21b 100644
 --- a/pkgs/applications/editors/jetbrains/plugins/plugins.json
 +++ b/pkgs/applications/editors/jetbrains/plugins/plugins.json
-@@ -878,6 +878,39 @@
+@@ -464,6 +464,39 @@
        },
-       "name": "dot-language"
+       "name": "docker"
      },
-+    "10481": {
++    "8097": {
 +      "compatible": [
 +        "clion",
 +        "datagrip",
@@ -42,30 +42,32 @@ index bd7dde906b55..c5541ae24e19 100644
 +        "webstorm"
 +      ],
 +      "builds": {
-+        "243.21565.447": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.22562.218": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.22562.220": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.23654.157": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.23654.167": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.23654.180": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.23654.183": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.24978.27": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.24978.46": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.24978.50": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.24978.54": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.24978.55": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip",
-+        "243.24978.59": "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip"
++        "243.21565.447": "https://plugins.jetbrains.com/files/8097/629964/graphql-243.21565.122.zip",
++        "243.22562.218": "https://plugins.jetbrains.com/files/8097/636616/graphql-243.22562.13.zip",
++        "243.22562.220": "https://plugins.jetbrains.com/files/8097/636616/graphql-243.22562.13.zip",
++        "243.23654.157": "https://plugins.jetbrains.com/files/8097/636616/graphql-243.22562.13.zip",
++        "243.23654.167": "https://plugins.jetbrains.com/files/8097/636616/graphql-243.22562.13.zip",
++        "243.23654.180": "https://plugins.jetbrains.com/files/8097/636616/graphql-243.22562.13.zip",
++        "243.23654.183": "https://plugins.jetbrains.com/files/8097/636616/graphql-243.22562.13.zip",
++        "243.24978.27": "https://plugins.jetbrains.com/files/8097/680200/graphql-243.24978.46.zip",
++        "243.24978.46": "https://plugins.jetbrains.com/files/8097/680200/graphql-243.24978.46.zip",
++        "243.24978.50": "https://plugins.jetbrains.com/files/8097/680200/graphql-243.24978.46.zip",
++        "243.24978.54": "https://plugins.jetbrains.com/files/8097/680200/graphql-243.24978.46.zip",
++        "243.24978.55": "https://plugins.jetbrains.com/files/8097/680200/graphql-243.24978.46.zip",
++        "243.24978.59": "https://plugins.jetbrains.com/files/8097/680200/graphql-243.24978.46.zip"
 +      },
-+      "name": "hocon"
++      "name": "graphql"
 +    },
-     "11058": {
+     "8182": {
        "compatible": [
          "clion",
-@@ -1846,6 +1879,7 @@
-     "https://plugins.jetbrains.com/files/10037/658496/intellij-csv-validator-4.0.2.zip": "sha256-frvQ+Dm1ueID6+vNlja0HtecGyn+ppq9GTgmU3kQ+58=",
-     "https://plugins.jetbrains.com/files/10080/645834/intellij-rainbow-brackets-2024.2.8-241.zip": "sha256-IWRvV8NDYnoxxvQVOf3K3pueD+Hp7ctaWOmFHnaVTJg=",
-     "https://plugins.jetbrains.com/files/10312/581013/dotplugin-1.5.4.zip": "sha256-25vtwXuBNiYL9E0pKG4dqJDkwX1FckAErdqRPKXybQA=",
-+    "https://plugins.jetbrains.com/files/10481/583591/intellij-hocon-2024.2.0.zip": "sha256-Bnnvy+HDNkx2DQM7N+JUa8hQzIA3H/5Y0WpWAjPmhUI=",
-     "https://plugins.jetbrains.com/files/11058/668614/Extra_Icons-2025.1.1.zip": "sha256-bQHgzbSUh7cZEzVGrZQxUJ+fGY7GB4Sy5izwadkkQiQ=",
-     "https://plugins.jetbrains.com/files/11349/684473/aws-toolkit-jetbrains-standalone-3.56-243.zip": "sha256-f3NJXTqUxLh0O78UhJP+WAu1CYXGo+3x03z0MYobUVI=",
-     "https://plugins.jetbrains.com/files/12024/622380/ReSharperPlugin.CognitiveComplexity-2024.3.0-eap04.zip": "sha256-X2x7uyWoV4aBI8E5bw35QfzmySWzbEAZ2nvdo5i+t+s=",
+@@ -1940,6 +1973,9 @@
+     "https://plugins.jetbrains.com/files/7724/654910/clouds-docker-impl-243.22562.236.zip": "sha256-3F25CTNLfQcUFklNXovLVXQ8cfOr/6Y5yetPc3jTFQM=",
+     "https://plugins.jetbrains.com/files/7724/672289/clouds-docker-impl-243.23654.177.zip": "sha256-zTp+nL22jW/93GkpVUK39D0VWgPtqRvW/BdhMqnsy1o=",
+     "https://plugins.jetbrains.com/files/7724/680796/clouds-docker-impl-243.24978.54.zip": "sha256-pGAUljrRizCer076iM1oKrNj54tN3VxSvYldfKAsqRE=",
++    "https://plugins.jetbrains.com/files/8097/629964/graphql-243.21565.122.zip": "sha256-oaFy2E3e1cQyjf4JKblnhUXqKbXmDugzDPZXJLphWQw=",
++    "https://plugins.jetbrains.com/files/8097/636616/graphql-243.22562.13.zip": "sha256-rr2pO0mIsqWXYZgwEhcQJlk0lQabxnIPxqRCGdTFaTw=",
++    "https://plugins.jetbrains.com/files/8097/680200/graphql-243.24978.46.zip": "sha256-RJELd6KPzlRu+UwWBPW1fN33Zj0PcgQ0hGCJ6+ii/fI=",
+     "https://plugins.jetbrains.com/files/8195/630064/toml-243.21565.122.zip": "sha256-vKigewUGi06by9/6a9HbjN51zPAIafdk6w4MFG4kwG8=",
+     "https://plugins.jetbrains.com/files/8195/672659/toml-243.23654.183.zip": "sha256-OFoWuz5z0BcZJqWkS+vkcD/Q0e5IUnQRY84/GEQQIb8=",
+     "https://plugins.jetbrains.com/files/8327/615097/Minecraft_Development-2024.3-1.8.2.zip": "sha256-4c1nxjbEsNs9twmQnJllk1OIVmm0nnUYZ0R7f/6bJt4=",

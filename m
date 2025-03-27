@@ -1,27 +1,26 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Thu, 27 Mar 2025 08:20:53 +0000
-Message-ID: <388735.rc2015917281@nixpkgs.nixlore.dev>
-In-Reply-To: <388735.rc2006205219@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev> <388735.rc2006205219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/h2o: enable HTTP/3 via QUIC
+Date: Thu, 27 Mar 2025 12:03:06 +0000
+Message-ID: <388953.c2757794433@nixpkgs.nixlore.dev>
+In-Reply-To: <388953@nixpkgs.nixlore.dev>
+References: <388953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2015917281
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388953#issuecomment-2757794433
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
-> @@ -0,0 +1,68 @@
-> [...]
-> +  pythonImportsCheck = [
-> +    "cut_cross_entropy"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Memory-efficient cross-entropy loss implementation using Cut Cross-Entropy (CCE)";
-> +    homepage = "https://github.com/apple/ml-cross-entropy";
-> +    license = lib.licenses.asl20;
+Rebased to deal with merge conflict from #391834. Hopefully the tests don’t timeout like they did before.
 
-Pull request opened for the license on https://github.com/NixOS/nixpkgs/pull/393643
+```console
+$ git branch --show-current
+h2o-module-quic
+$ uname -srvm
+Linux 6.12.19 #1-NixOS SMP PREEMPT_DYNAMIC Thu Mar 13 12:02:20 UTC 2025 x86_64
+$ nix-build -A nixosTests.h2o
+/nix/store/p7i7rpyibnmvlzazg96a88a0ni1nhvdg-vm-test-run-h2o-basic
+/nix/store/iqdlj41vdrfd1924kqzdrz3sqmw0hp7d-vm-test-run-h2o-mruby
+/nix/store/jg6ii89yfnpniz2b5028lmy8zjvzaspa-vm-test-run-h2o-tls-recommendations
+```

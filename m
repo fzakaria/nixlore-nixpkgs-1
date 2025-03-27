@@ -1,17 +1,27 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-release-cli: 0.22.0 -> 0.23.0
-Date: Thu, 27 Mar 2025 09:37:03 +0000
-Message-ID: <391705.r2720524767@nixpkgs.nixlore.dev>
-In-Reply-To: <391705@nixpkgs.nixlore.dev>
-References: <391705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weylus: unstable-2022-06-07 -> 0.11.4-unstable-2025-02-24; modernize derivation; move to by-name
+Date: Thu, 27 Mar 2025 09:39:33 +0000
+Message-ID: <391603.rc2016077417@nixpkgs.nixlore.dev>
+In-Reply-To: <391603.rc2013563263@nixpkgs.nixlore.dev>
+References: <391603@nixpkgs.nixlore.dev> <391603.rc2013563263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391705#pullrequestreview-2720524767
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391603#discussion_r2016077417
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/graphics/weylus/default.nix b/pkgs/applications/graphics/weylus/default.nix
+> @@ -1,121 +1,114 @@
+> [...]
+> -    mainProgram = "weylus";
+>      homepage = "https://github.com/H-M-H/Weylus";
+> -    license = with licenses; [ agpl3Only ];
+> -    maintainers = with maintainers; [ lom ];
+> +    license = with lib.licenses; [ agpl3Only ];
+> +    mainProgram = "weylus";
+> +    maintainers = with lib.maintainers; [ lom ];
+> +    platforms = lib.platforms.linux;
 
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+CC @emilazy @DontEatOreo

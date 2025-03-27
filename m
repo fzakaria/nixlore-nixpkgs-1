@@ -1,17 +1,27 @@
-From: "pvvdev" <pvvdev@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] various: remove emneo as package maintainer
-Date: Thu, 27 Mar 2025 18:48:01 +0000
-Message-ID: <393739.r2723104661@nixpkgs.nixlore.dev>
-In-Reply-To: <393739@nixpkgs.nixlore.dev>
-References: <393739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: init at 1.53.0
+Date: Thu, 27 Mar 2025 18:49:20 +0000
+Message-ID: <393744.rc2017438723@nixpkgs.nixlore.dev>
+In-Reply-To: <393744.rc2017304190@nixpkgs.nixlore.dev>
+References: <393744@nixpkgs.nixlore.dev> <393744.rc2017304190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393739#pullrequestreview-2723104661
-X-GitHub-Login: pvvdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393744#discussion_r2017438723
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/la/lakectl/package.nix b/pkgs/by-name/la/lakectl/package.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +    if [[ "$versionOutput" == *"lakectl version: ${finalAttrs.version}"* ]]; then
+> +      echo "Version check passed!"
+> +    else
+> +      echo "Version check failed!"
+> +      echo "Expected version: 'lakectl version: ${finalAttrs.version}'"
+> +      echo "Got version: $versionOutput"
+> +      exit 1
+> +    fi
 
-Reviewed-by: pvvdev <pvvdev@users.noreply.github.com>
+Updated!

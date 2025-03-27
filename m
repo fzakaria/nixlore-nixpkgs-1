@@ -1,15 +1,27 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Xen multiboot kernel to bootspec and package, refactor boot options, add xen bootspec support to Limine
-Date: Thu, 27 Mar 2025 14:38:18 +0000
-Message-ID: <393287.r2721667177@nixpkgs.nixlore.dev>
-In-Reply-To: <393287@nixpkgs.nixlore.dev>
-References: <393287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
+Date: Thu, 27 Mar 2025 14:48:32 +0000
+Message-ID: <393448.rc2016853869@nixpkgs.nixlore.dev>
+In-Reply-To: <393448.rc2015136817@nixpkgs.nixlore.dev>
+References: <393448@nixpkgs.nixlore.dev> <393448.rc2015136817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287#pullrequestreview-2721667177
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2016853869
+X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "openpubkey";
+> +    repo = "opkssh";
+> +    rev = version;
+> +    hash = "sha256-RtTo/wj4v+jtJ4xZJD0YunKtxT7zZ1esgJOSEtxnLOg=";
+> +  };
+> +
+> +  vendorHash = "sha256-MK7lEBKMVZv4jbYY2Vf0zYjw7YV+13tB0HkO3tCqzEI=";
+> +
+
+Got it.

@@ -1,15 +1,35 @@
-From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] paratest: unbreak, many other PHP derivations updated (#392446)
-Date: Thu, 27 Mar 2025 13:28:24 +0000
-Message-ID: <393727.patch.ec9c54e7a9fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] valkey: remove rucadi from maintainers
+Date: Thu, 27 Mar 2025 13:28:25 +0000
+Message-ID: <393727.patch.979e1fdca203@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/ec9c54e7a9feec999aa34a15781080bed5082306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/979e1fdca2031c60272f69459ddbb0d771ec959a
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ec9c54e7a9feec999aa34a15781080bed5082306 is a merge and has no patch of its own.]
+They no longer wish to be a maintainer for valkey.
+See https://github.com/NixOS/nixpkgs/issues/387010#issuecomment-2746214648
+
+(cherry picked from commit 34a64a80c3ce67ce990f92cd466b43f731e25cb4)
+---
+ pkgs/by-name/va/valkey/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/va/valkey/package.nix b/pkgs/by-name/va/valkey/package.nix
+index 463cec95f523..bca8fa9c5302 100644
+--- a/pkgs/by-name/va/valkey/package.nix
++++ b/pkgs/by-name/va/valkey/package.nix
+@@ -100,7 +100,7 @@ stdenv.mkDerivation (finalAttrs: {
+     description = "High-performance data structure server that primarily serves key/value workloads";
+     license = licenses.bsd3;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ rucadi ];
++    maintainers = with maintainers; [ ];
+     changelog = "https://github.com/valkey-io/valkey/releases/tag/${finalAttrs.version}";
+     mainProgram = "valkey-cli";
+   };

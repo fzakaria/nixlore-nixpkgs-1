@@ -1,33 +1,41 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/73] vscode-extensions.wakatime.vscode-wakatime: 24.7.2 -> 25.0.0
+Subject: [PATCH 1/1] pulsar: 1.126.0 -> 1.127.0
 Date: Thu, 27 Mar 2025 02:05:44 +0000
-Message-ID: <393587.patch.0d2d42838c45@nixpkgs.nixlore.dev>
-In-Reply-To: <393587@nixpkgs.nixlore.dev>
-References: <393587@nixpkgs.nixlore.dev>
+Message-ID: <393589.patch.0b00016a2059@nixpkgs.nixlore.dev>
+In-Reply-To: <393589@nixpkgs.nixlore.dev>
+References: <393589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393587/commits/0d2d42838c45a0bfe2963d9be042eaffee054678
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393589/commits/0b00016a2059a15e821a9bd28895ea1e77998bec
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/pulsar-edit/pulsar/blob/v1.127.0/CHANGELOG.md
 ---
- .../vscode/extensions/WakaTime.vscode-wakatime/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pu/pulsar/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/WakaTime.vscode-wakatime/default.nix b/pkgs/applications/editors/vscode/extensions/WakaTime.vscode-wakatime/default.nix
-index 07e6b6f090aa..cb46592d9f04 100644
---- a/pkgs/applications/editors/vscode/extensions/WakaTime.vscode-wakatime/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/WakaTime.vscode-wakatime/default.nix
-@@ -7,8 +7,8 @@ buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "vscode-wakatime";
-     publisher = "WakaTime";
--    version = "24.7.2";
--    hash = "sha256-WOhJraXU2J+5votnxH17kjilVh1CVbCZEEaUvCVuCZ0=";
-+    version = "25.0.0";
-+    hash = "sha256-n/7y2nbD+ziUCDmNbfuT01GK/ls8rTfghpntj6SmsbA=";
-   };
+diff --git a/pkgs/by-name/pu/pulsar/package.nix b/pkgs/by-name/pu/pulsar/package.nix
+index 0801cadc0e3b..771eb52d8b81 100644
+--- a/pkgs/by-name/pu/pulsar/package.nix
++++ b/pkgs/by-name/pu/pulsar/package.nix
+@@ -36,14 +36,14 @@
  
-   meta = {
+ let
+   pname = "pulsar";
+-  version = "1.126.0";
++  version = "1.127.0";
+ 
+   sourcesPath =
+     {
+       x86_64-linux.tarname = "Linux.${pname}-${version}.tar.gz";
+-      x86_64-linux.hash = "sha256-6GY7zYLdMVIbeMaGHrRY+J74rXsnds2NN2jJBqohsEs=";
++      x86_64-linux.hash = "sha256-w6529KJ6XywWb2gHyiBv9/VFu2SV7Cyq1cTzjXLbgm0=";
+       aarch64-linux.tarname = "ARM.Linux.${pname}-${version}-arm64.tar.gz";
+-      aarch64-linux.hash = "sha256-0Y8i+gTMIk8y7qg7Qxp52tnn+e55psUtXE2mCE7K7Fg=";
++      aarch64-linux.hash = "sha256-IniDEKFGRcKzlDlPI6s2ozsk/YfPIBeG8x6f62g5PSI=";
+     }
+     .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 

@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] apacheKafka: init at 4.0.0
-Date: Thu, 27 Mar 2025 06:13:41 +0000
-Message-ID: <392450.merged.1743056021@nixpkgs.nixlore.dev>
-In-Reply-To: <392450@nixpkgs.nixlore.dev>
-References: <392450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.xf86videovmware: fix 3d support with mesa
+Date: Thu, 27 Mar 2025 06:13:54 +0000
+Message-ID: <392492.c2756854781@nixpkgs.nixlore.dev>
+In-Reply-To: <392492@nixpkgs.nixlore.dev>
+References: <392492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392450
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392492#issuecomment-2756854781
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d4bcd60682212540ba9f1ba0b211840057cc45c.
+No, I was busy with other real life things. Do we know the closure size impact of readding XA?

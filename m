@@ -1,17 +1,15 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Thu, 27 Mar 2025 13:02:52 +0000
-Message-ID: <393359.c2757957619@nixpkgs.nixlore.dev>
-In-Reply-To: <393359@nixpkgs.nixlore.dev>
-References: <393359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcl: 1.9.2 -> 1.9.3
+Date: Thu, 27 Mar 2025 13:14:01 +0000
+Message-ID: <393424.merged.1743081241@nixpkgs.nixlore.dev>
+In-Reply-To: <393424@nixpkgs.nixlore.dev>
+References: <393424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2757957619
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393424
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think we should have https://github.com/NixOS/nixpkgs/pull/367406 (actually, for security matters, it should already be on master imo). 
-
-Consequently, we probably want https://github.com/NixOS/nixpkgs/pull/375774 as well, to avoid needing to allow insecure packages for all the dependencies.
+Merged into master as e0d24613ba937fc96e137516a02604c6bc26b625.

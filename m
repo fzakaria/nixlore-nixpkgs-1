@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] swego: 1.12 -> 1.13
-Date: Thu, 27 Mar 2025 02:14:27 +0000
-Message-ID: <393591.patch.e5e8e2c6e4a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] swego: add changelog to meta
+Date: Thu, 27 Mar 2025 02:14:28 +0000
+Message-ID: <393591.patch.aba69feae99f@nixpkgs.nixlore.dev>
 In-Reply-To: <393591@nixpkgs.nixlore.dev>
 References: <393591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393591/commits/e5e8e2c6e4a60a3b0480e4d6e2afd777380b02cd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393591/commits/aba69feae99f5a9c850fc8f1ce51f108a75e48b7
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/swego/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sw/swego/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/sw/swego/package.nix b/pkgs/by-name/sw/swego/package.nix
-index 94318d062cdc..d0d54d94703a 100644
+index d0d54d94703a..71e814cfb5a7 100644
 --- a/pkgs/by-name/sw/swego/package.nix
 +++ b/pkgs/by-name/sw/swego/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "swego";
--  version = "1.12";
-+  version = "1.13";
- 
-   src = fetchFromGitHub {
-     owner = "nodauf";
-     repo = "Swego";
-     tag = "v${version}";
--    hash = "sha256-roaAzh6Mncu4qtaxEoXk41Mrmz/l7X1+n+Yh5skA65A=";
-+    hash = "sha256-JILdtmTdDZzcjsDfH0rZo4HpTp26EPP8WKPbHhQeNN8=";
-   };
- 
--  vendorHash = "sha256-mJWJdwbZq042//hM3WWp2rnLC1GebckUnsIopbF858Q=";
-+  vendorHash = "sha256-w2OhZq7vaVDVoRfnWPH0bFO85yGTFcO6KpDo5ulTifo=";
- 
-   postInstall = ''
-     mv $out/bin/src $out/bin/$pname
+@@ -34,7 +34,8 @@ buildGoModule rec {
+       SimpleHTTPServer but with many features.
+     '';
+     homepage = "https://github.com/nodauf/Swego";
+-    license = with licenses; [ gpl2Only ];
++    changelog = "https://github.com/nodauf/Swego/releases/tag/${src.tag}";
++    license = licenses.gpl2Only;
+     maintainers = with maintainers; [ fab ];
+     # darwin crashes with:
+     # src/controllers/parsingArgs.go:130:4: undefined: PrintEmbeddedFiles

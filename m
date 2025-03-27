@@ -1,30 +1,19 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/team-list: add adamcstephens to beam team
-Date: Thu, 27 Mar 2025 14:07:09 +0000
-Message-ID: <393746.patch.7260fbbfee94@nixpkgs.nixlore.dev>
-In-Reply-To: <393746@nixpkgs.nixlore.dev>
-References: <393746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/option-types: fix attrTag example
+Date: Thu, 27 Mar 2025 14:07:26 +0000
+Message-ID: <393726.r2721698563@nixpkgs.nixlore.dev>
+In-Reply-To: <393726@nixpkgs.nixlore.dev>
+References: <393726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393746/commits/7260fbbfee9466d62042cd641133f583d27e752b
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393726#pullrequestreview-2721698563
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index 94c587567087..0c491e774e2d 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -85,6 +85,7 @@ with lib.maintainers;
- 
-   beam = {
-     members = [
-+      adamcstephens
-       ankhers
-       Br1ght0ne
-       DianaOlympos
+Thanks!
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

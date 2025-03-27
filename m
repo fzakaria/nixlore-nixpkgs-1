@@ -1,41 +1,56 @@
-From: "seth" <getchoo@tuta.io>
+From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/11] calibre-web: don't overuse `with lib;`
-Date: Thu, 27 Mar 2025 01:09:27 +0000
-Message-ID: <393574.patch.c88d0fdae546@nixpkgs.nixlore.dev>
-In-Reply-To: <393574@nixpkgs.nixlore.dev>
-References: <393574@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tailscale_1.80.3_=E2=86=92_1.82.0?=
+Date: Thu, 27 Mar 2025 01:10:13 +0000
+Message-ID: <393575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393574/commits/c88d0fdae5466499d1d8803f33d423b5c752cb1c
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393575
+X-GitHub-Login: R1kaB3rN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4b3bacf9bd34bd14947897369781c5c8afa2c83e)
----
- pkgs/by-name/ca/calibre-web/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ca/calibre-web/package.nix b/pkgs/by-name/ca/calibre-web/package.nix
-index 00d520a94e5b..6e7fe46c42fa 100644
---- a/pkgs/by-name/ca/calibre-web/package.nix
-+++ b/pkgs/by-name/ca/calibre-web/package.nix
-@@ -144,13 +144,13 @@ python3Packages.buildPythonApplication rec {
-     updateScript = nix-update-script { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Web app for browsing, reading and downloading eBooks stored in a Calibre database";
-     homepage = "https://github.com/janeczku/calibre-web";
-     changelog = "https://github.com/janeczku/calibre-web/releases/tag/${src.tag}";
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ pborzenkov ];
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ pborzenkov ];
-     mainProgram = "calibre-web";
--    platforms = platforms.all;
-+    platforms = lib.platforms.all;
-   };
- }
+Unstable (25.05)
+
+### Package name
+
+tailscale
+
+### Upstream version
+
+1.82.0
+
+### Nixpkgs version
+
+1.80.3
+
+### Changelog
+
+https://tailscale.com/changelog/#2025-03-26-client
+
+### Notify maintainers
+
+
+@martinbaillie @06kellyjac @mfrw @pyrox0
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/393575

@@ -1,17 +1,17 @@
-From: "kiike" <kiike@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.28.2 -> 1.28.4
-Date: Thu, 27 Mar 2025 21:05:17 +0000
-Message-ID: <391848.r2723382620@nixpkgs.nixlore.dev>
-In-Reply-To: <391848@nixpkgs.nixlore.dev>
-References: <391848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] blender: 4.3.2 -> 4.4.0
+Date: Thu, 27 Mar 2025 23:33:34 +0000
+Message-ID: <391594.c2759786209@nixpkgs.nixlore.dev>
+In-Reply-To: <391594@nixpkgs.nixlore.dev>
+References: <391594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391848#pullrequestreview-2723382620
-X-GitHub-Login: kiike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391594#issuecomment-2759786209
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Okay. Glitch appears to be a tangential issue and not related to the update (it also doesn’t appear happen on Nvidia, only AMD + Intel)—thanks for identifying the Mesa bug!
 
-Reviewed-by: kiike <kiike@users.noreply.github.com>
+I’ve done my usual testing now though so this should be good to review and potentially merge.

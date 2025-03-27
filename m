@@ -1,19 +1,27 @@
-From: "paumr" <paumr@users.noreply.github.com>
+From: "concatime" <concatime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jellyfin-media-player: qtwebengine-5.15.18 does not build on aarch64-darwin
-Date: Thu, 27 Mar 2025 12:20:41 +0000
-Message-ID: <392290.c2757844248@nixpkgs.nixlore.dev>
-In-Reply-To: <392290@nixpkgs.nixlore.dev>
-References: <392290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.unity-test-parser: init at 0.1.1
+Date: Thu, 27 Mar 2025 12:27:42 +0000
+Message-ID: <392487.rc2016469885@nixpkgs.nixlore.dev>
+In-Reply-To: <392487.rc2015183885@nixpkgs.nixlore.dev>
+References: <392487@nixpkgs.nixlore.dev> <392487.rc2015183885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392290#issuecomment-2757844248
-X-GitHub-Login: paumr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392487#discussion_r2016469885
+X-GitHub-Login: concatime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-thanks for the issue. 
-This seems to be caused by build errors with qtwebengine, maybe it was fixed by: https://github.com/NixOS/nixpkgs/pull/383990 ?
+> diff --git a/pkgs/development/python-modules/unity-test-parser/default.nix b/pkgs/development/python-modules/unity-test-parser/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/ETCLabs/unity-test-parser/pull/4.patch";
+> +      hash = "sha256-Kf19WyGC8BHc3izk3JnpWOXyTYRVuSsPHBGSunZoIfw=";
+> +    })
+> +
+> +    (fetchpatch {
+> +      url = "https://github.com/ETCLabs/unity-test-parser/pull/5.patch";
 
-could you check this by running `nix shell nixpkgs/master#jellyfin-media-player` ?
+Done. Thank you :)

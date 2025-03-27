@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "izelnakri" <izelnakri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/bitbox-bridge: init
-Date: Thu, 27 Mar 2025 15:45:11 +0000
-Message-ID: <392817.rc2016981342@nixpkgs.nixlore.dev>
-In-Reply-To: <392817.patch.eb6c20ddb42f@nixpkgs.nixlore.dev>
-References: <392817@nixpkgs.nixlore.dev> <392817.patch.eb6c20ddb42f@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 15:59:48 +0000
+Message-ID: <392817.rc2017011898@nixpkgs.nixlore.dev>
+In-Reply-To: <392817.rc2016981342@nixpkgs.nixlore.dev>
+References: <392817@nixpkgs.nixlore.dev> <392817.rc2016981342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392817#discussion_r2016981342
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392817#discussion_r2017011898
+X-GitHub-Login: izelnakri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          '';
 > +        })
 
-Don't we already have these in the package?
+No, the ones in the package does udevl acl however it doesn't register systemd device unit and make the service get triggered when device is plugged.

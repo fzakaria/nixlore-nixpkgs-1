@@ -1,12 +1,12 @@
 From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Thu, 27 Mar 2025 15:55:32 +0000
-Message-ID: <393448.rc2017003986@nixpkgs.nixlore.dev>
-In-Reply-To: <393448.rc2016982370@nixpkgs.nixlore.dev>
-References: <393448@nixpkgs.nixlore.dev> <393448.rc2016982370@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 15:55:48 +0000
+Message-ID: <393448.rc2017004553@nixpkgs.nixlore.dev>
+In-Reply-To: <393448.rc2016982059@nixpkgs.nixlore.dev>
+References: <393448@nixpkgs.nixlore.dev> <393448.rc2016982059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2017003986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2017004553
 X-GitHub-Login: johnrichardrinehart
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,5 +16,7 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,43 @@
 > +{
 > +  # arguments not lexicographically sorted because `lib` conventionally apppears first
+> +  lib,
+> +
 
-Thanks!
+:+1:

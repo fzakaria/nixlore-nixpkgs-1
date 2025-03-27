@@ -1,25 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] buildPgrxExtension: mark packages as broken on darwin
-Date: Thu, 27 Mar 2025 19:57:20 +0000
-Message-ID: <392868.rc2017521563@nixpkgs.nixlore.dev>
-In-Reply-To: <392868.rc2011968429@nixpkgs.nixlore.dev>
-References: <392868@nixpkgs.nixlore.dev> <392868.rc2011968429@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 19:59:36 +0000
+Message-ID: <392868.r2723253056@nixpkgs.nixlore.dev>
+In-Reply-To: <392868@nixpkgs.nixlore.dev>
+References: <392868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392868#discussion_r2017521563
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392868#pullrequestreview-2723253056
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-> @@ -178,6 +178,11 @@ let
->        (args.checkFeatures or [ ])
->        ++ (lib.optionals usePgTestCheckFeature [ "pg_test" ])
->        ++ [ "pg${pgrxPostgresMajor}" ];
-> +
-> +    meta = (args.meta or { }) // {
-> +      # See comment in postgresql's generic.nix doInstallCheck section
-> +      broken = stdenv.hostPlatform.isDarwin;
+Approved.
 
-Did that! :)
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>

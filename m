@@ -1,148 +1,40 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cudaPackages.nsight-{compute,systems}: fix aarch64-linux builds
-Date: Thu, 27 Mar 2025 14:25:48 +0000
-Message-ID: <393752.patch.5a4cab3f5f0f@nixpkgs.nixlore.dev>
-In-Reply-To: <393752@nixpkgs.nixlore.dev>
-References: <393752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: init at 1.53.0
+Date: Thu, 27 Mar 2025 14:30:29 +0000
+Message-ID: <393744.rc2016810214@nixpkgs.nixlore.dev>
+In-Reply-To: <393744.rc2016764884@nixpkgs.nixlore.dev>
+References: <393744@nixpkgs.nixlore.dev> <393744.rc2016764884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393752/commits/5a4cab3f5f0fd9e2e7a6c417803856aeebf7a399
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393744#discussion_r2016810214
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cuda-modules/cuda/overrides.nix           | 65 +++++++++++++------
- 1 file changed, 46 insertions(+), 19 deletions(-)
+> diff --git a/pkgs/by-name/la/lakectl/package.nix b/pkgs/by-name/la/lakectl/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  versionCheckProgram = "${placeholder "out"}/bin/lakectl";
+> +  versionCheckProgramArg = "--version";
+> +
+> +  # Set HOME to a temporary directory during install check or else the checkHook fails
+> +  installCheckPhase = ''
+> +    export HOME=$(mktemp -d)
+> +  '';
+> +
 
-diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-index a3957a6ca2a7..ece0788fb46f 100644
---- a/pkgs/development/cuda-modules/cuda/overrides.nix
-+++ b/pkgs/development/cuda-modules/cuda/overrides.nix
-@@ -306,6 +306,7 @@ filterAndCreateOverrides {
-       qt5 ? null,
-       qt6 ? null,
-       rdma-core,
-+      stdenv,
-     }:
-     prevAttrs:
-     let
-@@ -318,6 +319,12 @@ filterAndCreateOverrides {
-         else
-           lib.getLib qt.qtwayland;
-       inherit (qt) wrapQtAppsHook qtwebview;
-+      archDir =
-+        {
-+          aarch64-linux = "linux-desktop-t210-a64";
-+          x86_64-linux = "linux-desktop-glibc_2_11_3-x64";
-+        }
-+        .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-     in
-     {
-       nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [ wrapQtAppsHook ];
-@@ -328,16 +335,22 @@ filterAndCreateOverrides {
-         rdma-core
-       ];
-       dontWrapQtApps = true;
-+      preInstall = ''
-+        rm -rf host/${archDir}/Mesa/
-+      '';
-       postInstall = ''
-         moveToOutput 'ncu' "''${!outputBin}/bin"
-         moveToOutput 'ncu-ui' "''${!outputBin}/bin"
--        moveToOutput 'host/*' "''${!outputBin}/bin"
--        moveToOutput 'target/*' "''${!outputBin}/bin"
--        wrapQtApp "''${!outputBin}/bin/host/linux-desktop-glibc_2_11_3-x64/ncu-ui.bin"
-+        moveToOutput 'host/${archDir}' "''${!outputBin}/bin"
-+        moveToOutput 'target/${archDir}' "''${!outputBin}/bin"
-+        wrapQtApp "''${!outputBin}/bin/host/${archDir}/ncu-ui.bin"
-+      '';
-+      preFixup = ''
-+        # lib needs libtiff.so.5, but nixpkgs provides libtiff.so.6
-+        patchelf --replace-needed libtiff.so.5 libtiff.so "''${!outputBin}/bin/host/${archDir}/Plugins/imageformats/libqtiff.so"
-       '';
-       autoPatchelfIgnoreMissingDeps = prevAttrs.autoPatchelfIgnoreMissingDeps ++ [
-         "libnvidia-ml.so.1"
--        "libtiff.so.5"
-       ];
-       brokenConditions = prevAttrs.brokenConditions // {
-         "Qt 5 missing (<2022.2.0)" = !(versionOlder version "2022.2.0" -> qt5 != null);
-@@ -358,6 +371,7 @@ filterAndCreateOverrides {
-       qt5 ? null,
-       qt6 ? null,
-       rdma-core,
-+      stdenv,
-       ucx,
-       wayland,
-       xorg,
-@@ -373,19 +387,31 @@ filterAndCreateOverrides {
-         else
-           lib.getLib qt.qtwayland;
-       qtWaylandPlugins = "${qtwayland}/${qt.qtbase.qtPluginPrefix}";
-+      hostDir =
-+        {
-+          aarch64-linux = "host-linux-armv8";
-+          x86_64-linux = "host-linux-x64";
-+        }
-+        .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+      targetDir =
-+        {
-+          aarch64-linux = "target-linux-sbsa-armv8";
-+          x86_64-linux = "target-linux-x64";
-+        }
-+        .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+      versionString = with lib.versions; "${majorMinor version}.${patch version}";
-     in
-     {
-       # An ad hoc replacement for
-       # https://github.com/ConnorBaker/cuda-redist-find-features/issues/11
-       env.rmPatterns = toString [
--        "nsight-systems/*/*/lib{arrow,jpeg}*"
--        "nsight-systems/*/*/lib{ssl,ssh,crypto}*"
--        "nsight-systems/*/*/libboost*"
--        "nsight-systems/*/*/libexec"
--        "nsight-systems/*/*/libstdc*"
--        "nsight-systems/*/*/libgbm"
--        "nsight-systems/*/*/python/bin/python"
--        "nsight-systems/*/*/Mesa"
-+        "nsight-systems/${versionString}/${hostDir}/lib{arrow,jpeg}*"
-+        "nsight-systems/${versionString}/${hostDir}/lib{ssl,ssh,crypto}*"
-+        "nsight-systems/${versionString}/${hostDir}/libboost*"
-+        "nsight-systems/${versionString}/${hostDir}/libexec"
-+        "nsight-systems/${versionString}/${hostDir}/libstdc*"
-+        "nsight-systems/${versionString}/${hostDir}/python/bin/python"
-+        "nsight-systems/${versionString}/${hostDir}/Mesa"
-       ];
-       postPatch =
-         prevAttrs.postPatch or ""
-@@ -427,21 +453,22 @@ filterAndCreateOverrides {
-       postInstall =
-         # 1. Move dependencies of nsys, nsys-ui binaries to bin output
-         # 2. Fix paths in wrapper scripts
--        let
--          versionString = with lib.versions; "${majorMinor version}.${patch version}";
--        in
-         ''
--          moveToOutput 'nsight-systems/${versionString}/host-linux-*' "''${!outputBin}"
--          moveToOutput 'nsight-systems/${versionString}/target-linux-*' "''${!outputBin}"
-+          moveToOutput 'nsight-systems/${versionString}/${hostDir}' "''${!outputBin}"
-+          moveToOutput 'nsight-systems/${versionString}/${targetDir}' "''${!outputBin}"
-           moveToOutput 'nsight-systems/${versionString}/bin' "''${!outputBin}"
-           substituteInPlace $bin/bin/nsys $bin/bin/nsys-ui \
-             --replace-fail 'nsight-systems-#VERSION_RSPLIT#' nsight-systems/${versionString}
--          wrapQtApp "$bin/nsight-systems/${versionString}/host-linux-x64/nsys-ui.bin"
-+          wrapQtApp "$bin/nsight-systems/${versionString}/${hostDir}/nsys-ui.bin"
-         '';
- 
-+      preFixup = ''
-+        # lib needs libtiff.so.5, but nixpkgs provides libtiff.so.6
-+        patchelf --replace-needed libtiff.so.5 libtiff.so $bin/nsight-systems/${versionString}/${hostDir}/Plugins/imageformats/libqtiff.so
-+      '';
-+
-       autoPatchelfIgnoreMissingDeps = prevAttrs.autoPatchelfIgnoreMissingDeps ++ [
-         "libnvidia-ml.so.1"
--        "libtiff.so.5"
-       ];
- 
-       brokenConditions = prevAttrs.brokenConditions // {
+Thanks @GaetanLepage !
+
+I removed this and added as suggested [here](https://github.com/NixOS/nixpkgs/pull/393744#discussion_r2016763998).
+I get error again as:
+```
+Executing versionCheckPhase
+Did not find version 1.52.0 in the output of the command /nix/store/5k7lyhpz7lvl21darhdamqysiaq8jl61-lakectl-1.52.0/bin/lakectl --version
+$HOME is not defined
+Error executing command.
+```
+
+However if I keep the `installCheckPhase` then I don't get this error. I think the `versionCheckHook` expects the output to return only `1.52.0`, however the the `lakectl --version` command returns a string `lakectl version: 1.52.0`. 
+
+Is  there any way to do a string pattern matching, like `lakectl version: ${version}`?

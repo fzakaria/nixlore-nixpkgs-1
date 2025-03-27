@@ -1,47 +1,38 @@
-From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
+From: "Jack Maloney" <jmmaloney4@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nbstripout: backport fix to 24.11
-Date: Thu, 27 Mar 2025 00:02:30 +0000
-Message-ID: <393553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nbstripout: 0.6.1 -> 0.8.1
+Date: Thu, 27 Mar 2025 00:02:31 +0000
+Message-ID: <393553.patch.abe4f50e1dd8@nixpkgs.nixlore.dev>
+In-Reply-To: <393553@nixpkgs.nixlore.dev>
+References: <393553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393553/commits/abe4f50e1dd8c43146381c90ffb67c7aa4359754
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport fix (https://github.com/NixOS/nixpkgs/commit/0090bf428c629c4b516fab58fef41ec4dce11e06) and update (https://github.com/NixOS/nixpkgs/commit/b4cef5f9390bb5950f2a128aafb607d410bb70ef).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b4cef5f9390bb5950f2a128aafb607d410bb70ef)
 ---
+ pkgs/applications/version-management/nbstripout/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393553
-base-commit: 1b4fe582baa6fcf09ec72de2648c69acaee3231c
+diff --git a/pkgs/applications/version-management/nbstripout/default.nix b/pkgs/applications/version-management/nbstripout/default.nix
+index 07edd423c42b..ce37a420700c 100644
+--- a/pkgs/applications/version-management/nbstripout/default.nix
++++ b/pkgs/applications/version-management/nbstripout/default.nix
+@@ -8,12 +8,12 @@
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+-  version = "0.6.1";
++  version = "0.8.1";
+   pname = "nbstripout";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-kGW83RSIs4bk88CB/8HUj0UTovjYv00NmiggjF2v6dM=";
++    hash = "sha256-6qyLa05yno3+Hl3ywPi6RKvFoXplRI8EgBQfgL4jC7E=";
+   };
+ 
+   # for some reason, darwin uses /bin/sh echo native instead of echo binary, so

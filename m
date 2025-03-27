@@ -1,77 +1,135 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] python312Packages.urlobject: init at 2.4.3
-Date: Thu, 27 Mar 2025 01:09:21 +0000
-Message-ID: <393574.patch.e460b445298d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] python312Packages.flask-dance: init at 7.1.0
+Date: Thu, 27 Mar 2025 01:09:22 +0000
+Message-ID: <393574.patch.7be939c73e51@nixpkgs.nixlore.dev>
 In-Reply-To: <393574@nixpkgs.nixlore.dev>
 References: <393574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393574/commits/e460b445298daa61932aa4e61228f5e247dca92d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393574/commits/7be939c73e5181595eb36f01155eab90c4849060
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b168e51ab17d501eb9d8e8b8e354e571f45a7621)
+(cherry picked from commit b00b098ce9e99447d6b3228d6c5ee8f0d1548b4e)
 ---
- .../python-modules/urlobject/default.nix      | 37 +++++++++++++++++++
+ .../python-modules/flask-dance/default.nix    | 95 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 39 insertions(+)
- create mode 100644 pkgs/development/python-modules/urlobject/default.nix
+ 2 files changed, 97 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flask-dance/default.nix
 
-diff --git a/pkgs/development/python-modules/urlobject/default.nix b/pkgs/development/python-modules/urlobject/default.nix
+diff --git a/pkgs/development/python-modules/flask-dance/default.nix b/pkgs/development/python-modules/flask-dance/default.nix
 new file mode 100644
-index 000000000000..5c0a1371c101
+index 000000000000..5c6a15fe48e0
 --- /dev/null
-+++ b/pkgs/development/python-modules/urlobject/default.nix
-@@ -0,0 +1,37 @@
++++ b/pkgs/development/python-modules/flask-dance/default.nix
+@@ -0,0 +1,95 @@
 +{
 +  lib,
++  betamax,
++  blinker,
 +  buildPythonPackage,
++  coverage,
 +  fetchFromGitHub,
-+  pypaInstallHook,
-+  setuptoolsBuildHook,
++  flask,
++  flask-caching,
++  flask-login,
++  flask-sqlalchemy,
++  flit,
++  freezegun,
++  oauthlib,
++  pallets-sphinx-themes,
++  pillow,
++  pytest,
++  pytest-mock,
++  pytestCheckHook,
++  requests,
++  requests-oauthlib,
++  responses,
++  sphinx,
++  sphinxcontrib-seqdiag,
++  sphinxcontrib-spelling,
++  sqlalchemy,
++  urlobject,
++  werkzeug,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "urlobject";
-+  version = "2.4.3";
-+  pyproject = false;
++  pname = "flask-dance";
++  version = "7.1.0";
++  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "zacharyvoase";
-+    repo = "urlobject";
++    owner = "singingwolfboy";
++    repo = "flask-dance";
 +    tag = "v${version}";
-+    hash = "sha256-4UuQZTkVre8jXlchW7/TjeaADYvLnGMpGbJR/sdeKv4=";
++    hash = "sha256-rKHC0G5S7l52QSrbbweMii68AZuBAgf6tYsJdPKIeUk=";
 +  };
 +
-+  nativeBuildInputs = [
-+    pypaInstallHook
-+    setuptoolsBuildHook
++  build-system = [ flit ];
++
++  dependencies = [
++    flask
++    oauthlib
++    requests
++    requests-oauthlib
++    urlobject
++    werkzeug
 +  ];
 +
-+  # Tests use `nose`
-+  doInstallCheck = false;
++  optional-dependencies = {
++    docs = [
++      betamax
++      pallets-sphinx-themes
++      pillow
++      sphinx
++      sphinxcontrib-seqdiag
++      sphinxcontrib-spelling
++      sqlalchemy
++    ];
 +
-+  pythonImportsCheck = [ "urlobject" ];
++    signals = [ blinker ];
++
++    sqla = [ sqlalchemy ];
++
++    test = [
++      betamax
++      coverage
++      flask-caching
++      flask-login
++      flask-sqlalchemy
++      freezegun
++      oauthlib
++      pytest
++      pytest-mock
++      responses
++      sqlalchemy
++    ];
++  };
++
++  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
++
++  pythonImportsCheck = [ "flask_dance" ];
 +
 +  meta = {
-+    description = "Python library for manipulating URLs (and some URIs) in a more natural way";
-+    homepage = "http://zacharyvoase.github.com/urlobject";
-+    license = lib.licenses.unlicense;
++    description = "Doing the OAuth dance with style using Flask, requests, and oauthlib";
++    homepage = "https://github.com/singingwolfboy/flask-dance";
++    changelog = "https://github.com/singingwolfboy/flask-dance/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ getchoo ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 07e7c40a41c4..678a602b4b2e 100644
+index 678a602b4b2e..cf700be431a0 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17752,6 +17752,8 @@ self: super: with self; {
+@@ -4733,6 +4733,8 @@ self: super: with self; {
  
-   urlman = callPackage ../development/python-modules/urlman { };
+   flask-cors = callPackage ../development/python-modules/flask-cors { };
  
-+  urlobject = callPackage ../development/python-modules/urlobject { };
++  flask-dance = callPackage ../development/python-modules/flask-dance { };
 +
-   urlpy = callPackage ../development/python-modules/urlpy { };
+   flask-dramatiq = callPackage ../development/python-modules/flask-dramatiq { };
  
-   urwid = callPackage ../development/python-modules/urwid { };
+   flask-elastic = callPackage ../development/python-modules/flask-elastic { };

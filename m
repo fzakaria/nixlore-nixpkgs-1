@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.dosbox-pure: 0-unstable-2025-03-13 -> 0-unstable-2025-03-18
-Date: Thu, 27 Mar 2025 11:58:06 +0000
-Message-ID: <393551.merged.1743076686@nixpkgs.nixlore.dev>
-In-Reply-To: <393551@nixpkgs.nixlore.dev>
-References: <393551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deskflow: 1.19.0 -> 1.20.1
+Date: Thu, 27 Mar 2025 11:59:08 +0000
+Message-ID: <393400.c2757783045@nixpkgs.nixlore.dev>
+In-Reply-To: <393400@nixpkgs.nixlore.dev>
+References: <393400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393551
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393400#issuecomment-2757783045
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cff6d2ac5f1826178e9119646af365078389ab8d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/how-to-install-deskflow/59861/4

@@ -1,21 +1,19 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/15] androidenv: simplify updating, track latest, and recurseIntoAttrs all packages
-Date: Thu, 27 Mar 2025 08:31:10 +0000
-Message-ID: <379534.c2757177981@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 11:36:53 +0000
+Message-ID: <379534.c2757727861@nixpkgs.nixlore.dev>
 In-Reply-To: <379534@nixpkgs.nixlore.dev>
 References: <379534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379534#issuecomment-2757177981
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379534#issuecomment-2757727861
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JohnRTitor I see this in that nixpkgs-review you posted:
+Same issue [in this run](https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14104317074/job/39507275729), was trying to build only `androidenv.test-suite` and `android-studio-full`, it failed halfway to `androidenv.test-suite` due to insufficient space. (turns out 128 GB is not enough! yeah I am not running that locally)
 
-`error: writing to file: No space left on device`
+I will start another run with just `android-studio-full`, I won't find time to run this locally unfortunately.
 
-`Error: No space left on device : '/Users/runner/runners/2.323.0/_diag/blocks/13cddd55-888a-496c-8745-378e12896358_04a6bb19-1e3a-5c2a-49d9-4f595c30705c.1'`
-
-If you nixpkgs-review all of androidenv, it will (now) download all historical Android images and packages so I am not surprised some are broken... I think this is a different issue than the android-studio-full hashchange on darwin. I usually just check androidenv.test-suite and android-studio-full (which checks androidenv.androidPkgs).
+EDIT: [nor 253GB is enough](https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14104317074/job/39507277119) on `aarch64-darwin`

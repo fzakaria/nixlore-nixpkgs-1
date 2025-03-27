@@ -1,68 +1,70 @@
-From: "Marc Jakobi" <marc.jakobi@tiko.energy>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] overskride: refactor
-Date: Thu, 27 Mar 2025 16:14:22 +0000
-Message-ID: <393766.patch.c8329b02e96f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] overskride: cleanup
+Date: Thu, 27 Mar 2025 16:14:23 +0000
+Message-ID: <393766.patch.4fa835e958b7@nixpkgs.nixlore.dev>
 In-Reply-To: <393766@nixpkgs.nixlore.dev>
 References: <393766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393766/commits/c8329b02e96f14dbafb68434daf7f0af687987e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393766/commits/4fa835e958b71597185b8fa311c2a07fb4eb38fb
 X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+It's better to use the finalAttrs pattern now that Rust builder has support, just for overridablity's sake
+
 Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
 ---
- pkgs/by-name/ov/overskride/package.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ pkgs/by-name/ov/overskride/package.nix | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
 diff --git a/pkgs/by-name/ov/overskride/package.nix b/pkgs/by-name/ov/overskride/package.nix
-index 560110010fd9..d8bd7df8e4a9 100644
+index d8bd7df8e4a9..54a670422bbe 100644
 --- a/pkgs/by-name/ov/overskride/package.nix
 +++ b/pkgs/by-name/ov/overskride/package.nix
-@@ -19,20 +19,18 @@
+@@ -17,20 +17,14 @@
+   bluez,
+   libpulseaudio,
  }:
- let
- 
--  owner = "kaii-lb";
--  name = "overskride";
-   version = "0.6.2";
- 
- in
- rustPlatform.buildRustPackage {
- 
--  pname = name;
-+  pname = "overskride";
-   inherit version;
+-let
+-
+-  version = "0.6.2";
+-
+-in
+-rustPlatform.buildRustPackage {
+-
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "overskride";
+-  inherit version;
++  version = "0.6.2";
  
    src = fetchFromGitHub {
--    inherit owner;
--    repo = name;
--    rev = "v${version}";
-+    owner = "kaii-lb";
-+    repo = "overskride";
-+    tag = "v${version}";
+     owner = "kaii-lb";
+     repo = "overskride";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
      hash = "sha256-eMT0wNTpW75V08rmwFtU6NkmZ4auiujzYgbcktewNcI=";
    };
  
-@@ -72,15 +70,15 @@ rustPlatform.buildRustPackage {
+@@ -70,17 +64,16 @@ rustPlatform.buildRustPackage {
    doCheck = false;
  
    preFixup = ''
--    glib-compile-schemas $out/share/gsettings-schemas/${name}-${version}/glib-2.0/schemas
-+    glib-compile-schemas $out/share/gsettings-schemas/overskride-${version}/glib-2.0/schemas
+-    glib-compile-schemas $out/share/gsettings-schemas/overskride-${version}/glib-2.0/schemas
++    glib-compile-schemas $out/share/gsettings-schemas/overskride-${finalAttrs.version}/glib-2.0/schemas
    '';
  
    meta = {
      description = "Bluetooth and Obex client that is straight to the point, DE/WM agnostic, and beautiful";
--    homepage = "https://github.com/${owner}/${name}";
--    changelog = "https://github.com/${owner}/${name}/blob/v${version}/CHANGELOG.md";
-+    homepage = "https://github.com/kaii-lb/overskride";
-+    changelog = "https://github.com/kaii-lb/overskride/blob/v${version}/CHANGELOG.md";
+     homepage = "https://github.com/kaii-lb/overskride";
+-    changelog = "https://github.com/kaii-lb/overskride/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/kaii-lb/overskride/blob/v${finalAttrs.version}/CHANGELOG.md";
      license = lib.licenses.gpl3Only;
--    mainProgram = name;
-+    mainProgram = "overskride";
+     mainProgram = "overskride";
      maintainers = with lib.maintainers; [ mrcjkb ];
      platforms = lib.platforms.linux;
    };
+-
+-}
++})

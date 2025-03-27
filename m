@@ -1,17 +1,29 @@
-From: "hehongbo" <hehongbo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: Add rane as a maintainer, and to the Xen team
-Date: Thu, 27 Mar 2025 03:15:33 +0000
-Message-ID: <393306.r2719336415@nixpkgs.nixlore.dev>
-In-Reply-To: <393306@nixpkgs.nixlore.dev>
-References: <393306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
+Date: Thu, 27 Mar 2025 03:20:11 +0000
+Message-ID: <393448.rc2015531657@nixpkgs.nixlore.dev>
+In-Reply-To: <393448.rc2015136817@nixpkgs.nixlore.dev>
+References: <393448@nixpkgs.nixlore.dev> <393448.rc2015136817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393306#pullrequestreview-2719336415
-X-GitHub-Login: hehongbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2015531657
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
+> @@ -0,0 +1,29 @@
+> [...]
+> +    owner = "openpubkey";
+> +    repo = "opkssh";
+> +    rev = version;
+> +    hash = "sha256-RtTo/wj4v+jtJ4xZJD0YunKtxT7zZ1esgJOSEtxnLOg=";
+> +  };
+> +
+> +  vendorHash = "sha256-MK7lEBKMVZv4jbYY2Vf0zYjw7YV+13tB0HkO3tCqzEI=";
+> +
 
-Reviewed-by: hehongbo <hehongbo@users.noreply.github.com>
+Yes, the `passthru.updateScript` can be used by either maintainers wanting to bump the version of the package or, more often, by the `ryantm` update bot.
+
+`nix-update-script` is a versatile option that perfectly handles the go modules (among other types of packages).

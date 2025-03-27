@@ -1,73 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] gnunet{-gtk}: 0.23.1 -> 0.24.0
-Date: Thu, 27 Mar 2025 11:33:31 +0000
-Message-ID: <393685.c2757718475@nixpkgs.nixlore.dev>
-In-Reply-To: <393685@nixpkgs.nixlore.dev>
-References: <393685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.pgvectorscale: init at 0.7.0, buildPgrxExtension: support cargo workspaces
+Date: Thu, 27 Mar 2025 11:35:04 +0000
+Message-ID: <393689.rc2016325397@nixpkgs.nixlore.dev>
+In-Reply-To: <393689.patch.8aedff852a45@nixpkgs.nixlore.dev>
+References: <393689@nixpkgs.nixlore.dev> <393689.patch.8aedff852a45@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393685#issuecomment-2757718475
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393689#discussion_r2016325397
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix b/pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +            vecStr = "[${lib.concatMapStringsSep "," toString compare}]";
+> +          in ''
+> +            ASSERT (
+> +              SELECT id
+> +              FROM document_embedding
+> +              WHERE ${toString expected} = (embedding <-> '${vecStr}')
+> +            ) = ${toString id},
+> +            'Expected vector of row with ID=${toString id} to have a euclidean distance from ${vecStr} of ${toString expected}';
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 393685`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14105205193
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- taler-challenger
-- taler-exchange
-- taler-merchant
-- taler-sync
-
-  :white_check_mark: 2 packages built:
-
-- gnunet
-- gnunet-gtk
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- taler-challenger
-- taler-exchange
-- taler-merchant
-- taler-sync
-
-  :white_check_mark: 2 packages built:
-
-- gnunet
-- gnunet-gtk
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- gnunet-gtk
-
-  :white_check_mark: 1 package built:
-
-- gnunet
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- gnunet-gtk
-
-  :white_check_mark: 1 package built:
-
-- gnunet
+Ah, pgsql's `ASSERT` is a cool idea for test expectations. I was wondering whether we should introduce support for pgTAP style expectations for `postgresqlTestExtension`, but maybe the ASSERT style is already enough (also to migrate some of the existing nixos tests).

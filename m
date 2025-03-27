@@ -1,41 +1,44 @@
-From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] ceph: pin boost186
-Date: Thu, 27 Mar 2025 13:28:50 +0000
-Message-ID: <393727.patch.6af3ee3b500b@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] ceph: hack-fix build
+Date: Thu, 27 Mar 2025 13:28:51 +0000
+Message-ID: <393727.patch.b54de544e60a@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/6af3ee3b500b650e03b12e575ed09e223f27969a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/b54de544e60a2b1bf09261fcc2aa6cbae0c0611c
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b77b735058455490928c9debb4be98bc4dc134c)
+We surely don't need docs in the overridden pyopenssl.
+https://hydra.nixos.org/build/287563868/nixlog/1/tail
+
+(cherry picked from commit 7e259cee4d0119361acfe375e827f83edfcbd0c9)
 ---
- pkgs/tools/filesystems/ceph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/tools/filesystems/ceph/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 4948933f1b7b..b5ba4edafe9b 100644
+index b5ba4edafe9b..f0d4dd17e281 100644
 --- a/pkgs/tools/filesystems/ceph/default.nix
 +++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -26,7 +26,7 @@
-   # Runtime dependencies
-   arrow-cpp,
-   babeltrace,
--  boost,
-+  boost186,
-   bzip2,
-   cryptsetup,
-   cunit,
-@@ -286,7 +286,7 @@ let
-       };
-   };
+@@ -19,6 +19,7 @@
+   nasm,
+   pkg-config,
+   which,
++  openssl,
  
--  boost' = boost.override {
-+  boost' = boost186.override {
-     enablePython = true;
-     inherit python;
-   };
+   # Tests
+   nixosTests,
+@@ -261,6 +262,9 @@ let
+           propagatedBuildInputs = old.propagatedBuildInputs or [ ] ++ [
+             self.flaky
+           ];
++          # hack: avoid building docs due to incompatibility with current sphinx
++          nativeBuildInputs = [ openssl ]; # old.nativeBuildInputs but without sphinx*
++          outputs = lib.filter (o: o != "doc") old.outputs;
+         });
+ 
+         fastapi = super.fastapi.overridePythonAttrs (old: rec {

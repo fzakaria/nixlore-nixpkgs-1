@@ -1,15 +1,47 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "azuwis" <azuwis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] sonarr: 4.0.13.2932 -> 4.0.14.2939
-Date: Thu, 27 Mar 2025 12:11:10 +0000
-Message-ID: <393558.merged.1743077470@nixpkgs.nixlore.dev>
-In-Reply-To: <393558@nixpkgs.nixlore.dev>
-References: <393558@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap: 0.9.0 -> 0.10.0
+Date: Thu, 27 Mar 2025 12:14:26 +0000
+Message-ID: <393701.c2757826474@nixpkgs.nixlore.dev>
+In-Reply-To: <393701@nixpkgs.nixlore.dev>
+References: <393701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393558
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393701#issuecomment-2757826474
+X-GitHub-Login: azuwis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 6ccffa036a66151044f78fbfcae7611bbfb8a2de.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393701`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- home-assistant-custom-lovelace-modules.zigbee2mqtt-networkmap

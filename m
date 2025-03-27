@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sierra-breeze-enhanced: 2.0.1 -> 2.1.0
-Date: Thu, 27 Mar 2025 09:37:48 +0000
-Message-ID: <385516.c2757343995@nixpkgs.nixlore.dev>
-In-Reply-To: <385516@nixpkgs.nixlore.dev>
-References: <385516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] picolisp: fix darwin build
+Date: Thu, 27 Mar 2025 10:50:16 +0000
+Message-ID: <385459.merged.1743072616@nixpkgs.nixlore.dev>
+In-Reply-To: <385459@nixpkgs.nixlore.dev>
+References: <385459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385516#issuecomment-2757343995
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385459
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also seems to fix the build failure on hydra
+Merged into master as ec4afb294101f00f5f5383f0c3525a9ee26eeaab.

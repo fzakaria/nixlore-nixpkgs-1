@@ -1,19 +1,19 @@
-From: "lzcunt" <lzcunt@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add Xen multiboot kernel to bootspec and package, refactor boot options, add xen bootspec support to Limine
-Date: Thu, 27 Mar 2025 18:52:41 +0000
-Message-ID: <393287.r2723106563@nixpkgs.nixlore.dev>
-In-Reply-To: <393287@nixpkgs.nixlore.dev>
-References: <393287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot-mono: 4.4-stable -> 4.4.1-stable
+Date: Thu, 27 Mar 2025 18:55:25 +0000
+Message-ID: <393441.c2759113785@nixpkgs.nixlore.dev>
+In-Reply-To: <393441@nixpkgs.nixlore.dev>
+References: <393441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287#pullrequestreview-2723106563
-X-GitHub-Login: lzcunt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393441#issuecomment-2759113785
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Yeah, it's both.  Really it should be `godot{,-mono}`, but I'm not sure if we can convince the update bot to do that?
 
-Nitpick: please try to follow the coding style used in the file - e.g. even if it's kinda mixed most of the file uses single quotes for strings.
+Even if we could get it to pick `godot` over `godot-mono` that would probably be an improvement.
 
-Don't forget to fix the requested changes on the previous review too.
+Edit: I suppose we could do the latter by stripping the update script from the mono packages...

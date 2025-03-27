@@ -1,27 +1,42 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lakectl: init at 1.53.0
+Subject: [PATCH 1/1] ssh-to-age: 1.1.10 -> 1.1.11
 Date: Thu, 27 Mar 2025 18:56:00 +0000
-Message-ID: <393744.rc2017447429@nixpkgs.nixlore.dev>
-In-Reply-To: <393744.rc2016764884@nixpkgs.nixlore.dev>
-References: <393744@nixpkgs.nixlore.dev> <393744.rc2016764884@nixpkgs.nixlore.dev>
+Message-ID: <393800.patch.4bdfbb5279e8@nixpkgs.nixlore.dev>
+In-Reply-To: <393800@nixpkgs.nixlore.dev>
+References: <393800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393744#discussion_r2017447429
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393800/commits/4bdfbb5279e88dc4699b6c00b6f3b84e63368136
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lakectl/package.nix b/pkgs/by-name/la/lakectl/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +  versionCheckProgram = "${placeholder "out"}/bin/lakectl";
-> +  versionCheckProgramArg = "--version";
-> +
-> +  # Set HOME to a temporary directory during install check or else the checkHook fails
-> +  installCheckPhase = ''
-> +    export HOME=$(mktemp -d)
-> +  '';
-> +
+---
+ pkgs/by-name/ss/ssh-to-age/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Ah, okay! Thanks for the explanation.
+diff --git a/pkgs/by-name/ss/ssh-to-age/package.nix b/pkgs/by-name/ss/ssh-to-age/package.nix
+index 7393c859f69b..db0e49155c7d 100644
+--- a/pkgs/by-name/ss/ssh-to-age/package.nix
++++ b/pkgs/by-name/ss/ssh-to-age/package.nix
+@@ -6,16 +6,16 @@
+ 
+ buildGoModule rec {
+   pname = "ssh-to-age";
+-  version = "1.1.10";
++  version = "1.1.11";
+ 
+   src = fetchFromGitHub {
+     owner = "Mic92";
+     repo = "ssh-to-age";
+     rev = version;
+-    sha256 = "sha256-rYQ3uLLcewloMv0uvJVbLG1T60Wxij5WdfOMLjYOjaQ=";
++    sha256 = "sha256-Y+GC8Zkznjr0pTvYED+uE1v6zIg+tq44F++ZrBytS1E=";
+   };
+ 
+-  vendorHash = "sha256-csKM/Cx+ALcUrMBGAEGGIsEItLNAhzvHc2lNBO2k+oc=";
++  vendorHash = "sha256-bAawCPfMR4B+mXBHzaTlKs0UYh07F30/epy4qkf2QhM=";
+ 
+   checkPhase = ''
+     runHook preCheck

@@ -1,27 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vpkedit: init at 4.4.2
-Date: Thu, 27 Mar 2025 00:26:46 +0000
-Message-ID: <391455.rc2015169794@nixpkgs.nixlore.dev>
-In-Reply-To: <391455.patch.7a8f7eaaef4b@nixpkgs.nixlore.dev>
-References: <391455@nixpkgs.nixlore.dev> <391455.patch.7a8f7eaaef4b@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 00:26:54 +0000
+Message-ID: <391455.rc2015169848@nixpkgs.nixlore.dev>
+In-Reply-To: <391455.patch.2b582a07cc92@nixpkgs.nixlore.dev>
+References: <391455@nixpkgs.nixlore.dev> <391455.patch.2b582a07cc92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391455#discussion_r2015169794
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391455#discussion_r2015169848
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vp/vpkedit/package.nix b/pkgs/by-name/vp/vpkedit/package.nix
-> @@ -0,0 +1,64 @@
-> [...]
-> +
-> +  meta = {
-> +    description = "A CLI/GUI tool to create, read, and write several pack file formats.";
-> +    homepage = "https://github.com/craftablescience/VPKEdit";
-> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-> +    license = lib.licenses.mit;
-> +    platforms = [ "x86_64-linux" ];
-> +    maintainers = with lib.maintainers; [ srp ];
+> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
 
-Would `mainProgram` make sense for this package?
+This should be its own commit
+
+> When adding yourself as maintainer in the same pull request, make a separate commit with the message maintainers: add <handle>. Add the commit before those making changes to the package or module.
+~ https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions

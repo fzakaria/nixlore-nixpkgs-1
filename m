@@ -1,32 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opkssh: init at 0.3.0
-Date: Thu, 27 Mar 2025 17:20:37 +0000
-Message-ID: <393448.rc2017218674@nixpkgs.nixlore.dev>
-In-Reply-To: <393448.patch.87abb89f9cfb@nixpkgs.nixlore.dev>
-References: <393448@nixpkgs.nixlore.dev> <393448.patch.87abb89f9cfb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine-staging: 10.3 -> 10.4
+Date: Thu, 27 Mar 2025 17:25:15 +0000
+Message-ID: <393403.r2722798157@nixpkgs.nixlore.dev>
+In-Reply-To: <393403@nixpkgs.nixlore.dev>
+References: <393403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393448#discussion_r2017218674
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393403#pullrequestreview-2722798157
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +  versionCheckHook,
-> +}:
-> +let
-> +  version = "0.3.0";
-> +in
-> +buildGoModule (finalAttrs: {
-> +  pname = "opkssh";
-> +  inherit version;
+Approved.
 
-```suggestion
-buildGoModule (finalAttrs: {
-  pname = "opkssh";
-  version = "0.3.0";
-```
-Yes, but you can/should use `finalAttrs.version` wherever needed (in `ldflags` for instance).
+Oh yabridge doesn't currently support 10.x, so it'd be ok to ignore it for now.
+
+> Wine 9.22 and Wine 10.x currently don't work with yabridge. You will have to [downgrade to Wine 9.21](https://github.com/robbert-vdh/yabridge#downgrading-wine) for the time being.
+
+I was considering adding a custom variant for yabridge, but I haven't gotten around to that yet. I was struggling to set something up just with `overrideAttrs`, so maybe just another source in here would be simpler?
+
+Reviewed-by: kira-bruneau <kira-bruneau@users.noreply.github.com>

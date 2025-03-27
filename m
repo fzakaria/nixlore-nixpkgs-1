@@ -1,29 +1,89 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.binsync: init at 5.2.0
-Date: Thu, 27 Mar 2025 11:39:06 +0000
-Message-ID: <393627.c2757733886@nixpkgs.nixlore.dev>
-In-Reply-To: <393627@nixpkgs.nixlore.dev>
-References: <393627@nixpkgs.nixlore.dev>
+Subject: Unreproducible Package: libpinyin
+Date: Thu, 27 Mar 2025 11:39:14 +0000
+Message-ID: <393693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393627#issuecomment-2757733886
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393693
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs Revision
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+fedcba
 
-Command: `nixpkgs-review pr 393627`
+### Introduction
+
+Building **libpinyin** multiple times does not yield bit-by-bit identical
+results, complicating the detection of Continuous Integration (CI) breaches. For
+more information on this issue, visit [reproducible-builds.org](https://reproducible-builds.org/).
+
+Fixing bit-by-bit reproducibility also has additional advantages, such as
+avoiding hard-to-reproduce bugs, making content-addressed storage more effective
+and reducing rebuilds in such systems.
+
+### Steps to reproduce
+
+### 1. Build the package
+
+This step will build the package. Specific arguments are passed to the command
+to keep the build artifacts so we can compare them in case of differences.
+
+Execute the following command:
+```
+nix-build '<nixpkgs>' -A libpinyin && nix-build '<nixpkgs>' -A libpinyin --check --keep-failed
+```
+Or using the new command line style:
+```
+nix build nixpkgs#libpinyin && nix build nixpkgs#libpinyin --rebuild --keep-failed
+```
+### 2. Compare the build artifacts
+
+If the previous command completes successfully, no differences were found and
+there's nothing to do, builds are reproducible.
+If it terminates with the error message `error: derivation '<X>' may not be
+deterministic: output '<Y>' differs from '<Z>'`, use `diffoscope` to investigate
+the discrepancies between the two build outputs. You may need to add the
+`--exclude-directory-metadata recursive` option to ignore files and directories
+metadata (*e.g. timestamp*) differences.
+```
+nix run nixpkgs#diffoscopeMinimal -- --exclude-directory-metadata recursive <Y> <Z>
+```
+### 3. Examine the build log
+
+To examine the build log, use:
+```
+nix-store --read-log $(nix-instantiate '<nixpkgs>' -A libpinyin)
+```
+Or with the new command line style:
+```
+nix log $(nix path-info --derivation nixpkgs#libpinyin)
+```
+### Diffoscope log
+
+https://reproducible.nixos.org/diffoscope/libpinyin-fedcba/index.html
+
+### Notify maintainers
+
+@linsui @ericsagnes
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- python312Packages.binsync
-- python312Packages.binsync.dist
-- python313Packages.binsync
-- python313Packages.binsync.dist
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/393693

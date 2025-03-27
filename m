@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] weylus: unstable-2022-06-07 -> 0.11.4-unstable-2025-02-24; modernize derivation; move to by-name
-Date: Thu, 27 Mar 2025 12:30:00 +0000
-Message-ID: <391603.rc2016473477@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 12:31:28 +0000
+Message-ID: <391603.rc2016475912@nixpkgs.nixlore.dev>
 In-Reply-To: <391603.rc2013563263@nixpkgs.nixlore.dev>
 References: <391603@nixpkgs.nixlore.dev> <391603.rc2013563263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391603#discussion_r2016473477
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391603#discussion_r2016475912
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    maintainers = with lib.maintainers; [ lom ];
 > +    platforms = lib.platforms.linux;
 
-The warning is a known issue and should be harmless.
+Removing the obsolete framework deps is correct though, see the Nixpkgs manual platform support section.

@@ -1,65 +1,49 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pytest-postrgesql: fix on darwin sandbox
-Date: Thu, 27 Mar 2025 09:23:13 +0000
-Message-ID: <393658.patch.e30d3148b9f8@nixpkgs.nixlore.dev>
-In-Reply-To: <393658@nixpkgs.nixlore.dev>
-References: <393658@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport 24.11] jetbrains.plugins: update
+Date: Thu, 27 Mar 2025 09:25:00 +0000
+Message-ID: <393659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393658/commits/e30d3148b9f865490d4e946396663c953a2a4e4f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393659
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytest-postgresql/default.nix    | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+Backport of #384783, I missed some commits in the last backport PR. Also backports not already backported parts of #386114.
 
-diff --git a/pkgs/development/python-modules/pytest-postgresql/default.nix b/pkgs/development/python-modules/pytest-postgresql/default.nix
-index 8aaab0f13a69..c989f2748348 100644
---- a/pkgs/development/python-modules/pytest-postgresql/default.nix
-+++ b/pkgs/development/python-modules/pytest-postgresql/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  pythonOlder,
-   pytestCheckHook,
-   pytest-cov-stub,
-   setuptools,
-@@ -18,8 +17,6 @@ buildPythonPackage rec {
-   version = "6.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "ClearcodeHQ";
-     repo = "pytest-postgresql";
-@@ -35,7 +32,7 @@ buildPythonPackage rec {
- 
-   buildInputs = [ pytest ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     mirakuru
-     port-for
-     psycopg
-@@ -65,11 +62,13 @@ buildPythonPackage rec {
-     "pytest_postgresql.executor"
-   ];
- 
--  meta = with lib; {
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-     homepage = "https://pypi.python.org/pypi/pytest-postgresql";
-     description = "Pytest plugin that enables you to test code on a temporary PostgreSQL database";
-     changelog = "https://github.com/ClearcodeHQ/pytest-postgresql/blob/v${version}/CHANGES.rst";
--    license = licenses.lgpl3Plus;
--    maintainers = with maintainers; [ bcdarwin ];
-+    license = lib.licenses.lgpl3Plus;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-   };
- }
+This now brings the release branch to a state the master branch also had at some point, thus the plugin versions and IDE versions should match. I had a look at the plugin build numbers with the current build numbers of the IDEs and found matching numbers.  But I am happy about more reports of the updated plugins still working.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393659
+base-commit: 346bb9cb3f32ff953afdc1bbf5d9d3efe573d274

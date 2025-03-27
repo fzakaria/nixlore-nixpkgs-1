@@ -1,15 +1,47 @@
-From: "jmmaloney4" <jmmaloney4@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_024/100]_[Backport_release-24.11]_pulumiPackages.pulumi-?= =?utf-8?q?hcloud:_init_at_1.20.4=E2=80=A6?=
-Date: Thu, 27 Mar 2025 13:28:40 +0000
-Message-ID: <393727.patch.2fd1423b70b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] bign-handheld-thumbnailer: 1.1.1 -> 1.1.2
+Date: Thu, 27 Mar 2025 13:28:41 +0000
+Message-ID: <393727.patch.b48eaa06ae39@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/2fd1423b70b6420555cf4090379b9532d9ce0e2a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/b48eaa06ae39f5ae42d7ed5fff9225bea774ab5e
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2fd1423b70b6420555cf4090379b9532d9ce0e2a is a merge and has no patch of its own.]
+Diff: https://github.com/MateusRodCosta/bign-handheld-thumbnailer/compare/v1.1.1...v1.1.2
+
+Changelog: https://github.com/MateusRodCosta/bign-handheld-thumbnailer/releases/tag/v1.1.2
+(cherry picked from commit cf2ffff09a1e644e13a1a1c8b4d068bfddbcc3ee)
+---
+ pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
+index 4e01e22af5e0..c8a82da9e1b1 100644
+--- a/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
++++ b/pkgs/by-name/bi/bign-handheld-thumbnailer/package.nix
+@@ -11,16 +11,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "bign-handheld-thumbnailer";
+-  version = "1.1.1";
++  version = "1.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "MateusRodCosta";
+     repo = "bign-handheld-thumbnailer";
+     tag = "v${version}";
+-    hash = "sha256-rRKMIkeTBb16GF8DgQ36Vdx/1I6zuzpuL/jusFJ0OZw=";
++    hash = "sha256-DJbJ4l1QqaEuBI5lja3iCEq0QnlAgwPXg2N4MBPBvUY=";
+   };
+ 
+-  cargoHash = "sha256-e6KuE6tlBfTfqTW4oyNIchB3/1tsl8CbR0x4ZUTKDVA=";
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-cnl8H4+rqIS0sfwq+breJSuabX3vT16xLtaVnK96Q/4=";
+ 
+   strictDeps = true;
+ 

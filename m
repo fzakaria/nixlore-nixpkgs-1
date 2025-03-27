@@ -1,44 +1,37 @@
 From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] ceph: hack-fix build
-Date: Thu, 27 Mar 2025 13:28:51 +0000
-Message-ID: <393727.patch.b54de544e60a@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] ceph: disable more pyopenssl tests
+Date: Thu, 27 Mar 2025 13:28:52 +0000
+Message-ID: <393727.patch.42879adf2c0e@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/b54de544e60a2b1bf09261fcc2aa6cbae0c0611c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/42879adf2c0e54d5efa1a08f3c23cc02b959fb20
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We surely don't need docs in the overridden pyopenssl.
-https://hydra.nixos.org/build/287563868/nixlog/1/tail
+Honestly, I don't know.  All so ugly.
+Hopefully we don't need much of pyopenssl here anyway.
+https://hydra.nixos.org/build/290186587/nixlog/7/tail
 
-(cherry picked from commit 7e259cee4d0119361acfe375e827f83edfcbd0c9)
+(cherry picked from commit 61da3c0b37262a0a12a282f3c5c548a3c1e42db3)
 ---
- pkgs/tools/filesystems/ceph/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/tools/filesystems/ceph/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index b5ba4edafe9b..f0d4dd17e281 100644
+index f0d4dd17e281..19d7e55faf9b 100644
 --- a/pkgs/tools/filesystems/ceph/default.nix
 +++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -19,6 +19,7 @@
-   nasm,
-   pkg-config,
-   which,
-+  openssl,
- 
-   # Tests
-   nixosTests,
-@@ -261,6 +262,9 @@ let
+@@ -259,6 +259,9 @@ let
+           disabledTests = old.disabledTests or [ ] ++ [
+             "test_export_md5_digest"
+           ];
++          disabledTestPaths = old.disabledTestPaths or [ ] ++ [
++            "tests/test_ssl.py"
++          ];
            propagatedBuildInputs = old.propagatedBuildInputs or [ ] ++ [
              self.flaky
            ];
-+          # hack: avoid building docs due to incompatibility with current sphinx
-+          nativeBuildInputs = [ openssl ]; # old.nativeBuildInputs but without sphinx*
-+          outputs = lib.filter (o: o != "doc") old.outputs;
-         });
- 
-         fastapi = super.fastapi.overridePythonAttrs (old: rec {

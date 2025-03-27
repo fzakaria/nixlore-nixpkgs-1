@@ -1,27 +1,20 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lakectl: init at 1.53.0
-Date: Thu, 27 Mar 2025 18:49:20 +0000
-Message-ID: <393744.rc2017438723@nixpkgs.nixlore.dev>
-In-Reply-To: <393744.rc2017304190@nixpkgs.nixlore.dev>
-References: <393744@nixpkgs.nixlore.dev> <393744.rc2017304190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] libreoffice-bin: 7.6.7 -> 25.2.1
+Date: Thu, 27 Mar 2025 18:50:39 +0000
+Message-ID: <393797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393744#discussion_r2017438723
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393797
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/la/lakectl/package.nix b/pkgs/by-name/la/lakectl/package.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    if [[ "$versionOutput" == *"lakectl version: ${finalAttrs.version}"* ]]; then
-> +      echo "Version check passed!"
-> +    else
-> +      echo "Version check failed!"
-> +      echo "Expected version: 'lakectl version: ${finalAttrs.version}'"
-> +      echo "Got version: $versionOutput"
-> +      exit 1
-> +    fi
+Bot-based backport to `release-24.11`, triggered by a label in #392417.
 
-Updated!
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393797
+base-commit: 6df032eccccba56c644c151bc2ba3694ec6c7815

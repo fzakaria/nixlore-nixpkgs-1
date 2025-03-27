@@ -1,223 +1,157 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: pwncat-cs
-Date: Thu, 27 Mar 2025 16:49:33 +0000
-Message-ID: <393774.c2758741274@nixpkgs.nixlore.dev>
-In-Reply-To: <393774@nixpkgs.nixlore.dev>
-References: <393774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.deepdiff: 8.2.0 -> 8.4.1
+Date: Thu, 27 Mar 2025 16:49:54 +0000
+Message-ID: <393688.c2758744442@nixpkgs.nixlore.dev>
+In-Reply-To: <393688@nixpkgs.nixlore.dev>
+References: <393688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393774#issuecomment-2758741274
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393688#issuecomment-2758744442
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Here is a rough start:
+## `nixpkgs-review` result
 
-> `pwncat`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-{
-  lib,
-  python3Packages,
-  fetchFromGitHub,
-}:
+Command: `nixpkgs-review pr 393688`
 
-python3Packages.buildPythonApplication rec {
-  pname = "pwncat-cs";
-  version = "0.5.4";
-  pyproject = true;
+---
+### `x86_64-linux`
 
-  src = fetchFromGitHub {
-    owner = "calebstewart";
-    repo = "pwncat";
-    tag = "v${version}";
-    hash = "sha256-tKtij53ezkycDjrQLw8tCsAS4pUOS2jeC4gvGJJ6yuY=";
-  };
+  :x: 11 packages failed to build:
 
-  build-system = with python3Packages; [
-    poetry-core
-  ];
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-export
+- poetryPlugins.poetry-plugin-export.dist
+- poetryPlugins.poetry-plugin-shell
+- poetryPlugins.poetry-plugin-shell.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+- scap-security-guide
 
-  dependencies = with python3Packages; [
-    jinja2
-    pynacl
-    zodb3
-    netifaces
-    paramiko-ng
-    prompt-toolkit
-    pycryptodome
-    python-rapidjson
-    requests
-    rich
-    zodburi
-  ];
+  :white_check_mark: 118 packages built:
 
-  pythonRelaxDeps = [
-    "packaging"
-    "rich"
-  ];
-
-  # Tests requires to start containers
-  doCheck = false;
-
-  meta = {
-    description = "Fancy reverse and bind shell handler";
-    license = lib.licenses.mit;
-  };
-}
-```
-
-> `zeo`
-```cs
-{
-  lib,
-  buildPythonPackage,
-  fetchFromGitHub,
-  pytestCheckHook,
-  setuptools,
-  zodb,
-  transaction,
-  persistent,
-  zc-lockfile,
-  zconfig,
-  zdaemon,
-  zope-interface,
-  zope-testing
-}:
-
-buildPythonPackage rec {
-  pname = "zeo";
-  version = "6.0.0";
-  pyproject = true;
-
-  src = fetchFromGitHub {
-    owner = "zopefoundation";
-    repo = "ZEO";
-    tag = version;
-    hash = "sha256-wFfIMUzWTSVKsVyJQkckrJ+r/9uLteuCB1B4cQP9Sb8=";
-  };
-
-  build-system = [ setuptools ];
-
-  dependencies = [
-    zodb
-    transaction
-    persistent
-    zc-lockfile
-    zconfig
-    zdaemon
-    zope-interface
-  ];
-
-  nativeCheckInputs = [
-    pytestCheckHook
-    zope-testing
-  ];
-
-  meta = {
-    description = "ZODB Client-Server framework ";
-    homepage = "https://github.com/zopefoundation/ZEO";
-    license = lib.licenses.zpl21;
-  };
-}
-```
-
-> `zodburi`
-
-> [!NOTE]
-> license to investigate
-
-```nix
-{
-  lib,
-  buildPythonPackage,
-  fetchFromGitHub,
-  pytestCheckHook,
-  setuptools,
-
-  zodb,
-  zconfig,
-  zeo,
-}:
-
-buildPythonPackage rec {
-  pname = "zodburi";
-  version = "3.0.0";
-  pyproject = true;
-
-  src = fetchFromGitHub {
-    owner = "Pylons";
-    repo = "zodburi";
-    tag = version;
-    hash = "sha256-1NX41nkyz8dpV14uD5+6aOMq/tFsf+DVzHfKKcEzoY0=";
-  };
-
-  build-system = [ setuptools ];
-
-  dependencies = [
-    zodb
-    zconfig
-    zeo
-  ];
-
-  nativeCheckInputs = [ pytestCheckHook ];
-
-  meta = {
-    description = "Construct ZODB storage instances from URIs";
-    homepage = "https://docs.pylonsproject.org/projects/zodburi/en/latest/";
-    downloadPage = "https://github.com/Pylons/zodburi";
-  };
-}
-```
-
-> `paramiko-ng`
-```nix
-{
-  lib,
-  bcrypt,
-  buildPythonPackage,
-  cryptography,
-  fetchFromGitHub,
-  gssapi,
-  invoke,
-  pyasn1,
-  pynacl,
-  pytestCheckHook,
-  setuptools,
-}:
-
-buildPythonPackage rec {
-  pname = "paramiko-ng";
-  version = "2.9.0";
-  pyproject = true;
-
-  src = fetchFromGitHub {
-    owner = "ploxiln";
-    repo = "paramiko-ng";
-    tag = version;
-    hash = "sha256-WYq2MGoXNxbiSgQkOtyAUlkrPxad6AiG6zC1i58wJ94=";
-  };
-
-  build-system = [ setuptools ];
-
-  dependencies = [
-    bcrypt
-    cryptography
-    pynacl
-    pyasn1
-    gssapi
-    invoke
-  ];
-
-  nativeCheckInputs = [ pytestCheckHook ];
-
-  pythonImportsCheck = [ "paramiko" ];
-
-  meta = {
-    homepage = "https://github.com/ploxiln/paramiko-ng";
-    description = "Python SSHv2 protocol library (paramiko fork)";
-    license = lib.licenses.lgpl21Plus;
-  };
-}
-```
+- ansible (python312Packages.ansible-core)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible-navigator
+- ansible-navigator.dist
+- ansible.dist (python312Packages.ansible-core.dist)
+- ansible_2_16
+- ansible_2_16.dist
+- ansible_2_17
+- ansible_2_17.dist
+- appdaemon
+- appdaemon.dist
+- dbt (python312Packages.dbt-core)
+- dbt.dist (python312Packages.dbt-core.dist)
+- deepdiff (python312Packages.deepdiff)
+- deepdiff.dist (python312Packages.deepdiff.dist)
+- home-assistant-component-tests.apple_tv
+- home-assistant-component-tests.litterrobot
+- immich-machine-learning
+- immich-machine-learning.dist
+- molecule (python312Packages.molecule)
+- molecule.dist (python312Packages.molecule.dist)
+- napalm
+- napalm.dist
+- open-webui
+- open-webui.dist
+- peering-manager
+- poetry
+- poetry.dist
+- python312Packages.albumentations
+- python312Packages.albumentations.dist
+- python312Packages.ansible
+- python312Packages.ansible-compat
+- python312Packages.ansible-compat.dist
+- python312Packages.ansible-kernel
+- python312Packages.ansible-kernel.dist
+- python312Packages.ansible-runner
+- python312Packages.ansible-runner.dist
+- python312Packages.ansible-vault-rw
+- python312Packages.ansible-vault-rw.dist
+- python312Packages.ansible.dist
+- python312Packages.atopile
+- python312Packages.atopile.dist
+- python312Packages.atsim-potentials
+- python312Packages.atsim-potentials.dist
+- python312Packages.dbt-adapters
+- python312Packages.dbt-adapters.dist
+- python312Packages.dbt-bigquery
+- python312Packages.dbt-bigquery.dist
+- python312Packages.dbt-common
+- python312Packages.dbt-common.dist
+- python312Packages.dbt-postgres
+- python312Packages.dbt-postgres.dist
+- python312Packages.dbt-redshift
+- python312Packages.dbt-redshift.dist
+- python312Packages.dipy
+- python312Packages.dipy.dist
+- python312Packages.insightface
+- python312Packages.insightface.dist
+- python312Packages.napalm
+- python312Packages.napalm-hp-procurve
+- python312Packages.napalm-hp-procurve.dist
+- python312Packages.napalm-ros
+- python312Packages.napalm-ros.dist
+- python312Packages.napalm.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.orderly-set
+- python312Packages.orderly-set.dist
+- python312Packages.pyatv
+- python312Packages.pyatv.dist
+- python312Packages.pylitterbot
+- python312Packages.pylitterbot.dist
+- python312Packages.pytest-ansible
+- python312Packages.pytest-ansible.dist
+- python312Packages.pytest-testinfra
+- python312Packages.pytest-testinfra.dist
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python312Packages.qcodes.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+- python312Packages.trx-python
+- python312Packages.trx-python.dist
+- ttp (python312Packages.ttp)
+- ttp.dist (python312Packages.ttp.dist)
+- python312Packages.unstructured
+- python312Packages.unstructured.dist
+- python313Packages.albumentations
+- python313Packages.albumentations.dist
+- python313Packages.deepdiff
+- python313Packages.deepdiff.dist
+- python313Packages.dipy
+- python313Packages.dipy.dist
+- python313Packages.insightface
+- python313Packages.insightface.dist
+- python313Packages.orderly-set
+- python313Packages.orderly-set.dist
+- python313Packages.pyatv
+- python313Packages.pyatv.dist
+- python313Packages.pylitterbot
+- python313Packages.pylitterbot.dist
+- python313Packages.qcodes
+- python313Packages.qcodes-contrib-drivers
+- python313Packages.qcodes-contrib-drivers.dist
+- python313Packages.qcodes.dist
+- python313Packages.trx-python
+- python313Packages.trx-python.dist
+- python313Packages.unstructured
+- python313Packages.unstructured.dist
+- sherlock
+- sherlock.dist
+- sublime-music
+- sublime-music.dist
+- unstructured-api

@@ -1,85 +1,80 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python313Packages.python-oxmsg: init at 0.0.2
-Date: Thu, 27 Mar 2025 16:15:28 +0000
-Message-ID: <393767.patch.3022018782b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python313Packages.typing-inspection: init at 0.4.0
+Date: Thu, 27 Mar 2025 16:15:29 +0000
+Message-ID: <393767.patch.8479c7eaa124@nixpkgs.nixlore.dev>
 In-Reply-To: <393767@nixpkgs.nixlore.dev>
 References: <393767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393767/commits/3022018782b256349c80fe97fe5b7403a76e8e71
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393767/commits/8479c7eaa1242eaf60a2f02ad236063c36c10a0c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-oxmsg/default.nix   | 46 +++++++++++++++++++
+ .../typing-inspection/default.nix             | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-oxmsg/default.nix
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/typing-inspection/default.nix
 
-diff --git a/pkgs/development/python-modules/python-oxmsg/default.nix b/pkgs/development/python-modules/python-oxmsg/default.nix
+diff --git a/pkgs/development/python-modules/typing-inspection/default.nix b/pkgs/development/python-modules/typing-inspection/default.nix
 new file mode 100644
-index 000000000000..c98197e82918
+index 000000000000..461d1d1b4add
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-oxmsg/default.nix
-@@ -0,0 +1,46 @@
++++ b/pkgs/development/python-modules/typing-inspection/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  buildPythonPackage,
-+  click,
 +  fetchFromGitHub,
++  hatchling,
 +  lib,
-+  olefile,
 +  pytestCheckHook,
-+  setuptools,
 +  typing-extensions,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-oxmsg";
-+  version = "0.0.2";
++  pname = "typing-inspection";
++  version = "0.4.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "scanny";
-+    repo = "python-oxmsg";
++    owner = "pydantic";
++    repo = "typing-inspection";
 +    tag = "v${version}";
-+    hash = "sha256-ramM27+SylBeJyb3kkRm1xn3qAefiLuBOvI/iucK2wM=";
++    hash = "sha256-sWWO+TRqNf791s+q5YeEcl9ZMHCBuxQLGXHmEk1AU0Y=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    click
-+    olefile
 +    typing-extensions
 +  ];
 +
-+  pythonImportsCheck = [ "oxmsg" ];
++  pythonImportsCheck = [ "typing_inspection" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/scanny/python-oxmsg/blob/${src.tag}/CHANGELOG.md";
-+    description = "Extract attachments from Outlook .msg files";
-+    homepage = "https://github.com/scanny/python-oxmsg";
++    changelog = "https://github.com/pydantic/typing-inspection/releases/tag/${src.tag}";
++    description = "Runtime typing introspection tools";
++    homepage = "https://github.com/pydantic/typing-inspection";
 +    license = lib.licenses.mit;
-+    mainProgram = "oxmsg";
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ab274c0e878f..157a1d79c181 100644
+index 157a1d79c181..3b1982ae6fb8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14703,6 +14703,8 @@ self: super: with self; {
+@@ -18386,6 +18386,8 @@ self: super: with self; {
  
-   python-owasp-zap-v2-4 = callPackage ../development/python-modules/python-owasp-zap-v2-4 { };
+   typing-inspect = callPackage ../development/python-modules/typing-inspect { };
  
-+  python-oxmsg = callPackage ../development/python-modules/python-oxmsg { };
++  typing-inspection = callPackage ../development/python-modules/typing-inspection { };
 +
-   python-packer = callPackage ../development/python-modules/python-packer { };
+   typing-validation = callPackage ../development/python-modules/typing-validation { };
  
-   python-pae = callPackage ../development/python-modules/python-pae { };
+   typish = callPackage ../development/python-modules/typish { };

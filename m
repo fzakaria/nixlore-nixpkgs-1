@@ -1,110 +1,82 @@
-From: "Spencer Pogorzelski" <34356756+spencerpogo@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.binsync: init at 5.2.0
-Date: Thu, 27 Mar 2025 06:59:18 +0000
-Message-ID: <393627.patch.e0e4039e481c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.binsync: 5.2.0 -> 5.3.0
+Date: Thu, 27 Mar 2025 06:59:19 +0000
+Message-ID: <393627.patch.53b13901c372@nixpkgs.nixlore.dev>
 In-Reply-To: <393627@nixpkgs.nixlore.dev>
 References: <393627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393627/commits/e0e4039e481cc625bc2ee31ac3581d7cc8255468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393627/commits/53b13901c3728f0c386e5a3cc916e5db3c3a4058
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/binsync/binsync/compare/refs/tags/v5.2.0...v5.3.0
+
+Changelog: https://github.com/binsync/binsync/releases/tag/v5.3.0
 ---
- .../python-modules/binsync/default.nix        | 71 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/development/python-modules/binsync/default.nix
+ .../python-modules/binsync/default.nix          | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
 diff --git a/pkgs/development/python-modules/binsync/default.nix b/pkgs/development/python-modules/binsync/default.nix
-new file mode 100644
-index 000000000000..ad2a5795e386
---- /dev/null
+index ad2a5795e386..0a6e052214a7 100644
+--- a/pkgs/development/python-modules/binsync/default.nix
 +++ b/pkgs/development/python-modules/binsync/default.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  filelock,
-+  gitpython,
-+  libbs,
-+  prompt-toolkit,
-+  pycparser,
-+  pytestCheckHook,
-+  sortedcontainers,
-+  toml,
-+  tqdm,
+@@ -2,32 +2,30 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  setuptools,
+   filelock,
+   gitpython,
+   libbs,
+   prompt-toolkit,
+   pycparser,
 +  pyside6,
-+  flake8,
-+  pytest,
 +  pytest-qt,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "binsync";
-+  version = "5.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "binsync";
-+    repo = "binsync";
-+    tag = "v${version}";
-+    hash = "sha256-kwwFwCy02nidSQamexyqq3fByjQCJMIrW9jPPTdqL6c=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    filelock
-+    gitpython
-+    libbs
-+    prompt-toolkit
-+    pycparser
-+    sortedcontainers
-+    toml
-+    tqdm
-+  ];
-+
-+  optional-dependencies = {
-+    ghidra = [ pyside6 ];
-+  };
-+
-+  doCheck = true;
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-qt
-+    pyside6
-+  ];
-+
-+  disabledTestPaths = [
-+    "tests/test_angr_gui.py" # tries to import angrmanagement
-+  ];
-+
-+  pythonImportsCheck = [ "binsync" ];
-+
-+  meta = {
-+    description = "A reversing plugin for cross-decompiler collaboration, built on git";
-+    homepage = "https://github.com/binsync/binsync";
-+    changelog = "https://github.com/binsync/binsync/releases/tag/v${version}";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ scoder12 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 54ce24d46f25..ba4fe4aa1d7f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1789,6 +1789,8 @@ self: super: with self; {
+   pytestCheckHook,
++  setuptools,
+   sortedcontainers,
+   toml,
+   tqdm,
+-  pyside6,
+-  flake8,
+-  pytest,
+-  pytest-qt,
+ }:
  
-   binho-host-adapter = callPackage ../development/python-modules/binho-host-adapter { };
+ buildPythonPackage rec {
+   pname = "binsync";
+-  version = "5.2.0";
++  version = "5.3.0";
+   pyproject = true;
  
-+  binsync = callPackage ../development/python-modules/binsync { };
-+
-   biom-format = callPackage ../development/python-modules/biom-format { };
+   src = fetchFromGitHub {
+     owner = "binsync";
+     repo = "binsync";
+     tag = "v${version}";
+-    hash = "sha256-kwwFwCy02nidSQamexyqq3fByjQCJMIrW9jPPTdqL6c=";
++    hash = "sha256-f0pPuNTrZ5+iuJgtxLXJF89C9hKXwplhBA/olyhfsQ4=";
+   };
  
-   biopandas = callPackage ../development/python-modules/biopandas { };
+   build-system = [ setuptools ];
+@@ -47,8 +45,6 @@ buildPythonPackage rec {
+     ghidra = [ pyside6 ];
+   };
+ 
+-  doCheck = true;
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-qt
+@@ -56,7 +52,8 @@ buildPythonPackage rec {
+   ];
+ 
+   disabledTestPaths = [
+-    "tests/test_angr_gui.py" # tries to import angrmanagement
++    # Test tries to import angrmanagement
++    "tests/test_angr_gui.py"
+   ];
+ 
+   pythonImportsCheck = [ "binsync" ];

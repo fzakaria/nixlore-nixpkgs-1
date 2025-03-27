@@ -1,50 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] skim: 0.16.0 -> 0.16.1
-Date: Thu, 27 Mar 2025 13:28:42 +0000
-Message-ID: <393727.patch.48258f999796@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] spotifyd: fix build on darwin
+Date: Thu, 27 Mar 2025 13:28:43 +0000
+Message-ID: <393727.patch.5a1761150222@nixpkgs.nixlore.dev>
 In-Reply-To: <393727@nixpkgs.nixlore.dev>
 References: <393727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/48258f999796240de5567be7e74e7400ba13f9b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393727/commits/5a1761150222c82b4198cafdbf7001aaf093f4ff
 X-GitHub-Login: jmmaloney4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 06210b25bfbe5e35c9136127f6a3d51e4bb560d3)
+https://hydra.nixos.org/build/292251532
+https://hydra.nixos.org/build/292251536
+(cherry picked from commit cb26bef2825aced777f736ea675886c9478f7e85)
 ---
- pkgs/by-name/sk/skim/package.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ pkgs/by-name/sp/spotifyd/package.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sk/skim/package.nix b/pkgs/by-name/sk/skim/package.nix
-index 00ef53d2315d..044abb9c98c0 100644
---- a/pkgs/by-name/sk/skim/package.nix
-+++ b/pkgs/by-name/sk/skim/package.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/by-name/sp/spotifyd/package.nix b/pkgs/by-name/sp/spotifyd/package.nix
+index 7dc6781cfc15..28d036df75be 100644
+--- a/pkgs/by-name/sp/spotifyd/package.nix
++++ b/pkgs/by-name/sp/spotifyd/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   config,
+   alsa-lib,
++  apple-sdk_11,
+   cmake,
+   dbus,
+   fetchFromGitHub,
+@@ -43,7 +44,8 @@ rustPlatform.buildRustPackage rec {
+   ];
  
- rustPlatform.buildRustPackage rec {
-   pname = "skim";
--  version = "0.16.0";
-+  version = "0.16.1";
+   buildInputs =
+-    lib.optionals stdenv.hostPlatform.isLinux [ openssl ]
++    lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_11 ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [ openssl ]
+     # The `dbus_mpris` feature works on other platforms, but only requires `dbus` on Linux
+     ++ lib.optional (withMpris && stdenv.hostPlatform.isLinux) dbus
+     ++ lib.optional (withALSA || withJack) alsa-lib
+@@ -62,6 +64,13 @@ rustPlatform.buildRustPackage rec {
+     ++ lib.optional withPortAudio "portaudio_backend"
+     ++ lib.optional withPulseAudio "pulseaudio_backend";
  
-   outputs = [
-     "out"
-@@ -24,14 +24,15 @@ rustPlatform.buildRustPackage rec {
-     owner = "skim-rs";
-     repo = "skim";
-     tag = "v${version}";
--    hash = "sha256-6enC7LjhYuHQ2XyjcsuEDM0r3qMWE9MUuDvYGMswmOc=";
-+    hash = "sha256-lIVOML7UNR778RkmYvMvj4ynoOdMnb5lcsxFiO9BZAI=";
-   };
- 
-   postPatch = ''
-     sed -i -e "s|expand('<sfile>:h:h')|'$out'|" plugin/skim.vim
-   '';
- 
--  cargoHash = "sha256-3IAft5ZP9da62SIBg2SmikirCAUgicmFUmkcI6yeWV8=";
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-llvVss7P9Bl9/6A4EtntXtmnFc5XbMvKms1lYNtaZaw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
++  checkFlags = lib.optionals stdenv.hostPlatform.isDarwin [
++    # `assertion failed: shell.is_some()`
++    # Internally it's trying to query the user's shell through `dscl`. This is bad
++    # https://github.com/Spotifyd/spotifyd/blob/8777c67988508d3623d3f6b81c9379fb071ac7dd/src/utils.rs#L45-L47
++    "--skip=utils::tests::test_ffi_discovery"
++  ];
++
+   passthru = {
+     tests.version = testers.testVersion { package = spotifyd; };
+     updateScript = nix-update-script { };

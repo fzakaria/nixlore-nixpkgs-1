@@ -1,27 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: add fhs version
-Date: Thu, 27 Mar 2025 12:52:25 +0000
-Message-ID: <393260.rc2016512594@nixpkgs.nixlore.dev>
-In-Reply-To: <393260.rc2016510586@nixpkgs.nixlore.dev>
-References: <393260@nixpkgs.nixlore.dev> <393260.rc2016510586@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immich: 1.129.0 -> 1.130.3
+Date: Thu, 27 Mar 2025 12:55:03 +0000
+Message-ID: <393108.c2757936858@nixpkgs.nixlore.dev>
+In-Reply-To: <393108@nixpkgs.nixlore.dev>
+References: <393108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393260#discussion_r2016512594
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393108#issuecomment-2757936858
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-> @@ -36,18 +52,24 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->      stripRoot = false;
->    };
->  
-> -  npmDepsHash = "sha256-PLX/mN7xu8gMh2BkkyTncP3+rJ3nBmX+pHxl0ONXbe4=";
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +
+my passthru tests hang every time I try to run them:
 
-The attribute order is once again wrong. Can you, before committing and pushing for review, have a look at pretty much the vast majority of packages in `nixpkgs` and get some inspiration from them?
-This way avoid plenty of back'n'forth between you and the maintainers.
+```
+$ nix build --file /nix/store/wyrz9irhdpcqn9lnalzdyx10blf8xs35-nixpkgs-review-3.1.0/lib/python3.12/site-packages/nixpkgs_review/nix/review-shell.nix --nix-path 'nixpkgs=/home/tebriel/.cache/nixpkgs-review/pr-393108-3/nixpkgs nixpkgs-overlays=/tmp/tmpstsp5pqk' --extra-experimental-features 'nix-command no-url-literals' --no-link --keep-going --no-allow-import-from-derivation --option build-use-sandbox relaxed --argstr local-system x86_64-linux --argstr nixpkgs-path /home/tebriel/.cache/nixpkgs-review/pr-393108-3/nixpkgs --argstr nixpkgs-config-path /tmp/tmp9hjmc5sl.nix --argstr attrs-path /home/tebriel/.cache/nixpkgs-review/pr-393108-3/attrs.nix
+[1/0/13 built] building python3.12-albumentations-2.0.5 (pytestCheckPhase): tests/test_transforms.py ............................................... [
+```

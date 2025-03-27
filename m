@@ -1,19 +1,17 @@
-From: "jleightcap" <jleightcap@users.noreply.github.com>
+From: "manipuladordedados" <manipuladordedados@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librecast: 0.9.1 -> 0.10.0
-Date: Thu, 27 Mar 2025 21:49:39 +0000
-Message-ID: <393068.r2723451562@nixpkgs.nixlore.dev>
-In-Reply-To: <393068@nixpkgs.nixlore.dev>
-References: <393068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emiluaPlugins.this-thread: 1.0.2 -> 1.0.3
+Date: Thu, 27 Mar 2025 22:02:33 +0000
+Message-ID: <393056.r2723468778@nixpkgs.nixlore.dev>
+In-Reply-To: <393056@nixpkgs.nixlore.dev>
+References: <393056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393068#pullrequestreview-2723451562
-X-GitHub-Login: jleightcap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393056#pullrequestreview-2723468778
+X-GitHub-Login: manipuladordedados
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-all good from smoke test.
-
-Reviewed-by: jleightcap <jleightcap@users.noreply.github.com>
+Reviewed-by: manipuladordedados <manipuladordedados@users.noreply.github.com>

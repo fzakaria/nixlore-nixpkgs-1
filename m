@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] angular-language-server: 19.2.1 -> 19.2.2
-Date: Thu, 27 Mar 2025 20:59:49 +0000
-Message-ID: <393824.patch.35eff5074a10@nixpkgs.nixlore.dev>
-In-Reply-To: <393824@nixpkgs.nixlore.dev>
-References: <393824@nixpkgs.nixlore.dev>
+Subject: Re: nixos/installer/cd-dvd: UEFI boot doesn't work
+Date: Thu, 27 Mar 2025 21:02:33 +0000
+Message-ID: <393759.c2759467513@nixpkgs.nixlore.dev>
+In-Reply-To: <393759@nixpkgs.nixlore.dev>
+References: <393759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393824/commits/35eff5074a100e5d292b0f0a7e34137dd1e3cbb9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393759#issuecomment-2759467513
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/an/angular-language-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+The "Access Denied" error you're getting is intriguing. I wonder if GNOME Boxes somehow managed to misconfigure your VM? Maybe you can debug the VM configuration with `virsh` or `virt-manager`, since IIUC they all work with the same libvirt backend.
 
-diff --git a/pkgs/by-name/an/angular-language-server/package.nix b/pkgs/by-name/an/angular-language-server/package.nix
-index 899618766e55..54cc37502949 100644
---- a/pkgs/by-name/an/angular-language-server/package.nix
-+++ b/pkgs/by-name/an/angular-language-server/package.nix
-@@ -16,11 +16,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "angular-language-server";
--  version = "19.2.1";
-+  version = "19.2.2";
-   src = fetchurl {
-     name = "angular-language-server-${finalAttrs.version}.zip";
-     url = "https://github.com/angular/vscode-ng-language-service/releases/download/v${finalAttrs.version}/ng-template.vsix";
--    hash = "sha256-3piEpVwcRiL3lqu67y81var3N0sxKMCm1TQg77CUSmQ=";
-+    hash = "sha256-WoNrKcK9Gr9gVWH/pwKyEUHuzcVNKh6zQwwpG4BuVCg=";
-   };
- 
-   nativeBuildInputs = [
+Maybe Boxes is enabling some kind of secure boot for you?

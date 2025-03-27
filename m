@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] python3Packages.swh-*: init
-Date: Thu, 27 Mar 2025 10:49:28 +0000
-Message-ID: <315400.c2757582949@nixpkgs.nixlore.dev>
+Date: Thu, 27 Mar 2025 11:22:26 +0000
+Message-ID: <315400.c2757685059@nixpkgs.nixlore.dev>
 In-Reply-To: <315400@nixpkgs.nixlore.dev>
 References: <315400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315400#issuecomment-2757582949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315400#issuecomment-2757685059
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,34 +1,47 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.pulumi: do not write junit report
-Date: Thu, 27 Mar 2025 13:47:26 +0000
-Message-ID: <393740.patch.f19e622fcb12@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] pulumi: add python3Packages.pulumi to passthru.tests
+Date: Thu, 27 Mar 2025 13:47:27 +0000
+Message-ID: <393740.patch.a0763eb34360@nixpkgs.nixlore.dev>
 In-Reply-To: <393740@nixpkgs.nixlore.dev>
 References: <393740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393740/commits/f19e622fcb1281fddc8a34e49821142b1b277e01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393740/commits/a0763eb34360490ec7933c2d08046fe273f48616
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pulumi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/pu/pulumi/package.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pulumi/default.nix b/pkgs/development/python-modules/pulumi/default.nix
-index c05401d20f74..b0bf59d45c62 100644
---- a/pkgs/development/python-modules/pulumi/default.nix
-+++ b/pkgs/development/python-modules/pulumi/default.nix
-@@ -70,9 +70,9 @@ buildPythonPackage {
-   # https://github.com/pulumi/pulumi/blob/0acaf8060640fdd892abccf1ce7435cd6aae69fe/sdk/python/scripts/test_fast.sh#L16
-   installCheckPhase = ''
-     runHook preInstallCheck
--    ${python.executable} -m pytest --ignore=lib/test/automation lib/test
-+    ${python.executable} -m pytest --junit-xml= --ignore=lib/test/automation lib/test
-     pushd lib/test_with_mocks
--    ${python.executable} -m pytest
-+    ${python.executable} -m pytest --junit-xml=
-     popd
-     runHook postInstallCheck
-   '';
+diff --git a/pkgs/by-name/pu/pulumi/package.nix b/pkgs/by-name/pu/pulumi/package.nix
+index b782a3a76ff5..3bae75a1776b 100644
+--- a/pkgs/by-name/pu/pulumi/package.nix
++++ b/pkgs/by-name/pu/pulumi/package.nix
+@@ -10,6 +10,7 @@
+   callPackage,
+   testers,
+   pulumi,
++  python3Packages,
+   nix-update-script,
+   _experimental-update-script-combinators,
+ }:
+@@ -140,6 +141,16 @@ buildGoModule rec {
+         version = "v${version}";
+         command = "PULUMI_SKIP_UPDATE_CHECK=1 pulumi version";
+       };
++      # Pulumi currently requires protobuf4, but Nixpkgs defaults to a newer
++      # version. Test that we can actually build the package with protobuf4.
++      # https://github.com/pulumi/pulumi/issues/16828
++      # https://github.com/NixOS/nixpkgs/issues/351751#issuecomment-2462163436
++      pythonPackage =
++        (python3Packages.overrideScope (
++          final: _: {
++            protobuf = final.protobuf4;
++          }
++        )).pulumi;
+       pulumiTestHookShellcheck = testers.shellcheck {
+         name = "pulumi-test-hook-shellcheck";
+         src = ./extra/pulumi-test-hook.sh;

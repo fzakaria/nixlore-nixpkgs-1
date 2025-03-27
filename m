@@ -1,44 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.ppsspp: 0-unstable-2025-03-15 -> 0-unstable-2025-03-26
-Date: Thu, 27 Mar 2025 11:25:27 +0000
-Message-ID: <393535.c2757692823@nixpkgs.nixlore.dev>
-In-Reply-To: <393535@nixpkgs.nixlore.dev>
-References: <393535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpv: 0.39.0 -> 0.40.0
+Date: Thu, 27 Mar 2025 11:25:49 +0000
+Message-ID: <393399.rc2016304948@nixpkgs.nixlore.dev>
+In-Reply-To: <393399.patch.a55c3c56539d@nixpkgs.nixlore.dev>
+References: <393399@nixpkgs.nixlore.dev> <393399.patch.a55c3c56539d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393535#issuecomment-2757692823
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393399#discussion_r2016304948
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -107,16 +107,16 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+>    postPatch = lib.concatStringsSep "\n" [
+>      # Don't reference compile time dependencies or create a build outputs cycle
+>      # between out and dev
+>      ''
+>        substituteInPlace meson.build \
+> -        --replace-fail "conf_data.set_quoted('CONFIGURATION', configuration)" \
+> +        --replace-fail "conf_data.set_quoted('CONFIGURATION', meson.build_options())" \
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 393535`
-
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14104271307
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- libretro.ppsspp
-- retroarch-free
-- retroarch-full
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- libretro.ppsspp
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- libretro.ppsspp
+I'm neither an mpv expert, nor a meson expert, but the reason for this change should probably be noted in the commit message.  I don't see this as a requirement, however.

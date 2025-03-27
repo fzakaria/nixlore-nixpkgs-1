@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wiki-js: 2.5.306 -> 2.5.307
-Date: Thu, 27 Mar 2025 08:47:23 +0000
-Message-ID: <393648.patch.e86027a9463d@nixpkgs.nixlore.dev>
-In-Reply-To: <393648@nixpkgs.nixlore.dev>
-References: <393648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint-langserver: temporarily disable tests
+Date: Thu, 27 Mar 2025 08:50:23 +0000
+Message-ID: <393626.c2757220521@nixpkgs.nixlore.dev>
+In-Reply-To: <393626@nixpkgs.nixlore.dev>
+References: <393626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393648/commits/e86027a9463d431fcbd8cfce11f9fc8a28214e0d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393626#issuecomment-2757220521
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wiki-js/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/wi/wiki-js/package.nix b/pkgs/by-name/wi/wiki-js/package.nix
-index 9077cc1e1edb..b4acf3dae4d2 100644
---- a/pkgs/by-name/wi/wiki-js/package.nix
-+++ b/pkgs/by-name/wi/wiki-js/package.nix
-@@ -7,11 +7,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "wiki-js";
--  version = "2.5.306";
-+  version = "2.5.307";
- 
-   src = fetchurl {
-     url = "https://github.com/Requarks/wiki/releases/download/v${version}/${pname}.tar.gz";
--    sha256 = "sha256-BYJTzPUfd+eYRzHuNVO/L3NvGej0pBnWL6+7AjiGJ/Q=";
-+    sha256 = "sha256-wElXBEVLqrK+WtsCUw1IefWBqG6d6LP0eVylPb4qXY0=";
-   };
- 
-   # Unpack the tarball into a subdir. All the contents are copied into `$out`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393626`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golangci-lint-langserver
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- golangci-lint-langserver
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- golangci-lint-langserver
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- golangci-lint-langserver

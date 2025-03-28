@@ -1,49 +1,92 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/25] nexttrace: unpin Go builder, mark broken on darwin
-Date: Fri, 28 Mar 2025 14:36:35 +0000
-Message-ID: <394017.patch.c5194f644153@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/25] nomad_1_{7,8}: remove
+Date: Fri, 28 Mar 2025 14:36:36 +0000
+Message-ID: <394017.patch.2a566731ea7e@nixpkgs.nixlore.dev>
 In-Reply-To: <394017@nixpkgs.nixlore.dev>
 References: <394017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017/commits/c5194f644153b796a5e2bdc54ba3165d83f3794c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017/commits/2a566731ea7e446d9449f8b0f4fe7518dda46785
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like upsteam support for Go 1.23 was added in https://github.com/nxtrace/NTrace-core/commit/69588b0d14187ee00f48aa04e5617256148c3ecf,
-project builds and run the help command.
+The Go toolchain needed to build these is EOL, and comment says it doesn't want to be build with a newer toolchain, so removing these.
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/ne/nexttrace/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ .../networking/cluster/nomad/default.nix      | 25 -------------------
+ pkgs/top-level/aliases.nix                    |  2 ++
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 2 insertions(+), 27 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nexttrace/package.nix b/pkgs/by-name/ne/nexttrace/package.nix
-index 42535a4edb19..ca14a95e5dce 100644
---- a/pkgs/by-name/ne/nexttrace/package.nix
-+++ b/pkgs/by-name/ne/nexttrace/package.nix
-@@ -1,10 +1,11 @@
+diff --git a/pkgs/applications/networking/cluster/nomad/default.nix b/pkgs/applications/networking/cluster/nomad/default.nix
+index 6beedfbbfe44..c48a154d39e0 100644
+--- a/pkgs/applications/networking/cluster/nomad/default.nix
++++ b/pkgs/applications/networking/cluster/nomad/default.nix
+@@ -1,7 +1,6 @@
  {
    lib,
+   buildGoModule,
 -  buildGo122Module,
-+  buildGoModule,
+   buildGo124Module,
    fetchFromGitHub,
-+  stdenv,
- }:
+   nixosTests,
+@@ -84,30 +83,6 @@ rec {
  
--buildGo122Module rec {
-+buildGoModule rec {
-   pname = "nexttrace";
-   version = "1.3.5";
+   nomad = nomad_1_9;
  
-@@ -34,5 +35,8 @@ buildGo122Module rec {
-     license = licenses.gpl3Only;
-     maintainers = with maintainers; [ sharzy ];
-     mainProgram = "nexttrace";
-+    # Broken on darwin for Go toolchain > 1.22, with error:
-+    # 'link: github.com/nxtrace/NTrace-core/trace/internal: invalid reference to net.internetSocket'
-+    broken = stdenv.hostPlatform.isDarwin;
-   };
- }
+-  nomad_1_7 = generic {
+-    buildGoModule = buildGo122Module;
+-    version = "1.7.7";
+-    sha256 = "sha256-4nuRheidR6rIoytrnDQdIP69f+sBLJ3Ias5DvqVaLFc=";
+-    vendorHash = "sha256-ZuaD8iDsT+/eW0QUavf485R804Jtjl76NcQWYHA8QII=";
+-    license = lib.licenses.bsl11;
+-    passthru.tests.nomad = nixosTests.nomad;
+-    preCheck = ''
+-      export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
+-    '';
+-  };
+-
+-  nomad_1_8 = generic {
+-    buildGoModule = buildGo122Module;
+-    version = "1.8.4";
+-    sha256 = "sha256-BzLvALD65VqWNB9gx4BgI/mYWLNeHzp6WSXD/1Xf0Wk=";
+-    vendorHash = "sha256-0mnhZeiCLAWvwAoNBJtwss85vhYCrf/5I1AhyXTFnWk=";
+-    license = lib.licenses.bsl11;
+-    passthru.tests.nomad = nixosTests.nomad;
+-    preCheck = ''
+-      export PATH="$PATH:$NIX_BUILD_TOP/go/bin"
+-    '';
+-  };
+-
+   nomad_1_9 = generic {
+     buildGoModule = buildGo124Module;
+     version = "1.9.7";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 7fa0cbcbc0af..b546ef4dd0e8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1230,6 +1230,8 @@ mapAliases {
+   nomad_1_4 = throw "nomad_1_4 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-02-02
+   nomad_1_5 = throw "nomad_1_5 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-02-02
+   nomad_1_6 = throw "nomad_1_6 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-02-02
++  nomad_1_7 = throw "nomad_1_7 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-03-27
++  nomad_1_8 = throw "nomad_1_8 is no longer supported upstream. You can switch to using a newer version of the nomad package, or revert to older nixpkgs if you cannot upgrade"; # Added 2025-03-27
+   noto-fonts-cjk = throw "'noto-fonts-cjk' has been renamed to/replaced by 'noto-fonts-cjk-sans'"; # Converted to throw 2024-10-17
+   noto-fonts-emoji = noto-fonts-color-emoji; # Added 2023-09-09
+   noto-fonts-extra = noto-fonts; # Added 2023-04-08
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2abb8a327f4..97a319d1245f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4544,8 +4544,6 @@ with pkgs;
+ 
+   inherit (callPackages ../applications/networking/cluster/nomad { })
+     nomad
+-    nomad_1_7
+-    nomad_1_8
+     nomad_1_9
+     ;
+ 

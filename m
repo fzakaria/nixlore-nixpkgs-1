@@ -1,54 +1,22 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patch code-cursor to remove double window header
-Date: Wed, 19 Mar 2025 15:18:21 +0000
-Message-ID: <348282.c2737037277@nixpkgs.nixlore.dev>
-In-Reply-To: <348282@nixpkgs.nixlore.dev>
-References: <348282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/godns: init module
+Date: Fri, 28 Mar 2025 14:32:36 +0000
+Message-ID: <348290.c2761541169@nixpkgs.nixlore.dev>
+In-Reply-To: <348290@nixpkgs.nixlore.dev>
+References: <348290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/348282#issuecomment-2737037277
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348290#issuecomment-2761541169
+X-GitHub-Login: michaelvanstraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I fix `code-cursor` on NixOS this way:
-```nix
-  nixpkgs.overlays = [
-    (final: prev: {
-      code-cursor = (
-        let
-          appimageContents = prev.appimageTools.extractType2 {
-            inherit (prev.code-cursor) version pname;
-            src = prev.code-cursor.sources.${config.nixpkgs.hostPlatform.system};
-            postExtract = ''
-              find $out -type f -name '*.js' \
-                -exec grep -l ,minHeight {} \; \
-                -exec sed -i 's/,minHeight/,frame:false,minHeight/g' {} \;
-            '';
-          };
-        in
-        prev.appimageTools.wrapAppImage {
-          inherit (prev.code-cursor) pname version;
-          src = appimageContents;
+**FYI:** When using `DynamicUser=true`, it seems that secrets managed by `sops-nix` must be loaded via systemd's `LoadCredential` feature.  
+See [this comment for context](https://github.com/Mic92/sops-nix/issues/198#issuecomment-2661109507).
 
-          nativeBuildInputs = [ prev.makeWrapper ];
+However, the upstream `godns` service does not currently support environment variables in file paths, which is needed to reference credentials like `$CREDENTIALS_DIRECTORY/secret_name`.
 
-          extraInstallCommands = ''
-            mkdir -p $out/share/cursor $out/share/applications/
-            cp -a ${appimageContents}/locales $out/share/cursor
-            cp -a ${appimageContents}/usr/share/icons $out/share/
-            install -Dm 644 ${appimageContents}/cursor.desktop -t $out/share/applications/
+I’ve submitted a PR to `godns` to add support: https://github.com/TimothyYe/godns/pull/270
 
-            substituteInPlace $out/share/applications/cursor.desktop --replace-fail "AppRun" "cursor"
-
-            wrapProgram $out/bin/cursor \
-              --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}} --no-update"
-          '';
-
-          passthru = prev.code-cursor.passthru;
-        }
-      );
-    })
-  ];
-```
+[source 1]: https://github.com/Mic92/sops-nix/issues/198#issuecomment-2661109507

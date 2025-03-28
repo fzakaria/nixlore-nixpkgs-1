@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "lonyelon" <lonyelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: 8.13.55 -> 9.0.1
-Date: Fri, 28 Mar 2025 09:57:59 +0000
-Message-ID: <389145.merged.1743155879@nixpkgs.nixlore.dev>
-In-Reply-To: <389145@nixpkgs.nixlore.dev>
-References: <389145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: init at 0.10.9-unstable-2025-03-11
+Date: Fri, 28 Mar 2025 16:39:44 +0000
+Message-ID: <389363.c2761886800@nixpkgs.nixlore.dev>
+In-Reply-To: <389363@nixpkgs.nixlore.dev>
+References: <389363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389145
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389363#issuecomment-2761886800
+X-GitHub-Login: lonyelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c14d8af7197b94970877edb29d7e79716015c33.
+Working amazing on my system!

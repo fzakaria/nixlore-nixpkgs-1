@@ -1,26 +1,17 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profanity: 0.14.0 -> 0.15.0
-Date: Fri, 28 Mar 2025 19:54:51 +0000
-Message-ID: <393916.c2762317379@nixpkgs.nixlore.dev>
-In-Reply-To: <393916@nixpkgs.nixlore.dev>
-References: <393916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] floorp: 11.24.0 -> 11.25.0
+Date: Fri, 28 Mar 2025 19:58:16 +0000
+Message-ID: <393995.r2726603987@nixpkgs.nixlore.dev>
+In-Reply-To: <393995@nixpkgs.nixlore.dev>
+References: <393995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393916#issuecomment-2762317379
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393995#pullrequestreview-2726603987
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393916`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- profanity
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

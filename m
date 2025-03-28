@@ -1,15 +1,17 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sunshine: what(): No such node (root.devices) on Switch
-Date: Fri, 28 Mar 2025 14:44:38 +0000
-Message-ID: <394003.c2761579581@nixpkgs.nixlore.dev>
-In-Reply-To: <394003@nixpkgs.nixlore.dev>
-References: <394003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdgmenumaker: 2.3 -> 2.4
+Date: Fri, 28 Mar 2025 14:45:11 +0000
+Message-ID: <393881.r2725798481@nixpkgs.nixlore.dev>
+In-Reply-To: <393881@nixpkgs.nixlore.dev>
+References: <393881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394003#issuecomment-2761579581
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393881#pullrequestreview-2725798481
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Genei180 does it work on boot/login but just not on `switch`, or does it not work at all?
+Approved.
+
+Reviewed-by: romildo <romildo@users.noreply.github.com>

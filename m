@@ -1,40 +1,17 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2025.03.26 -> 2025.03.27
-Date: Fri, 28 Mar 2025 00:07:04 +0000
-Message-ID: <393866.patch.29772c81d148@nixpkgs.nixlore.dev>
-In-Reply-To: <393866@nixpkgs.nixlore.dev>
-References: <393866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic: 0.17.3 -> 0.18.0
+Date: Fri, 28 Mar 2025 00:10:33 +0000
+Message-ID: <393810.r2723980108@nixpkgs.nixlore.dev>
+In-Reply-To: <393810@nixpkgs.nixlore.dev>
+References: <393810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393866/commits/29772c81d1486dcdcb8867f11cd4a6ac867354b6
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393810#pullrequestreview-2723980108
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2025.03.27
-Diff: https://github.com/yt-dlp/yt-dlp/compare/2025.03.26...2025.03.27
----
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 103118fe43a3..59b89a61cff1 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -17,13 +17,13 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2025.3.26";
-+  version = "2025.3.27";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-R0Vhcrx6iNuhxRn+QtgAh6j1MMA9LL8k4GCkH48fbss=";
-+    hash = "sha256-MMsHj4A7U5sqZlIcXshtMowH90rsqUQAaeWGGcKZzxU=";
-   };
- 
-   build-system = with python3Packages; [
+Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>

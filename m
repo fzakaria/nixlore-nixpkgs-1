@@ -1,15 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langgraph-checkpoint-sqlite: relax aiosqlite dependency
-Date: Fri, 28 Mar 2025 16:20:24 +0000
-Message-ID: <394038.merged.1743178824@nixpkgs.nixlore.dev>
-In-Reply-To: <394038@nixpkgs.nixlore.dev>
-References: <394038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoTarball: drop
+Date: Fri, 28 Mar 2025 16:20:34 +0000
+Message-ID: <394012.rc2018970837@nixpkgs.nixlore.dev>
+In-Reply-To: <394012.rc2018748014@nixpkgs.nixlore.dev>
+References: <394012@nixpkgs.nixlore.dev> <394012.rc2018748014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394038
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394012#discussion_r2018970837
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fdb9eeee3de3552885d32c2ffb284edcb6c5d927.
+> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+> @@ -50,7 +49,7 @@ lib.extendMkDerivation {
+>        cargoDepsHook ? "",
+>        buildType ? "release",
+>        meta ? { },
+> -      useFetchCargoVendor ? false,
+> +      useFetchCargoVendor ? true,
+
+> AFAIUI eval warnings still get triggered whether or not a FOD hash is invalidated or not. So every eval of the package would show this warning.
+
+
+Btw, here I was talking about the "warn user about expected has mismatch" idea of Emily.

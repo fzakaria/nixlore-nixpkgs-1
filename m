@@ -1,39 +1,29 @@
-From: "MarkTanui" <marktanui75@gmail.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/20] omnom: 0-unstable-2024-11-20 -> 0.3.0
-Date: Fri, 28 Mar 2025 06:29:02 +0000
-Message-ID: <393904.patch.4381ffcbb098@nixpkgs.nixlore.dev>
-In-Reply-To: <393904@nixpkgs.nixlore.dev>
-References: <393904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] az-pim-cli: init at 1.6.0
+Date: Fri, 28 Mar 2025 06:29:09 +0000
+Message-ID: <393900.rc2018000576@nixpkgs.nixlore.dev>
+In-Reply-To: <393900.patch.e38440d5c46f@nixpkgs.nixlore.dev>
+References: <393900@nixpkgs.nixlore.dev> <393900.patch.e38440d5c46f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393904/commits/4381ffcbb09898ba41adc3fc2b63e4168253e735
-X-GitHub-Login: themadbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393900#discussion_r2018000576
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omnom/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/az/az-pim-cli/package.nix b/pkgs/by-name/az/az-pim-cli/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "List and activate Azure Entra ID Privileged Identity Management roles from the CLI";
+> +    homepage = "https://github.com/netr0m/az-pim-cli";
+> +    changelog = "https://github.com/netr0m/az-pim-cli/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.mit;
+> +    maintainers = [ lib.maintainers.awwpotato ];
 
-diff --git a/pkgs/by-name/om/omnom/package.nix b/pkgs/by-name/om/omnom/package.nix
-index 0b651a6451cf..ff184dbbd9c3 100644
---- a/pkgs/by-name/om/omnom/package.nix
-+++ b/pkgs/by-name/om/omnom/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "omnom";
--  version = "0-unstable-2024-11-20";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "asciimoo";
-     repo = "omnom";
--    rev = "dbf40c9c50b74335286faea7c5070bba11dced83";
--    hash = "sha256-dl0jfFwn+Fd8/aQNhXFNEoDIMgMia2MHZntp0EKhimg=";
-+    tag = "v${version}";
-+    hash = "sha256-2D+hEOlyjCJQKnLBBO1cXeqTS/QUWraPWPtI8pCf9KM=";
-     fetchSubmodules = true;
-   };
- 
+```suggestion
+    maintainers = with lib.maintainers; [ awwpotato ];
+```

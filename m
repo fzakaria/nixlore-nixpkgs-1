@@ -1,76 +1,46 @@
-From: "MarkTanui" <marktanui75@gmail.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] omnom: 0-unstable-2024-11-20 -> 0.3.0
-Date: Fri, 28 Mar 2025 13:40:40 +0000
-Message-ID: <394006.patch.8b14e3d4b411@nixpkgs.nixlore.dev>
-In-Reply-To: <394006@nixpkgs.nixlore.dev>
-References: <394006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.msmart-ng: 2025.3.1 -> 2025.3.3, home-assistant-custom-components.midea_ac: 2025.3.0 -> 2025.3.1
+Date: Fri, 28 Mar 2025 13:41:22 +0000
+Message-ID: <394007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394006/commits/8b14e3d4b411fa52f37d974ad4706963c8413177
-X-GitHub-Login: themadbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394007
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/omnom/package.nix | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+https://github.com/mill1000/midea-msmart/releases/tag/2025.3.2
 
-diff --git a/pkgs/by-name/om/omnom/package.nix b/pkgs/by-name/om/omnom/package.nix
-index 0b651a6451cf..4de4ee677f66 100644
---- a/pkgs/by-name/om/omnom/package.nix
-+++ b/pkgs/by-name/om/omnom/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildGoModule,
-   fetchFromGitHub,
-+  nix-update-script,
-   makeWrapper,
- 
-   # for addons
-@@ -9,20 +10,22 @@
-   zip,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "omnom";
--  version = "0-unstable-2024-11-20";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "asciimoo";
-     repo = "omnom";
--    rev = "dbf40c9c50b74335286faea7c5070bba11dced83";
--    hash = "sha256-dl0jfFwn+Fd8/aQNhXFNEoDIMgMia2MHZntp0EKhimg=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-2D+hEOlyjCJQKnLBBO1cXeqTS/QUWraPWPtI8pCf9KM=";
-     fetchSubmodules = true;
-   };
- 
-   vendorHash = "sha256-dsS5w8JXIwkneWScOFzLSDiXq+clgK+RdYiMw0+FnvY=";
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   patches = [ ./0001-fix-minimal-go-version.patch ];
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -36,10 +39,10 @@ buildGoModule rec {
-     let
-       omnom-addons = buildNpmPackage {
-         pname = "omnom-addons";
--        inherit version src;
-+        inherit (finalAttrs) version src;
- 
-         npmDepsHash = "sha256-sUn5IvcHWJ/yaqeGz9SGvGx9HHAlrcnS0lJxIxUVS6M=";
--        sourceRoot = "${src.name}/ext";
-+        sourceRoot = "${finalAttrs.src.name}/ext";
-         npmPackFlags = [ "--ignore-scripts" ];
- 
-         nativeBuildInputs = [ zip ];
-@@ -81,4 +84,4 @@ buildGoModule rec {
-     maintainers = lib.teams.ngi.members;
-     mainProgram = "omnom";
-   };
--}
-+})
+https://github.com/mill1000/midea-msmart/releases/tag/2025.3.3
+
+https://github.com/mill1000/midea-ac-py/releases/tag/2025.3.1
+
+This also reverts the pep639 license format change in pyproject.toml because setuptools has yet to implement pep639.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394007
+base-commit: 360e0a6013f94d32ea86050d3646e3ccba1c2667

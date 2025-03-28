@@ -1,20 +1,27 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zfs module should have an option to load pool credentials into the kernel keyring
-Date: Fri, 28 Mar 2025 16:12:34 +0000
-Message-ID: <393986.c2761806345@nixpkgs.nixlore.dev>
-In-Reply-To: <393986@nixpkgs.nixlore.dev>
-References: <393986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnom: 0-unstable-2024-11-20 -> 0.3.0
+Date: Fri, 28 Mar 2025 16:14:04 +0000
+Message-ID: <394006.rc2018959653@nixpkgs.nixlore.dev>
+In-Reply-To: <394006.rc2018779678@nixpkgs.nixlore.dev>
+References: <394006@nixpkgs.nixlore.dev> <394006.rc2018779678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393986#issuecomment-2761806345
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394006#discussion_r2018959653
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The mentioned pr was not closed due to merge conflicts but @ElvishJerricco mentioned some refactor for pool based configs that should be considered prior.
-Those refactor make sense to me, tho the picture for me was not very clear so that I was feeling comfortable in suggesting something useful.
+> diff --git a/pkgs/by-name/om/omnom/package.nix b/pkgs/by-name/om/omnom/package.nix
+> @@ -2,27 +2,37 @@
+> [...]
+> -    rev = "dbf40c9c50b74335286faea7c5070bba11dced83";
+> -    hash = "sha256-dl0jfFwn+Fd8/aQNhXFNEoDIMgMia2MHZntp0EKhimg=";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-2D+hEOlyjCJQKnLBBO1cXeqTS/QUWraPWPtI8pCf9KM=";
+>      fetchSubmodules = true;
+>    };
+>  
+>    vendorHash = "sha256-dsS5w8JXIwkneWScOFzLSDiXq+clgK+RdYiMw0+FnvY=";
 
-For the pr in the state as it was I saw not a chance in getting in merged anyways.
-
-If you like to cherry pick a non conflict commit, check out my nixpks fork ([nixos-unstable-custom](https://github.com/Shawn8901/nixpkgs/tree/nixos-unstable-custom) branch)
+It's the same. Nevermind.

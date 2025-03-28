@@ -1,33 +1,36 @@
-From: "polygon" <polygon@wh2.tu-dresden.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/20] dog: fix build with gcc14
-Date: Fri, 28 Mar 2025 06:28:49 +0000
-Message-ID: <393904.patch.224bb668e591@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/20] sbt: 1.10.10 -> 1.10.11
+Date: Fri, 28 Mar 2025 06:28:50 +0000
+Message-ID: <393904.patch.6ef83a3d78ce@nixpkgs.nixlore.dev>
 In-Reply-To: <393904@nixpkgs.nixlore.dev>
 References: <393904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393904/commits/224bb668e5914465699d751a0bc816fb9c205ce1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393904/commits/6ef83a3d78cea5196f015f6db81026e7977ccdcb
 X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds include of time.h to fix implicit declaration error
 ---
- pkgs/by-name/do/dog/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/tools/build-managers/sbt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/do/dog/package.nix b/pkgs/by-name/do/dog/package.nix
-index 9a58dd08cebe..3d58405bee9a 100644
---- a/pkgs/by-name/do/dog/package.nix
-+++ b/pkgs/by-name/do/dog/package.nix
-@@ -15,7 +15,8 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/development/tools/build-managers/sbt/default.nix b/pkgs/development/tools/build-managers/sbt/default.nix
+index 60ebb5c92df5..1c23ceaaf378 100644
+--- a/pkgs/development/tools/build-managers/sbt/default.nix
++++ b/pkgs/development/tools/build-managers/sbt/default.nix
+@@ -10,11 +10,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sbt";
+-  version = "1.10.10";
++  version = "1.10.11";
+ 
+   src = fetchurl {
+     url = "https://github.com/sbt/sbt/releases/download/v${finalAttrs.version}/sbt-${finalAttrs.version}.tgz";
+-    hash = "sha256-kd5PGnWpf+X9/20uXlbuWTN8d2pHYIsN/2BEUf0sUvo=";
++    hash = "sha256-UDSmSEG4qc+1KjQeRbAd8rjC/6qH2NKw/jPEzcq9jww=";
+   };
  
    postPatch = ''
-     substituteInPlace Makefile \
--      --replace "gcc" "$CC"
-+      --replace-fail "gcc" "$CC"
-+    sed -i '40i #include <time.h>' dog.c
-   '';
- 
-   installPhase = ''

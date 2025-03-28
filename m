@@ -1,53 +1,27 @@
-From: "osbm" <osmanfbayram@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datasets: 3.4.1 -> 3.5.0
-Date: Fri, 28 Mar 2025 10:34:39 +0000
-Message-ID: <393957.patch.3fb64a07b8c7@nixpkgs.nixlore.dev>
-In-Reply-To: <393957@nixpkgs.nixlore.dev>
-References: <393957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] code-cursor: 0.45.14 -> 0.47.8
+Date: Fri, 28 Mar 2025 10:35:51 +0000
+Message-ID: <393609.rc2018352144@nixpkgs.nixlore.dev>
+In-Reply-To: <393609.patch.bdd26e1c12af@nixpkgs.nixlore.dev>
+References: <393609@nixpkgs.nixlore.dev> <393609.patch.bdd26e1c12af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393957/commits/3fb64a07b8c7dc6a10a762d66f4faee311b0c6c1
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393609#discussion_r2018352144
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datasets/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -68,13 +162,18 @@ stdenvNoCC.mkDerivation {
+> [...]
+> +      # mkdir -p $out/share/cursor
+> +      # cp -ar ${appimageContents}/usr/share $out/
+> +
+> +      rsync -a -q ${appimageContents}/usr/share $out/ --exclude "*.so"
+> +
+> +      # # Replace the supplied libraries with nixpkgs versions
+> +      # rm $out/share/cursor/{libEGL.sl,libffmpeg.so,libGLESv2.so,libvk_swiftshader.so,libvulkan.so.1}
+> +      # ln -s ${egl-wayland}/lib/libEGL.so $out/share/cursor/libEGL.so
 
-diff --git a/pkgs/development/python-modules/datasets/default.nix b/pkgs/development/python-modules/datasets/default.nix
-index 630a8f61cd0a..2aa9a5dfdae9 100644
---- a/pkgs/development/python-modules/datasets/default.nix
-+++ b/pkgs/development/python-modules/datasets/default.nix
-@@ -6,13 +6,11 @@
-   fetchFromGitHub,
-   fsspec,
-   huggingface-hub,
--  importlib-metadata,
-   multiprocess,
-   numpy,
-   packaging,
-   pandas,
-   pyarrow,
--  pythonOlder,
-   requests,
-   responses,
-   setuptools,
-@@ -21,14 +19,14 @@
- }:
- buildPythonPackage rec {
-   pname = "datasets";
--  version = "3.4.1";
-+  version = "3.5.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "datasets";
-     tag = version;
--    hash = "sha256-a0c5E4N1X+PtO4+UZn8l1JcLGTNpLPyfEkrrxNsjfLA=";
-+    hash = "sha256-5J4p6a7jBmM/AmSdTE9qMX71vgnzBGRX/pQ5AdCxIWA=";
-   };
- 
-   build-system = [
+Is this supposed to be left commented?

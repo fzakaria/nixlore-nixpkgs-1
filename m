@@ -1,53 +1,45 @@
 From: "George Huebner" <george@feyor.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] dbus: enable launchd on darwin
-Date: Fri, 28 Mar 2025 01:00:01 +0000
-Message-ID: <393877.patch.81f6fa8edba2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] playerctl: fix on darwin
+Date: Fri, 28 Mar 2025 01:00:02 +0000
+Message-ID: <393877.patch.3b37a00451c6@nixpkgs.nixlore.dev>
 In-Reply-To: <393877@nixpkgs.nixlore.dev>
 References: <393877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393877/commits/81f6fa8edba2c1271b77d587f4fc3513d7277a6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393877/commits/3b37a00451c6f029d64ffe16d81268a456d56d57
 X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows D-Bus to be used through launchd on Darwin systems (note
-that very few packages use dbus on Darwin).
-
-Like XQuartz, consumers of this package are required to use
-`launchctl` to actually load the launch agent themselves.
-
-Upstream only provides a launch configuration for the session bus,
-although another could be created for the system bus.
+As Darwin does not use systemd, users must start a D-Bus session
+bus (presumably with launchd) and ensure `/etc/machine-id` has been
+generated.
 ---
- pkgs/development/libraries/dbus/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/pl/playerctl/package.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/dbus/default.nix b/pkgs/development/libraries/dbus/default.nix
-index 7170dd4dcdbd..977a26c691af 100644
---- a/pkgs/development/libraries/dbus/default.nix
-+++ b/pkgs/development/libraries/dbus/default.nix
-@@ -44,6 +44,11 @@ stdenv.mkDerivation rec {
-         --replace 'DBUS_BINDIR "/dbus-launch"' "\"$lib/bin/dbus-launch\""
-       substituteInPlace ./tools/dbus-launch.c \
-         --replace 'DBUS_DAEMONDIR"/dbus-daemon"' '"/run/current-system/sw/bin/dbus-daemon"'
+diff --git a/pkgs/by-name/pl/playerctl/package.nix b/pkgs/by-name/pl/playerctl/package.nix
+index e4a4b10d1e6d..2f2e15edae13 100644
+--- a/pkgs/by-name/pl/playerctl/package.nix
++++ b/pkgs/by-name/pl/playerctl/package.nix
+@@ -25,6 +25,11 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-OiGKUnsKX0ihDRceZoNkcZcEAnz17h2j2QUOSVcxQEY=";
+   };
+ 
++  postPatch = lib.optionalString (stdenv.hostPlatform.isDarwin) ''
++    substituteInPlace playerctl/meson.build \
++      --replace-fail 'link_args' '# link_args'
++  '';
 +
-+      substituteInPlace ./configure.ac \
-+        --replace-fail 'AC_PATH_PROG([LAUNCHCTL], [launchctl])' 'LAUNCHCTL=/bin/launchctl'
-+      substituteInPlace ./bus/org.freedesktop.dbus-session.plist.in \
-+        --replace-fail '--session' '--config-file=${placeholder "out"}/share/dbus-1/session.conf'
-     '';
- 
-   outputs = [
-@@ -107,6 +112,10 @@ stdenv.mkDerivation rec {
-       "--enable-apparmor"
-       "--enable-libaudit"
-     ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      "--enable-launchd"
-+      "--with-launchd-agent-dir=${placeholder "out"}/etc/launchd"
-+    ]
-     ++ lib.optionals enableSystemd [ "SYSTEMCTL=${systemdMinimal}/bin/systemctl" ];
- 
-   NIX_CFLAGS_LINK = lib.optionalString (!stdenv.hostPlatform.isDarwin) "-Wl,--as-needed";
+   nativeBuildInputs =
+     [
+       docbook_xsl
+@@ -51,7 +56,6 @@ stdenv.mkDerivation rec {
+     license = licenses.lgpl3;
+     platforms = platforms.unix;
+     maintainers = with maintainers; [ puffnfresh ];
+-    broken = stdenv.hostPlatform.isDarwin;
+     mainProgram = "playerctl";
+   };
+ }

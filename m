@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anthy: fix cross build
-Date: Fri, 28 Mar 2025 15:51:00 +0000
-Message-ID: <374248.c2761748193@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 22:06:24 +0000
+Message-ID: <374248.c2762684319@nixpkgs.nixlore.dev>
 In-Reply-To: <374248@nixpkgs.nixlore.dev>
 References: <374248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374248#issuecomment-2761748193
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374248#issuecomment-2762684319
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This leaks a reference to stdenv into the final package.
+Oh, thanks for noticing that. I'll move those tools to the dev output then.

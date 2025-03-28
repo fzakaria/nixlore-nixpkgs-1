@@ -1,23 +1,27 @@
-From: "Petrusion" <Petrusion@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/zfs module should have an option to load pool credentials into the kernel keyring
-Date: Fri, 28 Mar 2025 16:24:02 +0000
-Message-ID: <393986.c2761846317@nixpkgs.nixlore.dev>
-In-Reply-To: <393986@nixpkgs.nixlore.dev>
-References: <393986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] code-cursor: 0.45.14 -> 0.47.8
+Date: Fri, 28 Mar 2025 16:25:08 +0000
+Message-ID: <393609.rc2018978737@nixpkgs.nixlore.dev>
+In-Reply-To: <393609.rc2018352144@nixpkgs.nixlore.dev>
+References: <393609@nixpkgs.nixlore.dev> <393609.rc2018352144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393986#issuecomment-2761846317
-X-GitHub-Login: Petrusion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393609#discussion_r2018978737
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The mentioned pr was not closed due to merge conflicts but [@ElvishJerricco](https://github.com/ElvishJerricco) mentioned some refactor for pool based configs that should be considered prior.
-> 
-> For the pr in the state as it was I saw not a chance in getting in merged anyways.
+> diff --git a/pkgs/by-name/co/code-cursor/package.nix b/pkgs/by-name/co/code-cursor/package.nix
+> @@ -68,13 +162,18 @@ stdenvNoCC.mkDerivation {
+> [...]
+> +      # mkdir -p $out/share/cursor
+> +      # cp -ar ${appimageContents}/usr/share $out/
+> +
+> +      rsync -a -q ${appimageContents}/usr/share $out/ --exclude "*.so"
+> +
+> +      # # Replace the supplied libraries with nixpkgs versions
+> +      # rm $out/share/cursor/{libEGL.sl,libffmpeg.so,libGLESv2.so,libvk_swiftshader.so,libvulkan.so.1}
+> +      # ln -s ${egl-wayland}/lib/libEGL.so $out/share/cursor/libEGL.so
 
-What @ElvishJerricco [said](https://github.com/NixOS/nixpkgs/pull/324918#pullrequestreview-2189374693) was (emphasis added by me):
-
-> Ideally, IMO, we'd have per-pool options for stuff like this, so the key name could be customized per-pool. But **that's a broader refactor** I'd like to do **some day** encompassing more changes than just that, **so we probably shouldn't worry about it here.**
-
-To me that doesn't seem at all like he was saying those refactors need to be done before #324918 was merged.
+Good catch! Removed.

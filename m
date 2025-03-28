@@ -1,17 +1,15 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] insomnia: 10.2.0 -> 11.0.0
-Date: Fri, 28 Mar 2025 11:36:16 +0000
-Message-ID: <392900.r2725245410@nixpkgs.nixlore.dev>
-In-Reply-To: <392900@nixpkgs.nixlore.dev>
-References: <392900@nixpkgs.nixlore.dev>
+Subject: Re: mumble: crash on launch (missing paths/libs?)
+Date: Fri, 28 Mar 2025 11:42:32 +0000
+Message-ID: <392992.c2761126797@nixpkgs.nixlore.dev>
+In-Reply-To: <392992@nixpkgs.nixlore.dev>
+References: <392992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392900#pullrequestreview-2725245410
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392992#issuecomment-2761126797
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>
+Just to make sure, if you remove the user data that mumble opens, does that do anything?

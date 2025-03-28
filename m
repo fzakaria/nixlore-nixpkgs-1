@@ -1,47 +1,89 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inko: 0.15.0 -> 0.18.1
-Date: Fri, 28 Mar 2025 09:35:44 +0000
-Message-ID: <393949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inko: 0.15.0 -> 0.18.1
+Date: Fri, 28 Mar 2025 09:35:45 +0000
+Message-ID: <393949.patch.31454fdc7bf7@nixpkgs.nixlore.dev>
+In-Reply-To: <393949@nixpkgs.nixlore.dev>
+References: <393949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393949/commits/31454fdc7bf743664271aa3912929bc340d79a98
 X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ngi-nix/projects/issues/2024
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/inko/package.nix | 22 +++++++++++++---------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393949
-base-commit: c9e79f07e10bf7ceea300363c749ee124693c968
+diff --git a/pkgs/by-name/in/inko/package.nix b/pkgs/by-name/in/inko/package.nix
+index 86569b6d3ca1..f843be0e7bdd 100644
+--- a/pkgs/by-name/in/inko/package.nix
++++ b/pkgs/by-name/in/inko/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
+-  llvm_16,
++  llvm_17,
+   libffi,
+   libz,
+   libxml2,
+@@ -10,21 +10,22 @@
+   stdenv,
+   makeWrapper,
+   callPackage,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "inko";
+-  version = "0.15.0";
++  version = "0.18.1";
+ 
+   src = fetchFromGitHub {
+     owner = "inko-lang";
+     repo = "inko";
+-    rev = "v${version}";
+-    hash = "sha256-Iojv8pTyILYpLFnoTlgUGmlfWWH0DgsGBRxzd3oRNwA=";
++    tag = "v${version}";
++    hash = "sha256-jVfAfR02R2RaTtzFSBoLuq/wdPaaI/eochrZaRVdmHY=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-BTfg3uPLvbeKPgb7qF9WFYLzUCZ6AVRk9I0T2hxuVqU=";
++  cargoHash = "sha256-IOMhwcZHB5jVYDM65zifxCjVHWl1EBbxNA3WVmarWcs=";
+ 
+   buildInputs = [
+     libffi
+@@ -35,7 +36,7 @@ rustPlatform.buildRustPackage rec {
+   ];
+ 
+   nativeBuildInputs = [
+-    llvm_16
++    llvm_17
+     makeWrapper
+   ];
+ 
+@@ -55,15 +56,18 @@ rustPlatform.buildRustPackage rec {
+     cp -r std/src/* $out/lib/
+   '';
+ 
+-  passthru.tests = {
+-    simple = callPackage ./test.nix { };
++  passthru = {
++    updateScript = nix-update-script { };
++    tests = {
++      simple = callPackage ./test.nix { };
++    };
+   };
+ 
+   meta = {
+     description = "Language for building concurrent software with confidence";
+     homepage = "https://inko-lang.org/";
+     license = lib.licenses.mpl20;
+-    maintainers = [ lib.maintainers.feathecutie ];
++    maintainers = [ lib.maintainers.feathecutie ] ++ lib.teams.ngi.members;
+     platforms = lib.platforms.unix;
+     mainProgram = "inko";
+   };

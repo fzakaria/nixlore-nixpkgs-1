@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.{nix_2_28,nix_2_26}: switch simplified meson build
-Date: Fri, 28 Mar 2025 13:04:09 +0000
-Message-ID: <393509.c2761308877@nixpkgs.nixlore.dev>
-In-Reply-To: <393509@nixpkgs.nixlore.dev>
-References: <393509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] brave: 1.76.74 -> 1.76.81
+Date: Fri, 28 Mar 2025 13:05:38 +0000
+Message-ID: <393058.merged.1743167138@nixpkgs.nixlore.dev>
+In-Reply-To: <393058@nixpkgs.nixlore.dev>
+References: <393058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393509#issuecomment-2761308877
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393058
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be otherwise also support to implement https://github.com/NixOS/rfcs/blob/master/rfcs/0134-nix-store-layer.md with just a monolithic build using multiple outputs.
+Merged into master as fe70956ddd77e89e62d8764e7977d691dc19c462.

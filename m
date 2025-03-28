@@ -1,16 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: remove unused inputs
-Date: Fri, 28 Mar 2025 08:16:46 +0000
-Message-ID: <393918.c2760517496@nixpkgs.nixlore.dev>
-In-Reply-To: <393918@nixpkgs.nixlore.dev>
-References: <393918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypeforlinux: 8.138.0.203 -> 8.138.0.213
+Date: Fri, 28 Mar 2025 08:18:22 +0000
+Message-ID: <393859.r2724630498@nixpkgs.nixlore.dev>
+In-Reply-To: <393859@nixpkgs.nixlore.dev>
+References: <393859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393918#issuecomment-2760517496
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393859#pullrequestreview-2724630498
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! I missed those when I updated the package.
-Could you please target `master`? The number of rebuilds is not that huge and most of them are extremely light.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393859`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- skypeforlinux
+
+Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>

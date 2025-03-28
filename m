@@ -1,92 +1,47 @@
-From: "Dom Rodriguez" <shymega@shymega.org.uk>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildbox: init at 1.3.7
-Date: Fri, 28 Mar 2025 15:16:45 +0000
-Message-ID: <394027.patch.f9272f3e3a96@nixpkgs.nixlore.dev>
-In-Reply-To: <394027@nixpkgs.nixlore.dev>
-References: <394027@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] nixos/chromium: simple option to install chromium system-wide
+Date: Fri, 28 Mar 2025 15:17:01 +0000
+Message-ID: <394028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394027/commits/f9272f3e3a96c7efaa0a67fe98c02aeeb3f02cca
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394028
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit e8eec7ac439b37776f98f4ebc368067cb383a9eb)
----
- pkgs/by-name/bu/buildbox/package.nix | 66 ++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/bu/buildbox/package.nix
+currently, unlike Firefox, Chromium (and its respective forks) can only be installed via `systemPackages`, since we already handle a lot of chromium and chrome policies/configurations on a system-wide level, it would be nice to have an option to `programs.chromium.enable` and `programs.chromium.package` as well which installs the specified chromium package (browser) system-wide
 
-diff --git a/pkgs/by-name/bu/buildbox/package.nix b/pkgs/by-name/bu/buildbox/package.nix
-new file mode 100644
-index 000000000000..eae793cf4599
---- /dev/null
-+++ b/pkgs/by-name/bu/buildbox/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  bubblewrap,
-+  makeBinaryWrapper,
-+  cmake,
-+  pkg-config,
-+  ninja,
-+  grpc,
-+  gbenchmark,
-+  gtest,
-+  protobuf,
-+  glog,
-+  nlohmann_json,
-+  zlib,
-+  openssl,
-+  libuuid,
-+  tomlplusplus,
-+  fuse3,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "buildbox";
-+  version = "1.3.7";
-+
-+  src = fetchFromGitLab {
-+    owner = "BuildGrid";
-+    repo = "buildbox/buildbox";
-+    tag = finalAttrs.version;
-+    hash = "sha256-US0qJrKoAYR4rMmolC8jx7IpQ2PiHZy7L2bog+I3G48=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    makeBinaryWrapper
-+    ninja
-+    pkg-config
-+  ];
-+
-+  buildInputs = [
-+    bubblewrap
-+    fuse3
-+    gbenchmark
-+    glog
-+    grpc
-+    gtest
-+    libuuid
-+    nlohmann_json
-+    openssl
-+    protobuf
-+    tomlplusplus
-+    zlib
-+  ];
-+
-+  postFixup = ''
-+    makeWrapper $out/bin/buildbox-run-bubblewrap $out/bin/buildbox-run --prefix PATH : ${lib.makeBinPath [ bubblewrap ]}
-+  '';
-+
-+  meta = {
-+    description = "Set of tools for remote worker build execution";
-+    homepage = "https://gitlab.com/BuildGrid/buildbox/";
-+    license = lib.licenses.asl20;
-+    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [ shymega ];
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394028
+base-commit: a629a88674957acb6bface21112d206fd529c083

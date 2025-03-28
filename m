@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omnom: 0-unstable-2024-11-20 -> 0.3.0
-Date: Fri, 28 Mar 2025 14:23:06 +0000
-Message-ID: <394006.rc2018779678@nixpkgs.nixlore.dev>
-In-Reply-To: <394006.patch.8b14e3d4b411@nixpkgs.nixlore.dev>
-References: <394006@nixpkgs.nixlore.dev> <394006.patch.8b14e3d4b411@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 14:25:59 +0000
+Message-ID: <394006.rc2018784518@nixpkgs.nixlore.dev>
+In-Reply-To: <394006.rc2018779678@nixpkgs.nixlore.dev>
+References: <394006@nixpkgs.nixlore.dev> <394006.rc2018779678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394006#discussion_r2018779678
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394006#discussion_r2018784518
+X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 >  
 >    vendorHash = "sha256-dsS5w8JXIwkneWScOFzLSDiXq+clgK+RdYiMw0+FnvY=";
 
-Did this hash change or is it the same?
+Changed. It should change, I suppose. It's a different version
+or you mean the vendor hash?

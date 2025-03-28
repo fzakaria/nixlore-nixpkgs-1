@@ -1,65 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langgraph-checkpoint-sqlite: relax aiosqlite dependency
-Date: Fri, 28 Mar 2025 16:18:32 +0000
-Message-ID: <394038.c2761828215@nixpkgs.nixlore.dev>
-In-Reply-To: <394038@nixpkgs.nixlore.dev>
-References: <394038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoTarball: drop
+Date: Fri, 28 Mar 2025 16:18:58 +0000
+Message-ID: <394012.rc2018968600@nixpkgs.nixlore.dev>
+In-Reply-To: <394012.rc2018748014@nixpkgs.nixlore.dev>
+References: <394012@nixpkgs.nixlore.dev> <394012.rc2018748014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394038#issuecomment-2761828215
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394012#discussion_r2018968600
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
+> @@ -50,7 +49,7 @@ lib.extendMkDerivation {
+>        cargoDepsHook ? "",
+>        buildType ? "release",
+>        meta ? { },
+> -      useFetchCargoVendor ? false,
+> +      useFetchCargoVendor ? true,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+24.11 will still need the flag to be set.
+When backporting we need to make sure that useFetchCargoVendor = true is still present, otherwise we will get a hash mismatch.
 
-Command: `nixpkgs-review pr 394038`
-
-Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/14133154979
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.langgraph
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python312Packages.langgraph.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.langgraph-checkpoint-sqlite
-- python312Packages.langgraph-checkpoint-sqlite.dist
-- python313Packages.langgraph-checkpoint-sqlite
-- python313Packages.langgraph-checkpoint-sqlite.dist
+But in case someone forgets about it, it will not go undetected because the derivation name is guaranteed to be different with fetchCargoTarball and fetchCargoVendor, thus it will not blindly fetch from the cache.

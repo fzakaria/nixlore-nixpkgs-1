@@ -1,27 +1,29 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc14: 14-20241116 -> 14.2.1.20250322
-Date: Fri, 28 Mar 2025 07:29:25 +0000
-Message-ID: <393857.rc2018058751@nixpkgs.nixlore.dev>
-In-Reply-To: <393857.rc2017735507@nixpkgs.nixlore.dev>
-References: <393857@nixpkgs.nixlore.dev> <393857.rc2017735507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-tibber-exporter: init at 3.10.0
+Date: Fri, 28 Mar 2025 07:29:48 +0000
+Message-ID: <393912.rc2018059090@nixpkgs.nixlore.dev>
+In-Reply-To: <393912.rc2018052919@nixpkgs.nixlore.dev>
+References: <393912@nixpkgs.nixlore.dev> <393912.rc2018052919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393857#discussion_r2018058751
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393912#discussion_r2018059090
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-> @@ -74,6 +75,18 @@ let
+> diff --git a/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
+> @@ -0,0 +1,49 @@
 > [...]
-> +  # return snapshot date of gcc's given version:
-> +  #   "14.2.1.20250322" -> "20250322"
-> +  #   "14.2.0" -> ""
-> +  snapDate = lib.concatStrings (lib.drop 3 (lib.splitVersion version));
-> +  # return base version without a snapshot:
-> +  #   "14.2.1.20250322" -> "14.2.0"
-> +  #   "14.2.0" -> "14.2.0"
-> +  baseVersion = lib.concatStringsSep "." (lib.take 3 (lib.splitVersion version));
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/prometheus/common/version.Version=${finalAttrs.version}"
+> +    "-X github.com/prometheus/common/version.Revision=${finalAttrs.src.tag}"
+> +    "-X github.com/prometheus/common/version.Branch=master"
+> +    "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
+> +    "-X github.com/prometheus/common/version.BuildDate=1970-01-01T00:00:00Z" # needed for reproduceable binary
 
-I expect that's legacy from times when there were real three digits in the releases (before gcc-5*).
+Is SOURCE_DATE_EPOCH stable across all (re-)builds? 
+
+Otherwise it would bungle the reproducibility of the resulting binary (expected AppArmor hashes / future nix store subresource integrity hashing, ...)

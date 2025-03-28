@@ -1,33 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.robotframework-seleniumlibrary: 6.7.0 -> 6.7.1
-Date: Fri, 28 Mar 2025 09:13:14 +0000
-Message-ID: <389029.c2760634850@nixpkgs.nixlore.dev>
-In-Reply-To: <389029@nixpkgs.nixlore.dev>
-References: <389029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Fri, 28 Mar 2025 10:40:15 +0000
+Message-ID: <388735.rc2018370415@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.rc2006205219@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.rc2006205219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389029#issuecomment-2760634850
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2018370415
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +  pythonImportsCheck = [
+> +    "cut_cross_entropy"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Memory-efficient cross-entropy loss implementation using Cut Cross-Entropy (CCE)";
+> +    homepage = "https://github.com/apple/ml-cross-entropy";
+> +    license = lib.licenses.asl20;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+License was merged, license value updated, this conversation is resolved 🎉.
 
-Command: `nixpkgs-review pr 389029`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.robotframework-selenium2library
-- python312Packages.robotframework-selenium2library.dist
-- python312Packages.robotframework-seleniumlibrary
-- python312Packages.robotframework-seleniumlibrary.dist
-- python313Packages.robotframework-selenium2library
-- python313Packages.robotframework-selenium2library.dist
-- python313Packages.robotframework-seleniumlibrary
-- python313Packages.robotframework-seleniumlibrary.dist
+Thanks for your help.

@@ -1,10 +1,12 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lunatic: 0.13.2 -> 0.13.2-unstable-2024-03-18, fix build
-Date: Fri, 28 Mar 2025 22:52:29 +0000
-Message-ID: <394134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunatic: 0.13.2 -> 0.13.2-unstable-2024-03-18
+Date: Fri, 28 Mar 2025 22:52:30 +0000
+Message-ID: <394134.patch.97b39ae1b969@nixpkgs.nixlore.dev>
+In-Reply-To: <394134@nixpkgs.nixlore.dev>
+References: <394134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394134/commits/97b39ae1b96943dca866223e34ea145340e32518
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,65 +15,134 @@ Content-Transfer-Encoding: 8bit
 - update to latest commit
 Diff: https://github.com/lunatic-solutions/lunatic/compare/v0.13.2...fc046ed65fecfdb580922c8df409881ca12b9052
 
-- add Cargo.lock patch from `cargo update time`, fixing build with rust 1.80
-
+- add Cargo.lock patch from `cargo update time`, fixing build
+with rust 1.80
 ---
+ pkgs/by-name/lu/lunatic/package.nix           | 16 ++--
+ .../lu/lunatic/update-time-cargo-lock.patch   | 75 +++++++++++++++++++
+ 2 files changed, 85 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/lu/lunatic/update-time-cargo-lock.patch
 
-Fixes build of `lunatic`, fails since `2024-08-15` (update to rust 1.80):
-https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.lunatic.x86_64-linux/all
-https://hydra.nixos.org/build/293037178
-
-Log:
-```text
-error[E0282]: type annotations needed for `Box<_>`
-  --> /build/lunatic-0.13.2-vendor/time-0.3.20/src/format_description/parse/mod.rs:83:9
-   |
-83 |     let items = format_items
-   |         ^^^^^
-...
-86 |     Ok(items.into())
-   |              ---- type must be known at this point
-   |
-   = note: this is an inference error on crate `time` caused by an API change in Rust 1.80.0; update `time` to version `>=0.3.35` by calling `cargo update`
-```
-Update to `-unstable` with commit is needed, because from `v0.13.2` you can't `cargo update time` past the version that would build on rust 1.80 (because of semver versions).
-Between `v0.13.2` and latest there was update to crate versions that makes it possible as is, but `time` in `Cargo.lock` is still not enough to build.
-So another patch to `Cargo.lock` is needed on top of latest commit.
-
-Tracking issue: #332957
-Upstream PR with `Cargo.lock` update that would allow to drop patch (unlikely to get merged as there were no new commits upstream for 1 year):
-https://github.com/lunatic-solutions/lunatic/pull/229
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394134
-base-commit: 0a5d47a772479763996e04063aa523474e030f89
+diff --git a/pkgs/by-name/lu/lunatic/package.nix b/pkgs/by-name/lu/lunatic/package.nix
+index ac508ee88afc..31627877e3e7 100644
+--- a/pkgs/by-name/lu/lunatic/package.nix
++++ b/pkgs/by-name/lu/lunatic/package.nix
+@@ -8,19 +8,23 @@
+   darwin,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   pname = "lunatic";
+-  version = "0.13.2";
++  version = "0.13.2-unstable-2024-03-18";
+ 
+   src = fetchFromGitHub {
+     owner = "lunatic-solutions";
+     repo = "lunatic";
+-    rev = "v${version}";
+-    hash = "sha256-uMMssZaPDZn3bOtQIho+GvUCPmzRllv7eJ+SJuKaYtg=";
++    rev = "fc046ed65fecfdb580922c8df409881ca12b9052";
++    hash = "sha256-hJ3A4KYubOY8/+1lBGQefwBWaCOJBprOCqK6CMJ6XW0=";
+   };
+ 
++  cargoPatches = [
++    ./update-time-cargo-lock.patch
++  ];
++
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-SzfM4hQW9vTTRqCAEn/EPv9mK9WlXYRFUW8pA/Gfw04=";
++  cargoHash = "sha256-+2koGrhM9VMLh8uO1YcaugcfmZaCP4S2twKem+y2oks=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -42,7 +46,7 @@ rustPlatform.buildRustPackage rec {
+   meta = with lib; {
+     description = "Erlang inspired runtime for WebAssembly";
+     homepage = "https://lunatic.solutions";
+-    changelog = "https://github.com/lunatic-solutions/lunatic/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/lunatic-solutions/lunatic/blob/v0.13.2/CHANGELOG.md";
+     license = with licenses; [
+       mit # or
+       asl20
+diff --git a/pkgs/by-name/lu/lunatic/update-time-cargo-lock.patch b/pkgs/by-name/lu/lunatic/update-time-cargo-lock.patch
+new file mode 100644
+index 000000000000..95a68ce4226d
+--- /dev/null
++++ b/pkgs/by-name/lu/lunatic/update-time-cargo-lock.patch
+@@ -0,0 +1,75 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index 1c1f726..5f4e0c3 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -1,6 +1,6 @@
++ # This file is automatically @generated by Cargo.
++ # It is not intended for manual editing.
++-version = 3
+++version = 4
++ 
++ [[package]]
++ name = "addr2line"
++@@ -906,9 +906,9 @@ dependencies = [
++ 
++ [[package]]
++ name = "deranged"
++-version = "0.3.9"
+++version = "0.4.1"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "0f32d04922c60427da6f9fef14d042d9edddef64cb9d4ce0d64d0685fbeb1fd3"
+++checksum = "28cfac68e08048ae1883171632c2aef3ebc555621ae56fbccce1cbf22dd7f058"
++ dependencies = [
++  "powerfmt",
++ ]
++@@ -2148,6 +2148,12 @@ dependencies = [
++  "num-traits",
++ ]
++ 
+++[[package]]
+++name = "num-conv"
+++version = "0.1.0"
+++source = "registry+https://github.com/rust-lang/crates.io-index"
+++checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
+++
++ [[package]]
++ name = "num-integer"
++ version = "0.1.45"
++@@ -3276,12 +3282,13 @@ dependencies = [
++ 
++ [[package]]
++ name = "time"
++-version = "0.3.30"
+++version = "0.3.41"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "c4a34ab300f2dee6e562c10a046fc05e358b29f9bf92277f30c3c8d82275f6f5"
+++checksum = "8a7619e19bc266e0f9c5e6686659d394bc57973859340060a69221e57dbc0c40"
++ dependencies = [
++  "deranged",
++  "itoa",
+++ "num-conv",
++  "powerfmt",
++  "serde",
++  "time-core",
++@@ -3290,16 +3297,17 @@ dependencies = [
++ 
++ [[package]]
++ name = "time-core"
++-version = "0.1.2"
+++version = "0.1.4"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
+++checksum = "c9e9a38711f559d9e3ce1cdb06dd7c5b8ea546bc90052da6d06bb76da74bb07c"
++ 
++ [[package]]
++ name = "time-macros"
++-version = "0.2.15"
+++version = "0.2.22"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "4ad70d68dba9e1f8aceda7aa6711965dfec1cac869f311a51bd08b3a2ccbce20"
+++checksum = "3526739392ec93fd8b359c8e98514cb3e8e021beb4e5f597b00a0221f8ed8a49"
++ dependencies = [
+++ "num-conv",
++  "time-core",
++ ]
++ 

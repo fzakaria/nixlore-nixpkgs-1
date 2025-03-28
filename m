@@ -1,50 +1,23 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] colord: wip nixos test
-Date: Fri, 28 Mar 2025 23:43:32 +0000
-Message-ID: <394141.patch.64ce77b36b2b@nixpkgs.nixlore.dev>
-In-Reply-To: <394141@nixpkgs.nixlore.dev>
-References: <394141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.equinox: 0.11.12 -> 0.12.1
+Date: Fri, 28 Mar 2025 23:44:19 +0000
+Message-ID: <394109.c2762866697@nixpkgs.nixlore.dev>
+In-Reply-To: <394109@nixpkgs.nixlore.dev>
+References: <394109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394141/commits/64ce77b36b2b9762eedc34d55d0f178f938079ac
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394109#issuecomment-2762866697
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/all-tests.nix |  1 +
- nixos/tests/colord.nix    | 12 ++++++++++++
- 2 files changed, 13 insertions(+)
- create mode 100644 nixos/tests/colord.nix
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index c746802f5e57..68639675dbd1 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -275,6 +275,7 @@ in {
-   cockroachdb = handleTestOn ["x86_64-linux"] ./cockroachdb.nix {};
-   code-server = handleTest ./code-server.nix {};
-   coder = handleTest ./coder.nix {};
-+  colord = runTest ./colord.nix;
-   collectd = handleTest ./collectd.nix {};
-   commafeed = handleTest ./commafeed.nix {};
-   conduwuit = runTest ./matrix/conduwuit.nix;
-diff --git a/nixos/tests/colord.nix b/nixos/tests/colord.nix
-new file mode 100644
-index 000000000000..148871b12b51
---- /dev/null
-+++ b/nixos/tests/colord.nix
-@@ -0,0 +1,12 @@
-+{ ...}: {
-+  name = "colord";
-+  nodes.machine = {
-+    services.colord.enable = true;
-+  };
-+  testScript = ''
-+    machine.wait_for_unit("multi-user.target")
-+    
-+    with subtest("colord daemon started"):
-+          machine.succeed("systemctl status colord.service")
-+  '';
-+}
+```
+       > Check whether the following modules can be imported: stable_baselines3
+       > mkdir -p failed for path /homeless-shelter/.config/matplotlib: [Errno 13] Permission denied: '/homeless-shelter'
+       > Matplotlib created a temporary cache directory at /build/matplotlib-gcc1fcyl because there was an issue with the default path (/homeless-shelter/.config/matplotlib); it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+       > Running phase: pytestCheckPhase
+       > Executing pytestCheckPhase
+       > Disabled tests path glob "test_fps_logger" does not match any paths. Aborting
+       For full logs, run 'nix log /nix/store/a8aya58qkani2mhqjj27545x3mjf3drn-python3.12-stable-baselines3-2.6.0.drv'.
+```

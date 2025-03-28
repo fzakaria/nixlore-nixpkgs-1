@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildstream: init at 2.4.1
-Date: Fri, 28 Mar 2025 21:32:37 +0000
-Message-ID: <383451.rc2019429303@nixpkgs.nixlore.dev>
-In-Reply-To: <383451.patch.795f16021c13@nixpkgs.nixlore.dev>
-References: <383451@nixpkgs.nixlore.dev> <383451.patch.795f16021c13@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 21:50:13 +0000
+Message-ID: <383451.rc2019460009@nixpkgs.nixlore.dev>
+In-Reply-To: <383451.rc2019429303@nixpkgs.nixlore.dev>
+References: <383451@nixpkgs.nixlore.dev> <383451.rc2019429303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383451#discussion_r2019429303
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383451#discussion_r2019460009
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,15 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  ];
 > +
 
-```suggestion
-
-  pythonImportsCheck = [ "buildstream" ];
-  
-  nativeCheckInputs = [
-    pytestCheckHook
-    versionCheckHook
-  ];
-  versionCheckProgram = "${placeholder "out"}/bin/bst";
-  versionCheckProgramArg = "--version";
-
-```
+`versionCheckHook` works in my local checkout, but when `pytest` runs, I get a error with timeout args. I'll have to look at this tomorrow I think - I also had to put `python3Packages.pytestCheckHook`.

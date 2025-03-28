@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: az-pim-cli
-Date: Fri, 28 Mar 2025 21:52:17 +0000
-Message-ID: <393823.closed.1743198737@nixpkgs.nixlore.dev>
-In-Reply-To: <393823@nixpkgs.nixlore.dev>
-References: <393823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgrest: init module
+Date: Fri, 28 Mar 2025 21:55:32 +0000
+Message-ID: <394041.rc2019465146@nixpkgs.nixlore.dev>
+In-Reply-To: <394041.rc2019374710@nixpkgs.nixlore.dev>
+References: <394041@nixpkgs.nixlore.dev> <394041.rc2019374710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393823
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394041#discussion_r2019465146
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/databases/postgrest.nix b/nixos/modules/services/databases/postgrest.nix
+> @@ -0,0 +1,258 @@
+> [...]
+> +        ''
+> +        + lib.optionalString (cfg.jwtSecretFile != null) ''
+> +          export PGRST_JWT_SECRET="@$CREDENTIALS_DIRECTORY/jwt_secret"
+> +        ''
+> +        + ''
+> +          exec ${lib.getExe pkgs.postgrest} ${configFile}
+> +        '';
+> +    };
+
+Different question: IIRC you're also working on the project itself. Would it be possible to add a PGPASSWORDFILE thingy? IMHO, that's preferable over putting secrets into the process env.

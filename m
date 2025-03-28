@@ -1,37 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.langgraph-checkpoint-sqlite: relax aiosqlite dependency
-Date: Fri, 28 Mar 2025 16:09:10 +0000
-Message-ID: <394038.patch.89b85364a3f4@nixpkgs.nixlore.dev>
-In-Reply-To: <394038@nixpkgs.nixlore.dev>
-References: <394038@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/h2o:_disable_OCSP_stapling_w/_Let?= =?utf-8?q?=E2=80=99s_Encrypt_(support_sunset)?=
+Date: Fri, 28 Mar 2025 16:11:26 +0000
+Message-ID: <393765.r2726035866@nixpkgs.nixlore.dev>
+In-Reply-To: <393765@nixpkgs.nixlore.dev>
+References: <393765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394038/commits/89b85364a3f4b02886d643a580a7c618ee91e418
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393765#pullrequestreview-2726035866
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../langgraph-checkpoint-sqlite/default.nix               | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
-index d701b54db3f2..7bd37f352d69 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
-@@ -31,8 +31,12 @@ buildPythonPackage rec {
-     langgraph-checkpoint
-   ];
- 
--  # Checkpoint clients are lagging behind langgraph-checkpoint
--  pythonRelaxDeps = [ "langgraph-checkpoint" ];
-+  pythonRelaxDeps = [
-+    "aiosqlite"
-+
-+    # Checkpoint clients are lagging behind langgraph-checkpoint
-+    "langgraph-checkpoint"
-+  ];
- 
-   pythonImportsCheck = [ "langgraph.checkpoint.sqlite" ];
- 
+Reviewed-by: jfly <jfly@users.noreply.github.com>

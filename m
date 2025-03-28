@@ -1,50 +1,46 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] incus-ui-canonical: 0.15.0 -> 0.15.1
-Date: Fri, 28 Mar 2025 21:06:25 +0000
-Message-ID: <394106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] incus-ui-canonical: 0.15.0 -> 0.15.1
+Date: Fri, 28 Mar 2025 21:06:26 +0000
+Message-ID: <394106.patch.ccd1fd84bcaa@nixpkgs.nixlore.dev>
+In-Reply-To: <394106@nixpkgs.nixlore.dev>
+References: <394106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394106/commits/ccd1fd84bcaaee95ee3578cb779270c378d22808
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/zabbly/incus-ui-canonical/compare/incus-0.15.0...incus-0.15.1
-
-x86_64-linux tests
-/nix/store/90x6h77lb6xkkw960n1wc43569vy127f-vm-test-run-incus-ui
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/incus-ui-canonical/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394106
-base-commit: afa366c5090aaf58a22ede84b0e9acf2e550e279
+diff --git a/pkgs/by-name/in/incus-ui-canonical/package.nix b/pkgs/by-name/in/incus-ui-canonical/package.nix
+index 7c44b8815fe9..6a8b74ca1ab6 100644
+--- a/pkgs/by-name/in/incus-ui-canonical/package.nix
++++ b/pkgs/by-name/in/incus-ui-canonical/package.nix
+@@ -20,19 +20,19 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "incus-ui-canonical";
+-  version = "0.15.0";
++  version = "0.15.1";
+ 
+   src = fetchFromGitHub {
+     owner = "zabbly";
+     repo = "incus-ui-canonical";
+     # only use tags prefixed by incus- they are the tested fork versions
+     tag = "incus-${version}";
+-    hash = "sha256-I0t2ShMkc/zYn7I6Vcd9A31ZAscY0D7cWAdF80NwRGg=";
++    hash = "sha256-oXdkMalzAAcHEwca6h83cHH4buC/gGu5F3S82RM+IX4=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-O7oEAjmCEmPpsO/rdkZVhUkxhFzhHpPRbmci3yRBA7g=";
++    hash = "sha256-nZyk/ZrTAOyL+A3oMUHY52PIffVZxMG2tvh4FM/A+w0=";
+   };
+ 
+   patchPhase = ''

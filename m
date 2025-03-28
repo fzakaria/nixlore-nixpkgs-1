@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "ToasterUwU" <Aki@ToasterUwU.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] pyfa: 2.62.1 -> 2.62.2
-Date: Fri, 28 Mar 2025 18:25:59 +0000
-Message-ID: <394071@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pyfa: 2.62.1 -> 2.62.2
+Date: Fri, 28 Mar 2025 18:26:00 +0000
+Message-ID: <394071.patch.016b81755c08@nixpkgs.nixlore.dev>
+In-Reply-To: <394071@nixpkgs.nixlore.dev>
+References: <394071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394071
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394071/commits/016b81755c08014028bdfc7ccc36f98f94fb3a17
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #393762.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit b445f0d6436fa0c3d2379b68aa9f7e50f8e33c41)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/394071
-base-commit: 40169ef9fc47e1038f21cb5b877ec3983e40a0ab
+ pkgs/by-name/py/pyfa/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/py/pyfa/package.nix b/pkgs/by-name/py/pyfa/package.nix
+index e0c7a25c7e37..fa7c5c7ddb1e 100644
+--- a/pkgs/by-name/py/pyfa/package.nix
++++ b/pkgs/by-name/py/pyfa/package.nix
+@@ -8,7 +8,7 @@
+   gdk-pixbuf,
+ }:
+ let
+-  version = "2.62.1";
++  version = "2.62.2";
+ in
+ python3Packages.buildPythonApplication rec {
+   inherit version;
+@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication rec {
+     owner = "pyfa-org";
+     repo = "Pyfa";
+     tag = "v${version}";
+-    hash = "sha256-yNMqP4YsfwTrf92wizstBXiTbhxAwIFoml4CUecqjbo=";
++    hash = "sha256-7YFObKV4vXiTWgCfek7k4yVq7IG3JMtaB36Jhu7rGjk=";
+   };
+ 
+   build-system = [ python3Packages.setuptools ];

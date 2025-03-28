@@ -1,40 +1,19 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] root: 6.34.04 -> 6.34.06
-Date: Fri, 28 Mar 2025 15:21:17 +0000
-Message-ID: <393976.c2761678071@nixpkgs.nixlore.dev>
-In-Reply-To: <393976@nixpkgs.nixlore.dev>
-References: <393976@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/h2o:_disable_OCSP_stapling_w/_Let?= =?utf-8?q?=E2=80=99s_Encrypt_(support_sunset)?=
+Date: Fri, 28 Mar 2025 15:24:15 +0000
+Message-ID: <393765.r2725913847@nixpkgs.nixlore.dev>
+In-Reply-To: <393765@nixpkgs.nixlore.dev>
+References: <393765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393976#issuecomment-2761678071
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393765#pullrequestreview-2725913847
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM!
 
-Command: `nixpkgs-review pr 393976`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- ns-3
-
-  :white_check_mark: 11 packages built:
-
-- hepmc3
-- herwig
-- python312Packages.hepmc3
-- rivet (python312Packages.rivet)
-- python313Packages.hepmc3
-- python313Packages.rivet
-- root
-- root.debug
-- thepeg
-- xfitter
-- yoda-with-root
+Reviewed-by: jfly <jfly@users.noreply.github.com>

@@ -1,15 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inko: 0.15.0 -> 0.18.1
-Date: Fri, 28 Mar 2025 09:40:04 +0000
-Message-ID: <393949.c2760728151@nixpkgs.nixlore.dev>
-In-Reply-To: <393949@nixpkgs.nixlore.dev>
-References: <393949@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] k3s: update to latest versions
+Date: Fri, 28 Mar 2025 09:43:30 +0000
+Message-ID: <393941.c2760735855@nixpkgs.nixlore.dev>
+In-Reply-To: <393941@nixpkgs.nixlore.dev>
+References: <393941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393949#issuecomment-2760728151
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393941#issuecomment-2760735855
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-typo in commit ? edit: typo in commit message
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393941`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- k3s
+- k3s_1_29
+- k3s_1_30
+- k3s_1_31

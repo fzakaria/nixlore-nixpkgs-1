@@ -1,42 +1,49 @@
 From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python3Packages.ezdxf: 1.3.2 -> 1.4.0
-Date: Fri, 28 Mar 2025 07:56:54 +0000
-Message-ID: <393920.patch.14b99b1c3919@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python3Packages.ezdxf: cleanup
+Date: Fri, 28 Mar 2025 07:56:55 +0000
+Message-ID: <393920.patch.5f419f6241f4@nixpkgs.nixlore.dev>
 In-Reply-To: <393920@nixpkgs.nixlore.dev>
 References: <393920@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393920/commits/14b99b1c3919df545d599860656085d5e02ac7cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393920/commits/5f419f6241f4d965974c6494b57a7d629afa2ab1
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mozman/ezdxf/blob/refs/tags/v1.4.0/notes/pages/CHANGELOG.md
-https://github.com/mozman/ezdxf/compare/refs/tags/v1.3.2...refs/tags/v1.4.0
 ---
- pkgs/development/python-modules/ezdxf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/ezdxf/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/ezdxf/default.nix b/pkgs/development/python-modules/ezdxf/default.nix
-index fdc2702fc878..f80e7513d655 100644
+index f80e7513d655..91a1d77caa89 100644
 --- a/pkgs/development/python-modules/ezdxf/default.nix
 +++ b/pkgs/development/python-modules/ezdxf/default.nix
-@@ -18,7 +18,7 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.3.2";
-+  version = "1.4.0";
-   pname = "ezdxf";
+@@ -1,7 +1,6 @@
+ {
+   lib,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+   pyparsing,
+   typing-extensions,
+@@ -23,8 +22,6 @@ buildPythonPackage rec {
  
    pyproject = true;
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
+ 
+-  disabled = pythonOlder "3.5";
+-
+   src = fetchFromGitHub {
      owner = "mozman";
      repo = "ezdxf";
-     tag = "v${version}";
--    hash = "sha256-BzdLl2GjLh2ABJzJ6bhdbic9jlSABIVR3XGrYiLJHa0=";
-+    hash = "sha256-p8wvnBIOOcZ8XKPN1b9wsWF9eutSNeeoGSkgLfA/kjQ=";
-   };
- 
-   dependencies = [
+@@ -71,7 +68,8 @@ buildPythonPackage rec {
+   meta = {
+     description = "Python package to read and write DXF drawings (interface to the DXF file format)";
+     mainProgram = "ezdxf";
+-    homepage = "https://github.com/mozman/ezdxf/";
++    homepage = "https://ezdxf.mozman.at/";
++    changelog = "https://github.com/mozman/ezdxf/blob/${src.rev}/notes/pages/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ hodapp ];
+     platforms = lib.platforms.unix;

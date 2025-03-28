@@ -1,17 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalplatform: init at 2.4.0-unstable-2025-03-23
-Date: Fri, 28 Mar 2025 19:28:50 +0000
-Message-ID: <392260.r2726532363@nixpkgs.nixlore.dev>
-In-Reply-To: <392260@nixpkgs.nixlore.dev>
-References: <392260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport_16: 16.4.17 -> 16.4.18; teleport_17: 17.3.3 -> 17.4.0
+Date: Fri, 28 Mar 2025 19:51:13 +0000
+Message-ID: <392197.c2762299961@nixpkgs.nixlore.dev>
+In-Reply-To: <392197@nixpkgs.nixlore.dev>
+References: <392197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392260#pullrequestreview-2726532363
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392197#issuecomment-2762299961
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392197`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- teleport (teleport_17)
+- teleport.client (teleport_17.client)
+- teleport_16
+- teleport_16.client

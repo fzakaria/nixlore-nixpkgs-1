@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.edk2-pytool-library: 0.23.0 -> 0.23.2
-Date: Fri, 28 Mar 2025 21:35:08 +0000
-Message-ID: <394110.merged.1743197708@nixpkgs.nixlore.dev>
-In-Reply-To: <394110@nixpkgs.nixlore.dev>
-References: <394110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] pyfa: 2.62.1 -> 2.62.2
+Date: Fri, 28 Mar 2025 21:35:59 +0000
+Message-ID: <394071.r2726870714@nixpkgs.nixlore.dev>
+In-Reply-To: <394071@nixpkgs.nixlore.dev>
+References: <394071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394110
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394071#pullrequestreview-2726870714
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8715ff05a9086784ee78c2c259f5aefb3b1a30f.
+Approved.
+
+Reviewed-by: Daholli <Daholli@users.noreply.github.com>

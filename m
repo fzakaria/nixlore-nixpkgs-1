@@ -1,15 +1,17 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.157.0 -> 3.159.0
-Date: Fri, 28 Mar 2025 08:44:33 +0000
-Message-ID: <393934.c2760573554@nixpkgs.nixlore.dev>
-In-Reply-To: <393934@nixpkgs.nixlore.dev>
-References: <393934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: remove unused inputs
+Date: Fri, 28 Mar 2025 08:45:39 +0000
+Message-ID: <393918.c2760575756@nixpkgs.nixlore.dev>
+In-Reply-To: <393918@nixpkgs.nixlore.dev>
+References: <393918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393934#issuecomment-2760573554
-X-GitHub-Login: wrbbz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393918#issuecomment-2760575756
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #393131
+> Could you please target `master`?
+
+Done.

@@ -1,15 +1,15 @@
-From: "MakiseKurisu" <MakiseKurisu@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/incus: add AppArmor rules
-Date: Thu, 27 Mar 2025 17:36:38 +0000
-Message-ID: <386060.c2758917545@nixpkgs.nixlore.dev>
-In-Reply-To: <386060@nixpkgs.nixlore.dev>
-References: <386060@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_code-cursor_0.45.11_=E2=86=92_0.46.8?=
+Date: Fri, 28 Mar 2025 17:03:48 +0000
+Message-ID: <386176.closed.1743181428@nixpkgs.nixlore.dev>
+In-Reply-To: <386176@nixpkgs.nixlore.dev>
+References: <386176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386060#issuecomment-2758917545
-X-GitHub-Login: MakiseKurisu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386176
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just ran `nix-build -A nixosTests.incus.appArmor` and it is fine. Can you upload the test log?
+Closed.

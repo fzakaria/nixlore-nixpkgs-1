@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nhost-cli: 1.29.4 -> 1.29.5
-Date: Fri, 28 Mar 2025 15:57:07 +0000
-Message-ID: <394023.c2761762266@nixpkgs.nixlore.dev>
-In-Reply-To: <394023@nixpkgs.nixlore.dev>
-References: <394023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-utils: remove procmail support from xdg-screensaver
+Date: Fri, 28 Mar 2025 15:57:22 +0000
+Message-ID: <393790.r2726000323@nixpkgs.nixlore.dev>
+In-Reply-To: <393790@nixpkgs.nixlore.dev>
+References: <393790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394023#issuecomment-2761762266
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393790#pullrequestreview-2726000323
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Seems reasonable. I tested this and xdg-utils and openconnect still build successfully.
+
+Reviewed-by: tricktron <tricktron@users.noreply.github.com>

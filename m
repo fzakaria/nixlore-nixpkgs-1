@@ -1,17 +1,15 @@
-From: "pyluyten" <pyluyten@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NGINX: Add RATE LIMITING
-Date: Fri, 28 Mar 2025 10:24:09 +0000
-Message-ID: <393921.c2760846791@nixpkgs.nixlore.dev>
-In-Reply-To: <393921@nixpkgs.nixlore.dev>
-References: <393921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: build against sdl3
+Date: Fri, 28 Mar 2025 10:24:39 +0000
+Message-ID: <393673.c2760847769@nixpkgs.nixlore.dev>
+In-Reply-To: <393673@nixpkgs.nixlore.dev>
+References: <393673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393921#issuecomment-2760846791
-X-GitHub-Login: pyluyten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393673#issuecomment-2760847769
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok so the proper fix could be to have some instructions in the wiki, because there are 211 services.nginx options =)
-
-I proposed a start for https://nixos.wiki/wiki/Nginx#Extra_config , I would probably have found my way with this. I hope it will help others.
+Do you mind dropping me as a maintainer for this package as part of the PR? I no longer use this regularly.

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexttrace: 1.3.5 -> 1.3.7
-Date: Fri, 28 Mar 2025 08:23:22 +0000
-Message-ID: <374484.closed.1743150202@nixpkgs.nixlore.dev>
-In-Reply-To: <374484@nixpkgs.nixlore.dev>
-References: <374484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anthy: fix cross build
+Date: Fri, 28 Mar 2025 15:51:00 +0000
+Message-ID: <374248.c2761748193@nixpkgs.nixlore.dev>
+In-Reply-To: <374248@nixpkgs.nixlore.dev>
+References: <374248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374484
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374248#issuecomment-2761748193
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This leaks a reference to stdenv into the final package.

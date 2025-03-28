@@ -1,13 +1,13 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Fri, 28 Mar 2025 14:15:37 +0000
-Message-ID: <388735.rc2018767084@nixpkgs.nixlore.dev>
-In-Reply-To: <388735.patch.81b8490b10cb@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev> <388735.patch.81b8490b10cb@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 14:35:07 +0000
+Message-ID: <388735.rc2018800967@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.rc2018767084@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.rc2018767084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2018767084
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2018800967
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-fail "protobuf<4.0.0" "protobuf"
 > +  '';
 
-Can you use `pythonRelaxDeps`?
+Thanks for the suggestion. This works :smiley: . 
+
+Implemented in commit https://github.com/NixOS/nixpkgs/pull/388735/commits/0777d1039905f7c68987419cd366695591f8fca2

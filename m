@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.157.0 -> 3.159.0
-Date: Fri, 28 Mar 2025 19:07:57 +0000
-Message-ID: <393934.merged.1743188877@nixpkgs.nixlore.dev>
-In-Reply-To: <393934@nixpkgs.nixlore.dev>
-References: <393934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] viceroy: 0.12.2 -> 0.12.3
+Date: Fri, 28 Mar 2025 19:08:25 +0000
+Message-ID: <393932.r2726458642@nixpkgs.nixlore.dev>
+In-Reply-To: <393932@nixpkgs.nixlore.dev>
+References: <393932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393932#pullrequestreview-2726458642
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6b55500f13285987e39375785de3ab355dbba37.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

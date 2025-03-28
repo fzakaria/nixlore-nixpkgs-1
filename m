@@ -1,22 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "TessyJames28" <TessyJames28@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.jupyterlab-vim: init at 4.1.4
-Date: Fri, 28 Mar 2025 22:47:53 +0000
-Message-ID: <383891.rc2019521123@nixpkgs.nixlore.dev>
-In-Reply-To: <383891.rc2019520835@nixpkgs.nixlore.dev>
-References: <383891@nixpkgs.nixlore.dev> <383891.rc2019520835@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: arandr
+Date: Fri, 28 Mar 2025 23:17:20 +0000
+Message-ID: <383869.c2762816777@nixpkgs.nixlore.dev>
+In-Reply-To: <383869@nixpkgs.nixlore.dev>
+References: <383869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383891#discussion_r2019521123
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383869#issuecomment-2762816777
+X-GitHub-Login: TessyJames28
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -7150,6 +7150,8 @@ self: super: with self; {
->      callPackage ../development/python-modules/jupyter-nbextensions-configurator
->        { };
->  
-> +  jupyterlab-vim = callPackage ../development/python-modules/jupyterlab-vim { };
+Meanwhile, I saw dh_strip_nondetrminism command use for Debian system. Don't know if nix has something similar but am not sure. So I was wondering, is there a way to decompress the manpage .1.gz file, use regex to search for the timestamp pattern (using the pattern on the diffoscope), remove it and the recompress applying the gzip -n option that compresses without timestamp. Just wondering out loud.
 
-Sorry that the CI log is such a mess. I have submitted #394131 to make it nicer.
+Will try it though on my local machine and see how it goes. If it doesn't work I will delete and continue my search. 
+
+Please let me know about the guide for building from gitlab. Thanks

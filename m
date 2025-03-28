@@ -1,22 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-github: add nix to dependencies
-Date: Fri, 28 Mar 2025 17:22:45 +0000
-Message-ID: <393781.rc2019060096@nixpkgs.nixlore.dev>
-In-Reply-To: <393781.rc2017666670@nixpkgs.nixlore.dev>
-References: <393781@nixpkgs.nixlore.dev> <393781.rc2017666670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.textual: 2.1.2 -> 3.0.0; python312Packages.tree-sitter-markdown: init at 0.4.1
+Date: Fri, 28 Mar 2025 17:24:05 +0000
+Message-ID: <393988.c2761984827@nixpkgs.nixlore.dev>
+In-Reply-To: <393988@nixpkgs.nixlore.dev>
+References: <393988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393781#discussion_r2019060096
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393988#issuecomment-2761984827
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nix-prefetch-github/default.nix b/pkgs/development/python-modules/nix-prefetch-github/default.nix
-> @@ -30,6 +31,8 @@ buildPythonPackage rec {
->      hash = "sha256-eQd/MNlnuzXzgFzvwUMchvHoIvkIrbpGKV7iknO14Cc=";
->    };
->  
-> +  propagatedBuildInputs = [ nix ];
-
-IIRC, I think it works, to be tested to be sure.
+Thanks for running a review on this, I'll be making some changes which will invalidate those results, so to save resources please wait until it's ready to review

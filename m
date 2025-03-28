@@ -1,27 +1,15 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-tibber-exporter: init at 3.10.0
-Date: Fri, 28 Mar 2025 07:32:58 +0000
-Message-ID: <393912.rc2018062063@nixpkgs.nixlore.dev>
-In-Reply-To: <393912.rc2018053154@nixpkgs.nixlore.dev>
-References: <393912@nixpkgs.nixlore.dev> <393912.rc2018053154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cantarell-fonts: update outputHash
+Date: Fri, 28 Mar 2025 07:33:02 +0000
+Message-ID: <393914.c2760443193@nixpkgs.nixlore.dev>
+In-Reply-To: <393914@nixpkgs.nixlore.dev>
+References: <393914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393912#discussion_r2018062063
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393914#issuecomment-2760443193
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  nativeInstallCheckInputs = [
-> +    versionCheckHook
-> +  ];
-> +  doInstallCheck = true;
-> +  versionCheckProgram = "${placeholder "out"}/bin/tibber-exporter";
-> +  versionCheckProgramArg = [ "--version" ];
-
-fixed, thx
+though maybe we should drop this package as it's unmaintained? It seems to be used mainly by regreet /cc @fufexan

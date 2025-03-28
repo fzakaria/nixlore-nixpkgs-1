@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.parallel-n64: 0-unstable-2026-12-01 -> 0-unstable-2026-12-10
-Date: Fri, 11 Dec 2026 17:45:40 +0000
-Message-ID: <600932.patch.50b2bf1d99c4@nixpkgs.nixlore.dev>
-In-Reply-To: <600932@nixpkgs.nixlore.dev>
-References: <600932@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teleport_15: remove
+Date: Fri, 28 Mar 2025 17:27:44 +0000
+Message-ID: <394056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600932/commits/50b2bf1d99c48f58da408dc589bcff08bb38c079
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394056
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libretroPackages/cores/parallel-n64.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Teleport 15 is expected to go EOL at around the time of NixOS 25.05 release (see https://goteleport.com/docs/upcoming-releases/).
 
-diff --git a/pkgs/by-name/li/libretroPackages/cores/parallel-n64.nix b/pkgs/by-name/li/libretroPackages/cores/parallel-n64.nix
-index 347dfd0bb73c..7d266cf1bdc4 100644
---- a/pkgs/by-name/li/libretroPackages/cores/parallel-n64.nix
-+++ b/pkgs/by-name/li/libretroPackages/cores/parallel-n64.nix
-@@ -10,13 +10,13 @@
- }:
- mkLibretroCore {
-   core = "parallel-n64";
--  version = "0-unstable-2026-12-01";
-+  version = "0-unstable-2026-12-10";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "parallel-n64";
--    rev = "20a758a54a8db23fa4f2012be84964cc63cbcd6d";
--    hash = "sha256-fiYKuIghP8dNgx6h01zQvpC1pEAHOuXTVbt9NaUnTz4=";
-+    rev = "df52ac47ba39cc9708ce493cd046950d8a51c886";
-+    hash = "sha256-Z/2hsD1NbUihPWCdfRbrKp4n2Karuppkviz8fvsu8cY=";
-   };
- 
-   extraNativeBuildInputs = lib.optionals stdenv.hostPlatform.isx86 [ nasm ];
+This removes `teleport_15`, as well as all the version conditionals refering to versions 15 or 16 - the conditions were either `version >= 15` (now always true), `version >= 16` (now always true), or `version < 16` (now always false).
+
+Teleport 16 will be supported for most of the lifetime of NixOS 25.05, and Teleport 17, which has been made the default (see https://github.com/NixOS/nixpkgs/pull/393709), will be supported for the entirety of 25.05's lifetime..
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394056
+base-commit: 26ee913a44441b0d0ed0188356af04719fec7f6f

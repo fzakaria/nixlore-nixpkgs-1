@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Fri, 28 Mar 2025 18:41:06 +0000
-Message-ID: <392837.rc2019161357@nixpkgs.nixlore.dev>
-In-Reply-To: <392837.patch.14d55c19b584@nixpkgs.nixlore.dev>
-References: <392837@nixpkgs.nixlore.dev> <392837.patch.14d55c19b584@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 18:42:41 +0000
+Message-ID: <392837.rc2019162941@nixpkgs.nixlore.dev>
+In-Reply-To: <392837.rc2019161357@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev> <392837.rc2019161357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019161357
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019162941
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +      xwayland.enable = lib.mkEnableOption "Xwayland support for `cosmic-comp`" // {
 
-```suggestion
-      xwayland.enable = lib.mkEnableOption "Xwayland support for the cosmic compositor" // {
-```
+COSMIC should be uppercase in this case too

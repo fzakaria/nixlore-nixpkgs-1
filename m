@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "TessyJames28" <TessyJames28@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyssim: 0.6 -> 0.7
-Date: Thu, 27 Mar 2025 21:47:51 +0000
-Message-ID: <383992.r2723448827@nixpkgs.nixlore.dev>
-In-Reply-To: <383992@nixpkgs.nixlore.dev>
-References: <383992@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: arandr
+Date: Fri, 28 Mar 2025 08:51:53 +0000
+Message-ID: <383869.c2760588530@nixpkgs.nixlore.dev>
+In-Reply-To: <383869@nixpkgs.nixlore.dev>
+References: <383869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383992#pullrequestreview-2723448827
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383869#issuecomment-2760588530
+X-GitHub-Login: TessyJames28
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Hello, my name is Theresa James and I am interested in working on this issue.

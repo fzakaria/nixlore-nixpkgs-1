@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manim-slides: 5.4.2 -> 5.5.0
-Date: Fri, 28 Mar 2025 11:37:05 +0000
-Message-ID: <393279.merged.1743161825@nixpkgs.nixlore.dev>
-In-Reply-To: <393279@nixpkgs.nixlore.dev>
-References: <393279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] firefly-iii: 6.2.9 -> 6.2.10
+Date: Fri, 28 Mar 2025 12:09:53 +0000
+Message-ID: <393319.r2725318726@nixpkgs.nixlore.dev>
+In-Reply-To: <393319@nixpkgs.nixlore.dev>
+References: <393319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393279
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393319#pullrequestreview-2725318726
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0222bc0898f0d9aa89fb5a68915cc93614158530.
+Approved.
+
+Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>

@@ -1,29 +1,19 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_15: remove
-Date: Fri, 28 Mar 2025 17:41:09 +0000
-Message-ID: <394056.c2762027471@nixpkgs.nixlore.dev>
-In-Reply-To: <394056@nixpkgs.nixlore.dev>
-References: <394056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inv-sig-helper: 0-unstable-2025-03-25 -> 0-unstable-2025-03-27
+Date: Fri, 28 Mar 2025 17:54:00 +0000
+Message-ID: <394060.r2726290726@nixpkgs.nixlore.dev>
+In-Reply-To: <394060@nixpkgs.nixlore.dev>
+References: <394060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394056#issuecomment-2762027471
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394060#pullrequestreview-2726290726
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I confirmed that `cargoHash` hasn't changed.
 
-Command: `nixpkgs-review pr 394056`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- teleport (teleport_17)
-- teleport.client (teleport_17.client)
-- teleport_16
-- teleport_16.client
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

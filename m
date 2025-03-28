@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "Vinetos" <Vinetos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lixPackageSets.lix_2_92`: init
-Date: Fri, 28 Mar 2025 16:11:12 +0000
-Message-ID: <393444.c2761801580@nixpkgs.nixlore.dev>
-In-Reply-To: <393444@nixpkgs.nixlore.dev>
-References: <393444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quarkus: 3.19.3 -> 3.19.4
+Date: Fri, 28 Mar 2025 16:11:36 +0000
+Message-ID: <393282.c2761802655@nixpkgs.nixlore.dev>
+In-Reply-To: <393282@nixpkgs.nixlore.dev>
+References: <393282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393444#issuecomment-2761801580
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393282#issuecomment-2761802655
+X-GitHub-Login: Vinetos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK, that makes sense. FWIW, this PR keeps `lixPackageSets.stable` set to 2.91. I'll see if we can push on releasing 2.93 or 2.92.1 soon.
+@NixOS/nixpkgs-merge-bot merge

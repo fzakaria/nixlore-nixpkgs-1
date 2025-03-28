@@ -1,24 +1,19 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: gpsd (socket path)
-Date: Fri, 28 Mar 2025 14:13:32 +0000
-Message-ID: <393480.c2761489450@nixpkgs.nixlore.dev>
-In-Reply-To: <393480@nixpkgs.nixlore.dev>
-References: <393480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nanobind: disable check phase by default
+Date: Fri, 28 Mar 2025 14:15:10 +0000
+Message-ID: <393250.c2761493383@nixpkgs.nixlore.dev>
+In-Reply-To: <393250@nixpkgs.nixlore.dev>
+References: <393250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393480#issuecomment-2761489450
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393250#issuecomment-2761493383
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Right - that means you're on nixpkgs [1750f3c](https://github.com/NixOS/nixpkgs/commit/1750f3c1c89488e2ffdd47cab9d05454dddfb734)
+> @phiadaarr Yes, you will have to run `nix-build -A python3Packages.nanobind.passthru.tests.pytest` to enable the check phase.
 > 
+> This pr is meant to reduce the dependencies for packages that use nanobind as a build system. It will avoid, for instance, to build `tensorflow` which is part of nanobind `nativeCheckInputs`.
 
-Okay cool, thanks
-> No problem at all!
-
-❤ 
-> So, I just tried on [1750f3c](https://github.com/NixOS/nixpkgs/commit/1750f3c1c89488e2ffdd47cab9d05454dddfb734), and I'm still getting a difference. This means there's something that is similar on your machine and on Hydra (our CI system), that is different on my machine. Perhaps you could have a quick look what part of the build generates `/run/%s%s.sock` or `/var/run/%s%s.sock`, that might give us a hint?
-
-so I tried to output the logs of the build to a file to search for `.sock` but there was no match
+Small precision: You can omit the `passthru` and build all the test (which amounts to be the same here) in your command: `nix-build -A python3Packages.nanobind.tests`

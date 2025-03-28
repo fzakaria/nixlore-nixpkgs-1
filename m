@@ -1,29 +1,33 @@
-From: "johnrichardrinehart" <johnrichardrinehart@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] util-linux: 2.40.4 -> 2.41
-Date: Fri, 28 Mar 2025 14:15:52 +0000
-Message-ID: <391562.c2761495082@nixpkgs.nixlore.dev>
-In-Reply-To: <391562@nixpkgs.nixlore.dev>
-References: <391562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 2.1.2 -> 2.2.2
+Date: Fri, 28 Mar 2025 14:16:56 +0000
+Message-ID: <391733.rc2018769327@nixpkgs.nixlore.dev>
+In-Reply-To: <391733.patch.d6ff4388b202@nixpkgs.nixlore.dev>
+References: <391733@nixpkgs.nixlore.dev> <391733.patch.d6ff4388b202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391562#issuecomment-2761495082
-X-GitHub-Login: johnrichardrinehart
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391733#discussion_r2018769327
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased on top of #393849 but full still didn't work for me (`x86_64-linux`) until I had applied the following patch:
-```patch
-diff --git a/pkgs/by-name/ut/util-linux/package.nix b/pkgs/by-name/ut/util-linux/package.nix
-index 5823947c37dd..35e13773dda8 100644
---- a/pkgs/by-name/ut/util-linux/package.nix
-+++ b/pkgs/by-name/ut/util-linux/package.nix
-@@ -105,6 +105,7 @@ stdenv.mkDerivation rec {
-       ))
-       (lib.withFeature ncursesSupport "ncursesw")
-       (lib.withFeature systemdSupport "systemd")
-+      (lib.withFeatureAs systemdSupport "sysusersdir" "${placeholder "bin"}/lib/sysusers.d")
-       (lib.withFeatureAs systemdSupport "systemdsystemunitdir" "${placeholder "bin"}/lib/systemd/system/")
-       (lib.withFeatureAs systemdSupport "tmpfilesdir" "${placeholder "out"}/lib/tmpfiles.d")
-       (lib.enableFeature translateManpages "poman")
+> diff --git a/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix b/pkgs/by-name/cl/clash-verge-rev/unwrapped.nix
+> @@ -29,7 +30,19 @@ rustPlatform.buildRustPackage {
+>      OPENSSL_NO_VENDOR = 1;
+>    };
+>  
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/clash-verge-rev/clash-verge-rev/commit/16d4f9fe7ee95b7312a10bf216c818c3e144dea7.patch";
+> +      hash = "sha256-FQHm1jjo0W1IokMDJGWVMVV9DWItG1prX+TIysL12DA=";
+> +    })
+
+```suggestion
+    # Reason for including this patch, what it is.
+    (fetchpatch {
+      name = "short-patch-name";
+      url = "https://github.com/clash-verge-rev/clash-verge-rev/commit/16d4f9fe7ee95b7312a10bf216c818c3e144dea7.patch";
+      hash = "sha256-FQHm1jjo0W1IokMDJGWVMVV9DWItG1prX+TIysL12DA=";
+    })
 ```

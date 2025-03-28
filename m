@@ -1,27 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "ConnorNelson" <ConnorNelson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add pakku at v1.0.0
-Date: Fri, 28 Mar 2025 21:40:19 +0000
-Message-ID: <393897.rc2019449605@nixpkgs.nixlore.dev>
-In-Reply-To: <393897.patch.1da83cdcfdd8@nixpkgs.nixlore.dev>
-References: <393897@nixpkgs.nixlore.dev> <393897.patch.1da83cdcfdd8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.angr: fix optional dependencies
+Date: Fri, 28 Mar 2025 21:50:13 +0000
+Message-ID: <393834.c2762637608@nixpkgs.nixlore.dev>
+In-Reply-To: <393834@nixpkgs.nixlore.dev>
+References: <393834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393897#discussion_r2019449605
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393834#issuecomment-2762637608
+X-GitHub-Login: ConnorNelson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/pakku/package.nix b/pkgs/by-name/pa/pakku/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  };
-> +
-> +  __darwinAllowLocalNetworking = true;
-> +
-> +  gradleFlags = [ "-Dfile.encoding=utf-8" ];
-> +  gradleBuildTask = "jvmJar";
-> +
-> +  doCheck = false;
-
-can you leave a comment about why this is disabled
+See both of these optional dependencies:
+- `angrdb`: https://github.com/angr/angr/blob/c0c83ad6bd4a6f25c4b53f540798677e44cae0ff/pyproject.toml#L54
+- `unicorn`: https://github.com/angr/angr/blob/c0c83ad6bd4a6f25c4b53f540798677e44cae0ff/pyproject.toml#L72

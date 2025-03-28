@@ -1,15 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gopls: modernize derivation
-Date: Fri, 28 Mar 2025 14:34:59 +0000
-Message-ID: <393974.merged.1743172499@nixpkgs.nixlore.dev>
-In-Reply-To: <393974@nixpkgs.nixlore.dev>
-References: <393974@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avml: 0.14.0 -> 0.15.0
+Date: Fri, 28 Mar 2025 14:35:01 +0000
+Message-ID: <393991.r2725765441@nixpkgs.nixlore.dev>
+In-Reply-To: <393991@nixpkgs.nixlore.dev>
+References: <393991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393974
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393991#pullrequestreview-2725765441
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a40e2859cf5ffc51fc4da326b5735f9ff8a83cf.
+Approved.
+
+https://github.com/microsoft/avml/releases/tag/v0.15.0
+
+Mostly about bumping the deps. A quick test shows no issues.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393991`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- avml
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics; 8.3.94 -> 8.3.99
-Date: Fri, 28 Mar 2025 12:03:05 +0000
-Message-ID: <393958.c2761167892@nixpkgs.nixlore.dev>
-In-Reply-To: <393958@nixpkgs.nixlore.dev>
-References: <393958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] k3s: update to latest versions
+Date: Fri, 28 Mar 2025 12:05:43 +0000
+Message-ID: <393941.c2761172948@nixpkgs.nixlore.dev>
+In-Reply-To: <393941@nixpkgs.nixlore.dev>
+References: <393941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393958#issuecomment-2761167892
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393941#issuecomment-2761172948
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393958`
+Command: `nixpkgs-review pr 393941`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 4 packages built:
 
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
+- k3s (k3s_1_32)
+- k3s_1_29
+- k3s_1_30
+- k3s_1_31

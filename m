@@ -1,15 +1,145 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waf: make executable runnable
-Date: Thu, 27 Mar 2025 16:42:10 +0000
-Message-ID: <388010.merged.1743093730@nixpkgs.nixlore.dev>
-In-Reply-To: <388010@nixpkgs.nixlore.dev>
-References: <388010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] duckdb: 1.2.0 -> 1.2.1
+Date: Fri, 28 Mar 2025 17:19:46 +0000
+Message-ID: <387617.c2761976145@nixpkgs.nixlore.dev>
+In-Reply-To: <387617@nixpkgs.nixlore.dev>
+References: <387617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388010
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387617#issuecomment-2761976145
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1da8df70f6058e34e92129e5b9fbc430d2ef29c0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387617`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.great-expectations
+- python312Packages.great-expectations.dist
+- python313Packages.great-expectations
+- python313Packages.great-expectations.dist
+
+  :x: 2 packages failed to build:
+
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist
+
+  :white_check_mark: 108 packages built:
+
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- duckdb
+- duckdb.dev
+- duckdb.lib
+- harlequin
+- harlequin.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- mycli
+- mycli.dist
+- private-gpt
+- private-gpt.dist
+- python312Packages.altair
+- python312Packages.altair.dist
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.duckdb
+- python312Packages.duckdb-engine
+- python312Packages.duckdb-engine.dist
+- python312Packages.duckdb.dist
+- python312Packages.flow-record
+- python312Packages.flow-record.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python312Packages.jupysql
+- python312Packages.jupysql.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.narwhals
+- python312Packages.narwhals.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python312Packages.skops
+- python312Packages.skops.dist
+- python312Packages.smolagents
+- python312Packages.smolagents.dist
+- python312Packages.sqlglot
+- python312Packages.sqlglot.dist
+- streamlit (python312Packages.streamlit)
+- streamlit.dist (python312Packages.streamlit.dist)
+- python312Packages.txtai
+- python312Packages.txtai.dist
+- python312Packages.vega
+- python312Packages.vega.dist
+- python313Packages.acquire
+- python313Packages.acquire.dist
+- python313Packages.altair
+- python313Packages.altair.dist
+- python313Packages.dissect
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.dissect-target
+- python313Packages.dissect-target.dist
+- python313Packages.dissect.dist
+- python313Packages.duckdb
+- python313Packages.duckdb-engine
+- python313Packages.duckdb-engine.dist
+- python313Packages.duckdb.dist
+- python313Packages.flow-record
+- python313Packages.flow-record.dist
+- python313Packages.gradio
+- python313Packages.gradio.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.jupysql
+- python313Packages.jupysql.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.marimo
+- python313Packages.marimo.dist
+- python313Packages.narwhals
+- python313Packages.narwhals.dist
+- python313Packages.pylance
+- python313Packages.pylance.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist
+- python313Packages.skops
+- python313Packages.skops.dist
+- python313Packages.smolagents
+- python313Packages.smolagents.dist
+- python313Packages.sqlglot
+- python313Packages.sqlglot.dist
+- python313Packages.streamlit
+- python313Packages.streamlit.dist
+- python313Packages.txtai
+- python313Packages.txtai.dist
+- python313Packages.vega
+- python313Packages.vega.dist
+- vimPlugins.nvim-dbee

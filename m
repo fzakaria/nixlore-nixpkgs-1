@@ -1,15 +1,15 @@
-From: "StarGate01" <StarGate01@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalplatform: init at 2.4.0-unstable-2025-03-23
-Date: Thu, 27 Mar 2025 23:56:28 +0000
-Message-ID: <392260.c2759846522@nixpkgs.nixlore.dev>
-In-Reply-To: <392260@nixpkgs.nixlore.dev>
-References: <392260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: fix to detect CUDA libraries
+Date: Fri, 28 Mar 2025 01:57:05 +0000
+Message-ID: <392458.c2759966677@nixpkgs.nixlore.dev>
+In-Reply-To: <392458@nixpkgs.nixlore.dev>
+References: <392458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392260#issuecomment-2759846522
-X-GitHub-Login: StarGate01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392458#issuecomment-2759966677
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@h7x4 Okay, thanks for noticing!
+Approved by maintainer. Merging. Added Serge for CUDA awareness.

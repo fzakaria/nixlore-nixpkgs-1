@@ -1,47 +1,60 @@
-From: "wahjava" <wahjava@users.noreply.github.com>
+From: "Ashish SHUKLA" <ashish.is@lostca.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] profanity: 0.14.0 -> 0.15.0
-Date: Fri, 28 Mar 2025 07:42:12 +0000
-Message-ID: <393916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] profanity: 0.14.0 -> 0.15.0
+Date: Fri, 28 Mar 2025 07:42:13 +0000
+Message-ID: <393916.patch.02e96534a603@nixpkgs.nixlore.dev>
+In-Reply-To: <393916@nixpkgs.nixlore.dev>
+References: <393916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393916/commits/02e96534a6039e6b28294d696c73bf091b71681f
 X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/profanity-im/profanity/releases/tag/0.15.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- switch to finalAttrs pattern
 ---
+ .../instant-messengers/profanity/default.nix       | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393916
-base-commit: 0a5d47a772479763996e04063aa523474e030f89
+diff --git a/pkgs/applications/networking/instant-messengers/profanity/default.nix b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+index 5ea2ed6bc1b3..fa4ca8190625 100644
+--- a/pkgs/applications/networking/instant-messengers/profanity/default.nix
++++ b/pkgs/applications/networking/instant-messengers/profanity/default.nix
+@@ -37,15 +37,15 @@
+   gtk3,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "profanity";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "profanity-im";
+     repo = "profanity";
+-    rev = version;
+-    hash = "sha256-u/mp+vtMj602LfrulA+nhLNH8K6sqKIOuPJzhZusVmE=";
++    rev = finalAttrs.version;
++    hash = "sha256-3TmnbTnL8SPSd3seThavOOJVELi8kWLSlZlAub24KZ4=";
+   };
+ 
+   patches = [
+@@ -106,10 +106,6 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals pythonPluginSupport [ "--enable-python-plugins" ]
+     ++ lib.optionals omemoSupport [ "--enable-omemo" ];
+ 
+-  preAutoreconf = ''
+-    mkdir m4
+-  '';
+-
+   doCheck = true;
+ 
+   LC_ALL = "en_US.utf8";
+@@ -126,4 +122,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ maintainers.devhell ];
+     platforms = platforms.unix;
+   };
+-}
++})

@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/25] prometheus-dnsmasq-exporter: unpin Go builder, mark broken on darwin
-Date: Fri, 28 Mar 2025 14:36:39 +0000
-Message-ID: <394017.patch.092e15e8d6c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/25] prometheus-node-cert-exporter: unpin Go builder
+Date: Fri, 28 Mar 2025 14:36:40 +0000
+Message-ID: <394017.patch.8a528b3fc8a3@nixpkgs.nixlore.dev>
 In-Reply-To: <394017@nixpkgs.nixlore.dev>
 References: <394017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017/commits/092e15e8d6c2dadc5d478feb8dbf33dab6c26def
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017/commits/8a528b3fc8a38cc7d8aedeeadb528b12d7703004
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,34 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/servers/monitoring/prometheus/dnsmasq-exporter.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/by-name/pr/prometheus-node-cert-exporter/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/dnsmasq-exporter.nix b/pkgs/servers/monitoring/prometheus/dnsmasq-exporter.nix
-index 15dde30d122e..9364526b9864 100644
---- a/pkgs/servers/monitoring/prometheus/dnsmasq-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/dnsmasq-exporter.nix
-@@ -1,11 +1,12 @@
+diff --git a/pkgs/by-name/pr/prometheus-node-cert-exporter/package.nix b/pkgs/by-name/pr/prometheus-node-cert-exporter/package.nix
+index cde041771b29..13504c0f8f3b 100644
+--- a/pkgs/by-name/pr/prometheus-node-cert-exporter/package.nix
++++ b/pkgs/by-name/pr/prometheus-node-cert-exporter/package.nix
+@@ -1,11 +1,10 @@
  {
    lib,
 -  buildGo122Module,
 +  buildGoModule,
    fetchFromGitHub,
-   nixosTests,
-+  stdenv,
+-  nixosTests,
  }:
  
--buildGo122Module rec {
-+buildGoModule rec {
-   pname = "dnsmasq_exporter";
-   version = "0.3.0";
+-buildGo122Module {
++buildGoModule {
+   pname = "node-cert-exporter";
+   version = "1.1.7-unstable-2024-12-26";
  
-@@ -31,5 +32,8 @@ buildGo122Module rec {
-       willibutz
-       globin
-     ];
-+    # Broken on darwin for Go toolchain > 1.22, with error:
-+    # 'link: golang.org/x/net/internal/socket: invalid reference to syscall.recvmsg'
-+    broken = stdenv.hostPlatform.isDarwin;
-   };
- }

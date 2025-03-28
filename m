@@ -1,56 +1,85 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "PAEPCKE, Michael" <git@paepcke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-tibber-exporter: init at 3.10.0
-Date: Fri, 28 Mar 2025 07:16:34 +0000
-Message-ID: <393912@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-tibber-exporter: init at 3.10.0
+Date: Fri, 28 Mar 2025 07:16:35 +0000
+Message-ID: <393912.patch.d9ef5c53e38b@nixpkgs.nixlore.dev>
+In-Reply-To: <393912@nixpkgs.nixlore.dev>
+References: <393912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393912
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393912/commits/d9ef5c53e38b51da4896635cedb2a2d2ee80712c
 X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/terjesannum/tibber-exporter
-
-(tldr: prometheus / grafana / iot / energy meter readings)
-
-package.nix:
-- produces a simple, static and dependency free single binary package
-- will automatically follow / update upstream repo (in case upstream release tagging specialty is stable)
-- tests binary after build via versionCheckHook
-- next steps, after merge
-    - add native services.prometheus.exporter.tibber.[*] modules integration
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pr/prometheus-tibber-exporter/package.nix | 60 +++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393912
-base-commit: 941b4d6dfda9c68785239a38953da4b82eed9591
+diff --git a/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
+new file mode 100644
+index 000000000000..7f17a0b70019
+--- /dev/null
++++ b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++  versionCheckHook,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "prometheus-tibber-exporter";
++  version = "3.10.0";
++
++  src = fetchFromGitHub {
++    owner = "terjesannum";
++    repo = "tibber-exporter";
++    tag = "tibber-exporter-${finalAttrs.version}";
++    hash = "sha256-Ndg2BxWdL5DKa2eHjY0rIdrfJ+SJlzvOUZDtWUBSR6g=";
++    leaveDotGit = true;
++    postFetch = ''
++      cd "$out"
++      date -u -d "@$(git log -1 --pretty=%ct)" "+%Y-%m-%dT%H:%M:%SZ" > $out/BUILD_COMMIT_DATE
++      find "$out" -name .git -print0 | xargs -0 rm -rf
++    '';
++  };
++
++  # do not use real BuildDate, but fixed imagenary (commit date) for binary reproducibility
++  preBuild = ''
++    ldflags+=" -X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)"
++  '';
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/prometheus/common/version.Version=${finalAttrs.version}"
++    "-X github.com/prometheus/common/version.Revision=${finalAttrs.src.rev}"
++    "-X github.com/prometheus/common/version.Branch=master"
++    "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
++  ];
++
++  vendorHash = "sha256-JTJTapsqBj0FO2Gcx8O1eWJf9hMbeWzjtO0HYcDdzQo=";
++
++  passthru.updateScript = nix-update-script { };
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/tibber-exporter";
++  versionCheckProgramArg = "--version";
++
++  meta = {
++    changelog = "https://github.com/terjesannum/tibber-exporter/releases/tag/tibber-exporter-${finalAttrs.version}";
++    homepage = "https://github.com/terjesannum/tibber-exporter";
++    description = "Prometheus exporter for tibber energy meter, pulse, watty and more";
++    license = lib.licenses.mit;
++    mainProgram = "tibber-exporter";
++    maintainers = with lib.maintainers; [ paepcke ];
++  };
++})

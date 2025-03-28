@@ -1,15 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "RaitoBezarius" <RaitoBezarius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich: 1.129.0 -> 1.130.3
-Date: Fri, 28 Mar 2025 20:13:50 +0000
-Message-ID: <393108.c2762353027@nixpkgs.nixlore.dev>
-In-Reply-To: <393108@nixpkgs.nixlore.dev>
-References: <393108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] `lixPackageSets.lix_2_92`: init
+Date: Fri, 28 Mar 2025 20:14:57 +0000
+Message-ID: <393444.c2762354794@nixpkgs.nixlore.dev>
+In-Reply-To: <393444@nixpkgs.nixlore.dev>
+References: <393444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393108#issuecomment-2762353027
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393444#issuecomment-2762354794
+X-GitHub-Login: RaitoBezarius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Building now. See you in 75 derivations...
+Final blocker CL up: https://gerrit.lix.systems/c/lix/+/2914.

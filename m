@@ -1,67 +1,47 @@
-From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/lib/testing: avoid generating darwin VM tests
-Date: Fri, 28 Mar 2025 11:16:31 +0000
-Message-ID: <393977.patch.72155225aa62@nixpkgs.nixlore.dev>
-In-Reply-To: <393977@nixpkgs.nixlore.dev>
-References: <393977@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] python-packages: fix sorting of inherits
+Date: Fri, 28 Mar 2025 11:16:32 +0000
+Message-ID: <393978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393977/commits/72155225aa62c6ac9bc67a1253079f140045511f
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393978
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We're getting 2x5 darwin VM jobs that aren't schedulable
-on our current Hydra.nixos.org, which makes them hang around
-and delay advancing of all `nixpkgs-*` channels.
-To me that's quite an annoying effect, as it can be like an extra day
-of additional delay without any benefit that I can really perceive.
-(unless someone like me keeps manually cancelling the jobs all the time)
----
- nixos/lib/testing/default.nix | 16 +++++++++-------
- nixos/lib/testing/meta.nix    |  4 +++-
- 2 files changed, 12 insertions(+), 8 deletions(-)
+Manual backport of https://github.com/NixOS/nixpkgs/pull/393764
 
-diff --git a/nixos/lib/testing/default.nix b/nixos/lib/testing/default.nix
-index 7fdd454c22b8..7d511619e32d 100644
---- a/nixos/lib/testing/default.nix
-+++ b/nixos/lib/testing/default.nix
-@@ -9,13 +9,15 @@ let
-     };
-   runTest =
-     module:
--    (evalTest (
--      { config, ... }:
--      {
--        imports = [ module ];
--        result = config.test;
--      }
--    )).config.result;
-+    # Infra issue: virtualization on darwin doesn't seem to work yet.
-+    lib.addMetaAttrs { hydraPlatforms = lib.platforms.linux; }
-+      (evalTest (
-+        { config, ... }:
-+        {
-+          imports = [ module ];
-+          result = config.test;
-+        }
-+      )).config.result;
- 
-   testModules = [
-     ./call-test.nix
-diff --git a/nixos/lib/testing/meta.nix b/nixos/lib/testing/meta.nix
-index 0a4c89ed4b06..6c6cfc49f141 100644
---- a/nixos/lib/testing/meta.nix
-+++ b/nixos/lib/testing/meta.nix
-@@ -36,7 +36,9 @@ in
-           };
-           platforms = lib.mkOption {
-             type = types.listOf types.raw;
--            default = lib.platforms.linux ++ lib.platforms.darwin;
-+            # darwin could be added, but it would add VM tests that don't work on Hydra.nixos.org (so far)
-+            # see https://github.com/NixOS/nixpkgs/pull/303597#issuecomment-2128782362
-+            default = lib.platforms.linux;
-             description = ''
-               Sets the [`meta.platforms`](https://nixos.org/manual/nixpkgs/stable/#var-meta-platforms) attribute on the [{option}`test`](#test-opt-test) derivation.
-             '';
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393978
+base-commit: 61897a5318d1b43b7790915e9c13b23f4cd4f688

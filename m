@@ -1,27 +1,22 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoTarball: drop
-Date: Fri, 28 Mar 2025 16:40:00 +0000
-Message-ID: <394012.rc2019002914@nixpkgs.nixlore.dev>
-In-Reply-To: <394012.rc2018748014@nixpkgs.nixlore.dev>
-References: <394012@nixpkgs.nixlore.dev> <394012.rc2018748014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmagnet: 0.9.5 -> 0.10.0
+Date: Fri, 28 Mar 2025 16:41:54 +0000
+Message-ID: <393985.rc2019006222@nixpkgs.nixlore.dev>
+In-Reply-To: <393985.rc2018999244@nixpkgs.nixlore.dev>
+References: <393985@nixpkgs.nixlore.dev> <393985.rc2018999244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394012#discussion_r2019002914
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393985#discussion_r2019006222
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-> @@ -50,7 +49,7 @@ lib.extendMkDerivation {
->        cargoDepsHook ? "",
->        buildType ? "release",
->        meta ? { },
-> -      useFetchCargoVendor ? false,
-> +      useFetchCargoVendor ? true,
+> diff --git a/pkgs/by-name/bi/bitmagnet/package.nix b/pkgs/by-name/bi/bitmagnet/package.nix
+> @@ -1,22 +1,22 @@
+>  {
+>    lib,
+> -  buildGo122Module, # builds, but does not start on 1.23
+> +  buildGo123Module,
 
-Oh, you meant in the shell script and not at eval time.
-
-You were thinking about putting the warning into fetchCargoVendor's output logs so when the default changes, and people start unexpectedly using fetchCargoVendor, they will see that it's a known problem.
-
-Putting a warning into fetchCargoTarball as well could also help somewhat when backporting.
+See [this section in `pkgs/by-name/README.md`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md#changing-implicit-attribute-defaults).

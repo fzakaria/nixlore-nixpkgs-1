@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantarell-fonts: update outputHash
-Date: Fri, 28 Mar 2025 09:09:49 +0000
-Message-ID: <393914.r2724763109@nixpkgs.nixlore.dev>
-In-Reply-To: <393914@nixpkgs.nixlore.dev>
-References: <393914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 7.26.0 -> 8.1.1
+Date: Fri, 28 Mar 2025 09:10:21 +0000
+Message-ID: <393676.c2760628069@nixpkgs.nixlore.dev>
+In-Reply-To: <393676@nixpkgs.nixlore.dev>
+References: <393676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393914#pullrequestreview-2724763109
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393676#issuecomment-2760628069
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+version 8.1.1 is available

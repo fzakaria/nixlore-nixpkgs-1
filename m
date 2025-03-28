@@ -1,23 +1,56 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoTarball: drop
-Date: Fri, 28 Mar 2025 14:04:38 +0000
-Message-ID: <394012.rc2018748014@nixpkgs.nixlore.dev>
-In-Reply-To: <394012.patch.7cf0473ccda2@nixpkgs.nixlore.dev>
-References: <394012@nixpkgs.nixlore.dev> <394012.patch.7cf0473ccda2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flint3: 3.1.2 -> 3.2.1
+Date: Fri, 28 Mar 2025 14:05:13 +0000
+Message-ID: <394002.c2761468627@nixpkgs.nixlore.dev>
+In-Reply-To: <394002@nixpkgs.nixlore.dev>
+References: <394002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394012#discussion_r2018748014
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394002#issuecomment-2761468627
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/build-rust-package/default.nix b/pkgs/build-support/rust/build-rust-package/default.nix
-> @@ -50,7 +49,7 @@ lib.extendMkDerivation {
->        cargoDepsHook ? "",
->        buildType ? "release",
->        meta ? { },
-> -      useFetchCargoVendor ? false,
-> +      useFetchCargoVendor ? true,
+## `nixpkgs-review` result
 
-I was thinking we'd go a release cycle requiring this to be set, so that it's not possible to silently end up with broken FODs.  Will accidentally keeping a `fetchCargoTarball` hash around result in a broken build, at least?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394002`
+
+---
+### `x86_64-linux`
+
+  :x: 18 packages failed to build:
+
+- cantor
+- framac
+- ikos
+- jasmin-compiler
+- jasmin-compiler.bin
+- jasmin-compiler.lib
+- labplot
+- mopsa (mopsa.bin, ocamlPackages.mopsa.bin)
+- ocamlPackages.apron
+- ocamlPackages.apron.dev
+- ocamlPackages.elina
+- ocamlPackages.mopsa
+- polymake
+- pplite
+- s7
+- sage
+- sageWithDoc
+- singular
+
+  :white_check_mark: 10 packages built:
+
+- flint3
+- msolve
+- normaliz
+- normaliz.dev
+- normaliz.lib
+- python312Packages.symengine
+- python312Packages.symengine.dist
+- python313Packages.symengine
+- python313Packages.symengine.dist
+- symengine

@@ -1,15 +1,17 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "pyluyten" <pyluyten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantarell-fonts: update outputHash
-Date: Fri, 28 Mar 2025 10:24:07 +0000
-Message-ID: <393914.c2760846712@nixpkgs.nixlore.dev>
-In-Reply-To: <393914@nixpkgs.nixlore.dev>
-References: <393914@nixpkgs.nixlore.dev>
+Subject: Re: NGINX: Add RATE LIMITING
+Date: Fri, 28 Mar 2025 10:24:09 +0000
+Message-ID: <393921.c2760846791@nixpkgs.nixlore.dev>
+In-Reply-To: <393921@nixpkgs.nixlore.dev>
+References: <393921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393914#issuecomment-2760846712
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393921#issuecomment-2760846791
+X-GitHub-Login: pyluyten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@raboof please clarify what you mean. This package is not referenced in regreet's derivation. Is it a transitive dependency?
+Ok so the proper fix could be to have some instructions in the wiki, because there are 211 services.nginx options =)
+
+I proposed a start for https://nixos.wiki/wiki/Nginx#Extra_config , I would probably have found my way with this. I hope it will help others.

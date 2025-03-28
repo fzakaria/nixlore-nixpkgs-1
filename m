@@ -1,26 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] homepage-dashboard: 1.0.4 -> 1.1.1
-Date: Fri, 28 Mar 2025 10:37:46 +0000
-Message-ID: <393956.c2760919846@nixpkgs.nixlore.dev>
-In-Reply-To: <393956@nixpkgs.nixlore.dev>
-References: <393956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.178.5 -> 0.179.3
+Date: Fri, 28 Mar 2025 10:37:48 +0000
+Message-ID: <393955.r2725045616@nixpkgs.nixlore.dev>
+In-Reply-To: <393955@nixpkgs.nixlore.dev>
+References: <393955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393956#issuecomment-2760919846
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393955#pullrequestreview-2725045616
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM, feel free to report successful building on the different platforms.
 
-Command: `nixpkgs-review pr 393956`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- homepage-dashboard
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

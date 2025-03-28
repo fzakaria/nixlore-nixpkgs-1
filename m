@@ -1,17 +1,61 @@
-From: "steve-chavez" <steve-chavez@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgrest: init module
-Date: Fri, 28 Mar 2025 18:16:15 +0000
-Message-ID: <394041.c2762104471@nixpkgs.nixlore.dev>
-In-Reply-To: <394041@nixpkgs.nixlore.dev>
-References: <394041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.ibis-framework: 9.5.0 -> 10.4.0
+Date: Fri, 28 Mar 2025 18:18:21 +0000
+Message-ID: <394048.c2762108628@nixpkgs.nixlore.dev>
+In-Reply-To: <394048@nixpkgs.nixlore.dev>
+References: <394048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394041#issuecomment-2762104471
-X-GitHub-Login: steve-chavez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394048#issuecomment-2762108628
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> PostgREST supports [loading parts of the configuration from the database](https://docs.postgrest.org/en/stable/references/configuration.html#in-database-configuration). This is enabled by default. I wonder whether we should override the default, to have users opt-in to non-nix config intentionally.
+## `nixpkgs-review` result
 
-Agree, it should be opt-in. Otherwise it would be very surprising behavior for NixOS users.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 394048`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/14134539464
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.ibis-framework
+- python312Packages.ibis-framework.dist
+- python313Packages.ibis-framework
+- python313Packages.ibis-framework.dist

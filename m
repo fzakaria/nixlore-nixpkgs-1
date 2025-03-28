@@ -1,36 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] liblscp: 1.0.0 -> 1.0.1
-Date: Fri, 28 Mar 2025 13:02:51 +0000
-Message-ID: <393998.patch.d75f7b2959f8@nixpkgs.nixlore.dev>
-In-Reply-To: <393998@nixpkgs.nixlore.dev>
-References: <393998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: 7.34 -> 7.35
+Date: Fri, 28 Mar 2025 13:03:58 +0000
+Message-ID: <393610.c2761308487@nixpkgs.nixlore.dev>
+In-Reply-To: <393610@nixpkgs.nixlore.dev>
+References: <393610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393998/commits/d75f7b2959f8c6ca463e9e630ecee12e823adab5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393610#issuecomment-2761308487
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/liblscp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/li/liblscp/package.nix b/pkgs/by-name/li/liblscp/package.nix
-index 97c48cfa2ca2..daea8f6fc48a 100644
---- a/pkgs/by-name/li/liblscp/package.nix
-+++ b/pkgs/by-name/li/liblscp/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "liblscp";
--  version = "1.0.0";
-+  version = "1.0.1";
- 
-   src = fetchurl {
-     url = "https://download.linuxsampler.org/packages/${pname}-${version}.tar.gz";
--    sha256 = "sha256-ZaPfB3Veg1YCBHieoK9fFqL0tB4PiNsY81oJmn2rd/I=";
-+    sha256 = "sha256-21SjPA5emMRKEQIukhg7r3uXfnByEpNkGhCepNu09sc=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393610`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- reaper

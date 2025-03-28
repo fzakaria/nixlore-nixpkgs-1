@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ggshield: 1.37.0 -> 1.38.0
-Date: Fri, 28 Mar 2025 05:56:52 +0000
-Message-ID: <393838.c2760281171@nixpkgs.nixlore.dev>
-In-Reply-To: <393838@nixpkgs.nixlore.dev>
-References: <393838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-03-23 -> 2025-03-27
+Date: Fri, 28 Mar 2025 05:56:56 +0000
+Message-ID: <393831.c2760281369@nixpkgs.nixlore.dev>
+In-Reply-To: <393831@nixpkgs.nixlore.dev>
+References: <393831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393838#issuecomment-2760281171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393831#issuecomment-2760281369
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393838`
+Command: `nixpkgs-review pr 393831`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- ggshield
-- ggshield.dist
+- exploitdb

@@ -1,17 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking bug for code-cursor 0.45.14 -> current
-Date: Fri, 28 Mar 2025 16:17:54 +0000
-Message-ID: <392555.c2761826841@nixpkgs.nixlore.dev>
-In-Reply-To: <392555@nixpkgs.nixlore.dev>
-References: <392555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud-notify_push: add nextcloud-setup
+Date: Fri, 28 Mar 2025 16:29:02 +0000
+Message-ID: <392226.r2726083285@nixpkgs.nixlore.dev>
+In-Reply-To: <392226@nixpkgs.nixlore.dev>
+References: <392226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392555#issuecomment-2761826841
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392226#pullrequestreview-2726083285
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Tried with 47.9 and works fine!
+Approved.
 
-I'd love if Cursor also released 47.9 on Darwin so I could just release it.
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

@@ -1,15 +1,28 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: k3s: containerd crashes "failed to recover state: failed to get metadata for stored sandbox"
-Date: Fri, 28 Mar 2025 09:21:43 +0000
-Message-ID: <391969.c2760665063@nixpkgs.nixlore.dev>
-In-Reply-To: <391969@nixpkgs.nixlore.dev>
-References: <391969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] normaliz: migrate to flint3
+Date: Fri, 28 Mar 2025 09:35:53 +0000
+Message-ID: <391815.c2760718905@nixpkgs.nixlore.dev>
+In-Reply-To: <391815@nixpkgs.nixlore.dev>
+References: <391815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391969#issuecomment-2760665063
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391815#issuecomment-2760718905
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/393941 updates k3s to the latest releases. This will also bump containerd to 2.0.4 for `k3s_1_31` & `k3s_1_32` and resolve this issue.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391815`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- normaliz
+- normaliz.dev
+- normaliz.lib

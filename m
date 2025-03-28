@@ -1,37 +1,35 @@
 From: "Omar Jatoi" <git@omarjatoi.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] scala: 3.3.4 -> 3.3.5
-Date: Fri, 28 Mar 2025 13:13:07 +0000
-Message-ID: <394000.patch.b6f322c419ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] scala-next: 3.6.3 -> 3.6.4
+Date: Fri, 28 Mar 2025 13:13:08 +0000
+Message-ID: <394000.patch.112e7ced3374@nixpkgs.nixlore.dev>
 In-Reply-To: <394000@nixpkgs.nixlore.dev>
 References: <394000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394000/commits/b6f322c419adff44ddfb4cb859356a47012937ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394000/commits/112e7ced337482a97838c0f5b1ce046656fbe298
 X-GitHub-Login: omarjatoi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/scala/bare.nix | 4 ++--
+ pkgs/by-name/sc/scala-next/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/compilers/scala/bare.nix b/pkgs/development/compilers/scala/bare.nix
-index 51e156312e24..d3e79fdde206 100644
---- a/pkgs/development/compilers/scala/bare.nix
-+++ b/pkgs/development/compilers/scala/bare.nix
-@@ -8,12 +8,12 @@
- }:
+diff --git a/pkgs/by-name/sc/scala-next/package.nix b/pkgs/by-name/sc/scala-next/package.nix
+index 093bdac0b6e2..d43b3d0a184d 100644
+--- a/pkgs/by-name/sc/scala-next/package.nix
++++ b/pkgs/by-name/sc/scala-next/package.nix
+@@ -1,10 +1,10 @@
+ { scala, fetchurl }:
  
- stdenv.mkDerivation (finalAttrs: {
--  version = "3.3.4";
-+  version = "3.3.5";
-   pname = "scala-bare";
- 
+ scala.bare.overrideAttrs (oldAttrs: {
+-  version = "3.6.3";
++  version = "3.6.4";
+   pname = "scala-next";
    src = fetchurl {
-     url = "https://github.com/scala/scala3/releases/download/${finalAttrs.version}/scala3-${finalAttrs.version}.tar.gz";
--    hash = "sha256-/Q7KKe8fbEGHS2cR57ZRTx3Hw4fAh3QvuHP25yCWN3A=";
-+    hash = "sha256-JVQG16L0/3RbahJc+FDz6pazTyb5vnxqP4272l0TalI=";
+     inherit (oldAttrs.src) url;
+-    hash = "sha256-I+PYPSRLS8Q0SJ/BEAoFwB7EcFERZpN5pGcD5cGwlNU=";
++    hash = "sha256-I8Jpq/aelCJyAZzvNq5/QbfdD0Mk5mPuzTDxVdkIxKU=";
    };
- 
-   propagatedBuildInputs = [
+ })

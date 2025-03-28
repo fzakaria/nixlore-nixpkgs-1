@@ -1,17 +1,27 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: gpsd (socket path)
-Date: Fri, 28 Mar 2025 10:32:33 +0000
-Message-ID: <393480.c2760897694@nixpkgs.nixlore.dev>
-In-Reply-To: <393480@nixpkgs.nixlore.dev>
-References: <393480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nextcloud: add maintainer team, update docs about maintainership of apps
+Date: Fri, 28 Mar 2025 10:38:07 +0000
+Message-ID: <393069.rc2018361797@nixpkgs.nixlore.dev>
+In-Reply-To: <393069.rc2012021360@nixpkgs.nixlore.dev>
+References: <393069@nixpkgs.nixlore.dev> <393069.rc2012021360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393480#issuecomment-2760897694
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393069#discussion_r2018361797
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @raboof,
+> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+> @@ -858,6 +858,18 @@ with lib.maintainers;
+> [...]
+>  
+> +  nextcloud = {
+> +    members = [
+> +      bachp
+> +      britter
+> +      dotlambda
+> +      ma27
+> +    ];
 
-I'd love to take a shot at this issue as part of my Outreachy contribution! I'm new to Nix, but I've been diving in to learn more. I’ve also made some contributions to ngipkgs [here](https://github.com/ngi-nix/ngipkgs/issues?q=is:pr+author:3pleX-dev)
+Yes, I'll do that :)

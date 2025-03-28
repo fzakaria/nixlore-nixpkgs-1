@@ -1,27 +1,24 @@
-From: "imsuck" <imsuck@users.noreply.github.com>
+From: "orangecms" <orangecms@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mouseless: init at 0.2.0
-Date: Fri, 28 Mar 2025 01:04:21 +0000
-Message-ID: <393066.rc2017775106@nixpkgs.nixlore.dev>
-In-Reply-To: <393066.rc2012099180@nixpkgs.nixlore.dev>
-References: <393066@nixpkgs.nixlore.dev> <393066.rc2012099180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xrock: init at 1.1.2
+Date: Fri, 28 Mar 2025 01:06:05 +0000
+Message-ID: <393275.r2724028768@nixpkgs.nixlore.dev>
+In-Reply-To: <393275@nixpkgs.nixlore.dev>
+References: <393275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393066#discussion_r2017775106
-X-GitHub-Login: imsuck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393275#pullrequestreview-2724028768
+X-GitHub-Login: orangecms
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mouseless/package.nix b/pkgs/by-name/mo/mouseless/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    owner = "jbensmann";
-> +    repo = "mouseless";
-> +    rev = "v${version}";
-> +    hash = "sha256-iDSTV2ugvHoBuQWmMg2ILXP/Mlt7eq5B2dVaB0jwJOE=";
-> +  };
-> +
-> +  meta = with lib; {
-> +    description = "A replacement for the mouse in Linux";
+Approved.
 
-Ah thank you.
+A really nice tool, good to have! 🥳
+
+How is it with udev rules? The AUR package installs them:
+https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=xrock
+
+no idea what the mechanism would be in Nix though
+
+Reviewed-by: orangecms <orangecms@users.noreply.github.com>

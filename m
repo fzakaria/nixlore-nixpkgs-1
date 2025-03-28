@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] insomnia: 10.2.0 -> 11.0.0
-Date: Fri, 28 Mar 2025 19:07:52 +0000
-Message-ID: <392900.merged.1743188872@nixpkgs.nixlore.dev>
-In-Reply-To: <392900@nixpkgs.nixlore.dev>
-References: <392900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/bitbox-bridge: init
+Date: Fri, 28 Mar 2025 19:19:47 +0000
+Message-ID: <392817.merged.1743189587@nixpkgs.nixlore.dev>
+In-Reply-To: <392817@nixpkgs.nixlore.dev>
+References: <392817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392900
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392817
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1c19904a156c0a348a3254469826e162d156be42.
+Merged into master as b20f3289080f25e2ffbff8289a7454d8f3c40a4d.

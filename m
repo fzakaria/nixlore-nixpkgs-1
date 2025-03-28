@@ -1,90 +1,54 @@
-From: "daspk04" <dpratyush.k@gmail.com>
+From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lakectl: init at 1.53.0
-Date: Fri, 28 Mar 2025 02:20:27 +0000
-Message-ID: <393887.patch.00ed38498c30@nixpkgs.nixlore.dev>
-In-Reply-To: <393887@nixpkgs.nixlore.dev>
-References: <393887@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freetube: 0.23.2 -> 0.23.3
+Date: Fri, 28 Mar 2025 02:28:37 +0000
+Message-ID: <393888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393887/commits/00ed38498c30042e7ad9e0a90d1d1e93b26d618e
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393888
+X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3ac09bba3d7d8e7c00a5115fb1632da990643a23)
----
- pkgs/by-name/la/lakectl/package.nix | 64 +++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/la/lakectl/package.nix
+Changelog: https://github.com/FreeTubeApp/FreeTube/releases/tag/v0.23.3-beta
+Diff: https://github.com/FreeTubeApp/FreeTube/compare/v0.23.2-beta...v0.23.3-beta
 
-diff --git a/pkgs/by-name/la/lakectl/package.nix b/pkgs/by-name/la/lakectl/package.nix
-new file mode 100644
-index 000000000000..2af3a75b7672
---- /dev/null
-+++ b/pkgs/by-name/la/lakectl/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "lakectl";
-+  version = "1.53.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "treeverse";
-+    repo = "lakeFS";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-AYFhkwnlK8RU/HPemJkoZiJ1DCSszIFybJRsUIGhs4g=";
-+  };
-+
-+  subPackages = [ "cmd/lakectl" ];
-+  proxyVendor = true;
-+  vendorHash = "sha256-p5eHkVbUrcSC4i+R/HGh2nSTIWVkFNiN+TVh10rdWqs=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/treeverse/lakefs/pkg/version.Version=${finalAttrs.version}"
-+  ];
-+
-+  preBuild = ''
-+    go generate ./pkg/api/apigen ./pkg/auth
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  # custom version test for install phase,
-+  # versionCheckHook doesn't work as it expects only version to be returned as output, here it's a string with version
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    versionOutput=$($out/bin/lakectl --version)
-+    echo "Version output: $versionOutput"
-+    if [[ "$versionOutput" == *"lakectl version: ${finalAttrs.version}"* ]]; then
-+      echo "Version check passed!"
-+    else
-+      echo "Version check failed!"
-+      echo "Expected version: 'lakectl version: ${finalAttrs.version}'"
-+      echo "Got version: $versionOutput"
-+      exit 1
-+    fi
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Command line tool for LakeFS";
-+    homepage = "https://docs.lakefs.io/reference/cli.html";
-+    changelog = "https://github.com/treeverse/lakeFS/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ daspk04 ];
-+    mainProgram = "lakectl";
-+  };
-+})
+Resolves #393852
+
+Tag is not available yet, so I used rev.
+If you want to wait for the tag and you have permission,
+please close this :)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393888
+base-commit: dc52ceb7eb870dd0c852cb9a4c5e96d313a1e296

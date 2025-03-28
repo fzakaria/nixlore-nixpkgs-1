@@ -1,43 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procs: 0.14.9 -> 0.14.10
-Date: Fri, 28 Mar 2025 08:07:27 +0000
-Message-ID: <393924.patch.b223291ddb07@nixpkgs.nixlore.dev>
-In-Reply-To: <393924@nixpkgs.nixlore.dev>
-References: <393924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/importNpmLock.buildNodeModules: Add note regarding package-lock-only
+Date: Fri, 28 Mar 2025 08:08:19 +0000
+Message-ID: <393699.rc2018109451@nixpkgs.nixlore.dev>
+In-Reply-To: <393699.patch.6900384c1bd2@nixpkgs.nixlore.dev>
+References: <393699@nixpkgs.nixlore.dev> <393699.patch.6900384c1bd2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393924/commits/b223291ddb07d73989b43f22273433bcc9521cf2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393699#discussion_r2018109451
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/procs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+> @@ -369,6 +369,12 @@ pkgs.mkShell {
+>  ```
+>  will create a development shell where a `node_modules` directory is created & packages symlinked to the Nix store when activated.
+>  
+> +:::{.note}
+> +Commands like `npm install` & `npm add` that writes packages & executables needs to be used with `--package-lock-only`.
 
-diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
-index b8babd1f5abd..0d88e175a8d5 100644
---- a/pkgs/tools/admin/procs/default.nix
-+++ b/pkgs/tools/admin/procs/default.nix
-@@ -2,17 +2,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "procs";
--  version = "0.14.9";
-+  version = "0.14.10";
- 
-   src = fetchFromGitHub {
-     owner = "dalance";
-     repo = "procs";
-     rev = "v${version}";
--    hash = "sha256-lm9bGu2AIVulVBcMzEpxxek5g6ajQmBENHeHV210g0k=";
-+    hash = "sha256-+qY0BG3XNCm5vm5W6VX4a0JWCb4JSat/oK9GLXRis/M=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-bV59m59vEGvPYctD2pTPspH9zxSV2xg9J0QDGnXPUUA=";
-+  cargoHash = "sha256-/y+9EA3PhyI5iqg2wM0ny41nBDJiKnsjvbmPfCe5RJk=";
- 
-   nativeBuildInputs = [ installShellFiles ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ rustPlatform.bindgenHook ];
+```suggestion
+Commands like `npm install` & `npm add` that writes packages & executables needs to be used with `--package-lock-only`.
+
+This means `npm` installs dependencies by writing into `package-lock.json` without modifying the `node_modules` folder. Installation happens through reloading the devShell.
+This might be best practice since it gives the `nix shell` virtually exclusive ownership over your `node_modules` folder.
+```

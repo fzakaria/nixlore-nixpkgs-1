@@ -1,26 +1,27 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] prometheus-tibber-exporter: init at 3.10.0
-Date: Fri, 28 Mar 2025 07:23:56 +0000
-Message-ID: <393912.c2760426256@nixpkgs.nixlore.dev>
-In-Reply-To: <393912@nixpkgs.nixlore.dev>
-References: <393912@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 07:24:01 +0000
+Message-ID: <393912.rc2018052919@nixpkgs.nixlore.dev>
+In-Reply-To: <393912.patch.d9ef5c53e38b@nixpkgs.nixlore.dev>
+References: <393912@nixpkgs.nixlore.dev> <393912.patch.d9ef5c53e38b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393912#issuecomment-2760426256
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393912#discussion_r2018052919
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix b/pkgs/by-name/pr/prometheus-tibber-exporter/package.nix
+> @@ -0,0 +1,49 @@
+> [...]
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/prometheus/common/version.Version=${finalAttrs.version}"
+> +    "-X github.com/prometheus/common/version.Revision=${finalAttrs.src.tag}"
+> +    "-X github.com/prometheus/common/version.Branch=master"
+> +    "-X github.com/prometheus/common/version.BuildUser=nix@nixpkgs"
+> +    "-X github.com/prometheus/common/version.BuildDate=1970-01-01T00:00:00Z" # needed for reproduceable binary
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393912`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-tibber-exporter
+I think you can use an env. var. for that: `SOURCE_DATE_EPOCH` (to be tested).

@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pykrige: init at 1.7.2
-Date: Fri, 28 Mar 2025 08:38:14 +0000
-Message-ID: <391955.c2760561026@nixpkgs.nixlore.dev>
-In-Reply-To: <391955@nixpkgs.nixlore.dev>
-References: <391955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.macos: init at 7.0.0
+Date: Fri, 28 Mar 2025 09:02:05 +0000
+Message-ID: <391656.rc2018185909@nixpkgs.nixlore.dev>
+In-Reply-To: <391656.patch.dff803157e8f@nixpkgs.nixlore.dev>
+References: <391656@nixpkgs.nixlore.dev> <391656.patch.dff803157e8f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391955#issuecomment-2760561026
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391656#discussion_r2018185909
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/shells/fish/plugins/macos.nix b/pkgs/shells/fish/plugins/macos.nix
+> @@ -0,0 +1,24 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "halostatue";
+> +    repo = "fish-macos";
+> +    tag = "v${version}";
+> +    hash = "sha256-o5VBeoA62KRDcnJXdXzllF1FMaSLMW1rxhaRC4rzWrg=";
+> +  };
+> +
+> +  meta = with lib; {
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5329
+```suggestion
+  meta = {
+```

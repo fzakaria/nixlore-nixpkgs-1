@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picolisp: fix darwin build
-Date: Thu, 27 Mar 2025 10:50:16 +0000
-Message-ID: <385459.merged.1743072616@nixpkgs.nixlore.dev>
-In-Reply-To: <385459@nixpkgs.nixlore.dev>
-References: <385459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] touche-driver: init at 0.1.2
+Date: Fri, 28 Mar 2025 01:05:19 +0000
+Message-ID: <385125.rc2017775597@nixpkgs.nixlore.dev>
+In-Reply-To: <385125.patch.e4017178521b@nixpkgs.nixlore.dev>
+References: <385125@nixpkgs.nixlore.dev> <385125.patch.e4017178521b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385459
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385125#discussion_r2017775597
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec4afb294101f00f5f5383f0c3525a9ee26eeaab.
+> diff --git a/pkgs/by-name/to/touche-driver/package.nix b/pkgs/by-name/to/touche-driver/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  pkg-config,
+> +  systemd,
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "touche-driver";
+> +  version = "0.1.2";
+> +
+> +  useFetchCargoVendor = true;
+
+this should be next to `cargoHash`

@@ -1,48 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Squawkykaka" <Squawkykaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pytorch-pfn-extras: 0.8.1 -> 0.8.2
-Date: Fri, 28 Mar 2025 04:35:11 +0000
-Message-ID: <393896.patch.01768cf6ca9d@nixpkgs.nixlore.dev>
-In-Reply-To: <393896@nixpkgs.nixlore.dev>
-References: <393896@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Add pakku at v1.0.0
+Date: Fri, 28 Mar 2025 04:38:26 +0000
+Message-ID: <393897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393896/commits/01768cf6ca9d7c93714f7adee8ad8c9d8e2c3b23
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393897
+X-GitHub-Login: Squawkykaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pytorch-pfn-extras/default.nix           | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This PR adds [Pakku](https://github.com/juraj-hrivnak/Pakku) to nixpkgs. Pakku is a multi-platform mod manager for minecraft.
 
-diff --git a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
-index 2c63c289766e..29c448e963ba 100644
---- a/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
-+++ b/pkgs/development/python-modules/pytorch-pfn-extras/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "pytorch-pfn-extras";
--  version = "0.8.1";
-+  version = "0.8.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pfnet";
-     repo = "pytorch-pfn-extras";
-     tag = "v${version}";
--    hash = "sha256-6KHVsUHN2KDKAaMdhBpZgTq0XILWUsHJPgeRD0m9m20=";
-+    hash = "sha256-FQwCdn9zUWHyUYAGHPNxQXN7O0bSLBHJrByxzCxUtio=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -113,7 +113,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Supplementary components to accelerate research and development in PyTorch";
-     homepage = "https://github.com/pfnet/pytorch-pfn-extras";
--    changelog = "https://github.com/pfnet/pytorch-pfn-extras/releases/tag/v${version}";
-+    changelog = "https://github.com/pfnet/pytorch-pfn-extras/releases/tag/${src.tag}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ samuela ];
-   };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393897
+base-commit: d2c98293660ca32b5e3a3ee9510e0dcb26b787ef

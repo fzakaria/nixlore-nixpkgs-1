@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.json-repair: 0.39.1 -> 0.40.0
-Date: Fri, 28 Mar 2025 19:15:39 +0000
-Message-ID: <394049.merged.1743189339@nixpkgs.nixlore.dev>
-In-Reply-To: <394049@nixpkgs.nixlore.dev>
-References: <394049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualisation: add contents setting to googleComputeImage
+Date: Fri, 28 Mar 2025 19:16:21 +0000
+Message-ID: <393749.c2762225714@nixpkgs.nixlore.dev>
+In-Reply-To: <393749@nixpkgs.nixlore.dev>
+References: <393749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394049
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393749#issuecomment-2762225714
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7425878f32ec121a1f816605cc888d99af00cc56.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5331

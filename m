@@ -1,43 +1,59 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/20] mago: 0.20.2 -> 0.22.1
-Date: Fri, 28 Mar 2025 06:28:45 +0000
-Message-ID: <393904.patch.3b4501632663@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/20] aaaaxy: 1.6.0 -> 1.6.64
+Date: Fri, 28 Mar 2025 06:28:46 +0000
+Message-ID: <393904.patch.ad61a0528981@nixpkgs.nixlore.dev>
 In-Reply-To: <393904@nixpkgs.nixlore.dev>
 References: <393904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393904/commits/3b45016326631537c9a177456177da424b5b5c29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393904/commits/ad61a052898158d37dba31408b580cc074240176
 X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mago/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/divVerent/aaaaxy/compare/v1.6.0...v1.6.64
 
-diff --git a/pkgs/by-name/ma/mago/package.nix b/pkgs/by-name/ma/mago/package.nix
-index d4003bc7914f..af8bc1189280 100644
---- a/pkgs/by-name/ma/mago/package.nix
-+++ b/pkgs/by-name/ma/mago/package.nix
-@@ -10,17 +10,17 @@
+Add missing command to nativebuildinputs
+---
+ pkgs/by-name/aa/aaaaxy/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/aa/aaaaxy/package.nix b/pkgs/by-name/aa/aaaaxy/package.nix
+index 68b8117e61b1..6ac9ace5603f 100644
+--- a/pkgs/by-name/aa/aaaaxy/package.nix
++++ b/pkgs/by-name/aa/aaaaxy/package.nix
+@@ -17,21 +17,22 @@
+   advancecomp,
+   makeWrapper,
+   nixosTests,
++  strip-nondeterminism,
+ }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "mago";
--  version = "0.20.2";
-+  version = "0.22.1";
+ buildGoModule rec {
+   pname = "aaaaxy";
+-  version = "1.6.0";
++  version = "1.6.64";
  
    src = fetchFromGitHub {
-     owner = "carthage-software";
-     repo = "mago";
-     tag = version;
--    hash = "sha256-XRPP57ylTLodOCzRTLO1IXLq9Yuk/vkDovSlMcushy0=";
-+    hash = "sha256-Zc6DTqIVU4shmZ9csg4nzwjn7ut/D6FrBXATQqwHI8o=";
+     owner = "divVerent";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-WQcvvNG4EM3XJbjAu0iBIm7+51/fufj2td+QESZkOuI=";
++    hash = "sha256-0geit1ZDsNOPhpdmOeT1xSnQ3oitMiMY14zoGG8hsGU=";
+     fetchSubmodules = true;
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Mlxs0ApYOOHNYEt2AWuOixLqBJrJ/++Gy+EFGsb9wKM=";
-+  cargoHash = "sha256-wppfZNsAFzXMJzcIOHL8Lj2FCgPp/i/TZcHP4VYsGCk=";
+-  vendorHash = "sha256-ZL6jqsAbxHKX6wVTrDNsSRlYtcSuKubpFFjEgiVWCSY=";
++  vendorHash = "sha256-1osdAkUMmkBoLpKhoESUh2URMi3OYhLfRs+N9fDnnKQ=";
  
-   env = {
-     # Get openssl-sys to use pkg-config
+   buildInputs = [
+     alsa-lib
+@@ -51,6 +52,7 @@ buildGoModule rec {
+     zip
+     advancecomp
+     makeWrapper
++    strip-nondeterminism
+   ];
+ 
+   outputs = [

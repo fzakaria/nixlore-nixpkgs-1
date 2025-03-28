@@ -1,32 +1,49 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/selfoss: pin to php83
-Date: Fri, 28 Mar 2025 21:29:40 +0000
-Message-ID: <394112.patch.90a0f3874f32@nixpkgs.nixlore.dev>
-In-Reply-To: <394112@nixpkgs.nixlore.dev>
-References: <394112@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.legacy-cgi: 2.6.2 -> 2.6.3
+Date: Fri, 28 Mar 2025 21:32:13 +0000
+Message-ID: <394113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394112/commits/90a0f3874f32dd3d2ebacfab52ca830da9ed40f2
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394113
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/394112#pullrequestreview-2726857849
----
- nixos/modules/services/web-apps/selfoss.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Diff: https://github.com/jackrosenthal/legacy-cgi/compare/refs/tags/v2.6.2...v2.6.3
 
-diff --git a/nixos/modules/services/web-apps/selfoss.nix b/nixos/modules/services/web-apps/selfoss.nix
-index 81701f2cc001..47ca75f00794 100644
---- a/nixos/modules/services/web-apps/selfoss.nix
-+++ b/nixos/modules/services/web-apps/selfoss.nix
-@@ -158,7 +158,7 @@ in
- 
-     systemd.services.selfoss-update = {
-       serviceConfig = {
--        ExecStart = "${pkgs.php}/bin/php ${dataDir}/cliupdate.php";
-+        ExecStart = "${pkgs.php83}/bin/php ${dataDir}/cliupdate.php";
-         User = "${cfg.user}";
-       };
-       startAt = "hourly";
+Changelog: https://github.com/jackrosenthal/legacy-cgi/releases/tag/v2.6.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394113
+base-commit: e754a850f3581df32288dd522c844cc6262f1e0d

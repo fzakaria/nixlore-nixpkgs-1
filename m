@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-python-client: 0.24.0 -> 0.24.2
-Date: Fri, 28 Mar 2025 11:35:46 +0000
-Message-ID: <392866.merged.1743161746@nixpkgs.nixlore.dev>
-In-Reply-To: <392866@nixpkgs.nixlore.dev>
-References: <392866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] insomnia: 10.2.0 -> 11.0.0
+Date: Fri, 28 Mar 2025 11:36:16 +0000
+Message-ID: <392900.r2725245410@nixpkgs.nixlore.dev>
+In-Reply-To: <392900@nixpkgs.nixlore.dev>
+References: <392900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392866
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392900#pullrequestreview-2725245410
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cb9ab7f73fa7507f91532d31e5f830959396863e.
+Approved.
+
+Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>

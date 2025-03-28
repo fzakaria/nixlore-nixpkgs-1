@@ -1,8 +1,8 @@
 From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lunatic: 0.13.2 -> 0.13.2-unstable-2024-03-18, fix build
-Date: Fri, 28 Mar 2025 23:00:14 +0000
-Message-ID: <394134.reopened.1743202814@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 23:01:28 +0000
+Message-ID: <394134.closed.1743202888@nixpkgs.nixlore.dev>
 In-Reply-To: <394134@nixpkgs.nixlore.dev>
 References: <394134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed without merging.

@@ -1,27 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fastapi-dls: init
-Date: Fri, 28 Mar 2025 16:00:19 +0000
-Message-ID: <358647.rc2018939078@nixpkgs.nixlore.dev>
-In-Reply-To: <358647.rc2015139486@nixpkgs.nixlore.dev>
-References: <358647@nixpkgs.nixlore.dev> <358647.rc2015139486@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 16:04:00 +0000
+Message-ID: <358647.rc2018944488@nixpkgs.nixlore.dev>
+In-Reply-To: <358647.rc1874818547@nixpkgs.nixlore.dev>
+References: <358647@nixpkgs.nixlore.dev> <358647.rc1874818547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358647#discussion_r2018939078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358647#discussion_r2018944488
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/fastapi-dls.nix b/nixos/modules/services/misc/fastapi-dls.nix
-> @@ -0,0 +1,102 @@
+> diff --git a/pkgs/by-name/fa/fastapi-dls/package.nix b/pkgs/by-name/fa/fastapi-dls/package.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +  config,
-> +  lib,
-> +  pkgs,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.services.fastapi-dls;
-> +  stateDir = "/var/lib/fastapi-dls";
+> +  inherit version;
+> +  pyproject = false;
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "git.collinwebdesigns.de";
+> +    owner = "oscar.krause";
+> +    repo = "fastapi-dls";
+> +    rev = "refs/tags/${version}";
 
-Makes sense, thanks for the clarification!
+It now does ^^

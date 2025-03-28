@@ -1,40 +1,22 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 0.2.54 -> 0.2.56
-Date: Fri, 28 Mar 2025 17:38:20 +0000
-Message-ID: <393796.c2762022004@nixpkgs.nixlore.dev>
-In-Reply-To: <393796@nixpkgs.nixlore.dev>
-References: <393796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitmagnet: 0.9.5 -> 0.10.0
+Date: Fri, 28 Mar 2025 17:39:28 +0000
+Message-ID: <393985.rc2019083057@nixpkgs.nixlore.dev>
+In-Reply-To: <393985.rc2018999244@nixpkgs.nixlore.dev>
+References: <393985@nixpkgs.nixlore.dev> <393985.rc2018999244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393796#issuecomment-2762022004
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393985#discussion_r2019083057
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bi/bitmagnet/package.nix b/pkgs/by-name/bi/bitmagnet/package.nix
+> @@ -1,22 +1,22 @@
+>  {
+>    lib,
+> -  buildGo122Module, # builds, but does not start on 1.23
+> +  buildGo123Module,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393796`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
+Inspired me to open #394058.

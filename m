@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inv-sig-helper: 0-unstable-2025-03-25 -> 0-unstable-2025-03-27
-Date: Fri, 28 Mar 2025 17:36:26 +0000
-Message-ID: <394060.patch.32422f1be263@nixpkgs.nixlore.dev>
-In-Reply-To: <394060@nixpkgs.nixlore.dev>
-References: <394060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers/team-list: remove ralith from matrix
+Date: Fri, 28 Mar 2025 17:39:15 +0000
+Message-ID: <394061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394060/commits/32422f1be263dddf2d566fecd0a3c5c2ec3df460
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394061
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inv-sig-helper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I haven't had time/context to review this increasingly broad space for some time.
 
-diff --git a/pkgs/by-name/in/inv-sig-helper/package.nix b/pkgs/by-name/in/inv-sig-helper/package.nix
-index f949fb24f871..32c722b7153d 100644
---- a/pkgs/by-name/in/inv-sig-helper/package.nix
-+++ b/pkgs/by-name/in/inv-sig-helper/package.nix
-@@ -16,13 +16,13 @@
- 
- rustPlatform.buildRustPackage {
-   pname = "inv-sig-helper";
--  version = "0-unstable-2025-03-25";
-+  version = "0-unstable-2025-03-27";
- 
-   src = fetchFromGitHub {
-     owner = "iv-org";
-     repo = "inv_sig_helper";
--    rev = "318e555b2b08921ec9262ef5b269548f0e806834";
--    hash = "sha256-NgowxT2EuOQxUvW5niM7rtNkdSkadlsiiOiqb9JDjdE=";
-+    rev = "1c70bf6375d9f31a459d8d1e409dd3fb5d5f175c";
-+    hash = "sha256-MGU7MXFZkJjM0OGiqxs2RQGbPaiRB23w78iZKSo/4hk=";
-   };
- 
-   useFetchCargoVendor = true;
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394061
+base-commit: 7edfd82b726c0b2355a8969a8053c99c2d8ebcfb

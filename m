@@ -1,40 +1,49 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/20] openapi-python-client: 0.24.0 -> 0.24.2
-Date: Fri, 28 Mar 2025 06:28:55 +0000
-Message-ID: <393904.patch.aa227955e81a@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/20] manim-slides: 5.4.2 -> 5.5.0
+Date: Fri, 28 Mar 2025 06:28:56 +0000
+Message-ID: <393904.patch.9d1b8aa66d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <393904@nixpkgs.nixlore.dev>
 References: <393904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393904/commits/aa227955e81a10be5f9ee48393d02616cbbe4531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393904/commits/9d1b8aa66d7d378c511715ea2e0c9b2881852f7e
 X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/op/openapi-python-client/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/manim-slides/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/op/openapi-python-client/package.nix b/pkgs/by-name/op/openapi-python-client/package.nix
-index a75e494c07a5..5440c203766f 100644
---- a/pkgs/by-name/op/openapi-python-client/package.nix
-+++ b/pkgs/by-name/op/openapi-python-client/package.nix
-@@ -11,7 +11,7 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "openapi-python-client";
--  version = "0.24.0";
-+  version = "0.24.2";
+diff --git a/pkgs/development/python-modules/manim-slides/default.nix b/pkgs/development/python-modules/manim-slides/default.nix
+index d2c197a92e47..d27cd957495c 100644
+--- a/pkgs/development/python-modules/manim-slides/default.nix
++++ b/pkgs/development/python-modules/manim-slides/default.nix
+@@ -34,7 +34,7 @@
+ }:
+ buildPythonPackage rec {
+   pname = "manim-slides";
+-  version = "5.4.2";
++  version = "5.5.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-@@ -19,7 +19,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "openapi-generators";
-     repo = "openapi-python-client";
+   disabled = pythonOlder "3.9";
+@@ -43,7 +43,7 @@ buildPythonPackage rec {
+     owner = "jeertmans";
+     repo = "manim-slides";
      tag = "v${version}";
--    hash = "sha256-T6jctXj/C5wogHUveY58YKR04utHNpRWimhq8b45Kuc=";
-+    hash = "sha256-uGS5MearvggL7hPov3vgwyskKDXJFbHNzKdIu2WlA7A=";
+-    hash = "sha256-LUnHv6Yr4le7B0OjA9m8s7tCd2OvUsjX0YR+5dv+Bjg=";
++    hash = "sha256-TP+F4q/rnibU6kvAdfwDD++ITVTYAFgGoDng0p0SUIs=";
    };
  
-   nativeBuildInputs =
+   build-system = [
+@@ -88,7 +88,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "manim_slides" ];
+ 
+   meta = {
+-    changelog = "https://github.com/jeertmans/manim-slides/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/jeertmans/manim-slides/blob/${src.tag}/CHANGELOG.md";
+     description = "Tool for live presentations using manim";
+     homepage = "https://github.com/jeertmans/manim-slides";
+     license = lib.licenses.mit;

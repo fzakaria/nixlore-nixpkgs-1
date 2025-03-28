@@ -1,50 +1,39 @@
 From: "Braian A. Diez" <bdiez19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] feroxbuster: 2.10.3 -> 2.11.0
-Date: Fri, 28 Mar 2025 15:05:43 +0000
-Message-ID: <394022.patch.59b3addb21de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] feroxbuster: added update-script
+Date: Fri, 28 Mar 2025 15:05:44 +0000
+Message-ID: <394022.patch.d1a9a6068893@nixpkgs.nixlore.dev>
 In-Reply-To: <394022@nixpkgs.nixlore.dev>
 References: <394022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394022/commits/59b3addb21de563d35d7dab3d26ccc767d32db1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394022/commits/d1a9a606889350903b942bb5a2022a011b224045
 X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/feroxbuster/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/tools/security/feroxbuster/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/tools/security/feroxbuster/default.nix b/pkgs/tools/security/feroxbuster/default.nix
-index 525aa942ddec..38cded3af940 100644
+index 38cded3af940..3caea82f0ec2 100644
 --- a/pkgs/tools/security/feroxbuster/default.nix
 +++ b/pkgs/tools/security/feroxbuster/default.nix
-@@ -8,16 +8,15 @@
+@@ -7,6 +7,7 @@
+   rustPlatform,
    Security,
    SystemConfiguration,
++  nix-update-script,
  }:
--
  rustPlatform.buildRustPackage rec {
    pname = "feroxbuster";
--  version = "2.10.3";
-+  version = "2.11.0";
+@@ -45,6 +46,8 @@ rustPlatform.buildRustPackage rec {
+   # Tests require network access
+   doCheck = false;
  
-   src = fetchFromGitHub {
-     owner = "epi052";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-3cznGVpZISLD2TbsHYyYYUTD55NmgBdNJ44V4XfZ40k=";
-+    hash = "sha256-/NgGlXYMxGxpX93SJ6gWgZW21cSSZsgo/WMvRuLw+Bw=";
-   };
- 
-   # disable linker overrides on aarch64-linux
-@@ -26,7 +25,7 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-DjmMoATagWGK2DHMc6YB0u2X5x5hnqgCwIGe3+Wmdic=";
-+  cargoHash = "sha256-L5s+P9eerv+O2vBUczGmn0rUMbHQtnF8hVa22wOrTGo=";
- 
-   OPENSSL_NO_VENDOR = true;
- 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Fast, simple, recursive content discovery tool";
+     homepage = "https://github.com/epi052/feroxbuster";

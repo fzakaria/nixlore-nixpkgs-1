@@ -1,17 +1,15 @@
-From: "stephen-huan" <stephen-huan@users.noreply.github.com>
+From: "lonyelon" <lonyelon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargoSetupHook: set cargo target linker via env
-Date: Thu, 27 Mar 2025 23:19:34 +0000
-Message-ID: <389204.c2759772877@nixpkgs.nixlore.dev>
-In-Reply-To: <389204@nixpkgs.nixlore.dev>
-References: <389204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: init at 0.10.9-unstable-2025-03-11
+Date: Fri, 28 Mar 2025 08:24:17 +0000
+Message-ID: <389363.c2760531288@nixpkgs.nixlore.dev>
+In-Reply-To: <389363@nixpkgs.nixlore.dev>
+References: <389363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389204#issuecomment-2759772877
-X-GitHub-Login: stephen-huan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389363#issuecomment-2760531288
+X-GitHub-Login: lonyelon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @stephen-huan: do you know which environment variables from the `setEnv` cause the issue? They may not all be needed.
-
-No clue, sorry. If I had to speculate, `HOST_CXX`? (Considering the difference should only be whether `gcc` or `clang` is used.)
+I vote for this to be merged asap, as logseq is a really important tool in my workflow.

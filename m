@@ -1,49 +1,31 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.nimlang.nimlang: init at 1.6.0
-Date: Fri, 28 Mar 2025 08:29:50 +0000
-Message-ID: <393928.c2760541484@nixpkgs.nixlore.dev>
-In-Reply-To: <393928@nixpkgs.nixlore.dev>
-References: <393928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.angr: fix optional dependencies
+Date: Fri, 28 Mar 2025 08:30:06 +0000
+Message-ID: <393834.c2760541965@nixpkgs.nixlore.dev>
+In-Reply-To: <393834@nixpkgs.nixlore.dev>
+References: <393834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393928#issuecomment-2760541484
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393834#issuecomment-2760541965
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393928`
-
-Logs: https://github.com/TheRobot2105/nixpkgs-review-gha/actions/runs/14124842295
+Command: `nixpkgs-review pr 393834`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 6 packages built:
 
-- vscode-extensions.nimlang.nimlang
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.nimlang.nimlang
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.nimlang.nimlang
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vscode-extensions.nimlang.nimlang
+- python312Packages.angr
+- python312Packages.angr.dist
+- python312Packages.angrcli
+- python312Packages.angrcli.dist
+- python312Packages.angrop
+- python312Packages.angrop.dist

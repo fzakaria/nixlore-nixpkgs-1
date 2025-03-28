@@ -1,47 +1,48 @@
-From: "ARizzo35" <ARizzo35@users.noreply.github.com>
+From: "Adam Rizkalla" <adam@saronic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] humility: unstable-2023-11-08-> 0-unstable-2025-02-25
-Date: Fri, 28 Mar 2025 20:53:34 +0000
-Message-ID: <394104@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] update humility to 2025-02-25
+Date: Fri, 28 Mar 2025 20:53:35 +0000
+Message-ID: <394104.patch.c0bdc4aaa699@nixpkgs.nixlore.dev>
+In-Reply-To: <394104@nixpkgs.nixlore.dev>
+References: <394104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394104/commits/c0bdc4aaa699d49c9b47ce13bcded483a94cbb8f
 X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update humility to be compatible with latest [hubris](https://github.com/oxidecomputer/hubris).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Adam Rizkalla <adam@saronic.com>
 ---
+ pkgs/development/tools/rust/humility/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394104
-base-commit: dc52ceb7eb870dd0c852cb9a4c5e96d313a1e296
+diff --git a/pkgs/development/tools/rust/humility/default.nix b/pkgs/development/tools/rust/humility/default.nix
+index 1589167991d8..666234fbe129 100644
+--- a/pkgs/development/tools/rust/humility/default.nix
++++ b/pkgs/development/tools/rust/humility/default.nix
+@@ -12,7 +12,7 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "humility";
+-  version = "unstable-2023-11-08";
++  version = "unstable-2025-02-25";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -30,12 +30,12 @@ rustPlatform.buildRustPackage rec {
+   src = fetchFromGitHub {
+     owner = "oxidecomputer";
+     repo = pname;
+-    rev = "67d932edde8b32c11e5d6356a54e97d65f7b9b2b";
+-    sha256 = "sha256-3EVNlOAVfx/wUFn83VBKs1N5PanS4jVADUPlhCIok5M=";
++    rev = "4e9b9f9efb455d62b44345b7c8659dcd962c73da";
++    sha256 = "sha256-BzLduU2Wu4UhmgDvvuCEXsABO/jPC7AjptDW8/zePEk=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-wuXlm6a0hz5E7lOQXlkjHTkD9tqU670uEBM6Gk4o+/Q=";
++  cargoHash = "sha256-GZkHPoDKiqTVwRAWXXbELXC1I/KRO+9sshY8/rGbA4A=";
+ 
+   meta = with lib; {
+     description = "Debugger for Hubris";

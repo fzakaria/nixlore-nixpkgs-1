@@ -1,27 +1,21 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "DavSanchez" <DavSanchez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viceroy: 0.12.2 -> 0.12.3
-Date: Fri, 28 Mar 2025 14:31:28 +0000
-Message-ID: <393932.c2761536176@nixpkgs.nixlore.dev>
-In-Reply-To: <393932@nixpkgs.nixlore.dev>
-References: <393932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: 1.62.0 -> 1.63.0
+Date: Fri, 28 Mar 2025 14:32:12 +0000
+Message-ID: <393741.r2725752967@nixpkgs.nixlore.dev>
+In-Reply-To: <393741@nixpkgs.nixlore.dev>
+References: <393741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393932#issuecomment-2761536176
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393741#pullrequestreview-2725752967
+X-GitHub-Login: DavSanchez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Builds and runs on `aarch64-darwin`.
 
-Command: `nixpkgs-review pr 393932`
+@NixOS/nixpkgs-merge-bot merge
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- fastly
-- viceroy
+Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>

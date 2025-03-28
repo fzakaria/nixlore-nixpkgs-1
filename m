@@ -1,47 +1,161 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "Rishik-Y" <73787402+Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] re-isearch: unstable-2022-03-24 -> 2.20220925.4.0a-unstable-2025-03-16
-Date: Fri, 28 Mar 2025 10:17:11 +0000
-Message-ID: <393952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] re-isearch: unstable-2022-03-24 -> 2.20220925.4.0a-unstable-2025-03-16
+Date: Fri, 28 Mar 2025 10:17:12 +0000
+Message-ID: <393952.patch.1f66861968c4@nixpkgs.nixlore.dev>
+In-Reply-To: <393952@nixpkgs.nixlore.dev>
+References: <393952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393952/commits/1f66861968c4170ad04f877b56475d387e07b84f
 X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ngi-nix/projects/issues/2025
+Co-authored-by: Fedi Jamoussi <Fedi.Jamoussi@protonmail.ch>
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Arne Keller <arne.keller@posteo.de>
 ---
+ ...fix-JsonHitTable-undefined-reference.patch | 50 +++++++++++++++++++
+ pkgs/by-name/re/re-isearch/package.nix        | 37 ++++++++++----
+ 2 files changed, 76 insertions(+), 11 deletions(-)
+ create mode 100644 pkgs/by-name/re/re-isearch/0001-fix-JsonHitTable-undefined-reference.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393952
-base-commit: b4b9c47c101749edc19efa95f28276f2fecd2bda
+diff --git a/pkgs/by-name/re/re-isearch/0001-fix-JsonHitTable-undefined-reference.patch b/pkgs/by-name/re/re-isearch/0001-fix-JsonHitTable-undefined-reference.patch
+new file mode 100644
+index 000000000000..30b8696b70d8
+--- /dev/null
++++ b/pkgs/by-name/re/re-isearch/0001-fix-JsonHitTable-undefined-reference.patch
+@@ -0,0 +1,50 @@
++# fixes "undefined reference to `IDB::JsonHitTable(RESULT const&)" build failure
++
++---
++ src/idb.cxx | 26 --------------------------
++ 1 file changed, 26 deletions(-)
++
++diff --git a/src/idb.cxx b/src/idb.cxx
++index 2469c06..753a9fb 100644
++--- a/src/idb.cxx
+++++ b/src/idb.cxx
++@@ -5486,37 +5486,11 @@ STRING IDB::XMLHitTable(const RESULT& Result)
++ }
++ #endif
++
++-#if 0
++ STRING IDB::JsonHitTable(const RESULT& Result)
++ {
++-#if 1
++   message_log (LOG_FATAL, "JsonHitTable is not yet implemented");
++   return NulString;
++-#else
++-/*
++-<folders>
++-    <folder id="123" private="0" archived="0" order="1">Shopping</folder>
++-</folders>
++-
++-is JSON
++-
++-{
++-    "folders": {
++-        "folder":{
++-        "@": {
++-            "id": "123",
++-            "private": "0",
++-            "archived": "0",
++-            "order": "1"
++-            },
++-        "#": "Shopping"
++-        }
++-    }
++-}
++-*/
++ }
++-#endif
++-#endif
++
++
++ PIRSET IDB::SearchSmart(QUERY *Query, const STRING& DefaultField)
++--
++2.47.2
+diff --git a/pkgs/by-name/re/re-isearch/package.nix b/pkgs/by-name/re/re-isearch/package.nix
+index b026835b89cb..c6ba1b38f0c0 100644
+--- a/pkgs/by-name/re/re-isearch/package.nix
++++ b/pkgs/by-name/re/re-isearch/package.nix
+@@ -5,24 +5,30 @@
+   db,
+   file,
+   libnsl,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttr: {
+   pname = "re-Isearch";
+-  version = "unstable-2022-03-24";
++  version = "2.20220925.4.0a-unstable-2025-03-16";
+ 
+   src = fetchFromGitHub {
+     owner = "re-Isearch";
+     repo = "re-Isearch";
+-    rev = "e5953ea6c84285283be3689df7065908369cdbaf";
+-    sha256 = "sha256-D0PDqlWzIOHqdS2MlNzR2T5cyhiLcFlf30v6eFokoRQ=";
++    rev = "56e0dfbe7468881b3958ca8e630f41a5354e9873";
++    sha256 = "sha256-tI75D02/sFEkHDQX/BpDlu24WNP6Qh9G0MIfEvs8npM=";
+   };
+ 
++  # Upstream issue: https://github.com/re-Isearch/re-Isearch/issues/11
++  patches = [ ./0001-fix-JsonHitTable-undefined-reference.patch ];
++
+   postPatch = ''
+     # Fix gcc-13 build due to missing <cstdint> include.
+     sed -e '1i #include <cstdint>' -i src/mmap.cxx
+   '';
+ 
++  nativeBuildInputs = [ writableTmpDirAsHomeHook ];
++
+   buildinputs = [
+     db
+     file # libmagic
+@@ -33,11 +39,11 @@ stdenv.mkDerivation {
+     "CC=g++"
+     "cc=gcc"
+     "LD=g++"
+-    "INSTALL=${placeholder "out"}/bin"
+   ];
+ 
+   preBuild = ''
+     cd build
++    make clean # clean up pre-built objects in the source
+     makeFlagsArray+=(
+       EXTRA_INC="-I${db.dev}/include -I${lib.getDev file}/include"
+       LD_PATH="-L../lib -L${db.out}/lib -L${file}/lib -L${libnsl}/lib"
+@@ -47,14 +53,23 @@ stdenv.mkDerivation {
+   preInstall = ''
+     mkdir -p $out/{bin,lib}
+   '';
+-  postInstall = ''
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/{bin,lib}
++
++    cp ../bin/{Iindex,Isearch,Iutil,Idelete,zpresent,Iwatch,zipper} $out/bin
+     cp ../lib/*.so $out/lib/
++
++    runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Novel multimodal search and retrieval engine";
+-    homepage = "https://github.com/re-Isearch/";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.astro ];
++    homepage = "https://nlnet.nl/project/Re-iSearch/";
++    license = lib.licenses.asl20;
++    platforms = [ "x86_64-linux" ];
++    maintainers = [ lib.maintainers.astro ] ++ lib.teams.ngi.members;
+   };
+-}
++})

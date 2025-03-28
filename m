@@ -1,62 +1,47 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "ARizzo35" <ARizzo35@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-tpm-agent: 0.7.0 -> 0.8.0
-Date: Fri, 28 Mar 2025 20:53:27 +0000
-Message-ID: <394097.c2762482826@nixpkgs.nixlore.dev>
-In-Reply-To: <394097@nixpkgs.nixlore.dev>
-References: <394097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] humility: unstable-2023-11-08-> 0-unstable-2025-02-25
+Date: Fri, 28 Mar 2025 20:53:34 +0000
+Message-ID: <394104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394097#issuecomment-2762482826
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394104
+X-GitHub-Login: ARizzo35
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests are failing with
-```
-ssh-tpm-agent> --- FAIL: TestAgent (11.61s)                                                                                                                                                                                          
-ssh-tpm-agent>     --- FAIL: TestAgent/agent_password (2.69s)                                                                                                                                                                        
-ssh-tpm-agent>         testscript.go:584: # Create an askpass binary (2.626s)                                                                                                                                                        
-ssh-tpm-agent>             # Env (0.000s)                                                                                                                                                                                            
-ssh-tpm-agent>             # ssh sign file with password (0.026s)                                                                                                                                                                    
-ssh-tpm-agent>             > env _ASKPASS_PASSWORD=12345                                                                                                                                                                             
-ssh-tpm-agent>             > exec ssh-tpm-agent -d --no-load &agent&                                                                                                                                                                 
-ssh-tpm-agent>             > exec ssh-tpm-keygen -N $_ASKPASS_PASSWORD                                                                                                                                                               
-ssh-tpm-agent>             [stdout]                                                                                                                                                                                                  
-ssh-tpm-agent>             Generating a sealed public/private ecdsa key pair.                                                                                                                                                        
-ssh-tpm-agent>             Your identification has been saved in $WORK/.ssh/id_ecdsa.tpm                                                                                                                                             
-ssh-tpm-agent>             Your public key has been saved in $WORK/.ssh/id_ecdsa.pub                                                                                                                                                 
-ssh-tpm-agent>             The key fingerprint is:                                                                                                                                                                                   
-ssh-tpm-agent>             SHA256:R2/kYvYUVA6Qvam5zXwyVnLUAAoy8nDkPgy7lYhVUKc                                                                                                                                                        
-ssh-tpm-agent>             The key's randomart image is the color of television, tuned to a dead channel.                                                                                                                            
-ssh-tpm-agent>             > exec ssh-tpm-add                                                                                                                                                                                        
-ssh-tpm-agent>             [stdout]                                                                                                                                                                                                  
-ssh-tpm-agent>             Identity added: $WORK/.ssh/id_ecdsa.tpm (nixbld@localhost)                                                                                                                                                
-ssh-tpm-agent>             > stdout id_ecdsa.tpm                                                                                                                                                                                     
-ssh-tpm-agent>             > exec ssh-add -l                                                                                                                                                                                         
-ssh-tpm-agent>             [stdout]                                                                                                                                                                                                  
-ssh-tpm-agent>             256 SHA256:R2/kYvYUVA6Qvam5zXwyVnLUAAoy8nDkPgy7lYhVUKc nixbld@localhost (ECDSA)                                                                                                                           
-ssh-tpm-agent>             > stdout ECDSA                                                                                                                                                                                            
-ssh-tpm-agent>             > exec ssh-keygen -Y sign -n file -f .ssh/id_ecdsa.pub file_to_sign.txt                                                                                                                                   
-ssh-tpm-agent>             [stderr]                                                                                                                                                                                                  
-ssh-tpm-agent>             Signing file file_to_sign.txt                                                                                                                                                                             
-ssh-tpm-agent>             Couldn't sign message (signer): agent refused operation                                                                                                                                                   
-ssh-tpm-agent>             Signing file_to_sign.txt failed: agent refused operation                                                                                                                                                  
-ssh-tpm-agent>             [exit status 255]                                                                                                                                                                                         
-ssh-tpm-agent>             FAIL: ssh-tpm-agent/testdata/script/agent_password.txt:17: unexpected command failure                                                                                                                     
-ssh-tpm-agent>             [background] ssh-tpm-agent -d --no-load: exit status 0                                                                                                                                                    
-ssh-tpm-agent>             [stdout]                                                                                                                                                                                                  
-ssh-tpm-agent>             time=2025-03-28T20:37:35.030Z level=INFO msg="Listening on socket" path=$WORK/agent.sock                                                                                                                  
-ssh-tpm-agent>             time=2025-03-28T20:37:35.042Z level=DEBUG msg="called extensions"                                                                                                                                         
-ssh-tpm-agent>             time=2025-03-28T20:37:35.042Z level=DEBUG msg="runnning extension" type=tpm-add-key                                                                                                                       
-ssh-tpm-agent>             time=2025-03-28T20:37:35.042Z level=DEBUG msg="called addtpmkey"                                                                                                                                          
-ssh-tpm-agent>             time=2025-03-28T20:37:35.045Z level=DEBUG msg="called list"                                                                                                                                               
-ssh-tpm-agent>             time=2025-03-28T20:37:35.049Z level=DEBUG msg="called list"                                                                                                                                               
-ssh-tpm-agent>             time=2025-03-28T20:37:35.049Z level=DEBUG msg="called signwithflags"                                                                                                                                      
-ssh-tpm-agent>             time=2025-03-28T20:37:35.049Z level=DEBUG msg=readkey name=SHA256:R2/kYvYUVA6Qvam5zXwyVnLUAAoy8nDkPgy7lYhVUKc                                                                                             
-ssh-tpm-agent>             time=2025-03-28T20:37:35.049Z level=INFO msg="agent 13: failed getting pin for key: no such file or directory"                                                                                            
-ssh-tpm-agent>                                                                                                                                                                                                                       
-ssh-tpm-agent> FAIL                                                                                                                                                                                                                  
-ssh-tpm-agent> FAIL     github.com/foxboron/ssh-tpm-agent/cmd   14.312s                                                                                                                                                              
-ssh-tpm-agent> FAIL     
-```
+Update humility to be compatible with latest [hubris](https://github.com/oxidecomputer/hubris).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394104
+base-commit: dc52ceb7eb870dd0c852cb9a4c5e96d313a1e296

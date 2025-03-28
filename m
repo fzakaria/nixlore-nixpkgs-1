@@ -1,27 +1,17 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.litemapy: 0.7.2b0 -> 0.10.0b0
-Date: Fri, 28 Mar 2025 02:15:02 +0000
-Message-ID: <392583.rc2017814542@nixpkgs.nixlore.dev>
-In-Reply-To: <392583.rc2009455840@nixpkgs.nixlore.dev>
-References: <392583@nixpkgs.nixlore.dev> <392583.rc2009455840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] insomnia: 10.2.0 -> 11.0.0
+Date: Fri, 28 Mar 2025 03:07:27 +0000
+Message-ID: <392900.r2724136698@nixpkgs.nixlore.dev>
+In-Reply-To: <392900@nixpkgs.nixlore.dev>
+References: <392900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392583#discussion_r2017814542
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392900#pullrequestreview-2724136698
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/litemapy/default.nix b/pkgs/development/python-modules/litemapy/default.nix
-> @@ -3,21 +3,25 @@
-> [...]
-> +  typing-extensions,
->  }:
->  
->  buildPythonPackage rec {
->    pname = "litemapy";
-> -  version = "0.7.2b0";
-> +  version = "0.10.0b0";
->    format = "setuptools";
+Approved.
 
-@Sigmanificient this should be resolved now
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

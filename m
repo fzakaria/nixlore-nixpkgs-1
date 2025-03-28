@@ -1,43 +1,284 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] buildPgrxExtension: add missing doc of usePgTestCheckFeature and fix typo
-Date: Fri, 28 Mar 2025 19:42:35 +0000
-Message-ID: <394089.patch.a628ad3c795b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] postgresqlPackages: use finalAttrs pattern on cargo-pgrx extensions
+Date: Fri, 28 Mar 2025 19:42:36 +0000
+Message-ID: <394089.patch.b50641edc860@nixpkgs.nixlore.dev>
 In-Reply-To: <394089@nixpkgs.nixlore.dev>
 References: <394089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394089/commits/a628ad3c795bdd27677a1f1ad5090fe1ecde4de9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394089/commits/b50641edc86094b0252da67cef6fed537cac5636
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/tools/rust/cargo-pgrx/buildPgrxExtension.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../sql/postgresql/ext/pgvecto-rs/package.nix |  10 +-
+ .../postgresql/ext/pgvectorscale/package.nix  | 137 +++++++++---------
+ pkgs/servers/sql/postgresql/ext/pgx_ulid.nix  |   8 +-
+ .../postgresql/ext/timescaledb_toolkit.nix    |   6 +-
+ 4 files changed, 79 insertions(+), 82 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-index 3a2e952de352..b62db684d072 100644
---- a/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-+++ b/pkgs/development/tools/rust/cargo-pgrx/buildPgrxExtension.nix
-@@ -47,6 +47,7 @@
- #                      If the generated rust bindings aren't needed to use the extension, its a
- #                      unnecessary and heavy dependency. If you set this to true, you also
- #                      have to add `rustfmt` to `nativeBuildInputs`.
-+#   - `usePgTestCheckFeature` Whether to enable the `pg_test` feature during the check phase.
- lib.extendMkDerivation {
-   constructDrv = rustPlatform.buildRustPackage;
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix
+index ae5f6669f08c..1f0b4046fcd5 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvecto-rs/package.nix
+@@ -30,7 +30,7 @@ in
+   cargo-pgrx = cargo-pgrx_0_12_0_alpha_1;
+   rustPlatform = rustPlatform';
+ })
+-  rec {
++  (finalAttrs: {
+     inherit postgresql;
  
-@@ -80,10 +81,10 @@ lib.extendMkDerivation {
+     pname = "pgvecto-rs";
+@@ -49,7 +49,7 @@ in
+     src = fetchFromGitHub {
+       owner = "tensorchord";
+       repo = "pgvecto.rs";
+-      tag = "v${version}";
++      tag = "v${finalAttrs.version}";
+       hash = "sha256-X7BY2Exv0xQNhsS/GA7GNvj9OeVDqVCd/k3lUkXtfgE=";
+     };
  
-     assert lib.asserts.assertMsg (
-       (args.installPhase or "") == ""
--    ) "buildPgrxExtensions overwrites the installPhase, so providing one does nothing";
-+    ) "buildPgrxExtension overwrites the installPhase, so providing one does nothing";
-     assert lib.asserts.assertMsg (
-       (args.buildPhase or "") == ""
--    ) "buildPgrxExtensions overwrites the buildPhase, so providing one does nothing";
-+    ) "buildPgrxExtension overwrites the buildPhase, so providing one does nothing";
-     assert lib.asserts.assertMsg (useFakeRustfmt -> !rustfmtInNativeBuildInputs)
-       "The parameter useFakeRustfmt is set to true, but rustfmt is included in nativeBuildInputs. Either set useFakeRustfmt to false or remove rustfmt from nativeBuildInputs.";
-     assert lib.asserts.assertMsg (!useFakeRustfmt -> rustfmtInNativeBuildInputs)
+@@ -58,7 +58,7 @@ in
+ 
+     # Set appropriate version on vectors.control, otherwise it won't show up on PostgreSQL
+     postPatch = ''
+-      substituteInPlace ./vectors.control --subst-var-by CARGO_VERSION ${version}
++      substituteInPlace ./vectors.control --subst-var-by CARGO_VERSION ${finalAttrs.version}
+     '';
+ 
+     # Include upgrade scripts in the final package
+@@ -90,7 +90,7 @@ in
+         ||
+           # PostgreSQL 17 support issue upstream: https://github.com/tensorchord/pgvecto.rs/issues/607
+           # Check after next package update.
+-          lib.versionAtLeast postgresql.version "17" && version == "0.3.0";
++          lib.versionAtLeast postgresql.version "17" && finalAttrs.version == "0.3.0";
+       description = "Scalable, Low-latency and Hybrid-enabled Vector Search in Postgres";
+       homepage = "https://github.com/tensorchord/pgvecto.rs";
+       license = lib.licenses.asl20;
+@@ -99,4 +99,4 @@ in
+         esclear
+       ];
+     };
+-  }
++  })
+diff --git a/pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix b/pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix
+index 17b0692f9c4b..f25c7efc67b5 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgvectorscale/package.nix
+@@ -6,84 +6,81 @@
+   postgresqlTestExtension,
+ }:
+ 
+-let
+-  finalPackage = buildPgrxExtension rec {
+-    pname = "pgvectorscale";
+-    version = "0.7.0";
++buildPgrxExtension (finalAttrs: {
++  pname = "pgvectorscale";
++  version = "0.7.0";
+ 
+-    src = fetchFromGitHub {
+-      owner = "timescale";
+-      repo = "pgvectorscale";
+-      tag = version;
+-      hash = "sha256-dy481k2SvyYXwwcsyLZSl3XlhSk9C5+4LfEfciB1DK4=";
+-    };
++  src = fetchFromGitHub {
++    owner = "timescale";
++    repo = "pgvectorscale";
++    tag = finalAttrs.version;
++    hash = "sha256-dy481k2SvyYXwwcsyLZSl3XlhSk9C5+4LfEfciB1DK4=";
++  };
+ 
+-    doCheck = false;
++  doCheck = false;
+ 
+-    useFetchCargoVendor = true;
+-    cargoHash = "sha256-CeRyDn9VhxfjWFJ1/Z/XvOUQOSnDoHHZAqgfYTeKU0o=";
+-    cargoPatches = [
+-      ./add-Cargo.lock.patch
+-    ];
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-CeRyDn9VhxfjWFJ1/Z/XvOUQOSnDoHHZAqgfYTeKU0o=";
++  cargoPatches = [
++    ./add-Cargo.lock.patch
++  ];
+ 
+-    cargoPgrxFlags = [
+-      "-p"
+-      "vectorscale"
+-    ];
++  cargoPgrxFlags = [
++    "-p"
++    "vectorscale"
++  ];
+ 
+-    inherit postgresql;
++  inherit postgresql;
+ 
+-    passthru.tests.extension = postgresqlTestExtension {
+-      inherit finalPackage;
+-      withPackages = [ "pgvector" ];
+-      sql =
+-        let
+-          genCheck =
+-            id: compare: expected:
+-            let
+-              vecStr = "[${lib.concatMapStringsSep "," toString compare}]";
+-            in
+-            ''
+-              ASSERT (
+-                SELECT id
+-                FROM document_embedding
+-                WHERE ${toString expected} = (embedding <-> '${vecStr}')
+-              ) = ${toString id},
+-              'Expected vector of row with ID=${toString id} to have a euclidean distance from ${vecStr} of ${toString expected}';
+-            '';
+-        in
+-        ''
+-          CREATE EXTENSION vectorscale CASCADE;
+-          CREATE TABLE IF NOT EXISTS document_embedding  (
+-              id BIGINT PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY,
+-              embedding VECTOR(3)
+-          );
++  passthru.tests.extension = postgresqlTestExtension {
++    inherit (finalAttrs) finalPackage;
++    withPackages = [ "pgvector" ];
++    sql =
++      let
++        genCheck =
++          id: compare: expected:
++          let
++            vecStr = "[${lib.concatMapStringsSep "," toString compare}]";
++          in
++          ''
++            ASSERT (
++              SELECT id
++              FROM document_embedding
++              WHERE ${toString expected} = (embedding <-> '${vecStr}')
++            ) = ${toString id},
++            'Expected vector of row with ID=${toString id} to have a euclidean distance from ${vecStr} of ${toString expected}';
++          '';
++      in
++      ''
++        CREATE EXTENSION vectorscale CASCADE;
++        CREATE TABLE IF NOT EXISTS document_embedding  (
++            id BIGINT PRIMARY KEY GENERATED BY DEFAULT AS IDENTITY,
++            embedding VECTOR(3)
++        );
+ 
+-          INSERT INTO document_embedding (id, embedding) VALUES
+-          (1, '[1,2,4]'),
+-          (2, '[1,2,5]');
++        INSERT INTO document_embedding (id, embedding) VALUES
++        (1, '[1,2,4]'),
++        (2, '[1,2,5]');
+ 
+-          CREATE INDEX document_embedding_idx ON document_embedding
+-          USING diskann (embedding vector_cosine_ops);
++        CREATE INDEX document_embedding_idx ON document_embedding
++        USING diskann (embedding vector_cosine_ops);
+ 
+-          DO $$
+-            BEGIN
+-            ${genCheck 1 [ 1 2 3 ] 1}
+-            ${genCheck 2 [ 1 2 3 ] 2}
+-            END;
+-          $$
+-          LANGUAGE PLPGSQL;
+-        '';
+-    };
++        DO $$
++          BEGIN
++          ${genCheck 1 [ 1 2 3 ] 1}
++          ${genCheck 2 [ 1 2 3 ] 2}
++          END;
++        $$
++        LANGUAGE PLPGSQL;
++      '';
++  };
+ 
+-    meta = {
+-      homepage = "https://github.com/timescale/pgvectorscale";
+-      maintainers = lib.teams.flyingcircus.members;
+-      description = "Complement to pgvector for high performance, cost efficient vector search on large workloads";
+-      license = lib.licenses.postgresql;
+-      platforms = postgresql.meta.platforms;
+-      changelog = "https://github.com/timescale/pgvectorscale/releases/tag/${version}";
+-    };
++  meta = {
++    homepage = "https://github.com/timescale/pgvectorscale";
++    maintainers = lib.teams.flyingcircus.members;
++    description = "Complement to pgvector for high performance, cost efficient vector search on large workloads";
++    license = lib.licenses.postgresql;
++    platforms = postgresql.meta.platforms;
++    changelog = "https://github.com/timescale/pgvectorscale/releases/tag/${finalAttrs.version}";
+   };
+-in
+-finalPackage
++})
+diff --git a/pkgs/servers/sql/postgresql/ext/pgx_ulid.nix b/pkgs/servers/sql/postgresql/ext/pgx_ulid.nix
+index 3db15229739a..68fa56b77ef1 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgx_ulid.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgx_ulid.nix
+@@ -6,7 +6,7 @@
+   postgresql,
+   util-linux,
+ }:
+-buildPgrxExtension rec {
++buildPgrxExtension (finalAttrs: {
+   inherit postgresql;
+ 
+   pname = "pgx_ulid";
+@@ -15,7 +15,7 @@ buildPgrxExtension rec {
+   src = fetchFromGitHub {
+     owner = "pksunkara";
+     repo = "pgx_ulid";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-VdLWwkUA0sVs5Z/Lyf5oTRhcHVzPmhgnYQhIM8MWJ0c=";
+   };
+ 
+@@ -42,8 +42,8 @@ buildPgrxExtension rec {
+     broken = lib.versionOlder postgresql.version "14";
+     description = "ULID Postgres extension written in Rust";
+     homepage = "https://github.com/pksunkara/pgx_ulid";
+-    changelog = "https://github.com/pksunkara/pgx_ulid/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/pksunkara/pgx_ulid/blob/v${finalAttrs.version}/CHANGELOG.md";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ myypo ];
+   };
+-}
++})
+diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+index 3c294a0338a7..12b4c101356b 100644
+--- a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
++++ b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
+@@ -8,7 +8,7 @@
+   postgresql,
+ }:
+ 
+-(buildPgrxExtension.override { cargo-pgrx = cargo-pgrx_0_12_6; }) rec {
++(buildPgrxExtension.override { cargo-pgrx = cargo-pgrx_0_12_6; }) (finalAttrs: {
+   inherit postgresql;
+ 
+   pname = "timescaledb_toolkit";
+@@ -17,7 +17,7 @@
+   src = fetchFromGitHub {
+     owner = "timescale";
+     repo = "timescaledb-toolkit";
+-    tag = version;
++    tag = finalAttrs.version;
+     hash = "sha256-7yUbtWbYL4AnuUX8OXG4OVqYCY2Lf0pISSTlcFdPqog=";
+   };
+ 
+@@ -40,4 +40,4 @@
+     platforms = postgresql.meta.platforms;
+     license = lib.licenses.tsl;
+   };
+-}
++})

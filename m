@@ -1,15 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbfluxd: init at 1.0
-Date: Fri, 28 Mar 2025 01:02:39 +0000
-Message-ID: <386604.c2759914792@nixpkgs.nixlore.dev>
-In-Reply-To: <386604@nixpkgs.nixlore.dev>
-References: <386604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] min-ed-launcher: init at 0.11.3
+Date: Fri, 28 Mar 2025 02:09:41 +0000
+Message-ID: <386645.rc2017811723@nixpkgs.nixlore.dev>
+In-Reply-To: <386645.rc2017669918@nixpkgs.nixlore.dev>
+References: <386645@nixpkgs.nixlore.dev> <386645.rc2017669918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386604#issuecomment-2759914792
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386645#discussion_r2017811723
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-your first commit should be titled `maintainers: add x807x`, otherwise lgtm
+> diff --git a/pkgs/by-name/mi/min-ed-launcher/package.nix b/pkgs/by-name/mi/min-ed-launcher/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "rfvgyhn";
+> +    repo = "min-ed-launcher";
+> +    tag = "v${version}";
+> +    hash = "sha256-p970rsDyqXBbxo18q/ocNRkBKBq2CwJA3tAfDicrTOE=";
+> +
+> +    leaveDotGit = true;
+
+Forgot to say, if its actually needed, please add some comments next to the two git lines that explain why its needed.

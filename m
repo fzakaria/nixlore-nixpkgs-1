@@ -1,29 +1,15 @@
 From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/nextcloud: add maintainer team, update docs about maintainership of apps
-Date: Fri, 28 Mar 2025 09:19:09 +0000
-Message-ID: <393069.rc2018211872@nixpkgs.nixlore.dev>
-In-Reply-To: <393069.rc2012021360@nixpkgs.nixlore.dev>
-References: <393069@nixpkgs.nixlore.dev> <393069.rc2012021360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meshcentral: 1.1.42 -> 1.1.43
+Date: Fri, 28 Mar 2025 09:27:58 +0000
+Message-ID: <393305.merged.1743154078@nixpkgs.nixlore.dev>
+In-Reply-To: <393305@nixpkgs.nixlore.dev>
+References: <393305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393069#discussion_r2018211872
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393305
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-> @@ -858,6 +858,18 @@ with lib.maintainers;
-> [...]
->  
-> +  nextcloud = {
-> +    members = [
-> +      bachp
-> +      britter
-> +      dotlambda
-> +      ma27
-> +    ];
-
-@provokateurin I just realized you don't have a maintainer entry in `maintainers/maintainer-list.nix` yet.
-
-Would you mind filing a PR when this is merged where you add yourself there and in this team (feel free to cc me on this). I don't want to decide for you e.g. which email is in there, whether or not you want to provide a name etc..
+Merged into master as 945d9660c849419567c063fa67375f55e70e08e8.

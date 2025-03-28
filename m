@@ -1,54 +1,51 @@
 From: "MarkTanui" <marktanui75@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] redocly: 1.29.0 -> 1.34.0
-Date: Fri, 28 Mar 2025 06:01:55 +0000
-Message-ID: <393902.patch.43cfc5414197@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] redocly-cli: Fix cli naming, to redocly
+Date: Fri, 28 Mar 2025 06:01:56 +0000
+Message-ID: <393902.patch.6797b9fca338@nixpkgs.nixlore.dev>
 In-Reply-To: <393902@nixpkgs.nixlore.dev>
 References: <393902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393902/commits/43cfc54141975af83a0fa97e3911feab9eb91cee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393902/commits/6797b9fca33872619928f17bb905cea6c169575b
 X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/re/redocly/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ pkgs/by-name/re/redocly/package.nix | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/re/redocly/package.nix b/pkgs/by-name/re/redocly/package.nix
-index 4f5638a43986..d4b98ff514d2 100644
+index d4b98ff514d2..0b606c6ab5d2 100644
 --- a/pkgs/by-name/re/redocly/package.nix
 +++ b/pkgs/by-name/re/redocly/package.nix
-@@ -9,16 +9,16 @@
- 
- buildNpmPackage rec {
-   pname = "redocly";
--  version = "1.29.0";
-+  version = "1.34.0";
- 
-   src = fetchFromGitHub {
-     owner = "Redocly";
-     repo = "redocly-cli";
-     rev = "@redocly/cli@${version}";
--    hash = "sha256-Oa4R4R7Obg26DKWZkccqjIcrD35pBw1AYIPe2/KN8f4=";
-+    hash = "sha256-1iyE0LYbVEleCdSw6fWvIHqCkWMEZrjK6tum+qytcCY=";
-   };
- 
--  npmDepsHash = "sha256-V0NklVsPRqRJ479nIMWqs/sXciXOm6LAlIh3YcPPDEc=";
-+  npmDepsHash = "sha256-TIsVjdohsmvAAn9xQeeD5pu4CjXtYlD7bmKeDp113Lc=";
- 
-   npmBuildScript = "prepare";
- 
-@@ -29,9 +29,10 @@ buildNpmPackage rec {
-   '';
- 
-   postInstall = ''
--    rm $out/lib/node_modules/@redocly/cli/node_modules/@redocly/{cli,openapi-core}
-+    rm $out/lib/node_modules/@redocly/cli/node_modules/@redocly/{cli,openapi-core,respect-core}
-     cp -R packages/cli $out/lib/node_modules/@redocly/cli/node_modules/@redocly/cli
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  pkgs,
+   buildNpmPackage,
+   fetchFromGitHub,
+   makeWrapper,
+@@ -34,9 +35,18 @@ buildNpmPackage rec {
      cp -R packages/core $out/lib/node_modules/@redocly/cli/node_modules/@redocly/openapi-core
-+    cp -R packages/respect-core $out/lib/node_modules/@redocly/cli/node_modules/@redocly/respect-core
+     cp -R packages/respect-core $out/lib/node_modules/@redocly/cli/node_modules/@redocly/respect-core
  
-     mkdir $out/bin
-     makeWrapper $out/lib/node_modules/@redocly/cli/node_modules/@redocly/cli/bin/cli.js \
+-    mkdir $out/bin
+-    makeWrapper $out/lib/node_modules/@redocly/cli/node_modules/@redocly/cli/bin/cli.js \
+-      $out/bin/redocly \
++    # Create a wrapper script to force the correct command name (Nodejs uses argv[1] for command name)
++    mkdir -p $out/bin
++    cat <<EOF > $out/bin/redocly
++    #!${lib.getBin pkgs.nodejs}/bin/node
++    // Override argv[1] to show "redocly" instead of "cli.js"
++    process.argv[1] = 'redocly';
++    require('$out/lib/node_modules/@redocly/cli/node_modules/@redocly/cli/bin/cli.js');
++    EOF
++    chmod +x $out/bin/redocly
++
++    # Add telemetry and update notice flags
++    wrapProgram $out/bin/redocly \
+       --set-default REDOCLY_TELEMETRY off \
+       --set-default REDOCLY_SUPPRESS_UPDATE_NOTICE true
+   '';

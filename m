@@ -1,25 +1,22 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: gpsd (socket path)
-Date: Fri, 28 Mar 2025 13:28:36 +0000
-Message-ID: <393480.c2761368665@nixpkgs.nixlore.dev>
-In-Reply-To: <393480@nixpkgs.nixlore.dev>
-References: <393480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mpv: 0.39.0 -> 0.40.0
+Date: Fri, 28 Mar 2025 13:31:48 +0000
+Message-ID: <393399.rc2018677945@nixpkgs.nixlore.dev>
+In-Reply-To: <393399.rc2018254836@nixpkgs.nixlore.dev>
+References: <393399@nixpkgs.nixlore.dev> <393399.rc2018254836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393480#issuecomment-2761368665
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393399#discussion_r2018677945
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hi [@raboof](https://github.com/raboof) so I started investigating this
+> diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+> @@ -309,6 +309,7 @@ stdenv.mkDerivation (finalAttrs: {
+>        fpletz
+>        globin
+>        ma27
+> +      SchweGELBin
 
-Great!
-
-> when I run the command to build (`nix-build '<nixpkgs>' -A gpsd && nix-build '<nixpkgs>' -A gpsd --check --keep-failed`), it succeed and there are no errors in the logs similar to the one described above.
-
-That's an interesting data point. Do you know on what nixpkgs version (commit) you are?
-
-> Does that mean this is reproducible?
-
-Unfortunately, no: a build is reproducible when it 'always' produces the same result. If you build a package twice and you don't get the same result, you know the package is not reproducible. If you build a package twice and you do get the same result, that's not enough to say that the package is reproducible: just that you didn't observe the unreproducibility.
+I have done it now.

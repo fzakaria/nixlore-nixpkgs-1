@@ -1,27 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] min-ed-launcher: init at 0.11.3
-Date: Fri, 28 Mar 2025 14:28:06 +0000
-Message-ID: <386645.rc2018788401@nixpkgs.nixlore.dev>
-In-Reply-To: <386645.rc2017670931@nixpkgs.nixlore.dev>
-References: <386645@nixpkgs.nixlore.dev> <386645.rc2017670931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pulumiPackages: move implementation to pkgs/by-name
+Date: Fri, 28 Mar 2025 16:28:13 +0000
+Message-ID: <386789.merged.1743179293@nixpkgs.nixlore.dev>
+In-Reply-To: <386789@nixpkgs.nixlore.dev>
+References: <386789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386645#discussion_r2018788401
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386789
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/min-ed-launcher/package.nix b/pkgs/by-name/mi/min-ed-launcher/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +
-> +    leaveDotGit = true;
-> +  };
-> +
-> +  projectFile = "MinEdLauncher.sln";
-> +  nugetDeps = ./deps.json;
-> +  buildInputs = [
-> +    git
-
-well, including git as a build input and leaving the .git folder increases the closure size substantially.
+Merged into master as a70347d6546fe6f6134799a8d17be5cc059ae4c4.

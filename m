@@ -1,17 +1,67 @@
-From: "szlend" <szlend@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redocly: 1.29.0 -> 1.34.0
-Date: Fri, 28 Mar 2025 16:29:48 +0000
-Message-ID: <391700.c2761863497@nixpkgs.nixlore.dev>
-In-Reply-To: <391700@nixpkgs.nixlore.dev>
-References: <391700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulnix: 1.10.2 -> 1.11.0
+Date: Fri, 28 Mar 2025 16:44:15 +0000
+Message-ID: <391784.c2761896586@nixpkgs.nixlore.dev>
+In-Reply-To: <391784@nixpkgs.nixlore.dev>
+References: <391784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391700#issuecomment-2761863497
-X-GitHub-Login: szlend
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391784#issuecomment-2761896586
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @szlend I now wait for a merge?
+## `nixpkgs-review` result
 
-Yeah, we're just waiting for someone with merge permissions. No need to rebase unless there's a merge conflict as checks tend to take a while.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391784`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- sbomnix
+- sbomnix.dist
+- vulnix
+- vulnix.dist
+- vulnix.doc
+- vulnix.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- sbomnix
+- sbomnix.dist
+- vulnix
+- vulnix.dist
+- vulnix.doc
+- vulnix.man
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- sbomnix
+- sbomnix.dist
+- vulnix
+- vulnix.dist
+- vulnix.doc
+- vulnix.man
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- sbomnix
+- sbomnix.dist
+- vulnix
+- vulnix.dist
+- vulnix.doc
+- vulnix.man

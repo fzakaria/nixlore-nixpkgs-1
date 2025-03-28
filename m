@@ -1,17 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.nanobind: disable check phase by default
-Date: Fri, 28 Mar 2025 14:30:08 +0000
-Message-ID: <393250.r2725744022@nixpkgs.nixlore.dev>
-In-Reply-To: <393250@nixpkgs.nixlore.dev>
-References: <393250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keycloak-magic-link: init at 0.38
+Date: Fri, 28 Mar 2025 14:30:12 +0000
+Message-ID: <393269.rc2018791892@nixpkgs.nixlore.dev>
+In-Reply-To: <393269.rc2017171285@nixpkgs.nixlore.dev>
+References: <393269@nixpkgs.nixlore.dev> <393269.rc2017171285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393250#pullrequestreview-2725744022
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393269#discussion_r2018791892
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ke/keycloak/keycloak-magic-link/default.nix b/pkgs/by-name/ke/keycloak/keycloak-magic-link/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    tag = "v${version}";
+> +    hash = "sha256-+fhWxAUlt9UVM81Ua2Mwek3D5Kzzk/Tsugbo0fLyxiA=";
+> +  };
+> +
+> +  mvnHash = "sha256-edBdooR+KqY0JKwxdwTd5AxJ0qn3MV9xLrqYukIq2oY=";
+> +
+> +  installPhase = ''
+> +    install -Dm644 target/keycloak-magic-link-${version}.jar $out/keycloak-magic-link-${version}.jar
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Right. Fixed!

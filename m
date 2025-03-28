@@ -1,15 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] code-cursor: 0.45.14 -> 0.47.8
-Date: Fri, 28 Mar 2025 10:36:16 +0000
-Message-ID: <393609.r2725037037@nixpkgs.nixlore.dev>
-In-Reply-To: <393609@nixpkgs.nixlore.dev>
-References: <393609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homepage-dashboard: 1.0.4 -> 1.1.1
+Date: Fri, 28 Mar 2025 10:37:46 +0000
+Message-ID: <393956.c2760919846@nixpkgs.nixlore.dev>
+In-Reply-To: <393956@nixpkgs.nixlore.dev>
+References: <393956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393609#pullrequestreview-2725037037
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393956#issuecomment-2760919846
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks good overall.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393956`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- homepage-dashboard

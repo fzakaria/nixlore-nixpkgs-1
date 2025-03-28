@@ -1,94 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-runner: 2.322.0 -> 2.323.0
-Date: Fri, 28 Mar 2025 07:46:15 +0000
-Message-ID: <393917.patch.9b4898697db1@nixpkgs.nixlore.dev>
-In-Reply-To: <393917@nixpkgs.nixlore.dev>
-References: <393917@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] neovim-unwrapped: remove unused inputs
+Date: Fri, 28 Mar 2025 07:48:02 +0000
+Message-ID: <393918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393917/commits/9b4898697db13a5d297d7d663565e8c7c97f22d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393918
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-runner/deps.json   | 30 -----------------------
- pkgs/by-name/gi/github-runner/package.nix |  4 +--
- 2 files changed, 2 insertions(+), 32 deletions(-)
+Remove no longer needed inputs:
 
-diff --git a/pkgs/by-name/gi/github-runner/deps.json b/pkgs/by-name/gi/github-runner/deps.json
-index cadbf5d1076e..04e678ffef63 100644
---- a/pkgs/by-name/gi/github-runner/deps.json
-+++ b/pkgs/by-name/gi/github-runner/deps.json
-@@ -34,26 +34,6 @@
-     "version": "17.12.0",
-     "hash": "sha256-lGjifppD0OBMBp28pjUfPipaeXg739n8cPhtHWoo5RE="
-   },
--  {
--    "pname": "Microsoft.IdentityModel.Abstractions",
--    "version": "7.5.1",
--    "hash": "sha256-q4Q9HtdGbjfih1QegppYaJh1ZrzCzQ56NXM7lQ9ZvU0="
--  },
--  {
--    "pname": "Microsoft.IdentityModel.JsonWebTokens",
--    "version": "7.5.1",
--    "hash": "sha256-/Xuu3mzeicfMP4elmXkJvBLsoAye7c57sX+fRmE9yds="
--  },
--  {
--    "pname": "Microsoft.IdentityModel.Logging",
--    "version": "7.5.1",
--    "hash": "sha256-Tro3KKW/WjAnVoaMcOwvLybp+/Mm8GCObS7DPbrNCv4="
--  },
--  {
--    "pname": "Microsoft.IdentityModel.Tokens",
--    "version": "7.5.1",
--    "hash": "sha256-gf0QQMx+/n8AMoH5Yrq17ndbAeFkN95qGVRxmI7J0pE="
--  },
-   {
-     "pname": "Microsoft.NET.Test.Sdk",
-     "version": "17.12.0",
-@@ -444,11 +424,6 @@
-     "version": "4.3.0",
-     "hash": "sha256-XqZWb4Kd04960h4U9seivjKseGA/YEIpdplfHYHQ9jk="
-   },
--  {
--    "pname": "System.Buffers",
--    "version": "4.5.1",
--    "hash": "sha256-wws90sfi9M7kuCPWkv1CEYMJtCqx9QB/kj0ymlsNaxI="
--  },
-   {
-     "pname": "System.ClientModel",
-     "version": "1.1.0",
-@@ -554,11 +529,6 @@
-     "version": "4.3.0",
-     "hash": "sha256-mmJWA27T0GRVuFP9/sj+4TrR4GJWrzNIk2PDrbr7RQk="
-   },
--  {
--    "pname": "System.IdentityModel.Tokens.Jwt",
--    "version": "7.5.1",
--    "hash": "sha256-1pBDkT0aL2xiPg55728rA0FHIqyCNnrv1TYLjuLnMV8="
--  },
-   {
-     "pname": "System.IO",
-     "version": "4.1.0-rc2-24027",
-diff --git a/pkgs/by-name/gi/github-runner/package.nix b/pkgs/by-name/gi/github-runner/package.nix
-index 3ed8620577cd..8287fac05aa5 100644
---- a/pkgs/by-name/gi/github-runner/package.nix
-+++ b/pkgs/by-name/gi/github-runner/package.nix
-@@ -25,13 +25,13 @@ assert builtins.all (x: builtins.elem x [ "node20" ]) nodeRuntimes;
- 
- buildDotnetModule (finalAttrs: {
-   pname = "github-runner";
--  version = "2.322.0";
-+  version = "2.323.0";
- 
-   src = fetchFromGitHub {
-     owner = "actions";
-     repo = "runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2HbV1evqZZxyJintJG7kDrBjLFN06nDfR5NRvkw3nTM=";
-+    hash = "sha256-3KdNkQKmFR1999e99I4qKsM/10QW8G+7eUK44RisQr8=";
-     leaveDotGit = true;
-     postFetch = ''
-       git -C $out rev-parse --short HEAD > $out/.git-revision
+* msgpack-c: neovim/neovim#29540
+* libvterm-neovim: neovim/neovim#30011
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393918
+base-commit: a0dbdde311f4bb8982e3908f867f75b8ae18c04c

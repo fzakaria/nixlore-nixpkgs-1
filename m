@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/25] go_1_22/buildGo122Module: remove
-Date: Fri, 28 Mar 2025 14:37:39 +0000
-Message-ID: <394017.c2761561923@nixpkgs.nixlore.dev>
-In-Reply-To: <394017@nixpkgs.nixlore.dev>
-References: <394017@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/h2o:_disable_OCSP_stapling_w/_Let?= =?utf-8?q?=E2=80=99s_Encrypt_(support_sunset)?=
+Date: Fri, 28 Mar 2025 14:39:54 +0000
+Message-ID: <393765.c2761567875@nixpkgs.nixlore.dev>
+In-Reply-To: <393765@nixpkgs.nixlore.dev>
+References: <393765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017#issuecomment-2761561923
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393765#issuecomment-2761567875
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still have to check if the packages for which the builder was unpinned are still building on aarch64-darwin, as some issues were platform specific.
+@jfly I think you might be best to look at this since you walked me thru how to word the original comment to make some sense to a reader

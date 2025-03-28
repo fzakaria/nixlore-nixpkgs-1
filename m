@@ -1,17 +1,27 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "lheckemann" <lheckemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] x2t: init at 8.3.2
-Date: Tue, 25 Mar 2025 08:10:56 +0000
-Message-ID: <338794.c2750426067@nixpkgs.nixlore.dev>
-In-Reply-To: <338794@nixpkgs.nixlore.dev>
-References: <338794@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 08:27:47 +0000
+Message-ID: <338794.rc2018135686@nixpkgs.nixlore.dev>
+In-Reply-To: <338794.patch.ea0b776f716a@nixpkgs.nixlore.dev>
+References: <338794@nixpkgs.nixlore.dev> <338794.patch.ea0b776f716a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338794#issuecomment-2750426067
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338794#discussion_r2018135686
+X-GitHub-Login: lheckemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~(changed to 'draft' because I need to verify a possible issue I saw during testing, but not expecting that to cause big changes, so review still welcome!)~
+> diff --git a/pkgs/by-name/x2/x2t/package.nix b/pkgs/by-name/x2/x2t/package.nix
+> @@ -0,0 +1,617 @@
+> [...]
+> +}:
+> +
+> +let
+> +  qmake = qt5.qmake;
+> +  libv8 = nodejs.libv8;
+> +  fixIcu = writeScript "fix-icu.sh" ''
+> +    substituteInPlace \
+> +      /build/source/Common/3dParty/icu/icu.pri \
 
-It's ok - ready for review again!
+`/build` is an implementation detail that isn't consistent (e.g. won't exist if building unsandboxed) and shouldn't be referenced anywhere. You probably want just `Common/3dParty/icu/icu.pri` (and same thing for all the other occurrences of `/build`

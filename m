@@ -1,47 +1,126 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.emacs-daemon: migrate to runTest
-Date: Fri, 28 Mar 2025 13:43:10 +0000
-Message-ID: <394008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.emacs-daemon: migrate to runTest
+Date: Fri, 28 Mar 2025 13:43:11 +0000
+Message-ID: <394008.patch.71d746b1fd82@nixpkgs.nixlore.dev>
+In-Reply-To: <394008@nixpkgs.nixlore.dev>
+References: <394008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394008/commits/71d746b1fd825ff35ac1b6f17abbe37d900df887
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of NixOS#386873
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix    |  2 +-
+ nixos/tests/emacs-daemon.nix | 76 +++++++++++++++++-------------------
+ 2 files changed, 37 insertions(+), 41 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394008
-base-commit: 360e0a6013f94d32ea86050d3646e3ccba1c2667
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 27124bb953d7..a93f74dbe57f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -360,7 +360,7 @@ in {
+   eintopf = handleTest ./eintopf.nix {};
+   ejabberd = handleTest ./xmpp/ejabberd.nix {};
+   elk = handleTestOn ["x86_64-linux"] ./elk.nix {};
+-  emacs-daemon = handleTest ./emacs-daemon.nix {};
++  emacs-daemon = runTest ./emacs-daemon.nix;
+   endlessh = handleTest ./endlessh.nix {};
+   endlessh-go = handleTest ./endlessh-go.nix {};
+   engelsystem = handleTest ./engelsystem.nix {};
+diff --git a/nixos/tests/emacs-daemon.nix b/nixos/tests/emacs-daemon.nix
+index db8a26e6db35..da6463f165d5 100644
+--- a/nixos/tests/emacs-daemon.nix
++++ b/nixos/tests/emacs-daemon.nix
+@@ -1,52 +1,48 @@
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  {
+-    name = "emacs-daemon";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ ];
+-    };
++{ lib, ... }:
++{
++  name = "emacs-daemon";
++  meta.maintainers = lib.teams.emacs.members;
+ 
+-    enableOCR = true;
++  enableOCR = true;
+ 
+-    nodes.machine =
+-      { ... }:
++  nodes.machine =
++    { ... }:
+ 
+-      {
+-        imports = [ ./common/x11.nix ];
+-        services.emacs = {
+-          enable = true;
+-          defaultEditor = true;
+-        };
++    {
++      imports = [ ./common/x11.nix ];
++      services.emacs = {
++        enable = true;
++        defaultEditor = true;
++      };
+ 
+-        # Important to get the systemd service running for root
+-        environment.variables.XDG_RUNTIME_DIR = "/run/user/0";
++      # Important to get the systemd service running for root
++      environment.variables.XDG_RUNTIME_DIR = "/run/user/0";
+ 
+-        environment.variables.TEST_SYSTEM_VARIABLE = "system variable";
+-      };
++      environment.variables.TEST_SYSTEM_VARIABLE = "system variable";
++    };
+ 
+-    testScript = ''
+-      machine.wait_for_unit("multi-user.target")
++  testScript = ''
++    machine.wait_for_unit("multi-user.target")
+ 
+-      # checks that the EDITOR environment variable is set
+-      machine.succeed('test $(basename "$EDITOR") = emacseditor')
++    # checks that the EDITOR environment variable is set
++    machine.succeed('test $(basename "$EDITOR") = emacseditor')
+ 
+-      # waits for the emacs service to be ready
+-      machine.wait_until_succeeds(
+-          "systemctl --user status emacs.service | grep 'Active: active'"
+-      )
++    # waits for the emacs service to be ready
++    machine.wait_until_succeeds(
++        "systemctl --user status emacs.service | grep 'Active: active'"
++    )
+ 
+-      # connects to the daemon
+-      machine.succeed("emacsclient --no-wait --frame-parameters='((display . \"'\"$DISPLAY\"'\"))' --create-frame $EDITOR >&2")
++    # connects to the daemon
++    machine.succeed("emacsclient --no-wait --frame-parameters='((display . \"'\"$DISPLAY\"'\"))' --create-frame $EDITOR >&2")
+ 
+-      # checks that Emacs shows the edited filename
+-      machine.wait_for_text("emacseditor")
++    # checks that Emacs shows the edited filename
++    machine.wait_for_text("emacseditor")
+ 
+-      # makes sure environment variables are accessible from Emacs
+-      machine.succeed(
+-          "emacsclient --eval '(getenv \"TEST_SYSTEM_VARIABLE\")' | grep -q 'system variable'"
+-      )
++    # makes sure environment variables are accessible from Emacs
++    machine.succeed(
++        "emacsclient --eval '(getenv \"TEST_SYSTEM_VARIABLE\")' | grep -q 'system variable'"
++    )
+ 
+-      machine.screenshot("emacsclient")
+-    '';
+-  }
+-)
++    machine.screenshot("emacsclient")
++  '';
++}

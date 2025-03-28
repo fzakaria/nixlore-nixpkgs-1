@@ -1,13 +1,13 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Fri, 28 Mar 2025 20:25:50 +0000
-Message-ID: <392837.rc2019304240@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 20:44:12 +0000
+Message-ID: <392837.rc2019331393@nixpkgs.nixlore.dev>
 In-Reply-To: <392837.rc2019188648@nixpkgs.nixlore.dev>
 References: <392837@nixpkgs.nixlore.dev> <392837.rc2019188648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019304240
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019331393
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    nyabinary
 > +  ];
 
-Yeah, I've been thinking of doing it after COSMIC gets a stable release, or at least a beta release
+Feel free to add me in case we need another person, I'm still around from time to time.

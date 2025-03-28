@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/k3b: remove, refer users to k3b 24.08 (Qt 6)
-Date: Fri, 28 Mar 2025 08:23:30 +0000
-Message-ID: <351093.c2760529929@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 08:33:21 +0000
+Message-ID: <351093.c2760551825@nixpkgs.nixlore.dev>
 In-Reply-To: <351093@nixpkgs.nixlore.dev>
 References: <351093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351093#issuecomment-2760529929
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351093#issuecomment-2760551825
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, this fell through the cracks. That said, https://github.com/nixOS/nixpkgs/commit/5c2f694947ebd1000d589ed636cae65cc18ef642 removes the top-level alias already.
+Right. This PR does the more specific `libsForQt5.k3b = lib.warn "libsForQt5.k3b has been dropped in favor of kdePackages.k3b" kdePackages.k3b;`

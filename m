@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflared: update cloudflare-go to 1.22.5
-Date: Fri, 28 Mar 2025 14:16:43 +0000
-Message-ID: <390807.c2761497189@nixpkgs.nixlore.dev>
-In-Reply-To: <390807@nixpkgs.nixlore.dev>
-References: <390807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] ociTools: rework OCI image building
+Date: Fri, 28 Mar 2025 21:16:16 +0000
+Message-ID: <390624.c2762540788@nixpkgs.nixlore.dev>
+In-Reply-To: <390624@nixpkgs.nixlore.dev>
+References: <390624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390807#issuecomment-2761497189
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390624#issuecomment-2762540788
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+This is weird. #393738 which has similar changes has that CI job passing just fine.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5330
+My initial thought was that the identifiers were added to the wrong `redirects.json`, but that isn't the case (even if it was, the error would then complain about orphan identifiers).
+
+Since this was tested locally and built fine, I'd say another rebase would be worth the try to kick the CI (primarily because #393738 is green).
+
+(sorry for not seeing the ping earlier -- GH notifications have a lot of noise now since the codeowners change)

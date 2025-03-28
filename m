@@ -1,42 +1,50 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "Braian A. Diez" <bdiez19@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] feroxbuster: 2.10.3 -> 2.11.0
-Date: Fri, 28 Mar 2025 15:05:42 +0000
-Message-ID: <394022@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] feroxbuster: 2.10.3 -> 2.11.0
+Date: Fri, 28 Mar 2025 15:05:43 +0000
+Message-ID: <394022.patch.59b3addb21de@nixpkgs.nixlore.dev>
+In-Reply-To: <394022@nixpkgs.nixlore.dev>
+References: <394022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394022/commits/59b3addb21de563d35d7dab3d26ccc767d32db1b
 X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Key changes:
-
-* Updated `feroxbuster` version from `2.10.3` to `2.11.0`
-* Added `nix-update-script` to the list of dependencies and included a `passthru.updateScript` for easier updates.
-* Removed `postPatch`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/394022
-base-commit: ed1ce45b4ca151f3c9e2a2a84b385dde816af4ac
+ pkgs/tools/security/feroxbuster/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/tools/security/feroxbuster/default.nix b/pkgs/tools/security/feroxbuster/default.nix
+index 525aa942ddec..38cded3af940 100644
+--- a/pkgs/tools/security/feroxbuster/default.nix
++++ b/pkgs/tools/security/feroxbuster/default.nix
+@@ -8,16 +8,15 @@
+   Security,
+   SystemConfiguration,
+ }:
+-
+ rustPlatform.buildRustPackage rec {
+   pname = "feroxbuster";
+-  version = "2.10.3";
++  version = "2.11.0";
+ 
+   src = fetchFromGitHub {
+     owner = "epi052";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-3cznGVpZISLD2TbsHYyYYUTD55NmgBdNJ44V4XfZ40k=";
++    hash = "sha256-/NgGlXYMxGxpX93SJ6gWgZW21cSSZsgo/WMvRuLw+Bw=";
+   };
+ 
+   # disable linker overrides on aarch64-linux
+@@ -26,7 +25,7 @@ rustPlatform.buildRustPackage rec {
+   '';
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-DjmMoATagWGK2DHMc6YB0u2X5x5hnqgCwIGe3+Wmdic=";
++  cargoHash = "sha256-L5s+P9eerv+O2vBUczGmn0rUMbHQtnF8hVa22wOrTGo=";
+ 
+   OPENSSL_NO_VENDOR = true;
+ 

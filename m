@@ -1,49 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/20] manim-slides: 5.4.2 -> 5.5.0
-Date: Fri, 28 Mar 2025 06:28:56 +0000
-Message-ID: <393904.patch.9d1b8aa66d7d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/20] astyle: 3.6.7 -> 3.6.8
+Date: Fri, 28 Mar 2025 06:28:57 +0000
+Message-ID: <393904.patch.f861db84c087@nixpkgs.nixlore.dev>
 In-Reply-To: <393904@nixpkgs.nixlore.dev>
 References: <393904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393904/commits/9d1b8aa66d7d378c511715ea2e0c9b2881852f7e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393904/commits/f861db84c08769a32561c9a935c463ef1b12f67e
 X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/manim-slides/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/as/astyle/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/manim-slides/default.nix b/pkgs/development/python-modules/manim-slides/default.nix
-index d2c197a92e47..d27cd957495c 100644
---- a/pkgs/development/python-modules/manim-slides/default.nix
-+++ b/pkgs/development/python-modules/manim-slides/default.nix
-@@ -34,7 +34,7 @@
- }:
- buildPythonPackage rec {
-   pname = "manim-slides";
--  version = "5.4.2";
-+  version = "5.5.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/as/astyle/package.nix b/pkgs/by-name/as/astyle/package.nix
+index 130ab20a4431..9627a5177890 100644
+--- a/pkgs/by-name/as/astyle/package.nix
++++ b/pkgs/by-name/as/astyle/package.nix
+@@ -9,11 +9,11 @@
  
-   disabled = pythonOlder "3.9";
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-     owner = "jeertmans";
-     repo = "manim-slides";
-     tag = "v${version}";
--    hash = "sha256-LUnHv6Yr4le7B0OjA9m8s7tCd2OvUsjX0YR+5dv+Bjg=";
-+    hash = "sha256-TP+F4q/rnibU6kvAdfwDD++ITVTYAFgGoDng0p0SUIs=";
+ stdenv.mkDerivation rec {
+   pname = "astyle";
+-  version = "3.6.7";
++  version = "3.6.8";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/${pname}/${pname}-${version}.tar.bz2";
+-    hash = "sha256-rDCgQ+zlkg5SHCVgBVh3JRv+uOECxYnGXFBVDx6yXO8=";
++    hash = "sha256-WviuegXF5hbdH4TXWLSQnC0uz8F5+IP9EE0iPzTMbf8=";
    };
  
-   build-system = [
-@@ -88,7 +88,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "manim_slides" ];
- 
-   meta = {
--    changelog = "https://github.com/jeertmans/manim-slides/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/jeertmans/manim-slides/blob/${src.tag}/CHANGELOG.md";
-     description = "Tool for live presentations using manim";
-     homepage = "https://github.com/jeertmans/manim-slides";
-     license = lib.licenses.mit;
+   nativeBuildInputs = [ cmake ];

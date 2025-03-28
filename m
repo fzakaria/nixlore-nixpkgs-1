@@ -1,45 +1,59 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "Christoph Heiss" <christoph@c8h4.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] yarr: 2.4 -> 2.5, nixos/yarr: init
-Date: Fri, 28 Mar 2025 08:04:54 +0000
-Message-ID: <393922@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] yarr: 2.4 -> 2.5
+Date: Fri, 28 Mar 2025 08:04:55 +0000
+Message-ID: <393922.patch.61183015c28c@nixpkgs.nixlore.dev>
+In-Reply-To: <393922@nixpkgs.nixlore.dev>
+References: <393922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393922
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393922/commits/61183015c28c0fbb75b32e97b3b563dedfde7cb7
 X-GitHub-Login: christoph-heiss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Christoph Heiss <christoph@c8h4.io>
 ---
+ pkgs/by-name/ya/yarr/package.nix | 11 +++--------
+ 1 file changed, 3 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393922
-base-commit: 72a0338dc89114e359b533156dfa4f2fb728fc31
+diff --git a/pkgs/by-name/ya/yarr/package.nix b/pkgs/by-name/ya/yarr/package.nix
+index e8f39fb3cc1a..85a5b0f95274 100644
+--- a/pkgs/by-name/ya/yarr/package.nix
++++ b/pkgs/by-name/ya/yarr/package.nix
+@@ -8,19 +8,17 @@
+ 
+ buildGoModule rec {
+   pname = "yarr";
+-  version = "2.4";
++  version = "2.5";
+ 
+   src = fetchFromGitHub {
+     owner = "nkanaev";
+     repo = "yarr";
+     rev = "v${version}";
+-    hash = "sha256-ZMQ+IX8dZuxyxQhD/eWAe4bGGCVcaCeVgF+Wqs79G+k=";
++    hash = "sha256-yII0KV4AKIS1Tfhvj588O631JDArnr0/30rNynTSwzk=";
+   };
+ 
+   vendorHash = null;
+ 
+-  subPackages = [ "src" ];
+-
+   ldflags = [
+     "-s"
+     "-w"
+@@ -30,12 +28,9 @@ buildGoModule rec {
+ 
+   tags = [
+     "sqlite_foreign_keys"
+-    "release"
++    "sqlite_json"
+   ];
+ 
+-  postInstall = ''
+-    mv $out/bin/{src,yarr}
+-  '';
+ 
+   passthru.tests.version = testers.testVersion {
+     package = yarr;

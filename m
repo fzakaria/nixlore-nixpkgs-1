@@ -1,19 +1,22 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: arandr
-Date: Fri, 28 Mar 2025 09:19:12 +0000
-Message-ID: <383869.c2760647519@nixpkgs.nixlore.dev>
-In-Reply-To: <383869@nixpkgs.nixlore.dev>
-References: <383869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.jupyterlab-vim: init at 4.1.4
+Date: Fri, 28 Mar 2025 09:58:28 +0000
+Message-ID: <383891.rc2018281938@nixpkgs.nixlore.dev>
+In-Reply-To: <383891.patch.f8f7f45376b9@nixpkgs.nixlore.dev>
+References: <383891@nixpkgs.nixlore.dev> <383891.patch.f8f7f45376b9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383869#issuecomment-2760647519
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383891#discussion_r2018281938
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I still only glanced at this issue, and when I saw this is part of a probably more complex issue that affects other packages ([#384708](https://github.com/NixOS/nixpkgs/issues/384708)), I didn't bother trying to solve it.
+> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+> @@ -6915,6 +6915,8 @@ self: super: with self; {
+>  
+>    jupyterlab-server = callPackage ../development/python-modules/jupyterlab-server { };
+>  
+> +  jupyterlab-vim = callPackage ../development/python-modules/jupyterlab-vim { };
 
-Ah, that's a good point: looks like there's two issues here: the `dist-info/RECORD` one and the manpage date one
-
-@TessyJames28 I think fixing just one of those two issues would already be a nice win!
+There is a merge conflict on this line, please fix :)

@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.rembg, rembg: init at 2.0.62
-Date: Fri, 28 Mar 2025 10:40:20 +0000
-Message-ID: <383654.rc2018371004@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 10:41:39 +0000
+Message-ID: <383654.rc2018375754@nixpkgs.nixlore.dev>
 In-Reply-To: <383654.rc2018163455@nixpkgs.nixlore.dev>
 References: <383654@nixpkgs.nixlore.dev> <383654.rc2018163455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383654#discussion_r2018371004
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383654#discussion_r2018375754
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  nativeCheckInputs = lib.optional withCli versionCheckHook;
 
-All of them?
+Yes, there is only one

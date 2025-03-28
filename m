@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quarkus: 3.19.3 -> 3.19.4
-Date: Fri, 28 Mar 2025 16:11:45 +0000
-Message-ID: <393282.c2761803163@nixpkgs.nixlore.dev>
-In-Reply-To: <393282@nixpkgs.nixlore.dev>
-References: <393282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nextcloud: add maintainer team, update docs about maintainership of apps
+Date: Fri, 28 Mar 2025 16:33:21 +0000
+Message-ID: <393069.c2761872202@nixpkgs.nixlore.dev>
+In-Reply-To: <393069@nixpkgs.nixlore.dev>
+References: <393069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393282#issuecomment-2761803163
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393069#issuecomment-2761872202
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@provokateurin agreed, pushed a commit to remove nextcloud-news-updater.

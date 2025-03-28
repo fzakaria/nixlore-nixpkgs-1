@@ -1,51 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pykickstart: 3.62 -> 3.63
-Date: Fri, 28 Mar 2025 08:39:04 +0000
-Message-ID: <393903.c2760562795@nixpkgs.nixlore.dev>
-In-Reply-To: <393903@nixpkgs.nixlore.dev>
-References: <393903@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libowfat: mark cross as broken
+Date: Fri, 28 Mar 2025 08:39:09 +0000
+Message-ID: <393933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393903#issuecomment-2760562795
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393933
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+The change to makeFlags might still help e.g. musl / static / 32-bit builds.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 393903`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pykickstart
-- pykickstart.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- pykickstart
-- pykickstart.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- pykickstart
-- pykickstart.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- pykickstart
-- pykickstart.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/393933
+base-commit: 56185bfd8c4c2f88d149846d90d216ba7a2928f5

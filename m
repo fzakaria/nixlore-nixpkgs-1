@@ -1,47 +1,59 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "Rishik Yalamanchili" <73787402+Rishik-Y@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ivm: Add update script, tag in src, rev -> finalAttr
-Date: Fri, 28 Mar 2025 10:51:06 +0000
-Message-ID: <393968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ivm: Add update script, tag in src, rev -> finalAttr
+Date: Fri, 28 Mar 2025 10:51:07 +0000
+Message-ID: <393968.patch.5aa5cf90ce13@nixpkgs.nixlore.dev>
+In-Reply-To: <393968@nixpkgs.nixlore.dev>
+References: <393968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393968/commits/5aa5cf90ce13bbece4f72945db841c81705d4d59
 X-GitHub-Login: Rishik-Y
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ngi-nix/projects/issues/2024
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/iv/ivm/package.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/393968
-base-commit: c491548d799526d76a43c2c2f293d7ad221f2751
+diff --git a/pkgs/by-name/iv/ivm/package.nix b/pkgs/by-name/iv/ivm/package.nix
+index 532483df6915..0b77216beae2 100644
+--- a/pkgs/by-name/iv/ivm/package.nix
++++ b/pkgs/by-name/iv/ivm/package.nix
+@@ -10,16 +10,17 @@
+   libz,
+   libxml2,
+   ncurses,
++  nix-update-script,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttr: {
+   pname = "ivm";
+   version = "0.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "inko-lang";
+     repo = "ivm";
+-    rev = "v${version}";
++    tag = "v${finalAttr.version}";
+     hash = "sha256-pqqUvHK6mPrK1Mir2ILANxtih9OrAKDJPE0nRWc5JOY=";
+   };
+ 
+@@ -53,12 +54,14 @@ rustPlatform.buildRustPackage rec {
+       }
+   '';
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Cross-platform Inko version manager";
+     homepage = "https://github.com/inko-lang/ivm";
+     license = lib.licenses.mpl20;
+-    maintainers = [ lib.maintainers.feathecutie ];
++    maintainers = [ lib.maintainers.feathecutie ] ++ lib.teams.ngi.members;
+     platforms = lib.platforms.unix;
+     mainProgram = "ivm";
+   };
+-}
++})

@@ -1,29 +1,44 @@
-From: "hoh" <hoh@users.noreply.github.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Fri, 28 Mar 2025 14:35:07 +0000
-Message-ID: <388735.rc2018800967@nixpkgs.nixlore.dev>
-In-Reply-To: <388735.rc2018767084@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev> <388735.rc2018767084@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 15:16:20 +0000
+Message-ID: <388735.c2761665784@nixpkgs.nixlore.dev>
+In-Reply-To: <388735@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2018800967
-X-GitHub-Login: hoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#issuecomment-2761665784
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unsloth-zoo/default.nix b/pkgs/development/python-modules/unsloth-zoo/default.nix
-> @@ -0,0 +1,86 @@
-> [...]
-> +
-> +  # pyproject.toml requires an obsolete version of protobuf,
-> +  # but it is not used.
-> +  # Upstream issue: https://github.com/unslothai/unsloth-zoo/pull/68
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace-fail "protobuf<4.0.0" "protobuf"
-> +  '';
+## `nixpkgs-review` result
 
-Thanks for the suggestion. This works :smiley: . 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Implemented in commit https://github.com/NixOS/nixpkgs/pull/388735/commits/0777d1039905f7c68987419cd366695591f8fca2
+Command: `nixpkgs-review pr 388735`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- python313Packages.cut-cross-entropy
+- python313Packages.cut-cross-entropy.dist
+
+  :white_check_mark: 14 packages built:
+
+- python312Packages.cut-cross-entropy
+- python312Packages.cut-cross-entropy.dist
+- python312Packages.trl
+- python312Packages.trl.dist
+- python312Packages.tyro
+- python312Packages.tyro.dist
+- python312Packages.unsloth
+- python312Packages.unsloth-zoo
+- python312Packages.unsloth-zoo.dist
+- python312Packages.unsloth.dist
+- python313Packages.trl
+- python313Packages.trl.dist
+- python313Packages.unsloth
+- python313Packages.unsloth.dist

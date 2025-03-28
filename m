@@ -1,18 +1,17 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] `lixPackageSets.lix_2_92`: init
-Date: Fri, 28 Mar 2025 17:09:44 +0000
-Message-ID: <393444.c2761952120@nixpkgs.nixlore.dev>
-In-Reply-To: <393444@nixpkgs.nixlore.dev>
-References: <393444@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wavelog: 2.0.1 -> 2.0.2
+Date: Fri, 28 Mar 2025 17:16:40 +0000
+Message-ID: <393252.r2726195814@nixpkgs.nixlore.dev>
+In-Reply-To: <393252@nixpkgs.nixlore.dev>
+References: <393252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393444#issuecomment-2761952120
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393252#pullrequestreview-2726195814
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Known 2.93 blockers: see the bug tracker for the label but iirc:
-- lix-command accidental stabilization discussion
+Approved.
 
-i *think* that's all. i might have mentioned another on matrix the other day about the stuff i was the blocker on.
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>

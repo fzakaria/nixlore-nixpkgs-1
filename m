@@ -1,15 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] touche-driver: init at 0.1.2
-Date: Fri, 28 Mar 2025 01:07:29 +0000
-Message-ID: <385125.r2724028200@nixpkgs.nixlore.dev>
-In-Reply-To: <385125@nixpkgs.nixlore.dev>
-References: <385125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnat: enable aarch64-darwin build
+Date: Fri, 28 Mar 2025 16:16:44 +0000
+Message-ID: <385189.c2761824081@nixpkgs.nixlore.dev>
+In-Reply-To: <385189@nixpkgs.nixlore.dev>
+References: <385189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385125#pullrequestreview-2724028200
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385189#issuecomment-2761824081
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Possibly related: https://github.com/iains/gcc-13-branch/issues/20

@@ -1,12 +1,12 @@
 From: "themadbit" <themadbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omnom: 0-unstable-2024-11-20 -> 0.3.0
-Date: Fri, 28 Mar 2025 14:28:17 +0000
-Message-ID: <394006.rc2018788701@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 14:28:51 +0000
+Message-ID: <394006.rc2018789574@nixpkgs.nixlore.dev>
 In-Reply-To: <394006.rc2018778831@nixpkgs.nixlore.dev>
 References: <394006@nixpkgs.nixlore.dev> <394006.rc2018778831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394006#discussion_r2018788701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394006#discussion_r2018789574
 X-GitHub-Login: themadbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  '';
 > +
 
-For some reason, that was failing tests I ran using `nix-shell maintainers/scripts/update.nix --argstr package omnom`
+I'll run that again though

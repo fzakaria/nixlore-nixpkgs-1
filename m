@@ -1,41 +1,15 @@
 From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jitterentropy: 3.6.0 -> 3.6.2
-Date: Fri, 28 Mar 2025 10:34:07 +0000
-Message-ID: <393780.c2760907584@nixpkgs.nixlore.dev>
+Date: Fri, 28 Mar 2025 10:34:25 +0000
+Message-ID: <393780.merged.1743158065@nixpkgs.nixlore.dev>
 In-Reply-To: <393780@nixpkgs.nixlore.dev>
 References: <393780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393780#issuecomment-2760907584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393780
 X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393780`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 16 packages built:
-
-- botan3
-- botan3.bin
-- botan3.dev
-- botan3.doc
-- botan3.man
-- corectrl
-- emiluaPlugins.botan
-- esdm
-- jitterentropy
-- jitterentropy.dev
-- keepassxc
-- rehex
-- rng-tools
-- rnp
-- rnp.dev
-- rnp.lib
+Merged into master as e6057380b59bdf9a3693ca3ef45d67e6a95a0d66.

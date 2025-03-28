@@ -1,54 +1,47 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] doc/by-name: remove implicit attribute section
-Date: Fri, 28 Mar 2025 17:55:49 +0000
-Message-ID: <394064.patch.07f2720bce39@nixpkgs.nixlore.dev>
-In-Reply-To: <394064@nixpkgs.nixlore.dev>
-References: <394064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nerd-fonts: passthru patchedName
+Date: Fri, 28 Mar 2025 17:56:08 +0000
+Message-ID: <394065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394064/commits/07f2720bce396d640a0ee9aac12c77888011226a
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394065
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/README.md | 25 -------------------------
- 1 file changed, 25 deletions(-)
+Allows for getting the patched font name with `pkgs.nerd-fonts.<font>.patchedName`
 
-diff --git a/pkgs/by-name/README.md b/pkgs/by-name/README.md
-index d19495730995..fa14fb871973 100644
---- a/pkgs/by-name/README.md
-+++ b/pkgs/by-name/README.md
-@@ -51,31 +51,6 @@ nix-build -A some-package
- 
- See the [general package conventions](../README.md#conventions) for more information on package definitions.
- 
--### Changing implicit attribute defaults
--
--The above expression is called using these arguments by default:
--```nix
--{
--  lib = pkgs.lib;
--  stdenv = pkgs.stdenv;
--  libbar = pkgs.libbar;
--}
--```
--
--But the package might need `pkgs.libbar_2` instead.
--While the function could be changed to take `libbar_2` directly as an argument,
--this would change the `.override` interface, breaking code like `.override { libbar = ...; }`.
--So instead it is preferable to use the same generic parameter name `libbar`
--and override its value in [`pkgs/top-level/all-packages.nix`](../top-level/all-packages.nix):
--
--```nix
--{
--  libfoo = callPackage ../by-name/so/some-package/package.nix {
--    libbar = libbar_2;
--  };
--}
--```
--
- ## Manual migration guidelines
- 
- Most packages are still defined in `all-packages.nix` and the [category hierarchy](../README.md#category-hierarchy).
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394065
+base-commit: bb5ef571d3d35d8a24be539811df04529c88478a

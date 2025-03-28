@@ -1,47 +1,43 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] python312Packages.finetuning-scheduler: fix tests on darwin
-Date: Fri, 28 Mar 2025 02:08:26 +0000
-Message-ID: <393885.patch.5cf6dda897ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] python312Packages.torch: don't include .cmake files in $out
+Date: Fri, 28 Mar 2025 02:08:27 +0000
+Message-ID: <393885.patch.7dab91f9e36f@nixpkgs.nixlore.dev>
 In-Reply-To: <393885@nixpkgs.nixlore.dev>
 References: <393885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393885/commits/5cf6dda897ac8bcaae9287c1d5a817dd096e5582
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393885/commits/7dab91f9e36f670bba3abe6d922b34af5c91b3de
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Test suite was failing when MPS backend was used.
+One of the files includes a reference to apple-sdk. This patch reduces
+the size of the closure on darwin from ~1.5G to ~400M.
 
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
- .../python-modules/finetuning-scheduler/default.nix       | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/python-modules/torch/default.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/finetuning-scheduler/default.nix b/pkgs/development/python-modules/finetuning-scheduler/default.nix
-index a51ebd1f7a45..3f98b37ed0b2 100644
---- a/pkgs/development/python-modules/finetuning-scheduler/default.nix
-+++ b/pkgs/development/python-modules/finetuning-scheduler/default.nix
-@@ -3,6 +3,7 @@
-   stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch,
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index 6079bd70b43e..c0a1b251d898 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -587,8 +587,15 @@ buildPythonPackage rec {
+       find "$out/${python.sitePackages}/torch/include" "$out/${python.sitePackages}/torch/lib" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
  
-   # build-system
-   setuptools,
-@@ -29,6 +30,13 @@ buildPythonPackage rec {
-     hash = "sha256-+jt+if9aAbEd2XDMC7RpZmJpm4VUEZMt5xoLOP/esMg=";
-   };
- 
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/speediedan/finetuning-scheduler/commit/78e6e225f353d1ba95db05d7fc6ff541859ed6a2.patch";
-+      hash = "sha256-7mbtsaHrnHph8lvuwhBGqxPQimbZcbGeyBYXzApFPn4=";
-+    })
-+  ];
+       mkdir $dev
 +
-   build-system = [ setuptools ];
++      # CppExtension requires that include files are packaged with the main
++      # python library output; which is why they are copied here.
+       cp -r $out/${python.sitePackages}/torch/include $dev/include
+-      cp -r $out/${python.sitePackages}/torch/share $dev/share
++
++      # Cmake files under /share are different and can be safely moved. This
++      # avoids unnecessary closure blow-up due to apple sdk references when
++      # USE_DISTRIBUTED is enabled.
++      mv $out/${python.sitePackages}/torch/share $dev/share
  
-   pythonRelaxDeps = [
+       # Fix up library paths for split outputs
+       substituteInPlace \

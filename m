@@ -1,15 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: fix build for FreeBSD
-Date: Fri, 28 Mar 2025 19:47:51 +0000
-Message-ID: <387520.c2762286976@nixpkgs.nixlore.dev>
-In-Reply-To: <387520@nixpkgs.nixlore.dev>
-References: <387520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.grug-far-nvim: init at 20250304
+Date: Fri, 28 Mar 2025 20:44:07 +0000
+Message-ID: <387099.c2762442948@nixpkgs.nixlore.dev>
+In-Reply-To: <387099@nixpkgs.nixlore.dev>
+References: <387099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387520#issuecomment-2762286976
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387099#issuecomment-2762442948
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix confirmed for linux in https://github.com/NixOS/nixpkgs/pull/394090.
+Hmm still failing on darwin, for me... does the override need to be in `vimPlugins` set? Feels like something weird with `buildNeovimPlugin` or something..

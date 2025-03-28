@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/25] gitmux: unpin Go builder, disable tests
-Date: Fri, 28 Mar 2025 14:36:43 +0000
-Message-ID: <394017.patch.307365acaa3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/25] pingu: mark broken
+Date: Fri, 28 Mar 2025 14:36:44 +0000
+Message-ID: <394017.patch.9216f2e485f8@nixpkgs.nixlore.dev>
 In-Reply-To: <394017@nixpkgs.nixlore.dev>
 References: <394017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017/commits/307365acaa3d481fd6cc7ea55e229b1ca6893219
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017/commits/9216f2e485f826171f9d79eebb39c0b56d73a9fd
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,39 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/applications/version-management/gitmux/default.nix | 6 ++++++
- pkgs/top-level/all-packages.nix                         | 4 +---
- 2 files changed, 7 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/pingu/default.nix | 3 +++
+ pkgs/top-level/all-packages.nix         | 4 +---
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitmux/default.nix b/pkgs/applications/version-management/gitmux/default.nix
-index 148e26cae34f..4a74e082ca86 100644
---- a/pkgs/applications/version-management/gitmux/default.nix
-+++ b/pkgs/applications/version-management/gitmux/default.nix
-@@ -21,6 +21,12 @@ buildGoModule (finalAttrs: {
- 
-   nativeCheckInputs = [ git ];
- 
-+  # After bump of Go toolchain to version >1.22, tests fail with:
-+  #   vendor/github.com/rogpeppe/go-internal/testscript/exe_go118.go:14:27:
-+  #   cannot use nopTestDeps{} (value of struct type nopTestDeps) as testing.testDeps value in argument to testing.MainStart:
-+  #   nopTestDeps does not implement testing.testDeps (missing method InitRuntimeCoverage)'.
-+  doCheck = false;
-+
-   ldflags = [ "-X main.version=${finalAttrs.version}" ];
- 
-   passthru.tests.version = testers.testVersion {
+diff --git a/pkgs/tools/networking/pingu/default.nix b/pkgs/tools/networking/pingu/default.nix
+index f2fba66aab86..c5778b735bf4 100644
+--- a/pkgs/tools/networking/pingu/default.nix
++++ b/pkgs/tools/networking/pingu/default.nix
+@@ -23,5 +23,8 @@ buildGoModule rec {
+     license = licenses.mit;
+     maintainers = with maintainers; [ CactiChameleon9 ];
+     mainProgram = "pingu";
++    # Doesn't build with Go toolchain >1.22, build error:
++    # 'link: golang.org/x/net/internal/socket: invalid reference to syscall.recvmsg'.
++    broken = true;
+   };
+ }
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index d2396c7ac802..c67d59aba9c3 100644
+index c67d59aba9c3..71b08a24efac 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1387,9 +1387,7 @@ with pkgs;
+@@ -4874,9 +4874,7 @@ with pkgs;
  
-   gitlint = python3Packages.callPackage ../applications/version-management/gitlint { };
+   pinentry_mac = callPackage ../tools/security/pinentry/mac.nix { };
  
--  gitmux = callPackage ../applications/version-management/gitmux {
+-  pingu = callPackage ../tools/networking/pingu {
 -    buildGoModule = buildGo122Module;
 -  };
-+  gitmux = callPackage ../applications/version-management/gitmux { };
++  pingu = callPackage ../tools/networking/pingu { };
  
-   gittyup = libsForQt5.callPackage ../applications/version-management/gittyup { };
+   pinnwand = callPackage ../servers/pinnwand { };
  

@@ -1,17 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.edk2-pytool-library: 0.23.0 -> 0.23.2
-Date: Fri, 28 Mar 2025 21:19:08 +0000
-Message-ID: <394110.r2726807702@nixpkgs.nixlore.dev>
-In-Reply-To: <394110@nixpkgs.nixlore.dev>
-References: <394110@nixpkgs.nixlore.dev>
+Subject: Re: nix-update: Broken GitHub compare link inside commit.
+Date: Fri, 28 Mar 2025 21:23:26 +0000
+Message-ID: <394072.c2762558885@nixpkgs.nixlore.dev>
+In-Reply-To: <394072@nixpkgs.nixlore.dev>
+References: <394072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394110#pullrequestreview-2726807702
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394072#issuecomment-2762558885
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The problem is `adminer` has a `fetchurl` fetcher instead of the more common `fetchFromGitHub`, so there will be no `src.rev` or `src.tag` set which is currently needed to generate the diff. We could try extracting the version from `src.url`, I'm not sure if there's a better solution.
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+> Some repos show None...(version) and others show (version)...(version) instead of v(version)...v(version)
+
+Can you share which other packages have you experienced this issue with?

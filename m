@@ -1,17 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "knightpp" <knightpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cantarell-fonts: update outputHash
-Date: Fri, 28 Mar 2025 12:50:00 +0000
-Message-ID: <393914.c2761278229@nixpkgs.nixlore.dev>
-In-Reply-To: <393914@nixpkgs.nixlore.dev>
-References: <393914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anubis: 1.14.2 -> 1.15.0
+Date: Fri, 28 Mar 2025 12:52:46 +0000
+Message-ID: <393970.r2725420376@nixpkgs.nixlore.dev>
+In-Reply-To: <393970@nixpkgs.nixlore.dev>
+References: <393970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393914#issuecomment-2761278229
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393970#pullrequestreview-2725420376
+X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @raboof please clarify what you mean. This package is not referenced in regreet's derivation. Is it a transitive dependency?
+Approved.
 
-not in the package, but in the module AFAICS? https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/programs/regreet.nix#L95
+Reviewed-by: knightpp <knightpp@users.noreply.github.com>

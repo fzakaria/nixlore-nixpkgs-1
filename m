@@ -1,52 +1,55 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/25] bettercap: unpin Go builder, mark broken on darwin
-Date: Fri, 28 Mar 2025 14:36:26 +0000
-Message-ID: <394017.patch.48fab78541f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/25] bitmagnet: 0.9.5 -> 0.10.0, unpin Go builder
+Date: Fri, 28 Mar 2025 14:36:27 +0000
+Message-ID: <394017.patch.c7637335cfe2@nixpkgs.nixlore.dev>
 In-Reply-To: <394017@nixpkgs.nixlore.dev>
 References: <394017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017/commits/48fab78541f254c31e6fc4193b0eb840425d4c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017/commits/c7637335cfe237710e1dd6a88e8cf8c2146b5c4e
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Undocumented why it would need the pinned toolchain, builds/runs fine with latest.
-
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/be/bettercap/package.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/by-name/bi/bitmagnet/package.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/be/bettercap/package.nix b/pkgs/by-name/be/bettercap/package.nix
-index 84d732016e68..e0d5de396d28 100644
---- a/pkgs/by-name/be/bettercap/package.nix
-+++ b/pkgs/by-name/be/bettercap/package.nix
-@@ -1,7 +1,7 @@
+diff --git a/pkgs/by-name/bi/bitmagnet/package.nix b/pkgs/by-name/bi/bitmagnet/package.nix
+index 6cee45afd8e0..09baf999328e 100644
+--- a/pkgs/by-name/bi/bitmagnet/package.nix
++++ b/pkgs/by-name/bi/bitmagnet/package.nix
+@@ -1,26 +1,25 @@
  {
    lib,
-   stdenv,
--  buildGo122Module,
+-  buildGo122Module, # builds, but does not start on 1.23
 +  buildGoModule,
    fetchFromGitHub,
-   pkg-config,
-   libpcap,
-@@ -10,7 +10,7 @@
-   libusb1,
+   nix-update-script,
  }:
  
 -buildGo122Module rec {
 +buildGoModule rec {
-   pname = "bettercap";
-   version = "2.32.0";
+   pname = "bitmagnet";
+-  version = "0.9.5";
++  version = "0.10.0";
  
-@@ -47,5 +47,8 @@ buildGo122Module rec {
-     license = with licenses; [ gpl3Only ];
-     maintainers = with maintainers; [ y0no ];
-     mainProgram = "bettercap";
-+    # Broken on darwin for Go toolchain > 1.22, with error:
-+    # 'link: golang.org/x/net/internal/socket: invalid reference to syscall.recvmsg'
-+    broken = stdenv.hostPlatform.isDarwin;
+   src = fetchFromGitHub {
+     owner = "bitmagnet-io";
+     repo = "bitmagnet";
+     rev = "v${version}";
+-    hash = "sha256-so9GD9hyGfuqqYq61OD1WJXba22cR4msOPp1wLI5vAU=";
++    hash = "sha256-KgpKpnOVtS3VoIqKhIzDvbdR54M014tQj2/ufhWMZDo=";
    };
- }
+ 
+-  vendorHash = "sha256-aauXgHPZbSiTW9utuHXzJr7GsWs/2aFiGuukA/B9BRc=";
++  vendorHash = "sha256-Scper1eR6I4pCXus/jytSpW8a1omg7sJIPvOn3jYcLM=";
+ 
+   ldflags = [
+     "-s"
+-    "-w"
+     "-X github.com/bitmagnet-io/bitmagnet/internal/version.GitTag=v${version}"
+   ];
+ 

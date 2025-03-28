@@ -1,94 +1,55 @@
-From: "bstanderline" <153822813+bstanderline@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] zabbix: add bstanderline as maintainer
-Date: Fri, 28 Mar 2025 12:12:22 +0000
-Message-ID: <393989.patch.666bcfd7a351@nixpkgs.nixlore.dev>
-In-Reply-To: <393989@nixpkgs.nixlore.dev>
-References: <393989@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pangolin: Use libtiff.out as buildInput, finalAttrs and cmakeBool
+Date: Fri, 28 Mar 2025 12:14:12 +0000
+Message-ID: <393990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393989/commits/666bcfd7a351c2c964fbf600eb22e44ffce4bbd5
-X-GitHub-Login: bstanderline
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393990
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/zabbix/agent.nix  | 1 +
- pkgs/servers/monitoring/zabbix/agent2.nix | 5 ++++-
- pkgs/servers/monitoring/zabbix/proxy.nix  | 5 ++++-
- pkgs/servers/monitoring/zabbix/server.nix | 1 +
- pkgs/servers/monitoring/zabbix/web.nix    | 5 ++++-
- 5 files changed, 14 insertions(+), 3 deletions(-)
+Found out that the linking `pangolin` throws linking errors
+```
+       > [ 84%] Linking CXX shared library libpango_tools.so
+       > [ 84%] Linking CXX shared library libpango_plot.so
+       > [ 85%] Linking CXX executable SimpleDisplay
+       > [ 85%] Built target pango_tools
+       > [ 85%] Built target pango_plot
+       > /nix/store/s40y31bdn82sj6daaxid1bn3p7la03lv-binutils-2.43.1/bin/ld: ../../libpango_image.so: undefined reference to `TIFFSetWarningHandler'
+       > /nix/store/s40y31bdn82sj6daaxid1bn3p7la03lv-binutils-2.43.1/bin/ld: ../../libpango_image.so: undefined reference to `TIFFClose'
+       > /nix/store/s40y31bdn82sj6daaxid1bn3p7la03lv-binutils-2.43.1/bin/ld: ../../libpango_image.so: undefined reference to `TIFFGetField'
+       > /nix/store/s40y31bdn82sj6daaxid1bn3p7la03lv-binutils-2.43.1/bin/ld: ../../libpango_image.so: undefined reference to `TIFFReadScanline'
+       > /nix/store/s40y31bdn82sj6daaxid1bn3p7la03lv-binutils-2.43.1/bin/ld: ../../libpango_image.so: undefined reference to `TIFFOpen'
+       > /nix/store/s40y31bdn82sj6daaxid1bn3p7la03lv-binutils-2.43.1/bin/ld: ../../libpango_image.so: undefined reference to `TIFFScanlineSize'
+       > collect2: error: ld returned 1 exit status
+       > make[2]: *** [examples/SimpleDisplay/CMakeFiles/SimpleDisplay.dir/build.make:112: examples/SimpleDisplay/SimpleDisplay] Error 1
+       > make[1]: *** [CMakeFiles/Makefile2:1442: examples/SimpleDisplay/CMakeFiles/SimpleDisplay.dir/all] Error 2
+       > make: *** [Makefile:136: all] Error 2
 
-diff --git a/pkgs/servers/monitoring/zabbix/agent.nix b/pkgs/servers/monitoring/zabbix/agent.nix
-index 02b6fb71734b..ae6e5618167d 100644
---- a/pkgs/servers/monitoring/zabbix/agent.nix
-+++ b/pkgs/servers/monitoring/zabbix/agent.nix
-@@ -48,6 +48,7 @@ import ./versions.nix (
-       license =
-         if (lib.versions.major version >= "7") then lib.licenses.agpl3Only else lib.licenses.gpl2Plus;
-       maintainers = with lib.maintainers; [
-+        bstanderline
-         mmahut
-         psyanticy
-       ];
-diff --git a/pkgs/servers/monitoring/zabbix/agent2.nix b/pkgs/servers/monitoring/zabbix/agent2.nix
-index 0d9fda84b234..b1bf7cd6f22f 100644
---- a/pkgs/servers/monitoring/zabbix/agent2.nix
-+++ b/pkgs/servers/monitoring/zabbix/agent2.nix
-@@ -83,7 +83,10 @@ import ./versions.nix (
-       homepage = "https://www.zabbix.com/";
-       license =
-         if (lib.versions.major version >= "7") then lib.licenses.agpl3Only else lib.licenses.gpl2Plus;
--      maintainers = with lib.maintainers; [ aanderse ];
-+      maintainers = with lib.maintainers; [
-+        aanderse
-+        bstanderline
-+      ];
-       platforms = lib.platforms.unix;
-     };
-   }
-diff --git a/pkgs/servers/monitoring/zabbix/proxy.nix b/pkgs/servers/monitoring/zabbix/proxy.nix
-index 7b60782669d5..93e6244808d8 100644
---- a/pkgs/servers/monitoring/zabbix/proxy.nix
-+++ b/pkgs/servers/monitoring/zabbix/proxy.nix
-@@ -126,7 +126,10 @@ import ./versions.nix (
-       homepage = "https://www.zabbix.com/";
-       license =
-         if (lib.versions.major version >= "7") then lib.licenses.agpl3Only else lib.licenses.gpl2Plus;
--      maintainers = with lib.maintainers; [ mmahut ];
-+      maintainers = with lib.maintainers; [
-+        bstanderline
-+        mmahut
-+      ];
-       platforms = lib.platforms.linux;
-     };
-   }
-diff --git a/pkgs/servers/monitoring/zabbix/server.nix b/pkgs/servers/monitoring/zabbix/server.nix
-index c68e1bb44a0e..39065ed6756c 100644
---- a/pkgs/servers/monitoring/zabbix/server.nix
-+++ b/pkgs/servers/monitoring/zabbix/server.nix
-@@ -126,6 +126,7 @@ import ./versions.nix (
-       license =
-         if (lib.versions.major version >= "7") then lib.licenses.agpl3Only else lib.licenses.gpl2Plus;
-       maintainers = with lib.maintainers; [
-+        bstanderline
-         mmahut
-         psyanticy
-       ];
-diff --git a/pkgs/servers/monitoring/zabbix/web.nix b/pkgs/servers/monitoring/zabbix/web.nix
-index a77cfe3b7dd6..7cbefe782637 100644
---- a/pkgs/servers/monitoring/zabbix/web.nix
-+++ b/pkgs/servers/monitoring/zabbix/web.nix
-@@ -33,7 +33,10 @@ import ./versions.nix (
-       homepage = "https://www.zabbix.com/";
-       license =
-         if (lib.versions.major version >= "7") then lib.licenses.agpl3Only else lib.licenses.gpl2Plus;
--      maintainers = with lib.maintainers; [ mmahut ];
-+      maintainers = with lib.maintainers; [
-+        bstanderline
-+        mmahut
-+      ];
-       platforms = lib.platforms.linux;
-     };
-   }
+```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/393990
+base-commit: 1511dd1706295c14e2ebd942cf285c607fa2cedd

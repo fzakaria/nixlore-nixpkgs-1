@@ -1,15 +1,31 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-03-23
-Date: Fri, 28 Mar 2025 10:38:18 +0000
-Message-ID: <393234.c2760921641@nixpkgs.nixlore.dev>
-In-Reply-To: <393234@nixpkgs.nixlore.dev>
-References: <393234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openroad: fix darwin build
+Date: Fri, 28 Mar 2025 10:47:48 +0000
+Message-ID: <393302.rc2018394913@nixpkgs.nixlore.dev>
+In-Reply-To: <393302.patch.d4d6cb6d6cff@nixpkgs.nixlore.dev>
+References: <393302@nixpkgs.nixlore.dev> <393302.patch.d4d6cb6d6cff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393234#issuecomment-2760921641
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393302#discussion_r2018394913
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I currently use [something similar](https://github.com/eljamm/nixpkgs-reviewing-workspace) for reviews, but I wasn't sure if it could build kernels or if it was worth doing that. This looks viable, though, and is even more automated, so that's nice. I'll definitely give it a try, thanks!
+> diff --git a/pkgs/applications/science/electronics/openroad/default.nix b/pkgs/applications/science/electronics/openroad/default.nix
+> @@ -91,32 +93,36 @@ mkDerivation rec {
+> [...]
+> +      "-DABC_SKIP_TESTS=ON" # it attempts to download gtest
+> +      "-DUSE_SYSTEM_OPENSTA=OFF"
+> +      "-DOPENROAD_VERSION=${version}_${src.rev}"
+> +      "-DCMAKE_RULE_MESSAGES=OFF"
+> +      "-DTCL_HEADER=${tcl}/include/tcl.h"
+> +      "-DTCL_LIBRARY=${tcl}/lib/libtcl${stdenv.hostPlatform.extensions.sharedLibrary}"
+> +    ]
+> +    ++ lib.optionals stdenv.isDarwin [
+
+```suggestion
+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+```
+
+LGTM otherwise.

@@ -1,15 +1,40 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: fix reproducibility issues
-Date: Fri, 28 Mar 2025 17:35:52 +0000
-Message-ID: <393724.c2762016208@nixpkgs.nixlore.dev>
-In-Reply-To: <393724@nixpkgs.nixlore.dev>
-References: <393724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.54 -> 0.2.56
+Date: Fri, 28 Mar 2025 17:38:20 +0000
+Message-ID: <393796.c2762022004@nixpkgs.nixlore.dev>
+In-Reply-To: <393796@nixpkgs.nixlore.dev>
+References: <393796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393724#issuecomment-2762016208
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393796#issuecomment-2762022004
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, I built the package on two different builders. This is the diff on diffoscope: https://wolke.mbosch.me/s/88aGwq5p4MxKdsF
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393796`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code

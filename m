@@ -1,19 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] postgresql: always build with JIT enabled
-Date: Sat, 29 Mar 2025 17:40:15 +0000
-Message-ID: <391950.c2763869813@nixpkgs.nixlore.dev>
-In-Reply-To: <391950@nixpkgs.nixlore.dev>
-References: <391950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mono: remove llvm build
+Date: Sat, 29 Mar 2025 20:17:43 +0000
+Message-ID: <391966.rc2019975204@nixpkgs.nixlore.dev>
+In-Reply-To: <391966.patch.bf6a2d24fbd1@nixpkgs.nixlore.dev>
+References: <391966@nixpkgs.nixlore.dev> <391966.patch.bf6a2d24fbd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391950#issuecomment-2763869813
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391966#discussion_r2019975204
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Still looking for that (at least) second reverse dependency, which needs a fix for their compiler - currently running nixpkgs-review on this PR.
+> diff --git a/pkgs/development/compilers/mono/generic.nix b/pkgs/development/compilers/mono/generic.nix
+> @@ -92,16 +82,11 @@ stdenv.mkDerivation rec {
+> [...]
+> -    ''
+> -    + lib.optionalString withLLVM ''
+> -      substituteInPlace mono/mini/aot-compiler.c --replace "llvm_path = g_strdup (\"\")" "llvm_path = g_strdup (\"${llvm}/bin/\")"
+> -    '';
+> +  # Patch all the necessary scripts
+> +  preBuild = ''
+> +    makeFlagsArray=(INSTALL=`type -tp install`)
+> +    substituteInPlace mcs/class/corlib/System/Environment.cs --replace /usr/share "$out/share"
 
-Still running, but the second one was pg_checksums.
-
-All known cases where this would break reverse dependencies are fix (including an additional fix that I broke at some point earlier, when doing the pg_config stuff).
+```suggestion
+    substituteInPlace mcs/class/corlib/System/Environment.cs --replace-fail /usr/share "$out/share"
+```
+While we are at it.

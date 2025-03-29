@@ -1,15 +1,27 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Sunshine: what(): No such node (root.devices) on Switch
-Date: Sat, 29 Mar 2025 13:57:28 +0000
-Message-ID: <394003.c2763378561@nixpkgs.nixlore.dev>
-In-Reply-To: <394003@nixpkgs.nixlore.dev>
-References: <394003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tuya-vacuum: init at 0.1.9
+Date: Sat, 29 Mar 2025 14:04:32 +0000
+Message-ID: <394045.rc2019806555@nixpkgs.nixlore.dev>
+In-Reply-To: <394045.patch.d962025be72f@nixpkgs.nixlore.dev>
+References: <394045@nixpkgs.nixlore.dev> <394045.patch.d962025be72f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394003#issuecomment-2763378561
-X-GitHub-Login: devusb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394045#discussion_r2019806555
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Genei180 can you confirm if your system is using the latest 24.11, and what Sunshine version is trying to be used?
+> diff --git a/pkgs/development/python-modules/tuya-vacuum/default.nix b/pkgs/development/python-modules/tuya-vacuum/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  dependencies = [
+> +    numpy
+> +    pillow
+> +    six
+> +    httpx
+> +
+> +    # test dependencies
+
+I think these can be moved to nativeCheckInputs

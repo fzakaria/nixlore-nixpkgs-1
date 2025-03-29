@@ -1,83 +1,47 @@
-From: "Petr Zahradnik" <junior@zahradnik.cz>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] om4: fix build on GCC 14
-Date: Sat, 29 Mar 2025 18:20:30 +0000
-Message-ID: <394396.patch.bf92e7b70b19@nixpkgs.nixlore.dev>
-In-Reply-To: <394396@nixpkgs.nixlore.dev>
-References: <394396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] glance: 0.7.8 -> 0.7.9
+Date: Sat, 29 Mar 2025 18:23:50 +0000
+Message-ID: <394397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394396/commits/bf92e7b70b1943612ff2b82cceb564835c5abe8a
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394397
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/om/om4/include-exit.patch | 14 ++++++++++++++
- pkgs/by-name/om/om4/package.nix        | 15 ++++++++++-----
- 2 files changed, 24 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/om/om4/include-exit.patch
+https://github.com/glanceapp/glance/releases/tag/v0.7.9
 
-diff --git a/pkgs/by-name/om/om4/include-exit.patch b/pkgs/by-name/om/om4/include-exit.patch
-new file mode 100644
-index 000000000000..8b5e2f9b4f54
---- /dev/null
-+++ b/pkgs/by-name/om/om4/include-exit.patch
-@@ -0,0 +1,14 @@
-+Index: a/parser.y
-+===================================================================
-+--- a/parser.y
-++++ a/parser.y
-+@@ -16,8 +16,9 @@
-+  * OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
-+  */
-+ #include <math.h>
-+ #include <stdint.h>
-++#include <stdlib.h>
-+ #define YYSTYPE	int32_t
-+ extern int32_t end_result;
-+ extern int yylex(void);
-+ extern int yyerror(const char *);
-diff --git a/pkgs/by-name/om/om4/package.nix b/pkgs/by-name/om/om4/package.nix
-index 078bc8510a4a..1efc9047ec26 100644
---- a/pkgs/by-name/om/om4/package.nix
-+++ b/pkgs/by-name/om/om4/package.nix
-@@ -13,10 +13,15 @@ stdenv.mkDerivation rec {
-   src = fetchFromGitHub {
-     owner = "ibara";
-     repo = "m4";
--    rev = "${pname}-${version}";
--    sha256 = "04h76hxwb5rs3ylkw1dv8k0kmkzl84ccqlwdwxb6i0x57rrqbgzx";
-+    tag = "om4-${version}";
-+    hash = "sha256-/b+Fcz6lg2hW541TzBhB9M86wUS7BT6pHzqXxTs0BxI=";
-   };
- 
-+  patches = [
-+    # parser.y:51:25: error: implicit declaration of function 'exit' []
-+    ./include-exit.patch
-+  ];
-+
-   strictDeps = true;
-   nativeBuildInputs = [
-     bison
-@@ -25,17 +30,17 @@ stdenv.mkDerivation rec {
- 
-   configureFlags = [ "--enable-m4" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Portable OpenBSD m4 macro processor";
-     homepage = "https://github.com/ibara/m4";
--    license = with licenses; [
-+    license = with lib.licenses; [
-       bsd2
-       bsd3
-       isc
-       publicDomain
-     ];
-     mainProgram = "m4";
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
-     maintainers = [ ];
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394397
+base-commit: 0a5d47a772479763996e04063aa523474e030f89

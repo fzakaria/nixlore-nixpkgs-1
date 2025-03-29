@@ -1,17 +1,25 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpuinfo: 0-unstable-2025-02-19 -> 0-unstable-2025-03-27
-Date: Sat, 29 Mar 2025 09:17:50 +0000
-Message-ID: <394151.r2727324064@nixpkgs.nixlore.dev>
-In-Reply-To: <394151@nixpkgs.nixlore.dev>
-References: <394151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opnborg: 0.1.66 -> 0.1.68, add versionCheckHook, use finalAttrs pattern
+Date: Sat, 29 Mar 2025 09:18:54 +0000
+Message-ID: <394229.rc2019759625@nixpkgs.nixlore.dev>
+In-Reply-To: <394229.rc2019756632@nixpkgs.nixlore.dev>
+References: <394229@nixpkgs.nixlore.dev> <394229.rc2019756632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394151#pullrequestreview-2727324064
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394229#discussion_r2019759625
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/monitoring/opnborg.nix b/nixos/modules/services/monitoring/opnborg.nix
+> @@ -0,0 +1,103 @@
+> +{
+> +  config,
+> +  pkgs,
+> +  lib,
+> +  ...
+> +}:
+> +with lib;
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+on queue for split/next pr

@@ -1,15 +1,15 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Sat, 29 Mar 2025 04:22:09 +0000
-Message-ID: <393359.c2763084609@nixpkgs.nixlore.dev>
-In-Reply-To: <393359@nixpkgs.nixlore.dev>
-References: <393359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.jaraco-abode: 6.2.1 -> 6.3.0
+Date: Sat, 29 Mar 2025 04:28:13 +0000
+Message-ID: <393550.merged.1743222493@nixpkgs.nixlore.dev>
+In-Reply-To: <393550@nixpkgs.nixlore.dev>
+References: <393550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2763084609
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393550
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No blockers for Lisp
+Merged into master as 2a9514804d08ff8b0b12b56dd2769088992b7a7a.

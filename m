@@ -1,89 +1,23 @@
-From: "daspk04" <dpratyush.k@gmail.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lakectl: init at 1.53.0
-Date: Sat, 29 Mar 2025 16:45:57 +0000
-Message-ID: <394367.patch.00ffdb4ae3ea@nixpkgs.nixlore.dev>
-In-Reply-To: <394367@nixpkgs.nixlore.dev>
-References: <394367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 8.3 -> 8.4
+Date: Sat, 29 Mar 2025 16:47:27 +0000
+Message-ID: <394112.c2763701701@nixpkgs.nixlore.dev>
+In-Reply-To: <394112@nixpkgs.nixlore.dev>
+References: <394112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394367/commits/00ffdb4ae3ea1f44e9cee9835666457da1473c6d
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394112#issuecomment-2763701701
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lakectl/package.nix | 64 +++++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/la/lakectl/package.nix
+For rutorrent recommended version is 8.1 or 8.2 https://github.com/Novik/ruTorrent/wiki#recommended-requirements
 
-diff --git a/pkgs/by-name/la/lakectl/package.nix b/pkgs/by-name/la/lakectl/package.nix
-new file mode 100644
-index 000000000000..45d00e1ac38f
---- /dev/null
-+++ b/pkgs/by-name/la/lakectl/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+buildGoModule rec {
-+  pname = "lakectl";
-+  version = "1.53.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "treeverse";
-+    repo = "lakeFS";
-+    tag = "v${version}";
-+    hash = "sha256-AYFhkwnlK8RU/HPemJkoZiJ1DCSszIFybJRsUIGhs4g=";
-+  };
-+
-+  subPackages = [ "cmd/lakectl" ];
-+  proxyVendor = true;
-+  vendorHash = "sha256-p5eHkVbUrcSC4i+R/HGh2nSTIWVkFNiN+TVh10rdWqs=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/treeverse/lakefs/pkg/version.Version=${version}"
-+  ];
-+
-+  preBuild = ''
-+    go generate ./pkg/api/apigen ./pkg/auth
-+  '';
-+
-+  doInstallCheck = true;
-+
-+  # custom version test for install phase,
-+  # versionCheckHook doesn't work as it expects only version to be returned as output, here it's a string with version
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    versionOutput=$($out/bin/lakectl --version)
-+    echo "Version output: $versionOutput"
-+    if [[ "$versionOutput" == *"lakectl version: ${version}"* ]]; then
-+      echo "Version check passed!"
-+    else
-+      echo "Version check failed!"
-+      echo "Expected version: 'lakectl version: ${version}'"
-+      echo "Got version: $versionOutput"
-+      exit 1
-+    fi
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Command line tool for LakeFS";
-+    homepage = "https://docs.lakefs.io/reference/cli.html";
-+    changelog = "https://github.com/treeverse/lakeFS/blob/v${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ daspk04 ];
-+    mainProgram = "lakectl";
-+  };
-+}
+> [rtorrent](http://rakshasa.github.io/rtorrent) 0.9.8, compiled with [xmlrpc-c](http://xmlrpc-c.sourceforge.net/) support. If you don't know where to get it for your system, you are suggested to visit [rtorrent official site](http://rakshasa.github.io/rtorrent).
+    Web-server with [PHP 8.1 or 8.2](http://php.net/)
+        PHP Extensions: php-mbstring, php-dom, php-libxml (including but not limited to)
+    Browser as a local client
+        Latest version of Firefox, Google Chrome, Safari, Opera, Microsoft Edge etc.
+
+We should pin it to php 8.2.

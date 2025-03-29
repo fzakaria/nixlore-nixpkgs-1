@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.unit-php: migrate to runTest
-Date: Sat, 29 Mar 2025 20:00:20 +0000
-Message-ID: <394365.merged.1743278420@nixpkgs.nixlore.dev>
-In-Reply-To: <394365@nixpkgs.nixlore.dev>
-References: <394365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.29.2 -> 1.29.3
+Date: Sat, 29 Mar 2025 20:02:05 +0000
+Message-ID: <394304.r2727714810@nixpkgs.nixlore.dev>
+In-Reply-To: <394304@nixpkgs.nixlore.dev>
+References: <394304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394365
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394304#pullrequestreview-2727714810
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 268689859e80a5ec0342b32027321930f22ea66e.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

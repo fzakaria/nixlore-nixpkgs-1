@@ -1,13 +1,13 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Sat, 29 Mar 2025 16:50:50 +0000
-Message-ID: <392837.rc2019847617@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 17:17:03 +0000
+Message-ID: <392837.rc2019868853@nixpkgs.nixlore.dev>
 In-Reply-To: <392837.rc2019166996@nixpkgs.nixlore.dev>
 References: <392837@nixpkgs.nixlore.dev> <392837.rc2019166996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019847617
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019868853
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +      !config.hardware.system76.power-daemon.enable
 > +    );
 
-> @HeitorAugustoLN do I consider your disagreement as a nack on using services.graphical-desktop.enable?
+These are only distro wide defaults, which are not expected to change as much. Changing even one of them would obviously require approval from the teams whose modules are affected.
 
-I'm not against using `services.graphical-desktop.enable`, but I'd prefer keeping things consistent. Other desktop modules, like Plasma 6, set them up explicitly. If we're unifying it, all desktop environments should follow the same pattern.
+> all desktop environments should follow the same pattern
+
+All wayland compositors configs have already been migrated to use it. Would love a PR for KDE, GNOME too if you are up for it.

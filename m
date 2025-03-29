@@ -1,15 +1,17 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbox: 4.2.3 -> 4.2.6
-Date: Sat, 29 Mar 2025 10:31:02 +0000
-Message-ID: <394197.c2763284451@nixpkgs.nixlore.dev>
-In-Reply-To: <394197@nixpkgs.nixlore.dev>
-References: <394197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steel: 0.6.0-unstable-2025-03-17 -> 0.6.0-unstable-2025-03-28
+Date: Sat, 29 Mar 2025 10:36:41 +0000
+Message-ID: <394256.r2727337421@nixpkgs.nixlore.dev>
+In-Reply-To: <394256@nixpkgs.nixlore.dev>
+References: <394256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394197#issuecomment-2763284451
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394256#pullrequestreview-2727337421
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As far as i know, the netbox tests won't work due to an API change
+Approved.
+
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

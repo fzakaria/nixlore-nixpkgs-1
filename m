@@ -1,16 +1,27 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] buildPgrxExtension: restructure with lib.extendMkDerivation
-Date: Sat, 29 Mar 2025 22:05:08 +0000
-Message-ID: <394089.c2764259959@nixpkgs.nixlore.dev>
-In-Reply-To: <394089@nixpkgs.nixlore.dev>
-References: <394089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krakatau2: init at 0-unstable-2025-02-01
+Date: Sat, 29 Mar 2025 22:05:56 +0000
+Message-ID: <394168.rc2019989638@nixpkgs.nixlore.dev>
+In-Reply-To: <394168.rc2019926433@nixpkgs.nixlore.dev>
+References: <394168@nixpkgs.nixlore.dev> <394168.rc2019926433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394089#issuecomment-2764259959
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394168#discussion_r2019989638
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther TIL, thanks for telling me, squashed the two commits
-I had copied the idea from a similar PR for `buildRustPackage` :sweat_smile:
+> diff --git a/pkgs/by-name/kr/krakatau2/package.nix b/pkgs/by-name/kr/krakatau2/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    outputHashes = {
+> +      "zip-0.6.4" = "sha256-x56JHdFdoLNhT/TC9sQQD4Ouu2LZ+D5CrS1mMyFVJBg=";
+> +    };
+> +  };
+> +
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+
+if there isn't a `Cargo.lock` in the upstream repo then you do need to include it here.

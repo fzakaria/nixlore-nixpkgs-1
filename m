@@ -1,70 +1,34 @@
-From: "PAEPCKE, Michael" <git@paepcke.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opnborg: 0.1.66 -> 0.1.68, add versionHook, switch to buildGoModule
-Date: Sat, 29 Mar 2025 08:54:45 +0000
-Message-ID: <394229.patch.353c7943f5a4@nixpkgs.nixlore.dev>
-In-Reply-To: <394229@nixpkgs.nixlore.dev>
-References: <394229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.dlms-cosem: 24.1.0 -> 25.1.0
+Date: Sat, 29 Mar 2025 08:55:53 +0000
+Message-ID: <394220.c2763240853@nixpkgs.nixlore.dev>
+In-Reply-To: <394220@nixpkgs.nixlore.dev>
+References: <394220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394229/commits/353c7943f5a4120122c5058d1c84f7883217b7ff
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394220#issuecomment-2763240853
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opnborg/package.nix | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/op/opnborg/package.nix b/pkgs/by-name/op/opnborg/package.nix
-index be65fe8c6887..f5e20af9d1a3 100644
---- a/pkgs/by-name/op/opnborg/package.nix
-+++ b/pkgs/by-name/op/opnborg/package.nix
-@@ -3,19 +3,21 @@
-   buildGoModule,
-   fetchFromGitHub,
-   nix-update-script,
-+  versionCheckHook,
- }:
--buildGoModule rec {
-+
-+buildGoModule (finalAttrs: {
-   pname = "opnborg";
--  version = "0.1.66";
-+  version = "0.1.68";
- 
-   src = fetchFromGitHub {
-     owner = "paepckehh";
-     repo = "opnborg";
--    rev = "v${version}";
--    hash = "sha256-7WYDkAHhCrVghNd+77XfwF1WwYJ8azt0Twn4d/rDjU8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-fES3YlJu8Zy1CLNEkzWW0KAhy3dZj1JXAT8y9tRjyEA=";
-   };
- 
--  vendorHash = "sha256-i9MDtaR5uTrIhpliCyK/WMZqT69TyPVLQI9AGHCWavU=";
-+  vendorHash = "sha256-u1LZvLAKYd1TQlZkYxgztOm1g94N4orMe6Y1Ab1to5Y=";
- 
-   ldflags = [
-     "-s"
-@@ -24,12 +26,18 @@ buildGoModule rec {
- 
-   passthru.updateScript = nix-update-script { };
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  doInstallCheck = true;
-+  versionCheckProgram = "${placeholder "out"}/bin/opnborg";
-+  versionCheckProgramArg = "--version";
-+
-   meta = {
--    changelog = "https://github.com/paepckehh/opnborg/releases/tag/v${version}";
-+    changelog = "https://github.com/paepckehh/opnborg/releases/tag/v${finalAttrs.version}";
-     homepage = "https://paepcke.de/opnborg";
-     description = "Sefhosted OPNSense Appliance Backup & Configuration Management Portal";
-     license = lib.licenses.bsd3;
-     mainProgram = "opnborg";
-     maintainers = with lib.maintainers; [ paepcke ];
-   };
--}
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394220`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 9 packages built:
+
+- home-assistant-component-tests.dsmr
+- python312Packages.dlms-cosem
+- python312Packages.dlms-cosem.dist
+- python312Packages.dsmr-parser
+- python312Packages.dsmr-parser.dist
+- python313Packages.dlms-cosem
+- python313Packages.dlms-cosem.dist
+- python313Packages.dsmr-parser
+- python313Packages.dsmr-parser.dist

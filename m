@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] floorp: 11.24.0 -> 11.25.0
-Date: Sat, 29 Mar 2025 15:55:29 +0000
-Message-ID: <394094.merged.1743263729@nixpkgs.nixlore.dev>
-In-Reply-To: <394094@nixpkgs.nixlore.dev>
-References: <394094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpd: 0.23.17 -> 0.24.2
+Date: Sat, 29 Mar 2025 15:55:38 +0000
+Message-ID: <394342.c2763580003@nixpkgs.nixlore.dev>
+In-Reply-To: <394342@nixpkgs.nixlore.dev>
+References: <394342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394094
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394342#issuecomment-2763580003
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 76977aaac28a6c296a33538c38e905173a2d61b0.
+According to the changelog, `boost` was removed in 0.24.0. I removed it from buildInputs in my testing and it still builds.

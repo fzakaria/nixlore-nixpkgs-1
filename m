@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] watchyourlan: 2.0.4 -> 2.1.1
-Date: Sat, 29 Mar 2025 10:25:44 +0000
-Message-ID: <394228.c2763279517@nixpkgs.nixlore.dev>
-In-Reply-To: <394228@nixpkgs.nixlore.dev>
-References: <394228@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox: 4.2.3 -> 4.2.6
+Date: Sat, 29 Mar 2025 10:31:02 +0000
+Message-ID: <394197.c2763284451@nixpkgs.nixlore.dev>
+In-Reply-To: <394197@nixpkgs.nixlore.dev>
+References: <394197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394228#issuecomment-2763279517
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394197#issuecomment-2763284451
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394228`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- watchyourlan
+As far as i know, the netbox tests won't work due to an API change

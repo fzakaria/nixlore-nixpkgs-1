@@ -1,45 +1,95 @@
-From: "EarthGman" <EarthGman@users.noreply.github.com>
+From: "EarthGman" <117403037+EarthGman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cutentr: init at 0.3.3
-Date: Sat, 29 Mar 2025 23:35:18 +0000
-Message-ID: <394469@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cutentr: init at 0.3.3
+Date: Sat, 29 Mar 2025 23:35:19 +0000
+Message-ID: <394469.patch.7607b02a9529@nixpkgs.nixlore.dev>
+In-Reply-To: <394469@nixpkgs.nixlore.dev>
+References: <394469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394469
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394469/commits/7607b02a95290ada8f3c6466f6b6e60342c018bb
 X-GitHub-Login: EarthGman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cu/cutentr/package.nix | 70 +++++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/cu/cutentr/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394469
-base-commit: 1c2f1b30b55c2f5797f4da272a7406d6512c9fc7
+diff --git a/pkgs/by-name/cu/cutentr/package.nix b/pkgs/by-name/cu/cutentr/package.nix
+new file mode 100644
+index 000000000000..56c62150e0eb
+--- /dev/null
++++ b/pkgs/by-name/cu/cutentr/package.nix
+@@ -0,0 +1,70 @@
++{ stdenv
++, libsForQt5
++, fetchFromGitLab
++, makeDesktopItem
++, fetchurl
++, lib
++, ...
++}:
++
++let
++  pname = "cutentr";
++  version = "0.3.3";
++
++  icon = fetchurl {
++    url = "https://gitlab.com/BoltsJ/cuteNTR/-/raw/${version}/setup/gui/com.gitlab.BoltsJ.cuteNTR.svg";
++    hash = "sha256-bnSNJh13E2U11b+qW0SjfvZQ/VQi5Dbuz65g3svTgWo=";
++  };
++
++  desktopItem = makeDesktopItem {
++    name = "cuteNTR";
++    desktopName = "cuteNTR";
++    icon = pname;
++    exec = pname;
++    categories = [ "Game" ];
++  };
++in
++
++stdenv.mkDerivation {
++  inherit pname version;
++
++  src = fetchFromGitLab {
++    owner = "BoltsJ";
++    repo = "cuteNTR";
++    rev = "${version}";
++    hash = "sha256-KfnC9R38qSMhQDeaMBWm1HoO3Wzs5kyfPFwdMZCWw4E=";
++  };
++
++  nativeBuildInputs = with libsForQt5.qt5; [
++    wrapQtAppsHook
++  ];
++
++  buildInputs = with libsForQt5.qt5; [
++    qtbase
++  ];
++
++  buildPhase = ''
++    qmake
++    make
++  '';
++
++  installPhase = ''
++    mkdir -p $out/bin
++    cp -r cutentr $out/bin
++
++    install -m 444 -D "${desktopItem}/share/applications/"* \
++      -t $out/share/applications/
++
++    mkdir -p $out/share/icons/hicolor/"512"x"512"/apps
++    cp ${icon} $out/share/icons/hicolor/"512"x"512"/apps/${pname}.svg
++  '';
++
++  meta = with lib; {
++    description = "A 3DS streaming client for Linux";
++    homepage = "https://gitlab.com/BoltsJ/cuteNTR";
++    license = licenses.gpl3Only;
++    mainProgram = "cutentr";
++    platforms = [ "x86_64-linux" ];
++    maintainers = [ maintainers.EarthGman ];
++  };
++}

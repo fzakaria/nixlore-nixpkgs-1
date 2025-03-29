@@ -1,39 +1,36 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] readest: 0.9.23 -> 0.9.28
-Date: Sat, 29 Mar 2025 23:07:19 +0000
-Message-ID: <392500.r2727758659@nixpkgs.nixlore.dev>
-In-Reply-To: <392500@nixpkgs.nixlore.dev>
-References: <392500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-containerservice: 34.1.0 -> 34.2.0
+Date: Sat, 29 Mar 2025 23:45:58 +0000
+Message-ID: <392220.c2764293005@nixpkgs.nixlore.dev>
+In-Reply-To: <392220@nixpkgs.nixlore.dev>
+References: <392220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392500#pullrequestreview-2727758659
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392220#issuecomment-2764293005
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 392500`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14150002762
+Command: `nixpkgs-review pr 392220`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :x: 2 packages failed to build:
 
-- readest
+- azure-cli
+- azure-cli.dist
 
----
-### `aarch64-linux`
+  :white_check_mark: 6 packages built:
 
-  :white_check_mark: 1 package built:
-
-- readest
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+- prowler
+- prowler.dist
+- python312Packages.azure-mgmt-containerservice
+- python312Packages.azure-mgmt-containerservice.dist
+- python313Packages.azure-mgmt-containerservice
+- python313Packages.azure-mgmt-containerservice.dist

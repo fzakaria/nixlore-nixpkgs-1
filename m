@@ -1,47 +1,62 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gaw: unbreak on GCC 14
-Date: Sat, 29 Mar 2025 21:45:43 +0000
-Message-ID: <394438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gaw: unbreak on GCC 14
+Date: Sat, 29 Mar 2025 21:45:44 +0000
+Message-ID: <394438.patch.3bcf447c69da@nixpkgs.nixlore.dev>
+In-Reply-To: <394438@nixpkgs.nixlore.dev>
+References: <394438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394438/commits/3bcf447c69da5a41c43996e1e2ee8d9addea04eb
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-main change here is disabling the `incompatible-pointer-types` error. #388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ga/gaw/package.nix | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394438
-base-commit: 28397021e4689fee43c1dee872f9317cb6dbbacb
+diff --git a/pkgs/by-name/ga/gaw/package.nix b/pkgs/by-name/ga/gaw/package.nix
+index d65c354f633f..db4775d1ec87 100644
+--- a/pkgs/by-name/ga/gaw/package.nix
++++ b/pkgs/by-name/ga/gaw/package.nix
+@@ -6,12 +6,12 @@
+   pkg-config,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "gaw";
+   version = "20220315";
+ 
+   src = fetchurl {
+-    url = "https://download.tuxfamily.org/gaw/download/gaw3-${version}.tar.gz";
++    url = "https://download.tuxfamily.org/gaw/download/gaw3-${finalAttrs.version}.tar.gz";
+     sha256 = "0j2bqi9444s1mfbr7x9rqp232xf7ab9z7ifsnl305jsklp6qmrbg";
+   };
+ 
+@@ -19,7 +19,10 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [ gtk3 ];
+ 
+-  meta = with lib; {
++  # gawmenus.c:1227:14: error: assignment to 'GMenuModel *' {aka 'struct _GMenuModel *'} from incompatible pointer type 'GObject *' {aka 'struct _GObject *'} []
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
++
++  meta = {
+     description = "Gtk Analog Wave viewer";
+     mainProgram = "gaw";
+     longDescription = ''
+@@ -29,8 +32,8 @@ stdenv.mkDerivation rec {
+       direct tcp/ip connection or directly from the sound card.
+     '';
+     homepage = "http://gaw.tuxfamily.org";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ fbeffa ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ fbeffa ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

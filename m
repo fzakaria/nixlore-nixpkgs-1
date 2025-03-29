@@ -1,55 +1,85 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] teleport_16: 16.4.18 -> 16.5.0; teleport_17: 17.4.0 -> 17.4.1
-Date: Sat, 29 Mar 2025 17:45:33 +0000
-Message-ID: <394386@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] teleport_16: 16.4.18 -> 16.5.0
+Date: Sat, 29 Mar 2025 17:45:34 +0000
+Message-ID: <394386.patch.0069573bc4fa@nixpkgs.nixlore.dev>
+In-Reply-To: <394386@nixpkgs.nixlore.dev>
+References: <394386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394386/commits/0069573bc4faf8bdd4dcb3c6a5084afdbf4eb721
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also removes the need for distinguishing between `pnpm_9` and `pnpm_10`, as 16.5.0 also migrated to the latter.
-
-Changelog: https://github.com/gravitational/teleport/releases/tag/v17.4.1
-Diff: https://github.com/gravitational/teleport/compare/v17.4.0...v17.4.1
-
 Changelog: https://github.com/gravitational/teleport/releases/tag/v16.5.0
 Diff: https://github.com/gravitational/teleport/compare/v16.4.18...v16.5.0
-
-cc @techknowlogick
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/teleport/16/default.nix |  8 ++++----
+ pkgs/servers/teleport/generic.nix    | 19 +++++--------------
+ 2 files changed, 9 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394386
-base-commit: 0a5d47a772479763996e04063aa523474e030f89
+diff --git a/pkgs/servers/teleport/16/default.nix b/pkgs/servers/teleport/16/default.nix
+index 063b56ec9894..e11c6eaf0d8d 100644
+--- a/pkgs/servers/teleport/16/default.nix
++++ b/pkgs/servers/teleport/16/default.nix
+@@ -2,10 +2,10 @@ args:
+ import ../generic.nix (
+   args
+   // {
+-    version = "16.4.18";
+-    hash = "sha256-DpbRfWVsfGpIANs6LMtIPtgsCEt5UMoNBpqelMQF+7s=";
+-    vendorHash = "sha256-H7EIt9HImdjSQMCv0Jr4mx3woMA6ZSR7KMpQbKvggZU=";
+-    pnpmHash = "sha256-LHdX7Vo4neaN+SNrh/De3n/0mR6ZgGvJzNKcxOOHpZA=";
++    version = "16.5.0";
++    hash = "sha256-d634UB/YGDdAeBEJcRsRE5gqd31oQX3P4HJ+PoMQUmk=";
++    vendorHash = "sha256-0/ZYG8mYv3B0YJ89NJVG7M29/hU2zBtSXmoD32VEqpk=";
++    pnpmHash = "sha256-dqCfwMzSnEPQXz1bsroqSihkvw2Kcvyz+A4fpa52LVk=";
+     cargoHash = "sha256-NASNBk4QVoqe2cz4l94aXo6pUtF8Qxwb61XRI/ErjTs=";
+   }
+ )
+diff --git a/pkgs/servers/teleport/generic.nix b/pkgs/servers/teleport/generic.nix
+index d206dc1512ac..b09fbb4caf8b 100644
+--- a/pkgs/servers/teleport/generic.nix
++++ b/pkgs/servers/teleport/generic.nix
+@@ -14,7 +14,6 @@
+   nodejs,
+   openssl,
+   pkg-config,
+-  pnpm_9,
+   pnpm_10,
+   rustc,
+   Security,
+@@ -92,16 +91,10 @@ let
+ 
+     pnpmDeps =
+       if pnpmHash != null then
+-        if lib.versionAtLeast version "17" then
+-          pnpm_10.fetchDeps {
+-            inherit src pname version;
+-            hash = pnpmHash;
+-          }
+-        else
+-          pnpm_9.fetchDeps {
+-            inherit src pname version;
+-            hash = pnpmHash;
+-          }
++        pnpm_10.fetchDeps {
++          inherit src pname version;
++          hash = pnpmHash;
++        }
+       else
+         null;
+ 
+@@ -118,10 +111,8 @@ let
+         wasm-pack
+       ]
+       ++ (
+-        if lib.versionAtLeast version "17" then
++        if lib.versionAtLeast version "16" then
+           [ pnpm_10.configHook ]
+-        else if lib.versionAtLeast version "16" then
+-          [ pnpm_9.configHook ]
+         else
+           [
+             yarn

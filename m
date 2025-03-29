@@ -1,15 +1,27 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grub: Only add default device to mirroredBoots if no devices are already specified
-Date: Sat, 29 Mar 2025 12:20:19 +0000
-Message-ID: <385882.c2763339493@nixpkgs.nixlore.dev>
-In-Reply-To: <385882@nixpkgs.nixlore.dev>
-References: <385882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siesta: 4.1.5 -> 5.2.2
+Date: Sat, 29 Mar 2025 15:28:50 +0000
+Message-ID: <385943.rc2019830554@nixpkgs.nixlore.dev>
+In-Reply-To: <385943.patch.8b661bb892f8@nixpkgs.nixlore.dev>
+References: <385943@nixpkgs.nixlore.dev> <385943.patch.8b661bb892f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385882#issuecomment-2763339493
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385943#discussion_r2019830554
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There don't seem to be any maintainers for grub, neither the package nor the module. Trying @Mic92 as you recentish edited the grub module and seem to have a reviewed a few PRs that touched it.
+> diff --git a/pkgs/applications/science/chemistry/siesta/default.nix b/pkgs/applications/science/chemistry/siesta/default.nix
+> @@ -8,48 +8,56 @@
+> [...]
+> +  cmake,
+> +  pkg-config,
+> +  readline,
+> +  ninja,
+> +  elpa,
+>  }:
+>  
+>  stdenv.mkDerivation rec {
+
+Perhaps we could use finalAttrs here ?

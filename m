@@ -1,41 +1,58 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "johanneskastl" <johanneskastl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.azure-mgmt-containerservice: 34.1.0 -> 34.2.0
-Date: Sat, 29 Mar 2025 10:38:31 +0000
-Message-ID: <394263.patch.73532fab81ba@nixpkgs.nixlore.dev>
-In-Reply-To: <394263@nixpkgs.nixlore.dev>
-References: <394263@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_jujutsu_0.23.0_=E2=86=92_0.27.0?=
+Date: Sat, 29 Mar 2025 10:38:36 +0000
+Message-ID: <394264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394263/commits/73532fab81ba0f1e2dd12b94cd45fbf6a88b573e
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394264
+X-GitHub-Login: johanneskastl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerservice_34.2.0/sdk/containerservice/azure-mgmt-containerservice/CHANGELOG.md
----
- .../python-modules/azure-mgmt-containerservice/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-index b246540e020d..b43388a22be4 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerservice/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-containerservice";
--  version = "34.1.0";
-+  version = "34.2.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "azure_mgmt_containerservice";
-     inherit version;
--    hash = "sha256-Y3ps+PBmNsAWrRUddvnHunW9BdQzSz3Xg364tRfzDb4=";
-+    hash = "sha256-FB4F8UbyjNRiioMCfVFb0lPzsvhSO+Q7mEFwcRjvWoQ=";
-   };
- 
-   build-system = [ setuptools ];
+- Stable (24.11)
+
+### Package name
+
+jujutsu
+
+### Upstream version
+
+0.27.0
+
+### Nixpkgs version
+
+0.23.0
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+Seems like it is up-to-date in unstable, but outdated in 24.11
+
+@0x4A6F @thoughtpolice @emilazy @bbigras
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/394264

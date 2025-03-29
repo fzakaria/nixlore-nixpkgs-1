@@ -1,23 +1,15 @@
-From: "phodina" <phodina@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtensor: Fix darwin build with clang
-Date: Sat, 29 Mar 2025 14:58:56 +0000
-Message-ID: <393992.rc2019823097@nixpkgs.nixlore.dev>
-In-Reply-To: <393992.rc2019779801@nixpkgs.nixlore.dev>
-References: <393992@nixpkgs.nixlore.dev> <393992.rc2019779801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infrastructure-agent: 1.62.0 -> 1.63.0
+Date: Sat, 29 Mar 2025 15:05:05 +0000
+Message-ID: <393741.merged.1743260705@nixpkgs.nixlore.dev>
+In-Reply-To: <393741@nixpkgs.nixlore.dev>
+References: <393741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393992#discussion_r2019823097
-X-GitHub-Login: phodina
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393741
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xt/xtensor/package.nix b/pkgs/by-name/xt/xtensor/package.nix
-> @@ -22,6 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = "sha256-hVfdtYcJ6mzqj0AUu6QF9aVKQGYKd45RngY6UN3yOH4=";
->    };
->  
-> +  # See https://github.com/xtensor-stack/xtensor/pull/2821
-> +  patches = lib.optionals stdenv.cc.isClang [ ./0001-Fix-clang-build-errors-on-darwin.patch ]
-
-Sorry, overlooked that.
+Merged into master as da3990cb474511f1e10889d8c1e6297cc52b2037.

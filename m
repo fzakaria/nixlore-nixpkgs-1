@@ -1,15 +1,15 @@
-From: "Kernald" <Kernald@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport 24.11] jetbrains: 2024.3.4 -> 2024.3.6; jetbrains: 2024.3 -> 2024.3.6; jetbrains.plugins: update
-Date: Fri, 28 Mar 2025 23:46:00 +0000
-Message-ID: <389208.c2762870650@nixpkgs.nixlore.dev>
-In-Reply-To: <389208@nixpkgs.nixlore.dev>
-References: <389208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.thelounge-*: drop
+Date: Sat, 29 Mar 2025 03:07:26 +0000
+Message-ID: <389425.c2763048908@nixpkgs.nixlore.dev>
+In-Reply-To: <389425@nixpkgs.nixlore.dev>
+References: <389425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389208#issuecomment-2762870650
-X-GitHub-Login: Kernald
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389425#issuecomment-2763048908
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am indeed using the same combination - I'll try #393659 on Monday!
+For my part, it is... very annoying that I suddenly need to repackage several themes because they were suddenly all dropped at once with no packaged replacements. With this being the case, you may want to remove `theLoungePlugins` as it now refers to nonexistent packages.

@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mssql_jdbc: 12.8.1 -> 12.10.0
-Date: Sat, 29 Mar 2025 16:44:52 +0000
-Message-ID: <391125.c2763695836@nixpkgs.nixlore.dev>
-In-Reply-To: <391125@nixpkgs.nixlore.dev>
-References: <391125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cocogitto: 6.2.0 -> 6.3.0
+Date: Sat, 29 Mar 2025 16:45:51 +0000
+Message-ID: <391421.c2763698052@nixpkgs.nixlore.dev>
+In-Reply-To: <391421@nixpkgs.nixlore.dev>
+References: <391421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391125#issuecomment-2763695836
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391421#issuecomment-2763698052
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 391125`
+Command: `nixpkgs-review pr 391421`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- mssql_jdbc
-- squirrel-sql
+- cocogitto

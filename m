@@ -1,15 +1,27 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crowdsec: 1.6.5 -> 1.6.6
-Date: Sat, 29 Mar 2025 16:43:35 +0000
-Message-ID: <391302.merged.1743266615@nixpkgs.nixlore.dev>
-In-Reply-To: <391302@nixpkgs.nixlore.dev>
-References: <391302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mssql_jdbc: 12.8.1 -> 12.10.0
+Date: Sat, 29 Mar 2025 16:44:52 +0000
+Message-ID: <391125.c2763695836@nixpkgs.nixlore.dev>
+In-Reply-To: <391125@nixpkgs.nixlore.dev>
+References: <391125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391125#issuecomment-2763695836
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2c5dd36ea262e56ee19c117285a12ac1083d425.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391125`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- mssql_jdbc
+- squirrel-sql

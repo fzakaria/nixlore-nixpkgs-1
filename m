@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infrastructure-agent: 1.62.0 -> 1.63.0
-Date: Sat, 29 Mar 2025 15:05:05 +0000
-Message-ID: <393741.merged.1743260705@nixpkgs.nixlore.dev>
-In-Reply-To: <393741@nixpkgs.nixlore.dev>
-References: <393741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] gnunet{-gtk}: 0.23.1 -> 0.24.0
+Date: Sat, 29 Mar 2025 15:52:18 +0000
+Message-ID: <393685.merged.1743263538@nixpkgs.nixlore.dev>
+In-Reply-To: <393685@nixpkgs.nixlore.dev>
+References: <393685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393741
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393685
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da3990cb474511f1e10889d8c1e6297cc52b2037.
+Merged into master as efbc27d387968f48af5e2f59790d98f21f4f2420.

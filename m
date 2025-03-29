@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] jitterentropy: 3.6.0 -> 3.6.2
-Date: Sat, 29 Mar 2025 13:01:51 +0000
-Message-ID: <391268.c2763355019@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 13:08:50 +0000
+Message-ID: <391268.c2763357462@nixpkgs.nixlore.dev>
 In-Reply-To: <391268@nixpkgs.nixlore.dev>
 References: <391268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391268#issuecomment-2763355019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391268#issuecomment-2763357462
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,11 +21,7 @@ Command: `nixpkgs-review pr 391268`
 ---
 ### `x86_64-linux`
 
-  :x: 1 package failed to build:
-
-- rng-tools
-
-  :white_check_mark: 15 packages built:
+  :white_check_mark: 16 packages built:
 
 - botan3
 - botan3.bin
@@ -39,6 +35,7 @@ Command: `nixpkgs-review pr 391268`
 - jitterentropy.dev
 - keepassxc
 - rehex
+- rng-tools
 - rnp
 - rnp.dev
 - rnp.lib

@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.sh (test timeout)
-Date: Wed, 26 Mar 2025 06:53:02 +0000
-Message-ID: <360987.c2753402955@nixpkgs.nixlore.dev>
-In-Reply-To: <360987@nixpkgs.nixlore.dev>
-References: <360987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.chonkie: init at 0.2.1.post1
+Date: Sat, 29 Mar 2025 13:08:52 +0000
+Message-ID: <360643.closed.1743253732@nixpkgs.nixlore.dev>
+In-Reply-To: <360643@nixpkgs.nixlore.dev>
+References: <360643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360987#issuecomment-2753402955
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360643
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for confirming the issue.
-
-(note for labeling: the issue *is* related to reproducible builds, since this is a timing/performance dependent bug. Builds should be reproducible on CPUs of any speed.)
+Closed without merging.

@@ -1,29 +1,29 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] pulumiPackages.pulumi-hcloud: 1.20.4 -> 1.24.0
-Date: Sat, 29 Mar 2025 01:59:49 +0000
-Message-ID: <394166.patch.c54ee34866e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] pulumiPackages.pulumi-random: 4.14.0 -> 4.18.3
+Date: Sat, 29 Mar 2025 01:59:50 +0000
+Message-ID: <394166.patch.96ffe591c7d3@nixpkgs.nixlore.dev>
 In-Reply-To: <394166@nixpkgs.nixlore.dev>
 References: <394166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166/commits/c54ee34866e91a3d2638ee15e8f0202d12d6b1cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166/commits/96ffe591c7d38751e817e8a7efd095258b20cb73
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pulumi/plugins/pulumi-hcloud/package.nix  | 123 +++++++++++++++---
- .../python-modules/pulumi-hcloud/default.nix  |  50 +++++++
+ .../pulumi/plugins/pulumi-random/package.nix  | 121 +++++++++++++++---
+ .../python-modules/pulumi-random/default.nix  |  51 ++++++++
  pkgs/top-level/python-packages.nix            |   2 +-
- 3 files changed, 158 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/development/python-modules/pulumi-hcloud/default.nix
+ 3 files changed, 158 insertions(+), 16 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pulumi-random/default.nix
 
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-hcloud/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-hcloud/package.nix
-index c55187240826..cad6d698ed62 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-hcloud/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-hcloud/package.nix
-@@ -1,25 +1,116 @@
+diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-random/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-random/package.nix
+index 63461ae13713..02bbc11a5a6c 100644
+--- a/pkgs/by-name/pu/pulumi/plugins/pulumi-random/package.nix
++++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-random/package.nix
+@@ -1,28 +1,119 @@
  {
    lib,
 -  mkPulumiPackage,
@@ -37,23 +37,23 @@ index c55187240826..cad6d698ed62 100644
 +  pulumi-nodejs,
 +  pulumi-python,
 +  pulumi-converter-terraform,
-+  pulumi-hcloud,
++  pulumi-random,
 +  nix-update-script,
  }:
 -mkPulumiPackage rec {
 -  owner = "pulumi";
--  repo = "pulumi-hcloud";
--  version = "1.20.4";
+-  repo = "pulumi-random";
+-  version = "4.14.0";
 -  rev = "v${version}";
--  hash = "sha256-m9MRXDTSC0K1raoH9gKPuxdwvUEnZ/ulp32xlY1Hsdo=";
--  vendorHash = "sha256-u3mxaOEXQod1MDFxo85YdOb6Bx/9G5uaa3ykhnmcqCg=";
--  cmdGen = "pulumi-tfgen-hcloud";
--  cmdRes = "pulumi-resource-hcloud";
+-  hash = "sha256-1MR7zWNBDbAUoRed7IU80PQxeH18x95MKJKejW5m2Rs=";
+-  vendorHash = "sha256-YDuF89F9+pxVq4TNe5l3JlbcqpnJwSTPAP4TwWTriWA=";
+-  cmdGen = "pulumi-tfgen-random";
+-  cmdRes = "pulumi-resource-random";
 -  extraLdflags = [
--    "-X=github.com/pulumi/${repo}/provider/pkg/version.Version=v${version}"
+-    "-X github.com/pulumi/${repo}/provider/v4/pkg/version.Version=v${version}"
 +buildGoModule rec {
-+  pname = "pulumi-hcloud";
-+  version = "1.24.0";
++  pname = "pulumi-random";
++  version = "4.18.3";
 +
 +  outputs = [
 +    "out"
@@ -62,14 +62,14 @@ index c55187240826..cad6d698ed62 100644
 +
 +  src = fetchFromGitHub {
 +    owner = "pulumi";
-+    repo = "pulumi-hcloud";
++    repo = "pulumi-random";
 +    tag = "v${version}";
-+    hash = "sha256-GvAKXsilg7C9kKgNULjqzeHBYoVl3fZAoCdOZBXCbgM=";
++    hash = "sha256-zOwgpm9v9kk5SThT48FbsYXFrJHc1T1U+yuImznMl2o=";
 +  };
 +
 +  sourceRoot = "${src.name}/provider";
 +
-+  vendorHash = "sha256-bY4YdB1aMaUvpP7UZuaEonlmxRzlnvXfZXcUdVeMWag=";
++  vendorHash = "sha256-LgVkX6DWUJhXyfhZhYBMxj3XxOJBXlZ4wb7cQwUH2oY=";
 +  proxyVendor = true;
 +
 +  nativeBuildInputs = [
@@ -77,28 +77,29 @@ index c55187240826..cad6d698ed62 100644
 +    pulumi-go
 +    pulumi-nodejs
 +    pulumi-python
-+    # TODO: add pulumi-std for docs
++    # TODO: add pulumi-aws and pulumi-azure for docs
 +    pulumi-converter-terraform
 +  ];
 +
 +  ldflags = [
 +    "-s"
 +    "-w"
-+    "-X=github.com/pulumi/pulumi-hcloud/provider/pkg/version.Version=${version}"
++    "-X=github.com/pulumi/pulumi-random/provider/v4/pkg/version.Version=${version}"
 +  ];
 +
 +  checkFlags = [
 +    # Skip integration tests.
-+    # https://github.com/pulumi/pulumi-hcloud/blob/85451a144fdb627dd190e62d1f1400f665223fd5/provider/provider_program_test.go#L34
++    # https://github.com/pulumi/pulumi-random/blob/0eb858b05f27ed5446ede61539d8f55d0923be47/provider/provider_program_test.go#L40
 +    "-short"
 +  ];
 +
 +  excludedPackages = [
-+    "cmd/pulumi-tfgen-hcloud"
++    "cmd/pulumi-tfgen-random"
++    "shim"
 +  ];
 +
 +  codegen = buildPackages.buildGoModule {
-+    pname = "pulumi-tfgen-hcloud";
++    pname = "pulumi-tfgen-random";
 +    inherit
 +      src
 +      version
@@ -108,60 +109,61 @@ index c55187240826..cad6d698ed62 100644
 +      ldflags
 +      ;
 +    subPackages = [
-+      "cmd/pulumi-tfgen-hcloud"
-+      "cmd/pulumi-resource-hcloud/generate.go"
++      "cmd/pulumi-tfgen-random"
++      "cmd/pulumi-resource-random/generate.go"
 +    ];
 +  };
 +
-+  # https://github.com/pulumi/pulumi-hcloud/blob/85451a144fdb627dd190e62d1f1400f665223fd5/Makefile#L259
++  # https://github.com/pulumi/pulumi-random/blob/0eb858b05f27ed5446ede61539d8f55d0923be47/Makefile#L262
 +  postConfigure = ''
 +    pushd ..
-+    "$codegen"/bin/pulumi-tfgen-hcloud schema --out provider/cmd/pulumi-resource-hcloud
++    "$codegen"/bin/pulumi-tfgen-random schema --out provider/cmd/pulumi-resource-random
 +    popd
-+    pushd cmd/pulumi-resource-hcloud
++    pushd cmd/pulumi-resource-random
 +    VERSION=$version "$codegen"/bin/generate
 +    popd
 +  '';
 +
 +  postInstall = ''
 +    for lang in go nodejs python; do
-+      PULUMI_CONVERT=1 "$codegen"/bin/pulumi-tfgen-hcloud "$lang" --out "$sdk/$lang"
++      PULUMI_CONVERT=1 "$codegen"/bin/pulumi-tfgen-random "$lang" --out "$sdk/$lang"
 +    done
 +    cp -t "$sdk/python" ../README.md
 +  '';
 +
    __darwinAllowLocalNetworking = true;
 -  meta = with lib; {
--    description = "Hetzner Cloud Pulumi resource package, providing multi-language access to Hetzner Cloud";
 +
 +  passthru.tests.schema = testResourceSchema {
-+    package = pulumi-hcloud;
++    package = pulumi-random;
 +  };
 +
-+  passthru.sdks.python = python3Packages.pulumi-hcloud;
++  passthru.sdks.python = python3Packages.pulumi-random;
 +
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version-regex=v(.*)" ];
 +  };
 +
 +  meta = {
-+    description = "Pulumi package for creating and managing Hetzner Cloud resources";
-     mainProgram = "pulumi-resource-hcloud";
-     homepage = "https://github.com/pulumi/pulumi-hcloud";
+     description = "Pulumi provider that safely enables randomness for resources";
+     mainProgram = "pulumi-resource-random";
+     homepage = "https://github.com/pulumi/pulumi-random";
 -    license = licenses.asl20;
--    maintainers = with maintainers; [ tie ];
+-    maintainers = with maintainers; [
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
+       veehaitch
+       trundle
 +      tie
-+    ];
+     ];
    };
  }
-diff --git a/pkgs/development/python-modules/pulumi-hcloud/default.nix b/pkgs/development/python-modules/pulumi-hcloud/default.nix
+diff --git a/pkgs/development/python-modules/pulumi-random/default.nix b/pkgs/development/python-modules/pulumi-random/default.nix
 new file mode 100644
-index 000000000000..d50cac33c19b
+index 000000000000..248245395599
 --- /dev/null
-+++ b/pkgs/development/python-modules/pulumi-hcloud/default.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/development/python-modules/pulumi-random/default.nix
+@@ -0,0 +1,51 @@
 +{
 +  lib,
 +  pulumiPackages,
@@ -174,12 +176,12 @@ index 000000000000..d50cac33c19b
 +  typing-extensions,
 +}:
 +let
-+  inherit (pulumiPackages) pulumi-hcloud;
-+  src = pulumi-hcloud.sdk;
++  inherit (pulumiPackages) pulumi-random;
++  src = pulumi-random.sdk;
 +  sourceRoot = "${src.name}-sdk/python";
 +in
 +buildPythonPackage {
-+  inherit (pulumi-hcloud) pname version;
++  inherit (pulumi-random) pname version;
 +  inherit src sourceRoot;
 +
 +  outputs = [
@@ -200,28 +202,29 @@ index 000000000000..d50cac33c19b
 +  ]
 +  ++ lib.optional (pythonOlder "3.11") typing-extensions;
 +
-+  pythonImportsCheck = [ "pulumi_hcloud" ];
++  pythonImportsCheck = [ "pulumi_random" ];
 +
 +  meta = {
-+    description = "Pulumi package for creating and managing Hetzner Cloud resources";
-+    homepage = "https://github.com/pulumi/pulumi-hcloud";
++    description = "Pulumi provider that safely enables randomness for resources";
++    homepage = "https://github.com/pulumi/pulumi-random";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
-+      albertodvp
++      veehaitch
++      trundle
 +      tie
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 578b9f3e4cdc..58b60569d85a 100644
+index 58b60569d85a..cfab4dbd8e1a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12322,7 +12322,7 @@ self: super: with self; {
+@@ -12324,7 +12324,7 @@ self: super: with self; {
  
-   pulumi-command = callPackage ../development/python-modules/pulumi-command { };
+   pulumi-hcloud = callPackage ../development/python-modules/pulumi-hcloud { };
  
--  pulumi-hcloud = pkgs.pulumiPackages.pulumi-hcloud.sdks.python;
-+  pulumi-hcloud = callPackage ../development/python-modules/pulumi-hcloud { };
+-  pulumi-random = pkgs.pulumiPackages.pulumi-random.sdks.python;
++  pulumi-random = callPackage ../development/python-modules/pulumi-random { };
  
-   pulumi-random = pkgs.pulumiPackages.pulumi-random.sdks.python;
+   pure-cdb = callPackage ../development/python-modules/pure-cdb { };
  

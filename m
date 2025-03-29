@@ -1,15 +1,15 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "auroraveon" <auroraveon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/systemd-boot: Don't write to /etc/machine-id
-Date: Thu, 02 Jan 2025 10:47:20 +0000
-Message-ID: <347493.merged.1735814840@nixpkgs.nixlore.dev>
-In-Reply-To: <347493@nixpkgs.nixlore.dev>
-References: <347493@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Private Internet Access VPN
+Date: Sat, 29 Mar 2025 00:13:18 +0000
+Message-ID: <347539.c2762910868@nixpkgs.nixlore.dev>
+In-Reply-To: <347539@nixpkgs.nixlore.dev>
+References: <347539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347493
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347539#issuecomment-2762910868
+X-GitHub-Login: auroraveon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa99ba3c13682adc647a3bb111d87ebe5b865270.
+i haven't read your code yet but doesn't this put the username and password in the nix store?

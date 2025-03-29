@@ -1,47 +1,61 @@
-From: "nevivurn" <nevivurn@users.noreply.github.com>
+From: "Yongun Seong" <nevivurn@nevi.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kubelogin-oidc: 1.32.2 -> 1.32.3
-Date: Sat, 29 Mar 2025 16:23:08 +0000
-Message-ID: <394363@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kubelogin-oidc: 1.32.2 -> 1.32.3
+Date: Sat, 29 Mar 2025 16:23:09 +0000
+Message-ID: <394363.patch.c7f81b984f36@nixpkgs.nixlore.dev>
+In-Reply-To: <394363@nixpkgs.nixlore.dev>
+References: <394363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394363
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394363/commits/c7f81b984f363014eaaba977799d0b769d9758fb
 X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Upstream bumped their go.mod go version, breaking r-ryantm.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ku/kubelogin-oidc/package.nix | 6 +++---
+ pkgs/top-level/all-packages.nix            | 2 +-
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394363
-base-commit: 17b84e0b9d560f27cfd30e8ac69d87aa5a27c706
+diff --git a/pkgs/by-name/ku/kubelogin-oidc/package.nix b/pkgs/by-name/ku/kubelogin-oidc/package.nix
+index a130356f9821..d6873e804dc6 100644
+--- a/pkgs/by-name/ku/kubelogin-oidc/package.nix
++++ b/pkgs/by-name/ku/kubelogin-oidc/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule rec {
+   pname = "kubelogin";
+-  version = "1.32.2";
++  version = "1.32.3";
+ 
+   src = fetchFromGitHub {
+     owner = "int128";
+     repo = "kubelogin";
+     tag = "v${version}";
+-    hash = "sha256-fX0Hjb0j6KbdGuFdy5MaZc3zL/EOVXFTTNlIUQZjnsc=";
++    hash = "sha256-ZmNiFO1YGZC+vxpeliNuXfL8Azy2YmLgKqga/a3/9U8=";
+   };
+ 
+   subPackages = [ "." ];
+@@ -22,7 +22,7 @@ buildGoModule rec {
+     "-X main.version=v${version}"
+   ];
+ 
+-  vendorHash = "sha256-93B2TzptvXNevNLGGpWhUoLfefwb6uFk7tObnEf2wNg=";
++  vendorHash = "sha256-b8d06JhapPF8HwP1twgkcSR6RzM9x1G4zW3YBqmM3YM=";
+ 
+   # test all packages
+   preCheck = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e5814f15e1b1..5f9579f64131 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15095,7 +15095,7 @@ with pkgs;
+   };
+ 
+   kubelogin-oidc = callPackage ../by-name/ku/kubelogin-oidc/package.nix {
+-    buildGoModule = buildGo123Module;
++    buildGoModule = buildGo124Module;
+   };
+ 
+   kthxbye = callPackage ../servers/monitoring/prometheus/kthxbye.nix { };

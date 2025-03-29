@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitsas: 5.8 -> 5.9
-Date: Sat, 29 Mar 2025 17:00:30 +0000
-Message-ID: <391932.merged.1743267630@nixpkgs.nixlore.dev>
-In-Reply-To: <391932@nixpkgs.nixlore.dev>
-References: <391932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weylus: unstable-2022-06-07 -> 0.11.4-unstable-2025-02-24; modernize derivation; move to by-name
+Date: Sat, 29 Mar 2025 17:01:57 +0000
+Message-ID: <391603.rc2019858084@nixpkgs.nixlore.dev>
+In-Reply-To: <391603.rc2013563263@nixpkgs.nixlore.dev>
+References: <391603@nixpkgs.nixlore.dev> <391603.rc2013563263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391932
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391603#discussion_r2019858084
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f9f57c698004c2fc6459f6b88ee4abe7026fc86.
+> diff --git a/pkgs/applications/graphics/weylus/default.nix b/pkgs/applications/graphics/weylus/default.nix
+> @@ -1,121 +1,114 @@
+> [...]
+> -    mainProgram = "weylus";
+>      homepage = "https://github.com/H-M-H/Weylus";
+> -    license = with licenses; [ agpl3Only ];
+> -    maintainers = with maintainers; [ lom ];
+> +    license = with lib.licenses; [ agpl3Only ];
+> +    mainProgram = "weylus";
+> +    maintainers = with lib.maintainers; [ lom ];
+> +    platforms = lib.platforms.linux;
+
+`apple-sdk` is implicitly included in `stdenv`. Adding it never fixes any issues.

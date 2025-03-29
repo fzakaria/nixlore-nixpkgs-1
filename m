@@ -1,15 +1,15 @@
-From: "maddiemort" <maddiemort@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: `iosevka` (with custom build plan)
-Date: Tue, 04 Mar 2025 10:48:27 +0000
-Message-ID: <261820.closed.1741085307@nixpkgs.nixlore.dev>
-In-Reply-To: <261820@nixpkgs.nixlore.dev>
-References: <261820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sd-image: remove populateFirmwareCommands in favor of firmwarePartitionContents
+Date: Sat, 29 Mar 2025 07:27:29 +0000
+Message-ID: <261857.c2763209579@nixpkgs.nixlore.dev>
+In-Reply-To: <261857@nixpkgs.nixlore.dev>
+References: <261857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/261820
-X-GitHub-Login: maddiemort
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/261857#issuecomment-2763209579
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@samueldr @k900 help!

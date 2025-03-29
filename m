@@ -1,197 +1,91 @@
 From: "Petr Hodina" <petr.hodina@luxonis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] waveforms: init at 3.23.4
-Date: Sat, 29 Mar 2025 09:12:19 +0000
-Message-ID: <394237.patch.ac781c8e6f7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] dwfpy: init at 1.2.0
+Date: Sat, 29 Mar 2025 09:12:20 +0000
+Message-ID: <394237.patch.ff6633702f79@nixpkgs.nixlore.dev>
 In-Reply-To: <394237@nixpkgs.nixlore.dev>
 References: <394237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394237/commits/ac781c8e6f7e5fd1396b6f32ddd020b402b36f16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394237/commits/ff6633702f7958a5f38867145535c80d497a045c
 X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waveforms/package.nix   | 128 ++++++++++++++++++++++++
- pkgs/by-name/wa/waveforms/rewrite-usr.c |  36 +++++++
- 2 files changed, 164 insertions(+)
- create mode 100644 pkgs/by-name/wa/waveforms/package.nix
- create mode 100644 pkgs/by-name/wa/waveforms/rewrite-usr.c
+ .../python-modules/dwfpy/default.nix          | 52 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dwfpy/default.nix
 
-diff --git a/pkgs/by-name/wa/waveforms/package.nix b/pkgs/by-name/wa/waveforms/package.nix
+diff --git a/pkgs/development/python-modules/dwfpy/default.nix b/pkgs/development/python-modules/dwfpy/default.nix
 new file mode 100644
-index 000000000000..08ef62c698ae
+index 000000000000..5d076d121fbd
 --- /dev/null
-+++ b/pkgs/by-name/wa/waveforms/package.nix
-@@ -0,0 +1,128 @@
++++ b/pkgs/development/python-modules/dwfpy/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
-+  stdenv,
-+  runtimeShell,
-+  fetchurl,
-+  autoPatchelfHook,
-+  dpkg,
-+  qt5,
-+  xdg-utils,
-+  shared-mime-info,
-+  adept2-runtime,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  wheel,
++  numpy,
++  typing-extensions,
++  waveforms,
 +}:
 +
-+let
++buildPythonPackage rec {
++  pname = "dwfpy";
++  version = "1.2.0";
++  pyproject = true;
 +
-+  version = "3.23.4";
-+
-+  sources = {
-+    x86_64-linux = {
-+      url = "https://files.digilent.com/Software/Waveforms2015/${version}/digilent.waveforms_${version}_amd64.deb";
-+      hash = "sha256-qJsZQAoy0gqtgjwbX8mZunIjnHUdRFohncOQiEBOZ1k=";
-+    };
-+    i686-linux = {
-+      url = "https://files.digilent.com/Software/Waveforms2015/${version}/digilent.waveforms_${version}_i386.deb";
-+      hash = "sha256-2djCeAEmTbKkhAShjFYlXUlUtHn/Ao5A4R52j5QEtvs=";
-+    };
-+    aarch64-linux = {
-+      url = "https://files.digilent.com/Software/Waveforms2015/${version}/digilent.waveforms_${version}_arm64.deb";
-+      hash = "sha256-rKJ+M5Dj8JlFNCjWTZlzCxojvDfveb662zYLAgGiGQc=";
-+    };
-+    armv7l-linux = {
-+      url = "https://files.digilent.com/Software/Waveforms2015/${version}/digilent.waveforms_${version}_armhf.deb";
-+      hash = "sha256-YgG2//mmQW1AH9ylWrxfBa3u35iqu+qdIzsok+XxF24=";
-+    };
-+  };
-+
-+  srcInfo = lib.systems.${stdenv.targetPlatform.system};
-+
-+  rewriteUsr = "rewrite-usr" + stdenv.targetPlatform.extensions.sharedLibrary;
-+
-+  source =
-+    sources.${stdenv.hostPlatform.system}
-+      or (throw "Unsupported platform: ${stdenv.hostPlatform.system}");
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "waveforms";
-+  inherit version;
-+
-+  src = fetchurl {
-+    url = source.url;
-+    hash = source.hash;
++  src = fetchFromGitHub {
++    owner = "mariusgreuel";
++    repo = "dwfpy";
++    rev = "v${version}";
++    hash = "sha256-Mmrp69RH02Kd6gKJDeKyzYdeIzDxGkJvzEjgewNB/H8=";
 +  };
 +
 +  nativeBuildInputs = [
-+    dpkg
-+    autoPatchelfHook
-+    qt5.wrapQtAppsHook
-+    shared-mime-info
++    setuptools
++    wheel
 +  ];
 +
 +  buildInputs = [
-+    adept2-runtime
-+    qt5.qtbase
-+    qt5.qtscript
-+    qt5.qtmultimedia
-+    qt5.qtserialport
++    waveforms
 +  ];
 +
-+  runtimeDependencies = [ adept2-runtime ];
++  propagatedBuildInputs = [
++    numpy
++    typing-extensions
++  ];
 +
-+  unpackCmd = "dpkg -x $curSrc out";
-+
-+  preFixup = ''
-+    qtWrapperArgs+=(--set LD_PRELOAD $out/lib/${rewriteUsr})
-+    qtWrapperArgs+=(--prefix PATH : $out/libexec:$out/bin)
-+    qtWrapperArgs+=(--set DIGILENT_ADEPT_CONF ${adept2-runtime}/etc/digilent-adept.conf)
++  postPatch = ''
++    substituteInPlace src/dwfpy/bindings.py \
++      --replace "path = 'libdwf.so'" "path = '${waveforms}/lib/libdwf.so'"
 +  '';
 +
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    $CC -Wall -std=c99 -O3 -fPIC -ldl -shared \
-+        -DDRV_DIR=\"$out\" \
-+        -o ${rewriteUsr} ${./rewrite-usr.c}
-+
-+    cat > xdg-open <<EOF
-+    #!${runtimeShell}
-+    if [ "\$1" = "file:///usr/share/digilent/waveforms/" ]; then
-+        shift
-+        exec ${xdg-utils}/bin/xdg-open "file://$out/share/digilent/waveforms"
-+    else
-+        exec ${xdg-utils}/bin/xdg-open "\$@"
-+    fi
-+    EOF
-+    chmod +x xdg-open
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share $out/libexec
-+    rm -r usr/share/lintian
-+    cp -a usr/* $out/
-+    mv $out/share/digilent/waveforms/doc $out/bin/
-+    cp -a ${rewriteUsr} $out/lib/
-+    cp -a xdg-open $out/libexec/
-+    substituteInPlace $out/share/applications/digilent.waveforms.desktop \
-+        --replace /usr/bin $out/bin \
-+        --replace /usr/share $out/share
-+
-+    runHook postInstall
-+  '';
++  pythonImportsCheck = [ "dwfpy" ];
 +
 +  meta = {
-+    description = "Digilent Waveforms";
-+    homepage = "https://store.digilentinc.com/digilent-waveforms/";
-+    downloadPage = "https://mautic.digilentinc.com/waveforms-download";
-+    license = lib.licenses.unfree;
++    description = "Python library for Digilent WaveForms devices";
++    homepage = "https://github.com/mariusgreuel/dwfpy";
++    license = lib.licenses.mit;
 +    platforms = lib.platforms.linux;
-+    maintainers = with lib.maintainers; [
-+      liff
-+      phodina
-+    ];
-+    mainProgram = "waveforms";
++    maintainers = with lib.maintainers; [ phodina ];
 +  };
-+})
-diff --git a/pkgs/by-name/wa/waveforms/rewrite-usr.c b/pkgs/by-name/wa/waveforms/rewrite-usr.c
-new file mode 100644
-index 000000000000..a20a4f93395b
---- /dev/null
-+++ b/pkgs/by-name/wa/waveforms/rewrite-usr.c
-@@ -0,0 +1,36 @@
-+#define _GNU_SOURCE
-+#include <dirent.h>
-+#include <dlfcn.h>
-+#include <stdio.h>
-+#include <string.h>
-+
-+FILE *fopen(const char *restrict pathname, const char *restrict mode) {
-+  FILE *(*fopen_real)(const char *restrict pathname,
-+                      const char *restrict mode) = dlsym(RTLD_NEXT, "fopen");
-+
-+  if (strncmp(pathname, "/usr/", 5) == 0) {
-+    char buf[1024];
-+    if (snprintf(buf, sizeof(buf), "%s%s", DRV_DIR, pathname + 4) >= sizeof(buf)) {
-+      // Path too long
-+      return NULL;
-+    }
-+    return fopen_real(buf, mode);
-+  }
-+
-+  return fopen_real(pathname, mode);
 +}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 155c29d3b09a..c941d78e202a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4248,6 +4248,8 @@ self: super: with self; {
+ 
+   dwdwfsapi = callPackage ../development/python-modules/dwdwfsapi { };
+ 
++  dwfpy = callPackage ../development/python-modules/dwfpy { };
 +
-+DIR *opendir(const char *name) {
-+  DIR *(*opendir_real)(const char *name) = dlsym(RTLD_NEXT, "opendir");
-+
-+  if (strncmp(name, "/usr/", 5) == 0) {
-+    char buf[1024];
-+    if (snprintf(buf, sizeof(buf), "%s%s", DRV_DIR, name + 4) >= sizeof(buf)) {
-+      // Path too long
-+      return NULL;
-+    }
-+    return opendir_real(buf);
-+  }
-+
-+  return opendir_real(name);
-+}
+   dyn = callPackage ../development/python-modules/dyn { };
+ 
+   dynalite-devices = callPackage ../development/python-modules/dynalite-devices { };

@@ -1,17 +1,15 @@
-From: "digitalrane" <digitalrane@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gitlab-runner: add dockerNetworkMode setting
-Date: Sat, 29 Mar 2025 10:16:53 +0000
-Message-ID: <390032.c2763276029@nixpkgs.nixlore.dev>
-In-Reply-To: <390032@nixpkgs.nixlore.dev>
-References: <390032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] piston-cli: modernize
+Date: Sat, 29 Mar 2025 14:16:58 +0000
+Message-ID: <389827.closed.1743257818@nixpkgs.nixlore.dev>
+In-Reply-To: <389827@nixpkgs.nixlore.dev>
+References: <389827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390032#issuecomment-2763276029
-X-GitHub-Login: digitalrane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389827
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please change the commit message to `nixos/gitlab-runner: add dockerNetworkMode setting`. Otherwise looks fine
-
-Done! I've also rebased the PR. Thank you both for reviewing.
+Closed without merging.

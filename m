@@ -1,28 +1,15 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.110.0 -> 1.111.0
-Date: Sat, 29 Mar 2025 15:55:08 +0000
-Message-ID: <394213.c2763579079@nixpkgs.nixlore.dev>
-In-Reply-To: <394213@nixpkgs.nixlore.dev>
-References: <394213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] floorp: 11.24.0 -> 11.25.0
+Date: Sat, 29 Mar 2025 15:55:29 +0000
+Message-ID: <394094.merged.1743263729@nixpkgs.nixlore.dev>
+In-Reply-To: <394094@nixpkgs.nixlore.dev>
+References: <394094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394213#issuecomment-2763579079
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394094
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394213`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- circt
-- circt.dev
-- circt.lib
+Merged into release-24.11 as 76977aaac28a6c296a33538c38e905173a2d61b0.

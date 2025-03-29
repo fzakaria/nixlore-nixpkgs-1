@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Xfce updates 2025-03-28
-Date: Sat, 29 Mar 2025 13:50:24 +0000
-Message-ID: <394009.merged.1743256224@nixpkgs.nixlore.dev>
-In-Reply-To: <394009@nixpkgs.nixlore.dev>
-References: <394009@nixpkgs.nixlore.dev>
+Subject: Re: Sunshine: what(): No such node (root.devices) on Switch
+Date: Sat, 29 Mar 2025 13:57:28 +0000
+Message-ID: <394003.c2763378561@nixpkgs.nixlore.dev>
+In-Reply-To: <394003@nixpkgs.nixlore.dev>
+References: <394003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394009
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394003#issuecomment-2763378561
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c5fe2b316287e3a8e6175b8b8d5dc3692d79b56.
+@Genei180 can you confirm if your system is using the latest 24.11, and what Sunshine version is trying to be used?

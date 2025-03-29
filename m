@@ -1,15 +1,21 @@
-From: "kolaente" <kolaente@users.noreply.github.com>
+From: "jolars" <jolars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] code-cursor: fix updateScript
-Date: Sat, 29 Mar 2025 17:40:24 +0000
-Message-ID: <392431.c2763870180@nixpkgs.nixlore.dev>
-In-Reply-To: <392431@nixpkgs.nixlore.dev>
-References: <392431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] snakefmt: 0.10.2 -> 0.11.0
+Date: Sat, 29 Mar 2025 18:30:07 +0000
+Message-ID: <392121.r2727616193@nixpkgs.nixlore.dev>
+In-Reply-To: <392121@nixpkgs.nixlore.dev>
+References: <392121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392431#issuecomment-2763870180
-X-GitHub-Login: kolaente
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392121#pullrequestreview-2727616193
+X-GitHub-Login: jolars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh wow, guess I'll stay on 0.45 then...
+Approved.
+
+LGTM, thanks! 
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: jolars <jolars@users.noreply.github.com>

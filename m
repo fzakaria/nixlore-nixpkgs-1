@@ -1,26 +1,15 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] diesel-cli: 2.2.7 -> 2.2.8
-Date: Sat, 29 Mar 2025 04:06:35 +0000
-Message-ID: <387638.c2763078461@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 04:06:43 +0000
+Message-ID: <387638.merged.1743221203@nixpkgs.nixlore.dev>
 In-Reply-To: <387638@nixpkgs.nixlore.dev>
 References: <387638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387638#issuecomment-2763078461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387638
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 387638`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- diesel-cli
+Merged into master as 8026b16ee1fc8808c7aef778357d9c009e1364c7.

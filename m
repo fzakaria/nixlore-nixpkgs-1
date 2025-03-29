@@ -1,16 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] php: 8.3 -> 8.4
-Date: Sat, 29 Mar 2025 00:50:39 +0000
-Message-ID: <394112.c2762950313@nixpkgs.nixlore.dev>
-In-Reply-To: <394112@nixpkgs.nixlore.dev>
-References: <394112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.bitbake-vim: 2025-03-24 -> 2024-04.8-scarthgap
+Date: Sat, 29 Mar 2025 00:55:24 +0000
+Message-ID: <394152.c2762952594@nixpkgs.nixlore.dev>
+In-Reply-To: <394152@nixpkgs.nixlore.dev>
+References: <394152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394112#issuecomment-2762950313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394152#issuecomment-2762952594
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the heads up. I'm unfamiliar with PHP and am not the original author of the Dolibarr module.
-What is the correct approach? Is there an example/documentation I can have a loot at?
+This is a downgrade.

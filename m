@@ -1,99 +1,53 @@
 From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.modern-colorthief: init at 0.1.7
-Date: Sat, 29 Mar 2025 04:11:26 +0000
-Message-ID: <394181.patch.016a6cf6be65@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] komikku: 1.72.0 -> 1.76.1
+Date: Sat, 29 Mar 2025 04:11:27 +0000
+Message-ID: <394181.patch.216c19280aba@nixpkgs.nixlore.dev>
 In-Reply-To: <394181@nixpkgs.nixlore.dev>
 References: <394181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394181/commits/016a6cf6be6513889c41a35c90e5aef2559b499b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394181/commits/216c19280abab573b3448f0985a3172963c3d9c9
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../modern-colorthief/default.nix             | 60 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/development/python-modules/modern-colorthief/default.nix
+Diff: https://codeberg.org/valos/Komikku/compare/v1.72.0...v1.76.1
 
-diff --git a/pkgs/development/python-modules/modern-colorthief/default.nix b/pkgs/development/python-modules/modern-colorthief/default.nix
-new file mode 100644
-index 000000000000..52932819ae48
---- /dev/null
-+++ b/pkgs/development/python-modules/modern-colorthief/default.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  colorthief,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  pillow,
-+  pytestCheckHook,
-+  rustPlatform,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "modern-colorthief";
-+  version = "0.1.7";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "baseplate-admin";
-+    repo = "modern_colorthief";
-+    tag = version;
-+    hash = "sha256-tALF9EIBTyVi3Ca4kQl9x+V12gjr0xH9OOmuoToxuJA=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit pname version src;
-+    hash = "sha256-DldfoDpE7epb99Huq0RXkS3cAw0RtIzdWvr9OuZRZTI=";
-+  };
-+
-+  nativeBuildInputs = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  optional-dependencies = {
-+    test = [
-+      colorthief
-+      pillow
-+    ];
-+  };
-+
-+  nativeCheckInputs = [ pytestCheckHook ] ++ lib.attrValues optional-dependencies;
-+
-+  disabledTestPaths = [
-+    # Requires `fast_colorthief`, which isn't packaged
-+    "examples/test_time.py"
-+  ];
-+
-+  pythonImportsCheck = [ "modern_colorthief" ];
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    homepage = "https://modern-colorthief.readthedocs.io/";
-+    changelog = "https://github.com/baseplate-admin/modern_colorthief/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ getchoo ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2d7487070cd8..bb1251370fcd 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9059,6 +9059,8 @@ self: super: with self; {
+Changelog: https://codeberg.org/valos/Komikku/releases/tag/v1.76.1
+---
+ pkgs/by-name/ko/komikku/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ko/komikku/package.nix b/pkgs/by-name/ko/komikku/package.nix
+index f63d9f808d95..e801360970fe 100644
+--- a/pkgs/by-name/ko/komikku/package.nix
++++ b/pkgs/by-name/ko/komikku/package.nix
+@@ -23,15 +23,15 @@
  
-   modeled = callPackage ../development/python-modules/modeled { };
+ python3.pkgs.buildPythonApplication rec {
+   pname = "komikku";
+-  version = "1.72.0";
++  version = "1.76.1";
+   pyproject = false;
  
-+  modern-colorthief = callPackage ../development/python-modules/modern-colorthief { };
-+
-   moderngl = callPackage ../development/python-modules/moderngl { };
+   src = fetchFromGitea {
+     domain = "codeberg.org";
+     owner = "valos";
+     repo = "Komikku";
+-    rev = "v${version}";
+-    hash = "sha256-Kdt4nEWdxfZB7rmPbCegbj4abfv1nMSvAAC6mmUcv44=";
++    tag = "v${version}";
++    hash = "sha256-js9mywNlv13ZDmvoBt9yuXJePaSuKOimek3uNlVIeHM=";
+   };
  
-   moderngl-window = callPackage ../development/python-modules/moderngl-window { };
+   nativeBuildInputs = [
+@@ -57,7 +57,7 @@ python3.pkgs.buildPythonApplication rec {
+   propagatedBuildInputs = with python3.pkgs; [
+     beautifulsoup4
+     brotli
+-    colorthief
++    modern-colorthief
+     dateparser
+     emoji
+     keyring

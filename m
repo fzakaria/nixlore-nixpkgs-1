@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jitterentropy: 3.6.0 -> 3.6.2
-Date: Sat, 29 Mar 2025 13:09:34 +0000
-Message-ID: <391268.merged.1743253774@nixpkgs.nixlore.dev>
-In-Reply-To: <391268@nixpkgs.nixlore.dev>
-References: <391268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-gamble: 2.9.0 -> 2.10.0
+Date: Sat, 29 Mar 2025 14:58:22 +0000
+Message-ID: <391370.closed.1743260302@nixpkgs.nixlore.dev>
+In-Reply-To: <391370@nixpkgs.nixlore.dev>
+References: <391370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391268
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391370
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3decf94420308ceee73b673701a38525297a089.
+Closed without merging.

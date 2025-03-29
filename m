@@ -1,27 +1,68 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpd: 0.23.17 -> 0.24.2
-Date: Sat, 29 Mar 2025 15:50:44 +0000
-Message-ID: <394342.rc2019833965@nixpkgs.nixlore.dev>
-In-Reply-To: <394342.rc2019830169@nixpkgs.nixlore.dev>
-References: <394342@nixpkgs.nixlore.dev> <394342.rc2019830169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-dyndns: 5.0 -> 5.3
+Date: Sat, 29 Mar 2025 15:53:24 +0000
+Message-ID: <394352.c2763576106@nixpkgs.nixlore.dev>
+In-Reply-To: <394352@nixpkgs.nixlore.dev>
+References: <394352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394342#discussion_r2019833965
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394352#issuecomment-2763576106
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/mpd/Revert-lib-yajl-drop-yajl-prefix-from-include-paths.patch b/pkgs/servers/mpd/Revert-lib-yajl-drop-yajl-prefix-from-include-paths.patch
-> @@ -0,0 +1,88 @@
-> [...]
-> ++#define YAJL_CALLBACKS_HXX
-> +
-> + #include "util/Cast.hxx"
-> +
-> + #include <string_view>
-> +
-> +-#include <yajl_parse.h>
-> ++#include <yajl/yajl_parse.h>
+## `nixpkgs-review` result
 
-Done!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 43 packages built:
+
+- CuboCore.coreinfo
+- aaxtomp3
+- airwindows
+- cloudflare-dyndns
+- cloudflare-dyndns.dist
+- deepin.dde-file-manager
+- deepin.dde-gsettings-schemas
+- deepin.util-dfm
+- filebot
+- kdePackages.kdenlive
+- kdePackages.kdenlive.debug
+- kdePackages.kdenlive.dev
+- kdePackages.kdenlive.devtools
+- libmediainfo
+- libsForQt5.kdenlive
+- lidarr
+- lomiri.lomiri-gallery-app
+- mediaelch
+- mediaelch-qt6
+- mediainfo
+- mediainfo-gui
+- megacmd
+- megasync
+- prowlarr
+- python312Packages.litemapy
+- python312Packages.litemapy.dist
+- python312Packages.pymediainfo
+- python312Packages.pymediainfo.dist
+- python313Packages.litemapy
+- python313Packages.litemapy.dist
+- python313Packages.pymediainfo
+- python313Packages.pymediainfo.dist
+- radarr
+- rapid-photo-downloader
+- rapid-photo-downloader.dist
+- readarr
+- svp
+- tetragon
+- ultrastar-manager
+- ums
+- vidcutter
+- vidcutter.dist
+- whisparr

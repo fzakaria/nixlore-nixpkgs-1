@@ -1,33 +1,45 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "EarthGman" <EarthGman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/startx: remove graphical-session assertions
-Date: Sat, 29 Mar 2025 23:49:29 +0000
-Message-ID: <394118.c2764293860@nixpkgs.nixlore.dev>
-In-Reply-To: <394118@nixpkgs.nixlore.dev>
-References: <394118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cutentr: init at 0.3.3
+Date: Sat, 29 Mar 2025 23:50:53 +0000
+Message-ID: <394476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394118#issuecomment-2764293860
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394476
+X-GitHub-Login: EarthGman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Wait, what does startx have to do with gdm?
+## Things done
 
-Nothing. That's exactly my point.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-> Are you using two display managers at the same time?
+---
 
-Yes, I do. Put these VTs to work.
+Add a :+1: [reaction] to [pull requests you find important].
 
-If you wanted take away this use case, you might have started by adding a nixos assertion. This would have had the benefit of being discoverable without spending a full workday's worth of my time.
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-> This expectation is quite unreasonable considering the amount of broken xinitrc scripts and related issues I have seen here.
-
-Before going into a warm and fuzzy discussion of the relative merits of our respective expectations towards NixOS, can we first acknowledge one thing?
-
-That is: What you were trying to do - presumably giving a gentle and easily discoverable notification of misconfiguration to newbies - had the hilariously opposed effect: Break valid configurations in such a way where it's almost impossible to tell what's wrong, even for veterans.
-
-How did the failure mode look, that you were trying to catch with this, when you tested it? I.e. how would it look for a newbie to run into this assertion? What kind of bug reports did you expect us to get from somebody accidentally triggering this?
-
-And most important: Do you think there might be a way to check for startx' requirements in a way that doesn't impact the main display manager?
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394476
+base-commit: e0f443811215e8c8f624b90263d8386925f79bf7

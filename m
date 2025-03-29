@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.python-jose: 3.3.0 -> 3.4.0
-Date: Sat, 29 Mar 2025 10:52:50 +0000
-Message-ID: <394270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.python-jose: 3.3.0 -> 3.4.0
+Date: Sat, 29 Mar 2025 10:52:51 +0000
+Message-ID: <394270.patch.55e5ed8ba05b@nixpkgs.nixlore.dev>
+In-Reply-To: <394270@nixpkgs.nixlore.dev>
+References: <394270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394270/commits/55e5ed8ba05bc6cff0919abc01100dca300ab907
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,109 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/mpdavis/python-jose/compare/refs/tags/3.3.0...3.4.0
 
 Changelog: https://github.com/mpdavis/python-jose/releases/tag/3.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/python-jose/default.nix    | 59 +++++--------------
+ 1 file changed, 16 insertions(+), 43 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394270
-base-commit: a154f6c2a1bc679aeca413e4691eb0d721514ea7
+diff --git a/pkgs/development/python-modules/python-jose/default.nix b/pkgs/development/python-modules/python-jose/default.nix
+index 037b352ccc7e..1c1302f803c3 100644
+--- a/pkgs/development/python-modules/python-jose/default.nix
++++ b/pkgs/development/python-modules/python-jose/default.nix
+@@ -1,59 +1,37 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  fetchpatch,
+-
+-  # build-system
+-  setuptools,
+-
+-  # dependencies
++  cryptography,
+   ecdsa,
+-  rsa,
++  fetchFromGitHub,
+   pyasn1,
+-
+-  # optional-dependencies
+-  cryptography,
+   pycrypto,
+   pycryptodome,
+-
+-  # tests
+   pytestCheckHook,
++  rsa,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-jose";
+-  version = "3.3.0";
++  version = "3.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mpdavis";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-6VGC6M5oyGCOiXcYp6mpyhL+JlcYZKIqOQU9Sm/TkKM=";
++    repo = "python-jose";
++    tag = version;
++    hash = "sha256-rPtOZ25aKIN+g3cyv8n6cNejoj3yKk4zpjdLDyEG1e4=";
+   };
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "CVE-2024-33663.patch";
+-      url = "https://build.opensuse.org/public/source/openSUSE:Factory/python-python-jose/CVE-2024-33663.patch?rev=36cd8815411620042f56a3b81599b341";
+-      hash = "sha256-uxOCa7Lg82zY2nuHzw6CbcymCKUodITrFU3lLY1XMFU=";
+-    })
+-    (fetchpatch {
+-      name = "CVE-2024-33664.patch";
+-      url = "https://build.opensuse.org/public/source/openSUSE:Factory/python-python-jose/CVE-2024-33664.patch?rev=36cd8815411620042f56a3b81599b341";
+-      hash = "sha256-wx/U1T7t7TloP+dMXxGxEVB3bMC7e6epmN8RE8FKksM=";
+-    })
++  pythonRelaxDeps = [
++    # https://github.com/mpdavis/python-jose/pull/376
++    "pyasn1"
+   ];
+ 
+-  postPatch = ''
+-    substituteInPlace setup.py \
+-      --replace '"pytest-runner",' ""
+-  '';
+-
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     ecdsa
+     pyasn1
+     rsa
+@@ -65,21 +43,16 @@ buildPythonPackage rec {
+     pycryptodome = [ pycryptodome ];
+   };
+ 
+-  pythonImportsCheck = [ "jose" ];
+-
+   nativeCheckInputs = [
+     pytestCheckHook
+   ] ++ lib.flatten (lib.attrValues optional-dependencies);
+ 
+-  disabledTests = [
+-    # https://github.com/mpdavis/python-jose/issues/348
+-    "TestBackendEcdsaCompatibility"
+-  ];
++  pythonImportsCheck = [ "jose" ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/mpdavis/python-jose/releases/tag/${version}";
+-    homepage = "https://github.com/mpdavis/python-jose";
+     description = "JOSE implementation in Python";
++    homepage = "https://github.com/mpdavis/python-jose";
++    changelog = "https://github.com/mpdavis/python-jose/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = [ ];
+   };

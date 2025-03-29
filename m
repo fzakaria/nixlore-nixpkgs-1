@@ -1,79 +1,47 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goocanvas: unbreak GCC 14, modernize
-Date: Sat, 29 Mar 2025 23:23:27 +0000
-Message-ID: <394462.c2764287132@nixpkgs.nixlore.dev>
-In-Reply-To: <394462@nixpkgs.nixlore.dev>
-References: <394462@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixosTests.node-red: migrate to runTest
+Date: Sat, 29 Mar 2025 23:23:53 +0000
+Message-ID: <394465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394462#issuecomment-2764287132
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394465
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Part of #386873
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 394462`
-
-Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14150315456
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- perl538Packages.GooCanvas
-- perl538Packages.GooCanvas.devdoc
-- perl540Packages.GooCanvas
-- perl540Packages.GooCanvas.devdoc
-
-  :white_check_mark: 2 packages built:
-
-- goocanvas
-- soundtracker
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- perl538Packages.GooCanvas
-- perl538Packages.GooCanvas.devdoc
-- perl540Packages.GooCanvas
-- perl540Packages.GooCanvas.devdoc
-
-  :white_check_mark: 2 packages built:
-
-- goocanvas
-- soundtracker
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin`
 
-  :x: 4 packages failed to build:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- perl538Packages.GooCanvas
-- perl538Packages.GooCanvas.devdoc
-- perl540Packages.GooCanvas
-- perl540Packages.GooCanvas.devdoc
-
-  :white_check_mark: 1 package built:
-
-- goocanvas
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- perl538Packages.GooCanvas
-- perl538Packages.GooCanvas.devdoc
-- perl540Packages.GooCanvas
-- perl540Packages.GooCanvas.devdoc
-
-  :white_check_mark: 1 package built:
-
-- goocanvas
+GitHub: https://github.com/NixOS/nixpkgs/pull/394465
+base-commit: c9947f03d16c5a62e8b26302876b36c5a585af0a

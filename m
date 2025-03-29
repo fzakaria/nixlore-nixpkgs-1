@@ -1,52 +1,56 @@
-From: "one-d-wide" <one-d-wide@users.noreply.github.com>
+From: "Remy D. Farley" <one-d-wide@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] yggstack: 1.0.1 -> 1.0.4
-Date: Sat, 29 Mar 2025 15:45:32 +0000
-Message-ID: <394356@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] yggstack: 1.0.1 -> 1.0.4
+Date: Sat, 29 Mar 2025 15:45:33 +0000
+Message-ID: <394356.patch.e40ff5f0c0fe@nixpkgs.nixlore.dev>
+In-Reply-To: <394356@nixpkgs.nixlore.dev>
+References: <394356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394356/commits/e40ff5f0c0fe0da4ac66eaf8004bebe38e671bce
 X-GitHub-Login: one-d-wide
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bumped yggstack 1.0.1 -> 1.0.4.
-- Added `passthru.updateScript` which should enable r-ryantm bot here.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Maintainer pings
-
-cc @ehmry @peigongdsd
-
 ---
+ pkgs/by-name/yg/yggstack/package.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394356
-base-commit: 6897c71e84cde91d23ae73131814acad2a83b9ce
+diff --git a/pkgs/by-name/yg/yggstack/package.nix b/pkgs/by-name/yg/yggstack/package.nix
+index 1dd155c7bd42..8a1ed1ccd5fd 100644
+--- a/pkgs/by-name/yg/yggstack/package.nix
++++ b/pkgs/by-name/yg/yggstack/package.nix
+@@ -2,20 +2,21 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
++  nix-update-script,
+ }:
+ 
+ buildGoModule rec {
+   pname = "yggstack";
+-  version = "1.0.1";
++  version = "1.0.4";
+ 
+   src = fetchFromGitHub {
+     owner = "yggdrasil-network";
+     repo = "yggstack";
+     rev = "${version}";
+-    hash = "sha256-RQ7AvVv+VLfgzlb7orZbSB7TNz/hj2fo832ed4WUN80=";
++    hash = "sha256-S3yk2v2RPGFeGDJ8Lmjr7VM2kIswIREfPpDLXM/P1YU=";
+   };
+ 
+-  vendorHash = "sha256-Hjb3KSh+2qYYKdgv4+dsSp0kAbzz8gu9qnQdA7wB5fA=";
++  vendorHash = "sha256-7EIUsMhAJ+uPD5LG7Yucpo82aJYYRt9vrmAbsQzNmEw=";
+ 
+   ldflags = [
+     "-X github.com/yggdrasil-network/yggdrasil-go/src/version.buildVersion=${version}"
+@@ -26,6 +27,8 @@ buildGoModule rec {
+ 
+   doCheck = false;
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = with lib; {
+     description = "Yggdrasil as SOCKS proxy / port forwarder";
+     homepage = "https://yggdrasil-network.github.io/";

@@ -1,23 +1,15 @@
-From: "themadbit" <themadbit@users.noreply.github.com>
+From: "DaKingof" <DaKingof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnom: 0-unstable-2024-11-20 -> 0.3.0
-Date: Sat, 29 Mar 2025 06:53:04 +0000
-Message-ID: <394006.rc2019738203@nixpkgs.nixlore.dev>
-In-Reply-To: <394006.rc2019329609@nixpkgs.nixlore.dev>
-References: <394006@nixpkgs.nixlore.dev> <394006.rc2019329609@nixpkgs.nixlore.dev>
+Subject: Re: yabridge: wrapper script bug causing plugin failures and DAW crashes
+Date: Sat, 29 Mar 2025 07:35:27 +0000
+Message-ID: <393868.c2763212743@nixpkgs.nixlore.dev>
+In-Reply-To: <393868@nixpkgs.nixlore.dev>
+References: <393868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394006#discussion_r2019738203
-X-GitHub-Login: themadbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393868#issuecomment-2763212743
+X-GitHub-Login: DaKingof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/om/omnom/package.nix b/pkgs/by-name/om/omnom/package.nix
-> @@ -2,27 +2,31 @@
->    lib,
->    buildGoModule,
->    fetchFromGitHub,
-> +  writeShellScript,
-> +  nix-update,
-
-done
+YaBridge is looking for separate binaries. The yabridge linking needs to be fixed, but I'm not exactly sure how to fix it. I tried a few things in my local repo but it didn't work, so hopefully it is fixed here soon. I would like to test with the latest version of Wine as I read on the yabridge discord some things that needed tweaks before to work just work now.

@@ -1,129 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.python-jose: 3.3.0 -> 3.4.0
-Date: Sat, 29 Mar 2025 11:32:28 +0000
-Message-ID: <394270.c2763309919@nixpkgs.nixlore.dev>
-In-Reply-To: <394270@nixpkgs.nixlore.dev>
-References: <394270@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] highctidh: init at 1.0.2025051200
+Date: Sat, 29 Mar 2025 11:34:11 +0000
+Message-ID: <394284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394270#issuecomment-2763309919
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394284
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+https://codeberg.org/vula/highctidh
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 394270`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 1 package marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- netbox_3_7
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 100 packages built:
-
-- gimme-aws-creds
-- gimme-aws-creds.dist
-- home-assistant-component-tests.overkiz
-- home-assistant-custom-components.auth_oidc
-- kmymoney
-- localstack
-- localstack.dist
-- netbox (netbox_4_2)
-- netbox_4_1
-- open-webui
-- open-webui.dist
-- pyfa
-- python312Packages.localstack-ext
-- python312Packages.localstack-ext.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-contract
-- python312Packages.netbox-contract.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-floorplan-plugin
-- python312Packages.netbox-floorplan-plugin.dist
-- python312Packages.netbox-interface-synchronization
-- python312Packages.netbox-interface-synchronization.dist
-- python312Packages.netbox-napalm-plugin
-- python312Packages.netbox-napalm-plugin.dist
-- python312Packages.netbox-plugin-prometheus-sd
-- python312Packages.netbox-plugin-prometheus-sd.dist
-- python312Packages.netbox-qrcode
-- python312Packages.netbox-qrcode.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.netbox-routing
-- python312Packages.netbox-routing.dist
-- python312Packages.netbox-topology-views
-- python312Packages.netbox-topology-views.dist
-- python312Packages.okta
-- python312Packages.okta.dist
-- python312Packages.pyoverkiz
-- python312Packages.pyoverkiz.dist
-- python312Packages.python-jose
-- python312Packages.python-jose.dist
-- python312Packages.social-auth-app-django
-- python312Packages.social-auth-app-django.dist
-- python312Packages.social-auth-core
-- python312Packages.social-auth-core.dist
-- python312Packages.swh-auth
-- python312Packages.swh-auth.dist
-- python312Packages.swh-scanner
-- python312Packages.swh-scanner.dist
-- python312Packages.swh-web-client
-- python312Packages.swh-web-client.dist
-- python312Packages.warrant
-- python312Packages.warrant-lite
-- python312Packages.warrant-lite.dist
-- python312Packages.warrant.dist
-- python312Packages.woob
-- python312Packages.woob.dist
-- python313Packages.localstack-ext
-- python313Packages.localstack-ext.dist
-- python313Packages.netbox-bgp
-- python313Packages.netbox-bgp.dist
-- python313Packages.netbox-documents
-- python313Packages.netbox-documents.dist
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-interface-synchronization.dist
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-plugin-prometheus-sd.dist
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-qrcode.dist
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-reorder-rack.dist
-- python313Packages.netbox-routing
-- python313Packages.netbox-routing.dist
-- python313Packages.okta
-- python313Packages.okta.dist
-- python313Packages.pyoverkiz
-- python313Packages.pyoverkiz.dist
-- python313Packages.python-jose
-- python313Packages.python-jose.dist
-- python313Packages.social-auth-app-django
-- python313Packages.social-auth-app-django.dist
-- python313Packages.social-auth-core
-- python313Packages.social-auth-core.dist
-- python313Packages.swh-auth
-- python313Packages.swh-auth.dist
-- python313Packages.swh-scanner
-- python313Packages.swh-scanner.dist
-- python313Packages.swh-web-client
-- python313Packages.swh-web-client.dist
-- python313Packages.warrant
-- python313Packages.warrant-lite
-- python313Packages.warrant-lite.dist
-- python313Packages.warrant.dist
-- python313Packages.woob
-- python313Packages.woob.dist
-- swh
-- weblate
-- weblate.dist
-- weblate.static
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394284
+base-commit: 337eeb32677971c01d619aa201ec1377b3b574a6

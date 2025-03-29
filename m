@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.tuya-vacuum: init at 0.1.9
-Date: Sat, 29 Mar 2025 14:04:38 +0000
-Message-ID: <394045.r2727378619@nixpkgs.nixlore.dev>
-In-Reply-To: <394045@nixpkgs.nixlore.dev>
-References: <394045@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 14:05:51 +0000
+Message-ID: <394045.rc2019806895@nixpkgs.nixlore.dev>
+In-Reply-To: <394045.rc2019806555@nixpkgs.nixlore.dev>
+References: <394045@nixpkgs.nixlore.dev> <394045.rc2019806555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394045#pullrequestreview-2727378619
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394045#discussion_r2019806895
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/tuya-vacuum/default.nix b/pkgs/development/python-modules/tuya-vacuum/default.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  dependencies = [
+> +    numpy
+> +    pillow
+> +    six
+> +    httpx
+> +
+> +    # test dependencies
+
+Does that make the final package smaller?

@@ -1,46 +1,30 @@
-From: "Louis Opter" <louis@opter.org>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] syncthing: memoize the API token in `syncthing-init`
-Date: Sat, 29 Mar 2025 18:38:38 +0000
-Message-ID: <394409.patch.9edc73092e36@nixpkgs.nixlore.dev>
-In-Reply-To: <394409@nixpkgs.nixlore.dev>
-References: <394409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krakatau2: init at 0-unstable-2025-02-01
+Date: Sat, 29 Mar 2025 18:38:52 +0000
+Message-ID: <394168.rc2019927277@nixpkgs.nixlore.dev>
+In-Reply-To: <394168.patch.0b2d6d8ad208@nixpkgs.nixlore.dev>
+References: <394168@nixpkgs.nixlore.dev> <394168.patch.0b2d6d8ad208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394409/commits/9edc73092e36fe6f4af2b4e99912ddd12a4c7638
-X-GitHub-Login: lopter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394168#discussion_r2019927277
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We do not need to re-create it at every request.
----
- nixos/modules/services/networking/syncthing.nix | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/kr/krakatau2/package.nix b/pkgs/by-name/kr/krakatau2/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +  };
+> +
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
+> +
+> +  meta = {
+> +    description = "Java decompiler, assembler, and disassembler";
 
-diff --git a/nixos/modules/services/networking/syncthing.nix b/nixos/modules/services/networking/syncthing.nix
-index 1f1720d9a382..882e16c5364f 100644
---- a/nixos/modules/services/networking/syncthing.nix
-+++ b/nixos/modules/services/networking/syncthing.nix
-@@ -55,13 +55,15 @@ let
- 
-     curl() {
-         # get the api key by parsing the config.xml
--        while
--            ! ${pkgs.libxml2}/bin/xmllint \
--                --xpath 'string(configuration/gui/apikey)' \
--                ${cfg.configDir}/config.xml \
--                >"$RUNTIME_DIRECTORY/api_key"
--        do sleep 1; done
--        (printf "X-API-Key: "; cat "$RUNTIME_DIRECTORY/api_key") >"$RUNTIME_DIRECTORY/headers"
-+        if [ ! -f "$RUNTIME_DIRECTORY/headers" ]; then
-+          while
-+              ! ${pkgs.libxml2}/bin/xmllint \
-+                  --xpath 'string(configuration/gui/apikey)' \
-+                  ${cfg.configDir}/config.xml \
-+                  >"$RUNTIME_DIRECTORY/api_key"
-+          do sleep 1; done
-+          (printf "X-API-Key: "; cat "$RUNTIME_DIRECTORY/api_key") >"$RUNTIME_DIRECTORY/headers"
-+        fi
-         ${pkgs.curl}/bin/curl -sSLk -H "@$RUNTIME_DIRECTORY/headers" \
-             --retry 1000 --retry-delay 1 --retry-all-errors \
-             "$@"
+```suggestion
+    description = "Java decompiler, assembler, and disassembler";
+    homepage = "https://github.com/Storyyeller/Krakatau";
+```

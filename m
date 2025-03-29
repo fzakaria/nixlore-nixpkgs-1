@@ -1,22 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "wahjava" <wahjava@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] feroxbuster: 2.10.3 -> 2.11.0
-Date: Sat, 29 Mar 2025 09:24:24 +0000
-Message-ID: <394022.rc2019760426@nixpkgs.nixlore.dev>
-In-Reply-To: <394022.patch.3015bf6e008c@nixpkgs.nixlore.dev>
-References: <394022@nixpkgs.nixlore.dev> <394022.patch.3015bf6e008c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profanity: 0.14.0 -> 0.15.0
+Date: Sat, 29 Mar 2025 09:34:29 +0000
+Message-ID: <393916.c2763255484@nixpkgs.nixlore.dev>
+In-Reply-To: <393916@nixpkgs.nixlore.dev>
+References: <393916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394022#discussion_r2019760426
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393916#issuecomment-2763255484
+X-GitHub-Login: wahjava
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/feroxbuster/default.nix b/pkgs/tools/security/feroxbuster/default.nix
-> @@ -46,6 +41,8 @@ rustPlatform.buildRustPackage rec {
->    # Tests require network access
->    doCheck = false;
->  
-> +  passthru.updateScript = nix-update-script { };
+> ## `nixpkgs-review` result
+> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> 
+> Command: `nixpkgs-review pr 393916`
+> 
+> ### `x86_64-linux`
+> ❌ 1 package failed to build:
 
-`nix-update` worked in the past and the update bot worked as well.
+Sorry about this. I missed adding a hunk. It should be fixed now.

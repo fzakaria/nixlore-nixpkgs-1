@@ -1,15 +1,26 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pico-sdk: 2.1.0 -> 2.1.1
-Date: Fri, 28 Mar 2025 23:59:51 +0000
-Message-ID: <387731.closed.1743206391@nixpkgs.nixlore.dev>
-In-Reply-To: <387731@nixpkgs.nixlore.dev>
-References: <387731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diesel-cli: 2.2.7 -> 2.2.8
+Date: Sat, 29 Mar 2025 04:06:35 +0000
+Message-ID: <387638.c2763078461@nixpkgs.nixlore.dev>
+In-Reply-To: <387638@nixpkgs.nixlore.dev>
+References: <387638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387731
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387638#issuecomment-2763078461
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387638`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- diesel-cli

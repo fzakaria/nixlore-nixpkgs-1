@@ -1,27 +1,17 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Sat, 29 Mar 2025 07:03:28 +0000
-Message-ID: <392837.rc2019739901@nixpkgs.nixlore.dev>
-In-Reply-To: <392837.rc2019166996@nixpkgs.nixlore.dev>
-References: <392837@nixpkgs.nixlore.dev> <392837.rc2019166996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krep: init at 0.3.4
+Date: Sat, 29 Mar 2025 08:15:05 +0000
+Message-ID: <392965.c2763227868@nixpkgs.nixlore.dev>
+In-Reply-To: <392965@nixpkgs.nixlore.dev>
+References: <392965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019739901
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392965#issuecomment-2763227868
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -0,0 +1,174 @@
-> [...]
-> +    services.gnome.gnome-keyring.enable = lib.mkDefault true;
-> +    services.gvfs.enable = lib.mkDefault true;
-> +    services.pipewire.alsa.enable = lib.mkDefault true;
-> +    services.pipewire.enable = lib.mkDefault true;
-> +    services.pipewire.pulse.enable = lib.mkDefault true;
-> +    services.power-profiles-daemon.enable = lib.mkDefault (
-> +      !config.hardware.system76.power-daemon.enable
-> +    );
+Hmm.. it seems the program still lacks basic functionality.
 
-Also @ahoneybun ^
+For example, the flag `-c Count matches only (don't print matching lines)` is always active. In fact there is no way to print the matching lines.

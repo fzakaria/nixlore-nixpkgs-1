@@ -1,31 +1,30 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgrest: init module
-Date: Sat, 29 Mar 2025 12:36:08 +0000
-Message-ID: <394041.rc2019788636@nixpkgs.nixlore.dev>
-In-Reply-To: <394041.rc2019374710@nixpkgs.nixlore.dev>
-References: <394041@nixpkgs.nixlore.dev> <394041.rc2019374710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] overskride: 0.6.1 -> 0.6.2
+Date: Sat, 29 Mar 2025 12:37:51 +0000
+Message-ID: <393766.rc2019788843@nixpkgs.nixlore.dev>
+In-Reply-To: <393766.patch.4fa835e958b7@nixpkgs.nixlore.dev>
+References: <393766@nixpkgs.nixlore.dev> <393766.patch.4fa835e958b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394041#discussion_r2019788636
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393766#discussion_r2019788843
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgrest.nix b/nixos/modules/services/databases/postgrest.nix
-> @@ -0,0 +1,258 @@
+> diff --git a/pkgs/by-name/ov/overskride/package.nix b/pkgs/by-name/ov/overskride/package.nix
+> @@ -19,21 +19,19 @@
 > [...]
-> +        ''
-> +        + lib.optionalString (cfg.jwtSecretFile != null) ''
-> +          export PGRST_JWT_SECRET="@$CREDENTIALS_DIRECTORY/jwt_secret"
-> +        ''
-> +        + ''
-> +          exec ${lib.getExe pkgs.postgrest} ${configFile}
-> +        '';
-> +    };
+>    inherit version;
+>  
+>    src = fetchFromGitHub {
+> -    inherit owner;
+> -    repo = name;
+> +    owner = "kaii-lb";
+> +    repo = "overskride";
+>      rev = "v${version}";
 
-> Could we somehow use Envirionment instead?
-
-Probably not `Environment`, because of the `$CREDENTIALS_DIRECTORY`. It seems like all other services make use of that in `script` and friends as well.
-
-But, PostgREST's config syntax supports reading from environment variables, so I should be able to move that to the config file, now that we go with `pgpassfile`.
+nit:
+```suggestion
+    tag = "v${version}";
+```

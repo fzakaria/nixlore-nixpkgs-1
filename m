@@ -1,17 +1,73 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.grug-far-nvim: init at 20250304
-Date: Fri, 28 Mar 2025 23:52:37 +0000
-Message-ID: <387099.c2762879403@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 00:39:59 +0000
+Message-ID: <387099.c2762943508@nixpkgs.nixlore.dev>
 In-Reply-To: <387099@nixpkgs.nixlore.dev>
 References: <387099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387099#issuecomment-2762879403
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387099#issuecomment-2762943508
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it works for x86-linux. There must be some different behavior on darwin where neovim server doesn't get started correctly. Maybe the path to the socket changes ? If that's the case it means the tests are not tested on darwin and so we are not going to run more tests than upstream, I can just disable the tests on darwin.
+## `nixpkgs-review` result
 
-yeah, we can disable them, for now.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387099`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.grug-far-nvim
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.grug-far-nvim
+- lua54Packages.grug-far-nvim
+- luajitPackages.grug-far-nvim
+- vimPlugins.grug-far-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- lua51Packages.grug-far-nvim
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.grug-far-nvim
+- lua54Packages.grug-far-nvim
+- luajitPackages.grug-far-nvim
+- vimPlugins.grug-far-nvim
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.grug-far-nvim
+
+  :white_check_mark: 5 packages built:
+
+- lua51Packages.grug-far-nvim
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.grug-far-nvim
+- lua54Packages.grug-far-nvim
+- luajitPackages.grug-far-nvim
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- vimPlugins.grug-far-nvim
+
+  :white_check_mark: 5 packages built:
+
+- lua51Packages.grug-far-nvim
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.grug-far-nvim
+- lua54Packages.grug-far-nvim
+- luajitPackages.grug-far-nvim

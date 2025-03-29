@@ -1,15 +1,15 @@
-From: "amadaluzia" <amadaluzia@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs-macport: 29.4 -> 30.1
-Date: Sat, 29 Mar 2025 02:25:13 +0000
-Message-ID: <393512.r2727213857@nixpkgs.nixlore.dev>
-In-Reply-To: <393512@nixpkgs.nixlore.dev>
-References: <393512@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Sat, 29 Mar 2025 04:22:09 +0000
+Message-ID: <393359.c2763084609@nixpkgs.nixlore.dev>
+In-Reply-To: <393359@nixpkgs.nixlore.dev>
+References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393512#pullrequestreview-2727213857
-X-GitHub-Login: amadaluzia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2763084609
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff looks once again OK to me, but I will still choose to wait for jdtsmith to bring his fork out of experimental for approval.
+No blockers for Lisp

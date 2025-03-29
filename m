@@ -1,19 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnom: 0-unstable-2024-11-20 -> 0.3.0
-Date: Sat, 29 Mar 2025 08:22:19 +0000
-Message-ID: <394006.r2727313242@nixpkgs.nixlore.dev>
-In-Reply-To: <394006@nixpkgs.nixlore.dev>
-References: <394006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei-templates: 10.1.5 -> 10.1.6
+Date: Sat, 29 Mar 2025 08:22:47 +0000
+Message-ID: <394014.r2727313301@nixpkgs.nixlore.dev>
+In-Reply-To: <394014@nixpkgs.nixlore.dev>
+References: <394014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394006#pullrequestreview-2727313242
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394014#pullrequestreview-2727313301
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Change looks good to me.
 
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,27 +1,33 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] blender: 4.3.2 -> 4.4.0
-Date: Sat, 29 Mar 2025 12:31:24 +0000
-Message-ID: <391594.rc2019788043@nixpkgs.nixlore.dev>
-In-Reply-To: <391594.rc2019733246@nixpkgs.nixlore.dev>
-References: <391594@nixpkgs.nixlore.dev> <391594.rc2019733246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clash-verge-rev: 2.1.2 -> 2.2.2
+Date: Sat, 29 Mar 2025 13:33:21 +0000
+Message-ID: <391733.c2763366651@nixpkgs.nixlore.dev>
+In-Reply-To: <391733@nixpkgs.nixlore.dev>
+References: <391733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391594#discussion_r2019788043
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391733#issuecomment-2763366651
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opencollada-blender/package.nix b/pkgs/by-name/op/opencollada-blender/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    cmake
-> +    pkg-config
-> +  ];
-> +
-> +  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin (
-> +    with darwin.apple_sdk.frameworks; [ AGL ]
-> +  );
-> +
+## `nixpkgs-review` result
 
-Done (and tested aarch64-darwin build).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391733`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clash-verge-rev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- clash-verge-rev

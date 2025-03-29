@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] msrtool: 24.12 -> 25.03
-Date: Sat, 29 Mar 2025 12:47:39 +0000
-Message-ID: <394309.patch.f70643416f2b@nixpkgs.nixlore.dev>
-In-Reply-To: <394309@nixpkgs.nixlore.dev>
-References: <394309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.29.2 -> 1.29.3
+Date: Sat, 29 Mar 2025 12:47:45 +0000
+Message-ID: <394304.c2763349434@nixpkgs.nixlore.dev>
+In-Reply-To: <394304@nixpkgs.nixlore.dev>
+References: <394304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394309/commits/f70643416f2b7e0bf0c2c1d7cea22772bcadab8e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394304#issuecomment-2763349434
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreboot-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
-index 7f2777b3a5d4..e0892eda4b57 100644
---- a/pkgs/tools/misc/coreboot-utils/default.nix
-+++ b/pkgs/tools/misc/coreboot-utils/default.nix
-@@ -16,7 +16,7 @@
- }:
- 
- let
--  version = "24.12";
-+  version = "25.03";
- 
-   commonMeta = {
-     description = "Various coreboot-related tools";
-@@ -45,7 +45,7 @@ let
-         src = fetchgit {
-           url = "https://review.coreboot.org/coreboot";
-           rev = version;
--          hash = "sha256-PtHvzMf9sKvrgWVT5XVCy4BbMklCKcpnJAE+WeE2Cgs=";
-+          hash = "sha256-tsNdsH+GxjLUTd7KXHMZUTNTIAWeKJ3BNy1Lehjo8Eo=";
-         };
- 
-         enableParallelBuilding = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394304`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist

@@ -1,50 +1,66 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "Patrick" <patrick@failmail.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] obs-studio-plugins.advanced-scene-switcher: 1.28.1 -> 1.30.1
-Date: Sat, 29 Mar 2025 09:37:58 +0000
-Message-ID: <394248@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] obs-studio-plugins.advanced-scene-switcher: 1.28.1 -> 1.30.1
+Date: Sat, 29 Mar 2025 09:37:59 +0000
+Message-ID: <394248.patch.5d4cfbbda9c9@nixpkgs.nixlore.dev>
+In-Reply-To: <394248@nixpkgs.nixlore.dev>
+References: <394248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394248/commits/5d4cfbbda9c93a1d0ec2b07b71830901fca453b2
 X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/WarmUpTill/SceneSwitcher/releases/tag/1.29.0
-https://github.com/WarmUpTill/SceneSwitcher/releases/tag/1.29.1
-https://github.com/WarmUpTill/SceneSwitcher/releases/tag/1.30.0
-https://github.com/WarmUpTill/SceneSwitcher/releases/tag/1.30.1
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../plugins/advanced-scene-switcher/default.nix | 17 ++++-------------
+ 1 file changed, 4 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394248
-base-commit: 59a5abc25261b6300fb7d2bde98ea07dfe4150a5
+diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
+index 871b0921ee47..d03faf8c63c7 100644
+--- a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
++++ b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
+@@ -20,10 +20,9 @@
+   libXScrnSaver,
+   libusb1,
+   pkg-config,
+-  fetchpatch,
+ # #FIXME: Could not get cmake to pick up on these dependencies
+-# Prevents cmake from building the OCR video capabilities
+-# Everything else should work just missing this on plugin
++# Ommiting them prevents cmake from building the OCR video capabilities
++# Everything else should work it's just missing this one plugin
+ # tesseract,
+ # leptonica,
+ }:
+@@ -37,13 +36,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "advanced-scene-switcher";
+-  version = "1.28.1";
++  version = "1.30.1";
+ 
+   src = fetchFromGitHub {
+     owner = "WarmUpTill";
+     repo = "SceneSwitcher";
+     rev = version;
+-    hash = "sha256-1U5quhfdhEBcCbEzW0uEpimYgvdbsIwaL2EdQ4cLF/M=";
++    hash = "sha256-UTgOZK4SFjTcbAGQGY4kQbaskWhKA5fAkHBPNlPYzxo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -52,14 +51,6 @@ stdenv.mkDerivation rec {
+     pkg-config
+   ];
+ 
+-  patches = [
+-    # https://github.com/WarmUpTill/SceneSwitcher/pull/1244
+-    (fetchpatch {
+-      url = "https://github.com/WarmUpTill/SceneSwitcher/commit/e0c650574f9f7f6cae5626afa9abf8a838dc0858.diff";
+-      hash = "sha256-eXO8LdGYf60sd/kyxWVDSEpwyzp4Uu9TpPADg5ED4yU=";
+-    })
+-  ];
+-
+   buildInputs = [
+     alsa-lib
+     asio

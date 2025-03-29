@@ -1,17 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Scala 3.3.4 -> 3.3.5, Scala (next) 3.6.3 -> 3.6.4
-Date: Sat, 29 Mar 2025 23:28:46 +0000
-Message-ID: <394000.r2727770432@nixpkgs.nixlore.dev>
-In-Reply-To: <394000@nixpkgs.nixlore.dev>
-References: <394000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.34.04 -> 6.34.06
+Date: Sat, 29 Mar 2025 23:38:40 +0000
+Message-ID: <393976.c2764291075@nixpkgs.nixlore.dev>
+In-Reply-To: <393976@nixpkgs.nixlore.dev>
+References: <393976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394000#pullrequestreview-2727770432
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393976#issuecomment-2764291075
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Oh no 🙁 What is going on on Darwin?
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Something wrong was with the download last night, so it failed.

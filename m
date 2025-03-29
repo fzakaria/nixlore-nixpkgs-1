@@ -1,27 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hamrs-pro: init at 2.33.0
-Date: Sat, 29 Mar 2025 14:30:59 +0000
-Message-ID: <390482.rc2019815314@nixpkgs.nixlore.dev>
-In-Reply-To: <390482.rc2001748735@nixpkgs.nixlore.dev>
-References: <390482@nixpkgs.nixlore.dev> <390482.rc2001748735@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 14:51:52 +0000
+Message-ID: <390482.r2727394442@nixpkgs.nixlore.dev>
+In-Reply-To: <390482@nixpkgs.nixlore.dev>
+References: <390482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390482#discussion_r2019815314
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390482#pullrequestreview-2727394442
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ha/hamrs-pro/darwin.nix b/pkgs/by-name/ha/hamrs-pro/darwin.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +        url = "https://hamrs-dist.s3.amazonaws.com/hamrs-pro-${finalAttrs.version}-mac-arm64.dmg";
-> +        hash = "sha256-H46z4V9lo+n/pZzna7KIiYxQBqTlZULitQrFEEMFDvo=";
-> +      })
-> +    else
-> +      (fetchurl {
-> +        url = "https://hamrs-dist.s3.amazonaws.com/hamrs-pro-${finalAttrs.version}-mac-x64.dmg";
-> +        hash = "sha256-KtrXF47AwVAUXYk1Wu2aKMTXENv7q9JBb86Oy+UHQYY=";
-> +      });
+Also, both derivations can be in just one file:
 
-I agree with @JohnRTitor it would be better to use `throwSystem`.
+Just like [google-chrome](https://github.com/NixOS/nixpkgs/blob/5e5402ecbcb27af32284d4a62553c019a3a49ea6/pkgs/by-name/go/google-chrome/package.nix#L316).
+
+The .nix files are not nearly as big as to warrant splitting up like this.
+
+An update script in the future, if feasible would be nice, it's just bad interface where the version in another file and hashes in another.

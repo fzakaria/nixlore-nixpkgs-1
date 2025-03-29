@@ -1,15 +1,23 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lomiri.lomiri-polkit-agent: 0.2 -> 0.3
-Date: Sat, 29 Mar 2025 14:49:56 +0000
-Message-ID: <393863.merged.1743259796@nixpkgs.nixlore.dev>
-In-Reply-To: <393863@nixpkgs.nixlore.dev>
-References: <393863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xtensor: Fix darwin build with clang
+Date: Sat, 29 Mar 2025 14:58:56 +0000
+Message-ID: <393992.rc2019823097@nixpkgs.nixlore.dev>
+In-Reply-To: <393992.rc2019779801@nixpkgs.nixlore.dev>
+References: <393992@nixpkgs.nixlore.dev> <393992.rc2019779801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393863
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393992#discussion_r2019823097
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 69473ef4a3cb7147aeabfbcf59317ed978f5d819.
+> diff --git a/pkgs/by-name/xt/xtensor/package.nix b/pkgs/by-name/xt/xtensor/package.nix
+> @@ -22,6 +22,9 @@ stdenv.mkDerivation (finalAttrs: {
+>      hash = "sha256-hVfdtYcJ6mzqj0AUu6QF9aVKQGYKd45RngY6UN3yOH4=";
+>    };
+>  
+> +  # See https://github.com/xtensor-stack/xtensor/pull/2821
+> +  patches = lib.optionals stdenv.cc.isClang [ ./0001-Fix-clang-build-errors-on-darwin.patch ]
+
+Sorry, overlooked that.

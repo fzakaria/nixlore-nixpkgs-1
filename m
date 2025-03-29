@@ -1,27 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] snakefmt: 0.10.2 -> 0.11.0
-Date: Sat, 29 Mar 2025 16:36:37 +0000
-Message-ID: <392121.c2763667124@nixpkgs.nixlore.dev>
-In-Reply-To: <392121@nixpkgs.nixlore.dev>
-References: <392121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [DRAFT] code-cursor: fix updateScript
+Date: Sat, 29 Mar 2025 17:34:43 +0000
+Message-ID: <392431.c2763854038@nixpkgs.nixlore.dev>
+In-Reply-To: <392431@nixpkgs.nixlore.dev>
+References: <392431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392121#issuecomment-2763667124
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392431#issuecomment-2763854038
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392121`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- snakefmt
-- snakefmt.dist
+Thanks anyway  @kolaente, I did the upgrade and then backed out myself anyway since it seems people are suggesting 0.45 is better than 0.47.. https://forum.cursor.com/t/its-remarkable-how-cursor-chat-0-45-3-7-cant-be-beat/68138

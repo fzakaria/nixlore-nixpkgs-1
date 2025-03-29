@@ -1,17 +1,17 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages.pgvectorscale: init at 0.7.0, buildPgrxExtension: support cargo workspaces
-Date: Sat, 29 Mar 2025 12:07:49 +0000
-Message-ID: <393689.r2727353356@nixpkgs.nixlore.dev>
-In-Reply-To: <393689@nixpkgs.nixlore.dev>
-References: <393689@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/h2o:_disable_OCSP_stapling_w/_Let?= =?utf-8?q?=E2=80=99s_Encrypt_(support_sunset)?=
+Date: Sat, 29 Mar 2025 12:26:29 +0000
+Message-ID: <393765.r2727356703@nixpkgs.nixlore.dev>
+In-Reply-To: <393765@nixpkgs.nixlore.dev>
+References: <393765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393689#pullrequestreview-2727353356
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393765#pullrequestreview-2727356703
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: happysalada <happysalada@users.noreply.github.com>
+Reviewed-by: jfly <jfly@users.noreply.github.com>

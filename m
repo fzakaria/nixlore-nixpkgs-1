@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.webauthn: 2.5.1 -> 2.5.2
-Date: Sat, 29 Mar 2025 10:52:58 +0000
-Message-ID: <394271.patch.157f999eed02@nixpkgs.nixlore.dev>
-In-Reply-To: <394271@nixpkgs.nixlore.dev>
-References: <394271@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jetbrains.plugins.addPlugins
+Date: Sat, 29 Mar 2025 10:54:26 +0000
+Message-ID: <394070.c2763293431@nixpkgs.nixlore.dev>
+In-Reply-To: <394070@nixpkgs.nixlore.dev>
+References: <394070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394271/commits/157f999eed02bbe4d56b83624a4b0d617bf6af6c
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394070#issuecomment-2763293431
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/duo-labs/py_webauthn/compare/refs/tags/v2.5.1...v2.5.2
+@leona-ya 
+It seems this happened because some PR was not backported, but I'm not sure how there was no conflict in the plugins file.
+In any case, this has lead to on `nixos-24.11` the plugin list having `243.24978.46` for `idea-ultimate` and `idea-community`, which is newer than the version of those that is actually present on `nixos-24.11` (`243.25659.59`). I'm having trouble to pin-point what PR is actually missing to be backported.
 
-Changelog: https://github.com/duo-labs/py_webauthn/blob/v2.5.2/CHANGELOG.md
----
- pkgs/development/python-modules/webauthn/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/webauthn/default.nix b/pkgs/development/python-modules/webauthn/default.nix
-index de619fe7ee41..7d5a006f631f 100644
---- a/pkgs/development/python-modules/webauthn/default.nix
-+++ b/pkgs/development/python-modules/webauthn/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "webauthn";
--  version = "2.5.1";
-+  version = "2.5.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "duo-labs";
-     repo = "py_webauthn";
-     tag = "v${version}";
--    hash = "sha256-QXaZeR8PC3fW3KjmVKsupnftznSxLw8b1HvllOAiouk=";
-+    hash = "sha256-r7enalDiFQDzjiLGuetXIJxFAUSGpWCnrCO/q5lkO10=";
-   };
- 
-   build-system = [ setuptools ];
+In any case, do you know what the proper way to resolve this would be, without causing any more problems?
+It might be worthwhile to change the update script so it keeps the last X builds for a product as sort of a failsafe in case this happens again, I'll think about something.

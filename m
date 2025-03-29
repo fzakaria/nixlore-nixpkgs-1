@@ -1,49 +1,33 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dsview: unbreak on GCC 14, modernize
-Date: Sat, 29 Mar 2025 23:48:04 +0000
-Message-ID: <394471.c2764293543@nixpkgs.nixlore.dev>
-In-Reply-To: <394471@nixpkgs.nixlore.dev>
-References: <394471@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/startx: remove graphical-session assertions
+Date: Sat, 29 Mar 2025 23:49:29 +0000
+Message-ID: <394118.c2764293860@nixpkgs.nixlore.dev>
+In-Reply-To: <394118@nixpkgs.nixlore.dev>
+References: <394118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394471#issuecomment-2764293543
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394118#issuecomment-2764293860
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Wait, what does startx have to do with gdm?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Nothing. That's exactly my point.
 
-Command: `nixpkgs-review pr 394471`
+> Are you using two display managers at the same time?
 
-Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14150473650
+Yes, I do. Put these VTs to work.
 
----
-### `x86_64-linux`
+If you wanted take away this use case, you might have started by adding a nixos assertion. This would have had the benefit of being discoverable without spending a full workday's worth of my time.
 
-  :white_check_mark: 1 package built:
+> This expectation is quite unreasonable considering the amount of broken xinitrc scripts and related issues I have seen here.
 
-- dsview
+Before going into a warm and fuzzy discussion of the relative merits of our respective expectations towards NixOS, can we first acknowledge one thing?
 
----
-### `aarch64-linux`
+That is: What you were trying to do - presumably giving a gentle and easily discoverable notification of misconfiguration to newbies - had the hilariously opposed effect: Break valid configurations in such a way where it's almost impossible to tell what's wrong, even for veterans.
 
-  :white_check_mark: 1 package built:
+How did the failure mode look, that you were trying to catch with this, when you tested it? I.e. how would it look for a newbie to run into this assertion? What kind of bug reports did you expect us to get from somebody accidentally triggering this?
 
-- dsview
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- dsview
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- dsview
+And most important: Do you think there might be a way to check for startx' requirements in a way that doesn't impact the main display manager?

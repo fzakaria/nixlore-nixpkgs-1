@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] angr-management: init at 9.2.130
-Date: Thu, 27 Mar 2025 06:48:45 +0000
-Message-ID: <360310.c2756916414@nixpkgs.nixlore.dev>
-In-Reply-To: <360310@nixpkgs.nixlore.dev>
-References: <360310@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: android-studio-full
+Date: Sat, 29 Mar 2025 18:47:01 +0000
+Message-ID: <360247.c2764059054@nixpkgs.nixlore.dev>
+In-Reply-To: <360247@nixpkgs.nixlore.dev>
+References: <360247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360310#issuecomment-2756916414
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360247#issuecomment-2764059054
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let me see what I can do about the stacktrace.
+Should now be resolved with #379534 closing.

@@ -1,15 +1,26 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_flashmq:_1.21.0_=E2=86=92_1.21.1?=
-Date: Sat, 29 Mar 2025 15:04:52 +0000
-Message-ID: <394250.merged.1743260692@nixpkgs.nixlore.dev>
-In-Reply-To: <394250@nixpkgs.nixlore.dev>
-References: <394250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] starsector: 0.97a-RC11 -> 0.98a-RC5
+Date: Sat, 29 Mar 2025 15:05:36 +0000
+Message-ID: <394295.c2763456746@nixpkgs.nixlore.dev>
+In-Reply-To: <394295@nixpkgs.nixlore.dev>
+References: <394295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394250
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394295#issuecomment-2763456746
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6df7def145c960f5848ad2e1d6358de9dc2754b0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394295`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- starsector

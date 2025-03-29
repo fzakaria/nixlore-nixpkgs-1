@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decker: 1.53 -> 1.54
-Date: Sat, 29 Mar 2025 13:13:52 +0000
-Message-ID: <392362.merged.1743254032@nixpkgs.nixlore.dev>
-In-Reply-To: <392362@nixpkgs.nixlore.dev>
-References: <392362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlpage: 0.33.1 -> 0.34.0
+Date: Sat, 29 Mar 2025 13:21:01 +0000
+Message-ID: <392264.c2763361651@nixpkgs.nixlore.dev>
+In-Reply-To: <392264@nixpkgs.nixlore.dev>
+References: <392264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392362
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392264#issuecomment-2763361651
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2a7891ae2fc1eec4b45f9dbf17960fb95c98913a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392264`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sqlpage

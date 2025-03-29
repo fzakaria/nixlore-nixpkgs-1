@@ -1,17 +1,26 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amazon-q-cli: init at 1.7.2
-Date: Sat, 29 Mar 2025 11:46:06 +0000
-Message-ID: <390746.r2727349754@nixpkgs.nixlore.dev>
-In-Reply-To: <390746@nixpkgs.nixlore.dev>
-References: <390746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipp-usb: 0.9.29 -> 0.9.30
+Date: Sat, 29 Mar 2025 12:00:57 +0000
+Message-ID: <390971.c2763327236@nixpkgs.nixlore.dev>
+In-Reply-To: <390971@nixpkgs.nixlore.dev>
+References: <390971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390746#pullrequestreview-2727349754
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390971#issuecomment-2763327236
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390971`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ipp-usb

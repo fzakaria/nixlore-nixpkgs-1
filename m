@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/26] vscode-extensions.angular.ng-template: 19.2.1 -> 19.2.2
-Date: Sat, 29 Mar 2025 22:50:14 +0000
-Message-ID: <394454.patch.80f663686d15@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/26] vscode-extensions.bazelbuild.vscode-bazel: 0.10.0 -> 0.11.0
+Date: Sat, 29 Mar 2025 22:50:15 +0000
+Message-ID: <394454.patch.3fb970e31853@nixpkgs.nixlore.dev>
 In-Reply-To: <394454@nixpkgs.nixlore.dev>
 References: <394454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394454/commits/80f663686d15c32464a9306bb006a5a041af28b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394454/commits/3fb970e31853b50b547baaee2c15c5159b423616
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 376724be47c6..9e25d579bd00 100644
+index 9e25d579bd00..85f6d9efdf88 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -257,8 +257,8 @@ let
+@@ -524,8 +524,8 @@ let
          mktplcRef = {
-           name = "ng-template";
-           publisher = "Angular";
--          version = "19.2.1";
--          hash = "sha256-X4ZDKgUyoBU8LIh+aM3JyvqGE9LnXVhvOXtAdX6gUv4=";
-+          version = "19.2.2";
-+          hash = "sha256-WoNrKcK9Gr9gVWH/pwKyEUHuzcVNKh6zQwwpG4BuVCg=";
+           name = "vscode-bazel";
+           publisher = "bazelbuild";
+-          version = "0.10.0";
+-          sha256 = "sha256-8SUOzsUmfgt9fAy037qLVNrGJPvTnIeMNz2tbN5psbs=";
++          version = "0.11.0";
++          sha256 = "sha256-c1Uvu9qBsQabdfhNxG0tCmCq3ub3wfgdoGor0cATo0c=";
          };
          meta = {
-           changelog = "https://marketplace.visualstudio.com/items/Angular.ng-template/changelog";
+           description = "Bazel support for Visual Studio Code";

@@ -1,46 +1,46 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/54] libid3tag: backport patch for CMake 4
-Date: Sat, 29 Mar 2025 22:09:15 +0000
-Message-ID: <394444.patch.1f4843f2e6c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/54] libipt: backport patch for CMake 4
+Date: Sat, 29 Mar 2025 22:09:16 +0000
+Message-ID: <394444.patch.4510dbc6cc75@nixpkgs.nixlore.dev>
 In-Reply-To: <394444@nixpkgs.nixlore.dev>
 References: <394444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444/commits/1f4843f2e6c8bda566717f2d7deb4378e9f902f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444/commits/4510dbc6cc7570c7fa0217ccd17643fc2334567b
 X-GitHub-Login: biodranik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: K900 <me@0upti.me>
 ---
- pkgs/by-name/li/libid3tag/package.nix | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+ pkgs/by-name/li/libipt/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/li/libid3tag/package.nix b/pkgs/by-name/li/libid3tag/package.nix
-index e287ee6cdcd2..18b8779ad7d3 100644
---- a/pkgs/by-name/li/libid3tag/package.nix
-+++ b/pkgs/by-name/li/libid3tag/package.nix
+diff --git a/pkgs/by-name/li/libipt/package.nix b/pkgs/by-name/li/libipt/package.nix
+index 33e01b9d7a83..022f765c0954 100644
+--- a/pkgs/by-name/li/libipt/package.nix
++++ b/pkgs/by-name/li/libipt/package.nix
 @@ -2,6 +2,7 @@
    lib,
    stdenv,
-   fetchFromGitea,
+   fetchFromGitHub,
 +  fetchpatch,
    cmake,
-   gperf,
-   zlib,
-@@ -24,6 +25,15 @@ stdenv.mkDerivation rec {
-     hash = "sha256-6/49rk7pmIpJRj32WmxC171NtdIOaMNhX8RD7o6Jbzs=";
+   freebsd,
+ }:
+@@ -17,6 +18,14 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-rO2Mf2/BfKlPh1wHe0qTuyQAyqpSB/j3Q+JWpNDyNm0=";
    };
  
 +  patches = [
-+    # Fix the build with CMake 4.
 +    (fetchpatch {
-+      name = "libid3tag-fix-cmake-4.patch";
-+      url = "https://codeberg.org/tenacityteam/libid3tag/commit/eee94b22508a066f7b9bc1ae05d2d85982e73959.patch";
-+      hash = "sha256-OAdMapNr8qpvXZqNOZ3LUHQ1H79zD1rvzrVksqmz6dU=";
++      name = "libipt-fix-cmake-4.patch";
++      url = "https://github.com/intel/libipt/commit/fa7d42de25be526da532284cc8b771fdeb384f81.patch";
++      hash = "sha256-/jTyoGyKw29Nu27bAXmStpjOdTeGdQYpEX2rb29vSSQ=";
 +    })
 +  ];
 +
-   postPatch = ''
-     substituteInPlace packaging/id3tag.pc.in \
-       --replace-fail "\''${prefix}/@CMAKE_INSTALL_LIBDIR@" "@CMAKE_INSTALL_FULL_LIBDIR@"
+   nativeBuildInputs = [ cmake ];
+   buildInputs = lib.optional stdenv.hostPlatform.isFreeBSD freebsd.libstdthreads;
+ 

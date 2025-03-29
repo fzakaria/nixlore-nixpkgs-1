@@ -1,13 +1,13 @@
-From: "0xf61" <0xf61@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] trivy: 0.60.0 -> 0.61.0
+Subject: Re: [PATCH 0/2] python313Packages.playwrightcapture: 1.28.2 -> 1.28.3, python313Packages.lacuscore: 1.13.5 -> 1.13.7
 Date: Sat, 29 Mar 2025 09:24:20 +0000
-Message-ID: <394233.c2763251744@nixpkgs.nixlore.dev>
-In-Reply-To: <394233@nixpkgs.nixlore.dev>
-References: <394233@nixpkgs.nixlore.dev>
+Message-ID: <394236.c2763251745@nixpkgs.nixlore.dev>
+In-Reply-To: <394236@nixpkgs.nixlore.dev>
+References: <394236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394233#issuecomment-2763251744
-X-GitHub-Login: 0xf61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394236#issuecomment-2763251745
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,20 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 394233`
+Command: `nixpkgs-review pr 394236`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 10 packages built:
 
-- trivy
+- lacus
+- lacus.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.playwrightcapture
+- python313Packages.playwrightcapture.dist

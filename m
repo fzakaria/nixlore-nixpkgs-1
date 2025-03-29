@@ -1,17 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [24.11] lakectl: init at 1.53.0
-Date: Sat, 29 Mar 2025 21:10:50 +0000
-Message-ID: <394367.r2727726414@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 21:10:55 +0000
+Message-ID: <394367.merged.1743282655@nixpkgs.nixlore.dev>
 In-Reply-To: <394367@nixpkgs.nixlore.dev>
 References: <394367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394367#pullrequestreview-2727726414
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394367
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Merged into release-24.11 as 53b2d4c9e6958e5b0db51cd4daad89bab7a91b72.

@@ -1,27 +1,20 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "aymanbagabas" <aymanbagabas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: androidsdk arm64-v8a-29_r13 due to incorrect hash
-Date: Sat, 29 Mar 2025 01:48:40 +0000
-Message-ID: <391715.c2763004371@nixpkgs.nixlore.dev>
-In-Reply-To: <391715@nixpkgs.nixlore.dev>
-References: <391715@nixpkgs.nixlore.dev>
+Subject: Re: copilot-language-server: copilot-language-server fails to lauch
+Date: Sat, 29 Mar 2025 01:58:44 +0000
+Message-ID: <391730.c2763011285@nixpkgs.nixlore.dev>
+In-Reply-To: <391730@nixpkgs.nixlore.dev>
+References: <391730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391715#issuecomment-2763004371
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391730#issuecomment-2763011285
+X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just hit this too.  If you don't actually need the full android environment you can strip out android 29 by something like this:
+Getting a similar issue here using Nix on darwin. I have `copilot-language-server` installed via nixpkgs. There should be an option to specify the LSP binary path, otherwise, download the LSP.
 
-``` 
-        let 
-          android = androidenv.composeAndroidPackages {
-            platformVersions = [ "34" ];
-            buildToolsVersions = [ "34.0.0" ];
-            abiVersions = [ "arm64-v8a" ];
-          };
-        in android.androidsdk
 ```
-
-I'm still trying to figure out what's needed to build my project, so this is a work in progress.
+2025-03-29 04:56:59.306 [1] [INFO]: current version of copilot-language-server is not downloaded, downloading
+2025-03-29 04:56:52.310 [2] [ERROR]: Failed to create directory: /nix/store/6nqwd3d7fxxxlhmi6smy6lkfq2xqfg21-vim-pack-dir/pack/myNeovimPackages/start/copilot.lua/copilot/darwin-arm64
+```

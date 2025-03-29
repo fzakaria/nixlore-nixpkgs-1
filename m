@@ -1,40 +1,58 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.xfce4-session: 4.20.0 -> 4.20.2
-Date: Sat, 29 Mar 2025 14:27:59 +0000
-Message-ID: <394334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.xfce4-session: 4.20.0 -> 4.20.2
+Date: Sat, 29 Mar 2025 14:28:00 +0000
+Message-ID: <394334.patch.d0cb1cb0aa16@nixpkgs.nixlore.dev>
+In-Reply-To: <394334@nixpkgs.nixlore.dev>
+References: <394334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394334/commits/d0cb1cb0aa1659b440288c6cad68ec85b9ee1c84
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.xfce.org/xfce/xfce4-session/-/compare/xfce4-session-4.20.0...xfce4-session-4.20.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/394334
-base-commit: bea58a341cca8dcdf1e673a84cde0ae9e58916a3
+ .../xfce/core/xfce4-session/default.nix       | 21 +++++++++++++++++--
+ 1 file changed, 19 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/core/xfce4-session/default.nix b/pkgs/desktops/xfce/core/xfce4-session/default.nix
+index 79d131723e6f..a79b8793dd56 100644
+--- a/pkgs/desktops/xfce/core/xfce4-session/default.nix
++++ b/pkgs/desktops/xfce/core/xfce4-session/default.nix
+@@ -1,5 +1,6 @@
+ { lib
+ , mkXfceDerivation
++, fetchpatch
+ , polkit
+ , exo
+ , libxfce4util
+@@ -17,9 +18,25 @@
+ mkXfceDerivation {
+   category = "xfce";
+   pname = "xfce4-session";
+-  version = "4.20.0";
++  version = "4.20.2";
+ 
+-  sha256 = "sha256-mn3ky1NzrpQZRkhc605mj+GFhbFq26eW59YKUfnX9X8=";
++  sha256 = "sha256-wd+8W9Z0dH7bqILBUNG9YxpRf8TnRJ/7b3QviM1HVnY=";
++
++  patches = [
++    # Use syntax compatible with most sh shells
++    # The `**` syntax is a bash extension
++    (fetchpatch {
++      url = "https://gitlab.xfce.org/xfce/xfce4-session/-/commit/53d6e20a29948ae7aa179447cef0704786b77f8b.patch";
++      hash = "sha256-c8IU1VOcEYdZJy8Eq2wqSL5tTXt7gKfGOs7jxb8npOE=";
++    })
++
++    # wayland: start a D-Bus session only if there isn't one already
++    # https://gitlab.xfce.org/xfce/xfce4-session/-/issues/218
++    (fetchpatch {
++      url = "https://gitlab.xfce.org/xfce/xfce4-session/-/commit/f6e2805b8a7742172f399d78618313bcb28bf095.patch";
++      hash = "sha256-EViVialDbdLH2SGUtcroo5iGc+B4HVJajV7PMl5q6vs=";
++    })
++  ];
+ 
+   buildInputs = [
+     exo

@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opnborg: 0.1.66 -> 0.1.68, add versionCheckHook, use finalAttrs pattern
-Date: Sat, 29 Mar 2025 17:07:03 +0000
-Message-ID: <394229.c2763778864@nixpkgs.nixlore.dev>
-In-Reply-To: <394229@nixpkgs.nixlore.dev>
-References: <394229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] php: 8.3 -> 8.4
+Date: Sat, 29 Mar 2025 17:07:37 +0000
+Message-ID: <394112.c2763781173@nixpkgs.nixlore.dev>
+In-Reply-To: <394112@nixpkgs.nixlore.dev>
+References: <394112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394229#issuecomment-2763778864
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394112#issuecomment-2763781173
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please pay attention to the commit log message and PR title for next time.
+icingaweb2 runs CI up to 8.3 for now.
+
+They have an issue tracking php 8.4 support https://github.com/Icinga/icingaweb2/issues/5269
+
+So we should pin it to 8.3

@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monica: pin php version to 8.3
-Date: Sat, 29 Mar 2025 19:12:16 +0000
-Message-ID: <394415.merged.1743275536@nixpkgs.nixlore.dev>
-In-Reply-To: <394415@nixpkgs.nixlore.dev>
-References: <394415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waybackurls: init at 0.1.0
+Date: Sat, 29 Mar 2025 19:17:23 +0000
+Message-ID: <394254.r2727685736@nixpkgs.nixlore.dev>
+In-Reply-To: <394254@nixpkgs.nixlore.dev>
+References: <394254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394415
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394254#pullrequestreview-2727685736
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ef31de6ea0281e6bcec6284f1972758a6128c9a.
+Approved.
+
+LGTM. Nice work.
+
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

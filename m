@@ -1,17 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ci: add keep-sorted workflow; format and sort top-level/python-packages.nix
-Date: Sat, 29 Mar 2025 09:40:42 +0000
-Message-ID: <391087.c2763257821@nixpkgs.nixlore.dev>
-In-Reply-To: <391087@nixpkgs.nixlore.dev>
-References: <391087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gotrue-supabase: 2.169.0 -> 2.170.0
+Date: Sat, 29 Mar 2025 11:01:24 +0000
+Message-ID: <391179.c2763296970@nixpkgs.nixlore.dev>
+In-Reply-To: <391179@nixpkgs.nixlore.dev>
+References: <391179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391087#issuecomment-2763257821
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391179#issuecomment-2763296970
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, now that we have three workflows that install stuff via pinned nixpkgs, we often get 429 rate limited on the tarball for that nixpkgs revision.
+## `nixpkgs-review` result
 
-https://github.com/NixOS/nixpkgs/actions/runs/14143005549/job/39626911331?pr=341767
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391179`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gotrue-supabase

@@ -1,49 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wrmilling" <wrmilling@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pipdeptree: 2.25.1 -> 2.26.0
-Date: Sat, 29 Mar 2025 16:49:18 +0000
-Message-ID: <394368.patch.2c486980b63d@nixpkgs.nixlore.dev>
-In-Reply-To: <394368@nixpkgs.nixlore.dev>
-References: <394368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chirp: 0.4.0-unstable-2025-03-17 -> 0.4.0-unstable-2025-03-27
+Date: Sat, 29 Mar 2025 16:49:40 +0000
+Message-ID: <394345.r2727437935@nixpkgs.nixlore.dev>
+In-Reply-To: <394345@nixpkgs.nixlore.dev>
+References: <394345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394368/commits/2c486980b63d4894a29155bd5facb53a242fcb94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394345#pullrequestreview-2727437935
+X-GitHub-Login: wrmilling
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pipdeptree/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pipdeptree/default.nix b/pkgs/development/python-modules/pipdeptree/default.nix
-index 7b4feb7ac8b2..a30535f53217 100644
---- a/pkgs/development/python-modules/pipdeptree/default.nix
-+++ b/pkgs/development/python-modules/pipdeptree/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "pipdeptree";
--  version = "2.25.1";
-+  version = "2.26.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "tox-dev";
-     repo = "pipdeptree";
-     tag = version;
--    hash = "sha256-vZPxpbR8O3XIyGcp2rn4skjy2xMQb6+5BHc4tjO84tw=";
-+    hash = "sha256-Nq+xXzi5PeDDNTtkTaMTWO4HpxkjSUptE4jwfjBoauY=";
-   };
- 
-   postPatch = ''
-@@ -66,7 +66,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Command line utility to show dependency tree of packages";
-     homepage = "https://github.com/tox-dev/pipdeptree";
--    changelog = "https://github.com/tox-dev/pipdeptree/releases/tag/${version}";
-+    changelog = "https://github.com/tox-dev/pipdeptree/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ charlesbaynham ];
-     mainProgram = "pipdeptree";
+LGTM in basic tests.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394345`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- chirp
+- chirp.dist
+
+Reviewed-by: wrmilling <wrmilling@users.noreply.github.com>

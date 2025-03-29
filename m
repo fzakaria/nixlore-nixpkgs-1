@@ -1,70 +1,46 @@
-From: "Ivan Kovnatsky" <75213+ivankovnatsky@users.noreply.github.com>
+From: "jiegec" <jiegec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] smctemp: init at 0.6.0
-Date: Sat, 29 Mar 2025 07:21:53 +0000
-Message-ID: <394206.patch.6754257b0a35@nixpkgs.nixlore.dev>
-In-Reply-To: <394206@nixpkgs.nixlore.dev>
-References: <394206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gprbuild, gnatprove: configure for aarch64
+Date: Sat, 29 Mar 2025 07:31:29 +0000
+Message-ID: <394093.c2763211042@nixpkgs.nixlore.dev>
+In-Reply-To: <394093@nixpkgs.nixlore.dev>
+References: <394093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394206/commits/6754257b0a35b8daeef90eb808684670d5091ea5
-X-GitHub-Login: ivankovnatsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394093#issuecomment-2763211042
+X-GitHub-Login: jiegec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sm/smctemp/package.nix | 45 +++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/sm/smctemp/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/sm/smctemp/package.nix b/pkgs/by-name/sm/smctemp/package.nix
-new file mode 100644
-index 000000000000..d748eb7cfe5f
---- /dev/null
-+++ b/pkgs/by-name/sm/smctemp/package.nix
-@@ -0,0 +1,45 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  darwin,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "smctemp";
-+  version = "0.6.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "narugit";
-+    repo = "smctemp";
-+    tag = finalAttrs.version;
-+    hash = "sha256-opkE4XYe2x+4TwZ7AZ001NDJ0eC4JXcHwMKzkQA1E0w=";
-+  };
-+
-+  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.IOKit
-+  ];
-+
-+  patchPhase = ''
-+    substituteInPlace Makefile \
-+      --replace-fail 'CXX := g++' 'CXX := c++' \
-+      --replace-fail 'CXXFLAGS := -Wall -std=c++17 -g -framework IOKit' \
-+                'CXXFLAGS := -Wall -std=c++17 -g -framework IOKit -Wno-deprecated-declarations -Wno-format-security' \
-+      --replace-fail 'DEST_PREFIX := /usr/local' 'DEST_PREFIX := $(PREFIX)' \
-+      --replace-fail 'PROCESS_IS_TRANSLATED := $(shell sysctl -in sysctl.proc_translated)' \
-+                'PROCESS_IS_TRANSLATED := 0'
-+  '';
-+
-+  makeFlags = [
-+    "PREFIX=${placeholder "out"}"
-+  ];
-+
-+  meta = {
-+    description = "CLI tool to print CPU and GPU temperature on macOS";
-+    homepage = "https://github.com/narugit/smctemp";
-+    license = lib.licenses.gpl2;
-+    platforms = lib.platforms.darwin;
-+    maintainers = with lib.maintainers; [ ivankovnatsky ];
-+    mainProgram = "smctemp";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394093`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 21 packages built:
+
+- gnat14Packages.gnatcoll-core
+- gnat14Packages.gnatcoll-cpp
+- gnat14Packages.gnatcoll-db2ada
+- gnat14Packages.gnatcoll-gmp
+- gnat14Packages.gnatcoll-iconv
+- gnat14Packages.gnatcoll-lzma
+- gnat14Packages.gnatcoll-omp
+- gnat14Packages.gnatcoll-postgres
+- gnat14Packages.gnatcoll-python3
+- gnat14Packages.gnatcoll-readline
+- gnat14Packages.gnatcoll-sql
+- gnat14Packages.gnatcoll-sqlite
+- gnat14Packages.gnatcoll-syslog
+- gnat14Packages.gnatcoll-xref
+- gnat14Packages.gnatcoll-zlib
+- gnat14Packages.gnatinspect
+- gnat14Packages.gnatprove
+- gnat14Packages.gpr2
+- gnat14Packages.gprbuild
+- gnat14Packages.gprbuild-boot
+- gnat14Packages.xmlada

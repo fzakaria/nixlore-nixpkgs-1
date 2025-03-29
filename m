@@ -1,91 +1,56 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glance: 0.7.8 -> 0.7.9
-Date: Sat, 29 Mar 2025 18:32:49 +0000
-Message-ID: <394397.c2764012602@nixpkgs.nixlore.dev>
-In-Reply-To: <394397@nixpkgs.nixlore.dev>
-References: <394397@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_mpv_0.39.0_=E2=86=92_0.40.0?=
+Date: Sat, 29 Mar 2025 18:32:53 +0000
+Message-ID: <394402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394397#issuecomment-2764012602
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394402
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+### Nixpkgs version
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+- Unstable (25.05)
 
-Command: `nixpkgs-review pr 394397`
+### Package name
 
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14148293311
+mpv
 
-Download packages from cache:
+### Upstream version
 
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-394397-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/qa9y328cv3ncvxypahq8g3zq1c7q3dyv-glance-0.7.9
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-394397-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/bz6ky67cg7c7lih7413z2y5vadpblpli-glance-0.7.9
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-394397-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/5iawfnrf0x57zazllfdwis8jzc8cqk7y-glance-0.7.9
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-394397-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/pybqi0qdkq96r531xk05bbn9wwpff7an-glance-0.7.9
-```
----
-### `x86_64-linux`
+0.40.0
 
-  :white_check_mark: 1 package built:
+### Nixpkgs version
 
-- glance
+0.39.0
+
+### Changelog
+
+https://github.com/mpv-player/mpv/releases/tag/v0.40.0
+
+### Notify maintainers
+
+@fpletz @globin @Ma27
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 1 package built:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- glance
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- glance
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- glance
+GitHub: https://github.com/NixOS/nixpkgs/issues/394402

@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "BuyMyMojo" <BuyMyMojo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Sat, 29 Mar 2025 13:34:18 +0000
-Message-ID: <392837.rc2019798066@nixpkgs.nixlore.dev>
-In-Reply-To: <392837.rc2019166996@nixpkgs.nixlore.dev>
-References: <392837@nixpkgs.nixlore.dev> <392837.rc2019166996@nixpkgs.nixlore.dev>
+Subject: Re: Steam: failed to create vulkan instance (Nvidia)(x86_64)
+Date: Sat, 29 Mar 2025 13:40:59 +0000
+Message-ID: <393003.c2763369357@nixpkgs.nixlore.dev>
+In-Reply-To: <393003@nixpkgs.nixlore.dev>
+References: <393003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019798066
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393003#issuecomment-2763369357
+X-GitHub-Login: BuyMyMojo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -0,0 +1,174 @@
-> [...]
-> +    services.gnome.gnome-keyring.enable = lib.mkDefault true;
-> +    services.gvfs.enable = lib.mkDefault true;
-> +    services.pipewire.alsa.enable = lib.mkDefault true;
-> +    services.pipewire.enable = lib.mkDefault true;
-> +    services.pipewire.pulse.enable = lib.mkDefault true;
-> +    services.power-profiles-daemon.enable = lib.mkDefault (
-> +      !config.hardware.system76.power-daemon.enable
-> +    );
-
-I would have them unified too.
+Running kernel 6.14 with an AMD 7800XT with RADV drivers and I have that same error in my log but steam is running just fine, issue is probably caused somewhere else

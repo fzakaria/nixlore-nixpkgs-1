@@ -1,49 +1,65 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] binutils-unwrapped-all-targets: per-target gas
-Date: Sat, 29 Mar 2025 11:42:05 +0000
-Message-ID: <394294@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] binutils: use a no-op for makeinfo
+Date: Sat, 29 Mar 2025 11:42:06 +0000
+Message-ID: <394294.patch.687c14f13a5e@nixpkgs.nixlore.dev>
+In-Reply-To: <394294@nixpkgs.nixlore.dev>
+References: <394294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394294/commits/687c14f13a5ed25679ca73b4ae2beac1e6e8e9a5
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pwntools wants to be able to disassemble arbitrary programs, so it wants to be able to find gas for an arbitrary architecture in the same prefix.  We had a long discussion on Matrix many months ago about the best way to accommodate this, and @emilazy's idea of just building one gas per target in binutils-unwrapped-all-targets sounded like the way that fit best.
+This way, we don't have to touch every file generated from one we
+patch.  It also makes it possible to do an out-of-tree build —
+otherwise, the source files would be copied into the build directory
+during Make, so there'd be no opportunity to touch some of them.
 
-See commit messages for more info.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This same hack is already used by the minimal-bootstrap binutils.
 ---
+ .../tools/misc/binutils/default.nix           | 21 +++++++------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394294
-base-commit: 9883ef53d2aa9e6c632afdd04dbeaf143d5b6972
+diff --git a/pkgs/development/tools/misc/binutils/default.nix b/pkgs/development/tools/misc/binutils/default.nix
+index 76558085c058..63dc975aed82 100644
+--- a/pkgs/development/tools/misc/binutils/default.nix
++++ b/pkgs/development/tools/misc/binutils/default.nix
+@@ -148,22 +148,8 @@ stdenv.mkDerivation (finalAttrs: {
+       for i in binutils/Makefile.in gas/Makefile.in ld/Makefile.in gold/Makefile.in; do
+           sed -i "$i" -e 's|ln |ln -s |'
+       done
+-
+-      # autoreconfHook is not included for all targets.
+-      # Call it here explicitly as well.
+-      ${finalAttrs.postAutoreconf}
+     '';
+ 
+-  postAutoreconf = ''
+-    # As we regenerated configure build system tries hard to use
+-    # texinfo to regenerate manuals. Let's avoid the dependency
+-    # on texinfo in bootstrap path and keep manuals unmodified.
+-    touch gas/doc/.dirstamp
+-    touch gas/doc/asconfig.texi
+-    touch gas/doc/as.1
+-    touch gas/doc/as.info
+-  '';
+-
+   # As binutils takes part in the stdenv building, we don't want references
+   # to the bootstrap-tools libgcc (as uses to happen on arm/mips)
+   #
+@@ -248,6 +234,13 @@ stdenv.mkDerivation (finalAttrs: {
+       ]
+     );
+ 
++  makeFlags = [
++    # As we regenerated configure build system tries hard to use
++    # texinfo to regenerate manuals. Let's avoid the dependency
++    # on texinfo in bootstrap path and keep manuals unmodified.
++    "MAKEINFO=true"
++  ];
++
+   # Fails
+   doCheck = false;
+ 

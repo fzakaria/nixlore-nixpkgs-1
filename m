@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ruby: 3.1.6 -> 3.1.7, 3.2.6 -> 3.2.8
-Date: Sat, 29 Mar 2025 09:57:45 +0000
-Message-ID: <393396.c2763263431@nixpkgs.nixlore.dev>
-In-Reply-To: <393396@nixpkgs.nixlore.dev>
-References: <393396@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/nextcloud: add maintainer team, update docs about maintainership of apps
+Date: Sat, 29 Mar 2025 10:35:07 +0000
+Message-ID: <393069.c2763285852@nixpkgs.nixlore.dev>
+In-Reply-To: <393069@nixpkgs.nixlore.dev>
+References: <393069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393396#issuecomment-2763263431
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393069#issuecomment-2763285852
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5332
+@ma27 since the PR was not merged yet, you could also add me to the maintainers with this patch:  [patch.txt](https://github.com/user-attachments/files/19517031/patch.txt)
+Otherwise I'll create the PR myself once this one is merged.

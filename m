@@ -1,33 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libppd: 2.1.0 -> 2.1.1
-Date: Sat, 29 Mar 2025 17:43:08 +0000
-Message-ID: <390612.c2763877207@nixpkgs.nixlore.dev>
-In-Reply-To: <390612@nixpkgs.nixlore.dev>
-References: <390612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc96{3,4}: fix builds on aarch64-linux
+Date: Sat, 29 Mar 2025 19:10:55 +0000
+Message-ID: <390688.c2764139708@nixpkgs.nixlore.dev>
+In-Reply-To: <390688@nixpkgs.nixlore.dev>
+References: <390688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390612#issuecomment-2763877207
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390688#issuecomment-2764139708
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Can we get this merged or should I close this?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390612`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- cups-browsed
-- cups-filters
-- foomatic-db
-- foomatic-db-ppds
-- foomatic-db-ppds-withNonfreeDb
-- libppd
-- ptouch-driver
-- splix
+Affected projects: https://github.com/input-output-hk/haskell.nix/issues/2337

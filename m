@@ -1,32 +1,29 @@
-From: "purepani" <purepani@users.noreply.github.com>
+From: "zspher" <zspher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
-Date: Sat, 29 Mar 2025 00:19:40 +0000
-Message-ID: <367695.rc2019614602@nixpkgs.nixlore.dev>
-In-Reply-To: <367695.rc2006566171@nixpkgs.nixlore.dev>
-References: <367695@nixpkgs.nixlore.dev> <367695.rc2006566171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darkly{,-qt5}: init at 0.5.18
+Date: Sat, 29 Mar 2025 06:55:09 +0000
+Message-ID: <367614.rc2019738586@nixpkgs.nixlore.dev>
+In-Reply-To: <367614.patch.ebeba5c57e3d@nixpkgs.nixlore.dev>
+References: <367614@nixpkgs.nixlore.dev> <367614.patch.ebeba5c57e3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#discussion_r2019614602
-X-GitHub-Login: purepani
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367614#discussion_r2019738586
+X-GitHub-Login: zspher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/rocm-modules/6/rocprofiler/default.nix b/pkgs/development/rocm-modules/6/rocprofiler/default.nix
-> @@ -32,12 +30,10 @@ let
+> diff --git a/pkgs/by-name/da/darkly/package.nix b/pkgs/by-name/da/darkly/package.nix
+> @@ -0,0 +1,72 @@
 > [...]
->        rocm-core
-> -      rocm-thunk
-> +      rocm-runtime
->        rocm-device-libs
->        roctracer
->        rocdbgapi
-> -      rocm-smi
-> -      hsa-amd-aqlprofile-bin
+> +  gitUpdater,
+> +}:
+> +let
+> +  qtMajorVersion = lib.versions.major qtPackages.qtbase.version;
+> +in
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "darkly-qt${qtMajorVersion}";
+> +  version = "0.5.13";
 
-As a note, I tried the entire day yesterday to get rocprofiler working, but wasn't able to.
-After manually adding `hsa-amd-aqlprofiler` back in, it still failed, so I then added the patches you removed back(after modifying them for the new version slightly).
-Still failed to fully run rocprofiler on anything. 
-I believe i am now out of my depth and time in being able to get this to work unfortunately, so I thought I'd at least let you know that it might take a bit of work to get it working.
-
-(But please do still do it if you can!)
+Darkly 0.5.18 has been released
+`hash = "sha256-IwN6eZusfeGIEtdubpJpp1wrzToi0Umwi9jbXc4AF90=";`
+https://github.com/Bali10050/Darkly/releases/tag/v0.5.18

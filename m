@@ -1,47 +1,90 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.aiocoap: 0.4.12 -> 0.4.14
-Date: Sat, 29 Mar 2025 08:44:16 +0000
-Message-ID: <394221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.aiocoap: 0.4.12 -> 0.4.14
+Date: Sat, 29 Mar 2025 08:44:17 +0000
+Message-ID: <394221.patch.989c44200942@nixpkgs.nixlore.dev>
+In-Reply-To: <394221@nixpkgs.nixlore.dev>
+References: <394221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394221/commits/989c442009427bcd004255776ff771f12e17956d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/chrysn/aiocoap/blob/0.4.14/NEWS
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aiocoap/default.nix        | 39 ++++++-------------
+ 1 file changed, 12 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394221
-base-commit: badbebc62173249c628f2ea3f2e26199c425e886
+diff --git a/pkgs/development/python-modules/aiocoap/default.nix b/pkgs/development/python-modules/aiocoap/default.nix
+index 109627e26ce2..2e7cec7569dc 100644
+--- a/pkgs/development/python-modules/aiocoap/default.nix
++++ b/pkgs/development/python-modules/aiocoap/default.nix
+@@ -19,16 +19,16 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiocoap";
+-  version = "0.4.12";
++  version = "0.4.14";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
+ 
+   src = fetchFromGitHub {
+     owner = "chrysn";
+     repo = "aiocoap";
+     tag = version;
+-    hash = "sha256-yy9TsNTdk7kfLilXsjDCVAe1C3O70P09It71zU26PKo=";
++    hash = "sha256-v0OzRWHlGaBKqqcIyAlVafd/siXVwaTAZqw+Sstju3s=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -59,29 +59,14 @@ buildPythonPackage rec {
+     "tests/test_oscore_plugtest.py"
+   ];
+ 
+-  disabledTests =
+-    [
+-      # Communication is not properly mocked
+-      "test_uri_parser"
+-      # Doctest
+-      "test_001"
+-    ]
+-    ++ lib.optionals (pythonAtLeast "3.12") [
+-      # https://github.com/chrysn/aiocoap/issues/339
+-      "TestServerTCP::test_big_resource"
+-      "TestServerTCP::test_empty_accept"
+-      "TestServerTCP::test_error_resources"
+-      "TestServerTCP::test_fast_resource"
+-      "TestServerTCP::test_js_accept"
+-      "TestServerTCP::test_manualbig_resource"
+-      "TestServerTCP::test_nonexisting_resource"
+-      "TestServerTCP::test_replacing_resource"
+-      "TestServerTCP::test_root_resource"
+-      "TestServerTCP::test_slow_resource"
+-      "TestServerTCP::test_slowbig_resource"
+-      "TestServerTCP::test_spurious_resource"
+-      "TestServerTCP::test_unacceptable_accept"
+-    ];
++  disabledTests = [
++    # Communication is not properly mocked
++    "test_uri_parser"
++    # Doctest
++    "test_001"
++    # CLI test
++    "test_help"
++  ];
+ 
+   pythonImportsCheck = [ "aiocoap" ];
+ 
+@@ -89,7 +74,7 @@ buildPythonPackage rec {
+     description = "Python CoAP library";
+     homepage = "https://aiocoap.readthedocs.io/";
+     changelog = "https://github.com/chrysn/aiocoap/blob/${version}/NEWS";
+-    license = with licenses; [ mit ];
++    license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };
+ }

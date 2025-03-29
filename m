@@ -1,21 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] code-cursor: 0.45.14 -> 0.47.8
-Date: Sat, 29 Mar 2025 01:38:48 +0000
-Message-ID: <393609.c2762994448@nixpkgs.nixlore.dev>
-In-Reply-To: <393609@nixpkgs.nixlore.dev>
-References: <393609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tuya-vacuum: init at 0.1.9
+Date: Sat, 29 Mar 2025 01:53:25 +0000
+Message-ID: <394045.rc2019668066@nixpkgs.nixlore.dev>
+In-Reply-To: <394045.patch.d962025be72f@nixpkgs.nixlore.dev>
+References: <394045@nixpkgs.nixlore.dev> <394045.patch.d962025be72f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393609#issuecomment-2762994448
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394045#discussion_r2019668066
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the change. @sarahec When would this change hit the unstable branch?
+> diff --git a/pkgs/development/python-modules/tuya-vacuum/default.nix b/pkgs/development/python-modules/tuya-vacuum/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  dependencies = [
+> +    numpy
+> +    pillow
+> +    six
+> +    httpx
+> +  ];
+> +
 
-You're welcome. 
-
-It depends on how long Hydra takes to get to this. Sometimes it's two or three days, sometimes it's a week. 
-
-Keep an eye on the progress tracker at https://nixpk.gs/pr-tracker.html?pr=393609
+add pytestCheckHook to nativeCheckInputs

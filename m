@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwatch: 0.3.18 -> 0.3.19
-Date: Sat, 29 Mar 2025 11:53:34 +0000
-Message-ID: <391208.merged.1743249214@nixpkgs.nixlore.dev>
-In-Reply-To: <391208@nixpkgs.nixlore.dev>
-References: <391208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-language-server: 0.7.6 -> 0.7.7
+Date: Sat, 29 Mar 2025 11:55:42 +0000
+Message-ID: <391295.c2763323000@nixpkgs.nixlore.dev>
+In-Reply-To: <391295@nixpkgs.nixlore.dev>
+References: <391295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391295#issuecomment-2763323000
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76e0d6a08ec5f47f6a98bd4d0a5396e402cb0070.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391295`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- arduino-language-server

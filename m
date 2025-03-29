@@ -1,26 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ts_query_ls: 1.9.0 -> 1.10.0
-Date: Sat, 29 Mar 2025 14:22:46 +0000
-Message-ID: <391934.c2763388456@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 14:58:32 +0000
+Message-ID: <391934.merged.1743260312@nixpkgs.nixlore.dev>
 In-Reply-To: <391934@nixpkgs.nixlore.dev>
 References: <391934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391934#issuecomment-2763388456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391934
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391934`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ts_query_ls
+Merged into master as 96d9cc97c51409b07b23faac24c3d7d96fad0c2e.

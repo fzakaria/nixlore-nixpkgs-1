@@ -1,110 +1,47 @@
-From: "Shahar \"Dawn\" Or" <mightyiampresence@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] highctidh: init at 1.0.2025051200
-Date: Sat, 29 Mar 2025 11:34:12 +0000
-Message-ID: <394284.patch.0b66c45698e7@nixpkgs.nixlore.dev>
-In-Reply-To: <394284@nixpkgs.nixlore.dev>
-References: <394284@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.cxxheaderparser: 1.4.1 -> 1.5.0
+Date: Sat, 29 Mar 2025 11:35:23 +0000
+Message-ID: <394285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394284/commits/0b66c45698e7f08f5fb45b84630db4db30a0e187
-X-GitHub-Login: mightyiam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394285
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hi/highctidh/package.nix | 65 +++++++++++++++++++++++++++
- pkgs/top-level/all-packages.nix       |  8 ++++
- 2 files changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/hi/highctidh/package.nix
+Diff: https://github.com/robotpy/cxxheaderparser/compare/1.4.1...1.5.0
 
-diff --git a/pkgs/by-name/hi/highctidh/package.nix b/pkgs/by-name/hi/highctidh/package.nix
-new file mode 100644
-index 000000000000..6947723ba3d8
---- /dev/null
-+++ b/pkgs/by-name/hi/highctidh/package.nix
-@@ -0,0 +1,65 @@
-+{
-+  fetchFromCodeberg,
-+  fieldSize ? 2048,
-+  lib,
-+  stdenv,
-+  useAssemblyBackendIfAvailable ? true,
-+  nix-update-script,
-+}:
-+let
-+  filename = "libhighctidh_${toString fieldSize}.so";
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "libhighctidh_${toString fieldSize}";
-+  version = "1.0.2025051200";
-+
-+  __structuredAttrs = true;
-+  strictDeps = true;
-+
-+  src = fetchFromCodeberg {
-+    owner = "vula";
-+    repo = "highctidh";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-wGJv9UHAFfCOpTrr8THVk0DC+JUtj3gYYOf6o3EaSqg=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/src";
-+
-+  buildFlags = [ filename ];
-+
-+  doCheck = true;
-+  checkTarget = lib.concatStringsSep " " [
-+    "testrandom"
-+    "test${toString fieldSize}"
-+  ];
-+
-+  installPhase = ''
-+    $preInstall
-+
-+    mkdir -p $out/include/libhighctidh
-+    cp *.h $out/include/libhighctidh
-+
-+    mkdir -p $out/lib
-+    cp ${filename} $out/lib
-+
-+    $postInstall
-+  '';
-+
-+  env =
-+    lib.optionalAttrs (!useAssemblyBackendIfAvailable) {
-+      HIGHCTIDH_PORTABLE = "1";
-+    }
-+    // lib.optionalAttrs stdenv.cc.isGNU {
-+      NIX_CFLAGS_COMPILE = "-Wno-error=maybe-uninitialized";
-+    };
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://codeberg.org/vula/highctidh";
-+    description = "high-ctidh fork as a portable shared library";
-+    maintainers = with lib.maintainers; [ mightyiam ];
-+    license = lib.licenses.publicDomain;
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index fc4fc4613be1..e12df8b94cf3 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5819,6 +5819,14 @@ with pkgs;
-     withIcu = true;
-   };
- 
-+  highctidh_511 = callPackage ../by-name/hi/highctidh/package.nix { fieldSize = 511; };
-+
-+  highctidh_512 = callPackage ../by-name/hi/highctidh/package.nix { fieldSize = 512; };
-+
-+  highctidh_1024 = callPackage ../by-name/hi/highctidh/package.nix { fieldSize = 1024; };
-+
-+  highctidh_2048 = callPackage ../by-name/hi/highctidh/package.nix { fieldSize = 2048; };
-+
-   highfive-mpi = highfive.override { hdf5 = hdf5-mpi; };
- 
-   hunspellDicts = recurseIntoAttrs (callPackages ../by-name/hu/hunspell/dictionaries.nix { });
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394285
+base-commit: 6e78ba82655c256782b3f90ac85625d07dd5b83a

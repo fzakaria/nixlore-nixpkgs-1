@@ -1,26 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] metacubexd: 1.176.2 -> 1.186.1
-Date: Sat, 29 Mar 2025 17:37:11 +0000
-Message-ID: <390294.c2763861201@nixpkgs.nixlore.dev>
-In-Reply-To: <390294@nixpkgs.nixlore.dev>
-References: <390294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskell.compiler.ghc9122: init at 9.12.2
+Date: Sat, 29 Mar 2025 21:00:51 +0000
+Message-ID: <390207.c2764240776@nixpkgs.nixlore.dev>
+In-Reply-To: <390207@nixpkgs.nixlore.dev>
+References: <390207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390294#issuecomment-2763861201
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390207#issuecomment-2764240776
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Hm, that didn't work out too well, yet. both darwin builds are failing somewhere in the bootstrap for GHC 9.6. I observed that elsewhere already, is that expected right now?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390294`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- metacubexd
+Not expected, but presumably a new regression on haskell-updates.

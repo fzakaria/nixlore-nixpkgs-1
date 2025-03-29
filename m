@@ -1,19 +1,51 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] freetube: 0.23.2 -> 0.23.3
-Date: Sat, 29 Mar 2025 19:50:05 +0000
-Message-ID: <394422.r2727713140@nixpkgs.nixlore.dev>
-In-Reply-To: <394422@nixpkgs.nixlore.dev>
-References: <394422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gallery-dl: 1.29.2 -> 1.29.3
+Date: Sat, 29 Mar 2025 19:50:38 +0000
+Message-ID: <394304.c2764219955@nixpkgs.nixlore.dev>
+In-Reply-To: <394304@nixpkgs.nixlore.dev>
+References: <394304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394422#pullrequestreview-2727713140
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394304#issuecomment-2764219955
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Builds and runs.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Command: `nixpkgs-review pr 394304`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gallery-dl
+- gallery-dl.dist

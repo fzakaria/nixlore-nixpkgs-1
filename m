@@ -1,47 +1,89 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "daspk04" <dpratyush.k@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.11] lakectl: init at 1.53.0
-Date: Sat, 29 Mar 2025 16:45:56 +0000
-Message-ID: <394367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lakectl: init at 1.53.0
+Date: Sat, 29 Mar 2025 16:45:57 +0000
+Message-ID: <394367.patch.00ffdb4ae3ea@nixpkgs.nixlore.dev>
+In-Reply-To: <394367@nixpkgs.nixlore.dev>
+References: <394367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394367/commits/00ffdb4ae3ea1f44e9cee9835666457da1473c6d
 X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Backport of https://github.com/NixOS/nixpkgs/pull/393744.
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/la/lakectl/package.nix | 64 +++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
+ create mode 100644 pkgs/by-name/la/lakectl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394367
-base-commit: 14bcfb31ce7e448b593ca2944462ba031a0791e3
+diff --git a/pkgs/by-name/la/lakectl/package.nix b/pkgs/by-name/la/lakectl/package.nix
+new file mode 100644
+index 000000000000..45d00e1ac38f
+--- /dev/null
++++ b/pkgs/by-name/la/lakectl/package.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule rec {
++  pname = "lakectl";
++  version = "1.53.0";
++
++  src = fetchFromGitHub {
++    owner = "treeverse";
++    repo = "lakeFS";
++    tag = "v${version}";
++    hash = "sha256-AYFhkwnlK8RU/HPemJkoZiJ1DCSszIFybJRsUIGhs4g=";
++  };
++
++  subPackages = [ "cmd/lakectl" ];
++  proxyVendor = true;
++  vendorHash = "sha256-p5eHkVbUrcSC4i+R/HGh2nSTIWVkFNiN+TVh10rdWqs=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/treeverse/lakefs/pkg/version.Version=${version}"
++  ];
++
++  preBuild = ''
++    go generate ./pkg/api/apigen ./pkg/auth
++  '';
++
++  doInstallCheck = true;
++
++  # custom version test for install phase,
++  # versionCheckHook doesn't work as it expects only version to be returned as output, here it's a string with version
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    versionOutput=$($out/bin/lakectl --version)
++    echo "Version output: $versionOutput"
++    if [[ "$versionOutput" == *"lakectl version: ${version}"* ]]; then
++      echo "Version check passed!"
++    else
++      echo "Version check failed!"
++      echo "Expected version: 'lakectl version: ${version}'"
++      echo "Got version: $versionOutput"
++      exit 1
++    fi
++
++    runHook postInstallCheck
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Command line tool for LakeFS";
++    homepage = "https://docs.lakefs.io/reference/cli.html";
++    changelog = "https://github.com/treeverse/lakeFS/blob/v${src.tag}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ daspk04 ];
++    mainProgram = "lakectl";
++  };
++}

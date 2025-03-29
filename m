@@ -1,40 +1,26 @@
-From: "Jared Baur" <jaredbaur@fastmail.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coreboot-utils: 24.12 -> 25.03
-Date: Sat, 29 Mar 2025 05:13:28 +0000
-Message-ID: <394192.patch.68f03750ca4f@nixpkgs.nixlore.dev>
-In-Reply-To: <394192@nixpkgs.nixlore.dev>
-References: <394192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] lock: 1.4.2 -> 1.5.1
+Date: Sat, 29 Mar 2025 05:13:40 +0000
+Message-ID: <394182.c2763107005@nixpkgs.nixlore.dev>
+In-Reply-To: <394182@nixpkgs.nixlore.dev>
+References: <394182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394192/commits/68f03750ca4ffa1fac1efd9e8ac1d8fac09c6892
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394182#issuecomment-2763107005
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreboot-utils/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/misc/coreboot-utils/default.nix b/pkgs/tools/misc/coreboot-utils/default.nix
-index 7f2777b3a5d4..e0892eda4b57 100644
---- a/pkgs/tools/misc/coreboot-utils/default.nix
-+++ b/pkgs/tools/misc/coreboot-utils/default.nix
-@@ -16,7 +16,7 @@
- }:
- 
- let
--  version = "24.12";
-+  version = "25.03";
- 
-   commonMeta = {
-     description = "Various coreboot-related tools";
-@@ -45,7 +45,7 @@ let
-         src = fetchgit {
-           url = "https://review.coreboot.org/coreboot";
-           rev = version;
--          hash = "sha256-PtHvzMf9sKvrgWVT5XVCy4BbMklCKcpnJAE+WeE2Cgs=";
-+          hash = "sha256-tsNdsH+GxjLUTd7KXHMZUTNTIAWeKJ3BNy1Lehjo8Eo=";
-         };
- 
-         enableParallelBuilding = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394182`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lock

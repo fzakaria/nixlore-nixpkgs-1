@@ -1,60 +1,45 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gst-plugins-bad: remove libvdpau, libkate, xvidcore dependencies
-Date: Sat, 29 Mar 2025 20:03:12 +0000
-Message-ID: <394423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gst-plugins-bad: remove libvdpau dependency
+Date: Sat, 29 Mar 2025 20:03:13 +0000
+Message-ID: <394423.patch.affcd174208a@nixpkgs.nixlore.dev>
+In-Reply-To: <394423@nixpkgs.nixlore.dev>
+References: <394423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394423/commits/affcd174208aa052ad0670dc30cca4369d56657f
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow-up to https://github.com/NixOS/nixpkgs/pull/394242, now having my tools optimized to get less false-positive flags about unused dependencies.
+vdpau is a mostly-unsupported hardware acceleration library.
+Support for vdpau integration was removed upstream
+in 4ff14c0e746eb26874a696b3b71543387fbefa3b [1],
+which took effect in 1.17.1 released June 2020 [2].
 
-Removes `libvdpau`, `libkate` and `xvidcore` which were deleted upstream.
-
-other flagged dependencies i checked:
-- [x] sratom
-- [x] sord
-- [x] libkate
-- [ ] libmpeg2
-
-By the looks of it:
-mpeg2 is still in use. Whether libmpeg2 is unknown. `libmpeg2` was added in the very first commit to gst-plugins-bad: https://github.com/NixOS/nixpkgs/commit/7a74215face789c9e8b287373f9155840122a236.
-
-sord and sratom provide LV2 things, and LV2 is in use. See also https://github.com/NixOS/nixpkgs/commit/be382109ad01d0aa8660f2b19a20e345c86d246b
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1] https://github.com/GStreamer/gst-plugins-bad/commit/4ff14c0e746eb26874a696b3b71543387fbefa3b
+[2] https://github.com/GStreamer/gst-plugins-bad/releases/tag/1.17.1
 ---
+ pkgs/development/libraries/gstreamer/bad/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394423
-base-commit: 6c304743d87400de716ff23aaa34080005abae56
+diff --git a/pkgs/development/libraries/gstreamer/bad/default.nix b/pkgs/development/libraries/gstreamer/bad/default.nix
+index 54e89f5046c2..e98da16477d3 100644
+--- a/pkgs/development/libraries/gstreamer/bad/default.nix
++++ b/pkgs/development/libraries/gstreamer/bad/default.nix
+@@ -78,7 +78,6 @@
+ , svt-av1
+ , fluidsynth
+ , libva
+-, libvdpau
+ , wayland
+ , libwebp
+ , xvidcore
+@@ -196,7 +195,6 @@ stdenv.mkDerivation (finalAttrs: {
+     soundtouch
+     srtp
+     fluidsynth
+-    libvdpau
+     libwebp
+     xvidcore
+     gnutls

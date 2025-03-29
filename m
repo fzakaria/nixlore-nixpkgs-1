@@ -1,42 +1,32 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "squalus" <squalus@squalus.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] osquery: fix update script
-Date: Sat, 29 Mar 2025 20:41:41 +0000
-Message-ID: <394426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] osquery: fix update script
+Date: Sat, 29 Mar 2025 20:41:42 +0000
+Message-ID: <394426.patch.ee495663d0ec@nixpkgs.nixlore.dev>
+In-Reply-To: <394426@nixpkgs.nixlore.dev>
+References: <394426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394426/commits/ee495663d0ec679788b45fa4114436bf4c753b47
 X-GitHub-Login: squalus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Correct the file path which was broken by 7d30c4093
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @LeSuisse
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/394426
-base-commit: 7f7d00885f97b66f996ba2569b6c19ce1195c82e
+ pkgs/by-name/os/osquery/update.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/os/osquery/update.py b/pkgs/by-name/os/osquery/update.py
+index d593154e78a8..3bb24c68a528 100644
+--- a/pkgs/by-name/os/osquery/update.py
++++ b/pkgs/by-name/os/osquery/update.py
+@@ -9,7 +9,7 @@ OWNER = 'osquery'
+ REPO = 'osquery'
+ OPENSSL_VERSION_PAT = re.compile(r'^set\(OPENSSL_VERSION "(.*)"\)')
+ OPENSSL_SHA256_PAT = re.compile(r'^set\(OPENSSL_ARCHIVE_SHA256 "(.*)"\)')
+-INFO_PATH = 'pkgs/tools/system/osquery/info.json'
++INFO_PATH = 'pkgs/by-name/os/osquery/info.json'
+ 
+ 
+ def download_str(url):

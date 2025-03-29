@@ -1,68 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.azure-mgmt-containerregistry: 10.3.0 -> 12.0.0
-Date: Sat, 29 Mar 2025 10:38:38 +0000
-Message-ID: <394265.patch.45ba49db5165@nixpkgs.nixlore.dev>
-In-Reply-To: <394265@nixpkgs.nixlore.dev>
-References: <394265@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] crowdsec: 1.6.5 -> 1.6.8
+Date: Sat, 29 Mar 2025 10:38:45 +0000
+Message-ID: <394266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394265/commits/45ba49db51651b885c32cedeb9e83188ee157f7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394266
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerregistry_12.0.0/sdk/containerregistry/azure-mgmt-containerregistry/CHANGELOG.md
----
- .../azure-mgmt-containerregistry/default.nix   | 18 ++++++++++++------
- 1 file changed, 12 insertions(+), 6 deletions(-)
+Diff: https://github.com/crowdsecurity/crowdsec/compare/refs/tags/v1.6.5...v1.6.8
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-index aa05085d1968..9935c3e0cc99 100644
---- a/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-containerregistry/default.nix
-@@ -6,24 +6,30 @@
-   azure-common,
-   azure-mgmt-core,
-   isodate,
-+  setuptools,
-+  typing-extensions,
- }:
- 
- buildPythonPackage rec {
-   pname = "azure-mgmt-containerregistry";
--  version = "10.3.0";
--  format = "setuptools";
-+  version = "12.0.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-riFlGFXfsZxC2R1rOpZcbGEeI/i8S/cTiDXmUtL5GOM=";
-+    pname = "azure_mgmt_containerregistry";
-+    inherit version;
-+    hash = "sha256-8Z+PqniB3q8rUBXA6wUKkuI4DNnRje4zzbXyfUSgbAM=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     azure-common
-     azure-mgmt-core
-     isodate
-+    typing-extensions
-   ];
- 
-   # no tests included
-@@ -36,7 +42,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Microsoft Azure Container Registry Client Library for Python";
--    homepage = "https://github.com/Azure/azure-sdk-for-python";
-+    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/containerregistry/azure-mgmt-containerregistry";
-     changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-containerregistry_${version}/sdk/containerregistry/azure-mgmt-containerregistry/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = [ ];
+Changelog: https://github.com/crowdsecurity/crowdsec/releases/tag/v1.6.8
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394266
+base-commit: 22728a44e15265add5907603b7a544b8e03559dc

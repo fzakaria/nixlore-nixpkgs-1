@@ -1,16 +1,21 @@
-From: "th3voic3" <th3voic3@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: docker: dockerd randomly segfaults
-Date: Sat, 29 Mar 2025 21:15:52 +0000
-Message-ID: <392815.c2764245746@nixpkgs.nixlore.dev>
-In-Reply-To: <392815@nixpkgs.nixlore.dev>
-References: <392815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
+Date: Sat, 29 Mar 2025 22:24:24 +0000
+Message-ID: <392837.r2727735634@nixpkgs.nixlore.dev>
+In-Reply-To: <392837@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392815#issuecomment-2764245746
-X-GitHub-Login: th3voic3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#pullrequestreview-2727735634
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had the same issue for a while and what worked for me was downgrading docker by using
-pkgs-docker-2750.url = "github:NixOS/nixpkgs?rev=5757bbb8bd7c0630a0cc4bb19c47e588db30b97c";
+Approved.
+
+Tried it out inside a vm.
+Seems functional enough to encourage users to test and improve it further down the line.
+Agree that I would prefer some release notes to guide people to file issues - sooner, rather than later.
+
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>

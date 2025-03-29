@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "0xf61" <0xf61@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.powerapi: 2.9.1 -> 2.10.0
-Date: Sat, 29 Mar 2025 09:24:13 +0000
-Message-ID: <394235.c2763251716@nixpkgs.nixlore.dev>
-In-Reply-To: <394235@nixpkgs.nixlore.dev>
-References: <394235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivy: 0.60.0 -> 0.61.0
+Date: Sat, 29 Mar 2025 09:24:20 +0000
+Message-ID: <394233.c2763251744@nixpkgs.nixlore.dev>
+In-Reply-To: <394233@nixpkgs.nixlore.dev>
+References: <394233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394235#issuecomment-2763251716
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394233#issuecomment-2763251744
+X-GitHub-Login: 0xf61
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 394235`
+Command: `nixpkgs-review pr 394233`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.powerapi
-- python312Packages.powerapi.dist
-- python313Packages.powerapi
-- python313Packages.powerapi.dist
+- trivy

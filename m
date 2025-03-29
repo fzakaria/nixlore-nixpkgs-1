@@ -1,39 +1,93 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lopter" <lopter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terraform-providers.google: 6.25.0 -> 6.27.0
-Date: Sat, 29 Mar 2025 18:35:29 +0000
-Message-ID: <394404.patch.34bf43f46df1@nixpkgs.nixlore.dev>
-In-Reply-To: <394404@nixpkgs.nixlore.dev>
-References: <394404@nixpkgs.nixlore.dev>
+Subject: nixos/syncthing: syncthing-init can generate invalid API requests
+Date: Sat, 29 Mar 2025 18:36:23 +0000
+Message-ID: <394405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394404/commits/34bf43f46df1b4913f004c6236e0a765d6f82d50
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394405
+X-GitHub-Login: lopter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/cluster/terraform-providers/providers.json   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 82bb70616bde..1c6384568725 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -507,13 +507,13 @@
-     "vendorHash": "sha256-1KTU8nMYUfC+LJHFeIpK6m4RUPWvSHNSXGVJgcnsVl8="
-   },
-   "google": {
--    "hash": "sha256-9xieQT5yY1h52/tksEmX9iYXtDjYxkSL/pvC2XPXN/4=",
-+    "hash": "sha256-yiTTC9URf0A3AHHv7jUc9Y6cgxFkFspvx2NYB1HPKS4=",
-     "homepage": "https://registry.terraform.io/providers/hashicorp/google",
-     "owner": "hashicorp",
-     "repo": "terraform-provider-google",
--    "rev": "v6.25.0",
-+    "rev": "v6.27.0",
-     "spdx": "MPL-2.0",
--    "vendorHash": "sha256-kzugr8EaPROHy/3IVOsGkitpTixuiOw8R6kYedIrIuw="
-+    "vendorHash": "sha256-oGO+++WMiXUTCLFdBH2/uAzdN3RtrSNDSUBVMIYmI14="
-   },
-   "google-beta": {
-     "hash": "sha256-FybWpnUBQCxY1XQNSCk4slUg6vF8XDW1uQwgF0a2PgQ=",
+- Unstable (25.05)
+
+### Describe the bug
+
+The way *« other settings defined in cleanedConfig which are not "folders" or "devices" »* ([quote] from the module) are updated seems broken in some cases, e.g. in your NixOS configuration doing `settings.defaults.ignore.lines = [ "pattern" ]` results in a query on `/rest/config/defaults` which is not a valid endpoint, and causes a 404.
+
+I have been working around that by doing `settings."defaults/ignore".lines = [ "pattern" ]`, but I think the former syntax is more in line with [POLA].
+
+[quote]: https://github.com/NixOS/nixpkgs/blob/0a5d47a772479763996e04063aa523474e030f89/nixos/modules/services/networking/syncthing.nix#L132-L133
+[POLA]: https://en.wikipedia.org/wiki/Principle_of_least_astonishment
+
+### Steps to reproduce
+
+Relevant syncthing NixOS config:
+
+```nix
+services.syncthing =
+{
+  enable = true;
+  settings = {
+    defaults.ignores.lines = [
+      "#include ignore-patterns.txt"
+    ];
+  };
+};
+```
+
+
+### Expected behaviour
+
+A request to `/rest/config/defaults/ignores` instead of `/rest/config/defaults` is made by `syncthing-init`
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.20, NixOS, 25.05 (Warbler), 25.05.20250329.68e1e9d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - nixpkgs: `/nix/store/v51pbk1djykv4xr6ahrn66krfarqy52a-source`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/394405

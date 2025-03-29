@@ -1,12 +1,12 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Sat, 29 Mar 2025 07:01:40 +0000
-Message-ID: <392837.rc2019739589@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 07:03:28 +0000
+Message-ID: <392837.rc2019739901@nixpkgs.nixlore.dev>
 In-Reply-To: <392837.rc2019166996@nixpkgs.nixlore.dev>
 References: <392837@nixpkgs.nixlore.dev> <392837.rc2019166996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019739589
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019739901
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      !config.hardware.system76.power-daemon.enable
 > +    );
 
-@HeitorAugustoLN do I consider your disagreement as a nack on using `services.graphical-desktop.enable`?
-
-@nyabinary, what's your take on this?
+Also @ahoneybun ^

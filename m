@@ -1,351 +1,50 @@
-From: "Petr Portnov" <mrjarviscraft+nix@gmail.com>
+From: "fredrikr79" <fredrikr79@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gradle-dependency-tree-diff: init at 1.2.1
-Date: Sat, 29 Mar 2025 22:02:25 +0000
-Message-ID: <394440.patch.562ce9384457@nixpkgs.nixlore.dev>
-In-Reply-To: <394440@nixpkgs.nixlore.dev>
-References: <394440@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/php-fpm: enable systemd watchdog
+Date: Sat, 29 Mar 2025 22:04:05 +0000
+Message-ID: <394441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394440/commits/562ce93844573d0807d9b0b62f73bc48249c6ddf
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394441
+X-GitHub-Login: fredrikr79
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../gr/gradle-dependency-tree-diff/deps.json  | 250 ++++++++++++++++++
- .../gradle-dependency-tree-diff/package.nix   |  68 +++++
- 2 files changed, 318 insertions(+)
- create mode 100644 pkgs/by-name/gr/gradle-dependency-tree-diff/deps.json
- create mode 100644 pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
+php-fpm supports systemd watchdogs, so this PR enables it from the systemd side.
+https://www.php.net/manual/en/install.fpm.configuration.php
 
-diff --git a/pkgs/by-name/gr/gradle-dependency-tree-diff/deps.json b/pkgs/by-name/gr/gradle-dependency-tree-diff/deps.json
-new file mode 100644
-index 000000000000..98d96c3b5688
---- /dev/null
-+++ b/pkgs/by-name/gr/gradle-dependency-tree-diff/deps.json
-@@ -0,0 +1,250 @@
-+{
-+ "!comment": "This is a nixpkgs Gradle dependency lockfile. For more details, refer to the Gradle section in the nixpkgs manual.",
-+ "!version": 1,
-+ "https://dl.google.com": {
-+  "dl/android/maven2/com/android/tools#r8/8.2.33": {
-+   "jar": "sha256-gMOaKLtmtk78Iy1orlVNWf44OICHOLT+WEiEaRyx5aM=",
-+   "pom": "sha256-LgVrRdWEZxSbQSHxnpZpKdnMgFFpkrDKJKa/Y24aW+U="
-+  }
-+ },
-+ "https://plugins.gradle.org/m2": {
-+  "com/google/code/gson#gson-parent/2.9.1": {
-+   "pom": "sha256-fKCEXnNoVhjePka9NDTQOko3PVIPq5OmgDGK1sjLKnk="
-+  },
-+  "com/google/code/gson#gson/2.9.1": {
-+   "jar": "sha256-N4U04znm5tULFzb7Ort28cFdG+P0wTzsbVNkEuI9pgM=",
-+   "pom": "sha256-5ZZjI9cUJXCzekvpeeIbwtroSBB+TcQW2PRNmqPwKQM="
-+  },
-+  "org/gradle/toolchains#foojay-resolver/0.7.0": {
-+   "jar": "sha256-k2crR0Cg/b+7W68INT24rpqbsl9rEKk8B4EmxxfbOsA=",
-+   "module": "sha256-7WdGoJ8yv63bkLApECrmIybiSBKaaLdGYqSkM9VTFLg=",
-+   "pom": "sha256-iCa8+5Iq8MIR5BPTmwgWWRPAgwZkE+BzDNgrLgsKie4="
-+  },
-+  "org/gradle/toolchains/foojay-resolver-convention#org.gradle.toolchains.foojay-resolver-convention.gradle.plugin/0.7.0": {
-+   "pom": "sha256-yKRD4vrvh28zijkSM8IKka1bg/acHGuiDTmns5EGJAo="
-+  },
-+  "org/sonatype/oss#oss-parent/9": {
-+   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
-+  }
-+ },
-+ "https://repo.maven.apache.org/maven2": {
-+  "com/google/auto/value#auto-value-annotations/1.10.4": {
-+   "jar": "sha256-4cRea+ra75eXyw2a/VpFYhrQYc2GMgEvhVgoU6OIeCU=",
-+   "pom": "sha256-c6W4UV+F+IxAiff/SkPNF5Wkgf2rk/qQULE8+hqNJfc="
-+  },
-+  "com/google/auto/value#auto-value-parent/1.10.4": {
-+   "pom": "sha256-vsOhnk3ci2QGZyMzzFBbngy2s1WLskIxSGm7bh1ojTA="
-+  },
-+  "com/google/code/findbugs#jsr305/3.0.2": {
-+   "jar": "sha256-dmrSoHg/JoeWLIrXTO7MOKKLn3Ki0IXuQ4t4E+ko0Mc=",
-+   "pom": "sha256-GYidvfGyVLJgGl7mRbgUepdGRIgil2hMeYr+XWPXjf4="
-+  },
-+  "com/google/errorprone#error_prone_annotations/2.23.0": {
-+   "jar": "sha256-7G858Gi2/5rDI8aOKLkpn4wKgMpRLcyx1KcPQKw+wFQ=",
-+   "pom": "sha256-1auxfyMbY78Ak1j6ZAKBt0SBDLlYflmUl3g0lZwH29g="
-+  },
-+  "com/google/errorprone#error_prone_parent/2.23.0": {
-+   "pom": "sha256-9UcKSzEE/jCfvpSoDRbDxU0g90j0xd5PaKQoaI8wy9Q="
-+  },
-+  "com/google/guava#failureaccess/1.0.2": {
-+   "jar": "sha256-io+Bz5s1nj9t+mkaHndphcBh7y8iPJssgHU+G0WOgGQ=",
-+   "pom": "sha256-GevG9L207bs9B7bumU+Ea1TvKVWCqbVjRxn/qfMdA7I="
-+  },
-+  "com/google/guava#guava-parent/26.0-android": {
-+   "pom": "sha256-+GmKtGypls6InBr8jKTyXrisawNNyJjUWDdCNgAWzAQ="
-+  },
-+  "com/google/guava#guava-parent/33.0.0-android": {
-+   "pom": "sha256-WvSDt4xJ3njEn67dKlh1J4SkTINj9eJeUuKXgUwJF3o="
-+  },
-+  "com/google/guava#guava/33.0.0-android": {
-+   "module": "sha256-FVcraAtd/L75ZtASDmUEEpqMf79gCEXfNp2Tkxe4IDY=",
-+   "pom": "sha256-0R72awjIAS/3aC4LC8tykykyRwpQnXJSgD/GIeLJZfY="
-+  },
-+  "com/google/guava#guava/33.0.0-jre": {
-+   "jar": "sha256-9NhcPk1BFpQzfLhzq+oJskK2ZLsBMyC+YQUyfEWZFTc="
-+  },
-+  "com/google/guava#listenablefuture/9999.0-empty-to-avoid-conflict-with-guava": {
-+   "jar": "sha256-s3KgN9QjCqV/vv/e8w/WEj+cDC24XQrO0AyRuXTzP5k=",
-+   "pom": "sha256-GNSx2yYVPU5VB5zh92ux/gXNuGLvmVSojLzE/zi4Z5s="
-+  },
-+  "com/google/j2objc#j2objc-annotations/2.8": {
-+   "jar": "sha256-8CqV+hpele2z7YWf0Pt99wnRIaNSkO/4t03OKrf01u0=",
-+   "pom": "sha256-N/h3mLGDhRE8kYv6nhJ2/lBzXvj6hJtYAMUZ1U2/Efg="
-+  },
-+  "com/google/truth#truth-parent/1.2.0": {
-+   "pom": "sha256-Q8/2l2yxZ5ETlTWluYDpwTW8Fgxk7hGc/6qNHv9aquI="
-+  },
-+  "com/google/truth#truth/1.2.0": {
-+   "jar": "sha256-tGEIQNXjffFOZqqwuEDA7j+l6Vl9o6KQIGQYcXHCM5o=",
-+   "pom": "sha256-4snQPEXLKYR49KPOM37mXXsk+nVA/PSEy/OkvuQCuVo="
-+  },
-+  "junit#junit/4.13.2": {
-+   "jar": "sha256-jklbY0Rp1k+4rPo0laBly6zIoP/1XOHjEAe+TBbcV9M=",
-+   "pom": "sha256-Vptpd+5GA8llwcRsMFj6bpaSkbAWDraWTdCSzYnq3ZQ="
-+  },
-+  "org/checkerframework#checker-qual/3.42.0": {
-+   "jar": "sha256-zK7dM68LeJTZ8vO2RPTRnkOSjjKQLmGsTRB3eDD1qsc=",
-+   "module": "sha256-4PpiK33mPq4RBH726RtMKtDx8OE8uQP/UggKR/V6V0Y=",
-+   "pom": "sha256-v1/KqycvVMvPG753w72WPIIcmrrSBYcIvwvtPIdUlMo="
-+  },
-+  "org/hamcrest#hamcrest-core/1.3": {
-+   "jar": "sha256-Zv3vkelzk0jfeglqo4SlaF9Oh1WEzOiThqekclHE2Ok=",
-+   "pom": "sha256-/eOGp5BRc6GxA95quCBydYS1DQ4yKC4nl3h8IKZP+pM="
-+  },
-+  "org/hamcrest#hamcrest-parent/1.3": {
-+   "pom": "sha256-bVNflO+2Y722gsnyelAzU5RogAlkK6epZ3UEvBvkEps="
-+  },
-+  "org/jetbrains#annotations/13.0": {
-+   "jar": "sha256-rOKhDcji1f00kl7KwD5JiLLA+FFlDJS4zvSbob0RFHg=",
-+   "pom": "sha256-llrrK+3/NpgZvd4b96CzuJuCR91pyIuGN112Fju4w5c="
-+  },
-+  "org/jetbrains/intellij/deps#trove4j/1.0.20200330": {
-+   "jar": "sha256-xf1yW/+rUYRr88d9sTg8YKquv+G3/i8A0j/ht98KQ50=",
-+   "pom": "sha256-h3IcuqZaPJfYsbqdIHhA8WTJ/jh1n8nqEP/iZWX40+k="
-+  },
-+  "org/jetbrains/kotlin#kotlin-android-extensions/1.9.22": {
-+   "jar": "sha256-Hl6IFkKpnduPbRPmmVoIwZK8OEGHOWZj2ER8CB2H4k8=",
-+   "pom": "sha256-lEt8+zPgpvtoRVkEjwKMuWMmyTKiRdXLAhQ7zSwDEVk="
-+  },
-+  "org/jetbrains/kotlin#kotlin-build-common/1.9.22": {
-+   "jar": "sha256-U8PcxTA/WQPmJgrqc+zMaTD5o276KhHNO9On5V32OWY=",
-+   "pom": "sha256-KXxfSYoHdIPvic06cQzSt/LlrjgPOjrt+5xBvGI7E0A="
-+  },
-+  "org/jetbrains/kotlin#kotlin-build-tools-api/1.9.22": {
-+   "jar": "sha256-3UnLfij08zgvUlDPsFyGT9XwqW0yZbspPHezCtzJP/Y=",
-+   "pom": "sha256-DFZLu4fcXs32Q005buob886Xar8IgYCN0Wb6SbBGSfs="
-+  },
-+  "org/jetbrains/kotlin#kotlin-build-tools-impl/1.9.22": {
-+   "jar": "sha256-G0jW3gQqUl9jtVdROuEmbWmTSCJbAT+UDjLGPeJolCg=",
-+   "pom": "sha256-tWM/E0m+lcdHRuHimiqm51LoneGrmmUjSS85j6aVWN0="
-+  },
-+  "org/jetbrains/kotlin#kotlin-compiler-embeddable/1.9.22": {
-+   "jar": "sha256-K/6t7lmrGYjDNtvW5l2ZH3Zq4d2Gg/Km3tX6oCefDKA=",
-+   "pom": "sha256-s9o0u29ClqzzoPRDRm8FBsbJnaXNliTW4LdFsiKHhOs="
-+  },
-+  "org/jetbrains/kotlin#kotlin-compiler-runner/1.9.22": {
-+   "jar": "sha256-c+x1u5nr/6iySiSjuFPz9mCWvEapNRrw2sk967acFes=",
-+   "pom": "sha256-pO6KZ8HW8lODjAAnKAvLgFCsDc3MrZdIlhOKaaAX6wE="
-+  },
-+  "org/jetbrains/kotlin#kotlin-daemon-client/1.9.22": {
-+   "jar": "sha256-XXPhgVsRZ+Sv4gjwCyp1wIC8WoEHhsqtuOFHh1k6k7k=",
-+   "pom": "sha256-YsRKZZ2lXbb7El4pKbmNUEow4fSvgU4I5JIUJqpST4o="
-+  },
-+  "org/jetbrains/kotlin#kotlin-daemon-embeddable/1.9.22": {
-+   "jar": "sha256-kqV4ExcUR9U0Rh+hP+N9yM07f4bYPpsfe7GwvjBUH4s=",
-+   "pom": "sha256-9uo9z2v7Og0GmER8SKa88I2Oqs+D/JX+nUGBpeXjwrE="
-+  },
-+  "org/jetbrains/kotlin#kotlin-gradle-plugin-annotations/1.9.22": {
-+   "jar": "sha256-lnaDy5jZkQFFYH+/W0VilbQ/Cq+Tsbunv2mS5zHLJOw=",
-+   "pom": "sha256-Y7por+B4/3D3CPnpecaTxFv+iQQfeWQbC4H2tKEm7rs="
-+  },
-+  "org/jetbrains/kotlin#kotlin-gradle-plugin-api/1.9.22": {
-+   "jar": "sha256-7P9nVGBlxg4JX7k7P4i5uS7R7cN+P+u8b57TVCL6QSs=",
-+   "module": "sha256-H0SJxTBPmlEqVof/zAqvCTCvydcgUdOpBfrAcANi+3s=",
-+   "pom": "sha256-ZAFewaGutVCqGCjCQuIoODDFD2g2TkCDH+FYj9wEEfU="
-+  },
-+  "org/jetbrains/kotlin#kotlin-gradle-plugin-idea-proto/1.9.22": {
-+   "jar": "sha256-9dgu5hlmotmK364Z8k1hcwIsFUBIls3yNjQANe5owPU=",
-+   "pom": "sha256-huMsqCkn2ogKHPNDpA7MIJgHXm/XInOzTVDfpUTzRjs="
-+  },
-+  "org/jetbrains/kotlin#kotlin-gradle-plugin-idea/1.9.22": {
-+   "jar": "sha256-jRr4djLZUUjxIqn6CuKQPBnub6t9AeAX924NLJoCLCA=",
-+   "module": "sha256-z+LCbjMPaAMsAD+lJMAx5aYPzo2Jn/8uQjFBKL60QCs=",
-+   "pom": "sha256-3BSjKHVDun5QRs1OCVAtJ4hMqYfshwb1+xid54luOsw="
-+  },
-+  "org/jetbrains/kotlin#kotlin-gradle-plugin-model/1.9.22": {
-+   "jar": "sha256-UQj61b4UmCXs46ABA8PCHPGv6VS7ZLhweJVyk511OMs=",
-+   "module": "sha256-L/MBPfK6epteiwBOhIF1DI0PqVOtAHoZbYXSY2cdvq4=",
-+   "pom": "sha256-gfUmlHml2X7oeSpITIMr495DgggSZxlhUAHKyI5C9qg="
-+  },
-+  "org/jetbrains/kotlin#kotlin-gradle-plugin/1.9.22": {
-+   "module": "sha256-pPRqwMq9jVzbaJ0tN9GdWFhPcIv59k/+TpgKL/dTS7U=",
-+   "pom": "sha256-A3750tSupA9JKdglE1g+STwOBRVuDaix1/Ujurhobyc="
-+  },
-+  "org/jetbrains/kotlin#kotlin-gradle-plugin/1.9.22/gradle82": {
-+   "jar": "sha256-1OcY3V8wxrqTLZPM/FswFendPkQUOgUrh3Ao8frlQtw="
-+  },
-+  "org/jetbrains/kotlin#kotlin-gradle-plugins-bom/1.9.22": {
-+   "module": "sha256-Qj401h0iCxoN3BgUCGqM6rTa2ed5ArDOjLRyG789xu0=",
-+   "pom": "sha256-da2/XHjOJHwiuvNijQs/8c9+19N9YB66cwTXerdb3Z8="
-+  },
-+  "org/jetbrains/kotlin#kotlin-klib-commonizer-api/1.9.22": {
-+   "jar": "sha256-jC9lQpwYLi5KLgnLkQ5iuW227tKFWUuPga+CO35ZROI=",
-+   "pom": "sha256-EMrJcNMAo0icM/CzBBVv8DLZWVm+WqrDuIAoKtWGIv4="
-+  },
-+  "org/jetbrains/kotlin#kotlin-klib-commonizer-embeddable/1.9.22": {
-+   "jar": "sha256-c/50PnTSEoPTg9C6voX9CMRCr8GnvYgIL42gUQ0FPUs=",
-+   "pom": "sha256-dxghItppe2YqSRPX3Z/mu68ATOhH/YZ9oj6v8MTIJEs="
-+  },
-+  "org/jetbrains/kotlin#kotlin-native-utils/1.9.22": {
-+   "jar": "sha256-eGwSfdVTXbLDmuWXzQsMrZ6RS4PiNvHbAlEjXMnGUqw=",
-+   "pom": "sha256-EcUUwF7qOuno4Wq0l5bxEd9DxzSCMeNfr0xCjMT3Q+o="
-+  },
-+  "org/jetbrains/kotlin#kotlin-project-model/1.9.22": {
-+   "jar": "sha256-zBHVwLGQnFsKCP0l7w51T/0r9Wyu9mX7eFEiI15UKhg=",
-+   "pom": "sha256-659KFngb/ADM7IAw++XuIo5vKydxxQwmezIY/rAGW0A="
-+  },
-+  "org/jetbrains/kotlin#kotlin-reflect/1.6.10": {
-+   "jar": "sha256-MnesECrheq0QpVq+x1/1aWyNEJeQOWQ0tJbnUIeFQgM=",
-+   "pom": "sha256-V5BVJCdKAK4CiqzMJyg/a8WSWpNKBGwcxdBsjuTW1ak="
-+  },
-+  "org/jetbrains/kotlin#kotlin-script-runtime/1.9.22": {
-+   "jar": "sha256-uAZwV59/ktRz2NWDTwsST3dVxFmP6UskQYOwKDSDRXQ=",
-+   "pom": "sha256-/ra0ns9pEG1MEoXnH5ob2noSfO9oMC4+n9yCmKTjR5U="
-+  },
-+  "org/jetbrains/kotlin#kotlin-scripting-common/1.9.22": {
-+   "jar": "sha256-+lAMvwNJQ++BJvPT3GWvCf+Z3//kTFCZtPwu1b8vXcc=",
-+   "pom": "sha256-ROURI7DCfm/ZM/wma00Nrw8GhKYq7Z/mhC6Noz8qKz8="
-+  },
-+  "org/jetbrains/kotlin#kotlin-scripting-compiler-embeddable/1.9.22": {
-+   "jar": "sha256-Ij/shIMCNEmc1MeiPqHJLroSfEGzXZux1LYdJBVa6zU=",
-+   "pom": "sha256-wWCPP7yyqfdSPq0zWZwurc5MgSFhqeBmufSwBa97Qxw="
-+  },
-+  "org/jetbrains/kotlin#kotlin-scripting-compiler-impl-embeddable/1.9.22": {
-+   "jar": "sha256-OJkYFqKH/3YkHxp35/ERZIHU6To9tjJZplfd4g5tD2U=",
-+   "pom": "sha256-gmccM6lXsuKoINZqaSwvzmPjvwR/HLJeb7A5HF3c8uc="
-+  },
-+  "org/jetbrains/kotlin#kotlin-scripting-jvm/1.9.22": {
-+   "jar": "sha256-jRJ9dvz6BRfDbB6g4ijs4D1aRoJkKgH2R5prvccxKik=",
-+   "pom": "sha256-cBJS6huo/4f8M0dqYePVxtnS3aQbqpiZTdaYDuE/vG0="
-+  },
-+  "org/jetbrains/kotlin#kotlin-stdlib/1.9.22": {
-+   "jar": "sha256-ar4UbCeGQTi4dMzM/l9TTj65I8maG3tdRUlO5WlPPgo=",
-+   "module": "sha256-9IIxS1B5wUVfb7DUJXp0XRAcYSTOlhUiuob53JCQHkc=",
-+   "pom": "sha256-zOLxUoXsgHijd0a1cwigVAQt1cwlQgxD9zt4V8JGjwM="
-+  },
-+  "org/jetbrains/kotlin#kotlin-stdlib/1.9.22/all": {
-+   "jar": "sha256-zsOLwzAucqiq+c3kNrWpBx7gMx4q0F6E2LuJczTX6dQ="
-+  },
-+  "org/jetbrains/kotlin#kotlin-tooling-core/1.9.22": {
-+   "jar": "sha256-iTjrl+NjINqj5vsqYP0qBbIy/0pVcXPFAZ8EW4gy2fQ=",
-+   "pom": "sha256-FPx/NcY15fzRvqU3q0+kQxLoQyUtUzNRnjaxJeoImyE="
-+  },
-+  "org/jetbrains/kotlin#kotlin-util-io/1.9.22": {
-+   "jar": "sha256-9telhJGjeLCDrRvq1IikheEdFgsx52wYwa1SDx0o9Gs=",
-+   "pom": "sha256-ZP1qINbsBAE7ttdWJ/ZYC7c2QdlIkJ1cFmTi53MQbe4="
-+  },
-+  "org/jetbrains/kotlin#kotlin-util-klib/1.9.22": {
-+   "jar": "sha256-pnnuL1EPOrkmkYGN5etbCQLobYjJdnTn20TcTyJSxfk=",
-+   "pom": "sha256-Dep9//Cit0CIrJlwQ8vCQINdK/9Zs5/MiwysbqPrNpc="
-+  },
-+  "org/jetbrains/kotlinx#kotlinx-coroutines-core-jvm/1.5.0": {
-+   "jar": "sha256-eNbMcTX4TWkv83Uvz9H6G74JQNffcGUuTx6u7Ax4r7s=",
-+   "module": "sha256-yIXdAoEHbFhDgm3jF+PLzcPYhZ2+71OuHPrNG5xg+W4=",
-+   "pom": "sha256-U2IuA3eN+EQPwBIgGjW7S9/kAWTv7GErvvze7LL/wqs="
-+  },
-+  "org/ow2#ow2/1.5.1": {
-+   "pom": "sha256-Mh3bt+5v5PU96mtM1tt0FU1r+kI5HB92OzYbn0hazwU="
-+  },
-+  "org/ow2/asm#asm/9.6": {
-+   "jar": "sha256-PG+sJCTbPUqFO2afTj0dnDxVIjXhmjGWc/iHCDwjA6E=",
-+   "pom": "sha256-ku7iS8PIQ+SIHUbB3WUFRx7jFC+s+0ZrQoz+paVsa2A="
-+  },
-+  "org/sonatype/oss#oss-parent/7": {
-+   "pom": "sha256-tR+IZ8kranIkmVV/w6H96ne9+e9XRyL+kM5DailVlFQ="
-+  },
-+  "org/sonatype/oss#oss-parent/9": {
-+   "pom": "sha256-+0AmX5glSCEv+C42LllzKyGH7G8NgBgohcFO8fmCgno="
-+  }
-+ }
-+}
-diff --git a/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix b/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
-new file mode 100644
-index 000000000000..de985749a48c
---- /dev/null
-+++ b/pkgs/by-name/gr/gradle-dependency-tree-diff/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gradle,
-+  makeBinaryWrapper,
-+  jre_headless,
-+  zulu11,
-+  nix-update-script,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "gradle-dependency-tree-diff";
-+  version = "1.2.1";
-+  src = fetchFromGitHub {
-+    owner = "JakeWharton";
-+    repo = "dependency-tree-diff";
-+    tag = finalAttrs.version;
-+    hash = "sha256-7ObmZygzSp7aAnqsJuMcPk+I3z993kjHCJMug3JkONg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    gradle
-+    makeBinaryWrapper
-+  ];
-+
-+  mitmCache = gradle.fetchDeps {
-+    inherit (finalAttrs) pname;
-+    data = ./deps.json;
-+  };
-+  __darwinAllowLocalNetworking = true;
-+
-+  # There is a requirement on the specific Java toolchain.
-+  gradleFlags = [ "-Dorg.gradle.java.home=${zulu11}" ];
-+
-+  gradleBuildTask = "build";
-+  doCheck = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm644 build/dependency-tree-diff.jar \
-+      $out/share/dependency-tree-diff/dependency-tree-diff.jar
-+    makeWrapper ${lib.getExe jre_headless} $out/bin/dependency-tree-diff \
-+      --add-flags "-jar $out/share/dependency-tree-diff/dependency-tree-diff.jar"
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Intelligent diff tool for the output of Gradle's dependencies task";
-+    mainProgram = "dependency-tree-diff";
-+    homepage = "https://github.com/JakeWharton/dependency-tree-diff";
-+    changelog = "https://github.com/JakeWharton/dependency-tree-diff/releases/tag/${finalAttrs.version}";
-+    sourceProvenance = with lib.sourceTypes; [
-+      fromSource
-+      binaryBytecode
-+    ];
-+    license = lib.licenses.asl20;
-+    maintainers = [ lib.maintainers.progrm_jarvis ];
-+    inherit (jre_headless.meta) platforms;
-+    badPlatforms = [
-+      # Currently fails to build on Darwin due to `Could not connect to the Gradle daemon.` error
-+      lib.systems.inspect.patterns.isDarwin
-+    ];
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Tested on a live nixos system.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394441
+base-commit: 7825177de326a90aafad173c347a1a6adea16c3e

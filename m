@@ -1,31 +1,19 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lzextras: 0.2.5 -> 0.3.0
-Date: Sat, 29 Mar 2025 03:20:53 +0000
-Message-ID: <394174.c2763063381@nixpkgs.nixlore.dev>
-In-Reply-To: <394174@nixpkgs.nixlore.dev>
-References: <394174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2025-02-20 -> sioyek3-alpha0-unstable-2025-03-19
+Date: Sat, 29 Mar 2025 03:33:37 +0000
+Message-ID: <394123.c2763067960@nixpkgs.nixlore.dev>
+In-Reply-To: <394123@nixpkgs.nixlore.dev>
+References: <394123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394174#issuecomment-2763063381
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394123#issuecomment-2763067960
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Waiting on https://github.com/NixOS/nixpkgs/pull/388866.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Closing due to incorrect version (see [this comment](https://github.com/NixOS/nixpkgs/pull/358123#issuecomment-2503063412) for more context). Automatic updates should be fixed when #388866 lands.
 
-Command: `nixpkgs-review pr 394174`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.lzextras
-- luaPackages.lzextras (lua52Packages.lzextras)
-- lua53Packages.lzextras
-- lua54Packages.lzextras
-- luajitPackages.lzextras
-- vimPlugins.lzextras
+_Originally posted by @xyven1 in https://github.com/NixOS/nixpkgs/issues/390739#issuecomment-2730662304_

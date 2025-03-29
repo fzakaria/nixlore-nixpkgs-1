@@ -1,16 +1,31 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] globalplatform: init at 2.4.0-unstable-2025-03-23
-Date: Sat, 29 Mar 2025 07:32:00 +0000
-Message-ID: <392260.c2763211239@nixpkgs.nixlore.dev>
-In-Reply-To: <392260@nixpkgs.nixlore.dev>
-References: <392260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ausweiskopie: init at 0.1.5
+Date: Sat, 29 Mar 2025 08:50:22 +0000
+Message-ID: <392493.c2763239300@nixpkgs.nixlore.dev>
+In-Reply-To: <392493@nixpkgs.nixlore.dev>
+References: <392493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392260#issuecomment-2763211239
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392493#issuecomment-2763239300
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #394207
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392493`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- ausweiskopie
+- ausweiskopie.dist
+- python312Packages.ttkbootstrap
+- python312Packages.ttkbootstrap.dist
+- python313Packages.ttkbootstrap
+- python313Packages.ttkbootstrap.dist

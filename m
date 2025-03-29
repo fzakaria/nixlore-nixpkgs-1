@@ -1,43 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.lacuscore: 1.13.5 -> 1.13.7
-Date: Sat, 29 Mar 2025 09:12:09 +0000
-Message-ID: <394236.patch.5231b3748764@nixpkgs.nixlore.dev>
-In-Reply-To: <394236@nixpkgs.nixlore.dev>
-References: <394236@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Waveforms
+Date: Sat, 29 Mar 2025 09:12:17 +0000
+Message-ID: <394237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394236/commits/5231b374876414f346e225c425ea32bc8bf1b116
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394237
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ail-project/LacusCore/compare/refs/tags/v1.13.5...v1.13.7
+Add Digilent Waveforms from separate Nix flake repo. 
 
-Changelog: https://github.com/ail-project/LacusCore/releases/tag/v1.13.7
+https://github.com/liff/waveforms-flake
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+https://github.com/liff/waveforms-flake/issues/33
+
+CC: @liff
+
 ---
- pkgs/development/python-modules/lacuscore/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/lacuscore/default.nix b/pkgs/development/python-modules/lacuscore/default.nix
-index 9cfc926aca8d..8ef451cf0f69 100644
---- a/pkgs/development/python-modules/lacuscore/default.nix
-+++ b/pkgs/development/python-modules/lacuscore/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "lacuscore";
--  version = "1.13.5";
-+  version = "1.13.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "ail-project";
-     repo = "LacusCore";
-     tag = "v${version}";
--    hash = "sha256-fMFTGzw7j4VylmKaG8K9FNFnKsyQ9R6g2c//DcUztfc=";
-+    hash = "sha256-80qgV35B863B16L+kdQ+6p6laZo2v5dChyczO5VXvNY=";
-   };
- 
-   pythonRelaxDeps = [
+GitHub: https://github.com/NixOS/nixpkgs/pull/394237
+base-commit: 1eace4c7aeeb7035423512165ba99476092d56f0

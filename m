@@ -1,13 +1,13 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "Daholli" <Daholli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.tuya-vacuum: init at 0.1.9
-Date: Sat, 29 Mar 2025 14:17:47 +0000
-Message-ID: <394045.rc2019810286@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 14:18:44 +0000
+Message-ID: <394045.rc2019810493@nixpkgs.nixlore.dev>
 In-Reply-To: <394045.rc2019806555@nixpkgs.nixlore.dev>
 References: <394045@nixpkgs.nixlore.dev> <394045.rc2019806555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394045#discussion_r2019810286
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394045#discussion_r2019810493
+X-GitHub-Login: Daholli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    # test dependencies
 
-Yes, I believe so. That way, these deps will only be included when running the tests and not at runtime (where they are not needed)
+Makes sense I will fix this when I'm back at my pc

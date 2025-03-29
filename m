@@ -1,91 +1,56 @@
-From: "EarthGman" <117403037+EarthGman@users.noreply.github.com>
+From: "JeppeX" <JeppeX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cutentr: init at 0.3.3
-Date: Sat, 29 Mar 2025 23:50:54 +0000
-Message-ID: <394476.patch.7324d72a73ae@nixpkgs.nixlore.dev>
-In-Reply-To: <394476@nixpkgs.nixlore.dev>
-References: <394476@nixpkgs.nixlore.dev>
+Subject: Package request: codexctl
+Date: Sat, 29 Mar 2025 23:50:59 +0000
+Message-ID: <394477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394476/commits/7324d72a73aefd8588096bdaf1871430a0a01e5d
-X-GitHub-Login: EarthGman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394477
+X-GitHub-Login: JeppeX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cu/cutentr/package.nix | 66 +++++++++++++++++++++++++++++
- 1 file changed, 66 insertions(+)
- create mode 100644 pkgs/by-name/cu/cutentr/package.nix
+### Describe the package
 
-diff --git a/pkgs/by-name/cu/cutentr/package.nix b/pkgs/by-name/cu/cutentr/package.nix
-new file mode 100644
-index 000000000000..bea06e6c05e3
---- /dev/null
-+++ b/pkgs/by-name/cu/cutentr/package.nix
-@@ -0,0 +1,66 @@
-+{
-+  stdenv,
-+  libsForQt5,
-+  fetchFromGitLab,
-+  makeDesktopItem,
-+  lib,
-+  copyDesktopItems,
-+}:
-+
-+let
-+  version = "0.3.3";
-+in
-+
-+stdenv.mkDerivation {
-+  pname = "cutentr";
-+  inherit version;
-+
-+  src = fetchFromGitLab {
-+    owner = "BoltsJ";
-+    repo = "cuteNTR";
-+    tag = version;
-+    hash = "sha256-KfnC9R38qSMhQDeaMBWm1HoO3Wzs5kyfPFwdMZCWw4E=";
-+  };
-+
-+  desktopItems = lib.singleton (makeDesktopItem {
-+    name = "cuteNTR";
-+    desktopName = "cuteNTR";
-+    icon = "cutentr";
-+    exec = "cutentr";
-+    categories = [ "Game" ];
-+  });
-+
-+  nativeBuildInputs = [
-+    libsForQt5.wrapQtAppsHook
-+    copyDesktopItems
-+  ];
-+
-+  buildInputs = [
-+    libsForQt5.qtbase
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    qmake
-+    make
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/bin
-+    cp -r cutentr $out/bin
-+
-+    install -m 444 -D setup/gui/com.gitlab.BoltsJ.cuteNTR.svg $out/share/icons/hicolor/scalable/apps/cutentr.svg
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "A 3DS streaming client for Linux";
-+    homepage = "https://gitlab.com/BoltsJ/cuteNTR";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "cutentr";
-+    platforms = [ "x86_64-linux" ];
-+    maintainers = [ lib.maintainers.EarthGman ];
-+  };
-+}
+Codexctl is a tool for version management for the reMarkable e-ink tablet. It is distributed through binaries at [github](https://github.com/Jayy001/codexctl) or pip.
+
+### Upstream homepage
+
+https://github.com/Jayy001/codexctl
+
+### Source URL
+
+https://github.com/Jayy001/codexctl
+
+### License
+
+GPL-3.0
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+There exists a dead PR #273996 which has been closed.
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/394477

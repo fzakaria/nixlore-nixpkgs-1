@@ -1,26 +1,17 @@
 From: "JBassett" <JBassett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] firefoxpwa: update to v2.14.1
-Date: Sat, 29 Mar 2025 12:10:24 +0000
-Message-ID: <388588.c2763335198@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 12:10:28 +0000
+Message-ID: <388588.r2727354121@nixpkgs.nixlore.dev>
 In-Reply-To: <388588@nixpkgs.nixlore.dev>
 References: <388588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388588#issuecomment-2763335198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388588#pullrequestreview-2727354121
 X-GitHub-Login: JBassett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 388588`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- firefoxpwa
+Reviewed-by: JBassett <JBassett@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] lakectl: init at 1.53.0
-Date: Sat, 29 Mar 2025 21:10:55 +0000
-Message-ID: <394367.merged.1743282655@nixpkgs.nixlore.dev>
-In-Reply-To: <394367@nixpkgs.nixlore.dev>
-References: <394367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scrcpy: 3.1 -> 3.2
+Date: Sat, 29 Mar 2025 21:13:25 +0000
+Message-ID: <394355.r2727726793@nixpkgs.nixlore.dev>
+In-Reply-To: <394355@nixpkgs.nixlore.dev>
+References: <394355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394367
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394355#pullrequestreview-2727726793
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 53b2d4c9e6958e5b0db51cd4daad89bab7a91b72.
+Approved.
+
+LGTM!
+
+Reviewed-by: linuxmobile <linuxmobile@users.noreply.github.com>

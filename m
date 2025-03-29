@@ -1,51 +1,46 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/54] zeromq: backport patches for CMake 4
-Date: Sat, 29 Mar 2025 22:09:10 +0000
-Message-ID: <394444.patch.7f0fef9f3af3@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/54] libtiff: backport patches for CMake 4
+Date: Sat, 29 Mar 2025 22:09:11 +0000
+Message-ID: <394444.patch.dd7212fb9870@nixpkgs.nixlore.dev>
 In-Reply-To: <394444@nixpkgs.nixlore.dev>
 References: <394444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444/commits/7f0fef9f3af3931014408f5ad3f289ea01803c1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444/commits/dd7212fb9870e6a8549fe9883e14c7bdc1c553ec
 X-GitHub-Login: biodranik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ze/zeromq/package.nix | 16 ++++++++++++++--
- 1 file changed, 14 insertions(+), 2 deletions(-)
+ pkgs/by-name/li/libtiff/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/by-name/ze/zeromq/package.nix b/pkgs/by-name/ze/zeromq/package.nix
-index 918099c8b624..cc6869e87bc9 100644
---- a/pkgs/by-name/ze/zeromq/package.nix
-+++ b/pkgs/by-name/ze/zeromq/package.nix
-@@ -30,14 +30,26 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-q2h5y0Asad+fGB9haO4Vg7a1ffO2JSb7czzlhmT3VmI=";
-   };
- 
--  # Use proper STREQUAL instead of EQUAL to compare strings
--  # See: https://github.com/zeromq/libzmq/pull/4711
-   patches = [
-+    # Use proper STREQUAL instead of EQUAL to compare strings
-+    # See: https://github.com/zeromq/libzmq/pull/4711
-     (fetchpatch {
-       url = "https://github.com/zeromq/libzmq/pull/4711/commits/55bd6b3df06734730d3012c17bc26681e25b549d.patch";
-       hash = "sha256-/FVah+s7f1hWXv3MXkYfIiV1XAiMVDa0tmt4BQmSgmY=";
-       name = "cacheline_undefined.patch";
+diff --git a/pkgs/by-name/li/libtiff/package.nix b/pkgs/by-name/li/libtiff/package.nix
+index 77c4ab63d1bf..129c793aa4b7 100644
+--- a/pkgs/by-name/li/libtiff/package.nix
++++ b/pkgs/by-name/li/libtiff/package.nix
+@@ -75,6 +75,23 @@ stdenv.mkDerivation (finalAttrs: {
+       url = "https://gitlab.com/libtiff/libtiff/-/commit/ed141286a37f6e5ddafb5069347ff5d587e7a4e0.patch";
+       hash = "sha256-DIsk8trbHMMTrj6jP5Ae8ciRjHV4CPHdWCN+VbeFnFo=";
      })
 +
 +    # Fix the build with CMake 4.
 +    (fetchpatch {
-+      name = "zeromq-fix-cmake-4-1.patch";
-+      url = "https://github.com/zeromq/libzmq/commit/34f7fa22022bed9e0e390ed3580a1c83ac4a2834.patch";
-+      hash = "sha256-oauAZV6pThplcn2v9mQxhxlUhYgpbly0JBLYik+zoJE=";
++      name = "libtiff-cmake-4-1.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/d1279f0f9c8fee724c380523a7a6cf60c690521d.patch";
++      hash = "sha256-7EwfgG8zYwyNPIpyCYq8PSbf1TBmo4N36e96GB3wWPo=";
 +    })
 +    (fetchpatch {
-+      name = "zeromq-fix-cmake-4-2.patch";
-+      url = "https://github.com/zeromq/libzmq/commit/b91a6201307b72beb522300366aad763d19b1456.patch";
-+      hash = "sha256-FKvZi7pTUx+wLUR8Suf+pRFg8I5OHpJ93gEmTxUrmO4=";
++      name = "libtiff-cmake-4-2.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/2b6b70183d048b8f32e6b95e9aa82ed2e46ddf1f.patch";
++      hash = "sha256-fGhlm2PYxjXAyMdM8vyvgcDzzJw8YTHWFRunr+RZnOU=";
++    })
++    (fetchpatch {
++      name = "libtiff-cmake-4-3.patch";
++      url = "https://gitlab.com/libtiff/libtiff/-/commit/ff5997ea1206df2ebbbf5e30611c8a84f649a333.patch";
++      hash = "sha256-G2Q8EKOzNLh028kPYAKmoEzAbDu0tGNpnxkd3pMT96U=";
 +    })
    ];
  
-   strictDeps = true;
+   postPatch = ''

@@ -1,40 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/26] python313Packages.boto3-stubs: 1.37.21 -> 1.37.23
-Date: Sat, 29 Mar 2025 08:56:57 +0000
-Message-ID: <394230.patch.f1accaa18b7b@nixpkgs.nixlore.dev>
-In-Reply-To: <394230@nixpkgs.nixlore.dev>
-References: <394230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opnborg: 0.1.66 -> 0.1.68, add versionCheckHook, use finalAttrs pattern
+Date: Sat, 29 Mar 2025 08:56:59 +0000
+Message-ID: <394229.rc2019756632@nixpkgs.nixlore.dev>
+In-Reply-To: <394229.r2727318960@nixpkgs.nixlore.dev>
+References: <394229@nixpkgs.nixlore.dev> <394229.r2727318960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394230/commits/f1accaa18b7bc2dfe49899c9934489458caad864
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394229#discussion_r2019756632
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/monitoring/opnborg.nix b/nixos/modules/services/monitoring/opnborg.nix
+> @@ -0,0 +1,103 @@
+> +{
+> +  config,
+> +  pkgs,
+> +  lib,
+> +  ...
+> +}:
+> +with lib;
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 93e5f4783e4f..80636d58b042 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -359,7 +359,7 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.37.21";
-+  version = "1.37.23";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -367,7 +367,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-/ei6EfgS2mxPQeOwjwCaVtt1gIcQYG+fbTWCk6plncA=";
-+    hash = "sha256-AR8G2tzV7zxifsmAi5r6Thg3sPAJ2CuCCfEqhP+7OGc=";
-   };
- 
-   build-system = [ setuptools ];
+We avoid adding with lib on the top and declare each things we need correctly.

@@ -1,43 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pontos: 25.3.2 -> 25.3.3
-Date: Sat, 29 Mar 2025 10:39:02 +0000
-Message-ID: <394268.patch.67f270147c00@nixpkgs.nixlore.dev>
-In-Reply-To: <394268@nixpkgs.nixlore.dev>
-References: <394268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/dolibarr: pin php version (to 8.3)
+Date: Sat, 29 Mar 2025 10:40:59 +0000
+Message-ID: <394153.rc2019771971@nixpkgs.nixlore.dev>
+In-Reply-To: <394153.patch.605ed28375ef@nixpkgs.nixlore.dev>
+References: <394153@nixpkgs.nixlore.dev> <394153.patch.605ed28375ef@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394268/commits/67f270147c009df1e2fddfb16026ba1166a5783d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394153#discussion_r2019771971
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/greenbone/pontos/compare/refs/tags/v25.3.2...v25.3.3
+> diff --git a/nixos/modules/services/web-apps/dolibarr.nix b/nixos/modules/services/web-apps/dolibarr.nix
+> @@ -341,7 +341,7 @@ in
+>  
+>          script = ''
+>            # extract the 'main instance unique id' secret that the dolibarr installer generated for us, store it in a file for use by our own NixOS generated configuration file
+> -          ${pkgs.php}/bin/php -r "include '${cfg.stateDir}/conf.php'; file_put_contents('${cfg.stateDir}/dolibarr_main_instance_unique_id', \$dolibarr_main_instance_unique_id);"
+> +          ${lib.getExe cfg.phpPackage} -r "include '${cfg.stateDir}/conf.php'; file_put_contents('${cfg.stateDir}/dolibarr_main_instance_unique_id', \$dolibarr_main_instance_unique_id);"
 
-Changelog: https://github.com/greenbone/pontos/releases/tag/v25.3.3
----
- pkgs/development/python-modules/pontos/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pontos/default.nix b/pkgs/development/python-modules/pontos/default.nix
-index 52344a8c8e87..189720c5907b 100644
---- a/pkgs/development/python-modules/pontos/default.nix
-+++ b/pkgs/development/python-modules/pontos/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "pontos";
--  version = "25.3.2";
-+  version = "25.3.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "greenbone";
-     repo = "pontos";
-     tag = "v${version}";
--    hash = "sha256-gxmNOrvV007nSwP2TNDCnB0CPspeWMt9ohnT4u8EzPw=";
-+    hash = "sha256-jupd56zLx7tdsiklX0y8WNH0UkPeFtD/TLtzuoRefuI=";
-   };
- 
-   build-system = [ poetry-core ];
+I don't see `phpPackage` inside `cfg`, but only inside `services.phpfpm.pools.dolibarr`. Am I missing something?

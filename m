@@ -1,15 +1,34 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.lf-nvim: init at 2023-10-03
-Date: Sat, 29 Mar 2025 14:31:33 +0000
-Message-ID: <394216.merged.1743258693@nixpkgs.nixlore.dev>
-In-Reply-To: <394216@nixpkgs.nixlore.dev>
-References: <394216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tarsnap: 1.0.40 -> 1.0.41
+Date: Sat, 29 Mar 2025 14:33:47 +0000
+Message-ID: <394128.r2727388235@nixpkgs.nixlore.dev>
+In-Reply-To: <394128@nixpkgs.nixlore.dev>
+References: <394128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394216
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394128#pullrequestreview-2727388235
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d8724fc34c65ce71b1005be081609b0ccc813667.
+Approved.
+
+Looks good, `tarsnap` works.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394128`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- tarsnap
+- tarsnapper
+- tarsnapper.dist
+
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

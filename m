@@ -1,39 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.langfuse: 2.60.0 -> 2.60.2
-Date: Sat, 29 Mar 2025 23:45:08 +0000
-Message-ID: <394475.patch.7a89b6066cc7@nixpkgs.nixlore.dev>
-In-Reply-To: <394475@nixpkgs.nixlore.dev>
-References: <394475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dsview: unbreak on GCC 14, modernize
+Date: Sat, 29 Mar 2025 23:48:04 +0000
+Message-ID: <394471.c2764293543@nixpkgs.nixlore.dev>
+In-Reply-To: <394471@nixpkgs.nixlore.dev>
+References: <394471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394475/commits/7a89b6066cc727afc8cd3ea77e4be512826eb42e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394471#issuecomment-2764293543
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/langfuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
-index 5eb100fe0c75..9a184c75ec1c 100644
---- a/pkgs/development/python-modules/langfuse/default.nix
-+++ b/pkgs/development/python-modules/langfuse/default.nix
-@@ -18,14 +18,14 @@
- 
- buildPythonPackage rec {
-   pname = "langfuse";
--  version = "2.60.0";
-+  version = "2.60.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "langfuse";
-     repo = "langfuse-python";
-     tag = "v${version}";
--    hash = "sha256-POafeO7MqPnNp+kVSOCMJxV0Q6IDuEG9Kusb69dHtbo=";
-+    hash = "sha256-ipiEd03X2uyxHlcwAGL55NmF0dle4/be96MQsSt/Vvg=";
-   };
- 
-   build-system = [ poetry-core ];
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 394471`
+
+Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14150473650
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dsview
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dsview
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- dsview
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- dsview

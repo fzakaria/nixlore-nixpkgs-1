@@ -1,15 +1,19 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_mpv_0.39.0_=E2=86=92_0.40.0?=
-Date: Sat, 29 Mar 2025 19:49:21 +0000
-Message-ID: <394402.closed.1743277761@nixpkgs.nixlore.dev>
-In-Reply-To: <394402@nixpkgs.nixlore.dev>
-References: <394402@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] freetube: 0.23.2 -> 0.23.3
+Date: Sat, 29 Mar 2025 19:50:05 +0000
+Message-ID: <394422.r2727713140@nixpkgs.nixlore.dev>
+In-Reply-To: <394422@nixpkgs.nixlore.dev>
+References: <394422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394402
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394422#pullrequestreview-2727713140
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Builds and runs.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

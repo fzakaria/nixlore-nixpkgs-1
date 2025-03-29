@@ -1,15 +1,15 @@
 From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mitra: 3.19.0 -> 3.21.0
-Date: Sat, 29 Mar 2025 08:51:22 +0000
-Message-ID: <393240.merged.1743238282@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 08:51:23 +0000
+Message-ID: <393240.c2763239628@nixpkgs.nixlore.dev>
 In-Reply-To: <393240@nixpkgs.nixlore.dev>
 References: <393240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393240#issuecomment-2763239628
 X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d22750619939b26124b4fe30cb5f95c6aeed6dcd.
+Merge completed (#306934)

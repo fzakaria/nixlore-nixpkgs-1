@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ryubing: only link to sndio on linux
-Date: Sat, 29 Mar 2025 16:03:19 +0000
-Message-ID: <391541.c2763597972@nixpkgs.nixlore.dev>
-In-Reply-To: <391541@nixpkgs.nixlore.dev>
-References: <391541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rabbitmq-java-client: drop
+Date: Sat, 29 Mar 2025 16:03:47 +0000
+Message-ID: <391100.c2763598151@nixpkgs.nixlore.dev>
+In-Reply-To: <391100@nixpkgs.nixlore.dev>
+References: <391100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391541#issuecomment-2763597972
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391100#issuecomment-2763598151
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this solves a build failure I am merging. Please report if anyone has any issues.
+As it is unmaintained and so old, perhaps we should simply drop the package?

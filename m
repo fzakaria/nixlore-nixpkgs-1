@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nvtopPackages.full: 3.1.0 -> 3.2.0
-Date: Sat, 29 Mar 2025 13:32:51 +0000
-Message-ID: <394325.patch.462e6f839af1@nixpkgs.nixlore.dev>
-In-Reply-To: <394325@nixpkgs.nixlore.dev>
-References: <394325@nixpkgs.nixlore.dev>
+Subject: Re: neovim: fails checkhealth because 'modifiable' is off
+Date: Sat, 29 Mar 2025 13:39:36 +0000
+Message-ID: <394243.c2763368886@nixpkgs.nixlore.dev>
+In-Reply-To: <394243@nixpkgs.nixlore.dev>
+References: <394243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394325/commits/462e6f839af1a8a07e361e8c68017bb42f535d9f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394243#issuecomment-2763368886
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/system/nvtop/build-nvtop.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I can't replicate this when running `nvim - u NONE`.
+I think that `nvim --clean` still loads your plugins. Hence, the error you are getting is not a neovim issue but a `lspconfig`'s one (as highlighted by @pietroalbini.
 
-diff --git a/pkgs/tools/system/nvtop/build-nvtop.nix b/pkgs/tools/system/nvtop/build-nvtop.nix
-index c63e4d9a18d6..ab3217ce8385 100644
---- a/pkgs/tools/system/nvtop/build-nvtop.nix
-+++ b/pkgs/tools/system/nvtop/build-nvtop.nix
-@@ -38,13 +38,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "nvtop";
--  version = "3.1.0";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "Syllo";
-     repo = "nvtop";
-     rev = finalAttrs.version;
--    hash = "sha256-MkkBY2PR6FZnmRMqv9MWqwPWRgixfkUQW5TWJtHEzwA=";
-+    hash = "sha256-8iChT55L2NSnHg8tLIry0rgi/4966MffShE0ib+2ywc=";
-   };
- 
-   cmakeFlags = with lib.strings; [
+I will be then closing this. Feel free to re-open if I am wrong and there is an actual problem at the neovim level.
+
+EDIT: Actually, I still have no error when running `nix run nixpkgs/nixos-unstable#neovim -- --clean`.

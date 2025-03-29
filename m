@@ -1,35 +1,15 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netboot: unbreak GCC 14, modernize
-Date: Sat, 29 Mar 2025 17:22:00 +0000
-Message-ID: <394375.c2763819886@nixpkgs.nixlore.dev>
-In-Reply-To: <394375@nixpkgs.nixlore.dev>
-References: <394375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nerd-fonts: passthru patchedName
+Date: Sat, 29 Mar 2025 17:34:49 +0000
+Message-ID: <394065.c2763854296@nixpkgs.nixlore.dev>
+In-Reply-To: <394065@nixpkgs.nixlore.dev>
+References: <394065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394375#issuecomment-2763819886
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394065#issuecomment-2763854296
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 394375`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14147790056
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- netboot
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- netboot
+Hmm IIRC @rc-zb have discussed this in https://github.com/NixOS/nixpkgs/pull/354543#issuecomment-2473906627 - there are many font families that could be used in such configuration files per font package. The `patchedName` doesn't necessarily correspond to one of them, and even it it does, it might be superficially a specific one.

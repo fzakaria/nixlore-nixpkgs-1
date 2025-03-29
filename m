@@ -1,49 +1,59 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-quickfix: fix darwin build
-Date: Sat, 29 Mar 2025 17:55:20 +0000
-Message-ID: <394388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] git-quickfix: fix darwin build
+Date: Sat, 29 Mar 2025 17:55:21 +0000
+Message-ID: <394388.patch.6ba0f0a820c6@nixpkgs.nixlore.dev>
+In-Reply-To: <394388@nixpkgs.nixlore.dev>
+References: <394388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394388/commits/6ba0f0a820c614d80db5e5e474ca4e2ea883d472
 X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hydra.nixos.org/build/293150786
-
-And also clean up the old Darwin stdenv pattern.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [X] aarch64-linux
-  - [X] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [X] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/git-quickfix/default.nix             | 6 ++----
+ pkgs/top-level/all-packages.nix                             | 4 +---
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394388
-base-commit: 0a5d47a772479763996e04063aa523474e030f89
+diff --git a/pkgs/applications/version-management/git-quickfix/default.nix b/pkgs/applications/version-management/git-quickfix/default.nix
+index 332e2eb983b4..3649ffb7d400 100644
+--- a/pkgs/applications/version-management/git-quickfix/default.nix
++++ b/pkgs/applications/version-management/git-quickfix/default.nix
+@@ -6,8 +6,7 @@
+   pkg-config,
+   rustPlatform,
+   stdenv,
+-  Security,
+-  SystemConfiguration,
++  zlib,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -27,9 +26,8 @@ rustPlatform.buildRustPackage rec {
+   buildInputs =
+     [ openssl ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      Security
+-      SystemConfiguration
+       libiconv
++      zlib
+     ];
+ 
+   useFetchCargoVendor = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6a5dc5d9c62c..dd4bc00a41de 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1191,9 +1191,7 @@ with pkgs;
+ 
+   git-publish = python3Packages.callPackage ../applications/version-management/git-publish { };
+ 
+-  git-quickfix = callPackage ../applications/version-management/git-quickfix {
+-    inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+-  };
++  git-quickfix = callPackage ../applications/version-management/git-quickfix { };
+ 
+   git-recent = callPackage ../applications/version-management/git-recent {
+     util-linux = if stdenv.hostPlatform.isLinux then util-linuxMinimal else util-linux;

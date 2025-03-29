@@ -1,103 +1,77 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] pulumiPackages.pulumi-aws-native: 0.38.0 -> 1.34.0
-Date: Sat, 29 Mar 2025 01:59:46 +0000
-Message-ID: <394166.patch.e37dc4cf93d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] pulumiPackages.pulumi-azure-native: 2.13.0 -> 3.8.0
+Date: Sat, 29 Mar 2025 01:59:47 +0000
+Message-ID: <394166.patch.04d3ec80497a@nixpkgs.nixlore.dev>
 In-Reply-To: <394166@nixpkgs.nixlore.dev>
 References: <394166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166/commits/e37dc4cf93d034aa6c60743a50e2ec6e676cb39e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166/commits/04d3ec80497aad51f4fa1e7403d63ef8e5ca9066
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plugins/pulumi-aws-native/docs.json       |   4 +
- .../plugins/pulumi-aws-native/package.nix     | 131 +++++++++++++++---
- .../plugins/pulumi-aws-native/update-docs.py  |  79 +++++++++++
- .../pulumi-aws-native/default.nix             |  51 +++++++
+ .../plugins/pulumi-azure-native/package.nix   | 139 ++++++++++++++----
+ .../pulumi-azure-native/default.nix           |  51 +++++++
  pkgs/top-level/python-packages.nix            |   2 +-
- 5 files changed, 246 insertions(+), 21 deletions(-)
- create mode 100644 pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/docs.json
- create mode 100644 pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/update-docs.py
- create mode 100644 pkgs/development/python-modules/pulumi-aws-native/default.nix
+ 3 files changed, 165 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pulumi-azure-native/default.nix
 
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/docs.json b/pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/docs.json
-new file mode 100644
-index 000000000000..e338cb314d69
---- /dev/null
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/docs.json
-@@ -0,0 +1,4 @@
-+{
-+  "url": "https://github.com/cdklabs/awscdk-service-spec/raw/4e8554eaccf27137ca2c0d40403ea30f170977dc/sources/CloudFormationDocumentation/CloudFormationDocumentation.json",
-+  "hash": "sha256-La1T518SwNa8NtalH4t6ZCYNb1jREzKp/HKtXemU4HQ="
-+}
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/package.nix
-index af57f166b702..3aada685cda9 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/package.nix
-@@ -1,39 +1,130 @@
+diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-azure-native/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-azure-native/package.nix
+index 75356bff0221..0cdbb04da8e2 100644
+--- a/pkgs/by-name/pu/pulumi/plugins/pulumi-azure-native/package.nix
++++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-azure-native/package.nix
+@@ -1,44 +1,131 @@
  {
    lib,
 -  mkPulumiPackage,
-+  fetchurl,
 +  fetchFromGitHub,
 +  buildGoModule,
 +  buildPackages,
 +  python3Packages,
 +  testResourceSchema,
 +  pulumi,
-+  pulumi-go,
 +  pulumi-nodejs,
 +  pulumi-python,
-+  pulumi-aws-native,
++  pulumi-azure-native,
 +  nix-update-script,
-+  writers,
-+  _experimental-update-script-combinators,
  }:
 -mkPulumiPackage rec {
 -  owner = "pulumi";
--  repo = "pulumi-aws-native";
--  version = "0.38.0";
+-  repo = "pulumi-azure-native";
+-  version = "2.13.0";
 -  rev = "v${version}";
--  hash = "sha256-v7jNPCrjtfi9KYD4RhiphMIpV23g/CBV/sKPBkMulu0=";
--  vendorHash = "sha256-Yu9tNakwXWYdrjzI6/MFRzVBhJAEOjsmq9iBAQlR0AI=";
--  cmdGen = "pulumi-gen-aws-native";
--  cmdRes = "pulumi-resource-aws-native";
+-  hash = "sha256-YyJxACeXyY7hZkTbLXT/ASNWa1uv9h3cvPoItR183fU=";
+-  vendorHash = "sha256-20wHbNE/fenxP9wgTSzAnx6b1UYlw4i1fi6SesTs0sc=";
+-  cmdGen = "pulumi-gen-azure-native";
+-  cmdRes = "pulumi-resource-azure-native";
 -  extraLdflags = [
--    "-X github.com/pulumi/${repo}/provider/pkg/version.Version=v${version}"
+-    "-X github.com/pulumi/${repo}/v2/provider/pkg/version.Version=${version}"
 +buildGoModule rec {
-+  pname = "pulumi-aws-native";
-+  version = "1.34.0";
++  pname = "pulumi-azure-native";
++  version = "3.8.0";
 +
 +  outputs = [
 +    "out"
 +    "sdk"
-   ];
- 
--  fetchSubmodules = true;
--  postConfigure = ''
--    pushd ..
++  ];
++
 +  src = fetchFromGitHub {
 +    owner = "pulumi";
-+    repo = "pulumi-aws-native";
++    repo = "pulumi-azure-native";
 +    tag = "v${version}";
-+    hash = "sha256-0X9DVTmMEojv85h8mXy+/R/dxMVqZGff5qoTtq9ombk=";
++    hash = "sha256-7LHzTFBGXamAWq8uMeDE7O19yx/jNmhmLaWPBmwIsrk=";
 +    fetchSubmodules = true;
 +  };
 +
-+  # From $src/.docs.version file. Automatically updated by updateScript.
-+  cloudFormationDocumentation = fetchurl (lib.importJSON ./docs.json);
-+
 +  sourceRoot = "${src.name}/provider";
 +
-+  vendorHash = "sha256-A54jvbaZo+SzGV1LWBQo7D1DX4RJmqjuNkZVXjHbgbU=";
- 
--    ${cmdGen} schema aws-cloudformation-schema ${version}
++  vendorHash = "sha256-JPkgwhOgyrfWZaEzs6FpN54OhnbJjNQqwrDGFqrK9FY=";
++
 +  nativeBuildInputs = [
 +    pulumi
-+    pulumi-go
 +    pulumi-nodejs
 +    pulumi-python
 +  ];
@@ -105,24 +79,30 @@ index af57f166b702..3aada685cda9 100644
 +  ldflags = [
 +    "-s"
 +    "-w"
-+    "-X=github.com/pulumi/pulumi-aws-native/provider/pkg/version.Version=${version}"
++    "-X=github.com/pulumi/pulumi-azure-native/v2/provider/pkg/version.Version=${version}"
 +  ];
 +
 +  checkFlags = [
 +    # Skip integration tests.
-+    # https://github.com/pulumi/pulumi-aws-native/blob/87838177749c7491e562f074b943b8e9434309c1/provider/pkg/provider/provider_2e2_test.go#L84
++    # https://github.com/pulumi/pulumi-azure-native/blob/ef5931469519463ce7053e34b40fa6e969bd0302/provider/pkg/provider/provider_e2e_test.go#L149
 +    "-short"
-+    # Requires pulumi and pulumi-language-yaml.
-+    "-skip=^TestE2eSnapshots$"
++    # Also an integration test, but not marked with t.Short.
++    # https://github.com/pulumi/pulumi-azure-native/blame/4b50bddc5be536b3bd359cbcc7925ff59ded2a12/provider/pkg/provider/provider_parameterize_test.go#L336
++    "-skip=^TestParameterizePackageAdd$"
 +  ];
 +
 +  excludedPackages = [
-+    "cmd/pulumi-gen-aws-native"
-+    "tools/ref-parser"
-+  ];
++    "cmd/pulumi-gen-azure-native"
+   ];
+-  postConfigure = ''
+-    pushd ..
  
+-    chmod +w . provider/cmd/${cmdRes} sdk/
+-    chmod -R +w reports/ versions/
+-    mkdir bin
+-    ${cmdGen} schema ${version}
 +  codegen = buildPackages.buildGoModule {
-+    pname = "pulumi-gen-aws-native";
++    pname = "pulumi-gen-azure-native";
 +    inherit
 +      src
 +      version
@@ -130,54 +110,67 @@ index af57f166b702..3aada685cda9 100644
 +      vendorHash
 +      ldflags
 +      ;
-+    subPackages = [ "cmd/pulumi-gen-aws-native" ];
++    # https://github.com/pulumi/pulumi-azure-native/blob/ef5931469519463ce7053e34b40fa6e969bd0302/Makefile#L314
++    postConfigure = ''
++      pushd ..
++      cp -T \
++        "versions/v''${version%%.*}.yaml" \
++        provider/pkg/versionLookup/default-versions.yaml
++      popd
++    '';
++    subPackages = [ "cmd/pulumi-gen-azure-native" ];
 +  };
-+
+ 
+-    cp bin/schema-full.json provider/cmd/${cmdRes}
+-    cp bin/metadata-compact.json provider/cmd/${cmdRes}
 +  postUnpack = ''
 +    chmod -R +w "$sourceRoot"/..
-+    mkdir "$sourceRoot"/../aws-cloudformation-docs
-+    cp -T "$cloudFormationDocumentation" "$sourceRoot"/../aws-cloudformation-docs/CloudFormationDocumentation.json
 +  '';
-+
-+  # https://github.com/pulumi/pulumi-aws-native/blob/87838177749c7491e562f074b943b8e9434309c1/Makefile#L70
+ 
++  # https://github.com/pulumi/pulumi-azure-native/blob/ef5931469519463ce7053e34b40fa6e969bd0302/Makefile#L308
 +  postConfigure = ''
 +    pushd ..
-+    "$codegen"/bin/pulumi-gen-aws-native \
-+      -schema-folder aws-cloudformation-schema \
-+      -version "$version" \
-+      -metadata-folder meta \
-+      schema
++    rm provider/cmd/pulumi-resource-azure-native/schema.json
++    "$codegen"/bin/pulumi-gen-azure-native schema
++    cp -t provider/cmd/pulumi-resource-azure-native \
++      bin/schema-full.json bin/metadata-compact.json
++    cp -T \
++      "versions/v''${version%%.*}.yaml" \
++      provider/pkg/versionLookup/default-versions.yaml
      popd
-   '';
++  '';
  
+-    VERSION=v${version} go generate cmd/${cmdRes}/main.go
 +  postInstall = ''
-+    for lang in go nodejs python; do
-+      pulumi package gen-sdk cmd/pulumi-resource-aws-native/schema.json \
++    pushd ..
++    "$codegen"/bin/pulumi-gen-azure-native go
++    mkdir -p "$sdk/go"
++    cp -r -T "sdk/pulumi-azure-native-sdk" "$sdk/go"
++    for lang in nodejs python; do
++      pulumi package gen-sdk bin/schema-full.json \
 +        --language "$lang" --version "$version" --out "$sdk"
 +    done
++    popd
 +    cp -t "$sdk/python" ../README.md
-+  '';
+   '';
+-  fetchSubmodules = true;
 +
    __darwinAllowLocalNetworking = true;
- 
 -  meta = with lib; {
--    description = "Native AWS Pulumi Provider";
+-    description = "Native Azure Pulumi Provider";
++
 +  passthru.tests.schema = testResourceSchema {
-+    package = pulumi-aws-native;
-+    version = null;
++    package = pulumi-azure-native;
 +  };
 +
-+  passthru.sdks.python = python3Packages.pulumi-aws-native;
++  passthru.sdks.python = python3Packages.pulumi-azure-native;
 +
-+  passthru.updateScript = _experimental-update-script-combinators.sequence [
-+    (nix-update-script { extraArgs = [ "--version-regex=v(.*)" ]; })
-+    (writers.writePython3 "pulumi-aws-native-update-docs" { } ./update-docs.py)
-+  ];
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-+    description = "Native Pulumi package for creating and managing Amazon Web Services (AWS) resources";
-     mainProgram = "pulumi-resource-aws-native";
-     homepage = "https://github.com/pulumi/pulumi-aws-native";
++    description = "Native Pulumi package for creating and managing Azure resources";
+     mainProgram = "pulumi-resource-azure-native";
+     homepage = "https://github.com/pulumi/pulumi-azure-native";
 -    license = licenses.asl20;
 -    maintainers = with maintainers; [
 +    license = lib.licenses.asl20;
@@ -188,96 +181,11 @@ index af57f166b702..3aada685cda9 100644
      ];
    };
  }
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/update-docs.py b/pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/update-docs.py
+diff --git a/pkgs/development/python-modules/pulumi-azure-native/default.nix b/pkgs/development/python-modules/pulumi-azure-native/default.nix
 new file mode 100644
-index 000000000000..3e1c9da571a0
+index 000000000000..aa8e604e4f08
 --- /dev/null
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-aws-native/update-docs.py
-@@ -0,0 +1,79 @@
-+import json
-+import pathlib
-+import subprocess
-+import tempfile
-+import urllib.request
-+
-+nixpkgs_path = pathlib.Path(
-+    subprocess.run(
-+        [
-+            "git",
-+            "rev-parse",
-+            "--show-toplevel",
-+        ],
-+        stdout=subprocess.PIPE,
-+        text=True,
-+        check=True,
-+    ).stdout.rstrip()
-+)
-+
-+with tempfile.TemporaryDirectory() as work_dir:
-+    result_path = pathlib.Path(work_dir) / "result"
-+    subprocess.run(
-+        [
-+            "nix",
-+            "--extra-experimental-features",
-+            "nix-command flakes",
-+            "build",
-+            "--out-link",
-+            str(result_path),
-+            "--file",
-+            str(nixpkgs_path),
-+            "pulumiPackages.pulumi-aws-native.src",
-+        ],
-+        check=True,
-+    )
-+    docs_version = (result_path / ".docs.version").read_text().rstrip()
-+
-+assert len(docs_version) == 40  # Git SHA1
-+
-+docs_url = (
-+    f"https://github.com/cdklabs/awscdk-service-spec/raw/{docs_version}"
-+    "/sources/CloudFormationDocumentation/CloudFormationDocumentation.json"
-+)
-+
-+with tempfile.NamedTemporaryFile(mode="wb") as t:
-+    urllib.request.urlretrieve(docs_url, t.name)
-+    docs_hash = subprocess.run(
-+        [
-+            "nix",
-+            "--extra-experimental-features",
-+            "nix-command",
-+            "hash",
-+            "file",
-+            "--",
-+            t.name,
-+        ],
-+        stdout=subprocess.PIPE,
-+        text=True,
-+        check=True,
-+    ).stdout.rstrip()
-+
-+docs_path = pathlib.Path(
-+    "pkgs",
-+    "by-name",
-+    "pu",
-+    "pulumi",
-+    "plugins",
-+    "pulumi-aws-native",
-+    "docs.json",
-+)
-+
-+fetchurl_args = {
-+    "url": docs_url,
-+    "hash": docs_hash,
-+}
-+
-+(nixpkgs_path / docs_path).write_text(
-+    json.dumps(fetchurl_args, indent=2) + "\n"
-+)
-diff --git a/pkgs/development/python-modules/pulumi-aws-native/default.nix b/pkgs/development/python-modules/pulumi-aws-native/default.nix
-new file mode 100644
-index 000000000000..885f7b672628
---- /dev/null
-+++ b/pkgs/development/python-modules/pulumi-aws-native/default.nix
++++ b/pkgs/development/python-modules/pulumi-azure-native/default.nix
 @@ -0,0 +1,51 @@
 +{
 +  lib,
@@ -291,12 +199,12 @@ index 000000000000..885f7b672628
 +  typing-extensions,
 +}:
 +let
-+  inherit (pulumiPackages) pulumi-aws-native;
-+  src = pulumi-aws-native.sdk;
++  inherit (pulumiPackages) pulumi-azure-native;
++  src = pulumi-azure-native.sdk;
 +  sourceRoot = "${src.name}-sdk/python";
 +in
 +buildPythonPackage {
-+  inherit (pulumi-aws-native) pname version;
++  inherit (pulumi-azure-native) pname version;
 +  inherit src sourceRoot;
 +
 +  outputs = [
@@ -317,11 +225,11 @@ index 000000000000..885f7b672628
 +  ]
 +  ++ lib.optional (pythonOlder "3.11") typing-extensions;
 +
-+  pythonImportsCheck = [ "pulumi_aws_native" ];
++  pythonImportsCheck = [ "pulumi_azure_native" ];
 +
 +  meta = {
-+    description = "Native Pulumi package for creating and managing Amazon Web Services (AWS) resources";
-+    homepage = "https://github.com/pulumi/pulumi-aws-native";
++    description = "Native Pulumi package for creating and managing Azure resources";
++    homepage = "https://github.com/pulumi/pulumi-azure-native";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
 +      veehaitch
@@ -331,15 +239,15 @@ index 000000000000..885f7b672628
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3a8500b0412d..87d00ef729ac 100644
+index 87d00ef729ac..28f6b89ca8e1 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12316,7 +12316,7 @@ self: super: with self; {
+@@ -12318,7 +12318,7 @@ self: super: with self; {
  
-   pulumi-aws = callPackage ../development/python-modules/pulumi-aws { };
+   pulumi-aws-native = callPackage ../development/python-modules/pulumi-aws-native { };
  
--  pulumi-aws-native = pkgs.pulumiPackages.pulumi-aws-native.sdks.python;
-+  pulumi-aws-native = callPackage ../development/python-modules/pulumi-aws-native { };
+-  pulumi-azure-native = pkgs.pulumiPackages.pulumi-azure-native.sdks.python;
++  pulumi-azure-native = callPackage ../development/python-modules/pulumi-azure-native { };
  
-   pulumi-azure-native = pkgs.pulumiPackages.pulumi-azure-native.sdks.python;
+   pulumi-command = pkgs.pulumiPackages.pulumi-command.sdks.python;
  

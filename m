@@ -1,42 +1,47 @@
-From: "ivann" <ivann@0xf.re>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] watchyourlan: 2.0.4 -> 2.1.1
-Date: Sat, 29 Mar 2025 08:54:08 +0000
-Message-ID: <394228.patch.26dfb38162d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] watchyourlan: add changelog to meta
+Date: Sat, 29 Mar 2025 08:54:09 +0000
+Message-ID: <394228.patch.31043e2bdef6@nixpkgs.nixlore.dev>
 In-Reply-To: <394228@nixpkgs.nixlore.dev>
 References: <394228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394228/commits/26dfb38162d4df4ff42fc3ac1c15a9406e18aae0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394228/commits/31043e2bdef603ee1bb9fb78ed9230f905b518f1
 X-GitHub-Login: iv-nn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/watchyourlan/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/wa/watchyourlan/package.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/wa/watchyourlan/package.nix b/pkgs/by-name/wa/watchyourlan/package.nix
-index f7ab4f9022c6..1246a57afd7e 100644
+index 1246a57afd7e..5cf2e91c4d53 100644
 --- a/pkgs/by-name/wa/watchyourlan/package.nix
 +++ b/pkgs/by-name/wa/watchyourlan/package.nix
-@@ -7,16 +7,16 @@
+@@ -5,6 +5,7 @@
+   lib,
+   arp-scan,
  }:
++
  buildGoModule rec {
    pname = "watchyourlan";
--  version = "2.0.4";
-+  version = "2.1.1";
- 
+   version = "2.1.1";
+@@ -12,7 +13,7 @@ buildGoModule rec {
    src = fetchFromGitHub {
      owner = "aceberg";
      repo = "WatchYourLAN";
-     rev = version;
--    hash = "sha256-nJYDGCkT8vCkxySLONG3OkWVkaBqXqSFgd7N1TTMAf4=";
-+    hash = "sha256-xiwDcqEfuNuqNQO2wtJ2XK0mPf91C1bapEqKKmKxw4c=";
+-    rev = version;
++    tag = version;
+     hash = "sha256-xiwDcqEfuNuqNQO2wtJ2XK0mPf91C1bapEqKKmKxw4c=";
    };
  
--  vendorHash = "sha256-urSFoFkYllV+bsKIRV/azkbL30mbGeciYR7jy/fOE/w=";
-+  vendorHash = "sha256-NUv90wq3nFHDtfk3BitwJ3ZfciPESUIDzS5S/6zafEQ=";
- 
-   ldflags = [
-     "-s"
+@@ -33,6 +34,7 @@ buildGoModule rec {
+   meta = {
+     description = "Lightweight network IP scanner with web GUI";
+     homepage = "https://github.com/aceberg/WatchYourLAN";
++    changelog = "https://github.com/aceberg/WatchYourLAN/releases/tag/${src.tag}";
+     license = lib.licenses.mit;
+     mainProgram = "WatchYourLAN";
+     maintainers = [ lib.maintainers.iv-nn ];

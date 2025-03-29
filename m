@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bmake: 20250125 -> 20250308
-Date: Sat, 29 Mar 2025 19:46:27 +0000
-Message-ID: <387900.merged.1743277587@nixpkgs.nixlore.dev>
-In-Reply-To: <387900@nixpkgs.nixlore.dev>
-References: <387900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nginxModules.njs: Fix build, 0.8.7 -> 0.8.9
+Date: Sat, 29 Mar 2025 22:39:49 +0000
+Message-ID: <387639.rc2019993632@nixpkgs.nixlore.dev>
+In-Reply-To: <387639.patch.a907e4e08e29@nixpkgs.nixlore.dev>
+References: <387639@nixpkgs.nixlore.dev> <387639.patch.a907e4e08e29@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387900
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387639#discussion_r2019993632
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6c304743d87400de716ff23aaa34080005abae56.
+> diff --git a/pkgs/servers/http/nginx/modules.nix b/pkgs/servers/http/nginx/modules.nix
+> @@ -518,17 +519,19 @@ let self = {
+> [...]
+>        chmod -R u+rwX,go+rX "$NJS_SOURCE_DIR"
+> -      export configureFlags="''${configureFlags/"${src}"/"$NJS_SOURCE_DIR/nginx"}"
+> +      export configureFlags="''${configureFlags/"${src}"/"$NJS_SOURCE_DIR/nginx"} --with-ld-opt='-lz'"
+>        unset NJS_SOURCE_DIR
+>      '';
+>  
+> -    inputs = [ which ];
+> +    inputs = [ which zlib ];
+
+The `quickjs` package seems to be required as well.

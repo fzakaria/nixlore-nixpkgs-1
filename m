@@ -1,66 +1,49 @@
-From: "3JlOy_PYCCKUI" <3jl0y_pycckui@riseup.net>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-purescript: init
-Date: Sat, 29 Mar 2025 17:18:43 +0000
-Message-ID: <394377.patch.ed26f35f7789@nixpkgs.nixlore.dev>
-In-Reply-To: <394377@nixpkgs.nixlore.dev>
-References: <394377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yabridge: revert workaround for wine 9.5
+Date: Sat, 29 Mar 2025 17:19:39 +0000
+Message-ID: <394378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394377/commits/ed26f35f778942f9941e500796fc4c1bf4105ff7
-X-GitHub-Login: 3JlOy-PYCCKUi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394378
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
- .../tree-sitter/grammars/tree-sitter-purescript.json | 12 ++++++++++++
- .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
- 3 files changed, 17 insertions(+)
- create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-purescript.json
+This reverts commit aa263fc8a00458a08837f7c8753f9c485becaf85 and fixes #393868.
 
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-index 070dc6279edb..879f118f2cd7 100644
---- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
-@@ -77,6 +77,7 @@
-   tree-sitter-prisma = lib.importJSON ./tree-sitter-prisma.json;
-   tree-sitter-proto = lib.importJSON ./tree-sitter-proto.json;
-   tree-sitter-pug = lib.importJSON ./tree-sitter-pug.json;
-+  tree-sitter-purescript = lib.importJSON ./tree-sitter-purescript.json;
-   tree-sitter-python = lib.importJSON ./tree-sitter-python.json;
-   tree-sitter-ql = lib.importJSON ./tree-sitter-ql.json;
-   tree-sitter-ql-dbscheme = lib.importJSON ./tree-sitter-ql-dbscheme.json;
-diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-purescript.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-purescript.json
-new file mode 100644
-index 000000000000..86aee36065e9
---- /dev/null
-+++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-purescript.json
-@@ -0,0 +1,12 @@
-+{
-+  "url": "https://github.com/postsolar/tree-sitter-purescript",
-+  "rev": "daf9b3e2be18b0b2996a1281f7783e0d041d8b80",
-+  "date": "2024-02-26T10:32:18+02:00",
-+  "path": "/nix/store/2vxvsy2jik7kxnjrqz44c93bsfmch313-tree-sitter-purescript",
-+  "sha256": "0vpfz8kpb3i7g413j0hsbka1n7v1amr68n9wswjrazgld4brd3br",
-+  "hash": "sha256-eY2WF2n0fZUl1zxZZHJVYR8b1FwaAjkCeSeOdSf67m4=",
-+  "fetchLFS": false,
-+  "fetchSubmodules": false,
-+  "deepClone": false,
-+  "leaveDotGit": false
-+}
-diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
-index 1ebdd083b0b5..e741315eb551 100644
---- a/pkgs/development/tools/parsing/tree-sitter/update.nix
-+++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
-@@ -388,6 +388,10 @@ let
-       orga = "victorhqc";
-       repo = "tree-sitter-prisma";
-     };
-+    "tree-sitter-purescript" = {
-+      orga = "postsolar";
-+      repo = "tree-sitter-purescript";
-+    };
-     "tree-sitter-org-nvim" = {
-       orga = "milisims";
-       repo = "tree-sitter-org";
+It was intended to workaround issues introduced in wine staging 9.5, but is now causing issues with wine staging 10.2+ which has folded `wine64` into `wine`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394378
+base-commit: aa119b5484fe9ca58dc72a259a1112d0b3076ffd

@@ -1,47 +1,106 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.monica: migrate to runTest
-Date: Sat, 29 Mar 2025 20:48:29 +0000
-Message-ID: <394427@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.monica: migrate to runTest
+Date: Sat, 29 Mar 2025 20:48:30 +0000
+Message-ID: <394427.patch.e90d9be0a3c7@nixpkgs.nixlore.dev>
+In-Reply-To: <394427@nixpkgs.nixlore.dev>
+References: <394427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394427/commits/e90d9be0a3c7f3adc051bd1fb31b3487a1f2be84
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix       |  2 +-
+ nixos/tests/web-apps/monica.nix | 64 ++++++++++++++++-----------------
+ 2 files changed, 32 insertions(+), 34 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394427
-base-commit: 7f7d00885f97b66f996ba2569b6c19ce1195c82e
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 473cfb4c3062..b903c446a6a0 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -725,7 +725,7 @@ in {
+   mollysocket = handleTest ./mollysocket.nix { };
+   monado = handleTest ./monado.nix {};
+   monetdb = handleTest ./monetdb.nix {};
+-  monica = handleTest ./web-apps/monica.nix {};
++  monica = runTest ./web-apps/monica.nix;
+   mongodb = runTest ./mongodb.nix;
+   mongodb-ce = runTest ({ config, ... }: {
+     imports = [ ./mongodb.nix ];
+diff --git a/nixos/tests/web-apps/monica.nix b/nixos/tests/web-apps/monica.nix
+index bb770828d5f7..9b1995d393d3 100644
+--- a/nixos/tests/web-apps/monica.nix
++++ b/nixos/tests/web-apps/monica.nix
+@@ -1,37 +1,35 @@
+-import ../make-test-python.nix (
+-  { pkgs, ... }:
+-  let
+-    cert = pkgs.runCommand "selfSignedCerts" { nativeBuildInputs = [ pkgs.openssl ]; } ''
+-      openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -subj '/CN=localhost' -days 36500
+-      mkdir -p $out
+-      cp key.pem cert.pem $out
+-    '';
+-  in
+-  {
+-    name = "monica";
++{ pkgs, ... }:
++let
++  cert = pkgs.runCommand "selfSignedCerts" { nativeBuildInputs = [ pkgs.openssl ]; } ''
++    openssl req -x509 -newkey rsa:4096 -keyout key.pem -out cert.pem -nodes -subj '/CN=localhost' -days 36500
++    mkdir -p $out
++    cp key.pem cert.pem $out
++  '';
++in
++{
++  name = "monica";
+ 
+-    nodes = {
+-      machine =
+-        { pkgs, ... }:
+-        {
+-          services.monica = {
+-            enable = true;
+-            hostname = "localhost";
+-            appKeyFile = "${pkgs.writeText "keyfile" "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}";
+-            nginx = {
+-              forceSSL = true;
+-              sslCertificate = "${cert}/cert.pem";
+-              sslCertificateKey = "${cert}/key.pem";
+-            };
++  nodes = {
++    machine =
++      { pkgs, ... }:
++      {
++        services.monica = {
++          enable = true;
++          hostname = "localhost";
++          appKeyFile = "${pkgs.writeText "keyfile" "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}";
++          nginx = {
++            forceSSL = true;
++            sslCertificate = "${cert}/cert.pem";
++            sslCertificateKey = "${cert}/key.pem";
+           };
+         };
+-    };
++      };
++  };
+ 
+-    testScript = ''
+-      start_all()
+-      machine.wait_for_unit("monica-setup.service")
+-      machine.wait_for_open_port(443)
+-      machine.succeed("curl -k --fail https://localhost", timeout=10)
+-    '';
+-  }
+-)
++  testScript = ''
++    start_all()
++    machine.wait_for_unit("monica-setup.service")
++    machine.wait_for_open_port(443)
++    machine.succeed("curl -k --fail https://localhost", timeout=10)
++  '';
++}

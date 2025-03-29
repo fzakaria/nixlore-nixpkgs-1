@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "austinbutler" <austinbutler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textnets: 0.9.5 -> 0.10.3
-Date: Sat, 29 Mar 2025 22:45:37 +0000
-Message-ID: <393993.c2764271164@nixpkgs.nixlore.dev>
-In-Reply-To: <393993@nixpkgs.nixlore.dev>
-References: <393993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] authenticator: 4.5.0 -> 4.6.0
+Date: Sat, 29 Mar 2025 22:48:09 +0000
+Message-ID: <393579.c2764271821@nixpkgs.nixlore.dev>
+In-Reply-To: <393579@nixpkgs.nixlore.dev>
+References: <393579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393993#issuecomment-2764271164
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393579#issuecomment-2764271821
+X-GitHub-Login: austinbutler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,36 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393993`
+Command: `nixpkgs-review pr 393579`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :x: 1 package failed to build:
 
-- python312Packages.textnets
-- python312Packages.textnets.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.textnets
-- python312Packages.textnets.dist
-
----
-### `x86_64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.textnets
-- python312Packages.textnets.dist
-
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- python312Packages.textnets
-- python312Packages.textnets.dist
+- authenticator

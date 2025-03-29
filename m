@@ -1,35 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "bhankas" <bhankas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.compressed-rtf: 1.0.6-unstable-2023-10-15 -> 1.0.7
-Date: Sat, 29 Mar 2025 10:41:18 +0000
-Message-ID: <394257.c2763288898@nixpkgs.nixlore.dev>
-In-Reply-To: <394257@nixpkgs.nixlore.dev>
-References: <394257@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_workout-tracker:_2.1.1_=E2=86=92_2.2.0?=
+Date: Sat, 29 Mar 2025 10:50:14 +0000
+Message-ID: <394255.c2763292175@nixpkgs.nixlore.dev>
+In-Reply-To: <394255@nixpkgs.nixlore.dev>
+References: <394255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394257#issuecomment-2763288898
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394255#issuecomment-2763292175
+X-GitHub-Login: bhankas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394257`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- open-webui
-- open-webui.dist
-- python312Packages.compressed-rtf
-- python312Packages.compressed-rtf.dist
-- python312Packages.extract-msg
-- python312Packages.extract-msg.dist
-- python313Packages.compressed-rtf
-- python313Packages.compressed-rtf.dist
-- python313Packages.extract-msg
-- python313Packages.extract-msg.dist
+@NixOS/nixpkgs-merge-bot merge

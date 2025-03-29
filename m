@@ -1,107 +1,46 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.node-red: migrate to runTest
-Date: Sat, 29 Mar 2025 23:23:54 +0000
-Message-ID: <394465.patch.04456442cc59@nixpkgs.nixlore.dev>
-In-Reply-To: <394465@nixpkgs.nixlore.dev>
-References: <394465@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] syncthing: Add missing nixosTests to passthru.tests
+Date: Sat, 29 Mar 2025 23:25:12 +0000
+Message-ID: <394466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394465/commits/04456442cc59bc259980efdc3cc260b7ac349262
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394466
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #386873
----
- nixos/tests/all-tests.nix |  2 +-
- nixos/tests/node-red.nix  | 64 +++++++++++++++++++--------------------
- 2 files changed, 32 insertions(+), 34 deletions(-)
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index f459cf4611d2..d6623d29ae12 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -846,7 +846,7 @@ in {
-   };
-   nixpkgs = pkgs.callPackage ../modules/misc/nixpkgs/test.nix { inherit evalMinimalConfig; };
-   nixseparatedebuginfod = handleTest ./nixseparatedebuginfod.nix {};
--  node-red = handleTest ./node-red.nix {};
-+  node-red = runTest ./node-red.nix;
-   nomad = runTest ./nomad.nix;
-   non-default-filesystems = handleTest ./non-default-filesystems.nix {};
-   non-switchable-system = runTest ./non-switchable-system.nix;
-diff --git a/nixos/tests/node-red.nix b/nixos/tests/node-red.nix
-index bb95246367c8..7361c6e884ed 100644
---- a/nixos/tests/node-red.nix
-+++ b/nixos/tests/node-red.nix
-@@ -1,38 +1,36 @@
--import ./make-test-python.nix (
--  { pkgs, ... }:
--  {
--    name = "nodered";
--    meta = with pkgs.lib.maintainers; {
--      maintainers = [ matthewcroughan ];
--    };
-+{ pkgs, ... }:
-+{
-+  name = "nodered";
-+  meta = with pkgs.lib.maintainers; {
-+    maintainers = [ matthewcroughan ];
-+  };
- 
--    nodes = {
--      client =
--        { config, pkgs, ... }:
--        {
--          environment.systemPackages = [ pkgs.curl ];
-+  nodes = {
-+    client =
-+      { config, pkgs, ... }:
-+      {
-+        environment.systemPackages = [ pkgs.curl ];
-+      };
-+    nodered =
-+      { config, pkgs, ... }:
-+      {
-+        services.node-red = {
-+          enable = true;
-+          openFirewall = true;
-         };
--      nodered =
--        { config, pkgs, ... }:
--        {
--          services.node-red = {
--            enable = true;
--            openFirewall = true;
--          };
--        };
--    };
-+      };
-+  };
- 
--    testScript = ''
--      start_all()
--      nodered.wait_for_unit("node-red.service")
--      nodered.wait_for_open_port(1880)
-+  testScript = ''
-+    start_all()
-+    nodered.wait_for_unit("node-red.service")
-+    nodered.wait_for_open_port(1880)
- 
--      client.wait_for_unit("multi-user.target")
-+    client.wait_for_unit("multi-user.target")
- 
--      with subtest("Check that the Node-RED webserver can be reached."):
--          assert "<title>Node-RED</title>" in client.succeed(
--              "curl -sSf http:/nodered:1880/ | grep title"
--          )
--    '';
--  }
--)
-+    with subtest("Check that the Node-RED webserver can be reached."):
-+        assert "<title>Node-RED</title>" in client.succeed(
-+            "curl -sSf http:/nodered:1880/ | grep title"
-+        )
-+  '';
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394466
+base-commit: c9947f03d16c5a62e8b26302876b36c5a585af0a

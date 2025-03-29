@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_gnunet_0.23.1_=E2=86=92_0.24.0?=
-Date: Sat, 29 Mar 2025 15:52:19 +0000
-Message-ID: <393679.closed.1743263539@nixpkgs.nixlore.dev>
-In-Reply-To: <393679@nixpkgs.nixlore.dev>
-References: <393679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frr: 10.2.1 -> 10.3
+Date: Sat, 29 Mar 2025 15:57:36 +0000
+Message-ID: <393784.r2727411420@nixpkgs.nixlore.dev>
+In-Reply-To: <393784@nixpkgs.nixlore.dev>
+References: <393784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393679
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393784#pullrequestreview-2727411420
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

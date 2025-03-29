@@ -1,32 +1,23 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: judy (timestamps in manpages)
-Date: Sat, 29 Mar 2025 18:34:19 +0000
-Message-ID: <393660.c2764017379@nixpkgs.nixlore.dev>
-In-Reply-To: <393660@nixpkgs.nixlore.dev>
-References: <393660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] code-cursor: 0.45.14 -> 0.47.8
+Date: Sat, 29 Mar 2025 18:41:37 +0000
+Message-ID: <393609.c2764040874@nixpkgs.nixlore.dev>
+In-Reply-To: <393609@nixpkgs.nixlore.dev>
+References: <393609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393660#issuecomment-2764017379
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393609#issuecomment-2764040874
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @raboof here is my exploration on this issue and possible solution:
- 
-diffoscope output:
-```diff
--.\" Auto-translated to nroff -man from ext/JudySL_funcs_3.htm by ../tool/jhton at Thu Mar 13 18:30:04 2025
-+.\" Auto-translated to nroff -man from ext/JudySL_funcs_3.htm by ../tool/jhton at Sat Mar 29 16:50:18 2025
-```
-source:
-```sh
-# tool/jhton.c
-(void) time(&currtime);
-(void) printf(".\\\" Auto-translated to nroff -man from %s by %s at %s",
-	      Filename, gc_myname, ctime(&currtime));
-```
-possible solution:
-add a patch for jhton.c that uses `SOURCE_DATE_EPOCH` from env instead of the current timestamp, then inject a fixed timestamp into this variable in the preConfigure phase. 
+> Thanks for the update @sarahc
+> 
+> I am wondering if you have experience using 0.47.* series? 
 
-Please let me know if I'm moving in the right direction
+You're welcome. I haven't used it beyond a bit of testing, but the [forum comments](https://forum.cursor.com/search?q=0.47.) seem positive.
+
+Remember that you can always try it temporarily with `nix-shell -p code-cursor` or roll back to your previous build thanks to nix.
+
+Also, the Cursor team wisely split their releases into "stable" and "rolling". Stable releases have been well-tested; we're only updating to the latest stable.

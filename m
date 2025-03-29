@@ -1,33 +1,32 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] pulumiPackages.pulumi-command: 0.9.0 -> 1.1.0
-Date: Sat, 29 Mar 2025 01:59:48 +0000
-Message-ID: <394166.patch.fe0d3ef3d99f@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] pulumiPackages.pulumi-hcloud: 1.20.4 -> 1.24.0
+Date: Sat, 29 Mar 2025 01:59:49 +0000
+Message-ID: <394166.patch.c54ee34866e9@nixpkgs.nixlore.dev>
 In-Reply-To: <394166@nixpkgs.nixlore.dev>
 References: <394166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166/commits/fe0d3ef3d99f272b6292700b5a6f53bab3028b1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166/commits/c54ee34866e91a3d2638ee15e8f0202d12d6b1cf
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pulumi/plugins/pulumi-command/package.nix | 108 +++++++++++++++---
- .../python-modules/pulumi-command/default.nix |  51 +++++++++
+ .../pulumi/plugins/pulumi-hcloud/package.nix  | 123 +++++++++++++++---
+ .../python-modules/pulumi-hcloud/default.nix  |  50 +++++++
  pkgs/top-level/python-packages.nix            |   2 +-
- 3 files changed, 141 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/development/python-modules/pulumi-command/default.nix
+ 3 files changed, 158 insertions(+), 17 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pulumi-hcloud/default.nix
 
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-command/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-command/package.nix
-index 30910187208b..ce96e5b3b0a7 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-command/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-command/package.nix
-@@ -1,38 +1,108 @@
+diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-hcloud/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-hcloud/package.nix
+index c55187240826..cad6d698ed62 100644
+--- a/pkgs/by-name/pu/pulumi/plugins/pulumi-hcloud/package.nix
++++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-hcloud/package.nix
+@@ -1,25 +1,116 @@
  {
    lib,
 -  mkPulumiPackage,
-+  stdenv,
 +  fetchFromGitHub,
 +  buildGoModule,
 +  buildPackages,
@@ -37,126 +36,132 @@ index 30910187208b..ce96e5b3b0a7 100644
 +  pulumi-go,
 +  pulumi-nodejs,
 +  pulumi-python,
-+  pulumi-command,
++  pulumi-converter-terraform,
++  pulumi-hcloud,
 +  nix-update-script,
  }:
 -mkPulumiPackage rec {
 -  owner = "pulumi";
--  repo = "pulumi-command";
--  version = "0.9.0";
+-  repo = "pulumi-hcloud";
+-  version = "1.20.4";
 -  rev = "v${version}";
--  hash = "sha256-VnbtPhMyTZ4Oy+whOK6Itr2vqUagwZUODONL13fjMaU=";
--  vendorHash = "sha256-MBWDEVA29uzHD3B/iPe68ntGjMM1SCTDq/TL+NgMc6c=";
--  cmdGen = "pulumi-gen-command";
--  cmdRes = "pulumi-resource-command";
+-  hash = "sha256-m9MRXDTSC0K1raoH9gKPuxdwvUEnZ/ulp32xlY1Hsdo=";
+-  vendorHash = "sha256-u3mxaOEXQod1MDFxo85YdOb6Bx/9G5uaa3ykhnmcqCg=";
+-  cmdGen = "pulumi-tfgen-hcloud";
+-  cmdRes = "pulumi-resource-hcloud";
 -  extraLdflags = [
--    "-X github.com/pulumi/${repo}/provider/pkg/version.Version=v${version}"
+-    "-X=github.com/pulumi/${repo}/provider/pkg/version.Version=v${version}"
 +buildGoModule rec {
-+  pname = "pulumi-command";
-+  version = "1.1.0";
++  pname = "pulumi-hcloud";
++  version = "1.24.0";
 +
 +  outputs = [
 +    "out"
 +    "sdk"
    ];
- 
--  postConfigure = ''
--    pushd ..
++
 +  src = fetchFromGitHub {
 +    owner = "pulumi";
-+    repo = "pulumi-command";
++    repo = "pulumi-hcloud";
 +    tag = "v${version}";
-+    hash = "sha256-C0vP3WPj47JKUWlmWmtNLM/GvxGgNv/uZOFdPUcTE2Y=";
++    hash = "sha256-GvAKXsilg7C9kKgNULjqzeHBYoVl3fZAoCdOZBXCbgM=";
 +  };
 +
 +  sourceRoot = "${src.name}/provider";
 +
-+  vendorHash = "sha256-iixwcsXCiAqef7gx8sUJD7Rmn1GTgHSry0+1PHbtp8M=";
++  vendorHash = "sha256-bY4YdB1aMaUvpP7UZuaEonlmxRzlnvXfZXcUdVeMWag=";
++  proxyVendor = true;
 +
 +  nativeBuildInputs = [
 +    pulumi
 +    pulumi-go
 +    pulumi-nodejs
 +    pulumi-python
++    # TODO: add pulumi-std for docs
++    pulumi-converter-terraform
 +  ];
 +
 +  ldflags = [
 +    "-s"
 +    "-w"
-+    "-X=github.com/pulumi/pulumi-command/provider/pkg/version.Version=${version}"
++    "-X=github.com/pulumi/pulumi-hcloud/provider/pkg/version.Version=${version}"
++  ];
++
++  checkFlags = [
++    # Skip integration tests.
++    # https://github.com/pulumi/pulumi-hcloud/blob/85451a144fdb627dd190e62d1f1400f665223fd5/provider/provider_program_test.go#L34
++    "-short"
 +  ];
 +
 +  excludedPackages = [
-+    # Contains go.mod so buildGoModule gets confused.
-+    "tests"
-+  ];
- 
--    ${cmdGen} provider/cmd/pulumi-resource-command/schema.json --version ${version}
-+  checkFlags = [
-+    "-skip=^TestUpgradeLocalCommand$"
++    "cmd/pulumi-tfgen-hcloud"
 +  ];
 +
 +  codegen = buildPackages.buildGoModule {
++    pname = "pulumi-tfgen-hcloud";
 +    inherit
 +      src
-+      pname
 +      version
 +      sourceRoot
 +      vendorHash
++      proxyVendor
 +      ldflags
 +      ;
-+    subPackages = [ "cmd/pulumi-resource-command" ];
++    subPackages = [
++      "cmd/pulumi-tfgen-hcloud"
++      "cmd/pulumi-resource-hcloud/generate.go"
++    ];
 +  };
 +
-+  # https://github.com/pulumi/pulumi-command/blob/9c225f24a5d876fc86e5ae48fb01769ca32edd99/Makefile#L42-L43
++  # https://github.com/pulumi/pulumi-hcloud/blob/85451a144fdb627dd190e62d1f1400f665223fd5/Makefile#L259
 +  postConfigure = ''
-+    pulumi package get-schema "$codegen/bin/pulumi-resource-command" \
-+      >cmd/pulumi-resource-command/schema.json
++    pushd ..
++    "$codegen"/bin/pulumi-tfgen-hcloud schema --out provider/cmd/pulumi-resource-hcloud
++    popd
++    pushd cmd/pulumi-resource-hcloud
++    VERSION=$version "$codegen"/bin/generate
++    popd
 +  '';
- 
--    popd
++
 +  postInstall = ''
 +    for lang in go nodejs python; do
-+      pulumi package gen-sdk cmd/pulumi-resource-command/schema.json \
-+        --language "$lang" --version "$version" --out "$sdk"
++      PULUMI_CONVERT=1 "$codegen"/bin/pulumi-tfgen-hcloud "$lang" --out "$sdk/$lang"
 +    done
 +    cp -t "$sdk/python" ../README.md
-   '';
- 
++  '';
++
    __darwinAllowLocalNetworking = true;
-+  __impureHostDeps = lib.optional stdenv.buildPlatform.isDarwin "/dev/stderr";
+-  meta = with lib; {
+-    description = "Hetzner Cloud Pulumi resource package, providing multi-language access to Hetzner Cloud";
 +
 +  passthru.tests.schema = testResourceSchema {
-+    package = pulumi-command;
++    package = pulumi-hcloud;
 +  };
 +
-+  passthru.sdks.python = python3Packages.pulumi-command;
++  passthru.sdks.python = python3Packages.pulumi-hcloud;
 +
 +  passthru.updateScript = nix-update-script {
 +    extraArgs = [ "--version-regex=v(.*)" ];
 +  };
- 
--  meta = with lib; {
++
 +  meta = {
-     description = "Pulumi provider to execute commands and scripts either locally or remotely as part of the Pulumi resource model";
-     mainProgram = "pulumi-resource-command";
-     homepage = "https://github.com/pulumi/pulumi-command";
++    description = "Pulumi package for creating and managing Hetzner Cloud resources";
+     mainProgram = "pulumi-resource-hcloud";
+     homepage = "https://github.com/pulumi/pulumi-hcloud";
 -    license = licenses.asl20;
--    maintainers = with maintainers; [
+-    maintainers = with maintainers; [ tie ];
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
-       veehaitch
-       trundle
 +      tie
-     ];
++    ];
    };
  }
-diff --git a/pkgs/development/python-modules/pulumi-command/default.nix b/pkgs/development/python-modules/pulumi-command/default.nix
+diff --git a/pkgs/development/python-modules/pulumi-hcloud/default.nix b/pkgs/development/python-modules/pulumi-hcloud/default.nix
 new file mode 100644
-index 000000000000..d34885f18de2
+index 000000000000..d50cac33c19b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pulumi-command/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/pulumi-hcloud/default.nix
+@@ -0,0 +1,50 @@
 +{
 +  lib,
 +  pulumiPackages,
@@ -169,12 +174,12 @@ index 000000000000..d34885f18de2
 +  typing-extensions,
 +}:
 +let
-+  inherit (pulumiPackages) pulumi-command;
-+  src = pulumi-command.sdk;
++  inherit (pulumiPackages) pulumi-hcloud;
++  src = pulumi-hcloud.sdk;
 +  sourceRoot = "${src.name}-sdk/python";
 +in
 +buildPythonPackage {
-+  inherit (pulumi-command) pname version;
++  inherit (pulumi-hcloud) pname version;
 +  inherit src sourceRoot;
 +
 +  outputs = [
@@ -195,29 +200,28 @@ index 000000000000..d34885f18de2
 +  ]
 +  ++ lib.optional (pythonOlder "3.11") typing-extensions;
 +
-+  pythonImportsCheck = [ "pulumi_command" ];
++  pythonImportsCheck = [ "pulumi_hcloud" ];
 +
 +  meta = {
-+    description = "Pulumi provider to execute commands and scripts either locally or remotely as part of the Pulumi resource model";
-+    homepage = "https://github.com/pulumi/pulumi-command";
++    description = "Pulumi package for creating and managing Hetzner Cloud resources";
++    homepage = "https://github.com/pulumi/pulumi-hcloud";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
-+      veehaitch
-+      trundle
++      albertodvp
 +      tie
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 28f6b89ca8e1..578b9f3e4cdc 100644
+index 578b9f3e4cdc..58b60569d85a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12320,7 +12320,7 @@ self: super: with self; {
+@@ -12322,7 +12322,7 @@ self: super: with self; {
  
-   pulumi-azure-native = callPackage ../development/python-modules/pulumi-azure-native { };
+   pulumi-command = callPackage ../development/python-modules/pulumi-command { };
  
--  pulumi-command = pkgs.pulumiPackages.pulumi-command.sdks.python;
-+  pulumi-command = callPackage ../development/python-modules/pulumi-command { };
+-  pulumi-hcloud = pkgs.pulumiPackages.pulumi-hcloud.sdks.python;
++  pulumi-hcloud = callPackage ../development/python-modules/pulumi-hcloud { };
  
-   pulumi-hcloud = pkgs.pulumiPackages.pulumi-hcloud.sdks.python;
+   pulumi-random = pkgs.pulumiPackages.pulumi-random.sdks.python;
  

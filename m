@@ -1,15 +1,30 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Tert0" <Tert0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_7: 7.4.1 -> 7.6.0
-Date: Sat, 29 Mar 2025 16:24:19 +0000
-Message-ID: <393293.c2763640097@nixpkgs.nixlore.dev>
-In-Reply-To: <393293@nixpkgs.nixlore.dev>
-References: <393293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: 1.21.4 -> 1.21.5
+Date: Sat, 29 Mar 2025 17:04:16 +0000
+Message-ID: <393427.r2727477526@nixpkgs.nixlore.dev>
+In-Reply-To: <393427@nixpkgs.nixlore.dev>
+References: <393427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393293#issuecomment-2763640097
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393427#pullrequestreview-2727477526
+X-GitHub-Login: Tert0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone here who can review and merge ?
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393427`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- minecraft-server (minecraftServers.vanilla ,minecraftServers.vanilla-1-21)
+
+Reviewed-by: Tert0 <Tert0@users.noreply.github.com>

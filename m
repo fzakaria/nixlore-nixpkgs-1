@@ -1,141 +1,52 @@
-From: =?utf-8?q?Oliv=C3=A9r_Falvai?= <ofalvai@gmail.com>
+From: "singron" <singron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] git-quickfix: move to pkgs/by-name
-Date: Sat, 29 Mar 2025 17:55:22 +0000
-Message-ID: <394388.patch.734527b119e6@nixpkgs.nixlore.dev>
-In-Reply-To: <394388@nixpkgs.nixlore.dev>
-References: <394388@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] material-maker: fix crash by using export templates from nixpkgs
+Date: Sat, 29 Mar 2025 17:58:23 +0000
+Message-ID: <394389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394388/commits/734527b119e61a7d6b1916d18953a785bc37c96b
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394389
+X-GitHub-Login: singron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../git-quickfix/default.nix                  | 47 -------------------
- pkgs/by-name/gi/git-quickfix/package.nix      | 47 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 47 insertions(+), 49 deletions(-)
- delete mode 100644 pkgs/applications/version-management/git-quickfix/default.nix
- create mode 100644 pkgs/by-name/gi/git-quickfix/package.nix
+This was previously using a vendored export template built from godot 3.5.2. This probably happened to work when godot3-headless used the same version, but now that godot3 is on 3.6, you would get this fatal error when launching material-maker:
 
-diff --git a/pkgs/applications/version-management/git-quickfix/default.nix b/pkgs/applications/version-management/git-quickfix/default.nix
-deleted file mode 100644
-index 3649ffb7d400..000000000000
---- a/pkgs/applications/version-management/git-quickfix/default.nix
-+++ /dev/null
-@@ -1,47 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  libiconv,
--  openssl,
--  pkg-config,
--  rustPlatform,
--  stdenv,
--  zlib,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "git-quickfix";
--  version = "0.1.0";
--
--  src = fetchFromGitHub {
--    owner = "siedentop";
--    repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-IAjet/bDG/Hf/whS+yrEQSquj8s5DEmFis+5ysLLuxs=";
--  };
--
--  doCheck = false;
--
--  nativeBuildInputs = [ pkg-config ];
--  buildInputs =
--    [ openssl ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      libiconv
--      zlib
--    ];
--
--  useFetchCargoVendor = true;
--  cargoHash = "sha256-2VhbvhGeQHAbQLW0iBAgl0ICAX/X+PnwcGdodJG2Hsw=";
--
--  meta = with lib; {
--    description = "Quickfix allows you to commit changes in your git repository to a new branch without leaving the current branch";
--    homepage = "https://github.com/siedentop/git-quickfix";
--    license = licenses.gpl3;
--    platforms = platforms.all;
--    maintainers = with maintainers; [
--      cafkafk
--      matthiasbeyer
--    ];
--    mainProgram = "git-quickfix";
--  };
--}
-diff --git a/pkgs/by-name/gi/git-quickfix/package.nix b/pkgs/by-name/gi/git-quickfix/package.nix
-new file mode 100644
-index 000000000000..3649ffb7d400
---- /dev/null
-+++ b/pkgs/by-name/gi/git-quickfix/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  libiconv,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  stdenv,
-+  zlib,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "git-quickfix";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "siedentop";
-+    repo = pname;
-+    rev = "v${version}";
-+    sha256 = "sha256-IAjet/bDG/Hf/whS+yrEQSquj8s5DEmFis+5ysLLuxs=";
-+  };
-+
-+  doCheck = false;
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs =
-+    [ openssl ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      libiconv
-+      zlib
-+    ];
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-2VhbvhGeQHAbQLW0iBAgl0ICAX/X+PnwcGdodJG2Hsw=";
-+
-+  meta = with lib; {
-+    description = "Quickfix allows you to commit changes in your git repository to a new branch without leaving the current branch";
-+    homepage = "https://github.com/siedentop/git-quickfix";
-+    license = licenses.gpl3;
-+    platforms = platforms.all;
-+    maintainers = with maintainers; [
-+      cafkafk
-+      matthiasbeyer
-+    ];
-+    mainProgram = "git-quickfix";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index dd4bc00a41de..8c4582fb4968 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -1191,8 +1191,6 @@ with pkgs;
- 
-   git-publish = python3Packages.callPackage ../applications/version-management/git-publish { };
- 
--  git-quickfix = callPackage ../applications/version-management/git-quickfix { };
--
-   git-recent = callPackage ../applications/version-management/git-recent {
-     util-linux = if stdenv.hostPlatform.isLinux then util-linuxMinimal else util-linux;
-   };
+    ERROR: Pack created with a newer version of the engine: 3.6.
+       at: try_open_pack (core/io/file_access_pack.cpp:217)
+
+Instead, use the export templates in nixpkgs (godot3-export-templates). I copied an idiom I saw used for the other godot3 packages.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394389
+base-commit: 82f0c7491213f1e23c99c4b1f31874dd7b5b00b4

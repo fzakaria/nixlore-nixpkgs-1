@@ -1,15 +1,15 @@
-From: "QF0xB" <QF0xB@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add QF0xB to maintainers-list and adopt nwg-display
-Date: Sat, 29 Mar 2025 17:16:06 +0000
-Message-ID: <391280.c2763803321@nixpkgs.nixlore.dev>
-In-Reply-To: <391280@nixpkgs.nixlore.dev>
-References: <391280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.h3: 4.2.1 -> 4.2.2
+Date: Sat, 29 Mar 2025 17:17:59 +0000
+Message-ID: <391232.merged.1743268679@nixpkgs.nixlore.dev>
+In-Reply-To: <391232@nixpkgs.nixlore.dev>
+References: <391232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391280#issuecomment-2763803321
-X-GitHub-Login: QF0xB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391232
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Merged into master as b8650a205a8cfd3959dbdf6b0ee45af67d974e34.

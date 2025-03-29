@@ -1,23 +1,59 @@
-From: "codifryed" <codifryed@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coolercontrol.*: 1.4.5 -> 2.1.0
-Date: Sat, 29 Mar 2025 19:36:30 +0000
-Message-ID: <394379.rc2019966055@nixpkgs.nixlore.dev>
-In-Reply-To: <394379.patch.bbde7f4c6619@nixpkgs.nixlore.dev>
-References: <394379@nixpkgs.nixlore.dev> <394379.patch.bbde7f4c6619@nixpkgs.nixlore.dev>
+Subject: Re: Package request: python313Packages.avocado-framework
+Date: Sat, 29 Mar 2025 19:37:07 +0000
+Message-ID: <394420.c2764215886@nixpkgs.nixlore.dev>
+In-Reply-To: <394420@nixpkgs.nixlore.dev>
+References: <394420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394379#discussion_r2019966055
-X-GitHub-Login: codifryed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394420#issuecomment-2764215886
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/system/coolercontrol/coolercontrold.nix b/pkgs/applications/system/coolercontrol/coolercontrold.nix
+Start derivation:
+```nix
+{
+  lib,
+  buildPythonPackage,
+  fetchFromGitHub,
+  setuptools,
+}:
 
-I've been thinking about how to enable access to the NVML library for Nvidia users.
+buildPythonPackage rec {
+  pname = "avocado-framework";
+  version = "110.0";
 
-I think adding this to the postInstall section should do the trick:
-```
-wrapProgram $out/bin/coolercontrold \
-      --prefix LD_LIBRARY_PATH : ${addDriverRunpath.driverLink}/lib
+  pyproject = true;
+
+  src = fetchFromGitHub {
+    owner = "avocado-framework";
+    repo = "avocado";
+    tag = version;
+    hash = "sha256-BTVW6LKpfx5owS8p7kaID1XmQPLL2p/6cn804SuGEXk=";
+  };
+
+  build-system = [ setuptools ];
+
+  # imports pkg_resources
+  dependencies = [ setuptools ];
+
+  pythonImportsCheck = [ "avocado" ];
+
+  doCheck = true;
+
+  # cant get any of the 2 to run properly
+  checkPhase = ''
+    python -m avocado run examples/tests/passtest.py
+    python selftests/check.py
+  '';
+
+  meta = {
+    description = "Set of tools and libraries to help with automated testing";
+    homepage = "https://avocado-framework.github.io";
+    downloadPage = "https://github.com/avocado-framework/avocado";
+    license = lib.licenses.gpl2Plus;
+  };
+}
 ```

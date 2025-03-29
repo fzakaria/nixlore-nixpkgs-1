@@ -1,33 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/26] python312Packages.mypy-boto3-codebuild: 1.37.12 -> 1.37.23
+Subject: [PATCH 1/1] python313Packages.vt-py: 0.19.0 -> 0.20.0
 Date: Sat, 29 Mar 2025 08:56:45 +0000
-Message-ID: <394230.patch.7a67f60ff690@nixpkgs.nixlore.dev>
-In-Reply-To: <394230@nixpkgs.nixlore.dev>
-References: <394230@nixpkgs.nixlore.dev>
+Message-ID: <394231.patch.e8908ea3277c@nixpkgs.nixlore.dev>
+In-Reply-To: <394231@nixpkgs.nixlore.dev>
+References: <394231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394230/commits/7a67f60ff690431fd204d763adc833d72f1dd0cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394231/commits/e8908ea3277cef0fc01533eaca24aa94f8fac281
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/VirusTotal/vt-py/compare/refs/tags/0.19.0...0.20.0
+
+Changelog: https://github.com/VirusTotal/vt-py/releases/tag//0.20.0
 ---
- pkgs/development/python-modules/mypy-boto3/default.nix | 4 ++--
+ pkgs/development/python-modules/vt-py/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 746f5b504b2f..d3c3c137b596 100644
---- a/pkgs/development/python-modules/mypy-boto3/default.nix
-+++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -266,8 +266,8 @@ rec {
-       "sha256-nVAeLXy2hjJZDjNTjFccKClY7DS0oLv9Q9QLlngkX6M=";
+diff --git a/pkgs/development/python-modules/vt-py/default.nix b/pkgs/development/python-modules/vt-py/default.nix
+index cb1440b51602..31898840acef 100644
+--- a/pkgs/development/python-modules/vt-py/default.nix
++++ b/pkgs/development/python-modules/vt-py/default.nix
+@@ -14,7 +14,7 @@
  
-   mypy-boto3-codebuild =
--    buildMypyBoto3Package "codebuild" "1.37.12"
--      "sha256-nOZz1Yfl4UsuYBCbwS09QuWgW0ilQHTpzLqOR3HgO2g=";
-+    buildMypyBoto3Package "codebuild" "1.37.23"
-+      "sha256-dnwZL9dcrOJRb82phmusI7DMEKlM0mZ66kMwY34vBls=";
+ buildPythonPackage rec {
+   pname = "vt-py";
+-  version = "0.19.0";
++  version = "0.20.0";
+   pyproject = true;
  
-   mypy-boto3-codecatalyst =
-     buildMypyBoto3Package "codecatalyst" "1.37.0"
+   disabled = pythonOlder "3.7";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "VirusTotal";
+     repo = "vt-py";
+     tag = version;
+-    hash = "sha256-r6pEtq/GQzVY+gRzY2KZfSQEyp4ZoFRLBd8tlXp/aM8=";
++    hash = "sha256-5go6O5V8mY1Ph3peF6ISJ63/cnhNtDIlgeLztp2zpkY=";
+   };
+ 
+   postPatch = ''

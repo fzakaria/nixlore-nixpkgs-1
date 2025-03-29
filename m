@@ -1,35 +1,17 @@
-From: "Tert0" <Tert0@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] velocity: 3.4.0-unstable-2025-02-28 -> 3.4.0-unstable-2025-03-27
-Date: Sat, 29 Mar 2025 00:41:04 +0000
-Message-ID: <394145.c2762944122@nixpkgs.nixlore.dev>
-In-Reply-To: <394145@nixpkgs.nixlore.dev>
-References: <394145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.keras: 3.9.0 -> 3.9.1
+Date: Sat, 29 Mar 2025 00:43:19 +0000
+Message-ID: <394120.r2727124039@nixpkgs.nixlore.dev>
+In-Reply-To: <394120@nixpkgs.nixlore.dev>
+References: <394120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394145#issuecomment-2762944122
-X-GitHub-Login: Tert0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394120#pullrequestreview-2727124039
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 394145`
-
-Logs: https://github.com/Tert0/nixpkgs-review-gha/actions/runs/14140260151
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- velocity
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- velocity
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

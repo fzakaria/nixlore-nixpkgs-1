@@ -1,46 +1,20 @@
-From: "jiegec" <jiegec@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gprbuild, gnatprove: configure for aarch64
-Date: Sat, 29 Mar 2025 07:31:29 +0000
-Message-ID: <394093.c2763211042@nixpkgs.nixlore.dev>
-In-Reply-To: <394093@nixpkgs.nixlore.dev>
-References: <394093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] globalplatform: init at 2.4.0-unstable-2025-03-23
+Date: Sat, 29 Mar 2025 07:31:59 +0000
+Message-ID: <394207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394093#issuecomment-2763211042
-X-GitHub-Login: jiegec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394207
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #392260.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394093`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 21 packages built:
-
-- gnat14Packages.gnatcoll-core
-- gnat14Packages.gnatcoll-cpp
-- gnat14Packages.gnatcoll-db2ada
-- gnat14Packages.gnatcoll-gmp
-- gnat14Packages.gnatcoll-iconv
-- gnat14Packages.gnatcoll-lzma
-- gnat14Packages.gnatcoll-omp
-- gnat14Packages.gnatcoll-postgres
-- gnat14Packages.gnatcoll-python3
-- gnat14Packages.gnatcoll-readline
-- gnat14Packages.gnatcoll-sql
-- gnat14Packages.gnatcoll-sqlite
-- gnat14Packages.gnatcoll-syslog
-- gnat14Packages.gnatcoll-xref
-- gnat14Packages.gnatcoll-zlib
-- gnat14Packages.gnatinspect
-- gnat14Packages.gnatprove
-- gnat14Packages.gpr2
-- gnat14Packages.gprbuild
-- gnat14Packages.gprbuild-boot
-- gnat14Packages.xmlada
+GitHub: https://github.com/NixOS/nixpkgs/pull/394207
+base-commit: c570c1f5304493cafe133b8d843c7c1c4a10d3a6

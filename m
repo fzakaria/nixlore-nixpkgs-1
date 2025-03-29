@@ -1,15 +1,18 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [24.11] turbo: 2.3.3 -> 2.4.2
-Date: Sat, 29 Mar 2025 07:02:46 +0000
-Message-ID: <386716.merged.1743231766@nixpkgs.nixlore.dev>
-In-Reply-To: <386716@nixpkgs.nixlore.dev>
-References: <386716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wabt: 1.0.36 -> 1.0.37
+Date: Sat, 29 Mar 2025 14:39:45 +0000
+Message-ID: <386852.c2763395141@nixpkgs.nixlore.dev>
+In-Reply-To: <386852@nixpkgs.nixlore.dev>
+References: <386852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386716
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386852#issuecomment-2763395141
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as a68e7c4e84574613795c7a71eec57ae7971d01fc.
+Fixes CVE-2025-2584.
+
+Not seeing breaking changes in the release notes, marking for backport.
+https://github.com/WebAssembly/wabt/releases/tag/1.0.37

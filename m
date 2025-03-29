@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.splitmix: fix build on js backend
-Date: Sat, 29 Mar 2025 16:09:31 +0000
-Message-ID: <393855.c2763611382@nixpkgs.nixlore.dev>
-In-Reply-To: <393855@nixpkgs.nixlore.dev>
-References: <393855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_18: 18.20.7 -> 18.20.8
+Date: Sat, 29 Mar 2025 16:42:28 +0000
+Message-ID: <393755.merged.1743266548@nixpkgs.nixlore.dev>
+In-Reply-To: <393755@nixpkgs.nixlore.dev>
+References: <393755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393855#issuecomment-2763611382
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393755
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How can I test ghcjs?
-
-I tried `haskell.packages.ghcjs.splitmix` - but this gives me ghcjs 8.10 (?), and that fails to build.
+Merged into master as 0342bb0a1736ff11c66c37df0e38b041fc3d5277.

@@ -1,38 +1,15 @@
-From: "Martin Rubli" <github@rubli.info>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rapid-photo-downloader: 0.9.34 -> 0.9.36
-Date: Sat, 29 Mar 2025 15:39:04 +0000
-Message-ID: <394354.patch.87694be6ffc9@nixpkgs.nixlore.dev>
-In-Reply-To: <394354@nixpkgs.nixlore.dev>
-References: <394354@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_jujutsu_0.23.0_=E2=86=92_0.27.0?=
+Date: Sat, 29 Mar 2025 15:39:25 +0000
+Message-ID: <394264.c2763541523@nixpkgs.nixlore.dev>
+In-Reply-To: <394264@nixpkgs.nixlore.dev>
+References: <394264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394354/commits/87694be6ffc91788a1239c9f52c63234458067c6
-X-GitHub-Login: mrubli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394264#issuecomment-2763541523
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/rapid-photo-downloader/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/rapid-photo-downloader/default.nix b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
-index f7a2685169ca..c02c78c25d71 100644
---- a/pkgs/applications/graphics/rapid-photo-downloader/default.nix
-+++ b/pkgs/applications/graphics/rapid-photo-downloader/default.nix
-@@ -21,13 +21,13 @@
- 
- mkDerivationWith python3Packages.buildPythonApplication rec {
-   pname = "rapid-photo-downloader";
--  version = "0.9.34";
-+  version = "0.9.36";
- 
-   src = fetchFromGitHub {
-     owner = "damonlynch";
-     repo = "rapid-photo-downloader";
-     rev = "v${version}";
--    hash = "sha256-4VC1fwQh9L3c5tgLUaC36p9QHL4dR2vkWc2XlNl0Xzw=";
-+    hash = "sha256-fFmIbqymYkg2Z1/x0mNsCNlDCOyqVg65CM4a67t+kPQ=";
-   };
- 
-   postPatch = ''
+It does seem suboptimal that our stable releases are stuck on ancient Jujutsu versions, FWIW. But I can’t find any acceptable justification for doing so per [our backporting criteria](https://github.com/NixOS/nixpkgs/blob/464a14d6ebe4d3fc8097fa47a72208685629fcb2/CONTRIBUTING.md#changes-acceptable-for-releases).

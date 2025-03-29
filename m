@@ -1,53 +1,80 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "fearlessgeekmedia" <fearlessgeekmedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] landrun: init at 0.1.12
-Date: Sat, 29 Mar 2025 16:13:21 +0000
-Message-ID: <394360.patch.5e2bda2a4b9b@nixpkgs.nixlore.dev>
-In-Reply-To: <394360@nixpkgs.nixlore.dev>
-References: <394360@nixpkgs.nixlore.dev>
+Subject: tetrd: program missing
+Date: Sat, 29 Mar 2025 16:20:14 +0000
+Message-ID: <394361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394360/commits/5e2bda2a4b9b1de97cfaa0ab421214c9e6531c53
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394361
+X-GitHub-Login: fearlessgeekmedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/landrun/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/la/landrun/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/la/landrun/package.nix b/pkgs/by-name/la/landrun/package.nix
-new file mode 100644
-index 000000000000..29d2d10823f9
---- /dev/null
-+++ b/pkgs/by-name/la/landrun/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  ...
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "landlock";
-+  version = "0.1.12";
-+
-+  src = fetchFromGitHub {
-+    owner = "Zouuup";
-+    repo = "landrun";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-k6xwE733N7mNSs8TfPOFFJkwdiOuqojL+XmDAOlDgMY=";
-+  };
-+
-+  vendorHash = "sha256-Bs5b5w0mQj1MyT2ctJ7V38Dy60moB36+T8TFH38FA08=";
-+
-+  meta = {
-+    description = "Lightweight, secure sandbox for running Linux processes using Landlock";
-+    changelog = "https://github.com/Zouuup/landrun/releases";
-+    homepage = "https://github.com/Zouuup/landrun";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = [ lib.maintainers.luftmensch-luftmensch ];
-+    mainProgram = "landlock";
-+  };
-+})
+Please select a version.
+
+### Describe the bug
+
+Someone forgot to put the actual program in the package. There's nothing to run.
+
+### Steps to reproduce
+
+Install it and try to run it. Also, search.nixos.org even states it provides no programs.
+
+### Expected behaviour
+
+I would like an actual program that runs
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/hcrqb6r33ayapg01yj4l29xyhpbqakm3-nix-info
+copying path '/nix/store/hcrqb6r33ayapg01yj4l29xyhpbqakm3-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.20_1, Void, noversion, nobuild`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.11.0`
+ - channels(root): `""`
+ - channels(fearlessgeek): `"nixpkgs"`
+ - nixpkgs: `/home/fearlessgeek/.nix-defexpr/channels/nixpkgs`
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/394361

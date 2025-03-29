@@ -1,67 +1,76 @@
 From: "Petr Hodina" <petr.hodina@luxonis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] adept2-runtime: init at 2.27.9
-Date: Sat, 29 Mar 2025 09:12:18 +0000
-Message-ID: <394237.patch.593d52cf85aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] waveforms: init at 3.23.4
+Date: Sat, 29 Mar 2025 09:12:19 +0000
+Message-ID: <394237.patch.ac781c8e6f7e@nixpkgs.nixlore.dev>
 In-Reply-To: <394237@nixpkgs.nixlore.dev>
 References: <394237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394237/commits/593d52cf85aa37222adfdcc08dcf2f0265146c6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394237/commits/ac781c8e6f7e5fd1396b6f32ddd020b402b36f16
 X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ad/adept2-runtime/package.nix | 107 +++++++++++++++++++++
- 1 file changed, 107 insertions(+)
- create mode 100644 pkgs/by-name/ad/adept2-runtime/package.nix
+ pkgs/by-name/wa/waveforms/package.nix   | 128 ++++++++++++++++++++++++
+ pkgs/by-name/wa/waveforms/rewrite-usr.c |  36 +++++++
+ 2 files changed, 164 insertions(+)
+ create mode 100644 pkgs/by-name/wa/waveforms/package.nix
+ create mode 100644 pkgs/by-name/wa/waveforms/rewrite-usr.c
 
-diff --git a/pkgs/by-name/ad/adept2-runtime/package.nix b/pkgs/by-name/ad/adept2-runtime/package.nix
+diff --git a/pkgs/by-name/wa/waveforms/package.nix b/pkgs/by-name/wa/waveforms/package.nix
 new file mode 100644
-index 000000000000..5342ed743f05
+index 000000000000..08ef62c698ae
 --- /dev/null
-+++ b/pkgs/by-name/ad/adept2-runtime/package.nix
-@@ -0,0 +1,107 @@
++++ b/pkgs/by-name/wa/waveforms/package.nix
+@@ -0,0 +1,128 @@
 +{
 +  lib,
 +  stdenv,
++  runtimeShell,
 +  fetchurl,
 +  autoPatchelfHook,
-+  libusb1,
-+  avahi,
 +  dpkg,
++  qt5,
++  xdg-utils,
++  shared-mime-info,
++  adept2-runtime,
 +}:
 +
 +let
-+  version = "2.27.9";
++
++  version = "3.23.4";
 +
 +  sources = {
 +    x86_64-linux = {
-+      url = "https://files.digilent.com/Software/Adept2%20Runtime/${version}/digilent.adept.runtime_${version}-amd64.deb";
-+      hash = "sha256-yKLM8tnqH/oPOkrk7S/2kKBof/gzgrYtrjD6ExmLv1M=";
++      url = "https://files.digilent.com/Software/Waveforms2015/${version}/digilent.waveforms_${version}_amd64.deb";
++      hash = "sha256-qJsZQAoy0gqtgjwbX8mZunIjnHUdRFohncOQiEBOZ1k=";
 +    };
 +    i686-linux = {
-+      url = "https://files.digilent.com/Software/Adept2%20Runtime/${version}/digilent.adept.runtime_${version}-i386.deb";
-+      hash = "sha256-mEydJgHJve+zLjqjDxsYfcvZzVHmeSVRVsfn+9iA5FQ=";
++      url = "https://files.digilent.com/Software/Waveforms2015/${version}/digilent.waveforms_${version}_i386.deb";
++      hash = "sha256-2djCeAEmTbKkhAShjFYlXUlUtHn/Ao5A4R52j5QEtvs=";
 +    };
 +    aarch64-linux = {
-+      url = "https://files.digilent.com/Software/Adept2%20Runtime/${version}/digilent.adept.runtime_${version}-arm64.deb";
-+      hash = "sha256-JkeYRYyOH5NSHndWUWO4Ig7weWnbmhnEa9QPHYnPKek=";
++      url = "https://files.digilent.com/Software/Waveforms2015/${version}/digilent.waveforms_${version}_arm64.deb";
++      hash = "sha256-rKJ+M5Dj8JlFNCjWTZlzCxojvDfveb662zYLAgGiGQc=";
 +    };
 +    armv7l-linux = {
-+      url = "https://files.digilent.com/Software/Adept2%20Runtime/${version}/digilent.adept.runtime_${version}-armhf.deb";
-+      hash = "sha256-zKuK5nMcWmbH/CPTA1pvL6N0wzaOIm4/BI90sPEAby8=";
++      url = "https://files.digilent.com/Software/Waveforms2015/${version}/digilent.waveforms_${version}_armhf.deb";
++      hash = "sha256-YgG2//mmQW1AH9ylWrxfBa3u35iqu+qdIzsok+XxF24=";
 +    };
 +  };
++
++  srcInfo = lib.systems.${stdenv.targetPlatform.system};
++
++  rewriteUsr = "rewrite-usr" + stdenv.targetPlatform.extensions.sharedLibrary;
 +
 +  source =
 +    sources.${stdenv.hostPlatform.system}
 +      or (throw "Unsupported platform: ${stdenv.hostPlatform.system}");
 +in
 +stdenv.mkDerivation (finalAttrs: {
-+
-+  pname = "adept2-runtime";
++  pname = "waveforms";
 +  inherit version;
 +
 +  src = fetchurl {
@@ -72,61 +81,117 @@ index 000000000000..5342ed743f05
 +  nativeBuildInputs = [
 +    dpkg
 +    autoPatchelfHook
++    qt5.wrapQtAppsHook
++    shared-mime-info
 +  ];
 +
 +  buildInputs = [
-+    stdenv.cc.cc.lib
-+    libusb1
-+    avahi
++    adept2-runtime
++    qt5.qtbase
++    qt5.qtscript
++    qt5.qtmultimedia
++    qt5.qtserialport
 +  ];
++
++  runtimeDependencies = [ adept2-runtime ];
 +
 +  unpackCmd = "dpkg -x $curSrc out";
 +
-+  dontBuild = true;
++  preFixup = ''
++    qtWrapperArgs+=(--set LD_PRELOAD $out/lib/${rewriteUsr})
++    qtWrapperArgs+=(--prefix PATH : $out/libexec:$out/bin)
++    qtWrapperArgs+=(--set DIGILENT_ADEPT_CONF ${adept2-runtime}/etc/digilent-adept.conf)
++  '';
++
++  buildPhase = ''
++    runHook preBuild
++
++    $CC -Wall -std=c99 -O3 -fPIC -ldl -shared \
++        -DDRV_DIR=\"$out\" \
++        -o ${rewriteUsr} ${./rewrite-usr.c}
++
++    cat > xdg-open <<EOF
++    #!${runtimeShell}
++    if [ "\$1" = "file:///usr/share/digilent/waveforms/" ]; then
++        shift
++        exec ${xdg-utils}/bin/xdg-open "file://$out/share/digilent/waveforms"
++    else
++        exec ${xdg-utils}/bin/xdg-open "\$@"
++    fi
++    EOF
++    chmod +x xdg-open
++
++    runHook postBuild
++  '';
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/{etc,share} $out/etc/udev/rules.d
-+
-+    cp -a usr/lib*/digilent/adept $out/lib
-+    cp -a usr/sbin $out/
-+    cp -a usr/share/{doc,digilent} $out/share/
-+
-+    cat > $out/etc/digilent-adept.conf <<EOF
-+    DigilentPath=$out/share/digilent
-+    DigilentDataPath=$out/share/digilent/adept/data
-+    EOF
-+
-+    cat > $out/etc/udev/rules.d/52-digilent-usb.rules <<EOF
-+    ACTION=="add", ATTR{idVendor}=="1443", GROUP+="plugdev", TAG+="uaccess"
-+    ACTION=="add", ATTR{idVendor}=="0403", ATTR{manufacturer}=="Digilent", GROUP+="plugdev", TAG+="uaccess", RUN+="$out/sbin/dftdrvdtch %s{busnum} %s{devnum}"
-+    EOF
++    mkdir -p $out/share $out/libexec
++    rm -r usr/share/lintian
++    cp -a usr/* $out/
++    mv $out/share/digilent/waveforms/doc $out/bin/
++    cp -a ${rewriteUsr} $out/lib/
++    cp -a xdg-open $out/libexec/
++    substituteInPlace $out/share/applications/digilent.waveforms.desktop \
++        --replace /usr/bin $out/bin \
++        --replace /usr/share $out/share
 +
 +    runHook postInstall
 +  '';
 +
-+  dontAutoPatchelf = true;
-+
-+  postFixup = ''
-+    autoPatchelf "$out"
-+
-+    for lib in $(find "$out/lib" -type f); do
-+      lib_rpath="$(patchelf --print-rpath "$lib")"
-+      echo "Adding self to RPATH of library $lib"
-+      patchelf --set-rpath "$out/lib:$lib_rpath" "$lib"
-+    done;
-+  '';
-+
 +  meta = {
-+    description = "Digilent Adept Runtime";
-+    homepage = "https://reference.digilentinc.com/reference/software/adept/start";
-+    downloadPage = "https://mautic.digilentinc.com/adept-runtime-download";
++    description = "Digilent Waveforms";
++    homepage = "https://store.digilentinc.com/digilent-waveforms/";
++    downloadPage = "https://mautic.digilentinc.com/waveforms-download";
 +    license = lib.licenses.unfree;
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [
 +      liff
 +      phodina
 +    ];
++    mainProgram = "waveforms";
 +  };
 +})
+diff --git a/pkgs/by-name/wa/waveforms/rewrite-usr.c b/pkgs/by-name/wa/waveforms/rewrite-usr.c
+new file mode 100644
+index 000000000000..a20a4f93395b
+--- /dev/null
++++ b/pkgs/by-name/wa/waveforms/rewrite-usr.c
+@@ -0,0 +1,36 @@
++#define _GNU_SOURCE
++#include <dirent.h>
++#include <dlfcn.h>
++#include <stdio.h>
++#include <string.h>
++
++FILE *fopen(const char *restrict pathname, const char *restrict mode) {
++  FILE *(*fopen_real)(const char *restrict pathname,
++                      const char *restrict mode) = dlsym(RTLD_NEXT, "fopen");
++
++  if (strncmp(pathname, "/usr/", 5) == 0) {
++    char buf[1024];
++    if (snprintf(buf, sizeof(buf), "%s%s", DRV_DIR, pathname + 4) >= sizeof(buf)) {
++      // Path too long
++      return NULL;
++    }
++    return fopen_real(buf, mode);
++  }
++
++  return fopen_real(pathname, mode);
++}
++
++DIR *opendir(const char *name) {
++  DIR *(*opendir_real)(const char *name) = dlsym(RTLD_NEXT, "opendir");
++
++  if (strncmp(name, "/usr/", 5) == 0) {
++    char buf[1024];
++    if (snprintf(buf, sizeof(buf), "%s%s", DRV_DIR, name + 4) >= sizeof(buf)) {
++      // Path too long
++      return NULL;
++    }
++    return opendir_real(buf);
++  }
++
++  return opendir_real(name);
++}

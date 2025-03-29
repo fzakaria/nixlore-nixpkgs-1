@@ -1,34 +1,42 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mni_autoreg: fix strictDeps build
-Date: Sat, 29 Mar 2025 12:33:08 +0000
-Message-ID: <394305.patch.7aef6c014678@nixpkgs.nixlore.dev>
-In-Reply-To: <394305@nixpkgs.nixlore.dev>
-References: <394305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.primp: fix cross build, fix meta.description
+Date: Sat, 29 Mar 2025 12:36:32 +0000
+Message-ID: <394306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394305/commits/7aef6c014678dcf14a41b12a837ac8113eb57273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394306
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mn/mni_autoreg/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+patchelf is available by default, no need to get it explicitly.
 
-diff --git a/pkgs/by-name/mn/mni_autoreg/package.nix b/pkgs/by-name/mn/mni_autoreg/package.nix
-index 41f3d150e67e..e7698513891e 100644
---- a/pkgs/by-name/mn/mni_autoreg/package.nix
-+++ b/pkgs/by-name/mn/mni_autoreg/package.nix
-@@ -35,7 +35,10 @@ stdenv.mkDerivation {
-     "-Wno-error=incompatible-pointer-types"
-   ];
- 
--  cmakeFlags = [ "-DLIBMINC_DIR=${libminc}/lib/cmake" ];
-+  cmakeFlags = [
-+    "-DLIBMINC_DIR=${libminc}/lib/cmake"
-+    (lib.cmakeFeature "PERL_EXECUTABLE" (lib.getExe perlPackages.perl))
-+  ];
-   # testing broken: './minc_wrapper: Permission denied' from Testing/ellipse0.mnc
- 
-   postFixup = ''
+Change `meta.description` to follow style guide.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394306
+base-commit: be24a0239d445b54d3bb80c438052c6f3d3a1b2f

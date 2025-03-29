@@ -1,73 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "cilki" <cilki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.grug-far-nvim: init at 20250304
-Date: Sat, 29 Mar 2025 00:39:59 +0000
-Message-ID: <387099.c2762943508@nixpkgs.nixlore.dev>
-In-Reply-To: <387099@nixpkgs.nixlore.dev>
-References: <387099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] goldboot: init at 0.0.10
+Date: Sat, 29 Mar 2025 03:21:25 +0000
+Message-ID: <387127.rc2019687580@nixpkgs.nixlore.dev>
+In-Reply-To: <387127.rc2017761007@nixpkgs.nixlore.dev>
+References: <387127@nixpkgs.nixlore.dev> <387127.rc2017761007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387099#issuecomment-2762943508
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387127#discussion_r2019687580
+X-GitHub-Login: cilki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/go/goldboot/package.nix b/pkgs/by-name/go/goldboot/package.nix
+> @@ -0,0 +1,44 @@
+> +{
+> +  fetchFromGitHub,
+> +  rustPlatform,
+> +  pkgs,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Hi, can you give an example? I don't understand this suggestion.
 
-Command: `nixpkgs-review pr 387099`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.grug-far-nvim
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.grug-far-nvim
-- lua54Packages.grug-far-nvim
-- luajitPackages.grug-far-nvim
-- vimPlugins.grug-far-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.grug-far-nvim
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.grug-far-nvim
-- lua54Packages.grug-far-nvim
-- luajitPackages.grug-far-nvim
-- vimPlugins.grug-far-nvim
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- vimPlugins.grug-far-nvim
-
-  :white_check_mark: 5 packages built:
-
-- lua51Packages.grug-far-nvim
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.grug-far-nvim
-- lua54Packages.grug-far-nvim
-- luajitPackages.grug-far-nvim
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- vimPlugins.grug-far-nvim
-
-  :white_check_mark: 5 packages built:
-
-- lua51Packages.grug-far-nvim
-- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
-- lua53Packages.grug-far-nvim
-- lua54Packages.grug-far-nvim
-- luajitPackages.grug-far-nvim
+I made the other suggestions, though. Thank!

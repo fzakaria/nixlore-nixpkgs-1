@@ -1,31 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Sat, 29 Mar 2025 11:23:39 +0000
-Message-ID: <392837.rc2019777997@nixpkgs.nixlore.dev>
-In-Reply-To: <392837.rc2019166996@nixpkgs.nixlore.dev>
-References: <392837@nixpkgs.nixlore.dev> <392837.rc2019166996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python313Packages.gradio-client: 1.7.2 -> 1.10.0
+Date: Sat, 29 Mar 2025 13:09:30 +0000
+Message-ID: <392559.c2763357702@nixpkgs.nixlore.dev>
+In-Reply-To: <392559@nixpkgs.nixlore.dev>
+References: <392559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2019777997
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392559#issuecomment-2763357702
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -0,0 +1,174 @@
-> [...]
-> +    services.gnome.gnome-keyring.enable = lib.mkDefault true;
-> +    services.gvfs.enable = lib.mkDefault true;
-> +    services.pipewire.alsa.enable = lib.mkDefault true;
-> +    services.pipewire.enable = lib.mkDefault true;
-> +    services.pipewire.pulse.enable = lib.mkDefault true;
-> +    services.power-profiles-daemon.enable = lib.mkDefault (
-> +      !config.hardware.system76.power-daemon.enable
-> +    );
-
-> @HeitorAugustoLN do I consider your disagreement as a nack on using `services.graphical-desktop.enable`?
-> 
-> @nyabinary, what's your take on this?
-
-I say we unify it :P, no point for duplicated code imo
+Hmm... I tried building it on the community aarch64-darwin builder and it got stuck somewhere, the build is still running. So it isn't just ofborg.

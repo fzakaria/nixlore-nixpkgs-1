@@ -1,15 +1,29 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "karb94" <karb94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llvmPackages.libunwind
-Date: Fri, 28 Mar 2025 00:49:35 +0000
-Message-ID: <379993.closed.1743122975@nixpkgs.nixlore.dev>
-In-Reply-To: <379993@nixpkgs.nixlore.dev>
-References: <379993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-urllib3: init at 0.50b0
+Date: Sat, 29 Mar 2025 11:17:04 +0000
+Message-ID: <379698.c2763303077@nixpkgs.nixlore.dev>
+In-Reply-To: <379698@nixpkgs.nixlore.dev>
+References: <379698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379993
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379698#issuecomment-2763303077
+X-GitHub-Login: karb94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 379698`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.opentelemetry-instrumentation-urllib3
+- python312Packages.opentelemetry-instrumentation-urllib3.dist
+- python313Packages.opentelemetry-instrumentation-urllib3
+- python313Packages.opentelemetry-instrumentation-urllib3.dist

@@ -1,22 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immich: 1.129.0 -> 1.130.3
-Date: Sat, 29 Mar 2025 14:18:06 +0000
-Message-ID: <393108.c2763386692@nixpkgs.nixlore.dev>
-In-Reply-To: <393108@nixpkgs.nixlore.dev>
-References: <393108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ory hydra: init at 2.3.0
+Date: Sat, 29 Mar 2025 14:21:43 +0000
+Message-ID: <393364.c2763388093@nixpkgs.nixlore.dev>
+In-Reply-To: <393364@nixpkgs.nixlore.dev>
+References: <393364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393108#issuecomment-2763386692
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393364#issuecomment-2763388093
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: build of '/nix/store/q6hvl35acfkkyv9krgg49i3ih1zpy5mc-immich-geodata.drv' on 'ssh-ng://bob-the-builder@eclipse.sefa.cloud' failed: hash mismatch in fixed-output derivation '/nix/store/q6hvl35acfkkyv9krgg49i3ih1zpy5mc-immich-geodata.drv':
-         specified: sha256-u6m6gSFBMtVmknS/adj1R8GcU8IHtebdDWBkrVeIXio=
-            got:    sha256-bg+KON+ydWlRJ8MsIL7Ue0c97aqiiItuK8+kFngd6W0=
-error: builder for '/nix/store/q6hvl35acfkkyv9krgg49i3ih1zpy5mc-immich-geodata.drv' failed with exit code 1
-```
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'd hope that Archive.org is reproducible :/
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5335

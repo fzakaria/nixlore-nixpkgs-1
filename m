@@ -1,27 +1,57 @@
-From: "0x61nas" <0x61nas@users.noreply.github.com>
+From: "mknudsen" <mknudsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asak: 0.4.0 -> 0.5.1
-Date: Fri, 11 Dec 2026 17:07:29 +0000
-Message-ID: <600692.c7628233580@nixpkgs.nixlore.dev>
-In-Reply-To: <600692@nixpkgs.nixlore.dev>
-References: <600692@nixpkgs.nixlore.dev>
+Subject: valgrind fails to build on macOS
+Date: Sat, 29 Mar 2025 18:03:57 +0000
+Message-ID: <394843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/600692#issuecomment-7628233580
-X-GitHub-Login: 0x61nas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394843
+X-GitHub-Login: mknudsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Describe the bug
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I tried installing a piece of software which has valgrind as a transitive dependency. It fails to build with 
 
-Command: `nixpkgs-review pr 600692`
-Commit: `a6bc6f85dcb11083b6934418f7df848290a8eb14`
+> configure: error: Valgrind works on Darwin 10.x, 11.x, 12.x, 13.x, 14.x, 15.x, 16.x and 17.x (Mac OS X 10.6/7/8/9/10/11 and macOS 10.12/13)
+
+Which, as far as I can tell, I am using (15.x).
+
+## Steps To Reproduce
+
+    nix-shell -p portfolio
+
+or
+
+    nix-shell -p valgrind 
+
+## Expected behavior
+
+Both portfolio and valgrind to build
+
+## Metadata
+
+nix-env (Nix) 2.24.12
+
+## Additional context
+
+- Darwin mymachine.local 24.3.0 Darwin Kernel Version 24.3.0: Thu Jan  2 20:24:23 PST 2025; root:xnu-11215.81.4~3/RELEASE_ARM64_T6031 arm64
+- macOS 15.3.2 (24D81)
+- output of `nix-store -l /nix/store/cqdjgy0nnmy4zyym7m39nzhcwwkvvdr2-valgrind-3.24.0.drv` [nix_store_l_cqdjgy0nnmy4zyym7m39nzhcwwkvvdr2-valgrind-3.24.0.drv.txt](https://github.com/user-attachments/files/19522421/nix_store_l_cqdjgy0nnmy4zyym7m39nzhcwwkvvdr2-valgrind-3.24.0.drv.txt)
+
+## Checklist
+
+- [x] checked [latest Nix manual] \([source])
+- [x] checked [open bug issues and pull requests] for possible duplicates
+
+[latest Nix manual]: https://nixos.org/manual/nix/unstable/
+[source]: https://github.com/NixOS/nix/tree/master/doc/manual/source
+[open bug issues and pull requests]: https://github.com/NixOS/nix/labels/bug
 
 ---
-### `x86_64-linux`
 
-  ✅ 1 package built:
+Add :+1: to [issues you find important](https://github.com/NixOS/nix/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
 
-- asak
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/394843

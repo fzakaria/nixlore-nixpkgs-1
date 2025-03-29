@@ -1,29 +1,29 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] pulumiPackages.pulumi-random: 4.14.0 -> 4.18.3
-Date: Sat, 29 Mar 2025 01:59:50 +0000
-Message-ID: <394166.patch.96ffe591c7d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] pulumiPackages.pulumi-yandex-unofficial: 0.98.0 -> 0.99.1
+Date: Sat, 29 Mar 2025 01:59:51 +0000
+Message-ID: <394166.patch.83a11193ff13@nixpkgs.nixlore.dev>
 In-Reply-To: <394166@nixpkgs.nixlore.dev>
 References: <394166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166/commits/96ffe591c7d38751e817e8a7efd095258b20cb73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166/commits/83a11193ff13ed23315b77acd7012542531d3d51
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pulumi/plugins/pulumi-random/package.nix  | 121 +++++++++++++++---
- .../python-modules/pulumi-random/default.nix  |  51 ++++++++
- pkgs/top-level/python-packages.nix            |   2 +-
- 3 files changed, 158 insertions(+), 16 deletions(-)
- create mode 100644 pkgs/development/python-modules/pulumi-random/default.nix
+ .../pulumi-yandex-unofficial/package.nix      | 112 ++++++++++++++----
+ .../pulumi-yandex-unofficial/default.nix      |  49 ++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 3 files changed, 141 insertions(+), 22 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pulumi-yandex-unofficial/default.nix
 
-diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-random/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-random/package.nix
-index 63461ae13713..02bbc11a5a6c 100644
---- a/pkgs/by-name/pu/pulumi/plugins/pulumi-random/package.nix
-+++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-random/package.nix
-@@ -1,28 +1,119 @@
+diff --git a/pkgs/by-name/pu/pulumi/plugins/pulumi-yandex-unofficial/package.nix b/pkgs/by-name/pu/pulumi/plugins/pulumi-yandex-unofficial/package.nix
+index f74d82ec1268..729339100750 100644
+--- a/pkgs/by-name/pu/pulumi/plugins/pulumi-yandex-unofficial/package.nix
++++ b/pkgs/by-name/pu/pulumi/plugins/pulumi-yandex-unofficial/package.nix
+@@ -1,32 +1,100 @@
  {
    lib,
 -  mkPulumiPackage,
@@ -32,74 +32,60 @@ index 63461ae13713..02bbc11a5a6c 100644
 +  buildPackages,
 +  python3Packages,
 +  testResourceSchema,
-+  pulumi,
-+  pulumi-go,
-+  pulumi-nodejs,
-+  pulumi-python,
-+  pulumi-converter-terraform,
-+  pulumi-random,
++  pulumi-yandex-unofficial,
 +  nix-update-script,
  }:
+-# Note that we are not using https://github.com/pulumi/pulumi-yandex because
+-# it has been archived in 2022.
 -mkPulumiPackage rec {
--  owner = "pulumi";
--  repo = "pulumi-random";
--  version = "4.14.0";
+-  owner = "Regrau";
+-  repo = "pulumi-yandex";
+-  version = "0.98.0";
 -  rev = "v${version}";
--  hash = "sha256-1MR7zWNBDbAUoRed7IU80PQxeH18x95MKJKejW5m2Rs=";
--  vendorHash = "sha256-YDuF89F9+pxVq4TNe5l3JlbcqpnJwSTPAP4TwWTriWA=";
--  cmdGen = "pulumi-tfgen-random";
--  cmdRes = "pulumi-resource-random";
+-  hash = "sha256-Olwl4JNrJUiJaGha7ZT0Qb0+6hRKxOOy06eKMJfYf0I=";
+-  vendorHash = "sha256-8mu0msSq59f5GZNo7YIGuNTYealGyEL9kwk0jCcSO68=";
+-  cmdGen = "pulumi-tfgen-yandex";
+-  cmdRes = "pulumi-resource-yandex";
 -  extraLdflags = [
--    "-X github.com/pulumi/${repo}/provider/v4/pkg/version.Version=v${version}"
+-    "-X github.com/regrau/${repo}/provider/pkg/version.Version=v${version}"
 +buildGoModule rec {
-+  pname = "pulumi-random";
-+  version = "4.18.3";
++  pname = "pulumi-yandex-unofficial";
++  version = "0.99.1";
 +
 +  outputs = [
 +    "out"
 +    "sdk"
    ];
+-  __darwinAllowLocalNetworking = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pulumi";
-+    repo = "pulumi-random";
++    owner = "Regrau";
++    repo = "pulumi-yandex";
 +    tag = "v${version}";
-+    hash = "sha256-zOwgpm9v9kk5SThT48FbsYXFrJHc1T1U+yuImznMl2o=";
++    hash = "sha256-LCWrt5TIvzXssLjV523K27LWzd+za88WLzgbLLnK+sw=";
 +  };
 +
 +  sourceRoot = "${src.name}/provider";
 +
-+  vendorHash = "sha256-LgVkX6DWUJhXyfhZhYBMxj3XxOJBXlZ4wb7cQwUH2oY=";
++  vendorHash = "sha256-fGFLyywt48iDTCvfhUYkVZTWgcIpr9NtSIczq5j6NrE=";
 +  proxyVendor = true;
 +
-+  nativeBuildInputs = [
-+    pulumi
-+    pulumi-go
-+    pulumi-nodejs
-+    pulumi-python
-+    # TODO: add pulumi-aws and pulumi-azure for docs
-+    pulumi-converter-terraform
-+  ];
+   env.GOWORK = "off";
+-  meta = with lib; {
+-    description = "Unofficial Yandex Cloud Resource Provider";
 +
 +  ldflags = [
 +    "-s"
 +    "-w"
-+    "-X=github.com/pulumi/pulumi-random/provider/v4/pkg/version.Version=${version}"
-+  ];
-+
-+  checkFlags = [
-+    # Skip integration tests.
-+    # https://github.com/pulumi/pulumi-random/blob/0eb858b05f27ed5446ede61539d8f55d0923be47/provider/provider_program_test.go#L40
-+    "-short"
++    "-X=github.com/regrau/pulumi-yandex/provider/pkg/version.Version=${version}"
 +  ];
 +
 +  excludedPackages = [
-+    "cmd/pulumi-tfgen-random"
-+    "shim"
++    "cmd/pulumi-tfgen-yandex"
 +  ];
 +
 +  codegen = buildPackages.buildGoModule {
-+    pname = "pulumi-tfgen-random";
++    pname = "pulumi-tfgen-yandex";
 +    inherit
 +      src
 +      version
@@ -108,62 +94,64 @@ index 63461ae13713..02bbc11a5a6c 100644
 +      proxyVendor
 +      ldflags
 +      ;
++    env.GOWORK = "off";
 +    subPackages = [
-+      "cmd/pulumi-tfgen-random"
-+      "cmd/pulumi-resource-random/generate.go"
++      "cmd/pulumi-tfgen-yandex"
++      "cmd/pulumi-resource-yandex/generate.go"
 +    ];
 +  };
 +
-+  # https://github.com/pulumi/pulumi-random/blob/0eb858b05f27ed5446ede61539d8f55d0923be47/Makefile#L262
++  # https://github.com/Regrau/pulumi-yandex/blob/5c5e918ddf95f906752c020b7d6094154d759944/Makefile#L53
 +  postConfigure = ''
 +    pushd ..
-+    "$codegen"/bin/pulumi-tfgen-random schema --out provider/cmd/pulumi-resource-random
++    "$codegen"/bin/pulumi-tfgen-yandex schema --out provider/cmd/pulumi-resource-yandex
 +    popd
-+    pushd cmd/pulumi-resource-random
++    pushd cmd/pulumi-resource-yandex
 +    VERSION=$version "$codegen"/bin/generate
 +    popd
 +  '';
 +
 +  postInstall = ''
 +    for lang in go nodejs python; do
-+      PULUMI_CONVERT=1 "$codegen"/bin/pulumi-tfgen-random "$lang" --out "$sdk/$lang"
++      "$codegen"/bin/pulumi-tfgen-yandex "$lang" --out "$sdk/$lang"
 +    done
 +    cp -t "$sdk/python" ../README.md
++    substituteInPlace "$sdk/python/setup.py" \
++      --replace-fail 'VERSION = "0.0.0"' "VERSION = \"$version\""
 +  '';
 +
-   __darwinAllowLocalNetworking = true;
--  meta = with lib; {
++  __darwinAllowLocalNetworking = true;
 +
 +  passthru.tests.schema = testResourceSchema {
-+    package = pulumi-random;
++    name = "yandex";
++    package = pulumi-yandex-unofficial;
 +  };
 +
-+  passthru.sdks.python = python3Packages.pulumi-random;
++  passthru.sdks.python = python3Packages.pulumi-yandex-unofficial;
 +
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [ "--version-regex=v(.*)" ];
-+  };
++  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
-     description = "Pulumi provider that safely enables randomness for resources";
-     mainProgram = "pulumi-resource-random";
-     homepage = "https://github.com/pulumi/pulumi-random";
++    description = "Unofficial Pulumi package for creating and managing Yandex Cloud resources";
++    mainProgram = "pulumi-resource-yandex";
+     homepage = "https://github.com/Regrau/pulumi-yandex";
 -    license = licenses.asl20;
 -    maintainers = with maintainers; [
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
-       veehaitch
-       trundle
-+      tie
+       tie
+-      veehaitch
+-      trundle
      ];
+-    mainProgram = cmdRes;
    };
  }
-diff --git a/pkgs/development/python-modules/pulumi-random/default.nix b/pkgs/development/python-modules/pulumi-random/default.nix
+diff --git a/pkgs/development/python-modules/pulumi-yandex-unofficial/default.nix b/pkgs/development/python-modules/pulumi-yandex-unofficial/default.nix
 new file mode 100644
-index 000000000000..248245395599
+index 000000000000..00a40c8a7c1d
 --- /dev/null
-+++ b/pkgs/development/python-modules/pulumi-random/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/pulumi-yandex-unofficial/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  pulumiPackages,
@@ -176,12 +164,12 @@ index 000000000000..248245395599
 +  typing-extensions,
 +}:
 +let
-+  inherit (pulumiPackages) pulumi-random;
-+  src = pulumi-random.sdk;
++  inherit (pulumiPackages) pulumi-yandex-unofficial;
++  src = pulumi-yandex-unofficial.sdk;
 +  sourceRoot = "${src.name}-sdk/python";
 +in
 +buildPythonPackage {
-+  inherit (pulumi-random) pname version;
++  inherit (pulumi-yandex-unofficial) pname version;
 +  inherit src sourceRoot;
 +
 +  outputs = [
@@ -202,29 +190,27 @@ index 000000000000..248245395599
 +  ]
 +  ++ lib.optional (pythonOlder "3.11") typing-extensions;
 +
-+  pythonImportsCheck = [ "pulumi_random" ];
++  pythonImportsCheck = [ "pulumi_yandex_unofficial" ];
 +
 +  meta = {
-+    description = "Pulumi provider that safely enables randomness for resources";
-+    homepage = "https://github.com/pulumi/pulumi-random";
++    description = "Unofficial Pulumi package for creating and managing Yandex Cloud resources";
++    homepage = "https://github.com/pulumi/pulumi-yandex";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [
-+      veehaitch
-+      trundle
 +      tie
 +    ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 58b60569d85a..cfab4dbd8e1a 100644
+index cfab4dbd8e1a..ad721ccf9efe 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12324,7 +12324,7 @@ self: super: with self; {
+@@ -12326,6 +12326,8 @@ self: super: with self; {
  
-   pulumi-hcloud = callPackage ../development/python-modules/pulumi-hcloud { };
+   pulumi-random = callPackage ../development/python-modules/pulumi-random { };
  
--  pulumi-random = pkgs.pulumiPackages.pulumi-random.sdks.python;
-+  pulumi-random = callPackage ../development/python-modules/pulumi-random { };
- 
++  pulumi-yandex-unofficial = callPackage ../development/python-modules/pulumi-yandex-unofficial { };
++
    pure-cdb = callPackage ../development/python-modules/pure-cdb { };
  
+   pure-eval = callPackage ../development/python-modules/pure-eval { };

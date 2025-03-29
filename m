@@ -1,49 +1,71 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] agorakit: pin php version to 8.2
-Date: Sat, 29 Mar 2025 18:46:08 +0000
-Message-ID: <394410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] agorakit: pin php version to 8.2
+Date: Sat, 29 Mar 2025 18:46:09 +0000
+Message-ID: <394410.patch.bafb6848e731@nixpkgs.nixlore.dev>
+In-Reply-To: <394410@nixpkgs.nixlore.dev>
+References: <394410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394410/commits/bafb6848e731c8585d33360240b29d3c895d60da
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In preparation for default bump to 8.4
-
-Part of https://github.com/NixOS/nixpkgs/pull/394112
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/agorakit.nix | 9 +++++----
+ pkgs/by-name/ag/agorakit/package.nix         | 4 ++--
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394410
-base-commit: 0a5d47a772479763996e04063aa523474e030f89
+diff --git a/nixos/modules/services/web-apps/agorakit.nix b/nixos/modules/services/web-apps/agorakit.nix
+index 583f68ee5881..b7c86d7585dd 100644
+--- a/nixos/modules/services/web-apps/agorakit.nix
++++ b/nixos/modules/services/web-apps/agorakit.nix
+@@ -13,6 +13,7 @@ let
+ 
+   user = cfg.user;
+   group = cfg.group;
++  php = lib.getExe pkgs.php82;
+ 
+   # shell script for local administration
+   artisan = pkgs.writeScriptBin "agorakit" ''
+@@ -25,7 +26,7 @@ let
+         exec "$@"
+       fi
+     }
+-    sudo ${lib.getExe pkgs.php} artisan "$@"
++    sudo ${php} artisan "$@"
+   '';
+ 
+   tlsEnabled = cfg.nginx.addSSL || cfg.nginx.forceSSL || cfg.nginx.onlySSL || cfg.nginx.enableACME;
+@@ -447,9 +448,9 @@ in
+           fi
+ 
+           # migrate & seed db
+-          ${pkgs.php}/bin/php artisan key:generate --force
+-          ${pkgs.php}/bin/php artisan migrate --force
+-          ${pkgs.php}/bin/php artisan config:cache
++          ${php} artisan key:generate --force
++          ${php} artisan migrate --force
++          ${php} artisan config:cache
+         '';
+     };
+ 
+diff --git a/pkgs/by-name/ag/agorakit/package.nix b/pkgs/by-name/ag/agorakit/package.nix
+index 0d23000df9fb..bbf42b287435 100644
+--- a/pkgs/by-name/ag/agorakit/package.nix
++++ b/pkgs/by-name/ag/agorakit/package.nix
+@@ -1,11 +1,11 @@
+ {
+   lib,
+   fetchFromGitHub,
+-  php,
++  php82,
+   dataDir ? "/var/lib/agorakit",
+ }:
+ 
+-php.buildComposerProject2 (finalAttrs: {
++php82.buildComposerProject2 (finalAttrs: {
+   pname = "agorakit";
+   version = "1.9.3";
+ 

@@ -1,15 +1,17 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blocky: bugfix, add systemd hardening, log, adjust: startup targets
-Date: Sat, 29 Mar 2025 21:38:47 +0000
-Message-ID: <388962.c2764252305@nixpkgs.nixlore.dev>
-In-Reply-To: <388962@nixpkgs.nixlore.dev>
-References: <388962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] questdb: fix missing script
+Date: Sat, 29 Mar 2025 23:59:30 +0000
+Message-ID: <388915.r2727773462@nixpkgs.nixlore.dev>
+In-Reply-To: <388915@nixpkgs.nixlore.dev>
+References: <388915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388962#issuecomment-2764252305
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388915#pullrequestreview-2727773462
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes: https://github.com/0xERR0R/blocky/discussions/1638
+Approved.
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

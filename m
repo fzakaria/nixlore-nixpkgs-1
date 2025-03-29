@@ -1,47 +1,67 @@
-From: "LudovicoPiero" <LudovicoPiero@users.noreply.github.com>
+From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tree-sitter-grammars.tree-sitter-crystal: init
-Date: Sat, 29 Mar 2025 11:56:52 +0000
-Message-ID: <394296@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tree-sitter-grammars.tree-sitter-crystal: init
+Date: Sat, 29 Mar 2025 11:56:53 +0000
+Message-ID: <394296.patch.a37ab7eed965@nixpkgs.nixlore.dev>
+In-Reply-To: <394296@nixpkgs.nixlore.dev>
+References: <394296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394296
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394296/commits/a37ab7eed9658242a435b263bb8b2b6c43e8719d
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #389367
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
 ---
+ .../tools/parsing/tree-sitter/grammars/default.nix   |  1 +
+ .../tree-sitter/grammars/tree-sitter-crystal.json    | 12 ++++++++++++
+ .../development/tools/parsing/tree-sitter/update.nix |  4 ++++
+ 3 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-crystal.json
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394296
-base-commit: 968c06a67be7aaea803dd1f47944597fd394e065
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+index 8b605c3c9478..b8ad14bda344 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/default.nix
+@@ -12,6 +12,7 @@
+   tree-sitter-comment = lib.importJSON ./tree-sitter-comment.json;
+   tree-sitter-commonlisp = lib.importJSON ./tree-sitter-commonlisp.json;
+   tree-sitter-cpp = lib.importJSON ./tree-sitter-cpp.json;
++  tree-sitter-crystal = lib.importJSON ./tree-sitter-crystal.json;
+   tree-sitter-css = lib.importJSON ./tree-sitter-css.json;
+   tree-sitter-cuda = lib.importJSON ./tree-sitter-cuda.json;
+   tree-sitter-cue = lib.importJSON ./tree-sitter-cue.json;
+diff --git a/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-crystal.json b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-crystal.json
+new file mode 100644
+index 000000000000..eb5e7cb50ed3
+--- /dev/null
++++ b/pkgs/development/tools/parsing/tree-sitter/grammars/tree-sitter-crystal.json
+@@ -0,0 +1,12 @@
++{
++  "url": "https://github.com/crystal-lang-tools/tree-sitter-crystal",
++  "rev": "cf69a6504a82fecc55ee1680983744a94a9edfaa",
++  "date": "2025-03-28T11:48:18-04:00",
++  "path": "/nix/store/c20hqk12him4k0675y3l5f53lfnaa37d-tree-sitter-crystal",
++  "sha256": "0jzmkjfhrz1f5pw274dj0f7avazsyhx0h6vbg4p5xxzkqch19wah",
++  "hash": "sha256-UPEUIMPz914ueWsbCDr0+qutjgOykSP4LS78DJ2c9Us=",
++  "fetchLFS": false,
++  "fetchSubmodules": false,
++  "deepClone": false,
++  "leaveDotGit": false
++}
+diff --git a/pkgs/development/tools/parsing/tree-sitter/update.nix b/pkgs/development/tools/parsing/tree-sitter/update.nix
+index c4e35962db3b..ac8b80ccaef7 100644
+--- a/pkgs/development/tools/parsing/tree-sitter/update.nix
++++ b/pkgs/development/tools/parsing/tree-sitter/update.nix
+@@ -488,6 +488,10 @@ let
+       orga = "norgate-av";
+       repo = "tree-sitter-netlinx";
+     };
++    "tree-sitter-crystal" = {
++      orga = "crystal-lang-tools";
++      repo = "tree-sitter-crystal";
++    };
+   };
+ 
+   allGrammars =

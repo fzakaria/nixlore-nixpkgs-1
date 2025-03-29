@@ -1,26 +1,19 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] projectm-sdl-cpp: 0-unstable-2025-02-28 -> 0-unstable-2025-03-17
-Date: Sat, 29 Mar 2025 13:36:41 +0000
-Message-ID: <392118.c2763367931@nixpkgs.nixlore.dev>
+Date: Sat, 29 Mar 2025 13:37:12 +0000
+Message-ID: <392118.r2727369621@nixpkgs.nixlore.dev>
 In-Reply-To: <392118@nixpkgs.nixlore.dev>
 References: <392118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392118#issuecomment-2763367931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392118#pullrequestreview-2727369621
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+https://github.com/projectM-visualizer/frontend-sdl-cpp/compare/9d93ead331553738568fb789d5e95bfb2388e953...080e48b303fe9d7eebaba6d266ddef0543bba0d3 looks good
 
-Command: `nixpkgs-review pr 392118`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- projectm-sdl-cpp
+Reviewed-by: wegank <wegank@users.noreply.github.com>

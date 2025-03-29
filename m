@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] projectm-sdl-cpp: 0-unstable-2025-02-28 -> 0-unstable-2025-03-17
-Date: Sat, 29 Mar 2025 13:37:20 +0000
-Message-ID: <392118.merged.1743255440@nixpkgs.nixlore.dev>
-In-Reply-To: <392118@nixpkgs.nixlore.dev>
-References: <392118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cozette: 1.26.0 -> 1.27.0
+Date: Sat, 29 Mar 2025 13:38:02 +0000
+Message-ID: <392403.c2763368364@nixpkgs.nixlore.dev>
+In-Reply-To: <392403@nixpkgs.nixlore.dev>
+References: <392403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392403#issuecomment-2763368364
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a9074b2b8c01ec9829e404ac0e4f45d0581266a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392403`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cozette

@@ -1,15 +1,15 @@
-From: "bleetube" <bleetube@users.noreply.github.com>
+From: "sorki" <sorki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: @aws-amplify
-Date: Mon, 03 Feb 2025 20:30:47 +0000
-Message-ID: <267955.c2632009545@nixpkgs.nixlore.dev>
-In-Reply-To: <267955@nixpkgs.nixlore.dev>
-References: <267955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/conduit: add global.registration_token option
+Date: Sat, 29 Mar 2025 07:29:59 +0000
+Message-ID: <267930.c2763210524@nixpkgs.nixlore.dev>
+In-Reply-To: <267930@nixpkgs.nixlore.dev>
+References: <267930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267955#issuecomment-2632009545
-X-GitHub-Login: bleetube
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267930#issuecomment-2763210524
+X-GitHub-Login: sorki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had to run this tool for work today, so I just used an FHS shell and ran it using npx. Hopefully I'll never have to use it again!  Yuck.
+CC @pstn

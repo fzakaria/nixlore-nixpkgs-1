@@ -1,15 +1,19 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "boatboatboatboat" <boatboatboatboat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lact: init module
-Date: Sat, 29 Mar 2025 19:29:14 +0000
-Message-ID: <338059.c2764198374@nixpkgs.nixlore.dev>
-In-Reply-To: <338059@nixpkgs.nixlore.dev>
-References: <338059@nixpkgs.nixlore.dev>
+Subject: Re: winetricks: not working on WoW64 wine build, detection mechanism fails due to wrapper scripts
+Date: Sun, 30 Mar 2025 18:10:47 +0000
+Message-ID: <338367.c2764680918@nixpkgs.nixlore.dev>
+In-Reply-To: <338367@nixpkgs.nixlore.dev>
+References: <338367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338059#issuecomment-2764198374
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338367#issuecomment-2764680918
+X-GitHub-Login: boatboatboatboat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@darkylein sounds cool! I'm interested in what you've come up with.
+> Upstream issue https://github.com/Winetricks/winetricks/issues/2183
+
+upstream issue closed with PR merged: https://github.com/Winetricks/winetricks/pull/2318
+
+It's a generic fix for wrappers where you set env vars `WINE_BIN` and `WINESERVER_BIN` to skip the arch check, but it might take a while for them to make a release tag for a build with said commit

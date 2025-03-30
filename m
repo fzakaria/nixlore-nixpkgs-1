@@ -1,123 +1,66 @@
-From: "Ross Smyth" <18294397+RossSmyth@users.noreply.github.com>
+From: "mr-bo-jangles" <mr-bo-jangles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] autoPatchPkgConfigHook: Change to automatically propagating deps
-Date: Sun, 30 Mar 2025 13:30:59 +0000
-Message-ID: <394610.patch.331d1c94cf52@nixpkgs.nixlore.dev>
-In-Reply-To: <394610@nixpkgs.nixlore.dev>
-References: <394610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Radarr 5.19.3.9730 -> 5.21.1.9799
+Date: Sun, 30 Mar 2025 13:31:16 +0000
+Message-ID: <394611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610/commits/331d1c94cf52347bfb3ed83fa23b81ec9aaf2749
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394611
+X-GitHub-Login: mr-bo-jangles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/au/autoPatchPkgConfigHook/hook.sh | 22 +++++++---
- .../au/autoPatchPkgConfigHook/patch-pc.py     | 43 +++++--------------
- 2 files changed, 25 insertions(+), 40 deletions(-)
+Upgraded Radarr package:
+New
 
-diff --git a/pkgs/by-name/au/autoPatchPkgConfigHook/hook.sh b/pkgs/by-name/au/autoPatchPkgConfigHook/hook.sh
-index 0e2272c113ec..901e70c90886 100644
---- a/pkgs/by-name/au/autoPatchPkgConfigHook/hook.sh
-+++ b/pkgs/by-name/au/autoPatchPkgConfigHook/hook.sh
-@@ -10,16 +10,24 @@ autoPatchPcHook() (
-     local -r PKG_CONFIG_PATH_@suffixSalt@="$devOut/lib/pkgconfig:$devOut/share/pkgconfig:$devOut/lib64/pkgconfig:$PKG_CONFIG_PATH_@suffixSalt@"
-     export PKG_CONFIG_PATH_@suffixSalt@
- 
-+    # Assoc. array used for deduplication
-+    local -A propagated_paths=()
-+    local path trimmed_path
-+
-     shopt -s nullglob
-     for pc in "$devOut/"{lib,lib64,share}/pkgconfig/*.pc; do
--        echo "Fixing Require paths in '$pc'"
-+        echo "Propagating pkg-config modules '$pc'"
- 
--        if ! python3 "@PATCH_PC_SCRIPT@" "$pc" > "$pc.patched"; then
--            cat "$pc.patched"
--            echo "Fixing pkg-config paths failed! Are all required dependcies in build closure?"
--            exit 1
--        fi
--        mv -fT -- "$pc.patched" "$pc"
-+        while IFS= read -r -d '' path; do
-+          if [[ -n "$path" ]]; then
-+            # Trimmed to the base nix store path, as specific pkg-config
-+            # files do not need to be listed for propagation
-+            trimmed_path = "$(echo "$trim" | cut -d'/' -f1-4)"
-+            propagated_paths["$trimmed_path"]=1
-+          fi
-+        done < <(python3 "@PATCH_PC_SCRIPT@" "$pc" > "$pc.patched")
-     done
-+
-+    concatTo propagatedBuildInputs "${!propagated_paths[@]}"
- )
- 
-diff --git a/pkgs/by-name/au/autoPatchPkgConfigHook/patch-pc.py b/pkgs/by-name/au/autoPatchPkgConfigHook/patch-pc.py
-index 20d380312399..1b0c0695b4ff 100644
---- a/pkgs/by-name/au/autoPatchPkgConfigHook/patch-pc.py
-+++ b/pkgs/by-name/au/autoPatchPkgConfigHook/patch-pc.py
-@@ -32,12 +32,7 @@ def run_pkgconf(*args: str) -> str:
- # Use --variable=pcfiledir to get the dir, then append the name and extension.
- # This is backwards compatible with pkg-config
- def get_path(name: str) -> str:
--    maybe_path = Path(name)  # Files we already patched will be absolute paths
--    dir = run_pkgconf("--variable=pcfiledir", name)
--    if maybe_path.is_absolute():
--        return dir + f"/{maybe_path.name}"
--    else:
--        return run_pkgconf("--variable=pcfiledir", name) + f"/{name}.pc"
-+    return run_pkgconf("--variable=pcfiledir", name) + f"/{name}.pc"
- 
- 
- # Get the requires list. Notably this ignores items that
-@@ -48,40 +43,22 @@ def list_requires(file: str, private: bool) -> list[str]:
-         f"--print-requires{'-private' if private else ''}", file
-     ).splitlines()
- 
--
--def transform_dep_spec(dep_spec: str) -> str:
--    # This does several things:
--    #
--    # 1. Split the module SPEC into module and version
--    # 2. Get the absolute path to the module file
--    # 3. Escape any '#' that may appear with \
--    # https://github.com/pkgconf/pkgconf/issues/215#issuecomment-801324307
--    # 4. Rejoins to module path + version spec
--    def escape(s: str) -> str:
--        return s.replace("#", "\\#")
--
--    [name, *version_spec] = dep_spec.split(" ")
--    return " ".join(escape(s) for s in [get_path(name), *version_spec])
--
--
--# Takes in a requires line, and outputs a new line that is only
--# absolute paths
--def require_to_path(file: str, private: bool) -> str:
--    requires = (transform_dep_spec(dep) for dep in list_requires(file, private))
--    return "Requires" + (".private: " if private else ": ") + ", ".join(requires)
--
--
-+# For each file, print a newline-seperated of the paths to the pkg-config files.
- def main(pc_file: str):
-     with open(pc_file, "r") as f:
-         for line in LINE_SEP.split(f.read()):
-             if line.lstrip().startswith("Requires:"):
--                print(require_to_path(pc_file, False))
-+                private = False
-             elif line.lstrip().startswith("Requires.private:"):
--                print(require_to_path(pc_file, True))
-+                private = True
-             elif line.lstrip().startswith("Requires.internal:"):
--                print(require_to_path(pc_file, True))
-+                private = True
-             else:
--                print(line)
-+                continue
-+
-+            modules = list_requires(pc_file, False)
-+            paths = map(get_path, modules)
-+            print("\0".join(paths))
- 
- 
- if __name__ == "__main__":
+    Display indexer in download failed details
+    Add HDR Type to XBMC metadata video stream details ([#10906](https://github.com/Radarr/Radarr/issues/10906))
+    Truncate button text
+
+Fixed
+
+    Inherit indexer, size and release group for marked as failed history
+    Spinning icon on toggling movie monitoring
+    Movie Details crashing on invalid collection
+    Parsing some titles with FRA as French
+    Replace diacritics in Clean Title naming tokens
+    Instance name must contain application name
+    Updating movie files via Manage Files
+    Drop downs flickering in some cases[ [#10869](https://github.com/Radarr/Radarr/issues/10869) ]
+    Improve Movie Details loading
+    Don't allow Any or Original for movie files
+    Close modal when deleting movie from index[ [#10937](https://github.com/Radarr/Radarr/issues/10937) ]
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394611
+base-commit: 5e5402ecbcb27af32284d4a62553c019a3a49ea6

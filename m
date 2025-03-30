@@ -1,15 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "vavakado" <vavakado@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale: 1.80.3 -> 1.82.0
-Date: Sun, 30 Mar 2025 15:09:40 +0000
-Message-ID: <393600.c2764607176@nixpkgs.nixlore.dev>
-In-Reply-To: <393600@nixpkgs.nixlore.dev>
-References: <393600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: move openUsdSupport from let-in to attrs
+Date: Sun, 30 Mar 2025 15:56:52 +0000
+Message-ID: <394035.c2764624374@nixpkgs.nixlore.dev>
+In-Reply-To: <394035@nixpkgs.nixlore.dev>
+References: <394035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393600#issuecomment-2764607176
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394035#issuecomment-2764624374
+X-GitHub-Login: vavakado
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed, adding `TestOnTailnetDefaultAutoUpdate` to the skipped darwin tests also lets the build succeed for me.
+I rebased to the new master with updated/moved blender.

@@ -1,15 +1,29 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdf4qt: 4.0.0.0 -> 5.0.0.0
-Date: Sun, 30 Mar 2025 18:05:31 +0000
-Message-ID: <391785.c2764678694@nixpkgs.nixlore.dev>
-In-Reply-To: <391785@nixpkgs.nixlore.dev>
-References: <391785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cliflux: init at 1.8.0
+Date: Sun, 30 Mar 2025 19:31:31 +0000
+Message-ID: <391697.rc2020235297@nixpkgs.nixlore.dev>
+In-Reply-To: <391697.patch.b4eaaeeef8e8@nixpkgs.nixlore.dev>
+References: <391697@nixpkgs.nixlore.dev> <391697.patch.b4eaaeeef8e8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391785#issuecomment-2764678694
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391697#discussion_r2020235297
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to backport it to 24.11?
+> diff --git a/pkgs/by-name/cl/cliflux/package.nix b/pkgs/by-name/cl/cliflux/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  openssl,
+> +  nix-update-script,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```

@@ -1,47 +1,97 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Add `nixVersions.nix_2_26.overrideScope`
-Date: Sun, 30 Mar 2025 22:36:48 +0000
-Message-ID: <394744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixVersions.nix_2_26: Improve docs
+Date: Sun, 30 Mar 2025 22:36:49 +0000
+Message-ID: <394744.patch.493f1e3b8be8@nixpkgs.nixlore.dev>
+In-Reply-To: <394744@nixpkgs.nixlore.dev>
+References: <394744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394744/commits/493f1e3b8be80df5ecd1ee4566de63ca352af73f
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required for overriding inputs of all of Nix, including its libraries.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../nix/vendor/2_26/packaging/components.nix  | 26 ++++++++++++++++---
+ 1 file changed, 23 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394744
-base-commit: 3e78aad351b2b63c85642955aef3a6584a8dbd34
+diff --git a/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix b/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix
+index f65370e12490..6b26b225ff4f 100644
+--- a/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix
++++ b/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix
+@@ -240,6 +240,8 @@ in
+ 
+   /**
+     Apply an extension function (i.e. overlay-shaped) to all component derivations.
++
++    Single argument: the extension function to apply (finalAttrs: prevAttrs: { ... })
+   */
+   overrideAllMesonComponents =
+     f:
+@@ -253,7 +255,11 @@ in
+     Provide an alternate source. This allows the expressions to be vendored without copying the sources,
+     but it does make the build non-granular; all components will use a complete source.
+ 
+-    Packaging expressions will be ignored.
++    Filesets in the packaging expressions will be ignored.
++
++    Single argument: the source to use.
++
++    See also `appendPatches`
+   */
+   overrideSource =
+     src:
+@@ -294,6 +300,10 @@ in
+     This affects all components.
+ 
+     Changes to the packaging expressions will be ignored.
++
++    Single argument: list of patches to apply
++
++    See also `overrideSource`
+   */
+   appendPatches =
+     patches:
+@@ -367,7 +377,7 @@ in
+   nix-perl-bindings = callPackage ../src/perl/package.nix { };
+ 
+   nix-everything = callPackage ../packaging/everything.nix { } // {
+-    # Note: no `passthru.overrideAllMesonComponents`
++    # Note: no `passthru.overrideAllMesonComponents` etc
+     #       This would propagate into `nix.overrideAttrs f`, but then discard
+     #       `f` when `.overrideAllMesonComponents` is used.
+     #       Both "methods" should be views on the same fixpoint overriding mechanism
+@@ -375,6 +385,8 @@ in
+     #       two-fixpoint solution.
+     /**
+       Apply an extension function (i.e. overlay-shaped) to all component derivations, and return the nix package.
++
++      Single argument: the extension function to apply (finalAttrs: prevAttrs: { ... })
+     */
+     overrideAllMesonComponents = f: (scope.overrideAllMesonComponents f).nix-everything;
+ 
+@@ -383,6 +395,10 @@ in
+       This affects all components.
+ 
+       Changes to the packaging expressions will be ignored.
++
++      Single argument: list of patches to apply
++
++      See also `overrideSource`
+     */
+     appendPatches = ps: (scope.appendPatches ps).nix-everything;
+ 
+@@ -390,7 +406,11 @@ in
+       Provide an alternate source. This allows the expressions to be vendored without copying the sources,
+       but it does make the build non-granular; all components will use a complete source.
+ 
+-      Packaging expressions will be ignored.
++      Filesets in the packaging expressions will be ignored.
++
++      Single argument: the source to use.
++
++      See also `appendPatches`
+     */
+     overrideSource = src: (scope.overrideSource src).nix-everything;
+ 

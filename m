@@ -1,15 +1,30 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crossplane-cli: 1.19.0 -> 1.19.1
-Date: Sun, 30 Mar 2025 14:19:54 +0000
-Message-ID: <394487.merged.1743344394@nixpkgs.nixlore.dev>
-In-Reply-To: <394487@nixpkgs.nixlore.dev>
-References: <394487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pyotb: init at 2.1.0
+Date: Sun, 30 Mar 2025 14:43:33 +0000
+Message-ID: <394552.rc2020175508@nixpkgs.nixlore.dev>
+In-Reply-To: <394552.patch.899c6a51e2db@nixpkgs.nixlore.dev>
+References: <394552@nixpkgs.nixlore.dev> <394552.patch.899c6a51e2db@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394487
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394552#discussion_r2020175508
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ac82c1d5c627bb70f1403e32f2efff8f7c0cfc4.
+> diff --git a/pkgs/development/python-modules/pyotb/default.nix b/pkgs/development/python-modules/pyotb/default.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  pytest-cov-stub,
+> +  requests,
+> +  writableTmpDirAsHomeHook,
+> +}:
+> +let
+> +  # fetch the test data separately or else none of the test will work
+> +  # https://github.com/orfeotoolbox/pyotb/blob/develop/tests/tests_data.py
+> +  spotImage = pkgs.fetchurl {
+
+```suggestion
+  spotImage = fetchurl {
+```
+And directly add `fetchurl` to the inputs.

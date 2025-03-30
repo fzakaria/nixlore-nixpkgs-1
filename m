@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] poetry: 2.1.1 -> 2.1.2
-Date: Sun, 30 Mar 2025 03:35:27 +0000
-Message-ID: <394514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] poetry: 2.1.1 -> 2.1.2
+Date: Sun, 30 Mar 2025 03:35:28 +0000
+Message-ID: <394514.patch.49b4c01f5ef4@nixpkgs.nixlore.dev>
+In-Reply-To: <394514@nixpkgs.nixlore.dev>
+References: <394514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394514/commits/49b4c01f5ef422fb8f3290819abc2cfc772102bb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,67 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/python-poetry/poetry/compare/refs/tags/2.1.1...2.1.2
 
 Changelog: https://github.com/python-poetry/poetry/blob/refs/tags/2.1.2/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/poetry/package.nix   |  4 ++--
+ pkgs/by-name/po/poetry/unwrapped.nix | 13 ++-----------
+ 2 files changed, 4 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394514
-base-commit: 47aa056d2e20e640c86c491fe92c4e408c156a16
+diff --git a/pkgs/by-name/po/poetry/package.nix b/pkgs/by-name/po/poetry/package.nix
+index 42d10140e5ad..5b1058a4be21 100644
+--- a/pkgs/by-name/po/poetry/package.nix
++++ b/pkgs/by-name/po/poetry/package.nix
+@@ -17,12 +17,12 @@ let
+       # We keep the override around even when the versions match, as
+       # it's likely to become relevant again after the next Poetry update.
+       poetry-core = super.poetry-core.overridePythonAttrs (old: rec {
+-        version = "2.1.1";
++        version = "2.1.2";
+         src = fetchFromGitHub {
+           owner = "python-poetry";
+           repo = "poetry-core";
+           tag = version;
+-          hash = "sha256-DeDfDaP+jPrN6F/lv6shVOG6+4VdD1nL9mz1wJn55Sc=";
++          hash = "sha256-fNj/LI4A4RjjPzYT+0ekwqmm3qzzZL3aACOe8BHviuk=";
+         };
+       });
+     }
+diff --git a/pkgs/by-name/po/poetry/unwrapped.nix b/pkgs/by-name/po/poetry/unwrapped.nix
+index 0ef2a0f2ee9e..95e683c07dfb 100644
+--- a/pkgs/by-name/po/poetry/unwrapped.nix
++++ b/pkgs/by-name/po/poetry/unwrapped.nix
+@@ -4,7 +4,6 @@
+   buildPythonPackage,
+   pythonOlder,
+   fetchFromGitHub,
+-  fetchpatch2,
+   findpython,
+   installShellFiles,
+   build,
+@@ -38,7 +37,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "poetry";
+-  version = "2.1.1";
++  version = "2.1.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -47,17 +46,9 @@ buildPythonPackage rec {
+     owner = "python-poetry";
+     repo = "poetry";
+     tag = version;
+-    hash = "sha256-2u0idmnXY0FNvc8peDMWIFAeGH/xdIfMrMErUdxc0UA=";
++    hash = "sha256-51pO/PP5OwTmi+1uy26CK/1oQ/P21wPBoRVE9Jv0TjA=";
+   };
+ 
+-  patches = [
+-    # https://github.com/python-poetry/poetry/pull/9939
+-    (fetchpatch2 {
+-      url = "https://github.com/python-poetry/poetry/commit/c2387ff3c878ab608d7616e4984fc01c4226416c.patch?full_index=1";
+-      hash = "sha256-cxTDbFykRr+kGk4jYzKwhU8QEZvK5A/P8zxliXpE+Sg=";
+-    })
+-  ];
+-
+   build-system = [
+     poetry-core
+   ];

@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcef: 121.3.13 -> 135.0.21
-Date: Wed, 19 Mar 2025 17:20:27 +0000
-Message-ID: <291379.c2737462702@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 18:11:49 +0000
+Message-ID: <291379.c2764681341@nixpkgs.nixlore.dev>
 In-Reply-To: <291379@nixpkgs.nixlore.dev>
 References: <291379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291379#issuecomment-2737462702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/291379#issuecomment-2764681341
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -31,8 +31,8 @@ meta.homepage for libcef is: https://cef-builds.spotifycdn.com/index.html
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 134.3.2 with grep in /nix/store/c3swwvbacpax5b19r1m1l7z084fhgv4y-cef-binary-134.3.2
-- found 134.3.2 in filename of file in /nix/store/c3swwvbacpax5b19r1m1l7z084fhgv4y-cef-binary-134.3.2
+- found 134.3.9 with grep in /nix/store/l84lh56xzvbcflchpk9v81awlf15q6yj-cef-binary-134.3.9
+- found 134.3.9 in filename of file in /nix/store/l84lh56xzvbcflchpk9v81awlf15q6yj-cef-binary-134.3.9
 
 ---
 
@@ -52,7 +52,7 @@ libcef
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/c3swwvbacpax5b19r1m1l7z084fhgv4y-cef-binary-134.3.2 \
+nix-store -r /nix/store/l84lh56xzvbcflchpk9v81awlf15q6yj-cef-binary-134.3.9 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -64,16 +64,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A libcef https://github.com/r-ryantm/nixpkgs/archive/21483e2159eab887bcf3b09b0148d16a72115656.tar.gz
+nix-build -A libcef https://github.com/r-ryantm/nixpkgs/archive/1d7508e54723defae17e91362ecf4ea58554767d.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/21483e2159eab887bcf3b09b0148d16a72115656#libcef
+nix build github:r-ryantm/nixpkgs/1d7508e54723defae17e91362ecf4ea58554767d#libcef
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/c3swwvbacpax5b19r1m1l7z084fhgv4y-cef-binary-134.3.2
-ls -la /nix/store/c3swwvbacpax5b19r1m1l7z084fhgv4y-cef-binary-134.3.2/bin
+ls -la /nix/store/l84lh56xzvbcflchpk9v81awlf15q6yj-cef-binary-134.3.9
+ls -la /nix/store/l84lh56xzvbcflchpk9v81awlf15q6yj-cef-binary-134.3.9/bin
 ```
 ---
 

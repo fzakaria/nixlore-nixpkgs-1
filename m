@@ -1,50 +1,46 @@
 From: "qvalentin" <valentin.theodor@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/18] spliit: 1.19.0-pre -> 1.19.0
-Date: Sun, 30 Mar 2025 14:08:31 +0000
-Message-ID: <394621.patch.04f99b7bed6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/18] spliit: 1.19.0 -> 1.19.1
+Date: Sun, 30 Mar 2025 14:08:32 +0000
+Message-ID: <394621.patch.e14fc9ffd39a@nixpkgs.nixlore.dev>
 In-Reply-To: <394621@nixpkgs.nixlore.dev>
 References: <394621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621/commits/04f99b7bed6aa6d4e88a6ebba2083961d205a2c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621/commits/e14fc9ffd39afd0fa3937f615d0328fed72faac6
 X-GitHub-Login: qvalentin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spliit/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/sp/spliit/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/sp/spliit/package.nix b/pkgs/by-name/sp/spliit/package.nix
-index 51886b2d9804..20cc9b425f5d 100644
+index 20cc9b425f5d..05bc3ce78623 100644
 --- a/pkgs/by-name/sp/spliit/package.nix
 +++ b/pkgs/by-name/sp/spliit/package.nix
-@@ -8,22 +8,22 @@
-   nixosTests,
- }:
+@@ -10,20 +10,20 @@
  
--buildNpmPackage {
-+buildNpmPackage rec {
+ buildNpmPackage rec {
    pname = "spliit";
--  version = "1.19.0-pre";
-+  version = "1.19.0";
+-  version = "1.19.0";
++  version = "1.19.1";
  
    src = fetchFromGitHub {
      owner = "spliit-app";
      repo = "spliit";
--    rev = "fca040a44db2990adc67c039ef5d103328c9bd64";
--    hash = "sha256-aTl2j4p1p7IQZyaWFxxkAmVjHIDU07FDzKJ7A/t/ZtU=";
-+    tag = version;
-+    hash = "sha256-lIfP3Ybos0j6bTS4rDLSK/QeTUR3IRJxCeMaCjzu9l8=";
+     tag = version;
+-    hash = "sha256-lIfP3Ybos0j6bTS4rDLSK/QeTUR3IRJxCeMaCjzu9l8=";
++    hash = "sha256-a2xz91g2tCkW+Si5mN2VQ29BE1PXHg4BBNdYt/gnIUs=";
    };
  
    preBuild = ''
      prisma generate
    '';
  
--  npmDepsHash = "sha256-YxR3wQ5LDsmiVJgrX4KzeFXJuJBh9/w69UVYEeswTe0=";
-+  npmDepsHash = "sha256-RbUC92Ik0T9Tfe103srPkmZ5Ji5gNAmfxmkAB1WnL90=";
+-  npmDepsHash = "sha256-RbUC92Ik0T9Tfe103srPkmZ5Ji5gNAmfxmkAB1WnL90=";
++  npmDepsHash = "sha256-XBaFjoJpB6jE97G4hADdHRyywUn8gcgY0fb3DpV3NsE=";
  
    buildInputs = [
      openssl

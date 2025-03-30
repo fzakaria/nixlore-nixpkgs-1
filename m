@@ -1,15 +1,19 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nss: fix non-cross builds
-Date: Sun, 30 Mar 2025 06:05:25 +0000
-Message-ID: <394090.merged.1743314725@nixpkgs.nixlore.dev>
-In-Reply-To: <394090@nixpkgs.nixlore.dev>
-References: <394090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hypridle: 0.1.5 -> 0.1.6
+Date: Sun, 30 Mar 2025 06:08:38 +0000
+Message-ID: <394520.r2727811504@nixpkgs.nixlore.dev>
+In-Reply-To: <394520@nixpkgs.nixlore.dev>
+References: <394520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394090
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394520#pullrequestreview-2727811504
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 3d42ed2bf93be663b481b2cde8308471b17ee3d7.
+Approved.
+
+diff LGTM
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

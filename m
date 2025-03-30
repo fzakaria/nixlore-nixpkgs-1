@@ -1,49 +1,65 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.kio: allow loading admin worker from /nix/store
-Date: Sun, 30 Mar 2025 07:39:01 +0000
-Message-ID: <394548@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.kio: allow loading admin worker from /nix/store
+Date: Sun, 30 Mar 2025 07:39:02 +0000
+Message-ID: <394548.patch.60b7349bdc2f@nixpkgs.nixlore.dev>
+In-Reply-To: <394548@nixpkgs.nixlore.dev>
+References: <394548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394548
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394548/commits/60b7349bdc2ff2eb857b80bc89d377c53f3d67ab
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does technically somewhat extend the trust boundary, but users with permissions to put things in the store can basically do anything they want anyway, so this should be fine(tm).
+This does technically somewhat extend the trust boundary,
+but users with permissions to put things in the store can
+basically do anything they want anyway, so this should
+be fine(tm).
 
 Fixes #394540.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../kio/allow-admin-from-store.patch          | 20 +++++++++++++++++++
+ pkgs/kde/frameworks/kio/default.nix           |  2 ++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/kde/frameworks/kio/allow-admin-from-store.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394548
-base-commit: f94153175829712e6c0861b6ff8eb43330e595b8
+diff --git a/pkgs/kde/frameworks/kio/allow-admin-from-store.patch b/pkgs/kde/frameworks/kio/allow-admin-from-store.patch
+new file mode 100644
+index 000000000000..c35e1c8756e3
+--- /dev/null
++++ b/pkgs/kde/frameworks/kio/allow-admin-from-store.patch
+@@ -0,0 +1,20 @@
++diff --git a/src/core/worker.cpp b/src/core/worker.cpp
++index da423731c..443c8db19 100644
++--- a/src/core/worker.cpp
+++++ b/src/core/worker.cpp
++@@ -343,13 +343,13 @@ Worker *Worker::createWorker(const QString &protocol, const QUrl &url, int &erro
++         return nullptr;
++     }
++ 
++-    if (protocol == QLatin1String("admin") && !lib_path.startsWith(QLatin1String{KDE_INSTALL_FULL_KIO_PLUGINDIR})) {
+++    if (protocol == QLatin1String("admin") && !lib_path.startsWith(QLatin1String("/nix/store"))) {
++         error_text = i18nc("@info %2 and %3 are paths",
++                            "The KIO worker for protocol “%1” in %2 was not loaded because all KIO workers which are located outside of %3 and ask for elevated "
++                            "privileges are considered insecure.",
++                            protocol,
++                            lib_path,
++-                           QLatin1String{KDE_INSTALL_FULL_KIO_PLUGINDIR});
+++                           QLatin1String("/nix/store"));
++         error = KIO::ERR_CANNOT_CREATE_WORKER;
++         return nullptr;
++     }
+diff --git a/pkgs/kde/frameworks/kio/default.nix b/pkgs/kde/frameworks/kio/default.nix
+index 45f448692baa..0bdcb039adff 100644
+--- a/pkgs/kde/frameworks/kio/default.nix
++++ b/pkgs/kde/frameworks/kio/default.nix
+@@ -11,6 +11,8 @@ mkKdeDerivation {
+   patches = [
+     # Remove hardcoded smbd search path
+     ./0001-Remove-impure-smbd-search-path.patch
++    # Allow loading kio-admin from the store
++    ./allow-admin-from-store.patch
+   ];
+ 
+   extraBuildInputs = [

@@ -1,26 +1,27 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "qvalentin" <qvalentin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rxp: 1.5.0 -> 1.5.2, fix build with gcc14
-Date: Sun, 30 Mar 2025 16:26:32 +0000
-Message-ID: <394654.c2764635502@nixpkgs.nixlore.dev>
-In-Reply-To: <394654@nixpkgs.nixlore.dev>
-References: <394654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
+Date: Sun, 30 Mar 2025 16:26:38 +0000
+Message-ID: <394621.rc2020195268@nixpkgs.nixlore.dev>
+In-Reply-To: <394621.rc2020183035@nixpkgs.nixlore.dev>
+References: <394621@nixpkgs.nixlore.dev> <394621.rc2020183035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394654#issuecomment-2764635502
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#discussion_r2020195268
+X-GitHub-Login: qvalentin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/sp/spliit/package.nix b/pkgs/by-name/sp/spliit/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    mkdir -p $out
+> +    cp -r .next $out/.next
+> +    cp -r public $out/public
+> +    cp package*.json $out/
+> +    cp next.config.mjs $out/
+> +    cp -r prisma $out/prisma
+> +    cp -r node_modules $out/
+> +  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394654`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rxp
+I'm not to sure about the script I just added, but I guess next requires the working directory to contain the `.next` directory.

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.datasets: 3.4.1 -> 3.5.0
+Subject: Re: [PATCH 0/1] python3Packages.ultralytics; 8.3.94 -> 8.3.99
 Date: Sun, 30 Mar 2025 18:35:23 +0000
-Message-ID: <393957.c2764690251@nixpkgs.nixlore.dev>
-In-Reply-To: <393957@nixpkgs.nixlore.dev>
-References: <393957@nixpkgs.nixlore.dev>
+Message-ID: <393958.c2764690253@nixpkgs.nixlore.dev>
+In-Reply-To: <393958@nixpkgs.nixlore.dev>
+References: <393958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393957#issuecomment-2764690251
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393958#issuecomment-2764690253
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

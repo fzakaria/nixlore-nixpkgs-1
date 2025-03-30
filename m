@@ -1,83 +1,91 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.tree-sitter-embedded-template: cleanup, add tests
-Date: Sun, 30 Mar 2025 10:03:44 +0000
-Message-ID: <394565.patch.e2ca590576c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.tree-sitter-language-pack: cleanup
+Date: Sun, 30 Mar 2025 10:03:45 +0000
+Message-ID: <394565.patch.13778a233053@nixpkgs.nixlore.dev>
 In-Reply-To: <394565@nixpkgs.nixlore.dev>
 References: <394565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394565/commits/e2ca590576c8330807e56f276f1a9f072f30ea43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394565/commits/13778a233053fd0fddcd7034554515db0c0c9e07
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tree-sitter-embedded-template/default.nix | 27 +++++++++----------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ .../tree-sitter-language-pack/default.nix     | 22 ++++++++++++-------
+ pkgs/top-level/python-packages.nix            |  4 ++--
+ 2 files changed, 16 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tree-sitter-embedded-template/default.nix b/pkgs/development/python-modules/tree-sitter-embedded-template/default.nix
-index 2843636c7a07..cb71db0adba5 100644
---- a/pkgs/development/python-modules/tree-sitter-embedded-template/default.nix
-+++ b/pkgs/development/python-modules/tree-sitter-embedded-template/default.nix
-@@ -1,31 +1,26 @@
+diff --git a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
+index a9fdc22471bf..c63bd83f8df0 100644
+--- a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
++++ b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
+@@ -1,26 +1,28 @@
  {
    lib,
--  fetchFromGitHub,
    buildPythonPackage,
 -  pythonOlder,
--  cargo,
-+  fetchFromGitHub,
-   rustPlatform,
-+  cargo,
-   rustc,
+   fetchPypi,
++
++  # build-system
+   cython,
    setuptools,
--  wheel,
+   typing-extensions,
++
++  # dependencies
    tree-sitter,
-+  pytestCheckHook,
+   tree-sitter-c-sharp,
+   tree-sitter-embedded-template,
+   tree-sitter-yaml,
  }:
  
 -let
-+buildPythonPackage rec {
-+  pname = "tree-sitter-embedded-template";
-   version = "0.23.2";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tree-sitter";
-     repo = "tree-sitter-embedded-template";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-C2Lo3tT2363O++ycXiR6x0y+jy2zlmhcKp7t1LhvCe8=";
-   };
+-  version = "0.6.1";
 -in
 -buildPythonPackage {
--  pname = "tree-sitter-embedded-template";
--  inherit version src;
--  pyproject = true;
++buildPythonPackage rec {
+   pname = "tree-sitter-language-pack";
+-  inherit version;
++  version = "0.6.1";
+   pyproject = true;
 -  disabled = pythonOlder "3.9";
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
-@@ -37,7 +32,6 @@ buildPythonPackage {
-     rustPlatform.cargoSetupHook
-     rustc
-     setuptools
--    wheel
++  # Using the GitHub sources necessitates fetching the treesitter grammar parsers by using a vendored script:
++  # https://github.com/Goldziher/tree-sitter-language-pack/blob/main/scripts/clone_vendors.py
++  # The pypi archive has the benefit of already vendoring those dependencies which makes packaging easier on our side
+   src = fetchPypi {
+     pname = "tree_sitter_language_pack";
+     inherit version;
+@@ -45,9 +47,13 @@ buildPythonPackage {
+     "tree_sitter_language_pack.bindings"
    ];
  
-   optional-dependencies = {
-@@ -46,8 +40,11 @@ buildPythonPackage {
-     ];
-   };
- 
--  pythonImportsCheck = [
--    "tree_sitter_embedded_template"
-+  pythonImportsCheck = [ "tree_sitter_embedded_template" ];
++  # No tests in the pypi archive
++  doCheck = false;
 +
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    tree-sitter
-   ];
- 
    meta = {
+     description = "Comprehensive collection of tree-sitter languages";
+-    homepage = "https://github.com/Goldziher/tree-sitter-language-pack/";
++    homepage = "https://github.com/Goldziher/tree-sitter-language-pack";
++    changelog = "https://github.com/Goldziher/tree-sitter-language-pack/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ yzx9 ];
+   };
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index c30bcb888305..00b608f4b408 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17402,10 +17402,10 @@ self: super: with self; {
+ 
+   tree-sitter-json = callPackage ../development/python-modules/tree-sitter-json { };
+ 
+-  tree-sitter-languages = callPackage ../development/python-modules/tree-sitter-languages { };
+-
+   tree-sitter-language-pack = callPackage ../development/python-modules/tree-sitter-language-pack { };
+ 
++  tree-sitter-languages = callPackage ../development/python-modules/tree-sitter-languages { };
++
+   tree-sitter-make = callPackage ../development/python-modules/tree-sitter-make { };
+ 
+   tree-sitter-python = callPackage ../development/python-modules/tree-sitter-python { };

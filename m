@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netlify-cli: 18.1.0 -> 19.0.2
-Date: Sun, 30 Mar 2025 09:17:49 +0000
-Message-ID: <388170.merged.1743326269@nixpkgs.nixlore.dev>
-In-Reply-To: <388170@nixpkgs.nixlore.dev>
-References: <388170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] gradle: 8.12.1 -> 8.13
+Date: Sun, 30 Mar 2025 09:58:20 +0000
+Message-ID: <388163.merged.1743328700@nixpkgs.nixlore.dev>
+In-Reply-To: <388163@nixpkgs.nixlore.dev>
+References: <388163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388170
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388163
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c02f51950ecbb809d9934d738d802754ed72eb6.
+Merged into master as 49af412f9f138889446ab30dc968a1cfa6aefd96.

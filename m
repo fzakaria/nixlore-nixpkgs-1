@@ -1,27 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "2hexed" <2hexed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/e-imzo: initialize module
-Date: Sun, 30 Mar 2025 13:08:27 +0000
-Message-ID: <393835.rc2020152689@nixpkgs.nixlore.dev>
-In-Reply-To: <393835.rc2020152341@nixpkgs.nixlore.dev>
-References: <393835@nixpkgs.nixlore.dev> <393835.rc2020152341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/chromium: simple option to install chromium system-wide
+Date: Sun, 30 Mar 2025 13:14:24 +0000
+Message-ID: <394028.c2764558817@nixpkgs.nixlore.dev>
+In-Reply-To: <394028@nixpkgs.nixlore.dev>
+References: <394028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393835#discussion_r2020152689
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394028#issuecomment-2764558817
+X-GitHub-Login: 2hexed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/e-imzo.nix b/nixos/modules/services/security/e-imzo.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +      description = "E-IMZO, uzbek state web signing service";
-> +      documentation = [ "https://github.com/xinux-org/e-imzo" ];
-> +
-> +      after = [ "network-online.target" "graphical.target" ];
-> +      wants = [ "network-online.target" "graphical.target" ];
-> +      wantedBy = [ "default.target" ];
-> +
-> +      serviceConfig = {
+> Please see #334726 for why this isn't the current behavior. This should not be merged as is
 
-Oh, looks like it must run as root. In that case, please still specify it, to make this more explicit.
+i see, however this PR *only* installs the browser if `.package` is set to a package, leaving the default behavior of the `programs.chromium` module intact
+
+however if its still isn't applicable perhaps we could add an option other than `.enable` to install (and enable) the chromium browser? Perhaps something like `.enableBrowser`, How does that sound to you?

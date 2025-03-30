@@ -1,109 +1,56 @@
-From: "Tom Parker-Shemilt" <palfrey@tevp.net>
+From: "SchahinRohani" <SchahinRohani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyroaring: init at 1.0.0
-Date: Sun, 30 Mar 2025 23:38:27 +0000
-Message-ID: <394749.patch.7fd2327ca576@nixpkgs.nixlore.dev>
-In-Reply-To: <394749@nixpkgs.nixlore.dev>
-References: <394749@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pgroll_0.8.0_=E2=86=92_0.10.0?=
+Date: Sun, 30 Mar 2025 23:57:20 +0000
+Message-ID: <394750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394749/commits/7fd2327ca5766203127353094dce67e8216b868f
-X-GitHub-Login: palfrey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394750
+X-GitHub-Login: SchahinRohani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix               |  6 +++
- .../python-modules/pyroaring/default.nix      | 52 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyroaring/default.nix
+### Nixpkgs version
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index b7faaba2d3e9..8107b40d9f27 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7612,6 +7612,12 @@
-     github = "hatch01";
-     githubId = 42416805;
-   };
-+  ezibenroc = {
-+    email = "tom.cornebize@gmail.com";
-+    github = "Ezibenroc";
-+    githubId = 8900834;
-+    name = "Tom Cornebize";
-+  };
-   f2k1de = {
-     name = "f2k1de";
-     email = "hi@f2k1.de";
-diff --git a/pkgs/development/python-modules/pyroaring/default.nix b/pkgs/development/python-modules/pyroaring/default.nix
-new file mode 100644
-index 000000000000..beca3b4397f6
---- /dev/null
-+++ b/pkgs/development/python-modules/pyroaring/default.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildPythonPackage,
-+
-+  # build-system
-+  setuptools,
-+  wheel,
-+  cython,
-+
-+  # tests
-+  pytest,
-+  hypothesis,
-+  unittestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyroaring";
-+  version = "1.0.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Ezibenroc";
-+    repo = "PyRoaringBitMap";
-+    tag = version;
-+    hash = "sha256-pnANvqyQ5DpG4NWSgWkAkXvSNLO67nfa97nEz3fYf1Y=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    wheel
-+    cython
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytest
-+    hypothesis
-+    unittestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pyroaring"
-+  ];
-+
-+  meta = {
-+    description = "Library for handling efficiently sorted integer sets";
-+    homepage = "https://github.com/Ezibenroc/PyRoaringBitMap";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ ezibenroc ];
-+    mainProgram = "pyroaring";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4e5045f385ab..9c6bdcd268f6 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13070,6 +13070,8 @@ self: super: with self; {
- 
-   pyro5 = callPackage ../development/python-modules/pyro5 { };
- 
-+  pyroaring = callPackage ../development/python-modules/pyroaring { };
-+
-   pyrogram = callPackage ../development/python-modules/pyrogram { };
- 
-   pyroma = callPackage ../development/python-modules/pyroma { };
+- Unstable (25.05)
+
+### Package name
+
+pgroll
+
+### Upstream version
+
+0.10.0
+
+### Nixpkgs version
+
+0.8.0
+
+### Changelog
+
+https://github.com/xataio/pgroll/releases/tag/v0.10.0
+
+### Notify maintainers
+
+@ilyakooo0 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/394750

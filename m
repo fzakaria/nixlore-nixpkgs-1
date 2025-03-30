@@ -1,15 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] am32-config-tool: init at 0-unstable-2024-12-29
-Date: Sat, 22 Mar 2025 00:59:55 +0000
-Message-ID: <373815.c2744745360@nixpkgs.nixlore.dev>
-In-Reply-To: <373815@nixpkgs.nixlore.dev>
-References: <373815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: 27.4.1 -> 27.5.0
+Date: Sun, 30 Mar 2025 16:15:48 +0000
+Message-ID: <373636.c2764631576@nixpkgs.nixlore.dev>
+In-Reply-To: <373636@nixpkgs.nixlore.dev>
+References: <373636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373815#issuecomment-2744745360
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373636#issuecomment-2764631576
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bump, and if anyone would like to volunteer to co-maintain this package, that would be appreciated as I do not work with AM32 drivers frequently anymore.
+On versions bumps, at least `mobyHash` needs to be updated as well. 
+
+EDIT: Luckily, this was fixed in https://github.com/NixOS/nixpkgs/pull/376059

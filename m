@@ -1,17 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yarn-berry: 4.7.0 -> 4.8.0
-Date: Sun, 30 Mar 2025 19:23:43 +0000
-Message-ID: <394150.r2727987745@nixpkgs.nixlore.dev>
-In-Reply-To: <394150@nixpkgs.nixlore.dev>
-References: <394150@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: jetbrains.plugins.addPlugins
+Date: Sun, 30 Mar 2025 19:41:20 +0000
+Message-ID: <394070.c2764714659@nixpkgs.nixlore.dev>
+In-Reply-To: <394070@nixpkgs.nixlore.dev>
+References: <394070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394150#pullrequestreview-2727987745
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394070#issuecomment-2764714659
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> As this is the second breakage of the same kind, are there any viable options to prevent this from happening again using CI?
 
-Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>
+I'm considering adding an Action workflow that checks this.

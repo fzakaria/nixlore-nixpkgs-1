@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dgraph: 24.1.0 -> 24.1.1
-Date: Sun, 30 Mar 2025 15:15:01 +0000
-Message-ID: <394350.merged.1743347701@nixpkgs.nixlore.dev>
-In-Reply-To: <394350@nixpkgs.nixlore.dev>
-References: <394350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.snowflake: 1.0.4 -> 1.0.5
+Date: Sun, 30 Mar 2025 15:15:25 +0000
+Message-ID: <394347.r2727930134@nixpkgs.nixlore.dev>
+In-Reply-To: <394347@nixpkgs.nixlore.dev>
+References: <394347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394347#pullrequestreview-2727930134
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bd1ce425b8137934c63e405797ba3094275eefb6.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

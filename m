@@ -1,31 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.kopf: init at 1.37.5
-Date: Sun, 30 Mar 2025 16:14:23 +0000
-Message-ID: <393742.rc2020193039@nixpkgs.nixlore.dev>
-In-Reply-To: <393742.patch.eaff6236cc4c@nixpkgs.nixlore.dev>
-References: <393742@nixpkgs.nixlore.dev> <393742.patch.eaff6236cc4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] go_1_22/buildGo122Module: remove
+Date: Sun, 30 Mar 2025 16:23:46 +0000
+Message-ID: <394017.c2764634559@nixpkgs.nixlore.dev>
+In-Reply-To: <394017@nixpkgs.nixlore.dev>
+References: <394017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393742#discussion_r2020193039
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017#issuecomment-2764634559
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/kopf/default.nix b/pkgs/development/python-modules/kopf/default.nix
-> @@ -0,0 +1,84 @@
-> [...]
-> +    "tests/e2e/test_examples.py"
-> +
-> +    #Module certbuilder unavailable in nixpkgs
-> +    "tests/admission/test_webhook_detection.py"
-> +    "tests/admission/test_webhook_ngrok.py"
-> +    "tests/admission/test_webhook_server.py"
-> +  ];
-> +
+Related: #393985, #393634
+nixpkgs-review on x86_64-linux
+## `nixpkgs-review` result
 
-```suggestion
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-  __darwinAllowLocalNetworking = true;
+Command: `nixpkgs-review pr 394017`
 
-```
+---
+### `x86_64-linux`
+
+  :fast_forward: 7 packages marked as broken and skipped:
+
+- cloudflared
+- cloudpan189-go
+- grafana-agent
+- peroxide
+- pingu
+- warp-plus
+- wireguard-go
+
+  :white_check_mark: 21 packages built:
+
+- acme-dns
+- ali
+- bettercap
+- bitmagnet
+- datadog-agent
+- datadog-process-agent
+- gitmux
+- hof
+- honeytrap
+- ivpn
+- ivpn-service
+- kubernetes-helmPlugins.helm-secrets
+- nexttrace
+- photofield
+- prometheus-dnsmasq-exporter
+- prometheus-node-cert-exporter
+- sensu-go-agent
+- sensu-go-backend
+- sensu-go-cli
+- sops
+- zincsearch

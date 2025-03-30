@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatter: 0-unstable-2025-02-03 -> 0-unstable-2025-03-28
-Date: Sun, 30 Mar 2025 15:28:42 +0000
-Message-ID: <394545.merged.1743348522@nixpkgs.nixlore.dev>
-In-Reply-To: <394545@nixpkgs.nixlore.dev>
-References: <394545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updatecli: 0.95.1 -> 0.96.0
+Date: Sun, 30 Mar 2025 15:29:05 +0000
+Message-ID: <394544.r2727932635@nixpkgs.nixlore.dev>
+In-Reply-To: <394544@nixpkgs.nixlore.dev>
+References: <394544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394545
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394544#pullrequestreview-2727932635
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a7c9134f10a7095c675fc919340b3ef933c34226.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

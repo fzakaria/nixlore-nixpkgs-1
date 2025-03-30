@@ -1,15 +1,17 @@
-From: "Mistyttm" <Mistyttm@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bs-manager: Can't install mods
-Date: Sun, 30 Mar 2025 03:55:11 +0000
-Message-ID: <393255.c2764370689@nixpkgs.nixlore.dev>
-In-Reply-To: <393255@nixpkgs.nixlore.dev>
-References: <393255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mouseless: init at 0.2.0
+Date: Sun, 30 Mar 2025 04:13:09 +0000
+Message-ID: <393066.r2727799023@nixpkgs.nixlore.dev>
+In-Reply-To: <393066@nixpkgs.nixlore.dev>
+References: <393066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393255#issuecomment-2764370689
-X-GitHub-Login: Mistyttm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393066#pullrequestreview-2727799023
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would try to add this fix into the project myself, but im very unfamiliar with BSM's codebase, it'd take me a really long time to figure out how to implement this fix
+Approved.
+
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>

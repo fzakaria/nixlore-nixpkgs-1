@@ -1,47 +1,37 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: make trivialBuild respect error tunables at bytecompile time
-Date: Sun, 30 Mar 2025 07:23:33 +0000
-Message-ID: <394546@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: make trivialBuild respect error tunables at bytecompile time
+Date: Sun, 30 Mar 2025 07:23:34 +0000
+Message-ID: <394546.patch.e675cc064f89@nixpkgs.nixlore.dev>
+In-Reply-To: <394546@nixpkgs.nixlore.dev>
+References: <394546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394546
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394546/commits/e675cc064f896795f5ca2d98790601d2b95ed0b2
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 This is a follow-up of 2f7cc5a7812bd4b4758312051a72b0a618072cd4.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/emacs/build-support/trivial.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394546
-base-commit: 4a4e6632cbad3cc4865beb9d7aa2b822bd33c404
+diff --git a/pkgs/applications/editors/emacs/build-support/trivial.nix b/pkgs/applications/editors/emacs/build-support/trivial.nix
+index f95b6f3cdfc3..b37dfcccfb63 100644
+--- a/pkgs/applications/editors/emacs/build-support/trivial.nix
++++ b/pkgs/applications/editors/emacs/build-support/trivial.nix
+@@ -19,7 +19,12 @@ lib.extendMkDerivation {
+             foundMakefile=1
+           fi
+ 
+-          emacs -l package -f package-initialize -L . --batch -f batch-byte-compile *.el
++          emacs -l package -f package-initialize \
++            --eval "(setq byte-compile-debug ${if finalAttrs.ignoreCompilationError then "nil" else "t"})" \
++            --eval "(setq byte-compile-error-on-warn ${
++              if finalAttrs.turnCompilationWarningToError then "t" else "nil"
++            })" \
++            -L . --batch -f batch-byte-compile *.el
+ 
+           runHook postBuild
+         '';

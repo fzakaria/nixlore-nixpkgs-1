@@ -1,12 +1,12 @@
 From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixosTests.nginx-variants: migrate to runTest
-Date: Sun, 30 Mar 2025 16:02:34 +0000
-Message-ID: <394652.patch.b3f70ee9f5a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixosTests.nginx-http3: migrate to runTest
+Date: Sun, 30 Mar 2025 16:02:35 +0000
+Message-ID: <394652.patch.0839b7db7784@nixpkgs.nixlore.dev>
 In-Reply-To: <394652@nixpkgs.nixlore.dev>
 References: <394652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394652/commits/b3f70ee9f5a355ee2f17247ef6938110e2671413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394652/commits/0839b7db77846af0d5f4a8b4d1646ebe664006f2
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Part of #386873
 ---
- nixos/tests/all-tests.nix      |  2 +-
- nixos/tests/nginx-variants.nix | 11 ++---------
- 2 files changed, 3 insertions(+), 10 deletions(-)
+ nixos/tests/all-tests.nix   |  2 +-
+ nixos/tests/nginx-http3.nix | 12 ++----------
+ 2 files changed, 3 insertions(+), 11 deletions(-)
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index dd5991a365d0..bd30f9b092cc 100644
+index bd30f9b092cc..0555135b6ec2 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -814,7 +814,7 @@ in {
-   nginx-status-page = runTest ./nginx-status-page.nix;
-   nginx-tmpdir = runTest ./nginx-tmpdir.nix;
-   nginx-unix-socket = runTest ./nginx-unix-socket.nix;
--  nginx-variants = handleTest ./nginx-variants.nix {};
-+  nginx-variants = import ./nginx-variants.nix { inherit pkgs runTest; };
-   nifi = runTestOn ["x86_64-linux"] ./web-apps/nifi.nix;
-   nitter = handleTest ./nitter.nix {};
-   nix-config = handleTest ./nix-config.nix {};
-diff --git a/nixos/tests/nginx-variants.nix b/nixos/tests/nginx-variants.nix
-index 905c94730d73..c5bc6b1ab062 100644
---- a/nixos/tests/nginx-variants.nix
-+++ b/nixos/tests/nginx-variants.nix
-@@ -1,16 +1,9 @@
+@@ -802,7 +802,7 @@ in {
+   nginx-etag = runTest ./nginx-etag.nix;
+   nginx-etag-compression = runTest ./nginx-etag-compression.nix;
+   nginx-globalredirect = runTest ./nginx-globalredirect.nix;
+-  nginx-http3 = handleTest ./nginx-http3.nix {};
++  nginx-http3 = import ./nginx-http3.nix { inherit pkgs runTest; };
+   nginx-mime = runTest ./nginx-mime.nix;
+   nginx-modsecurity = runTest ./nginx-modsecurity.nix;
+   nginx-moreheaders = runTest ./nginx-moreheaders.nix;
+diff --git a/nixos/tests/nginx-http3.nix b/nixos/tests/nginx-http3.nix
+index d9f4b072f25e..1d6cd56294be 100644
+--- a/nixos/tests/nginx-http3.nix
++++ b/nixos/tests/nginx-http3.nix
+@@ -1,23 +1,15 @@
 -{
 -  system ? builtins.currentSystem,
 -  config ? { },
@@ -45,12 +45,19 @@ index 905c94730d73..c5bc6b1ab062 100644
 -with import ../lib/testing-python.nix { inherit system pkgs; };
 -
 +{ pkgs, runTest, ... }:
+ let
+   hosts = ''
+     192.168.2.101 acme.test
+   '';
+ 
+ in
+-
  builtins.listToAttrs (
    builtins.map
      (nginxPackage: {
        name = pkgs.lib.getName nginxPackage;
 -      value = makeTest {
 +      value = runTest {
-         name = "nginx-variant-${pkgs.lib.getName nginxPackage}";
+         name = "nginx-http3-${pkgs.lib.getName nginxPackage}";
+         meta.maintainers = with pkgs.lib.maintainers; [ izorkin ];
  
-         nodes.machine =

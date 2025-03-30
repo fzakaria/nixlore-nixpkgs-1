@@ -1,12 +1,12 @@
 From: "orzklv" <orzklv@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/e-imzo: initialize module
-Date: Sun, 30 Mar 2025 17:20:53 +0000
-Message-ID: <393835.rc2020204733@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 17:21:20 +0000
+Message-ID: <393835.rc2020204778@nixpkgs.nixlore.dev>
 In-Reply-To: <393835.rc2020152085@nixpkgs.nixlore.dev>
 References: <393835@nixpkgs.nixlore.dev> <393835.rc2020152085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393835#discussion_r2020204733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393835#discussion_r2020204778
 X-GitHub-Login: orzklv
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        extraDescription =
 > +          "Feel free to use either unstable or your own custom e-imzo with this module.";
 
-I wanted to hint users to use custom version or package their own e-imzo in case the official mirror (e-imzo.soliq.uz) deletes old versions which they do as soon as they release new version. The old version 4.64 got removed real quick after jumping straight to 4.71 which resulted many users to fail in building the package.
+@FliegendeWurst  Is it appropriate to do so in that case or shall I remove it?

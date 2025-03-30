@@ -1,46 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gancio: 1.24.4 -> 1.25.1
-Date: Sun, 30 Mar 2025 12:59:55 +0000
-Message-ID: <394600.patch.1da00df8511a@nixpkgs.nixlore.dev>
-In-Reply-To: <394600@nixpkgs.nixlore.dev>
-References: <394600@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jre_minimal: fix cross build
+Date: Sun, 30 Mar 2025 13:00:02 +0000
+Message-ID: <394601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394600/commits/1da00df8511ad11f627f9eb67a5bee287cea8886
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394601
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 69927d69f94034dbea9f8b105eb80380f5e2cd6c)
----
- pkgs/by-name/ga/gancio/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Previously the builder used jlink from the input jdk, now it is acquired from an equivalent build-platform jdk.
 
-diff --git a/pkgs/by-name/ga/gancio/package.nix b/pkgs/by-name/ga/gancio/package.nix
-index a668e248d34c..8ba3484d3409 100644
---- a/pkgs/by-name/ga/gancio/package.nix
-+++ b/pkgs/by-name/ga/gancio/package.nix
-@@ -19,19 +19,19 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gancio";
--  version = "1.24.4";
-+  version = "1.25.1";
- 
-   src = fetchFromGitLab {
-     domain = "framagit.org";
-     owner = "les";
-     repo = "gancio";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-LbXTzptkAYQ/86DtHHJvZP45YMVcqyrK4RD7AYvwGoM=";
-+    hash = "sha256-fkX9L7SG3WNmobIxclX7LQUOxBhX70EZSgWMmK9qf5c=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = finalAttrs.src + "/yarn.lock";
--    hash = "sha256-LXeAyxZSZOm6GxRuJb5rlHTlQpYa1fdKSENVjwLY4tU=";
-+    hash = "sha256-b6eEEwAVjqebBNBR9V2KCPDpoJcs2HAWQJ+eAb6zVIc=";
-   };
- 
-   nativeBuildInputs = [
+Also fixes regular strictDeps build, ref. #178468
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux: `pkgsCross.aarch64-multiplatform.jre17_minimal`
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394601
+base-commit: 18dd725c29603f582cf1900e0d25f9f1063dbf11

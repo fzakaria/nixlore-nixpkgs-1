@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.conda-libmamba-solver: 25.1.1 -> 25.3.0
-Date: Sun, 30 Mar 2025 10:48:09 +0000
-Message-ID: <391051.merged.1743331689@nixpkgs.nixlore.dev>
-In-Reply-To: <391051@nixpkgs.nixlore.dev>
-References: <391051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.packages.ghc912.extra: fix build
+Date: Sun, 30 Mar 2025 11:14:19 +0000
+Message-ID: <390788.c2764507970@nixpkgs.nixlore.dev>
+In-Reply-To: <390788@nixpkgs.nixlore.dev>
+References: <390788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391051
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390788#issuecomment-2764507970
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8753b88a6df3a0a578d41a16be5b61ed02f49373.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 390788 --package haskell.packages.ghc912.extra`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- haskell.packages.ghc912.extra
+- haskell.packages.ghc912.extra.doc (haskell.packages.ghc912.extra.doc.doc)

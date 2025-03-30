@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kraft: 0.9.4 -> 0.11.5
-Date: Sun, 30 Mar 2025 10:40:07 +0000
-Message-ID: <391185.merged.1743331207@nixpkgs.nixlore.dev>
-In-Reply-To: <391185@nixpkgs.nixlore.dev>
-References: <391185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.occivink.blacklistExtensions: 0-unstable-2024-01-11 -> 0-unstable-2025-03-09
+Date: Sun, 30 Mar 2025 10:44:30 +0000
+Message-ID: <391241.c2764497619@nixpkgs.nixlore.dev>
+In-Reply-To: <391241@nixpkgs.nixlore.dev>
+References: <391241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391185
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391241#issuecomment-2764497619
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6f310139a2410c0a20a04eafa79eb703b02a7af.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391241`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- mpvScripts.occivink.blacklistExtensions
+- mpvScripts.occivink.crop
+- mpvScripts.occivink.encode
+- mpvScripts.occivink.seekTo

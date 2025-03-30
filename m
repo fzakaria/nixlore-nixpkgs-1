@@ -1,15 +1,17 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singular: 4.4.0p6 -> 4.4.1
-Date: Sun, 30 Mar 2025 22:36:53 +0000
-Message-ID: <394732.merged.1743374213@nixpkgs.nixlore.dev>
-In-Reply-To: <394732@nixpkgs.nixlore.dev>
-References: <394732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] verilator: 5.028 -> 5.034
+Date: Sun, 30 Mar 2025 22:50:49 +0000
+Message-ID: <394557.r2728032653@nixpkgs.nixlore.dev>
+In-Reply-To: <394557@nixpkgs.nixlore.dev>
+References: <394557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394732
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394557#pullrequestreview-2728032653
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3e78aad351b2b63c85642955aef3a6584a8dbd34.
+Approved.
+
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

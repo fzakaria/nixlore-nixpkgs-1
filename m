@@ -1,13 +1,13 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] gphoto2: Add option for group name
-Date: Sun, 30 Mar 2025 11:00:11 +0000
-Message-ID: <296832.rc2020125033@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 11:26:11 +0000
+Message-ID: <296832.rc2020130514@nixpkgs.nixlore.dev>
 In-Reply-To: <296832.rc1986152508@nixpkgs.nixlore.dev>
 References: <296832@nixpkgs.nixlore.dev> <296832.rc1986152508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296832#discussion_r2020125033
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296832#discussion_r2020130514
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  inherit (nixos { }) config;
 > +  group = config.programs.gphoto2.group or "camera";
 
-About the CI error, try adding defaultText next to default. That should avoid the dependency it complains about.
+OK, let's see how this works.

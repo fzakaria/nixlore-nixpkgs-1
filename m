@@ -1,53 +1,49 @@
-From: "midchildan" <midchildan@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-treesitter: revert ocamllex bump again
-Date: Sun, 30 Mar 2025 15:05:02 +0000
-Message-ID: <394636@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-treesitter: revert ocamllex bump
+Date: Sun, 30 Mar 2025 15:05:03 +0000
+Message-ID: <394636.patch.af0a43f797e7@nixpkgs.nixlore.dev>
+In-Reply-To: <394636@nixpkgs.nixlore.dev>
+References: <394636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394636
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394636/commits/af0a43f797e72198af6d040c0763419c86541be7
 X-GitHub-Login: midchildan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-The latest source of tree-sitter-ocamllex has a hash mismatch problem on Darwin and was reverted to an older version in #391688. However, the problematic version was reintroduced in #394321.
-
-This PR re-applies #391688.
-
-The mismatch happens because the upstream source contains identically named directories with different cases. This doesn't work on Darwin, which typically runs on a case-insensitive filesystem.
-
-https://github.com/314eter/tree-sitter-ocamllex/tree/master/bindings/swift
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Hash mismatch on darwin, for some reason.
+error: hash mismatch in fixed-output derivation
+'/nix/store/97ladc5962id20y3d2m4a5j4k96yv83s-source.drv':
+         specified: sha256-eDJRTLYKHcL7yAgFL8vZQh9zp5fBxcZRsWChp8y3Am0=
+            got:    sha256-UBGVc98lrtTCp/kYDEFM/8iG9n7Tekx+xbE7Wdyp2uQ=
+error: 1 dependencies of derivation
+'/nix/store/sbmwhp3b7h5r5arw2y9b01mzaywsr365-ocamllex-grammar-0.0.0+rev=c5cf996.drv'
+failed to build
+error: 1 dependencies of derivation
+'/nix/store/zb1pm9gm8bvs04g2lfzq3ss4zsk0y5x1-vimplugin-treesitter-grammar-ocamllex.drv'
+failed to build
 ---
+ .../editors/vim/plugins/nvim-treesitter/generated.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394636
-base-commit: 18f4ebf5b6278c33dd209a744c6f745763d02119
+diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+index d1c06ff4b387..d83d512128ad 100644
+--- a/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/nvim-treesitter/generated.nix
+@@ -2021,12 +2021,12 @@
+   };
+   ocamllex = buildGrammar {
+     language = "ocamllex";
+-    version = "0.0.0+rev=c5cf996";
++    version = "0.0.0+rev=5da5bb7";
+     src = fetchFromGitHub {
+       owner = "atom-ocaml";
+       repo = "tree-sitter-ocamllex";
+-      rev = "c5cf996c23e38a1537069fbe2d4bb83a75fc7b2f";
+-      hash = "sha256-eDJRTLYKHcL7yAgFL8vZQh9zp5fBxcZRsWChp8y3Am0=";
++      rev = "5da5bb7508ac9fd3317561670ef18c126a0fe2aa";
++      hash = "sha256-qfmIfcZ3zktYzuNNYP7Z6u6c7XoKsKD86MRMxe/qkpY=";
+     };
+     generate = true;
+     meta.homepage = "https://github.com/atom-ocaml/tree-sitter-ocamllex";

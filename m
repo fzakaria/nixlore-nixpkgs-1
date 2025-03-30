@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] newt, python3Packages.snack: fix darwin linking
-Date: Sun, 30 Mar 2025 11:12:20 +0000
-Message-ID: <385725.merged.1743333140@nixpkgs.nixlore.dev>
-In-Reply-To: <385725@nixpkgs.nixlore.dev>
-References: <385725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] terraform-plugin-docs: 0.20.1 -> 0.21.0
+Date: Sun, 30 Mar 2025 11:37:29 +0000
+Message-ID: <385936.merged.1743334649@nixpkgs.nixlore.dev>
+In-Reply-To: <385936@nixpkgs.nixlore.dev>
+References: <385936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385725
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385936
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e809d5d9353019b995eb3e5995f18d7172c1d929.
+Merged into master as e29b8377b82a24e55332a032f9ff978d30fb3f39.

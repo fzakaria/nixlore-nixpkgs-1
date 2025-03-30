@@ -1,103 +1,85 @@
-From: "notalltim" <notalltim@users.noreply.github.com>
+From: "Timothy Gallion" <timbama@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3: Fixing excessive memory usage for overriden python in cross-compile
-Date: Sun, 30 Mar 2025 06:50:43 +0000
-Message-ID: <394541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3: Fixing excessive memory usage for overriden python
+Date: Sun, 30 Mar 2025 06:50:44 +0000
+Message-ID: <394541.patch.c59bac08bd6f@nixpkgs.nixlore.dev>
+In-Reply-To: <394541@nixpkgs.nixlore.dev>
+References: <394541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394541/commits/c59bac08bd6fe608eac0083a68ec96819a32662d
 X-GitHub-Login: notalltim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An attempt to address #338231. The current release of nixpkgs takes over 20GB of memory to evaluate python when the interpreter is overriden. This adds memoization to the spliced python packages to avoid evaluating all the commbinations of overrides.
-
-Tested with
-`command time -v nix-build ./. -A pkgsCross.aarch64-multiplatform.home-assistant`
-**Before (22.176272GB)**
-```
-/nix/store/lr44rdql62pgq6ji59f2pgmgcn7b5vg4-homeassistant-2025.3.4-aarch64-unknown-linux-gnu
-        Command being timed: "nix-build ./. -A pkgsCross.aarch64-multiplatform.home-assistant"
-        User time (seconds): 24.91
-        System time (seconds): 6.91
-        Percent of CPU this job got: 88%
-        Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.82
-        Average shared text size (kbytes): 0
-        Average unshared data size (kbytes): 0
-        Average stack size (kbytes): 0
-        Average total size (kbytes): 0
-        Maximum resident set size (kbytes): 22176272
-        Average resident set size (kbytes): 0
-        Major (requiring I/O) page faults: 0
-        Minor (reclaiming a frame) page faults: 5545717
-        Voluntary context switches: 39869
-        Involuntary context switches: 830
-        Swaps: 0
-        File system inputs: 64
-        File system outputs: 192
-        Socket messages sent: 0
-        Socket messages received: 0
-        Signals delivered: 0
-        Page size (bytes): 4096
-        Exit status: 0
-```
-**After (0.921048GB)**
-```
-/nix/store/lr44rdql62pgq6ji59f2pgmgcn7b5vg4-homeassistant-2025.3.4-aarch64-unknown-linux-gnu
-        Command being timed: "nix-build ./. -A pkgsCross.aarch64-multiplatform.home-assistant"
-        User time (seconds): 2.40
-        System time (seconds): 0.49
-        Percent of CPU this job got: 63%
-        Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.57
-        Average shared text size (kbytes): 0
-        Average unshared data size (kbytes): 0
-        Average stack size (kbytes): 0
-        Average total size (kbytes): 0
-        Maximum resident set size (kbytes): 921048
-        Average resident set size (kbytes): 0
-        Major (requiring I/O) page faults: 0
-        Minor (reclaiming a frame) page faults: 231995
-        Voluntary context switches: 17321
-        Involuntary context switches: 171
-        Swaps: 0
-        File system inputs: 13696
-        File system outputs: 160
-        Socket messages sent: 0
-        Socket messages received: 0
-        Signals delivered: 0
-        Page size (bytes): 4096
-        Exit status: 0
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+An attempt to address #338231. The current release of nixpkgs takes over
+20GB of memory to evaluate python when the interpreter is overriden.
+This adds memoization to the spliced python packages to avoid
+evaluating all the commbinations of overrides.
 ---
+ .../interpreters/python/cpython/default.nix   | 35 ++++++++++++++-----
+ 1 file changed, 27 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394541
-base-commit: c509a0d7a8e76c8314f5806b857c35af28a44e9b
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 977dd577fc90..56c4fe09fdce 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -55,6 +55,7 @@
+   pkgsBuildTarget,
+   pkgsHostHost,
+   pkgsTargetTarget,
++  __splices ? { },
+ 
+   # build customization
+   sourceVersion,
+@@ -145,10 +146,28 @@ let
+       # When we override the interpreter we also need to override the spliced versions of the interpreter
+       # bluez is excluded manually to break an infinite recursion.
+       inputs' = lib.filterAttrs (n: v: n != "bluez" && n != "passthruFun" && !lib.isDerivation v) inputs;
++      # Memoization of the splices to avoid re-evaluating this function for all combinations of splices e.g.
++      # python3.pythonOnBuildForHost.pythonOnBuildForTarget == python3.pythonOnBuildForTarget by consuming
++      # __splices as an arg and using the cache if populated.
++      splices = {
++        pythonOnBuildForBuild = override pkgsBuildBuild.${pythonAttr};
++        pythonOnBuildForHost = override pkgsBuildHost.${pythonAttr};
++        pythonOnBuildForTarget = override pkgsBuildTarget.${pythonAttr};
++        pythonOnHostForHost = override pkgsHostHost.${pythonAttr};
++        pythonOnTargetForTarget = lib.optionalAttrs (lib.hasAttr pythonAttr pkgsTargetTarget) (
++          override pkgsTargetTarget.${pythonAttr}
++        );
++      } // __splices;
+       override =
+         attr:
+         let
+-          python = attr.override (inputs' // { self = python; });
++          python = attr.override (
++            inputs'
++            // {
++              self = python;
++              __splices = splices;
++            }
++          );
+         in
+         python;
+     in
+@@ -160,13 +179,13 @@ let
+       pythonVersion = with sourceVersion; "${major}.${minor}";
+       sitePackages = "lib/${libPrefix}/site-packages";
+       inherit hasDistutilsCxxPatch pythonAttr;
+-      pythonOnBuildForBuild = override pkgsBuildBuild.${pythonAttr};
+-      pythonOnBuildForHost = override pkgsBuildHost.${pythonAttr};
+-      pythonOnBuildForTarget = override pkgsBuildTarget.${pythonAttr};
+-      pythonOnHostForHost = override pkgsHostHost.${pythonAttr};
+-      pythonOnTargetForTarget = lib.optionalAttrs (lib.hasAttr pythonAttr pkgsTargetTarget) (
+-        override pkgsTargetTarget.${pythonAttr}
+-      );
++      inherit (splices)
++        pythonOnBuildForBuild
++        pythonOnBuildForHost
++        pythonOnBuildForTarget
++        pythonOnHostForHost
++        pythonOnTargetForTarget
++        ;
+     };
+ 
+   version = with sourceVersion; "${major}.${minor}.${patch}${suffix}";

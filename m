@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Sun, 30 Mar 2025 13:53:36 +0000
-Message-ID: <392837.rc2020164143@nixpkgs.nixlore.dev>
-In-Reply-To: <392837.patch.14d55c19b584@nixpkgs.nixlore.dev>
-References: <392837@nixpkgs.nixlore.dev> <392837.patch.14d55c19b584@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 13:58:42 +0000
+Message-ID: <392837.rc2020166324@nixpkgs.nixlore.dev>
+In-Reply-To: <392837.rc2020164143@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev> <392837.rc2020164143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2020164143
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2020166324
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # Setup PAM authentication for the `cosmic-greeter` user
 > +    security.pam.services.cosmic-greeter = { };
 
-```suggestion
-```
-
-Already present in cosmic-greeter module.
+Needed for screen locking (https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2012693909)

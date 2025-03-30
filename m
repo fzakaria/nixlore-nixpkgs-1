@@ -1,17 +1,29 @@
-From: "apockill" <apockill@users.noreply.github.com>
+From: "FKouhai" <FKouhai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jetbrains.plugins.addPlugins
-Date: Sun, 30 Mar 2025 18:45:58 +0000
-Message-ID: <394070.c2764694032@nixpkgs.nixlore.dev>
-In-Reply-To: <394070@nixpkgs.nixlore.dev>
-References: <394070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oci-cli: 3.53.0 -> 3.54.0
+Date: Sun, 30 Mar 2025 18:46:46 +0000
+Message-ID: <394400.c2764694381@nixpkgs.nixlore.dev>
+In-Reply-To: <394400@nixpkgs.nixlore.dev>
+References: <394400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394070#issuecomment-2764694032
-X-GitHub-Login: apockill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394400#issuecomment-2764694381
+X-GitHub-Login: FKouhai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just adding a data point, here's a version that's failing as of right now for me, when updating:
+## `nixpkgs-review` result
 
->        error: Jetbrains IDEs with build 243.25659.43 are not in nixpkgs. Try update_plugins.py with --with-build?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394400`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- oci-cli
+- oci-cli.dist
+
+LGTM

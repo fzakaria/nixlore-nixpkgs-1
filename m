@@ -1,17 +1,17 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/chromium: simple option to install chromium system-wide
-Date: Sun, 30 Mar 2025 13:18:13 +0000
-Message-ID: <394028.c2764560437@nixpkgs.nixlore.dev>
-In-Reply-To: <394028@nixpkgs.nixlore.dev>
-References: <394028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pulumi: 3.156.0 -> 3.162.0
+Date: Sun, 30 Mar 2025 13:26:17 +0000
+Message-ID: <393740.c2764563499@nixpkgs.nixlore.dev>
+In-Reply-To: <393740@nixpkgs.nixlore.dev>
+References: <393740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394028#issuecomment-2764560437
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393740#issuecomment-2764563499
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> i see, however this PR only installs the browser if .package is set to a package, leaving the default behavior of the programs.chromium module intact
+It's not immediately clear to me, why we need such a big update script - and there is no explanation anywhere.
 
-I don't think thats the case, the option isn't nullable and the default is set to vanilla chromium
+Have you looked into [`experimental-update-script-combinators`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/combinators.nix)? Maybe they could allow a much simpler implementation?

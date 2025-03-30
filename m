@@ -1,21 +1,20 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoPatchPkgConfigHook: init
-Date: Sun, 30 Mar 2025 16:55:14 +0000
-Message-ID: <394610.c2764646173@nixpkgs.nixlore.dev>
-In-Reply-To: <394610@nixpkgs.nixlore.dev>
-References: <394610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] element-{web,desktop}: 1.11.95 -> 1.11.96
+Date: Sun, 30 Mar 2025 16:55:29 +0000
+Message-ID: <394671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#issuecomment-2764646173
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394671
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can we just leave this out of some of the bootstrap?
+Bot-based backport to `release-24.11`, triggered by a label in #393139.
 
-Probably, that's what I meant when I said that it'll make the bootstrap more complicated.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-> Or go with C++ or Rust or _something_. Hell, at least glib?
-
-`rustc` depends on `curl`, `glib` has `.pc` files to patch. C++ is viable I guess.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394671
+base-commit: ef3e6c8a5dc7cec002ae055e6c16e0d10701a41b

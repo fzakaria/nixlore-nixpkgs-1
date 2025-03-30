@@ -1,23 +1,33 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] postgresql: always build with JIT enabled
-Date: Sun, 30 Mar 2025 11:25:42 +0000
-Message-ID: <391950.c2764512252@nixpkgs.nixlore.dev>
-In-Reply-To: <391950@nixpkgs.nixlore.dev>
-References: <391950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.xvfbwrapper: 0.2.9 -> 0.2.10
+Date: Sun, 30 Mar 2025 11:30:35 +0000
+Message-ID: <392016.c2764514012@nixpkgs.nixlore.dev>
+In-Reply-To: <392016@nixpkgs.nixlore.dev>
+References: <392016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391950#issuecomment-2764512252
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392016#issuecomment-2764514012
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One thing I wonder is whether we should
+## `nixpkgs-review` result
 
-> Still running, but the second one was pg_checksums.
-> 
-> All known cases where this would break reverse dependencies are fix (including an additional fix that I broke at some point earlier, when doing the pg_config stuff).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Did not find any other regressions for this PR, but one more for the `pg_config`, here `python3Packages.asyncpg`. I guess when testing this, I didn't expect anything to need pg_config during the checkPhase, so I skipped over asyncpg.. fixed now.
+Command: `nixpkgs-review pr 392016`
 
-I also tested basic compilation of PG17 on all 4 major platforms, no problems found.
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- alttab
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.xvfbwrapper
+- python312Packages.xvfbwrapper.dist
+- python313Packages.xvfbwrapper
+- python313Packages.xvfbwrapper.dist

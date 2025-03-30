@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] magic-vlsi: 8.3.522 -> 8.3.524
-Date: Sun, 30 Mar 2025 12:52:40 +0000
-Message-ID: <394599.patch.c0156c412f6c@nixpkgs.nixlore.dev>
-In-Reply-To: <394599@nixpkgs.nixlore.dev>
-References: <394599@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gancio: 1.24.4 -> 1.25.1
+Date: Sun, 30 Mar 2025 12:59:54 +0000
+Message-ID: <394600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394599/commits/c0156c412f6c09277bcbc829d5be0be5036ffea7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394600
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/magic-vlsi/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #394473.
 
-diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
-index 7cb7a5bbcbba..6f82114d2cb5 100644
---- a/pkgs/by-name/ma/magic-vlsi/package.nix
-+++ b/pkgs/by-name/ma/magic-vlsi/package.nix
-@@ -15,11 +15,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "magic-vlsi";
--  version = "8.3.522";
-+  version = "8.3.524";
- 
-   src = fetchurl {
-     url = "http://opencircuitdesign.com/magic/archive/magic-${version}.tgz";
--    sha256 = "sha256-haXmCVnPPAry4n9EpVWS5UclK6PCA8J9OFlw4jPMGw4=";
-+    sha256 = "sha256-PmnxTICQlcrdA+Xd0VP9pC66hsOBhxxKRlQUk1NFHcI=";
-   };
- 
-   nativeBuildInputs = [ python3 ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394600
+base-commit: aa33c43e83eda4816be0b764e1711f2488c2360e

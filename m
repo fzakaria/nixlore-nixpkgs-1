@@ -1,27 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "x123" <x123@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages.postgres-websockets: adopt & unbreak
-Date: Sun, 30 Mar 2025 19:44:42 +0000
-Message-ID: <391290.rc2020237662@nixpkgs.nixlore.dev>
-In-Reply-To: <391290.rc2004154104@nixpkgs.nixlore.dev>
-References: <391290@nixpkgs.nixlore.dev> <391290.rc2004154104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] narsil: 7c20b01e055491e86a44201504e8d36873ef1822 -> 1.4.0-48-gaf7c8c1b3
+Date: Sun, 30 Mar 2025 19:46:19 +0000
+Message-ID: <391320.r2727991903@nixpkgs.nixlore.dev>
+In-Reply-To: <391320@nixpkgs.nixlore.dev>
+References: <391320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391290#discussion_r2020237662
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391320#pullrequestreview-2727991903
+X-GitHub-Login: x123
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -2483,6 +2483,27 @@ self: super: {
-> [...]
-> +      version = "0.11.2.2-unstable-2024-12-13";
-> +      src = pkgs.fetchFromGitHub {
-> +        owner = "diogob";
-> +        repo = "postgres-websockets";
-> +        rev = "344c537446cc950cc7a3b5211fb33d39f66de090";
-> +        hash = "sha256-xQZo/w8yFc9Kfgn52z9Ltfr2OZGnKRzX//MXyXpyDpI=";
-> +      };
-> +    })
+Approved.
 
-pull in #394605
+Reviewed-by: x123 <x123@users.noreply.github.com>

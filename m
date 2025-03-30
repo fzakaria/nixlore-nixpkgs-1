@@ -1,22 +1,15 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyotb: init at 2.1.0
-Date: Sun, 30 Mar 2025 14:02:53 +0000
-Message-ID: <394552.rc2020167169@nixpkgs.nixlore.dev>
-In-Reply-To: <394552.rc2020138943@nixpkgs.nixlore.dev>
-References: <394552@nixpkgs.nixlore.dev> <394552.rc2020138943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rosa: 1.2.51 -> 1.2.52
+Date: Sun, 30 Mar 2025 14:03:17 +0000
+Message-ID: <394160.merged.1743343397@nixpkgs.nixlore.dev>
+In-Reply-To: <394160@nixpkgs.nixlore.dev>
+References: <394160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394552#discussion_r2020167169
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394160
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12772,6 +12772,8 @@ self: super: with self; {
->  
->    pyosohotwaterapi = callPackage ../development/python-modules/pyosohotwaterapi { };
->  
-> +  pyotb = callPackage ../development/python-modules/pyotb { inherit python; };
-
-Ah okay. Thanks @GaetanLepage ! I have updated it.
+Merged into master as bc8969684a0a0ab1f81f1e76e8b469765b5cbfa8.

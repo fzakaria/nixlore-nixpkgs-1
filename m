@@ -1,27 +1,15 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tailscale: 1.80.3 -> 1.82.0
-Date: Sun, 30 Mar 2025 16:28:49 +0000
-Message-ID: <393600.rc2020195638@nixpkgs.nixlore.dev>
-In-Reply-To: <393600.rc2019646523@nixpkgs.nixlore.dev>
-References: <393600@nixpkgs.nixlore.dev> <393600.rc2019646523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] go_1_22/buildGo122Module: remove
+Date: Sun, 30 Mar 2025 17:00:15 +0000
+Message-ID: <394017.c2764647823@nixpkgs.nixlore.dev>
+In-Reply-To: <394017@nixpkgs.nixlore.dev>
+References: <394017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393600#discussion_r2020195638
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017#issuecomment-2764647823
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/tailscale-gitops-pusher/package.nix b/pkgs/by-name/ta/tailscale-gitops-pusher/package.nix
-> @@ -1,10 +1,10 @@
-> [...]
->    lib,
->    tailscale,
-> -  buildGo123Module,
-> +  buildGoModule,
->  }:
->  
-> -buildGo123Module {
-> +buildGoModule {
-
-Good idea.
+Thanks @katexochen, we could probably drop nomad 1.7 at this point. They require building with specific versions of go, and while 1.8 still is on 1.22 too, it's at least more likely to be fine.

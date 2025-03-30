@@ -1,48 +1,66 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] verible: 0.0.3894 -> 0.0.3956
-Date: Sun, 30 Mar 2025 19:25:33 +0000
-Message-ID: <394709@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] verible: 0.0.3894 -> 0.0.3956
+Date: Sun, 30 Mar 2025 19:25:34 +0000
+Message-ID: <394709.patch.0a87330b0014@nixpkgs.nixlore.dev>
+In-Reply-To: <394709@nixpkgs.nixlore.dev>
+References: <394709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394709/commits/0a87330b0014962365460ec2fa92ab4564ffcc0d
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to head.
-Most notably: language server diagnostic notifications are not auto-pushed anymore as editors prefer to pull diagnostics.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ve/verible/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394709
-base-commit: 046be2e47eefad7c3ccca60154f3fda7873cb795
+diff --git a/pkgs/by-name/ve/verible/package.nix b/pkgs/by-name/ve/verible/package.nix
+index 981acdaaf235..57046395f5f1 100644
+--- a/pkgs/by-name/ve/verible/package.nix
++++ b/pkgs/by-name/ve/verible/package.nix
+@@ -16,8 +16,8 @@ let
+   registry = fetchFromGitHub {
+     owner = "bazelbuild";
+     repo = "bazel-central-registry";
+-    rev = "6ca6e91cb9fa2d224f61b8a4a2a7fd6b1211e388";
+-    hash = "sha256-LRD8sGbISp2LXjpg4cpbUHG2a1JbKLA7z3vSvqqXMGo=";
++    rev = "bac7a5dc8b5535d7b36d0405f76badfba77c84c2";
++    hash = "sha256-TXooqzqfvf1twldfrs0m8QR3AJkUCIyBS36TFTwN4Eg=";
+   };
+ in
+ buildBazelPackage rec {
+@@ -26,8 +26,8 @@ buildBazelPackage rec {
+   # These environment variables are read in bazel/build-version.py to create
+   # a build string shown in the tools --version output.
+   # If env variables not set, it would attempt to extract it from .git/.
+-  GIT_DATE = "2025-01-02";
+-  GIT_VERSION = "v0.0-3894-g0a842c85";
++  GIT_DATE = "2025-03-30";
++  GIT_VERSION = "v0.0-3956-ge12a194d";
+ 
+   # Derive nix package version from GIT_VERSION: "v1.2-345-abcde" -> "1.2.345"
+   version = builtins.concatStringsSep "." (
+@@ -38,7 +38,7 @@ buildBazelPackage rec {
+     owner = "chipsalliance";
+     repo = "verible";
+     rev = "${GIT_VERSION}";
+-    hash = "sha256-FWeEIWvrjE8ESGFUWDPtd9gLkhMDtgkw6WbXViDxQQA=";
++    hash = "sha256-/RZqBNmyBZI6CO2ffS6p8T4wse1MKytNMphXFdkTOWQ=";
+   };
+ 
+   bazel = bazel_6;
+@@ -51,9 +51,9 @@ buildBazelPackage rec {
+   fetchAttrs = {
+     hash =
+       {
+-        aarch64-linux = "sha256-HPpRxYhS6CIhinhHNvnPij4+cJxqf073nGpNG1ItPmo=";
+-        x86_64-linux = "sha256-gM4hsuHMF4V1PgykjQ0yO652luoRJvNdB2xF6P8uxRc=";
+-        aarch64-darwin = "sha256-OwkPUK8cEpBKB0uZOVExz6T14Pzol4aG8/MmGPV5X1o=";
++        aarch64-linux = "sha256-ErhBpmXhtiZbBWy506rLp4TQh5oXJQ44lw25jlVkjUM=";
++        x86_64-linux = "sha256-d8CYiqpL7rM3VvEqHSBvtgF2WLyH23jSvK7w4ChTtgU=";
++        aarch64-darwin = "sha256-lHMbziDzQpmXvsW25SgjQUkPRIRYv6TJIPTAEvhSfuA=";
+       }
+       .${system} or (throw "No hash for system: ${system}");
+   };

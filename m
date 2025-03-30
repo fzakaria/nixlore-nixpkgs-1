@@ -1,27 +1,22 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Sun, 30 Mar 2025 15:40:31 +0000
-Message-ID: <392837.rc2020186725@nixpkgs.nixlore.dev>
-In-Reply-To: <392837.rc2020162171@nixpkgs.nixlore.dev>
-References: <392837@nixpkgs.nixlore.dev> <392837.rc2020162171@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 15:42:29 +0000
+Message-ID: <392837.rc2020187191@nixpkgs.nixlore.dev>
+In-Reply-To: <392837.rc2020127814@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev> <392837.rc2020127814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2020186725
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2020187191
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -0,0 +1,169 @@
-> [...]
-> +      ]
-> +      ++ lib.optionals cfg.xwayland.enable [
-> +        xwayland
-> +      ]
-> +      ++ lib.optionals config.services.flatpak.enable [
-> +        cosmic-store
-> +      ]
-> +    ) config.environment.cosmic.excludePackages;
+> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+> @@ -10,6 +10,8 @@
+>    Users on old macOS versions should consider upgrading to a supported version (potentially using [OpenCore Legacy Patcher](https://dortania.github.io/OpenCore-Legacy-Patcher/) for old hardware) or installing NixOS.
+>    If neither of those options are viable and you require new versions of software, [MacPorts](https://www.macports.org/) supports versions back to Mac OS X Snow Leopard 10.6.
+>  
+> +- Initial support for the [COSMIC DE](https://system76.com/cosmic), a Rust-based desktop environment by System76, makers of Pop!_OS. Toggle the greeter (login manager) using `services.displayManager.cosmic-greeter.enable` and the DE itself with `services.desktopManager.cosmic.enable`. Mostly stable but still experimental.
 
-I'm actually thinking of removing the excludePackages option for the moment. The primary reason (for me, at least) to get this module merged is to test the packages themselves. Unless we are sure that we are properly packaging the packages, we don't want to bring in another variable (the module).
+Up to you, but I think you are tracking development there.

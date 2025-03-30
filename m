@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "theCapypara" <theCapypara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs-lib/hocon: fix type for `_includes`
-Date: Sun, 30 Mar 2025 20:33:22 +0000
-Message-ID: <392854.merged.1743366802@nixpkgs.nixlore.dev>
-In-Reply-To: <392854@nixpkgs.nixlore.dev>
-References: <392854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] freerdp: drop freerdp 2.x, move to by-name
+Date: Sun, 30 Mar 2025 20:35:41 +0000
+Message-ID: <392754.c2764734752@nixpkgs.nixlore.dev>
+In-Reply-To: <392754@nixpkgs.nixlore.dev>
+References: <392754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392854
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392754#issuecomment-2764734752
+X-GitHub-Login: theCapypara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dca60f2b2ab839830bf857d0b3aea4c49026a52c.
+Hello! I was just adding my app which requires freerdp2: https://github.com/NixOS/nixpkgs/pull/392984, this is now preventing it from compiling.
+
+Edit: We discussed this over Matrix, I'll have to update the library that relies on FreeRDP 2 :(

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] partclone: 0.3.34 -> 0.3.36
-Date: Sun, 30 Mar 2025 15:41:33 +0000
-Message-ID: <394568.merged.1743349293@nixpkgs.nixlore.dev>
-In-Reply-To: <394568@nixpkgs.nixlore.dev>
-References: <394568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jbang: 0.125.0 -> 0.125.1
+Date: Sun, 30 Mar 2025 15:41:53 +0000
+Message-ID: <394564.r2727935090@nixpkgs.nixlore.dev>
+In-Reply-To: <394564@nixpkgs.nixlore.dev>
+References: <394564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394564#pullrequestreview-2727935090
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa594ebfaa9d9e9dc44dc9ddfc5f30eddd61e70a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

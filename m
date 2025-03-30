@@ -1,29 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgrest: init module
-Date: Sun, 30 Mar 2025 11:48:39 +0000
-Message-ID: <394041.rc2020135784@nixpkgs.nixlore.dev>
-In-Reply-To: <394041.rc2019466499@nixpkgs.nixlore.dev>
-References: <394041@nixpkgs.nixlore.dev> <394041.rc2019466499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] feroxbuster: 2.10.3 -> 2.11.0
+Date: Sun, 30 Mar 2025 11:53:57 +0000
+Message-ID: <394022.r2727878777@nixpkgs.nixlore.dev>
+In-Reply-To: <394022@nixpkgs.nixlore.dev>
+References: <394022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394041#discussion_r2020135784
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394022#pullrequestreview-2727878777
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/databases/postgrest.nix b/nixos/modules/services/databases/postgrest.nix
-> @@ -0,0 +1,258 @@
-> [...]
-> +      serviceConfig = {
-> +        DynamicUser = true;
-> +        LoadCredential =
-> +          lib.optional (cfg.dbPasswordFile != null) "db_password:${cfg.dbPasswordFile}"
-> +          ++ lib.optional (cfg.jwtSecretFile != null) "jwt_secret:${cfg.jwtSecretFile}";
-> +        RuntimeDirectory = "postgrest";
-> +        User = "postgrest";
-> +      };
+Approved.
 
-Added systemd hardening options. Started with the set applied to PostgreSQL, removed a few which were implied by `DynamicUser = true` and tightened some of them a bit more, that needed to be relaxed for PostgreSQL.
-
-The VM test including basic functionality passes, only time will tell whether we need to relax some of that in some cases. But this should be a good start.
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

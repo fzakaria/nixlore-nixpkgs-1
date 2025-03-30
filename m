@@ -1,47 +1,67 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.clang: refactor
-Date: Sun, 30 Mar 2025 05:43:09 +0000
-Message-ID: <394532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.clang: use lib.cmake functions
+Date: Sun, 30 Mar 2025 05:43:10 +0000
+Message-ID: <394532.patch.ab034d4df0c4@nixpkgs.nixlore.dev>
+In-Reply-To: <394532@nixpkgs.nixlore.dev>
+References: <394532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394532/commits/ab034d4df0c40ad962120750a733f69c802d81ce
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Refactors the clang subpackage similar to #389873
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../compilers/llvm/common/clang/default.nix   | 28 +++++++++----------
+ 1 file changed, 14 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394532
-base-commit: ed9f389a5175c4d5cc5ef73e378744e4e8d85d0d
+diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
+index 60ae8661471e..5c6f20a2e210 100644
+--- a/pkgs/development/compilers/llvm/common/clang/default.nix
++++ b/pkgs/development/compilers/llvm/common/clang/default.nix
+@@ -133,30 +133,30 @@ let
+     buildInputs = [ libxml2 libllvm ];
+ 
+     cmakeFlags = (lib.optionals (lib.versionAtLeast release_version "15") [
+-      "-DCLANG_INSTALL_PACKAGE_DIR=${placeholder "dev"}/lib/cmake/clang"
++      (lib.cmakeFeature "CLANG_INSTALL_PACKAGE_DIR" "${placeholder "dev"}/lib/cmake/clang")
+     ]) ++ [
+-      "-DCLANGD_BUILD_XPC=OFF"
+-      "-DLLVM_ENABLE_RTTI=ON"
++      (lib.cmakeBool "CLANGD_BUILD_XPC" false)
++      (lib.cmakeBool "LLVM_ENABLE_RTTI" true)
+     ] ++ lib.optionals (lib.versionAtLeast release_version "17") [
+-      "-DLLVM_INCLUDE_TESTS=OFF"
++      (lib.cmakeBool "LLVM_INCLUDE_TESTS" false)
+     ] ++ lib.optionals enableManpages [
+-      "-DCLANG_INCLUDE_DOCS=ON"
+-      "-DLLVM_ENABLE_SPHINX=ON"
+-      "-DSPHINX_OUTPUT_MAN=ON"
+-      "-DSPHINX_OUTPUT_HTML=OFF"
+-      "-DSPHINX_WARNINGS_AS_ERRORS=OFF"
++      (lib.cmakeBool "CLANG_INCLUDE_DOCS" true)
++      (lib.cmakeBool "LLVM_ENABLE_SPHINX" true)
++      (lib.cmakeBool "SPHINX_OUTPUT_MAN" true)
++      (lib.cmakeBool "SPHINX_OUTPUT_HTML" false)
++      (lib.cmakeBool "SPHINX_WARNINGS_AS_ERRORS" false)
+     ] ++ [
+-      "-DLLVM_TABLEGEN_EXE=${buildLlvmTools.tblgen}/bin/llvm-tblgen"
+-      "-DCLANG_TABLEGEN=${buildLlvmTools.tblgen}/bin/clang-tblgen"
++      (lib.cmakeFeature "LLVM_TABLEGEN_EXE" "${buildLlvmTools.tblgen}/bin/llvm-tblgen")
++      (lib.cmakeFeature "CLANG_TABLEGEN" "${buildLlvmTools.tblgen}/bin/clang-tblgen")
+     ] ++ lib.optionals (lib.versionAtLeast release_version "15") [
+       # Added in LLVM15:
+       # `clang-tidy-confusable-chars-gen`: https://github.com/llvm/llvm-project/commit/c3574ef739fbfcc59d405985a3a4fa6f4619ecdb
+       # `clang-pseudo-gen`: https://github.com/llvm/llvm-project/commit/cd2292ef824591cc34cc299910a3098545c840c7
+-      "-DCLANG_TIDY_CONFUSABLE_CHARS_GEN=${buildLlvmTools.tblgen}/bin/clang-tidy-confusable-chars-gen"
++      (lib.cmakeFeature "CLANG_TIDY_CONFUSABLE_CHARS_GEN" "${buildLlvmTools.tblgen}/bin/clang-tidy-confusable-chars-gen")
+     ] ++ lib.optionals (lib.versionOlder release_version "20") [
+       # clang-pseudo removed in LLVM20: https://github.com/llvm/llvm-project/commit/ed8f78827895050442f544edef2933a60d4a7935
+-      "-DCLANG_PSEUDO_GEN=${buildLlvmTools.tblgen}/bin/clang-pseudo-gen"
+-    ] ++ lib.optional (lib.versionAtLeast release_version "20") "-DLLVM_DIR=${libllvm.dev}/lib/cmake/llvm"
++      (lib.cmakeFeature "CLANG_PSEUDO_GEN" "${buildLlvmTools.tblgen}/bin/clang-pseudo-gen")
++    ] ++ lib.optional (lib.versionAtLeast release_version "20") (lib.cmakeFeature "LLVM_DIR" "${libllvm.dev}/lib/cmake/llvm")
+       ++ devExtraCmakeFlags;
+ 
+     postPatch = ''

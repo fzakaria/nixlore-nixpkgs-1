@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.alicloud: 1.245.0 -> 1.246.2
-Date: Sun, 30 Mar 2025 15:24:10 +0000
-Message-ID: <394506.merged.1743348250@nixpkgs.nixlore.dev>
-In-Reply-To: <394506@nixpkgs.nixlore.dev>
-References: <394506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.tencentcloud: 1.81.174 -> 1.81.178
+Date: Sun, 30 Mar 2025 15:24:49 +0000
+Message-ID: <394494.merged.1743348289@nixpkgs.nixlore.dev>
+In-Reply-To: <394494@nixpkgs.nixlore.dev>
+References: <394494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394494
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 677eccf09008c7b81b114d7f3522262fad9bb6aa.
+Merged into master as f63a00ca38a915e64a02af4f366c697f681eae16.

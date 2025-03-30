@@ -1,19 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diffoscope: 289 -> 293
-Date: Sun, 30 Mar 2025 12:13:13 +0000
-Message-ID: <391916.c2764530565@nixpkgs.nixlore.dev>
-In-Reply-To: <391916@nixpkgs.nixlore.dev>
-References: <391916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lancedb: 0.19.0 -> 0.21.2
+Date: Sun, 30 Mar 2025 12:42:37 +0000
+Message-ID: <391599.c2764546468@nixpkgs.nixlore.dev>
+In-Reply-To: <391599@nixpkgs.nixlore.dev>
+References: <391599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391916#issuecomment-2764530565
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391599#issuecomment-2764546468
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @trofi feel free to merge when tests are green
-> 
-> I will need a committer to do it.
+## `nixpkgs-review` result
 
-Oh I thought you were. Just did it myself.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391599`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python313Packages.lancedb
+- python313Packages.lancedb.dist

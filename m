@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gretl: 2024d -> 2025a
-Date: Sun, 30 Mar 2025 11:40:11 +0000
-Message-ID: <391849.c2764517466@nixpkgs.nixlore.dev>
-In-Reply-To: <391849@nixpkgs.nixlore.dev>
-References: <391849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uhk-agent: 5.1.0 -> 6.0.0
+Date: Sun, 30 Mar 2025 11:44:40 +0000
+Message-ID: <391922.c2764519252@nixpkgs.nixlore.dev>
+In-Reply-To: <391922@nixpkgs.nixlore.dev>
+References: <391922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391849#issuecomment-2764517466
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391922#issuecomment-2764519252
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 391849`
+Command: `nixpkgs-review pr 391922`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 2 packages built:
 
-- gretl
+- uhk-agent
+- uhk-udev-rules

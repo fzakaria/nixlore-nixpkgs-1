@@ -1,26 +1,19 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: 1.8.0 -> 1.8.1
-Date: Sun, 30 Mar 2025 18:55:22 +0000
-Message-ID: <394691.c2764697507@nixpkgs.nixlore.dev>
-In-Reply-To: <394691@nixpkgs.nixlore.dev>
-References: <394691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapnik: 4.0.5 -> 4.0.7
+Date: Sun, 30 Mar 2025 18:55:48 +0000
+Message-ID: <394681.r2727982904@nixpkgs.nixlore.dev>
+In-Reply-To: <394681@nixpkgs.nixlore.dev>
+References: <394681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394691#issuecomment-2764697507
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394681#pullrequestreview-2727982904
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM.
 
-Command: `nixpkgs-review pr 394691`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cargo-lambda
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

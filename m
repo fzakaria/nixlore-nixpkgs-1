@@ -1,29 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "Continous" <Continous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kitty: 0.40.1->0.41.1
-Date: Sun, 30 Mar 2025 18:22:15 +0000
-Message-ID: <394677.c2764685460@nixpkgs.nixlore.dev>
-In-Reply-To: <394677@nixpkgs.nixlore.dev>
-References: <394677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.decora-wifi: init at 1.4
+Date: Sun, 30 Mar 2025 18:22:43 +0000
+Message-ID: <394560.c2764685601@nixpkgs.nixlore.dev>
+In-Reply-To: <394560@nixpkgs.nixlore.dev>
+References: <394560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394677#issuecomment-2764685460
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394560#issuecomment-2764685601
+X-GitHub-Login: Continous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Right now, for each commit you make, you notify all the people who reviewed the PR and I don't think it is necessary. Therefore, I moved the PR to draft, feel free to set it ready to review when all the changes are done.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394677`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+Thank you very much, I was entirely unaware that was happening.

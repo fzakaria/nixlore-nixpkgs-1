@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 27.5.1 -> 28.0.4
-Date: Sun, 30 Mar 2025 16:10:55 +0000
-Message-ID: <383653.c2764629858@nixpkgs.nixlore.dev>
-In-Reply-To: <383653@nixpkgs.nixlore.dev>
-References: <383653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packges.psutil: 6.1.1 -> 7.0.0
+Date: Sun, 30 Mar 2025 22:59:53 +0000
+Message-ID: <383677.c2764788758@nixpkgs.nixlore.dev>
+In-Reply-To: <383677@nixpkgs.nixlore.dev>
+References: <383677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383653#issuecomment-2764629858
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383677#issuecomment-2764788758
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you @r-ryantm bot, we'll take it from here: https://github.com/NixOS/nixpkgs/pull/394653.
+Done in the last python-updates cycle: 9f37eafb7603ec0ff196e0870b8618468d952029

@@ -1,45 +1,346 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] nixosTests.nginx{proxyprotocol,pubhtml,redirectcode,sso,status-page,tmpdir}: migrate to runTest
-Date: Sun, 30 Mar 2025 12:13:43 +0000
-Message-ID: <394588@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] nixosTests.proxyprotocol: migrate to runTest
+Date: Sun, 30 Mar 2025 12:13:44 +0000
+Message-ID: <394588.patch.cfb69d81face@nixpkgs.nixlore.dev>
+In-Reply-To: <394588@nixpkgs.nixlore.dev>
+References: <394588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394588
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394588/commits/cfb69d81face02d63d5b9b359c79ac5471eb2b6f
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Part of #386873
 ---
+ nixos/tests/all-tests.nix                   |   2 +-
+ nixos/tests/nginx-proxyprotocol/default.nix | 290 ++++++++++----------
+ 2 files changed, 145 insertions(+), 147 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394588
-base-commit: 17131e580f3674194fe77b0ba86436afed1bc86f
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 98240a9f15e7..e67c6263be6e 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -807,7 +807,7 @@ in {
+   nginx-modsecurity = runTest ./nginx-modsecurity.nix;
+   nginx-moreheaders = runTest ./nginx-moreheaders.nix;
+   nginx-njs = handleTest ./nginx-njs.nix {};
+-  nginx-proxyprotocol = handleTest ./nginx-proxyprotocol {};
++  nginx-proxyprotocol = runTest ./nginx-proxyprotocol/default.nix;
+   nginx-pubhtml = handleTest ./nginx-pubhtml.nix {};
+   nginx-redirectcode = handleTest ./nginx-redirectcode.nix {};
+   nginx-sso = handleTest ./nginx-sso.nix {};
+diff --git a/nixos/tests/nginx-proxyprotocol/default.nix b/nixos/tests/nginx-proxyprotocol/default.nix
+index a94a258db331..fcab36192c86 100644
+--- a/nixos/tests/nginx-proxyprotocol/default.nix
++++ b/nixos/tests/nginx-proxyprotocol/default.nix
+@@ -1,164 +1,162 @@
+ let
+   certs = import ./snakeoil-certs.nix;
+ in
+-import ../make-test-python.nix (
+-  { pkgs, ... }:
+-  {
+-    name = "nginx-proxyprotocol";
++{ pkgs, ... }:
++{
++  name = "nginx-proxyprotocol";
+ 
+-    meta = {
+-      maintainers = with pkgs.lib.maintainers; [ raitobezarius ];
+-    };
++  meta = {
++    maintainers = with pkgs.lib.maintainers; [ raitobezarius ];
++  };
+ 
+-    nodes = {
+-      webserver =
+-        { pkgs, lib, ... }:
+-        {
+-          environment.systemPackages = [ pkgs.netcat ];
+-          security.pki.certificateFiles = [
+-            certs.ca.cert
+-          ];
++  nodes = {
++    webserver =
++      { pkgs, lib, ... }:
++      {
++        environment.systemPackages = [ pkgs.netcat ];
++        security.pki.certificateFiles = [
++          certs.ca.cert
++        ];
+ 
+-          networking.extraHosts = ''
+-            127.0.0.5 proxy.test.nix
+-            127.0.0.5 noproxy.test.nix
+-            127.0.0.3 direct-nossl.test.nix
+-            127.0.0.4 unsecure-nossl.test.nix
+-            127.0.0.2 direct-noproxy.test.nix
+-            127.0.0.1 direct-proxy.test.nix
++        networking.extraHosts = ''
++          127.0.0.5 proxy.test.nix
++          127.0.0.5 noproxy.test.nix
++          127.0.0.3 direct-nossl.test.nix
++          127.0.0.4 unsecure-nossl.test.nix
++          127.0.0.2 direct-noproxy.test.nix
++          127.0.0.1 direct-proxy.test.nix
++        '';
++        services.nginx = {
++          enable = true;
++          defaultListen = [
++            {
++              addr = "127.0.0.1";
++              proxyProtocol = true;
++              ssl = true;
++            }
++            { addr = "127.0.0.2"; }
++            {
++              addr = "127.0.0.3";
++              ssl = false;
++            }
++            {
++              addr = "127.0.0.4";
++              ssl = false;
++              proxyProtocol = true;
++            }
++          ];
++          commonHttpConfig = ''
++            log_format pcombined '(proxy_protocol=$proxy_protocol_addr) - (remote_addr=$remote_addr) - (realip=$realip_remote_addr) - (upstream=) - (remote_user=$remote_user) [$time_local] '
++                          '"$request" $status $body_bytes_sent '
++                          '"$http_referer" "$http_user_agent"';
++            access_log /var/log/nginx/access.log pcombined;
++            error_log /var/log/nginx/error.log;
+           '';
+-          services.nginx = {
+-            enable = true;
+-            defaultListen = [
+-              {
+-                addr = "127.0.0.1";
+-                proxyProtocol = true;
+-                ssl = true;
+-              }
+-              { addr = "127.0.0.2"; }
+-              {
+-                addr = "127.0.0.3";
+-                ssl = false;
+-              }
+-              {
+-                addr = "127.0.0.4";
+-                ssl = false;
+-                proxyProtocol = true;
+-              }
+-            ];
+-            commonHttpConfig = ''
+-              log_format pcombined '(proxy_protocol=$proxy_protocol_addr) - (remote_addr=$remote_addr) - (realip=$realip_remote_addr) - (upstream=) - (remote_user=$remote_user) [$time_local] '
+-                            '"$request" $status $body_bytes_sent '
+-                            '"$http_referer" "$http_user_agent"';
+-              access_log /var/log/nginx/access.log pcombined;
+-              error_log /var/log/nginx/error.log;
+-            '';
+-            virtualHosts =
+-              let
+-                commonConfig = {
+-                  locations."/".return = "200 '$remote_addr'";
+-                  extraConfig = ''
+-                    set_real_ip_from 127.0.0.5/32;
+-                    real_ip_header proxy_protocol;
+-                  '';
+-                };
+-              in
+-              {
+-                "*.test.nix" = commonConfig // {
+-                  sslCertificate = certs."*.test.nix".cert;
+-                  sslCertificateKey = certs."*.test.nix".key;
+-                  forceSSL = true;
+-                };
+-                "direct-nossl.test.nix" = commonConfig;
+-                "unsecure-nossl.test.nix" = commonConfig // {
+-                  extraConfig = ''
+-                    real_ip_header proxy_protocol;
+-                  '';
+-                };
++          virtualHosts =
++            let
++              commonConfig = {
++                locations."/".return = "200 '$remote_addr'";
++                extraConfig = ''
++                  set_real_ip_from 127.0.0.5/32;
++                  real_ip_header proxy_protocol;
++                '';
++              };
++            in
++            {
++              "*.test.nix" = commonConfig // {
++                sslCertificate = certs."*.test.nix".cert;
++                sslCertificateKey = certs."*.test.nix".key;
++                forceSSL = true;
+               };
+-          };
++              "direct-nossl.test.nix" = commonConfig;
++              "unsecure-nossl.test.nix" = commonConfig // {
++                extraConfig = ''
++                  real_ip_header proxy_protocol;
++                '';
++              };
++            };
++        };
+ 
+-          services.sniproxy = {
+-            enable = true;
+-            config = ''
+-              error_log {
+-                syslog daemon
+-              }
+-              access_log {
+-                syslog daemon
+-              }
+-              listener 127.0.0.5:443 {
+-                protocol tls
+-                source 127.0.0.5
+-              }
+-              table {
+-                ^proxy\.test\.nix$   127.0.0.1 proxy_protocol
+-                ^noproxy\.test\.nix$ 127.0.0.2
+-              }
+-            '';
+-          };
++        services.sniproxy = {
++          enable = true;
++          config = ''
++            error_log {
++              syslog daemon
++            }
++            access_log {
++              syslog daemon
++            }
++            listener 127.0.0.5:443 {
++              protocol tls
++              source 127.0.0.5
++            }
++            table {
++              ^proxy\.test\.nix$   127.0.0.1 proxy_protocol
++              ^noproxy\.test\.nix$ 127.0.0.2
++            }
++          '';
+         };
+-    };
++      };
++  };
+ 
+-    testScript = ''
+-      def check_origin_ip(src_ip: str, dst_url: str, failure: bool = False, proxy_protocol: bool = False, expected_ip: str | None = None):
+-        check = webserver.fail if failure else webserver.succeed
+-        if expected_ip is None:
+-          expected_ip = src_ip
++  testScript = ''
++    def check_origin_ip(src_ip: str, dst_url: str, failure: bool = False, proxy_protocol: bool = False, expected_ip: str | None = None):
++      check = webserver.fail if failure else webserver.succeed
++      if expected_ip is None:
++        expected_ip = src_ip
+ 
+-        return check(f"curl {'--haproxy-protocol' if proxy_protocol else '''} --interface {src_ip} --fail -L {dst_url} | grep '{expected_ip}'")
++      return check(f"curl {'--haproxy-protocol' if proxy_protocol else '''} --interface {src_ip} --fail -L {dst_url} | grep '{expected_ip}'")
+ 
+-      webserver.wait_for_unit("nginx")
+-      webserver.wait_for_unit("sniproxy")
+-      # This should be closed by virtue of ssl = true;
+-      webserver.wait_for_closed_port(80, "127.0.0.1")
+-      # This should be open by virtue of no explicit ssl
+-      webserver.wait_for_open_port(80, "127.0.0.2")
+-      # This should be open by virtue of ssl = true;
+-      webserver.wait_for_open_port(443, "127.0.0.1")
+-      # This should be open by virtue of no explicit ssl
+-      webserver.wait_for_open_port(443, "127.0.0.2")
+-      # This should be open by sniproxy
+-      webserver.wait_for_open_port(443, "127.0.0.5")
+-      # This should be closed by sniproxy
+-      webserver.wait_for_closed_port(80, "127.0.0.5")
++    webserver.wait_for_unit("nginx")
++    webserver.wait_for_unit("sniproxy")
++    # This should be closed by virtue of ssl = true;
++    webserver.wait_for_closed_port(80, "127.0.0.1")
++    # This should be open by virtue of no explicit ssl
++    webserver.wait_for_open_port(80, "127.0.0.2")
++    # This should be open by virtue of ssl = true;
++    webserver.wait_for_open_port(443, "127.0.0.1")
++    # This should be open by virtue of no explicit ssl
++    webserver.wait_for_open_port(443, "127.0.0.2")
++    # This should be open by sniproxy
++    webserver.wait_for_open_port(443, "127.0.0.5")
++    # This should be closed by sniproxy
++    webserver.wait_for_closed_port(80, "127.0.0.5")
+ 
+-      # Sanity checks for the NGINX module
+-      # direct-HTTP connection to NGINX without TLS, this checks that ssl = false; works well.
+-      check_origin_ip("127.0.0.10", "http://direct-nossl.test.nix/")
+-      # webserver.execute("openssl s_client -showcerts -connect direct-noproxy.test.nix:443")
+-      # direct-HTTP connection to NGINX with TLS
+-      check_origin_ip("127.0.0.10", "http://direct-noproxy.test.nix/")
+-      check_origin_ip("127.0.0.10", "https://direct-noproxy.test.nix/")
+-      # Well, sniproxy is not listening on 80 and cannot redirect
+-      check_origin_ip("127.0.0.10", "http://proxy.test.nix/", failure=True)
+-      check_origin_ip("127.0.0.10", "http://noproxy.test.nix/", failure=True)
++    # Sanity checks for the NGINX module
++    # direct-HTTP connection to NGINX without TLS, this checks that ssl = false; works well.
++    check_origin_ip("127.0.0.10", "http://direct-nossl.test.nix/")
++    # webserver.execute("openssl s_client -showcerts -connect direct-noproxy.test.nix:443")
++    # direct-HTTP connection to NGINX with TLS
++    check_origin_ip("127.0.0.10", "http://direct-noproxy.test.nix/")
++    check_origin_ip("127.0.0.10", "https://direct-noproxy.test.nix/")
++    # Well, sniproxy is not listening on 80 and cannot redirect
++    check_origin_ip("127.0.0.10", "http://proxy.test.nix/", failure=True)
++    check_origin_ip("127.0.0.10", "http://noproxy.test.nix/", failure=True)
+ 
+-      # Actual PROXY protocol related tests
+-      # Connecting through sniproxy should passthrough the originating IP address.
+-      check_origin_ip("127.0.0.10", "https://proxy.test.nix/")
+-      # Connecting through sniproxy to a non-PROXY protocol enabled listener should not pass the originating IP address.
+-      check_origin_ip("127.0.0.10", "https://noproxy.test.nix/", expected_ip="127.0.0.5")
++    # Actual PROXY protocol related tests
++    # Connecting through sniproxy should passthrough the originating IP address.
++    check_origin_ip("127.0.0.10", "https://proxy.test.nix/")
++    # Connecting through sniproxy to a non-PROXY protocol enabled listener should not pass the originating IP address.
++    check_origin_ip("127.0.0.10", "https://noproxy.test.nix/", expected_ip="127.0.0.5")
+ 
+-      # Attack tests against spoofing
+-      # Let's try to spoof our IP address by connecting direct-y to the PROXY protocol listener.
+-      # FIXME(RaitoBezarius): rewrite it using Python + (Scapy|something else) as this is too much broken unfortunately.
+-      # Or wait for upstream curl patch.
+-      # def generate_attacker_request(original_ip: str, target_ip: str, dst_url: str):
+-      #     return f"""PROXY TCP4 {original_ip} {target_ip} 80 80
+-      #     GET / HTTP/1.1
+-      #     Host: {dst_url}
++    # Attack tests against spoofing
++    # Let's try to spoof our IP address by connecting direct-y to the PROXY protocol listener.
++    # FIXME(RaitoBezarius): rewrite it using Python + (Scapy|something else) as this is too much broken unfortunately.
++    # Or wait for upstream curl patch.
++    # def generate_attacker_request(original_ip: str, target_ip: str, dst_url: str):
++    #     return f"""PROXY TCP4 {original_ip} {target_ip} 80 80
++    #     GET / HTTP/1.1
++    #     Host: {dst_url}
+ 
+-      #     """
+-      # def spoof(original_ip: str, target_ip: str, dst_url: str, tls: bool = False, expect_failure: bool = True):
+-      #   method = webserver.fail if expect_failure else webserver.succeed
+-      #   port = 443 if tls else 80
+-      #   print(webserver.execute(f"cat <<EOF | nc {target_ip} {port}\n{generate_attacker_request(original_ip, target_ip, dst_url)}\nEOF"))
+-      #   return method(f"cat <<EOF | nc {target_ip} {port} | grep {original_ip}\n{generate_attacker_request(original_ip, target_ip, dst_url)}\nEOF")
++    #     """
++    # def spoof(original_ip: str, target_ip: str, dst_url: str, tls: bool = False, expect_failure: bool = True):
++    #   method = webserver.fail if expect_failure else webserver.succeed
++    #   port = 443 if tls else 80
++    #   print(webserver.execute(f"cat <<EOF | nc {target_ip} {port}\n{generate_attacker_request(original_ip, target_ip, dst_url)}\nEOF"))
++    #   return method(f"cat <<EOF | nc {target_ip} {port} | grep {original_ip}\n{generate_attacker_request(original_ip, target_ip, dst_url)}\nEOF")
+ 
+-      # check_origin_ip("127.0.0.10", "http://unsecure-nossl.test.nix", proxy_protocol=True)
+-      # spoof("1.1.1.1", "127.0.0.4", "direct-nossl.test.nix")
+-      # spoof("1.1.1.1", "127.0.0.4", "unsecure-nossl.test.nix", expect_failure=False)
+-    '';
+-  }
+-)
++    # check_origin_ip("127.0.0.10", "http://unsecure-nossl.test.nix", proxy_protocol=True)
++    # spoof("1.1.1.1", "127.0.0.4", "direct-nossl.test.nix")
++    # spoof("1.1.1.1", "127.0.0.4", "unsecure-nossl.test.nix", expect_failure=False)
++  '';
++}

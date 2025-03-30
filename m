@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jx: 3.11.66 -> 3.11.69
-Date: Sun, 30 Mar 2025 15:26:09 +0000
-Message-ID: <394479.merged.1743348369@nixpkgs.nixlore.dev>
-In-Reply-To: <394479@nixpkgs.nixlore.dev>
-References: <394479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatter: 0-unstable-2025-02-03 -> 0-unstable-2025-03-28
+Date: Sun, 30 Mar 2025 15:28:36 +0000
+Message-ID: <394545.r2727932547@nixpkgs.nixlore.dev>
+In-Reply-To: <394545@nixpkgs.nixlore.dev>
+References: <394545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394545#pullrequestreview-2727932547
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 51d1659683e2bb5583f3aae39b8a3d076f8d2ac0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,67 +1,58 @@
 From: "qvalentin" <valentin.theodor@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/18] spliit: refactor installPhase
-Date: Sun, 30 Mar 2025 14:08:22 +0000
-Message-ID: <394621.patch.d64e193213dd@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/18] nixos/spliit: user DynamicUser
+Date: Sun, 30 Mar 2025 14:08:23 +0000
+Message-ID: <394621.patch.b9507a0794ad@nixpkgs.nixlore.dev>
 In-Reply-To: <394621@nixpkgs.nixlore.dev>
 References: <394621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621/commits/d64e193213dd6ff556b3fbd251a44eb442629528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621/commits/b9507a0794ad603de86abc308deefa3ab1f46a3d
 X-GitHub-Login: qvalentin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sp/spliit/package.nix | 29 ++++++++++++++---------------
- 1 file changed, 14 insertions(+), 15 deletions(-)
+ nixos/modules/services/web-apps/spliit.nix | 15 ++-------------
+ 1 file changed, 2 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/sp/spliit/package.nix b/pkgs/by-name/sp/spliit/package.nix
-index 109e833a0044..e90d03865736 100644
---- a/pkgs/by-name/sp/spliit/package.nix
-+++ b/pkgs/by-name/sp/spliit/package.nix
-@@ -39,30 +39,29 @@ buildNpmPackage rec {
-     NEXT_TELEMETRY_DISABLED = 1;
+diff --git a/nixos/modules/services/web-apps/spliit.nix b/nixos/modules/services/web-apps/spliit.nix
+index 01e64b961b12..66183f775b88 100644
+--- a/nixos/modules/services/web-apps/spliit.nix
++++ b/nixos/modules/services/web-apps/spliit.nix
+@@ -42,7 +42,7 @@ in
+ 
+     configureNginx = mkOption {
+       type = types.bool;
+-      default = true;
++      default = false;
+       description = "Configure nginx as a reverse proxy for Spliit.";
+     };
+ 
+@@ -155,6 +155,7 @@ in
+         User = cfg.user;
+         Group = cfg.group;
+         LoadCredential = lib.mkIf (cfg.secretFile != null) "env-secrets:${cfg.secretFile}";
++        DynamicUser = true;
+ 
+         # Hardening
+         CapabilityBoundingSet = "";
+@@ -229,18 +230,6 @@ in
+       };
+     };
+ 
+-    users.groups = {
+-      ${cfg.group} = { };
+-    };
+-
+-    users.users = {
+-      ${cfg.user} = {
+-        group = cfg.group;
+-        isSystemUser = true;
+-        description = "Spliit daemon user";
+-      };
+-    };
+-
+     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
    };
  
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin
--    cp -r .next $out/.next
--    cp -r public $out/public
--    cp package*.json $out/
--    cp next.config.mjs $out/
--    cp -r prisma $out/prisma
--    cp -r node_modules $out/
-+  postBuild = ''
-+    rm -r .next/cache
-+  '';
- 
--    makeWrapper $out/node_modules/.bin/next $out/bin/spliit \
--      --chdir $out \
-+  postInstall = ''
-+    cp -r .next $out/lib/node_modules/spliit2/
-+    rm -r $out/lib/node_modules/spliit2/{scripts,src}
-+    makeWrapper $out/lib/node_modules/spliit2/node_modules/.bin/next $out/bin/spliit \
-+      --chdir $out/lib/node_modules/spliit2 \
-       --set PRISMA_SCHEMA_ENGINE_BINARY ${lib.getExe' prisma-engines "schema-engine"} \
-       --set PRISMA_QUERY_ENGINE_BINARY ${lib.getExe' prisma-engines "query-engine"} \
-       --set PRISMA_QUERY_ENGINE_LIBRARY ${lib.getLib prisma-engines}/lib/libquery_engine.node \
--      --run "node_modules/.bin/prisma migrate deploy" \
-+      --run "$out/lib/node_modules/spliit2/node_modules/.bin/prisma migrate deploy" \
-       --add-flags start \
--
--    runHook postInstall
-   '';
- 
-   # Skip postinstall which runs prisma commands
-   npmFlags = [ "--ignore-scripts" ];
-+  npmPruneFlags = [
-+    "--ignore-scripts"
-+    "--omit=optional"
-+    "--omit=dev"
-+  ];
- 
-   passthru.tests = {
-     spliit = nixosTests.spliit;

@@ -1,15 +1,26 @@
-From: "theCapypara" <theCapypara@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] field-monitor: init at 49.1
-Date: Sun, 30 Mar 2025 20:36:20 +0000
-Message-ID: <392984.c2764734966@nixpkgs.nixlore.dev>
-In-Reply-To: <392984@nixpkgs.nixlore.dev>
-References: <392984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apvlv: 0.5.0 -> 0.6.0
+Date: Sun, 30 Mar 2025 20:37:08 +0000
+Message-ID: <392802.c2764735202@nixpkgs.nixlore.dev>
+In-Reply-To: <392802@nixpkgs.nixlore.dev>
+References: <392802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392984#issuecomment-2764734966
-X-GitHub-Login: theCapypara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392802#issuecomment-2764735202
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that https://github.com/NixOS/nixpkgs/pull/392754 removed freerdp2, the library I use to connect to RDP servers requires freerdp2...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392802`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- apvlv

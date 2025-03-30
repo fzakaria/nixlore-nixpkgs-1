@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] http-scanner: init at 1.0.1
-Date: Sun, 30 Mar 2025 11:52:41 +0000
-Message-ID: <394247.c2764522245@nixpkgs.nixlore.dev>
-In-Reply-To: <394247@nixpkgs.nixlore.dev>
-References: <394247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atop: 2.11.0 -> 2.11.1
+Date: Sun, 30 Mar 2025 11:56:39 +0000
+Message-ID: <394425.merged.1743335799@nixpkgs.nixlore.dev>
+In-Reply-To: <394425@nixpkgs.nixlore.dev>
+References: <394425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394247#issuecomment-2764522245
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394425
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394247`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- http-scanner
+Merged into master as a7bd10788c2bd6d1b1c0f65b022e1b0c6c938878.

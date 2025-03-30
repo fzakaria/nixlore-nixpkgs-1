@@ -1,47 +1,103 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.mailcatcher: migrate to runTest
-Date: Sun, 30 Mar 2025 00:25:04 +0000
-Message-ID: <394488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.mailcatcher: migrate to runTest
+Date: Sun, 30 Mar 2025 00:25:05 +0000
+Message-ID: <394488.patch.1004fff70423@nixpkgs.nixlore.dev>
+In-Reply-To: <394488@nixpkgs.nixlore.dev>
+References: <394488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394488/commits/1004fff7042306a69b2ad6c20e8df6369535f619
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix   |  2 +-
+ nixos/tests/mailcatcher.nix | 58 ++++++++++++++++++-------------------
+ 2 files changed, 29 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394488
-base-commit: 1a71d99d0bbd0713dc5f00838c6de6d7ee14134f
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f459cf4611d2..69f8f364c089 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -678,7 +678,7 @@ in {
+   maestral = handleTest ./maestral.nix {};
+   magic-wormhole-mailbox-server = handleTest ./magic-wormhole-mailbox-server.nix {};
+   magnetico = handleTest ./magnetico.nix {};
+-  mailcatcher = handleTest ./mailcatcher.nix {};
++  mailcatcher = runTest ./mailcatcher.nix;
+   mailhog = handleTest ./mailhog.nix {};
+   mailpit = handleTest ./mailpit.nix {};
+   mailman = handleTest ./mailman.nix {};
+diff --git a/nixos/tests/mailcatcher.nix b/nixos/tests/mailcatcher.nix
+index 312f8ed102bf..376b739abd03 100644
+--- a/nixos/tests/mailcatcher.nix
++++ b/nixos/tests/mailcatcher.nix
+@@ -1,37 +1,35 @@
+-import ./make-test-python.nix (
+-  { lib, ... }:
++{ lib, ... }:
+ 
+-  {
+-    name = "mailcatcher";
+-    meta.maintainers = [ lib.maintainers.aanderse ];
++{
++  name = "mailcatcher";
++  meta.maintainers = [ lib.maintainers.aanderse ];
+ 
+-    nodes.machine =
+-      { pkgs, ... }:
+-      {
+-        services.mailcatcher.enable = true;
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.mailcatcher.enable = true;
+ 
+-        programs.msmtp = {
+-          enable = true;
+-          accounts.default = {
+-            host = "localhost";
+-            port = 1025;
+-          };
++      programs.msmtp = {
++        enable = true;
++        accounts.default = {
++          host = "localhost";
++          port = 1025;
+         };
+-
+-        environment.systemPackages = [ pkgs.mailutils ];
+       };
+ 
+-    testScript = ''
+-      start_all()
++      environment.systemPackages = [ pkgs.mailutils ];
++    };
++
++  testScript = ''
++    start_all()
+ 
+-      machine.wait_for_unit("mailcatcher.service")
+-      machine.wait_for_open_port(1025)
+-      machine.succeed(
+-          'echo "this is the body of the email" | mail -s "subject" root@example.org'
+-      )
+-      assert "this is the body of the email" in machine.succeed(
+-          "curl -f http://localhost:1080/messages/1.source"
+-      )
+-    '';
+-  }
+-)
++    machine.wait_for_unit("mailcatcher.service")
++    machine.wait_for_open_port(1025)
++    machine.succeed(
++        'echo "this is the body of the email" | mail -s "subject" root@example.org'
++    )
++    assert "this is the body of the email" in machine.succeed(
++        "curl -f http://localhost:1080/messages/1.source"
++    )
++  '';
++}

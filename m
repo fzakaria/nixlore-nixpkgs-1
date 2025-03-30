@@ -1,31 +1,15 @@
-From: "mr-bo-jangles" <mr-bo-jangles@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Radarr 5.19.3.9730 -> 5.21.1.9799
-Date: Sun, 30 Mar 2025 13:31:17 +0000
-Message-ID: <394611.patch.a0ba84cd4cef@nixpkgs.nixlore.dev>
-In-Reply-To: <394611@nixpkgs.nixlore.dev>
-References: <394611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] ci/keep-sorted: friendlier error message
+Date: Sun, 30 Mar 2025 13:31:26 +0000
+Message-ID: <394609.merged.1743341486@nixpkgs.nixlore.dev>
+In-Reply-To: <394609@nixpkgs.nixlore.dev>
+References: <394609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394611/commits/a0ba84cd4cefb3dab7b58527cc2fa3f86019ec37
-X-GitHub-Login: mr-bo-jangles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394609
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/radarr/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/servers/radarr/default.nix b/pkgs/servers/radarr/default.nix
-index b1763f9c27fe..bbf390b14b51 100644
---- a/pkgs/servers/radarr/default.nix
-+++ b/pkgs/servers/radarr/default.nix
-@@ -18,7 +18,7 @@ let
- 
- in stdenv.mkDerivation rec {
-   pname = "radarr";
--  version = "5.19.3.9730";
-+  version = "5.21.1.9799";
- 
-   src = fetchurl {
-     url = "https://github.com/Radarr/Radarr/releases/download/v${version}/Radarr.master.${version}.${os}-core-${arch}.tar.gz";
+Merged into release-24.11 as 596a0645c2e43762d87e4e4c9ef0181458610360.

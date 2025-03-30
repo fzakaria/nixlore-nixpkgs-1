@@ -1,17 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nemosis: 3.8.0 -> 3.8.1
-Date: Sun, 30 Mar 2025 20:56:24 +0000
-Message-ID: <387973.r2728005925@nixpkgs.nixlore.dev>
-In-Reply-To: <387973@nixpkgs.nixlore.dev>
-References: <387973@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.raylib-python-cffi: fix build, add passthru tests
+Date: Sun, 30 Mar 2025 21:11:07 +0000
+Message-ID: <387993.r2728009073@nixpkgs.nixlore.dev>
+In-Reply-To: <387993@nixpkgs.nixlore.dev>
+References: <387993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387973#pullrequestreview-2728005925
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387993#pullrequestreview-2728009073
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

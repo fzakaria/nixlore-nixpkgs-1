@@ -1,31 +1,31 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] openjdk: __structuredAttrs = true
-Date: Sun, 30 Mar 2025 17:03:46 +0000
-Message-ID: <394674.patch.4f3fd5b70e2f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] python: __structuredAttrs = true
+Date: Sun, 30 Mar 2025 17:03:47 +0000
+Message-ID: <394674.patch.832e521ef9bd@nixpkgs.nixlore.dev>
 In-Reply-To: <394674@nixpkgs.nixlore.dev>
 References: <394674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394674/commits/4f3fd5b70e2fb50670f11e1da9d6310dcaf3f667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394674/commits/832e521ef9bd5e28934511b64ce6ab0da62d8996
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed for separateDebugInfo = true
+needed by separateDebugInfo = true
 ---
- pkgs/development/compilers/openjdk/generic.nix | 1 +
+ pkgs/development/interpreters/python/cpython/default.nix | 1 +
  1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
-index f397a7c2105b..a6913dc9bdc8 100644
---- a/pkgs/development/compilers/openjdk/generic.nix
-+++ b/pkgs/development/compilers/openjdk/generic.nix
-@@ -428,6 +428,7 @@ stdenv.mkDerivation (finalAttrs: {
-   buildFlags = if atLeast17 then [ "images" ] else [ "all" ];
+diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
+index 4cf35d59ad74..ed8a105a4d6e 100644
+--- a/pkgs/development/interpreters/python/cpython/default.nix
++++ b/pkgs/development/interpreters/python/cpython/default.nix
+@@ -788,6 +788,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
  
    separateDebugInfo = true;
 +  __structuredAttrs = true;
  
-   # -j flag is explicitly rejected by the build system:
-   #     Error: 'make -jN' is not supported, use 'make JOBS=N'
+   passthru = passthru // {
+     doc = stdenv.mkDerivation {

@@ -1,27 +1,40 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alda: build from source
-Date: Sun, 30 Mar 2025 20:02:34 +0000
-Message-ID: <393878.rc2020240868@nixpkgs.nixlore.dev>
-In-Reply-To: <393878.rc2020148550@nixpkgs.nixlore.dev>
-References: <393878@nixpkgs.nixlore.dev> <393878.rc2020148550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tailscale: 1.80.3 -> 1.82.0
+Date: Sun, 30 Mar 2025 20:12:13 +0000
+Message-ID: <393600.c2764726065@nixpkgs.nixlore.dev>
+In-Reply-To: <393600@nixpkgs.nixlore.dev>
+References: <393600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393878#discussion_r2020240868
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393600#issuecomment-2764726065
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/alda/package.nix b/pkgs/by-name/al/alda/package.nix
-> @@ -1,46 +1,84 @@
-> [...]
-> -      install -D ${finalAttrs.src_alda} $out/bin/alda
-> -      install -D ${finalAttrs.src_player} $out/bin/alda-player
->  
-> -      wrapProgram $out/bin/alda --prefix PATH : $out/bin:${binPath}
-> -      wrapProgram $out/bin/alda-player --prefix PATH : $out/bin:${binPath}
-> +    postInstall = ''
-> +      mv $out/bin/client $out/bin/alda
->      '';
+## `nixpkgs-review` result
 
-It does, but this particular package doesn't cross compile. Maybe because of `go generate`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393600`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+- tailscale.derper
+- trayscale
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- tailscale
+- tailscale-gitops-pusher
+- tailscale-nginx-auth
+- tailscale.derper

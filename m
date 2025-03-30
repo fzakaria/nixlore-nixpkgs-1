@@ -1,32 +1,19 @@
-From: "Continous" <continous159@gmail.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: add decora-wifi
-Date: Sun, 30 Mar 2025 09:36:19 +0000
-Message-ID: <394560.patch.93cb44e2d2c1@nixpkgs.nixlore.dev>
-In-Reply-To: <394560@nixpkgs.nixlore.dev>
-References: <394560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.decora-wifi: init at 1.4
+Date: Sun, 30 Mar 2025 09:39:04 +0000
+Message-ID: <394560.rc2020110158@nixpkgs.nixlore.dev>
+In-Reply-To: <394560.r2727848520@nixpkgs.nixlore.dev>
+References: <394560@nixpkgs.nixlore.dev> <394560.r2727848520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394560/commits/93cb44e2d2c1dabac351b8c76fd3a2f01f5066e4
-X-GitHub-Login: Continous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394560#discussion_r2020110158
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/decora_wifi/default.nix b/pkgs/development/python-modules/decora_wifi/default.nix
+> @@ -0,0 +1,20 @@
+> +{ lib, buildPythonPackage, fetchPypi, python313Packages }:
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index d65575ee75a8..8657939c1955 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1035,7 +1035,8 @@
-       ]; # missing inputs: decora
-     "decora_wifi" =
-       ps: with ps; [
--      ]; # missing inputs: decora-wifi
-+        decora-wifi
-+      ];
-     "decorquip" =
-       ps: with ps; [
-       ];
+You can take `requests` here directly, and it'll automatically come from the right Python version in the set. Also, extremely nitpicky style thing, but you might want to put every argument on a separate line, just to reduce diff sizes in the future.

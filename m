@@ -1,15 +1,26 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.6 -> 3.3.7
-Date: Sun, 30 Mar 2025 00:04:14 +0000
-Message-ID: <375294.merged.1743293054@nixpkgs.nixlore.dev>
-In-Reply-To: <375294@nixpkgs.nixlore.dev>
-References: <375294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/wordpress: Use https by default for caddy
+Date: Sun, 30 Mar 2025 08:31:46 +0000
+Message-ID: <375375.c2764450039@nixpkgs.nixlore.dev>
+In-Reply-To: <375375@nixpkgs.nixlore.dev>
+References: <375375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375294
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375375#issuecomment-2764450039
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 60f63d8b28b934327e490102a9a54e901ef34a4d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 375375`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.wordpress

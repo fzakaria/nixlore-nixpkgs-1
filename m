@@ -1,45 +1,61 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode-extensions.charliermarsh.ruff: 2025.14.0 -> 2025.22.0
-Date: Sun, 30 Mar 2025 23:27:34 +0000
-Message-ID: <394747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode-extensions.charliermarsh.ruff: add update script
+Date: Sun, 30 Mar 2025 23:27:35 +0000
+Message-ID: <394747.patch.593aaf96ced4@nixpkgs.nixlore.dev>
+In-Reply-To: <394747@nixpkgs.nixlore.dev>
+References: <394747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394747/commits/593aaf96ced4a7a501ea4d75833b9e9a30bf7a27
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../vscode/extensions/charliermarsh.ruff/default.nix | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394747
-base-commit: 3e78aad351b2b63c85642955aef3a6584a8dbd34
+diff --git a/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix b/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
+index 6ce15d642613..a4f604d11ec5 100644
+--- a/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/charliermarsh.ruff/default.nix
+@@ -3,6 +3,7 @@
+   lib,
+   vscode-utils,
+   ruff,
++  vscode-extensions-update-script,
+ }:
+ 
+ vscode-utils.buildVscodeMarketplaceExtension {
+@@ -32,7 +33,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
+       publisher = "charliermarsh";
+       version = "2025.14.0";
+     }
+-    // sources.${stdenvNoCC.system} or (throw "Unsupported system ${stdenvNoCC.system}");
++    // sources.${stdenvNoCC.hostPlatform.system}
++      or (throw "Unsupported system ${stdenvNoCC.hostPlatform.system}");
+ 
+   postInstall = ''
+     test -x "$out/$installPrefix/bundled/libs/bin/ruff" || {
+@@ -43,12 +45,20 @@ vscode-utils.buildVscodeMarketplaceExtension {
+     ln -sf ${lib.getExe ruff} "$out/$installPrefix/bundled/libs/bin/ruff"
+   '';
+ 
++  passthru.updateScript = vscode-extensions-update-script { extraArgs = [ "--platforms" ]; };
++
+   meta = {
+     license = lib.licenses.mit;
+     changelog = "https://marketplace.visualstudio.com/items/charliermarsh.ruff/changelog";
+     description = "Visual Studio Code extension with support for the Ruff linter";
+     downloadPage = "https://marketplace.visualstudio.com/items?itemName=charliermarsh.ruff";
+     homepage = "https://github.com/astral-sh/ruff-vscode";
++    platforms = [
++      "aarch64-linux"
++      "aarch64-darwin"
++      "x86_64-linux"
++      "x86_64-darwin"
++    ];
+     maintainers = [ lib.maintainers.azd325 ];
+   };
+ }

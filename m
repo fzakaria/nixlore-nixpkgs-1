@@ -1,23 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyotb: init at 2.1.0
-Date: Sun, 30 Mar 2025 13:22:09 +0000
-Message-ID: <394552.rc2020156383@nixpkgs.nixlore.dev>
-In-Reply-To: <394552.rc2020138943@nixpkgs.nixlore.dev>
-References: <394552@nixpkgs.nixlore.dev> <394552.rc2020138943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci/keep-sorted: friendlier error message
+Date: Sun, 30 Mar 2025 13:29:02 +0000
+Message-ID: <394131.r2727903713@nixpkgs.nixlore.dev>
+In-Reply-To: <394131@nixpkgs.nixlore.dev>
+References: <394131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394552#discussion_r2020156383
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394131#pullrequestreview-2727903713
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -12772,6 +12772,8 @@ self: super: with self; {
->  
->    pyosohotwaterapi = callPackage ../development/python-modules/pyosohotwaterapi { };
->  
-> +  pyotb = callPackage ../development/python-modules/pyotb { inherit python; };
+Approved.
 
-Sorry, I was not clear indeed. What I propose is to get rid of this `inherit python` in `python-packages.nix`.
-Then, add `python,` to the inputs list in `pyotb/default.nix`.
+Tested locally - works.
+
+Very much an improvement.
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

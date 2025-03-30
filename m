@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: trojan-go: binary has no functions due to no tags specified in buildGoModule
-Date: Sun, 30 Mar 2025 16:31:45 +0000
-Message-ID: <394577.c2764637419@nixpkgs.nixlore.dev>
-In-Reply-To: <394577@nixpkgs.nixlore.dev>
-References: <394577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.varnish{75,76,60}: migrate to runTest
+Date: Sun, 30 Mar 2025 16:33:22 +0000
+Message-ID: <394659.r2727944370@nixpkgs.nixlore.dev>
+In-Reply-To: <394659@nixpkgs.nixlore.dev>
+References: <394659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394577#issuecomment-2764637419
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394659#pullrequestreview-2727944370
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! Feel free to open a PR. I don't personally use this package so I didn't realize it lacked functionality.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

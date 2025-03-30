@@ -1,59 +1,31 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.kopf: init at 1.37.5
-Date: Sun, 30 Mar 2025 16:13:14 +0000
-Message-ID: <393742.c2764630684@nixpkgs.nixlore.dev>
-In-Reply-To: <393742@nixpkgs.nixlore.dev>
-References: <393742@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 16:14:23 +0000
+Message-ID: <393742.rc2020193039@nixpkgs.nixlore.dev>
+In-Reply-To: <393742.patch.eaff6236cc4c@nixpkgs.nixlore.dev>
+References: <393742@nixpkgs.nixlore.dev> <393742.patch.eaff6236cc4c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393742#issuecomment-2764630684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393742#discussion_r2020193039
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/kopf/default.nix b/pkgs/development/python-modules/kopf/default.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    "tests/e2e/test_examples.py"
+> +
+> +    #Module certbuilder unavailable in nixpkgs
+> +    "tests/admission/test_webhook_detection.py"
+> +    "tests/admission/test_webhook_ngrok.py"
+> +    "tests/admission/test_webhook_server.py"
+> +  ];
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
 
-Command: `nixpkgs-review pr 393742`
+  __darwinAllowLocalNetworking = true;
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.kopf
-- python312Packages.kopf.dist
-- python313Packages.kopf
-- python313Packages.kopf.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.kopf
-- python312Packages.kopf.dist
-- python313Packages.kopf
-- python313Packages.kopf.dist
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.kopf
-- python312Packages.kopf.dist
-- python313Packages.kopf
-- python313Packages.kopf.dist
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.kopf
-- python312Packages.kopf.dist
-- python313Packages.kopf
-- python313Packages.kopf.dist
+```

@@ -1,17 +1,30 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mouseless: init at 0.2.0
-Date: Sun, 30 Mar 2025 04:13:09 +0000
-Message-ID: <393066.r2727799023@nixpkgs.nixlore.dev>
-In-Reply-To: <393066@nixpkgs.nixlore.dev>
-References: <393066@nixpkgs.nixlore.dev>
+Subject: Re: obs-studio: Browser support broken
+Date: Sun, 30 Mar 2025 04:50:28 +0000
+Message-ID: <393177.c2764383970@nixpkgs.nixlore.dev>
+In-Reply-To: <393177@nixpkgs.nixlore.dev>
+References: <393177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393066#pullrequestreview-2727799023
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393177#issuecomment-2764383970
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Is your browser installed through the Programs.browsername.enable=true; method?
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+The issue isn't related about `browser`. It's related to `browserSupport` in OBS package.
+
+> OBS: 30.2.3
+
+This obs version is really old:
+
+```nu
+●   obs -V
+OBS Studio - 31.0.2
+```
+
+> you can take your configuration back to this version
+
+and this isn't a real solution. The solution could be update CEF to the last version compatible with obs-studio

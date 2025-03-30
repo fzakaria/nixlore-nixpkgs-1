@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Sun, 30 Mar 2025 15:42:29 +0000
-Message-ID: <392837.rc2020187191@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 15:43:12 +0000
+Message-ID: <392837.rc2020187290@nixpkgs.nixlore.dev>
 In-Reply-To: <392837.rc2020127814@nixpkgs.nixlore.dev>
 References: <392837@nixpkgs.nixlore.dev> <392837.rc2020127814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2020187191
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2020187290
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- Initial support for the [COSMIC DE](https://system76.com/cosmic), a Rust-based desktop environment by System76, makers of Pop!_OS. Toggle the greeter (login manager) using `services.displayManager.cosmic-greeter.enable` and the DE itself with `services.desktopManager.cosmic.enable`. Mostly stable but still experimental.
 
-Up to you, but I think you are tracking development there.
++1 on using main cosmic tracker issue for now, I can link it in the changelog. Waiting on consensus from other members involved here.

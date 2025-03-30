@@ -1,17 +1,51 @@
-From: "jboynyc" <jboynyc@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.textnets: 0.9.5 -> 0.10.3
-Date: Sun, 30 Mar 2025 00:08:04 +0000
-Message-ID: <393993.c2764299536@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 00:08:10 +0000
+Message-ID: <393993.c2764299565@nixpkgs.nixlore.dev>
 In-Reply-To: <393993@nixpkgs.nixlore.dev>
 References: <393993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393993#issuecomment-2764299536
-X-GitHub-Login: jboynyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393993#issuecomment-2764299565
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think I see now what the issue is: #350784
+## `nixpkgs-review` result
 
-I will push a fix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393993`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.textnets
+- python312Packages.textnets.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.textnets
+- python312Packages.textnets.dist
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.textnets
+- python312Packages.textnets.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.textnets
+- python312Packages.textnets.dist

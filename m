@@ -1,27 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sentry-native: 0.8.1 -> 0.8.2
-Date: Sun, 30 Mar 2025 10:14:59 +0000
-Message-ID: <391488.c2764487408@nixpkgs.nixlore.dev>
-In-Reply-To: <391488@nixpkgs.nixlore.dev>
-References: <391488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdrant-web-ui: 0.1.37 -> 0.1.38
+Date: Sun, 30 Mar 2025 10:16:12 +0000
+Message-ID: <391154.merged.1743329772@nixpkgs.nixlore.dev>
+In-Reply-To: <391154@nixpkgs.nixlore.dev>
+References: <391154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391488#issuecomment-2764487408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391154
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391488`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- protonmail-bridge-gui
-- sentry-native
+Merged into master as 320c2b16e6f8b32eb9b3a7afee1cbfc4947b834f.

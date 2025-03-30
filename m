@@ -1,111 +1,40 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ms0503" <ms0503@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vectorcode: init at 0.5.3
-Date: Sun, 30 Mar 2025 10:03:46 +0000
-Message-ID: <394565.patch.b2edafe12b3b@nixpkgs.nixlore.dev>
-In-Reply-To: <394565@nixpkgs.nixlore.dev>
-References: <394565@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] stm32cubemx: fix dependencies
+Date: Sun, 30 Mar 2025 10:05:19 +0000
+Message-ID: <394566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394565/commits/b2edafe12b3b4bbda2096dd96b3bc6bbf0d3d74c
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394566
+X-GitHub-Login: ms0503
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vectorcode/package.nix | 86 ++++++++++++++++++++++++++
- 1 file changed, 86 insertions(+)
- create mode 100644 pkgs/by-name/ve/vectorcode/package.nix
+The current STM32CubeMX works by itself, but when calling the JxBrowser internally, the JxBrowser crashes.
+Therefore, the missing dependencies (i.e. libgcrypt, openssl and udev) have been added.
 
-diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-new file mode 100644
-index 000000000000..018214f14b05
---- /dev/null
-+++ b/pkgs/by-name/ve/vectorcode/package.nix
-@@ -0,0 +1,86 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "vectorcode";
-+  version = "0.5.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Davidyz";
-+    repo = "VectorCode";
-+    tag = version;
-+    hash = "sha256-Vfo+wY51b3triiDhURlMl1iKNlYDy7eqEtT9/RVNZCM=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    pdm-backend
-+  ];
-+
-+  dependencies = with python3Packages; [
-+    chromadb
-+    httpx
-+    numpy
-+    pathspec
-+    psutil
-+    pygments
-+    sentence-transformers
-+    shtab
-+    tabulate
-+    transformers
-+    tree-sitter
-+    tree-sitter-language-pack
-+  ];
-+
-+  optional-dependencies = with python3Packages; {
-+    intel = [
-+      openvino
-+      optimum
-+    ];
-+    legacy = [
-+      numpy
-+      torch
-+      transformers
-+    ];
-+    lsp = [
-+      lsprotocol
-+      pygls
-+    ];
-+    mcp = [
-+      mcp
-+      pydantic
-+    ];
-+  };
-+
-+  pythonImportsCheck = [ "vectorcode" ];
-+
-+  nativeCheckInputs =
-+    [
-+      versionCheckHook
-+    ]
-+    ++ (with python3Packages; [
-+      mcp
-+      pygls
-+      pytestCheckHook
-+    ]);
-+  versionCheckProgramArg = "version";
-+
-+  disabledTests = [
-+    # Require internet access
-+    "test_get_embedding_function"
-+    "test_get_embedding_function_fallback"
-+  ];
-+
-+  meta = {
-+    description = "Code repository indexing tool to supercharge your LLM experience";
-+    homepage = "https://github.com/Davidyz/VectorCode";
-+    changelog = "https://github.com/Davidyz/VectorCode/releases/tag/${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    mainProgram = "vectorcode";
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394566
+base-commit: daab2e3a565e063d5ea2ca22ab16652c4244d80a

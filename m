@@ -1,29 +1,19 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: 3.9.4 -> 3.10.0
-Date: Sun, 30 Mar 2025 18:23:00 +0000
-Message-ID: <394664.c2764685705@nixpkgs.nixlore.dev>
-In-Reply-To: <394664@nixpkgs.nixlore.dev>
-References: <394664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] polkit: fix build
+Date: Sun, 30 Mar 2025 18:25:15 +0000
+Message-ID: <394675.r2727977245@nixpkgs.nixlore.dev>
+In-Reply-To: <394675@nixpkgs.nixlore.dev>
+References: <394675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394664#issuecomment-2764685705
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394675#pullrequestreview-2727977245
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks.
 
-Command: `nixpkgs-review pr 394664`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- kubernetes-helmPlugins.helm-secrets
-- sops
-
-I am getting a hash mismatch here.
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "oxij" <oxij@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.watchdog: fix build
-Date: Sun, 30 Mar 2025 13:54:45 +0000
-Message-ID: <391331.c2764574207@nixpkgs.nixlore.dev>
-In-Reply-To: <391331@nixpkgs.nixlore.dev>
-References: <391331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] ci: add keep-sorted workflow; format and sort top-level/python-packages.nix
+Date: Sun, 30 Mar 2025 14:00:01 +0000
+Message-ID: <391087.c2764576362@nixpkgs.nixlore.dev>
+In-Reply-To: <391087@nixpkgs.nixlore.dev>
+References: <391087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391331#issuecomment-2764574207
-X-GitHub-Login: oxij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391087#issuecomment-2764576362
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, I won't be against this issue being solved in `stdenv` for all the packages at once, but it is currently an issue here, so, IHMO, a proper way to proceed is to merge this, and then remove those `ulimit` lines from everywhere when `stdenv` is fixed.
+> install packages without fetching the nixpkgs tarball
 
-Also, nix daemon is very inconvenient to use with SLNOSy remote-build infra and that infra in very convenient otherwise, so, it won't be fixed that way for me at the very least.
+We could use oras to install binaries in a content addressed way, storing them in ghcr.io (which has far less rate limiting).

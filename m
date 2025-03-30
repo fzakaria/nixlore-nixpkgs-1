@@ -1,13 +1,13 @@
-From: "arthsmn" <arthsmn@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cliflux: init at 1.8.0
-Date: Sun, 30 Mar 2025 20:28:54 +0000
-Message-ID: <391697.rc2020245671@nixpkgs.nixlore.dev>
-In-Reply-To: <391697.rc2020235297@nixpkgs.nixlore.dev>
-References: <391697@nixpkgs.nixlore.dev> <391697.rc2020235297@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 20:36:08 +0000
+Message-ID: <391697.rc2020247027@nixpkgs.nixlore.dev>
+In-Reply-To: <391697.rc2020236075@nixpkgs.nixlore.dev>
+References: <391697@nixpkgs.nixlore.dev> <391697.rc2020236075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391697#discussion_r2020245671
-X-GitHub-Login: arthsmn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391697#discussion_r2020247027
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/cl/cliflux/package.nix b/pkgs/by-name/cl/cliflux/package.nix
 > @@ -0,0 +1,43 @@
 > [...]
-> +  rustPlatform,
-> +  fetchFromGitHub,
-> +  pkg-config,
-> +  openssl,
-> +  nix-update-script,
-> +}:
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +  ];
 > +
-> +rustPlatform.buildRustPackage rec {
+> +  buildInputs = [
+> +    openssl
+> +  ];
+> +
 
-Done.
+Ok, thanks for checking!

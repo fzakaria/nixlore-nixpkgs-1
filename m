@@ -1,59 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics; 8.3.94 -> 8.3.99
-Date: Sun, 30 Mar 2025 20:24:47 +0000
-Message-ID: <393958.c2764730640@nixpkgs.nixlore.dev>
-In-Reply-To: <393958@nixpkgs.nixlore.dev>
-References: <393958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport 24.11] jetbrains.plugins: update
+Date: Sun, 30 Mar 2025 20:29:01 +0000
+Message-ID: <393659.c2764732113@nixpkgs.nixlore.dev>
+In-Reply-To: <393659@nixpkgs.nixlore.dev>
+References: <393659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393958#issuecomment-2764730640
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393659#issuecomment-2764732113
+X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I'm not super sure if you want to include the other PR you mentioned?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm still waiting on some feedback from other people (https://github.com/NixOS/nixpkgs/pull/389208#issuecomment-2762870650 and in #394070. Sadly I haven't got around to test this myself.
 
-Command: `nixpkgs-review pr 393958`
+If this PR as it is right now helps things in the release and backporting the next PR does not worsen things, I would add it. This would however also take some days from my side. If there are other reports of this fixing issues, then please go ahead and merge.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
+I will try to backport further but with increased manual testing (and perhaps even more automated tests reading https://github.com/NixOS/nixpkgs/issues/394070#issuecomment-2764714659 which I would very welcome).

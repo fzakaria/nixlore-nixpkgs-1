@@ -1,46 +1,62 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] offrss: unbreak GCC 14, modernize
-Date: Sun, 30 Mar 2025 18:11:19 +0000
-Message-ID: <394690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] offrss: unbreak GCC 14, modernize
+Date: Sun, 30 Mar 2025 18:11:20 +0000
+Message-ID: <394690.patch.f5bc547d296c@nixpkgs.nixlore.dev>
+In-Reply-To: <394690@nixpkgs.nixlore.dev>
+References: <394690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394690/commits/f5bc547d296ca190e3480b3b6d38d3f9d8b473a9
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-#388196
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/of/offrss/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394690
-base-commit: c68937a0a0008af9117305874bd3da814fac1f19
+diff --git a/pkgs/by-name/of/offrss/package.nix b/pkgs/by-name/of/offrss/package.nix
+index 4bc3eb3a8094..0d60b2d6e3c7 100644
+--- a/pkgs/by-name/of/offrss/package.nix
++++ b/pkgs/by-name/of/offrss/package.nix
+@@ -8,7 +8,7 @@
+   libiconv,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "offrss";
+   version = "1.3";
+ 
+@@ -28,7 +28,7 @@ stdenv.mkDerivation rec {
+   # Workaround build failure on -fno-common toolchains:
+   #   ld: serve_pdf.o:offrss.h:75: multiple definition of `cgi_url_path';
+   #     offrss.o:offrss.h:75: first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
++  env.NIX_CFLAGS_COMPILE = "-fcommon -Wno-error=implicit-function-declaration";
+ 
+   configurePhase =
+     ''
+@@ -43,16 +43,16 @@ stdenv.mkDerivation rec {
+     '';
+ 
+   src = fetchurl {
+-    url = "http://vicerveza.homeunix.net/~viric/soft/offrss/offrss-${version}.tar.gz";
+-    sha256 = "1akw1x84jj2m9z60cvlvmz21qwlaywmw18pl7lgp3bj5nw6250p6";
++    url = "http://vicerveza.homeunix.net/~viric/soft/offrss/offrss-${finalAttrs.version}.tar.gz";
++    hash = "sha256-5oIiDLdFrnEfPfSiwCv3inIcxK+bbgbMT1VISVAPfKo=";
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "http://vicerveza.homeunix.net/~viric/cgi-bin/offrss";
+     description = "Offline RSS/Atom reader";
+-    license = licenses.agpl3Plus;
++    license = lib.licenses.agpl3Plus;
+     maintainers = [ ];
+     platforms = lib.platforms.linux;
+     mainProgram = "offrss";
+   };
+-}
++})

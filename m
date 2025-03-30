@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.awsiotsdk: patch in correct version string
-Date: Sun, 30 Mar 2025 01:31:09 +0000
-Message-ID: <394143.rc2020043405@nixpkgs.nixlore.dev>
-In-Reply-To: <394143.rc2019699799@nixpkgs.nixlore.dev>
-References: <394143@nixpkgs.nixlore.dev> <394143.rc2019699799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cinny-desktop: disable update notification
+Date: Sun, 30 Mar 2025 01:33:23 +0000
+Message-ID: <394401.r2727783385@nixpkgs.nixlore.dev>
+In-Reply-To: <394401@nixpkgs.nixlore.dev>
+References: <394401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394143#discussion_r2020043405
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394401#pullrequestreview-2727783385
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/awsiotsdk/default.nix b/pkgs/development/python-modules/awsiotsdk/default.nix
-> @@ -23,6 +23,11 @@ buildPythonPackage rec {
->      hash = "sha256-vqx/OgQ/hgH6ULBI1I9+fD4CswQZDzfdNlhImbnQiKg=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace awsiot/__init__.py
+Approved.
 
-I think this would be nicer because the line doesn't get super long
+Reviewed-by: ryand56 <ryand56@users.noreply.github.com>

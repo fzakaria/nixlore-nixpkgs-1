@@ -1,52 +1,49 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.clang: move src
-Date: Sun, 30 Mar 2025 05:43:11 +0000
-Message-ID: <394532.patch.875936c48762@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.clang: move env
+Date: Sun, 30 Mar 2025 05:43:12 +0000
+Message-ID: <394532.patch.db2b164b0cc4@nixpkgs.nixlore.dev>
 In-Reply-To: <394532@nixpkgs.nixlore.dev>
 References: <394532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394532/commits/875936c48762bffd86b9c7a997ba1c3a5d1ae933
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394532/commits/db2b164b0cc4ec9626166b189de5ddc5cb09337b
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../compilers/llvm/common/clang/default.nix   | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ .../compilers/llvm/common/clang/default.nix       | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-index 5c6f20a2e210..0086531fb8de 100644
+index 0086531fb8de..1c07899d591f 100644
 --- a/pkgs/development/compilers/llvm/common/clang/default.nix
 +++ b/pkgs/development/compilers/llvm/common/clang/default.nix
-@@ -23,20 +23,18 @@
- let
-   pname = "clang";
+@@ -207,6 +207,12 @@ let
+       cp bin/{clang-tblgen,clang-tidy-confusable-chars-gen} $dev/bin
+     '');
  
--  src' = if monorepoSrc != null then
--    runCommand "${pname}-src-${version}" { inherit (monorepoSrc) passthru; } (''
--      mkdir -p "$out"
--    '' + lib.optionalString (lib.versionAtLeast release_version "14") ''
--      cp -r ${monorepoSrc}/cmake "$out"
--    '' + ''
--      cp -r ${monorepoSrc}/${pname} "$out"
--      cp -r ${monorepoSrc}/clang-tools-extra "$out"
--    '') else src;
--
-   self = stdenv.mkDerivation (finalAttrs: rec {
-     inherit pname version;
- 
--    src = src';
-+    src = if monorepoSrc != null then
-+      runCommand "${pname}-src-${version}" { inherit (monorepoSrc) passthru; } (''
-+        mkdir -p "$out"
-+      '' + lib.optionalString (lib.versionAtLeast release_version "14") ''
-+        cp -r ${monorepoSrc}/cmake "$out"
-+      '' + ''
-+        cp -r ${monorepoSrc}/${pname} "$out"
-+        cp -r ${monorepoSrc}/clang-tools-extra "$out"
-+      '') else src;
- 
-     sourceRoot = "${src.name}/${pname}";
- 
++    env = lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform && !stdenv.hostPlatform.useLLVM && lib.versionAtLeast release_version "15") {
++      # The following warning is triggered with (at least) gcc >=
++      # 12, but appears to occur only for cross compiles.
++      NIX_CFLAGS_COMPILE = "-Wno-maybe-uninitialized";
++    };
++
+     passthru = {
+       inherit libllvm;
+       isClang = true;
+@@ -279,12 +285,5 @@ let
+     '';
+   } else {
+     ninjaFlags = [ "docs-clang-man" ];
+-  }))
+-  // (lib.optionalAttrs (lib.versionAtLeast release_version "15") {
+-    env = lib.optionalAttrs (stdenv.buildPlatform != stdenv.hostPlatform && !stdenv.hostPlatform.useLLVM) {
+-      # The following warning is triggered with (at least) gcc >=
+-      # 12, but appears to occur only for cross compiles.
+-      NIX_CFLAGS_COMPILE = "-Wno-maybe-uninitialized";
+-    };
+-  }));
++  })));
+ in self

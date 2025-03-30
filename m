@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] robin-map: 1.3.0 -> 1.4.0
-Date: Sun, 30 Mar 2025 19:33:40 +0000
-Message-ID: <394711.patch.c71f18b590c2@nixpkgs.nixlore.dev>
-In-Reply-To: <394711@nixpkgs.nixlore.dev>
-References: <394711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steamcmd: support x86_64-darwin
+Date: Sun, 30 Mar 2025 19:33:41 +0000
+Message-ID: <394695.c2764711862@nixpkgs.nixlore.dev>
+In-Reply-To: <394695@nixpkgs.nixlore.dev>
+References: <394695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394711/commits/c71f18b590c2cf6709f3808f9645c36e42439714
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394695#issuecomment-2764711862
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ro/robin-map/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ro/robin-map/package.nix b/pkgs/by-name/ro/robin-map/package.nix
-index 55e5a663af68..32d7e6737663 100644
---- a/pkgs/by-name/ro/robin-map/package.nix
-+++ b/pkgs/by-name/ro/robin-map/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "robin-map";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "Tessil";
-     repo = "robin-map";
-     tag = "v${version}";
--    hash = "sha256-dspOWp/8oNR0p5XRnqO7WtPcCx54/y8m1cDho4UBYyc=";
-+    hash = "sha256-Hkgxiq2i0TuqMK/bI5OMOn3LkmSE40NimDjK1FBZpsA=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394695`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- steam-tui
+- steamcmd
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- steamcmd

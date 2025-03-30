@@ -1,17 +1,15 @@
-From: "P-AS" <P-AS@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: srb2-legacy
-Date: Sun, 30 Mar 2025 04:03:50 +0000
-Message-ID: <383183.c2764372687@nixpkgs.nixlore.dev>
-In-Reply-To: <383183@nixpkgs.nixlore.dev>
-References: <383183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pkgsStatic.haskellPackages: fix TemplateHaskell
+Date: Sun, 30 Mar 2025 19:42:49 +0000
+Message-ID: <383165.c2764715177@nixpkgs.nixlore.dev>
+In-Reply-To: <383165@nixpkgs.nixlore.dev>
+References: <383165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383183#issuecomment-2764372687
-X-GitHub-Login: P-AS
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383165#issuecomment-2764715177
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, I don't want to take over maintaining this long-term. Is anyone here interested in that?
-
-I'm not very familiar with Nix myself, but I've made/adapted other packages for the AUR and Flatpak. I think I could handle it.
+@sternenseemann In light of #391975 and this PR here, could you give some input / your opinion on how we could proceed (or not!). I agree with ["lack of a crystal clear path forward"](https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2761021399) - so let's discuss and make one. I can then work on that.

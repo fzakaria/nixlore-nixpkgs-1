@@ -1,27 +1,17 @@
-From: "qvalentin" <qvalentin@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
-Date: Sun, 30 Mar 2025 15:36:40 +0000
-Message-ID: <394621.rc2020185949@nixpkgs.nixlore.dev>
-In-Reply-To: <394621.rc2020182675@nixpkgs.nixlore.dev>
-References: <394621@nixpkgs.nixlore.dev> <394621.rc2020182675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] partclone: 0.3.34 -> 0.3.36
+Date: Sun, 30 Mar 2025 15:41:29 +0000
+Message-ID: <394568.r2727935008@nixpkgs.nixlore.dev>
+In-Reply-To: <394568@nixpkgs.nixlore.dev>
+References: <394568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#discussion_r2020185949
-X-GitHub-Login: qvalentin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394568#pullrequestreview-2727935008
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spliit/package.nix b/pkgs/by-name/sp/spliit/package.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +    repo = pname;
-> +    rev = toString version;
-> +    hash = "sha256-rFnaYmS0IA2Bh6+aOUVsJRYlBHzMPDTJzdCyPhBD8LA=";
-> +  };
-> +
-> +  preBuild = ''
-> +    prisma generate
-> +    cp ./scripts/build.env .env
+Approved.
 
-Correct, I will add a comment about it.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

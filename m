@@ -1,20 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "EarthGman" <EarthGman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions-update: improve
-Date: Sun, 30 Mar 2025 20:55:43 +0000
-Message-ID: <394390.rc2020250890@nixpkgs.nixlore.dev>
-In-Reply-To: <394390.patch.e69411fb2b07@nixpkgs.nixlore.dev>
-References: <394390@nixpkgs.nixlore.dev> <394390.patch.e69411fb2b07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutentr: init at 0.3.3
+Date: Sun, 30 Mar 2025 20:56:37 +0000
+Message-ID: <394476.rc2020251074@nixpkgs.nixlore.dev>
+In-Reply-To: <394476.rc2020239598@nixpkgs.nixlore.dev>
+References: <394476@nixpkgs.nixlore.dev> <394476.rc2020239598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394390#discussion_r2020250890
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394476#discussion_r2020251074
+X-GitHub-Login: EarthGman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vs/vscode-extensions-update/vscode_extensions_batch_update.py b/pkgs/by-name/vs/vscode-extensions-update/vscode_extensions_batch_update.py
-> @@ -0,0 +1,117 @@
-> +#! /usr/bin/env nix-shell
-> +#! nix-shell -i python3 -p nix python3 python3Packages.loguru nix-search-tv vscode-extensions-update
+> diff --git a/pkgs/by-name/cu/cutentr/package.nix b/pkgs/by-name/cu/cutentr/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p $out/bin
+> +    cp -r cutentr $out/bin
+> +
+> +    install -m 444 -D "${desktopItem}/share/applications/"* \
+> +      -t $out/share/applications/
+> +
 
-Missing gitMinimal input
+Im not entirely sure how the lib.singleton desktopItems list function is supposed to be used.
+Do I need to keep the install -m or does a desktopItems argument in mkDerivation take care of it?
+I tried around a bit but I couldn't seem to get the application to appear in the $out/share directory using this function.

@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "rafaeloledo" <rafaeloledo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] hunspell: adopt; modernize; add tests
-Date: Sat, 15 Mar 2025 22:52:50 +0000
-Message-ID: <319218.c2727042440@nixpkgs.nixlore.dev>
-In-Reply-To: <319218@nixpkgs.nixlore.dev>
-References: <319218@nixpkgs.nixlore.dev>
+Subject: Re: After 24.05 upgrade Google chrome and electron based apps loose microphone after some time
+Date: Sun, 30 Mar 2025 01:29:03 +0000
+Message-ID: <319095.c2764329374@nixpkgs.nixlore.dev>
+In-Reply-To: <319095@nixpkgs.nixlore.dev>
+References: <319095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319218#issuecomment-2727042440
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319095#issuecomment-2764329374
+X-GitHub-Login: rafaeloledo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #390242
+24.05 EOL channel, suggest you using a more recent nixpkgs branch
+
+i've recently faced some bugs with Hyprland on 24.11, if i'm using stable versions some features may break and don't get any fix updates
+
+may it apply for your use case too

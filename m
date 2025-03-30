@@ -1,15 +1,26 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.prettier-plugin-toml: drop
-Date: Sun, 30 Mar 2025 07:12:56 +0000
-Message-ID: <392478.c2764423526@nixpkgs.nixlore.dev>
-In-Reply-To: <392478@nixpkgs.nixlore.dev>
-References: <392478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hashlink: 1.14 -> 1.15
+Date: Sun, 30 Mar 2025 08:34:06 +0000
+Message-ID: <392389.c2764450852@nixpkgs.nixlore.dev>
+In-Reply-To: <392389@nixpkgs.nixlore.dev>
+References: <392389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392478#issuecomment-2764423526
-X-GitHub-Login: andersk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392389#issuecomment-2764450852
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Huh? Of course it doesn’t come with an executable—it’s a plugin. I was using it via a wrapper script that does `prettier --plugin ~/.nix-profile/lib/node_modules/prettier-plugin-toml/lib/index.js`. Please consider restoring it.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392389`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hashlink

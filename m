@@ -1,15 +1,35 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresql.pg_config: add check to confirm output is correct
-Date: Sun, 30 Mar 2025 10:32:51 +0000
-Message-ID: <392418.merged.1743330771@nixpkgs.nixlore.dev>
-In-Reply-To: <392418@nixpkgs.nixlore.dev>
-References: <392418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.setuptools-dso: 2.11 -> 2.12.2
+Date: Sun, 30 Mar 2025 10:32:52 +0000
+Message-ID: <392407.c2764493503@nixpkgs.nixlore.dev>
+In-Reply-To: <392407@nixpkgs.nixlore.dev>
+References: <392407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392418
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392407#issuecomment-2764493503
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as e376aa94e4e2ab3eefb069534fe480b276e7fd8b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392407`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- python312Packages.setuptools-dso
+- python312Packages.setuptools-dso.dist
+- python312Packages.tilequant
+- python312Packages.tilequant.dist
+- python313Packages.setuptools-dso
+- python313Packages.setuptools-dso.dist
+- python313Packages.tilequant
+- python313Packages.tilequant.dist
+- skytemple
+- skytemple.dist

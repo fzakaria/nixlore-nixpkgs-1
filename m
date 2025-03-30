@@ -1,27 +1,35 @@
 From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Sun, 30 Mar 2025 10:20:40 +0000
-Message-ID: <354032.rc2020117564@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 10:23:09 +0000
+Message-ID: <354032.rc2020117966@nixpkgs.nixlore.dev>
 In-Reply-To: <354032.patch.e9b138453b96@nixpkgs.nixlore.dev>
 References: <354032@nixpkgs.nixlore.dev> <354032.patch.e9b138453b96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#discussion_r2020117564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#discussion_r2020117966
 X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/netbird/server.md b/nixos/modules/services/networking/netbird/server.md
-> @@ -4,39 +4,57 @@ NetBird is a VPN built on top of WireGuard® making it easy to create secure pri
+> diff --git a/nixos/modules/services/networking/netbird/proxy.nix b/nixos/modules/services/networking/netbird/proxy.nix
+> @@ -0,0 +1,106 @@
 > [...]
->  
-> -To fully setup Netbird as a self-hosted server, we need both a Coturn server and an identity provider, the list of supported SSOs and their setup are available [on Netbird's documentation](https://docs.netbird.io/selfhosted/selfhosted-guide#step-3-configure-identity-provider-idp).
-> +To fully setup Netbird as a self-hosted server, you need a Coturn or relay server, a netbird-signal server, an identity provider, and
-> +a netbird management instance.
-> +A list of supported SSOs and their setup are available [on Netbird's documentation](https://docs.netbird.io/selfhosted/selfhosted-guide#step-3-configure-identity-provider-idp).
->  
-> -There are quite a few settings that need to be passed to Netbird for it to function, and a minimal config looks like :
-> +There are quite a few settings that need to be passed to Netbird for it to function, and a minimal config might look like :
+> +{
+> +  options.services.netbird.server.proxy = {
+> +
+> +    enableNginx = mkEnableOption "Nginx reverse-proxy for the netbird signal service";
+> +
+> +    signalAddress = mkOption {
+> +      type = str;
+> +      description = "The external address to reach the signal service.";
 
-Please use an `:::{.example}` here, that way it will show up in the index of examples.
+What's that address? If it's IP, we have types for that which are stricter than just string.
+
+Assuming it is, I'd reflect that in the wording:
+
+```suggestion
+      description = "External IP address to reach the signal service.";
+```
+
+(Prefixing "The" to all entries adds no information, and I suggest leaving that out.)

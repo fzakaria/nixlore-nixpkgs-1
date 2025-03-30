@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inih: 58 -> 60
-Date: Sun, 30 Mar 2025 01:23:14 +0000
-Message-ID: <394497.patch.bd23faa5fb73@nixpkgs.nixlore.dev>
-In-Reply-To: <394497@nixpkgs.nixlore.dev>
-References: <394497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.awsiotsdk: patch in correct version string
+Date: Sun, 30 Mar 2025 01:31:09 +0000
+Message-ID: <394143.rc2020043405@nixpkgs.nixlore.dev>
+In-Reply-To: <394143.rc2019699799@nixpkgs.nixlore.dev>
+References: <394143@nixpkgs.nixlore.dev> <394143.rc2019699799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394497/commits/bd23faa5fb73aab5bacaaf3252f7d0a8655b3909
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394143#discussion_r2020043405
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inih/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/awsiotsdk/default.nix b/pkgs/development/python-modules/awsiotsdk/default.nix
+> @@ -23,6 +23,11 @@ buildPythonPackage rec {
+>      hash = "sha256-vqx/OgQ/hgH6ULBI1I9+fD4CswQZDzfdNlhImbnQiKg=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace awsiot/__init__.py
 
-diff --git a/pkgs/by-name/in/inih/package.nix b/pkgs/by-name/in/inih/package.nix
-index 955216bdbe0d..21ed862bc1e5 100644
---- a/pkgs/by-name/in/inih/package.nix
-+++ b/pkgs/by-name/in/inih/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "inih";
--  version = "58";
-+  version = "60";
- 
-   src = fetchFromGitHub {
-     owner = "benhoyt";
-     repo = "inih";
-     rev = "r${version}";
--    hash = "sha256-b2f6hQvkmWgni/zdfv3I1b9ypd7zSyEBv/JVBA6K7/w=";
-+    hash = "sha256-6U6/b7J4dGFwVPw31Vl+BEDrN2ygK43Hb344Uk8NdFs=";
-   };
- 
-   nativeBuildInputs = [
+I think this would be nicer because the line doesn't get super long

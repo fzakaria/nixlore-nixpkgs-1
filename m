@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] muon: 0.2.0 -> 0.4.0
-Date: Sun, 30 Mar 2025 07:32:28 +0000
-Message-ID: <391905.c2764429666@nixpkgs.nixlore.dev>
-In-Reply-To: <391905@nixpkgs.nixlore.dev>
-References: <391905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.graph-tool: 2.91 -> 2.92
+Date: Sun, 30 Mar 2025 07:37:11 +0000
+Message-ID: <391602.r2727825177@nixpkgs.nixlore.dev>
+In-Reply-To: <391602@nixpkgs.nixlore.dev>
+References: <391602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391905#issuecomment-2764429666
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391602#pullrequestreview-2727825177
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok thanks! Yes, maybe my refactor was a bit too aggressive.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

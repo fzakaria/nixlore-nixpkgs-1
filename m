@@ -1,17 +1,17 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] ci: add keep-sorted workflow; format and sort top-level/python-packages.nix
-Date: Sun, 30 Mar 2025 14:00:01 +0000
-Message-ID: <391087.c2764576362@nixpkgs.nixlore.dev>
-In-Reply-To: <391087@nixpkgs.nixlore.dev>
-References: <391087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.watchdog: fix build
+Date: Sun, 30 Mar 2025 14:18:15 +0000
+Message-ID: <391331.c2764584269@nixpkgs.nixlore.dev>
+In-Reply-To: <391331@nixpkgs.nixlore.dev>
+References: <391331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391087#issuecomment-2764576362
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391331#issuecomment-2764584269
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> install packages without fetching the nixpkgs tarball
+It’s really Nix that should be changing the limit here, since they ship service files that raise it for daemon use. If they want to support non‐daemon use then they should raise the limits to increase package compatibility and reduce impurity. `stdenv` would be more likely to drift from whatever Nix sets it to.
 
-We could use oras to install binaries in a content addressed way, storing them in ghcr.io (which has far less rate limiting).
+The lines in other packages were only there because of problems with the main NixOS infra in the past and should be removed. I don’t think we should add further hacks given that Nix already tries to provide adequate limits to build packages, especially since even without fixing this in Nix or working around it in `stdenv` it can be solved at the system configuration level.

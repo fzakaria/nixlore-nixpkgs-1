@@ -1,47 +1,72 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jamin: unbreak on GCC 14, modernize
-Date: Sun, 30 Mar 2025 18:27:35 +0000
-Message-ID: <394693@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jamin: unbreak on GCC 14, modernize
+Date: Sun, 30 Mar 2025 18:27:36 +0000
+Message-ID: <394693.patch.c363abc79f08@nixpkgs.nixlore.dev>
+In-Reply-To: <394693@nixpkgs.nixlore.dev>
+References: <394693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394693
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394693/commits/c363abc79f08fbd1c8b6b9c64dfc01eb2ccbd03c
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ja/jamin/package.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394693
-base-commit: 85af9bd36d540fae30d8447f8af80589e1b93898
+diff --git a/pkgs/by-name/ja/jamin/package.nix b/pkgs/by-name/ja/jamin/package.nix
+index ff055c731049..f8fc0b8fe939 100644
+--- a/pkgs/by-name/ja/jamin/package.nix
++++ b/pkgs/by-name/ja/jamin/package.nix
+@@ -13,19 +13,20 @@
+   perlPackages,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   version = "0.95.0";
+   pname = "jamin";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/jamin/jamin-${version}.tar.gz";
+-    sha256 = "0g5v74cm0q3p3pzl6xmnp4rqayaymfli7c6z8s78h9rgd24fwbvn";
++    url = "mirror://sourceforge/jamin/jamin-${finalAttrs.version}.tar.gz";
++    hash = "sha256-di/uiGgvJ4iORt+wE6mrXnmFM7m2dkP/HXdgUBk5uzw=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+     makeWrapper
+   ];
++
+   buildInputs =
+     [
+       fftwFloat
+@@ -44,17 +45,19 @@ stdenv.mkDerivation rec {
+   # gcc-10. Otherwise build fails as:
+   #     ld: jamin-preferences.o:/build/jamin-0.95.0/src/hdeq.h:64: multiple definition of
+   #       `l_notebook1'; jamin-callbacks.o:/build/jamin-0.95.0/src/hdeq.h:64: first defined here
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
++  # `incompatible-pointer-types` fixes build on GCC 14, otherwise fails with:
++  #   error: passing argument 4 of 'lo_server_thread_add_method' from incompatible pointer type
++  env.NIX_CFLAGS_COMPILE = "-fcommon -Wno-error=incompatible-pointer-types";
+ 
+   postInstall = ''
+     wrapProgram $out/bin/jamin --set LADSPA_PATH ${ladspaPlugins}/lib/ladspa
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://jamin.sourceforge.net";
+     description = "JACK Audio Mastering interface";
+-    license = licenses.gpl2;
+-    maintainers = [ maintainers.nico202 ];
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2;
++    maintainers = [ lib.maintainers.nico202 ];
++    platforms = lib.platforms.linux;
+   };
+-}
++})

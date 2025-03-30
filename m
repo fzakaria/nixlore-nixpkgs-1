@@ -1,15 +1,15 @@
-From: "codingcoffee" <codingcoffee@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fabric-ai: 1.4.122 -> 1.4.165
-Date: Sun, 30 Mar 2025 19:26:41 +0000
-Message-ID: <393682.c2764709074@nixpkgs.nixlore.dev>
-In-Reply-To: <393682@nixpkgs.nixlore.dev>
-References: <393682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] latexminted: 0.5.0 -> 0.5.1
+Date: Sun, 30 Mar 2025 19:51:37 +0000
+Message-ID: <394018.merged.1743364297@nixpkgs.nixlore.dev>
+In-Reply-To: <394018@nixpkgs.nixlore.dev>
+References: <394018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393682#issuecomment-2764709074
-X-GitHub-Login: codingcoffee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394018
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @jaredmontoya, just nudging in case this is ready for a merge or if I need to make any more changes?
+Merged into master as dfacb14561757227e86015a355e87097b86d1a4d.

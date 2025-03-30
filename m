@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "networkException" <networkException@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.kopf: init at 1.37.5
-Date: Sun, 30 Mar 2025 10:46:20 +0000
-Message-ID: <393742.r2727861321@nixpkgs.nixlore.dev>
-In-Reply-To: <393742@nixpkgs.nixlore.dev>
-References: <393742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/chromium: simple option to install chromium system-wide
+Date: Sun, 30 Mar 2025 11:40:44 +0000
+Message-ID: <394028.r2727876026@nixpkgs.nixlore.dev>
+In-Reply-To: <394028@nixpkgs.nixlore.dev>
+References: <394028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393742#pullrequestreview-2727861321
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394028#pullrequestreview-2727876026
+X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nits.
+Changes requested.
+
+Please see https://github.com/NixOS/nixpkgs/pull/334726 for why this isn't the current behavior. This should not be merged as is

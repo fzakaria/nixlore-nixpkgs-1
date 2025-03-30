@@ -1,26 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mdk-sdk: 0.31.0 -> 0.32.0
-Date: Sun, 30 Mar 2025 11:36:47 +0000
-Message-ID: <392099.c2764516258@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 11:42:14 +0000
+Message-ID: <392099.merged.1743334934@nixpkgs.nixlore.dev>
 In-Reply-To: <392099@nixpkgs.nixlore.dev>
 References: <392099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392099#issuecomment-2764516258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392099
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 392099`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mdk-sdk
+Merged into master as 3329453f7164719d4f7387d80d703dd0df5d1da4.

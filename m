@@ -1,34 +1,17 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "juuyokka" <juuyokka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.lze: 0.10.0 -> 0.11.0
-Date: Sun, 30 Mar 2025 02:31:19 +0000
-Message-ID: <393088.c2764348519@nixpkgs.nixlore.dev>
-In-Reply-To: <393088@nixpkgs.nixlore.dev>
-References: <393088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs-macport: 29.4 -> 30.1
+Date: Sun, 30 Mar 2025 02:33:18 +0000
+Message-ID: <393512.rc2020049830@nixpkgs.nixlore.dev>
+In-Reply-To: <393512.rc2020045761@nixpkgs.nixlore.dev>
+References: <393512@nixpkgs.nixlore.dev> <393512.rc2020045761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393088#issuecomment-2764348519
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393512#discussion_r2020049830
+X-GitHub-Login: juuyokka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/editors/emacs/default.nix b/pkgs/applications/editors/emacs/default.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393088`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 9 packages built:
-
-- lua51Packages.lze
-- lua51Packages.lzextras
-- luaPackages.lze (lua52Packages.lze)
-- lua53Packages.lze
-- lua54Packages.lze
-- luajitPackages.lze
-- luajitPackages.lzextras
-- vimPlugins.lze
-- vimPlugins.lzextras
+I could certainly take a look into that. I suppose I'd only need to check for patches for CVE-2024-53920 and CVE-2025-1244, right?

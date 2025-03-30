@@ -1,15 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] netbird: rework server and include new component
-Date: Sun, 30 Mar 2025 10:29:04 +0000
-Message-ID: <354032.r2727855444@nixpkgs.nixlore.dev>
-In-Reply-To: <354032@nixpkgs.nixlore.dev>
-References: <354032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ttkbootstrap: init at 1.10.1
+Date: Sun, 30 Mar 2025 11:46:46 +0000
+Message-ID: <353883.c2764519945@nixpkgs.nixlore.dev>
+In-Reply-To: <353883@nixpkgs.nixlore.dev>
+References: <353883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354032#pullrequestreview-2727855444
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353883#issuecomment-2764519945
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A few documentation nits, looks good overall; didn't review the code (I get auto-assigned as reviewer when something about the sections in the manual changes).
+I didn't spot (sorry for that!) this PR when doing #392493, given that ttkbootstrap is now packaged via that I think we can close this PR.

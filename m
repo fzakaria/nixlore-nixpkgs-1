@@ -1,73 +1,82 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker_28: init at 28.0.4
-Date: Sun, 30 Mar 2025 16:09:31 +0000
-Message-ID: <394653.patch.fd12c6f71fc9@nixpkgs.nixlore.dev>
-In-Reply-To: <394653@nixpkgs.nixlore.dev>
-References: <394653@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rxp: 1.5.0 -> 1.5.2, fix build with gcc14
+Date: Sun, 30 Mar 2025 16:12:27 +0000
+Message-ID: <394654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394653/commits/fd12c6f71fc9b4a0850be1c731985baa2306d7c6
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394654
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/docker/cli/compare/v27.5.1...v28.0.4
-https://github.com/moby/moby/compare/v27.5.1...v28.0.4
+rxp: 1.5.0 -> 1.5.2
 
-Milestones / Changelogs:
-28.0.0
-https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A28.0.0
-https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A28.0.0
-28.0.1
-https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A28.0.1
-https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A28.0.1
-28.0.2
-https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A28.0.2
-https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A28.0.2
-28.0.3
-https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A28.0.3
-https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A28.0.3
-28.0.4
-https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A28.0.4
-https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A28.0.4
+- switch `src` from debian mirror to upstream url because debian does not have 1.5.2 version
+- update to 1.5.2, fixing build with gcc14
+- remove clang specific flags as errors were fixed in new version
+
 ---
- .../applications/virtualization/docker/default.nix | 14 ++++++++++++++
- pkgs/top-level/all-packages.nix                    |  1 +
- 2 files changed, 15 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 2f9e3d58aae5..926d6afcaa54 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -401,4 +401,18 @@ rec {
-     tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-   };
- 
-+  docker_28 = callPackage dockerGen rec {
-+    version = "28.0.4";
-+    cliRev = "v${version}";
-+    cliHash = "sha256-DLUcmxbCxJs3EA96SGaesA+GzvHq6DC2vrGe5PvA0dE=";
-+    mobyRev = "v${version}";
-+    mobyHash = "sha256-yvz8MUOU61OuphPaIDu6+1wsbCXkIxJYQKK0fhcVwp0=";
-+    runcRev = "v1.2.6";
-+    runcHash = "sha256-XMN+YKdQOQeOLLwvdrC6Si2iAIyyHD5RgZbrOHrQE/g=";
-+    containerdRev = "v1.7.27";
-+    containerdHash = "sha256-H94EHnfW2Z59KcHcbfJn+BipyZiNUvHe50G5EXbrIps=";
-+    tiniRev = "v0.19.0";
-+    tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-+  };
-+
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b6f0798ba1e4..0d50bba6b56a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -14128,6 +14128,7 @@ with pkgs;
-     docker_25
-     docker_26
-     docker_27
-+    docker_28
-     ;
- 
-   docker = docker_27;
+rxp: modernize
+
+- replace `rec` with `finalAttrs`
+
+---
+
+Fixes build failure of `rxp` since `2025-01-14` (update to GCC14 in #356812):
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.rxp.x86_64-linux
+https://hydra.nixos.org/build/293099345
+
+Log:
+```text
+catalog/resolve.c: In function 'res_ext':
+catalog/resolve.c:135:20: error: implicit declaration of function 'strdup8'; did you mean 'strdup'? []
+  135 |             return strdup8(entry->value);
+      |                    ^~~~~~~
+      |                    strdup
+catalog/resolve.c:135:20: error: returning 'int' from a function with return type 'char *' makes pointer from integer without a cast []
+  135 |             return strdup8(entry->value);
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+catalog/resolve.c:232:20: error: returning 'int' from a function with return type 'char *' makes pointer from integer without a cast []
+  232 |             return strdup8(entry->value);
+      |                    ^~~~~~~~~~~~~~~~~~~~~
+make[1]: *** [Makefile:578: resolve.lo] Error 1
+make[1]: Leaving directory '/build/rxp-1.5.0'
+make: *** [Makefile:248: all] Error 2
+```
+Tracking issue: #388196
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394654
+base-commit: ce4f3d5aa4102674192bfd1717a0a3a36d02b889

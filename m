@@ -1,17 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.watchdog: fix build
-Date: Sun, 30 Mar 2025 14:18:15 +0000
-Message-ID: <391331.c2764584269@nixpkgs.nixlore.dev>
-In-Reply-To: <391331@nixpkgs.nixlore.dev>
-References: <391331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/kanidm: fix unixd config v2 support
+Date: Sun, 30 Mar 2025 14:28:31 +0000
+Message-ID: <391085.c2764588390@nixpkgs.nixlore.dev>
+In-Reply-To: <391085@nixpkgs.nixlore.dev>
+References: <391085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391331#issuecomment-2764584269
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391085#issuecomment-2764588390
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It’s really Nix that should be changing the limit here, since they ship service files that raise it for daemon use. If they want to support non‐daemon use then they should raise the limits to increase package compatibility and reduce impurity. `stdenv` would be more likely to drift from whatever Nix sets it to.
+> btw do you think it's a good idea to declare most of config as option ?
 
-The lines in other packages were only there because of problems with the main NixOS infra in the past and should be removed. I don’t think we should add further hacks given that Nix already tries to provide adequate limits to build packages, especially since even without fixing this in Nix or working around it in `stdenv` it can be solved at the system configuration level.
+Only if it is necessary (e.g. you want to set a default value), otherwise we just duplicate information without adding any benefit
+
+> Also idk if [it](https://github.com/samos667/nixpkgs/commit/89a4bae2f336e9c88940c64d398c31eaa432016d#diff-cfbafac7f69ef08195582e6ca44f31554e7fb962c3f7cfa5460a2f8fe6913f9aR754-R756)'s the way to add/enforce a value(`version = 2`) in the freeform config
+
+It's fine to do it that way, but you shouldn't mkForce it. We want this to clash with any user-defined values so that the user notices that there is a conflict.

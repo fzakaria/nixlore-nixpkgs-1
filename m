@@ -1,36 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "hummeltech" <hummeltech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-containerservice: 34.1.0 -> 34.2.0
-Date: Sat, 29 Mar 2025 23:45:58 +0000
-Message-ID: <392220.c2764293005@nixpkgs.nixlore.dev>
-In-Reply-To: <392220@nixpkgs.nixlore.dev>
-References: <392220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapnik: mark darwin platforms as badPlatforms
+Date: Sun, 30 Mar 2025 03:02:51 +0000
+Message-ID: <392215.c2764356989@nixpkgs.nixlore.dev>
+In-Reply-To: <392215@nixpkgs.nixlore.dev>
+References: <392215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392220#issuecomment-2764293005
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392215#issuecomment-2764356989
+X-GitHub-Login: hummeltech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> > Mapnik looks working in [Homebrew](https://formulae.brew.sh/formula/mapnik#default) .
+>
+> Following the clues I would guess they are not using `libc++`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I believe `macOS` does use `libc++`, but rather a version `<19`.
 
-Command: `nixpkgs-review pr 392220`
+https://developer.apple.com/xcode/cpp/
 
----
-### `aarch64-darwin`
-
-  :x: 2 packages failed to build:
-
-- azure-cli
-- azure-cli.dist
-
-  :white_check_mark: 6 packages built:
-
-- prowler
-- prowler.dist
-- python312Packages.azure-mgmt-containerservice
-- python312Packages.azure-mgmt-containerservice.dist
-- python313Packages.azure-mgmt-containerservice
-- python313Packages.azure-mgmt-containerservice.dist
+`macOS` in GitHub Actions shows `AppleClang 16.0.0.16000026`

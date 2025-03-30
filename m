@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "haennes" <haennes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [WIP] libcapsule: init at 0.20240806.0; libglcapsule: init; libGL: point to libglcapsule and make supporting changes
-Date: Sat, 29 Mar 2025 00:26:47 +0000
-Message-ID: <337995.c2762932075@nixpkgs.nixlore.dev>
-In-Reply-To: <337995@nixpkgs.nixlore.dev>
-References: <337995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/filesystems: init bindfs
+Date: Sun, 30 Mar 2025 18:00:04 +0000
+Message-ID: <337697.r2727972860@nixpkgs.nixlore.dev>
+In-Reply-To: <337697@nixpkgs.nixlore.dev>
+References: <337697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337995#issuecomment-2762932075
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337697#pullrequestreview-2727972860
+X-GitHub-Login: haennes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/runtime-issues-on-different-flake-package-channels/62305/2
+When testing locally nix-diff yields the exact diff that is expected. 
+(Tested this by cherrypicking on top of 1e5b653dff12029333a6546c11e108ede13052eb)
+Adding this package (as suggested here) should really be done automatically.
+Already proven solution for other filesystems
+
+Reviewed-by: haennes <haennes@users.noreply.github.com>

@@ -1,63 +1,28 @@
-From: "John Garcia" <jgarcia3788@yahoo.co.uk>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docfd: 8.0.3 -> 10.1.3 https://github.com/darrenldl/docfd/releases/tag/10.1.3
-Date: Sun, 30 Mar 2025 16:43:23 +0000
-Message-ID: <394667.patch.0056f581e058@nixpkgs.nixlore.dev>
-In-Reply-To: <394667@nixpkgs.nixlore.dev>
-References: <394667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdigidoc: 4.6.0 -> 4.7.0
+Date: Sun, 30 Mar 2025 16:44:49 +0000
+Message-ID: <394662.rc2020198560@nixpkgs.nixlore.dev>
+In-Reply-To: <394662.patch.ec015518a5de@nixpkgs.nixlore.dev>
+References: <394662@nixpkgs.nixlore.dev> <394662.patch.ec015518a5de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394667/commits/0056f581e0585950146ac0217d099fd6bc810b1a
-X-GitHub-Login: chewblacka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394662#discussion_r2020198560
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/do/docfd/package.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
+> @@ -56,6 +53,14 @@ mkDerivation rec {
+>      qtsvg
+>    ];
+>  
+> +  cmakeFlags = [
+> +    # If not provided before the build, qdigidoc tries to download a TSL list during the build.
+> +    # We pass it in via TSL_URL, fetched from https://ec.europa.eu/tools/lotl/eu-lotl.xml.
+> +    "-DTSL_URL=file://${./eu-lotl.xml}"
+> +    # also expects config.{pub,rsa}
 
-diff --git a/pkgs/by-name/do/docfd/package.nix b/pkgs/by-name/do/docfd/package.nix
-index 07d247b8d65c..7038b1d52e1a 100644
---- a/pkgs/by-name/do/docfd/package.nix
-+++ b/pkgs/by-name/do/docfd/package.nix
-@@ -21,7 +21,7 @@ let
- in
- buildDunePackage' rec {
-   pname = "docfd";
--  version = "8.0.3";
-+  version = "10.1.3";
- 
-   minimalOCamlVersion = "5.1";
- 
-@@ -29,7 +29,7 @@ buildDunePackage' rec {
-     owner = "darrenldl";
-     repo = "docfd";
-     rev = version;
--    hash = "sha256-890/3iBruaQtWwlcvwuz4ujp7+P+5y1/2Axx4Iuik8Q=";
-+    hash = "sha256-ZD1nKl/hfidlTGdBnNINt2EmlUmFWaJjSvY3wkyJJcg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -42,18 +42,22 @@ buildDunePackage' rec {
-     cmdliner
-     containers-data
-     decompress
-+    diet
-     digestif
-     eio_main
-     lwd
-     nottui
-     notty
-+    ocaml_sqlite3
-     ocolor
-     oseq
-     ppx_deriving
-     ppxlib
-+    progress
-     re
-     spelll
-     timedesc
-+    uuseg
-     yojson
-   ];
- 
+That comment does not make clear how CMake itself substitues the suffix, i.e. expects all `config.*` with the same basename in one directory in order to fetch them all.
+
+https://github.com/openbsd/ports/blob/8f725c7cb1dfa3238f1f220fe5c7e20bfe8bc928/security/qdigidoc4/Makefile#L28

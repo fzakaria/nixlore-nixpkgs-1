@@ -1,89 +1,41 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kitty: 0.40.1->0.41.1
-Date: Sun, 30 Mar 2025 19:23:56 +0000
-Message-ID: <394677.c2764707926@nixpkgs.nixlore.dev>
-In-Reply-To: <394677@nixpkgs.nixlore.dev>
-References: <394677@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] perlPackages.TAPParserSourceHandlerpgTAP: 3.36 -> 3.37
+Date: Sun, 30 Mar 2025 19:24:27 +0000
+Message-ID: <394708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394677#issuecomment-2764707926
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394708
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Release notes:
+https://github.com/theory/tap-parser-sourcehandler-pgtap/releases/tag/v3.37
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+## Things done
 
-Command: `nixpkgs-review pr 394677`
-
-Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/14159155057
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-394677-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/c3bb78zij7izka2rm419k4q9xj7vq5xh-kitty-0.41.0 \
-  /nix/store/13z88lm5p8hy2d11z6klv1qsq2rvmj4g-kitty-0.41.0-kitten \
-  /nix/store/lri7am4bsgbjdbx6ypv8qakhj6ka14yj-kitty-0.41.0-shell_integration \
-  /nix/store/1jjsj14z1gkrg0dnj99fq7iqni41vmx5-kitty-0.41.0-terminfo
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-394677-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
-  ' \
-  /nix/store/h4xw6za6ss7jinllm2hnsnpsb0c1xz1r-kitty-0.41.0 \
-  /nix/store/jlx1zjskqcbfazqwgfxnp9rxvj76mf99-kitty-0.41.0-kitten \
-  /nix/store/wg7i51y7a68zbbd2gcf36vliwqy36rq7-kitty-0.41.0-shell_integration \
-  /nix/store/j0v1fxbcqjk93sy39ys9bmyb8r6mx0qj-kitty-0.41.0-terminfo
-```
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+GitHub: https://github.com/NixOS/nixpkgs/pull/394708
+base-commit: 087f5730d0cf559fea66b6a6448ebe467423edd4

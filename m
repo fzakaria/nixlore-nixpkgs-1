@@ -1,40 +1,31 @@
-From: "ms0503" <ms0503@users.noreply.github.com>
+From: "Sora Tonami" <ms0503@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stm32cubemx: fix dependencies
-Date: Sun, 30 Mar 2025 10:05:19 +0000
-Message-ID: <394566@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stm32cubemx: fix dependencies
+Date: Sun, 30 Mar 2025 10:05:20 +0000
+Message-ID: <394566.patch.42fd97392fa5@nixpkgs.nixlore.dev>
+In-Reply-To: <394566@nixpkgs.nixlore.dev>
+References: <394566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394566/commits/42fd97392fa50e44c8ac98924d6e78c57314922b
 X-GitHub-Login: ms0503
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The current STM32CubeMX works by itself, but when calling the JxBrowser internally, the JxBrowser crashes.
-Therefore, the missing dependencies (i.e. libgcrypt, openssl and udev) have been added.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stm32cubemx/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394566
-base-commit: daab2e3a565e063d5ea2ca22ab16652c4244d80a
+diff --git a/pkgs/by-name/st/stm32cubemx/package.nix b/pkgs/by-name/st/stm32cubemx/package.nix
+index 6fd08edbb04a..d7966caec68e 100644
+--- a/pkgs/by-name/st/stm32cubemx/package.nix
++++ b/pkgs/by-name/st/stm32cubemx/package.nix
+@@ -133,5 +133,8 @@ buildFHSEnv {
+       xorg.libXext
+       xorg.libXfixes
+       xorg.libXrandr
++      libgcrypt
++      openssl
++      udev
+     ];
+ }

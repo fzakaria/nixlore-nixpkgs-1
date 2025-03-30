@@ -1,48 +1,61 @@
 From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] rs: fix build with gcc14
-Date: Sun, 30 Mar 2025 17:10:37 +0000
-Message-ID: <394676.patch.94a5c8e4e96f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] rs: modernize
+Date: Sun, 30 Mar 2025 17:10:38 +0000
+Message-ID: <394676.patch.c8838ee201c2@nixpkgs.nixlore.dev>
 In-Reply-To: <394676@nixpkgs.nixlore.dev>
 References: <394676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394676/commits/94a5c8e4e96f4dd7ff460f61825ac84de100ed05
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394676/commits/c8838ee201c2c5614ad2833d58efda06be1c86ef
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add `-DNEED_STRTONUM` flag to include declaration of `strtonum`
-from `rs.h`:
-```
-#ifdef NEED_STRTONUM
-/* .linked/strtonum.c */
-extern long long strtonum(const char *, long long, long long, const char **);
-#endif
-```
-Fixes `implicit-function-declaration` error with gcc 14:
-```
-rs.c: In function 'getargs':
-rs.c:410:34: error: implicit declaration of function 'strtonum';
-did you mean 'strtouq'? []
-  410 |                         owidth = strtonum(optarg, 1, INT_MAX, &errstr);
-      |                                  ^~~~~~~~
-      |                                  strtouq
-```
+- replace `rec` with `finalAttrs`
+- remove `with lib;` from `meta`
 ---
- pkgs/by-name/rs/rs/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/rs/rs/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/rs/rs/package.nix b/pkgs/by-name/rs/rs/package.nix
-index aaa8a9906121..3aa4f64a734d 100644
+index 3aa4f64a734d..7cbe31a5292c 100644
 --- a/pkgs/by-name/rs/rs/package.nix
 +++ b/pkgs/by-name/rs/rs/package.nix
-@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
-   buildPhase = ''
-     runHook preBuild
+@@ -6,12 +6,12 @@
+   libbsd,
+ }:
  
--    ${stdenv.cc}/bin/cc utf8.c rs.c -o rs -lbsd
-+    ${stdenv.cc}/bin/cc -DNEED_STRTONUM utf8.c rs.c -o rs -lbsd
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "rs";
+   version = "20200313";
  
-     runHook postBuild
+   src = fetchurl {
+-    url = "https://www.mirbsd.org/MirOS/dist/mir/rs/rs-${version}.tar.gz";
++    url = "https://www.mirbsd.org/MirOS/dist/mir/rs/rs-${finalAttrs.version}.tar.gz";
+     hash = "sha256-kZIV3J/oWiejC/Y9VkBs+1A/n8mCAyPEvTv+daajvD8=";
+   };
+ 
+@@ -41,7 +41,7 @@ stdenv.mkDerivation rec {
+     runHook postInstall
    '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "http://www.mirbsd.org/htman/i386/man1/rs.htm";
+     description = "Reshape a data array from standard input";
+     mainProgram = "rs";
+@@ -66,8 +66,8 @@ stdenv.mkDerivation rec {
+       to control presentation of the output columns, including transposition of
+       the rows and columns.
+     '';
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ ];
+-    platforms = platforms.unix;
++    license = lib.licenses.bsd3;
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
+   };
+-}
++})

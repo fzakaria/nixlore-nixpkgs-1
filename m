@@ -1,35 +1,101 @@
 From: "qvalentin" <valentin.theodor@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] maintainers: init qvalentin
-Date: Sun, 30 Mar 2025 14:08:18 +0000
-Message-ID: <394621.patch.eb985d9501dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] spliit: init at 1.15.0
+Date: Sun, 30 Mar 2025 14:08:19 +0000
+Message-ID: <394621.patch.7af1b42c45ee@nixpkgs.nixlore.dev>
 In-Reply-To: <394621@nixpkgs.nixlore.dev>
 References: <394621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621/commits/eb985d9501dc4624c05d7ca8576415f36ad916e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621/commits/7af1b42c45eeb5a605614415302c4f8d3f50209a
 X-GitHub-Login: qvalentin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+Apply suggestions from code review
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index cd8c7b598ffe..b69e38136cd1 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21461,6 +21461,12 @@
-     githubId = 2141853;
-     name = "Bang Lee";
-   };
-+  qvalentin = {
-+    email = "valentin.theodor@web.de";
-+    github = "qvalentin";
-+    githubId = 36446499;
-+    name = "qvalentin";
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
+---
+ pkgs/by-name/sp/spliit/package.nix | 73 ++++++++++++++++++++++++++++++
+ 1 file changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/sp/spliit/package.nix
+
+diff --git a/pkgs/by-name/sp/spliit/package.nix b/pkgs/by-name/sp/spliit/package.nix
+new file mode 100644
+index 000000000000..be6f06a5f1a5
+--- /dev/null
++++ b/pkgs/by-name/sp/spliit/package.nix
+@@ -0,0 +1,73 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  openssl,
++  prisma,
++  prisma-engines,
++}:
++
++buildNpmPackage rec {
++  pname = "spliit";
++  version = "1.15.0";
++
++  src = fetchFromGitHub {
++    owner = "spliit-app";
++    repo = "spliit";
++    tag = version;
++    hash = "sha256-rFnaYmS0IA2Bh6+aOUVsJRYlBHzMPDTJzdCyPhBD8LA=";
 +  };
-   qweered = {
-     email = "grubian2@gmail.com";
-     github = "qweered";
++
++  preBuild = ''
++    prisma generate
++    # The build.env file is required for the building, during runtime it will not be used.
++    cp ./scripts/build.env .env
++  '';
++
++  npmDepsHash = "sha256-0wMd6bxWsIv90eHVt95Y8//AUERx2P9LpzeO05DIm1U=";
++
++  buildInputs = [
++    openssl
++  ];
++
++  nativeBuildInputs = [
++    prisma
++  ];
++
++  env = {
++    NEXT_TELEMETRY_DISABLED = 1;
++  };
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    cp -r .next $out/.next
++    cp -r public $out/public
++    cp package*.json $out/
++    cp next.config.mjs $out/
++    cp -r prisma $out/prisma
++    cp -r node_modules $out/
++
++    makeWrapper $out/node_modules/.bin/next $out/bin/spliit \
++      --chdir $out \
++      --set PRISMA_SCHEMA_ENGINE_BINARY ${lib.getExe' prisma-engines "schema-engine"} \
++      --set PRISMA_QUERY_ENGINE_BINARY ${lib.getExe' prisma-engines "query-engine"} \
++      --set PRISMA_QUERY_ENGINE_LIBRARY ${lib.getLib prisma-engines}/lib/libquery_engine.node \
++      --run "node_modules/.bin/prisma migrate deploy" \
++      --add-flags start \
++
++    runHook postInstall
++  '';
++
++  # Skip postinstall which runs prisma commands
++  npmFlags = [ "--ignore-scripts" ];
++
++  meta = {
++    description = "Web UI for sharing expenses with your friends and family, a free and Open Source Alternative to Splitwise";
++    homepage = "https://spliit.app/";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ qvalentin ];
++    mainProgram = "spliit";
++  };
++}

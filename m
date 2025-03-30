@@ -1,41 +1,17 @@
-From: "Gabriella Gonzalez" <GenuineGabriella@gmail.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/bash: Reset title bar when logging out of remote NixOS system
-Date: Sun, 30 Mar 2025 01:34:39 +0000
-Message-ID: <394498.patch.a91203013573@nixpkgs.nixlore.dev>
-In-Reply-To: <394498@nixpkgs.nixlore.dev>
-References: <394498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport_16: 16.4.18 -> 16.5.0; teleport_17: 17.4.0 -> 17.4.1
+Date: Sun, 30 Mar 2025 01:37:54 +0000
+Message-ID: <394386.r2727783834@nixpkgs.nixlore.dev>
+In-Reply-To: <394386@nixpkgs.nixlore.dev>
+References: <394386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394498/commits/a9120301357384de52f74daf7da6ee92b1c3c120
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394386#pullrequestreview-2727783834
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes an issue where the title bar is permanently clobbered when
-you SSH into a remote NixOS system and then log out.  The solution is
-to reset the title bar upon logout.
----
- nixos/modules/programs/bash/bash.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/programs/bash/bash.nix b/nixos/modules/programs/bash/bash.nix
-index 6acbea562822..05b41ae619fc 100644
---- a/nixos/modules/programs/bash/bash.nix
-+++ b/nixos/modules/programs/bash/bash.nix
-@@ -112,7 +112,14 @@ in
-       };
- 
-       logout = lib.mkOption {
--        default = "";
-+        # Reset the title bar when logging out.  This protects against a remote
-+        # NixOS system clobbering your local terminal's title bar when you SSH
-+        # into the remote NixOS system and then log out.
-+        #
-+        # For more details, see: https://superuser.com/a/339946
-+        default = ''
-+          printf '\e]0;\a'
-+        '';
-         description = ''
-           Shell script code called during login bash shell logout.
-         '';
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>

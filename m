@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: add novmar to jitsi team
-Date: Sun, 30 Mar 2025 00:04:51 +0000
-Message-ID: <394436.merged.1743293091@nixpkgs.nixlore.dev>
-In-Reply-To: <394436@nixpkgs.nixlore.dev>
-References: <394436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] emacs: bump package-build used by melpaBuild
+Date: Sun, 30 Mar 2025 00:05:40 +0000
+Message-ID: <394260.r2727774071@nixpkgs.nixlore.dev>
+In-Reply-To: <394260@nixpkgs.nixlore.dev>
+References: <394260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394436
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394260#pullrequestreview-2727774071
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d4e525f22d6d9e75697350b421203f4dbfcee26.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

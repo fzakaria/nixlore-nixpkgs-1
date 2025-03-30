@@ -1,15 +1,15 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python39Packages.setuptools-scm: roll back tomli for < 3.11 support
-Date: Sun, 30 Mar 2025 12:12:07 +0000
-Message-ID: <393122.merged.1743336727@nixpkgs.nixlore.dev>
-In-Reply-To: <393122@nixpkgs.nixlore.dev>
-References: <393122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] yt-dlp: 2025.03.25 -> 2025.03.26
+Date: Sun, 30 Mar 2025 12:39:32 +0000
+Message-ID: <393439.merged.1743338372@nixpkgs.nixlore.dev>
+In-Reply-To: <393439@nixpkgs.nixlore.dev>
+References: <393439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393439
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db3a7aa6b1f84a87b4bdb8b0656b75678e2177ee.
+Merged into release-24.11 as aa33c43e83eda4816be0b764e1711f2488c2360e.

@@ -1,37 +1,76 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkstyle: 10.21.4 -> 10.22.0
-Date: Sun, 30 Mar 2025 14:31:07 +0000
-Message-ID: <394624.patch.8fb8f5f80afa@nixpkgs.nixlore.dev>
-In-Reply-To: <394624@nixpkgs.nixlore.dev>
-References: <394624@nixpkgs.nixlore.dev>
+Subject: pnpm.fetchDeps: doesn't work for cross compiling
+Date: Sun, 30 Mar 2025 14:38:55 +0000
+Message-ID: <394625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394624/commits/8fb8f5f80afadc2002c707c29b9e0e5eb7855160
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394625
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/checkstyle/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ch/checkstyle/package.nix b/pkgs/by-name/ch/checkstyle/package.nix
-index df835e51eb8d..aa1ddcf83d3b 100644
---- a/pkgs/by-name/ch/checkstyle/package.nix
-+++ b/pkgs/by-name/ch/checkstyle/package.nix
-@@ -1,12 +1,12 @@
- { lib, stdenvNoCC, fetchurl, makeBinaryWrapper, jre }:
- 
- stdenvNoCC.mkDerivation rec {
--  version = "10.21.4";
-+  version = "10.22.0";
-   pname = "checkstyle";
- 
-   src = fetchurl {
-     url = "https://github.com/checkstyle/checkstyle/releases/download/checkstyle-${version}/checkstyle-${version}-all.jar";
--    sha256 = "sha256-PB2U1uzIPgLf9YfJultrTsT+w4x6lY61h+/smyji8xg=";
-+    sha256 = "sha256-U6QpASgCKxv3NTFINkJ9Aey4E9Y089RY5X2TNhSlIOs=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+- Unstable (25.05)
+
+### Describe the bug
+
+Here https://github.com/NixOS/nixpkgs/blob/4ac82c1d5c627bb70f1403e32f2efff8f7c0cfc4/pkgs/development/tools/pnpm/generic.nix#L73 we must use a pnpm for the build system. Maybe `buildPackages.pnpm_${lib.versions.majorVersion version}` would work.
+
+### Steps to reproduce
+
+Try to cross-compile e.g. teleport. Fails with
+
+```
+/nix/store/iwgw4k4pqrsx2jlc03xvfj4nv938djha-pnpm-9.15.9/bin/pnpm: line 2: syntax error near unexpected token `('
+/nix/store/iwgw4k4pqrsx2jlc03xvfj4nv938djha-pnpm-9.15.9/bin/pnpm: line 2: `const [major, minor] = process.version.slice(1).split('.')'
+```
+(the script is executed as bash script, I think)
+
+### Expected behaviour
+
+works, or is marked as broken
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+x86_64-linux builder for aarch64-linux host
+
+### Notify maintainers
+
+@Scrumplex @gepbird 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/394625

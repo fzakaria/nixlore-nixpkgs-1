@@ -1,17 +1,15 @@
-From: "DataHearth" <DataHearth@users.noreply.github.com>
+From: "biodranik" <biodranik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spacedrive: 0.4.2 -> 0.4.3
-Date: Sun, 30 Mar 2025 10:37:44 +0000
-Message-ID: <394435.r2727859560@nixpkgs.nixlore.dev>
-In-Reply-To: <394435@nixpkgs.nixlore.dev>
-References: <394435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] cmake: 3.31.7 -> 4.1.1
+Date: Sun, 30 Mar 2025 11:05:52 +0000
+Message-ID: <394444.c2764504782@nixpkgs.nixlore.dev>
+In-Reply-To: <394444@nixpkgs.nixlore.dev>
+References: <394444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394435#pullrequestreview-2727859560
-X-GitHub-Login: DataHearth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444#issuecomment-2764504782
+X-GitHub-Login: biodranik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: DataHearth <DataHearth@users.noreply.github.com>
+@MisileLab thanks! Rebased onto staging, split commits, updated patches. PTAL

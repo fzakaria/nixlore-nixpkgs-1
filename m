@@ -1,12 +1,12 @@
 From: "gunbux" <gunbux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] aider-chat: add optional dependencies for help and browser support
-Date: Sun, 30 Mar 2025 14:05:49 +0000
-Message-ID: <393339.rc2020167701@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 14:07:33 +0000
+Message-ID: <393339.rc2020168003@nixpkgs.nixlore.dev>
 In-Reply-To: <393339.rc2018403890@nixpkgs.nixlore.dev>
 References: <393339@nixpkgs.nixlore.dev> <393339.rc2018403890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393339#discussion_r2020167701
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393339#discussion_r2020168003
 X-GitHub-Login: gunbux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,4 +21,18 @@ Content-Transfer-Encoding: 8bit
 > +  withHelp ? false,
 > +  withOptional ? false,
 
-You're right on this, and I was kind of confused why I didn't catch this when testing. I'm not really sure how pkgs/by-name/ai/aider works, so I could be wrong but it doesn't seem like this file is written as intended
+When I do 
+
+`nix build --expr 'with import ./. {}; aider-chat.withOptional { withBrowser = true; }' --impure`
+
+aider seems to build with the correct dependencies regardless of what we have in package.nix. I tried just replacing package.nix with:
+
+```nix
+{
+  python3Packages,
+}:
+
+  python3Packages.toPythonApplication python3Packages.aider-chat
+```
+
+and it builds just fine, making me believe these variables are completely redundant

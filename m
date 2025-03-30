@@ -1,33 +1,21 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "eduhoribe" <eduhoribe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Sun, 30 Mar 2025 16:12:52 +0000
-Message-ID: <392837.rc2020192828@nixpkgs.nixlore.dev>
-In-Reply-To: <392837.rc2020162171@nixpkgs.nixlore.dev>
-References: <392837@nixpkgs.nixlore.dev> <392837.rc2020162171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-24.11] orca-slicer: v2.3.0-rc -> v2.3.0
+Date: Sun, 30 Mar 2025 16:34:22 +0000
+Message-ID: <392957.c2764638303@nixpkgs.nixlore.dev>
+In-Reply-To: <392957@nixpkgs.nixlore.dev>
+References: <392957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2020192828
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392957#issuecomment-2764638303
+X-GitHub-Login: eduhoribe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-> @@ -0,0 +1,169 @@
-> [...]
-> +      ]
-> +      ++ lib.optionals cfg.xwayland.enable [
-> +        xwayland
-> +      ]
-> +      ++ lib.optionals config.services.flatpak.enable [
-> +        cosmic-store
-> +      ]
-> +    ) config.environment.cosmic.excludePackages;
+> Merged!
 
-> the "core" packages refer to packages necessary for the vanilla experience for a new user.
+Thanks!
 
-I meant the packages that are absolutely necessary to this DE to function (which has essentially no replacement). 
+> I don't think we should deviate from what is being done on master.
 
-> COSMIC is extremely modular by design
-
-in that case, allowing to exclude any package would not be a bad idea.
+I'll open a backport PR for `libnoise` then.

@@ -1,27 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "jboynyc" <jboynyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastcov: init at 1.16
-Date: Sat, 29 Mar 2025 23:50:31 +0000
-Message-ID: <393729.rc2020032294@nixpkgs.nixlore.dev>
-In-Reply-To: <393729.rc2019955708@nixpkgs.nixlore.dev>
-References: <393729@nixpkgs.nixlore.dev> <393729.rc2019955708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.textnets: 0.9.5 -> 0.10.3
+Date: Sun, 30 Mar 2025 00:08:04 +0000
+Message-ID: <393993.c2764299536@nixpkgs.nixlore.dev>
+In-Reply-To: <393993@nixpkgs.nixlore.dev>
+References: <393993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393729#discussion_r2020032294
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393993#issuecomment-2764299536
+X-GitHub-Login: jboynyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastcov/package.nix b/pkgs/by-name/fa/fastcov/package.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  postFixup = ''
-> +    substituteInPlace $out/bin/.fastcov-wrapped \
-> +      --replace-fail "default='gcov'" "default='${libgcc.out}/bin/gcov'"
-> +  '';
-> +
-> +  meta = {
-> +    description = "Massively parallelized gcov wrapper";
-> +    homepage = "https://github.com/RPGillespie6/fastcov";
+I think I see now what the issue is: #350784
 
-@ethancedwards8 Done.
+I will push a fix.

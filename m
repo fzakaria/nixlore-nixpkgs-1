@@ -1,10 +1,12 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sops: 3.9.4 -> 3.10.0
-Date: Sun, 30 Mar 2025 16:40:05 +0000
-Message-ID: <394664@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sops: 3.9.4 -> 3.10.0
+Date: Sun, 30 Mar 2025 16:40:06 +0000
+Message-ID: <394664.patch.d6dab712e4c5@nixpkgs.nixlore.dev>
+In-Reply-To: <394664@nixpkgs.nixlore.dev>
+References: <394664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394664
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394664/commits/d6dab712e4c50c24481dbed444b7198452a1ed72
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +16,47 @@ https://github.com/getsops/sops/releases/tag/v3.10.0
 
 Upstream bumped to Go 1.24 and dropped 1.22 support
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/by-name/so/sops/package.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394664
-base-commit: 96ccf0ddd6a42df0b76d3a0e8aeec682ec66c623
+diff --git a/pkgs/by-name/so/sops/package.nix b/pkgs/by-name/so/sops/package.nix
+index 0b34ee99df23..0bfc6df55978 100644
+--- a/pkgs/by-name/so/sops/package.nix
++++ b/pkgs/by-name/so/sops/package.nix
+@@ -1,29 +1,24 @@
+ {
+   lib,
+-  buildGo122Module,
++  buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
+   versionCheckHook,
+   nix-update-script,
+ }:
+ 
+-buildGo122Module rec {
++buildGoModule rec {
+   pname = "sops";
+-  version = "3.9.4";
++  version = "3.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "getsops";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-w2RMK1Fl/k8QXV68j0Kc6shtx4vQa07RCnpgHLM8c8Q=";
++    hash = "sha256-NOZvVL4b7+TVlB6iM4HJDa5PHOjvcN0BXDMOHmqg7lU=";
+   };
+ 
+-  vendorHash = "sha256-wxmSj3QaFChGE+/2my7Oe2mhprwi404izUxteecyggY=";
+-
+-  postPatch = ''
+-    substituteInPlace go.mod \
+-      --replace-fail "go 1.22" "go 1.22.7"
+-  '';
++  vendorHash = "sha256-I+iwimrNdKABZFP2etZTQJAXKigh+0g/Jhip86Cl5Rg=";
+ 
+   subPackages = [ "cmd/sops" ];
+ 

@@ -1,12 +1,12 @@
 From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.invoiceplane: migrate to runTest
-Date: Sun, 30 Mar 2025 18:45:13 +0000
-Message-ID: <394694.r2727980852@nixpkgs.nixlore.dev>
-In-Reply-To: <394694@nixpkgs.nixlore.dev>
-References: <394694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazelisk: doCheck = true
+Date: Sun, 30 Mar 2025 18:45:41 +0000
+Message-ID: <394633.r2727980963@nixpkgs.nixlore.dev>
+In-Reply-To: <394633@nixpkgs.nixlore.dev>
+References: <394633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394694#pullrequestreview-2727980852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394633#pullrequestreview-2727980963
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

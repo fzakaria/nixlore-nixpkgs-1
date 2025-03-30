@@ -1,40 +1,31 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] git: __structuredAttrs = true
-Date: Sun, 30 Mar 2025 17:03:45 +0000
-Message-ID: <394674.patch.318b8c61bdac@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] openjdk: __structuredAttrs = true
+Date: Sun, 30 Mar 2025 17:03:46 +0000
+Message-ID: <394674.patch.4f3fd5b70e2f@nixpkgs.nixlore.dev>
 In-Reply-To: <394674@nixpkgs.nixlore.dev>
 References: <394674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394674/commits/318b8c61bdacb3e5c190c5ab3a7acdfecf8cf8dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394674/commits/4f3fd5b70e2fb50670f11e1da9d6310dcaf3f667
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-needed for separateDebugInfo
+needed for separateDebugInfo = true
 ---
- pkgs/applications/version-management/git/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/openjdk/generic.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index 4064b1a29c8f..1d103f9ff165 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -94,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/compilers/openjdk/generic.nix b/pkgs/development/compilers/openjdk/generic.nix
+index f397a7c2105b..a6913dc9bdc8 100644
+--- a/pkgs/development/compilers/openjdk/generic.nix
++++ b/pkgs/development/compilers/openjdk/generic.nix
+@@ -428,6 +428,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildFlags = if atLeast17 then [ "images" ] else [ "all" ];
  
-   outputs = [ "out" ] ++ lib.optional withManual "doc";
    separateDebugInfo = true;
 +  __structuredAttrs = true;
  
-   hardeningDisable = [ "format" ];
- 
-@@ -165,7 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ];
- 
-   # required to support pthread_cancel()
--  NIX_LDFLAGS =
-+  env.NIX_LDFLAGS =
-     lib.optionalString (stdenv.cc.isGNU && stdenv.hostPlatform.libc == "glibc") "-lgcc_s"
-     + lib.optionalString (stdenv.hostPlatform.isFreeBSD) "-lthr";
- 
+   # -j flag is explicitly rejected by the build system:
+   #     Error: 'make -jN' is not supported, use 'make JOBS=N'

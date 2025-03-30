@@ -1,28 +1,23 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.fetchCargoTarball: drop
-Date: Sun, 30 Mar 2025 17:36:39 +0000
-Message-ID: <394012.rc2020214337@nixpkgs.nixlore.dev>
-In-Reply-To: <394012.rc2020205024@nixpkgs.nixlore.dev>
-References: <394012@nixpkgs.nixlore.dev> <394012.rc2020205024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pulumi: 3.156.0 -> 3.162.0
+Date: Sun, 30 Mar 2025 17:42:24 +0000
+Message-ID: <393740.c2764669873@nixpkgs.nixlore.dev>
+In-Reply-To: <393740@nixpkgs.nixlore.dev>
+References: <393740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394012#discussion_r2020214337
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393740#issuecomment-2764669873
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-> @@ -25,9 +25,12 @@
->    The `nixLog` function, which logs unconditionally, was also re-introduced and modified to prefix messages with the function name of the caller.
->    For more information, [see this PR](https://github.com/NixOS/nixpkgs/pull/370742).
->  
-> -- The `rustPlatform.fetchCargoTarball` function is deprecated, because it relied on `cargo vendor` not changing its output format to keep fixed-output derivation hashes the same, which is a Nix invariant, and Cargo 1.84.0 changed `cargo vendor`'s output format.
-> -  It should generally be replaced with `rustPlatform.fetchCargoVendor`, but `rustPlatform.importCargoLock` may also be appropriate in some circumstances.
-> -  `rustPlatform.buildRustPackage` users must set `useFetchCargoVendor` to `true` and regenerate the `cargoHash`.
-> +- Rust packages will need to regenerate their `cargoHash`.
-> +  Cargo 1.84.0 changed the format of `cargo vendor` output, which invalidated all existing `rustPlatform.fetchCargoTarball` hashes.
+> It’s not obvious to me how to apply [experimental-update-script-combinators](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/combinators.nix) here. I assume a sequence of `nix-update-script` followed by `update-source-version --ignore-same-version` for `pulumiPackages.pulumi-{go,nodejs,python}`?
 
-In a literal sense, the hashes were previously valid and are no longer. I agree that there could potentially be confusion with the specific sense of cache invalidation (which is an operation you perform when the underlying result changes, making the cache entry no longer valid), but I’m hoping the context here makes it clear?
+I have zero experience with them either, so far - but I have a feeling that they are made for stuff like this, so I'm hoping those could help :)
 
-I don’t object to “broke” here if you have a strong opinion, though.
+I looked for another `buildGoModule` case and I found this:
+
+https://github.com/NixOS/nixpkgs/blob/1a6a48584a86527c299cd91f14f09e2af430ab1a/pkgs/by-name/mo/mozillavpn/package.nix#L109-L115
+
+This seems very similar, except that it's in the same file. But I think this should work here, too, right?

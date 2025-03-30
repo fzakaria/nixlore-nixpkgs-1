@@ -1,15 +1,15 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "Patryk27" <Patryk27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: nodePackages_latest.cdktf-cli
-Date: Thu, 20 Mar 2025 20:18:32 +0000
-Message-ID: <354841.c2741569437@nixpkgs.nixlore.dev>
-In-Reply-To: <354841@nixpkgs.nixlore.dev>
-References: <354841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clang-tools: Improve wrapper script, add tests
+Date: Sun, 30 Mar 2025 15:54:34 +0000
+Message-ID: <354755.c2764623616@nixpkgs.nixlore.dev>
+In-Reply-To: <354755@nixpkgs.nixlore.dev>
+References: <354755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/354841#issuecomment-2741569437
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354755#issuecomment-2764623616
+X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-added the darwin topic since it seems like the package builds on v0.20.11 in amd64 at least using nixOS
+Ping, @Ericson2314 maybe? Not sure who's got merging rights 👀

@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] astal.io: 0-unstable-2025-03-17 -> 0-unstable-2025-03-21
-Date: Sun, 30 Mar 2025 00:03:14 +0000
-Message-ID: <394480.patch.4643643b2d4e@nixpkgs.nixlore.dev>
-In-Reply-To: <394480@nixpkgs.nixlore.dev>
-References: <394480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] teleport_16: 16.4.18 -> 16.5.0; teleport_17: 17.4.0 -> 17.4.1
+Date: Sun, 30 Mar 2025 00:04:16 +0000
+Message-ID: <394386.r2727773923@nixpkgs.nixlore.dev>
+In-Reply-To: <394386@nixpkgs.nixlore.dev>
+References: <394386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394480/commits/4643643b2d4e089b0ac0db61856c0c6062edecb0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394386#pullrequestreview-2727773923
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/astal/buildAstalModule.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/libraries/astal/buildAstalModule.nix b/pkgs/development/libraries/astal/buildAstalModule.nix
-index 4a3e148212d2..5ef28e83396b 100644
---- a/pkgs/development/libraries/astal/buildAstalModule.nix
-+++ b/pkgs/development/libraries/astal/buildAstalModule.nix
-@@ -39,7 +39,7 @@ let
-       cleanArgs args
-       // {
-         pname = "astal-${name}";
--        version = "0-unstable-2025-03-17";
-+        version = "0-unstable-2025-03-21";
- 
-         __structuredAttrs = true;
-         strictDeps = true;
-@@ -47,8 +47,8 @@ let
-         src = fetchFromGitHub {
-           owner = "Aylur";
-           repo = "astal";
--          rev = "e5a8e3b60e41d06450284baf7008abe4ac27a53d";
--          hash = "sha256-8gWNDDVS7TqLiS+eR1XhfMHBeknmTzLQ3ItB40OK3p0=";
-+          rev = "dc0e5d37abe9424c53dcbd2506a4886ffee6296e";
-+          hash = "sha256-5WgfJAeBpxiKbTR/gJvxrGYfqQRge5aUDcGKmU1YZ1Q=";
-         };
- 
-         sourceRoot = "${finalAttrs.src.name}/${sourceRoot}";
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

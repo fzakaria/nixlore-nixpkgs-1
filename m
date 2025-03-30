@@ -1,51 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] element-{web,desktop}: 1.11.95 -> 1.11.96
-Date: Sun, 30 Mar 2025 17:21:15 +0000
-Message-ID: <394671.c2764655659@nixpkgs.nixlore.dev>
-In-Reply-To: <394671@nixpkgs.nixlore.dev>
-References: <394671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aider-chat: 0.75.2 -> 0.80.0
+Date: Sun, 30 Mar 2025 17:21:39 +0000
+Message-ID: <394651.rc2020204821@nixpkgs.nixlore.dev>
+In-Reply-To: <394651.patch.4596c6380193@nixpkgs.nixlore.dev>
+References: <394651@nixpkgs.nixlore.dev> <394651.patch.4596c6380193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394671#issuecomment-2764655659
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394651#discussion_r2020204821
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/grep-ast/default.nix b/pkgs/development/python-modules/grep-ast/default.nix
+> @@ -4,30 +4,33 @@
+> [...]
+>    setuptools,
+> -  tree-sitter-languages,
+> +  tree-sitter-language-pack,
+>  }:
+>  
+> -buildPythonPackage rec {
+> +let
+> +  version = "0.8.1";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394671`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- element-desktop
-- element-web (element-web-unwrapped)
+Why are you extracting this value to a let block?

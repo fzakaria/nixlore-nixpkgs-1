@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ultralytics; 8.3.94 -> 8.3.99
-Date: Sun, 30 Mar 2025 20:33:37 +0000
-Message-ID: <393958.merged.1743366817@nixpkgs.nixlore.dev>
-In-Reply-To: <393958@nixpkgs.nixlore.dev>
-References: <393958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.11] signal-desktop{x86_64-linux; aarch64-linux; darwin}: 7.46.0 -> 7.47.0
+Date: Sun, 30 Mar 2025 20:37:31 +0000
+Message-ID: <393801.r2728001590@nixpkgs.nixlore.dev>
+In-Reply-To: <393801@nixpkgs.nixlore.dev>
+References: <393801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393958
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393801#pullrequestreview-2728001590
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9ccb4b4245696a98a30a8d7e28e7c6ac1892c397.
+Approved.
+
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

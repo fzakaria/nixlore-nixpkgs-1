@@ -1,40 +1,91 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] guile-reader: fix the build with GCC14
-Date: Sun, 30 Mar 2025 17:59:09 +0000
-Message-ID: <394687.patch.2dfdbc1d423d@nixpkgs.nixlore.dev>
-In-Reply-To: <394687@nixpkgs.nixlore.dev>
-References: <394687@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] go-crx3: 1.5.1 -> 1.6.0, add versionCheckHook
+Date: Sun, 30 Mar 2025 18:03:01 +0000
+Message-ID: <394684.c2764677622@nixpkgs.nixlore.dev>
+In-Reply-To: <394684@nixpkgs.nixlore.dev>
+References: <394684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394687/commits/2dfdbc1d423d31c8b9ef1b963ec84408852a3298
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394684#issuecomment-2764677622
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/guile-reader/package.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/gu/guile-reader/package.nix b/pkgs/by-name/gu/guile-reader/package.nix
-index 1f2dae51f886..8dc4a06fe080 100644
---- a/pkgs/by-name/gu/guile-reader/package.nix
-+++ b/pkgs/by-name/gu/guile-reader/package.nix
-@@ -28,13 +28,10 @@ stdenv.mkDerivation rec {
-     libffi
-   ];
- 
--  env =
--    {
--      GUILE_SITE = "${guile-lib}/${guile.siteDir}";
--    }
--    // lib.optionalAttrs stdenv.cc.isClang {
--      NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
--    };
-+  env = {
-+    GUILE_SITE = "${guile-lib}/${guile.siteDir}";
-+    NIX_CFLAGS_COMPILE = "-Wno-error=implicit-function-declaration";
-+  };
- 
-   configureFlags = [ "--with-guilemoduledir=$(out)/${guile.siteDir}" ];
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 394684`
+
+Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14158529118
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-394684-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/c81kksrxbbrzd03kw4xjhdxcz2cvgg5j-go-crx3-1.6.0
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-394684-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/1py0349q27hsr6dvi0sr3vvswgm8v4p0-go-crx3-1.6.0
+```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-394684-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/3fb6dg6fq0ljii4c0y6s3ck401dj2bl2-go-crx3-1.6.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-394684-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
+  ' \
+  /nix/store/bydmckpbm74hbggn1sjbwqijw4nmi8l2-go-crx3-1.6.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-crx3
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- go-crx3
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- go-crx3
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- go-crx3

@@ -1,30 +1,27 @@
-From: "Ramblurr" <Ramblurr@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 0.2.54 -> 0.2.56
-Date: Sun, 30 Mar 2025 11:46:03 +0000
-Message-ID: <393796.r2727877141@nixpkgs.nixlore.dev>
-In-Reply-To: <393796@nixpkgs.nixlore.dev>
-References: <393796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/postgrest: init module
+Date: Sun, 30 Mar 2025 11:47:16 +0000
+Message-ID: <394041.rc2020135510@nixpkgs.nixlore.dev>
+In-Reply-To: <394041.rc2019374710@nixpkgs.nixlore.dev>
+References: <394041@nixpkgs.nixlore.dev> <394041.rc2019374710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393796#pullrequestreview-2727877141
-X-GitHub-Login: Ramblurr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394041#discussion_r2020135510
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/databases/postgrest.nix b/nixos/modules/services/databases/postgrest.nix
+> @@ -0,0 +1,258 @@
+> [...]
+> +        ''
+> +        + lib.optionalString (cfg.jwtSecretFile != null) ''
+> +          export PGRST_JWT_SECRET="@$CREDENTIALS_DIRECTORY/jwt_secret"
+> +        ''
+> +        + ''
+> +          exec ${lib.getExe pkgs.postgrest} ${configFile}
+> +        '';
+> +    };
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393796`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- claude-code
-
-Reviewed-by: Ramblurr <Ramblurr@users.noreply.github.com>
+Using `Environment` and PG's `passfile`. Still have to `cp` the passfile to a different location in `script` to avoid the systemd regression, but I like it overall.

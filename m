@@ -1,50 +1,64 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mapnik: 4.0.5 -> 4.0.7
-Date: Sun, 30 Mar 2025 17:35:11 +0000
-Message-ID: <394681@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mapnik: 4.0.5 -> 4.0.7
+Date: Sun, 30 Mar 2025 17:35:12 +0000
+Message-ID: <394681.patch.729c55e7cca1@nixpkgs.nixlore.dev>
+In-Reply-To: <394681@nixpkgs.nixlore.dev>
+References: <394681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394681/commits/729c55e7cca13544804184f45168cda3df24260d
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@hummeltech's PR https://github.com/mapnik/mapnik/pull/4500 to fix darwin builds has made its way into the 4.0.7 release.
-
-This PR updates the `mapnik` package and removes the `badPlatforms` field (and swaps `--replace` with `--replace-fail` during patching).
-
-Supersedes / Closes https://github.com/NixOS/nixpkgs/pull/389789.
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Fixes build for darwin (and all platforms using libc++ >= 19)
 ---
+ pkgs/development/libraries/mapnik/default.nix | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394681
-base-commit: 6d92d0f6c16037c58c4ed37625cb42f196cfaad4
+diff --git a/pkgs/development/libraries/mapnik/default.nix b/pkgs/development/libraries/mapnik/default.nix
+index 5ac9522155f1..4769eb7ed11d 100644
+--- a/pkgs/development/libraries/mapnik/default.nix
++++ b/pkgs/development/libraries/mapnik/default.nix
+@@ -29,13 +29,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mapnik";
+-  version = "4.0.5";
++  version = "4.0.7";
+ 
+   src = fetchFromGitHub {
+     owner = "mapnik";
+     repo = "mapnik";
+     rev = "v${version}";
+-    hash = "sha256-pReoyMdu8RYrberKcwGw0DKmkxVRJezZYcPAM/UAn6o=";
++    hash = "sha256-gJktRWcJiSGxxjvWFt+Kl9d7g+TOSPk2PfGP0LIVxt4=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -43,7 +43,7 @@ stdenv.mkDerivation rec {
+ 
+   postPatch = ''
+     substituteInPlace configure \
+-      --replace '$PYTHON scons/scons.py' ${buildPackages.scons}/bin/scons
++      --replace-fail '$PYTHON scons/scons.py' ${buildPackages.scons}/bin/scons
+     rm -r scons
+     # Remove bundled 'sparsehash' directory in favor of 'sparsehash' package
+     rm -r deps/mapnik/sparsehash
+@@ -134,15 +134,5 @@ stdenv.mkDerivation rec {
+       ];
+     license = licenses.lgpl21Plus;
+     platforms = platforms.all;
+-
+-    # 29-03-2025: On darwin, the libc++ standard library is used to compile C++ programs.
+-    # 29-03-2025: Since the base template for `std::char_traits` was removed in LLVM 19,
+-    # 29-03-2025: usages of `boost::u32regex` will no longer compile.
+-    # 29-03-2025: Linux builds do not fail as they use libstdc++, which has not removed
+-    # 29-03-2025: such `std::char_trait` declarations.
+-    #
+-    # 29-03-2025: See https://github.com/mapnik/mapnik/issues/4499 for more information
+-    # 29-03-2025: and a Minimal Reproducible Example.
+-    badPlatforms = platforms.darwin;
+   };
+ }

@@ -1,15 +1,20 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.google-genai: 1.6.0 -> 1.8.0
-Date: Sun, 30 Mar 2025 05:56:53 +0000
-Message-ID: <394393.merged.1743314213@nixpkgs.nixlore.dev>
-In-Reply-To: <394393@nixpkgs.nixlore.dev>
-References: <394393@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] immich: 1.129.0 -> 1.130.3
+Date: Sun, 30 Mar 2025 06:02:55 +0000
+Message-ID: <394534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394393
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394534
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a87140afdf6c7301f6a28cfb48de68fa3092e87a.
+Bot-based backport to `release-24.11`, triggered by a label in #393108.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394534
+base-commit: b9c20f02b5c6e5ef418767eac59c2655d18419f0

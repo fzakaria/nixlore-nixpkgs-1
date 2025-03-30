@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "savyajha" <savyajha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bino3d: 2.4 -> 2.5
-Date: Sat, 29 Mar 2025 21:28:28 +0000
-Message-ID: <389154.merged.1743283708@nixpkgs.nixlore.dev>
-In-Reply-To: <389154@nixpkgs.nixlore.dev>
-References: <389154@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bookstack: 24.12.1 -> 25.05.1, nixos/bookstack: refactor, nixosTests.bookstack: init
+Date: Sun, 30 Mar 2025 04:34:34 +0000
+Message-ID: <389071.c2764380238@nixpkgs.nixlore.dev>
+In-Reply-To: <389071@nixpkgs.nixlore.dev>
+References: <389071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389154
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389071#issuecomment-2764380238
+X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a94ed39ee7c60df42e2c800655284b540eacdf83.
+@piotrkwiecinski Made the change!

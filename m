@@ -1,37 +1,25 @@
-From: "louseifert" <louseifert@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: obs-studio: Browser support broken
-Date: Sun, 30 Mar 2025 02:58:30 +0000
-Message-ID: <393177.c2764355555@nixpkgs.nixlore.dev>
-In-Reply-To: <393177@nixpkgs.nixlore.dev>
-References: <393177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.lze: 0.10.0 -> 0.11.0
+Date: Sun, 30 Mar 2025 03:18:32 +0000
+Message-ID: <393088.c2764361488@nixpkgs.nixlore.dev>
+In-Reply-To: <393088@nixpkgs.nixlore.dev>
+References: <393088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393177#issuecomment-2764355555
-X-GitHub-Login: louseifert
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393088#issuecomment-2764361488
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am not affiliated with this project in any way other then I happened upon this while looking for a bug that I submitted to add more information, and I use obs on NixOS so far it has worked very well for me. 
+> Does the nixpkgs plugin updater run for this now?
+> 
+> Does the new updater work?
+> 
+> Do I have to do this anymore?
+> 
+> Edit: Nope this needs to be updated with luarocks-packages-updater, which may or may not work idk yet.
+> 
+> Edit 2: luarocks-packages-updater deletes most of the plugins. Im going to go ahead and not do that.
 
-Is your browser installed through the Programs.browsername.enable=true; method? Or through the packages method?
-also if you are just looking to display a browser page you can go to add a source, then screen sharing, in the screen sharing you can click the windows tab and select your browser window. Then you have the ability to change where your browser is pointing. (as a work around if there isn't some feature I don't know you are using.)
-
-This works on my system, On the positive side, you can take your configuration back to this version as a work around right?  (I promise I am not being glib if it seems like it) 
-
- 
-
-OBS: 30.2.3
-Operating System: NixOS 24.11(unstable) 
-KDE Plasma Version: 6.2.5
-KDE Frameworks Version: 6.8.0
-Qt Version: 6.8.2
-Kernel Version: 6.6.83 (64-bit)
-Graphics Platform: Wayland
-Processors: 24 × Intel® Xeon® CPU E5-2697 v2 @ 2.70GHz
-Memory: 62.7 GiB of RAM
-Graphics Processor: NVIDIA GeForce GTX 
-
-So if there is a bug it was introduced after this version of OBS or NixOS
-
-![Image](https://github.com/user-attachments/assets/47d8438e-4ef0-49d9-bc87-8a221dfd2a7b)
+Yeah, the updater was having issues with crashing out and not updating stuff so a stop gap fix was to let it skip failures updating, but it doesn't properly retain old plugin information so it doesn't include it in the generated update. Haven't had any time to fix it up so just revert those deletions during batch updates..

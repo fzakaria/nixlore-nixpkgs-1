@@ -1,13 +1,13 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
-Date: Sun, 30 Mar 2025 14:09:49 +0000
-Message-ID: <392837.rc2020168527@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 15:40:31 +0000
+Message-ID: <392837.rc2020186725@nixpkgs.nixlore.dev>
 In-Reply-To: <392837.rc2020162171@nixpkgs.nixlore.dev>
 References: <392837@nixpkgs.nixlore.dev> <392837.rc2020162171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2020168527
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#discussion_r2020186725
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      ]
 > +    ) config.environment.cosmic.excludePackages;
 
-I don't think we should allow core packages to be excluded personally.
+I'm actually thinking of removing the excludePackages option for the moment. The primary reason (for me, at least) to get this module merged is to test the packages themselves. Unless we are sure that we are properly packaging the packages, we don't want to bring in another variable (the module).

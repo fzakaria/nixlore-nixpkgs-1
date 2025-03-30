@@ -1,23 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "collares" <collares@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.kanboard: migrate to runTest
-Date: Sun, 30 Mar 2025 18:37:21 +0000
-Message-ID: <393333.rc2020225488@nixpkgs.nixlore.dev>
-In-Reply-To: <393333.rc2020220456@nixpkgs.nixlore.dev>
-References: <393333@nixpkgs.nixlore.dev> <393333.rc2020220456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sage: 10.5 -> 10.6.rc1
+Date: Sun, 30 Mar 2025 18:51:11 +0000
+Message-ID: <393143.merged.1743360671@nixpkgs.nixlore.dev>
+In-Reply-To: <393143@nixpkgs.nixlore.dev>
+References: <393143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393333#discussion_r2020225488
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393143
+X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -592,7 +592,7 @@ in {
->    jotta-cli = handleTest ./jotta-cli.nix {};
->    k3s = handleTest ./k3s {};
->    kafka = handleTest ./kafka.nix {};
-> -  kanboard = handleTest ./web-apps/kanboard.nix {};
-> +  kanboard = runTest ./web-apps/kanboard.nix ;
-
-Good point, but maybe `all-tests` hasn't been formatted.
+Merged into master as 816a772c6eb42f277c2e03b218063e344ea89a75.

@@ -1,19 +1,19 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.13.6 -> 2.14.0
-Date: Sun, 30 Mar 2025 09:39:34 +0000
-Message-ID: <394517.c2764474587@nixpkgs.nixlore.dev>
-In-Reply-To: <394517@nixpkgs.nixlore.dev>
-References: <394517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: set rundir deterministically for reproducible builds
+Date: Sun, 30 Mar 2025 09:41:52 +0000
+Message-ID: <394335.c2764475443@nixpkgs.nixlore.dev>
+In-Reply-To: <394335@nixpkgs.nixlore.dev>
+References: <394335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394517#issuecomment-2764474587
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394335#issuecomment-2764475443
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-soname bumped from `libxml2.so.2` to `libxml2.so.16`, it should be updated here:
+> While I agree with the reproducible build effort, isn't this change going to break darwin/BSD platforms, given the upstream code comment `darwin and BSDs do not have /run, maybe others`?
 
-https://github.com/NixOS/nixpkgs/blob/36d52c743d24ddd2c9b6f7162f9bd6f320621552/pkgs/applications/editors/vscode/extensions/ms-dotnettools.csdevkit/default.nix#L45
+hmm... thinking about this now, that was the reason for the check in the first place 🤔. I would have said we should create it if it doesn't exists but both /run and /var/run are system-managed. How can we then achieve reproducibility in this case @raboof, @bjornfor any ideas 🤔 
 
-Did not review it further so far.
+Please forgive my many questions, I'm learning as I go.

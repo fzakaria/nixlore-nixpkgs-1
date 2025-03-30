@@ -1,23 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.clang: refactor
-Date: Sun, 30 Mar 2025 13:35:50 +0000
-Message-ID: <394532.rc2020160141@nixpkgs.nixlore.dev>
-In-Reply-To: <394532.rc2020106539@nixpkgs.nixlore.dev>
-References: <394532@nixpkgs.nixlore.dev> <394532.rc2020106539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] siyuan: 3.1.25 -> 3.1.26
+Date: Sun, 30 Mar 2025 13:38:38 +0000
+Message-ID: <394553.r2727907168@nixpkgs.nixlore.dev>
+In-Reply-To: <394553@nixpkgs.nixlore.dev>
+References: <394553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394532#discussion_r2020160141
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394553#pullrequestreview-2727907168
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-> @@ -43,14 +43,13 @@ let
->          # https://reviews.llvm.org/D51899
->          (getVersionFile "clang/gnu-install-dirs.patch")
->        ]
-> -      ++ lib.optionals (lib.versionOlder release_version "20") [
-> +      ++ lib.optional (lib.versionOlder release_version "20")
+Approved.
 
-Dropped
+Tested on linux-x86_64
+
+Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>

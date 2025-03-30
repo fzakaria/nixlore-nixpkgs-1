@@ -1,17 +1,31 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
-Date: Thu, 27 Mar 2025 11:47:10 +0000
-Message-ID: <367406.c2757752216@nixpkgs.nixlore.dev>
-In-Reply-To: <367406@nixpkgs.nixlore.dev>
-References: <367406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soarca: init at 1.1.0-beta-1-unstable-2024-12-19
+Date: Sun, 30 Mar 2025 20:11:57 +0000
+Message-ID: <367485.rc2020242581@nixpkgs.nixlore.dev>
+In-Reply-To: <367485.patch.05ec7abf6fc9@nixpkgs.nixlore.dev>
+References: <367485@nixpkgs.nixlore.dev> <367485.patch.05ec7abf6fc9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2757752216
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367485#discussion_r2020242581
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is rebased and updated. I had to add back an override for freeimage in `all-packages.nix`.
+> diff --git a/nixos/modules/services/security/soarca.nix b/nixos/modules/services/security/soarca.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  ...
+> +}:
+> +
+> +let
+> +  cfg = config.services.soarca;
 
- Please review again :-)
+```suggestion
+  cfg = config.services.soarca;
+  
+  settingsFormat = pkgs.formats.keyValue { };
+```

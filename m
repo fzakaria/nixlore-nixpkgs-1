@@ -1,13 +1,13 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixosTests.kanboard: migrate to runTest
-Date: Sun, 30 Mar 2025 18:31:41 +0000
-Message-ID: <393333.rc2020224548@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 18:37:21 +0000
+Message-ID: <393333.rc2020225488@nixpkgs.nixlore.dev>
 In-Reply-To: <393333.rc2020220456@nixpkgs.nixlore.dev>
 References: <393333@nixpkgs.nixlore.dev> <393333.rc2020220456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393333#discussion_r2020224548
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393333#discussion_r2020225488
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  kanboard = handleTest ./web-apps/kanboard.nix {};
 > +  kanboard = runTest ./web-apps/kanboard.nix ;
 
-It's interesting that formatter didn't catch it.
+Good point, but maybe `all-tests` hasn't been formatted.

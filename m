@@ -1,15 +1,26 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdk-sdk: 0.31.0 -> 0.32.0
-Date: Sun, 30 Mar 2025 11:42:14 +0000
-Message-ID: <392099.merged.1743334934@nixpkgs.nixlore.dev>
-In-Reply-To: <392099@nixpkgs.nixlore.dev>
-References: <392099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fcron: 3.3.3 -> 3.4.0
+Date: Sun, 30 Mar 2025 11:57:03 +0000
+Message-ID: <392365.c2764523702@nixpkgs.nixlore.dev>
+In-Reply-To: <392365@nixpkgs.nixlore.dev>
+References: <392365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392365#issuecomment-2764523702
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3329453f7164719d4f7387d80d703dd0df5d1da4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 392365`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fcron

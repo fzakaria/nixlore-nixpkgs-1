@@ -1,12 +1,12 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jan: 0.5.15 -> 0.5.16
-Date: Sun, 30 Mar 2025 08:45:00 +0000
-Message-ID: <392655.c2764454526@nixpkgs.nixlore.dev>
-In-Reply-To: <392655@nixpkgs.nixlore.dev>
-References: <392655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stackql: 0.6.95 -> 0.7.131
+Date: Sun, 30 Mar 2025 08:50:36 +0000
+Message-ID: <392664.c2764456423@nixpkgs.nixlore.dev>
+In-Reply-To: <392664@nixpkgs.nixlore.dev>
+References: <392664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392655#issuecomment-2764454526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392664#issuecomment-2764456423
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 392655`
+Command: `nixpkgs-review pr 392664`
 
 ---
-### `aarch64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- jan
+- stackql

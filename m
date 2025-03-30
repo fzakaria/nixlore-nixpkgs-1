@@ -1,48 +1,48 @@
 From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] authenticator: 4.5.0 -> 4.6.0
-Date: Sun, 30 Mar 2025 19:13:11 +0000
-Message-ID: <394705.patch.e39b5d7914ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] authenticator: 4.6.0 -> 4.6.2
+Date: Sun, 30 Mar 2025 19:13:12 +0000
+Message-ID: <394705.patch.36bc96da9fa2@nixpkgs.nixlore.dev>
 In-Reply-To: <394705@nixpkgs.nixlore.dev>
 References: <394705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394705/commits/e39b5d7914eee9819bf9c15f1d696ebb0c848b63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394705/commits/36bc96da9fa2b7931f8839cc8e15536bdfff461b
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0ab65c18073e309c51cb8bc3faefe5946350b4b)
+Diff: https://gitlab.gnome.org/World/Authenticator/-/compare/4.6.0..4.6.2
+(cherry picked from commit c0f55b6a07ed24c626b74af726b45998d1e4e48f)
 ---
- pkgs/by-name/au/authenticator/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/au/authenticator/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/au/authenticator/package.nix b/pkgs/by-name/au/authenticator/package.nix
-index 8a4779d649a0..f8a6075545b5 100644
+index f8a6075545b5..05e94ca580f3 100644
 --- a/pkgs/by-name/au/authenticator/package.nix
 +++ b/pkgs/by-name/au/authenticator/package.nix
 @@ -25,20 +25,20 @@
  
  stdenv.mkDerivation rec {
    pname = "authenticator";
--  version = "4.5.0";
-+  version = "4.6.0";
+-  version = "4.6.0";
++  version = "4.6.2";
  
    src = fetchFromGitLab {
      domain = "gitlab.gnome.org";
      owner = "World";
      repo = "Authenticator";
      rev = version;
--    hash = "sha256-g4+ntBuAEH9sj61CiS5t95nMfCgaWJTgiwRXtwrUTs0=";
-+    hash = "sha256-Kq/J/1+ROibR6NjfH/g760/CT4DZg1hIcsXQ4MHzrDc=";
+-    hash = "sha256-Kq/J/1+ROibR6NjfH/g760/CT4DZg1hIcsXQ4MHzrDc=";
++    hash = "sha256-UvHIVUed4rxmjliaZ7jnwCjiHyvUDihoJyG3G+fYtow=";
    };
  
--  cargoDeps = rustPlatform.fetchCargoTarball {
-+  cargoDeps = rustPlatform.fetchCargoVendor {
+   cargoDeps = rustPlatform.fetchCargoVendor {
      inherit src;
      name = "${pname}-${version}";
--    hash = "sha256-XNAC1eA+11gAvMRu95huRM+YHdsrg5Sqpzb6F3Rgu5U=";
-+    hash = "sha256-SQDr4jdCZzuizYWwJ5crrunqN8O2bCUv5gIslBduAZY=";
+-    hash = "sha256-SQDr4jdCZzuizYWwJ5crrunqN8O2bCUv5gIslBduAZY=";
++    hash = "sha256-iOIGm3egVtVM6Eb3W5/ys9nQV5so0dnv2ZODjQwrVyw=";
    };
  
    preFixup = ''

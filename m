@@ -1,19 +1,20 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termscp: 0.16.1 -> 0.17.0
-Date: Sun, 30 Mar 2025 21:16:59 +0000
-Message-ID: <394713.r2728010285@nixpkgs.nixlore.dev>
-In-Reply-To: <394713@nixpkgs.nixlore.dev>
-References: <394713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.nifty8: 8.5.6 -> 8.5.7
+Date: Sun, 30 Mar 2025 21:17:19 +0000
+Message-ID: <394728.c2764749971@nixpkgs.nixlore.dev>
+In-Reply-To: <394728@nixpkgs.nixlore.dev>
+References: <394728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394713#pullrequestreview-2728010285
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394728#issuecomment-2764749971
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Just add the links. Here it would be:
+```
+Diff: https://github.com/NIFTy-PPL/NIFTy/compare/v8.5.6...v8.5.7
 
-Tested the binary on x86_64-linux, changes look good!
-
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+Changelog: https://github.com/NIFTy-PPL/NIFTy/blob/v8.5.7/ChangeLog.md
+```

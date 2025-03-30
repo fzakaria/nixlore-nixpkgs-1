@@ -1,202 +1,103 @@
-From: "Ilya-JBR" <Ilya-JBR@users.noreply.github.com>
+From: "notalltim" <notalltim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: kdePackages.kio-admin: acting as an administrator in dolphin doesn't work anymore
-Date: Sun, 30 Mar 2025 06:47:54 +0000
-Message-ID: <394540@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3: Fixing excessive memory usage for overriden python in cross-compile
+Date: Sun, 30 Mar 2025 06:50:43 +0000
+Message-ID: <394541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394540
-X-GitHub-Login: Ilya-JBR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394541
+X-GitHub-Login: notalltim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+An attempt to address #338231. The current release of nixpkgs takes over 20GB of memory to evaluate python when the interpreter is overriden. This adds memoization to the spliced python packages to avoid evaluating all the commbinations of overrides.
 
-- Unstable (25.05)
-
-### Describe the bug
-
-When trying to act as administrator in dolphin the following error pops up
-
-Unable to create KIO worker. The KIO worker for protocol “admin” in /nix/store/gjgfsijgsy59gmrb0hgmhwmg33rfqvw4-kio-admin-24.12.3/lib/qt-6/plugins/kf6/kio/admin.so was not loaded because all KIO workers which are located outside of /nix/store/qqcv46w2fyz31zcy4c5gwsxsnhqwvdvq-kio-6.12.0/lib/qt-6/plugins/kf6/kio/ and ask for elevated privileges are considered insecure
-
-### Steps to reproduce
-
-1. open dolphin
-2. click on "view" in the menu bar
-3. click on "act as administrator"
-
-### Expected behaviour
-
-to be able to act as a administrator and get no errors.
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/74d6cd8d-eb05-4e59-b0fb-858c21f824a2)
-
-### Relevant log output
-
-```console
-
+Tested with
+`command time -v nix-build ./. -A pkgsCross.aarch64-multiplatform.home-assistant`
+**Before (22.176272GB)**
 ```
-
-### Additional context
-
-/// collapse-code
-``` nix
-
-{ pkgs, ... }:
-{
-  imports = [
-    ./SDDM.nix
-  ];
-  services = {
-
-    desktopManager.plasma6.enable = true;
-    # Enable the KDE Plasma Desktop Environment.
-    displayManager = {
-      sddm = {
-        enable = true;
-        wayland.enable = true;
-        enableHidpi = true;
-        autoNumlock = true;
-      };
-    };
-
-  };
-
-  systemd = {
-    # Global crash handler for drkonqi
-    coredump.enable = true;
-
-    user.services.polkit-kde-authentication-agent-1 = {
-      description = "polkit-kde-authentication-agent-1";
-      wantedBy = [ "graphical-session.target" ];
-      wants = [ "graphical-session.target" ];
-      after = [ "graphical-session.target" ];
-      serviceConfig = {
-        Type = "simple";
-        ExecStart = "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1";
-        Restart = "on-failure";
-        RestartSec = 1;
-        TimeoutStopSec = 10;
-      };
-    };
-  };
-
-  users.users.allen = {
-    packages = with pkgs; [
-      kdePackages.akregator
-      kdePackages.breeze
-      kdePackages.breeze-gtk
-      kdePackages.libkdcraw
-      kdePackages.kcron
-      kdePackages.discover
-      kdePackages.qtgraphs
-      kdePackages.libksysguard
-      kdePackages.plasma-vault
-      libxcrypt
-      cryfs
-      kdePackages.qtwebengine
-      kdePackages.kservice
-      kdePackages.plasma-disks
-      kdePackages.baloo-widgets
-      kdePackages.dolphin-plugins
-      kdePackages.drkonqi
-      kdePackages.filelight
-      kdePackages.flatpak-kcm
-      kdePackages.krecorder
-      kdePackages.kcolorchooser
-      kdePackages.ksystemlog
-      kdePackages.kdesu
-      kdePackages.plasma-browser-integration
-      kdePackages.kde-cli-tools
-      # libsForQt5.kde-cli-tools
-      kdePackages.kaccounts-integration
-      kdePackages.kaccounts-providers
-      kdePackages.kalk
-      kdePackages.kpipewire
-      kdePackages.kate
-      kdePackages.kclock
-      kdePackages.kdeconnect-kde
-      kdePackages.kdegraphics-thumbnailers
-      kdePackages.ffmpegthumbs
-      # kdePackages.kamoso
-      kdePackages.plasma-welcome
-      kdePackages.kolourpaint
-      kdePackages.kde-inotify-survey
-      kdePackages.kdenetwork-filesharing
-      kdePackages.kimageformats
-      kdePackages.kio-admin
-      kdePackages.kio-extras
-      kdePackages.kio-fuse
-      kdePackages.kio-gdrive
-      kdePackages.kpmcore
-      kdePackages.kweather
-      # stable.kdePackages.marble
-      kdePackages.okular
-      kdePackages.kconfig
-      texliveFull
-
-      kdePackages.partitionmanager
-      # kdePackages.plasma-firewall
-      kdePackages.polkit-kde-agent-1
-      kdePackages.polkit-qt-1
-      kdePackages.sddm-kcm
-      kdePackages.plasma-desktop
-      # libsForQt5.partitionmanager
-      # libsForQt5.polkit-kde-agent
-      kdePackages.sonnet
-      kdePackages.yakuake
-      krename
-
-      kdePackages.xwaylandvideobridge
-      aspell
-      aspellDicts.en
-      aspellDicts.en-computers
-      aspellDicts.en-science
-      hyphen
-      hunspell
-      hunspellDicts.en-us
-      hunspellDicts.en_US
-    ];
-  };
-}
+/nix/store/lr44rdql62pgq6ji59f2pgmgcn7b5vg4-homeassistant-2025.3.4-aarch64-unknown-linux-gnu
+        Command being timed: "nix-build ./. -A pkgsCross.aarch64-multiplatform.home-assistant"
+        User time (seconds): 24.91
+        System time (seconds): 6.91
+        Percent of CPU this job got: 88%
+        Elapsed (wall clock) time (h:mm:ss or m:ss): 0:35.82
+        Average shared text size (kbytes): 0
+        Average unshared data size (kbytes): 0
+        Average stack size (kbytes): 0
+        Average total size (kbytes): 0
+        Maximum resident set size (kbytes): 22176272
+        Average resident set size (kbytes): 0
+        Major (requiring I/O) page faults: 0
+        Minor (reclaiming a frame) page faults: 5545717
+        Voluntary context switches: 39869
+        Involuntary context switches: 830
+        Swaps: 0
+        File system inputs: 64
+        File system outputs: 192
+        Socket messages sent: 0
+        Socket messages received: 0
+        Signals delivered: 0
+        Page size (bytes): 4096
+        Exit status: 0
 ```
-///
+**After (0.921048GB)**
+```
+/nix/store/lr44rdql62pgq6ji59f2pgmgcn7b5vg4-homeassistant-2025.3.4-aarch64-unknown-linux-gnu
+        Command being timed: "nix-build ./. -A pkgsCross.aarch64-multiplatform.home-assistant"
+        User time (seconds): 2.40
+        System time (seconds): 0.49
+        Percent of CPU this job got: 63%
+        Elapsed (wall clock) time (h:mm:ss or m:ss): 0:04.57
+        Average shared text size (kbytes): 0
+        Average unshared data size (kbytes): 0
+        Average stack size (kbytes): 0
+        Average total size (kbytes): 0
+        Maximum resident set size (kbytes): 921048
+        Average resident set size (kbytes): 0
+        Major (requiring I/O) page faults: 0
+        Minor (reclaiming a frame) page faults: 231995
+        Voluntary context switches: 17321
+        Involuntary context switches: 171
+        Swaps: 0
+        File system inputs: 13696
+        File system outputs: 160
+        Socket messages sent: 0
+        Socket messages received: 0
+        Signals delivered: 0
+        Page size (bytes): 4096
+        Exit status: 0
+```
+## Things done
 
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.20, NixOS, 25.05 (Warbler), 25.05.20250327.5e5402e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - channels(root): `"nixos, stable-24.11"`
- - nixpkgs: `/nix/store/xb087rbbnw0fdmx86s8wm86rh7da5afi-source`
-
-
-### Notify maintainers
-@K900 
-
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/394540
+GitHub: https://github.com/NixOS/nixpkgs/pull/394541
+base-commit: c509a0d7a8e76c8314f5806b857c35af28a44e9b

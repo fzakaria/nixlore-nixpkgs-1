@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] autoPatchPkgConfigHook: init
-Date: Sun, 30 Mar 2025 16:47:27 +0000
-Message-ID: <394610.c2764643270@nixpkgs.nixlore.dev>
-In-Reply-To: <394610@nixpkgs.nixlore.dev>
-References: <394610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdigidoc: 4.6.0 -> 4.7.0
+Date: Sun, 30 Mar 2025 16:47:42 +0000
+Message-ID: <394662.rc2020199124@nixpkgs.nixlore.dev>
+In-Reply-To: <394662.rc2020198560@nixpkgs.nixlore.dev>
+References: <394662@nixpkgs.nixlore.dev> <394662.rc2020198560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#issuecomment-2764643270
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394662#discussion_r2020199124
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't need curl if we vendor the sources though?
+> diff --git a/pkgs/tools/security/qdigidoc/default.nix b/pkgs/tools/security/qdigidoc/default.nix
+> @@ -56,6 +53,14 @@ mkDerivation rec {
+>      qtsvg
+>    ];
+>  
+> +  cmakeFlags = [
+> +    # If not provided before the build, qdigidoc tries to download a TSL list during the build.
+> +    # We pass it in via TSL_URL, fetched from https://ec.europa.eu/tools/lotl/eu-lotl.xml.
+> +    "-DTSL_URL=file://${./eu-lotl.xml}"
+> +    # also expects config.{pub,rsa}
+
+Done

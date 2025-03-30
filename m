@@ -1,30 +1,35 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Remove references to older emacsen
-Date: Sun, 30 Mar 2025 02:09:33 +0000
-Message-ID: <389689.rc2020047361@nixpkgs.nixlore.dev>
-In-Reply-To: <389689.patch.28b350fbff86@nixpkgs.nixlore.dev>
-References: <389689@nixpkgs.nixlore.dev> <389689.patch.28b350fbff86@nixpkgs.nixlore.dev>
+Subject: Re: netatalk: cannot create afp files
+Date: Sun, 30 Mar 2025 03:39:51 +0000
+Message-ID: <389617.c2764366904@nixpkgs.nixlore.dev>
+In-Reply-To: <389617@nixpkgs.nixlore.dev>
+References: <389617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389689#discussion_r2020047361
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389617#issuecomment-2764366904
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
-> @@ -78,21 +77,20 @@
-> [...]
-> +  withImageMagick ? false,
->    withMailutils ? true,
->    withMotif ? false,
->    withNS ? stdenv.hostPlatform.isDarwin && !(variant == "macport" || noGui),
->    withPgtk ? false,
->    withSelinux ? stdenv.hostPlatform.isLinux,
-> -  withSQLite3 ? lib.versionAtLeast version "29",
-> +  withSQLite3 ? lib.versionAtLeast version "30",
+> services.netatalk = {
+>     enable = true;
+>     settings = {
+>       Global = {
+>         "mimic model" = "TimeCapsule6,106";
+>         "vol db path" = "/etc/netatalk/afp_voluuid.conf";
+>         "signature" = "9531702322137189";
+>         "server name" = "Hemulen";
+>       };
+>       Homes = {
+>         "basedir regex" = "/home";
+>         path = "netatalk";
+>       };
+>     };
+>   };
 
-If the idea is to support only versions newer than 30, why not just default to true?
-```suggestion
-  withSQLite3 ? true,
-```
+shouldn't this be `vol dbpath`? See: https://www.mankier.com/5/afp.conf#Explanation_of_Global_Parameters-Miscellaneous_Options .
+
+Maybe specifying  `--localstatedir` at compile time to something writeable like `/var` helps. See: https://github.com/Netatalk/netatalk/blob/dd502eb6396f974a0fe89260774d72532054c0e3/NEWS.md?plain=1#L230
+
+@jcumming What do you think?

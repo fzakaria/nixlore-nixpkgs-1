@@ -1,50 +1,63 @@
-From: "chewblacka" <chewblacka@users.noreply.github.com>
+From: "John Garcia" <jgarcia3788@yahoo.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docfd: 8.0.3 -> 10.1.3
-Date: Sun, 30 Mar 2025 16:43:22 +0000
-Message-ID: <394667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docfd: 8.0.3 -> 10.1.3 https://github.com/darrenldl/docfd/releases/tag/10.1.3
+Date: Sun, 30 Mar 2025 16:43:23 +0000
+Message-ID: <394667.patch.0056f581e058@nixpkgs.nixlore.dev>
+In-Reply-To: <394667@nixpkgs.nixlore.dev>
+References: <394667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394667/commits/0056f581e0585950146ac0217d099fd6bc810b1a
 X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped version from 8.0.3 to 10.1.3
-Added new dependencies: `diet`, `ocaml_sqlite3`, `progress` & `uuseg`.
-
-https://github.com/darrenldl/docfd/releases/tag/10.1.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/do/docfd/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394667
-base-commit: 4ad504735ad405c619b5889ca645bae9ff455c7a
+diff --git a/pkgs/by-name/do/docfd/package.nix b/pkgs/by-name/do/docfd/package.nix
+index 07d247b8d65c..7038b1d52e1a 100644
+--- a/pkgs/by-name/do/docfd/package.nix
++++ b/pkgs/by-name/do/docfd/package.nix
+@@ -21,7 +21,7 @@ let
+ in
+ buildDunePackage' rec {
+   pname = "docfd";
+-  version = "8.0.3";
++  version = "10.1.3";
+ 
+   minimalOCamlVersion = "5.1";
+ 
+@@ -29,7 +29,7 @@ buildDunePackage' rec {
+     owner = "darrenldl";
+     repo = "docfd";
+     rev = version;
+-    hash = "sha256-890/3iBruaQtWwlcvwuz4ujp7+P+5y1/2Axx4Iuik8Q=";
++    hash = "sha256-ZD1nKl/hfidlTGdBnNINt2EmlUmFWaJjSvY3wkyJJcg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,18 +42,22 @@ buildDunePackage' rec {
+     cmdliner
+     containers-data
+     decompress
++    diet
+     digestif
+     eio_main
+     lwd
+     nottui
+     notty
++    ocaml_sqlite3
+     ocolor
+     oseq
+     ppx_deriving
+     ppxlib
++    progress
+     re
+     spelll
+     timedesc
++    uuseg
+     yojson
+   ];
+ 

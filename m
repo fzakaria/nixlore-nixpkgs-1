@@ -1,28 +1,46 @@
-From: "Ivan Kovalev" <ivan@ikovalev.nl>
+From: "Ivan Kovalev" <ivan4kovalev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] doc: add cloudflare-ddns to release notes
-Date: Sun, 30 Mar 2025 16:46:42 +0000
-Message-ID: <394668.patch.5d4072628991@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cloudflare-ddns: refactor buildGoModule usage
+Date: Sun, 30 Mar 2025 16:46:43 +0000
+Message-ID: <394668.patch.4b567a39f115@nixpkgs.nixlore.dev>
 In-Reply-To: <394668@nixpkgs.nixlore.dev>
 References: <394668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394668/commits/5d40726289914295fe7123943ea07395c68aa2b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394668/commits/4b567a39f115b78620068229a67e4264a616e748
 X-GitHub-Login: shokerplz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/release-notes/rl-2511.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/cl/cloudflare-ddns/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 3871e9ad9a57..c68d748e078d 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -95,3 +95,5 @@
- - `neovim`: Added support for the `vim.o.exrc` option, the `VIMINIT` environment variable, and sourcing of `sysinit.vim`.
+diff --git a/pkgs/by-name/cl/cloudflare-ddns/package.nix b/pkgs/by-name/cl/cloudflare-ddns/package.nix
+index 366936848246..477a10e4f221 100644
+--- a/pkgs/by-name/cl/cloudflare-ddns/package.nix
++++ b/pkgs/by-name/cl/cloudflare-ddns/package.nix
+@@ -3,14 +3,14 @@
+   buildGoModule,
+   fetchFromGitHub,
+ }:
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "cloudflare-ddns";
+   version = "1.15.1";
  
-   See the neovim help page [`:help startup`](https://neovim.io/doc/user/starting.html#startup) for more information, as well as [the nixpkgs neovim wrapper documentation](#neovim-custom-configuration).
-+
-+- `cloudflare-ddns`: Added package cloudflare-ddns.
+   src = fetchFromGitHub {
+     owner = "favonia";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "cloudflare-ddns";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-/806eUsuWhiCnvO1DasPW2xVFYYxnmki3KIDre7gjrg=";
+   };
+ 
+@@ -32,4 +32,4 @@ buildGoModule rec {
+     maintainers = with maintainers; [ ];
+     platforms = platforms.unix ++ platforms.darwin;
+   };
+-}
++})

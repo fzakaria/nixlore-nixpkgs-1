@@ -1,28 +1,28 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python3Packages.tree-sitter-embedded-template: init at 0.23.2
-Date: Sun, 30 Mar 2025 15:58:22 +0000
-Message-ID: <394651.patch.a9ccf91ea286@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python3Packages.tree-sitter-yaml: init at 0.7.0
+Date: Sun, 30 Mar 2025 15:58:23 +0000
+Message-ID: <394651.patch.de290fd512e2@nixpkgs.nixlore.dev>
 In-Reply-To: <394651@nixpkgs.nixlore.dev>
 References: <394651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394651/commits/a9ccf91ea286278ad0722c37d37103f3e2d54007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394651/commits/de290fd512e2c6f0b6dba88b165348db673263c5
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tree-sitter-embedded-template/default.nix | 59 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 63 insertions(+)
- create mode 100644 pkgs/development/python-modules/tree-sitter-embedded-template/default.nix
+ .../tree-sitter-yaml/default.nix              | 59 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 61 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tree-sitter-yaml/default.nix
 
-diff --git a/pkgs/development/python-modules/tree-sitter-embedded-template/default.nix b/pkgs/development/python-modules/tree-sitter-embedded-template/default.nix
+diff --git a/pkgs/development/python-modules/tree-sitter-yaml/default.nix b/pkgs/development/python-modules/tree-sitter-yaml/default.nix
 new file mode 100644
-index 000000000000..2843636c7a07
+index 000000000000..054c0571aeb8
 --- /dev/null
-+++ b/pkgs/development/python-modules/tree-sitter-embedded-template/default.nix
++++ b/pkgs/development/python-modules/tree-sitter-yaml/default.nix
 @@ -0,0 +1,59 @@
 +{
 +  lib,
@@ -38,24 +38,24 @@ index 000000000000..2843636c7a07
 +}:
 +
 +let
-+  version = "0.23.2";
++  version = "0.7.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "tree-sitter";
-+    repo = "tree-sitter-embedded-template";
++    owner = "tree-sitter-grammars";
++    repo = "tree-sitter-yaml";
 +    rev = "v${version}";
-+    hash = "sha256-C2Lo3tT2363O++ycXiR6x0y+jy2zlmhcKp7t1LhvCe8=";
++    hash = "sha256-23/zcjnQUQt32N2EdQMzWM9srkXfQxlBvOo7FWH6rnw=";
 +  };
 +in
 +buildPythonPackage {
-+  pname = "tree-sitter-embedded-template";
++  pname = "tree-sitter-yaml";
 +  inherit version src;
 +  pyproject = true;
 +  disabled = pythonOlder "3.9";
 +
 +  cargoDeps = rustPlatform.fetchCargoVendor {
 +    inherit src;
-+    hash = "sha256-DscTKXKukh3RsqtKjplyzrxY977zUgpFpeXtFOLJEXA=";
++    hash = "sha256-Rxjimtp5Lg0x8wgWvyyCepMJipPdc0TplxznrF9COtM=";
 +  };
 +
 +  build-system = [
@@ -73,28 +73,26 @@ index 000000000000..2843636c7a07
 +  };
 +
 +  pythonImportsCheck = [
-+    "tree_sitter_embedded_template"
++    "tree_sitter_yaml"
 +  ];
 +
 +  meta = {
-+    description = "Tree-sitter grammar for embedded template languages like ERB, EJS";
-+    homepage = "https://github.com/tree-sitter/tree-sitter-embedded-template";
++    description = "YAML grammar for tree-sitter";
++    homepage = "https://github.com/tree-sitter-grammars/tree-sitter-yaml";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ yzx9 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f5c40f166652..6035e1baf74e 100644
+index 6035e1baf74e..b069ae15fc9c 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17382,6 +17382,10 @@ self: super: with self; {
+@@ -17400,6 +17400,8 @@ self: super: with self; {
  
-   tree-sitter-c-sharp = callPackage ../development/python-modules/tree-sitter-c-sharp { };
+   tree-sitter-rust = callPackage ../development/python-modules/tree-sitter-rust { };
  
-+  tree-sitter-embedded-template =
-+    callPackage ../development/python-modules/tree-sitter-embedded-template
-+      { };
++  tree-sitter-yaml = callPackage ../development/python-modules/tree-sitter-yaml { };
 +
-   tree-sitter-html = callPackage ../development/python-modules/tree-sitter-html { };
+   tree-sitter_0_21 = callPackage ../development/python-modules/tree-sitter/0_21.nix { };
  
-   tree-sitter-javascript = callPackage ../development/python-modules/tree-sitter-javascript { };
+   treelib = callPackage ../development/python-modules/treelib { };

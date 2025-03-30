@@ -1,13 +1,13 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.pyotb: init at 2.1.0
-Date: Sun, 30 Mar 2025 13:20:42 +0000
-Message-ID: <394552.rc2020156137@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 13:22:09 +0000
+Message-ID: <394552.rc2020156383@nixpkgs.nixlore.dev>
 In-Reply-To: <394552.rc2020138943@nixpkgs.nixlore.dev>
 References: <394552@nixpkgs.nixlore.dev> <394552.rc2020138943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394552#discussion_r2020156137
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394552#discussion_r2020156383
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,5 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  pyotb = callPackage ../development/python-modules/pyotb { inherit python; };
 
-> pyotb = callPackage ../development/python-modules/pyotb { };
-
-But you suggested to remove `inherit python` 🤔 
-
-So I'm just confused should I use `python` or `python3` ?
+Sorry, I was not clear indeed. What I propose is to get rid of this `inherit python` in `python-packages.nix`.
+Then, add `python,` to the inputs list in `pyotb/default.nix`.

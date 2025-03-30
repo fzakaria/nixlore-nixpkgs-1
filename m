@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pulumi: 3.156.0 -> 3.162.0
-Date: Sun, 30 Mar 2025 13:26:17 +0000
-Message-ID: <393740.c2764563499@nixpkgs.nixlore.dev>
-In-Reply-To: <393740@nixpkgs.nixlore.dev>
-References: <393740@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: judy (timestamps in manpages)
+Date: Sun, 30 Mar 2025 13:42:20 +0000
+Message-ID: <393660.c2764569552@nixpkgs.nixlore.dev>
+In-Reply-To: <393660@nixpkgs.nixlore.dev>
+References: <393660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393740#issuecomment-2764563499
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393660#issuecomment-2764569552
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not immediately clear to me, why we need such a big update script - and there is no explanation anywhere.
-
-Have you looked into [`experimental-update-script-combinators`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/common-updater/combinators.nix)? Maybe they could allow a much simpler implementation?
+Working on this

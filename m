@@ -1,45 +1,140 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] antlr4: format, cleanup
-Date: Sun, 30 Mar 2025 21:05:30 +0000
-Message-ID: <394731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] antlr4: cleanup
+Date: Sun, 30 Mar 2025 21:05:31 +0000
+Message-ID: <394731.patch.760c986db4fa@nixpkgs.nixlore.dev>
+In-Reply-To: <394731@nixpkgs.nixlore.dev>
+References: <394731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394731/commits/760c986db4fa788d9ed95dbc441b61c6b51cd81c
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/parsing/antlr/4.nix | 38 ++++++++++++----------
+ 1 file changed, 20 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394731
-base-commit: a22e1f10871658b924e51af9ab3d163ae3fa4ddc
+diff --git a/pkgs/development/tools/parsing/antlr/4.nix b/pkgs/development/tools/parsing/antlr/4.nix
+index b84405e6c93a..f020ab3c149c 100644
+--- a/pkgs/development/tools/parsing/antlr/4.nix
++++ b/pkgs/development/tools/parsing/antlr/4.nix
+@@ -33,7 +33,7 @@ let
+       source = fetchFromGitHub {
+         owner = "antlr";
+         repo = "antlr4";
+-        rev = version;
++        tag = version;
+         sha256 = sourceSha256;
+       };
+ 
+@@ -73,7 +73,7 @@ let
+           jarLocation = antlr.src;
+         };
+ 
+-        meta = with lib; {
++        meta = {
+           description = "Powerful parser generator";
+           longDescription = ''
+             ANTLR (ANother Tool for Language Recognition) is a powerful parser
+@@ -83,9 +83,9 @@ let
+             walk parse trees.
+           '';
+           homepage = "https://www.antlr.org/";
+-          sourceProvenance = with sourceTypes; [ binaryBytecode ];
+-          license = licenses.bsd3;
+-          platforms = platforms.unix;
++          sourceProvenance = with lib.sourceTypes; [ binaryBytecode ];
++          license = lib.licenses.bsd3;
++          platforms = lib.platforms.unix;
+         };
+       };
+ 
+@@ -114,11 +114,11 @@ let
+ 
+           cmakeFlags = extraCppCmakeFlags;
+ 
+-          meta = with lib; {
++          meta = {
+             description = "C++ target for ANTLR 4";
+             homepage = "https://www.antlr.org/";
+-            license = licenses.bsd3;
+-            platforms = platforms.unix;
++            license = lib.licenses.bsd3;
++            platforms = lib.platforms.unix;
+           };
+         };
+       };
+@@ -133,11 +133,11 @@ in
+       jarSha256 = "sha256-6uLfoRmmQydERnKv9j6ew1ogGA3FuAkLemq4USXfTXY=";
+       extraCppCmakeFlags = [
+         # Generate CMake config files, which are not installed by default.
+-        "-DANTLR4_INSTALL=ON"
++        (lib.cmakeBool "ANTLR4_INSTALL" true)
+ 
+         # Disable tests, since they require downloading googletest, which is
+         # not available in a sandboxed build.
+-        "-DANTLR_BUILD_CPP_TESTS=OFF"
++        (lib.cmakeBool "ANTLR_BUILD_CPP_TESTS" false)
+       ];
+       extraPatches = [
+         ./include-dir-issue-379757.patch
+@@ -151,11 +151,11 @@ in
+       jarSha256 = "sha256-iPGKK/rA3eEAntpcfc41ilKHf673ho9WIjpbzBUynkM=";
+       extraCppCmakeFlags = [
+         # Generate CMake config files, which are not installed by default.
+-        "-DANTLR4_INSTALL=ON"
++        (lib.cmakeBool "ANTLR4_INSTALL" true)
+ 
+         # Disable tests, since they require downloading googletest, which is
+         # not available in a sandboxed build.
+-        "-DANTLR_BUILD_CPP_TESTS=OFF"
++        (lib.cmakeBool "ANTLR_BUILD_CPP_TESTS" false)
+       ];
+     }).antlr;
+ 
+@@ -166,11 +166,11 @@ in
+       jarSha256 = "sha256-YpdeGStK8mIrcrXwExVT7jy86X923CpBYy3MVeJUc+E=";
+       extraCppCmakeFlags = [
+         # Generate CMake config files, which are not installed by default.
+-        "-DANTLR4_INSTALL=ON"
++        (lib.cmakeBool "ANTLR4_INSTALL" true)
+ 
+         # Disable tests, since they require downloading googletest, which is
+         # not available in a sandboxed build.
+-        "-DANTLR_BUILD_CPP_TESTS=OFF"
++        (lib.cmakeBool "ANTLR_BUILD_CPP_TESTS" false)
+       ];
+     }).antlr;
+ 
+@@ -181,8 +181,8 @@ in
+       jarSha256 = "sha256-QZSdQfINMdW4J3GHc13XVRCN9Ss422yGUQjTOCBA+Rg=";
+       extraCppBuildInputs = lib.optional stdenv.hostPlatform.isLinux libuuid;
+       extraCppCmakeFlags = [
+-        "-DANTLR4_INSTALL=ON"
+-        "-DANTLR_BUILD_CPP_TESTS=OFF"
++        (lib.cmakeBool "ANTLR4_INSTALL" true)
++        (lib.cmakeBool "ANTLR_BUILD_CPP_TESTS" false)
+       ];
+     }).antlr;
+ 
+@@ -193,7 +193,7 @@ in
+       jarSha256 = "0dnz2x54kigc58bxnynjhmr5iq49f938vj6p50gdir1xdna41kdg";
+       extraCppBuildInputs = [ utf8cpp ] ++ lib.optional stdenv.hostPlatform.isLinux libuuid;
+       extraCppCmakeFlags = [
+-        "-DCMAKE_CXX_FLAGS='-I${lib.getDev utf8cpp}/include/utf8cpp'"
++        (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-I${lib.getDev utf8cpp}/include/utf8cpp")
+       ];
+       extraPatches = [
+         ./utf8cpp.patch
+@@ -206,6 +206,8 @@ in
+       sourceSha256 = "1qal3add26qxskm85nk7r758arladn5rcyjinmhlhznmpbbv9j8m";
+       jarSha256 = "0nms976cnqyr1ndng3haxkmknpdq6xli4cpf4x4al0yr21l9v93k";
+       extraCppBuildInputs = lib.optional stdenv.hostPlatform.isLinux libuuid;
+-      extraCppCmakeFlags = [ "-DANTLR4_INSTALL=ON" ];
++      extraCppCmakeFlags = [
++        (lib.cmakeBool "ANTLR4_INSTALL" true)
++      ];
+     }).antlr;
+ }

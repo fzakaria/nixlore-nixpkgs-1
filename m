@@ -1,31 +1,36 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haskell-generic-builder: fix bug when buildTarget does not depend on library
-Date: Sun, 30 Mar 2025 19:33:37 +0000
-Message-ID: <392228.rc2020235711@nixpkgs.nixlore.dev>
-In-Reply-To: <392228.patch.9abc2f3fe6ca@nixpkgs.nixlore.dev>
-References: <392228@nixpkgs.nixlore.dev> <392228.patch.9abc2f3fe6ca@nixpkgs.nixlore.dev>
+Date: Sun, 30 Mar 2025 19:38:02 +0000
+Message-ID: <392228.rc2020236436@nixpkgs.nixlore.dev>
+In-Reply-To: <392228.rc2008972593@nixpkgs.nixlore.dev>
+References: <392228@nixpkgs.nixlore.dev> <392228.rc2008972593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392228#discussion_r2020235711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392228#discussion_r2020236436
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/haskell-modules/generic-builder.nix b/pkgs/development/haskell-modules/generic-builder.nix
-> @@ -257,8 +257,10 @@ let
-> [...]
->      (enableFeature enableStaticLibraries "static")
->      (enableFeature enableSharedExecutables "executable-dynamic")
-> -    (enableFeature doCheck "tests")
-> -    (enableFeature doBenchmark "benchmarks")
-> +    # "--enable-tests/--enable-benchmarks are incompatible with explicitly
-> +    # specifying a component to configure."
-> +    (enableFeature (doCheck && buildTarget == "") "tests")
-> +    (enableFeature (doBenchmark && buildTarget == "") "benchmarks")
+> @@ -653,7 +664,9 @@ stdenv.mkDerivation ({
+>        mkdir -p "$packageConfDir"
+>        ${setupCommand} register --gen-pkg-config=$packageConfFile
+>        if [ -d "$packageConfFile" ]; then
+> -        mv "$packageConfFile/"* "$packageConfDir"
+> +        for file in "$packageConfFile/"*; do
+> +          mv "$file" "$packageConfDir"
+> +        done
 
-Hm, silently disabling the tests feels odd to me.
+This comment deserves to be in-code, I guess.
 
-How about changing the default values for `doCheck` and `doBenchmark` to be false when a `buildTarget` is set, instead? Then, they could still be overwritten.
+Do we really need to loop and mv each file separately, though?
 
-(It is possible to specify the build target in a way that would include the tests, right?)
+We could also just do something like:
+
+```
+# Glob expansion can fail, when $packageConfFile is an empty directory.
+mv "$packageConfFile/"* "$packageConfDir" || true
+```
+
+Although, I am missing **why** the directory can be empty? Is this a separate bug fix?

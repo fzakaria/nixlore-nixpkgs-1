@@ -1,29 +1,27 @@
-From: "EarthGman" <EarthGman@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cutentr: init at 0.3.3
-Date: Sun, 30 Mar 2025 05:07:32 +0000
-Message-ID: <394476.rc2020066498@nixpkgs.nixlore.dev>
-In-Reply-To: <394476.rc2020063118@nixpkgs.nixlore.dev>
-References: <394476@nixpkgs.nixlore.dev> <394476.rc2020063118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] littlenavmap: init 3.0.16
+Date: Sun, 30 Mar 2025 05:18:17 +0000
+Message-ID: <394303.rc2020067743@nixpkgs.nixlore.dev>
+In-Reply-To: <394303.patch.c0d7db4865c4@nixpkgs.nixlore.dev>
+References: <394303@nixpkgs.nixlore.dev> <394303.patch.c0d7db4865c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394476#discussion_r2020066498
-X-GitHub-Login: EarthGman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394303#discussion_r2020067743
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cu/cutentr/package.nix b/pkgs/by-name/cu/cutentr/package.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/by-name/li/littlenavmap/atools.nix b/pkgs/by-name/li/littlenavmap/atools.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> +  ];
+> +    rmdir $out
+> +    mv D/atools $out
+> +  '';
 > +
-> +  buildInputs = with libsForQt5.qt5; [
-> +    qtbase
-> +  ];
+> +  dontWrapQtApps = true;
 > +
-> +  buildPhase = ''
-> +    qmake
+> +  meta = {
+> +    description = "Atools is a static library extending Qt for exception handling, a log4j like logging framework, Flight Simulator related utilities like BGL reader and more";
 
-I'm not sure either, but I added the pre and post build hooks.
-
-If one does exist and it is needed let me know.
+should be adjusted to match [description guidelines](https://nixos.org/manual/nixpkgs/unstable/#var-meta-description)

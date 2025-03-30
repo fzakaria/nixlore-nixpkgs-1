@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pyotb: init at 2.1.0
-Date: Sun, 30 Mar 2025 15:54:10 +0000
-Message-ID: <394552.c2764623478@nixpkgs.nixlore.dev>
-In-Reply-To: <394552@nixpkgs.nixlore.dev>
-References: <394552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rdkafka: fix cross-compilation
+Date: Sun, 30 Mar 2025 15:56:09 +0000
+Message-ID: <394225.r2727937646@nixpkgs.nixlore.dev>
+In-Reply-To: <394225@nixpkgs.nixlore.dev>
+References: <394225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394552#issuecomment-2764623478
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394225#pullrequestreview-2727937646
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #394649
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

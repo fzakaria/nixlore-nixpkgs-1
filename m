@@ -1,42 +1,62 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jre_minimal: fix cross build
-Date: Sun, 30 Mar 2025 13:00:02 +0000
-Message-ID: <394601@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jre_minimal: fix cross build
+Date: Sun, 30 Mar 2025 13:00:03 +0000
+Message-ID: <394601.patch.3aa9f671e217@nixpkgs.nixlore.dev>
+In-Reply-To: <394601@nixpkgs.nixlore.dev>
+References: <394601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394601
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394601/commits/3aa9f671e217e72468cb934b0d461efca161d0ca
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously the builder used jlink from the input jdk, now it is acquired from an equivalent build-platform jdk.
-
-Also fixes regular strictDeps build, ref. #178468
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux: `pkgsCross.aarch64-multiplatform.jre17_minimal`
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/394601
-base-commit: 18dd725c29603f582cf1900e0d25f9f1063dbf11
+ pkgs/development/compilers/openjdk/jre.nix | 3 +++
+ pkgs/top-level/all-packages.nix            | 6 +++++-
+ 2 files changed, 8 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/compilers/openjdk/jre.nix b/pkgs/development/compilers/openjdk/jre.nix
+index 00686803cb8f..2370774cef29 100644
+--- a/pkgs/development/compilers/openjdk/jre.nix
++++ b/pkgs/development/compilers/openjdk/jre.nix
+@@ -1,6 +1,7 @@
+ {
+   stdenv,
+   jdk,
++  jdkOnBuild, # must provide jlink
+   lib,
+   callPackage,
+   modules ? [ "java.base" ],
+@@ -11,7 +12,9 @@ let
+     pname = "${jdk.pname}-minimal-jre";
+     version = jdk.version;
+ 
++    nativeBuildInputs = [ jdkOnBuild ];
+     buildInputs = [ jdk ];
++    strictDeps = true;
+ 
+     dontUnpack = true;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 729df4dba04c..a7dfcba4b386 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6613,11 +6613,15 @@ with pkgs;
+ 
+   jre17_minimal = callPackage ../development/compilers/openjdk/jre.nix {
+     jdk = jdk17;
++    jdkOnBuild = buildPackages.jdk17;
+   };
+   jre21_minimal = callPackage ../development/compilers/openjdk/jre.nix {
+     jdk = jdk21;
++    jdkOnBuild = buildPackages.jdk21;
++  };
++  jre_minimal = callPackage ../development/compilers/openjdk/jre.nix {
++    jdkOnBuild = buildPackages.jdk;
+   };
+-  jre_minimal = callPackage ../development/compilers/openjdk/jre.nix { };
+ 
+   openjdk = jdk;
+   openjdk_headless = jdk_headless;

@@ -1,27 +1,23 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] littlenavmap: init 3.0.16
-Date: Sun, 30 Mar 2025 13:31:12 +0000
-Message-ID: <394303.rc2020159076@nixpkgs.nixlore.dev>
-In-Reply-To: <394303.rc2020063152@nixpkgs.nixlore.dev>
-References: <394303@nixpkgs.nixlore.dev> <394303.rc2020063152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.compiler-rt: refactor
+Date: Sun, 30 Mar 2025 13:33:17 +0000
+Message-ID: <394539.rc2020159684@nixpkgs.nixlore.dev>
+In-Reply-To: <394539.rc2020106019@nixpkgs.nixlore.dev>
+References: <394539@nixpkgs.nixlore.dev> <394539.rc2020106019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394303#discussion_r2020159076
-X-GitHub-Login: ck3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394539#discussion_r2020159684
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/littlenavmap/atools.nix b/pkgs/by-name/li/littlenavmap/atools.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +stdenv.mkDerivation rec {
-> +  pname = "atools";
-> +  version = "4.0.16";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "albar965";
-> +    repo = "atools";
-> +    rev = "v${version}";
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -144,7 +144,7 @@ rec {
+>      (mkDerivationSuper args).overrideAttrs (prevAttrs:
+>        if prevAttrs ? env.NIX_CFLAGS_LINK then {
+>          env = prevAttrs.env // {
+> -          NIX_CFLAGS_LINK = toString args.env.NIX_CFLAGS_LINK
+> +          NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "")
 
-Thanks, I updated the PR.
+Yeah, for whatever reason eval broke with the `env` changes (https://github.com/NixOS/nixpkgs/actions/runs/14153537068/job/39649820273). I've pushed it behind.

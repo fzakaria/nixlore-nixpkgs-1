@@ -1,22 +1,27 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ocis_5-bin: rename from ocis-bin
-Date: Sun, 30 Mar 2025 13:13:32 +0000
-Message-ID: <394598.rc2020153652@nixpkgs.nixlore.dev>
-In-Reply-To: <394598.patch.2db95477f94d@nixpkgs.nixlore.dev>
-References: <394598@nixpkgs.nixlore.dev> <394598.patch.2db95477f94d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.decora-wifi: init at 1.4
+Date: Sun, 30 Mar 2025 13:13:48 +0000
+Message-ID: <394560.rc2020153693@nixpkgs.nixlore.dev>
+In-Reply-To: <394560.patch.d56c66433cfb@nixpkgs.nixlore.dev>
+References: <394560@nixpkgs.nixlore.dev> <394560.patch.d56c66433cfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394598#discussion_r2020153652
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394560#discussion_r2020153693
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/ocis.nix b/nixos/modules/services/web-apps/ocis.nix
-> @@ -7,6 +7,7 @@
->  
->  let
->    inherit (lib) types;
-> +  inherit (config.system) stateVersion;
+> diff --git a/pkgs/development/python-modules/decora-wifi/default.nix b/pkgs/development/python-modules/decora-wifi/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +    pname = "decora-wifi";
+> +    inherit version;
+> +    hash = "sha256-BIQssxEpwCIyj5z0N2ev9cJr/y907g0Lb7h5iD9dApM=";
+> +  };
+> +
+> +  dependencies =  [ requests ];
+> +
+> +  meta = with lib; {
 
-is stateVersion used anywhere?
+Remove with lib.

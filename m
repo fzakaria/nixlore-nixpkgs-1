@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libspnav: 1.1 -> 1.2
-Date: Sun, 30 Mar 2025 09:11:05 +0000
-Message-ID: <394555.patch.814378b3f4cd@nixpkgs.nixlore.dev>
-In-Reply-To: <394555@nixpkgs.nixlore.dev>
-References: <394555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.compiler-rt: refactor
+Date: Sun, 30 Mar 2025 09:14:33 +0000
+Message-ID: <394539.rc2020105568@nixpkgs.nixlore.dev>
+In-Reply-To: <394539.patch.e6342f8e8ac7@nixpkgs.nixlore.dev>
+References: <394539@nixpkgs.nixlore.dev> <394539.patch.e6342f8e8ac7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394555/commits/814378b3f4cd1180b89f25d4094012d5d2bd7967
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394539#discussion_r2020105568
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libspnav/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+> @@ -169,23 +169,21 @@ stdenv.mkDerivation (finalAttrs: {
+>      (lib.cmakeBool "COMPILER_RT_BUILD_LIBFUZZER" false)
+>    ] ++ lib.optionals (useLLVM && haveLibc) [
+>      (lib.cmakeBool "COMPILER_RT_BUILD_SANITIZERS" true)
+> +    (lib.cmakeBool "COMPILER_RT_BUILD_PROFILE" true)
 
-diff --git a/pkgs/by-name/li/libspnav/package.nix b/pkgs/by-name/li/libspnav/package.nix
-index 7937320acfda..b6fbbc4001cc 100644
---- a/pkgs/by-name/li/libspnav/package.nix
-+++ b/pkgs/by-name/li/libspnav/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libspnav";
--  version = "1.1";
-+  version = "1.2";
- 
-   src = fetchFromGitHub {
-     owner = "FreeSpacenav";
-     repo = "libspnav";
-     tag = "v${version}";
--    hash = "sha256-qBewSOiwf5iaGKLGRWOQUoHkUADuH8Q1mJCLiWCXmuQ=";
-+    hash = "sha256-4ESzH2pMTGoDI/AAX8Iz/MVhxQD8q5cg9I91ryUi5Ys=";
-   };
- 
-   buildInputs = [ libX11 ];
+This commit is called "condense patches", but it's nothing to do with patches — it's changing when options are set on different platforms, with no explanation of why those changes are correct.

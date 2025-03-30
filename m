@@ -1,98 +1,94 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python3Packages.tree-sitter-yaml: init at 0.7.0
-Date: Sun, 30 Mar 2025 15:58:23 +0000
-Message-ID: <394651.patch.de290fd512e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python3Packages.tree-sitter-language-pack: init at 0.23.2
+Date: Sun, 30 Mar 2025 15:58:24 +0000
+Message-ID: <394651.patch.669838a73e22@nixpkgs.nixlore.dev>
 In-Reply-To: <394651@nixpkgs.nixlore.dev>
 References: <394651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394651/commits/de290fd512e2c6f0b6dba88b165348db673263c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394651/commits/669838a73e22fea65660f7bdfe90ca5fb8511509
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Diogo Doreto <diogo@doreto.com.br>
 ---
- .../tree-sitter-yaml/default.nix              | 59 +++++++++++++++++++
+ .../tree-sitter-language-pack/default.nix     | 54 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 61 insertions(+)
- create mode 100644 pkgs/development/python-modules/tree-sitter-yaml/default.nix
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tree-sitter-language-pack/default.nix
 
-diff --git a/pkgs/development/python-modules/tree-sitter-yaml/default.nix b/pkgs/development/python-modules/tree-sitter-yaml/default.nix
+diff --git a/pkgs/development/python-modules/tree-sitter-language-pack/default.nix b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
 new file mode 100644
-index 000000000000..054c0571aeb8
+index 000000000000..a9fdc22471bf
 --- /dev/null
-+++ b/pkgs/development/python-modules/tree-sitter-yaml/default.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/development/python-modules/tree-sitter-language-pack/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildPythonPackage,
 +  pythonOlder,
-+  cargo,
-+  rustPlatform,
-+  rustc,
++  fetchPypi,
++  cython,
 +  setuptools,
-+  wheel,
++  typing-extensions,
 +  tree-sitter,
++  tree-sitter-c-sharp,
++  tree-sitter-embedded-template,
++  tree-sitter-yaml,
 +}:
 +
 +let
-+  version = "0.7.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "tree-sitter-grammars";
-+    repo = "tree-sitter-yaml";
-+    rev = "v${version}";
-+    hash = "sha256-23/zcjnQUQt32N2EdQMzWM9srkXfQxlBvOo7FWH6rnw=";
-+  };
++  version = "0.6.1";
 +in
 +buildPythonPackage {
-+  pname = "tree-sitter-yaml";
-+  inherit version src;
++  pname = "tree-sitter-language-pack";
++  inherit version;
 +  pyproject = true;
 +  disabled = pythonOlder "3.9";
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    hash = "sha256-Rxjimtp5Lg0x8wgWvyyCepMJipPdc0TplxznrF9COtM=";
++  src = fetchPypi {
++    pname = "tree_sitter_language_pack";
++    inherit version;
++    hash = "sha256-pGNfW2ubZCVi2QHk6qJfyClJ1mDIi5R1Pm1GfZY0Ark=";
 +  };
 +
 +  build-system = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustc
++    cython
 +    setuptools
-+    wheel
++    typing-extensions
 +  ];
 +
-+  optional-dependencies = {
-+    core = [
-+      tree-sitter
-+    ];
-+  };
++  dependencies = [
++    tree-sitter
++    tree-sitter-c-sharp
++    tree-sitter-embedded-template
++    tree-sitter-yaml
++  ];
 +
 +  pythonImportsCheck = [
-+    "tree_sitter_yaml"
++    "tree_sitter_language_pack"
++    "tree_sitter_language_pack.bindings"
 +  ];
 +
 +  meta = {
-+    description = "YAML grammar for tree-sitter";
-+    homepage = "https://github.com/tree-sitter-grammars/tree-sitter-yaml";
++    description = "Comprehensive collection of tree-sitter languages";
++    homepage = "https://github.com/Goldziher/tree-sitter-language-pack/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ yzx9 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6035e1baf74e..b069ae15fc9c 100644
+index b069ae15fc9c..47b4bc797262 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17400,6 +17400,8 @@ self: super: with self; {
+@@ -17394,6 +17394,8 @@ self: super: with self; {
  
-   tree-sitter-rust = callPackage ../development/python-modules/tree-sitter-rust { };
+   tree-sitter-languages = callPackage ../development/python-modules/tree-sitter-languages { };
  
-+  tree-sitter-yaml = callPackage ../development/python-modules/tree-sitter-yaml { };
++  tree-sitter-language-pack = callPackage ../development/python-modules/tree-sitter-language-pack { };
 +
-   tree-sitter_0_21 = callPackage ../development/python-modules/tree-sitter/0_21.nix { };
+   tree-sitter-make = callPackage ../development/python-modules/tree-sitter-make { };
  
-   treelib = callPackage ../development/python-modules/treelib { };
+   tree-sitter-python = callPackage ../development/python-modules/tree-sitter-python { };

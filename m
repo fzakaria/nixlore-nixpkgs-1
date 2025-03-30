@@ -1,38 +1,89 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stress-ng: 0.18.11 -> 0.18.12
-Date: Sun, 30 Mar 2025 19:22:23 +0000
-Message-ID: <394707.patch.98002c07c47b@nixpkgs.nixlore.dev>
-In-Reply-To: <394707@nixpkgs.nixlore.dev>
-References: <394707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kitty: 0.40.1->0.41.1
+Date: Sun, 30 Mar 2025 19:23:56 +0000
+Message-ID: <394677.c2764707926@nixpkgs.nixlore.dev>
+In-Reply-To: <394677@nixpkgs.nixlore.dev>
+References: <394677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394707/commits/98002c07c47b9203f4382bb09e28460cd910c3ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394677#issuecomment-2764707926
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/st/stress-ng/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/st/stress-ng/package.nix b/pkgs/by-name/st/stress-ng/package.nix
-index d889e23a3d7b..6cf8ed10d3c1 100644
---- a/pkgs/by-name/st/stress-ng/package.nix
-+++ b/pkgs/by-name/st/stress-ng/package.nix
-@@ -5,13 +5,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "stress-ng";
--  version = "0.18.11";
-+  version = "0.18.12";
- 
-   src = fetchFromGitHub {
-     owner = "ColinIanKing";
-     repo = "stress-ng";
-     rev = "V${version}";
--    hash = "sha256-2C/hOjlv9pMLOa0hPSgN+az45qOXekaCAfl++J/cV3M=";
-+    hash = "sha256-utMX7bKtE2zdbOjzkwF+0Ry8Og4nSc7s4WIPYfUmQ/I=";
-   };
- 
-   postPatch = ''
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 394677`
+
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/14159155057
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-394677-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/c3bb78zij7izka2rm419k4q9xj7vq5xh-kitty-0.41.0 \
+  /nix/store/13z88lm5p8hy2d11z6klv1qsq2rvmj4g-kitty-0.41.0-kitten \
+  /nix/store/lri7am4bsgbjdbx6ypv8qakhj6ka14yj-kitty-0.41.0-shell_integration \
+  /nix/store/1jjsj14z1gkrg0dnj99fq7iqni41vmx5-kitty-0.41.0-terminfo
+```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-394677-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/h4xw6za6ss7jinllm2hnsnpsb0c1xz1r-kitty-0.41.0 \
+  /nix/store/jlx1zjskqcbfazqwgfxnp9rxvj76mf99-kitty-0.41.0-kitten \
+  /nix/store/wg7i51y7a68zbbd2gcf36vliwqy36rq7-kitty-0.41.0-shell_integration \
+  /nix/store/j0v1fxbcqjk93sy39ys9bmyb8r6mx0qj-kitty-0.41.0-terminfo
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo

@@ -1,35 +1,17 @@
-From: "gunbux" <gunbux@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] aider-chat: add optional dependencies for help and browser support
-Date: Sun, 30 Mar 2025 14:15:29 +0000
-Message-ID: <393339.rc2020169720@nixpkgs.nixlore.dev>
-In-Reply-To: <393339.patch.2164766ad2a5@nixpkgs.nixlore.dev>
-References: <393339@nixpkgs.nixlore.dev> <393339.patch.2164766ad2a5@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: vhba
+Date: Sun, 30 Mar 2025 14:30:50 +0000
+Message-ID: <393534.c2764589340@nixpkgs.nixlore.dev>
+In-Reply-To: <393534@nixpkgs.nixlore.dev>
+References: <393534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393339#discussion_r2020169720
-X-GitHub-Login: gunbux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393534#issuecomment-2764589340
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
-> @@ -1,9 +1,18 @@
-> [...]
-> +else if withBrowser then
-> +  python3Packages.toPythonApplication python3Packages.aider-chat.passthru.withBrowser
-> +else if withHelp then
-> +  python3Packages.toPythonApplication python3Packages.aider-chat.passthru.withHelp
-> +else if withOptional then
-> +  python3Packages.toPythonApplication python3Packages.aider-chat.passthru.withOptional
->  else
->    python3Packages.toPythonApplication python3Packages.aider-chat
+> it seems to not be released yet.
 
-```suggestion
-{
-  python3Packages,
-}:
-
-python3Packages.toPythonApplication python3Packages.aider-chat
-```
-
-Can someone sanity check that this works just fine?
+Looks like it was just released this weekend: https://sourceforge.net/projects/cdemu/files/vhba-module/

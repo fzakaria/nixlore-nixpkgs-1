@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Nobody-alias-N" <Nobody-alias-N@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.6 -> 3.3.7
-Date: Sun, 30 Mar 2025 19:40:53 +0000
-Message-ID: <375294.c2764714483@nixpkgs.nixlore.dev>
-In-Reply-To: <375294@nixpkgs.nixlore.dev>
-References: <375294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slade: 3.2.6 -> 3.2.7
+Date: Sun, 30 Mar 2025 22:22:06 +0000
+Message-ID: <375215.c2764773300@nixpkgs.nixlore.dev>
+In-Reply-To: <375215@nixpkgs.nixlore.dev>
+References: <375215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375294#issuecomment-2764714483
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375215#issuecomment-2764773300
+X-GitHub-Login: Nobody-alias-N
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@robbevp can you create PR against `staging-23.11` branch and tag me ?
+@FraGag 
+Thank you so much for those details!
+Also, thank you for the workaround.

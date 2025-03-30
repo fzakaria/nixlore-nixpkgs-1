@@ -1,16 +1,27 @@
-From: "kfiz" <kfiz@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: netatalk: cannot create afp files
-Date: Sun, 30 Mar 2025 08:22:09 +0000
-Message-ID: <389617.c2764446557@nixpkgs.nixlore.dev>
-In-Reply-To: <389617@nixpkgs.nixlore.dev>
-References: <389617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-luminous: init at 0.1.8
+Date: Sun, 30 Mar 2025 16:39:01 +0000
+Message-ID: <389933.rc2020197518@nixpkgs.nixlore.dev>
+In-Reply-To: <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
+References: <389933@nixpkgs.nixlore.dev> <389933.patch.eebe42d6ba0b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389617#issuecomment-2764446557
-X-GitHub-Login: kfiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389933#discussion_r2020197518
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and this is when things broke: https://github.com/NixOS/nixpkgs/commit/24652f6279e3b291351e3a71b2f6058d26e6a518
-@erichelgeson any suggestions? 3.1.19 was still working for me... It seems that there was a patch in place  to localstatedir `001-omit-localstatedir-creation.patch`, that might have been of relevance here.
+> diff --git a/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-luminous/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  nativeBuildInputs = [
+> +    pkg-config
+> +    meson
+> +    ninja
+> +    rustc
+> +    cargo
+> +    clang
+> +    libclang
+
+libclang and clang should not be necessary now.

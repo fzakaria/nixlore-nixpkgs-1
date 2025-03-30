@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.httpx-ws: 0.7.1 -> 0.7.2
-Date: Sun, 30 Mar 2025 19:11:16 +0000
-Message-ID: <394703.patch.e9cea0adf3d4@nixpkgs.nixlore.dev>
-In-Reply-To: <394703@nixpkgs.nixlore.dev>
-References: <394703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sops: 3.9.4 -> 3.10.0
+Date: Sun, 30 Mar 2025 19:11:30 +0000
+Message-ID: <394664.rc2020231701@nixpkgs.nixlore.dev>
+In-Reply-To: <394664.rc2020223859@nixpkgs.nixlore.dev>
+References: <394664@nixpkgs.nixlore.dev> <394664.rc2020223859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394703/commits/e9cea0adf3d4f607d8887518e50269f3dce1ca5b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394664#discussion_r2020231701
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frankie567/httpx-ws/compare/refs/tags/v0.7.1...v0.7.2
+> diff --git a/pkgs/by-name/so/sops/package.nix b/pkgs/by-name/so/sops/package.nix
+> @@ -1,29 +1,24 @@
+> [...]
+> +  version = "3.10.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "getsops";
+>      repo = pname;
+>      tag = "v${version}";
+> -    hash = "sha256-w2RMK1Fl/k8QXV68j0Kc6shtx4vQa07RCnpgHLM8c8Q=";
+> +    hash = "sha256-u5B2zjNg1Wnh8Ee240WEThhbJzxDcw/ib4u8oobTmh8=";
 
-Changelog: https://github.com/frankie567/httpx-ws/releases/tag/v0.7.2
----
- pkgs/development/python-modules/httpx-ws/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/httpx-ws/default.nix b/pkgs/development/python-modules/httpx-ws/default.nix
-index 6a02e27dab1a..d2277484781e 100644
---- a/pkgs/development/python-modules/httpx-ws/default.nix
-+++ b/pkgs/development/python-modules/httpx-ws/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "httpx-ws";
--  version = "0.7.1";
-+  version = "0.7.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "frankie567";
-     repo = "httpx-ws";
-     tag = "v${version}";
--    hash = "sha256-UO9O4d7QfPdIWL4CtlOuwQRsk/9sEFknahDLWIOfeA0=";
-+    hash = "sha256-ixaD7X6V/tUalZbYtic7D9lRqv8yGnwl+j5m832n/hQ=";
-   };
- 
-   # we don't need to use the hatch-regex-commit plugin
+Seems like upstream re-tagged the release. I was wondering why I got two release notifications for the same version :O

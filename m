@@ -1,31 +1,29 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "xworld21" <xworld21@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xfsprogs: mark as broken on musl
-Date: Sun, 30 Mar 2025 12:31:40 +0000
-Message-ID: <394591.patch.34e16b61339a@nixpkgs.nixlore.dev>
-In-Reply-To: <394591@nixpkgs.nixlore.dev>
-References: <394591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] texlive: use historic mirrors only for final releases
+Date: Sun, 30 Mar 2025 12:32:05 +0000
+Message-ID: <394567.rc2020145177@nixpkgs.nixlore.dev>
+In-Reply-To: <394567.rc2020139881@nixpkgs.nixlore.dev>
+References: <394567@nixpkgs.nixlore.dev> <394567.rc2020139881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394591/commits/34e16b61339afa5c237a08233481a57d2b2f2aa6
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394567#discussion_r2020145177
+X-GitHub-Login: xworld21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xf/xfsprogs/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
+> @@ -57,12 +57,12 @@ let
+> [...]
+>      # tlnet-final snapshot; used when texlive.tlpdb is frozen
+>      # the TeX Live yearly freeze typically happens in mid-March
+>      "http://ftp.math.utah.edu/pub/tex/historic/systems/texlive/${toString version.texliveYear}/tlnet-final"
+>      "ftp://tug.org/texlive/historic/${toString version.texliveYear}/tlnet-final"
+> -  ] ++ [
+> +  ] else [
+>      # CTAN mirrors
+>      "https://mirror.ctan.org/systems/texlive/tlnet"
 
-diff --git a/pkgs/by-name/xf/xfsprogs/package.nix b/pkgs/by-name/xf/xfsprogs/package.nix
-index 8c6d0fb636fb..2db28599ad8b 100644
---- a/pkgs/by-name/xf/xfsprogs/package.nix
-+++ b/pkgs/by-name/xf/xfsprogs/package.nix
-@@ -113,5 +113,8 @@ stdenv.mkDerivation rec {
-       dezgeg
-       ajs124
-     ];
-+    # error: ‘struct statx’ has no member named ‘stx_atomic_write_unit_min’ ‘stx_atomic_write_unit_max’ ‘stx_atomic_write_segments_max’
-+    # remove if https://www.openwall.com/lists/musl/2024/10/23/6 gets merged
-+    broken = stdenv.hostPlatform.isMusl;
-   };
- }
+It is used in build-texlive-package.nix to download the containers. The comments do not explain a lot, but the idea is that while CTAN changes constantly, most packages are not updated often (or ever) and so can be downloaded directly from CTAN. Since the packages have a revision number in the file name, we receive 404 from CTAN when a package has changed, and when that happens we fall back to texlive.info.
+
+However, texlive.tlpdb.xz does not have a revision number in its name, so we are forced to use texlive.info to download the snapshot we want. We do this by selecting the last mirror in tlpdbxz. It's not elegant by far, but it works so long as we remember not to mess it up.

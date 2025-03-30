@@ -1,23 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Lite5h4dow" <Lite5h4dow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texlive: 2024-20241027 -> 2024-final
-Date: Sun, 30 Mar 2025 00:53:07 +0000
-Message-ID: <390498.rc2020039452@nixpkgs.nixlore.dev>
-In-Reply-To: <390498.rc2018224475@nixpkgs.nixlore.dev>
-References: <390498@nixpkgs.nixlore.dev> <390498.rc2018224475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Ytermusic: return cargo.lock to git version
+Date: Sun, 30 Mar 2025 01:44:01 +0000
+Message-ID: <390235.c2764333379@nixpkgs.nixlore.dev>
+In-Reply-To: <390235@nixpkgs.nixlore.dev>
+References: <390235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390498#discussion_r2020039452
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390235#issuecomment-2764333379
+X-GitHub-Login: Lite5h4dow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/tex/texlive/default.nix b/pkgs/tools/typesetting/tex/texlive/default.nix
-> @@ -44,12 +44,12 @@ let
->    version = {
->      # day of the snapshot being taken
->      year = "2024";
+> @Lite5h4dow do you plan on adding this final touch to the PR? otherwise I can open a separate PR that reuses your commits (maintaining your authorship ofc), and put the fix on top of that? 😄 
 
-> The texliveYear is defined below this, as a separate variable.
-
-We should fix it then, it shouldn't show up anywhere for "final" mode.
+Hi, yes I do, I've just been traveling over the last few days so I'm exhausted, I'll give it a shot tonight

@@ -1,31 +1,35 @@
-From: "TomMD" <TomMD@users.noreply.github.com>
+From: "Thomas M. DuBuisson" <thomas.dubuisson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] solana-agave: init at 2.1.21
-Date: Mon, 31 Mar 2025 03:40:49 +0000
-Message-ID: <394782@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add TomMD
+Date: Mon, 31 Mar 2025 03:40:50 +0000
+Message-ID: <394782.patch.5ef0a2b6bfeb@nixpkgs.nixlore.dev>
+In-Reply-To: <394782@nixpkgs.nixlore.dev>
+References: <394782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394782
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394782/commits/5ef0a2b6bfeb7d51c86c500cf883e609578d2d85
 X-GitHub-Login: TomMD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add a derivation of the tooling at https://github.com/anza-xyz/agave. This is a solana network validator and cli tooling.
-
-1. Add TomMD as a maintainer
-2. Add solana-agave package
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/394782
-base-commit: 5bfbbc27f6846ebd3e476a773ca5cadde486c231
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 5c1364d96f01..42612d359c90 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -26972,6 +26972,12 @@
+     githubId = 67477750;
+     name = "Tomkoid";
+   };
++  TomMD = {
++    name = "Thomas M. DuBuisson";
++    email = "thomas.dubuisson@gmail.com";
++    github = "TomMD";
++    githubId = 137806;
++  };
+   Tommimon = {
+     name = "Tommaso Montanari";
+     email = "sefymw7q8@mozmail.com";

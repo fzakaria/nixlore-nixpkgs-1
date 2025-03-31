@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt: add "kde6" to qt.platformTheme
-Date: Mon, 31 Mar 2025 05:00:31 +0000
-Message-ID: <384669.merged.1743397231@nixpkgs.nixlore.dev>
-In-Reply-To: <384669@nixpkgs.nixlore.dev>
-References: <384669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: enable tests
+Date: Mon, 31 Mar 2025 15:07:32 +0000
+Message-ID: <384838.c2766538333@nixpkgs.nixlore.dev>
+In-Reply-To: <384838@nixpkgs.nixlore.dev>
+References: <384838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384669
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838#issuecomment-2766538333
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f62c664b16197e5322914c0d83cf5beecdf827a9.
+since #394339 has been merged this will need another rebase.
+
+IMO any test that has a chance of failing should either be fixed or skipped. I wouldn't want to have to re-run things because a flaky test fails

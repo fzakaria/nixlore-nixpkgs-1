@@ -1,82 +1,37 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mhcflurry: 2.1.4 -> 2.1.5
-Date: Mon, 31 Mar 2025 19:26:38 +0000
-Message-ID: <394991.patch.2403040433a3@nixpkgs.nixlore.dev>
-In-Reply-To: <394991@nixpkgs.nixlore.dev>
-References: <394991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bazel_7: provide hashes for all 7.x releases.
+Date: Mon, 31 Mar 2025 19:30:16 +0000
+Message-ID: <394966.rc2021652835@nixpkgs.nixlore.dev>
+In-Reply-To: <394966.rc2021642438@nixpkgs.nixlore.dev>
+References: <394966@nixpkgs.nixlore.dev> <394966.rc2021642438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394991/commits/2403040433a3825ff88bb73b5dbdf6b8bdf15308
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394966#discussion_r2021652835
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/openvax/mhcflurry/compare/refs/tags/v2.1.4...v2.1.5
+> diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+> @@ -52,7 +52,22 @@ let
+> [...]
+>    src = fetchurl {
+>      url = "https://github.com/bazelbuild/bazel/releases/download/${version}/bazel-${version}-dist.zip";
+> -    hash = "sha256-eQKNB38G8ziDuorzoj5Rne/DZQL22meVLrdK0z7B2FI=";
+> +    hash =
+> +      {
+> +        # Hashes of all non-release candidate public releases of bazel 7
+> +        # as some projects like to pin/use a very particular version; this
+> +        # makes them easily accessible with an option override.
 
-Changelog: https://github.com/openvax/mhcflurry/releases/tag/v2.1.5
----
- .../python-modules/mhcflurry/default.nix       | 18 ++++--------------
- 1 file changed, 4 insertions(+), 14 deletions(-)
+The intent user-friendliness, that someone using bazel, they can simply get the correct version by using
 
-diff --git a/pkgs/development/python-modules/mhcflurry/default.nix b/pkgs/development/python-modules/mhcflurry/default.nix
-index 7ab37fa8678f..611b67645165 100644
---- a/pkgs/development/python-modules/mhcflurry/default.nix
-+++ b/pkgs/development/python-modules/mhcflurry/default.nix
-@@ -2,12 +2,12 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
- 
-   # dependencies
-   appdirs,
-   keras,
-   mhcgnomes,
-+  numpy,
-   pandas,
-   pyyaml,
-   scikit-learn,
-@@ -21,30 +21,22 @@
- 
- buildPythonPackage rec {
-   pname = "mhcflurry";
--  version = "2.1.4";
-+  version = "2.1.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "openvax";
-     repo = "mhcflurry";
-     tag = "v${version}";
--    hash = "sha256-dxCGCPnk1IFKg8ZVqMJsojQL0KlNirKlHJoaaOYIzMU=";
-+    hash = "sha256-TNb3oKZvgBuXoSwsTuEJjFKEVZyHynazuPInj7wVKs8=";
-   };
- 
--  patches = [
--    # TODO: this has been merged in master and will thus be included in the next release.
--    (fetchpatch {
--      name = "migrate-from-nose-to-pytest";
--      url = "https://github.com/openvax/mhcflurry/commit/8e9f35381a476362ca41cb71eb0a90f6573fe4b3.patch";
--      hash = "sha256-PyyxGrjE3OZR8dKHEQBQGiRG9A8kcz/e14PRyrVvqrE=";
--    })
--  ];
--
-   # keras and tensorflow are not in the official setup.py requirements but are required for the CLI utilities to run.
-   dependencies = [
-     appdirs
-     keras
-     mhcgnomes
-+    numpy
-     pandas
-     pyyaml
-     scikit-learn
-@@ -53,8 +45,6 @@ buildPythonPackage rec {
-     tqdm
-   ];
- 
--  # Tests currently depend on nose; see
--  # <https://github.com/openvax/mhcflurry/pull/244>.
-   nativeCheckInputs = [
-     pytestCheckHook
-   ];
+```
+  mybazel = pkgs.bazel_7.override {
+    version = "7.5.0";
+  };
+```
+
+This makes it user-friendly and alleviates the user to figure out URL and hash.
+
+It is common enough to use specific versions of bazel that it would be a painful burden to users to further dig into the ways to get them.

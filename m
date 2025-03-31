@@ -1,43 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "witchof0x20" <witchof0x20@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mhcflurry: 2.1.4 -> 2.1.5
-Date: Mon, 31 Mar 2025 19:40:00 +0000
-Message-ID: <394991.c2767222113@nixpkgs.nixlore.dev>
-In-Reply-To: <394991@nixpkgs.nixlore.dev>
-References: <394991@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xivlauncher: 1.1.1 -> 1.1.2
+Date: Mon, 31 Mar 2025 19:40:13 +0000
+Message-ID: <394978.r2730337726@nixpkgs.nixlore.dev>
+In-Reply-To: <394978@nixpkgs.nixlore.dev>
+References: <394978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394991#issuecomment-2767222113
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394978#pullrequestreview-2730337726
+X-GitHub-Login: witchof0x20
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`NIXPKGS_ALLOW_UNFREE=1 nix build --impure github:r-ryantm/nixpkgs/83cfa06335461596960ade6b7122b28cd80c538f#xivlauncher`
+builds successfully
 
-Command: `nixpkgs-review pr 394991`
+`./result/bin/XIVLauncher.Core` successfully launches the game
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
+Reviewed-by: witchof0x20 <witchof0x20@users.noreply.github.com>

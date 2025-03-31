@@ -1,23 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vimPlugins: transitive dependencies are not added in the check environment
-Date: Mon, 31 Mar 2025 14:31:29 +0000
-Message-ID: <394939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fluidsynth: Migrate to by-name
+Date: Mon, 31 Mar 2025 14:32:32 +0000
+Message-ID: <394762.c2766434171@nixpkgs.nixlore.dev>
+In-Reply-To: <394762@nixpkgs.nixlore.dev>
+References: <394762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394939
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394762#issuecomment-2766434171
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If plugin `A` depends on plugin `a`, and plugin `B` depends on plugin `A`, then `B`'s `checkPhase` will probably fail as `a` will be missing from the environment.
-
-It can be fixed by manually adding `a` to `B`'s `checkInputs`, but this is not idea.
-This does not affect plugins strictly required for the `checkPhase`. Hence, if `C` (depending on `c`) is added to `B`'s `checkInputs`, `c` will properly be added to the environment.
-
-Example: https://github.com/NixOS/nixpkgs/pull/394884
-
-cc @NixOS/neovim
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/394939
+@guylamar2006 What's going on ? Why closing the PR ?

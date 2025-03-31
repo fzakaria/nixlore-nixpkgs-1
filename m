@@ -1,17 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] tidal-hifi: 5.18.0 -> 5.18.1
-Date: Mon, 31 Mar 2025 14:11:36 +0000
-Message-ID: <394484.r2729449608@nixpkgs.nixlore.dev>
-In-Reply-To: <394484@nixpkgs.nixlore.dev>
-References: <394484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yarn-berry: 4.7.0 -> 4.8.0
+Date: Mon, 31 Mar 2025 14:13:06 +0000
+Message-ID: <394150.merged.1743430386@nixpkgs.nixlore.dev>
+In-Reply-To: <394150@nixpkgs.nixlore.dev>
+References: <394150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394484#pullrequestreview-2729449608
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394150
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: guylamar2006 <guylamar2006@users.noreply.github.com>
+Merged into master as 364cfe104c843a16a5c8bd725c3702e5d0fc54a2.

@@ -1,103 +1,122 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] gz-fuel-tools: init at 10.0.0
-Date: Mon, 31 Mar 2025 01:13:46 +0000
-Message-ID: <394757.patch.5a5380e8cf3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] [WIP] gz-sim: init at 9.0.0
+Date: Mon, 31 Mar 2025 01:13:47 +0000
+Message-ID: <394757.patch.41425252efbf@nixpkgs.nixlore.dev>
 In-Reply-To: <394757@nixpkgs.nixlore.dev>
 References: <394757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394757/commits/5a5380e8cf3a85cf82a583da2c22c908e9e45957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394757/commits/41425252efbf9fe490a950aaf4a9d88cfe9a3641
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gz/gz-fuel-tools/package.nix | 78 +++++++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 pkgs/by-name/gz/gz-fuel-tools/package.nix
+ pkgs/by-name/gz/gz-sim/package.nix | 97 ++++++++++++++++++++++++++++++
+ 1 file changed, 97 insertions(+)
+ create mode 100644 pkgs/by-name/gz/gz-sim/package.nix
 
-diff --git a/pkgs/by-name/gz/gz-fuel-tools/package.nix b/pkgs/by-name/gz/gz-fuel-tools/package.nix
+diff --git a/pkgs/by-name/gz/gz-sim/package.nix b/pkgs/by-name/gz/gz-sim/package.nix
 new file mode 100644
-index 000000000000..3b862fc11dc1
+index 000000000000..267f63332895
 --- /dev/null
-+++ b/pkgs/by-name/gz/gz-fuel-tools/package.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/by-name/gz/gz-sim/package.nix
+@@ -0,0 +1,97 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  nix-update-script,
 +  cmake,
-+  pkg-config,
-+  curl,
 +  gz-cmake,
 +  gz-common,
++  gz-fuel-tools,
++  # gz-gui,
 +  gz-math,
 +  gz-msgs,
++  # gz-physics,
++  # gz-plugin,
++  # gz-rendoring,
++  # gz-sensors,
 +  gz-tools,
++  # gz-transport,
 +  gz-utils,
-+  jsoncpp,
-+  libuuid,
-+  libyaml,
-+  libzip,
 +  protobuf,
-+  python3,
-+  spdlog,
-+  tinyxml-2,
++# sdformat,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gz-fuel-tools";
-+  version = "10.0.0";
++  __structuredAttrs = true;
++  pname = "gz-sim";
++  version = "9.0.0";
 +
 +  src = fetchFromGitHub {
 +    owner = "gazebosim";
-+    repo = "gz-fuel-tools";
-+    rev = "gz-fuel-tools${lib.head (lib.splitString "." finalAttrs.version)}_${finalAttrs.version}";
-+    hash = "sha256-9WskZnci7D09aW32lzmdtlhRBM+hcmhG6iNgf3OC1js=";
++    repo = "gz-sim";
++    rev = "gz-sim${lib.head (lib.splitString "." finalAttrs.version)}_${finalAttrs.version}";
++    hash = "sha256-gsWKknqcTiJc4YHIkmg1YGItwHG1As2OUnpPBQIwqj8=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
-+    pkg-config
-+
-+    # For standard CMake module FindPackageHandleStandardArgs.cmake
-+    python3
 +  ];
 +
 +  buildInputs = [
-+    curl
 +    gz-cmake
 +    gz-common
++    gz-fuel-tools
++    # gz-gui,
 +    gz-math
 +    gz-msgs
++    # gz-physics
++    # gz-plugin
++    # gz-rendering
++    # gz-sensors
 +    gz-tools
++    # gz-transport
 +    gz-utils
-+    jsoncpp
-+    libyaml
-+    libzip
 +    protobuf
-+    tinyxml-2
-+
-+    # For gz-common6-targets.cmake provided by gz-common
-+    libuuid
-+    spdlog
++    # sdformat
 +  ];
 +
 +  strictDeps = true;
++
++  cmakeDefinitions = {
++    SKIP_PYBIND11 = true;
++  };
++
++  cmakeFlags =
++    # TODO(@ShamrockLee):
++    # Remove after a unified way to specify CMake definitions becomes available.
++    lib.mapAttrsToList (
++      n: v:
++      let
++        specifiedType = finalAttrs.cmakeDefinitionTypes.${n} or "";
++        type =
++          if specifiedType != "" then
++            specifiedType
++          else if lib.isBool v then
++            "bool"
++          else
++            "string";
++      in
++      if lib.toUpper type == "BOOL" then lib.cmakeBool n v else lib.cmakeOptionType type n v
++    ) finalAttrs.cmakeDefinitions;
++
++  doCheck = true;
 +
 +  passthru = {
 +    updateScript = nix-update-script { };
 +  };
 +
 +  meta = {
-+    description = "Client library and command line tools for interacting with Gazebo Fuel servers";
-+    homepage = "https://github.com/gazebosim/gz-fuel-tools";
-+    changelog = "https://github.com/gazebosim/gz-fuel-tools/blob/${finalAttrs.src.rev}/Changelog.md";
++    description = "Gazebo, the open source robotics simulator";
++    homepage = "https://github.com/gazebosim/gz-sim";
++    changelog = "https://github.com/gazebosim/gz-sim/blob/${finalAttrs.src.rev}/Changelog.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ ShamrockLee ];
-+    mainProgram = "gz-fuel-tools";
++    mainProgram = "gz-sim";
 +    platforms = lib.platforms.all;
 +  };
 +})

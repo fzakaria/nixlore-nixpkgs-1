@@ -1,21 +1,29 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox: Web Crypto API fails to execute on Darwin
-Date: Mon, 31 Mar 2025 12:50:54 +0000
-Message-ID: <394029.c2766129957@nixpkgs.nixlore.dev>
-In-Reply-To: <394029@nixpkgs.nixlore.dev>
-References: <394029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: 2.24.24 -> 2.25.5
+Date: Mon, 31 Mar 2025 12:56:37 +0000
+Message-ID: <393813.c2766143434@nixpkgs.nixlore.dev>
+In-Reply-To: <393813@nixpkgs.nixlore.dev>
+References: <393813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394029#issuecomment-2766129957
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393813#issuecomment-2766143434
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried to reproduce it but failed; here's what I get:
+## `nixpkgs-review` result
 
-https://github.com/user-attachments/assets/a7d42a24-c553-47c8-99ac-e56fcf84f4bb
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/user-attachments/assets/7d3686dd-dc32-4c4e-bc06-dcd0025a9ddd
+Command: `nixpkgs-review pr 393813`
 
-I also use nix-darwin and home-manager for Firefox. Do you have your HM / nix-darwin flakes somewhere to inspect?
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- awscli2
+- awscli2.dist
+- bash-my-aws
+- liquidsoap

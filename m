@@ -1,15 +1,19 @@
-From: "mitokolash" <mitokolash@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter329: Cant create new project
-Date: Mon, 31 Mar 2025 22:05:19 +0000
-Message-ID: <394839.c2767520418@nixpkgs.nixlore.dev>
-In-Reply-To: <394839@nixpkgs.nixlore.dev>
-References: <394839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.kserve: 0.14.1 -> 0.15.0
+Date: Mon, 31 Mar 2025 22:07:57 +0000
+Message-ID: <394925.r2730627823@nixpkgs.nixlore.dev>
+In-Reply-To: <394925@nixpkgs.nixlore.dev>
+References: <394925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394839#issuecomment-2767520418
-X-GitHub-Login: mitokolash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394925#pullrequestreview-2730627823
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-13 hours ago........ are fixed?
+Approved.
+
+Diff LGTM.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

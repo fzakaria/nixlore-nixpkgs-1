@@ -1,19 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 31 Mar 2025 02:15:51 +0000
-Message-ID: <393359.c2764936750@nixpkgs.nixlore.dev>
-In-Reply-To: <393359@nixpkgs.nixlore.dev>
-References: <393359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.llm-openrouter: add acruru as maintainer
+Date: Mon, 31 Mar 2025 02:57:02 +0000
+Message-ID: <393231.r2728165623@nixpkgs.nixlore.dev>
+In-Reply-To: <393231@nixpkgs.nixlore.dev>
+References: <393231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2764936750
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393231#pullrequestreview-2728165623
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For Apptainer and Sylabs SingularityCE (`apptainer` and `singularity`), I would like to add deprecation warning to `<pkg>.override`-based workarounds of `buildGoModule`'s `vendorHash` overriding  in favor of `<pkg>.overrideAttrs { vendorHash = "..."; }`. ~Such deprecation has already been documented in the NixOS 24.11 Release Note.~ (No, it hasn't. I'll add a release note in this PR.)
+Approved.
 
-I'll be able to remove the workaround completely in Nixpkgs 25.11 if the warning can be merged in Nixpkgs 25.05.
+LGTM!
 
-- #352756
+Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>

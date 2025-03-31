@@ -1,47 +1,49 @@
-From: "DarkOnion0" <DarkOnion0@users.noreply.github.com>
+From: "DarkOnion0" <darkonion0@clapot.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawio: 26.0.16 -> 26.1.1
-Date: Mon, 31 Mar 2025 17:09:55 +0000
-Message-ID: <394959@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawio: 26.0.16 -> 26.1.1
+Date: Mon, 31 Mar 2025 17:09:56 +0000
+Message-ID: <394959.patch.b1149c650294@nixpkgs.nixlore.dev>
+In-Reply-To: <394959@nixpkgs.nixlore.dev>
+References: <394959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394959
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394959/commits/b1149c650294bb6bc7511c4b567db67544d84874
 X-GitHub-Login: DarkOnion0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update drawio to the latest [version](https://github.com/jgraph/drawio-desktop/releases/tag/v26.1.1)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/jgraph/drawio-desktop/releases/tag/v26.1.1
 ---
+ pkgs/applications/graphics/drawio/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394959
-base-commit: 5a3f77c88fb11321441c40260244fada45acfc44
+diff --git a/pkgs/applications/graphics/drawio/default.nix b/pkgs/applications/graphics/drawio/default.nix
+index e3e816116831..d237920dabb8 100644
+--- a/pkgs/applications/graphics/drawio/default.nix
++++ b/pkgs/applications/graphics/drawio/default.nix
+@@ -15,14 +15,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "drawio";
+-  version = "26.0.16";
++  version = "26.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jgraph";
+     repo = "drawio-desktop";
+     rev = "v${version}";
+     fetchSubmodules = true;
+-    hash = "sha256-se3yxIzxeinOnfltv+fSflypwxRHvW/wxKJ43LPsiho=";
++    hash = "sha256-h9APkOtH7s31r89hqqH12zYqkVMrR2ZxMyc+Zwq21+A=";
+   };
+ 
+   # `@electron/fuses` tries to run `codesign` and fails. Disable and use autoSignDarwinBinariesHook instead
+@@ -32,7 +32,7 @@ stdenv.mkDerivation rec {
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = src + "/yarn.lock";
+-    hash = "sha256-AtrBaN6Pvi5rvncHN64RCHS/fLA0u9WTC+hXsMQe7tU=";
++    hash = "sha256-kmA0z/vmWH+yD2OQ6VVSE0yPxInTAGjjG+QfcoZHlQ0=";
+   };
+ 
+   nativeBuildInputs =

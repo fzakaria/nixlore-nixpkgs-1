@@ -1,133 +1,58 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbus-cpp: 5.0.3 -> 5.0.4
-Date: Mon, 31 Mar 2025 11:54:06 +0000
-Message-ID: <394891.patch.20dad1493ffb@nixpkgs.nixlore.dev>
-In-Reply-To: <394891@nixpkgs.nixlore.dev>
-References: <394891@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] build(deps): bump actions/create-github-app-token from 1.11.7 to 1.12.0
+Date: Mon, 31 Mar 2025 11:55:19 +0000
+Message-ID: <394892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394891/commits/20dad1493ffbaf3d75dfbfa1e3b9aa566fa811dd
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394892
+X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbus-cpp/package.nix | 53 ++++++++++------------------
- 1 file changed, 19 insertions(+), 34 deletions(-)
+Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 1.11.7 to 1.12.0.
 
-diff --git a/pkgs/by-name/db/dbus-cpp/package.nix b/pkgs/by-name/db/dbus-cpp/package.nix
-index b9ab77c35dd5..976125f91625 100644
---- a/pkgs/by-name/db/dbus-cpp/package.nix
-+++ b/pkgs/by-name/db/dbus-cpp/package.nix
-@@ -2,7 +2,6 @@
-   stdenv,
-   lib,
-   fetchFromGitLab,
--  fetchpatch,
-   gitUpdater,
-   testers,
-   boost186,
-@@ -20,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dbus-cpp";
--  version = "5.0.3";
-+  version = "5.0.4";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lib-cpp/dbus-cpp";
--    rev = finalAttrs.version;
--    hash = "sha256-t8SzPRUuKeEchT8vAsITf8MwbgHA+mR5C9CnkdVyX7s=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-ki4bnwRpvmB9yzt/Mn3MQs1Dr6Vrcs2D0tvCjvvfmq4=";
-   };
- 
-   outputs = [
-@@ -36,39 +35,22 @@ stdenv.mkDerivation (finalAttrs: {
-     "examples"
-   ];
- 
--  patches = [
--    # Handle already-stolen dbus call better
--    # Remove when version > 5.0.3
--    (fetchpatch {
--      name = "0001-dbus-cpp-src-Dont-steal-a-pending-dbus-call-more-then-once.patch";
--      url = "https://gitlab.com/ubports/development/core/lib-cpp/dbus-cpp/-/commit/9f3d1ff2b1c6c732285949c3dbb35e40cf55ea92.patch";
--      hash = "sha256-xzOCIJVsK2J+X9RsV930R9uw6h4UxqwSaNOgv8v4qQU=";
--    })
--
--    # Fix GCC13 compilation
--    # Remove when version > 5.0.3
--    (fetchpatch {
--      name = "0002-dbus-cpp-Add-missing-headers-for-GCC13.patch";
--      url = "https://gitlab.com/ubports/development/core/lib-cpp/dbus-cpp/-/commit/c761b1eec084962dbe64d35d7f7b86dcbe57a3f7.patch";
--      hash = "sha256-/tKe3iHWxP9jWtpdgwwRynj8565u9LxCt4WXJDXzgX4=";
--    })
--  ];
--
-   postPatch =
-     ''
-       substituteInPlace doc/CMakeLists.txt \
--        --replace 'DESTINATION share/''${CMAKE_PROJECT_NAME}/doc' 'DESTINATION ''${CMAKE_INSTALL_DOCDIR}'
-+        --replace-fail 'DESTINATION share/''${CMAKE_PROJECT_NAME}/doc' 'DESTINATION ''${CMAKE_INSTALL_DOCDIR}'
- 
-       # Warning on aarch64-linux breaks build due to -Werror
-       substituteInPlace CMakeLists.txt \
--        --replace '-Werror' ""
-+        --replace-fail '-Werror' ""
- 
-       # pkg-config output patching hook expects prefix variable here
-       substituteInPlace data/dbus-cpp.pc.in \
--        --replace 'includedir=''${exec_prefix}' 'includedir=''${prefix}'
-+        --replace-fail 'includedir=''${exec_prefix}' 'includedir=''${prefix}'
-     ''
-     + lib.optionalString (!finalAttrs.finalPackage.doCheck) ''
--      sed -i -e '/add_subdirectory(tests)/d' CMakeLists.txt
-+      substituteInPlace CMakeLists.txt \
-+        --replace-fail 'add_subdirectory(tests)' '# add_subdirectory(tests)'
-     '';
- 
-   strictDeps = true;
-@@ -98,11 +80,10 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   cmakeFlags = [
--    "-DDBUS_CPP_ENABLE_DOC_GENERATION=ON"
-+    (lib.cmakeBool "DBUS_CPP_ENABLE_DOC_GENERATION" true)
-   ];
- 
--  # Too flaky on ARM CI & for some amd64 users
--  doCheck = false;
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
- 
-   # DBus, parallelism messes with communication
-   enableParallelChecking = false;
-@@ -112,17 +93,21 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-+    tests.pkg-config = testers.hasPkgConfigModules {
-+      package = finalAttrs.finalPackage;
-+      versionCheck = true;
-+    };
-     updateScript = gitUpdater { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Dbus-binding leveraging C++-11";
-     homepage = "https://gitlab.com/ubports/development/core/lib-cpp/dbus-cpp";
--    license = licenses.lgpl3Only;
--    maintainers = with maintainers; [ OPNA2608 ];
-+    changelog = "https://gitlab.com/ubports/development/core/lib-cpp/dbus-cpp/-/blob/${finalAttrs.version}/ChangeLog";
-+    license = lib.licenses.lgpl3Only;
-+    maintainers = with lib.maintainers; [ OPNA2608 ];
-     mainProgram = "dbus-cppc";
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-     pkgConfigModules = [
-       "dbus-cpp"
-     ];
+Release notes
+*Sourced from actions/create-github-app-token's releases <https://github.com/actions/create-github-app-token/releases>.*
+<blockquote>
+<h2>v1.12.0</h2>
+<h1>1.12.0 <https://github.com/actions/create-github-app-token/compare/v1.11.7...v1.12.0> (2025-03-27)</h1>
+<h3>Features</h3>
+
+- permissions (#168 <https://redirect.github.com/actions/create-github-app-token/issues/168>) (0e0aa99 <https://github.com/actions/create-github-app-token/commit/0e0aa99a86bd82ec98421533ae985fef61554361>)
+
+</blockquote>
+
+Commits
+
+- `d72941d` <https://github.com/actions/create-github-app-token/commit/d72941d797fd3113feb6b93fd0dec494b13a2547> build(release): 1.12.0 [skip ci]
+- `0e0aa99` <https://github.com/actions/create-github-app-token/commit/0e0aa99a86bd82ec98421533ae985fef61554361> feat: permissions (#168 <https://redirect.github.com/actions/create-github-app-token/issues/168>)
+- `f577941` <https://github.com/actions/create-github-app-token/commit/f5779415062400dd18cb017a69efddabff4ac24c> Remove individuals form CODEOWNERS (#215 <https://redirect.github.com/actions/create-github-app-token/issues/215>)
+- See full diff in compare view <https://github.com/actions/create-github-app-token/compare/af35edadc00be37caa72ed9f3e6d5f7801bfdf09...d72941d797fd3113feb6b93fd0dec494b13a2547>
+
+[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/create-github-app-token&package-manager=github_actions&previous-version=1.11.7&new-version=1.12.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
+
+Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
+
+[//]: # (dependabot-automerge-start)
+[//]: # (dependabot-automerge-end)
+
+---
+
+Dependabot commands and options
+You can trigger Dependabot actions by commenting on this PR:
+- `@dependabot rebase` will rebase this PR
+- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
+- `@dependabot merge` will merge this PR after your CI passes on it
+- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
+- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
+- `@dependabot reopen` will reopen this PR if it is closed
+- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
+- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
+- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
+- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394892
+base-commit: e44e27ceb2c5bcb2c7c11a6a810c0338a28521b2

@@ -1,17 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "humanode-deploy-bot" <humanode-deploy-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] tt-rss : Cleanup, better tests, mark plugins as broken
-Date: Sun, 30 Mar 2025 19:22:30 +0000
-Message-ID: <367736.r2727987560@nixpkgs.nixlore.dev>
-In-Reply-To: <367736@nixpkgs.nixlore.dev>
-References: <367736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: 1.15.0-rc.3 -> 1.17.5
+Date: Mon, 31 Mar 2025 14:29:49 +0000
+Message-ID: <367769.c2766426018@nixpkgs.nixlore.dev>
+In-Reply-To: <367769@nixpkgs.nixlore.dev>
+References: <367769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367736#pullrequestreview-2727987560
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367769#issuecomment-2766426018
+X-GitHub-Login: humanode-deploy-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Any updates here?

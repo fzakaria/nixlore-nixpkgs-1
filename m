@@ -1,24 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-tinygit: init at 2025-03-30
-Date: Mon, 31 Mar 2025 12:04:26 +0000
-Message-ID: <394884.c2766019790@nixpkgs.nixlore.dev>
-In-Reply-To: <394884@nixpkgs.nixlore.dev>
-References: <394884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] velocity: 3.4.0-unstable-2025-02-28 -> 3.4.0-unstable-2025-03-27
+Date: Mon, 31 Mar 2025 12:05:37 +0000
+Message-ID: <394898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394884#issuecomment-2766019790
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394898
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interestingly, the module `` fails at `require`ing with:
-```
-E5108: Error executing lua ...cope.nvim-scm-1-unstable-scm-1/lua/telescope/pickers.lua:5: module 'plenary.async' not found
-```
-even though I added `telescope-nvim` to `dependencies`.
-For context, `plenary-nvim` is a dependency of `telescope-nvim`.
+Bot-based backport to `release-24.11`, triggered by a label in #394145.
 
-Interestingly, adding it to `checkInputs` instead solves the issue. So it might suggest that `dependencies` is not propagating dependencies correctly.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-cc @MattSturgeon @khaneliman @mrcjkb @teto
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394898
+base-commit: b0aa2f66e348de55a096fffa8837c2b089ce1921

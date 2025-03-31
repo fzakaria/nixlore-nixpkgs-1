@@ -1,22 +1,37 @@
-From: "OluchiTheAnalyst" <OluchiTheAnalyst@users.noreply.github.com>
+From: "maryjane" <ndukauba.oluchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Cnsprcy : 0.2.0 -> 0.3.0
-Date: Mon, 31 Mar 2025 18:55:59 +0000
-Message-ID: <394980@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/doc: Fix outdated references in the NixOS manual
+Date: Mon, 31 Mar 2025 18:56:00 +0000
+Message-ID: <394980.patch.0f177ec31224@nixpkgs.nixlore.dev>
+In-Reply-To: <394980@nixpkgs.nixlore.dev>
+References: <394980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394980/commits/0f177ec3122499cc130be7e6519c789588638b54
 X-GitHub-Login: OluchiTheAnalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- - Updated ` cnsprcy ` from ` v0.2.0 ` -> ` v0.3.0 `
- - Added a Nix update script and added ngi team to maintainers
- **Package description**
-- ` cnsprcy ` is an end-to-end encrypted connection tool for trusted devices.  
-**Homepage**: [https://git.sr.ht/~xaos/cnsprcy](https://git.sr.ht/~xaos/cnsprcy)  
-**License**: GPL-3.0
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/394980
-base-commit: ec2d6a5b903f79bb0aab5e5dcf05bb2c7fd01c73
+ nixos/doc/manual/development/writing-documentation.chapter.md | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/nixos/doc/manual/development/writing-documentation.chapter.md b/nixos/doc/manual/development/writing-documentation.chapter.md
+index 2e9dffd22ba8..07c459e1b2a4 100644
+--- a/nixos/doc/manual/development/writing-documentation.chapter.md
++++ b/nixos/doc/manual/development/writing-documentation.chapter.md
+@@ -11,12 +11,12 @@ The sources of the [](#book-nixos-manual) are in the
+ [`nixos/doc/manual`](https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual)
+ subdirectory of the Nixpkgs repository.
+ 
+-You can quickly validate your edits with `make`:
++You can quickly validate your edits with `devmode`:
+ 
+ ```ShellSession
+ $ cd /path/to/nixpkgs/nixos/doc/manual
+ $ nix-shell
+-nix-shell$ devmode
++[nix-shell:~]$ devmode
+ ```
+ 
+ Once you are done making modifications to the manual, it's important to

@@ -1,47 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 0.244.0 -> 0.245.0
-Date: Mon, 31 Mar 2025 12:31:21 +0000
-Message-ID: <394869.c2766082045@nixpkgs.nixlore.dev>
-In-Reply-To: <394869@nixpkgs.nixlore.dev>
-References: <394869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptographic-id-rs: init at 0.4.1
+Date: Mon, 31 Mar 2025 12:32:44 +0000
+Message-ID: <394849.rc2020950725@nixpkgs.nixlore.dev>
+In-Reply-To: <394849.patch.f69cff9ccc0c@nixpkgs.nixlore.dev>
+References: <394849@nixpkgs.nixlore.dev> <394849.patch.f69cff9ccc0c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394869#issuecomment-2766082045
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394849#discussion_r2020950725
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cr/cryptographic-id-rs/package.nix b/pkgs/by-name/cr/cryptographic-id-rs/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "cryptographic-id-rs";
+> +  version = "0.4.1";
+> +
+> +  src = fetchgit {
+> +    url = "https://gitlab.com/cryptographic_id/cryptographic-id-rs";
+> +    rev = "v${version}";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394869`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- databricks-cli
+```suggestion
+    tag = "v${version}";
+```

@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: nixVersions: re-add nix_2_18
-Date: Mon, 31 Mar 2025 18:34:30 +0000
-Message-ID: <377844.c2767078981@nixpkgs.nixlore.dev>
+Date: Mon, 31 Mar 2025 19:54:00 +0000
+Message-ID: <377844.c2767252442@nixpkgs.nixlore.dev>
 In-Reply-To: <377844@nixpkgs.nixlore.dev>
 References: <377844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377844#issuecomment-2767078981
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/377844#issuecomment-2767252442
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+2.91.x is supported, 2.90.x is not but it will remain available for regression testing for the time being. We need to do a better job of publicizing what's supported; the level of support of releases other than main is generally regressions and security fixes only. We mostly do not backport bug fixes, instead preferring to do a new release. The state of 2.92 has made this all a lot more messy due to a nasty curl bug upstream that can cause random fetch failures, and thus the delays in getting 2.92 into nixpkgs.
 
-https://discourse.nixos.org/t/all-nixpkgs-committers-now-have-triage-permission-in-nixos-nix/62436/2
+Hopefully the release blocking stuff can be reduced and we can do more major releases. The goal of pkgs.lix is that we can upgrade it directly on stable because we don't regress people's use cases, which is why 2.92 has taken so long to get out.

@@ -1,17 +1,47 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: 1.8.0 -> 1.8.1
-Date: Mon, 31 Mar 2025 06:55:38 +0000
-Message-ID: <394691.c2765297344@nixpkgs.nixlore.dev>
-In-Reply-To: <394691@nixpkgs.nixlore.dev>
-References: <394691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.hurl-nvim: init at 2025-03-04
+Date: Mon, 31 Mar 2025 06:55:40 +0000
+Message-ID: <394819.c2765297397@nixpkgs.nixlore.dev>
+In-Reply-To: <394819@nixpkgs.nixlore.dev>
+References: <394819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394691#issuecomment-2765297344
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394819#issuecomment-2765297397
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer merge not permitted (#305350): 
-CommitterPR: pr author is not committer
-R-Ryantm Maintainer merge: pr author is not r-ryantm
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394819 --package vimPlugins.hurl-nvim`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.hurl-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.hurl-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.hurl-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.hurl-nvim

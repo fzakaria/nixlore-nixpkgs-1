@@ -1,65 +1,49 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mapnik: 4.0.5 -> 4.0.7
-Date: Mon, 31 Mar 2025 07:22:15 +0000
-Message-ID: <394681.c2765344199@nixpkgs.nixlore.dev>
-In-Reply-To: <394681@nixpkgs.nixlore.dev>
-References: <394681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/hddfancontrol: use attrset for config
+Date: Mon, 31 Mar 2025 07:22:31 +0000
+Message-ID: <394826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394681#issuecomment-2765344199
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394826
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/usertam/nixpkgs-review-actions/actions/runs/14162562174
+Enables use of multiple instances, eg; multiple drive bays.
 
-I have been having trouble building on Linux platforms, will fix soon when I have time.
+## Things done
 
-> Unfortunately build on `aarch64-darwin` is failing on `tiledb` (due to update in #386586)
->
-> ```
-> [  0%] Building CXX object tiledb/sm/misc/CMakeFiles/math.dir/tdb_math.cc.o
-> CMake Error: Unable to read from file '../../../../../../../nix/store/6dhmi0kl8i6vi3m1j6w23g70c2vhyj5b-file-5.46/share/misc/magic.mgc': Can't lstat ../../../../../../../nix/store/6dhmi0kl8i6vi3m1j6w23g70c2vhyj5b-file-5.46/share/misc/magic.mgc
-> CMake Error at /tmp/nix-build-tiledb-2.27.2.drv-0/source/tiledb/sm/misc/generate_embedded_data_header.script.cmake:43 (file):
->   file failed to compress:
->   /tmp/nix-build-tiledb-2.27.2.drv-0/source/build/magic.mgc.zst
-> ```
-Same over here.
-
-EDIT: Not a blocker for this PR.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-darwin`
 
-  :white_check_mark: 9 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- mapnik
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- perl540Packages.Tirex
-- perl540Packages.Tirex.devdoc
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- python313Packages.python-mapnik
-- python313Packages.python-mapnik.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-### `aarch64-darwin`
+@benley
 
-  :x: 9 packages failed to build:
-
-- mapnik
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- perl540Packages.Tirex
-- perl540Packages.Tirex.devdoc
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- python313Packages.python-mapnik
-- python313Packages.python-mapnik.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394826
+base-commit: 255ef859f92ba6e5dd3e55b8b47b4ff651f85abb

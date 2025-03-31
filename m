@@ -1,15 +1,15 @@
-From: "lopter" <lopter@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncthing: do not override existing devices or folders unless asked
-Date: Mon, 31 Mar 2025 19:10:07 +0000
-Message-ID: <394406.closed.1743448207@nixpkgs.nixlore.dev>
-In-Reply-To: <394406@nixpkgs.nixlore.dev>
-References: <394406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/54] cmake: 3.31.7 -> 4.1.1
+Date: Mon, 31 Mar 2025 19:22:10 +0000
+Message-ID: <394444.c2767185899@nixpkgs.nixlore.dev>
+In-Reply-To: <394444@nixpkgs.nixlore.dev>
+References: <394444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394406
-X-GitHub-Login: lopter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444#issuecomment-2767185899
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Since this is a mass breaking change we should most likely do it after 25.05’s release rather than right before the freeze.

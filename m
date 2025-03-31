@@ -1,40 +1,40 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xfce.mousepad: 0.6.4 -> 0.6.5
-Date: Mon, 31 Mar 2025 23:36:05 +0000
-Message-ID: <395038@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xfce.mousepad: 0.6.4 -> 0.6.5
+Date: Mon, 31 Mar 2025 23:36:06 +0000
+Message-ID: <395038.patch.7e7d8d2f680f@nixpkgs.nixlore.dev>
+In-Reply-To: <395038@nixpkgs.nixlore.dev>
+References: <395038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395038
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395038/commits/7e7d8d2f680fbce2888864a970884742abfe444a
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://gitlab.xfce.org/apps/mousepad/-/compare/mousepad-0.6.4...mousepad-0.6.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/395038
-base-commit: 9d4a057b4ec7f18300fccdf64cfd94344c9536cc
+ pkgs/desktops/xfce/applications/mousepad/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/desktops/xfce/applications/mousepad/default.nix b/pkgs/desktops/xfce/applications/mousepad/default.nix
+index 98dc771ded7a..1096a50e2bf9 100644
+--- a/pkgs/desktops/xfce/applications/mousepad/default.nix
++++ b/pkgs/desktops/xfce/applications/mousepad/default.nix
+@@ -19,14 +19,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mousepad";
+-  version = "0.6.4";
++  version = "0.6.5";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.xfce.org";
+     owner = "apps";
+     repo = "mousepad";
+     tag = "mousepad-${finalAttrs.version}";
+-    hash = "sha256-6ddPma6B4hNgtILavJFz/wtSzLViABkluZ5BTXpbcEE=";
++    hash = "sha256-5ywpQY4KUnjFCLSAXQo3huzZf94YHK9SLmkkNtfx4Ho=";
+   };
+ 
+   nativeBuildInputs = [

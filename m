@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-manager: 0-unstable-2025-03-18 -> 0-unstable-2025-03-30
-Date: Mon, 31 Mar 2025 13:14:27 +0000
-Message-ID: <394712.merged.1743426867@nixpkgs.nixlore.dev>
-In-Reply-To: <394712@nixpkgs.nixlore.dev>
-References: <394712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] libblake3: 1.7.0 -> 1.8.0
+Date: Mon, 31 Mar 2025 13:17:08 +0000
+Message-ID: <394907.merged.1743427028@nixpkgs.nixlore.dev>
+In-Reply-To: <394907@nixpkgs.nixlore.dev>
+References: <394907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394712
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394907
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a3a3cac8b1e1dd0d5a16412279e663ff7774d832.
+Merged into release-24.11 as 16389cf4259e91235e6bdee4b6d185d6e1ae633e.

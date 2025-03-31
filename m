@@ -1,42 +1,72 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] ci/eval/compare: add meta.teams
-Date: Mon, 31 Mar 2025 05:00:21 +0000
-Message-ID: <394797.patch.a71ef34c0905@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] ci/eval/compare: support optional byName argument
+Date: Mon, 31 Mar 2025 05:00:22 +0000
+Message-ID: <394797.patch.e5306ea0aee8@nixpkgs.nixlore.dev>
 In-Reply-To: <394797@nixpkgs.nixlore.dev>
 References: <394797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394797/commits/a71ef34c0905a4d73e011865e6aba3332419f985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394797/commits/e5306ea0aee8477d965c3650d4c3794d3beac5b1
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Sometimes it is quite useful to output names instead of GitHub IDs, e.g.
+for maintainer scripts that show you who you would ping. Add this as an
+option, but keep the existing default.
 ---
- ci/eval/compare/maintainers.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ ci/eval/compare/default.nix     | 2 ++
+ ci/eval/compare/maintainers.nix | 9 +++++++--
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
+diff --git a/ci/eval/compare/default.nix b/ci/eval/compare/default.nix
+index 9b71c6656914..04676476f4b2 100644
+--- a/ci/eval/compare/default.nix
++++ b/ci/eval/compare/default.nix
+@@ -9,6 +9,7 @@
+   beforeResultDir,
+   afterResultDir,
+   touchedFilesJson,
++  byName ? false,
+ }:
+ let
+   /*
+@@ -119,6 +120,7 @@ let
+   maintainers = import ./maintainers.nix {
+     changedattrs = lib.attrNames (lib.groupBy (a: a.name) rebuildsPackagePlatformAttrs);
+     changedpathsjson = touchedFilesJson;
++    inherit byName;
+   };
+ in
+ runCommand "compare"
 diff --git a/ci/eval/compare/maintainers.nix b/ci/eval/compare/maintainers.nix
-index 69748a629cff..148387d4b3a2 100644
+index 148387d4b3a2..8fb43be4d8e7 100644
 --- a/ci/eval/compare/maintainers.nix
 +++ b/ci/eval/compare/maintainers.nix
-@@ -41,7 +41,18 @@ let
-   ) validPackageAttributes;
+@@ -1,5 +1,9 @@
+ # Almost directly vendored from https://github.com/NixOS/ofborg/blob/5a4e743f192fb151915fcbe8789922fa401ecf48/ofborg/src/maintainers.nix
+-{ changedattrs, changedpathsjson }:
++{
++  changedattrs,
++  changedpathsjson,
++  byName ? false,
++}:
+ let
+   pkgs = import ../../.. {
+     system = "x86_64-linux";
+@@ -94,12 +98,13 @@ let
+     pkg:
+     builtins.map (maintainer: {
+       id = maintainer.githubId;
++      inherit (maintainer) github;
+       packageName = pkg.name;
+       dueToFiles = pkg.filenames;
+     }) pkg.maintainers
+   ) attrsWithModifiedFiles;
  
-   attrsWithMaintainers = builtins.map (
--    pkg: pkg // { maintainers = (pkg.package.meta or { }).maintainers or [ ]; }
-+    pkg:
-+    let
-+      meta = pkg.package.meta or { };
-+    in
-+    pkg
-+    // {
-+      # TODO: Refactor this so we can ping entire teams instead of the individual members.
-+      # Note that this will require keeping track of GH team IDs in "maintainers/teams.nix".
-+      maintainers =
-+        meta.maintainers or [ ]
-+        ++ lib.flatten (map (team: team.members or [ ]) (meta.teams or [ ]));
-+    }
-   ) attrsWithPackages;
+-  byMaintainer = lib.groupBy (ping: toString ping.id) listToPing;
++  byMaintainer = lib.groupBy (ping: toString ping.${if byName then "github" else "id"}) listToPing;
  
-   relevantFilenames =
+   packagesPerMaintainer = lib.attrsets.mapAttrs (
+     maintainer: packages: builtins.map (pkg: pkg.packageName) packages

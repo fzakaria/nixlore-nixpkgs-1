@@ -1,71 +1,47 @@
 From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ente-desktop: 1.7.10 -> 1.7.11
-Date: Mon, 31 Mar 2025 22:14:06 +0000
-Message-ID: <395027.patch.a3a20840346b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ente-web: 0.9.99 -> 1.0.0
+Date: Mon, 31 Mar 2025 22:14:07 +0000
+Message-ID: <395027.patch.feb658f57529@nixpkgs.nixlore.dev>
 In-Reply-To: <395027@nixpkgs.nixlore.dev>
 References: <395027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395027/commits/a3a20840346b09fe6ebbc4354e620d40f2c95607
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395027/commits/feb658f575295aaec2faa5d0c137fa8df45744bd
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/en/ente-desktop/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/en/ente-web/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/en/ente-desktop/package.nix b/pkgs/by-name/en/ente-desktop/package.nix
-index 94d99835dd02..da825fa1e6ef 100644
---- a/pkgs/by-name/en/ente-desktop/package.nix
-+++ b/pkgs/by-name/en/ente-desktop/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
-   fetchYarnDeps,
-   nodejs,
--  electron_34,
-+  electron_35,
-   yarnConfigHook,
-   copyDesktopItems,
-   vips,
-@@ -15,12 +15,12 @@
-   imagemagick,
- }:
- let
--  electron = electron_34;
-+  electron = electron_35;
- in
+diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
+index f84373144a36..ccbc8503386a 100644
+--- a/pkgs/by-name/en/ente-web/package.nix
++++ b/pkgs/by-name/en/ente-web/package.nix
+@@ -12,7 +12,7 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "ente-desktop";
--  version = "1.7.10";
-+  version = "1.7.11";
+   pname = "ente-web";
+-  version = "0.9.99";
++  version = "1.0.0";
  
    src = fetchFromGitHub {
      owner = "ente-io";
-@@ -31,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
-       "web"
-     ];
-     tag = "photosd-v${finalAttrs.version}";
--    hash = "sha256-iH9fbeUOd/8oVVQbMCSlWyruQZKgSjexNrOuS7szJ9w=";
-+    hash = "sha256-yEfJEe+/PnRr9in7+9l54LQqCFkGqDRhqzcsNaEZmhI=";
+@@ -20,13 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
+     sparseCheckout = [ "web" ];
+     tag = "photos-v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-/dWnaVll/kaKHTJ5gH18BR6JG5E6pF7/j+SgvE66b7M=";
++    hash = "sha256-hK5CO4FTjh2MNT8pztV/GO7ifOGv1hw32flXrmcUAfk=";
    };
+   sourceRoot = "${finalAttrs.src.name}/web";
  
-   sourceRoot = "${finalAttrs.src.name}/desktop";
-@@ -39,13 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
    offlineCache = fetchYarnDeps {
-     name = "ente-desktop-${finalAttrs.version}-offline-cache";
-     inherit (finalAttrs) src sourceRoot;
--    hash = "sha256-kiL2XQPPN9VkDa3rzO1rLwUZVTbwEz0zeqpgpWOSy7Y=";
-+    hash = "sha256-Cq/4OOgGp6qg2ge5NK5jcYCvS/uF5l9nLLWIslpGRDc=";
-   };
-   webOfflineCache = fetchYarnDeps {
-     name = "ente-desktop-${finalAttrs.version}-web-offline-cache";
-     inherit (finalAttrs) src;
-     sourceRoot = "${finalAttrs.src.name}/web";
--    hash = "sha256-7epwOEWi5lZNo6Z7Rf+QZtGvVCZxk5bXU2aN+9KDYCc=";
-+    hash = "sha256-yoCOU4cxxHiWu1+/vGwM9VWRroymr6JTbRHomKRJhU4=";
+     yarnLock = "${finalAttrs.src}/web/yarn.lock";
+-    hash = "sha256-Wu0/YHqkqzrmA5hpVk0CX/W1wJUh8uZSjABuc+DPxMA=";
++    hash = "sha256-n/+HETnwtnpFlfDLA0znCzro5YhNsISweR820QXJFUQ=";
    };
  
    nativeBuildInputs = [

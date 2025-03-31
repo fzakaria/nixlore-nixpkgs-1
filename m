@@ -1,15 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/postgrest: init module
-Date: Mon, 31 Mar 2025 07:20:44 +0000
-Message-ID: <394041.merged.1743405644@nixpkgs.nixlore.dev>
-In-Reply-To: <394041@nixpkgs.nixlore.dev>
-References: <394041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meld: 3.22.3 -> 3.23.0
+Date: Mon, 31 Mar 2025 07:53:16 +0000
+Message-ID: <393860.r2728477906@nixpkgs.nixlore.dev>
+In-Reply-To: <393860@nixpkgs.nixlore.dev>
+References: <393860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394041
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393860#pullrequestreview-2728477906
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 899c3986e7c0a609b787a3870e438b0c3f87cee4.
+Approved.
+
+- Skimmed [upstream diff](https://gitlab.gnome.org/GNOME/meld/-/compare/3.22.3...3.23.0?expanded=1), did not notice anything problematic
+- Newly introduced image diff appears to show images (although it does not seem to highlight the changes)
+
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

@@ -1,17 +1,19 @@
-From: "Ericson2314" <Ericson2314@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 31 Mar 2025 18:53:22 +0000
-Message-ID: <393359.c2767120782@nixpkgs.nixlore.dev>
+Date: Mon, 31 Mar 2025 19:17:45 +0000
+Message-ID: <393359.c2767173050@nixpkgs.nixlore.dev>
 In-Reply-To: <393359@nixpkgs.nixlore.dev>
 References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2767120782
-X-GitHub-Login: Ericson2314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2767173050
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually we're making a 2.28 early for this purpose. 2.28 will be the same as 2.27 *except* that the headers will be cleaned up in a few ways (an API breakage that is big, but shallow), which should greatly aid downstream projects using Nix libraries. In particular, `2.28-maintainence` is branched from `2.27-maintainence` *not* `master`, as we normally do.
+Wait, the plan is to bump the default Nix during the freeze month? I don’t think that’s a good idea.
 
-In terms of risk of unforeseen conflicts, this should *not* be thought of as "rushing a 2.28 release", but instead "doing some cleanups that we wish we could just backport to 2.27", just as we backport bug-fixes to release branches all the time.
+As I understand it, the 2.26+ packaging still has breaking interface changes; I was worried about even shipping `nixVersions.latest` like that, but I definitely don’t think they are acceptable for us to ship as `nix` without a proper deprecation cycle. I think we should certainly ship 25.05 with the current 2.24 default that has proven stable enough, and think about getting the packaging for the latest versions in shape to ship as the default early in the 25.11 cycle.
+
+Maybe if https://github.com/NixOS/nixpkgs/pull/393509 lands that would derisk an update to the latest version? But we try to time major bumps like this early in the release cycle rather than late for a reason.

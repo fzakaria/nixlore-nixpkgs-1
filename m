@@ -1,41 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc14: 14-20241116 -> 14.2.1.20250322
-Date: Mon, 31 Mar 2025 19:37:26 +0000
-Message-ID: <393857.c2767216918@nixpkgs.nixlore.dev>
-In-Reply-To: <393857@nixpkgs.nixlore.dev>
-References: <393857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmware-workstation: 17.6.1 -> 17.6.3, switch to requireFile
+Date: Mon, 31 Mar 2025 20:17:16 +0000
+Message-ID: <393795.rc2021708943@nixpkgs.nixlore.dev>
+In-Reply-To: <393795.rc2021171470@nixpkgs.nixlore.dev>
+References: <393795@nixpkgs.nixlore.dev> <393795.rc2021171470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393857#issuecomment-2767216918
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393795#discussion_r2021708943
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ISTM that `coreutils` are broken on `aarch64-linux` with this change - i had to do `doCheck = false;` to make them build
+> diff --git a/pkgs/os-specific/linux/vmware/default.nix b/pkgs/os-specific/linux/vmware/default.nix
+> @@ -9,15 +9,13 @@
+>  
+>  stdenv.mkDerivation {
+>    pname = "vmware-modules";
+> -  version = "workstation-17.6.1-unstable-2024-10-12-${kernel.version}";
+> +  version = "workstation-17.6.3-${kernel.version}";
 
-```
-============================================================================
-Testsuite summary for GNU coreutils 9.6
-============================================================================
-# TOTAL: 657
-# PASS:  494
-# SKIP:  162
-# XFAIL: 0
-# FAIL:  0
-# XPASS: 0
-# ERROR: 1
-============================================================================
-See ./tests/test-suite.log
-Please report to bug-coreutils@gnu.org
-============================================================================
-make[4]: *** [Makefile:23202: tests/test-suite.log] Error 1
-make[4]: Leaving directory '/tmp/nix-build-coreutils-9.6.drv-1/coreutils-9.6'
-make[3]: *** [Makefile:23310: check-TESTS] Error 2
-make[3]: Leaving directory '/tmp/nix-build-coreutils-9.6.drv-1/coreutils-9.6'
-make[2]: *** [Makefile:23570: check-am] Error 2
-make[2]: Leaving directory '/tmp/nix-build-coreutils-9.6.drv-1/coreutils-9.6'
-make[1]: *** [Makefile:23087: check-recursive] Error 1
-make[1]: Leaving directory '/tmp/nix-build-coreutils-9.6.drv-1/coreutils-9.6'
-make: *** [Makefile:23572: check] Error 2
-```
+The repo from which we get the vmware modules is third party (for mainline kernel compatibility patches) so it might not always have the latest version corresponding to the vmware workstation release (even though it *might* still work even if it's mismatched a little)

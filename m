@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fluidsynth: Migrate to by-name
-Date: Mon, 31 Mar 2025 14:32:32 +0000
-Message-ID: <394762.c2766434171@nixpkgs.nixlore.dev>
-In-Reply-To: <394762@nixpkgs.nixlore.dev>
-References: <394762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-policy-agent: skip tests that require network, enable __darwinAllowLocalNetworking
+Date: Mon, 31 Mar 2025 14:32:35 +0000
+Message-ID: <394921.r2729521720@nixpkgs.nixlore.dev>
+In-Reply-To: <394921@nixpkgs.nixlore.dev>
+References: <394921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394762#issuecomment-2766434171
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394921#pullrequestreview-2729521720
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@guylamar2006 What's going on ? Why closing the PR ?
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

@@ -1,47 +1,95 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.tnefparse: init at 1.4.0
-Date: Mon, 31 Mar 2025 19:15:49 +0000
-Message-ID: <394986@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.tnefparse: init at 1.4.0
+Date: Mon, 31 Mar 2025 19:15:50 +0000
+Message-ID: <394986.patch.365f29bf5fed@nixpkgs.nixlore.dev>
+In-Reply-To: <394986@nixpkgs.nixlore.dev>
+References: <394986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394986/commits/365f29bf5fed252659f3ca4d150df2144fb00c8e
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a pure python TNEF parser.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tnefparse/default.nix      | 56 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/tnefparse/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394986
-base-commit: d2c98293660ca32b5e3a3ee9510e0dcb26b787ef
+diff --git a/pkgs/development/python-modules/tnefparse/default.nix b/pkgs/development/python-modules/tnefparse/default.nix
+new file mode 100644
+index 000000000000..0317777cc0fb
+--- /dev/null
++++ b/pkgs/development/python-modules/tnefparse/default.nix
+@@ -0,0 +1,56 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  setuptools,
++
++  compressed-rtf,
++
++  pytestCheckHook,
++  pytest-console-scripts,
++}:
++
++buildPythonPackage rec {
++  pname = "tnefparse";
++  version = "1.4.0";
++
++  pyproject = true;
++  build-system = [ setuptools ];
++
++  src = fetchFromGitHub {
++    owner = "koodaamo";
++    repo = "tnefparse";
++    tag = version;
++    hash = "sha256-t2ouuuy6fzwb6SZNpxeGSleL/11SgTT8Ce28/ST1glw=";
++  };
++
++  optional-dependencies = {
++    compressed-rtf = [ compressed-rtf ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-console-scripts
++
++    # tests always require this.
++    compressed-rtf
++  ];
++
++  disabledTests = [
++    # ensures there's a "optional argument" in the CLI usage, and its output has changed since.
++    "test_help_is_printed"
++  ];
++
++  pythonImportsCheck = [ "tnefparse" ];
++
++  meta = {
++    description = "TNEF decoding library written in python, without external dependencies";
++    homepage = "https://github.com/koodaamo/tnefparse";
++    changelog = "https://github.com/koodaamo/tnefparse/releases/tag/${version}";
++    license = lib.licenses.lgpl3Only;
++    maintainers = with lib.maintainers; [
++      flokli
++    ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 547981297dc2..ed5a3926f847 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17191,6 +17191,8 @@ self: super: with self; {
+ 
+   tmb = callPackage ../development/python-modules/tmb { };
+ 
++  tnefparse = callPackage ../development/python-modules/tnefparse { };
++
+   todoist = callPackage ../development/python-modules/todoist { };
+ 
+   todoist-api-python = callPackage ../development/python-modules/todoist-api-python { };

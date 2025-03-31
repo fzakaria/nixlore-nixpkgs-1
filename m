@@ -1,17 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "gunbux" <gunbux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] testers.testEqualContents: Fix diffoscope false positive
-Date: Mon, 31 Mar 2025 16:05:54 +0000
-Message-ID: <393381.c2766703347@nixpkgs.nixlore.dev>
-In-Reply-To: <393381@nixpkgs.nixlore.dev>
-References: <393381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aider-chat: add optional dependencies for help and browser support
+Date: Mon, 31 Mar 2025 18:11:04 +0000
+Message-ID: <393339.c2767022179@nixpkgs.nixlore.dev>
+In-Reply-To: <393339@nixpkgs.nixlore.dev>
+References: <393339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393381#issuecomment-2766703347
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393339#issuecomment-2767022179
+X-GitHub-Login: gunbux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue should be fixed upstream in https://diffoscope.org/news/diffoscope-292-released (starting with version 293).
-nixos-24.11 is currently at 283, unstable at 289.
-Changelog: https://salsa.debian.org/reproducible-builds/diffoscope/-/blob/master/debian/changelog?ref_type=heads
+Pushed the new changes to build variants in all-packages.nix and added the additional deps for /help

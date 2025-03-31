@@ -1,15 +1,29 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] auth0-cli: 1.9.2 -> 1.10.1
-Date: Mon, 31 Mar 2025 13:04:05 +0000
-Message-ID: <391177.merged.1743426245@nixpkgs.nixlore.dev>
-In-Reply-To: <391177@nixpkgs.nixlore.dev>
-References: <391177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpvScripts.occivink.blacklistExtensions: 0-unstable-2024-01-11 -> 0-unstable-2025-03-09
+Date: Mon, 31 Mar 2025 13:26:05 +0000
+Message-ID: <391241.c2766234461@nixpkgs.nixlore.dev>
+In-Reply-To: <391241@nixpkgs.nixlore.dev>
+References: <391241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391177
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391241#issuecomment-2766234461
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8b49a9faf8f865c9f225416f99a25e2d5974fe82.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 391241`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- mpvScripts.occivink.blacklistExtensions
+- mpvScripts.occivink.crop
+- mpvScripts.occivink.encode
+- mpvScripts.occivink.seekTo

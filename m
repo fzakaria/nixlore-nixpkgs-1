@@ -1,47 +1,99 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] [WIP] gz-sim and dependencies: init
-Date: Mon, 31 Mar 2025 01:13:41 +0000
-Message-ID: <394757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] gz-math: init at 8.0.0
+Date: Mon, 31 Mar 2025 01:13:42 +0000
+Message-ID: <394757.patch.98a99d612ee1@nixpkgs.nixlore.dev>
+In-Reply-To: <394757@nixpkgs.nixlore.dev>
+References: <394757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394757/commits/98a99d612ee194efeca4abca16118feb4a2859b7
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR provides [the Gazebo Simulator](https://github.com/gazebosim/gz-sim) and its dependencies. This PR is packaging the modular Gazebo Simulator packages (previously known as Ionic), not the monolithic Cazebo Classic.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gz/gz-math/package.nix | 74 +++++++++++++++++++++++++++++
+ 1 file changed, 74 insertions(+)
+ create mode 100644 pkgs/by-name/gz/gz-math/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394757
-base-commit: 336f5f1f4b0e49f9e96c9b980dfe2092c6001b0a
+diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
+new file mode 100644
+index 000000000000..466563acde73
+--- /dev/null
++++ b/pkgs/by-name/gz/gz-math/package.nix
+@@ -0,0 +1,74 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nix-update-script,
++  cmake,
++  eigen,
++  gz-cmake,
++  gz-utils,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  __structuredAttrs = true;
++  pname = "gz-math";
++  version = "8.0.0";
++
++  src = fetchFromGitHub {
++    owner = "gazebosim";
++    repo = "gz-math";
++    rev = "gz-math${lib.head (lib.splitString "." finalAttrs.version)}_${finalAttrs.version}";
++    hash = "sha256-3+846hhsaBaiFLIURlXQx6Z1+VYfp9UZgjdl96JvrRw=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++  ];
++
++  buildInputs = [
++    eigen
++    gz-cmake
++    gz-utils
++  ];
++
++  strictDeps = true;
++
++  cmakeDefinitions = {
++    SKIP_SWIG = true;
++    SKIP_PYBIND11 = true;
++  };
++
++  cmakeFlags =
++    # TODO(@ShamrockLee):
++    # Remove after a unified way to specify CMake definitions becomes available.
++    lib.mapAttrsToList (
++      n: v:
++      let
++        specifiedType = finalAttrs.cmakeDefinitionTypes.${n} or "";
++        type =
++          if specifiedType != "" then
++            specifiedType
++          else if lib.isBool v then
++            "bool"
++          else
++            "string";
++      in
++      if lib.toUpper type == "BOOL" then lib.cmakeBool n v else lib.cmakeOptionType type n v
++    ) finalAttrs.cmakeDefinitions;
++
++  doCheck = true;
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "General purpose math library for robot applications";
++    homepage = "https://github.com/gazebosim/gz-math";
++    changelog = "https://github.com/gazebosim/gz-math/blob/${finalAttrs.src.rev}/Changelog.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ShamrockLee ];
++    mainProgram = "gz-math";
++    platforms = lib.platforms.all;
++  };
++})

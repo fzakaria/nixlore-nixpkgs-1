@@ -1,47 +1,85 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.hurl-nvim: init at 2025-03-04
-Date: Mon, 31 Mar 2025 06:48:31 +0000
-Message-ID: <394819@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.hurl-nvim: init at 2025-03-04
+Date: Mon, 31 Mar 2025 06:48:32 +0000
+Message-ID: <394819.patch.a6af279b61f0@nixpkgs.nixlore.dev>
+In-Reply-To: <394819@nixpkgs.nixlore.dev>
+References: <394819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394819/commits/a6af279b61f0c77e397b57eb57fffffb48121c03
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [hurl.nvim](https://github.com/jellydn/hurl.nvim), a Neovim plugin designed to run HTTP requests directly from `.hurl` files.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vim/plugins/generated.nix          | 13 +++++++++++++
+ .../editors/vim/plugins/overrides.nix          | 18 ++++++++++++++++++
+ .../editors/vim/plugins/vim-plugin-names       |  1 +
+ 3 files changed, 32 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394819
-base-commit: 49ca8bcb4d7637abc0318918a7f461fb7415c7b5
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d52a00a63902..1b141015f993 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -5982,6 +5982,19 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  hurl-nvim = buildVimPlugin {
++    pname = "hurl.nvim";
++    version = "2025-03-04";
++    src = fetchFromGitHub {
++      owner = "jellydn";
++      repo = "hurl.nvim";
++      rev = "bf00b4ee56dc8026dd7cd068236fb2c01bb1e307";
++      sha256 = "1hw8sfx689j8fxwixfdia6rvfncb37j5y3g7f8kgqg1rd6vc3b0z";
++    };
++    meta.homepage = "https://github.com/jellydn/hurl.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   hydra-nvim = buildVimPlugin {
+     pname = "hydra.nvim";
+     version = "2025-03-28";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index e7446892a7d5..d6c20059be7f 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -1368,6 +1368,24 @@ in
+     src = "${hurl.src}/contrib/vim";
+   };
+ 
++  hurl-nvim = super.hurl-nvim.overrideAttrs {
++    dependencies = with self; [
++      nui-nvim
++      nvim-treesitter
++      plenary-nvim
++    ];
++
++    runtimeDeps = [
++      hurl
++    ];
++
++    nvimSkipModules = [
++      # attempt to index global '_HURL_GLOBAL_CONFIG' (a nil value)
++      "hurl.popup"
++      "hurl.split"
++    ];
++  };
++
+   idris2-nvim = super.idris2-nvim.overrideAttrs {
+     dependencies = with self; [
+       nui-nvim
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 8f7c8c79fdab..515ab8e0210c 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -458,6 +458,7 @@ https://github.com/TheBlob42/houdini.nvim/,HEAD,
+ https://github.com/lewis6991/hover.nvim/,HEAD,
+ https://github.com/othree/html5.vim/,HEAD,
+ https://github.com/julienvincent/hunk.nvim/,HEAD,
++https://github.com/jellydn/hurl.nvim/,HEAD,
+ https://github.com/nvimtools/hydra.nvim/,HEAD,
+ https://github.com/mboughaba/i3config.vim/,,
+ https://github.com/cocopon/iceberg.vim/,,

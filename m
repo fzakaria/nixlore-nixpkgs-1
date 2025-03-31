@@ -1,51 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.kserve: 0.14.1 -> 0.15.0
-Date: Mon, 31 Mar 2025 22:52:07 +0000
-Message-ID: <394925.c2767598985@nixpkgs.nixlore.dev>
-In-Reply-To: <394925@nixpkgs.nixlore.dev>
-References: <394925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/plymouth: plymouth-switch-root-initramfs run on stage2 systemd
+Date: Mon, 31 Mar 2025 22:55:23 +0000
+Message-ID: <395008.rc2021884354@nixpkgs.nixlore.dev>
+In-Reply-To: <395008.patch.362e9c57a769@nixpkgs.nixlore.dev>
+References: <395008@nixpkgs.nixlore.dev> <395008.patch.362e9c57a769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394925#issuecomment-2767598985
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395008#discussion_r2021884354
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/system/boot/plymouth.nix b/nixos/modules/system/boot/plymouth.nix
+> @@ -160,12 +160,22 @@ in
+> [...]
+> +      "halt.target"
+> +      "kexec.target"
+> +      "poweroff.target"
+> +      "reboot.target"
+> +      "generate-shutdown-ramfs.service"
+> +      "plymouth-switch-root-initramfs.service"
+> +    ];
+>      systemd.services.systemd-ask-password-plymouth.wantedBy = [ "multi-user.target" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394925`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.kserve
-- python312Packages.kserve.dist
+It's not obvious to me why these are added in systemd stage 2 and not in stage 1. It's in stage 1 that we'll ask the user for a password to decrypt disks.

@@ -1,45 +1,64 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitmux: use finalAttrs pattern
-Date: Mon, 31 Mar 2025 11:59:19 +0000
-Message-ID: <394895@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitmux: use finalAttrs pattern
+Date: Mon, 31 Mar 2025 11:59:20 +0000
+Message-ID: <394895.patch.dcf592b94dfa@nixpkgs.nixlore.dev>
+In-Reply-To: <394895@nixpkgs.nixlore.dev>
+References: <394895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394895/commits/dcf592b94dfa92e6d228eaf8b7886d1570f689d6
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/gitmux/default.nix          | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394895
-base-commit: e44e27ceb2c5bcb2c7c11a6a810c0338a28521b2
+diff --git a/pkgs/applications/version-management/gitmux/default.nix b/pkgs/applications/version-management/gitmux/default.nix
+index b3c1189fe3d1..148e26cae34f 100644
+--- a/pkgs/applications/version-management/gitmux/default.nix
++++ b/pkgs/applications/version-management/gitmux/default.nix
+@@ -3,30 +3,28 @@
+   buildGoModule,
+   lib,
+   testers,
+-  gitmux,
+   git,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "gitmux";
+   version = "0.11.2";
+ 
+   src = fetchFromGitHub {
+     owner = "arl";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "gitmux";
++    rev = "v${finalAttrs.version}";
+     sha256 = "sha256-0Cw98hTg8qPu7BUTBDEgFBOpoCxstPW9HeNXQUUjgGA=";
+   };
+ 
+   vendorHash = "sha256-PHY020MIuLlC1LqNGyBJRNd7J+SzoHbNMPAil7CKP/M=";
+ 
+   nativeCheckInputs = [ git ];
+-  doCheck = true;
+ 
+-  ldflags = [ "-X main.version=${version}" ];
++  ldflags = [ "-X main.version=${finalAttrs.version}" ];
+ 
+   passthru.tests.version = testers.testVersion {
+-    package = gitmux;
++    package = finalAttrs.finalPackage;
+     command = "gitmux -V";
+   };
+ 
+@@ -39,4 +37,4 @@ buildGoModule rec {
+     maintainers = with maintainers; [ nialov ];
+     mainProgram = "gitmux";
+   };
+-}
++})

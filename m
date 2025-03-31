@@ -1,47 +1,55 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.nvim-origami: init at 2025-03-30
-Date: Mon, 31 Mar 2025 05:44:35 +0000
-Message-ID: <394809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.nvim-origami: init at 2025-03-31
+Date: Mon, 31 Mar 2025 05:44:36 +0000
+Message-ID: <394809.patch.79417864ec0e@nixpkgs.nixlore.dev>
+In-Reply-To: <394809@nixpkgs.nixlore.dev>
+References: <394809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394809/commits/79417864ec0ef7461d8beb016c1fedc799021afa
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add [nvim-origami](https://github.com/chrisgrieser/nvim-origami), a neovim plugin to enhance folding.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394809
-base-commit: d5d9044f0aec43813a892df93b4f6621c182596f
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index d52a00a63902..f64e339073a8 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10643,6 +10643,19 @@ final: prev:
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  nvim-origami = buildVimPlugin {
++    pname = "nvim-origami";
++    version = "2025-03-31";
++    src = fetchFromGitHub {
++      owner = "chrisgrieser";
++      repo = "nvim-origami";
++      rev = "61c0fdec70e82d9a85642234420399372acd636d";
++      sha256 = "1ld4bp18b4xi9ppjhj06ii339azrblnqpi3baz48pjjfdc4lxgld";
++    };
++    meta.homepage = "https://github.com/chrisgrieser/nvim-origami/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   nvim-osc52 = buildVimPlugin {
+     pname = "nvim-osc52";
+     version = "2024-05-24";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 8f7c8c79fdab..080de4f82a7f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -816,6 +816,7 @@ https://github.com/ya2s/nvim-nonicons/,,
+ https://github.com/rcarriga/nvim-notify/,,
+ https://github.com/LhKipp/nvim-nu/,HEAD,
+ https://github.com/sitiom/nvim-numbertoggle/,HEAD,
++https://github.com/chrisgrieser/nvim-origami/,HEAD,
+ https://github.com/ojroques/nvim-osc52/,,
+ https://github.com/julienvincent/nvim-paredit/,,
+ https://github.com/gpanders/nvim-parinfer/,HEAD,

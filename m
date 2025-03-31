@@ -1,33 +1,15 @@
-From: "hotburger" <33610620+hotburger@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/restic: escape settings in wrapper script
-Date: Mon, 31 Mar 2025 20:28:48 +0000
-Message-ID: <395005.patch.f6885105e954@nixpkgs.nixlore.dev>
-In-Reply-To: <395005@nixpkgs.nixlore.dev>
-References: <395005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.130.3 -> 1.131.2
+Date: Mon, 31 Mar 2025 20:29:53 +0000
+Message-ID: <395004.c2767328126@nixpkgs.nixlore.dev>
+In-Reply-To: <395004@nixpkgs.nixlore.dev>
+References: <395004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395005/commits/f6885105e954437cec44543e55870ee9c3d4a1d8
-X-GitHub-Login: alliumm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395004#issuecomment-2767328126
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/backup/restic.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index ce8bcc3994b8..69df4f60d8de 100644
---- a/nixos/modules/services/backup/restic.nix
-+++ b/nixos/modules/services/backup/restic.nix
-@@ -465,8 +465,8 @@ in
-         # set same environment variables as the systemd service
-         ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
-           (lib.filterAttrs (n: v: v != null && n != "PATH"))
--          (lib.mapAttrsToList (n: v: "${n}=${v}"))
--          (lib.concatStringsSep "\n")
-+          (lib.mapAttrs (_: v: "${v}"))
-+          (lib.toShellVars)
-         ]}
-         PATH=${config.systemd.services."restic-backups-${name}".environment.PATH}:$PATH
- 
+~Waiting on a fix for the migrations issue mentioned in discord before marking ready.~ included in 1.131.1

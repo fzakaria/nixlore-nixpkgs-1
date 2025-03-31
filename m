@@ -1,28 +1,28 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mapnik: 4.0.5 -> 4.0.7
-Date: Mon, 31 Mar 2025 07:32:30 +0000
-Message-ID: <394681.c2765363115@nixpkgs.nixlore.dev>
-In-Reply-To: <394681@nixpkgs.nixlore.dev>
-References: <394681@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] matrix-sdk-crypto-nodejs: mark broken for cross/static
+Date: Mon, 31 Mar 2025 07:34:05 +0000
+Message-ID: <394831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394681#issuecomment-2765363115
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394831
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I confirm, that mapnik builds fine with 50d3e8d3ac5680dc505547c7b3983e175a9dff64 reverted.
-```
-commit 2ee330270e50204335f4d7006a4c8251c7646f9b (HEAD -> mapnik-wo-tiledb-update)
-Author: Ivan Mincik <ivan.mincik@gmail.com>
-Date:   Mon Mar 31 09:18:55 2025 +0200
+e.g. building for aarch64-linux on x86 Linux fails with:
 
-    Revert "tiledb: 2.18.2 -> 2.27.2"
+```
+  TARGET = Some("x86_64-unknown-linux-gnu")
+  HOST = Some("x86_64-unknown-linux-gnu")
+```
 
-    This reverts commit 50d3e8d3ac5680dc505547c7b3983e175a9dff64.
-```
-```
-nix-build --argstr system aarch64-darwin -A mapnik
-/nix/store/hriwab0gwpxs4hr9a79ljlmws8swfhhl-mapnik-4.0.5
-```
+Building for pkgsStatic "works", but $out has a dependency on glibc.
+
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394831
+base-commit: f50eca85f1104c975298d543e136f021b4774c8f

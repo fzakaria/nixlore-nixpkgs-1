@@ -1,33 +1,17 @@
-From: "myypo" <myypo@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] restate: 1.1.6 -> 1.2.1
-Date: Mon, 31 Mar 2025 19:46:23 +0000
-Message-ID: <382395.c2767235965@nixpkgs.nixlore.dev>
-In-Reply-To: <382395@nixpkgs.nixlore.dev>
-References: <382395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ell: 0.71 -> 0.72, iwd: 3.3 -> 3.4
+Date: Mon, 31 Mar 2025 20:57:07 +0000
+Message-ID: <382128.c2767380872@nixpkgs.nixlore.dev>
+In-Reply-To: <382128@nixpkgs.nixlore.dev>
+References: <382128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382395#issuecomment-2767235965
-X-GitHub-Login: myypo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382128#issuecomment-2767380872
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@musjj Please, use this - the cargo's skip flag simply does not seem to support paths
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```nix
-  checkFlags = [
-    "--skip replicated_loglet"
-    "--skip fast_forward_over_trim_gap"
-  ];
-```
-
-And add a mention of this new issue: https://github.com/restatedev/restate/issues/3052 regarding the `replicated_loglet` test and then this PR should be good to go.
-
-It would have been better to use the nextest's [fitlersets](https://nexte.st/docs/filtersets/), but Nix seems to escape parentheses preventing the bash from parsing the flag. I am out of ideas on how to stop it from happening.
-
- ```nix
-   cargoTestFlags = [
-    "--filterset"
-    "not (package(=restate-server) and (test(=replicated_loglet) or test(=fast_forward_over_trim_gap)))"
-  ];
- ```
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5342

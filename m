@@ -1,20 +1,24 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Mon, 31 Mar 2025 19:55:19 +0000
-Message-ID: <393359.c2767254988@nixpkgs.nixlore.dev>
-In-Reply-To: <393359@nixpkgs.nixlore.dev>
-References: <393359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.rdbtools: init at 0.1.15
+Date: Mon, 31 Mar 2025 19:58:46 +0000
+Message-ID: <393135.c2767261932@nixpkgs.nixlore.dev>
+In-Reply-To: <393135@nixpkgs.nixlore.dev>
+References: <393135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2767254988
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393135#issuecomment-2767261932
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@emilazy Yes, and that's ok, because treating the overriding interfaces like `.overrideAttrs` as stable would guarantee ossification. I don't think they should ever be considered part of the public API of Nixpkgs except in `mkDerivation` itself.
+> Hmmh, it looks like the more canonical way would be to squash most packaging code to `pkgs/development/python-modues`, and replace `pkgs/development/tools/rdbtools/default.nix` with a small `toPythonApplication` stub in `pkgs/by-name`.
+> 
+> I'll update this PR accordingly.
 
-The new packaging at least has a few explicit methods that we can keep supporting.
+Yes, when a python package is both a "library" and an application/executable, this is what we tend to do.
 
-In my opinion:
-If you care about overrides not breaking, you're trying to fix the workaround, not the problem. The problem we have in Nixpkgs is a lack of intentional interfaces because of a lack of encapsulation. If you have overrides using the arbitrarily broad methods (`.override`, `.overrideAttrs`, overlays), you're basically a maintainer in disguise, who isn't upstreaming their work. That's ok, but it doesn't come with any guarantees.
+The `package.nix` can be a one-liner:
+```nix
+{ python3Packages }: with python3Packages; toPythonApplication foo
+```

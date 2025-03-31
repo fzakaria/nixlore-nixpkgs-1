@@ -1,38 +1,128 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cpu-x: 5.1.3 -> 5.2.0
-Date: Mon, 31 Mar 2025 02:20:52 +0000
-Message-ID: <394765.patch.231a1db7aa68@nixpkgs.nixlore.dev>
-In-Reply-To: <394765@nixpkgs.nixlore.dev>
-References: <394765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.langchain*: bulk update
+Date: Mon, 31 Mar 2025 02:21:46 +0000
+Message-ID: <394752.c2764942255@nixpkgs.nixlore.dev>
+In-Reply-To: <394752@nixpkgs.nixlore.dev>
+References: <394752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394765/commits/231a1db7aa687cae58aefb6a131a8684fae4399c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394752#issuecomment-2764942255
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cp/cpu-x/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cp/cpu-x/package.nix b/pkgs/by-name/cp/cpu-x/package.nix
-index ed22b074fb45..0c0742f2d471 100644
---- a/pkgs/by-name/cp/cpu-x/package.nix
-+++ b/pkgs/by-name/cp/cpu-x/package.nix
-@@ -39,13 +39,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cpu-x";
--  version = "5.1.3";
-+  version = "5.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "X0rg";
-     repo = "CPU-X";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-gD5sEeALbGwMBP2UDc28TnVBlbCRMIeqWkrq0oi97Nw=";
-+    hash = "sha256-7SZJgz4Xc7/0LouX/63BvFRqtQl/+biHulWzcdkkfjM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394752`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  :white_check_mark: 98 packages built:
+
+- mlflow-server
+- mlflow-server.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.great-tables
+- python312Packages.great-tables.dist
+- python312Packages.langchain
+- python312Packages.langchain-aws
+- python312Packages.langchain-aws.dist
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-groq
+- python312Packages.langchain-groq.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-ollama
+- python312Packages.langchain-ollama.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-tests
+- python312Packages.langchain-tests.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph-checkpoint
+- python312Packages.langgraph-checkpoint-duckdb
+- python312Packages.langgraph-checkpoint-duckdb.dist
+- python312Packages.langgraph-checkpoint-postgres
+- python312Packages.langgraph-checkpoint-postgres.dist
+- python312Packages.langgraph-checkpoint-sqlite
+- python312Packages.langgraph-checkpoint-sqlite.dist
+- python312Packages.langgraph-checkpoint.dist
+- python312Packages.langgraph.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.great-tables
+- python313Packages.great-tables.dist
+- python313Packages.langchain
+- python313Packages.langchain-aws
+- python313Packages.langchain-aws.dist
+- python313Packages.langchain-azure-dynamic-sessions
+- python313Packages.langchain-azure-dynamic-sessions.dist
+- python313Packages.langchain-community
+- python313Packages.langchain-community.dist
+- python313Packages.langchain-core
+- python313Packages.langchain-core.dist
+- python313Packages.langchain-groq
+- python313Packages.langchain-groq.dist
+- python313Packages.langchain-huggingface
+- python313Packages.langchain-huggingface.dist
+- python313Packages.langchain-mongodb
+- python313Packages.langchain-mongodb.dist
+- python313Packages.langchain-ollama
+- python313Packages.langchain-ollama.dist
+- python313Packages.langchain-openai
+- python313Packages.langchain-openai.dist
+- python313Packages.langchain-tests
+- python313Packages.langchain-tests.dist
+- python313Packages.langchain-text-splitters
+- python313Packages.langchain-text-splitters.dist
+- python313Packages.langchain.dist
+- python313Packages.langgraph-checkpoint
+- python313Packages.langgraph-checkpoint-duckdb
+- python313Packages.langgraph-checkpoint-duckdb.dist
+- python313Packages.langgraph-checkpoint-postgres
+- python313Packages.langgraph-checkpoint-postgres.dist
+- python313Packages.langgraph-checkpoint-sqlite
+- python313Packages.langgraph-checkpoint-sqlite.dist
+- python313Packages.langgraph-checkpoint.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+- python313Packages.shiny
+- python313Packages.shiny.dist

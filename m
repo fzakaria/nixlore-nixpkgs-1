@@ -1,47 +1,194 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.xscreensaver: migrate to runTest
-Date: Mon, 31 Mar 2025 20:01:19 +0000
-Message-ID: <394998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.xscreensaver: migrate to runTest
+Date: Mon, 31 Mar 2025 20:01:20 +0000
+Message-ID: <394998.patch.7be89c1891df@nixpkgs.nixlore.dev>
+In-Reply-To: <394998@nixpkgs.nixlore.dev>
+References: <394998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394998/commits/7be89c1891dff3a1e24a821fa483eaae091ce8ab
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix    |   2 +-
+ nixos/tests/xscreensaver.nix | 150 +++++++++++++++++------------------
+ 2 files changed, 76 insertions(+), 76 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394998
-base-commit: a626729dc9030dd76579a7373f1100c89bc72c5e
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 7d8af87cd9eb..fe7043b81fc7 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1337,7 +1337,7 @@ in {
+   xpadneo = runTest ./xpadneo.nix;
+   xrdp = runTest ./xrdp.nix;
+   xrdp-with-audio-pulseaudio = runTest ./xrdp-with-audio-pulseaudio.nix;
+-  xscreensaver = handleTest ./xscreensaver.nix {};
++  xscreensaver = runTest ./xscreensaver.nix;
+   xss-lock = runTest ./xss-lock.nix;
+   xterm = runTest ./xterm.nix;
+   xxh = runTest ./xxh.nix;
+diff --git a/nixos/tests/xscreensaver.nix b/nixos/tests/xscreensaver.nix
+index a8ac81e08fd6..27f496cb9def 100644
+--- a/nixos/tests/xscreensaver.nix
++++ b/nixos/tests/xscreensaver.nix
+@@ -1,81 +1,81 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
+-  {
+-    name = "pass-secret-service";
+-    meta.maintainers = with lib.maintainers; [
+-      vancluever
+-    ];
++{ lib, ... }:
++{
++  name = "pass-secret-service";
++  meta.maintainers = with lib.maintainers; [
++    vancluever
++  ];
+ 
+-    nodes = {
+-      ok =
+-        { nodes, pkgs, ... }:
+-        {
+-          imports = [
+-            ./common/x11.nix
+-            ./common/user-account.nix
+-          ];
+-          test-support.displayManager.auto.user = "alice";
+-          services.xscreensaver.enable = true;
+-        };
++  node.pkgsReadOnly = false;
+ 
+-      empty_wrapperPrefix =
+-        { nodes, pkgs, ... }:
+-        {
+-          imports = [
+-            ./common/x11.nix
+-            ./common/user-account.nix
+-          ];
+-          test-support.displayManager.auto.user = "alice";
+-          services.xscreensaver.enable = true;
+-          nixpkgs.overlays = [
+-            (self: super: {
+-              xscreensaver = super.xscreensaver.override {
+-                wrapperPrefix = "";
+-              };
+-            })
+-          ];
+-        };
++  nodes = {
++    ok =
++      { nodes, pkgs, ... }:
++      {
++        imports = [
++          ./common/x11.nix
++          ./common/user-account.nix
++        ];
++        test-support.displayManager.auto.user = "alice";
++        services.xscreensaver.enable = true;
++      };
+ 
+-      bad_wrapperPrefix =
+-        { nodes, pkgs, ... }:
+-        {
+-          imports = [
+-            ./common/x11.nix
+-            ./common/user-account.nix
+-          ];
+-          test-support.displayManager.auto.user = "alice";
+-          services.xscreensaver.enable = true;
+-          nixpkgs.overlays = [
+-            (self: super: {
+-              xscreensaver = super.xscreensaver.override {
+-                wrapperPrefix = "/a/bad/path";
+-              };
+-            })
+-          ];
+-        };
+-    };
++    empty_wrapperPrefix =
++      { nodes, pkgs, ... }:
++      {
++        imports = [
++          ./common/x11.nix
++          ./common/user-account.nix
++        ];
++        test-support.displayManager.auto.user = "alice";
++        services.xscreensaver.enable = true;
++        nixpkgs.overlays = [
++          (self: super: {
++            xscreensaver = super.xscreensaver.override {
++              wrapperPrefix = "";
++            };
++          })
++        ];
++      };
+ 
+-    testScript = ''
+-      ok.wait_for_x()
+-      ok.wait_for_unit("xscreensaver", "alice")
+-      _, output_ok = ok.systemctl("status xscreensaver", "alice")
+-      assert 'To prevent the kernel from randomly unlocking' not in output_ok
+-      assert 'your screen via the out-of-memory killer' not in output_ok
+-      assert '"xscreensaver-auth" must be setuid root' not in output_ok
++    bad_wrapperPrefix =
++      { nodes, pkgs, ... }:
++      {
++        imports = [
++          ./common/x11.nix
++          ./common/user-account.nix
++        ];
++        test-support.displayManager.auto.user = "alice";
++        services.xscreensaver.enable = true;
++        nixpkgs.overlays = [
++          (self: super: {
++            xscreensaver = super.xscreensaver.override {
++              wrapperPrefix = "/a/bad/path";
++            };
++          })
++        ];
++      };
++  };
+ 
+-      empty_wrapperPrefix.wait_for_x()
+-      empty_wrapperPrefix.wait_for_unit("xscreensaver", "alice")
+-      _, output_empty_wrapperPrefix = empty_wrapperPrefix.systemctl("status xscreensaver", "alice")
+-      assert 'To prevent the kernel from randomly unlocking' in output_empty_wrapperPrefix
+-      assert 'your screen via the out-of-memory killer' in output_empty_wrapperPrefix
+-      assert '"xscreensaver-auth" must be setuid root' in output_empty_wrapperPrefix
++  testScript = ''
++    ok.wait_for_x()
++    ok.wait_for_unit("xscreensaver", "alice")
++    _, output_ok = ok.systemctl("status xscreensaver", "alice")
++    assert 'To prevent the kernel from randomly unlocking' not in output_ok
++    assert 'your screen via the out-of-memory killer' not in output_ok
++    assert '"xscreensaver-auth" must be setuid root' not in output_ok
+ 
+-      bad_wrapperPrefix.wait_for_x()
+-      bad_wrapperPrefix.wait_for_unit("xscreensaver", "alice")
+-      _, output_bad_wrapperPrefix = bad_wrapperPrefix.systemctl("status xscreensaver", "alice")
+-      assert 'To prevent the kernel from randomly unlocking' in output_bad_wrapperPrefix
+-      assert 'your screen via the out-of-memory killer' in output_bad_wrapperPrefix
+-      assert '"xscreensaver-auth" must be setuid root' in output_bad_wrapperPrefix
+-    '';
+-  }
+-)
++    empty_wrapperPrefix.wait_for_x()
++    empty_wrapperPrefix.wait_for_unit("xscreensaver", "alice")
++    _, output_empty_wrapperPrefix = empty_wrapperPrefix.systemctl("status xscreensaver", "alice")
++    assert 'To prevent the kernel from randomly unlocking' in output_empty_wrapperPrefix
++    assert 'your screen via the out-of-memory killer' in output_empty_wrapperPrefix
++    assert '"xscreensaver-auth" must be setuid root' in output_empty_wrapperPrefix
++
++    bad_wrapperPrefix.wait_for_x()
++    bad_wrapperPrefix.wait_for_unit("xscreensaver", "alice")
++    _, output_bad_wrapperPrefix = bad_wrapperPrefix.systemctl("status xscreensaver", "alice")
++    assert 'To prevent the kernel from randomly unlocking' in output_bad_wrapperPrefix
++    assert 'your screen via the out-of-memory killer' in output_bad_wrapperPrefix
++    assert '"xscreensaver-auth" must be setuid root' in output_bad_wrapperPrefix
++  '';
++}

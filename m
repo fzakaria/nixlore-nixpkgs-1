@@ -1,15 +1,18 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: 2.24.24 -> 2.25.5
-Date: Mon, 31 Mar 2025 12:57:10 +0000
-Message-ID: <393813.c2766144670@nixpkgs.nixlore.dev>
-In-Reply-To: <393813@nixpkgs.nixlore.dev>
-References: <393813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/25] go_1_22/buildGo122Module: remove
+Date: Mon, 31 Mar 2025 13:01:49 +0000
+Message-ID: <394017.c2766156253@nixpkgs.nixlore.dev>
+In-Reply-To: <394017@nixpkgs.nixlore.dev>
+References: <394017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393813#issuecomment-2766144670
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394017#issuecomment-2766156253
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+`grafana-agent` will be EOL on 2025-11-01, meaning it will be EOL within the support dates of the upcoming `25.05`.
+We should just drop it altogether. `grafana-agent` has a module and a test, not just the package. So I am fine with marking the package as broken in this PR and then I (or @flokli) do the actual removal and cleanup in a follow-up PR shortly after.
+
+Thanks for the ping and all :)

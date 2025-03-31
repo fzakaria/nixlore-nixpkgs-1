@@ -1,19 +1,15 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnav: 0.12.3 -> 0.12.4
-Date: Mon, 31 Mar 2025 19:17:33 +0000
-Message-ID: <394943.r2730290760@nixpkgs.nixlore.dev>
-In-Reply-To: <394943@nixpkgs.nixlore.dev>
-References: <394943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tandoor-recipes: 1.5.32 -> 1.5.34
+Date: Mon, 31 Mar 2025 19:18:12 +0000
+Message-ID: <394936.c2767174062@nixpkgs.nixlore.dev>
+In-Reply-To: <394936@nixpkgs.nixlore.dev>
+References: <394936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394943#pullrequestreview-2730290760
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394936#issuecomment-2767174062
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm but let's wait for ofborg before merging. ping me next week if I forget.
-
-Reviewed-by: symphorien <symphorien@users.noreply.github.com>
+I did, works as expected.The current unstable fails on startup

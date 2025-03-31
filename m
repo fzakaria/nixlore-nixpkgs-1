@@ -1,46 +1,52 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "Qiming Chu" <cchuqiming@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hal-hardware-analyzer: fix darwin build
-Date: Mon, 31 Mar 2025 05:13:26 +0000
-Message-ID: <394802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hal-hardware-analyzer: fix darwin build
+Date: Mon, 31 Mar 2025 05:13:27 +0000
+Message-ID: <394802.patch.5b311ec850f0@nixpkgs.nixlore.dev>
+In-Reply-To: <394802@nixpkgs.nixlore.dev>
+References: <394802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394802/commits/5b311ec850f0d2708fce3a06514335f3f6bba05f
 X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Qiming Chu <cchuqiming@gmail.com>
 ---
+ .../electronics/hal-hardware-analyzer/default.nix   |  1 +
+ .../resynthesis-fix-narrowing-conversion.patch      | 13 +++++++++++++
+ 2 files changed, 14 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/hal-hardware-analyzer/resynthesis-fix-narrowing-conversion.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394802
-base-commit: f62c664b16197e5322914c0d83cf5beecdf827a9
+diff --git a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
+index 1f42d5ae2a62..cfb13ffab886 100644
+--- a/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
++++ b/pkgs/applications/science/electronics/hal-hardware-analyzer/default.nix
+@@ -47,6 +47,7 @@ stdenv.mkDerivation rec {
+       hash = "sha256-bjbW4pr04pP0TCuSdzPcV8h6LbLWMvdGSf61RL9Ju6E=";
+     })
+     ./4.4.1-newer-spdlog-fmt-compat.patch
++    ./resynthesis-fix-narrowing-conversion.patch
+   ];
+ 
+   # make sure bundled dependencies don't get in the way - install also otherwise
+diff --git a/pkgs/applications/science/electronics/hal-hardware-analyzer/resynthesis-fix-narrowing-conversion.patch b/pkgs/applications/science/electronics/hal-hardware-analyzer/resynthesis-fix-narrowing-conversion.patch
+new file mode 100644
+index 000000000000..58160330cd06
+--- /dev/null
++++ b/pkgs/applications/science/electronics/hal-hardware-analyzer/resynthesis-fix-narrowing-conversion.patch
+@@ -0,0 +1,13 @@
++diff --git a/plugins/resynthesis/src/resynthesis.cpp b/plugins/resynthesis/src/resynthesis.cpp
++index 7a7e404114f..f2889667af8 100644
++--- a/plugins/resynthesis/src/resynthesis.cpp
+++++ b/plugins/resynthesis/src/resynthesis.cpp
++@@ -1058,7 +1058,7 @@ namespace hal
++             // delete the created directory and the contained files
++             std::filesystem::remove_all(base_path);
++ 
++-            return OK(subgraph.size());
+++            return OK(static_cast<unsigned int>(subgraph.size()));
++         }
++ 
++         Result<u32> resynthesize_subgraph_of_type(Netlist* nl, const std::vector<const GateType*>& gate_types, GateLibrary* target_gl)

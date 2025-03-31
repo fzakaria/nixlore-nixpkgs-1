@@ -1,47 +1,185 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluidsynth: Migrate to by-name.
-Date: Mon, 31 Mar 2025 14:48:47 +0000
-Message-ID: <394942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluidsynth: Migrate to by-name.
+Date: Mon, 31 Mar 2025 14:48:48 +0000
+Message-ID: <394942.patch.1ebd0f5a5c39@nixpkgs.nixlore.dev>
+In-Reply-To: <394942@nixpkgs.nixlore.dev>
+References: <394942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394942/commits/1ebd0f5a5c3914dec43d48d4c53fb012eb6aa5a0
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add conditionals to provide default values on darwin
+fluidsynth: Add conditionals to provide default values on darwin
 
-## Things done
+Simplify package.nix
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+Format to RFC style.
 
+Apply suggestions from code review
+
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
+
+ Fix nix file
+
+fluidsynth: update meta attributes to use lib
+
+fluidsynth: simplify derivation definition
+
+fluidsynth: refactor derivation to use final attributes for versioning
+
+fluidsynth: Update meta attribute structure
+
+Update pkgs/by-name/fl/fluidsynth/package.nix
+
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
+
+Add license.
+
+Co-authored-by: Pol Dellaiera <pol.dellaiera@protonmail.com>
 ---
+ .../applications/audio/fluidsynth/default.nix | 37 ----------
+ pkgs/by-name/fl/fluidsynth/package.nix        | 72 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  4 --
+ 3 files changed, 72 insertions(+), 41 deletions(-)
+ delete mode 100644 pkgs/applications/audio/fluidsynth/default.nix
+ create mode 100644 pkgs/by-name/fl/fluidsynth/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394942
-base-commit: a13ec5d0bf80c1d74f151dbb4f2f1ecdadd50f66
+diff --git a/pkgs/applications/audio/fluidsynth/default.nix b/pkgs/applications/audio/fluidsynth/default.nix
+deleted file mode 100644
+index f0aab08ffb7f..000000000000
+--- a/pkgs/applications/audio/fluidsynth/default.nix
++++ /dev/null
+@@ -1,37 +0,0 @@
+-{ stdenv, lib, fetchFromGitHub, buildPackages, pkg-config, cmake
+-, alsa-lib, glib, libjack2, libsndfile, libpulseaudio
+-, AppKit, AudioUnit, CoreAudio, CoreMIDI, CoreServices
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "fluidsynth";
+-  version = "2.4.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "FluidSynth";
+-    repo = "fluidsynth";
+-    rev = "v${version}";
+-    hash = "sha256-LaJcWrHgt/RzlDQmpzOjF/9ugD5d+8XWRt7pU3SM5Rk=";
+-  };
+-
+-  outputs = [ "out" "dev" "man" ];
+-
+-  nativeBuildInputs = [ buildPackages.stdenv.cc pkg-config cmake ];
+-
+-  buildInputs = [ glib libsndfile libjack2 ]
+-    ++ lib.optionals stdenv.hostPlatform.isLinux [ alsa-lib libpulseaudio ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ AppKit AudioUnit CoreAudio CoreMIDI CoreServices ];
+-
+-  cmakeFlags = [
+-    "-Denable-framework=off"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Real-time software synthesizer based on the SoundFont 2 specifications";
+-    homepage    = "https://www.fluidsynth.org";
+-    license     = licenses.lgpl21Plus;
+-    maintainers = with maintainers; [ lovek323 ];
+-    platforms   = platforms.unix;
+-    mainProgram = "fluidsynth";
+-  };
+-}
+diff --git a/pkgs/by-name/fl/fluidsynth/package.nix b/pkgs/by-name/fl/fluidsynth/package.nix
+new file mode 100644
+index 000000000000..ac8e3b578bc6
+--- /dev/null
++++ b/pkgs/by-name/fl/fluidsynth/package.nix
+@@ -0,0 +1,72 @@
++{
++  stdenv,
++  darwin,
++  lib,
++  fetchFromGitHub,
++  buildPackages,
++  pkg-config,
++  cmake,
++  alsa-lib,
++  glib,
++  libjack2,
++  libsndfile,
++  libpulseaudio,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "fluidsynth";
++  version = "2.4.3";
++
++  src = fetchFromGitHub {
++    owner = "FluidSynth";
++    repo = "fluidsynth";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-LaJcWrHgt/RzlDQmpzOjF/9ugD5d+8XWRt7pU3SM5Rk=";
++  };
++
++  outputs = [
++    "out"
++    "dev"
++    "man"
++  ];
++
++  nativeBuildInputs = [
++    buildPackages.stdenv.cc
++    pkg-config
++    cmake
++  ];
++
++  buildInputs =
++    [
++      glib
++      libsndfile
++      libjack2
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      alsa-lib
++      libpulseaudio
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin (
++      with darwin.apple_sdk.frameworks;
++      [
++        AppKit
++        AudioUnit
++        CoreAudio
++        CoreMIDI
++        CoreServices
++      ]
++    );
++
++  cmakeFlags = [
++    "-Denable-framework=off"
++  ];
++
++  meta = {
++    description = "Real-time software synthesizer based on the SoundFont 2 specifications";
++    homepage = "https://www.fluidsynth.org";
++    license = lib.licenses.lgpl21Plus;
++    maintainers = with lib.maintainers; [ lovek323 ];
++    platforms = lib.platforms.unix;
++    mainProgram = "fluidsynth";
++  };
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 30280ebb977d..8f7ddec2449a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12908,10 +12908,6 @@ with pkgs;
+     hamlib = hamlib_4;
+   };
+ 
+-  fluidsynth = callPackage ../applications/audio/fluidsynth {
+-    inherit (darwin.apple_sdk.frameworks) AppKit AudioUnit CoreAudio CoreMIDI CoreServices;
+-  };
+-
+   fmit = libsForQt5.callPackage ../applications/audio/fmit { };
+ 
+   fnc = darwin.apple_sdk_11_0.callPackage ../applications/version-management/fnc { };

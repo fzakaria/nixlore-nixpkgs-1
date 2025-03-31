@@ -1,77 +1,27 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goocanvas: unbreak GCC 14, modernize
-Date: Sun, 30 Mar 2025 23:55:45 +0000
-Message-ID: <394462.c2764812710@nixpkgs.nixlore.dev>
-In-Reply-To: <394462@nixpkgs.nixlore.dev>
-References: <394462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cutentr: init at 0.3.3
+Date: Mon, 31 Mar 2025 00:05:31 +0000
+Message-ID: <394476.rc2020291303@nixpkgs.nixlore.dev>
+In-Reply-To: <394476.patch.7324d72a73ae@nixpkgs.nixlore.dev>
+References: <394476@nixpkgs.nixlore.dev> <394476.patch.7324d72a73ae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394462#issuecomment-2764812710
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394476#discussion_r2020291303
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cu/cutentr/package.nix b/pkgs/by-name/cu/cutentr/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  desktopItems = lib.singleton (makeDesktopItem {
+> +    name = "cuteNTR";
+> +    desktopName = "cuteNTR";
+> +    icon = "cutentr";
+> +    exec = "cutentr";
+> +    categories = [ "Game" ];
+> +  });
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394462`
-
----
-### `x86_64-linux`
-
-  :x: 4 packages failed to build:
-
-- perl538Packages.GooCanvas
-- perl538Packages.GooCanvas.devdoc
-- perl540Packages.GooCanvas
-- perl540Packages.GooCanvas.devdoc
-
-  :white_check_mark: 2 packages built:
-
-- goocanvas
-- soundtracker
-
----
-### `aarch64-linux`
-
-  :x: 4 packages failed to build:
-
-- perl538Packages.GooCanvas
-- perl538Packages.GooCanvas.devdoc
-- perl540Packages.GooCanvas
-- perl540Packages.GooCanvas.devdoc
-
-  :white_check_mark: 2 packages built:
-
-- goocanvas
-- soundtracker
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- perl538Packages.GooCanvas
-- perl538Packages.GooCanvas.devdoc
-- perl540Packages.GooCanvas
-- perl540Packages.GooCanvas.devdoc
-
-  :white_check_mark: 1 package built:
-
-- goocanvas
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- perl538Packages.GooCanvas
-- perl538Packages.GooCanvas.devdoc
-- perl540Packages.GooCanvas
-- perl540Packages.GooCanvas.devdoc
-
-  :white_check_mark: 1 package built:
-
-- goocanvas
+the desktopItems and pname are both only referenced in the `inherit`, so they don't need to be in the let in

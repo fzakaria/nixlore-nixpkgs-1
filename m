@@ -1,79 +1,29 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mapnik: 4.0.5 -> 4.0.7
-Date: Mon, 31 Mar 2025 10:07:15 +0000
-Message-ID: <394681.c2765764726@nixpkgs.nixlore.dev>
-In-Reply-To: <394681@nixpkgs.nixlore.dev>
-References: <394681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: reduce closure size to avoid infrecs, remove allowGitDependencies flag
+Date: Mon, 31 Mar 2025 10:07:31 +0000
+Message-ID: <394853.rc2020755671@nixpkgs.nixlore.dev>
+In-Reply-To: <394853.patch.4074d5a4131f@nixpkgs.nixlore.dev>
+References: <394853@nixpkgs.nixlore.dev> <394853.patch.4074d5a4131f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394681#issuecomment-2765764726
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394853#discussion_r2020755671
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/usertam/nixpkgs-review-actions/actions/runs/14169188547
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+> @@ -58,15 +55,17 @@ let
+> [...]
+> -        ]
+> -        ++ nativeBuildInputs;
+> +      nativeBuildInputs = [
+> +        fetchCargoVendorUtil
+> +        cacert
+> +        # We don't want to depend on anything that depends on fetchCargoVendor
+> +        (nix-prefetch-git.override {
+> +          # We never use the nix part of the nix-prefetch-git script
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
-### `x86_64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- apacheHttpdPackages.mod_tile
-- mapnik
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- perl540Packages.Tirex
-- perl540Packages.Tirex.devdoc
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- python313Packages.python-mapnik
-- python313Packages.python-mapnik.dist
-
-### `aarch64-linux`
-
-  :white_check_mark: 10 packages built:
-
-- apacheHttpdPackages.mod_tile
-- mapnik
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- perl540Packages.Tirex
-- perl540Packages.Tirex.devdoc
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- python313Packages.python-mapnik
-- python313Packages.python-mapnik.dist
-
-### `x86_64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- mapnik
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- perl540Packages.Tirex
-- perl540Packages.Tirex.devdoc
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- python313Packages.python-mapnik
-- python313Packages.python-mapnik.dist
-
-### `aarch64-darwin`
-
-  :white_check_mark: 9 packages built:
-
-- mapnik
-- perl538Packages.Tirex
-- perl538Packages.Tirex.devdoc
-- perl540Packages.Tirex
-- perl540Packages.Tirex.devdoc
-- python312Packages.python-mapnik
-- python312Packages.python-mapnik.dist
-- python313Packages.python-mapnik
-- python313Packages.python-mapnik.dist
+```suggestion
+          # We never use the nix part of the nix-prefetch-git script, because we pass `--builder`. to nix-prefetch-git
+```

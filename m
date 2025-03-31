@@ -1,59 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clickhouse-connect: fix build
-Date: Mon, 31 Mar 2025 15:36:14 +0000
-Message-ID: <394385.c2766619304@nixpkgs.nixlore.dev>
-In-Reply-To: <394385@nixpkgs.nixlore.dev>
-References: <394385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.13.6 -> 2.14.0
+Date: Mon, 31 Mar 2025 16:00:16 +0000
+Message-ID: <394517.c2766682801@nixpkgs.nixlore.dev>
+In-Reply-To: <394517@nixpkgs.nixlore.dev>
+References: <394517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394385#issuecomment-2766619304
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394517#issuecomment-2766682801
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Reportedly, some packages are broken by this: [gitlab.gnome.org/GNOME/libxml2/-/issues/886](https://gitlab.gnome.org/GNOME/libxml2/-/issues/886)
+> 
+> Though perhaps our libxkbcommon version is too old to be affected.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394385`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.clickhouse-connect
-- python312Packages.clickhouse-connect.dist
-- python313Packages.clickhouse-connect
-- python313Packages.clickhouse-connect.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.clickhouse-connect
-- python312Packages.clickhouse-connect.dist
-- python313Packages.clickhouse-connect
-- python313Packages.clickhouse-connect.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.clickhouse-connect
-- python312Packages.clickhouse-connect.dist
-- python313Packages.clickhouse-connect
-- python313Packages.clickhouse-connect.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.clickhouse-connect
-- python312Packages.clickhouse-connect.dist
-- python313Packages.clickhouse-connect
-- python313Packages.clickhouse-connect.dist
+actually, It fixed by https://github.com/xkbcommon/libxkbcommon/pull/693

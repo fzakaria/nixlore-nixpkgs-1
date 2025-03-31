@@ -1,15 +1,51 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages: update on 2025-03-31
-Date: Mon, 31 Mar 2025 13:57:05 +0000
-Message-ID: <394919.merged.1743429425@nixpkgs.nixlore.dev>
-In-Reply-To: <394919@nixpkgs.nixlore.dev>
-References: <394919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.kserve: 0.14.1 -> 0.15.0
+Date: Mon, 31 Mar 2025 13:59:25 +0000
+Message-ID: <394925.c2766334788@nixpkgs.nixlore.dev>
+In-Reply-To: <394925@nixpkgs.nixlore.dev>
+References: <394925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394925#issuecomment-2766334788
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9d5f4b7972df076fe146bf1eb946f6e9df87231.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394925`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.kserve
+- python312Packages.kserve.dist

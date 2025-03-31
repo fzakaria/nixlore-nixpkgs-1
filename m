@@ -1,27 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptographic-id-rs: init at 0.4.1
-Date: Mon, 31 Mar 2025 12:49:57 +0000
-Message-ID: <394849.rc2020985543@nixpkgs.nixlore.dev>
-In-Reply-To: <394849.rc2020952197@nixpkgs.nixlore.dev>
-References: <394849@nixpkgs.nixlore.dev> <394849.rc2020952197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-tinygit: init at 2025-03-30
+Date: Mon, 31 Mar 2025 12:50:09 +0000
+Message-ID: <394884.c2766128203@nixpkgs.nixlore.dev>
+In-Reply-To: <394884@nixpkgs.nixlore.dev>
+References: <394884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394849#discussion_r2020985543
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394884#issuecomment-2766128203
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cryptographic-id-rs/package.nix b/pkgs/by-name/cr/cryptographic-id-rs/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    protobuf
-> +  ];
-> +
-> +  buildInputs = [
-> +    tpm2-tss
-> +  ];
-> +
-> +  doCheck = false;
+> Interestingly, the module `` fails at `require`ing with:
+> 
+> ```
+> E5108: Error executing lua ...cope.nvim-scm-1-unstable-scm-1/lua/telescope/pickers.lua:5: module 'plenary.async' not found
+> ```
+> 
+> even though I added `telescope-nvim` to `dependencies`. For context, `plenary-nvim` is a dependency of `telescope-nvim`.
+> 
+> Interestingly, adding it to `checkInputs` instead solves the issue. So it might suggest that `dependencies` is not propagating dependencies correctly.
+> 
+> cc @MattSturgeon @khaneliman @mrcjkb @teto
 
-Then add the comment. Those looking at the file afterwards will not look at the PR, they will look at the file. Thanks.
+We don't propagate dependencies for the require check, we just include the plugins that are list as dependencies, buildInputs, checkInputs, in the `rtp`. That came up during initial implementation, but haven't gotten around to implementing that.. forgot about it. So, even though we list `dependencies` for `telescope-nvim` we only grab `telescope-nvim` itself because its the only thing listed.

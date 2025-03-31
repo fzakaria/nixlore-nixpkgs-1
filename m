@@ -1,15 +1,47 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-tinygit: init at 2025-03-30
-Date: Mon, 31 Mar 2025 14:20:35 +0000
-Message-ID: <394884.merged.1743430835@nixpkgs.nixlore.dev>
-In-Reply-To: <394884@nixpkgs.nixlore.dev>
-References: <394884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.parrot-nvim: init at 2025-03-30
+Date: Mon, 31 Mar 2025 14:21:30 +0000
+Message-ID: <394928.c2766401571@nixpkgs.nixlore.dev>
+In-Reply-To: <394928@nixpkgs.nixlore.dev>
+References: <394928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394884
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394928#issuecomment-2766401571
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56d777612f819a2469310664e78baa782c463c5e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394928 --package vimPlugins.parrot-nvim`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.parrot-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.parrot-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.parrot-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.parrot-nvim

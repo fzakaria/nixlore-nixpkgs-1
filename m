@@ -1,66 +1,121 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] gz-math: init at 8.0.0
-Date: Mon, 31 Mar 2025 01:13:42 +0000
-Message-ID: <394757.patch.98a99d612ee1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] gz-common: init at 6.0.2
+Date: Mon, 31 Mar 2025 01:13:43 +0000
+Message-ID: <394757.patch.e8d9622db54a@nixpkgs.nixlore.dev>
 In-Reply-To: <394757@nixpkgs.nixlore.dev>
 References: <394757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394757/commits/98a99d612ee194efeca4abca16118feb4a2859b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394757/commits/e8d9622db54a8aa200ab66f0d66691ed2478a2d7
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gz/gz-math/package.nix | 74 +++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/gz/gz-math/package.nix
+ pkgs/by-name/gz/gz-common/package.nix | 190 ++++++++++++++++++++++++++
+ 1 file changed, 190 insertions(+)
+ create mode 100644 pkgs/by-name/gz/gz-common/package.nix
 
-diff --git a/pkgs/by-name/gz/gz-math/package.nix b/pkgs/by-name/gz/gz-math/package.nix
+diff --git a/pkgs/by-name/gz/gz-common/package.nix b/pkgs/by-name/gz/gz-common/package.nix
 new file mode 100644
-index 000000000000..466563acde73
+index 000000000000..d5cfb955c11b
 --- /dev/null
-+++ b/pkgs/by-name/gz/gz-math/package.nix
-@@ -0,0 +1,74 @@
++++ b/pkgs/by-name/gz/gz-common/package.nix
+@@ -0,0 +1,190 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
++  fetchpatch,
 +  nix-update-script,
 +  cmake,
-+  eigen,
++  assimp,
++  ffmpeg,
++  freeimage,
++  gdal,
 +  gz-cmake,
++  gz-math,
 +  gz-utils,
++  libuuid,
++  spdlog,
++  tinyxml-2,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
 +  __structuredAttrs = true;
-+  pname = "gz-math";
-+  version = "8.0.0";
++  pname = "gz-common";
++  version = "6.0.2";
 +
 +  src = fetchFromGitHub {
 +    owner = "gazebosim";
-+    repo = "gz-math";
-+    rev = "gz-math${lib.head (lib.splitString "." finalAttrs.version)}_${finalAttrs.version}";
-+    hash = "sha256-3+846hhsaBaiFLIURlXQx6Z1+VYfp9UZgjdl96JvrRw=";
++    repo = "gz-common";
++    rev = "gz-common${lib.head (lib.splitString "." finalAttrs.version)}_${finalAttrs.version}";
++    hash = "sha256-sY9g+AatS+ddYSUAjqumfZNi2JIc+DFbiVYMaWKMC78=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +  ];
 +
-+  buildInputs = [
-+    eigen
-+    gz-cmake
-+    gz-utils
-+  ];
++  buildInputs =
++    [
++      gz-cmake
++      gz-utils
++      spdlog
++      libuuid
++    ]
++    ++ lib.optionals (!finalAttrs.cmakeDefinitions.SKIP_av) [
++      ffmpeg
++    ]
++    ++ lib.optionals (!finalAttrs.cmakeDefinitions.SKIP_events) [
++      gz-math
++    ]
++    ++ lib.optionals (!finalAttrs.cmakeDefinitions.SKIP_geospatial) [
++      gdal
++      gz-math
++    ]
++    ++ lib.optionals (!finalAttrs.cmakeDefinitions.SKIP_graphics) [
++      assimp
++
++      # The package freeimage is currently marked unstable due to upstream inactivity,
++      # but gz-sim requires gz-common to compile with component graphics.
++      # See the gz-common upstream issue https://github.com/gazebosim/gz-common/issues/388
++      freeimage
++
++      gz-math
++      tinyxml-2
++    ]
++    ++ lib.optionals (!finalAttrs.cmakeDefinitions.SKIP_io) [
++      gz-math
++    ];
 +
 +  strictDeps = true;
 +
++  patches = [
++    # Add missing #include <chrono> for Event.hh that uses std::chrono
++    # From pull request https://github.com/gazebosim/gz-common/pull/664
++    (fetchpatch {
++      url = "https://github.com/gazebosim/gz-common/commit/683493c6068c243e158f7e097af8d0ccde04b787.patch?full_inedx=1";
++      hash = "sha256-e4b0UYm42t7LQQQHx/3Jco8V09PF4mScdGiBCkWS4AU=";
++    })
++  ];
++
++  postPatch = ''
++    homeDirForTests="$PWD/test-home-dir"
++    mkdir -p "$homeDirForTests"
++    substituteInPlace src/SystemPaths_TEST.cc \
++      --replace-fail 'homeDir = "/home"' "homeDir = \"$homeDirForTests\""
++  '';
++
 +  cmakeDefinitions = {
-+    SKIP_SWIG = true;
-+    SKIP_PYBIND11 = true;
++    CMAKE_CXX_STANDARD = "23";
++    SKIP_av = false;
++    SKIP_events = false;
++    SKIP_geospatial = false;
++    SKIP_graphics = false;
++    SKIP_io = false;
++    SKIP_profiler = false;
 +  };
 +
 +  cmakeFlags =
@@ -83,17 +138,78 @@ index 000000000000..466563acde73
 +
 +  doCheck = true;
 +
++  # Some test cases generate files (probably FIFOs or sockets)
++  # which cannot afford parallel running.
++  enableParallelChecking = false;
++
++  preCheck = ''
++    export HOME="$homeDirForTests/alice"
++    mkdir -p "$HOME"
++  '';
++
++  postCheck = ''
++    rm -r "$homeDirForTests"
++    export HOME="/homeless-shelter"
++  '';
++
 +  passthru = {
++    tests =
++      let
++        attrsNotSkipped = lib.filterAttrs (n: v: lib.hasPrefix "SKIP_" n && !v) finalAttrs.cmakeDefinitions;
++      in
++      lib.mapAttrs' (
++        n: _:
++        let
++          component = lib.removePrefix "SKIP_" n;
++        in
++        {
++          name = "dependency-${component}";
++          value = finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
++            cmakeDefinitions = previousAttrs.cmakeDefinitions // lib.mapAttrs (n': _: n != n') attrsNotSkipped;
++            inherit component;
++            preConfigure =
++              ''
++                _cmakePath=$(type -p cmake)
++                cmake() {
++                  "$_cmakePath" "$@" | tee -a cmake_output.log
++                }
++              ''
++              + previousAttrs.preConfigure or "";
++            postConfigure =
++              previousAttrs.postConfigure or ""
++              + ''
++                unset cmake
++                if grep --fixed-strings "Skipping the component [$component] because the following packages are missing" cmake_output.log; then
++                  echo "ERROR: dependencies of component $component is not satisfied."
++                  exit 1
++                fi
++              '';
++          });
++        }
++      ) attrsNotSkipped
++      // {
++        dependency-minimal = finalAttrs.finalPackage.overrideAttrs (previousAttrs: {
++          cmakeDefinitions = previousAttrs.cmakeDefinitions // lib.mapAttrs (n': _: true) attrsNotSkipped;
++        });
++      };
++
 +    updateScript = nix-update-script { };
 +  };
 +
 +  meta = {
-+    description = "General purpose math library for robot applications";
-+    homepage = "https://github.com/gazebosim/gz-math";
-+    changelog = "https://github.com/gazebosim/gz-math/blob/${finalAttrs.src.rev}/Changelog.md";
++    description = "Gazebo common library";
++
++    longDescription = ''
++      '
++            An audio-visual library supports processing audio and video files,
++            a graphics library can load a variety 3D mesh file formats into a generic in-memory representation,
++            and the core library of Gazebo Common containing functionality that spans Base64 encoding/decoding to thread pools
++    '';
++    homepage = "https://github.com/gazebosim/gz-common";
++    changelog = "https://github.com/gazebosim/gz-common/blob/${finalAttrs.src.rev}/Changelog.md";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ ShamrockLee ];
-+    mainProgram = "gz-math";
++    mainProgram = "gz-common";
 +    platforms = lib.platforms.all;
 +  };
 +})

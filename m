@@ -1,110 +1,49 @@
-From: "Peter3579" <Peter3579@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: gnuradioPackages.osmosdr: osmosdr does not integrate into gnuradio - gnuradio-companion is not aware of osmosdr
-Date: Mon, 31 Mar 2025 18:00:20 +0000
-Message-ID: <394970@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.trino-python-client: 0.322.0 -> 0.323.0
+Date: Mon, 31 Mar 2025 18:03:21 +0000
+Message-ID: <394971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394970
-X-GitHub-Login: Peter3579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394971
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+* Improve handling of query results containing `null` values for the error field. ([#512](https://github.com/trinodb/trino-python-client/pull/512))
+* Fix accessing spooled segments on S3 when authentication to the Trino cluster is used. ([#525](https://github.com/trinodb/trino-python-client/pull/525))
+* Simplify `segment` cursor API to make it easier to iterate over spooled segments. ([#525](https://github.com/trinodb/trino-python-client/pull/525))
 
-- Unstable (25.05)
+## Things done
 
-### Describe the bug
-
-My expectation is that the osmosdr blocks become available in gnuradio after the osmosdr package is installed. That is not the case.
-
-### Steps to reproduce
-
-Install with home-manager:
-```
-  home.packages = [
-    # ...
-    pkgs.gnuradio
-    pkgs.gnuradioPackages.osmosdr
-  ];
-
-```
-Excecute the gnuradio-companion:
-```
-$ gnuradio-companion
-<<< Welcome to GNU Radio Companion 3.10.12.0 >>>
-
-Block paths:
-	/home/peter/.local/state/gnuradio
-	/nix/store/i988hkswyry9srpy6m1i98salvgdhir8-gnuradio-3.10.12.0/share/gnuradio/grc/blocks
-```
-In the gnuradio-companion the "osmosdr blocks" are not available.
-They become available when manually copied:
-```
-cp -r /nix/store/z46l26nzzn2ddfkd16l1vxxwz0wy7xi5-gr-osmosdr-0.2.6/share/gnuradio/grc/blocks/ /home/peter/.local/state/gnuradio
-```
-After that a test circuit could be constructed and compiled. But then the execution fails:
-```
-Generating: "/home/peter/.local/state/gnuradio/test.py"
-
-Executing: /nix/store/w7mzni7dav14mxkv8kvpfd3g2ks574sx-python3-3.11.11-env/bin/python3.11 -u /home/peter/.local/state/gnuradio/test.py
-
-Traceback (most recent call last):
-  File "/home/peter/.local/state/gnuradio/test.py", line 22, in <module>
-    import osmosdr
-ModuleNotFoundError: No module named 'osmosdr'
-
->>> Done (return code 1)
-```
-### Expected behaviour
-
-The osmosdr blocks should be available and working right after packet installation.
-
-### Screenshots
-
-**
-
-![Image](https://github.com/user-attachments/assets/4737c40c-741d-44d9-ac56-b421008d9108)
-
-**
-
-### Relevant log output
-```console
-
-```
-### Additional context
-
-_No response_
-
-### System metadata
-```
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.19, NixOS, 25.05 (Warbler), 25.05beta772522.1e5b653dff12`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-### Notify maintainers
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/394970
+GitHub: https://github.com/NixOS/nixpkgs/pull/394971
+base-commit: 3eeaa42ef4c19447b48d1c676fe59077dfd0846e

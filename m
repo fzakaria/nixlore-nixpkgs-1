@@ -1,79 +1,50 @@
 From: "Hraban Luyat" <hraban@0brg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] sbcl: dont define pre/post<phase> in deriv
-Date: Mon, 31 Mar 2025 02:27:05 +0000
-Message-ID: <394767.patch.f232dc594f10@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] sbcl: pin 2.5.2 instead of 2.5.3
+Date: Mon, 31 Mar 2025 02:27:06 +0000
+Message-ID: <394767.patch.a38846a4ef43@nixpkgs.nixlore.dev>
 In-Reply-To: <394767@nixpkgs.nixlore.dev>
 References: <394767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394767/commits/f232dc594f10b5337fc5ee2be60f54095a422b8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394767/commits/a38846a4ef430a11f4a7e8fad54b650ab6ecfbe7
 X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Leave these blank for users to override if desired.
+See conversation in https://github.com/NixOS/nixpkgs/pull/394767 for motivation.
 ---
- pkgs/development/compilers/sbcl/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/development/compilers/sbcl/default.nix | 4 ++--
+ pkgs/top-level/all-packages.nix             | 4 ++--
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/compilers/sbcl/default.nix b/pkgs/development/compilers/sbcl/default.nix
-index ffc34f8f90d2..9973cc3fc7c6 100644
+index 9973cc3fc7c6..26ff6f45891d 100644
 --- a/pkgs/development/compilers/sbcl/default.nix
 +++ b/pkgs/development/compilers/sbcl/default.nix
-@@ -9,6 +9,7 @@
-   strace,
-   texinfo,
-   which,
-+  writableTmpDirAsHomeHook,
-   writeText,
-   zstd,
-   version,
-@@ -97,6 +98,7 @@ stdenv.mkDerivation (self: {
-     ++ lib.optionals self.doCheck (
-       [
-         which
-+        writableTmpDirAsHomeHook
-       ]
-       ++ lib.optionals (builtins.elem stdenv.system strace.meta.platforms) [
-         strace
-@@ -171,7 +173,8 @@ stdenv.mkDerivation (self: {
-         ./dynamic-space-size-envvar-2.5.2-feature.patch
-         ./dynamic-space-size-envvar-2.5.2-tests.patch
-       ];
--  postPatch =
-+
-+  sbclPatchPhase =
-     lib.optionalString (self.disabledTestFiles != [ ]) ''
-       (cd tests ; rm -f ${lib.concatStringsSep " " self.disabledTestFiles})
-     ''
-@@ -200,11 +203,7 @@ stdenv.mkDerivation (self: {
-       fi
-     '';
- 
--  preBuild = ''
--    export INSTALL_ROOT=$out
--    mkdir -p test-home
--    export HOME=$PWD/test-home
--  '';
-+  preConfigurePhases = "sbclPatchPhase";
- 
-   enableFeatures =
-     assert lib.assertMsg (
-@@ -241,6 +240,7 @@ stdenv.mkDerivation (self: {
-   buildPhase = ''
-     runHook preBuild
- 
-+    export INSTALL_ROOT=$out
-     sh make.sh ${lib.concatStringsSep " " self.buildArgs}
-     (cd doc/manual ; make info)
- 
-@@ -266,7 +266,7 @@ stdenv.mkDerivation (self: {
-     ''
-       runHook preInstall
- 
--      INSTALL_ROOT=$out sh install.sh
-+      sh install.sh
- 
-     ''
-     + lib.optionalString (!self.purgeNixReferences) ''
+@@ -33,8 +33,8 @@ let
+     };
+     # By unofficial and very loose convention we keep the latest version of
+     # SBCL, and the previous one in case someone quickly needs to roll back.
+-    "2.5.3" = {
+-      sha256 = "sha256-ih5251u3Pq7C3x7gVBqrZGyqEELHHiVqqmf3r/OrFtU=";
++    "2.5.2" = {
++      sha256 = "sha256-XcJ+un3aQz31P9dEHeixFHSoLNrBaJwfbOVfoGXWX6w=";
+     };
+     "2.5.4" = {
+       sha256 = "sha256-XxS07ZKUKp44dZT6wAC5bbdGfpzlYTBn/8CSPfPsIHI=";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ce3c14d514c..6cdd05f2cea5 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11523,8 +11523,8 @@ with pkgs;
+       "3000"
+     ];
+   };
+-  sbcl_2_5_3 = wrapLisp {
+-    pkg = callPackage ../development/compilers/sbcl { version = "2.5.3"; };
++  sbcl_2_5_2 = wrapLisp {
++    pkg = callPackage ../development/compilers/sbcl { version = "2.5.2"; };
+     faslExt = "fasl";
+     flags = [
+       "--dynamic-space-size"

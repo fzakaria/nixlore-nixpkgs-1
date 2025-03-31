@@ -1,19 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnat-bootstrap12: restrict platforms
-Date: Mon, 31 Mar 2025 15:51:48 +0000
-Message-ID: <394842.r2729753429@nixpkgs.nixlore.dev>
-In-Reply-To: <394842@nixpkgs.nixlore.dev>
-References: <394842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.nhc: 0.4.11 -> 0.4.12
+Date: Mon, 31 Mar 2025 15:52:47 +0000
+Message-ID: <394768.merged.1743436367@nixpkgs.nixlore.dev>
+In-Reply-To: <394768@nixpkgs.nixlore.dev>
+References: <394768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394842#pullrequestreview-2729753429
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394768
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Can confirm that this fixes https://github.com/ngi-nix/ngipkgs/pull/694, thanks!
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Merged into master as 761092991e3a97b196b9d52c58a4d11c3a96ff6f.

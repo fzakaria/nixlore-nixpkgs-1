@@ -1,12 +1,12 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ttf2pt1: fix build with gcc14, modernize
-Date: Mon, 31 Mar 2025 01:00:29 +0000
-Message-ID: <394493.r2728086314@nixpkgs.nixlore.dev>
-In-Reply-To: <394493@nixpkgs.nixlore.dev>
-References: <394493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dozenal: drop
+Date: Mon, 31 Mar 2025 01:05:32 +0000
+Message-ID: <394478.r2728089046@nixpkgs.nixlore.dev>
+In-Reply-To: <394478@nixpkgs.nixlore.dev>
+References: <394478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394493#pullrequestreview-2728086314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394478#pullrequestreview-2728089046
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

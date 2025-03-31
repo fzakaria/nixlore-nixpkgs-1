@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iproute2: 6.13.0 -> 6.14.0
-Date: Mon, 31 Mar 2025 07:44:15 +0000
-Message-ID: <393121.merged.1743407055@nixpkgs.nixlore.dev>
-In-Reply-To: <393121@nixpkgs.nixlore.dev>
-References: <393121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rush: add maintainer and fix warning
+Date: Mon, 31 Mar 2025 08:07:15 +0000
+Message-ID: <393406.c2765446417@nixpkgs.nixlore.dev>
+In-Reply-To: <393406@nixpkgs.nixlore.dev>
+References: <393406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393121
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393406#issuecomment-2765446417
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c87a37fb1e4345fb3082e842da8ad8be0fe24522.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5340

@@ -1,52 +1,150 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python3Packages.langchain*: bulk update
-Date: Mon, 31 Mar 2025 00:34:20 +0000
-Message-ID: <394752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.langchain*: fix bulk update script
+Date: Mon, 31 Mar 2025 00:34:21 +0000
+Message-ID: <394752.patch.1791347c19a1@nixpkgs.nixlore.dev>
+In-Reply-To: <394752@nixpkgs.nixlore.dev>
+References: <394752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394752/commits/1791347c19a1c5277fc7a466fb07cb0fc2850529
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Langchain is built in a monorepo and releases multiple components from the same repo. This confused `nix-update` when called from an update script: it would replace the current component's URL and tag with whatever component was released last. I reported the bug and it appears I'm the only person affected by it.
-
-1. Rewrote the local update script to filter the release tags itself and update each component using `update-source`version`. This prevents the confusion that happened when calling nix-update from the update script.
-2. Enabled [the `commit` feature](https://ryantm.github.io/nixpkgs/stdenv/stdenv/#var-passthru-updateScript-commit) of `passthru.updateScript` and emitted a JSON list from the update script.
-3. Attached this bulk update script to `langchain-core` and `langchain-tests` as changes to these are harbingers of downstream changes.
-4. Left the rest of the components able to update singly (such as via r-ryantm).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/langchain-core/default.nix | 11 ++---
+ .../python-modules/langchain-core/update.sh   | 46 +++++++++++++++++++
+ .../langchain-tests/default.nix               |  8 +---
+ .../python-modules/langchain/default.nix      |  4 +-
+ 4 files changed, 53 insertions(+), 16 deletions(-)
+ create mode 100755 pkgs/development/python-modules/langchain-core/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394752
-base-commit: da3e9fb55566e203877a5616292b5bb197a140f9
+diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+index 411e0ed3b329..bf00fa2feba1 100644
+--- a/pkgs/development/python-modules/langchain-core/default.nix
++++ b/pkgs/development/python-modules/langchain-core/default.nix
+@@ -28,9 +28,6 @@
+   pytest-xdist,
+   pytestCheckHook,
+   syrupy,
+-
+-  # passthru
+-  nix-update-script,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -95,11 +92,9 @@ buildPythonPackage rec {
+       doCheck = true;
+     });
+ 
+-    updateScript = nix-update-script {
+-      extraArgs = [
+-        "--version-regex"
+-        "^langchain-core==([0-9.]+)$"
+-      ];
++    updateScript = {
++       command = [./update.sh ];
++       supportedFeatures = [ "commit"];
+     };
+   };
+ 
+diff --git a/pkgs/development/python-modules/langchain-core/update.sh b/pkgs/development/python-modules/langchain-core/update.sh
+new file mode 100755
+index 000000000000..5568df95e43b
+--- /dev/null
++++ b/pkgs/development/python-modules/langchain-core/update.sh
+@@ -0,0 +1,46 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p common-updater-scripts jq
++
++set -euo pipefail
++
++declare -ar packages=(
++    langchain
++    langchain-azure-dynamic-sessions
++    langchain-chroma
++    langchain-community
++    langchain-core
++    langchain-groq
++    langchain-huggingface
++    langchain-mongodb
++    langchain-ollama
++    langchain-openai
++    langchain-tests
++    langchain-text-splitters
++)
++
++tags=$(git ls-remote --tags --refs "https://github.com/langchain-ai/langchain" | cut --delimiter=/ --field=3-)
++
++# Will be printed as JSON at the end to list what  needs updating
++updates=""
++
++for package in ${packages[@]}
++do
++    pyPackage="python3Packages.$package"
++    oldVersion="$(nix-instantiate --eval -E "with import ./. {}; lib.getVersion $pyPackage" | tr -d '"')"
++    newVersion=$(echo "$tags" | grep -Po "(?<=$package==)\d+\.\d+\.\d+$" | sort --version-sort --reverse | head -1 )
++    if [[ "$newVersion" != "$oldVersion" ]]; then
++        update-source-version $pyPackage "$newVersion"
++        updates+="{
++    \"attrPath\": \"$pyPackage\",
++    \"oldVersion\": \"$oldVersion\",
++    \"newVersion\": \"$newVersion\",
++    \"files\": [
++        \"$PWD/pkgs/development/python-modules/${package}/default.nix\"
++    ]
++},"
++    fi
++done
++# Remove trailing comma
++updates=${updates%,}
++# Print the updates in JSON format
++echo "[ $updates ]"
+diff --git a/pkgs/development/python-modules/langchain-tests/default.nix b/pkgs/development/python-modules/langchain-tests/default.nix
+index b4f9ee35cca7..d10262e35bd1 100644
+--- a/pkgs/development/python-modules/langchain-tests/default.nix
++++ b/pkgs/development/python-modules/langchain-tests/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  nix-update-script,
+ 
+   # build-system
+   pdm-backend,
+@@ -62,11 +61,8 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  passthru.updateScript = nix-update-script {
+-    extraArgs = [
+-      "--version-regex"
+-      "^langchain-tests==([0-9.]+)$"
+-    ];
++  passthru = {
++    inherit (langchain-core) updateScript;
+   };
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/langchain/default.nix b/pkgs/development/python-modules/langchain/default.nix
+index d9a8c52f5e07..92a4c7d67001 100644
+--- a/pkgs/development/python-modules/langchain/default.nix
++++ b/pkgs/development/python-modules/langchain/default.nix
+@@ -41,14 +41,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "langchain";
+-  version = "0.3.20";
++  version = "0.3.21";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langchain";
+     tag = "langchain==${version}";
+-    hash = "sha256-N209wUGdlHkOZynhSSE+ZHylL7cK+8H3PfZIG/wvMd0=";
++    hash = "sha256-Up/pH2TxLPiPO49oIa2ZlNeH3TyN9sZSlNsqOIRmlxc=";
+   };
+ 
+   sourceRoot = "${src.name}/libs/langchain";

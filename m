@@ -1,22 +1,15 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mapnik: 4.0.5 -> 4.0.7
-Date: Mon, 31 Mar 2025 07:19:22 +0000
-Message-ID: <394681.rc2020515300@nixpkgs.nixlore.dev>
-In-Reply-To: <394681.rc2020504071@nixpkgs.nixlore.dev>
-References: <394681@nixpkgs.nixlore.dev> <394681.rc2020504071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.TAPParserSourceHandlerpgTAP: 3.36 -> 3.37
+Date: Mon, 31 Mar 2025 07:19:31 +0000
+Message-ID: <394708.merged.1743405571@nixpkgs.nixlore.dev>
+In-Reply-To: <394708@nixpkgs.nixlore.dev>
+References: <394708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394681#discussion_r2020515300
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394708
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mapnik/default.nix b/pkgs/development/libraries/mapnik/default.nix
-> @@ -63,6 +64,12 @@ stdenv.mkDerivation rec {
->      ./export-pkg-config-full-paths.patch
->      # Use 'sparsehash' package.
->      ./use-sparsehash-package.patch
-> +
-
-Maybe also give a hint about when to remove the patch, like next release.
+Merged into master as 7313a1e989c652c0bf30c91700fac0f6e422c60f.

@@ -1,28 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs-macport: 29.4 -> 30.1
-Date: Mon, 31 Mar 2025 02:00:07 +0000
-Message-ID: <393512.rc2020332891@nixpkgs.nixlore.dev>
-In-Reply-To: <393512.patch.dac423f2f6eb@nixpkgs.nixlore.dev>
-References: <393512@nixpkgs.nixlore.dev> <393512.patch.dac423f2f6eb@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 31 Mar 2025 02:15:51 +0000
+Message-ID: <393359.c2764936750@nixpkgs.nixlore.dev>
+In-Reply-To: <393359@nixpkgs.nixlore.dev>
+References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393512#discussion_r2020332891
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2764936750
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -12847,11 +12847,10 @@ with pkgs;
->      emacs30-nox
->      emacs30-pgtk
->  
-> -    emacs28-macport
-> -    emacs29-macport
+For Apptainer and Sylabs SingularityCE (`apptainer` and `singularity`), I would like to add deprecation warning to `<pkg>.override`-based workarounds of `buildGoModule`'s `vendorHash` overriding  in favor of `<pkg>.overrideAttrs { vendorHash = "..."; }`. ~Such deprecation has already been documented in the NixOS 24.11 Release Note.~ (No, it hasn't. I'll add a release note in this PR.)
 
-Aliases and release notes have to be added for deleted packages.
+I'll be able to remove the workaround completely in Nixpkgs 25.11 if the warning can be merged in Nixpkgs 25.05.
 
-- doc
-  - https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#release-notes
-  - https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#deprecatingremoving-packages
-- example: #386593
+- #352756

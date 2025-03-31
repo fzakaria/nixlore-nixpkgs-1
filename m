@@ -1,37 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.graph-tool: 2.92 -> 2.96
-Date: Mon, 31 Mar 2025 16:48:23 +0000
-Message-ID: <394956.patch.decd67f9ce22@nixpkgs.nixlore.dev>
-In-Reply-To: <394956@nixpkgs.nixlore.dev>
-References: <394956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] strip-ansi: 0.1.0-unstable-2024-09-01 -> 0.1.0
+Date: Mon, 31 Mar 2025 16:54:15 +0000
+Message-ID: <394556.c2766822848@nixpkgs.nixlore.dev>
+In-Reply-To: <394556@nixpkgs.nixlore.dev>
+References: <394556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394956/commits/decd67f9ce221514e83056825728506db496335d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394556#issuecomment-2766822848
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/graph-tool/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/graph-tool/default.nix b/pkgs/development/python-modules/graph-tool/default.nix
-index 1e84e17e9b23..a4bc599eb0ef 100644
---- a/pkgs/development/python-modules/graph-tool/default.nix
-+++ b/pkgs/development/python-modules/graph-tool/default.nix
-@@ -32,12 +32,12 @@ let
- in
- buildPythonPackage rec {
-   pname = "graph-tool";
--  version = "2.92";
-+  version = "2.96";
-   format = "other";
- 
-   src = fetchurl {
-     url = "https://downloads.skewed.de/graph-tool/graph-tool-${version}.tar.bz2";
--    hash = "sha256-BBtWpWgmZV+R8EAu6eROrVe3jOTINDfi9HN5ZMt5r44=";
-+    hash = "sha256-kNW09I/5U2kwKFOCWRdsedoXtIdnZhg9Bjy1GOw1rVc=";
-   };
- 
-   postPatch = ''
+That's not correct. Who maintains `nix-update-script`? 🤔

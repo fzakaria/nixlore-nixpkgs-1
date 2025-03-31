@@ -1,49 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pvo: 2.2.0 -> 2.2.1
-Date: Mon, 31 Mar 2025 23:50:03 +0000
-Message-ID: <395041.patch.23cb03035e5d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pvo: migrate to pytest-cov-stub
+Date: Mon, 31 Mar 2025 23:50:04 +0000
+Message-ID: <395041.patch.9f02d65aad74@nixpkgs.nixlore.dev>
 In-Reply-To: <395041@nixpkgs.nixlore.dev>
 References: <395041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395041/commits/23cb03035e5d2a5200a90cfdea5f4fd840bb1f59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395041/commits/9f02d65aad74fb15e1185edf18830788a38cde28
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pvo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pvo/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pvo/default.nix b/pkgs/development/python-modules/pvo/default.nix
-index 073d591c4e48..f75d81ed45f0 100644
+index f75d81ed45f0..9da666746217 100644
 --- a/pkgs/development/python-modules/pvo/default.nix
 +++ b/pkgs/development/python-modules/pvo/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "pvo";
--  version = "2.2.0";
-+  version = "2.2.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-pvoutput";
-     tag = "v${version}";
--    hash = "sha256-EQdOPAYh7D9jHtuOuDtokxXnFKKtC0HybSwX77jj6+c=";
-+    hash = "sha256-UdMcY7Va8LAW3x4CR6hIrIdwrXiHh1Hs3tK+SWBrJFE=";
-   };
- 
+@@ -7,6 +7,7 @@
+   poetry-core,
+   mashumaro,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+   syrupy,
+@@ -30,8 +31,7 @@ buildPythonPackage rec {
    postPatch = ''
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module to interact with the PVOutput API";
-     homepage = "https://github.com/frenck/python-pvoutput";
--    changelog = "https://github.com/frenck/python-pvoutput/releases/tag/v${version}";
-+    changelog = "https://github.com/frenck/python-pvoutput/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-   };
+     # Upstream doesn't set a version for the pyproject.toml
+     substituteInPlace pyproject.toml \
+-      --replace "0.0.0" "${version}" \
+-      --replace "--cov" ""
++      --replace "0.0.0" "${version}"
+   '';
+ 
+   build-system = [ poetry-core ];
+@@ -45,6 +45,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     aresponses
+     pytest-asyncio
++    pytest-cov-stub
+     pytestCheckHook
+     syrupy
+   ];

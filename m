@@ -1,15 +1,15 @@
-From: "itepastra" <itepastra@users.noreply.github.com>
+From: "mobsenpai" <mobsenpai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dosbox-staging: 0.81.1 -> 0.82.0
-Date: Tue, 25 Mar 2025 10:19:17 +0000
-Message-ID: <352069.closed.1742897957@nixpkgs.nixlore.dev>
-In-Reply-To: <352069@nixpkgs.nixlore.dev>
-References: <352069@nixpkgs.nixlore.dev>
+Subject: Re: Redirect to Appflowy not working
+Date: Mon, 31 Mar 2025 03:35:37 +0000
+Message-ID: <352281.c2765012451@nixpkgs.nixlore.dev>
+In-Reply-To: <352281@nixpkgs.nixlore.dev>
+References: <352281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352069
-X-GitHub-Login: itepastra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/352281#issuecomment-2765012451
+X-GitHub-Login: mobsenpai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[#376016](https://github.com/NixOS/nixpkgs/pull/376016)

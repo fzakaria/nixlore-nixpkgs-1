@@ -1,27 +1,15 @@
-From: "gunbux" <gunbux@users.noreply.github.com>
+From: "alastairdb" <alastairdb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] aider-chat: add optional dependencies for help and browser support
-Date: Mon, 31 Mar 2025 14:57:46 +0000
-Message-ID: <393339.rc2021218011@nixpkgs.nixlore.dev>
-In-Reply-To: <393339.rc2020169720@nixpkgs.nixlore.dev>
-References: <393339@nixpkgs.nixlore.dev> <393339.rc2020169720@nixpkgs.nixlore.dev>
+Date: Mon, 31 Mar 2025 15:01:25 +0000
+Message-ID: <393339.c2766519821@nixpkgs.nixlore.dev>
+In-Reply-To: <393339@nixpkgs.nixlore.dev>
+References: <393339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393339#discussion_r2021218011
-X-GitHub-Login: gunbux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393339#issuecomment-2766519821
+X-GitHub-Login: alastairdb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
-> @@ -1,9 +1,18 @@
-> [...]
-> +else if withBrowser then
-> +  python3Packages.toPythonApplication python3Packages.aider-chat.passthru.withBrowser
-> +else if withHelp then
-> +  python3Packages.toPythonApplication python3Packages.aider-chat.passthru.withHelp
-> +else if withOptional then
-> +  python3Packages.toPythonApplication python3Packages.aider-chat.passthru.withOptional
->  else
->    python3Packages.toPythonApplication python3Packages.aider-chat
-
-Would it be an issue if we have too many variants of aider-chat in nixpkgs?
+FYI, I had to add nltk and punkt_tab and stopwords from nltk-data to get the help option to work

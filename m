@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "cccslater" <cccslater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sympa: 6.2.74 -> 6.2.76
-Date: Mon, 31 Mar 2025 10:50:53 +0000
-Message-ID: <379255.c2765861710@nixpkgs.nixlore.dev>
-In-Reply-To: <379255@nixpkgs.nixlore.dev>
-References: <379255@nixpkgs.nixlore.dev>
+Subject: Re: nixos/soteria: does not work as polkit auth agent
+Date: Mon, 31 Mar 2025 11:54:37 +0000
+Message-ID: <379104.c2765998889@nixpkgs.nixlore.dev>
+In-Reply-To: <379104@nixpkgs.nixlore.dev>
+References: <379104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379255#issuecomment-2765861710
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379104#issuecomment-2765998889
+X-GitHub-Login: cccslater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #394868
+As far as I can tell this is fixed

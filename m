@@ -1,48 +1,109 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lnav: 0.12.3 -> 0.12.4
-Date: Mon, 31 Mar 2025 15:01:47 +0000
-Message-ID: <394943@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lnav: 0.12.3 -> 0.12.4
+Date: Mon, 31 Mar 2025 15:01:48 +0000
+Message-ID: <394943.patch.5b59c0e89330@nixpkgs.nixlore.dev>
+In-Reply-To: <394943@nixpkgs.nixlore.dev>
+References: <394943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394943/commits/5b59c0e893303e92ffd0cccd504bd5bef699d0cf
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #394890
-https://github.com/tstack/lnav/releases/tag/v0.12.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ln/lnav/package.nix | 29 +++++++++++++++++------------
+ 1 file changed, 17 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394943
-base-commit: 77b584d61ff80b4cef9245829a6f1dfad5afdfa3
+diff --git a/pkgs/by-name/ln/lnav/package.nix b/pkgs/by-name/ln/lnav/package.nix
+index 9af958ac6723..3cf636be8240 100644
+--- a/pkgs/by-name/ln/lnav/package.nix
++++ b/pkgs/by-name/ln/lnav/package.nix
+@@ -19,24 +19,28 @@
+   cargo,
+   rustPlatform,
+   rustc,
++  libunistring,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "lnav";
+-  version = "0.12.3";
++  version = "0.12.4";
+ 
+   src = fetchFromGitHub {
+     owner = "tstack";
+     repo = "lnav";
+-    rev = "v${version}";
+-    sha256 = "sha256-m0r7LAo9pYFpS+oimVCNCipojxPzMMsLLjhjkitEwow=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-XS3/km2sJwRnWloLKu9X9z07+qBFRfUsaRpZVYjoclI=";
+   };
+ 
+   enableParallelBuilding = true;
++
+   separateDebugInfo = true;
+ 
+   strictDeps = true;
++
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
++
+   nativeBuildInputs = [
+     autoconf
+     automake
+@@ -47,6 +51,7 @@ stdenv.mkDerivation rec {
+     rustPlatform.cargoSetupHook
+     rustc
+   ];
++
+   buildInputs =
+     [
+       bzip2
+@@ -56,14 +61,15 @@ stdenv.mkDerivation rec {
+       sqlite
+       curl
+       libarchive
++      libunistring
+     ]
+     ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+       gpm
+     ];
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    src = "${src}/src/third-party/prqlc-c";
+-    hash = "sha256-jfmr6EuNW2mEHTEVHn6YnBDMzKxKI097vEFHXC4NT2Y=";
++    src = "${finalAttrs.src}/src/third-party/prqlc-c";
++    hash = "sha256-svi+C3ELw6Ly0mtji8xOv+DDqR0z5shFNazHa3kDQVg=";
+   };
+ 
+   cargoRoot = "src/third-party/prqlc-c";
+@@ -74,7 +80,7 @@ stdenv.mkDerivation rec {
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/tstack/lnav";
+     description = "Logfile Navigator";
+     longDescription = ''
+@@ -87,14 +93,13 @@ stdenv.mkDerivation rec {
+       will allow the user to quickly and efficiently zero in on problems.
+     '';
+     downloadPage = "https://github.com/tstack/lnav/releases";
+-    license = licenses.bsd2;
+-    maintainers = with maintainers; [
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [
+       dochang
+       symphorien
+       pcasaretto
+     ];
+-    platforms = platforms.unix;
++    platforms = lib.platforms.unix;
+     mainProgram = "lnav";
+   };
+-
+-}
++})

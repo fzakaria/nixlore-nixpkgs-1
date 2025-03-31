@@ -1,51 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] compiledb: 0.10.1 -> 0.10.7
-Date: Mon, 31 Mar 2025 05:34:15 +0000
-Message-ID: <392607.c2765192742@nixpkgs.nixlore.dev>
+Date: Mon, 31 Mar 2025 05:34:21 +0000
+Message-ID: <392607.r2728276255@nixpkgs.nixlore.dev>
 In-Reply-To: <392607@nixpkgs.nixlore.dev>
 References: <392607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392607#issuecomment-2765192742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392607#pullrequestreview-2728276255
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Thanks!
 
-Command: `nixpkgs-review pr 392607`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- compiledb
-- compiledb.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- compiledb
-- compiledb.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- compiledb
-- compiledb.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- compiledb
-- compiledb.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

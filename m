@@ -2,14 +2,14 @@ From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xeus: 3.2.0 -> 5.2.0
 Date: Mon, 31 Mar 2025 08:08:59 +0000
-Message-ID: <365702.c2765450378@nixpkgs.nixlore.dev>
+Message-ID: <365702.closed.1743408539@nixpkgs.nixlore.dev>
 In-Reply-To: <365702@nixpkgs.nixlore.dev>
 References: <365702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365702#issuecomment-2765450378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365702
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#385730 makes this obsolete.
+Closed without merging.

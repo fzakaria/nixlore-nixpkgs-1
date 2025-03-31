@@ -1,58 +1,94 @@
 From: "dependabot" <dependabot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] build(deps): bump actions/create-github-app-token from 1.11.7 to 1.12.0
-Date: Mon, 31 Mar 2025 11:55:19 +0000
-Message-ID: <394892@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] build(deps): bump actions/create-github-app-token from 1.11.7 to 1.12.0
+Date: Mon, 31 Mar 2025 11:55:20 +0000
+Message-ID: <394892.patch.b266d0df7aac@nixpkgs.nixlore.dev>
+In-Reply-To: <394892@nixpkgs.nixlore.dev>
+References: <394892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394892/commits/b266d0df7aac999de1f21ce41b45e8d55ce11280
 X-GitHub-Login: dependabot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Bumps [actions/create-github-app-token](https://github.com/actions/create-github-app-token) from 1.11.7 to 1.12.0.
-
-Release notes
-*Sourced from actions/create-github-app-token's releases <https://github.com/actions/create-github-app-token/releases>.*
-<blockquote>
-<h2>v1.12.0</h2>
-<h1>1.12.0 <https://github.com/actions/create-github-app-token/compare/v1.11.7...v1.12.0> (2025-03-27)</h1>
-<h3>Features</h3>
-
-- permissions (#168 <https://redirect.github.com/actions/create-github-app-token/issues/168>) (0e0aa99 <https://github.com/actions/create-github-app-token/commit/0e0aa99a86bd82ec98421533ae985fef61554361>)
-
-</blockquote>
-
-Commits
-
-- `d72941d` <https://github.com/actions/create-github-app-token/commit/d72941d797fd3113feb6b93fd0dec494b13a2547> build(release): 1.12.0 [skip ci]
-- `0e0aa99` <https://github.com/actions/create-github-app-token/commit/0e0aa99a86bd82ec98421533ae985fef61554361> feat: permissions (#168 <https://redirect.github.com/actions/create-github-app-token/issues/168>)
-- `f577941` <https://github.com/actions/create-github-app-token/commit/f5779415062400dd18cb017a69efddabff4ac24c> Remove individuals form CODEOWNERS (#215 <https://redirect.github.com/actions/create-github-app-token/issues/215>)
-- See full diff in compare view <https://github.com/actions/create-github-app-token/compare/af35edadc00be37caa72ed9f3e6d5f7801bfdf09...d72941d797fd3113feb6b93fd0dec494b13a2547>
-
-[![Dependabot compatibility score](https://dependabot-badges.githubapp.com/badges/compatibility_score?dependency-name=actions/create-github-app-token&package-manager=github_actions&previous-version=1.11.7&new-version=1.12.0)](https://docs.github.com/en/github/managing-security-vulnerabilities/about-dependabot-security-updates#about-compatibility-scores)
-
-Dependabot will resolve any conflicts with this PR as long as you don't alter it yourself. You can also trigger a rebase manually by commenting `@dependabot rebase`.
-
-[//]: # (dependabot-automerge-start)
-[//]: # (dependabot-automerge-end)
+- [Release notes](https://github.com/actions/create-github-app-token/releases)
+- [Commits](https://github.com/actions/create-github-app-token/compare/af35edadc00be37caa72ed9f3e6d5f7801bfdf09...d72941d797fd3113feb6b93fd0dec494b13a2547)
 
 ---
+updated-dependencies:
+- dependency-name: actions/create-github-app-token
+  dependency-type: direct:production
+  update-type: version-update:semver-minor
+...
 
-Dependabot commands and options
-You can trigger Dependabot actions by commenting on this PR:
-- `@dependabot rebase` will rebase this PR
-- `@dependabot recreate` will recreate this PR, overwriting any edits that have been made to it
-- `@dependabot merge` will merge this PR after your CI passes on it
-- `@dependabot squash and merge` will squash and merge this PR after your CI passes on it
-- `@dependabot cancel merge` will cancel a previously requested merge and block automerging
-- `@dependabot reopen` will reopen this PR if it is closed
-- `@dependabot close` will close this PR and stop Dependabot recreating it. You can achieve the same result by closing it manually
-- `@dependabot show <dependency name> ignore conditions` will show all of the ignore conditions of the specified dependency
-- `@dependabot ignore this major version` will close this PR and stop Dependabot creating any more for this major version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this minor version` will close this PR and stop Dependabot creating any more for this minor version (unless you reopen the PR or upgrade to it yourself)
-- `@dependabot ignore this dependency` will close this PR and stop Dependabot creating any more for this dependency (unless you reopen the PR or upgrade to it yourself)
-
+Signed-off-by: dependabot[bot] <support@github.com>
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/394892
-base-commit: e44e27ceb2c5bcb2c7c11a6a810c0338a28521b2
+ .github/workflows/backport.yml       | 2 +-
+ .github/workflows/codeowners-v2.yml  | 4 ++--
+ .github/workflows/eval.yml           | 2 +-
+ .github/workflows/periodic-merge.yml | 2 +-
+ 4 files changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/.github/workflows/backport.yml b/.github/workflows/backport.yml
+index d27bec04f26f..c330b1a6f9b6 100644
+--- a/.github/workflows/backport.yml
++++ b/.github/workflows/backport.yml
+@@ -19,7 +19,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@af35edadc00be37caa72ed9f3e6d5f7801bfdf09 # v1.11.7
++      - uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}
+diff --git a/.github/workflows/codeowners-v2.yml b/.github/workflows/codeowners-v2.yml
+index 7b613939160b..8fdb5eccb78d 100644
+--- a/.github/workflows/codeowners-v2.yml
++++ b/.github/workflows/codeowners-v2.yml
+@@ -63,7 +63,7 @@ jobs:
+       - name: Build codeowners validator
+         run: nix-build base/ci -A codeownersValidator
+ 
+-      - uses: actions/create-github-app-token@af35edadc00be37caa72ed9f3e6d5f7801bfdf09 # v1.11.7
++      - uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
+         id: app-token
+         with:
+           app-id: ${{ vars.OWNER_RO_APP_ID }}
+@@ -96,7 +96,7 @@ jobs:
+       # This is intentional, because we need to request the review of owners as declared in the base branch.
+       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+ 
+-      - uses: actions/create-github-app-token@af35edadc00be37caa72ed9f3e6d5f7801bfdf09 # v1.11.7
++      - uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
+         id: app-token
+         with:
+           app-id: ${{ vars.OWNER_APP_ID }}
+diff --git a/.github/workflows/eval.yml b/.github/workflows/eval.yml
+index 981915aa07df..5ee1e54a786e 100644
+--- a/.github/workflows/eval.yml
++++ b/.github/workflows/eval.yml
+@@ -241,7 +241,7 @@ jobs:
+     steps:
+       # See ./codeowners-v2.yml, reuse the same App because we need the same permissions
+       # Can't use the token received from permissions above, because it can't get enough permissions
+-      - uses: actions/create-github-app-token@af35edadc00be37caa72ed9f3e6d5f7801bfdf09 # v1.11.7
++      - uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
+         id: app-token
+         with:
+           app-id: ${{ vars.OWNER_APP_ID }}
+diff --git a/.github/workflows/periodic-merge.yml b/.github/workflows/periodic-merge.yml
+index 358f8b23ac4d..cf8d9959888b 100644
+--- a/.github/workflows/periodic-merge.yml
++++ b/.github/workflows/periodic-merge.yml
+@@ -19,7 +19,7 @@ jobs:
+     steps:
+       # Use a GitHub App to create the PR so that CI gets triggered
+       # The App is scoped to Repository > Contents and Pull Requests: write for Nixpkgs
+-      - uses: actions/create-github-app-token@af35edadc00be37caa72ed9f3e6d5f7801bfdf09 # v1.11.7
++      - uses: actions/create-github-app-token@d72941d797fd3113feb6b93fd0dec494b13a2547 # v1.12.0
+         id: app-token
+         with:
+           app-id: ${{ vars.NIXPKGS_CI_APP_ID }}

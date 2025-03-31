@@ -1,12 +1,12 @@
 From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-aggregator: 4.0.2 -> 4.1
-Date: Mon, 31 Mar 2025 18:25:21 +0000
-Message-ID: <394845.c2767057256@nixpkgs.nixlore.dev>
-In-Reply-To: <394845@nixpkgs.nixlore.dev>
-References: <394845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minijinja: 2.8.0 -> 2.9.0
+Date: Mon, 31 Mar 2025 18:25:43 +0000
+Message-ID: <394922.c2767058072@nixpkgs.nixlore.dev>
+In-Reply-To: <394922@nixpkgs.nixlore.dev>
+References: <394922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394845#issuecomment-2767057256
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394922#issuecomment-2767058072
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 394845`
+Command: `nixpkgs-review pr 394922`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :white_check_mark: 1 package built:
 
-- git-aggregator
-- git-aggregator.dist
+- minijinja

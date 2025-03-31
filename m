@@ -1,47 +1,111 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] scilab: 6.1.1 -> 2025.0.0
-Date: Mon, 31 Mar 2025 07:11:17 +0000
-Message-ID: <394823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] scilab-bin: 6.1.1 -> 2026.1.0
+Date: Mon, 31 Mar 2025 07:11:18 +0000
+Message-ID: <394823.patch.258f506aad97@nixpkgs.nixlore.dev>
+In-Reply-To: <394823@nixpkgs.nixlore.dev>
+References: <394823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394823/commits/258f506aad97efff05de4b8e42eac36f80009ae4
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-New dependency libgbm is required in the latest version.
+Also switch both sources to their current upstream locations:
+the Linux artifact is now published as
+scilab-2026.1.0.bin.x86_64-linux-gnu.tar.xz, and the macOS
+bundle comes from scilab.org rather than the UTC mirror.
 
-## Things done
+2026.1.0 bundles JCEF (Chromium Embedded Framework), so
+autoPatchelfHook needs more libraries to patch libcef.so,
+libnativewindow_drm.so and libnewt_drm.so. Add them,
+modelled on google-chrome.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-Authored-By: opencode <noreply@opencode.ai>
 ---
+ pkgs/by-name/sc/scilab-bin/package.nix | 42 +++++++++++++++++++++++---
+ 1 file changed, 37 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394823
-base-commit: e5fd2002e87cbfbd40cfcf696e799aa69e3a68ca
+diff --git a/pkgs/by-name/sc/scilab-bin/package.nix b/pkgs/by-name/sc/scilab-bin/package.nix
+index f8372ca0abbb..8f3f5e06bdef 100644
+--- a/pkgs/by-name/sc/scilab-bin/package.nix
++++ b/pkgs/by-name/sc/scilab-bin/package.nix
+@@ -6,12 +6,28 @@
+   undmg,
+   autoPatchelfHook,
+   alsa-lib,
++  at-spi2-core,
++  atk,
++  cairo,
++  cups,
++  dbus,
++  glib,
++  libdrm,
++  libglvnd,
++  libxkbcommon,
++  mesa,
+   ncurses5,
++  nspr,
++  nss,
++  pango,
++  udev,
+   libxxf86vm,
+   libxtst,
+   libxrender,
+   libxrandr,
+   libxi,
++  libxcomposite,
++  libxdamage,
+   libxft,
+   libxext,
+   libxcursor,
+@@ -20,16 +36,16 @@
+ 
+ let
+   pname = "scilab-bin";
+-  version = "6.1.1";
++  version = "2026.1.0";
+ 
+   srcs = {
+     aarch64-darwin = fetchurl {
+-      url = "https://www.utc.fr/~mottelet/scilab/download/${version}/scilab-${version}-accelerate-arm64.dmg";
+-      sha256 = "sha256-L4dxD8R8bY5nd+4oDs5Yk0LlNsFykLnAM+oN/O87SRI=";
++      url = "https://www.scilab.org/download/${version}/scilab-${version}-arm64.dmg";
++      hash = "sha256-qG5osaeUiPEkUHu8q4lr+zhkxhpbHOlxVa1dSYRGOLc=";
+     };
+     x86_64-linux = fetchurl {
+-      url = "https://www.scilab.org/download/${version}/scilab-${version}.bin.linux-x86_64.tar.gz";
+-      sha256 = "sha256-PuGnz2YdAhriavwnuf5Qyy0cnCeRHlWC6dQzfr7bLHk=";
++      url = "https://www.scilab.org/download/${version}/scilab-${version}.bin.x86_64-linux-gnu.tar.xz";
++      hash = "sha256-lncn1r5QfxO1Kss2jj/UAfCr7MKfLJIAlMs6maBAvck=";
+     };
+   };
+   src =
+@@ -89,10 +105,26 @@ let
+ 
+     buildInputs = [
+       alsa-lib
++      at-spi2-core
++      atk
++      cairo
++      cups
++      dbus
++      glib
++      libdrm
++      libglvnd
++      libxkbcommon
++      mesa
+       ncurses5
++      nspr
++      nss
++      pango
+       stdenv.cc.cc
++      udev
+       libx11
+       libxcursor
++      libxcomposite
++      libxdamage
+       libxext
+       libxft
+       libxi

@@ -1,83 +1,84 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixVersions.nix_2_26: Move .version to parameter
-Date: Mon, 31 Mar 2025 16:57:09 +0000
-Message-ID: <394957.patch.b3e4affac617@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixVersions.nix_2_26: Move source.json to parameter
+Date: Mon, 31 Mar 2025 16:57:10 +0000
+Message-ID: <394957.patch.6b1e3742ec7e@nixpkgs.nixlore.dev>
 In-Reply-To: <394957@nixpkgs.nixlore.dev>
 References: <394957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394957/commits/b3e4affac617de7cbcec49d243fb082d9ff362f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394957/commits/6b1e3742ec7ea8ba091819ecd304097fbd63e4b9
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/package-management/nix/default.nix                  | 1 +
- pkgs/tools/package-management/nix/vendor/2_26/.version         | 1 -
- .../tools/package-management/nix/vendor/2_26/componentized.nix | 2 ++
- .../nix/vendor/2_26/packaging/components.nix                   | 3 ++-
- 4 files changed, 5 insertions(+), 2 deletions(-)
- delete mode 100644 pkgs/tools/package-management/nix/vendor/2_26/.version
+ pkgs/tools/package-management/nix/default.nix  | 18 +++++++++++-------
+ .../nix/vendor/2_26/componentized.nix          |  3 +--
+ .../nix/vendor/2_26/source.json                |  6 ------
+ 3 files changed, 12 insertions(+), 15 deletions(-)
+ delete mode 100644 pkgs/tools/package-management/nix/vendor/2_26/source.json
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 872078b1b830..db52e39ac996 100644
+index db52e39ac996..6894c6432052 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -169,6 +169,7 @@ lib.makeExtensible (
+@@ -167,13 +167,17 @@ lib.makeExtensible (
+         self_attribute_name = "nix_2_25";
+       };
  
-       nixComponents_2_26 = (
-         nixDependencies.callPackage ./vendor/2_26/componentized.nix {
-+          version = "2.26.3";
-           inherit (self.nix_2_24.meta) maintainers;
-           otherSplices = generateSplicesForNixComponents "nixComponents_2_26";
-         }
-diff --git a/pkgs/tools/package-management/nix/vendor/2_26/.version b/pkgs/tools/package-management/nix/vendor/2_26/.version
-deleted file mode 100644
-index 90f3e72b6118..000000000000
---- a/pkgs/tools/package-management/nix/vendor/2_26/.version
-+++ /dev/null
-@@ -1 +0,0 @@
--2.26.3
-\ No newline at end of file
+-      nixComponents_2_26 = (
+-        nixDependencies.callPackage ./vendor/2_26/componentized.nix {
+-          version = "2.26.3";
+-          inherit (self.nix_2_24.meta) maintainers;
+-          otherSplices = generateSplicesForNixComponents "nixComponents_2_26";
+-        }
+-      );
++      nixComponents_2_26 = nixDependencies.callPackage ./vendor/2_26/componentized.nix {
++        version = "2.26.3";
++        inherit (self.nix_2_24.meta) maintainers;
++        otherSplices = generateSplicesForNixComponents "nixComponents_2_26";
++        src = fetchFromGitHub {
++          owner = "NixOS";
++          repo = "nix";
++          rev = "42fc03dd1f12df2d9152303f3fb8bf22b746462c";
++          hash = "sha256-5ZV8YqU8mfFmoAMiUEuBqNwk0T3vUR//x1D12BiYCeY=";
++        };
++      };
+ 
+       # Note, this might eventually become an alias, as packages should
+       # depend on the components they need in `nixComponents_2_26`.
 diff --git a/pkgs/tools/package-management/nix/vendor/2_26/componentized.nix b/pkgs/tools/package-management/nix/vendor/2_26/componentized.nix
-index 9f51901c052a..43ed56bc551c 100644
+index 43ed56bc551c..d051dc6d716d 100644
 --- a/pkgs/tools/package-management/nix/vendor/2_26/componentized.nix
 +++ b/pkgs/tools/package-management/nix/vendor/2_26/componentized.nix
-@@ -6,6 +6,7 @@
+@@ -1,16 +1,15 @@
+ {
+   lib,
+-  fetchFromGitHub,
+   splicePackages,
+   nixDependencies,
    pkgs,
    maintainers,
    otherSplices,
-+  version,
+   version,
++  src,
  }:
  let
    officialRelease = true;
-@@ -30,6 +31,7 @@ let
-             officialRelease
-             pkgs
-             src
-+            version
-             ;
-         };
-       };
-diff --git a/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix b/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix
-index 77cf9c9a5065..db53ff87555d 100644
---- a/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix
-+++ b/pkgs/tools/package-management/nix/vendor/2_26/packaging/components.nix
-@@ -4,6 +4,7 @@
-   src,
-   officialRelease,
-   maintainers,
-+  version,
- }:
+-  src = fetchFromGitHub (builtins.fromJSON (builtins.readFile ./source.json));
  
- scope:
-@@ -27,7 +28,7 @@ let
-     pkg-config
-     ;
- 
--  baseVersion = lib.fileContents ../.version;
-+  baseVersion = version;
- 
-   versionSuffix = lib.optionalString (!officialRelease) "pre";
- 
+   # A new scope, so that we can use `callPackage` to inject our own interdependencies
+   # without "polluting" the top level "`pkgs`" attrset.
+diff --git a/pkgs/tools/package-management/nix/vendor/2_26/source.json b/pkgs/tools/package-management/nix/vendor/2_26/source.json
+deleted file mode 100644
+index e8070d9b0dd1..000000000000
+--- a/pkgs/tools/package-management/nix/vendor/2_26/source.json
++++ /dev/null
+@@ -1,6 +0,0 @@
+-{
+-    "owner": "NixOS",
+-    "repo": "nix",
+-    "rev": "42fc03dd1f12df2d9152303f3fb8bf22b746462c",
+-    "hash": "sha256-5ZV8YqU8mfFmoAMiUEuBqNwk0T3vUR//x1D12BiYCeY="
+-}

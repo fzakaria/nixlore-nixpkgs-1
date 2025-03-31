@@ -1,15 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: 3.22.4 -> 3.23.0
-Date: Mon, 31 Mar 2025 01:46:52 +0000
-Message-ID: <394761.c2764903390@nixpkgs.nixlore.dev>
-In-Reply-To: <394761@nixpkgs.nixlore.dev>
-References: <394761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rs: fix build with gcc14, modernize
+Date: Mon, 31 Mar 2025 01:46:56 +0000
+Message-ID: <394676.merged.1743385616@nixpkgs.nixlore.dev>
+In-Reply-To: <394676@nixpkgs.nixlore.dev>
+References: <394676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394761#issuecomment-2764903390
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394676
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wait until slepc 3.23.0 is available
+Merged into master as efa1f9731768dc5488f415b183e323cb151980ce.

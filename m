@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ansible-core: 2.18.3 -> 2.18.4
-Date: Mon, 31 Mar 2025 21:48:51 +0000
-Message-ID: <393277.merged.1743457731@nixpkgs.nixlore.dev>
-In-Reply-To: <393277@nixpkgs.nixlore.dev>
-References: <393277@nixpkgs.nixlore.dev>
+Subject: Re: godot-mono: Couldn't find a valid ICU package installed on the system
+Date: Mon, 31 Mar 2025 21:50:02 +0000
+Message-ID: <393332.c2767495524@nixpkgs.nixlore.dev>
+In-Reply-To: <393332@nixpkgs.nixlore.dev>
+References: <393332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393277
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393332#issuecomment-2767495524
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc17d831f061eab8cab1f4327c3dc435535571a4.
+I just came across this: https://github.com/nix-community/nixGL
+
+> NixGL solve the "OpenGL" problem with [nix](https://nixos.org/nix/).
+
+Apparently it's a common enough problem that it has a name :)

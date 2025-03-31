@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: godot-mono: Couldn't find a valid ICU package installed on the system
-Date: Mon, 31 Mar 2025 13:14:33 +0000
-Message-ID: <393332.c2766194036@nixpkgs.nixlore.dev>
-In-Reply-To: <393332@nixpkgs.nixlore.dev>
-References: <393332@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Mon, 31 Mar 2025 13:15:17 +0000
+Message-ID: <393359.c2766195907@nixpkgs.nixlore.dev>
+In-Reply-To: <393359@nixpkgs.nixlore.dev>
+References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393332#issuecomment-2766194036
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2766195907
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That looks like it's loading the correct libicu.  Do you get any ICU errors when running `dotnet --info`?
+#379602 tracks the PRs that fixes Python packages' `<pkg>.overrideAttrs` support.
 
-If not, I suggest running `LD_DEBUG` and `strace` on godot itself when it gets the error to compare with the above.  If it's still not clear what's going on, maybe share the full strace log?
+Merging all the PRs currently listed will bring basic support of `<pkg>.overrideAttrs` to all the attributes, while merging the non-staging PRs in the list will enable overriding non-check-related attributes with `<pkg>.overrideAttrs`.

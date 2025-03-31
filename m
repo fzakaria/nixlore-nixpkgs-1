@@ -1,93 +1,36 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.n8n: migrate to runTest
-Date: Mon, 31 Mar 2025 14:07:01 +0000
-Message-ID: <394932.patch.090c2790bb57@nixpkgs.nixlore.dev>
-In-Reply-To: <394932@nixpkgs.nixlore.dev>
-References: <394932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-tinygit: init at 2025-03-30
+Date: Mon, 31 Mar 2025 14:07:33 +0000
+Message-ID: <394884.c2766359647@nixpkgs.nixlore.dev>
+In-Reply-To: <394884@nixpkgs.nixlore.dev>
+References: <394884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394932/commits/090c2790bb570cb6bc695361950bb6776840bef7
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394884#issuecomment-2766359647
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #386873
----
- nixos/tests/all-tests.nix |  2 +-
- nixos/tests/n8n.nix       | 52 +++++++++++++++++++--------------------
- 2 files changed, 26 insertions(+), 28 deletions(-)
+> > Interestingly, the module `` fails at `require`ing with:
+> > ```
+> > E5108: Error executing lua ...cope.nvim-scm-1-unstable-scm-1/lua/telescope/pickers.lua:5: module 'plenary.async' not found
+> > ```
+> > 
+> > 
+> >     
+> >       
+> >     
+> > 
+> >       
+> >     
+> > 
+> >     
+> >   
+> > even though I added `telescope-nvim` to `dependencies`. For context, `plenary-nvim` is a dependency of `telescope-nvim`.
+> > Interestingly, adding it to `checkInputs` instead solves the issue. So it might suggest that `dependencies` is not propagating dependencies correctly.
+> > cc @MattSturgeon @khaneliman @mrcjkb @teto
+> 
+> We don't propagate dependencies for the require check, we just include the plugins that are list as dependencies, buildInputs, checkInputs, in the `rtp`. That came up during initial implementation, but haven't gotten around to implementing that.. forgot about it. So, even though we list `dependencies` for `telescope-nvim` we only grab `telescope-nvim` itself because its the only thing listed.
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 7a2fa8c192ae..2c3c602d2697 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -756,7 +756,7 @@ in {
-   mysql-autobackup = handleTest ./mysql/mysql-autobackup.nix {};
-   mysql-backup = handleTest ./mysql/mysql-backup.nix {};
-   mysql-replication = handleTest ./mysql/mysql-replication.nix {};
--  n8n = handleTest ./n8n.nix {};
-+  n8n = runTest ./n8n.nix;
-   nagios = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./nagios.nix {};
-   nar-serve = handleTest ./nar-serve.nix {};
-   nat.firewall = handleTest ./nat.nix { withFirewall = true; };
-diff --git a/nixos/tests/n8n.nix b/nixos/tests/n8n.nix
-index e5d730563c67..4d6ce0c0b2b7 100644
---- a/nixos/tests/n8n.nix
-+++ b/nixos/tests/n8n.nix
-@@ -1,30 +1,28 @@
--import ./make-test-python.nix (
--  { lib, ... }:
--  let
--    port = 5678;
--    webhookUrl = "http://example.com";
--  in
--  {
--    name = "n8n";
--    meta.maintainers = with lib.maintainers; [
--      freezeboy
--      k900
--    ];
-+{ lib, ... }:
-+let
-+  port = 5678;
-+  webhookUrl = "http://example.com";
-+in
-+{
-+  name = "n8n";
-+  meta.maintainers = with lib.maintainers; [
-+    freezeboy
-+    k900
-+  ];
- 
--    nodes.machine =
--      { pkgs, ... }:
--      {
--        services.n8n = {
--          enable = true;
--          webhookUrl = webhookUrl;
--        };
-+  nodes.machine =
-+    { pkgs, ... }:
-+    {
-+      services.n8n = {
-+        enable = true;
-+        webhookUrl = webhookUrl;
-       };
-+    };
- 
--    testScript = ''
--      machine.wait_for_unit("n8n.service")
--      machine.wait_for_console_text("Editor is now accessible via")
--      machine.succeed("curl --fail -vvv http://localhost:${toString port}/")
--      machine.succeed("grep -qF ${webhookUrl} /etc/systemd/system/n8n.service")
--    '';
--  }
--)
-+  testScript = ''
-+    machine.wait_for_unit("n8n.service")
-+    machine.wait_for_console_text("Editor is now accessible via")
-+    machine.succeed("curl --fail -vvv http://localhost:${toString port}/")
-+    machine.succeed("grep -qF ${webhookUrl} /etc/systemd/system/n8n.service")
-+  '';
-+}
+Ok, thanks for the clarification. I have added it explicitly to the list of `checkInputs`.

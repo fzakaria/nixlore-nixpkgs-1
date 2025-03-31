@@ -1,17 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Arbel-arad" <Arbel-arad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.hurl-nvim: init at 2025-03-04
-Date: Mon, 31 Mar 2025 12:41:10 +0000
-Message-ID: <394819.r2729155138@nixpkgs.nixlore.dev>
-In-Reply-To: <394819@nixpkgs.nixlore.dev>
-References: <394819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptographic-id-rs: init at 0.4.1
+Date: Mon, 31 Mar 2025 12:41:12 +0000
+Message-ID: <394849.rc2020972523@nixpkgs.nixlore.dev>
+In-Reply-To: <394849.rc2020951885@nixpkgs.nixlore.dev>
+References: <394849@nixpkgs.nixlore.dev> <394849.rc2020951885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394819#pullrequestreview-2729155138
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394849#discussion_r2020972523
+X-GitHub-Login: Arbel-arad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cr/cryptographic-id-rs/package.nix b/pkgs/by-name/cr/cryptographic-id-rs/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  pname = "cryptographic-id-rs";
+> +  version = "0.4.1";
+> +
+> +  src = fetchgit {
+> +    url = "https://gitlab.com/cryptographic_id/cryptographic-id-rs";
+> +    rev = "v${version}";
+> +    hash = "sha256-cKy3psFXV5LkUHC9UaF6QOee1kr/OXm1k2LxDCBypOA=";
+> +    fetchSubmodules = true;
 
-Reviewed-by: khaneliman <khaneliman@users.noreply.github.com>
+using `fetchFromGitLab` doesn't work with `fetchSubmodules = true;` which is required for the build to work and the fetcher documentation says to use `rev` with that, is there a better way to do this?

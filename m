@@ -1,29 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1350 -> 3.0.1351
-Date: Mon, 31 Mar 2025 08:08:36 +0000
-Message-ID: <394828.c2765449487@nixpkgs.nixlore.dev>
+Date: Mon, 31 Mar 2025 08:09:01 +0000
+Message-ID: <394828.merged.1743408541@nixpkgs.nixlore.dev>
 In-Reply-To: <394828@nixpkgs.nixlore.dev>
 References: <394828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394828#issuecomment-2765449487
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394828
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394828`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Merged into master as 0d6d1ce1e3bf7ee9125b42ec42706af8e62f3794.

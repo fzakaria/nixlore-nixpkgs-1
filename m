@@ -1,140 +1,45 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] python312Packages.swh-scheduler: init at 3.1.0
-Date: Mon, 31 Mar 2025 16:37:26 +0000
-Message-ID: <394954.patch.673b83cc7334@nixpkgs.nixlore.dev>
-In-Reply-To: <394954@nixpkgs.nixlore.dev>
-References: <394954@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] cmph: init at 2.0.2
+Date: Mon, 31 Mar 2025 16:37:34 +0000
+Message-ID: <394955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954/commits/673b83cc7334ee761474b01bc06ee420b3311dc6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394955
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/swh/package.nix               |  1 +
- .../python-modules/swh-scheduler/default.nix  | 88 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 91 insertions(+)
- create mode 100644 pkgs/development/python-modules/swh-scheduler/default.nix
+## Things done
 
-diff --git a/pkgs/by-name/sw/swh/package.nix b/pkgs/by-name/sw/swh/package.nix
-index d17d5d6aee7c..96561b1c703b 100644
---- a/pkgs/by-name/sw/swh/package.nix
-+++ b/pkgs/by-name/sw/swh/package.nix
-@@ -6,6 +6,7 @@
-     python3Packages.swh-model
-     python3Packages.swh-objstorage
-     python3Packages.swh-scanner
-+    python3Packages.swh-scheduler
-     python3Packages.swh-storage
-     python3Packages.swh-web-client
-   ],
-diff --git a/pkgs/development/python-modules/swh-scheduler/default.nix b/pkgs/development/python-modules/swh-scheduler/default.nix
-new file mode 100644
-index 000000000000..349383c72de4
---- /dev/null
-+++ b/pkgs/development/python-modules/swh-scheduler/default.nix
-@@ -0,0 +1,88 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitLab,
-+  setuptools,
-+  setuptools-scm,
-+  celery,
-+  flask,
-+  humanize,
-+  importlib-metadata,
-+  pika,
-+  psycopg,
-+  tabulate,
-+  swh-storage,
-+  plotille,
-+  postgresql,
-+  postgresqlTestHook,
-+  pytestCheckHook,
-+  pytest-mock,
-+  pytest-postgresql,
-+  pytest-shared-session-scope,
-+  pytest-xdist,
-+  requests-mock,
-+  simpy,
-+  swh-journal,
-+  types-python-dateutil,
-+  types-pyyaml,
-+  types-requests,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "swh-scheduler";
-+  version = "3.1.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.softwareheritage.org";
-+    group = "swh";
-+    owner = "devel";
-+    repo = "swh-scheduler";
-+    tag = "v${version}";
-+    hash = "sha256-YpMHeZVHK8IPIiuBaPNR0D/yB9lIQ3DK7NEAiBmjWpA=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  dependencies = [
-+    celery
-+    flask
-+    humanize
-+    importlib-metadata
-+    pika
-+    psycopg
-+    tabulate
-+    swh-storage
-+  ];
-+
-+  pythonImportsCheck = [ "swh.scheduler" ];
-+
-+  nativeCheckInputs = [
-+    plotille
-+    postgresql
-+    postgresqlTestHook
-+    pytestCheckHook
-+    pytest-mock
-+    pytest-postgresql
-+    pytest-shared-session-scope
-+    pytest-xdist
-+    requests-mock
-+    simpy
-+    swh-journal
-+    types-python-dateutil
-+    types-pyyaml
-+    types-requests
-+  ];
-+
-+  disabledTests = [ "test_setup_log_handler_with_env_configuration" ];
-+
-+  meta = {
-+    description = "Job scheduler for the Software Heritage project";
-+    homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-scheduler";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 51bce94ab387..4fde03c3b1f0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -16675,6 +16675,8 @@ self: super: with self; {
- 
-   swh-scanner = callPackage ../development/python-modules/swh-scanner { };
- 
-+  swh-scheduler = callPackage ../development/python-modules/swh-scheduler { };
-+
-   swh-storage = callPackage ../development/python-modules/swh-storage { };
- 
-   swh-web-client = callPackage ../development/python-modules/swh-web-client { };
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394955
+base-commit: 3eeaa42ef4c19447b48d1c676fe59077dfd0846e

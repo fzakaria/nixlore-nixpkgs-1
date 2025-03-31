@@ -1,17 +1,17 @@
-From: "iamanaws" <iamanaws@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongodb-compass: add darwin support
-Date: Mon, 31 Mar 2025 17:59:42 +0000
-Message-ID: <383835.c2766993890@nixpkgs.nixlore.dev>
-In-Reply-To: <383835@nixpkgs.nixlore.dev>
-References: <383835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksndiamonds: 4.4.03 -> 4.4.0.4
+Date: Mon, 31 Mar 2025 20:57:10 +0000
+Message-ID: <383851.c2767380944@nixpkgs.nixlore.dev>
+In-Reply-To: <383851@nixpkgs.nixlore.dev>
+References: <383851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383835#issuecomment-2766993890
-X-GitHub-Login: iamanaws
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383851#issuecomment-2767380944
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, @friedow! 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Would you mind merging it with the '@ NixOS/nixpkgs-merge-bot merge' when you get a chance? I really appreciate it!
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5342

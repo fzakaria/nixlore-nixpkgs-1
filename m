@@ -1,43 +1,17 @@
-From: "3pleX-dev" <afuadajoe@gmail.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-component: 0.20.0 -> 0.21.1
-Date: Mon, 31 Mar 2025 10:31:26 +0000
-Message-ID: <394863.patch.65cc82caaec0@nixpkgs.nixlore.dev>
-In-Reply-To: <394863@nixpkgs.nixlore.dev>
-References: <394863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aider-chat: 0.75.2 -> 0.80.0
+Date: Mon, 31 Mar 2025 10:32:22 +0000
+Message-ID: <394651.c2765819015@nixpkgs.nixlore.dev>
+In-Reply-To: <394651@nixpkgs.nixlore.dev>
+References: <394651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394863/commits/65cc82caaec0458b8177246d1b725d32ff8a1052
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394651#issuecomment-2765819015
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-component/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I personally think this is ready to merge. Im going to wait a day just to make sure everyone has time to voice their opinion, happy to wait more if you need more time, feel free to post something.
 
-diff --git a/pkgs/by-name/ca/cargo-component/package.nix b/pkgs/by-name/ca/cargo-component/package.nix
-index 9d052d9df626..b81d672dbcf1 100644
---- a/pkgs/by-name/ca/cargo-component/package.nix
-+++ b/pkgs/by-name/ca/cargo-component/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-component";
--  version = "0.20.0";
-+  version = "0.21.1";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "cargo-component";
-     rev = "v${version}";
--    hash = "sha256-pW3hhcsMzKSWmUX8HwAtZCB+v9B4qXw6WUGODhPtW+Q=";
-+    hash = "sha256-Tlx14q/2k/0jZZ1nECX7zF/xNTeMCZg/fN+fhRM4uhc=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Vnef3ApklZtN417dXhA+YWcsAeSTDSt6wA+7SjBKHm0=";
-+  cargoHash = "sha256-ZwxVhoqAzkaIgcH9GMR+IGkJ6IOQVtmt0qcDjdix6cU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+The python version is valid, i feel we can continue it and potentially make another PR. The update is overdue and i would like not to delay it further.

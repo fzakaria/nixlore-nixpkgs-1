@@ -1,27 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-policy-agent: skip tests that require network, enable __darwinAllowLocalNetworking
-Date: Mon, 31 Mar 2025 13:42:15 +0000
-Message-ID: <394921.rc2021071300@nixpkgs.nixlore.dev>
-In-Reply-To: <394921.rc2021070513@nixpkgs.nixlore.dev>
-References: <394921@nixpkgs.nixlore.dev> <394921.rc2021070513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.whichpy-nvim: init at 2025-03-14
+Date: Mon, 31 Mar 2025 13:43:07 +0000
+Message-ID: <394900.r2729350249@nixpkgs.nixlore.dev>
+In-Reply-To: <394900@nixpkgs.nixlore.dev>
+References: <394900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394921#discussion_r2021071300
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394900#pullrequestreview-2729350249
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-policy-agent/package.nix b/pkgs/by-name/op/open-policy-agent/package.nix
-> @@ -43,9 +43,14 @@ buildGoModule rec {
-> [...]
->    );
->  
-> -  checkFlags = lib.optionals (!enableWasmEval) [
-> -    "-skip=TestRegoTargetWasmAndTargetPluginDisablesIndexingTopdownStages"
-> -  ];
-> +  checkFlags =
-> +    [
-> +      # Skip tests that requires network, not available in the nix sandbox
+Approved.
 
-Actually, let's try `__darwinAllowLocalNetworking = true;` first.
+LGTM
+
+Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>

@@ -1,27 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fluidsynth: Migrate to by-name.
-Date: Mon, 31 Mar 2025 18:22:51 +0000
-Message-ID: <394942.rc2021567811@nixpkgs.nixlore.dev>
-In-Reply-To: <394942.rc2021384199@nixpkgs.nixlore.dev>
-References: <394942@nixpkgs.nixlore.dev> <394942.rc2021384199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signalbackup-tools: 20250326 -> 20250331-1
+Date: Mon, 31 Mar 2025 18:22:59 +0000
+Message-ID: <394963.c2767051877@nixpkgs.nixlore.dev>
+In-Reply-To: <394963@nixpkgs.nixlore.dev>
+References: <394963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394942#discussion_r2021567811
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394963#issuecomment-2767051877
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fl/fluidsynth/package.nix b/pkgs/by-name/fl/fluidsynth/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +      ]
-> +    );
-> +
-> +  cmakeFlags = [
-> +    "-Denable-framework=off"
-> +  ];
-> +
-> +  meta = with lib; {
+## `nixpkgs-review` result
 
-This is not resolved
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394963`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- signalbackup-tools

@@ -1,59 +1,92 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lib/modules: Reject extra attributes on properties
-Date: Mon, 31 Mar 2025 09:19:11 +0000
-Message-ID: <394852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib/modules: Reject extra attributes on properties
+Date: Mon, 31 Mar 2025 09:19:12 +0000
+Message-ID: <394852.patch.eb7abf50028b@nixpkgs.nixlore.dev>
+In-Reply-To: <394852@nixpkgs.nixlore.dev>
+References: <394852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394852/commits/eb7abf50028b84fa9d136cc779bd922a60a9ea14
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... because they would be ignored, and their presence is probably a (easy) user mistake.
+... because they would be ignored, and their presence is probably
+a user mistake.
 
-This reduces our forward compatibility, but I doubt that we need any here, and I doubt that the forward compatibility behavior should be anything other than an error anyway.
-
-TODO
-- [ ] benchmark
-- [ ] tests
-- [ ] something similar for `mkOverride`
-
-Context:
-I'm using a lambda call to perform this check with minimal function calls. This should reduce allocations and time spent (unconfirmed) at a small penalty in terms of error message quality. I believe this would be the right trade-off.
-
-- Alternative to #72949
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reduces our forward compatibility, but I doubt that we need
+any here, and I doubt that the forward compatibility behavior
+should be anything other than an error anyway.
 ---
+ lib/modules.nix | 50 +++++++++++++++++++++++++++----------------------
+ 1 file changed, 28 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394852
-base-commit: 44f5040eb89b9c50717c4c974206c5c93b647ca6
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 935ef4baabad..cf6cb5dd92dd 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -999,15 +999,15 @@ let
+ 
+     : 1\. Function argument
+   */
+-  pushDownProperties = cfg:
+-    if cfg._type or "" == "merge" then
+-      concatMap pushDownProperties cfg.contents
+-    else if cfg._type or "" == "if" then
+-      map (mapAttrs (n: v: mkIf cfg.condition v)) (pushDownProperties cfg.content)
+-    else if cfg._type or "" == "override" then
+-      map (mapAttrs (n: v: mkOverride cfg.priority v)) (pushDownProperties cfg.content)
+-    else # FIXME: handle mkOrder?
+-      [ cfg ];
++  pushDownProperties =
++    let
++      matchProperties = {
++        "merge" = { _type, contents }: concatMap pushDownProperties contents;
++        "if" = { _type, condition, content }: map (mapAttrs (n: v: mkIf condition v)) (pushDownProperties content);
++        "override" = { _type, priority, content }: map (mapAttrs (n: v: mkOverride priority v)) (pushDownProperties content);
++      };
++    in
++      cfg: (matchProperties.${cfg._type or ""} or (cfg: [ cfg ])) cfg;
+ 
+   /**
+     Given a config value, expand mkMerge properties, and discharge
+@@ -1027,19 +1027,25 @@ let
+ 
+     : 1\. Function argument
+   */
+-  dischargeProperties = def:
+-    if def._type or "" == "merge" then
+-      concatMap dischargeProperties def.contents
+-    else if def._type or "" == "if" then
+-      if isBool def.condition then
+-        if def.condition then
+-          dischargeProperties def.content
+-        else
+-          [ ]
+-      else
+-        throw "‘mkIf’ called with a non-Boolean condition"
+-    else
+-      [ def ];
++  dischargeProperties =
++    let
++      matchProperties = {
++        "merge" =
++          # Handle mkMerge attributes (error if unknown attributes are present)
++          { _type, contents }: concatMap dischargeProperties contents;
++        "if" =
++          # Handle mkIf attributes (error if unknown attributes are present)
++          { _type, condition, content }:
++          if isBool condition then
++            if condition then
++              dischargeProperties content
++            else
++              [ ]
++          else
++            throw "‘mkIf’ called with a non-Boolean condition";
++      };
++    in
++      def: (matchProperties.${def._type or ""} or (def: [ def ])) def;
+ 
+   /**
+     Given a list of config values, process the mkOverride properties,

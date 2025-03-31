@@ -1,268 +1,47 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.openmp: nixfmt
-Date: Mon, 31 Mar 2025 04:25:58 +0000
-Message-ID: <394793.patch.d810f668f96f@nixpkgs.nixlore.dev>
-In-Reply-To: <394793@nixpkgs.nixlore.dev>
-References: <394793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.mlir: refactor
+Date: Mon, 31 Mar 2025 04:33:32 +0000
+Message-ID: <394794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394793/commits/d810f668f96f41e5369de73142bb2afa02c3a067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394794
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/llvm/common/openmp/default.nix  | 231 ++++++++++--------
- 1 file changed, 127 insertions(+), 104 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
-index bee2a700eb02..d1ff3ea5879c 100644
---- a/pkgs/development/compilers/llvm/common/openmp/default.nix
-+++ b/pkgs/development/compilers/llvm/common/openmp/default.nix
-@@ -1,118 +1,141 @@
--{ lib
--, stdenv
--, llvm_meta
--, release_version
--, monorepoSrc ? null
--, src ? null
--, runCommand
--, cmake
--, ninja
--, llvm
--, targetLlvm
--, lit
--, clang-unwrapped
--, perl
--, pkg-config
--, python3
--, version
--, devExtraCmakeFlags ? []
--, ompdSupport ? true
--, ompdGdbSupport ? ompdSupport
--, getVersionFile
--, fetchpatch
-+{
-+  lib,
-+  stdenv,
-+  llvm_meta,
-+  release_version,
-+  monorepoSrc ? null,
-+  src ? null,
-+  runCommand,
-+  cmake,
-+  ninja,
-+  llvm,
-+  targetLlvm,
-+  lit,
-+  clang-unwrapped,
-+  perl,
-+  pkg-config,
-+  python3,
-+  version,
-+  devExtraCmakeFlags ? [ ],
-+  ompdSupport ? true,
-+  ompdGdbSupport ? ompdSupport,
-+  getVersionFile,
-+  fetchpatch,
- }:
- 
- assert lib.assertMsg (ompdGdbSupport -> ompdSupport) "OMPD GDB support requires OMPD support!";
- 
--stdenv.mkDerivation (finalAttrs: {
--  pname = "openmp";
--  inherit version;
-+stdenv.mkDerivation (
-+  finalAttrs:
-+  {
-+    pname = "openmp";
-+    inherit version;
- 
--  src =
--    if monorepoSrc != null then
--      runCommand "openmp-src-${version}" { inherit (monorepoSrc) passthru; } (''
--        mkdir -p "$out"
--      '' + lib.optionalString (lib.versionAtLeast release_version "14") ''
--        cp -r ${monorepoSrc}/cmake "$out"
--      '' + ''
--        cp -r ${monorepoSrc}/openmp "$out"
--      '') else src;
-+    src =
-+      if monorepoSrc != null then
-+        runCommand "openmp-src-${version}" { inherit (monorepoSrc) passthru; } (
-+          ''
-+            mkdir -p "$out"
-+          ''
-+          + lib.optionalString (lib.versionAtLeast release_version "14") ''
-+            cp -r ${monorepoSrc}/cmake "$out"
-+          ''
-+          + ''
-+            cp -r ${monorepoSrc}/openmp "$out"
-+          ''
-+        )
-+      else
-+        src;
- 
--  sourceRoot = "${finalAttrs.src.name}/openmp";
-+    sourceRoot = "${finalAttrs.src.name}/openmp";
- 
--  outputs = [ "out" ]
--    ++ lib.optionals (lib.versionAtLeast release_version "14") [ "dev" ];
-+    outputs = [ "out" ] ++ lib.optionals (lib.versionAtLeast release_version "14") [ "dev" ];
- 
--  patchFlags =
--    if lib.versionOlder release_version "14" then [ "-p2" ]
--    else null;
-+    patchFlags = if lib.versionOlder release_version "14" then [ "-p2" ] else null;
- 
--  patches =
--    lib.optional (
--      lib.versionAtLeast release_version "15" && lib.versionOlder release_version "19"
--    ) (getVersionFile "openmp/fix-find-tool.patch")
--    ++ lib.optional (
--      lib.versionAtLeast release_version "14" && lib.versionOlder release_version "18"
--    ) (getVersionFile "openmp/gnu-install-dirs.patch")
--    ++ lib.optional (lib.versionAtLeast release_version "14") (
--      getVersionFile "openmp/run-lit-directly.patch"
--    )
--    ++
--      lib.optional (lib.versionOlder release_version "14")
--        # Fix cross.
--        (
--          fetchpatch {
--            url = "https://github.com/llvm/llvm-project/commit/5e2358c781b85a18d1463fd924d2741d4ae5e42e.patch";
--            hash = "sha256-UxIlAifXnexF/MaraPW0Ut6q+sf3e7y1fMdEv1q103A=";
--          }
--       );
-+    patches =
-+      lib.optional (lib.versionAtLeast release_version "15" && lib.versionOlder release_version "19") (
-+        getVersionFile "openmp/fix-find-tool.patch"
-+      )
-+      ++ lib.optional (lib.versionAtLeast release_version "14" && lib.versionOlder release_version "18") (
-+        getVersionFile "openmp/gnu-install-dirs.patch"
-+      )
-+      ++ lib.optional (lib.versionAtLeast release_version "14") (
-+        getVersionFile "openmp/run-lit-directly.patch"
-+      )
-+      ++
-+        lib.optional (lib.versionOlder release_version "14")
-+          # Fix cross.
-+          (
-+            fetchpatch {
-+              url = "https://github.com/llvm/llvm-project/commit/5e2358c781b85a18d1463fd924d2741d4ae5e42e.patch";
-+              hash = "sha256-UxIlAifXnexF/MaraPW0Ut6q+sf3e7y1fMdEv1q103A=";
-+            }
-+          );
- 
--  nativeBuildInputs = [
--    cmake
--    python3.pythonOnBuildForHost
--    perl
--  ] ++ lib.optionals (lib.versionAtLeast release_version "15") [
--    ninja
--  ] ++ lib.optionals (lib.versionAtLeast release_version "14") [
--    pkg-config lit
--  ];
-+    nativeBuildInputs =
-+      [
-+        cmake
-+        python3.pythonOnBuildForHost
-+        perl
-+      ]
-+      ++ lib.optionals (lib.versionAtLeast release_version "15") [
-+        ninja
-+      ]
-+      ++ lib.optionals (lib.versionAtLeast release_version "14") [
-+        pkg-config
-+        lit
-+      ];
- 
--  buildInputs = [
--    (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
--  ] ++ lib.optionals (ompdSupport && ompdGdbSupport) [
--    python3
--  ];
-+    buildInputs =
-+      [
-+        (if stdenv.buildPlatform == stdenv.hostPlatform then llvm else targetLlvm)
-+      ]
-+      ++ lib.optionals (ompdSupport && ompdGdbSupport) [
-+        python3
-+      ];
- 
--  cmakeFlags = [
--    (lib.cmakeBool "LIBOMP_ENABLE_SHARED" (!stdenv.hostPlatform.isStatic && stdenv.hostPlatform.hasSharedLibraries))
--    (lib.cmakeBool "LIBOMP_OMPD_SUPPORT" ompdSupport)
--    (lib.cmakeBool "LIBOMP_OMPD_GDB_SUPPORT" ompdGdbSupport)
--  ] ++ lib.optionals (lib.versions.major release_version == "13") [
--    (lib.cmakeBool "LIBOMPTARGET_BUILD_AMDGCN_BCLIB" false) # Building the AMDGCN device RTL fails
--  ] ++ lib.optionals (lib.versionAtLeast release_version "14") [
--    (lib.cmakeFeature "CLANG_TOOL" "${clang-unwrapped}/bin/clang")
--    (lib.cmakeFeature "OPT_TOOL" "${llvm}/bin/opt")
--    (lib.cmakeFeature "LINK_TOOL" "${llvm}/bin/llvm-link")
--  ] ++ devExtraCmakeFlags;
-+    cmakeFlags =
-+      [
-+        (lib.cmakeBool "LIBOMP_ENABLE_SHARED" (
-+          !stdenv.hostPlatform.isStatic && stdenv.hostPlatform.hasSharedLibraries
-+        ))
-+        (lib.cmakeBool "LIBOMP_OMPD_SUPPORT" ompdSupport)
-+        (lib.cmakeBool "LIBOMP_OMPD_GDB_SUPPORT" ompdGdbSupport)
-+      ]
-+      ++ lib.optionals (lib.versions.major release_version == "13") [
-+        (lib.cmakeBool "LIBOMPTARGET_BUILD_AMDGCN_BCLIB" false) # Building the AMDGCN device RTL fails
-+      ]
-+      ++ lib.optionals (lib.versionAtLeast release_version "14") [
-+        (lib.cmakeFeature "CLANG_TOOL" "${clang-unwrapped}/bin/clang")
-+        (lib.cmakeFeature "OPT_TOOL" "${llvm}/bin/opt")
-+        (lib.cmakeFeature "LINK_TOOL" "${llvm}/bin/llvm-link")
-+      ]
-+      ++ devExtraCmakeFlags;
- 
--  meta = llvm_meta // {
--    homepage = "https://openmp.llvm.org/";
--    description = "Support for the OpenMP language";
--    longDescription = ''
--      The OpenMP subproject of LLVM contains the components required to build an
--      executable OpenMP program that are outside the compiler itself.
--      Contains the code for the runtime library against which code compiled by
--      "clang -fopenmp" must be linked before it can run and the library that
--      supports offload to target devices.
-+    meta = llvm_meta // {
-+      homepage = "https://openmp.llvm.org/";
-+      description = "Support for the OpenMP language";
-+      longDescription = ''
-+        The OpenMP subproject of LLVM contains the components required to build an
-+        executable OpenMP program that are outside the compiler itself.
-+        Contains the code for the runtime library against which code compiled by
-+        "clang -fopenmp" must be linked before it can run and the library that
-+        supports offload to target devices.
-+      '';
-+      # "All of the code is dual licensed under the MIT license and the UIUC
-+      # License (a BSD-like license)":
-+      license = with lib.licenses; [
-+        mit
-+        ncsa
-+      ];
-+    };
-+  }
-+  // (lib.optionalAttrs (lib.versionAtLeast release_version "14") {
-+    doCheck = false;
-+    checkTarget = "check-openmp";
-+    preCheck = ''
-+      patchShebangs ../tools/archer/tests/deflake.bash
-     '';
--    # "All of the code is dual licensed under the MIT license and the UIUC
--    # License (a BSD-like license)":
--    license = with lib.licenses; [ mit ncsa ];
--  };
--} // (lib.optionalAttrs (lib.versionAtLeast release_version "14") {
--  doCheck = false;
--  checkTarget = "check-openmp";
--  preCheck = ''
--    patchShebangs ../tools/archer/tests/deflake.bash
--  '';
--}))
-+  })
-+)
+Similar to https://github.com/NixOS/nixpkgs/pull/389873, refactor the mlir subpackage.
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394794
+base-commit: 1b53ec3a4502ad8ee7fa357405af87a3bb72b455

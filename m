@@ -1,41 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdncheck: 1.1.11 -> 1.1.12
-Date: Mon, 31 Mar 2025 07:16:43 +0000
-Message-ID: <394825.patch.515175a4e8b5@nixpkgs.nixlore.dev>
-In-Reply-To: <394825@nixpkgs.nixlore.dev>
-References: <394825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapnik: 4.0.5 -> 4.0.7
+Date: Mon, 31 Mar 2025 07:19:22 +0000
+Message-ID: <394681.rc2020515300@nixpkgs.nixlore.dev>
+In-Reply-To: <394681.rc2020504071@nixpkgs.nixlore.dev>
+References: <394681@nixpkgs.nixlore.dev> <394681.rc2020504071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394825/commits/515175a4e8b549365628e85d124566bd4f925d49
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394681#discussion_r2020515300
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/projectdiscovery/cdncheck/compare/refs/tags/v1.1.11...v1.1.12
+> diff --git a/pkgs/development/libraries/mapnik/default.nix b/pkgs/development/libraries/mapnik/default.nix
+> @@ -63,6 +64,12 @@ stdenv.mkDerivation rec {
+>      ./export-pkg-config-full-paths.patch
+>      # Use 'sparsehash' package.
+>      ./use-sparsehash-package.patch
+> +
 
-Changelog: https://github.com/projectdiscovery/cdncheck/releases/tag/v1.1.12
----
- pkgs/by-name/cd/cdncheck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
-index 0aa1e5f5bf58..0180e338c4b9 100644
---- a/pkgs/by-name/cd/cdncheck/package.nix
-+++ b/pkgs/by-name/cd/cdncheck/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "cdncheck";
--  version = "1.1.11";
-+  version = "1.1.12";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "cdncheck";
-     tag = "v${version}";
--    hash = "sha256-sCTVDz9dqlTJ7MoJfFYmEnA2KkpWzu6qune90SXmgN4=";
-+    hash = "sha256-rhrcjGR179oBhflEBAztHD+e6Q0MsIkAR40LDrSYzgE=";
-   };
- 
-   vendorHash = "sha256-/1REkZ5+sz/H4T4lXhloz7fu5cLv1GoaD3dlttN+Qd4=";
+Maybe also give a hint about when to remove the patch, like next release.

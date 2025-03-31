@@ -1,49 +1,141 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cddlc: init at 0.4.2
-Date: Mon, 31 Mar 2025 11:05:20 +0000
-Message-ID: <394873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cddlc: init at 0.4.2
+Date: Mon, 31 Mar 2025 11:05:21 +0000
+Message-ID: <394873.patch.f146a418e659@nixpkgs.nixlore.dev>
+In-Reply-To: <394873@nixpkgs.nixlore.dev>
+References: <394873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394873/commits/f146a418e659abfe76c0b445cf10c62ac1030e4e
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cabo/cddlc
-
-In the medium/long term, this will supersede the existing cddl tool.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cd/cddlc/Gemfile      |  2 ++
+ pkgs/by-name/cd/cddlc/Gemfile.lock | 19 ++++++++++++
+ pkgs/by-name/cd/cddlc/gemset.nix   | 47 ++++++++++++++++++++++++++++++
+ pkgs/by-name/cd/cddlc/package.nix  | 24 +++++++++++++++
+ 4 files changed, 92 insertions(+)
+ create mode 100644 pkgs/by-name/cd/cddlc/Gemfile
+ create mode 100644 pkgs/by-name/cd/cddlc/Gemfile.lock
+ create mode 100644 pkgs/by-name/cd/cddlc/gemset.nix
+ create mode 100644 pkgs/by-name/cd/cddlc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394873
-base-commit: 9a11e7b891a574af9f52da6ba246f71aa44a33cc
+diff --git a/pkgs/by-name/cd/cddlc/Gemfile b/pkgs/by-name/cd/cddlc/Gemfile
+new file mode 100644
+index 000000000000..3cc0760bb2fc
+--- /dev/null
++++ b/pkgs/by-name/cd/cddlc/Gemfile
+@@ -0,0 +1,2 @@
++source 'https://rubygems.org'
++gem 'cddlc'
+diff --git a/pkgs/by-name/cd/cddlc/Gemfile.lock b/pkgs/by-name/cd/cddlc/Gemfile.lock
+new file mode 100644
+index 000000000000..c3555056711f
+--- /dev/null
++++ b/pkgs/by-name/cd/cddlc/Gemfile.lock
+@@ -0,0 +1,19 @@
++GEM
++  remote: https://rubygems.org/
++  specs:
++    cddlc (0.4.2)
++      neatjson (~> 0.10)
++      treetop (~> 1)
++    neatjson (0.10.5)
++    polyglot (0.3.5)
++    treetop (1.6.14)
++      polyglot (~> 0.3)
++
++PLATFORMS
++  ruby
++
++DEPENDENCIES
++  cddlc
++
++BUNDLED WITH
++   2.6.9
+diff --git a/pkgs/by-name/cd/cddlc/gemset.nix b/pkgs/by-name/cd/cddlc/gemset.nix
+new file mode 100644
+index 000000000000..997b4c7cabcf
+--- /dev/null
++++ b/pkgs/by-name/cd/cddlc/gemset.nix
+@@ -0,0 +1,47 @@
++{
++  cddlc = {
++    dependencies = [
++      "neatjson"
++      "treetop"
++    ];
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "1s3fbgd5yqgji162zsmlwnva1v1r3zc1qiyv6im7karv5f08r8m3";
++      type = "gem";
++    };
++    version = "0.4.2";
++  };
++  neatjson = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "0wm1lq8yl6rzysh3wg6fa55w5534k6ppiz0qb7jyvdy582mk5i0s";
++      type = "gem";
++    };
++    version = "0.10.5";
++  };
++  polyglot = {
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "1bqnxwyip623d8pr29rg6m8r0hdg08fpr2yb74f46rn1wgsnxmjr";
++      type = "gem";
++    };
++    version = "0.3.5";
++  };
++  treetop = {
++    dependencies = [ "polyglot" ];
++    groups = [ "default" ];
++    platforms = [ ];
++    source = {
++      remotes = [ "https://rubygems.org" ];
++      sha256 = "1m5fqy7vq6y7bgxmw7jmk7y6pla83m16p7lb41lbqgg53j8x2cds";
++      type = "gem";
++    };
++    version = "1.6.14";
++  };
++}
+diff --git a/pkgs/by-name/cd/cddlc/package.nix b/pkgs/by-name/cd/cddlc/package.nix
+new file mode 100644
+index 000000000000..e0054ba22ad6
+--- /dev/null
++++ b/pkgs/by-name/cd/cddlc/package.nix
+@@ -0,0 +1,24 @@
++{
++  lib,
++  bundlerApp,
++  bundlerUpdateScript,
++}:
++
++bundlerApp {
++  pname = "cddlc";
++
++  gemdir = ./.;
++
++  exes = [ "cddlc" ];
++
++  passthru.updateScript = bundlerUpdateScript "cddlc";
++
++  meta = {
++    description = "CDDL conversion utilities";
++    homepage = "https://github.com/cabo/cddlc";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ amesgen ];
++    platforms = lib.platforms.unix;
++    mainProgram = "cddlc";
++  };
++}

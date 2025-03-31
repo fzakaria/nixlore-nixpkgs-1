@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.rq: 2.1 -> 2.2
-Date: Mon, 31 Mar 2025 21:57:34 +0000
-Message-ID: <392919.merged.1743458254@nixpkgs.nixlore.dev>
-In-Reply-To: <392919@nixpkgs.nixlore.dev>
-References: <392919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fetchurl: add `unpacked` passthru
+Date: Mon, 31 Mar 2025 23:08:26 +0000
+Message-ID: <392938.c2767620889@nixpkgs.nixlore.dev>
+In-Reply-To: <392938@nixpkgs.nixlore.dev>
+References: <392938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392919
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392938#issuecomment-2767620889
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 015f3c9b83dd35ac2d07ffb9b1e96f16b5eaced0.
+I've adapted the approach to use `pkgs.srcOnly`.
+
+> I feel like all the allowAliases stuff isn't necessary? Unless your concern is that it will get picked up by Hydra. 
+
+My fear is not that hydra will recurse into and pick up the attributes, but that explicit internal use of it in nixpkgs could become popular. I'd rather deny it from the start rather than add additional toil to reviews

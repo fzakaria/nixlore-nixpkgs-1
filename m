@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport staging 24.11]: ruby: 3.1.6 -> 3.1.7, 3.2.6 -> 3.2.8
-Date: Mon, 31 Mar 2025 06:39:48 +0000
-Message-ID: <394813.c2765273790@nixpkgs.nixlore.dev>
-In-Reply-To: <394813@nixpkgs.nixlore.dev>
-References: <394813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.visualjj.visualjj: 0.13.6 -> 0.14.1
+Date: Mon, 31 Mar 2025 06:40:27 +0000
+Message-ID: <394745.c2765274793@nixpkgs.nixlore.dev>
+In-Reply-To: <394745@nixpkgs.nixlore.dev>
+References: <394745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394813#issuecomment-2765273790
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394745#issuecomment-2765274793
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@robbevp thank you for preparing this PR
+Interesting, thanks !

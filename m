@@ -1,49 +1,40 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] furnace: 0.6.7 -> 0.6.8
-Date: Mon, 31 Mar 2025 11:39:02 +0000
-Message-ID: <394886@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] furnace: 0.6.7 -> 0.6.8
+Date: Mon, 31 Mar 2025 11:39:03 +0000
+Message-ID: <394886.patch.2b89b7f0e714@nixpkgs.nixlore.dev>
+In-Reply-To: <394886@nixpkgs.nixlore.dev>
+References: <394886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394886
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394886/commits/2b89b7f0e7141ac13b9a157be33a3720a6ba9aed
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tildearrow/furnace/releases/tag/v0.6.8
-
-![image](https://github.com/user-attachments/assets/c0b47fd8-705c-4343-98f0-daa36065437d)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fu/furnace/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394886
-base-commit: 4a8e787879f2ae0106bbfa3f0e81ec028de15fb8
+diff --git a/pkgs/by-name/fu/furnace/package.nix b/pkgs/by-name/fu/furnace/package.nix
+index 62d60e8abbcd..c5827e2c3b40 100644
+--- a/pkgs/by-name/fu/furnace/package.nix
++++ b/pkgs/by-name/fu/furnace/package.nix
+@@ -29,14 +29,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "furnace";
+-  version = "0.6.7";
++  version = "0.6.8";
+ 
+   src = fetchFromGitHub {
+     owner = "tildearrow";
+     repo = "furnace";
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-G5yjqsep+hDGXCqGNBKoMvV7JOD7ZZTxTPBl9VmG8RM=";
++    hash = "sha256-pdl46Xrq1NS0Wtri/xMfd4SxKnFQykB0TpOG/GJT89Y=";
+   };
+ 
+   postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''

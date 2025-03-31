@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] databricks-cli: 0.244.0 -> 0.245.0
-Date: Mon, 31 Mar 2025 21:44:33 +0000
-Message-ID: <394869.merged.1743457473@nixpkgs.nixlore.dev>
-In-Reply-To: <394869@nixpkgs.nixlore.dev>
-References: <394869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2025-03-30
+Date: Mon, 31 Mar 2025 21:45:03 +0000
+Message-ID: <394722.c2767487865@nixpkgs.nixlore.dev>
+In-Reply-To: <394722@nixpkgs.nixlore.dev>
+References: <394722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394869
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394722#issuecomment-2767487865
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e6103003958c813bfb5af5cd24852e8b51deab41.
+6.13.9 built and is working fine here

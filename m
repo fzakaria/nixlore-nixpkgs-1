@@ -1,36 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "erichelgeson" <erichelgeson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-tinygit: init at 2025-03-30
-Date: Mon, 31 Mar 2025 14:07:33 +0000
-Message-ID: <394884.c2766359647@nixpkgs.nixlore.dev>
-In-Reply-To: <394884@nixpkgs.nixlore.dev>
-References: <394884@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] netatalk: 4.1.2 -> 4.2.0
+Date: Mon, 31 Mar 2025 14:08:22 +0000
+Message-ID: <394933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394884#issuecomment-2766359647
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394933
+X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Interestingly, the module `` fails at `require`ing with:
-> > ```
-> > E5108: Error executing lua ...cope.nvim-scm-1-unstable-scm-1/lua/telescope/pickers.lua:5: module 'plenary.async' not found
-> > ```
-> > 
-> > 
-> >     
-> >       
-> >     
-> > 
-> >       
-> >     
-> > 
-> >     
-> >   
-> > even though I added `telescope-nvim` to `dependencies`. For context, `plenary-nvim` is a dependency of `telescope-nvim`.
-> > Interestingly, adding it to `checkInputs` instead solves the issue. So it might suggest that `dependencies` is not propagating dependencies correctly.
-> > cc @MattSturgeon @khaneliman @mrcjkb @teto
-> 
-> We don't propagate dependencies for the require check, we just include the plugins that are list as dependencies, buildInputs, checkInputs, in the `rtp`. That came up during initial implementation, but haven't gotten around to implementing that.. forgot about it. So, even though we list `dependencies` for `telescope-nvim` we only grab `telescope-nvim` itself because its the only thing listed.
+https://github.com/Netatalk/netatalk/releases/tag/netatalk-4-2-0
 
-Ok, thanks for the clarification. I have added it explicitly to the list of `checkInputs`.
+Fixes #389617
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/394933
+base-commit: e1007376d547dab1eb7e923f658b4024ba5b01d8

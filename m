@@ -1,43 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma-dp: 2.10.0 -> 2.10.1
-Date: Mon, 31 Mar 2025 11:20:06 +0000
-Message-ID: <394878.patch.eb2f6d051bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <394878@nixpkgs.nixlore.dev>
-References: <394878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qpwgraph: 0.8.2 -> 0.8.3
+Date: Mon, 31 Mar 2025 11:25:39 +0000
+Message-ID: <394759.c2765940099@nixpkgs.nixlore.dev>
+In-Reply-To: <394759@nixpkgs.nixlore.dev>
+References: <394759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394878/commits/eb2f6d051bb758db48f68066c6d7b0ca9e3dd358
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394759#issuecomment-2765940099
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kuma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index 97a8b6ea77cd..aacfe394ac61 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -15,17 +15,17 @@
- 
- buildGoModule rec {
-   inherit pname;
--  version = "2.10.0";
-+  version = "2.10.1";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     rev = version;
--    hash = "sha256-lxXD+q8EyBo4HdP+JjyVMiVPOwt1Y+EGxq9GDEEw2I4=";
-+    hash = "sha256-7vRz2B1aSxpQrV7Om8Zs4o1kJgSVd9rMsOagQZyWMLI=";
-   };
- 
--  vendorHash = "sha256-/mIiK95UIWszYK3YlhLJRpjgUaFO/pfIogLKLvjAAsk=";
-+  vendorHash = "sha256-1vI61lfs9R9aY1vFQUxXN99zE1SPSfPQ8RxWxykqqp0=";
- 
-   # no test files
-   doCheck = false;
+Successfully created backport PR for `release-24.11`:
+- #394879

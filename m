@@ -1,15 +1,18 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-view-secret: 0.13.0 -> 0.14.0
-Date: Mon, 31 Mar 2025 20:27:25 +0000
-Message-ID: <394832.merged.1743452845@nixpkgs.nixlore.dev>
-In-Reply-To: <394832@nixpkgs.nixlore.dev>
-References: <394832@nixpkgs.nixlore.dev>
+Subject: Re: R: no cairo support on `aarch64-darwin`
+Date: Mon, 31 Mar 2025 20:28:04 +0000
+Message-ID: <394997.c2767324539@nixpkgs.nixlore.dev>
+In-Reply-To: <394997@nixpkgs.nixlore.dev>
+References: <394997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394832
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394997#issuecomment-2767324539
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a8c9fbc752acd8eb1a53307351b9bd5893131a1.
+I think the main line of interest in the logs is this one:
+```
+checking whether cairo including pango is >= 1.2 and works... no
+```

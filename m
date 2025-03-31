@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] cromite: init at 134.0.6998.108
-Date: Mon, 31 Mar 2025 06:53:04 +0000
-Message-ID: <394820.closed.1743403984@nixpkgs.nixlore.dev>
-In-Reply-To: <394820@nixpkgs.nixlore.dev>
-References: <394820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-lambda: 1.8.0 -> 1.8.1
+Date: Mon, 31 Mar 2025 06:55:24 +0000
+Message-ID: <394691.r2728369992@nixpkgs.nixlore.dev>
+In-Reply-To: <394691@nixpkgs.nixlore.dev>
+References: <394691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394820
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394691#pullrequestreview-2728369992
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

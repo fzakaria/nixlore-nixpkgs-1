@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gurk-rs: 0.6.3 -> 0.6.4
-Date: Mon, 31 Mar 2025 21:12:16 +0000
-Message-ID: <394917.merged.1743455536@nixpkgs.nixlore.dev>
-In-Reply-To: <394917@nixpkgs.nixlore.dev>
-References: <394917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] src-cli: 6.1.0 -> 6.1.1
+Date: Mon, 31 Mar 2025 21:12:54 +0000
+Message-ID: <394914.r2730519543@nixpkgs.nixlore.dev>
+In-Reply-To: <394914@nixpkgs.nixlore.dev>
+References: <394914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394914#pullrequestreview-2730519543
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 14d0826d9e3fdd2fb42ecabd5d1e5b3467f2ac2a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

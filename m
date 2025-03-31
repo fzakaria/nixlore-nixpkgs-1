@@ -1,41 +1,15 @@
-From: "Cassie Cheung" <me@soopy.moe>
+From: "OluchiTheAnalyst" <OluchiTheAnalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] anubis: 1.15.0 -> 1.15.1
-Date: Mon, 31 Mar 2025 23:55:20 +0000
-Message-ID: <395042.patch.8e764a0f0956@nixpkgs.nixlore.dev>
-In-Reply-To: <395042@nixpkgs.nixlore.dev>
-References: <395042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Cnsprcy : 0.2.0 -> 0.3.0
+Date: Mon, 31 Mar 2025 23:57:36 +0000
+Message-ID: <394980.c2767675268@nixpkgs.nixlore.dev>
+In-Reply-To: <394980@nixpkgs.nixlore.dev>
+References: <394980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395042/commits/8e764a0f09562865ebd01951e0785a2ac5230b55
-X-GitHub-Login: soopyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394980#issuecomment-2767675268
+X-GitHub-Login: OluchiTheAnalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix for a recurrence of CVE-2025-24369. See [1] for details.
-
-[1]: https://github.com/TecharoHQ/anubis/security/advisories/GHSA-428r-47m3-x9hx
----
- pkgs/by-name/an/anubis/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
-index b5282ed05206..f772dd03f7e4 100644
---- a/pkgs/by-name/an/anubis/package.nix
-+++ b/pkgs/by-name/an/anubis/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule (finalAttrs: {
-   pname = "anubis";
--  version = "1.15.0";
-+  version = "1.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "TecharoHQ";
-     repo = "anubis";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-n70H2FBvp7hxvRqU1+bvef9UrOzkSpg9QtFoqGyXiaM=";
-+    hash = "sha256-PlZEGe3kTBkTd17nTLSW6pGiUKIPVQttep92FT+10g8=";
-   };
- 
-   vendorHash = "sha256-Rcra5cu7zxGm2LhL2x9Kd3j/uQaEb8OOh/j5Rhh8S1k=";
+Closing as this pull request will be submitted to NGIpkgs instead.

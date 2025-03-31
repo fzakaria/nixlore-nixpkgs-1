@@ -1,50 +1,56 @@
 From: "sarahec" <sarahec@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] python3Packages.langchain-core: 0.3.47 -> 0.3.49
-Date: Mon, 31 Mar 2025 00:34:24 +0000
-Message-ID: <394752.patch.dd676362e406@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] python3Packages.langchain-ollama: 0.2.3 -> 0.3.0
+Date: Mon, 31 Mar 2025 00:34:25 +0000
+Message-ID: <394752.patch.c241ec4456e6@nixpkgs.nixlore.dev>
 In-Reply-To: <394752@nixpkgs.nixlore.dev>
 References: <394752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394752/commits/dd676362e406f297c9af6c55606a81a20e2e0ac8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394752/commits/c241ec4456e6081b6d7e449fe83b3287146a7457
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/langchain-core/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/langchain-ollama/default.nix        | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
-index bf00fa2feba1..0903e6d2d509 100644
---- a/pkgs/development/python-modules/langchain-core/default.nix
-+++ b/pkgs/development/python-modules/langchain-core/default.nix
-@@ -32,14 +32,14 @@
+diff --git a/pkgs/development/python-modules/langchain-ollama/default.nix b/pkgs/development/python-modules/langchain-ollama/default.nix
+index b3f6baf00161..149091e699c6 100644
+--- a/pkgs/development/python-modules/langchain-ollama/default.nix
++++ b/pkgs/development/python-modules/langchain-ollama/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+ 
+   # build-system
++  pdm-backend,
+   poetry-core,
+ 
+   # dependencies
+@@ -21,19 +22,22 @@
  
  buildPythonPackage rec {
-   pname = "langchain-core";
--  version = "0.3.47";
-+  version = "0.3.49";
+   pname = "langchain-ollama";
+-  version = "0.2.3";
++  version = "0.3.0";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
-     tag = "langchain-core==${version}";
--    hash = "sha256-UUsT8RvBK4TJNrAwXjv/LPzHrgTEoSewUb+8pHG6Xa8=";
-+    hash = "sha256-s1vZ7G6Wzywf3euwX/RdCPkgzxvZTYVG0udGpHTIiQc=";
+     tag = "langchain-ollama==${version}";
+-    hash = "sha256-G7faykRlpfmafSnSe/CdPW87uCtofBp7mLzbxZgBBhM=";
++    hash = "sha256-KsQV2jM2rXbFg+ZlDnpw8sD3Nm8C37BWo+DkDTaMDtQ=";
    };
  
-   sourceRoot = "${src.name}/libs/core";
-@@ -93,8 +93,8 @@ buildPythonPackage rec {
-     });
+   sourceRoot = "${src.name}/libs/partners/ollama";
  
-     updateScript = {
--       command = [./update.sh ];
--       supportedFeatures = [ "commit"];
-+      command = [ ./update.sh ];
-+      supportedFeatures = [ "commit" ];
-     };
-   };
+-  build-system = [ poetry-core ];
++  build-system = [
++    pdm-backend
++    poetry-core
++  ];
  
+   pythonRelaxDeps = [
+     # Each component release requests the exact latest core.

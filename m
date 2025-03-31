@@ -1,39 +1,33 @@
 From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] ipmitool: remove 'with lib'
-Date: Mon, 31 Mar 2025 17:27:25 +0000
-Message-ID: <394962.patch.e45586cbe906@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] ipmitool: update iana-enterprise-numbers
+Date: Mon, 31 Mar 2025 17:27:26 +0000
+Message-ID: <394962.patch.ad5cfc1fe3ce@nixpkgs.nixlore.dev>
 In-Reply-To: <394962@nixpkgs.nixlore.dev>
 References: <394962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394962/commits/e45586cbe906efd1134e6b3606741d636c4d9f40
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394962/commits/ad5cfc1fe3ce706d45b8ddbe04cd5da3f516960b
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ip/ipmitool/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ip/ipmitool/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ip/ipmitool/package.nix b/pkgs/by-name/ip/ipmitool/package.nix
-index 866f6b9fd150..92a5e247a42a 100644
+index 92a5e247a42a..4c43972a5903 100644
 --- a/pkgs/by-name/ip/ipmitool/package.nix
 +++ b/pkgs/by-name/ip/ipmitool/package.nix
-@@ -46,12 +46,12 @@ stdenv.mkDerivation {
+@@ -11,8 +11,8 @@
  
-   configureFlags = [ "--disable-registry-download" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Command-line interface to IPMI-enabled devices";
-     mainProgram = "ipmitool";
--    license = licenses.bsd3;
-+    license = lib.licenses.bsd3;
-     homepage = "https://github.com/ipmitool/ipmitool";
--    platforms = platforms.unix;
--    maintainers = with maintainers; [ fpletz ];
-+    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ fpletz ];
+ let
+   iana-enterprise-numbers = fetchurl {
+-    url = "https://web.archive.org/web/20230312103209id_/https://www.iana.org/assignments/enterprise-numbers.txt";
+-    sha256 = "sha256-3Z5uoOYfbF1o6MSgvnr00w4Z5w4IHc56L1voKDzeH/w=";
++    url = "https://web.archive.org/web/20250113140800id_/https://www.iana.org/assignments/enterprise-numbers.txt";
++    hash = "sha256-aRgBEfZYwoL6YnU3aD0WYeMnJD5ZCj34S/9aQyzBIO4=";
    };
- }
+ in
+ stdenv.mkDerivation {

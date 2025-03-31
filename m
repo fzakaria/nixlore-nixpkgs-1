@@ -1,41 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Azd325" <Azd325@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] b3sum: 1.7.0 -> 1.8.0
-Date: Mon, 31 Mar 2025 06:59:40 +0000
-Message-ID: <394821.patch.6f6d4aa9e943@nixpkgs.nixlore.dev>
-In-Reply-To: <394821@nixpkgs.nixlore.dev>
-References: <394821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.charliermarsh.ruff: 2025.14.0 -> 2025.22.0
+Date: Mon, 31 Mar 2025 07:01:05 +0000
+Message-ID: <394747.r2728379226@nixpkgs.nixlore.dev>
+In-Reply-To: <394747@nixpkgs.nixlore.dev>
+References: <394747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394821/commits/6f6d4aa9e94380232823d77ec2380d57c035433e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394747#pullrequestreview-2728379226
+X-GitHub-Login: Azd325
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/b3/b3sum/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/b3/b3sum/package.nix b/pkgs/by-name/b3/b3sum/package.nix
-index f56158ddaf86..31088ea5fd1a 100644
---- a/pkgs/by-name/b3/b3sum/package.nix
-+++ b/pkgs/by-name/b3/b3sum/package.nix
-@@ -6,15 +6,15 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "b3sum";
--  version = "1.7.0";
-+  version = "1.8.0";
- 
-   src = fetchCrate {
-     inherit version pname;
--    hash = "sha256-bDydKLPJgeUngkWO8L5BkJP9rGy3mx0QJhWAN2CCYhE=";
-+    hash = "sha256-FWblGKr/ZQsLZkPOax20FYEyoLiPREf7UjfOtFCljZU=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-yB0noD5eabr+HANPRhIhBEG4PCwtJPULNIy+Wx/tC3U=";
-+  cargoHash = "sha256-vSxAG0CKtTHZ/3fSDtZqmqvfY+swDBBPZ8YZP1Vlj0w=";
- 
-   meta = {
-     description = "BLAKE3 cryptographic hash function";
+Reviewed-by: Azd325 <Azd325@users.noreply.github.com>

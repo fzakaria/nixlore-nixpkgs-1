@@ -1,15 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth: 70 -> 70.11
-Date: Mon, 31 Mar 2025 18:31:10 +0000
-Message-ID: <394961.closed.1743445870@nixpkgs.nixlore.dev>
-In-Reply-To: <394961@nixpkgs.nixlore.dev>
-References: <394961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lnav: 0.12.3 -> 0.12.4
+Date: Mon, 31 Mar 2025 18:33:51 +0000
+Message-ID: <394943.r2730201288@nixpkgs.nixlore.dev>
+In-Reply-To: <394943@nixpkgs.nixlore.dev>
+References: <394943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394961
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394943#pullrequestreview-2730201288
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>

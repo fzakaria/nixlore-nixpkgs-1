@@ -1,33 +1,23 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.torch: build torch.distributed on darwin
-Date: Mon, 31 Mar 2025 20:53:29 +0000
-Message-ID: <393885.rc2021751073@nixpkgs.nixlore.dev>
-In-Reply-To: <393885.patch.b01a28912e28@nixpkgs.nixlore.dev>
-References: <393885@nixpkgs.nixlore.dev> <393885.patch.b01a28912e28@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmware-workstation: 17.6.1 -> 17.6.3, switch to requireFile
+Date: Mon, 31 Mar 2025 20:54:24 +0000
+Message-ID: <393795.rc2021752110@nixpkgs.nixlore.dev>
+In-Reply-To: <393795.rc2021171470@nixpkgs.nixlore.dev>
+References: <393795@nixpkgs.nixlore.dev> <393795.rc2021171470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393885#discussion_r2021751073
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393795#discussion_r2021752110
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/accelerate/default.nix b/pkgs/development/python-modules/accelerate/default.nix
-> @@ -43,6 +44,14 @@ buildPythonPackage rec {
-> [...]
->    };
+> diff --git a/pkgs/os-specific/linux/vmware/default.nix b/pkgs/os-specific/linux/vmware/default.nix
+> @@ -9,15 +9,13 @@
 >  
-> +  patches = [
-> +    # Fix tests on darwin: https://github.com/huggingface/accelerate/pull/3464
-> +    (fetchpatch2 {
-> +      url = "https://github.com/huggingface/accelerate/pull/3464/commits/1c603ae38757947a5a4776addf700400b6308982.patch?full_index=1";
-> +      hash = "sha256-APcNc+rXbq7GGltxESqRacZ+sN/TxYdnPhNvx8NQnd4=";
-> +    })
+>  stdenv.mkDerivation {
+>    pname = "vmware-modules";
+> -  version = "workstation-17.6.1-unstable-2024-10-12-${kernel.version}";
+> +  version = "workstation-17.6.3-${kernel.version}";
 
-i guess no need to complicate stuff - is the fetchpatch2 really needed?
-```suggestion
-    (fetchpatch {
-      url = "https://github.com/huggingface/accelerate/commit/1c603ae38757947a5a4776addf700400b6308982.patch";
-      hash = "sha256-APcNc+rXbq7GGltxESqRacZ+sN/TxYdnPhNvx8NQnd4=";
-    })
-```
+I see, so if someone really wants to use an older version, they'd need to pin the kernel too (or maintain their own patches), I was not aware of this tight integration, thanks for the info

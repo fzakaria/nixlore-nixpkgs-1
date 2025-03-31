@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "gunbux" <gunbux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] localized: Migrate ruby binaries from system tools
-Date: Mon, 31 Mar 2025 14:44:29 +0000
-Message-ID: <393191.merged.1743432269@nixpkgs.nixlore.dev>
-In-Reply-To: <393191@nixpkgs.nixlore.dev>
-References: <393191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aider-chat: add optional dependencies for help and browser support
+Date: Mon, 31 Mar 2025 14:57:46 +0000
+Message-ID: <393339.rc2021218011@nixpkgs.nixlore.dev>
+In-Reply-To: <393339.rc2020169720@nixpkgs.nixlore.dev>
+References: <393339@nixpkgs.nixlore.dev> <393339.rc2020169720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393191
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393339#discussion_r2021218011
+X-GitHub-Login: gunbux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91009d445d57efe3b595073fbeaec2f7e483fca2.
+> diff --git a/pkgs/by-name/ai/aider-chat/package.nix b/pkgs/by-name/ai/aider-chat/package.nix
+> @@ -1,9 +1,18 @@
+> [...]
+> +else if withBrowser then
+> +  python3Packages.toPythonApplication python3Packages.aider-chat.passthru.withBrowser
+> +else if withHelp then
+> +  python3Packages.toPythonApplication python3Packages.aider-chat.passthru.withHelp
+> +else if withOptional then
+> +  python3Packages.toPythonApplication python3Packages.aider-chat.passthru.withOptional
+>  else
+>    python3Packages.toPythonApplication python3Packages.aider-chat
+
+Would it be an issue if we have too many variants of aider-chat in nixpkgs?

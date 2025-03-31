@@ -1,90 +1,93 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] python312Packages.pytest-shared-session-scope: init at 0.4.0
-Date: Mon, 31 Mar 2025 16:37:22 +0000
-Message-ID: <394954.patch.0d3a1cd88848@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] python312Packages.swh-journal: init at 2.0.0
+Date: Mon, 31 Mar 2025 16:37:23 +0000
+Message-ID: <394954.patch.df4895cb62a5@nixpkgs.nixlore.dev>
 In-Reply-To: <394954@nixpkgs.nixlore.dev>
 References: <394954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954/commits/0d3a1cd8884869dfab0e4d681eee078f96373ecd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954/commits/df4895cb62a5e5bcd362f6580d522918445e0bf8
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pytest-shared-session-scope/default.nix   | 49 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-shared-session-scope/default.nix
+ .../python-modules/swh-journal/default.nix    | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/swh-journal/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-shared-session-scope/default.nix b/pkgs/development/python-modules/pytest-shared-session-scope/default.nix
+diff --git a/pkgs/development/python-modules/swh-journal/default.nix b/pkgs/development/python-modules/swh-journal/default.nix
 new file mode 100644
-index 000000000000..96571b31d88a
+index 000000000000..c3a0e223e125
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-shared-session-scope/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/swh-journal/default.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  filelock,
-+  pytest,
-+  typing-extensions,
-+  polars,
-+  pytest-xdist,
++  fetchFromGitLab,
++  setuptools,
++  setuptools-scm,
++  confluent-kafka,
++  msgpack,
++  swh-core,
++  swh-model,
 +  pytestCheckHook,
++  pytest-mock,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-shared-session-scope";
-+  version = "0.4.0";
++  pname = "swh-journal";
++  version = "2.0.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "StefanBRas";
-+    repo = "pytest-shared-session-scope";
++  src = fetchFromGitLab {
++    domain = "gitlab.softwareheritage.org";
++    group = "swh";
++    owner = "devel";
++    repo = "swh-journal";
 +    tag = "v${version}";
-+    hash = "sha256-cG4RUwQwo7RyOQDCP54gGTLhnJtHTo5iQh8MjNRZ4HI=";
++    hash = "sha256-ycTB7hSjTerJOd+nEv8HbM82vPAO8P1+xooy0oN4eHw=";
 +  };
 +
-+  build-system = [ hatchling ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
 +
 +  dependencies = [
-+    filelock
-+    pytest
-+    typing-extensions
++    confluent-kafka
++    msgpack
++    swh-core
++    swh-model
 +  ];
++
++  pythonImportsCheck = [ "swh.journal" ];
 +
 +  nativeCheckInputs = [
-+    polars
-+    pytest-xdist
 +    pytestCheckHook
++    pytest-mock
 +  ];
 +
-+  pythonImportsCheck = [ "pytest_shared_session_scope" ];
-+
 +  meta = {
-+    changelog = "https://github.com/StefanBRas/pytest-shared-session-scope/blob/v${version}/CHANGELOG.md";
-+    description = "Pytest session-scoped fixture that works with xdist";
-+    homepage = "https://pypi.org/project/pytest-shared-session-scope/";
-+    license = lib.licenses.mit;
++    description = "Persistent logger of changes to the archive, with publish-subscribe support";
++    homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-journal";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6ad96cb88104..09e5892f344d 100644
+index 09e5892f344d..125e52d3f3dc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13627,6 +13627,10 @@ self: super: with self; {
+@@ -16663,6 +16663,8 @@ self: super: with self; {
  
-   pytest-services = callPackage ../development/python-modules/pytest-services { };
+   swh-core = callPackage ../development/python-modules/swh-core { };
  
-+  pytest-shared-session-scope =
-+    callPackage ../development/python-modules/pytest-shared-session-scope
-+      { };
++  swh-journal = callPackage ../development/python-modules/swh-journal { };
 +
-   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
+   swh-model = callPackage ../development/python-modules/swh-model { };
  
-   pytest-smtpd = callPackage ../development/python-modules/pytest-smtpd { };
+   swh-objstorage = callPackage ../development/python-modules/swh-objstorage { };

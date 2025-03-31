@@ -1,80 +1,129 @@
-From: "Arbel Arad" <arbel@spacetime.technology>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cryptographic-id-rs: init at 0.4.1
-Date: Mon, 31 Mar 2025 08:56:49 +0000
-Message-ID: <394849.patch.f69cff9ccc0c@nixpkgs.nixlore.dev>
-In-Reply-To: <394849@nixpkgs.nixlore.dev>
-References: <394849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.databricks-sdk: 0.46.0 -> 0.49.0
+Date: Mon, 31 Mar 2025 09:04:10 +0000
+Message-ID: <394622.c2765606489@nixpkgs.nixlore.dev>
+In-Reply-To: <394622@nixpkgs.nixlore.dev>
+References: <394622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394849/commits/f69cff9ccc0cb2ce1687b66f0314a8fabb380d5d
-X-GitHub-Login: Arbel-arad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394622#issuecomment-2765606489
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cr/cryptographic-id-rs/package.nix        | 55 +++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/cr/cryptographic-id-rs/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cr/cryptographic-id-rs/package.nix b/pkgs/by-name/cr/cryptographic-id-rs/package.nix
-new file mode 100644
-index 000000000000..2f3268869e88
---- /dev/null
-+++ b/pkgs/by-name/cr/cryptographic-id-rs/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  fetchFromGitLab,
-+  rustPlatform,
-+  libclang,
-+  linuxHeaders,
-+  pkg-config,
-+  tpm2-tss,
-+  protobuf,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "cryptographic-id-rs";
-+  version = "0.4.1";
-+
-+  src = fetchFromGitLab {
-+    owner = "cryptographic_id";
-+    repo = "cryptographic-id-rs";
-+    tag = "v${finalAttrs.version}";
-+    fetchSubmodules = true;
-+    hash = "sha256-cKy3psFXV5LkUHC9UaF6QOee1kr/OXm1k2LxDCBypOA=";
-+  };
-+
-+  cargoHash = "sha256-xlP6u+c8R6c1aevod1CwBN+8Y2M/f2jvKzWUHrgqmVM=";
-+
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    pkg-config
-+    linuxHeaders
-+    protobuf
-+  ];
-+
-+  buildInputs = [
-+    tpm2-tss
-+  ];
-+
-+  # tests are broken without access to TPM / swTPM
-+  doCheck = false;
-+
-+  env = {
-+    LIBCLANG_PATH = "${lib.getLib libclang}/lib";
-+  };
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Attest the trustworthiness of a computer using asymmetric cryptography";
-+    homepage = "https://gitlab.com/cryptographic_id/cryptographic-id-rs";
-+    changelog = "https://gitlab.com/cryptographic_id/cryptographic-id-rs/-/releases/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ arbel-arad ];
-+    mainProgram = "cryptographic-id-rs";
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394622`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- dbx
+- dbx.dist
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- dbx
+- dbx.dist
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :white_check_mark: 16 packages built:
+
+- dbx
+- dbx.dist
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+
+  :white_check_mark: 16 packages built:
+
+- dbx
+- dbx.dist
+- mlflow-server
+- mlflow-server.dist
+- python312Packages.databricks-sdk
+- python312Packages.databricks-sdk.dist
+- python312Packages.mlflow
+- python312Packages.mlflow.dist
+- python312Packages.sagemaker-mlflow
+- python312Packages.sagemaker-mlflow.dist
+- python313Packages.databricks-sdk
+- python313Packages.databricks-sdk.dist
+- python313Packages.mlflow
+- python313Packages.mlflow.dist
+- python313Packages.sagemaker-mlflow
+- python313Packages.sagemaker-mlflow.dist

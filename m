@@ -1,15 +1,23 @@
-From: "noah-thor" <noah-thor@users.noreply.github.com>
+From: "software-artificer" <software-artificer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: Add rememberLastChoice option.
-Date: Wed, 12 Mar 2025 03:11:33 +0000
-Message-ID: <286672.c2716290927@nixpkgs.nixlore.dev>
-In-Reply-To: <286672@nixpkgs.nixlore.dev>
-References: <286672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gdm: enable pam_systemd_loadkey if available
+Date: Mon, 31 Mar 2025 09:22:37 +0000
+Message-ID: <286587.rc2020685993@nixpkgs.nixlore.dev>
+In-Reply-To: <286587.patch.2747c3e37d40@nixpkgs.nixlore.dev>
+References: <286587@nixpkgs.nixlore.dev> <286587.patch.2747c3e37d40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286672#issuecomment-2716290927
-X-GitHub-Login: noah-thor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286587#discussion_r2020685993
+X-GitHub-Login: software-artificer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I found [the code](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/system/boot/loader/grub/install-grub.pl#L310-L344) for the grub configuration generation, it looks like grub might have more ability do this magic. However I do still think we can get the same end with systemd-boot. We can create that "fake" entry NixOS, which always mirrors the latest entry. That way if "NixOS" was last selected it will remain last selected but if you add a generation "NixOS" will now point to that generation. If you select a specific generation, the choice will be remembered even if you generate a new generation.
+> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+> @@ -335,8 +358,10 @@ in
+>          auth       requisite                   pam_faillock.so      preauth
+>          auth       required                    ${pkgs.fprintd}/lib/security/pam_fprintd.so
+>          auth       required                    pam_env.so
+> +        ${lib.optionalString config.boot.initrd.systemd.enable ''
+> +          auth       optional ${config.systemd.package}/lib/security/pam_systemd_loadkey.so${loadkeyArgs}
+
+Provided we are going to use `pam_systemd_loadkey` now, would it be better to decouple it from GDM? This can be used by pretty much _any_ display manager and is no longer GDM specific. Official systemd manual mentions SDDM for example.

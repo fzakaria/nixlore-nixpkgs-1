@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fish: error with generated config
-Date: Mon, 31 Mar 2025 18:19:37 +0000
-Message-ID: <394799.c2767043720@nixpkgs.nixlore.dev>
-In-Reply-To: <394799@nixpkgs.nixlore.dev>
-References: <394799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmph: init at 2.0.2
+Date: Mon, 31 Mar 2025 18:22:01 +0000
+Message-ID: <394955.rc2021566752@nixpkgs.nixlore.dev>
+In-Reply-To: <394955.patch.eed38c7f7458@nixpkgs.nixlore.dev>
+References: <394955@nixpkgs.nixlore.dev> <394955.patch.eed38c7f7458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394799#issuecomment-2767043720
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394955#discussion_r2021566752
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for following up with the cause of the issue.
+> diff --git a/pkgs/by-name/cm/cmph/package.nix b/pkgs/by-name/cm/cmph/package.nix
+> @@ -0,0 +1,23 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://deac-ams.dl.sourceforge.net/project/cmph/v${finalAttrs.version}/cmph-${finalAttrs.version}.tar.gz";
+> +    hash = "sha256-Nl8egFZADUYPHue/r9vzfV7mx46PRyO/SzwIHIlzPx4=";
+> +  };
+> +
+> +  meta = {
+> +    description = "A free minimal perfect hash C library, providing several algorithms in the literature in a consistent, ease to use, API";
+
+Fixed

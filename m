@@ -1,37 +1,54 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.openmp: use final attrs instead of rec
-Date: Mon, 31 Mar 2025 04:25:53 +0000
-Message-ID: <394793.patch.cbcb62a69e50@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.openmp: move pname
+Date: Mon, 31 Mar 2025 04:25:54 +0000
+Message-ID: <394793.patch.5a0e173649e8@nixpkgs.nixlore.dev>
 In-Reply-To: <394793@nixpkgs.nixlore.dev>
 References: <394793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394793/commits/cbcb62a69e5095e9c883b9cdedb17c6fd68c957a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394793/commits/5a0e173649e8d18f3c1716d312a62a3edd29582a
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/llvm/common/openmp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../compilers/llvm/common/openmp/default.nix       | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/compilers/llvm/common/openmp/default.nix b/pkgs/development/compilers/llvm/common/openmp/default.nix
-index 2e04551a3f7b..44a9597e7fd4 100644
+index 44a9597e7fd4..81525e4afe9e 100644
 --- a/pkgs/development/compilers/llvm/common/openmp/default.nix
 +++ b/pkgs/development/compilers/llvm/common/openmp/default.nix
-@@ -36,12 +36,12 @@ let
-         cp -r ${monorepoSrc}/${pname} "$out"
+@@ -24,24 +24,24 @@
+ 
+ assert lib.assertMsg (ompdGdbSupport -> ompdSupport) "OMPD GDB support requires OMPD support!";
+ 
++stdenv.mkDerivation (finalAttrs:
+ let
+-  pname = "openmp";
+   src' =
+     if monorepoSrc != null then
+-      runCommand "${pname}-src-${version}" { inherit (monorepoSrc) passthru; } (''
++      runCommand "openmp-src-${version}" { inherit (monorepoSrc) passthru; } (''
+         mkdir -p "$out"
+       '' + lib.optionalString (lib.versionAtLeast release_version "14") ''
+         cp -r ${monorepoSrc}/cmake "$out"
+       '' + ''
+-        cp -r ${monorepoSrc}/${pname} "$out"
++        cp -r ${monorepoSrc}/openmp "$out"
        '') else src;
- in
--stdenv.mkDerivation (rec {
-+stdenv.mkDerivation (finalAttrs: {
-   inherit pname version;
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  inherit pname version;
++in {
++  pname = "openmp";
++  inherit version;
  
    src = src';
  
--  sourceRoot = "${src.name}/${pname}";
-+  sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
+-  sourceRoot = "${finalAttrs.src.name}/${finalAttrs.pname}";
++  sourceRoot = "${finalAttrs.src.name}/openmp";
  
    outputs = [ "out" ]
      ++ lib.optionals (lib.versionAtLeast release_version "14") [ "dev" ];

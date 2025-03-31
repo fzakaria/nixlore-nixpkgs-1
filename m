@@ -1,15 +1,19 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: slint-viewer
-Date: Mon, 31 Mar 2025 15:13:20 +0000
-Message-ID: <394885.c2766554205@nixpkgs.nixlore.dev>
-In-Reply-To: <394885@nixpkgs.nixlore.dev>
-References: <394885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nodejs_18: 18.20.7 -> 18.20.8
+Date: Mon, 31 Mar 2025 15:16:19 +0000
+Message-ID: <394738.r2729653814@nixpkgs.nixlore.dev>
+In-Reply-To: <394738@nixpkgs.nixlore.dev>
+References: <394738@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394885#issuecomment-2766554205
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394738#pullrequestreview-2729653814
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Never mind, got it: #394944
+Approved.
+
+[cherry-pick-check](https://github.com/NixOS/nixpkgs/actions/runs/14160335984/job/39664906604?pr=394738#logs) discarded, because release-24.11 doesn't have openssl_3_4.
+
+Reviewed-by: 0x4A6F <0x4A6F@users.noreply.github.com>

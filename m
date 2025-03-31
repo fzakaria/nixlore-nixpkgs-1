@@ -1,15 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] syncplay: 1.7.3 -> 1.7.4
-Date: Mon, 31 Mar 2025 15:20:08 +0000
-Message-ID: <393661.merged.1743434408@nixpkgs.nixlore.dev>
-In-Reply-To: <393661@nixpkgs.nixlore.dev>
-References: <393661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discordchatexporter-desktop: 2.44 -> 2.44.2
+Date: Mon, 31 Mar 2025 15:37:29 +0000
+Message-ID: <393568.c2766622473@nixpkgs.nixlore.dev>
+In-Reply-To: <393568@nixpkgs.nixlore.dev>
+References: <393568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393661
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393568#issuecomment-2766622473
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as c043c1ad87ab3da5d502a149506fd1871e7655be.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 393568`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- discordchatexporter-desktop

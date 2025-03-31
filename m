@@ -1,15 +1,23 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig_0_11: mark as broken
-Date: Mon, 31 Mar 2025 21:41:34 +0000
-Message-ID: <394996.c2767482235@nixpkgs.nixlore.dev>
-In-Reply-To: <394996@nixpkgs.nixlore.dev>
-References: <394996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] databricks-cli: 0.244.0 -> 0.245.0
+Date: Mon, 31 Mar 2025 21:41:47 +0000
+Message-ID: <394869.rc2021815230@nixpkgs.nixlore.dev>
+In-Reply-To: <394869.patch.7d02bb4882d1@nixpkgs.nixlore.dev>
+References: <394869@nixpkgs.nixlore.dev> <394869.patch.7d02bb4882d1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394996#issuecomment-2767482235
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394869#discussion_r2021815230
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not a full blocker but it does have regressions. I'll push it to an unstable tag right before the freeze if I don't have the time to fix it fully.
+> diff --git a/pkgs/by-name/da/databricks-cli/package.nix b/pkgs/by-name/da/databricks-cli/package.nix
+> @@ -60,15 +72,28 @@ buildGoModule rec {
+>      git remote add origin https://github.com/databricks/cli.git
+>    '';
+>  
+> -  meta = with lib; {
+> +  __darwinAllowLocalNetworking = true;
+
+Why does the version check require this?

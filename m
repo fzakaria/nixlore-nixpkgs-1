@@ -1,15 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptographic-id-rs: init at 0.4.1
-Date: Mon, 31 Mar 2025 12:33:50 +0000
-Message-ID: <394849.r2729127108@nixpkgs.nixlore.dev>
-In-Reply-To: <394849@nixpkgs.nixlore.dev>
-References: <394849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libblake3: 1.7.0 -> 1.8.0
+Date: Mon, 31 Mar 2025 12:36:13 +0000
+Message-ID: <394833.c2766093952@nixpkgs.nixlore.dev>
+In-Reply-To: <394833@nixpkgs.nixlore.dev>
+References: <394833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394849#pullrequestreview-2729127108
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394833#issuecomment-2766093952
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+@NixOS/nixpkgs-merge-bot merge

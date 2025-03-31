@@ -1,163 +1,90 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/12] python312Packages.swh-objstorage: init at 4.0.0
-Date: Mon, 31 Mar 2025 16:37:21 +0000
-Message-ID: <394954.patch.e9dfc5bfb52d@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/12] python312Packages.pytest-shared-session-scope: init at 0.4.0
+Date: Mon, 31 Mar 2025 16:37:22 +0000
+Message-ID: <394954.patch.0d3a1cd88848@nixpkgs.nixlore.dev>
 In-Reply-To: <394954@nixpkgs.nixlore.dev>
 References: <394954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954/commits/e9dfc5bfb52de51aed10bdd3e1a39cd0c3e2640b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954/commits/0d3a1cd8884869dfab0e4d681eee078f96373ecd
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sw/swh/package.nix               |   1 +
- .../python-modules/swh-objstorage/default.nix | 111 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 3 files changed, 114 insertions(+)
- create mode 100644 pkgs/development/python-modules/swh-objstorage/default.nix
+ .../pytest-shared-session-scope/default.nix   | 49 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-shared-session-scope/default.nix
 
-diff --git a/pkgs/by-name/sw/swh/package.nix b/pkgs/by-name/sw/swh/package.nix
-index ef90e1d9cf34..6375ca0c6bd0 100644
---- a/pkgs/by-name/sw/swh/package.nix
-+++ b/pkgs/by-name/sw/swh/package.nix
-@@ -4,6 +4,7 @@
-   withSwhPythonPackages ? [
-     python3Packages.swh-auth
-     python3Packages.swh-model
-+    python3Packages.swh-objstorage
-     python3Packages.swh-scanner
-     python3Packages.swh-web-client
-   ],
-diff --git a/pkgs/development/python-modules/swh-objstorage/default.nix b/pkgs/development/python-modules/swh-objstorage/default.nix
+diff --git a/pkgs/development/python-modules/pytest-shared-session-scope/default.nix b/pkgs/development/python-modules/pytest-shared-session-scope/default.nix
 new file mode 100644
-index 000000000000..478bc7e07bdf
+index 000000000000..96571b31d88a
 --- /dev/null
-+++ b/pkgs/development/python-modules/swh-objstorage/default.nix
-@@ -0,0 +1,111 @@
++++ b/pkgs/development/python-modules/pytest-shared-session-scope/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitLab,
-+  setuptools,
-+  setuptools-scm,
-+  backports-entry-points-selectable,
-+  cassandra-driver,
-+  click,
-+  deprecated,
-+  flask,
-+  iso8601,
-+  msgpack,
-+  mypy-extensions,
-+  psycopg,
-+  redis,
-+  tenacity,
-+  swh-core,
-+  swh-model,
-+  swh-perfecthash,
-+  aiohttp,
-+  azure-core,
-+  azure-storage-blob,
-+  fixtures,
-+  libcloud,
-+  postgresql,
-+  postgresqlTestHook,
++  fetchFromGitHub,
++  hatchling,
++  filelock,
++  pytest,
++  typing-extensions,
++  polars,
++  pytest-xdist,
 +  pytestCheckHook,
-+  pytest-mock,
-+  pytest-postgresql,
-+  requests-mock,
-+  requests-toolbelt,
-+  systemd,
-+  types-python-dateutil,
-+  types-pyyaml,
-+  types-requests,
-+  util-linux,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "swh-objstorage";
-+  version = "4.0.0";
++  pname = "pytest-shared-session-scope";
++  version = "0.4.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitLab {
-+    domain = "gitlab.softwareheritage.org";
-+    group = "swh";
-+    owner = "devel";
-+    repo = "swh-objstorage";
++  src = fetchFromGitHub {
++    owner = "StefanBRas";
++    repo = "pytest-shared-session-scope";
 +    tag = "v${version}";
-+    hash = "sha256-c0ZH2PMT9DVnpTV5PDyX0Yw4iHiJSolEgq/bMXEwXG8=";
++    hash = "sha256-cG4RUwQwo7RyOQDCP54gGTLhnJtHTo5iQh8MjNRZ4HI=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    backports-entry-points-selectable
-+    cassandra-driver
-+    click
-+    deprecated
-+    flask
-+    iso8601
-+    msgpack
-+    mypy-extensions
-+    psycopg
-+    redis
-+    tenacity
-+    swh-core
-+    swh-model
-+    swh-perfecthash
++    filelock
++    pytest
++    typing-extensions
 +  ];
 +
-+  preCheck = ''
-+    substituteInPlace swh/objstorage/backends/winery/roshard.py \
-+      --replace-fail "/usr/bin/fallocate" "fallocate"
-+  '';
-+
-+  pythonImportsCheck = [ "swh.objstorage" ];
-+
-+  pytestFlagsArray = [ "swh/objstorage/tests" ];
-+
 +  nativeCheckInputs = [
-+    aiohttp
-+    azure-core
-+    azure-storage-blob
-+    fixtures
-+    libcloud
-+    postgresql
-+    postgresqlTestHook
++    polars
++    pytest-xdist
 +    pytestCheckHook
-+    pytest-mock
-+    pytest-postgresql
-+    requests-mock
-+    requests-toolbelt
-+    systemd
-+    types-python-dateutil
-+    types-pyyaml
-+    types-requests
-+    util-linux
-+  ] ++ psycopg.optional-dependencies.pool;
++  ];
++
++  pythonImportsCheck = [ "pytest_shared_session_scope" ];
 +
 +  meta = {
-+    description = "Content-addressable object storage for the Software Heritage project";
-+    homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-objstorage";
-+    license = lib.licenses.gpl3Only;
++    changelog = "https://github.com/StefanBRas/pytest-shared-session-scope/blob/v${version}/CHANGELOG.md";
++    description = "Pytest session-scoped fixture that works with xdist";
++    homepage = "https://pypi.org/project/pytest-shared-session-scope/";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 029d037dce48..6ad96cb88104 100644
+index 6ad96cb88104..09e5892f344d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16661,6 +16661,8 @@ self: super: with self; {
+@@ -13627,6 +13627,10 @@ self: super: with self; {
  
-   swh-model = callPackage ../development/python-modules/swh-model { };
+   pytest-services = callPackage ../development/python-modules/pytest-services { };
  
-+  swh-objstorage = callPackage ../development/python-modules/swh-objstorage { };
++  pytest-shared-session-scope =
++    callPackage ../development/python-modules/pytest-shared-session-scope
++      { };
 +
-   swh-perfecthash = callPackage ../development/python-modules/swh-perfecthash { };
+   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
  
-   swh-scanner = callPackage ../development/python-modules/swh-scanner { };
+   pytest-smtpd = callPackage ../development/python-modules/pytest-smtpd { };

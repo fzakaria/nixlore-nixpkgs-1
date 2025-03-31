@@ -1,48 +1,64 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnucash: 5.10 -> 5.11
-Date: Mon, 31 Mar 2025 18:07:31 +0000
-Message-ID: <394973@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnucash: 5.10 -> 5.11
+Date: Mon, 31 Mar 2025 18:07:32 +0000
+Message-ID: <394973.patch.9eb74228d0d7@nixpkgs.nixlore.dev>
+In-Reply-To: <394973@nixpkgs.nixlore.dev>
+References: <394973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394973
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394973/commits/9eb74228d0d7ea36114b9e64f6799bf5977e929d
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Gnucash/gnucash/releases/tag/5.11
-Diff: https://github.com/Gnucash/gnucash/compare/5.10...5.11
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gn/gnucash/package.nix | 17 ++---------------
+ 1 file changed, 2 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394973
-base-commit: 3eeaa42ef4c19447b48d1c676fe59077dfd0846e
+diff --git a/pkgs/by-name/gn/gnucash/package.nix b/pkgs/by-name/gn/gnucash/package.nix
+index 0646e82f9032..3d9cc47f9bb9 100644
+--- a/pkgs/by-name/gn/gnucash/package.nix
++++ b/pkgs/by-name/gn/gnucash/package.nix
+@@ -3,7 +3,6 @@
+   stdenv,
+   fetchFromGitHub,
+   fetchurl,
+-  fetchpatch,
+   aqbanking,
+   boost,
+   cmake,
+@@ -30,12 +29,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "gnucash";
+-  version = "5.10";
++  version = "5.11";
+ 
+   # raw source code doesn't work out of box; fetchFromGitHub not usable
+   src = fetchurl {
+     url = "https://github.com/Gnucash/gnucash/releases/download/${version}/gnucash-${version}.tar.bz2";
+-    hash = "sha256-eJ2fNpjuW4ZyAnmjo+EOd0QhDhLFJa5/A9MvpwQHrZM=";
++    hash = "sha256-a6QjE6qqmbXwf/bk28WLM/v19L5ukRN2cB1lwm/U3r4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -80,18 +79,6 @@ stdenv.mkDerivation rec {
+     ./0003-remove-valgrind.patch
+     # this patch makes gnucash exec the Finance::Quote wrapper directly
+     ./0004-exec-fq-wrapper.patch
+-    # this patch fixes the build against icu 76
+-    (fetchpatch {
+-      name = "icu-76.patch";
+-      url = "https://github.com/Gnucash/gnucash/commit/579eed1facc0f7834ea70b1a342ebca0f125d788.patch";
+-      hash = "sha256-XzRPHDPxt2TfeqO48vaNEcfF58neVDMxVqkPKrG5xoM=";
+-    })
+-    # fixes QIF imports: https://bugs.gnucash.org/show_bug.cgi?id=799492
+-    (fetchpatch {
+-      name = "qif-import.patch";
+-      url = "https://github.com/Gnucash/gnucash/commit/6531d3e46b7bee1add61aa6c6aaf8fb1f889a586.patch";
+-      hash = "sha256-Lque2w9X9yencNVzI/DfuE3H2dN46yVNnbBdiEQE6/4=";
+-    })
+   ];
+ 
+   # this needs to be an environment variable and not a cmake flag to suppress

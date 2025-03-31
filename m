@@ -1,55 +1,44 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/14] portaudio: split outputs
-Date: Mon, 31 Mar 2025 19:24:02 +0000
-Message-ID: <394989.patch.a905a6921d8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/14] portaudio: check pkg-config modules
+Date: Mon, 31 Mar 2025 19:24:03 +0000
+Message-ID: <394989.patch.fe7a2ce5aecb@nixpkgs.nixlore.dev>
 In-Reply-To: <394989@nixpkgs.nixlore.dev>
 References: <394989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394989/commits/a905a6921d8d054a5e4a51afb34518873efd0ff7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394989/commits/fe7a2ce5aecb1d9ab504ae71acb6b98980f99bca
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/portaudio/package.nix | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
+ pkgs/by-name/po/portaudio/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/by-name/po/portaudio/package.nix b/pkgs/by-name/po/portaudio/package.nix
-index e38da4029c5c..211cbfab39ff 100644
+index 211cbfab39ff..fcaee18098dc 100644
 --- a/pkgs/by-name/po/portaudio/package.nix
 +++ b/pkgs/by-name/po/portaudio/package.nix
-@@ -14,6 +14,12 @@ stdenv.mkDerivation (finalAttrs: {
-   pname = "portaudio";
-   version = "19.7.0-unstable-2026-02-19";
+@@ -7,6 +7,7 @@
+   libjack2,
+   pkg-config,
+   which,
++  testers,
+   nix-update-script,
+ }:
  
-+  outputs = [
-+    "out"
-+    "dev"
-+    "doc"
-+  ];
+@@ -64,10 +65,13 @@ stdenv.mkDerivation (finalAttrs: {
+     license = lib.licenses.mit;
+     maintainers = [ ];
+     platforms = lib.platforms.unix;
 +
-   src = fetchFromGitHub {
-     owner = "PortAudio";
-     repo = "portaudio";
-@@ -35,10 +41,17 @@ stdenv.mkDerivation (finalAttrs: {
++    pkgConfigModules = [ "portaudio-2.0" ];
+   };
  
-   cmakeFlags = [
-     (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
--    "-DCMAKE_INSTALL_INCLUDEDIR=include"
--    "-DCMAKE_INSTALL_LIBDIR=lib"
-   ];
- 
-+  postPatch = ''
-+    # remove prefix from library and include paths
-+    substituteInPlace cmake/portaudio-2.0.pc.in \
-+      --replace-fail 'libdir=''${prefix}/@CMAKE_INSTALL_LIBDIR@' \
-+                     'libdir=@CMAKE_INSTALL_FULL_LIBDIR@' \
-+      --replace-fail 'includedir=''${prefix}/@CMAKE_INSTALL_INCLUDEDIR@' \
-+                     'includedir=@CMAKE_INSTALL_FULL_INCLUDEDIR@'
-+  '';
-+
-   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
-     # fixup .pc file to find alsa library
-     sed -i "s|-lasound|-L${lib.getLib alsa-lib}/lib -lasound|" "$out/lib/pkgconfig/"*.pc
+   passthru = {
+     api_version = 19;
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+     updateScript = nix-update-script {
+       extraArgs = [ "--version=branch" ];
+     };

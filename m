@@ -1,17 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskell.compiler.ghc9122: init at 9.12.2
-Date: Sun, 30 Mar 2025 21:36:44 +0000
-Message-ID: <390207.c2764756672@nixpkgs.nixlore.dev>
-In-Reply-To: <390207@nixpkgs.nixlore.dev>
-References: <390207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ayatana-indicator-messages: 24.5.0 -> 24.5.1
+Date: Mon, 31 Mar 2025 11:20:12 +0000
+Message-ID: <390249.merged.1743420012@nixpkgs.nixlore.dev>
+In-Reply-To: <390249@nixpkgs.nixlore.dev>
+References: <390249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390207#issuecomment-2764756672
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390249
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can't reproduce the failure. This time GHC 9.6 built fine and I got a random failure somewhere later. Could have been an overloaded community-builder I ran this on
-
-Over the course of many ghc builds locally, I've ran into odd non reproducible failures a couple times. If I'm remembering right, it was always when there was more than just one ghc building, so it might have been the oom killer or some bug that only surfaces under heavy load
+Merged into master as de413c3f3aff48089a03eb83abb5a6310dee8a59.

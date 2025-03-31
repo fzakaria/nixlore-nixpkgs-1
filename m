@@ -1,47 +1,74 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "Mauricio Collares" <mauricio@collares.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] m4rie: 20250103 -> 20250128
-Date: Mon, 31 Mar 2025 19:35:37 +0000
-Message-ID: <394993@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] m4ri: 20240729 -> 20250128
+Date: Mon, 31 Mar 2025 19:35:38 +0000
+Message-ID: <394993.patch.f82496aa9082@nixpkgs.nixlore.dev>
+In-Reply-To: <394993@nixpkgs.nixlore.dev>
+References: <394993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394993/commits/f82496aa9082ee4497ba4b3283f379d9ee247c3f
 X-GitHub-Login: collares
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-m4rie moved to GitHub, and the m4ri configure hack is no longer necessary as of https://github.com/malb/m4ri/pull/24.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/m4/m4ri/package.nix | 38 +++-----------------------------
+ 1 file changed, 3 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394993
-base-commit: 84a380590bf7e989c1de604467e289bc9d750ed1
+diff --git a/pkgs/by-name/m4/m4ri/package.nix b/pkgs/by-name/m4/m4ri/package.nix
+index ecdaf447b6bb..a7d750da16e6 100644
+--- a/pkgs/by-name/m4/m4ri/package.nix
++++ b/pkgs/by-name/m4/m4ri/package.nix
+@@ -6,48 +6,16 @@
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  version = "20240729";
++  version = "20250128";
+   pname = "m4ri";
+ 
+   src = fetchFromGitHub {
+     owner = "malb";
+     repo = "m4ri";
+-    # 20240729 has a broken m4ri.pc file, fixed in the next commit.
+-    # TODO: remove if on update
+-    rev =
+-      if version == "20240729" then "775189bfea96ffaeab460513413fcf4fbcd64392" else "release-${version}";
+-    hash = "sha256-untwo0go8O8zNO0EyZ4n/n7mngSXLr3Z/FSkXA8ptnU=";
++    rev = version;
++    hash = "sha256-YoCTI4dLy95xuRJyNugIzGxE40B9pCWxRQtsyS/1Pds=";
+   };
+ 
+-  # based on the list in m4/m4_ax_ext.m4
+-  configureFlags = builtins.map (s: "ax_cv_have_${s}_cpu_ext=no") (
+-    [
+-      "sha"
+-      "xop"
+-    ]
+-    ++ lib.optional (!stdenv.hostPlatform.sse3Support) "sse3"
+-    ++ lib.optional (!stdenv.hostPlatform.ssse3Support) "ssse3"
+-    ++ lib.optional (!stdenv.hostPlatform.sse4_1Support) "sse41"
+-    ++ lib.optional (!stdenv.hostPlatform.sse4_2Support) "sse42"
+-    ++ lib.optional (!stdenv.hostPlatform.sse4_aSupport) "sse4a"
+-    ++ lib.optional (!stdenv.hostPlatform.aesSupport) "aes"
+-    ++ lib.optional (!stdenv.hostPlatform.avxSupport) "avx"
+-    ++ lib.optional (!stdenv.hostPlatform.fmaSupport) "fma3"
+-    ++ lib.optional (!stdenv.hostPlatform.fma4Support) "fma4"
+-    ++ lib.optional (!stdenv.hostPlatform.avx2Support) "avx2"
+-    ++ lib.optionals (!stdenv.hostPlatform.avx512Support) [
+-      "avx512f"
+-      "avx512cd"
+-      "avx512pf"
+-      "avx512er"
+-      "avx512vl"
+-      "avx512bw"
+-      "avx512dq"
+-      "avx512ifma"
+-      "avx512vbmi"
+-    ]
+-  );
+-
+   doCheck = true;
+ 
+   nativeBuildInputs = [

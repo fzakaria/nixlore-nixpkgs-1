@@ -1,15 +1,21 @@
-From: "charludo" <charludo@users.noreply.github.com>
+From: "evyatark2" <evyatark2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: JItsi instance built and running but unexpected behaviour on runtime
-Date: Tue, 18 Mar 2025 07:37:10 +0000
-Message-ID: <322930.c2731962607@nixpkgs.nixlore.dev>
-In-Reply-To: <322930@nixpkgs.nixlore.dev>
-References: <322930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/mpd: Add a settings option per RFC42
+Date: Mon, 31 Mar 2025 14:34:00 +0000
+Message-ID: <322766.rc2021175662@nixpkgs.nixlore.dev>
+In-Reply-To: <322766.rc1938313045@nixpkgs.nixlore.dev>
+References: <322766@nixpkgs.nixlore.dev> <322766.rc1938313045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322930#issuecomment-2731962607
-X-GitHub-Login: charludo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322766#discussion_r2021175662
+X-GitHub-Login: evyatark2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I am experiencing the exact same thing. Everything used to work fine until a couple of weeks ago when I updated; the jitsi config itself did not change.
+> diff --git a/nixos/modules/services/audio/mpd.nix b/nixos/modules/services/audio/mpd.nix
+> @@ -1,4 +1,7 @@
+>  { config, lib, pkgs, ... }:
+> +
+> +with lib;
+
+Updated

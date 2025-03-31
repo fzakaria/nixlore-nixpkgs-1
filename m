@@ -1,19 +1,15 @@
-From: "ctheune" <ctheune@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/test-driver: improve error reporting and assertions
-Date: Mon, 31 Mar 2025 09:26:42 +0000
-Message-ID: <390996.r2728702946@nixpkgs.nixlore.dev>
-In-Reply-To: <390996@nixpkgs.nixlore.dev>
-References: <390996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jazzy: 0.15.1 -> 0.15.3
+Date: Mon, 31 Mar 2025 14:41:39 +0000
+Message-ID: <390762.merged.1743432099@nixpkgs.nixlore.dev>
+In-Reply-To: <390762@nixpkgs.nixlore.dev>
+References: <390762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390996#pullrequestreview-2728702946
-X-GitHub-Login: ctheune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390762
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks! I'm a bit sad that we couldn't go the pytest-style route, but hey, this is a big improvement, thanks!
-
-Reviewed-by: ctheune <ctheune@users.noreply.github.com>
+Merged into master as 1d6069cdb8e302cac1f1137f2a55f682611c2290.

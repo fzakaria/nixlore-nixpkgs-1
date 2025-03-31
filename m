@@ -1,26 +1,20 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hal-hardware-analyzer: fix darwin build
-Date: Mon, 31 Mar 2025 05:22:33 +0000
-Message-ID: <394802.c2765180430@nixpkgs.nixlore.dev>
-In-Reply-To: <394802@nixpkgs.nixlore.dev>
-References: <394802@nixpkgs.nixlore.dev>
+Subject: Re: fish: error with generated config
+Date: Mon, 31 Mar 2025 05:24:43 +0000
+Message-ID: <394799.c2765182488@nixpkgs.nixlore.dev>
+In-Reply-To: <394799@nixpkgs.nixlore.dev>
+References: <394799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394802#issuecomment-2765180430
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394799#issuecomment-2765182488
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Did you try disabling the plugins?
+It's possible that one of them needs to be adapted for fish 4.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I don't encounter this issue, so it must be triggered by something in your config.
 
-Command: `nixpkgs-review pr 394802`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- hal-hardware-analyzer
+Can you try to pinpoint it by commenting out plugins and config until you find the part that triggers this message?

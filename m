@@ -1,47 +1,29 @@
-From: "Yureka" <yureka@cyberchaos.dev>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] ente-web: 0.9.99 -> 1.0.0
-Date: Mon, 31 Mar 2025 22:14:07 +0000
-Message-ID: <395027.patch.feb658f57529@nixpkgs.nixlore.dev>
-In-Reply-To: <395027@nixpkgs.nixlore.dev>
-References: <395027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tnefparse: init at 1.4.0
+Date: Mon, 31 Mar 2025 22:14:41 +0000
+Message-ID: <394986.rc2021846527@nixpkgs.nixlore.dev>
+In-Reply-To: <394986.patch.365f29bf5fed@nixpkgs.nixlore.dev>
+References: <394986@nixpkgs.nixlore.dev> <394986.patch.365f29bf5fed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395027/commits/feb658f575295aaec2faa5d0c137fa8df45744bd
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394986#discussion_r2021846527
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/ente-web/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/python-modules/tnefparse/default.nix b/pkgs/development/python-modules/tnefparse/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +
+> +  pythonImportsCheck = [ "tnefparse" ];
+> +
+> +  meta = {
+> +    description = "TNEF decoding library written in python, without external dependencies";
+> +    homepage = "https://github.com/koodaamo/tnefparse";
+> +    changelog = "https://github.com/koodaamo/tnefparse/releases/tag/${version}";
+> +    license = lib.licenses.lgpl3;
 
-diff --git a/pkgs/by-name/en/ente-web/package.nix b/pkgs/by-name/en/ente-web/package.nix
-index f84373144a36..ccbc8503386a 100644
---- a/pkgs/by-name/en/ente-web/package.nix
-+++ b/pkgs/by-name/en/ente-web/package.nix
-@@ -12,7 +12,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ente-web";
--  version = "0.9.99";
-+  version = "1.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ente-io";
-@@ -20,13 +20,13 @@ stdenv.mkDerivation (finalAttrs: {
-     sparseCheckout = [ "web" ];
-     tag = "photos-v${finalAttrs.version}";
-     fetchSubmodules = true;
--    hash = "sha256-/dWnaVll/kaKHTJ5gH18BR6JG5E6pF7/j+SgvE66b7M=";
-+    hash = "sha256-hK5CO4FTjh2MNT8pztV/GO7ifOGv1hw32flXrmcUAfk=";
-   };
-   sourceRoot = "${finalAttrs.src.name}/web";
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/web/yarn.lock";
--    hash = "sha256-Wu0/YHqkqzrmA5hpVk0CX/W1wJUh8uZSjABuc+DPxMA=";
-+    hash = "sha256-n/+HETnwtnpFlfDLA0znCzro5YhNsISweR820QXJFUQ=";
-   };
- 
-   nativeBuildInputs = [
+```suggestion
+    license = lib.licenses.lgpl3Only;
+```

@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i2pd-tools: init at 2.56.0
-Date: Mon, 31 Mar 2025 07:51:51 +0000
-Message-ID: <387286.rc2020557223@nixpkgs.nixlore.dev>
-In-Reply-To: <387286.patch.86ced763827c@nixpkgs.nixlore.dev>
-References: <387286@nixpkgs.nixlore.dev> <387286.patch.86ced763827c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pinentry-dmenu: init at 0.2.2
+Date: Mon, 31 Mar 2025 10:39:55 +0000
+Message-ID: <387479.r2728889025@nixpkgs.nixlore.dev>
+In-Reply-To: <387479@nixpkgs.nixlore.dev>
+References: <387479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387286#discussion_r2020557223
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387479#pullrequestreview-2728889025
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/i2/i2pd-tools/package.nix b/pkgs/by-name/i2/i2pd-tools/package.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +      install -Dm755 $bin -t $out/bin
-> +    done
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    description = "Toolsuite to work with keys and eepsites";
+Approved.
 
-Please add meta.homepage pointing to the repository
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

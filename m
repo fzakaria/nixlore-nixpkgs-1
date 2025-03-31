@@ -1,53 +1,102 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "winston" <hey@winston.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tree-sitter: add wasm feature
-Date: Mon, 31 Mar 2025 11:01:58 +0000
-Message-ID: <394870@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] wasmtime: add version 29
+Date: Mon, 31 Mar 2025 11:01:59 +0000
+Message-ID: <394870.patch.347b30f36f47@nixpkgs.nixlore.dev>
+In-Reply-To: <394870@nixpkgs.nixlore.dev>
+References: <394870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394870
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394870/commits/347b30f36f47d24931b848a6b12d6675f8934e29
 X-GitHub-Login: nekowinston
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Enables the `wasm` feature.
-
-Motivation for this is https://github.com/nvim-treesitter/nvim-treesitter/issues/4767.
-
-Upstream requires an EXACT version of `v29.0.1` of wasmtime, but patching CMakeLists allows using versions up to v33. Since the latest version in nixpkgs at time of writing is v36, and that version introduced breaking changes in the C API, I've added `wasmtime_29` to track both tree-sitter's and neovim's pinned major version.
-
-I've also enabled the CMake option `ENABLE_WASMTIME` for `neovim` in this PR, mainly for easy testing of the functionality. I'd like for this option to be a default, as we've been able to reduce the added/closure size for `wasmtime.dev` a lot in recent commits (~20MB added size).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+wasmtime introduced breaking changes to the C API sometime between v33
+and v36. Since both neovim and tree-sitter track the same version of
+wasmtime (v29.0.1) this adds a package tracking that major version.
+Loosening the `EXACT` specifier in neovim's CMakeLists worked until v33.
 ---
+ pkgs/by-name/wa/wasmtime/package.nix | 34 +++++++++++++++++++++++++---
+ pkgs/top-level/all-packages.nix      |  2 ++
+ 2 files changed, 33 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394870
-base-commit: f6e388e57866b539aae49b750d3b3cc23212ebc1
+diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
+index 3788dee242c9..27afd7e0b184 100644
+--- a/pkgs/by-name/wa/wasmtime/package.nix
++++ b/pkgs/by-name/wa/wasmtime/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch,
+   buildPackages,
+   cmake,
+   installShellFiles,
+@@ -10,23 +11,50 @@
+   nix-update-script,
+   enableShared ? !stdenv.hostPlatform.isStatic,
+   enableStatic ? stdenv.hostPlatform.isStatic,
++  majorVersion ? "38",
+ }:
+ rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "wasmtime";
+-  version = "38.0.3";
++  version =
++    {
++      "29" = "29.0.1";
++      "38" = "38.0.3";
++    }
++    .${majorVersion};
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = "wasmtime";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-eszpPYtueCuAMIVrWKagS1qFCWGd0rVFTsCqRYaSGu4=";
++    hash =
++      {
++        "29" = "sha256-BYTPBerWCDGqcN3TpMLhtL92f413IjCgGDQqQUu5D7Y=";
++        "38" = "sha256-eszpPYtueCuAMIVrWKagS1qFCWGd0rVFTsCqRYaSGu4=";
++      }
++      .${majorVersion};
+     fetchSubmodules = true;
+   };
+ 
++  cargoPatches = lib.optionals (lib.versionOlder finalAttrs.version "30") [
++    (fetchpatch {
++      url = "https://github.com/bytecodealliance/wasmtime/commit/73ff15fb7f758c5f88952b1a0dc36a47f2665c4e.patch";
++      hash = "sha256-S8mroaw8nSTH1sExHajeYZRF0SeEUz2w+xpOxTqRMas=";
++    })
++  ];
++
++  cargoHash =
++    {
++      "29" = "sha256-oRkZHAovgS5i8ScXpvkLYkC3x0qxwAfmBd5EPjwgyEI=";
++      "38" = "sha256-agTF0GszX1f6oqo9oIPMD/GSmwbL8Ovg52TmtPq/z78=";
++    }
++    .${majorVersion};
++
++  # release predates the lint, causes a build failure
++  RUSTFLAGS = lib.optionalString (lib.versionOlder finalAttrs.version "30") "-Amismatched_lifetime_syntaxes";
++
+   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
+   auditable = false;
+ 
+-  cargoHash = "sha256-agTF0GszX1f6oqo9oIPMD/GSmwbL8Ovg52TmtPq/z78=";
+   cargoBuildFlags = [
+     "--package"
+     "wasmtime-cli"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1b22561d3a3a..806f0dc0a927 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4188,6 +4188,8 @@ with pkgs;
+     stdenv = clangStdenv;
+   };
+ 
++  wasmtime_29 = pkgs.wasmtime.override { majorVersion = "29"; };
++
+   woodpecker-agent = callPackage ../development/tools/continuous-integration/woodpecker/agent.nix { };
+ 
+   woodpecker-cli = callPackage ../development/tools/continuous-integration/woodpecker/cli.nix { };

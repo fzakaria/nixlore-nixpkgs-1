@@ -1,15 +1,26 @@
-From: "julius-boettger" <julius-boettger@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: steam: failed to load steamui.so
-Date: Sun, 30 Mar 2025 15:23:01 +0000
-Message-ID: <388721.c2764612448@nixpkgs.nixlore.dev>
-In-Reply-To: <388721@nixpkgs.nixlore.dev>
-References: <388721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unity-test: refactor, add configuration options, pkg-config output, and check phase
+Date: Mon, 31 Mar 2025 15:02:16 +0000
+Message-ID: <388787.c2766522818@nixpkgs.nixlore.dev>
+In-Reply-To: <388787@nixpkgs.nixlore.dev>
+References: <388787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388721#issuecomment-2764612448
-X-GitHub-Login: julius-boettger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388787#issuecomment-2766522818
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interestingly enough, using Linux kernel version 6.14 seems to fix this for me. I just checked again, I still encounter this issue when using kernel version 6.12 or 6.13.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 388787`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unity-test

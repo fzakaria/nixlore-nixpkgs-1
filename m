@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bibiman: 0.11.0 -> 0.11.4
-Date: Mon, 31 Mar 2025 05:49:56 +0000
-Message-ID: <394628.c2765210003@nixpkgs.nixlore.dev>
-In-Reply-To: <394628@nixpkgs.nixlore.dev>
-References: <394628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: 0.8.2 -> 0.8.2-unstable-2025-04-14
+Date: Mon, 31 Mar 2025 06:04:47 +0000
+Message-ID: <394720.c2765226696@nixpkgs.nixlore.dev>
+In-Reply-To: <394720@nixpkgs.nixlore.dev>
+References: <394720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394628#issuecomment-2765210003
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394720#issuecomment-2765226696
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Ah true, that's why the `cp` was there originally.

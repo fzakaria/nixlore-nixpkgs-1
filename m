@@ -1,19 +1,17 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk-setup-hook: add nuget.org as a package source when there is no <clear/>
-Date: Mon, 31 Mar 2025 18:14:11 +0000
-Message-ID: <367544.r2730160274@nixpkgs.nixlore.dev>
-In-Reply-To: <367544@nixpkgs.nixlore.dev>
-References: <367544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
+Date: Mon, 31 Mar 2025 19:25:41 +0000
+Message-ID: <367406.c2767192896@nixpkgs.nixlore.dev>
+In-Reply-To: <367406@nixpkgs.nixlore.dev>
+References: <367406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367544#pullrequestreview-2730160274
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2767192896
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+>  (Package updates) Added a release notes entry if the change is major or breaking
 
-Changes related to the package I maintain, `ps3-disc-dumper` look good.
-
-Can you rebase to fix the merge conflicts (beatsabermodmanager was removed) and trigger the eval check which was failing due to a GH bug?
+I think I should put a release note, as the default version goes from 2 to 3, right?

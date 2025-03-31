@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kuma: 2.10.0 -> 2.10.1
-Date: Mon, 31 Mar 2025 11:27:35 +0000
-Message-ID: <394881.patch.b9d27a3bb509@nixpkgs.nixlore.dev>
-In-Reply-To: <394881@nixpkgs.nixlore.dev>
-References: <394881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc967: init at 9.6.7
+Date: Mon, 31 Mar 2025 11:29:54 +0000
+Message-ID: <394686.c2765948648@nixpkgs.nixlore.dev>
+In-Reply-To: <394686@nixpkgs.nixlore.dev>
+References: <394686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394881/commits/b9d27a3bb509192e12b9618020c700d8e08977b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394686#issuecomment-2765948648
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kuma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/kuma/default.nix b/pkgs/applications/networking/cluster/kuma/default.nix
-index 97a8b6ea77cd..aacfe394ac61 100644
---- a/pkgs/applications/networking/cluster/kuma/default.nix
-+++ b/pkgs/applications/networking/cluster/kuma/default.nix
-@@ -15,17 +15,17 @@
- 
- buildGoModule rec {
-   inherit pname;
--  version = "2.10.0";
-+  version = "2.10.1";
-   tags = lib.optionals enableGateway [ "gateway" ];
- 
-   src = fetchFromGitHub {
-     owner = "kumahq";
-     repo = "kuma";
-     rev = version;
--    hash = "sha256-lxXD+q8EyBo4HdP+JjyVMiVPOwt1Y+EGxq9GDEEw2I4=";
-+    hash = "sha256-7vRz2B1aSxpQrV7Om8Zs4o1kJgSVd9rMsOagQZyWMLI=";
-   };
- 
--  vendorHash = "sha256-/mIiK95UIWszYK3YlhLJRpjgUaFO/pfIogLKLvjAAsk=";
-+  vendorHash = "sha256-1vI61lfs9R9aY1vFQUxXN99zE1SPSfPQ8RxWxykqqp0=";
- 
-   # no test files
-   doCheck = false;
+See https://github.com/NixOS/nixpkgs/blob/5820e1174f34b605546f7902cf7fb28948abe99c/pkgs/development/tools/haskell/hadrian/hadrian.nix#L50-L55

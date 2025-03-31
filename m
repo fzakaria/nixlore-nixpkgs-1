@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: 1.8.0 -> 1.8.1
-Date: Mon, 31 Mar 2025 14:19:08 +0000
-Message-ID: <394691.merged.1743430748@nixpkgs.nixlore.dev>
-In-Reply-To: <394691@nixpkgs.nixlore.dev>
-References: <394691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tree-sitter: add wasm feature
+Date: Mon, 31 Mar 2025 14:19:54 +0000
+Message-ID: <394870.c2766396773@nixpkgs.nixlore.dev>
+In-Reply-To: <394870@nixpkgs.nixlore.dev>
+References: <394870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394691
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394870#issuecomment-2766396773
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ecb07c281231aac4a251b6895b1d17e3b1c74c4.
+I could be wrong but I think a PR like this for Tree-sitter should target staging because of the rebuilds?

@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llm-gemini: 0.15 -> 0.16
-Date: Mon, 31 Mar 2025 05:35:33 +0000
-Message-ID: <394627.merged.1743399333@nixpkgs.nixlore.dev>
-In-Reply-To: <394627@nixpkgs.nixlore.dev>
-References: <394627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkstyle: 10.21.4 -> 10.22.0
+Date: Mon, 31 Mar 2025 05:35:52 +0000
+Message-ID: <394624.merged.1743399352@nixpkgs.nixlore.dev>
+In-Reply-To: <394624@nixpkgs.nixlore.dev>
+References: <394624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394624
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1a9489dbe335f64730d9e7c8be1835b3a4ba2ef1.
+Merged into master as bd6fd9b9f471aecd8d4fa0df2612f8dc4ae54cae.

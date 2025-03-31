@@ -1,13 +1,13 @@
-From: "99jte" <99jte@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Fix khelpcenter manpages
-Date: Mon, 31 Mar 2025 07:05:51 +0000
-Message-ID: <389602.rc2020500931@nixpkgs.nixlore.dev>
+Date: Mon, 31 Mar 2025 07:23:50 +0000
+Message-ID: <389602.rc2020520115@nixpkgs.nixlore.dev>
 In-Reply-To: <389602.rc2011331434@nixpkgs.nixlore.dev>
 References: <389602@nixpkgs.nixlore.dev> <389602.rc2011331434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389602#discussion_r2020500931
-X-GitHub-Login: 99jte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389602#discussion_r2020520115
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/nix-support
 > +    echo "${kio-extras}" > $out/nix-support/depends
 
-Done (I think - through `extraBuildInputs`). It works but out of curiosity - where in wrapQtAppsHook does this happen?
+It's added to QT_PLUGIN_PATHS and such, so then it gets picked up normally by reference scanning.

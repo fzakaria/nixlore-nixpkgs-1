@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 137.0b8 -> 137.0b10
-Date: Mon, 31 Mar 2025 07:11:04 +0000
-Message-ID: <394822.r2728394977@nixpkgs.nixlore.dev>
-In-Reply-To: <394822@nixpkgs.nixlore.dev>
-References: <394822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-sdk-crypto-nodejs: use fetchCargoVendor
+Date: Mon, 31 Mar 2025 07:11:06 +0000
+Message-ID: <394723.merged.1743405066@nixpkgs.nixlore.dev>
+In-Reply-To: <394723@nixpkgs.nixlore.dev>
+References: <394723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394822#pullrequestreview-2728394977
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394723
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Merged into master as 7efe006fbdef25f87a376af101e43ef5d4021683.

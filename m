@@ -1,8 +1,8 @@
 From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: obs-studio: Browser support broken
-Date: Mon, 31 Mar 2025 14:12:44 +0000
-Message-ID: <393177.closed.1743430364@nixpkgs.nixlore.dev>
+Date: Mon, 31 Mar 2025 14:12:45 +0000
+Message-ID: <393177.closed.1743430365@nixpkgs.nixlore.dev>
 In-Reply-To: <393177@nixpkgs.nixlore.dev>
 References: <393177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

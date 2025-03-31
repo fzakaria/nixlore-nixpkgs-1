@@ -1,24 +1,21 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "js6pak" <js6pak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcc14: 14-20241116 -> 14.2.1.20250322
-Date: Mon, 31 Mar 2025 20:21:18 +0000
-Message-ID: <393857.rc2021713954@nixpkgs.nixlore.dev>
-In-Reply-To: <393857.rc2021082533@nixpkgs.nixlore.dev>
-References: <393857@nixpkgs.nixlore.dev> <393857.rc2021082533@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmware-workstation: 17.6.1 -> 17.6.3, switch to requireFile
+Date: Mon, 31 Mar 2025 20:22:58 +0000
+Message-ID: <393795.c2767313924@nixpkgs.nixlore.dev>
+In-Reply-To: <393795@nixpkgs.nixlore.dev>
+References: <393795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393857#discussion_r2021713954
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393795#issuecomment-2767313924
+X-GitHub-Login: js6pak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/versions.nix b/pkgs/development/compilers/gcc/versions.nix
-> @@ -14,7 +14,9 @@ let
->    srcHashForVersion =
->      version:
->      {
-> -      "14-20241116" = "sha256-aXSkle8Mzj/Q15cHOu0D9Os2PWQwMIboUZULhnsRSUo=";
-> +      # 3 digits: releases (14.2.0)
-> +      # 4 digits: snapshots (14.2.1.20250322
+> After what VMWare has done, people may want to stick to an older version
 
-Good catch!
+You really shouldn't be using outdated VM software
+
+> can you use the finalAttrs pattern to fix this
+
+Sounds good but not sure whether it should be done in this PR

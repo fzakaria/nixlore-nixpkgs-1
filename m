@@ -1,23 +1,33 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vmware-workstation: 17.6.1 -> 17.6.3, switch to requireFile
-Date: Mon, 31 Mar 2025 20:54:24 +0000
-Message-ID: <393795.rc2021752110@nixpkgs.nixlore.dev>
-In-Reply-To: <393795.rc2021171470@nixpkgs.nixlore.dev>
-References: <393795@nixpkgs.nixlore.dev> <393795.rc2021171470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.torch: build torch.distributed on darwin
+Date: Mon, 31 Mar 2025 20:55:30 +0000
+Message-ID: <393885.rc2021753345@nixpkgs.nixlore.dev>
+In-Reply-To: <393885.patch.5cf6dda897ac@nixpkgs.nixlore.dev>
+References: <393885@nixpkgs.nixlore.dev> <393885.patch.5cf6dda897ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393795#discussion_r2021752110
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393885#discussion_r2021753345
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/vmware/default.nix b/pkgs/os-specific/linux/vmware/default.nix
-> @@ -9,15 +9,13 @@
+> diff --git a/pkgs/development/python-modules/finetuning-scheduler/default.nix b/pkgs/development/python-modules/finetuning-scheduler/default.nix
+> @@ -29,6 +30,13 @@ buildPythonPackage rec {
+>      hash = "sha256-neeSATQwAaYN1QGBUXphqqJp9lP3HG2OH4aLdt1cOho=";
+>    };
 >  
->  stdenv.mkDerivation {
->    pname = "vmware-modules";
-> -  version = "workstation-17.6.1-unstable-2024-10-12-${kernel.version}";
-> +  version = "workstation-17.6.3-${kernel.version}";
+> +  patches = [
+> +    (fetchpatch2 {
+> +      url = "https://github.com/speediedan/finetuning-scheduler/commit/78e6e225f353d1ba95db05d7fc6ff541859ed6a2.patch?full_index=1";
+> +      hash = "sha256-Um7Tsps+LzOD8nBY5h+Eq6nsfgefUeff2eK8b+doWfc=";
+> +    })
 
-I see, so if someone really wants to use an older version, they'd need to pin the kernel too (or maintain their own patches), I was not aware of this tight integration, thanks for the info
+i guess no need to complicate stuff - is the fetchpatch2 really needed?
+
+```suggestion
+    (fetchpatch {
+      url = "https://github.com/speediedan/finetuning-scheduler/commit/78e6e225f353d1ba95db05d7fc6ff541859ed6a2.patch";
+      hash = "sha256-Um7Tsps+LzOD8nBY5h+Eq6nsfgefUeff2eK8b+doWfc=";
+    })
+```

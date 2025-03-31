@@ -1,31 +1,26 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitmux: use finalAttrs pattern
-Date: Mon, 31 Mar 2025 16:23:42 +0000
-Message-ID: <394895.rc2021359026@nixpkgs.nixlore.dev>
-In-Reply-To: <394895.rc2021309721@nixpkgs.nixlore.dev>
-References: <394895@nixpkgs.nixlore.dev> <394895.rc2021309721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amberol: 2024.2 -> 2025.1
+Date: Mon, 31 Mar 2025 16:24:05 +0000
+Message-ID: <394952.c2766752139@nixpkgs.nixlore.dev>
+In-Reply-To: <394952@nixpkgs.nixlore.dev>
+References: <394952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394895#discussion_r2021359026
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394952#issuecomment-2766752139
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/version-management/gitmux/default.nix b/pkgs/applications/version-management/gitmux/default.nix
-> @@ -3,30 +3,28 @@
-> [...]
-> +    rev = "v${finalAttrs.version}";
->      sha256 = "sha256-0Cw98hTg8qPu7BUTBDEgFBOpoCxstPW9HeNXQUUjgGA=";
->    };
->  
->    vendorHash = "sha256-PHY020MIuLlC1LqNGyBJRNd7J+SzoHbNMPAil7CKP/M=";
->  
->    nativeCheckInputs = [ git ];
-> -  doCheck = true;
+## `nixpkgs-review` result
 
-The tests are run by default.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/NixOS/nixpkgs/blob/24.11/doc/languages-frameworks/go.section.md#skipping-tests-ssec-skip-go-tests
+Command: `nixpkgs-review pr 394952`
 
-> buildGoModule runs tests by default.
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- amberol

@@ -1,16 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.rdbtools: init at 0.1.15
-Date: Mon, 31 Mar 2025 22:52:24 +0000
-Message-ID: <393135.r2730691939@nixpkgs.nixlore.dev>
-In-Reply-To: <393135@nixpkgs.nixlore.dev>
-References: <393135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aider-chat: add optional dependencies for help and browser support
+Date: Mon, 31 Mar 2025 22:58:32 +0000
+Message-ID: <393339.merged.1743461912@nixpkgs.nixlore.dev>
+In-Reply-To: <393339@nixpkgs.nixlore.dev>
+References: <393339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393135#pullrequestreview-2730691939
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393339
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @flokli, looks great!
-I forced-push minor cosmetic changes to not bother you once again. I'm waiting for the CI and will merge right away :)
+Merged into master as ec2d6a5b903f79bb0aab5e5dcf05bb2c7fd01c73.

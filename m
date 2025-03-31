@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.visualjj.visualjj: 0.13.6 -> 0.14.1
-Date: Mon, 31 Mar 2025 06:40:27 +0000
-Message-ID: <394745.c2765274793@nixpkgs.nixlore.dev>
-In-Reply-To: <394745@nixpkgs.nixlore.dev>
-References: <394745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging 24.11]: ruby_3_3: 3.3.6 -> 3.3.7
+Date: Mon, 31 Mar 2025 06:41:16 +0000
+Message-ID: <394815.merged.1743403276@nixpkgs.nixlore.dev>
+In-Reply-To: <394815@nixpkgs.nixlore.dev>
+References: <394815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394745#issuecomment-2765274793
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394815
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Interesting, thanks !
+Merged into staging-24.11 as 5a9cc47838e1c848a4423198561f66832a9d9ee4.

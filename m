@@ -1,47 +1,151 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.ray-cpp: init at 2.44.0
-Date: Mon, 31 Mar 2025 13:03:41 +0000
-Message-ID: <394916@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] ray: init at 2.44.1
+Date: Mon, 31 Mar 2025 13:03:42 +0000
+Message-ID: <394916.patch.d1db39ad65f8@nixpkgs.nixlore.dev>
+In-Reply-To: <394916@nixpkgs.nixlore.dev>
+References: <394916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394916/commits/d1db39ad65f82da9a1729dc81e29f27522db8c33
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add the `cpp` variant of [ray](https://www.ray.io/).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ra/ray/package.nix  | 59 ++++++++++++++++++++++++++++++++
+ pkgs/by-name/ra/ray/python.patch | 59 ++++++++++++++++++++++++++++++++
+ 2 files changed, 118 insertions(+)
+ create mode 100644 pkgs/by-name/ra/ray/package.nix
+ create mode 100644 pkgs/by-name/ra/ray/python.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/394916
-base-commit: a2001229477b3a343b13e6e7870fa37fedd8e09d
+diff --git a/pkgs/by-name/ra/ray/package.nix b/pkgs/by-name/ra/ray/package.nix
+new file mode 100644
+index 000000000000..f339fd0956eb
+--- /dev/null
++++ b/pkgs/by-name/ra/ray/package.nix
+@@ -0,0 +1,59 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildBazelPackage,
++  bazel_6,
++  gitMinimal,
++  # breakpointHook,
++  nix-update-script,
++}:
++
++buildBazelPackage rec {
++  pname = "ray";
++  version = "2.44.1";
++
++  src = fetchFromGitHub {
++    owner = "ray-project";
++    repo = "ray";
++    rev = "ray-${version}";
++    hash = "sha256-AwCa+RJTLZz7cGkg3g1Gwaldy6VPrXfleBr/ELmjq90=";
++  };
++
++  patches = [
++    ./python.patch
++  ];
++
++  bazel = bazel_6;
++
++  removeRulesCC = false;
++
++  bazelTargets = [ "//cpp:ray_cpp_pkg" ];
++
++  fetchAttrs = {
++    nativeBuildInputs = [ gitMinimal ];
++    hash = "sha256-HaUAIOtNbfmwy4I8BT5gAsRzMnF8x5a+N9GvzUZkL5g=";
++  };
++
++  buildAttrs = {
++    installPhase = ''
++      runHook preInstall
++
++      cp -r python/ray/cpp "$out"
++
++      runHook postInstall
++    '';
++    env.NIX_CFLAGS_COMPILE = "-Wno-error=dangling-reference";
++  };
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Unified framework for scaling AI and Python applications";
++    homepage = "https://github.com/ray-project/ray";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/by-name/ra/ray/python.patch b/pkgs/by-name/ra/ray/python.patch
+new file mode 100644
+index 000000000000..56ed0343abe9
+--- /dev/null
++++ b/pkgs/by-name/ra/ray/python.patch
+@@ -0,0 +1,59 @@
++-- /dev/null
++++ b/pkgs/by-name/ra/ray/python.patch
++@ -0,0 +1,56 @@
++diff --git a/BUILD.bazel b/BUILD.bazel
++index 1d23160b..bfeb70a0 100644
++--- a/BUILD.bazel
+++++ b/BUILD.bazel
++@@ -11,7 +11,6 @@ load("@com_github_google_flatbuffers//:build_defs.bzl", "flatbuffer_cc_library")
++ load("@com_github_grpc_grpc//bazel:cc_grpc_library.bzl", "cc_grpc_library")
++ load("@com_github_grpc_grpc//bazel:cython_library.bzl", "pyx_library")
++ load("@hedron_compile_commands//:refresh_compile_commands.bzl", "refresh_compile_commands")
++-load("@python3_9//:defs.bzl", python39 = "interpreter")
++ load("@rules_cc//cc:defs.bzl", "cc_proto_library")
++ load("@rules_proto//proto:defs.bzl", "proto_library")
++ load("@rules_python//python:defs.bzl", "py_library", "py_runtime", "py_runtime_pair")
++@@ -25,7 +24,6 @@ package(
++
++ py_runtime(
++     name = "python3_runtime",
++-    interpreter = python39,
++     python_version = "PY3",
++     visibility = ["//visibility:private"],
++ )
++diff --git a/WORKSPACE b/WORKSPACE
++index 7aa6899a..c977191a 100644
++--- a/WORKSPACE
+++++ b/WORKSPACE
++@@ -44,31 +44,12 @@ http_archive(
++     url = "https://github.com/bazelbuild/rules_python/releases/download/0.31.0/rules_python-0.31.0.tar.gz",
++ )
++
++-load("@rules_python//python:repositories.bzl", "python_register_toolchains")
++-
++-python_register_toolchains(
++-    name = "python3_9",
++-    python_version = "3.9",
++-    register_toolchains = False,
++-)
++-
++-load("@python3_9//:defs.bzl", python39 = "interpreter")
++ load("@rules_python//python/pip_install:repositories.bzl", "pip_install_dependencies")
++
++ pip_install_dependencies()
++
++ load("@rules_python//python:pip.bzl", "pip_parse")
++
++-pip_parse(
++-    name = "py_deps_buildkite",
++-    python_interpreter_target = python39,
++-    requirements_lock = "//release:requirements_buildkite.txt",
++-)
++-
++-load("@py_deps_buildkite//:requirements.bzl", install_py_deps_buildkite = "install_deps")
++-
++-install_py_deps_buildkite()
++-
++ register_toolchains("//:python_toolchain")
++
++ register_execution_platforms(

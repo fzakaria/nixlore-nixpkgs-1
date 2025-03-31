@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lycheeslicer: init at 7.3.1
-Date: Mon, 31 Mar 2025 20:29:55 +0000
-Message-ID: <392910.c2767328204@nixpkgs.nixlore.dev>
-In-Reply-To: <392910@nixpkgs.nixlore.dev>
-References: <392910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rq: 2.1 -> 2.2
+Date: Mon, 31 Mar 2025 21:57:34 +0000
+Message-ID: <392919.merged.1743458254@nixpkgs.nixlore.dev>
+In-Reply-To: <392919@nixpkgs.nixlore.dev>
+References: <392919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392910#issuecomment-2767328204
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392919
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5341
+Merged into master as 015f3c9b83dd35ac2d07ffb9b1e96f16b5eaced0.

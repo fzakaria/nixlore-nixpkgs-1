@@ -1,15 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.httpx-ws: 0.7.1 -> 0.7.2
-Date: Mon, 31 Mar 2025 07:48:21 +0000
-Message-ID: <394703.merged.1743407301@nixpkgs.nixlore.dev>
-In-Reply-To: <394703@nixpkgs.nixlore.dev>
-References: <394703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scilab: 6.1.1 -> 2025.0.0
+Date: Mon, 31 Mar 2025 07:48:50 +0000
+Message-ID: <394823.c2765405694@nixpkgs.nixlore.dev>
+In-Reply-To: <394823@nixpkgs.nixlore.dev>
+References: <394823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394703
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394823#issuecomment-2765405694
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de4885b6238d28940f77c4faa06e00f7520a94a4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394823`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- scilab-bin
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- scilab-bin
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- scilab-bin

@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] saucectl: 0.194.0 -> 0.194.1
-Date: Tue, 01 Apr 2025 10:55:27 +0000
-Message-ID: <395143.patch.3f9085b9f8d3@nixpkgs.nixlore.dev>
-In-Reply-To: <395143@nixpkgs.nixlore.dev>
-References: <395143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: export `class` inside `specialArgs`
+Date: Tue, 01 Apr 2025 10:57:15 +0000
+Message-ID: <395141.r2732305628@nixpkgs.nixlore.dev>
+In-Reply-To: <395141@nixpkgs.nixlore.dev>
+References: <395141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395143/commits/3f9085b9f8d3173d225a1149ca9d94fc7814b7d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395141#pullrequestreview-2732305628
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sa/saucectl/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/sa/saucectl/package.nix b/pkgs/by-name/sa/saucectl/package.nix
-index 2d2b0154802e..a9a6a573f46c 100644
---- a/pkgs/by-name/sa/saucectl/package.nix
-+++ b/pkgs/by-name/sa/saucectl/package.nix
-@@ -5,7 +5,7 @@
- }:
- let
-   pname = "saucectl";
--  version = "0.194.0";
-+  version = "0.194.1";
- in
- buildGoModule {
-   inherit pname version;
-@@ -14,7 +14,7 @@ buildGoModule {
-     owner = "saucelabs";
-     repo = "saucectl";
-     tag = "v${version}";
--    hash = "sha256-Fetm/Qh6v+4UNBvhexf+mQMBBWUvlpisHOoExuqRunk=";
-+    hash = "sha256-WsaM1FgbUVcd+6p+OdmIHNs2BVG8lEGgDqY2z9Du7Rg=";
-   };
- 
-   ldflags = [
+Generally approving the idea. Would be more consistent, since modules also have access to `options`
+Needs some tests.
+Right now thinking at least the following would be nice:
+- happy path, ensuring that your example works 
+- collision with `class` in specialArgs (specialArgs should have higher precedence afaik)
+- collision with setting `_module.class`. Should be an error now, no changes needed.
+- conditionally import a submodule that defines options.

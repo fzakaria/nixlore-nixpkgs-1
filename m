@@ -1,16 +1,21 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "nitrocb" <nitrocb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] extra-container: 0.12 -> 0.13
-Date: Tue, 25 Mar 2025 09:04:24 +0000
-Message-ID: <364574.c2750565045@nixpkgs.nixlore.dev>
-In-Reply-To: <364574@nixpkgs.nixlore.dev>
-References: <364574@nixpkgs.nixlore.dev>
+Subject: Re: signal desktop missing emojis...
+Date: Tue, 01 Apr 2025 11:40:23 +0000
+Message-ID: <364993.c2769077756@nixpkgs.nixlore.dev>
+In-Reply-To: <364993@nixpkgs.nixlore.dev>
+References: <364993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364574#issuecomment-2750565045
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364993#issuecomment-2769077756
+X-GitHub-Login: nitrocb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #393015
+I have the same issue with signal desktop version 7.46.0:
+
+![Image](https://github.com/user-attachments/assets/f9c41945-9d7d-483e-9491-70bd5c7d58b0)
+
+![Image](https://github.com/user-attachments/assets/558c6360-e4d6-4f93-b4b3-e42a75559e1c)
+
+I tried the locale configuration from @imol-ai above already, but with no luck.

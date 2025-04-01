@@ -1,30 +1,17 @@
-From: "Matt McHenry" <github@matt.mchenryfamily.org>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] eclipses: add self as maintainer
-Date: Tue, 01 Apr 2025 17:52:19 +0000
-Message-ID: <395242.patch.9c24350f0736@nixpkgs.nixlore.dev>
-In-Reply-To: <395242@nixpkgs.nixlore.dev>
-References: <395242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Adding mtime=0 to arandr to improve deterministic build
+Date: Tue, 01 Apr 2025 17:56:21 +0000
+Message-ID: <395218.c2770261546@nixpkgs.nixlore.dev>
+In-Reply-To: <395218@nixpkgs.nixlore.dev>
+References: <395218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395242/commits/9c24350f073616e3959e44c1b9b6ff05b8b46cc0
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395218#issuecomment-2770261546
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/eclipse/build-eclipse.nix | 1 +
- 1 file changed, 1 insertion(+)
+Hi @TessyJames28, I see this fixed the reproducibility issue related to https://github.com/NixOS/nixpkgs/issues/383869, thanks for your work!
 
-diff --git a/pkgs/applications/editors/eclipse/build-eclipse.nix b/pkgs/applications/editors/eclipse/build-eclipse.nix
-index de6f6f01d8c0..829ab15e622c 100644
---- a/pkgs/applications/editors/eclipse/build-eclipse.nix
-+++ b/pkgs/applications/editors/eclipse/build-eclipse.nix
-@@ -120,6 +120,7 @@ stdenv.mkDerivation rec {
-       "x86_64-linux"
-       "aarch64-linux"
-     ];
-+    maintainers = [ lib.maintainers.jerith666 ];
-   };
- 
- }
+What's the reason for closing this?

@@ -1,71 +1,47 @@
-From: "Yifei Sun" <ysun@hey.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] monocle: init at 0.8.0
-Date: Tue, 01 Apr 2025 04:43:12 +0000
-Message-ID: <395071.patch.3086bb9365b4@nixpkgs.nixlore.dev>
-In-Reply-To: <395071@nixpkgs.nixlore.dev>
-References: <395071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bun: 1.2.7 -> 1.2.8
+Date: Tue, 01 Apr 2025 04:47:59 +0000
+Message-ID: <395072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395071/commits/3086bb9365b4c3e803e73872c80a7a6ba6120417
-X-GitHub-Login: stepbrobd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395072
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monocle/package.nix | 46 +++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/mo/monocle/package.nix
+https://github.com/oven-sh/bun/releases/tag/bun-v1.2.8
 
-diff --git a/pkgs/by-name/mo/monocle/package.nix b/pkgs/by-name/mo/monocle/package.nix
-new file mode 100644
-index 000000000000..dda720c31345
---- /dev/null
-+++ b/pkgs/by-name/mo/monocle/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "monocle";
-+  version = "0.8.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "bgpkit";
-+    repo = "monocle";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-vpGCYU/vW4cQFuAWxa+ZkuKLB4NSs5tPW2iWVE8iPAk=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-1wouA1REbPHm/v4ZB76gfgDPweNV3nztf6XxKdu42GQ=";
-+
-+  # require internet access
-+  checkFlags = [
-+    "--skip=datasets::as2org::tests::test_crawling"
-+    "--skip=datasets::ip::tests::test_fetch_ip_info"
-+    "--skip=datasets::rpki::validator::tests::test_bgp"
-+    "--skip=datasets::rpki::validator::tests::test_list_asn"
-+    "--skip=datasets::rpki::validator::tests::test_list_prefix"
-+    "--skip=datasets::rpki::validator::tests::test_validation"
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "See through all BGP data with a monocle";
-+    homepage = "https://github.com/bgpkit/monocle";
-+    changelog = "https://github.com/bgpkit/monocle/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ stepbrobd ];
-+    mainProgram = "monocle";
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395072
+base-commit: a793ee3962cf3be3d0e9ed1022147ea9cd34eea9

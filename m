@@ -1,17 +1,139 @@
-From: "pixelb" <pixelb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: coreutils: error in tests/ls/acl.sh test
-Date: Tue, 01 Apr 2025 13:23:03 +0000
-Message-ID: <394953.c2769348431@nixpkgs.nixlore.dev>
-In-Reply-To: <394953@nixpkgs.nixlore.dev>
-References: <394953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
+Date: Tue, 01 Apr 2025 13:28:19 +0000
+Message-ID: <394954.c2769365222@nixpkgs.nixlore.dev>
+In-Reply-To: <394954@nixpkgs.nixlore.dev>
+References: <394954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394953#issuecomment-2769348431
-X-GitHub-Login: pixelb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#issuecomment-2769365222
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note the original ERROR was probably due to the `setfacl -d -m user::rwx k` part of the tests/ls/acl.sh script. Details on the particular issue may be in the tests/test-suite.log file.
+## `nixpkgs-review` result
 
-@prusnak skipping the test should not be an issue. Many tests are skipped in various cases. Perhaps we should be also skipping rather than ERRORing in the initial case, but we'd need the tests/test-suite.log file to help determine that
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394954`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- python313Packages.swh-objstorage
+- python313Packages.swh-objstorage.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
+
+  :white_check_mark: 27 packages built:
+
+- python312Packages.plotille
+- python312Packages.plotille.dist
+- python312Packages.pytest-shared-session-scope
+- python312Packages.pytest-shared-session-scope.dist
+- python312Packages.swh-journal
+- python312Packages.swh-journal.dist
+- python312Packages.swh-objstorage
+- python312Packages.swh-objstorage.dist
+- python312Packages.swh-perfecthash
+- python312Packages.swh-perfecthash.dist
+- python312Packages.swh-scanner
+- python312Packages.swh-scanner.dist
+- python312Packages.swh-scheduler
+- python312Packages.swh-scheduler.dist
+- python312Packages.swh-storage
+- python312Packages.swh-storage.dist
+- python313Packages.plotille
+- python313Packages.plotille.dist
+- python313Packages.pytest-shared-session-scope
+- python313Packages.pytest-shared-session-scope.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
+- python313Packages.swh-perfecthash
+- python313Packages.swh-perfecthash.dist
+- python313Packages.swh-scanner
+- python313Packages.swh-scanner.dist
+- swh
+
+---
+### `aarch64-linux`
+
+  :x: 6 packages failed to build:
+
+- python313Packages.swh-objstorage
+- python313Packages.swh-objstorage.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
+
+  :white_check_mark: 27 packages built:
+
+- python312Packages.plotille
+- python312Packages.plotille.dist
+- python312Packages.pytest-shared-session-scope
+- python312Packages.pytest-shared-session-scope.dist
+- python312Packages.swh-journal
+- python312Packages.swh-journal.dist
+- python312Packages.swh-objstorage
+- python312Packages.swh-objstorage.dist
+- python312Packages.swh-perfecthash
+- python312Packages.swh-perfecthash.dist
+- python312Packages.swh-scanner
+- python312Packages.swh-scanner.dist
+- python312Packages.swh-scheduler
+- python312Packages.swh-scheduler.dist
+- python312Packages.swh-storage
+- python312Packages.swh-storage.dist
+- python313Packages.plotille
+- python313Packages.plotille.dist
+- python313Packages.pytest-shared-session-scope
+- python313Packages.pytest-shared-session-scope.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
+- python313Packages.swh-perfecthash
+- python313Packages.swh-perfecthash.dist
+- python313Packages.swh-scanner
+- python313Packages.swh-scanner.dist
+- swh
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.plotille
+- python312Packages.plotille.dist
+- python312Packages.pytest-shared-session-scope
+- python312Packages.pytest-shared-session-scope.dist
+- python312Packages.swh-perfecthash
+- python312Packages.swh-perfecthash.dist
+- python313Packages.plotille
+- python313Packages.plotille.dist
+- python313Packages.pytest-shared-session-scope
+- python313Packages.pytest-shared-session-scope.dist
+- python313Packages.swh-perfecthash
+- python313Packages.swh-perfecthash.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.plotille
+- python312Packages.plotille.dist
+- python312Packages.pytest-shared-session-scope
+- python312Packages.pytest-shared-session-scope.dist
+- python312Packages.swh-perfecthash
+- python312Packages.swh-perfecthash.dist
+- python313Packages.plotille
+- python313Packages.plotille.dist
+- python313Packages.pytest-shared-session-scope
+- python313Packages.pytest-shared-session-scope.dist
+- python313Packages.swh-perfecthash
+- python313Packages.swh-perfecthash.dist

@@ -1,59 +1,91 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vmaware: init at 2.4.1
-Date: Tue, 01 Apr 2025 21:23:15 +0000
-Message-ID: <390431.c2770718274@nixpkgs.nixlore.dev>
-In-Reply-To: <390431@nixpkgs.nixlore.dev>
-References: <390431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hamrs-pro: init at 2.33.0
+Date: Tue, 01 Apr 2025 22:09:08 +0000
+Message-ID: <390482.c2770798741@nixpkgs.nixlore.dev>
+In-Reply-To: <390482@nixpkgs.nixlore.dev>
+References: <390482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390431#issuecomment-2770718274
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390482#issuecomment-2770798741
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->  is it possible if I can have the error message(s)?
+## `nixpkgs-review` result
 
-@kernelwernel absolutely!
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 390482`
+
+Logs: https://github.com/ethancedwards8/nixpkgs-review-gha/actions/runs/14206899543
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-390482-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/hk8cglvr3pwqizl0237vlzkfgfkk7q5c-hamrs-pro-2.33.0
 ```
-In file included from /tmp/nix-build-vmaware-2.1.1.drv-0/source/src/cli.cpp:48:
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:196:9: warning: 'LINUX' macro redefined [-Wmacro-redefined]
-  196 | #define LINUX 0
-      |         ^
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/cli.cpp:32:13: note: previous definition is here
-   32 |     #define LINUX 1
-      |             ^
-In file included from /tmp/nix-build-vmaware-2.1.1.drv-0/source/src/cli.cpp:48:
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:776:13: error: use of undeclared identifier '__cpuid_count'
-  776 |             __cpuid_count(a_leaf, c_leaf, a, b, c, d);
-      |             ^
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:797:13: error: use of undeclared identifier '__cpuid_count'
-  797 |             __cpuid_count(a_leaf, c_leaf, x[0], x[1], x[2], x[3]);
-      |             ^
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:1635:27: warning: unused variable 'GB' [-Wunused-variable]
- 1635 |             constexpr u64 GB = (static_cast<u64>(1024) * 1024 * 1024);  // Size of 1 GB in bytes
-      |                           ^~
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:8192:13: error: use of undeclared identifier '__cpuid'
- 8192 |             __cpuid(0, eax, ebx, ecx, edx);
-      |             ^
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:8216:13: error: unknown type name 'thread_affinity_policy_data_t'
- 8216 |             thread_affinity_policy_data_t policy = { 1 };
-      |             ^
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:8218:17: error: use of undeclared identifier 'THREAD_AFFINITY_POLICY'
- 8218 |                 THREAD_AFFINITY_POLICY,
-      |                 ^
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:8219:18: error: use of undeclared identifier 'thread_policy_t'
- 8219 |                 (thread_policy_t)&policy, 1);
-      |                  ^
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:8228:17: error: use of undeclared identifier '__cpuid'
- 8228 |                 __cpuid(0, eax, ebx, ecx, edx);
-      |                 ^
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:8239:9: error: use of undeclared identifier 'sched_setscheduler'
- 8239 |         sched_setscheduler(0, SCHED_FIFO, &param);
-      |         ^
-/tmp/nix-build-vmaware-2.1.1.drv-0/source/src/vmaware.hpp:8251:13: error: use of undeclared identifier '__cpuid'
- 8251 |             __cpuid(0, eax, ebx, ecx, edx);
-      |             ^
-2 warnings and 9 errors generated.
-ninja: build stopped: subcommand failed.
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-390482-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/jv95a4416ygybybyr3kxin67b7w4p5lh-hamrs-pro-2.33.0
 ```
+- `x86_64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-390482-x86_64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/5j0ac2vm7apq4c9svfrxfk7zpfw0vs8x-hamrs-pro-2.33.0
+```
+- `aarch64-darwin`
+```shell
+nix-store -r --add-root nixpkgs-pr-390482-aarch64-darwin \
+  --option binary-caches 'https://cache.nixos.org/ https://ethancedwards8.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ethancedwards8.cachix.org-1:YMasjqyFnDreRQ9GXmnPIshT3tYyFHE2lUiNhbyIxOc=
+  ' \
+  /nix/store/5phwhhq1ylflh5hc2xgv2igzrbvhqrsy-hamrs-pro-2.33.0
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hamrs-pro
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hamrs-pro
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hamrs-pro
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hamrs-pro

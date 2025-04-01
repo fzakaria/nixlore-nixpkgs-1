@@ -1,15 +1,18 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veryl: 0.14.1 -> 0.15.0
-Date: Tue, 01 Apr 2025 22:36:02 +0000
-Message-ID: <395132.merged.1743546962@nixpkgs.nixlore.dev>
-In-Reply-To: <395132@nixpkgs.nixlore.dev>
-References: <395132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polars: 1.21.0 -> 1.26.0
+Date: Tue, 01 Apr 2025 22:36:16 +0000
+Message-ID: <395077.c2770835848@nixpkgs.nixlore.dev>
+In-Reply-To: <395077@nixpkgs.nixlore.dev>
+References: <395077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395132
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395077#issuecomment-2770835848
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a96a6c27bd8be6360d4d7c12e906e574d21a516.
+> wait it was already there why else is it failing to build? :(
+
+I don't know... It looks like a plain compilation error.
+Maybe open an issue upstream.

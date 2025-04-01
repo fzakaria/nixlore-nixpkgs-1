@@ -1,48 +1,15 @@
-From: "Augustin Trancart" <augustin.trancart@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plan-exporter: add update script
-Date: Tue, 01 Apr 2025 07:52:56 +0000
-Message-ID: <395108.patch.8f60574d4774@nixpkgs.nixlore.dev>
-In-Reply-To: <395108@nixpkgs.nixlore.dev>
-References: <395108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins: format with nixfmt
+Date: Tue, 01 Apr 2025 07:55:00 +0000
+Message-ID: <395104.c2768503308@nixpkgs.nixlore.dev>
+In-Reply-To: <395104@nixpkgs.nixlore.dev>
+References: <395104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395108/commits/8f60574d4774ac1bdee3c70767024b96ecdda411
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395104#issuecomment-2768503308
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/plan-exporter/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/pkgs/by-name/pl/plan-exporter/package.nix b/pkgs/by-name/pl/plan-exporter/package.nix
-index 936ef9107dd8..21cc7e91d467 100644
---- a/pkgs/by-name/pl/plan-exporter/package.nix
-+++ b/pkgs/by-name/pl/plan-exporter/package.nix
-@@ -2,18 +2,25 @@
-   lib,
-   fetchFromGitHub,
-   buildGoModule,
-+  nix-update-script,
- }:
- buildGoModule rec {
-   pname = "plan-exporter";
-   version = "0.0.6";
-+
-   src = fetchFromGitHub {
-     owner = "agneum";
-     repo = "plan-exporter";
-     tag = "v${version}";
-     hash = "sha256-Csp57wmkDA8b05hmKbk1+bGtORFgNls7I01A0irTKao=";
-   };
-+
-   vendorHash = null;
- 
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = {
-     description = "Query plan exporter for psql";
-     homepage = "https://github.com/agneum/plan-exporter";
+Today is when the treewide reformat will happen, so I don't think this PR will be necessary

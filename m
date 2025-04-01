@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zig_0_11: mark as broken
-Date: Tue, 01 Apr 2025 07:31:34 +0000
-Message-ID: <394996.merged.1743492694@nixpkgs.nixlore.dev>
-In-Reply-To: <394996@nixpkgs.nixlore.dev>
-References: <394996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pvo: 2.2.0 -> 2.2.1
+Date: Tue, 01 Apr 2025 07:32:06 +0000
+Message-ID: <395041.r2731744760@nixpkgs.nixlore.dev>
+In-Reply-To: <395041@nixpkgs.nixlore.dev>
+References: <395041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394996
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395041#pullrequestreview-2731744760
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c52672cc97a5a9b8826ef81381d2e79b881c90f9.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

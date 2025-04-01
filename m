@@ -1,45 +1,72 @@
 From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kikit: 1.7.1 -> 1.7.2
-Date: Tue, 01 Apr 2025 15:44:57 +0000
-Message-ID: <395213.patch.a5f347c40957@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kikit: implement a workaround for non-deterministic `fetchFromGitHub`
+Date: Tue, 01 Apr 2025 15:44:58 +0000
+Message-ID: <395213.patch.24d4c5322f11@nixpkgs.nixlore.dev>
 In-Reply-To: <395213@nixpkgs.nixlore.dev>
 References: <395213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395213/commits/a5f347c409572ea1b3552aa622c27260f9b9dd4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395213/commits/24d4c5322f11d3efde15d873b14cf920b83126a6
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog: https://github.com/yaqwsx/KiKit/releases/tag/v1.7.2
-
-This brings in support for KiCAD v9:
-https://github.com/yaqwsx/KiKit/releases/tag/v1.7.2, as [we upgraded to
-KiCAD v9 recently](https://github.com/NixOS/nixpkgs/pull/384150).
+See https://github.com/NixOS/nixpkgs/issues/84312 for details.
 ---
- pkgs/by-name/ki/kikit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ki/kikit/default.nix           | 13 ++++++++++++-
+ pkgs/by-name/ki/kikit/drop-versioneer.patch | 14 ++++++++++++++
+ 2 files changed, 26 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/ki/kikit/drop-versioneer.patch
 
 diff --git a/pkgs/by-name/ki/kikit/default.nix b/pkgs/by-name/ki/kikit/default.nix
-index 8807d8887ba4..66b2b4d13675 100644
+index 66b2b4d13675..8f24acfff73e 100644
 --- a/pkgs/by-name/ki/kikit/default.nix
 +++ b/pkgs/by-name/ki/kikit/default.nix
-@@ -26,7 +26,7 @@ let
- in
- buildPythonApplication rec {
-   pname = "kikit";
--  version = "1.7.1";
-+  version = "1.7.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -35,7 +35,7 @@ buildPythonApplication rec {
+@@ -35,7 +35,13 @@ buildPythonApplication rec {
      owner = "yaqwsx";
      repo = "KiKit";
      tag = "v${version}";
--    hash = "sha256-GG0OXPoTy219QefQ7GwMen4u66lPob5DI8lU9sqwaRQ=";
-+    hash = "sha256-mwe/CajmQD5nDNYtQXRQm4vIJJiY7P5uFrvn8Ngjqc4=";
+-    hash = "sha256-mwe/CajmQD5nDNYtQXRQm4vIJJiY7P5uFrvn8Ngjqc4=";
++    hash = "sha256-HSAQJJqJMVh44wgOQm+0gteShLogklBFuIzWtoVTf9I=";
++    # Upstream uses versioneer, which relies on gitattributes substitution.
++    # This leads to non-reproducible archives on GitHub.
++    # See https://github.com/NixOS/nixpkgs/issues/84312
++    postFetch = ''
++      rm "$out/kikit/_version.py"
++    '';
    };
  
    build-system = [
+@@ -75,6 +81,11 @@ buildPythonApplication rec {
+     "kikit"
+   ];
+ 
++  postPatch = ''
++    # Recreate _version.py, deleted at fetch time due to non-reproducibility.
++    echo 'def get_versions(): return {"version": "${version}"}' > kikit/_version.py
++  '';
++
+   preCheck = ''
+     export PATH=$PATH:$out/bin
+ 
+diff --git a/pkgs/by-name/ki/kikit/drop-versioneer.patch b/pkgs/by-name/ki/kikit/drop-versioneer.patch
+new file mode 100644
+index 000000000000..efddd64c7f23
+--- /dev/null
++++ b/pkgs/by-name/ki/kikit/drop-versioneer.patch
+@@ -0,0 +1,14 @@
++diff --git a/setup.py b/setup.py
++index 9351fc9..75dfb2c 100644
++--- a/setup.py
+++++ b/setup.py
++@@ -66,9 +66,6 @@
++         "solidpython>=1.1.2",
++         "commentjson>=0.9"
++     ],
++-    setup_requires=[
++-        "versioneer"
++-    ],
++     extras_require={
++         "dev": ["pytest"],
++     },

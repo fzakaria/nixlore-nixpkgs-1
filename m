@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailwindcss_4: 4.0.17 -> 4.1.0
-Date: Tue, 01 Apr 2025 18:41:04 +0000
-Message-ID: <395238.merged.1743532864@nixpkgs.nixlore.dev>
-In-Reply-To: <395238@nixpkgs.nixlore.dev>
-References: <395238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] immich: 1.130.3 -> 1.131.2
+Date: Tue, 01 Apr 2025 18:46:32 +0000
+Message-ID: <395243.merged.1743533192@nixpkgs.nixlore.dev>
+In-Reply-To: <395243@nixpkgs.nixlore.dev>
+References: <395243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395238
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395243
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d2d50cc4e015aa41c5a47cd4ed9ecbb3000f349.
+Merged into release-24.11 as 561ef76f94d72817b02717f9df3f6c603901a113.

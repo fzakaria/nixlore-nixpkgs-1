@@ -1,27 +1,21 @@
-From: "OluchiTheAnalyst" <OluchiTheAnalyst@users.noreply.github.com>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
-Date: Tue, 01 Apr 2025 10:35:30 +0000
-Message-ID: <395109.rc2022598093@nixpkgs.nixlore.dev>
-In-Reply-To: <395109.rc2022382775@nixpkgs.nixlore.dev>
-References: <395109@nixpkgs.nixlore.dev> <395109.rc2022382775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] frescobaldi: 3.3.0 -> 4.0.0
+Date: Tue, 01 Apr 2025 10:39:43 +0000
+Message-ID: <395139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#discussion_r2022598093
-X-GitHub-Login: OluchiTheAnalyst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395139
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cn/cnsprcy/package.nix b/pkgs/by-name/cn/cnsprcy/package.nix
-> @@ -1,33 +1,51 @@
-> [...]
-> -    maintainers = with lib.maintainers; [ supinie ];
-> +    maintainers =
-> +      with lib.maintainers;
-> +      [
-> +        supinie
-> +        oluchitheanalyst
-> +      ]
-> +      ++ lib.teams.ngi.members;
+- Updated version from 3.3.0 -> 4.0.0 ([changelog](https://github.com/frescobaldi/frescobaldi/blob/v4.0.0/CHANGELOG.md#400---2025-03-29))
+- Changed source repository from wbsoft to frescobaldi
 
-hi @eljamm so do I delete it from the original file? or still keep it while i open a separate commit for it?
+Closes #395115
+Maintainers: @sepi
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395139
+base-commit: aa1c4cad528d6e0d64cb7d9424eb7376bd4eb2dd

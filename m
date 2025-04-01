@@ -1,15 +1,15 @@
 From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] [24.11] gerrit: 3.10.4 -> 3.10.5
+Subject: =?utf-8?q?[PATCH_022/100]_[Backport_release-24.11]_phpPackages.php-codesn?= =?utf-8?q?iffer:_3.11.2_->_3.11.=E2=80=A6?=
 Date: Tue, 01 Apr 2025 14:59:38 +0000
-Message-ID: <395203.closed.1743519578@nixpkgs.nixlore.dev>
+Message-ID: <395203.patch.30c28d4587e6@nixpkgs.nixlore.dev>
 In-Reply-To: <395203@nixpkgs.nixlore.dev>
 References: <395203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395203/commits/30c28d4587e646fabdec50555b0dbcece6bdda8e
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+[nixlore: commit 30c28d4587e646fabdec50555b0dbcece6bdda8e is a merge and has no patch of its own.]

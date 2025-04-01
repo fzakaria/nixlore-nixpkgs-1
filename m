@@ -1,15 +1,31 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_aider-chat_0.75.2_=E2=86=92_0.77.1?=
-Date: Tue, 01 Apr 2025 01:49:35 +0000
-Message-ID: <391904.closed.1743472175@nixpkgs.nixlore.dev>
-In-Reply-To: <391904@nixpkgs.nixlore.dev>
-References: <391904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/anubis: init module
+Date: Tue, 01 Apr 2025 12:52:38 +0000
+Message-ID: <392018.rc2022795473@nixpkgs.nixlore.dev>
+In-Reply-To: <392018.patch.cadf4cfc8307@nixpkgs.nixlore.dev>
+References: <392018@nixpkgs.nixlore.dev> <392018.patch.cadf4cfc8307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391904
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392018#discussion_r2022795473
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/nixos/modules/services/networking/anubis.nix b/nixos/modules/services/networking/anubis.nix
+> @@ -0,0 +1,331 @@
+> [...]
+> +  };
+> +
+> +  config = lib.mkIf (enabledInstances != { }) {
+> +    assertions = [
+> +      {
+> +        # there is currently no special handling for "", and that results in funky socket names like `anubis-.sock`
+> +        assertion = lib.all (name: name != "") (lib.attrNames enabledInstances);
+> +        message = "All Anubis instances must have a non-empty name, for example `default`.";
+
+You're trying to protect against someone writing this?
+```nix
+"" = {};
+```
+Seems a very edge case...

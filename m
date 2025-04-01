@@ -1,91 +1,36 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua-unstable: 0.15.0-rc.1 -> 0.15.0-rc.2
+Subject: [PATCH 1/1] micronaut: 4.7.6 -> 4.8.0
 Date: Tue, 01 Apr 2025 19:33:40 +0000
-Message-ID: <395254.c2770492239@nixpkgs.nixlore.dev>
-In-Reply-To: <395254@nixpkgs.nixlore.dev>
-References: <395254@nixpkgs.nixlore.dev>
+Message-ID: <395258.patch.41d69e7ebe58@nixpkgs.nixlore.dev>
+In-Reply-To: <395258@nixpkgs.nixlore.dev>
+References: <395258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395254#issuecomment-2770492239
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395258/commits/41d69e7ebe58c860fc4392e2a1cb03f8519334a2
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 395254`
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14203991508
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-395254-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/wixjgjc57djkrnq14j1wb3xsfiz16kkx-uiua-0.15.0-rc.2
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-395254-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/n2zy1k03knk5krqliiphszd9x7fad0sn-uiua-0.15.0-rc.2
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-395254-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/2h6nrym51f9bxf8fygvzz8vxvsy8wzvx-uiua-0.15.0-rc.2
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-395254-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/fyabg08qi746iz1s9iprb212cgdpzk1v-uiua-0.15.0-rc.2
-```
 ---
-### `x86_64-linux`
+ pkgs/by-name/mi/micronaut/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- uiua-unstable
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- uiua-unstable
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- uiua-unstable
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- uiua-unstable
+diff --git a/pkgs/by-name/mi/micronaut/package.nix b/pkgs/by-name/mi/micronaut/package.nix
+index 4e25aa18430d..44c7f32ab990 100644
+--- a/pkgs/by-name/mi/micronaut/package.nix
++++ b/pkgs/by-name/mi/micronaut/package.nix
+@@ -9,11 +9,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "micronaut";
+-  version = "4.7.6";
++  version = "4.8.0";
+ 
+   src = fetchzip {
+     url = "https://github.com/micronaut-projects/micronaut-starter/releases/download/v${version}/micronaut-cli-${version}.zip";
+-    sha256 = "sha256-PGdxwq20nSc7TPBlfo6HWxx6DmbZ1OFyeh4cZvsQ3Hg=";
++    sha256 = "sha256-BV3O+HwZc8Bin3G+DoV/nxmroCxSinvuy+bW11TrTrY=";
+   };
+ 
+   nativeBuildInputs = [

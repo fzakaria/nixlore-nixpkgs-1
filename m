@@ -1,31 +1,27 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Full treewide Nix format and enforcement [skip treewide]
-Date: Tue, 01 Apr 2025 17:41:40 +0000
-Message-ID: <380990.rc2023384866@nixpkgs.nixlore.dev>
-In-Reply-To: <380990.patch.927521a6ace1@nixpkgs.nixlore.dev>
-References: <380990@nixpkgs.nixlore.dev> <380990.patch.927521a6ace1@nixpkgs.nixlore.dev>
+Date: Tue, 01 Apr 2025 17:47:43 +0000
+Message-ID: <380990.rc2023393240@nixpkgs.nixlore.dev>
+In-Reply-To: <380990.patch.2140bf39e417@nixpkgs.nixlore.dev>
+References: <380990@nixpkgs.nixlore.dev> <380990.patch.2140bf39e417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380990#discussion_r2023384866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380990#discussion_r2023393240
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/ci/default.nix b/ci/default.nix
-> @@ -21,9 +21,42 @@ let
+> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+> @@ -531,14 +531,31 @@ If you removed packages or made some major NixOS changes, write about it in the
 > [...]
+> +```
+> +nix-shell --run treefmt
+> +nix develop --command treefmt
+> +nix fmt
+> +```
 > +
-> +  fmt =
-> +    let
-> +      treefmtNixSrc = fetchTarball {
-> +        # Master at 2025-02-12
-> +        url = "https://github.com/numtide/treefmt-nix/archive/4f09b473c936d41582dd744e19f34ec27592c5fd.tar.gz";
-> +        sha256 = "051vh6raskrxw5k6jncm8zbk9fhbzgm1gxpq9gm5xw1b6wgbgcna";
-> +      };
+> +If you're starting your editor in `nix-shell` or `nix develop`,
+> +you can also set it up to automatically format the file with `nixfmt` or `treefmt` on save.
 
-Now we have `treefmt.withConfig` and/or `nixfmt-tree` I don't think we need this dependency on treefmt-nix.
-
-Or maybe `config.build.devShell` is doing something important, that adding `treefmt.withConfig {}` to a shell wouldn't do?
-
-(This is minor enough to delay for another PR, especially given how late my comment is)
+Q: do we want to encourage running `nixfmt` manually or should we only document `treefmt`?

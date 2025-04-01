@@ -1,26 +1,17 @@
-From: "Frostman" <Frostman@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-node-exporter: 1.9.0 -> 1.9.1
-Date: Tue, 01 Apr 2025 19:14:19 +0000
-Message-ID: <395255.c2770449587@nixpkgs.nixlore.dev>
-In-Reply-To: <395255@nixpkgs.nixlore.dev>
-References: <395255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wasm-tools: 1.227.1 -> 1.228.0
+Date: Tue, 01 Apr 2025 19:15:30 +0000
+Message-ID: <395251.r2733822008@nixpkgs.nixlore.dev>
+In-Reply-To: <395251@nixpkgs.nixlore.dev>
+References: <395251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395255#issuecomment-2770449587
-X-GitHub-Login: Frostman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395251#pullrequestreview-2733822008
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395255 --package prometheus-node-exporter`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-node-exporter
+Reviewed-by: ereslibre <ereslibre@users.noreply.github.com>

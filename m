@@ -1,75 +1,54 @@
 From: "koolkdev" <koolkdev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 57/72] Properly target version in macOS release (#41)
-Date: Tue, 01 Apr 2025 12:37:20 +0000
-Message-ID: <395161.patch.01cb090c27fe@nixpkgs.nixlore.dev>
+Subject: [PATCH 58/72] Fix wfs-fuse without specifying `--type` (again) (#42)
+Date: Tue, 01 Apr 2025 12:37:21 +0000
+Message-ID: <395161.patch.f5b6ff54c079@nixpkgs.nixlore.dev>
 In-Reply-To: <395161@nixpkgs.nixlore.dev>
 References: <395161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/01cb090c27fe10466dcf9df03826363759f9f76c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/f5b6ff54c079fd03094d5146569178e45a3d805a
 X-GitHub-Login: Hyphastorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes #39
 ---
- .github/workflows/build.yml |  8 ++++----
- CMakePresets.json           | 14 ++++++++++++++
- 2 files changed, 18 insertions(+), 4 deletions(-)
+ wfs-fuse/src/main.cpp | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 16ebd21c2057..c9c1c0097ba4 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -30,15 +30,15 @@ jobs:
-             release_name: "windows-x64"
+diff --git a/wfs-fuse/src/main.cpp b/wfs-fuse/src/main.cpp
+index 16f646e957f7..e484c2cad1d7 100644
+--- a/wfs-fuse/src/main.cpp
++++ b/wfs-fuse/src/main.cpp
+@@ -182,6 +182,7 @@ std::optional<std::vector<std::byte>> get_key(std::string type,
+ int main(int argc, char* argv[]) {
+   struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
+   struct wfs_param param = {NULL, NULL, NULL, NULL, 0};
++  std::string type;
+   bool is_usb, is_mlc, is_plain;
+   std::optional<std::string> otp_path, seeprom_path;
  
-           - platform: macos-13
--            configure_preset: "default"
--            build_preset: "release"
-+            configure_preset: "macos"
-+            build_preset: "macos-release"
-             release_name: "macos-x64"
-             cc: "/usr/local/opt/llvm/bin/clang"
-             cxx: "/usr/local/opt/llvm/bin/clang++"
+@@ -198,9 +199,10 @@ int main(int argc, char* argv[]) {
+     return 0;
+   }
  
-           - platform: macos-14
--            configure_preset: "default"
--            build_preset: "release"
-+            configure_preset: "macos"
-+            build_preset: "macos-release"
-             release_name: "macos-arm64"
-             cc: "/opt/homebrew/opt/llvm/bin/clang"
-             cxx: "/opt/homebrew/opt/llvm/bin/clang++"
-diff --git a/CMakePresets.json b/CMakePresets.json
-index 14d3b3098ad6..887ca80415bb 100644
---- a/CMakePresets.json
-+++ b/CMakePresets.json
-@@ -37,6 +37,15 @@
-         "VCPKG_TARGET_TRIPLET": "$env{Platform}-windows-static"
-       }
-     },
-+    {
-+      "name": "macos",
-+      "inherits": [
-+        "default"
-+      ],
-+      "cacheVariables": {
-+        "VCPKG_OSX_DEPLOYMENT_TARGET": "13.3"
-+      }
-+    },
-     {
-       "name": "tests",
-       "inherits": [
-@@ -68,6 +77,11 @@
-       "configurePreset": "windows-static",
-       "configuration": "Release"
-     },
-+    {
-+      "name": "macos-release",
-+      "configurePreset": "macos",
-+      "configuration": "Release"
-+    },
-     {
-       "name": "debug-tests",
-       "configurePreset": "tests",
+-  is_usb = !param.type || !strcmp(param.type, "usb");
+-  is_mlc = param.type && !strcmp(param.type, "mlc");
+-  is_plain = param.type && !strcmp(param.type, "plain");
++  type = param.type ? param.type : "usb";
++  is_usb = type == "usb";
++  is_mlc = type == "mlc";
++  is_plain = type == "plain";
+   if (!is_usb && !is_mlc && !is_plain) {
+     fprintf(stderr, "Unsupported type (--type=usb/mlc/plain)\n");
+     return 1;
+@@ -219,7 +221,7 @@ int main(int argc, char* argv[]) {
+     seeprom_path = param.seeprom;
+ 
+   try {
+-    auto key = get_key(param.type, otp_path, seeprom_path);
++    auto key = get_key(type, otp_path, seeprom_path);
+     auto device = std::make_shared<FileDevice>(param.file, 9);
+     auto detection_result = Recovery::DetectDeviceParams(device, key);
+     if (detection_result.has_value()) {

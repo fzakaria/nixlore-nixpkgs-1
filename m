@@ -1,41 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python3Packages.marimo: 0.11.20 -> 0.12.0
-Date: Tue, 01 Apr 2025 12:02:53 +0000
-Message-ID: <395156.patch.a88431d2d87d@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python3Packages.markuppy: 1.14 -> 1.18
+Date: Tue, 01 Apr 2025 12:02:54 +0000
+Message-ID: <395156.patch.ec3617e24750@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/a88431d2d87d1ac6d14c992117cd52932e387eb7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/ec3617e24750cfc2d4c1155f316a1ea5b859a854
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/marimo-team/marimo/releases/tag/0.12.0
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/marimo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/markuppy/default.nix | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
-index 58400d0aba6d..ef86fc1ce463 100644
---- a/pkgs/development/python-modules/marimo/default.nix
-+++ b/pkgs/development/python-modules/marimo/default.nix
-@@ -33,13 +33,13 @@
+diff --git a/pkgs/development/python-modules/markuppy/default.nix b/pkgs/development/python-modules/markuppy/default.nix
+index 4b376f6894ec..97ba3e34528f 100644
+--- a/pkgs/development/python-modules/markuppy/default.nix
++++ b/pkgs/development/python-modules/markuppy/default.nix
+@@ -2,19 +2,21 @@
+   lib,
+   fetchPypi,
+   buildPythonPackage,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "marimo";
--  version = "0.11.20";
-+  version = "0.12.0";
-   pyproject = true;
+   pname = "markuppy";
+-  version = "1.14";
+-  format = "setuptools";
++  version = "1.18";
++  pyproject = true;
  
-   # The github archive does not include the static assets
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-94UP5kDKQ5JS9egEOuMQQoewSTctIRRPt0b50yYg+r8=";
-+    hash = "sha256-cZK0Z4pN8oYdBvJd5JeSAMdexiF4H/fVIj7bVLp5Ww8=";
+-    pname = "MarkupPy";
+-    inherit version;
+-    hash = "sha256-Gt7iwKVCrzeP6EVI/29rAWjzy39Ca0aWEDiivPqtDV8=";
++    inherit pname version;
++    hash = "sha256-VA8xuDUHYmAzk2iJCsT0TrOXHXX9vZe0n6H4tmhVE9M=";
    };
  
-   build-system = [ hatchling ];
++  build-system = [ setuptools ];
++
+   # has no tests
+   doCheck = false;
+ 

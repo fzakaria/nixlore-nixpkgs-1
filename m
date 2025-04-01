@@ -1,73 +1,47 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] boogie: refactor
-Date: Tue, 01 Apr 2025 15:28:45 +0000
-Message-ID: <395211.patch.95fb53883a77@nixpkgs.nixlore.dev>
-In-Reply-To: <395211@nixpkgs.nixlore.dev>
-References: <395211@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitkraken: 10.8.0 -> 11.0.0
+Date: Tue, 01 Apr 2025 15:30:38 +0000
+Message-ID: <395212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395211/commits/95fb53883a77b26ca8df4bebe8d40a9d5985a159
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395212
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bo/boogie/package.nix | 16 ++++++++++------
- 1 file changed, 10 insertions(+), 6 deletions(-)
+[Release notes](https://help.gitkraken.com/gitkraken-desktop/current/#version-11-0-0)
 
-diff --git a/pkgs/by-name/bo/boogie/package.nix b/pkgs/by-name/bo/boogie/package.nix
-index 667f448ce605..0cb3bf7e4539 100644
---- a/pkgs/by-name/bo/boogie/package.nix
-+++ b/pkgs/by-name/bo/boogie/package.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   z3,
-   dotnetCorePackages,
-+  nix-update-script,
- }:
- 
- buildDotnetModule rec {
-@@ -13,7 +14,7 @@ buildDotnetModule rec {
-   src = fetchFromGitHub {
-     owner = "boogie-org";
-     repo = "boogie";
--    rev = "v${version}";
-+    tag = "v${version}";
-     hash = "sha256-0YZy4TYff6iupSAwDw8qvR6vdkUh8PDXKoKARfEyEPQ=";
-   };
- 
-@@ -42,7 +43,6 @@ buildDotnetModule rec {
- 
-   postFixup = ''
-     ln -s "$out/bin/BoogieDriver" "$out/bin/boogie"
--    rm -f $out/bin/{Microsoft,NUnit3,System}.* "$out/bin"/*Tests
-   '';
- 
-   doInstallCheck = true;
-@@ -50,8 +50,11 @@ buildDotnetModule rec {
-     $out/bin/boogie ${./install-check-file.bpl}
-   '';
- 
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-     description = "Intermediate verification language";
-+    changelog = "https://github.com/boogie-org/boogie/releases/tag/${src.tag}";
-     homepage = "https://github.com/boogie-org/boogie";
-     longDescription = ''
-       Boogie is an intermediate verification language (IVL), intended as a
-@@ -59,8 +62,9 @@ buildDotnetModule rec {
- 
-       This derivation may be used as a vim plugin to provide syntax highlighting.
-     '';
--    license = licenses.mspl;
--    maintainers = [ maintainers.taktoa ];
--    platforms = with platforms; (linux ++ darwin);
-+    license = lib.licenses.mspl;
-+    mainProgram = "boogie";
-+    maintainers = with lib.maintainers; [ taktoa ];
-+    platforms = with lib.platforms; linux ++ darwin;
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395212
+base-commit: 963f97c0792f299d42f6ff9245618383bbce825e

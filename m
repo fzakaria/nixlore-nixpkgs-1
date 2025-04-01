@@ -1,45 +1,41 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] fim: use replaceVars instead of substituteAll
-Date: Tue, 01 Apr 2025 20:24:31 +0000
-Message-ID: <395275.patch.2b7b39cdd613@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] box2d: use replaceVars instead of substituteAll
+Date: Tue, 01 Apr 2025 20:24:32 +0000
+Message-ID: <395275.patch.3bfa33ed9958@nixpkgs.nixlore.dev>
 In-Reply-To: <395275@nixpkgs.nixlore.dev>
 References: <395275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395275/commits/2b7b39cdd6134cb86b67062f0280d1fcf05f3f9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395275/commits/3bfa33ed9958418600ec665825339a1f14d480af
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fi/fim/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/by-name/bo/box2d/package.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fi/fim/package.nix b/pkgs/by-name/fi/fim/package.nix
-index 3a452fac4bda..d31448da9c88 100644
---- a/pkgs/by-name/fi/fim/package.nix
-+++ b/pkgs/by-name/fi/fim/package.nix
-@@ -4,7 +4,7 @@
-   autoconf,
-   automake,
-   pkg-config,
+diff --git a/pkgs/by-name/bo/box2d/package.nix b/pkgs/by-name/bo/box2d/package.nix
+index 8b29fa3afa45..27da46b1027e 100644
+--- a/pkgs/by-name/bo/box2d/package.nix
++++ b/pkgs/by-name/bo/box2d/package.nix
+@@ -3,7 +3,7 @@
+   stdenv,
+   fetchFromGitHub,
+ 
 -  substituteAll,
 +  replaceVars,
-   lib,
-   perl,
-   flex,
-@@ -41,9 +41,11 @@ stdenv.mkDerivation rec {
+ 
+   # nativeBuildInputs
+   cmake,
+@@ -41,8 +41,7 @@ stdenv.mkDerivation (finalAttrs: {
  
    patches = [
-     # build tools with a build compiler
+     # prevent CMake from trying to download some libraries from the internet
 -    (substituteAll {
--      src = ./native-tools.patch;
-+    (replaceVars ./native-tools.patch {
-       cc_for_build = lib.getExe buildPackages.stdenv.cc;
-+      # patch context
-+      FIM_WANT_CUSTOM_HARDCODED_CONSOLEFONT_TRUE = null;
-+      HAVE_RUNNABLE_TESTS_TRUE = null;
-     })
-   ];
- 
+-      src = ./cmake_dont_fetch_enkits.patch;
++    (replaceVars ./cmake_dont_fetch_enkits.patch {
+       enkits_src = fetchFromGitHub {
+         owner = "dougbinks";
+         repo = "enkiTS";

@@ -1,13 +1,13 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "tebriel" <tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] gitlab: 17.9.3 -> 17.10.1
-Date: Tue, 01 Apr 2025 14:18:00 +0000
-Message-ID: <395180.c2769535050@nixpkgs.nixlore.dev>
-In-Reply-To: <395180@nixpkgs.nixlore.dev>
-References: <395180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rssguard: 4.8.1 -> 4.8.2
+Date: Tue, 01 Apr 2025 14:18:30 +0000
+Message-ID: <395164.c2769537430@nixpkgs.nixlore.dev>
+In-Reply-To: <395164@nixpkgs.nixlore.dev>
+References: <395164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395180#issuecomment-2769535050
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395164#issuecomment-2769537430
+X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,16 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395180`
+Command: `nixpkgs-review pr 395164`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
-  :white_check_mark: 6 packages built:
+  :white_check_mark: 1 package built:
 
-- gitaly
-- gitlab
-- gitlab-ee
-- gitlab-pages
-- gitlab-shell
-- gitlab-workhorse
+- rssguard

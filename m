@@ -1,50 +1,45 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] networkmanager: remove unused libsoup_2_4 dependency
-Date: Tue, 01 Apr 2025 21:53:34 +0000
-Message-ID: <395311@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] networkmanager: remove unused libsoup_2_4 dependency
+Date: Tue, 01 Apr 2025 21:53:35 +0000
+Message-ID: <395311.patch.3609928eec58@nixpkgs.nixlore.dev>
+In-Reply-To: <395311@nixpkgs.nixlore.dev>
+References: <395311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395311
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395311/commits/3609928eec5894d5a483a14f81346f53480619f9
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The libsoup dependency was replaced by curl upstream in the 1.8 release [1]. In adec41e57363cc179dae17921e7ee89c2efb4660 [2] the nix package was updated. However, the libsoup dependency was never dropped and is now unused. This does the drop, after 8 years of it not being used.
+The libsoup dependency was replaced by curl upstream in the 1.8 release [1].
+In adec41e57363cc179dae17921e7ee89c2efb4660 [2] the nix package was updated.
+However, the libsoup dependency was never dropped and is now unused.
+This does the drop, after 8 years of it not being used.
 
 [1] https://gitlab.freedesktop.org/NetworkManager/NetworkManager/-/blob/40ddff9cc9f8957ad5c66907c77640f7fccca9ab/NEWS#L1245
 [2] https://github.com/NixOS/nixpkgs/commit/adec41e57363cc179dae17921e7ee89c2efb4660
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/networkmanager/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395311
-base-commit: 81a323a355f4d136426278a0baa8c8232844724b
+diff --git a/pkgs/tools/networking/networkmanager/default.nix b/pkgs/tools/networking/networkmanager/default.nix
+index 926fe07da660..93414bacae42 100644
+--- a/pkgs/tools/networking/networkmanager/default.nix
++++ b/pkgs/tools/networking/networkmanager/default.nix
+@@ -28,7 +28,6 @@
+   openresolv,
+   libndp,
+   newt,
+-  libsoup_2_4,
+   ethtool,
+   gnused,
+   iputils,
+@@ -160,7 +159,6 @@ stdenv.mkDerivation (finalAttrs: {
+     modemmanager
+     readline
+     newt
+-    libsoup_2_4
+     jansson
+     dbus # used to get directory paths with pkg-config during configuration
+   ];

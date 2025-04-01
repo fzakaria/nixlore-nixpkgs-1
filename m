@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
-Date: Tue, 01 Apr 2025 12:03:11 +0000
-Message-ID: <394954.rc2022719672@nixpkgs.nixlore.dev>
-In-Reply-To: <394954.rc2022495431@nixpkgs.nixlore.dev>
-References: <394954@nixpkgs.nixlore.dev> <394954.rc2022495431@nixpkgs.nixlore.dev>
+Subject: Re: valgrind fails to build on macOS
+Date: Tue, 01 Apr 2025 12:06:38 +0000
+Message-ID: <394843.c2769142472@nixpkgs.nixlore.dev>
+In-Reply-To: <394843@nixpkgs.nixlore.dev>
+References: <394843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#discussion_r2022719672
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394843#issuecomment-2769142472
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/swh-objstorage/default.nix b/pkgs/development/python-modules/swh-objstorage/default.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +    aiohttp
-> +    azure-core
-> +    azure-storage-blob
-> +    fixtures
-> +    libcloud
-> +    postgresql
-> +    postgresqlTestHook
-> +    psycopg.optional-dependencies.pool
+As you can see from the error, Valgrind isn't a thing on recent versions of macOS... 
 
-Fixed.
+For `portfolio`, @kilianar @oyren @Shawn8901 do you plan to add Darwin support to the package?

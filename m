@@ -1,40 +1,15 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "OluchiTheAnalyst" <OluchiTheAnalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yt-dlp: 2025.3.27 -> 2025.3.31
-Date: Tue, 01 Apr 2025 08:01:29 +0000
-Message-ID: <395110.patch.4b8d970047a7@nixpkgs.nixlore.dev>
-In-Reply-To: <395110@nixpkgs.nixlore.dev>
-References: <395110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
+Date: Tue, 01 Apr 2025 08:04:22 +0000
+Message-ID: <395109.c2768526429@nixpkgs.nixlore.dev>
+In-Reply-To: <395109@nixpkgs.nixlore.dev>
+References: <395109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395110/commits/4b8d970047a705a59b735fdedc8cad38a089fd0b
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#issuecomment-2768526429
+X-GitHub-Login: OluchiTheAnalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2025.03.31
-Diff: https://github.com/yt-dlp/yt-dlp/compare/2025.03.27...2025.03.31
----
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 59b89a61cff1..00619fdb303c 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -17,13 +17,13 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2025.3.27";
-+  version = "2025.3.31";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-MMsHj4A7U5sqZlIcXshtMowH90rsqUQAaeWGGcKZzxU=";
-+    hash = "sha256-G/4OZg0acKCeJ7LVj5LjCx4uNizEh4KfL4JDRq5J+5E=";
-   };
- 
-   build-system = with python3Packages; [
+Hello, @eljamm this PR  has been restored and is ready for review

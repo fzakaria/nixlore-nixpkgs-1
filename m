@@ -1,25 +1,39 @@
-From: "cimm" <cimm@users.noreply.github.com>
+From: "Simon Schoeters" <b2282e9d-46e8-4ec4-946a-b6ad84078b1c@astil.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kgeotag: 1.7.0 -> 1.8.0
-Date: Tue, 01 Apr 2025 09:46:25 +0000
-Message-ID: <395131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kgeotag: 1.7.0 -> 1.8.0
+Date: Tue, 01 Apr 2025 09:46:26 +0000
+Message-ID: <395131.patch.be2fa6a4a04c@nixpkgs.nixlore.dev>
+In-Reply-To: <395131@nixpkgs.nixlore.dev>
+References: <395131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395131/commits/be2fa6a4a04cc0b13e4764172af34db8e2a43fc6
 X-GitHub-Login: cimm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This updates the KGeoTag package from version 1.7.0 to the latest 1.8.0, which was released on 2025-03-09. It's a simple version and hash update.
-
-meta.description for kgeotag is: Stand-alone photo geotagging program
-
-meta.homepage for kgeotag is: https://kgeotag.kde.org/
-
-meta.changelog for kgeotag is: https://invent.kde.org/graphics/kgeotag/-/blob/master/CHANGELOG.rst
-
-I updated the version number and hash, built the package on NixOS 24.11 and manually tested the application.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/395131
-base-commit: f20b220e17f0b15ec65c1e2002b75235eb21f30f
+ pkgs/by-name/kg/kgeotag/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/kg/kgeotag/package.nix b/pkgs/by-name/kg/kgeotag/package.nix
+index ab6174f8dd43..d1c98e27a163 100644
+--- a/pkgs/by-name/kg/kgeotag/package.nix
++++ b/pkgs/by-name/kg/kgeotag/package.nix
+@@ -9,14 +9,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "kgeotag";
+-  version = "1.7.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitLab {
+     domain = "invent.kde.org";
+     repo = "kgeotag";
+     owner = "graphics";
+     rev = "v${version}";
+-    hash = "sha256-/NYAR/18Dh+fphCBz/zFWj/xqEl28e77ZtV8LlcGyMI=";
++    hash = "sha256-3PEtwTGvyH5RFBWQ9LI7FNlet46JYiVp9w5VtVvB454=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,10 +1,12 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pyasn1-modules: 0.4.1 -> 0.4.2
-Date: Tue, 01 Apr 2025 21:22:48 +0000
-Message-ID: <395302@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pyasn1-modules: 0.4.1 -> 0.4.2
+Date: Tue, 01 Apr 2025 21:22:49 +0000
+Message-ID: <395302.patch.419d2d6231dc@nixpkgs.nixlore.dev>
+In-Reply-To: <395302@nixpkgs.nixlore.dev>
+References: <395302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395302
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395302/commits/419d2d6231dc569ba605b0ef37d081e6bea269ec
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,50 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/pyasn1/pyasn1-modules/compare/refs/tags/v0.4.1...v0.4.2
 
 Changelog: https://github.com/pyasn1/pyasn1-modules/releases/tag/v0.4.2
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyasn1-modules/default.nix    | 16 +++-------------
+ 1 file changed, 3 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395302
-base-commit: 7e5517d40f8eef6966c650fcfd9eeda8d09adf64
+diff --git a/pkgs/development/python-modules/pyasn1-modules/default.nix b/pkgs/development/python-modules/pyasn1-modules/default.nix
+index 32214d54a1a4..ff85c5d6b725 100644
+--- a/pkgs/development/python-modules/pyasn1-modules/default.nix
++++ b/pkgs/development/python-modules/pyasn1-modules/default.nix
+@@ -2,16 +2,15 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  fetchpatch,
+-  setuptools,
+   pyasn1,
+   pytestCheckHook,
+   pythonOlder,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pyasn1-modules";
+-  version = "0.4.1";
++  version = "0.4.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -20,18 +19,9 @@ buildPythonPackage rec {
+     owner = "pyasn1";
+     repo = "pyasn1-modules";
+     tag = "v${version}";
+-    hash = "sha256-7tCmhADC8LuswonL4QQ01/DD0RzeRLFJrsU49On4fqY=";
++    hash = "sha256-jpMIxQ4BJ7MY3cV276sVJv+3M/MMFKRIoL2m2QJFxRY=";
+   };
+ 
+-  patches = [
+-    # Stop using pyasn1.compat.octets, https://github.com/pyasn1/pyasn1-modules/pull/22
+-    (fetchpatch {
+-      name = "pyasn1-compat.patch";
+-      url = "https://github.com/pyasn1/pyasn1-modules/commit/079c176eb00ed7352c9696efa12a0577beeecd71.patch";
+-      hash = "sha256-k/7P0RnhK57BUFZFFBDyFvroFF9lhonNhD/XXNGoiMk=";
+-    })
+-  ];
+-
+   build-system = [ setuptools ];
+ 
+   dependencies = [ pyasn1 ];

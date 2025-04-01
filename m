@@ -1,43 +1,30 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdl3: 3.2.8 -> 3.2.10
-Date: Tue, 01 Apr 2025 17:03:08 +0000
-Message-ID: <395231.patch.0016ab4295ae@nixpkgs.nixlore.dev>
-In-Reply-To: <395231@nixpkgs.nixlore.dev>
-References: <395231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: add mapAttrsToListRecursive(Cond) function
+Date: Tue, 01 Apr 2025 17:05:46 +0000
+Message-ID: <395160.rc2023271082@nixpkgs.nixlore.dev>
+In-Reply-To: <395160.patch.e5ac84e29c4b@nixpkgs.nixlore.dev>
+References: <395160@nixpkgs.nixlore.dev> <395160.patch.e5ac84e29c4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395231/commits/0016ab4295ae67e3eb2b67305aed732c91822c3b
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395160#discussion_r2023271082
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/libsdl-org/SDL/releases/tag/release-3.2.10
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -1208,6 +1208,102 @@ rec {
+> [...]
+> +
+> +    `f`
+> +
+> +    : A function, given an attribute’s path and value, returns a new value.
+> +
+> +    `attrs`
+> +
+> +    : Attribute set to map over.
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
----
- pkgs/by-name/sd/sdl3/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/sd/sdl3/package.nix b/pkgs/by-name/sd/sdl3/package.nix
-index 24e2dad7946b..1093605f44c1 100644
---- a/pkgs/by-name/sd/sdl3/package.nix
-+++ b/pkgs/by-name/sd/sdl3/package.nix
-@@ -57,7 +57,7 @@ assert lib.assertMsg (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sdl3";
--  version = "3.2.8";
-+  version = "3.2.10";
- 
-   outputs = [
-     "lib"
-@@ -69,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "libsdl-org";
-     repo = "SDL";
-     tag = "release-${finalAttrs.version}";
--    hash = "sha256-BpNo8t0st8v2cTV2iSrjvjCPiDa26NwkWXgMGKFkeAQ=";
-+    hash = "sha256-SylXpHPT4Y/37UapfLScJJ/CGniNyK4UNVAWax+WiBo=";
-   };
- 
-   postPatch =
+```suggestion
+    : Value(s) to pass to `f` if they are not an attribute set that satisfies `pred`.
+```

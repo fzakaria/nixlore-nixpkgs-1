@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
-Date: Tue, 01 Apr 2025 15:30:27 +0000
-Message-ID: <394954.c2769768499@nixpkgs.nixlore.dev>
-In-Reply-To: <394954@nixpkgs.nixlore.dev>
-References: <394954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: 0.8.2 -> 0.8.2-unstable-2025-04-14
+Date: Tue, 01 Apr 2025 15:34:04 +0000
+Message-ID: <394720.c2769778519@nixpkgs.nixlore.dev>
+In-Reply-To: <394720@nixpkgs.nixlore.dev>
+References: <394720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#issuecomment-2769768499
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394720#issuecomment-2769778519
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,22 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 394954`
+Command: `nixpkgs-review pr 394720`
 
 ---
-### `x86_64-darwin`
+### `aarch64-darwin`
 
-  :white_check_mark: 12 packages built:
+  :x: 1 package failed to build:
 
-- python312Packages.plotille
-- python312Packages.plotille.dist
-- python312Packages.pytest-shared-session-scope
-- python312Packages.pytest-shared-session-scope.dist
-- python312Packages.swh-perfecthash
-- python312Packages.swh-perfecthash.dist
-- python313Packages.plotille
-- python313Packages.plotille.dist
-- python313Packages.pytest-shared-session-scope
-- python313Packages.pytest-shared-session-scope.dist
-- python313Packages.swh-perfecthash
-- python313Packages.swh-perfecthash.dist
+- quickwit

@@ -1,44 +1,221 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aider-chat: fix definition
-Date: Tue, 01 Apr 2025 07:50:30 +0000
-Message-ID: <395107@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aider-chat: fix definition
+Date: Tue, 01 Apr 2025 07:50:31 +0000
+Message-ID: <395107.patch.66bfee6a12f5@nixpkgs.nixlore.dev>
+In-Reply-To: <395107@nixpkgs.nixlore.dev>
+References: <395107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395107
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395107/commits/66bfee6a12f5ef72e4d57ce5c44426a48b26dfcf
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. Python package defined conventionally.
-
-Note: I don't really understand why this is a Python package. It looks like it is just an application, in which case it should go in pkgs/by-name.
-
-2. Python 3.12 explicitly requested in all-packages.nix. This is important when the default gets bumped.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/395107
-base-commit: 285944aa489a331da2253a1e86a62665061710a6
+ .../python-modules/aider-chat/default.nix     | 123 +++++++++++++++++-
+ pkgs/top-level/all-packages.nix               |  12 +-
+ 2 files changed, 122 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aider-chat/default.nix b/pkgs/development/python-modules/aider-chat/default.nix
+index 9995b8526247..5cd871b868d3 100644
+--- a/pkgs/development/python-modules/aider-chat/default.nix
++++ b/pkgs/development/python-modules/aider-chat/default.nix
+@@ -1,13 +1,117 @@
+ {
+   lib,
+   stdenv,
+-  python312,
++  buildPythonPackage,
+   fetchFromGitHub,
+   gitMinimal,
+   portaudio,
+   playwright-driver,
+   symlinkJoin,
+   nltk-data,
++  pythonOlder,
++  pythonAtLeast,
++  setuptools-scm,
++  aiohappyeyeballs,
++  aiohttp,
++  aiosignal,
++  annotated-types,
++  anyio,
++  attrs,
++  backoff,
++  beautifulsoup4,
++  certifi,
++  cffi,
++  charset-normalizer,
++  click,
++  configargparse,
++  diff-match-patch,
++  diskcache,
++  distro,
++  filelock,
++  flake8,
++  frozenlist,
++  fsspec,
++  gitdb,
++  gitpython,
++  grep-ast,
++  h11,
++  httpcore,
++  httpx,
++  huggingface-hub,
++  idna,
++  importlib-resources,
++  jinja2,
++  jiter,
++  json5,
++  jsonschema,
++  jsonschema-specifications,
++  litellm,
++  markdown-it-py,
++  markupsafe,
++  mccabe,
++  mdurl,
++  multidict,
++  networkx,
++  numpy,
++  openai,
++  packaging,
++  pathspec,
++  pexpect,
++  pillow,
++  prompt-toolkit,
++  psutil,
++  ptyprocess,
++  pycodestyle,
++  pycparser,
++  pydantic,
++  pydantic-core,
++  pydub,
++  pyflakes,
++  pygments,
++  pypandoc,
++  pyperclip,
++  python-dotenv,
++  pyyaml,
++  referencing,
++  regex,
++  requests,
++  rich,
++  rpds-py,
++  scipy,
++  smmap,
++  sniffio,
++  sounddevice,
++  socksio,
++  soundfile,
++  soupsieve,
++  tiktoken,
++  tokenizers,
++  tqdm,
++  tree-sitter,
++  tree-sitter-language-pack,
++  typing-extensions,
++  typing-inspection,
++  urllib3,
++  watchfiles,
++  wcwidth,
++  yarl,
++  zipp,
++  pip,
++  mixpanel,
++  monotonic,
++  posthog,
++  propcache,
++  python-dateutil,
++  pytestCheckHook,
++  greenlet,
++  playwright,
++  pyee,
++  streamlit,
++  llama-index-core,
++  llama-index-embeddings-huggingface,
++  torch,
++  nltk,
++  boto3,
+ }:
+ 
+ let
+@@ -19,13 +123,15 @@ let
+     ];
+   };
+ 
+-  python3 = python312;
+   version = "0.80.0";
+-  aider-chat = python3.pkgs.buildPythonPackage {
++  aider-chat = buildPythonPackage {
+     pname = "aider-chat";
+     inherit version;
+     pyproject = true;
+ 
++    # needs exactly Python 3.12
++    disabled = pythonOlder "3.12" || pythonAtLeast "3.13";
++
+     src = fetchFromGitHub {
+       owner = "Aider-AI";
+       repo = "aider";
+@@ -35,9 +141,9 @@ let
+ 
+     pythonRelaxDeps = true;
+ 
+-    build-system = with python3.pkgs; [ setuptools-scm ];
++    build-system = [ setuptools-scm ];
+ 
+-    dependencies = with python3.pkgs; [
++    dependencies = [
+       aiohappyeyeballs
+       aiohttp
+       aiosignal
+@@ -135,7 +241,10 @@ let
+ 
+     buildInputs = [ portaudio ];
+ 
+-    nativeCheckInputs = (with python3.pkgs; [ pytestCheckHook ]) ++ [ gitMinimal ];
++    nativeCheckInputs = [
++      pytestCheckHook
++      gitMinimal
++    ];
+ 
+     disabledTestPaths = [
+       # Tests require network access
+@@ -182,7 +291,7 @@ let
+       export AIDER_ANALYTICS="false"
+     '';
+ 
+-    optional-dependencies = with python3.pkgs; {
++    optional-dependencies = {
+       playwright = [
+         greenlet
+         playwright
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7bef38df1bed..9d428a4cc1eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -170,17 +170,17 @@ with pkgs;
+     } ../build-support/setup-hooks/add-bin-to-path.sh
+   ) { };
+ 
+-  aider-chat = with python3Packages; toPythonApplication aider-chat;
++  aider-chat = with python312Packages; toPythonApplication aider-chat;
+ 
+-  aider-chat-with-playwright = with python3Packages; toPythonApplication (aider-chat.withOptional { withPlaywright = true; });
++  aider-chat-with-playwright = with python312Packages; toPythonApplication (aider-chat.withOptional { withPlaywright = true; });
+ 
+-  aider-chat-with-browser = with python3Packages; toPythonApplication (aider-chat.withOptional { withBrowser = true; });
++  aider-chat-with-browser = with python312Packages; toPythonApplication (aider-chat.withOptional { withBrowser = true; });
+ 
+-  aider-chat-with-help = with python3Packages; toPythonApplication (aider-chat.withOptional { withHelp = true; });
++  aider-chat-with-help = with python312Packages; toPythonApplication (aider-chat.withOptional { withHelp = true; });
+ 
+-  aider-chat-with-bedrock = with python3Packages; toPythonApplication (aider-chat.withOptional { withBedrock = true; });
++  aider-chat-with-bedrock = with python312Packages; toPythonApplication (aider-chat.withOptional { withBedrock = true; });
+ 
+-  aider-chat-full = with python3Packages; toPythonApplication (aider-chat.withOptional { withAll = true; });
++  aider-chat-full = with python312Packages; toPythonApplication (aider-chat.withOptional { withAll = true; });
+ 
+   autoreconfHook = callPackage (
+     { makeSetupHook, autoconf, automake, gettext, libtool }:

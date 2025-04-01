@@ -1,16 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dash: 3.0.0 -> 3.0.2
-Date: Tue, 01 Apr 2025 06:10:29 +0000
-Message-ID: <393150.c2768232110@nixpkgs.nixlore.dev>
-In-Reply-To: <393150@nixpkgs.nixlore.dev>
-References: <393150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] capstone: 5.0.5 -> 5.0.6
+Date: Tue, 01 Apr 2025 07:57:17 +0000
+Message-ID: <393114.r2731820553@nixpkgs.nixlore.dev>
+In-Reply-To: <393114@nixpkgs.nixlore.dev>
+References: <393114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393150#issuecomment-2768232110
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393114#pullrequestreview-2731820553
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IIRC stringcase can be removed from deps
-will do when I can
+Approved.
+
+https://github.com/capstone-engine/capstone/compare/5.0.5...5.0.6 looks good
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

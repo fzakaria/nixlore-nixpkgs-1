@@ -1,15 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xeus: 3.2.0 -> 5.2.0
-Date: Mon, 31 Mar 2025 08:08:59 +0000
-Message-ID: <365702.closed.1743408539@nixpkgs.nixlore.dev>
-In-Reply-To: <365702@nixpkgs.nixlore.dev>
-References: <365702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-vm-tools: Fix PAM
+Date: Tue, 01 Apr 2025 10:20:31 +0000
+Message-ID: <365854.c2768889401@nixpkgs.nixlore.dev>
+In-Reply-To: <365854@nixpkgs.nixlore.dev>
+References: <365854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365702
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365854#issuecomment-2768889401
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Unfortunately I am not familiar with PAM either. 
+
+Pinging @LeSuisse @jtojnar .

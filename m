@@ -1,19 +1,17 @@
-From: "Flakebi" <Flakebi@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/kanidm: don't set RUST_LOG in systemd service
-Date: Tue, 01 Apr 2025 11:51:20 +0000
-Message-ID: <394964.r2732429448@nixpkgs.nixlore.dev>
-In-Reply-To: <394964@nixpkgs.nixlore.dev>
-References: <394964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove some unused patches files
+Date: Tue, 01 Apr 2025 11:58:24 +0000
+Message-ID: <394746.rc2022713079@nixpkgs.nixlore.dev>
+In-Reply-To: <394746.rc2022080576@nixpkgs.nixlore.dev>
+References: <394746@nixpkgs.nixlore.dev> <394746.rc2022080576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394964#pullrequestreview-2732429448
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394746#discussion_r2022713079
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vim/plugins/patches/aw-watcher-vim/program_paths.patch b/pkgs/applications/editors/vim/plugins/patches/aw-watcher-vim/program_paths.patch
 
-Sounds good to me, thanks
-
-Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>
+I am unsure too, because my script didn't caught it either :o

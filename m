@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
-Date: Tue, 01 Apr 2025 09:28:41 +0000
-Message-ID: <394954.rc2022497479@nixpkgs.nixlore.dev>
-In-Reply-To: <394954.rc2022495431@nixpkgs.nixlore.dev>
-References: <394954@nixpkgs.nixlore.dev> <394954.rc2022495431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scilab: 6.1.1 -> 2025.0.0
+Date: Tue, 01 Apr 2025 09:36:35 +0000
+Message-ID: <394823.c2768771940@nixpkgs.nixlore.dev>
+In-Reply-To: <394823@nixpkgs.nixlore.dev>
+References: <394823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#discussion_r2022497479
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394823#issuecomment-2768771940
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/swh-objstorage/default.nix b/pkgs/development/python-modules/swh-objstorage/default.nix
-> @@ -0,0 +1,112 @@
-> [...]
-> +    aiohttp
-> +    azure-core
-> +    azure-storage-blob
-> +    fixtures
-> +    libcloud
-> +    postgresql
-> +    postgresqlTestHook
-> +    psycopg.optional-dependencies.pool
+I had to unbreak the build in another PR by setting ` dontCheckForBrokenSymlinks = true;`, while we are waiting for a solution for the issues with latest version.
 
-Ooooh thank you !
+https://github.com/NixOS/nixpkgs/pull/395127

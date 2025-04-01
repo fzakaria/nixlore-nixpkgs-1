@@ -1,40 +1,30 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm: 10.7.0 -> 10.7.1
-Date: Tue, 01 Apr 2025 19:09:47 +0000
-Message-ID: <395230.c2770440199@nixpkgs.nixlore.dev>
-In-Reply-To: <395230@nixpkgs.nixlore.dev>
-References: <395230@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Arandr nondeterministic fix
+Date: Tue, 01 Apr 2025 19:09:55 +0000
+Message-ID: <395245.rc2023534750@nixpkgs.nixlore.dev>
+In-Reply-To: <395245.patch.0059372ab2b2@nixpkgs.nixlore.dev>
+References: <395245@nixpkgs.nixlore.dev> <395245.patch.0059372ab2b2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395230#issuecomment-2770440199
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395245#discussion_r2023534750
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ar/arandr/package.nix b/pkgs/by-name/ar/arandr/package.nix
+> @@ -16,11 +17,22 @@ buildPythonApplication rec {
+> [...]
+> +  #url = "https://christian.amsuess.com/tools/arandr/files/${pname}-${version}.tar.gz";
+> +  #hash = "sha256-5Mu+Npi7gSs5V3CHAXS+AJS7rrOREFqBH5X0LrGCrgI=";
+> +  #};
+> +
+> +  src = fetchFromGitLab {
+> +    owner = "arandr";
+> +    repo = "arandr";
+> +    rev = version;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395230`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- aonsoku
-- authelia
-- fedistar
-- homepage-dashboard
-- legcord
-- pnpm (pnpm_10)
-- renovate
-- teleport (teleport_17)
-- teleport.client (teleport_17.client)
-- teleport_16
-- teleport_16.client
-- vencord
-- vencord-web-extension
-- webcord-vencord
-- youtube-music
+Nit
+```suggestion
+    tag = version;
+```

@@ -1,36 +1,56 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fluent-bit: 3.2.9 -> 3.2.6
-Date: Tue, 01 Apr 2025 09:38:25 +0000
-Message-ID: <395128@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fluent-bit: 3.2.9 -> 3.2.6
+Date: Tue, 01 Apr 2025 09:38:26 +0000
+Message-ID: <395128.patch.1ff2c3305574@nixpkgs.nixlore.dev>
+In-Reply-To: <395128@nixpkgs.nixlore.dev>
+References: <395128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395128
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395128/commits/1ff2c3305574d1cebde5e6d1fedb3ec6280f4069
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fluent-bit 3.2.7, 3.2.8 and 3.2.9 are segfaulting when used in combination with the systemd input. Lets
+fluent-bit 3.2.7, 3.2.8 and 3.2.9 are segfaulting when
+used in combination with the systemd input. Lets
 revert to 3.2.6 for now.
 
 Upstream bug: https://github.com/fluent/fluent-bit/issues/10139
 
-Note that fluent-bit-3.2.7 fixes two high CVEs which we are now reintroducing. However they are only exploitable if you are using the OpenTelemetry input or the Prometheus Remote Write input.
+Note that fluent-bit-3.2.7 fixes two high CVEs which we are now
+reintroducing. However they are only exploitable if you are
+using the OpenTelemetry input or the Prometheus Remote Write input.
 
 OpenTelemetry input: [CVE-2024-50609](https://nvd.nist.gov/vuln/detail/CVE-2024-50609)
 Prometheus Remote Write input: [CVE-2024-50608](https://nvd.nist.gov/vuln/detail/CVE-2024-50608)
 
 The problem is as follows:
 
-3.2.7 started vendoring a copy of `libzstd` in tree and statically linking against it. Also, the fluent-bit binary exports the symbols of static libraries it links against.
+3.2.7 started vendoring a copy of `libzstd` in tree and statically
+linking against it. Also, the fluent-bit binary exports the symbols
+of static libraries it links against.
 
-This is a problem because `libzstd` gets `dlopen()`ed by `libsystemd` when enumerating the journal (as journal logs are zstd compressed). and `libzstd` in Nixpkgs is built with `-DZSTD_LEGACY_SUPPORT=0` which causes `struct ZSTD_DCtx` to be 16 bytes smaller than without this flag https://github.com/facebook/zstd/blob/dev/lib/decompress/zstd_decompress_internal.h#L183-L187
+This is a problem because `libzstd` gets `dlopen()`ed by `libsystemd`
+when enumerating the journal (as journal logs are zstd compressed). and `libzstd` in Nixpkgs is built
+with `-DZSTD_LEGACY_SUPPORT=0` which causes `struct ZSTD_DCtx` to be 16
+bytes smaller than without this flag https://github.com/facebook/zstd/blob/dev/lib/decompress/zstd_decompress_internal.h#L183-L187
 
-`libsystemd` calls [`sym_ZSTD_createDCtx()`](https://github.com/systemd/systemd/blob/1e79a2923364b65fc9f347884dd5b9b2087f6e32/src/basic/compress.c#L480) which calls the function pointer returned by `dlsym()` which is calling into the `libzstd` that comes with `nixpkgs` and thus allocates a struct that is 16 bytes smaller.
+`libsystemd` calls [`sym_ZSTD_createDCtx()`](https://github.com/systemd/systemd/blob/1e79a2923364b65fc9f347884dd5b9b2087f6e32/src/basic/compress.c#L480)
+which calls the function pointer returned by `dlsym()` which is calling into
+the `libzstd` that comes with `nixpkgs` and thus allocates a struct that is 16 bytes smaller.
 
-Later then `sym_ZSTD_freeDCtx()` is called. However because fluent-bit has `zstd` in its global symbol table, any functions that `sym_ZSTD_freeDCtx()` calls will be calls to the functions in the vendored fluent-bit version of the library which expects the larger struct. This then causes enough heap corruption to cause a segfault.
+Later then `sym_ZSTD_freeDCtx()` is called. However because fluent-bit
+has `zstd` in its global symbol table, any functions that `sym_ZSTD_freeDCtx()`
+calls will be calls to the functions in the vendored fluent-bit version of the library
+which expects the larger struct. This then causes enough heap corruption to cause
+a segfault.
 
-E.g. the subsequent calls to `ZSTD_clearDict(dctx)` and `ZSTD_customFree(dctx->inBuff)` in https://github.com/facebook/zstd/blob/dev/lib/decompress/zstd_decompress.c#L324 will be working on a struct that is 16 bytes smaller than the one that was allocated by `libsystemd` and will cause a segfault at some point and thus are probably modifying pieces of memory that they shouldn't
+E.g. the subsequent calls to `ZSTD_clearDict(dctx)` and `ZSTD_customFree(dctx->inBuff)`
+in https://github.com/facebook/zstd/blob/dev/lib/decompress/zstd_decompress.c#L324
+will be working on a struct that is 16 bytes smaller than the one that was allocated
+by `libsystemd` and will cause a segfault at some point and thus are probably modifying
+pieces of memory that they shouldn't
 
 	(gdb) bt
 	#0  0x00007f10e7e9916c in __pthread_kill_implementation () from /nix/store/rmy663w9p7xb202rcln4jjzmvivznmz8-glibc-2.40-66/lib/libc.so.6
@@ -57,37 +77,28 @@ E.g. the subsequent calls to `ZSTD_clearDict(dctx)` and `ZSTD_customFree(dctx->i
 
 Reverts 7310ab328b827beaf7ea2e296561487e6272bed5
 Reverts 4fbc6cf9c39450234c00ec87a4fdb0640d0a4f30
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/fluent-bit/package.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395128
-base-commit: f20b220e17f0b15ec65c1e2002b75235eb21f30f
+diff --git a/pkgs/by-name/fl/fluent-bit/package.nix b/pkgs/by-name/fl/fluent-bit/package.nix
+index 941a006b6161..52a06e4cda95 100644
+--- a/pkgs/by-name/fl/fluent-bit/package.nix
++++ b/pkgs/by-name/fl/fluent-bit/package.nix
+@@ -28,13 +28,14 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "fluent-bit";
+-  version = "3.2.9";
++  # FIXME: We are deliberately on 3.2.6 as 3.2.7 and above are causing segfaults (https://github.com/fluent/fluent-bit/issues/10139)
++  version = "3.2.6";
+ 
+   src = fetchFromGitHub {
+     owner = "fluent";
+     repo = "fluent-bit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-10L+w9SLfblE9Ok9lvZdU1i63NRtw/pT5ePk+zJwvHQ=";
++    hash = "sha256-S0sb954n17z+zrVNkYd6yiV01aNbOLJLOV+34PRkSXQ=";
+   };
+ 
+   # The source build documentation covers some dependencies and CMake options.

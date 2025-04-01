@@ -1,48 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
-Date: Tue, 01 Apr 2025 14:27:29 +0000
-Message-ID: <394954.c2769569991@nixpkgs.nixlore.dev>
-In-Reply-To: <394954@nixpkgs.nixlore.dev>
-References: <394954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic: escape variables in wrapper script
+Date: Tue, 01 Apr 2025 14:38:13 +0000
+Message-ID: <395005.rc2023000008@nixpkgs.nixlore.dev>
+In-Reply-To: <395005.patch.f6885105e954@nixpkgs.nixlore.dev>
+References: <395005@nixpkgs.nixlore.dev> <395005.patch.f6885105e954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#issuecomment-2769569991
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395005#discussion_r2023000008
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+> @@ -465,7 +465,7 @@ in
+>          # set same environment variables as the systemd service
+>          ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
+>            (lib.filterAttrs (n: v: v != null && n != "PATH"))
+> -          (lib.mapAttrsToList (n: v: "${n}=${v}"))
+> +          (lib.mapAttrsToList (n: v: "${n}=${lib.escapeShellArg "${v}"}"))
+>            (lib.concatStringsSep "\n")
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
+          lib.toShellVars
+```
 
-Command: `nixpkgs-review pr 394954`
-
----
-### `x86_64-darwin`
-
-  :x: 10 packages failed to build:
-
-- python312Packages.simpy
-- python312Packages.simpy.dist
-- python312Packages.swh-perfecthash
-- python312Packages.swh-perfecthash.dist
-- python312Packages.wsnsimpy
-- python312Packages.wsnsimpy.dist
-- python313Packages.simpy
-- python313Packages.simpy.dist
-- python313Packages.wsnsimpy
-- python313Packages.wsnsimpy.dist
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.plotille
-- python312Packages.plotille.dist
-- python312Packages.pytest-shared-session-scope
-- python312Packages.pytest-shared-session-scope.dist
-- python313Packages.plotille
-- python313Packages.plotille.dist
-- python313Packages.pytest-shared-session-scope
-- python313Packages.pytest-shared-session-scope.dist
-- python313Packages.swh-perfecthash
-- python313Packages.swh-perfecthash.dist
+Would `lib.toShellVars` work for this?

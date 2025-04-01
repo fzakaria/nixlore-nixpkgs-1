@@ -1,20 +1,15 @@
-From: "frederictobiasc" <frederictobiasc@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/archtika: fix module and package
-Date: Tue, 01 Apr 2025 19:59:06 +0000
-Message-ID: <392678.r2733916430@nixpkgs.nixlore.dev>
-In-Reply-To: <392678@nixpkgs.nixlore.dev>
-References: <392678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
+Date: Tue, 01 Apr 2025 21:21:19 +0000
+Message-ID: <392804.c2770713990@nixpkgs.nixlore.dev>
+In-Reply-To: <392804@nixpkgs.nixlore.dev>
+References: <392804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392678#pullrequestreview-2733916430
-X-GitHub-Login: frederictobiasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#issuecomment-2770713990
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-The update script also executes successfully.
-
-Reviewed-by: frederictobiasc <frederictobiasc@users.noreply.github.com>
+i think i might screw this up..

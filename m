@@ -1,56 +1,153 @@
-From: "Hyphastorm" <Hyphastorm@users.noreply.github.com>
+From: "Hyphastorm" <luke@hyphastorm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Add wfs-tools package
-Date: Tue, 01 Apr 2025 13:09:09 +0000
-Message-ID: <395173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] Add wfs-tools package
+Date: Tue, 01 Apr 2025 13:09:10 +0000
+Message-ID: <395173.patch.d9db649607a9@nixpkgs.nixlore.dev>
+In-Reply-To: <395173@nixpkgs.nixlore.dev>
+References: <395173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395173/commits/d9db649607a90cd6eb8098e539d032e3a7b2f438
 X-GitHub-Login: Hyphastorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the wfs-tools package, which provides tools for working with Wii U WFS filesystem. These tools are essential for developers and users who need to interact with Wii U filesystem images, allowing them to mount, extract, and modify WFS filesystems.
-
-The package includes:
-- wfs-fuse: Mount WFS filesystems using FUSE
-- wfs-extract: Extract files from WFS images
-- wfs-info: Get information about WFS images
-- wfs-reencryptor: Reencrypt WFS images
-- wfs-file-injector: Inject files into WFS images
-
-Homepage: https://github.com/koolkdev/wfs-tools
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0001-Add-wfs-tools-package.patch          | 21 ++++++++++
+ pkgs/tools/filesystems/wfs-tools/README.md    | 25 ++++++++++++
+ pkgs/tools/filesystems/wfs-tools/default.nix  | 40 +++++++++++++++++++
+ pkgs/tools/filesystems/wfs-tools/test.nix     | 16 ++++++++
+ 4 files changed, 102 insertions(+)
+ create mode 100644 pkgs/tools/filesystems/wfs-tools/0001-Add-wfs-tools-package.patch
+ create mode 100644 pkgs/tools/filesystems/wfs-tools/README.md
+ create mode 100644 pkgs/tools/filesystems/wfs-tools/default.nix
+ create mode 100644 pkgs/tools/filesystems/wfs-tools/test.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395173
-base-commit: 3ecdd5eb0ab44632c1380ba2d7937228652b525d
+diff --git a/pkgs/tools/filesystems/wfs-tools/0001-Add-wfs-tools-package.patch b/pkgs/tools/filesystems/wfs-tools/0001-Add-wfs-tools-package.patch
+new file mode 100644
+index 000000000000..e219b04b0d3e
+--- /dev/null
++++ b/pkgs/tools/filesystems/wfs-tools/0001-Add-wfs-tools-package.patch
+@@ -0,0 +1,21 @@
++From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
++From: Hyphastorm <hyphastormdev@gmail.com>
++Date: Mon, 1 Apr 2024 00:00:00 +0000
++Subject: [PATCH] Add wfs-tools package
++
++---
++ pkgs/top-level/all-packages.nix | 1 +
++ 1 file changed, 1 insertion(+)
++
++diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
++index 000000000000..000000000000 100644
++--- a/pkgs/top-level/all-packages.nix
+++++ b/pkgs/top-level/all-packages.nix
++@@ -1000,6 +1000,7 @@ with pkgs;
++   wfuzz = callPackage ../tools/security/wfuzz { };
++   wget = callPackage ../tools/networking/wget { };
++   wgetpaste = callPackage ../tools/networking/wgetpaste { };
+++  wfs-tools = callPackage ../tools/filesystems/wfs-tools { };
++   wg-quick = callPackage ../tools/networking/wireguard-tools { };
++   wg-dynamic = callPackage ../tools/networking/wg-dynamic { };
++   wg-manage = callPackage ../tools/networking/wg-manage { }; 
+\ No newline at end of file
+diff --git a/pkgs/tools/filesystems/wfs-tools/README.md b/pkgs/tools/filesystems/wfs-tools/README.md
+new file mode 100644
+index 000000000000..35ef6efedb86
+--- /dev/null
++++ b/pkgs/tools/filesystems/wfs-tools/README.md
+@@ -0,0 +1,25 @@
++# wfs-tools
++
++Tools for working with Wii U WFS filesystem.
++
++## Usage
++
++The package provides several tools:
++
++- `wfs-fuse`: Mount WFS filesystems using FUSE
++- `wfs-extract`: Extract files from WFS images
++- `wfs-info`: Get information about WFS images
++- `wfs-reencryptor`: Reencrypt WFS images
++- `wfs-file-injector`: Inject files into WFS images
++
++## Example
++
++To mount a WFS filesystem:
++
++```bash
++wfs-fuse <device_file> <mountpoint> [--type <file type>] [--otp <otp_path> [--seeprom <sseeprom_path>]]
++```
++
++## License
++
++MIT License
+\ No newline at end of file
+diff --git a/pkgs/tools/filesystems/wfs-tools/default.nix b/pkgs/tools/filesystems/wfs-tools/default.nix
+new file mode 100644
+index 000000000000..1b428114d14f
+--- /dev/null
++++ b/pkgs/tools/filesystems/wfs-tools/default.nix
+@@ -0,0 +1,40 @@
++{ lib, stdenv, fetchurl, makeWrapper, fuse, unzip }:
++
++stdenv.mkDerivation rec {
++  pname = "wfs-tools";
++  version = "1.2.3";
++
++  src = fetchurl {
++    url =
++      "https://github.com/koolkdev/wfs-tools/releases/download/v${version}/wfs-tools-v${version}-linux-x86-64.zip";
++    hash = "sha256-lISRaVl39tr7ZD2yLyFaQ/2iyr1WJsWiXsqfOSe1lBU=";
++  };
++
++  nativeBuildInputs = [ makeWrapper unzip ];
++
++  buildInputs = [ fuse ];
++
++  unpackPhase = ''
++    mkdir -p $out/bin
++    unzip $src -d $out/bin
++    chmod +x $out/bin/wfs-*
++  '';
++
++  installPhase = ''
++    # Wrap binaries with proper library paths
++    for binary in $out/bin/wfs-*; do
++      mv "$binary" "$binary.unwrapped"
++      makeWrapper "$binary.unwrapped" "$binary" \
++        --set LD_LIBRARY_PATH "${lib.makeLibraryPath [ fuse ]}" \
++        --suffix PATH : "${lib.makeBinPath [ fuse ]}"
++    done
++  '';
++
++  meta = with lib; {
++    description = "Tools for working with Wii U WFS filesystem";
++    homepage = "https://github.com/koolkdev/wfs-tools";
++    license = licenses.mit;
++    maintainers = with maintainers; [ Hyphastorm ];
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/tools/filesystems/wfs-tools/test.nix b/pkgs/tools/filesystems/wfs-tools/test.nix
+new file mode 100644
+index 000000000000..c0bc0e5d81b4
+--- /dev/null
++++ b/pkgs/tools/filesystems/wfs-tools/test.nix
+@@ -0,0 +1,16 @@
++{ lib, stdenv, wfs-tools }:
++
++stdenv.mkDerivation {
++  name = "wfs-tools-test";
++
++  buildCommand = ''
++    # Test that all binaries are present and executable
++    ${wfs-tools}/bin/wfs-fuse --help
++    ${wfs-tools}/bin/wfs-extract --help
++    ${wfs-tools}/bin/wfs-info --help
++    ${wfs-tools}/bin/wfs-reencryptor --help
++    ${wfs-tools}/bin/wfs-file-injector --help
++
++    touch $out
++  '';
++}

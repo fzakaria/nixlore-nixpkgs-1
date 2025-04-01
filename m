@@ -1,11 +1,11 @@
-From: "michaelfortunato" <michaelfortunato@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_fzf_0.60.3_=E2=86=92_0.61.0?=
-Date: Tue, 01 Apr 2025 04:05:05 +0000
-Message-ID: <395066@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python3Packages.polars_1.21.0_=E2=86=92_1.26.0?=
+Date: Tue, 01 Apr 2025 04:06:09 +0000
+Message-ID: <395067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395066
-X-GitHub-Login: michaelfortunato
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395067
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,23 +16,25 @@ Content-Transfer-Encoding: 8bit
 
 ### Package name
 
-fzf
+python3Packages.polars
 
 ### Upstream version
 
-0.61.0
+1.26.0
 
 ### Nixpkgs version
 
-0.60.3
+1.21.0
 
 ### Changelog
 
-_No response_
+https://github.com/pola-rs/polars/releases/tag/py-1.26.0
 
 ### Notify maintainers
 
-
+@happysalada 
+@SomeoneSerge 
+@GaetanLepage 
 
 ---
 
@@ -53,4 +55,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/395066
+GitHub: https://github.com/NixOS/nixpkgs/issues/395067

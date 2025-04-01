@@ -1,15 +1,17 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] judy: make build reproducible by removing timestamps from manpages and LC_UUID on macos
-Date: Tue, 01 Apr 2025 07:32:26 +0000
-Message-ID: <394620.c2768447770@nixpkgs.nixlore.dev>
-In-Reply-To: <394620@nixpkgs.nixlore.dev>
-References: <394620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 137.0b8 -> 137.0b10
+Date: Tue, 01 Apr 2025 07:33:58 +0000
+Message-ID: <394822.r2731754024@nixpkgs.nixlore.dev>
+In-Reply-To: <394822@nixpkgs.nixlore.dev>
+References: <394822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394620#issuecomment-2768447770
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394822#pullrequestreview-2731754024
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@drupol thank you, I'll look into the mac bit today, and if I have any issues I'll let you know
+Approved.
+
+Reviewed-by: rhendric <rhendric@users.noreply.github.com>

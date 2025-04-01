@@ -1,51 +1,37 @@
-From: "koolkdev" <koolkdev@gmail.com>
+From: "Hyphastorm" <Hyphastorm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 66/72] wfs-reencryptor: better progress printing (#63)
-Date: Tue, 01 Apr 2025 12:37:29 +0000
-Message-ID: <395161.patch.773c9ddbe87a@nixpkgs.nixlore.dev>
+Subject: [PATCH 67/72] Bump vcpkg from `3edabbe` to `efb1e74` (#61)
+Date: Tue, 01 Apr 2025 12:37:30 +0000
+Message-ID: <395161.patch.3ec70a97b32c@nixpkgs.nixlore.dev>
 In-Reply-To: <395161@nixpkgs.nixlore.dev>
 References: <395161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/773c9ddbe87a4b3c1d670a4ce80b4c4d9242bd44
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/3ec70a97b32ce37e59f1c477e9db98f4b0c2ddc6
 X-GitHub-Login: Hyphastorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- wfs-reencryptor/src/main.cpp | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+Bumps [vcpkg](https://github.com/microsoft/vcpkg) from `3edabbe` to `efb1e74`.
+- [Release notes](https://github.com/microsoft/vcpkg/releases)
+- [Commits](https://github.com/microsoft/vcpkg/compare/3edabbe1407e2d4d8ce5b78bab8abf42cc966d10...efb1e7436979a30c4d3e5ab2375fd8e2e461d541)
 
-diff --git a/wfs-reencryptor/src/main.cpp b/wfs-reencryptor/src/main.cpp
-index 7289ba2aeb7e..c931eb723e96 100644
---- a/wfs-reencryptor/src/main.cpp
-+++ b/wfs-reencryptor/src/main.cpp
-@@ -64,6 +64,7 @@ class ReencryptorBlocksDevice final : public BlocksDevice {
-   void Reencrypt(std::shared_ptr<BlocksDevice> output_device) {
-     auto total_bytes = bytes_count();
-     size_t bytes_so_far = 0;
-+    size_t blocks_so_far = 0;
-     for (const auto& [block_number, info] : blocks_) {
-       std::vector<std::byte> data(info.data_size, std::byte{0});
-       BlocksDevice::ReadBlock(block_number, info.size_in_blocks, data, {}, info.iv, info.encrypted,
-@@ -71,8 +72,10 @@ class ReencryptorBlocksDevice final : public BlocksDevice {
-       output_device->WriteBlock(block_number, info.size_in_blocks, data, {}, info.iv, info.encrypted,
-                                 /*recalculate_hash=*/false);
-       bytes_so_far += info.data_size;
--      std::print("Reencrypting: {: 6.2f}/{:.2f} GB [{:.2f}%]\r", static_cast<double>(bytes_so_far) / kBytesPerGB,
--                 static_cast<double>(total_bytes) / kBytesPerGB, static_cast<double>(bytes_so_far) / total_bytes * 100);
-+      blocks_so_far++;
-+      std::print("Reencrypting: {: 8}/{} blocks | {: 6.2f}/{:.2f} GB [{:.2f}%]\r", blocks_so_far, blocks_.size(),
-+                 static_cast<double>(bytes_so_far) / kBytesPerGB, static_cast<double>(total_bytes) / kBytesPerGB,
-+                 static_cast<double>(bytes_so_far) / total_bytes * 100);
-     }
-   }
- 
-@@ -284,6 +287,7 @@ int main(int argc, char* argv[]) {
-     std::println("");
-     std::println("Done!");
-   } catch (std::exception& e) {
-+    std::println("");
-     std::println(std::cerr, "Error: {}", e.what());
-     return 1;
-   }
+---
+updated-dependencies:
+- dependency-name: vcpkg
+  dependency-type: direct:production
+...
+
+Signed-off-by: dependabot[bot] <support@github.com>
+Co-authored-by: dependabot[bot] <49699333+dependabot[bot]@users.noreply.github.com>
+---
+ vcpkg | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/vcpkg b/vcpkg
+index 3edabbe1407e..efb1e7436979 160000
+--- a/vcpkg
++++ b/vcpkg
+@@ -1 +1 @@
+-Subproject commit 3edabbe1407e2d4d8ce5b78bab8abf42cc966d10
++Subproject commit efb1e7436979a30c4d3e5ab2375fd8e2e461d541

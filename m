@@ -1,26 +1,44 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/vmagent: 24.11 vmagent is json when it needs to be yaml
-Date: Tue, 01 Apr 2025 16:44:04 +0000
-Message-ID: <394736.c2769964685@nixpkgs.nixlore.dev>
-In-Reply-To: <394736@nixpkgs.nixlore.dev>
-References: <394736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
+Date: Tue, 01 Apr 2025 17:01:11 +0000
+Message-ID: <394954.c2770008802@nixpkgs.nixlore.dev>
+In-Reply-To: <394954@nixpkgs.nixlore.dev>
+References: <394954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394736#issuecomment-2769964685
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#issuecomment-2770008802
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It confuses me: can you double check your own  that you pass down via `scrape_config_files`?
+## `nixpkgs-review` result
 
-In the error it says that it can not unmarshal from the given srape_config_file `cannot unmarshal data from 'scrape_config_files' /run/credentials/vmagent.service/homeassistan...` (and then you cutted the rest of the error text).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Thus i have the feeling that the error is in one of your manually provided yaml files.
+Command: `nixpkgs-review pr 394954`
 
-About the json claim.
+---
+### `x86_64-darwin`
 
-As dotlambda already wrote, YAML 1.1 is a superset of JSON, thus all valid jsons should also be a valid yaml. 
+  :x: 4 packages failed to build:
 
-The `pkgs.format.yaml` also calls internally just `builtins.toJSON` (and then a formatter for yml files).
-The  change in unstable was just made because its more clear for the module maintainers then (and other developers), that vmagent actually reads a yaml file.
+- python312Packages.simpy
+- python312Packages.simpy.dist
+- python313Packages.simpy
+- python313Packages.simpy.dist
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.plotille
+- python312Packages.plotille.dist
+- python312Packages.pytest-shared-session-scope
+- python312Packages.pytest-shared-session-scope.dist
+- python312Packages.swh-perfecthash
+- python312Packages.swh-perfecthash.dist
+- python313Packages.plotille
+- python313Packages.plotille.dist
+- python313Packages.pytest-shared-session-scope
+- python313Packages.pytest-shared-session-scope.dist
+- python313Packages.swh-perfecthash
+- python313Packages.swh-perfecthash.dist

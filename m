@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: 3.10.0 -> 3.10.1
-Date: Tue, 01 Apr 2025 09:43:24 +0000
-Message-ID: <394976.c2768790479@nixpkgs.nixlore.dev>
-In-Reply-To: <394976@nixpkgs.nixlore.dev>
-References: <394976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netatalk: 4.1.2 -> 4.2.0
+Date: Tue, 01 Apr 2025 09:46:52 +0000
+Message-ID: <394933.rc2022526016@nixpkgs.nixlore.dev>
+In-Reply-To: <394933.rc2022191108@nixpkgs.nixlore.dev>
+References: <394933@nixpkgs.nixlore.dev> <394933.rc2022191108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394976#issuecomment-2768790479
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394933#discussion_r2022526016
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ne/netatalk/0000-no-install-under-usr-cupsd.patch b/pkgs/by-name/ne/netatalk/0000-no-install-under-usr-cupsd.patch
+> @@ -0,0 +1,29 @@
+> [...]
+> ++#    configure_file(
+> ++#        input: 'pap.in',
+> ++#        output: 'pap',
+> ++#        configuration: cdata,
+> ++#        install: true,
+> ++#        install_dir: cups_libdir / 'cups/backend',
+> ++#    )
+> ++#endif
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-394976-to-release-24.11 origin/release-24.11
-cd .worktree/backport-394976-to-release-24.11
-git switch --create backport-394976-to-release-24.11
-git cherry-pick -x 020e865b79339a405f162d1eab73a61f7b01c974
-```
+yep. Nix/NixOS is not FHS compliant. Everything is `/nix/store`-centric.

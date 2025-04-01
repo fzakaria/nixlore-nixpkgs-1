@@ -1,41 +1,51 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: How to resolve formatting-related conflicts
-Date: Tue, 01 Apr 2025 18:28:46 +0000
-Message-ID: <395247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] code-cursor: 0.47.8 -> 0.48.6
+Date: Tue, 01 Apr 2025 18:29:50 +0000
+Message-ID: <395248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395247
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395248
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With https://github.com/NixOS/nixpkgs/pull/380990 (and https://github.com/NixOS/nixpkgs/pull/395018 on the release branch), there will be a lot of merge conflicts related to formatting (see [the announcement](https://discourse.nixos.org/t/nix-formatting-team-full-nixpkgs-reformat/61867) for more context). Here are the options for resolving them more easily
+Version bump via package update script
 
-### Method 1: Auto-rebase script
+Note:
+1. "Failed to load keyboard layout" is a bug on the Cursor team's side, not ours.
+2. "Failed to create egl2 window" isn't affecting operation and may also be a bug in the app, not our packaging.
 
-You can use the new [auto-rebase script](https://github.com/NixOS/nixpkgs/tree/master/maintainers/scripts/auto-rebase). This takes some time to run (especially if you have a lot of commits in your PR), but should take care of rebasing the current branch while automatically resolving any merge conflicts caused by the full Nixpkgs reformat:
-```
-git fetch upstream
-maintainers/scripts/auto-rebase/run.sh upstream/master
-```
-### Method 2: `git mergetool`
+## Things done
 
-> [!warning]
-> This method has a bug (see https://github.com/NixOS/nixfmt/pull/291 for the fix, though it will take some time for it to be propagated) that can affect merge correctness. As such, it is not recommended right now. If you use it regardless, make sure to double-check the result for correctness.
-
-Instructions
-Nixfmt newly provides a mode usable by [`git mergetool`](https://git-scm.com/docs/git-mergetool) that is faster and more general than the above, and allows resolving almost all formatting-related conflicts automatically.
-There's [more extensive docs](https://github.com/NixOS/nixfmt?tab=readme-ov-file#git-mergetool), but the most basic way to use it is as follows:
-```
-# Run these once:
-git config mergetool.nixfmt.cmd 'nixfmt --mergetool "$BASE" "$LOCAL" "$REMOTE" "$MERGED"'
-git config mergetool.nixfmt.trustExitCode true
-
-# Run these to rebase:
-git rebase master
-git mergetool -t nixfmt .
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/395247
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395248
+base-commit: 02b2743b6a95c8c9aab0782e6166572ada51acc8

@@ -1,30 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocle: init at 0.8.0
-Date: Tue, 01 Apr 2025 13:56:20 +0000
-Message-ID: <395071.rc2022913222@nixpkgs.nixlore.dev>
-In-Reply-To: <395071.patch.3086bb9365b4@nixpkgs.nixlore.dev>
-References: <395071@nixpkgs.nixlore.dev> <395071.patch.3086bb9365b4@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
+Date: Tue, 01 Apr 2025 13:57:09 +0000
+Message-ID: <395063.c2769452641@nixpkgs.nixlore.dev>
+In-Reply-To: <395063@nixpkgs.nixlore.dev>
+References: <395063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395071#discussion_r2022913222
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2769452641
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monocle/package.nix b/pkgs/by-name/mo/monocle/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +    "--skip=datasets::rpki::validator::tests::test_list_asn"
-> +    "--skip=datasets::rpki::validator::tests::test_list_prefix"
-> +    "--skip=datasets::rpki::validator::tests::test_validation"
-> +  ];
-> +
-> +  meta = {
-> +    description = "See through all BGP data with a monocle";
-> +    homepage = "https://github.com/bgpkit/monocle";
-
-```suggestion
-    homepage = "https://github.com/bgpkit/monocle";
-    changelog = "https://github.com/bgpkit/monocle/releases/tag/v${finalAttrs.version}";
-```
+you'll also have to target this PR against staging. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging

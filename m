@@ -1,50 +1,57 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "Stefan Frijters" <sfrijters@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] itstool: fix cross, fix python warnings
-Date: Tue, 01 Apr 2025 11:25:16 +0000
-Message-ID: <395150@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] itstool: fix cross
+Date: Tue, 01 Apr 2025 11:25:17 +0000
+Message-ID: <395150.patch.30de8056910a@nixpkgs.nixlore.dev>
+In-Reply-To: <395150@nixpkgs.nixlore.dev>
+References: <395150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395150
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395150/commits/30de8056910aa858d6feb4b0fb436727c4941b61
 X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Attempting https://github.com/NixOS/nixpkgs/pull/341556 again.
-
-Tested on native `x86_64-linux`, also cross-compiled to `aarch64-linux` and copied to a Raspberry Pi 4.
-`nix path-info -r ./result` shows only `aarch64` in the closure when cross-compiling.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux + cross to aarch64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/it/itstool/package.nix | 17 +++++++++++------
+ 1 file changed, 11 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395150
-base-commit: 6408946263b4da469818682dbc5dd0e86024d729
+diff --git a/pkgs/by-name/it/itstool/package.nix b/pkgs/by-name/it/itstool/package.nix
+index 7ef080da6d19..d0c4869c6d84 100644
+--- a/pkgs/by-name/it/itstool/package.nix
++++ b/pkgs/by-name/it/itstool/package.nix
+@@ -3,6 +3,7 @@
+   lib,
+   fetchurl,
+   python3,
++  autoreconfHook,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -16,16 +17,20 @@ stdenv.mkDerivation rec {
+ 
+   strictDeps = true;
+ 
++  postPatch = ''
++    # Do not let autoconf find Python, but set it directly. This fixes cross-compilation.
++    substituteInPlace configure.ac \
++      --replace-fail 'AM_PATH_PYTHON([2.6])' "" \
++      --replace-fail 'AC_MSG_ERROR(Python module $py_module is needed to run this package)' ""
++    substituteInPlace itstool.in \
++      --replace-fail "@PYTHON@" "${python3.interpreter}"
++  '';
++
+   nativeBuildInputs = [
+-    python3
++    autoreconfHook
+     python3.pkgs.wrapPython
+   ];
+ 
+-  buildInputs = [
+-    python3
+-    python3.pkgs.libxml2
+-  ];
+-
+   pythonPath = [
+     python3.pkgs.libxml2
+   ];

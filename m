@@ -1,33 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/docling-serve: init
-Date: Tue, 01 Apr 2025 13:13:50 +0000
-Message-ID: <395098.c2769322503@nixpkgs.nixlore.dev>
-In-Reply-To: <395098@nixpkgs.nixlore.dev>
-References: <395098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gammastep: 2.0.9 -> 2.0.11
+Date: Tue, 01 Apr 2025 13:16:12 +0000
+Message-ID: <395106.r2732658574@nixpkgs.nixlore.dev>
+In-Reply-To: <395106@nixpkgs.nixlore.dev>
+References: <395106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395098#issuecomment-2769322503
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395106#pullrequestreview-2732658574
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Both the [upstream changes](https://gitlab.com/chinstrap/gammastep/-/compare/v2.0.9...v2.0.11) and the package outputs look good.
 
-Command: `nixpkgs-review pr 395098`
+The binaries can be run successfully on `aarch64-linux` and `x86_64-linux`.
 
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- docling (python312Packages.docling)
-- docling-serve (python312Packages.docling-serve)
-- docling-serve.dist (python312Packages.docling-serve.dist)
-- docling.dist (python312Packages.docling.dist)
-- python313Packages.docling
-- python313Packages.docling-serve
-- python313Packages.docling-serve.dist
-- python313Packages.docling.dist
+Reviewed-by: illdefined <illdefined@users.noreply.github.com>

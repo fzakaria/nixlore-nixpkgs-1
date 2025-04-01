@@ -1,87 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentelemetry-collector-builder: 0.122.1 -> 0.124.0
-Date: Tue, 01 Apr 2025 01:58:48 +0000
-Message-ID: <395056.patch.015fddc66371@nixpkgs.nixlore.dev>
-In-Reply-To: <395056@nixpkgs.nixlore.dev>
-References: <395056@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python3Packages.kornia-rs_0.1.2_=E2=86=92_0.1.8?=
+Date: Tue, 01 Apr 2025 02:03:25 +0000
+Message-ID: <395057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395056/commits/015fddc663712a1dd3c639409aad646aa6b42325
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395057
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/opentelemetry-collector/builder.nix   |  4 ++--
- .../misc/opentelemetry-collector/releases.nix  | 18 +++++++++---------
- 2 files changed, 11 insertions(+), 11 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/tools/misc/opentelemetry-collector/builder.nix b/pkgs/tools/misc/opentelemetry-collector/builder.nix
-index d74d17f335e5..0637e73a4211 100644
---- a/pkgs/tools/misc/opentelemetry-collector/builder.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/builder.nix
-@@ -7,13 +7,13 @@ buildGoModule rec {
-   pname = "ocb";
-   # Also update `pkgs/tools/misc/opentelemetry-collector/releases.nix`
-   # whenever that version changes.
--  version = "0.122.1";
-+  version = "0.124.0";
- 
-   src = fetchFromGitHub {
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector";
-     rev = "cmd/builder/v${version}";
--    hash = "sha256-nkle8jY8y/+/4H7pFvVTqX+iFxjvVKsYqm6Rx6nvdPQ=";
-+    hash = "sha256-CfqCMVObS1TUYO0DqNdqRSPS1cG0TiKvyBaHH57BPNw=";
-   };
- 
-   sourceRoot = "${src.name}/cmd/builder";
-diff --git a/pkgs/tools/misc/opentelemetry-collector/releases.nix b/pkgs/tools/misc/opentelemetry-collector/releases.nix
-index a4d8cc4a188b..dea4fe118699 100644
---- a/pkgs/tools/misc/opentelemetry-collector/releases.nix
-+++ b/pkgs/tools/misc/opentelemetry-collector/releases.nix
-@@ -26,7 +26,7 @@ let
-     owner = "open-telemetry";
-     repo = "opentelemetry-collector-releases";
-     rev = "v${version}";
--    hash = "sha256-VJ/lIvTXU8jbmoA0eONotxIwo9TT8MZbbu7hbO0PK7k=";
-+    hash = "sha256-/I6kYm/j2hO2OAZaWVIRYI1ejBTGMI3PzTjRLcmwziQ=";
-   };
- 
-   # Then from this src, we use the tool to generate some go code, including
-@@ -149,26 +149,26 @@ in
- lib.recurseIntoAttrs {
-   otelcol = mkDistribution {
-     name = "otelcol";
--    sourceHash = "sha256-faGOyieJ5uEXWIsQ2OD8fDVQbZxyKxqVxhS/eHhe1hI=";
--    vendorHash = "sha256-ACewGFHAa99Mu4xtn0vV8++im5CfqSuNT5w7A41lepE=";
-+    sourceHash = "sha256-XGQIHkRfCSdEnZlhodN38BKZGkgOPuUnxveG4yX0rMw=";
-+    vendorHash = "sha256-0i+eHVBwYvEKf4kXfyOuN/gEkDk2/5s7+3HQjYCtI94=";
-   };
- 
-   otelcol-contrib = mkDistribution {
-     name = "otelcol-contrib";
--    sourceHash = "sha256-NOvzp2izfSsNsvYV0/5bS1SDrqG2fYdKBHR82h7RiKU=";
--    vendorHash = "sha256-8sUQIe8RiHw8Mw9/CuxpEPyROY7eSKmBg5t4gKaU74w=";
-+    sourceHash = "sha256-87VmiafluGem4p5hRP+UmPuSJeXdXjZkubWzqhXtyJg=";
-+    vendorHash = "sha256-/qSXvt8oQ0C3V49an7TNUw0bcNVnXd5Qmz5oCRp+KTE=";
-     proxyVendor = true; # hash mismatch between linux and darwin
-   };
- 
-   otelcol-k8s = mkDistribution {
-     name = "otelcol-k8s";
--    sourceHash = "sha256-ACEi0YFMZvr64JAvjwZMQQTecFHx35jF8458lmUJq9Q=";
--    vendorHash = "sha256-pIOAKqR4LA/z5B8yESokHpdvHmXh75fc6D+uaHm1GSI=";
-+    sourceHash = "sha256-B5NbbQBIz3RZ/+jSxNhuY+zpfhHlg26cvUlMqlYXtq0=";
-+    vendorHash = "sha256-2dGNrsskrCh76bTMuPYcRH+bMl/sE+KVn2mOqcF2PeI=";
-   };
- 
-   otelcol-otlp = mkDistribution {
-     name = "otelcol-otlp";
--    sourceHash = "sha256-H9Um4qVTjW28L/FvgNRS7EUevZ9h60r+Xl8X4ktcXy4=";
--    vendorHash = "sha256-Cl+bdVF+rlcdiOskP0Nybo77asz1lVVp6EnSiJxLiKY=";
-+    sourceHash = "sha256-c83fzhC4XbvRHZ3XwXQgwsyW1TDiDs0T/bX3h53n2RE=";
-+    vendorHash = "sha256-QVNQFsaACvlByQWwpl2emSIrL+how78WtU51YJ2AvAU=";
-   };
- }
+- Unstable (25.05)
+
+### Package name
+
+python3Packages.kornia-rs
+
+### Upstream version
+
+0.1.8
+
+### Nixpkgs version
+
+0.1.2
+
+### Changelog
+
+https://github.com/kornia/kornia-rs/releases/tag/v0.1.8
+
+### Notify maintainers
+
+@chpatrick 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395057

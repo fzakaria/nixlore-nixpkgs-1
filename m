@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] containerlab: 0.66.0 -> 0.67.0
-Date: Tue, 01 Apr 2025 14:34:40 +0000
-Message-ID: <395194.patch.bf11382c0745@nixpkgs.nixlore.dev>
-In-Reply-To: <395194@nixpkgs.nixlore.dev>
-References: <395194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Sops + age plugin wrapper
+Date: Tue, 01 Apr 2025 14:34:51 +0000
+Message-ID: <395189.rc2022993391@nixpkgs.nixlore.dev>
+In-Reply-To: <395189.patch.5d9c67a8f791@nixpkgs.nixlore.dev>
+References: <395189@nixpkgs.nixlore.dev> <395189.patch.5d9c67a8f791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395194/commits/bf11382c07458803a25554579b4bfa6f60e8b804
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395189#discussion_r2022993391
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/containerlab/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/so/sops/package.nix b/pkgs/by-name/so/sops/package.nix
+> @@ -28,19 +32,34 @@ buildGoModule rec {
+> [...]
+> +  postInstall =
+> +    ''
+> +      installShellCompletion --cmd sops --bash ${./bash_autocomplete}
+> +      installShellCompletion --cmd sops --zsh ${./zsh_autocomplete}
+> +    ''
+> +    + (lib.optionalString (ageWithPlugins != null) ''
+> +      wrapProgram "$out/bin/sops" \
+> +          --prefix PATH : "${lib.makeBinPath [ ageWithPlugins ]}"
 
-diff --git a/pkgs/by-name/co/containerlab/package.nix b/pkgs/by-name/co/containerlab/package.nix
-index 818aa8d68cfc..8e80f0f9ed14 100644
---- a/pkgs/by-name/co/containerlab/package.nix
-+++ b/pkgs/by-name/co/containerlab/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "containerlab";
--  version = "0.66.0";
-+  version = "0.67.0";
- 
-   src = fetchFromGitHub {
-     owner = "srl-labs";
-     repo = "containerlab";
-     rev = "v${version}";
--    hash = "sha256-y3zmKS5jeVxJAe+TBu7eg7OeM27d0xbKuxR03WnibkE=";
-+    hash = "sha256-wTVGvaosHhQleRDytCdA1R4YKlzgGN4nWRZx6Ok+O3U=";
-   };
- 
--  vendorHash = "sha256-zRq9o+xOmb3C3BARS2Y2Cu5ioQKey/5MGu9HxYBxcsw=";
-+  vendorHash = "sha256-Bba2Lt43I9jKg6zWhXWE0yJsVx7SlQ2GmrK++cZ9TrM=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Are you sure this is correct? Afaik sops links against the age library and own't pick up this. We rather need the plugins in here. sops need them in PATH instead same way as age.

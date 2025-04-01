@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "karstx" <karstx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/docling-serve: init
-Date: Tue, 01 Apr 2025 12:20:04 +0000
-Message-ID: <395098.c2769176538@nixpkgs.nixlore.dev>
-In-Reply-To: <395098@nixpkgs.nixlore.dev>
-References: <395098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] q2pro: 0-unstable-2025-03-20 -> 0-unstable-2025-03-26
+Date: Tue, 01 Apr 2025 12:21:53 +0000
+Message-ID: <395133.c2769180900@nixpkgs.nixlore.dev>
+In-Reply-To: <395133@nixpkgs.nixlore.dev>
+References: <395133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395098#issuecomment-2769176538
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395133#issuecomment-2769180900
+X-GitHub-Login: karstx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,59 +16,32 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395098`
+Command: `nixpkgs-review pr 395133`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 1 package built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 8 packages built:
-
-- docling (python312Packages.docling)
-- docling-serve (python312Packages.docling-serve)
-- docling-serve.dist (python312Packages.docling-serve.dist)
-- docling.dist (python312Packages.docling.dist)
-- python313Packages.docling
-- python313Packages.docling-serve
-- python313Packages.docling-serve.dist
-- python313Packages.docling.dist
+- q2pro
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+  :white_check_mark: 1 package built:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+- q2pro
 
 ---
 ### `x86_64-darwin`
 
-  :x: 8 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- docling (python312Packages.docling)
-- docling-serve (python312Packages.docling-serve)
-- docling-serve.dist (python312Packages.docling-serve.dist)
-- docling.dist (python312Packages.docling.dist)
-- python313Packages.docling
-- python313Packages.docling-serve
-- python313Packages.docling-serve.dist
-- python313Packages.docling.dist
+- q2pro
 
 ---
 ### `aarch64-darwin`
 
-  :x: 8 packages failed to build:
+  :white_check_mark: 1 package built:
 
-- docling (python312Packages.docling)
-- docling-serve (python312Packages.docling-serve)
-- docling-serve.dist (python312Packages.docling-serve.dist)
-- docling.dist (python312Packages.docling.dist)
-- python313Packages.docling
-- python313Packages.docling-serve
-- python313Packages.docling-serve.dist
-- python313Packages.docling.dist
+- q2pro

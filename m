@@ -1,40 +1,61 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickwit: 0.8.2 -> 0.8.2-unstable-2025-04-14
-Date: Tue, 01 Apr 2025 15:36:26 +0000
-Message-ID: <394720.c2769785144@nixpkgs.nixlore.dev>
-In-Reply-To: <394720@nixpkgs.nixlore.dev>
-References: <394720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
+Date: Tue, 01 Apr 2025 15:45:26 +0000
+Message-ID: <394954.c2769819480@nixpkgs.nixlore.dev>
+In-Reply-To: <394954@nixpkgs.nixlore.dev>
+References: <394954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394720#issuecomment-2769785144
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#issuecomment-2769819480
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are 2 failing tests here.
-```
-quickwit> ---- rendezvous_hasher::tests::test_utils_sort_by_rendez_vous_hash stdout ----
-quickwit>
-quickwit> thread 'rendezvous_hasher::tests::test_utils_sort_by_rendez_vous_hash' panicked at quickwit-common/src/rendezvous_hasher.rs:67:9:
-quickwit> assertion `left == right` failed
-quickwit>   left: [127.0.0.1:10000, 127.0.0.3:10000, 127.0.0.2:10000, 127.0.0.4:10000]
-quickwit>  right: [127.0.0.1:10000, 127.0.0.2:10000, 127.0.0.3:10000, 127.0.0.4:10000]
-quickwit> note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-quickwit>
-quickwit> ---- rate_limiter::tests::test_rate_limiter_acquire stdout ----
-quickwit>
-quickwit> thread 'rate_limiter::tests::test_rate_limiter_acquire' panicked at quickwit-common/src/rate_limiter.rs:173:9:
-quickwit> assertion failed: !rate_limiter.acquire_bytes(ByteSize::kb(20))
-quickwit>
-quickwit>
-quickwit> failures:
-quickwit>     rate_limiter::tests::test_rate_limiter_acquire
-quickwit>     rendezvous_hasher::tests::test_utils_sort_by_rendez_vous_hash
-quickwit>
-quickwit> test result: FAILED. 81 passed; 2 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.51s
-```
+## `nixpkgs-review` result
 
-Can you have a look at these and determine if these tests have been disabled / fixed / are patchable etc.?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-The first failure [is reproduced on hydra](https://cache.nixos.org/log/6d3hv8ikc37v81zzwdghf3d01giwh5zk-quickwit-0.8.2.drv), but the second one seems new.
+Command: `nixpkgs-review pr 394954`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- python313Packages.swh-objstorage
+- python313Packages.swh-objstorage.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
+
+  :white_check_mark: 27 packages built:
+
+- python312Packages.plotille
+- python312Packages.plotille.dist
+- python312Packages.pytest-shared-session-scope
+- python312Packages.pytest-shared-session-scope.dist
+- python312Packages.swh-journal
+- python312Packages.swh-journal.dist
+- python312Packages.swh-objstorage
+- python312Packages.swh-objstorage.dist
+- python312Packages.swh-perfecthash
+- python312Packages.swh-perfecthash.dist
+- python312Packages.swh-scanner
+- python312Packages.swh-scanner.dist
+- python312Packages.swh-scheduler
+- python312Packages.swh-scheduler.dist
+- python312Packages.swh-storage
+- python312Packages.swh-storage.dist
+- python313Packages.plotille
+- python313Packages.plotille.dist
+- python313Packages.pytest-shared-session-scope
+- python313Packages.pytest-shared-session-scope.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
+- python313Packages.swh-perfecthash
+- python313Packages.swh-perfecthash.dist
+- python313Packages.swh-scanner
+- python313Packages.swh-scanner.dist
+- swh

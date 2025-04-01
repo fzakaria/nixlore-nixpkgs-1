@@ -1,42 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python3Packages.execnb: 0.1.11 -> 0.1.12
-Date: Tue, 01 Apr 2025 12:02:05 +0000
-Message-ID: <395156.patch.0cb548d6f6cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python3Packages.expandvars: 0.12.0 -> 1.0.0
+Date: Tue, 01 Apr 2025 12:02:06 +0000
+Message-ID: <395156.patch.31d3bd558447@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/0cb548d6f6ccc33cece41c92eb6d56f1f1135161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/31d3bd558447fa60db9dfd2003cd1f86d7a7e171
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fastai/execnb/releases/tag/0.1.12
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/execnb/default.nix | 4 ++--
+ pkgs/development/python-modules/expandvars/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/execnb/default.nix b/pkgs/development/python-modules/execnb/default.nix
-index 9633920074ac..6c6ed5b6b2ed 100644
---- a/pkgs/development/python-modules/execnb/default.nix
-+++ b/pkgs/development/python-modules/execnb/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/expandvars/default.nix b/pkgs/development/python-modules/expandvars/default.nix
+index b295a8c6640e..3a2c00137820 100644
+--- a/pkgs/development/python-modules/expandvars/default.nix
++++ b/pkgs/development/python-modules/expandvars/default.nix
+@@ -13,14 +13,14 @@
  
  buildPythonPackage rec {
-   pname = "execnb";
--  version = "0.1.11";
-+  version = "0.1.12";
-   pyproject = true;
+   pname = "expandvars";
+-  version = "0.12.0";
++  version = "1.0.0";
+   format = "pyproject";
  
    disabled = pythonOlder "3.6";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-67N2iK21Q0MAwlhnxpRLfKDFsAPLf1/az4nrff5M+Og=";
-+    hash = "sha256-ZZMoB4AI2un09nNVWKp9zkcJRMHH1lSYjcMp6d0p+d8=";
+-    hash = "sha256-fRrfpVcoz0tdgS7OPQh3A/rqlT4MChp4QV3p31Ak2EQ=";
++    hash = "sha256-8EBwuCYCZBhfgRQs2F5d+c7vcinoNsWEQwLEzPoAww0=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ hatchling ];

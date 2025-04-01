@@ -1,15 +1,32 @@
-From: "alois31" <alois31@users.noreply.github.com>
+From: "sehe" <sehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-scripts: just don't depend on Nix
-Date: Tue, 01 Apr 2025 13:05:49 +0000
-Message-ID: <395147.c2769297576@nixpkgs.nixlore.dev>
-In-Reply-To: <395147@nixpkgs.nixlore.dev>
-References: <395147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] roon-server: 2.47.1510 -> 2.48.1517
+Date: Tue, 01 Apr 2025 13:06:59 +0000
+Message-ID: <395171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395147#issuecomment-2769297576
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395171
+X-GitHub-Login: sehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So what exactly are we gaining here then? Unless we want to make only git-lfs optional and not the entirety of git.
+https://community.roonlabs.com/t/roon-2-48-build-1516-1517-and-arc-1-64-build-347-350-are-live/295727
+
+Attention to prior maintainers @lovesegfault @Ramblurr @SailorSnoW 
+
+## Things done
+
+Updated url and hash
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+- [X] Tested, as applicable:
+  - tested operation across ARC and Roon Remotes (Windows, Android, iOS)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395171
+base-commit: 3ecdd5eb0ab44632c1380ba2d7937228652b525d

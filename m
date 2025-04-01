@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
-Date: Tue, 01 Apr 2025 12:47:24 +0000
-Message-ID: <395063.c2769246570@nixpkgs.nixlore.dev>
-In-Reply-To: <395063@nixpkgs.nixlore.dev>
-References: <395063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.circuitbreaker: 2.1.0 -> 2.1.3
+Date: Tue, 01 Apr 2025 12:47:35 +0000
+Message-ID: <395093.merged.1743511655@nixpkgs.nixlore.dev>
+In-Reply-To: <395093@nixpkgs.nixlore.dev>
+References: <395093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2769246570
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395093
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gst_all_1.gst-plugins-bad
+Merged into master as 7716aa31336f3b460d581a2458e5314faa978423.

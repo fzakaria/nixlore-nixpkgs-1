@@ -1,30 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arma3-unix-launcher: 413-unstable-2025-02-10 -> 420
-Date: Tue, 01 Apr 2025 01:15:13 +0000
-Message-ID: <393893.r2730838068@nixpkgs.nixlore.dev>
-In-Reply-To: <393893@nixpkgs.nixlore.dev>
-References: <393893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.torch: build torch.distributed on darwin
+Date: Tue, 01 Apr 2025 02:50:14 +0000
+Message-ID: <393885.c2767917672@nixpkgs.nixlore.dev>
+In-Reply-To: <393885@nixpkgs.nixlore.dev>
+References: <393885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393893#pullrequestreview-2730838068
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393885#issuecomment-2767917672
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393893`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- arma3-unix-launcher
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Looks like at least `torchvision` fails to build now that includes are moved to `torch.dev`. Will have to take a separate look before this can be merged. :(

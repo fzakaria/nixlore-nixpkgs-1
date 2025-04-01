@@ -1,30 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.decora-wifi: init at 1.4
-Date: Tue, 01 Apr 2025 08:22:18 +0000
-Message-ID: <394560.rc2022386323@nixpkgs.nixlore.dev>
-In-Reply-To: <394560.patch.d56c66433cfb@nixpkgs.nixlore.dev>
-References: <394560@nixpkgs.nixlore.dev> <394560.patch.d56c66433cfb@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ocamlPackages.tsort: 2.1.0 -> 2.2.0
+Date: Tue, 01 Apr 2025 08:29:08 +0000
+Message-ID: <394710.r2731904226@nixpkgs.nixlore.dev>
+In-Reply-To: <394710@nixpkgs.nixlore.dev>
+References: <394710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394560#discussion_r2022386323
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394710#pullrequestreview-2731904226
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/decora-wifi/default.nix b/pkgs/development/python-modules/decora-wifi/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +  fetchPypi,
-> +  requests,
-> +  inflect,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "decora_wifi";
-> +  version = "1.4";
+Changes requested.
 
-```suggestion
-  version = "1.4";
-  pyproject = true;
-```
+Needs `alcotest` in `checkInputs`

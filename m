@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.rainbow-delimiters-nvim: unstable-2025-01-12 -> 0.8.0
-Date: Tue, 01 Apr 2025 12:27:18 +0000
-Message-ID: <380966.closed.1743510438@nixpkgs.nixlore.dev>
-In-Reply-To: <380966@nixpkgs.nixlore.dev>
-References: <380966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-rebuild-ng: add systemd-run to switch-to-configuration
+Date: Tue, 01 Apr 2025 15:39:46 +0000
+Message-ID: <380918.c2769796350@nixpkgs.nixlore.dev>
+In-Reply-To: <380918@nixpkgs.nixlore.dev>
+References: <380918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380966
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380918#issuecomment-2769796350
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+CC @Scrumplex @r-vdp want to merge this before the feature freeze for 25.05.

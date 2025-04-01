@@ -1,43 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.evosax: 0.1.6 -> 0.2.0
-Date: Tue, 01 Apr 2025 23:06:14 +0000
-Message-ID: <395323.c2770874833@nixpkgs.nixlore.dev>
-In-Reply-To: <395323@nixpkgs.nixlore.dev>
-References: <395323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Firefox: 136.0.3 -> 137.0; 128.8.1esr -> 128.9.0esr
+Date: Tue, 01 Apr 2025 23:20:26 +0000
+Message-ID: <395210.merged.1743549626@nixpkgs.nixlore.dev>
+In-Reply-To: <395210@nixpkgs.nixlore.dev>
+References: <395210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395323#issuecomment-2770874833
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395210
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395323`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.evosax
-- python312Packages.evosax.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.evosax
-- python312Packages.evosax.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- python312Packages.evosax
-- python312Packages.evosax.dist
+Merged into master as d237b5096be1c86268abd7eee920e37e3d4d77ea.

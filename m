@@ -1,19 +1,51 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "no-ej" <no-ej@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua-unstable: 0.15.0-rc.1 -> 0.15.0-rc.2
-Date: Tue, 01 Apr 2025 21:38:56 +0000
-Message-ID: <395254.r2734104321@nixpkgs.nixlore.dev>
-In-Reply-To: <395254@nixpkgs.nixlore.dev>
-References: <395254@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tor-browser_14.0.7_=E2=86=92_14.0.9?=
+Date: Tue, 01 Apr 2025 21:39:58 +0000
+Message-ID: <395307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395254#pullrequestreview-2734104321
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395307
+X-GitHub-Login: no-ej
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-LGTM
+- Stable (24.11)
 
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+### Package name
+
+tor-browser
+
+### Upstream version
+
+14.0.9
+
+### Nixpkgs version
+
+14.0.7
+
+### Changelog
+
+https://blog.torproject.org/new-release-tor-browser-1409/
+
+### Notify maintainers
+
+@felschr @panicgh @joachifm @hax404
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395307

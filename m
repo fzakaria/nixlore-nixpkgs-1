@@ -1,24 +1,20 @@
-From: "alliumm" <alliumm@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: escape variables in wrapper script
-Date: Tue, 01 Apr 2025 18:23:34 +0000
-Message-ID: <395005.rc2023470328@nixpkgs.nixlore.dev>
-In-Reply-To: <395005.rc2023000008@nixpkgs.nixlore.dev>
-References: <395005@nixpkgs.nixlore.dev> <395005.rc2023000008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kitty: 0.40.1->0.41.1
+Date: Tue, 01 Apr 2025 18:28:37 +0000
+Message-ID: <394677.c2770344283@nixpkgs.nixlore.dev>
+In-Reply-To: <394677@nixpkgs.nixlore.dev>
+References: <394677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395005#discussion_r2023470328
-X-GitHub-Login: alliumm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394677#issuecomment-2770344283
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-> @@ -465,7 +465,7 @@ in
->          # set same environment variables as the systemd service
->          ${lib.pipe config.systemd.services."restic-backups-${name}".environment [
->            (lib.filterAttrs (n: v: v != null && n != "PATH"))
-> -          (lib.mapAttrsToList (n: v: "${n}=${v}"))
-> +          (lib.mapAttrsToList (n: v: "${n}=${lib.escapeShellArg "${v}"}"))
->            (lib.concatStringsSep "\n")
+I'll be damned. 
 
-For now I'll just swap the map function to `n: v: lib.toShellVar n "${v}"` since that is more efficient.
+```
+test_fallback_font_not_last_resort (kitty_tests.fonts.Rendering.test_fallback_font_not_last_resort) ... FAIL
+       > test_font_rendering (kitty_tests.fonts.Rendering.test_font_rendering) ... make: *** [Makefile:16: test] Segmentation fault: 11
+```

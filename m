@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vpkedit: init at 4.4.2
-Date: Tue, 01 Apr 2025 06:31:03 +0000
-Message-ID: <391455.rc2022230298@nixpkgs.nixlore.dev>
+Date: Tue, 01 Apr 2025 06:32:34 +0000
+Message-ID: <391455.rc2022231791@nixpkgs.nixlore.dev>
 In-Reply-To: <391455.patch.7a8f7eaaef4b@nixpkgs.nixlore.dev>
 References: <391455@nixpkgs.nixlore.dev> <391455.patch.7a8f7eaaef4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391455#discussion_r2022230298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391455#discussion_r2022231791
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,20 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/vp/vpkedit/package.nix b/pkgs/by-name/vp/vpkedit/package.nix
 > @@ -0,0 +1,108 @@
 > [...]
-> +    ./patches/fix-miniz-cmake-dirs.patch
-> +  ];
 > +
-> +  postInstall = ''
-> +    substituteInPlace $out/share/applications/vpkedit.desktop \
-> +      --replace-fail "/opt/vpkedit/vpkedit" "vpkedit"
-> +    ln -sf "$out/lib/vpkedit/vpkedit" "$out/bin/vpkedit"
-> +    ln -sf "$out/lib/vpkedit/vpkeditcli" "$out/bin/vpkeditcli"
+> +  cmakeFlags = with finalAttrs; [
+> +    "-DCRYPTOPP_SOURCES=${cryptopp-src}"
+> +    "-DFETCHCONTENT_SOURCE_DIR_ZLIB=${zlib-src}"
+> +    "-DFETCHCONTENT_SOURCE_DIR_BZIP2=${bzip2-src}"
+> +    "-DFETCHCONTENT_SOURCE_DIR_LIBLZMA=${xz-src}"
+> +    "-DFETCHCONTENT_SOURCE_DIR_ZSTD=${zstd-src}"
+> +    "-DMZ_OPENSSL=ON"
 
-Why are those binaries being put in `$out/lib` in the first place?
+```suggestion
+    (lib.cmakeFeature "CRYPTOPP_SOURCES" "${cryptopp-src}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ZLIB" "${zlib-src}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_BZIP2" "${bzip2-src}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_LIBLZMA" "${xz-src}")
+    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_ZSTD" "${zstd-src}")
+    (lib.cmakeBool "MZ_OPENSSL" true)
+```

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lean4: 4.17.0 -> 4.18.0
-Date: Tue, 01 Apr 2025 08:08:05 +0000
-Message-ID: <395111.patch.e170677ba0bb@nixpkgs.nixlore.dev>
-In-Reply-To: <395111@nixpkgs.nixlore.dev>
-References: <395111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
+Date: Tue, 01 Apr 2025 08:11:40 +0000
+Message-ID: <395109.rc2022368974@nixpkgs.nixlore.dev>
+In-Reply-To: <395109@nixpkgs.nixlore.dev>
+References: <395109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395111/commits/e170677ba0bb430a6d38fec0c52016668cc200ce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#discussion_r2022368974
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lean4/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/doc/manual/development/writing-documentation.chapter.md b/nixos/doc/manual/development/writing-documentation.chapter.md
+> @@ -11,12 +11,12 @@ The sources of the [](#book-nixos-manual) are in the
+> [...]
+> -You can quickly validate your edits with `make`:
+> +You can quickly validate your edits with `devmode`:
+>  
+>  ```ShellSession
+>  $ cd /path/to/nixpkgs/nixos/doc/manual
+>  $ nix-shell
+> -nix-shell$ devmode
+> +[nix-shell:~]$ devmode
 
-diff --git a/pkgs/by-name/le/lean4/package.nix b/pkgs/by-name/le/lean4/package.nix
-index 34c035759cc5..a49ae08068ea 100644
---- a/pkgs/by-name/le/lean4/package.nix
-+++ b/pkgs/by-name/le/lean4/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lean4";
--  version = "4.17.0";
-+  version = "4.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "leanprover";
-     repo = "lean4";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-6oteAbCKhel0pRyFGqSDG03oDPQU5Y9dsPcujSG6sjo=";
-+    hash = "sha256-1hVcRO9RbVUgoKTUTFXBqJZwt50/aw/P9dxUdI7RpCc=";
-   };
- 
-   postPatch = ''
+This PR shouldn't touch the documentation. Could you drop the commit for this, please?

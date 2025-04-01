@@ -1,31 +1,38 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] jnv: use tag in fetchFromGitHub
-Date: Tue, 01 Apr 2025 20:00:01 +0000
-Message-ID: <395272.patch.a8300afe2dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] jnv: remove `with lib;`
+Date: Tue, 01 Apr 2025 20:00:02 +0000
+Message-ID: <395272.patch.c197699159fd@nixpkgs.nixlore.dev>
 In-Reply-To: <395272@nixpkgs.nixlore.dev>
 References: <395272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395272/commits/a8300afe2dbfe36d72f9089434b50f648375d327
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395272/commits/c197699159fd1ed3cd3be0cab664a67853c91952
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/jn/jnv/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/jn/jnv/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/jn/jnv/package.nix b/pkgs/by-name/jn/jnv/package.nix
-index 908956c6dc9a..a59702ed9ad7 100644
+index a59702ed9ad7..42b0d20bb625 100644
 --- a/pkgs/by-name/jn/jnv/package.nix
 +++ b/pkgs/by-name/jn/jnv/package.nix
-@@ -13,7 +13,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   src = fetchFromGitHub {
-     owner = "ynqa";
-     repo = "jnv";
--    rev = "v${finalAttrs.version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-HKZ+hF5Y7vTA4EODSAd9xYJHaipv5YukTl470ejPLtM=";
-   };
+@@ -28,12 +28,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     ]
+   );
  
+-  meta = with lib; {
++  meta = {
+     description = "Interactive JSON filter using jq";
+     mainProgram = "jnv";
+     homepage = "https://github.com/ynqa/jnv";
+-    license = with licenses; [ mit ];
+-    maintainers = with maintainers; [
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [
+       nealfennimore
+       nshalman
+     ];

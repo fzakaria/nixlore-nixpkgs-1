@@ -1,15 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] linuxPackages.rtl8821ce: 0-unstable-2025-03-12 -> 0-unstable-2025-03-31
-Date: Tue, 01 Apr 2025 04:43:17 +0000
-Message-ID: <395011.merged.1743482597@nixpkgs.nixlore.dev>
-In-Reply-To: <395011@nixpkgs.nixlore.dev>
-References: <395011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich: 1.130.3 -> 1.131.2
+Date: Tue, 01 Apr 2025 04:56:50 +0000
+Message-ID: <395004.c2768099184@nixpkgs.nixlore.dev>
+In-Reply-To: <395004@nixpkgs.nixlore.dev>
+References: <395004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395011
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395004#issuecomment-2768099184
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 0c64ccbbaca82f6840882b060c488a01e6e30b70.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395004`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- immich
+- immich-cli
+- immich-machine-learning
+- immich-machine-learning.dist

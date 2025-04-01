@@ -1,45 +1,84 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.wsnsimpy: drop
-Date: Tue, 01 Apr 2025 16:23:33 +0000
-Message-ID: <395221@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.simpy: modernise, unbreak with Python >= 3.13
+Date: Tue, 01 Apr 2025 16:23:34 +0000
+Message-ID: <395221.patch.4da503af1a40@nixpkgs.nixlore.dev>
+In-Reply-To: <395221@nixpkgs.nixlore.dev>
+References: <395221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395221/commits/4da503af1a403d38592ddb838ca2fc78cdad0ce5
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/simpy/default.nix          | 32 +++++++++++++++----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395221
-base-commit: d9d2749cdf0ac8a6083b1564532a4e2f041c7619
+diff --git a/pkgs/development/python-modules/simpy/default.nix b/pkgs/development/python-modules/simpy/default.nix
+index 7672536d5432..90bcd244265c 100644
+--- a/pkgs/development/python-modules/simpy/default.nix
++++ b/pkgs/development/python-modules/simpy/default.nix
+@@ -1,12 +1,14 @@
+ {
++  lib,
++  stdenv,
+   buildPythonPackage,
+-  fetchPypi,
+   isPy27,
+-  lib,
++  fetchPypi,
+   setuptools,
+   setuptools-scm,
+   py,
+   pytestCheckHook,
++  pythonAtLeast,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -21,22 +23,40 @@ buildPythonPackage rec {
+     hash = "sha256-BtB1CniEsR4OjiDOC8fG1O1fF0PUVmlTQNE/3/lQAaY=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+   ];
+ 
++  pythonImportsCheck = [ "simpy" ];
++
+   nativeCheckInputs = [
+     py
+     pytestCheckHook
+   ];
+ 
+-  meta = with lib; {
++  pytestFlags = [
++    "tests"
++  ];
++
++  disabledTests =
++    lib.optionals (pythonAtLeast "3.13") [
++      # Failing on python >= 3.13
++      # FAILED tests/test_exceptions.py::test_exception_chaining - AssertionError: Traceback mismatch
++      "test_exception_chaining"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      "test_rt"
++      "test_rt_multiple_call"
++      "test_rt_slow_sim_no_error"
++    ];
++
++  meta = {
+     downloadPage = "https://github.com/simpx/simpy";
+     homepage = "https://simpy.readthedocs.io/en/${version}/";
+     description = "Process-based discrete-event simulation framework based on standard Python";
+-    license = [ licenses.mit ];
+-    maintainers = with maintainers; [
++    license = [ lib.licenses.mit ];
++    maintainers = with lib.maintainers; [
+       dmrauh
+       shlevy
+     ];

@@ -1,199 +1,59 @@
-From: "Michael Hoang" <enzime@users.noreply.github.com>
+From: "Andrew15-5" <Andrew15-5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib/modules: add `class` to `specialArgs`
-Date: Tue, 01 Apr 2025 10:48:48 +0000
-Message-ID: <395141.patch.6de9039315c8@nixpkgs.nixlore.dev>
-In-Reply-To: <395141@nixpkgs.nixlore.dev>
-References: <395141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hyphen: add Russian dictionary, update readmeFileName values
+Date: Tue, 01 Apr 2025 10:50:17 +0000
+Message-ID: <395142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395141/commits/6de9039315c8798f9d56f0045cb454767775138b
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395142
+X-GitHub-Login: Andrew15-5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Johannes Kirschbauer <hsjobeki@gmail.com>
----
- lib/modules.nix                               |  1 +
- lib/tests/modules.sh                          | 12 +++++
- .../modules/assert-module-class-is-nixos.nix  |  3 ++
- lib/tests/modules/class-check.nix             |  5 +-
- lib/tests/modules/expose-module-class.nix     |  8 +++
- lib/tests/modules/polymorphic-module.nix      | 23 ++++++++
- lib/tests/modules/specialArgs-class.nix       | 54 +++++++++++++++++++
- 7 files changed, 105 insertions(+), 1 deletion(-)
- create mode 100644 lib/tests/modules/assert-module-class-is-nixos.nix
- create mode 100644 lib/tests/modules/expose-module-class.nix
- create mode 100644 lib/tests/modules/polymorphic-module.nix
- create mode 100644 lib/tests/modules/specialArgs-class.nix
+For some reason README file for Russian has different naming upstream, therefore `readmeFileName` for all languages was changed to accommodate both naming schemes. I'm not sure if there is a cleaner way to handle this, other than report it upstream and wait for patch to be merged. Also, is this an update to `hyphen` package or to `hyphenDicts`...dictionary of packages?
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 7716e855ebb2..290b9ce0b698 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -257,6 +257,7 @@ let
-                     config
-                     specialArgs
-                     ;
-+                  _class = class;
-                 }
-                 // specialArgs
-               );
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index 9df6e61797b7..d0f25c283dcb 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -681,6 +681,18 @@ checkConfigOutput '^true$' config.viaConfig ./mkDefinition.nix
- checkConfigOutput '^true$' config.mkMerge ./mkDefinition.nix
- checkConfigOutput '^true$' config.mkForce ./mkDefinition.nix
- 
-+# specialArgs._class
-+checkConfigOutput '"nixos"' config.nixos.config.foo ./specialArgs-class.nix
-+checkConfigOutput '"bar"' config.conditionalImportAsNixos.config.foo ./specialArgs-class.nix
-+checkConfigError 'attribute .*bar.* not found' config.conditionalImportAsNixos.config.bar ./specialArgs-class.nix
-+checkConfigError 'attribute .*foo.* not found' config.conditionalImportAsDarwin.config.foo ./specialArgs-class.nix
-+checkConfigOutput '"foo"' config.conditionalImportAsDarwin.config.bar ./specialArgs-class.nix
-+checkConfigOutput '"nixos"' config.sub.nixos.foo ./specialArgs-class.nix
-+checkConfigOutput '"bar"' config.sub.conditionalImportAsNixos.foo ./specialArgs-class.nix
-+checkConfigError 'attribute .*bar.* not found' config.sub.conditionalImportAsNixos.bar ./specialArgs-class.nix
-+checkConfigError 'attribute .*foo.* not found' config.sub.conditionalImportAsDarwin.foo ./specialArgs-class.nix
-+checkConfigOutput '"foo"' config.sub.conditionalImportAsDarwin.bar ./specialArgs-class.nix
-+
- cat <<EOF
- ====== module tests ======
- $pass Pass
-diff --git a/lib/tests/modules/assert-module-class-is-nixos.nix b/lib/tests/modules/assert-module-class-is-nixos.nix
-new file mode 100644
-index 000000000000..9efd296b4135
---- /dev/null
-+++ b/lib/tests/modules/assert-module-class-is-nixos.nix
-@@ -0,0 +1,3 @@
-+{ _class, ... }:
-+assert _class == "nixos";
-+{ }
-diff --git a/lib/tests/modules/class-check.nix b/lib/tests/modules/class-check.nix
-index 207f36315194..14c45263c96c 100644
---- a/lib/tests/modules/class-check.nix
-+++ b/lib/tests/modules/class-check.nix
-@@ -5,7 +5,9 @@
-       nixosOk = lib.mkOption {
-         type = lib.types.submoduleWith {
-           class = "nixos";
--          modules = [ ];
-+          modules = [
-+            ./assert-module-class-is-nixos.nix
-+          ];
-         };
-       };
-       # Same but will have bad definition
-@@ -45,6 +47,7 @@
-       class = "nixos";
-       modules = [
-         ./module-class-is-nixos.nix
-+        ./assert-module-class-is-nixos.nix
-       ];
-     };
- 
-diff --git a/lib/tests/modules/expose-module-class.nix b/lib/tests/modules/expose-module-class.nix
-new file mode 100644
-index 000000000000..f3b5147464d8
---- /dev/null
-+++ b/lib/tests/modules/expose-module-class.nix
-@@ -0,0 +1,8 @@
-+{ _class, lib, ... }:
-+{
-+  options = {
-+    foo = lib.mkOption {
-+      default = _class;
-+    };
-+  };
-+}
-diff --git a/lib/tests/modules/polymorphic-module.nix b/lib/tests/modules/polymorphic-module.nix
-new file mode 100644
-index 000000000000..ad11002035d0
---- /dev/null
-+++ b/lib/tests/modules/polymorphic-module.nix
-@@ -0,0 +1,23 @@
-+{ _class, lib, ... }:
-+let
-+  nixosModule =
-+    { ... }:
-+    {
-+      options.foo = lib.mkOption {
-+        default = "bar";
-+      };
-+    };
-+  darwinModule =
-+    { ... }:
-+    {
-+      options.bar = lib.mkOption {
-+        default = "foo";
-+      };
-+    };
-+in
-+{
-+  imports = [
-+    (lib.optionalAttrs (_class == "nixos") nixosModule)
-+    (lib.optionalAttrs (_class == "darwin") darwinModule)
-+  ];
-+}
-diff --git a/lib/tests/modules/specialArgs-class.nix b/lib/tests/modules/specialArgs-class.nix
-new file mode 100644
-index 000000000000..847496472eed
---- /dev/null
-+++ b/lib/tests/modules/specialArgs-class.nix
-@@ -0,0 +1,54 @@
-+{ lib, ... }:
-+{
-+  options = {
-+    sub = {
-+      nixos = lib.mkOption {
-+        type = lib.types.submoduleWith {
-+          class = "nixos";
-+          modules = [
-+            ./expose-module-class.nix
-+          ];
-+        };
-+        default = { };
-+      };
-+
-+      conditionalImportAsNixos = lib.mkOption {
-+        type = lib.types.submoduleWith {
-+          class = "nixos";
-+          modules = [
-+            ./polymorphic-module.nix
-+          ];
-+        };
-+        default = { };
-+      };
-+
-+      conditionalImportAsDarwin = lib.mkOption {
-+        type = lib.types.submoduleWith {
-+          class = "darwin";
-+          modules = [
-+            ./polymorphic-module.nix
-+          ];
-+        };
-+        default = { };
-+      };
-+    };
-+  };
-+  config = {
-+    _module.freeformType = lib.types.anything;
-+
-+    nixos = lib.evalModules {
-+      class = "nixos";
-+      modules = [ ./expose-module-class.nix ];
-+    };
-+
-+    conditionalImportAsNixos = lib.evalModules {
-+      class = "nixos";
-+      modules = [ ./polymorphic-module.nix ];
-+    };
-+
-+    conditionalImportAsDarwin = lib.evalModules {
-+      class = "darwin";
-+      modules = [ ./polymorphic-module.nix ];
-+    };
-+  };
-+}
+I've tested this with
+
+```nix
+        {
+          nixpkgs.overlays = let
+            pkgs = import inputs.ru-hyphen {inherit system;};
+          in [(_: _: {inherit (pkgs) hyphenDicts;})];
+        }
+```
+
+Cc @theCapypara
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395142
+base-commit: 7fcd3d30f2c9ddbce03616e9a523ec0dd29e165a

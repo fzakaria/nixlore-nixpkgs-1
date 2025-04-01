@@ -1,13 +1,13 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nix-prefetch-scripts: just don't depend on Nix
-Date: Tue, 01 Apr 2025 16:03:27 +0000
-Message-ID: <395147.rc2023158367@nixpkgs.nixlore.dev>
-In-Reply-To: <395147.patch.b6fb91950c34@nixpkgs.nixlore.dev>
-References: <395147@nixpkgs.nixlore.dev> <395147.patch.b6fb91950c34@nixpkgs.nixlore.dev>
+Date: Tue, 01 Apr 2025 16:04:27 +0000
+Message-ID: <395147.rc2023159839@nixpkgs.nixlore.dev>
+In-Reply-To: <395147.rc2023158367@nixpkgs.nixlore.dev>
+References: <395147@nixpkgs.nixlore.dev> <395147.rc2023158367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395147#discussion_r2023158367
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395147#discussion_r2023159839
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  # of nix-prefetch-git use fetchCargoVendor.
 > -  allowGitDependencies ? true,
 
-does this blow up the lix derivation lmao
+In the flake? Yes

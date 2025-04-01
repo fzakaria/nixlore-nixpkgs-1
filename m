@@ -1,19 +1,17 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Brother MFC-J4335DW driver
-Date: Tue, 01 Apr 2025 18:58:56 +0000
-Message-ID: <395055.c2770415104@nixpkgs.nixlore.dev>
-In-Reply-To: <395055@nixpkgs.nixlore.dev>
-References: <395055@nixpkgs.nixlore.dev>
+Subject: Re: nixfmt-tree: fails to format after overriding
+Date: Tue, 01 Apr 2025 19:15:09 +0000
+Message-ID: <395045.c2770451322@nixpkgs.nixlore.dev>
+In-Reply-To: <395045@nixpkgs.nixlore.dev>
+References: <395045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395055#issuecomment-2770415104
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395045#issuecomment-2770451322
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-my package works for the specific printer i have ... supporting your driver should be a similar effort as this:
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-https://github.com/NixOS/nixpkgs/pull/279265
-
-how much nix packaging do you know @WesleyAC  ?
+https://discourse.nixos.org/t/formatting-team-meeting-2025-04-01/62524/1

@@ -1,17 +1,40 @@
-From: "ribose-jeffreylau" <ribose-jeffreylau@users.noreply.github.com>
+From: "Liamolucko" <Liamolucko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sexpp: 0.9.1 -> 0.9.2
-Date: Tue, 01 Apr 2025 02:53:21 +0000
-Message-ID: <395039.r2730958502@nixpkgs.nixlore.dev>
-In-Reply-To: <395039@nixpkgs.nixlore.dev>
-References: <395039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bender: 0.28.1 -> 0.28.2
+Date: Tue, 01 Apr 2025 03:13:28 +0000
+Message-ID: <395006.c2767960008@nixpkgs.nixlore.dev>
+In-Reply-To: <395006@nixpkgs.nixlore.dev>
+References: <395006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395039#pullrequestreview-2730958502
-X-GitHub-Login: ribose-jeffreylau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395006#issuecomment-2767960008
+X-GitHub-Login: Liamolucko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ribose-jeffreylau <ribose-jeffreylau@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395006`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bender
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bender
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bender

@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: antlr4.runtime.cpp: incorrect INTERFACE_INCLUDE_DIRECTORIES when importing with cmake
-Date: Sun, 30 Mar 2025 20:57:45 +0000
-Message-ID: <379757.closed.1743368265@nixpkgs.nixlore.dev>
-In-Reply-To: <379757@nixpkgs.nixlore.dev>
-References: <379757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: check if ownership of datadir and config is correct
+Date: Tue, 01 Apr 2025 17:21:30 +0000
+Message-ID: <379581.c2770119419@nixpkgs.nixlore.dev>
+In-Reply-To: <379581@nixpkgs.nixlore.dev>
+References: <379581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379757
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379581#issuecomment-2770119419
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@makefu added an option to remove the safety belt :) 
+
+also cc @provokateurin @britter

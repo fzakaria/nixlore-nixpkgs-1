@@ -1,29 +1,40 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "malob" <malob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/attrsets: add mapAttrsToListRecursive(Cond) function
-Date: Tue, 01 Apr 2025 16:54:37 +0000
-Message-ID: <395160.rc2023231101@nixpkgs.nixlore.dev>
-In-Reply-To: <395160.patch.e5ac84e29c4b@nixpkgs.nixlore.dev>
-References: <395160@nixpkgs.nixlore.dev> <395160.patch.e5ac84e29c4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] claude-code: 0.2.56 -> 0.2.57
+Date: Tue, 01 Apr 2025 16:55:19 +0000
+Message-ID: <395178.c2769989565@nixpkgs.nixlore.dev>
+In-Reply-To: <395178@nixpkgs.nixlore.dev>
+References: <395178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395160#discussion_r2023231101
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395178#issuecomment-2769989565
+X-GitHub-Login: malob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -1208,6 +1208,102 @@ rec {
-> [...]
-> +
-> +    # Examples
-> +    :::{.example}
-> +    ## `lib.attrsets.mapAttrsToListRecursiveCond` usage example
-> +
-> +    Map potentially nested set of derivations to a list of their `name` attribute.
-> +    ```nix
-> +    mapAttrsRecursiveCond
+## `nixpkgs-review` result
 
-```suggestion
-    mapAttrsToListRecursiveCond
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395178`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- claude-code

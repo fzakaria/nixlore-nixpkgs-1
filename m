@@ -1,12 +1,12 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] c3c: 0.6.6 -> 0.7.0
-Date: Tue, 01 Apr 2025 20:24:14 +0000
-Message-ID: <394608.rc2023627484@nixpkgs.nixlore.dev>
+Date: Tue, 01 Apr 2025 20:25:10 +0000
+Message-ID: <394608.rc2023628651@nixpkgs.nixlore.dev>
 In-Reply-To: <394608.rc2021271355@nixpkgs.nixlore.dev>
 References: <394608@nixpkgs.nixlore.dev> <394608.rc2021271355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394608#discussion_r2023627484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394608#discussion_r2023628651
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      maintainers = with maintainers; [
 > +      luc65r
 
-And you would need to use the same attribute name `hucancode` here. Who are luc65r and vssukharev?
+Oh, I see they are upstream devs. `meta.maintainers` describes who is responsible for the nixpkgs package.

@@ -1,15 +1,15 @@
-From: "malob" <malob@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.openai: 1.68.2 -> 1.69.0
-Date: Tue, 01 Apr 2025 16:59:10 +0000
-Message-ID: <393799.c2769999643@nixpkgs.nixlore.dev>
-In-Reply-To: <393799@nixpkgs.nixlore.dev>
-References: <393799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] db-rest: 6.0.6 -> 6.1.0
+Date: Tue, 01 Apr 2025 17:50:45 +0000
+Message-ID: <393665.merged.1743529845@nixpkgs.nixlore.dev>
+In-Reply-To: <393665@nixpkgs.nixlore.dev>
+References: <393665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393799#issuecomment-2769999643
-X-GitHub-Login: malob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393665
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@happysalada, I think this is good merge.
+Merged into release-24.11 as 47ea4324f2cb1dadd52d095ec2010caaa9e20eb6.

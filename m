@@ -1,51 +1,51 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "yoyoyonono" <yoyoyonono@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_python3Packages.datafusion_40.1.0_=E2=86=92_46.?= =?utf-8?q?0.0?=
-Date: Tue, 01 Apr 2025 02:42:03 +0000
-Message-ID: <395061@nixpkgs.nixlore.dev>
+Subject: Package request: caesura
+Date: Tue, 01 Apr 2025 03:11:38 +0000
+Message-ID: <395062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395061
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395062
+X-GitHub-Login: yoyoyonono
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+### Describe the package
 
-- Unstable (25.05)
+ An all-in-one command line tool to transcode FLAC audio files and upload to gazelle based indexers/trackers. 
 
-### Package name
+### Upstream homepage
 
-python3Packages.datafusion
+https://crates.io/crates/caesura
 
-### Upstream version
+### Source URL
 
-46.0.0
+https://github.com/RogueOneEcho/caesura
 
-### Nixpkgs version
+### License
 
-40.1.0
+AGPL-3.0
 
-### Changelog
+### Platforms
 
-https://github.com/apache/datafusion-python/blob/09b929a65c27ce8c58563d4def8d79b426ae47e2/dev/changelog/46.0.0.md
+x86_64-linux
 
-### Notify maintainers
+### Additional context
 
-@cpcloud
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
+_No response_
 
 ### I assert that this issue is relevant for Nixpkgs
 
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-### Is this issue important to you?
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
 
 Add a :+1: [reaction] to [issues you find important].
 
@@ -53,4 +53,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/395061
+GitHub: https://github.com/NixOS/nixpkgs/issues/395062

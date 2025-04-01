@@ -1,49 +1,1303 @@
-From: "Hyphastorm" <Hyphastorm@users.noreply.github.com>
+From: "koolkdev" <koolkdev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/72] Add wfs-tools package
-Date: Tue, 01 Apr 2025 12:36:23 +0000
-Message-ID: <395161@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/72] init
+Date: Tue, 01 Apr 2025 12:36:24 +0000
+Message-ID: <395161.patch.b6ddef68b93f@nixpkgs.nixlore.dev>
+In-Reply-To: <395161@nixpkgs.nixlore.dev>
+References: <395161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/b6ddef68b93fc9425ae2d677bd638c7b6c73f8da
 X-GitHub-Login: Hyphastorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds the wfs-tools package, which provides tools for working with Wii U WFS filesystem. These tools are essential for developers and users who need to interact with Wii U filesystem images, allowing them to mount, extract, and modify WFS filesystems.
-
-The package includes:
-- wfs-fuse: Mount WFS filesystems using FUSE
-- wfs-extract: Extract files from WFS images
-- wfs-info: Get information about WFS images
-- wfs-reencryptor: Reencrypt WFS images
-- wfs-file-injector: Inject files into WFS images
-
-Homepage: https://github.com/koolkdev/wfs-tools
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/395161
-base-commit: e1007376d547dab1eb7e923f658b4024ba5b01d8
+ .clang-format                    |   1 +
+ .github/workflows/build.yml      |  28 +++
+ .gitignore                       | 303 +++++++++++++++++++++++++++++++
+ .gitmodules                      |   7 +
+ CMakeLists.txt                   |   9 +
+ CMakePresets.json                |  43 +++++
+ LICENSE                          |  21 +++
+ README.md                        | 126 +++++++++++++
+ vcpkg                            |   1 +
+ vcpkg.json                       |  12 ++
+ wfs-extract/CMakeLists.txt       |  26 +++
+ wfs-extract/src/main.cpp         | 145 +++++++++++++++
+ wfs-file-injector/CMakeLists.txt |  26 +++
+ wfs-file-injector/src/main.cpp   | 140 ++++++++++++++
+ wfs-fuse/CMakeLists.txt          |  17 ++
+ wfs-fuse/src/wfs-fuse.cpp        | 238 ++++++++++++++++++++++++
+ wfslib                           |   1 +
+ 17 files changed, 1144 insertions(+)
+ create mode 100644 .clang-format
+ create mode 100644 .github/workflows/build.yml
+ create mode 100644 .gitignore
+ create mode 100644 .gitmodules
+ create mode 100644 CMakeLists.txt
+ create mode 100644 CMakePresets.json
+ create mode 100644 LICENSE
+ create mode 100644 README.md
+ create mode 160000 vcpkg
+ create mode 100644 vcpkg.json
+ create mode 100644 wfs-extract/CMakeLists.txt
+ create mode 100644 wfs-extract/src/main.cpp
+ create mode 100644 wfs-file-injector/CMakeLists.txt
+ create mode 100644 wfs-file-injector/src/main.cpp
+ create mode 100644 wfs-fuse/CMakeLists.txt
+ create mode 100644 wfs-fuse/src/wfs-fuse.cpp
+ create mode 160000 wfslib
+
+diff --git a/.clang-format b/.clang-format
+new file mode 100644
+index 000000000000..b51a83849ed1
+--- /dev/null
++++ b/.clang-format
+@@ -0,0 +1 @@
++{BasedOnStyle: Chromium, ColumnLimit: 120}
+\ No newline at end of file
+diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
+new file mode 100644
+index 000000000000..730c5efcc149
+--- /dev/null
++++ b/.github/workflows/build.yml
+@@ -0,0 +1,28 @@
++name: Build
++
++on: [push, pull_request]
++
++jobs:
++  build:
++    strategy:
++      matrix:
++        platform: [ubuntu-latest, macos-latest, windows-latest]
++    runs-on: ${{matrix.platform}}
++
++    steps:
++    - uses: actions/checkout@v2
++      with:
++        submodules: 'true'
++
++    - uses: lukka/get-cmake@latest
++
++    - name: Run vcpkg
++      uses: lukka/run-vcpkg@v10
++
++    - name: Run cmake
++      uses: lukka/run-cmake@v10
++      with:
++        configurePreset: 'default'
++        buildPreset: 'release'
++
++
+diff --git a/.gitignore b/.gitignore
+new file mode 100644
+index 000000000000..40f2f74e7dab
+--- /dev/null
++++ b/.gitignore
+@@ -0,0 +1,303 @@
++############################################################
++# Visual Studio - Start
++############################################################
++
++## Ignore Visual Studio temporary files, build results, and
++## files generated by popular Visual Studio add-ons.
++
++# User-specific files
++*.suo
++*.user
++*.userosscache
++*.sln.docstates
++/vcpkg-configuration.json
++
++# fuzzing
++sync_dir*
++
++# User-specific files (MonoDevelop/Xamarin Studio)
++*.userprefs
++
++# Build results
++[Dd]ebug/
++[Dd]ebugPublic/
++[Rr]elease/
++[Rr]eleases/
++x64/
++x86/
++bld/
++[Bb]in/
++[Oo]bj/
++[Ll]og/
++# Ignore the executable
++/vcpkg
++/vcpkg.exe
++
++# Visual Studio 2015 cache/options directory
++.vs/
++# Uncomment if you have tasks that create the project's static files in wwwroot
++#wwwroot/
++
++# MSTest test Results
++[Tt]est[Rr]esult*/
++[Bb]uild[Ll]og.*
++
++# NUNIT
++*.VisualState.xml
++TestResult.xml
++
++# Build Results of an ATL Project
++[Dd]ebugPS/
++[Rr]eleasePS/
++dlldata.c
++
++# DNX
++project.lock.json
++project.fragment.lock.json
++artifacts/
++
++*_i.c
++*_p.c
++*_i.h
++*.ilk
++*.meta
++*.obj
++*.pch
++*.pdb
++*.pgc
++*.pgd
++*.rsp
++*.sbr
++*.tlb
++*.tli
++*.tlh
++*.tmp
++*.tmp_proj
++*.log
++*.vspscc
++*.vssscc
++.builds
++*.pidb
++*.svclog
++*.scc
++
++# Chutzpah Test files
++_Chutzpah*
++
++# Visual C++ cache files
++ipch/
++*.aps
++*.ncb
++*.opendb
++*.opensdf
++*.sdf
++*.cachefile
++*.VC.db
++*.VC.VC.opendb
++
++# Visual Studio profiler
++*.psess
++*.vsp
++*.vspx
++*.sap
++
++# TFS 2012 Local Workspace
++$tf/
++
++# Guidance Automation Toolkit
++*.gpState
++
++# ReSharper is a .NET coding add-in
++_ReSharper*/
++*.[Rr]e[Ss]harper
++*.DotSettings.user
++
++# JustCode is a .NET coding add-in
++.JustCode
++
++# TeamCity is a build add-in
++_TeamCity*
++
++# DotCover is a Code Coverage Tool
++*.dotCover
++
++# NCrunch
++_NCrunch_*
++.*crunch*.local.xml
++nCrunchTemp_*
++
++# MightyMoose
++*.mm.*
++AutoTest.Net/
++
++# Web workbench (sass)
++.sass-cache/
++
++# Installshield output folder
++[Ee]xpress/
++
++# DocProject is a documentation generator add-in
++DocProject/buildhelp/
++DocProject/Help/*.HxT
++DocProject/Help/*.HxC
++DocProject/Help/*.hhc
++DocProject/Help/*.hhk
++DocProject/Help/*.hhp
++DocProject/Help/Html2
++DocProject/Help/html
++
++# Click-Once directory
++publish/
++
++# Publish Web Output
++*.[Pp]ublish.xml
++*.azurePubxml
++# TODO: Comment the next line if you want to checkin your web deploy settings
++# but database connection strings (with potential passwords) will be unencrypted
++*.pubxml
++*.publishproj
++
++# Microsoft Azure Web App publish settings. Comment the next line if you want to
++# checkin your Azure Web App publish settings, but sensitive information contained
++# in these scripts will be unencrypted
++PublishScripts/
++
++# NuGet Packages
++*.nupkg
++# The packages folder can be ignored because of Package Restore
++**/packages/*
++# except build/, which is used as an MSBuild target.
++!**/packages/build/
++# Uncomment if necessary however generally it will be regenerated when needed
++#!**/packages/repositories.config
++# NuGet v3's project.json files produces more ignoreable files
++*.nuget.props
++*.nuget.targets
++
++# Microsoft Azure Build Output
++csx/
++*.build.csdef
++
++# Microsoft Azure Emulator
++ecf/
++rcf/
++
++# Windows Store app package directories and files
++AppPackages/
++BundleArtifacts/
++Package.StoreAssociation.xml
++_pkginfo.txt
++
++# Visual Studio cache files
++# files ending in .cache can be ignored
++*.[Cc]ache
++# but keep track of directories ending in .cache
++!*.[Cc]ache/
++
++# Others
++ClientBin/
++~$*
++*~
++*.dbmdl
++*.dbproj.schemaview
++*.pfx
++*.publishsettings
++node_modules/
++orleans.codegen.cs
++
++# Since there are multiple workflows, uncomment next line to ignore bower_components
++# (https://github.com/github/gitignore/pull/1529#issuecomment-104372622)
++#bower_components/
++
++# RIA/Silverlight projects
++Generated_Code/
++
++# Backup & report files from converting an old project file
++# to a newer Visual Studio version. Backup files are not needed,
++# because we have git ;-)
++_UpgradeReport_Files/
++Backup*/
++UpgradeLog*.XML
++UpgradeLog*.htm
++
++# SQL Server files
++*.mdf
++*.ldf
++
++# Business Intelligence projects
++*.rdl.data
++*.bim.layout
++*.bim_*.settings
++
++# Microsoft Fakes
++FakesAssemblies/
++
++# GhostDoc plugin setting file
++*.GhostDoc.xml
++
++# Node.js Tools for Visual Studio
++.ntvs_analysis.dat
++
++# Visual Studio 6 build log
++*.plg
++
++# Visual Studio 6 workspace options file
++*.opt
++
++# Visual Studio LightSwitch build output
++**/*.HTMLClient/GeneratedArtifacts
++**/*.DesktopClient/GeneratedArtifacts
++**/*.DesktopClient/ModelManifest.xml
++**/*.Server/GeneratedArtifacts
++**/*.Server/ModelManifest.xml
++_Pvt_Extensions
++
++# Paket dependency manager
++.paket/paket.exe
++paket-files/
++
++# FAKE - F# Make
++.fake/
++
++# JetBrains Rider
++.idea/
++*.sln.iml
++
++# CodeRush
++.cr/
++
++# Python Tools for Visual Studio (PTVS)
++__pycache__/
++*.pyc
++
++############################################################
++# Visual Studio - End
++############################################################
++
++
++############################################################
++# vcpkg - Start
++############################################################
++
++.vscode/
++*.code-workspace
++/build*/
++
++*.exe
++*.zip
++
++############################################################
++# vcpkg - End
++############################################################
++vcpkg.disable-metrics
++archives
++.DS_Store
++prefab/
++*.swp
++
++###################
++# Codespaces
++###################
++pythonenv3.8/
++.venv/
++
+diff --git a/.gitmodules b/.gitmodules
+new file mode 100644
+index 000000000000..d2742ba1fccd
+--- /dev/null
++++ b/.gitmodules
+@@ -0,0 +1,7 @@
++[submodule "vcpkg"]
++	path = vcpkg
++	url = https://github.com/microsoft/vcpkg.git
++[submodule "wfslib"]
++	path = wfslib
++	url = https://github.com/koolkdev/wfslib.git
++	branch = workflow-test
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+new file mode 100644
+index 000000000000..d2bfc20ebfcd
+--- /dev/null
++++ b/CMakeLists.txt
+@@ -0,0 +1,9 @@
++cmake_minimum_required (VERSION 3.19)
++
++project (wfs-tools)
++
++add_subdirectory(wfslib)
++
++add_subdirectory(wfs-extract)
++add_subdirectory(wfs-file-injector)
++#add_subdirectory(wfs-fuse)
+\ No newline at end of file
+diff --git a/CMakePresets.json b/CMakePresets.json
+new file mode 100644
+index 000000000000..cce56e69e07c
+--- /dev/null
++++ b/CMakePresets.json
+@@ -0,0 +1,43 @@
++{
++  "version": 3,
++  "cmakeMinimumRequired": {
++    "major": 3,
++    "minor": 19,
++    "patch": 0
++  },
++  "configurePresets": [
++    {
++      "name": "default",
++      "displayName": "Default Config",
++      "description": "Default build using Ninja Multi-Config generator",
++      "generator": "Ninja Multi-Config",
++      "toolchainFile": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake",
++      "binaryDir": "${sourceDir}/build/${presetName}",
++      "cacheVariables": {
++        "CMAKE_TOOLCHAIN_FILE": "${sourceDir}/vcpkg/scripts/buildsystems/vcpkg.cmake"
++      }
++    },
++    {
++      "name": "windows-static",
++      "inherits": ["default"],
++      "generator": "Ninja",
++      "cacheVariables": {
++        "VCPKG_TARGET_TRIPLET": "$env{VSCMD_ARG_TGT_ARCH}-windows-static",
++        "CMAKE_BUILD_TYPE": "Release",
++        "BUILD_STATIC_MSVC": "ON"
++      }
++    }
++  ],
++  "buildPresets": [
++    {
++      "name": "debug",
++      "configurePreset": "default",
++      "configuration": "Debug"
++    },
++    {
++      "name": "release",
++      "configurePreset": "default",
++      "configuration": "Release"
++    }
++  ]
++}
+\ No newline at end of file
+diff --git a/LICENSE b/LICENSE
+new file mode 100644
+index 000000000000..a2b7730ab2f9
+--- /dev/null
++++ b/LICENSE
+@@ -0,0 +1,21 @@
++MIT License
++
++Copyright (c) 2017 koolkdev
++
++Permission is hereby granted, free of charge, to any person obtaining a copy
++of this software and associated documentation files (the "Software"), to deal
++in the Software without restriction, including without limitation the rights
++to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
++copies of the Software, and to permit persons to whom the Software is
++furnished to do so, subject to the following conditions:
++
++The above copyright notice and this permission notice shall be included in all
++copies or substantial portions of the Software.
++
++THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
++IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
++FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
++AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
++LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
++OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
++SOFTWARE.
+diff --git a/README.md b/README.md
+new file mode 100644
+index 000000000000..33429a288b64
+--- /dev/null
++++ b/README.md
+@@ -0,0 +1,126 @@
++# WFS Tools
++WFS (WiiU File System) Tools based on [wfslib](https://github.com/koolkdev/wfslib)
++
++## Status
++![Build](https://github.com/koolkdev/wfs-tools/actions/workflows/build.yml/badge.svg)
++
++## Usage
++
++### wfs-extract
++```
++wfs-extract --help
++```
++```
++Usage: wfs-extract --input <input file> --output <output directory> --otp <opt path> [--seeprom <seeprom path>] [--mlc] [--usb] [--dump-path <directory to dump>] [--verbos]
++Allowed options:
++  --help                produce help message
++  --input arg           input file
++  --output arg          ouput directory
++  --otp arg             otp file
++  --seeprom arg         seeprom file (required if usb)
++  --dump-path arg (=/)  directory to dump (default: "/")
++  --mlc                 device is mlc (default: device is usb)
++  --usb                 device is usb
++  --verbos              verbos output
++```
++
++### wfs-file-injector
++Change the content of files in wfs image. The injected file size must be smaller than the allocated size on the disk.
++**WARNING: May corrupt the file system, Use at your own risk. Make sure to backup the wfs image.**
++```
++Usage: wfs-file-injector --image <wfs image> --inject-file <file to inject> --inject-path <file path in wfs> --otp <opt path> [--seeprom <seeprom path>] [--mlc] [--usb]
++Allowed options:
++  --help                produce help message
++  --image arg           wfs image file
++  --inject-file arg     file to inject
++  --inject-path arg     wfs file path to replace
++  --otp arg             otp file
++  --seeprom arg         seeprom file (required if usb)
++  --mlc                 device is mlc (default: device is usb)
++  --usb                 device is usb
++```
++
++### wfs-fuse (Linux only)
++```
++wfs-fuse --help
++```
++```
++usage: wfs-fuse <device_file> <mountpoint> --otp <otp_path> [--seeprom <seeprom_path>] [--usb] [--mlc] [fuse options]
++
++options:
++    --help|-h              print this help message
++    --otp <path>           otp file
++    --seeprom <path>       seeprom file (required if usb)
++    --usb                  device is usb (default)
++    --mlc                  device is mlc
++    -d   -o debug          enable debug output (implies -f)
++    -o default_permissions check access permission instead the operation system
++    -o allow_other         allow access to the mount for all users
++    -f                     foreground operation
++    -s                     disable multi-threaded operation
++
++```
++
++### Example
++#### Dump mlc from backup
++```
++wfs-extract --input mlc.full.img --output dump_dir --otp otp.bin --mlc
++```
++
++#### Dump USB device under Windows
++(Needed to be run with administrator previliges, so run from privileged command line)
++```
++wfs-extract --input \\.\PhysicalDrive3 --output dump_dir --otp otp.bin --seeprom seeprom.bin
++```
++You need to replace PhsyicalDrive3 with the correct device, you can figure it out with this PowerShell command
++```
++Get-WmiObject Win32_DiskDrive
++```
++
++#### Inject rom.zip
++
++```
++wfs-file-injector --image usb.img --inject-file rom.zip --inject-path /usr/title/00050000/101c3500/content/0010/rom.zip --otp otp.bin --seeprom seeprom.bin
++```
++
++#### Mount USB device in Linux
++```
++sudo wfs-fuse /dev/sdb /mnt --otp otp.bin --seeprom seeprom.bin -o default_permissions,allow_other
++```
++(Note: In MacOS you must provide "-o default_permissions,allow_other" argument for wfs-fuse)
++
++## Build
++Requirements:
++* C/C++ building environment
++* CMake 3.20+
++* Ninja
++
++To build:
++```
++git clone https://github.com/koolkdev/wfs-tools.git
++cd wfs-tools
++git submodule init
++git submodule update
++cmake --preset default
++cmake --build --preset release
++```
++
++### Windows:
++Visual Studio contains all the requirements for building
++You can just open the wfs-tools directory with Visual Studio and build the project
++
++### Linux
++```
++sudo apt-get install git g++ cmake ninja-build pkg-config libfuse-dev
++```
++
++### Mac OS X
++Install Xcode command line tools:
++```
++xcode-select --install
++```
++[Install Homebrew](https://brew.sh/)  
++```
++brew install cmake ninja pkg-config
++brew cask install osxfuse
++```
+diff --git a/vcpkg b/vcpkg
+new file mode 160000
+index 000000000000..abf52dd1adb4
+--- /dev/null
++++ b/vcpkg
+@@ -0,0 +1 @@
++Subproject commit abf52dd1adb482e21fb89d1125d4fed6b79dfc07
+diff --git a/vcpkg.json b/vcpkg.json
+new file mode 100644
+index 000000000000..4c6017a4f6f3
+--- /dev/null
++++ b/vcpkg.json
+@@ -0,0 +1,12 @@
++{
++  "name": "wfs-tools",
++  "version-string": "1.0.0",
++  "dependencies": [
++    "boost-endian",
++    "boost-format",
++    "boost-filesystem",
++    "boost-iostreams",
++    "boost-program-options",
++    "cryptopp"
++  ]
++}
+\ No newline at end of file
+diff --git a/wfs-extract/CMakeLists.txt b/wfs-extract/CMakeLists.txt
+new file mode 100644
+index 000000000000..14ac0090eea4
+--- /dev/null
++++ b/wfs-extract/CMakeLists.txt
+@@ -0,0 +1,26 @@
++project(wfs-extract VERSION 1.0.0 LANGUAGES CXX)
++
++add_executable(${PROJECT_NAME} src/main.cpp)
++
++target_compile_options(${PROJECT_NAME} PRIVATE
++  $<$<CXX_COMPILER_ID:MSVC>:/W4 /WX>
++  $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic -Werror>
++)
++
++if (BUILD_STATIC_MSVC)
++    set_property(TARGET ${PROJECT_NAME} PROPERTY
++        MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++endif()
++
++find_package(Boost 1.70.0 COMPONENTS filesystem program_options REQUIRED)
++get_property(wfs_include_dirs TARGET wfslib PROPERTY INCLUDE_DIRECTORIES)
++
++target_include_directories(${PROJECT_NAME} PRIVATE ${wfs_include_dirs})
++
++target_link_libraries(${PROJECT_NAME}
++    PRIVATE
++        wfslib
++        Boost::boost
++        Boost::filesystem
++        Boost::program_options
++)
+diff --git a/wfs-extract/src/main.cpp b/wfs-extract/src/main.cpp
+new file mode 100644
+index 000000000000..43046425106f
+--- /dev/null
++++ b/wfs-extract/src/main.cpp
+@@ -0,0 +1,145 @@
++/*
++ * Copyright (C) 2022 koolkdev
++ *
++ * This software may be modified and distributed under the terms
++ * of the MIT license.  See the LICENSE file for details.
++ */
++
++#include <boost/filesystem.hpp>
++#include <boost/program_options.hpp>
++#include <cstdio>
++#include <fstream>
++#include <iostream>
++#include <memory>
++#include <vector>
++
++#include <wfslib/wfslib.h>
++
++void dumpdir(const boost::filesystem::path& target,
++             const std::shared_ptr<Directory>& dir,
++             const boost::filesystem::path& path,
++             bool verbos) {
++  if (!boost::filesystem::exists(target / path)) {
++    if (!boost::filesystem::create_directories(target / path)) {
++      std::cerr << "Error: Failed to create directory " << (target / path) << std::endl;
++      return;
++    }
++  }
++  try {
++    for (auto item : *dir) {
++      boost::filesystem::path npath = path / item->GetRealName();
++      if (verbos)
++        std::cout << "Dumping " << npath << std::endl;
++      if (item->IsDirectory())
++        dumpdir(target, std::dynamic_pointer_cast<Directory>(item), npath, verbos);
++      else if (item->IsFile()) {
++        auto file = std::dynamic_pointer_cast<File>(item);
++        std::ofstream output_file((target / npath).string(), std::ios::binary | std::ios::out);
++        size_t to_read = file->GetSize();
++        File::stream stream(file);
++        std::vector<char> data(0x2000);
++        while (to_read > 0) {
++          stream.read(&*data.begin(), std::min(data.size(), to_read));
++          auto read = stream.gcount();
++          if (read <= 0) {
++            std::cerr << "Error: Failed to read " << npath << std::endl;
++            break;
++          }
++          output_file.write((char*)&*data.begin(), read);
++          to_read -= static_cast<size_t>(read);
++        }
++        output_file.close();
++      }
++    }
++  } catch (std::exception&) {
++    std::cerr << "Error: Failed to dump folder " << path << std::endl;
++  }
++}
++
++int main(int argc, char* argv[]) {
++  try {
++    boost::program_options::options_description desc("Allowed options");
++    std::string wfs_path;
++    desc.add_options()("help", "produce help message")("input", boost::program_options::value<std::string>(),
++                                                       "input file")(
++        "output", boost::program_options::value<std::string>(), "ouput directory")(
++        "otp", boost::program_options::value<std::string>(), "otp file")(
++        "seeprom", boost::program_options::value<std::string>(), "seeprom file (required if usb)")(
++        "dump-path", boost::program_options::value<std::string>(&wfs_path)->default_value("/"),
++        "directory to dump (default: \"/\")")("mlc", "device is mlc (default: device is usb)")("usb", "device is usb")(
++        "verbos", "verbos output");
++
++    boost::program_options::variables_map vm;
++    boost::program_options::store(boost::program_options::parse_command_line(argc, argv, desc), vm);
++    boost::program_options::notify(vm);
++
++    bool bad = false;
++    if (!vm.count("input")) {
++      std::cerr << "Missing input file (--input)" << std::endl;
++      bad = true;
++    }
++    if (!vm.count("output")) {
++      std::cerr << "Missing output directory (--output)" << std::endl;
++      bad = true;
++    }
++    if (!vm.count("otp")) {
++      std::cerr << "Missing otp file (--otp)" << std::endl;
++      bad = true;
++    }
++    if ((!vm.count("seeprom") && !vm.count("mlc"))) {
++      std::cerr << "Missing seeprom file (--seeprom)" << std::endl;
++      bad = true;
++    }
++    if (vm.count("mlc") + vm.count("usb") > 1) {
++      std::cerr << "Can't specify both --mlc and --usb" << std::endl;
++      bad = true;
++    }
++    if (vm.count("help") || bad) {
++      std::cout << "Usage: wfs-extract --input <input file> --output <output directory> --otp <opt path> [--seeprom "
++                   "<seeprom path>] [--mlc] [--usb] [--dump-path <directory to dump>] [--verbos]"
++                << std::endl;
++      std::cout << desc << "\n";
++      return 1;
++    }
++
++    std::vector<uint8_t> key;
++    std::unique_ptr<OTP> otp;
++    // open otp
++    try {
++      otp.reset(OTP::LoadFromFile(vm["otp"].as<std::string>()));
++    } catch (std::exception& e) {
++      std::cerr << "Failed to open OTP: " << e.what() << std::endl;
++      return 1;
++    }
++
++    if (vm.count("mlc")) {
++      // mlc
++      key = otp->GetMLCKey();
++    } else {
++      // usb
++      std::unique_ptr<SEEPROM> seeprom;
++      try {
++        seeprom.reset(SEEPROM::LoadFromFile(vm["seeprom"].as<std::string>()));
++      } catch (std::exception& e) {
++        std::cerr << "Failed to open SEEPROM: " << e.what() << std::endl;
++        return 1;
++      }
++      key = seeprom->GetUSBKey(*otp);
++    }
++    auto device = std::make_shared<FileDevice>(vm["input"].as<std::string>(), 9);
++    Wfs::DetectDeviceSectorSizeAndCount(device, key);
++    auto dir = Wfs(device, key).GetDirectory(vm["dump-path"].as<std::string>());
++    if (!dir) {
++      std::cerr << "Error: Didn't find directory " << vm["dump-path"].as<std::string>() << " in wfs" << std::endl;
++      return 1;
++    }
++    std::cout << "Dumping..." << std::endl;
++    dumpdir(boost::filesystem::path(vm["output"].as<std::string>()), dir, boost::filesystem::path(""),
++            !!vm.count("verbos"));
++    std::cout << "Done!" << std::endl;
++  } catch (std::exception& e) {
++    std::cerr << "Error: " << e.what() << std::endl;
++    return 1;
++  }
++  return 0;
++}
+\ No newline at end of file
+diff --git a/wfs-file-injector/CMakeLists.txt b/wfs-file-injector/CMakeLists.txt
+new file mode 100644
+index 000000000000..5606ced8c70e
+--- /dev/null
++++ b/wfs-file-injector/CMakeLists.txt
+@@ -0,0 +1,26 @@
++project(wfs-file-injector VERSION 1.0.0 LANGUAGES CXX)
++
++add_executable(${PROJECT_NAME} src/main.cpp)
++
++target_compile_options(${PROJECT_NAME} PRIVATE
++  $<$<CXX_COMPILER_ID:MSVC>:/W4 /WX>
++  $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic -Werror>
++)
++
++if (BUILD_STATIC_MSVC)
++    set_property(TARGET ${PROJECT_NAME} PROPERTY
++        MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
++endif()
++
++find_package(Boost 1.70.0 COMPONENTS filesystem program_options REQUIRED)
++get_property(wfs_include_dirs TARGET wfslib PROPERTY INCLUDE_DIRECTORIES)
++
++target_include_directories(${PROJECT_NAME} PRIVATE ${wfs_include_dirs})
++
++target_link_libraries(${PROJECT_NAME}
++    PRIVATE
++        wfslib
++        Boost::boost
++        Boost::filesystem
++        Boost::program_options
++)
+diff --git a/wfs-file-injector/src/main.cpp b/wfs-file-injector/src/main.cpp
+new file mode 100644
+index 000000000000..810faa75772b
+--- /dev/null
++++ b/wfs-file-injector/src/main.cpp
+@@ -0,0 +1,140 @@
++/*
++ * Copyright (C) 2022 koolkdev
++ *
++ * This software may be modified and distributed under the terms
++ * of the MIT license.  See the LICENSE file for details.
++ */
++
++#include <boost/filesystem.hpp>
++#include <boost/program_options.hpp>
++#include <cstdio>
++#include <fstream>
++#include <iostream>
++#include <memory>
++#include <vector>
++
++#include <wfslib/wfslib.h>
++
++int main(int argc, char* argv[]) {
++  try {
++    boost::program_options::options_description desc("Allowed options");
++    std::string wfs_path;
++    desc.add_options()("help", "produce help message")("image", boost::program_options::value<std::string>(),
++                                                       "wfs image file")(
++        "inject-file", boost::program_options::value<std::string>(), "file to inject")(
++        "inject-path", boost::program_options::value<std::string>(), "wfs file path to replace")(
++        "otp", boost::program_options::value<std::string>(), "otp file")(
++        "seeprom", boost::program_options::value<std::string>(), "seeprom file (required if usb)")(
++        "mlc", "device is mlc (default: device is usb)")("usb", "device is usb");
++
++    boost::program_options::variables_map vm;
++    boost::program_options::store(boost::program_options::parse_command_line(argc, argv, desc), vm);
++    boost::program_options::notify(vm);
++
++    bool bad = false;
++    if (!vm.count("image")) {
++      std::cerr << "Missing wfs image file (--image)" << std::endl;
++      bad = true;
++    }
++    if (!vm.count("inject-file")) {
++      std::cerr << "Missing file to inject (--inject-file)" << std::endl;
++      bad = true;
++    }
++    if (!vm.count("inject-path")) {
++      std::cerr << "Missing wfs file path (--inject-path)" << std::endl;
++      bad = true;
++    }
++    if (!vm.count("otp")) {
++      std::cerr << "Missing otp file (--otp)" << std::endl;
++      bad = true;
++    }
++    if ((!vm.count("seeprom") && !vm.count("mlc"))) {
++      std::cerr << "Missing seeprom file (--seeprom)" << std::endl;
++      bad = true;
++    }
++    if (vm.count("mlc") + vm.count("usb") > 1) {
++      std::cerr << "Can't specify both --mlc and --usb" << std::endl;
++      bad = true;
++    }
++    if (vm.count("help") || bad) {
++      std::cout << "Usage: wfs-file-injector --image <wfs image> --inject-file <file to inject> --inject-path <file "
++                   "path in wfs> --otp <opt path> [--seeprom <seeprom path>] [--mlc] [--usb]"
++                << std::endl;
++      std::cout << desc << "\n";
++      return 1;
++    }
++
++    std::vector<uint8_t> key;
++    std::unique_ptr<OTP> otp;
++    // open otp
++    try {
++      otp.reset(OTP::LoadFromFile(vm["otp"].as<std::string>()));
++    } catch (std::exception& e) {
++      std::cerr << "Failed to open OTP: " << e.what() << std::endl;
++      return 1;
++    }
++
++    if (vm.count("mlc")) {
++      // mlc
++      key = otp->GetMLCKey();
++    } else {
++      // usb
++      std::unique_ptr<SEEPROM> seeprom;
++      try {
++        seeprom.reset(SEEPROM::LoadFromFile(vm["seeprom"].as<std::string>()));
++      } catch (std::exception& e) {
++        std::cerr << "Failed to open SEEPROM: " << e.what() << std::endl;
++        return 1;
++      }
++      key = seeprom->GetUSBKey(*otp);
++    }
++    std::ifstream input_file(vm["inject-file"].as<std::string>(), std::ios::binary | std::ios::in);
++    if (input_file.fail()) {
++      std::cerr << "Failed to open file to inject" << std::endl;
++      return 1;
++    }
++    input_file.seekg(0, std::ios::end);
++    if (static_cast<uint64_t>(input_file.tellg()) > SIZE_MAX) {
++      std::cerr << "Error: File to inject too big" << std::endl;
++      return 1;
++    }
++    size_t file_size = static_cast<size_t>(input_file.tellg());
++    input_file.seekg(0, std::ios::beg);
++
++    auto device = std::make_shared<FileDevice>(vm["image"].as<std::string>(), 9, false);
++    Wfs::DetectDeviceSectorSizeAndCount(device, key);
++    auto file = Wfs(device, key).GetFile(vm["inject-path"].as<std::string>());
++    if (!file) {
++      std::cerr << "Error: Didn't find file " << vm["inject-path"].as<std::string>() << " in wfs" << std::endl;
++      return 1;
++    }
++    if (file_size > file->GetSizeOnDisk()) {
++      std::cerr << "Error: File to inject too big (wanted size: " << file_size
++                << " bytes, available size: " << file->GetSizeOnDisk() << ")" << std::endl;
++      return 1;
++    }
++    File::stream stream(file);
++    std::vector<char> data(0x2000);
++    size_t to_copy = file_size;
++    while (to_copy > 0) {
++      input_file.read((char*)&*data.begin(), std::min(data.size(), to_copy));
++      auto read = input_file.gcount();
++      if (read <= 0) {
++        std::cerr << "Error: Failed to read file to inject" << std::endl;
++        return 1;
++      }
++      stream.write(&*data.begin(), read);
++      to_copy -= static_cast<size_t>(read);
++    }
++    input_file.close();
++    stream.close();
++    if (file_size < file->GetSize()) {
++      file->Resize(file_size);
++    }
++    std::cout << "Done!" << std::endl;
++  } catch (std::exception& e) {
++    std::cerr << "Error: " << e.what() << std::endl;
++    return 1;
++  }
++  return 0;
++}
+\ No newline at end of file
+diff --git a/wfs-fuse/CMakeLists.txt b/wfs-fuse/CMakeLists.txt
+new file mode 100644
+index 000000000000..4c2c94112b94
+--- /dev/null
++++ b/wfs-fuse/CMakeLists.txt
+@@ -0,0 +1,17 @@
++project(wfs-fuse VERSION 1.0.0 LANGUAGES CXX)
++
++add_executable(wfs-fuse src/wfs-fuse.cpp)
++
++#target_compile_options(${PROJECT_NAME} PRIVATE
++#  $<$<CXX_COMPILER_ID:MSVC>:/W4 /WX>
++#  $<$<NOT:$<CXX_COMPILER_ID:MSVC>>:-Wall -Wextra -Wpedantic -Werror>
++#)
++
++get_property(wfs_include_dirs TARGET wfslib PROPERTY INCLUDE_DIRECTORIES)
++
++target_include_directories(wfs-fuse PRIVATE ${wfs_include_dirs})
++
++target_link_libraries(wfs-fuse
++    PRIVATE
++        wfslib
++)
+diff --git a/wfs-fuse/src/wfs-fuse.cpp b/wfs-fuse/src/wfs-fuse.cpp
+new file mode 100644
+index 000000000000..995fe6a1ea39
+--- /dev/null
++++ b/wfs-fuse/src/wfs-fuse.cpp
+@@ -0,0 +1,238 @@
++#define FUSE_USE_VERSION 31
++
++#include <assert.h>
++#include <errno.h>
++#include <fcntl.h>
++#include <fuse.h>
++#include <stddef.h>
++#include <stdio.h>
++#include <string.h>
++#include <wfslib/wfslib.h>
++#include <mutex>
++#include <string>
++
++static std::shared_ptr<Wfs> wfs;
++
++struct locked_stream {
++  std::unique_ptr<File::stream> stream;
++  std::mutex lock;
++};
++
++static int wfs_getattr(const char* path, struct stat* stbuf) {
++  memset(stbuf, 0, sizeof(struct stat));
++
++  auto item = wfs->GetObject(path);
++  if (!item)
++    return -ENOENT;
++  if (item->IsDirectory()) {
++    stbuf->st_mode = S_IFDIR | 0755;
++    stbuf->st_nlink = 2 + std::dynamic_pointer_cast<Directory>(item)->GetItemsCount();
++  } else if (item->IsLink()) {
++    stbuf->st_mode = S_IFLNK | 0777;
++    stbuf->st_nlink = 1;
++    stbuf->st_size = 0;  // TODO
++  } else if (item->IsFile()) {
++    stbuf->st_mode = S_IFREG | 0444;
++    stbuf->st_nlink = 1;
++    stbuf->st_size = std::dynamic_pointer_cast<File>(item)->GetSize();
++  } else {
++    // Should not happen
++    return -ENOENT;
++  }
++
++  return 0;
++}
++
++static int wfs_readdir(const char* path, void* buf, fuse_fill_dir_t filler, off_t offset, struct fuse_file_info* fi) {
++  (void)offset;
++  (void)fi;
++
++  auto item = wfs->GetObject(path);
++  if (!item || !item->IsDirectory())
++    return -ENOENT;
++
++  filler(buf, ".", NULL, 0);
++  filler(buf, "..", NULL, 0);
++
++  for (auto subitem : *std::dynamic_pointer_cast<Directory>(item)) {
++    filler(buf, subitem->GetName().c_str(), NULL, 0);
++  }
++
++  return 0;
++}
++
++static int wfs_open(const char* path, struct fuse_file_info* fi) {
++  auto item = wfs->GetObject(path);
++  if (!item->IsFile())
++    return -ENOENT;
++
++  if ((fi->flags & O_ACCMODE) != O_RDONLY)
++    return -EACCES;
++
++  fi->fh = reinterpret_cast<uint64_t>(
++      new locked_stream{std::unique_ptr<File::stream>(new File::stream(std::dynamic_pointer_cast<File>(item)))});
++
++  return 0;
++}
++
++static int wfs_release(const char* path, struct fuse_file_info* fi) {
++  (void)path;
++
++  delete reinterpret_cast<locked_stream*>(fi->fh);
++  return 0;
++}
++
++static int wfs_read(const char* path, char* buf, size_t size, off_t offset, struct fuse_file_info* fi) {
++  (void)path;
++
++  auto stream = reinterpret_cast<locked_stream*>(fi->fh);
++  std::lock_guard<std::mutex> guard(stream->lock);
++
++  stream->stream->seekg(offset, stream->stream->beg);
++  stream->stream->read(buf, size);
++
++  return static_cast<int>(stream->stream->gcount());
++}
++
++int wfs_readlink(const char* path, char* buf, size_t size) {
++  // TODO
++  auto item = wfs->GetObject(path);
++  if (!item || !item->IsLink())
++    return -ENOENT;
++
++  // TODO
++  return -ENOENT;
++}
++
++static const char* usage =
++    "usage: wfs-fuse <device_file> <mountpoint> --otp <otp_path> [--seeprom <seeprom_path>] [--usb] [--mlc] [fuse "
++    "options]\n"
++    "\n"
++    "options:\n"
++    "    --help|-h              print this help message\n"
++    "    --otp <path>           otp file\n"
++    "    --seeprom <path>       seeprom file (required if usb)\n"
++    "    --usb                  device is usb (default)\n"
++    "    --mlc                  device is mlc\n"
++    "    -d   -o debug          enable debug output (implies -f)\n"
++    "    -o default_permissions check access permission instead the operation system\n"
++    "    -o allow_other         allow access to the mount for all users\n"
++    "    -f                     foreground operation\n"
++    "    -s                     disable multi-threaded operation\n"
++    "\n";
++
++struct wfs_param {
++  char* file;
++  char* otp;
++  char* seeprom;
++  int is_usb;
++  int is_mlc;
++  int is_help;
++};
++
++#define WFS_OPT(t, p) \
++  { t, offsetof(struct wfs_param, p), 1 }
++
++static const struct fuse_opt wfs_opts[] = {WFS_OPT("--otp %s", otp),
++                                           WFS_OPT("--seeprom %s", seeprom),
++                                           WFS_OPT("--usb", is_usb),
++                                           WFS_OPT("--mlc", is_mlc),
++                                           FUSE_OPT_KEY("-h", 0),
++                                           FUSE_OPT_KEY("--help", 0),
++                                           FUSE_OPT_END};
++
++static int wfs_process_arg(void* data, const char* arg, int key, struct fuse_args* outargs) {
++  struct wfs_param* param = static_cast<wfs_param*>(data);
++
++  (void)outargs;
++  (void)arg;
++
++  switch (key) {
++    case 0:
++      param->is_help = 1;
++      fprintf(stderr, "%s", usage);
++      return fuse_opt_add_arg(outargs, "-ho");
++
++    case FUSE_OPT_KEY_NONOPT:
++      if (!param->file) {
++        param->file = strdup(arg);
++        return 0;
++      }
++      return 1;
++    default:
++      return 1;
++  }
++}
++
++int main(int argc, char* argv[]) {
++  struct fuse_args args = FUSE_ARGS_INIT(argc, argv);
++  struct wfs_param param = {NULL, NULL, NULL, 0, 0, 0};
++
++  if (argc < 3) {
++    fprintf(stderr, "%s", usage);
++    return 1;
++  }
++  if (fuse_opt_parse(&args, &param, wfs_opts, wfs_process_arg)) {
++    printf("failed to parse option\n");
++    return 1;
++  }
++
++  if (param.is_help) {
++    return 0;
++  }
++  if (!param.otp) {
++    printf("Missing otp file (--otp)\n");
++    return 1;
++  }
++  if (!param.is_mlc && !param.seeprom) {
++    printf("Missing seeprom file (--seeprom)\n");
++    return 1;
++  }
++  if (param.is_usb && param.is_mlc) {
++    printf("Can't specify both --mlc and --usb\n");
++    return 1;
++  }
++
++  try {
++    std::vector<uint8_t> key;
++    std::unique_ptr<OTP> otp;
++    // open otp
++    try {
++      otp.reset(OTP::LoadFromFile(param.otp));
++    } catch (std::exception& e) {
++      std::cerr << "Failed to open OTP: " << e.what() << std::endl;
++      return 1;
++    }
++
++    if (param.is_mlc) {
++      // mlc
++      key = otp->GetMLCKey();
++    } else {
++      // usb
++      std::unique_ptr<SEEPROM> seeprom;
++      try {
++        seeprom.reset(SEEPROM::LoadFromFile(param.seeprom));
++      } catch (std::exception& e) {
++        std::cerr << "Failed to open SEEPROM: " << e.what() << std::endl;
++        return 1;
++      }
++      key = seeprom->GetUSBKey(*otp);
++    }
++    auto device = std::make_shared<FileDevice>(param.file, 9);
++    Wfs::DetectDeviceSectorSizeAndCount(device, key);
++    wfs.reset(new Wfs(device, key));
++  } catch (std::exception& e) {
++    std::cerr << "Error: " << e.what() << std::endl;
++    return 1;
++  }
++
++  struct fuse_operations wfs_oper = {0};
++  wfs_oper.getattr = wfs_getattr;
++  wfs_oper.readdir = wfs_readdir;
++  wfs_oper.open = wfs_open;
++  wfs_oper.release = wfs_release;
++  wfs_oper.read = wfs_read;
++  wfs_oper.readlink = wfs_readlink;
++
++  return fuse_main(args.argc, args.argv, &wfs_oper, NULL);
++}
+diff --git a/wfslib b/wfslib
+new file mode 160000
+index 000000000000..92c7c39b74f6
+--- /dev/null
++++ b/wfslib
+@@ -0,0 +1 @@
++Subproject commit 92c7c39b74f6111fb515cf342343105f3c2cf9bc

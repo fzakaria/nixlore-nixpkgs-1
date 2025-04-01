@@ -1,31 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.yfinance: 0.2.54 -> 0.2.55
-Date: Tue, 01 Apr 2025 21:56:12 +0000
-Message-ID: <395310.c2770775683@nixpkgs.nixlore.dev>
-In-Reply-To: <395310@nixpkgs.nixlore.dev>
-References: <395310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: init at 1.9.1
+Date: Tue, 01 Apr 2025 21:56:16 +0000
+Message-ID: <395287.rc2023730197@nixpkgs.nixlore.dev>
+In-Reply-To: <395287.rc2023725365@nixpkgs.nixlore.dev>
+References: <395287@nixpkgs.nixlore.dev> <395287.rc2023725365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395310#issuecomment-2770775683
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395287#discussion_r2023730197
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/ormsgpack/default.nix b/pkgs/development/python-modules/ormsgpack/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  ];
+> +
+> +  pythonImportsCheck = [
+> +    "ormsgpack"
+> +  ];
+> +
+> +  meta = {
+> +    description = "Msgpack serialization/deserialization library for Python, written in Rust using PyO3. Reboot of orjson. msgpack.org[Python";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395310`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- cgt-calc
-- cgt-calc.dist
-- python312Packages.yfinance
-- python312Packages.yfinance.dist
-- python313Packages.yfinance
-- python313Packages.yfinance.dist
+Fixed with a clearer description

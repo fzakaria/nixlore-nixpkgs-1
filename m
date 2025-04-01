@@ -1,49 +1,53 @@
-From: "NexVeridian" <NexVeridian@users.noreply.github.com>
+From: "NexVeridian" <nexveridian@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] loco: 0.14.0 -> 0.15.0
-Date: Tue, 01 Apr 2025 18:32:08 +0000
-Message-ID: <395249@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] loco: 0.14.0 -> 0.15.0
+Date: Tue, 01 Apr 2025 18:32:09 +0000
+Message-ID: <395249.patch.0ae5ebd4682f@nixpkgs.nixlore.dev>
+In-Reply-To: <395249@nixpkgs.nixlore.dev>
+References: <395249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395249/commits/0ae5ebd4682f0c57f231e0a0675c1f27568f13aa
 X-GitHub-Login: NexVeridian
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/loco-rs/loco/blob/master/CHANGELOG.md
-
-added `nix-update-script`
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/loco/package.nix | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395249
-base-commit: 02b2743b6a95c8c9aab0782e6166572ada51acc8
+diff --git a/pkgs/by-name/lo/loco/package.nix b/pkgs/by-name/lo/loco/package.nix
+index 26d3a3a6ff9e..158145b80a3b 100644
+--- a/pkgs/by-name/lo/loco/package.nix
++++ b/pkgs/by-name/lo/loco/package.nix
+@@ -2,22 +2,27 @@
+   lib,
+   rustPlatform,
+   fetchCrate,
++  nix-update-script,
+ }:
+ rustPlatform.buildRustPackage rec {
+   pname = "loco";
+-  version = "0.14.0";
++  version = "0.15.0";
+ 
+   src = fetchCrate {
+     inherit pname version;
+-    hash = "sha256-d13BuDPXZJ2cOgaNhX95Us+T4SoJZJAyCugSySHh7U8=";
++    hash = "sha256-sTPFDdiYmw+ODAcuBh4XXpSXVZbbYxfjr+WiTGit18E=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-g7zfPO0/8a9PPdd8CPDWRUTWdQ29tFZ3uOSux8hcExo=";
++  cargoHash = "sha256-EsNFdk7bLRzyfncDRxqS0CQGdtPFdRRSlpTTxbQ8csI=";
+ 
+   #Skip trycmd integration tests
+   checkFlags = [ "--skip=cli_tests" ];
+ 
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
+   meta = {
+     description = "Loco CLI is a powerful command-line tool designed to streamline the process of generating Loco websites";
+     homepage = "https://loco.rs";

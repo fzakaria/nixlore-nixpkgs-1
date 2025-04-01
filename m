@@ -1,15 +1,35 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.wsnsimpy: drop
-Date: Tue, 01 Apr 2025 16:24:06 +0000
-Message-ID: <395221.c2769917735@nixpkgs.nixlore.dev>
-In-Reply-To: <395221@nixpkgs.nixlore.dev>
-References: <395221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polars: 1.21.0 -> 1.26.0
+Date: Tue, 01 Apr 2025 16:29:09 +0000
+Message-ID: <395077.c2769929312@nixpkgs.nixlore.dev>
+In-Reply-To: <395077@nixpkgs.nixlore.dev>
+References: <395077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395221#issuecomment-2769917735
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395077#issuecomment-2769929312
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dmrauh Is it OK for you if I remove `wsnsimpy` ? It is broken with modern version of python, and unmaintained :(
+`polars` fails to build:
+```
+error[E0635]: unknown feature `select_unpredictable`
+ --> crates/polars-utils/src/lib.rs:6:42
+  |
+6 | #![cfg_attr(feature = "nightly", feature(select_unpredictable))] // For branchless programming.
+  |                                          ^^^^^^^^^^^^^^^^^^^^
+
+error[E0599]: no method named `select_unpredictable` found for type `bool` in the current scope
+ --> crates/polars-utils/src/select.rs:3:10
+  |
+3 |     cond.select_unpredictable(true_val, false_val)
+  |          ^^^^^^^^^^^^^^^^^^^^ method not found in `bool`
+
+   Compiling unicode-normalization v0.1.24
+Some errors have detailed explanations: E0599, E0635.
+For more information about an error, try `rustc --explain E0599`.
+error: could not compile `polars-utils` (lib) due to 2 previous errors
+```
+
+Maybe you need to add `RUSTC_BOOTSTRAP = true;`.

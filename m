@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "zyhe16" <zyhe16@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Flatpak: NixOS-integrated Flatpak package management
-Date: Tue, 01 Apr 2025 13:47:23 +0000
-Message-ID: <347605.rc2022895885@nixpkgs.nixlore.dev>
-In-Reply-To: <347605.patch.6f3177c98c29@nixpkgs.nixlore.dev>
-References: <347605@nixpkgs.nixlore.dev> <347605.patch.6f3177c98c29@nixpkgs.nixlore.dev>
+Date: Tue, 01 Apr 2025 19:12:52 +0000
+Message-ID: <347605.rc2023538102@nixpkgs.nixlore.dev>
+In-Reply-To: <347605.rc2022895885@nixpkgs.nixlore.dev>
+References: <347605@nixpkgs.nixlore.dev> <347605.rc2022895885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347605#discussion_r2022895885
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347605#discussion_r2023538102
+X-GitHub-Login: zyhe16
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = "Flatpak remote to add. If null, no remote will be added automatically.";
 > +      };
 
-We need a list option called "remotes", which allows configuring multiple remotes. Like Flathub and others.
-
-nix-flatpak already has an option like that:
-- [Definition](https://github.com/gmodena/nix-flatpak/blob/42c7fb2702219b86a8f5969c3475ce594c28f5d0/modules/options.nix#L180-L190)
-- [Implementation](https://github.com/search?q=repo%3Agmodena%2Fnix-flatpak+remotes+path%3A*.nix&type=code)
+Great I'll take a look into that

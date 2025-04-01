@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnspec: 11.47.1 -> 11.48.0
-Date: Tue, 01 Apr 2025 20:59:38 +0000
-Message-ID: <395284.c2770671675@nixpkgs.nixlore.dev>
-In-Reply-To: <395284@nixpkgs.nixlore.dev>
-References: <395284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: init at 1.9.1
+Date: Tue, 01 Apr 2025 20:59:41 +0000
+Message-ID: <395287.r2734031326@nixpkgs.nixlore.dev>
+In-Reply-To: <395287@nixpkgs.nixlore.dev>
+References: <395287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395284#issuecomment-2770671675
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395287#pullrequestreview-2734031326
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395284`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cnspec
+Changes requested.

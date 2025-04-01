@@ -1,42 +1,48 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] supercell-wx: use replaceVars instead of substituteAll
-Date: Tue, 01 Apr 2025 20:24:28 +0000
-Message-ID: <395275.patch.78a0cd852f4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] xdg-desktop-portal: use replaceVars instead of substituteAll
+Date: Tue, 01 Apr 2025 20:24:29 +0000
+Message-ID: <395275.patch.4e38e744d70a@nixpkgs.nixlore.dev>
 In-Reply-To: <395275@nixpkgs.nixlore.dev>
 References: <395275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395275/commits/78a0cd852f4dea005858981de8258a6929fd62bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395275/commits/4e38e744d70aca7143a22802cd1a3544e1cb308d
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/supercell-wx/package.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/xdg-desktop-portal/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/su/supercell-wx/package.nix b/pkgs/by-name/su/supercell-wx/package.nix
-index a13e18c80c5c..4ee9dfbe87f1 100644
---- a/pkgs/by-name/su/supercell-wx/package.nix
-+++ b/pkgs/by-name/su/supercell-wx/package.nix
-@@ -26,7 +26,7 @@
-   qt6,
-   tbb_2021_11,
-   tracy,
+diff --git a/pkgs/development/libraries/xdg-desktop-portal/default.nix b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+index 239cbd16be0f..69f97a833a47 100644
+--- a/pkgs/development/libraries/xdg-desktop-portal/default.nix
++++ b/pkgs/development/libraries/xdg-desktop-portal/default.nix
+@@ -27,7 +27,7 @@
+   gst_all_1,
+   libgudev,
+   umockdev,
 -  substituteAll,
 +  replaceVars,
-   python3,
+   enableGeoLocation ? true,
+   enableSystemd ? true,
  }:
- let
-@@ -94,9 +94,8 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -51,14 +51,12 @@ stdenv.mkDerivation (finalAttrs: {
    patches = [
-     # These are for Nix compatibility {{{
-     ./patches/use-find-package.patch # Replace some vendored dependencies with Nix provided versions
+     # The icon validator copied from Flatpak needs to access the gdk-pixbuf loaders
+     # in the Nix store and cannot bind FHS paths since those are not available on NixOS.
 -    (substituteAll {
-+    (replaceVars ./patches/skip-git-versioning.patch {
-       # Skip tagging build with git version, and substitute it with the src revision (still uses current year timestamp)
--      src = ./patches/skip-git-versioning.patch;
-       rev = finalAttrs.src.rev;
+-      src = ./fix-icon-validation.patch;
++    (replaceVars ./fix-icon-validation.patch {
+       inherit (builtins) storeDir;
      })
-     # Prevents using some Qt scripts that seemed to break the install step. Fixes missing link to some targets.
+ 
+     # Same for the sound validator, except the gdk-pixbuf part.
+-    (substituteAll {
+-      src = ./fix-sound-validation.patch;
++    (replaceVars ./fix-sound-validation.patch {
+       inherit (builtins) storeDir;
+     })
+ 

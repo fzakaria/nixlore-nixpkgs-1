@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnspec: 11.47.1 -> 11.48.0
-Date: Tue, 01 Apr 2025 14:44:33 +0000
-Message-ID: <395197.patch.4a622b585d9e@nixpkgs.nixlore.dev>
-In-Reply-To: <395197@nixpkgs.nixlore.dev>
-References: <395197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gungnir: 1.2.0 -> 1.3.1
+Date: Tue, 01 Apr 2025 14:44:51 +0000
+Message-ID: <395095.c2769622565@nixpkgs.nixlore.dev>
+In-Reply-To: <395095@nixpkgs.nixlore.dev>
+References: <395095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395197/commits/4a622b585d9e2950d0d10ee20c8d80e5d495ae77
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395095#issuecomment-2769622565
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cnspec/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/tools/security/cnspec/default.nix b/pkgs/tools/security/cnspec/default.nix
-index 45be5eb931de..f8da07b9794f 100644
---- a/pkgs/tools/security/cnspec/default.nix
-+++ b/pkgs/tools/security/cnspec/default.nix
-@@ -6,18 +6,18 @@
- 
- buildGoModule rec {
-   pname = "cnspec";
--  version = "11.47.1";
-+  version = "11.48.0";
- 
-   src = fetchFromGitHub {
-     owner = "mondoohq";
-     repo = "cnspec";
-     tag = "v${version}";
--    hash = "sha256-y6eycpBrPK1N4lOaaJZFMXpGNFsqt98qTi26Ys01D5k=";
-+    hash = "sha256-6U4Q4ihPJXZJxxl5/hmfSURxsHnLsi8+aLivdYdwzKE=";
-   };
- 
-   proxyVendor = true;
- 
--  vendorHash = "sha256-TjHfPCKIs7k6GkI5c4BMHIw5qVrfDOwx8Z9tJiqUy68=";
-+  vendorHash = "sha256-NWL6MFcjJQno8uUSMjOBqcrqcgRCyqOKYCdEVNgWjOo=";
- 
-   subPackages = [ "apps/cnspec" ];
- 
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-395095-to-release-24.11 origin/release-24.11
+cd .worktree/backport-395095-to-release-24.11
+git switch --create backport-395095-to-release-24.11
+git cherry-pick -x f7cc3801edf6796eb8fc7e68d3bae4031f946a0b
+```

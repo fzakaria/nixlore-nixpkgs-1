@@ -1,13 +1,13 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxpanel: fix build with gcc14, modernize
-Date: Tue, 01 Apr 2025 07:50:55 +0000
-Message-ID: <395103.c2768493022@nixpkgs.nixlore.dev>
-In-Reply-To: <395103@nixpkgs.nixlore.dev>
-References: <395103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.oras: 0.2.27 -> 0.2.28
+Date: Tue, 01 Apr 2025 07:51:05 +0000
+Message-ID: <395105.c2768493422@nixpkgs.nixlore.dev>
+In-Reply-To: <395105@nixpkgs.nixlore.dev>
+References: <395105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395103#issuecomment-2768493022
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395105#issuecomment-2768493422
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395103`
+Command: `nixpkgs-review pr 395105`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 8 packages built:
 
-- lxpanel (lxde.lxpanel)
+- azure-cli-extensions.ssh
+- azure-cli-extensions.ssh.dist
+- dep-scan
+- dep-scan.dist
+- python312Packages.oras
+- python312Packages.oras.dist
+- python313Packages.oras
+- python313Packages.oras.dist

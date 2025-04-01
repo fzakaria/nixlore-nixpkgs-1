@@ -1,74 +1,55 @@
-From: "TessyJames28" <tessyjames28@gmail.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arandr: make reproducible by setting mtime=0
-Date: Tue, 01 Apr 2025 18:20:38 +0000
-Message-ID: <395245.patch.0059372ab2b2@nixpkgs.nixlore.dev>
-In-Reply-To: <395245@nixpkgs.nixlore.dev>
-References: <395245@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] redisTestHook: wait for socket to be ready
+Date: Tue, 01 Apr 2025 18:21:05 +0000
+Message-ID: <395246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395245/commits/0059372ab2b2ebb2aac4ebdc8d134e8b5771b124
-X-GitHub-Login: TessyJames28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395246
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arandr/gzip-timestamp-fix.patch | 15 +++++++++++++++
- pkgs/by-name/ar/arandr/package.nix              | 13 ++++++++++---
- 2 files changed, 25 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/by-name/ar/arandr/gzip-timestamp-fix.patch
+Replacing Redis with Valkey in 1c1e56fb1644fc1411bb9236d747d885e7200d32 exposed some kind of race condition in redisTestHook. I'm not sure why, but waiting for the socket to exist fixes the infinite loop.
+```
+irrd> Executing pytestCheckPhase
+irrd> starting redis
+irrd> waiting for redis to be ready
+irrd> Could not connect to Valkey at /private/tmp/nix-build-python3.12-irrd-4.4.4.drv-0/run/redis.sock: No such file or directory
+irrd> Could not connect to Valkey at /private/tmp/nix-build-python3.12-irrd-4.4.4.drv-0/run/redis.sock: No such file or directory
+irrd> Could not connect to Valkey at /private/tmp/nix-build-python3.12-irrd-4.4.4.drv-0/run/redis.sock: No such file or directory
+irrd> Could not connect to Valkey at /private/tmp/nix-build-python3.12-irrd-4.4.4.drv-0/run/redis.sock: No such file or directory
+```
+## Things done
 
-diff --git a/pkgs/by-name/ar/arandr/gzip-timestamp-fix.patch b/pkgs/by-name/ar/arandr/gzip-timestamp-fix.patch
-new file mode 100644
-index 000000000000..7d214afb41f2
---- /dev/null
-+++ b/pkgs/by-name/ar/arandr/gzip-timestamp-fix.patch
-@@ -0,0 +1,15 @@
-+--- setup.py	2025-04-01 11:24:54.530984662 +0000
-++++ setup.py	2025-04-01 13:54:46.961341548 +0000
-+ 
-+@@ -111,9 +111,11 @@
-+                 info('compressing man page to %s', gzfile)
-+ 
-+                 if not self.dry_run:
-+-                    compressed = gzip.open(gzfile, 'w', 9)
-+-                    compressed.write(manpage)
-+-                    compressed.close()
-++                    with open(gzfile, 'wb') as file:
-++                        with gzip.GzipFile(fileobj=file, mode='wb', filename='', mtime=0, compresslevel=9) as compressed:
-++                            compressed.write(manpage)
-++                            compressed.close()
-++                            file.close()
-diff --git a/pkgs/by-name/ar/arandr/package.nix b/pkgs/by-name/ar/arandr/package.nix
-index 9c8f86e2c9b3..9a7b58a7b720 100644
---- a/pkgs/by-name/ar/arandr/package.nix
-+++ b/pkgs/by-name/ar/arandr/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   fetchurl,
-+  fetchFromGitLab,
-   python3Packages,
-   gobject-introspection,
-   gsettings-desktop-schemas,
-@@ -16,11 +17,17 @@ buildPythonApplication rec {
-   pname = "arandr";
-   version = "0.1.11";
- 
--  src = fetchurl {
--    url = "https://christian.amsuess.com/tools/arandr/files/${pname}-${version}.tar.gz";
--    hash = "sha256-5Mu+Npi7gSs5V3CHAXS+AJS7rrOREFqBH5X0LrGCrgI=";
-+  src = fetchFromGitLab {
-+    owner = "arandr";
-+    repo = "arandr";
-+    tag = version;
-+    hash = "sha256-nQtfOKAnWKsy2DmvtRGJa4+Y9uGgX41BeHpd9m4d9YA=";
-   };
- 
-+  # patch to set mtime=0 on setup.py
-+  patches = [ ./gzip-timestamp-fix.patch ];
-+  patchFlags = [ "-p0" ];
-+
-   preBuild = ''
-     rm -rf data/po/*
-   '';
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395246
+base-commit: 30edc74585661057884c95f0d465e77495e72d19

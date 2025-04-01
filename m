@@ -1,36 +1,100 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sbc: 2.0 -> 2.1
-Date: Tue, 01 Apr 2025 01:10:47 +0000
-Message-ID: <395048.patch.738723a8044a@nixpkgs.nixlore.dev>
-In-Reply-To: <395048@nixpkgs.nixlore.dev>
-References: <395048@nixpkgs.nixlore.dev>
+Subject: Build failure: obs-studio-plugins.obs-backgroundremoval
+Date: Tue, 01 Apr 2025 01:18:45 +0000
+Message-ID: <395049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395048/commits/738723a8044a48e7be38f1767da3fe153181aa00
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395049
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sb/sbc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/sb/sbc/package.nix b/pkgs/by-name/sb/sbc/package.nix
-index cb86445c7b0c..41d6eefdab66 100644
---- a/pkgs/by-name/sb/sbc/package.nix
-+++ b/pkgs/by-name/sb/sbc/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sbc";
--  version = "2.0";
-+  version = "2.1";
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/linux/bluetooth/${pname}-${version}.tar.xz";
--    sha256 = "sha256-jxI2jh279V4UU2UgRzz7M4yEs5KTnMm2Qpg2D9SgeZI=";
-+    sha256 = "sha256-QmYzyr18eYI2RDUW36gzW0fgBLDvN/8Qfgx+rTKZ/MI=";
-   };
- 
-   outputs = [
+- Unstable (25.05)
+
+### Steps to reproduce
+
+1. Set `nixpkgs.config.cudaSupport = true;`
+2. Ensure CUDA has permission to install, either by `nixpkgs.config.allowUnfree = true;`, or other means.
+3. Install or try building `pkgs.obs-studio-plugins.obs-backgroundremoval`
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+...
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Found Threads: TRUE
+-- Found Onnxruntime: /nix/store/l95602bn5yn2mq86p2g7icmrcms2cki5-onnxruntime-1.21.0-dev/include (Required is at least version "1.16.3")
+CMake Warning (dev) at /nix/store/imacvllylpil26hz8rxjzqr08yxig18d-opencv-4.11.0/lib/cmake/opencv4/OpenCVConfig.cmake:86 (find_package):
+  Policy CMP0146 is not set: The FindCUDA module is removed.  Run "cmake
+  --help-policy CMP0146" for policy details.  Use the cmake_policy command to
+  set the policy and suppress this warning.
+
+Call Stack (most recent call first):
+  /nix/store/imacvllylpil26hz8rxjzqr08yxig18d-opencv-4.11.0/lib/cmake/opencv4/OpenCVConfig.cmake:108 (find_host_package)
+  CMakeLists.txt:69 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Error at /nix/store/ciiwq1ymzac9m5azhf4higkynmy3f8f7-cmake-3.31.5/share/cmake-3.31/Modules/FindCUDA.cmake:883 (message):
+  Specify CUDA_TOOLKIT_ROOT_DIR
+Call Stack (most recent call first):
+  /nix/store/imacvllylpil26hz8rxjzqr08yxig18d-opencv-4.11.0/lib/cmake/opencv4/OpenCVConfig.cmake:86 (find_package)
+  /nix/store/imacvllylpil26hz8rxjzqr08yxig18d-opencv-4.11.0/lib/cmake/opencv4/OpenCVConfig.cmake:108 (find_host_package)
+  CMakeLists.txt:69 (find_package)
+
+
+-- Configuring incomplete, errors occurred!
+```
+
+### Additional context
+
+This uses CUDA when failing, which Hydra does not build for.
+
+I also tested using `nixos-container`, to make sure it wasn't my configuration.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.20, NixOS, 25.05 (Warbler), 25.05.20250327.5e5402e`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"home-manager, nixos-24.05"`
+ - nixpkgs: `/nix/store/xb087rbbnw0fdmx86s8wm86rh7da5afi-source`
+
+
+### Notify maintainers
+
+@Zahrun 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395049

@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freefilesync: 14.2 -> 14.3
-Date: Tue, 01 Apr 2025 13:04:50 +0000
-Message-ID: <394740.merged.1743512690@nixpkgs.nixlore.dev>
-In-Reply-To: <394740@nixpkgs.nixlore.dev>
-References: <394740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
+Date: Tue, 01 Apr 2025 13:08:08 +0000
+Message-ID: <394954.rc2022821811@nixpkgs.nixlore.dev>
+In-Reply-To: <394954.rc2022810635@nixpkgs.nixlore.dev>
+References: <394954@nixpkgs.nixlore.dev> <394954.rc2022810635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394740
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#discussion_r2022821811
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3ecdd5eb0ab44632c1380ba2d7937228652b525d.
+> diff --git a/pkgs/development/python-modules/plotille/default.nix b/pkgs/development/python-modules/plotille/default.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    repo = "plotille";
+> +    tag = "v${version}";
+> +    hash = "sha256-P2qwd935aaYgwLAKpTA2OAuohxVVzKwzYqjsuPSOSHs=";
+> +  };
+> +
+> +  patches = [
+> +    # To remove when PR https://github.com/tammoippen/plotille/pull/63 has landed
+> +    (fetchpatch {
+
+Fixed

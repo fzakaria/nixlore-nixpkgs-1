@@ -1,42 +1,48 @@
 From: "koolkdev" <koolkdev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/72] Update README.md
-Date: Tue, 01 Apr 2025 12:36:39 +0000
-Message-ID: <395161.patch.c85cdcf8c5a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/72] Support LLVM14 + update documentation (#7)
+Date: Tue, 01 Apr 2025 12:36:40 +0000
+Message-ID: <395161.patch.6c2ba88fd716@nixpkgs.nixlore.dev>
 In-Reply-To: <395161@nixpkgs.nixlore.dev>
 References: <395161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/c85cdcf8c5a0df9fb01ae08247064ff613a13c01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/6c2ba88fd716bcbb342c58108de8cab379037646
 X-GitHub-Login: Hyphastorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Also update vcpkg
 ---
- README.md | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ README.md | 2 +-
+ vcpkg     | 2 +-
+ wfslib    | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/README.md b/README.md
-index c5432efeacff..60d53243bc36 100644
+index 60d53243bc36..43289ccbd836 100644
 --- a/README.md
 +++ b/README.md
-@@ -2,7 +2,9 @@
- WFS (WiiU File System) Tools based on [wfslib](https://github.com/koolkdev/wfslib)
+@@ -93,7 +93,7 @@ sudo wfs-fuse /dev/sdb /mnt --otp otp.bin --seeprom seeprom.bin -o default_permi
  
- ## Status
--![Build](https://github.com/koolkdev/wfs-tools/actions/workflows/build.yml/badge.svg)
-+[![Build status](https://img.shields.io/github/workflow/status/koolkdev/wfs-tools/Build.svg?style=flat&logo=github)](https://github.com/koolkdev/wfs-tools/actions)
-+[![Github stats](https://img.shields.io/github/downloads/koolkdev/wfslib/total.svg?style=flat&logo=github)](https://github.com/koolkdev/wfs-tools/releases)
-+[![Latest release](https://img.shields.io/github/release-pre/koolkdev/wfs-tools?style=flat&logo=github)](https://github.com/koolkdev/wfs-tools/releases)
+ ## Build
+ Requirements:
+-* Visual Studio 2022 / GCC 12+ / ~~LLVM 13+~~
++* Visual Studio 2022 / GCC 11+ / LLVM 14+
+ * CMake 3.20+
+ * Ninja
  
- ## Usage
- 
-@@ -21,7 +23,7 @@ Allowed options:
-   --dump-path arg (=/)  directory to dump (default: "/")
-   --mlc                 device is mlc (default: device is usb)
-   --usb                 device is usb
--  --verbose              verbose output
-+  --verbose             verbose output
- ```
- 
- ### wfs-file-injector
+diff --git a/vcpkg b/vcpkg
+index abf52dd1adb4..e809a42f8756 160000
+--- a/vcpkg
++++ b/vcpkg
+@@ -1 +1 @@
+-Subproject commit abf52dd1adb482e21fb89d1125d4fed6b79dfc07
++Subproject commit e809a42f87565e803b2178a0c11263f462d1800a
+diff --git a/wfslib b/wfslib
+index 4b9c413a5a40..24dc38e8ada2 160000
+--- a/wfslib
++++ b/wfslib
+@@ -1 +1 @@
+-Subproject commit 4b9c413a5a4083e24bb6b3955fa9ac989c4a3dd2
++Subproject commit 24dc38e8ada2c4b92c5997f71975a56e7345ccdc

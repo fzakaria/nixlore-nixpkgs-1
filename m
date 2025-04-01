@@ -1,20 +1,18 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: libbytesize
-Date: Tue, 01 Apr 2025 14:07:31 +0000
-Message-ID: <384581.c2769486620@nixpkgs.nixlore.dev>
-In-Reply-To: <384581@nixpkgs.nixlore.dev>
-References: <384581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: enable tests
+Date: Tue, 01 Apr 2025 14:08:20 +0000
+Message-ID: <384838.c2769489276@nixpkgs.nixlore.dev>
+In-Reply-To: <384838@nixpkgs.nixlore.dev>
+References: <384838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384581#issuecomment-2769486620
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384838#issuecomment-2769489276
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Given this is an unmaintained package, it might be a solution, but it's a bit of a last resort: it would be much better to find a way so that the moddate is deterministic.
-> > Poking around a little, I found that commenting out `pythonImportsCheck = [ "bytesize" ]` makes the issue go away. It looks like the `pyc` files aren't built until the `pythonImportsCheck` phase. It would be worth double-checking that in a 'regular' python projects, the `pyc` files are likely created during the `build` phase, and perhaps they then get created with a proper static date or fixed up in a later phase. That might be worth looking into further?
-> 
-> [@raboof](https://github.com/raboof) You're really fast at debugging these things! 😅 I'm currently looking into why Judy is unreproducible on macOS, but I'll definitely explore this later. Thank you for this explanation 👍
+Thanks. Yeah makes sense to drop the sqlite stuff for now. We can consider adding it back once we catch up.
 
-Yes, I saw your work in #394620, nice!
+Running a review build now on `x86_64-linux`
+Edit: Finished, moved on to dependent packages

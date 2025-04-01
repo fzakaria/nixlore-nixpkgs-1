@@ -1,41 +1,43 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] eartag: 0.6.4 -> 0.6.5
-Date: Tue, 01 Apr 2025 14:59:29 +0000
-Message-ID: <395203.patch.e2034b56fedf@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] phpactor: 2024.11.28.1 -> 2025.02.21.0
+Date: Tue, 01 Apr 2025 14:59:30 +0000
+Message-ID: <395203.patch.b247b03fd0d0@nixpkgs.nixlore.dev>
 In-Reply-To: <395203@nixpkgs.nixlore.dev>
 References: <395203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395203/commits/e2034b56fedff658383cd9e542dd8e9ec1a49b56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395203/commits/b247b03fd0d0df12d6441e71d587703e694b070e
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3a80ae68d66ee48da1109bcc22950a58f9f915f3)
+(cherry picked from commit 9672049c9262e6075b09067b9a045eebd0a1006f)
 ---
- pkgs/by-name/ea/eartag/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ph/phpactor/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ea/eartag/package.nix b/pkgs/by-name/ea/eartag/package.nix
-index 7fc459f8fb2c..c16cf2848cd8 100644
---- a/pkgs/by-name/ea/eartag/package.nix
-+++ b/pkgs/by-name/ea/eartag/package.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/by-name/ph/phpactor/package.nix b/pkgs/by-name/ph/phpactor/package.nix
+index c97d5bafcbac..41cf9935b1d9 100644
+--- a/pkgs/by-name/ph/phpactor/package.nix
++++ b/pkgs/by-name/ph/phpactor/package.nix
+@@ -7,16 +7,16 @@
  
- python3Packages.buildPythonApplication rec {
-   pname = "eartag";
--  version = "0.6.4";
-+  version = "0.6.5";
-   format = "other";
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "phpactor";
+-  version = "2024.11.28.0";
++  version = "2025.02.21.0";
  
-   src = fetchFromGitLab {
-@@ -29,7 +29,7 @@ python3Packages.buildPythonApplication rec {
-     owner = "World";
-     repo = pname;
-     rev = version;
--    hash = "sha256-K93sj84MdDCQgIMghkjpGIieSrlnlQiw85JSgggRlf4=";
-+    hash = "sha256-sxVivQppX8KdkvHaW6xQ64Wi8Nfv5Rmwf4NADBDpOOo=";
+   src = fetchFromGitHub {
+     owner = "phpactor";
+     repo = "phpactor";
+     rev = finalAttrs.version;
+-    hash = "sha256-1n5b5qmyVSBEptRGX+G4O79Ibm+MHGNWLtOcQIRhr+A=";
++    hash = "sha256-c/tYyWTfMGfylhm0DCr8zCN8Qh0xGAb5aiMSou4khdg=";
    };
  
-   postPatch = ''
+-  vendorHash = "sha256-TuHZkZLklBgI56mEHRZOLRFBGjHqWe2sVAA33IyqdH4=";
++  vendorHash = "sha256-+Yar3FLE5Fhvj24vCBd9+2vEfNXlhaGPbP33Zpz5hzM=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

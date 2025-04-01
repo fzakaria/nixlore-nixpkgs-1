@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] redmine: 5.1.7 -> 6.0.4
-Date: Thu, 27 Mar 2025 22:50:32 +0000
-Message-ID: <355760.merged.1743115832@nixpkgs.nixlore.dev>
-In-Reply-To: <355760@nixpkgs.nixlore.dev>
-References: <355760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] archipelago: build from source
+Date: Tue, 01 Apr 2025 15:10:12 +0000
+Message-ID: <355563.c2769700648@nixpkgs.nixlore.dev>
+In-Reply-To: <355563@nixpkgs.nixlore.dev>
+References: <355563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355760
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355563#issuecomment-2769700648
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as caf57108256f98a9b28e6d2b2e821c9265d03cae.
+Closing this as I'm not willing to keep up the development effort to ensure this works constantly. Thanks for everyone's help with this PR.

@@ -1,51 +1,61 @@
-From: "supinie" <supinie@users.noreply.github.com>
+From: "supinie" <86788874+supinie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] briar-desktop: 0.6.0 -> 0.6.3
-Date: Tue, 01 Apr 2025 11:48:23 +0000
-Message-ID: <395152@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] briar-desktop: 0.6.0 -> 0.6.3
+Date: Tue, 01 Apr 2025 11:48:24 +0000
+Message-ID: <395152.patch.a8e2d76b98a9@nixpkgs.nixlore.dev>
+In-Reply-To: <395152@nixpkgs.nixlore.dev>
+References: <395152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395152/commits/a8e2d76b98a94b66e04640abfbcc71bb4d36c2dd
 X-GitHub-Login: supinie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Updates briar-desktop to latest version 0.6.3-beta
-- Fixes missing libGL dependency, #316116 taken from stale PR #316361
-- Adds maintainer
-
-Bumping to 0.6.3 also appears to fix [this issue in prior stale PR](https://github.com/NixOS/nixpkgs/pull/316361#issuecomment-2614409840)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/br/briar-desktop/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395152
-base-commit: 4bfec1603835ba0cf0197f66e8240dcc178b69d5
+diff --git a/pkgs/by-name/br/briar-desktop/package.nix b/pkgs/by-name/br/briar-desktop/package.nix
+index 55c5bcedce10..258f25b4abd9 100644
+--- a/pkgs/by-name/br/briar-desktop/package.nix
++++ b/pkgs/by-name/br/briar-desktop/package.nix
+@@ -9,6 +9,7 @@
+   p7zip,
+   bash,
+   writeScript,
++  libGL,
+ }:
+ let
+ 
+@@ -20,11 +21,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "briar-desktop";
+-  version = "0.6.0-beta";
++  version = "0.6.3-beta";
+ 
+   src = fetchurl {
+     url = "https://desktop.briarproject.org/jars/linux/${version}/briar-desktop-linux-${version}.jar";
+-    hash = "sha256-ITlg2THQwP91nVxHhLfXPBtC4e3EU9V7D/15XqWC7FE=";
++    hash = "sha256-8JX4cgRJZDCBlu5iVL7t5nZSZn8XTk3DU3rasViQgtg=";
+   };
+ 
+   dontUnpack = true;
+@@ -42,6 +43,7 @@ stdenv.mkDerivation rec {
+       --prefix LD_LIBRARY_PATH : "${
+         lib.makeLibraryPath [
+           libnotify
++          libGL
+         ]
+       }"
+   '';
+@@ -57,7 +59,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   meta = with lib; {
+-    description = "Decentalized and secure messnger";
++    description = "Decentralized and secure messenger";
+     mainProgram = "briar-desktop";
+     homepage = "https://code.briarproject.org/briar/briar-desktop";
+     license = licenses.gpl3;

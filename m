@@ -1,39 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dbf: 0.99.9 -> 0.99.10
-Date: Tue, 01 Apr 2025 16:34:34 +0000
-Message-ID: <395222.patch.bbea352f183a@nixpkgs.nixlore.dev>
-In-Reply-To: <395222@nixpkgs.nixlore.dev>
-References: <395222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polars: 1.21.0 -> 1.26.0
+Date: Tue, 01 Apr 2025 16:36:53 +0000
+Message-ID: <395077.c2769946694@nixpkgs.nixlore.dev>
+In-Reply-To: <395077@nixpkgs.nixlore.dev>
+References: <395077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395222/commits/bbea352f183a8251b4bd25dccc64c506df1f1dce
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395077#issuecomment-2769946694
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dbf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> `polars` fails to build:
+> 
+> ```
+> error[E0635]: unknown feature `select_unpredictable`
+>  --> crates/polars-utils/src/lib.rs:6:42
+>   |
+> 6 | #![cfg_attr(feature = "nightly", feature(select_unpredictable))] // For branchless programming.
+>   |                                          ^^^^^^^^^^^^^^^^^^^^
+> 
+> error[E0599]: no method named `select_unpredictable` found for type `bool` in the current scope
+>  --> crates/polars-utils/src/select.rs:3:10
+>   |
+> 3 |     cond.select_unpredictable(true_val, false_val)
+>   |          ^^^^^^^^^^^^^^^^^^^^ method not found in `bool`
+> 
+>    Compiling unicode-normalization v0.1.24
+> Some errors have detailed explanations: E0599, E0635.
+> For more information about an error, try `rustc --explain E0599`.
+> error: could not compile `polars-utils` (lib) due to 2 previous errors
+> ```
+> 
+> Maybe you need to add `RUSTC_BOOTSTRAP = true;`.
 
-diff --git a/pkgs/development/python-modules/dbf/default.nix b/pkgs/development/python-modules/dbf/default.nix
-index 75969681b000..c4cd3561e851 100644
---- a/pkgs/development/python-modules/dbf/default.nix
-+++ b/pkgs/development/python-modules/dbf/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "dbf";
--  version = "0.99.9";
-+  version = "0.99.10";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-MFEi1U0RNvrfDtV4HpvPgKTCibAh76z7Gnmj32IubYw=";
-+    hash = "sha256-UAK7eleaUwLT22Nzjv4+nSUy6lSm9jAXbTUmQW/+AKI=";
-   };
- 
-   # Workaround for https://github.com/ethanfurman/dbf/issues/48
+done

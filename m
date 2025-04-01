@@ -1,45 +1,43 @@
 From: "koolkdev" <koolkdev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/72] fix transactions area reencrypting
-Date: Tue, 01 Apr 2025 12:37:03 +0000
-Message-ID: <395161.patch.ef64c2e05fde@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/72] wfs-info: print information about transactions area
+Date: Tue, 01 Apr 2025 12:37:04 +0000
+Message-ID: <395161.patch.f888a6cd7ab3@nixpkgs.nixlore.dev>
 In-Reply-To: <395161@nixpkgs.nixlore.dev>
 References: <395161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/ef64c2e05fdec33381ba3762226e7b2918d83b48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/f888a6cd7ab35d2b7d1600df934164e67a970524
 X-GitHub-Login: Hyphastorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- wfs-reencryptor/src/main.cpp | 4 ++--
- wfslib                       | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+ wfs-info/src/main.cpp | 6 ++++++
+ wfslib                | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
 
-diff --git a/wfs-reencryptor/src/main.cpp b/wfs-reencryptor/src/main.cpp
-index 23d1ac1cd841..c2ee0de99cb0 100644
---- a/wfs-reencryptor/src/main.cpp
-+++ b/wfs-reencryptor/src/main.cpp
-@@ -102,12 +102,12 @@ void exploreDir(const std::shared_ptr<Directory>& dir, const std::filesystem::pa
-       std::cout << std::format("Error: Failed to explore {} shadow dir 2 ({})\n", prettify_path(path), e.what());
-     }
-     try {
--      area->GetTransactionsArea1();
-+      throw_if_error(area->GetTransactionsArea1());
-     } catch (const WfsException& e) {
-       std::cout << std::format("Error: Failed to explore {} transactions area 1 ({})\n", prettify_path(path), e.what());
-     }
-     try {
--      area->GetTransactionsArea2();
-+      throw_if_error(area->GetTransactionsArea2());
-     } catch (const WfsException& e) {
-       std::cout << std::format("Error: Failed to explore {} transactions area 2 ({})\n", prettify_path(path), e.what());
-     }
+diff --git a/wfs-info/src/main.cpp b/wfs-info/src/main.cpp
+index 17a363779176..1dda89284b3f 100644
+--- a/wfs-info/src/main.cpp
++++ b/wfs-info/src/main.cpp
+@@ -38,6 +38,12 @@ void dumpArea(int depth, const std::filesystem::path& path, const std::shared_pt
+                            area->AbsoluteBlockNumber(allocator->header()->free_metadata_block.value()));
+   std::cout << std::format("{}Unknown: 0x{:08x}\n", padding, allocator->header()->unknown.value());
+ 
++  if (depth == 0) {
++    auto transactions_area = throw_if_error(area->GetTransactionsArea1());
++    std::cout << std::format("{}Transactions area [0x{:08x}-0x{:08x}]\n", padding, transactions_area->BlockNumber(),
++                             transactions_area->AbsoluteBlockNumber(transactions_area->BlocksCount()));
++  }
++
+   std::map<uint32_t, uint32_t> free_ranges;
+   for (const auto& [tree_block_number, free_tree] : allocator->tree()) {
+     int size = 0;
 diff --git a/wfslib b/wfslib
-index 54d8fc9dd8e1..50bf97effc0a 160000
+index 50bf97effc0a..f386ff0c1610 160000
 --- a/wfslib
 +++ b/wfslib
 @@ -1 +1 @@
--Subproject commit 54d8fc9dd8e15fba520c3dffbdb8021fb8718d65
-+Subproject commit 50bf97effc0a1ffb963fe4d71b3bb781bd432454
+-Subproject commit 50bf97effc0a1ffb963fe4d71b3bb781bd432454
++Subproject commit f386ff0c161002788ed4805125e677663a6e14ae

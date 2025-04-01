@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dbvisualizer: 25.1 -> 25.1.2
-Date: Tue, 01 Apr 2025 11:44:46 +0000
-Message-ID: <394632.c2769088060@nixpkgs.nixlore.dev>
-In-Reply-To: <394632@nixpkgs.nixlore.dev>
-References: <394632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanidm: don't set RUST_LOG in systemd service
+Date: Tue, 01 Apr 2025 11:51:20 +0000
+Message-ID: <394964.r2732429448@nixpkgs.nixlore.dev>
+In-Reply-To: <394964@nixpkgs.nixlore.dev>
+References: <394964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394632#issuecomment-2769088060
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394964#pullrequestreview-2732429448
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Sounds good to me, thanks
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>

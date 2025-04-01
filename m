@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowlarr: 1.31.2.4975 -> 1.32.2.4987
-Date: Tue, 01 Apr 2025 08:14:00 +0000
-Message-ID: <393335.c2768550227@nixpkgs.nixlore.dev>
-In-Reply-To: <393335@nixpkgs.nixlore.dev>
-References: <393335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jasper: 4.2.4 -> 4.2.5
+Date: Tue, 01 Apr 2025 08:51:19 +0000
+Message-ID: <393478.merged.1743497479@nixpkgs.nixlore.dev>
+In-Reply-To: <393478@nixpkgs.nixlore.dev>
+References: <393478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393335#issuecomment-2768550227
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393478
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #395112
+Merged into staging as 6f61412d7809303da360b1f93b88dc893f895d07.

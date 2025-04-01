@@ -1,61 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.rdbtools: init at 0.1.15
-Date: Tue, 01 Apr 2025 16:09:51 +0000
-Message-ID: <393135.c2769883941@nixpkgs.nixlore.dev>
+Date: Tue, 01 Apr 2025 16:12:43 +0000
+Message-ID: <393135.r2733260971@nixpkgs.nixlore.dev>
 In-Reply-To: <393135@nixpkgs.nixlore.dev>
 References: <393135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393135#issuecomment-2769883941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393135#pullrequestreview-2733260971
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Good job!
 
-Command: `nixpkgs-review pr 393135`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- rdbtools (python312Packages.rdbtools)
-- rdbtools.dist (python312Packages.rdbtools.dist)
-- python313Packages.rdbtools
-- python313Packages.rdbtools.dist
-- resp-app
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- rdbtools (python312Packages.rdbtools)
-- rdbtools.dist (python312Packages.rdbtools.dist)
-- python313Packages.rdbtools
-- python313Packages.rdbtools.dist
-- resp-app
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- rdbtools (python312Packages.rdbtools)
-- rdbtools.dist (python312Packages.rdbtools.dist)
-- python313Packages.rdbtools
-- python313Packages.rdbtools.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- rdbtools (python312Packages.rdbtools)
-- rdbtools.dist (python312Packages.rdbtools.dist)
-- python313Packages.rdbtools
-- python313Packages.rdbtools.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

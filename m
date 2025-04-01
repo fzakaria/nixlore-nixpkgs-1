@@ -1,76 +1,74 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: notion
-Date: Tue, 01 Apr 2025 12:16:04 +0000
-Message-ID: <395159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/docling-serve: init
+Date: Tue, 01 Apr 2025 12:20:04 +0000
+Message-ID: <395098.c2769176538@nixpkgs.nixlore.dev>
+In-Reply-To: <395098@nixpkgs.nixlore.dev>
+References: <395098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395159
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395098#issuecomment-2769176538
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Steps to reproduce
-
-`nix build nixpkgs#notion`
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/293222698
-
-### Relevant log output
-
-```console
-notionflux.c: In function 'get_socket_filename':
-notionflux.c:81:20: error: implicit declaration of function 'strdup'; did you mean 'strcmp'? [8;;https://gcc.gnu.org/onlinedocs/gcc-14.2.0/gcc/Warning-Options.html#index-Wimplicit-function-declaration-Wimplicit-function-declaration8;;]
-   81 |         char *rv = strdup((char*)ret);
-      |                    ^~~~~~
-      |                    strcmp
-```
-
-### Additional context
-
-these seem to be due to gcc flags on which standards to support. I poked at it a bit but didn't see an obvious solution. Happy to take improvements upstream as well
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.19, NixOS, 25.05 (Warbler), 25.05.20250315.c80f6a7`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.12`
- - channels(root): `"nixos-20.03pre194293.2436c27541b"`
- - nixpkgs: `/home/aengelen/nixpkgs`
-
-### Notify maintainers
-
-@tftio do you want to have a look at this, or perhaps we should remove notion from nixpkgs for now? Arguably it should be packaged outside of nixpkgs anyway...
+Command: `nixpkgs-review pr 395098`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 2 packages blacklisted:
 
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
 
-### I assert that this issue is relevant for Nixpkgs
+  :white_check_mark: 8 packages built:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+- docling (python312Packages.docling)
+- docling-serve (python312Packages.docling-serve)
+- docling-serve.dist (python312Packages.docling-serve.dist)
+- docling.dist (python312Packages.docling.dist)
+- python313Packages.docling
+- python313Packages.docling-serve
+- python313Packages.docling-serve.dist
+- python313Packages.docling.dist
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/395159
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+---
+### `x86_64-darwin`
+
+  :x: 8 packages failed to build:
+
+- docling (python312Packages.docling)
+- docling-serve (python312Packages.docling-serve)
+- docling-serve.dist (python312Packages.docling-serve.dist)
+- docling.dist (python312Packages.docling.dist)
+- python313Packages.docling
+- python313Packages.docling-serve
+- python313Packages.docling-serve.dist
+- python313Packages.docling.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 8 packages failed to build:
+
+- docling (python312Packages.docling)
+- docling-serve (python312Packages.docling-serve)
+- docling-serve.dist (python312Packages.docling-serve.dist)
+- docling.dist (python312Packages.docling.dist)
+- python313Packages.docling
+- python313Packages.docling-serve
+- python313Packages.docling-serve.dist
+- python313Packages.docling.dist

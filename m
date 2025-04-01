@@ -1,42 +1,21 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.jaxtyping: 0.3.0 -> 0.3.1
-Date: Tue, 01 Apr 2025 22:17:19 +0000
-Message-ID: <395313.patch.176eb2ea42cd@nixpkgs.nixlore.dev>
-In-Reply-To: <395313@nixpkgs.nixlore.dev>
-References: <395313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: init at 1.9.1
+Date: Tue, 01 Apr 2025 22:17:28 +0000
+Message-ID: <395287.r2734158953@nixpkgs.nixlore.dev>
+In-Reply-To: <395287@nixpkgs.nixlore.dev>
+References: <395287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395313/commits/176eb2ea42cda6e36745a67eb047675763448f74
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395287#pullrequestreview-2734158953
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/jaxtyping/compare/refs/tags/v0.3.0...v0.3.1
+Approved.
 
-Changelog: https://github.com/patrick-kidger/jaxtyping/releases/tag/v0.3.1
----
- pkgs/development/python-modules/jaxtyping/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for looking into this, I was curious about pyinstaller presence as a possible build artefact (or similar)
 
-diff --git a/pkgs/development/python-modules/jaxtyping/default.nix b/pkgs/development/python-modules/jaxtyping/default.nix
-index 351acbd4e318..4d557ef3cb68 100644
---- a/pkgs/development/python-modules/jaxtyping/default.nix
-+++ b/pkgs/development/python-modules/jaxtyping/default.nix
-@@ -23,14 +23,14 @@
- let
-   self = buildPythonPackage rec {
-     pname = "jaxtyping";
--    version = "0.3.0";
-+    version = "0.3.1";
-     pyproject = true;
- 
-     src = fetchFromGitHub {
-       owner = "google";
-       repo = "jaxtyping";
-       tag = "v${version}";
--      hash = "sha256-sMJvkqlg7lNtyo7j+eD7aWrds71XwqO2VWDVsO4r4Mk=";
-+      hash = "sha256-rEKZ04R6PwDTk76KSjPprn58RUIQ+U8WVlxgrAwktLI=";
-     };
- 
-     build-system = [ hatchling ];
+LGTM
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

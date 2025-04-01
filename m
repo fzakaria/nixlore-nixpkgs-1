@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] omnix: init at 1.0.3
-Date: Tue, 01 Apr 2025 14:01:48 +0000
-Message-ID: <385761.rc2022923821@nixpkgs.nixlore.dev>
-In-Reply-To: <385761.patch.84f6e47e3101@nixpkgs.nixlore.dev>
-References: <385761@nixpkgs.nixlore.dev> <385761.patch.84f6e47e3101@nixpkgs.nixlore.dev>
+Date: Tue, 01 Apr 2025 15:13:55 +0000
+Message-ID: <385761.rc2023068098@nixpkgs.nixlore.dev>
+In-Reply-To: <385761.rc2022923821@nixpkgs.nixlore.dev>
+References: <385761@nixpkgs.nixlore.dev> <385761.rc2022923821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385761#discussion_r2022923821
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385761#discussion_r2023068098
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      repo = "inspect";
 > +      rev = "inventory-for-systems";
 
-```suggestion
-      tag = "inventory-for-systems";
-```
-I guess?
+`inventory-for-systems` is the name of a branch, so `rev` should be the correct choice here, isn't it?

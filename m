@@ -1,25 +1,29 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: 0.47.0-1 -> hl0.48.0
-Date: Tue, 01 Apr 2025 16:54:22 +0000
-Message-ID: <395130.rc2023230778@nixpkgs.nixlore.dev>
-In-Reply-To: <395130.rc2023174957@nixpkgs.nixlore.dev>
-References: <395130@nixpkgs.nixlore.dev> <395130.rc2023174957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: add mapAttrsToListRecursive(Cond) function
+Date: Tue, 01 Apr 2025 16:54:37 +0000
+Message-ID: <395160.rc2023231101@nixpkgs.nixlore.dev>
+In-Reply-To: <395160.patch.e5ac84e29c4b@nixpkgs.nixlore.dev>
+References: <395160@nixpkgs.nixlore.dev> <395160.patch.e5ac84e29c4b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395130#discussion_r2023230778
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395160#discussion_r2023231101
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix b/pkgs/applications/window-managers/hyprwm/hyprland-plugins/hy3.nix
-> @@ -8,13 +8,13 @@
->  }:
->  mkHyprlandPlugin hyprland rec {
->    pluginName = "hy3";
-> -  version = "0.47.0-1";
-> +  version = "hl0.48.0";
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -1208,6 +1208,102 @@ rec {
+> [...]
+> +
+> +    # Examples
+> +    :::{.example}
+> +    ## `lib.attrsets.mapAttrsToListRecursiveCond` usage example
+> +
+> +    Map potentially nested set of derivations to a list of their `name` attribute.
+> +    ```nix
+> +    mapAttrsRecursiveCond
 
-Maybe something like this? (not tested)
-
-`passthru.updateScript = nix-update-script { extraArgs = [ "--version-regex=hl(.*)" ]; };`
+```suggestion
+    mapAttrsToListRecursiveCond
+```

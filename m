@@ -1,17 +1,19 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
-Date: Tue, 01 Apr 2025 16:45:43 +0000
-Message-ID: <395063.c2769968623@nixpkgs.nixlore.dev>
-In-Reply-To: <395063@nixpkgs.nixlore.dev>
-References: <395063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] itstool: fix cross, fix python warnings
+Date: Tue, 01 Apr 2025 16:45:45 +0000
+Message-ID: <395150.r2733338983@nixpkgs.nixlore.dev>
+In-Reply-To: <395150@nixpkgs.nixlore.dev>
+References: <395150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2769968623
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395150#pullrequestreview-2733338983
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> you'll also have to target this PR against staging. See https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging
+Approved.
 
-done
+LGTM.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

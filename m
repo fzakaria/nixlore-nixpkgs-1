@@ -1,47 +1,72 @@
 From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] ferretdb: 1.24.0 -> 2.2.0
-Date: Tue, 01 Apr 2025 16:03:06 +0000
-Message-ID: <395216.patch.7d4f16b03045@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixos/tests/ferretdb: use documentdb, remove sqlite
+Date: Tue, 01 Apr 2025 16:03:07 +0000
+Message-ID: <395216.patch.6bfb06eb1bd4@nixpkgs.nixlore.dev>
 In-Reply-To: <395216@nixpkgs.nixlore.dev>
 References: <395216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395216/commits/7d4f16b030455b5a25d1cf8373dad357a9c43d1a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395216/commits/6bfb06eb1bd4445fc8580c7b6560f0c35f5eef76
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fe/ferretdb/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/tests/ferretdb.nix | 35 ++++++++++++++++++++---------------
+ 1 file changed, 20 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/by-name/fe/ferretdb/package.nix b/pkgs/by-name/fe/ferretdb/package.nix
-index 6dbd19811140..bf6fcb309f1e 100644
---- a/pkgs/by-name/fe/ferretdb/package.nix
-+++ b/pkgs/by-name/fe/ferretdb/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "ferretdb";
--  version = "1.24.0";
-+  version = "2.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "FerretDB";
-     repo = "FerretDB";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WMejspnk2PvJhvNGi4h+DF+fzipuOMcS1QWim5DnAhQ=";
-+    hash = "sha256-erJSmiCzIFRbgolIx7waYmxz0xc0hyZiFhGj7E2ng1M=";
-   };
- 
-   postPatch = ''
-@@ -22,7 +22,7 @@ buildGoModule (finalAttrs: {
-     echo nixpkgs     > build/version/package.txt
+diff --git a/nixos/tests/ferretdb.nix b/nixos/tests/ferretdb.nix
+index 8148bb344576..57b7d716ab36 100644
+--- a/nixos/tests/ferretdb.nix
++++ b/nixos/tests/ferretdb.nix
+@@ -9,7 +9,7 @@ let
+     machine.start()
+     machine.wait_for_unit("ferretdb.service")
+     machine.wait_for_open_port(27017)
+-    machine.succeed("mongosh --eval 'use myNewDatabase;' --eval 'db.myCollection.insertOne( { x: 1 } );'")
++    machine.succeed("mongosh -u ferretdb -p ferretdb --eval 'use myNewDatabase;' --eval 'db.myCollection.insertOne( { x: 1 } );'")
    '';
+ in
+ with import ../lib/testing-python.nix { inherit system; };
+@@ -42,21 +42,26 @@ with import ../lib/testing-python.nix { inherit system; };
+               ensureDBOwnership = true;
+             }
+           ];
+-        };
+-
+-        environment.systemPackages = with pkgs; [ mongosh ];
+-      };
+-  };
+-
+-  sqlite = makeTest {
+-    inherit testScript;
+-    name = "ferretdb-sqlite";
+-    meta.maintainers = with lib.maintainers; [ julienmalka ];
++          extensions =
++            ps: with ps; [
++              documentdb-ferretdb
++              pg_cron
++              pgvector
++              postgis
++              rum
++            ];
  
--  vendorHash = "sha256-GT6e9yd6LF6GFlGBWVAmcM6ysB/6cIGLbnM0hxfX5TE=";
-+  vendorHash = "sha256-wbSa/oKyOTfIgkLfz/QrJriIhAkGWgmiP1VLRZjsReY=";
+-    nodes.machine =
+-      { pkgs, ... }:
+-      {
+-        services.ferretdb.enable = true;
++            settings = {
++              "documentdb.enableLetAndCollationForQueryMatch"  = true;
++              "documentdb.enableNowSystemVariable"             = true;
++              "documentdb.enableSortbyIdPushDownToPrimaryKey"  = true;
++              "documentdb.enableSchemaValidation"              = true;
++              "documentdb.enableBypassDocumentValidation"      = true;
++              "documentdb.enableUserCrud"                      = true;
++              "documentdb.maxUserLimit"                        = 100;
++              shared_preload_libraries = "pg_cron,pg_documentdb_core,pg_documentdb";
++            };
++        };
  
-   env.CGO_ENABLED = 0;
- 
+         environment.systemPackages = with pkgs; [ mongosh ];
+       };

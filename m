@@ -1,43 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inputplumber: 0.49.6 -> 0.50.0
-Date: Tue, 01 Apr 2025 20:23:25 +0000
-Message-ID: <395274.patch.8e1346b3ae19@nixpkgs.nixlore.dev>
-In-Reply-To: <395274@nixpkgs.nixlore.dev>
-References: <395274@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] substituteAll: deprecate
+Date: Tue, 01 Apr 2025 20:24:26 +0000
+Message-ID: <395275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395274/commits/8e1346b3ae19aae7aad124289692faa8e61982a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395275
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/in/inputplumber/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+One step towards #237216.
 
-diff --git a/pkgs/by-name/in/inputplumber/package.nix b/pkgs/by-name/in/inputplumber/package.nix
-index 6de63ac9ddba..e5f26e11ffc4 100644
---- a/pkgs/by-name/in/inputplumber/package.nix
-+++ b/pkgs/by-name/in/inputplumber/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "inputplumber";
--  version = "0.49.6";
-+  version = "0.50.0";
- 
-   src = fetchFromGitHub {
-     owner = "ShadowBlip";
-     repo = "InputPlumber";
-     tag = "v${version}";
--    hash = "sha256-iLr7n+llvvIwS4JJMwZou4pDbT+sYOy6+un+g1YXrP4=";
-+    hash = "sha256-sB3w9323lOw4wz/7wUu77mxiIjiuuAi5+j+MAK3rP7M=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-v0aMbaKoPL3wqcFHVcrGUGlvR5m3XhMTXD1k0YBz6OI=";
-+  cargoHash = "sha256-zB1CM65OSQar8pY5I89eByNX8vEEwqIGvaGAxWhxTDM=";
- 
-   nativeBuildInputs = [
-     pkg-config
+Q1: Should we adjust the [docs](https://nixos.org/manual/nixpkgs/stable/#pkgs-substituteall) immediately? If yes, just add a deprecation or remove them already and point to ... (ah, we don't have `replaceVars` in the docs, yet?).
+
+Q2: What to do about [`substituteAllFiles`](https://nixos.org/manual/nixpkgs/unstable/#pkgs-substituteallfiles)? It's unused in nixpkgs, so we could deprecate it immediately as well? Although we don't have a replacement for it.
+
+## Things done
+
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [x] (Package updates) Added a release notes entry if the change is major or breaking
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395275
+base-commit: 9966c6f09d6b7123b9b16dd6ab3d35b0c220ba1c

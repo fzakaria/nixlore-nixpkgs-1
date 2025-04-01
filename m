@@ -1,65 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
-Date: Tue, 01 Apr 2025 17:20:20 +0000
-Message-ID: <394954.c2770110352@nixpkgs.nixlore.dev>
-In-Reply-To: <394954@nixpkgs.nixlore.dev>
-References: <394954@nixpkgs.nixlore.dev>
+Subject: Re: nixos/systemd-boot: should have option to not write a random seed to the ESP
+Date: Tue, 01 Apr 2025 17:22:56 +0000
+Message-ID: <394739.c2770131754@nixpkgs.nixlore.dev>
+In-Reply-To: <394739@nixpkgs.nixlore.dev>
+References: <394739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#issuecomment-2770110352
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394739#issuecomment-2770131754
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I believe this issue is invalid.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Neither the kernel nor systemd reads the random seed from disk. systemd-boot uses the random seed in the ESP to generate 2 new seeds, one to be passed to the booted system and one to be written to the disk to be used on the next boot. The actual random seed is passed through EFI configuration table entries. There is also the LoaderSystemToken which is set and persisted in NVRAM through EFI variables. This is intended. systemd-boot can't read the random seed from elsewhere and making systemd use the random seed in /var (which may be encrypted or on a different partition) may be too late to actually help with filling the entropy pool. In fact, by default systemd does not grant ANY credit to the random seed file in /var, because it is often copied across machines through "golden images". It is safe to grant credits to it *manually* if the user can confirm it wasn't copied from elsewhere but we can't assume that. The systemd-boot random seed mechanism is the safest and preferred option here. Because the bootloader overwrites the random seed on disk before booting the kernel, the visible random seed is to be used *on the next boot*. The hashing algorithms used in this mechanism are irreversible so it's not possible to reverse the random seed on disk to get the current boot's random seed, and even if it was possible to do that it is likely not the sole entropy source -- at least interrupt noise should be introduced to the running system.
 
-Command: `nixpkgs-review pr 394954`
-
----
-### `x86_64-linux`
-
-  :x: 6 packages failed to build:
-
-- python313Packages.swh-objstorage
-- python313Packages.swh-objstorage.dist
-- python313Packages.swh-scheduler
-- python313Packages.swh-scheduler.dist
-- python313Packages.swh-storage
-- python313Packages.swh-storage.dist
-
-  :white_check_mark: 31 packages built:
-
-- python312Packages.plotille
-- python312Packages.plotille.dist
-- python312Packages.pytest-shared-session-scope
-- python312Packages.pytest-shared-session-scope.dist
-- python312Packages.simpy
-- python312Packages.simpy.dist
-- python312Packages.swh-journal
-- python312Packages.swh-journal.dist
-- python312Packages.swh-objstorage
-- python312Packages.swh-objstorage.dist
-- python312Packages.swh-perfecthash
-- python312Packages.swh-perfecthash.dist
-- python312Packages.swh-scanner
-- python312Packages.swh-scanner.dist
-- python312Packages.swh-scheduler
-- python312Packages.swh-scheduler.dist
-- python312Packages.swh-storage
-- python312Packages.swh-storage.dist
-- python313Packages.plotille
-- python313Packages.plotille.dist
-- python313Packages.pytest-shared-session-scope
-- python313Packages.pytest-shared-session-scope.dist
-- python313Packages.simpy
-- python313Packages.simpy.dist
-- python313Packages.swh-journal
-- python313Packages.swh-journal.dist
-- python313Packages.swh-perfecthash
-- python313Packages.swh-perfecthash.dist
-- python313Packages.swh-scanner
-- python313Packages.swh-scanner.dist
-- swh
+`/boot` shouldn't be world-accessible, that's true.

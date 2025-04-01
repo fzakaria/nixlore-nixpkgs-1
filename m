@@ -1,19 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdal: fix and enable strictDeps
-Date: Tue, 01 Apr 2025 18:14:57 +0000
-Message-ID: <394559.r2733679841@nixpkgs.nixlore.dev>
-In-Reply-To: <394559@nixpkgs.nixlore.dev>
-References: <394559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] qdigidoc: 4.6.0 -> 4.7.0
+Date: Tue, 01 Apr 2025 18:19:17 +0000
+Message-ID: <394725.c2770322662@nixpkgs.nixlore.dev>
+In-Reply-To: <394725@nixpkgs.nixlore.dev>
+References: <394725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394559#pullrequestreview-2733679841
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394725#issuecomment-2770322662
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Code looks good, nixpkgs-review is passing. Thanks @FliegendeWurst !
-
-Reviewed-by: imincik <imincik@users.noreply.github.com>
+Indeed, https://github.com/NixOS/nixpkgs/pull/370237 needs backporting too. I'll update this PR.

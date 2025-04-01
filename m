@@ -1,21 +1,56 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: init at 1.9.1
-Date: Tue, 01 Apr 2025 22:17:28 +0000
-Message-ID: <395287.r2734158953@nixpkgs.nixlore.dev>
-In-Reply-To: <395287@nixpkgs.nixlore.dev>
-References: <395287@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_arc-browser_1.83.0-59042=E2=86=92_1.87.1-60573?=
+Date: Tue, 01 Apr 2025 22:19:32 +0000
+Message-ID: <395314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395287#pullrequestreview-2734158953
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395314
+X-GitHub-Login: eveeifyeve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Nixpkgs version
 
-Thanks for looking into this, I was curious about pyinstaller presence as a possible build artefact (or similar)
+- Unstable (25.05)
 
-LGTM
+### Package name
 
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+arc-browser
+
+### Upstream version
+
+ 1.87.1-60573
+
+### Nixpkgs version
+
+1.83.0-59042
+
+### Changelog
+
+https://resources.arc.net/hc/en-us/articles/20498293324823-Arc-for-macOS-2024-2025-Release-Notes
+
+### Notify maintainers
+
+@DontEatOreo
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395314

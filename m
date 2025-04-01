@@ -1,46 +1,17 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harper: 0.26.0 -> 0.27.0
-Date: Tue, 01 Apr 2025 21:41:48 +0000
-Message-ID: <395308.patch.bf22ad7c210b@nixpkgs.nixlore.dev>
-In-Reply-To: <395308@nixpkgs.nixlore.dev>
-References: <395308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.djangocms-text-ckeditor: 5.1.6 -> 5.1.7
+Date: Tue, 01 Apr 2025 21:42:02 +0000
+Message-ID: <395207.r2734108981@nixpkgs.nixlore.dev>
+In-Reply-To: <395207@nixpkgs.nixlore.dev>
+References: <395207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395308/commits/bf22ad7c210bb19522bb9af96ab63acff4ede483
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395207#pullrequestreview-2734108981
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Automattic/harper/releases/tag/v0.27.0
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
----
- pkgs/by-name/ha/harper/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
-index 256289802407..9f39d078b7b5 100644
---- a/pkgs/by-name/ha/harper/package.nix
-+++ b/pkgs/by-name/ha/harper/package.nix
-@@ -7,18 +7,18 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "harper";
--  version = "0.26.0";
-+  version = "0.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "Automattic";
-     repo = "harper";
-     rev = "v${version}";
--    hash = "sha256-lPxmcBQxiCGLeF0TZ8wui/MmGWE/IgqwGI44zMs2+V8=";
-+    hash = "sha256-y1DjkHGTXQPLot/sdUQ6nP3cf29yFJa1vUjlQQTcUwY=";
-   };
- 
-   buildAndTestSubdir = "harper-ls";
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-F0WMeUhXVgLkCIaGR5s5zcPWGySoCQXcdVXLmRbs4Ac=";
-+  cargoHash = "sha256-1ofAsWckkI1AvMat28ZqWLZh2dHwalBW7kw7tBrebQ8=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

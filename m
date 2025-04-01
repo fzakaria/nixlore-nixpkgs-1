@@ -1,20 +1,41 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kitty: 0.40.1->0.41.1
-Date: Tue, 01 Apr 2025 17:14:24 +0000
-Message-ID: <394677.c2770074809@nixpkgs.nixlore.dev>
-In-Reply-To: <394677@nixpkgs.nixlore.dev>
-References: <394677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
+Date: Tue, 01 Apr 2025 17:14:35 +0000
+Message-ID: <394954.c2770076042@nixpkgs.nixlore.dev>
+In-Reply-To: <394954@nixpkgs.nixlore.dev>
+References: <394954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394677#issuecomment-2770074809
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#issuecomment-2770076042
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-     > Running phase: installCheckPhase
-       > substituteStream() in derivation kitty-0.41.0: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'kitty_tests/file_transmission.py')
-       > substitute(): ERROR: file 'kitty_tests/test_ssh_connection_data.py' does not exist
-       For full logs, run 'nix log /nix/store/ps7l8r1mfk45wwhp5dk3bk0zhnaz22fv-kitty-0.41.0.drv'.
-```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394954`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.plotille
+- python312Packages.plotille.dist
+- python312Packages.pytest-shared-session-scope
+- python312Packages.pytest-shared-session-scope.dist
+- python312Packages.simpy
+- python312Packages.simpy.dist
+- python312Packages.swh-perfecthash
+- python312Packages.swh-perfecthash.dist
+- python313Packages.plotille
+- python313Packages.plotille.dist
+- python313Packages.pytest-shared-session-scope
+- python313Packages.pytest-shared-session-scope.dist
+- python313Packages.simpy
+- python313Packages.simpy.dist
+- python313Packages.swh-perfecthash
+- python313Packages.swh-perfecthash.dist

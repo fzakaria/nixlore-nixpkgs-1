@@ -1,21 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] substituteAll: deprecate
-Date: Tue, 01 Apr 2025 22:13:16 +0000
-Message-ID: <395275.c2770805096@nixpkgs.nixlore.dev>
-In-Reply-To: <395275@nixpkgs.nixlore.dev>
-References: <395275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_24: 1.24.1 -> 1.24.2
+Date: Tue, 01 Apr 2025 22:15:30 +0000
+Message-ID: <395229.c2770808048@nixpkgs.nixlore.dev>
+In-Reply-To: <395229@nixpkgs.nixlore.dev>
+References: <395229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395275#issuecomment-2770805096
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395229#issuecomment-2770808048
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `substituteAllFiles`
-
-https://github.com/search?q=lang%3Anix+substituteAllFiles&type=code
-
-It's used, but not widely. Immediate deprecation sounds good, with removal in 26.05 with the other one.
-
-I don't believe that it's a useful thing to implement and is better implemented as a patch with multiple similar replacements.
+There isn't an active staging-next PR so this can just go to staging.

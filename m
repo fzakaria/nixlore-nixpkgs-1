@@ -1,17 +1,15 @@
-From: "supinie" <supinie@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
-Date: Tue, 01 Apr 2025 13:48:19 +0000
-Message-ID: <395109.c2769425565@nixpkgs.nixlore.dev>
-In-Reply-To: <395109@nixpkgs.nixlore.dev>
-References: <395109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprlandPlugins.hy3: 0.47.0-1 -> hl0.48.0
+Date: Tue, 01 Apr 2025 13:48:24 +0000
+Message-ID: <395130.merged.1743515304@nixpkgs.nixlore.dev>
+In-Reply-To: <395130@nixpkgs.nixlore.dev>
+References: <395130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#issuecomment-2769425565
-X-GitHub-Login: supinie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395130
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've re-read the upstream docs, and the cnsprcy repo holds the library (hence no binary output), with the sourcecode for the binary being in the `cnspr` branch. I'm looking into how to specify branch with `fetchFromSourcehut` (@eljamm any insight?).
-
-Fortunately, there is a `Cargo.lock` file here!
+Merged into master as 87ac13688378e64e83f418ba309af3894a01c1bb.

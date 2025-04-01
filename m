@@ -1,27 +1,16 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: init at 1.9.1
-Date: Tue, 01 Apr 2025 21:56:16 +0000
-Message-ID: <395287.rc2023730197@nixpkgs.nixlore.dev>
-In-Reply-To: <395287.rc2023725365@nixpkgs.nixlore.dev>
-References: <395287@nixpkgs.nixlore.dev> <395287.rc2023725365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] networkmanager: remove unused libsoup_2_4 dependency
+Date: Tue, 01 Apr 2025 21:56:50 +0000
+Message-ID: <395311.c2770776618@nixpkgs.nixlore.dev>
+In-Reply-To: <395311@nixpkgs.nixlore.dev>
+References: <395311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395287#discussion_r2023730197
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395311#issuecomment-2770776618
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ormsgpack/default.nix b/pkgs/development/python-modules/ormsgpack/default.nix
-> @@ -0,0 +1,74 @@
-> [...]
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "ormsgpack"
-> +  ];
-> +
-> +  meta = {
-> +    description = "Msgpack serialization/deserialization library for Python, written in Rust using PyO3. Reboot of orjson. msgpack.org[Python";
-
-Fixed with a clearer description
+Related: https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2770631694
+This reduces the number of packages that can potentially break to libsoup2 vs libsoup3 collisions, making that other PR less dangerous

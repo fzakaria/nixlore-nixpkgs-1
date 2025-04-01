@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] electron-{source,bin,chromedriver}: 33.4.5 -> 33.4.8, 34.3.3 -> 34.4.1, 35.0.3 -> 35.1.2
-Date: Mon, 31 Mar 2025 19:08:57 +0000
-Message-ID: <392461.c2767154642@nixpkgs.nixlore.dev>
-In-Reply-To: <392461@nixpkgs.nixlore.dev>
-References: <392461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] mealie: 2.7.1 -> 2.8.0; python3Packages.ingredient-parser-nlp: init at 2.0.0
+Date: Tue, 01 Apr 2025 07:55:58 +0000
+Message-ID: <392158.c2768505567@nixpkgs.nixlore.dev>
+In-Reply-To: <392158@nixpkgs.nixlore.dev>
+References: <392158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392461#issuecomment-2767154642
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392158#issuecomment-2768505567
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #394984
+The nixos test fails on aarch64-linux for ofborg with:
+
+> server # [  564.833514] init_db[944]: /nix/store/cxhrrsf7spcgdkrxmlbfzc1bh46rzf7w-python3-3.12.9/bin/python3.12: can't open file '/nix/store/31k1nmm20ah5l2nmh9f6ars0x48fpsz9-mealie-2.8.0/lib/python3.12/site-packages/mealie/scripts/install_model.py': [Errno 2] No such file or directory

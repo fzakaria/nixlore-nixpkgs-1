@@ -1,43 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] python3Packages.azure-identity: 1.19.0 -> 1.21.0
-Date: Tue, 01 Apr 2025 12:01:28 +0000
-Message-ID: <395156.patch.e5969f0f60e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] python3Packages.azure-mgmt-compute: 34.0.0 -> 34.1.0
+Date: Tue, 01 Apr 2025 12:01:29 +0000
+Message-ID: <395156.patch.b90245161629@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/e5969f0f60e80ce013af1d1c6d5770c7bc99d53b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/b90245161629744222cb895335c2390210e3f5e7
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Azure/azure-sdk-for-python/blob/azure-identity_1.21.0/sdk/identity/azure-identity/CHANGELOG.md
+https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-compute_34.1.0/sdk/compute/azure-mgmt-compute/CHANGELOG.md
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/azure-identity/default.nix | 4 ++--
+ .../development/python-modules/azure-mgmt-compute/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-identity/default.nix b/pkgs/development/python-modules/azure-identity/default.nix
-index 54d55613886c..0844690094f9 100644
---- a/pkgs/development/python-modules/azure-identity/default.nix
-+++ b/pkgs/development/python-modules/azure-identity/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-compute/default.nix b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
+index 5ede46c1c1d4..bfd54eee341f 100644
+--- a/pkgs/development/python-modules/azure-mgmt-compute/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-compute/default.nix
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-   pname = "azure-identity";
--  version = "1.19.0";
-+  version = "1.21.0";
+   pname = "azure-mgmt-compute";
+-  version = "34.0.0";
++  version = "34.1.0";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "azure_identity";
+     pname = "azure_mgmt_compute";
      inherit version;
--    hash = "sha256-UAFE3BgZfXAZuBUBFl1PqSIl8Dd48X18qKKhgBKanIM=";
-+    hash = "sha256-6iLObmsPQpvBuNkhLVufmHe9TILxckv6kQdgYSwHqaY=";
+-    hash = "sha256-WM0B0CXvoChwuE2/tpg0o7I1AaE1ZYwDhU0kNOjf7h4=";
++    hash = "sha256-zZ010cwbjLC9JBrVXJG3fRTgSuc8YyraEUATX5whf+E=";
    };
  
    build-system = [ setuptools ];

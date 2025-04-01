@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "McSinyx" <McSinyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yara-x: add module to top-level/python-packages.nix
-Date: Tue, 01 Apr 2025 02:36:51 +0000
-Message-ID: <394504.merged.1743475011@nixpkgs.nixlore.dev>
-In-Reply-To: <394504@nixpkgs.nixlore.dev>
-References: <394504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.markdownify: 0.14.1 -> 1.1.0
+Date: Tue, 01 Apr 2025 04:09:14 +0000
+Message-ID: <394543.r2731047083@nixpkgs.nixlore.dev>
+In-Reply-To: <394543@nixpkgs.nixlore.dev>
+References: <394543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394504
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394543#pullrequestreview-2731047083
+X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 046be2e47eefad7c3ccca60154f3fda7873cb795.
+Changes requested.
+
+Still nope: https://github.com/NixOS/nixpkgs/pull/387974#pullrequestreview-2701744917

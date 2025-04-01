@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python3Packages.azure-multiapi-storage: 1.3.0 -> 1.4.0
-Date: Tue, 01 Apr 2025 06:23:58 +0000
-Message-ID: <395080.patch.2e0c384c4560@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] azure-cli: 2.70.0 -> 2.71.0
+Date: Tue, 01 Apr 2025 06:23:59 +0000
+Message-ID: <395080.patch.5ea3b8d92e2a@nixpkgs.nixlore.dev>
 In-Reply-To: <395080@nixpkgs.nixlore.dev>
 References: <395080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395080/commits/2e0c384c45603051e69f0eba71e5590d6c620f4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395080/commits/5ea3b8d92e2ab477b455175419d3162fe8592b31
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- .../python-modules/azure-multiapi-storage/default.nix         | 4 ++--
+ pkgs/by-name/az/azure-cli/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-multiapi-storage/default.nix b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
-index 600b5e515259..17d1a30156c2 100644
---- a/pkgs/development/python-modules/azure-multiapi-storage/default.nix
-+++ b/pkgs/development/python-modules/azure-multiapi-storage/default.nix
-@@ -14,14 +14,14 @@
+diff --git a/pkgs/by-name/az/azure-cli/package.nix b/pkgs/by-name/az/azure-cli/package.nix
+index 36adc81b5c16..65f4d5153f02 100644
+--- a/pkgs/by-name/az/azure-cli/package.nix
++++ b/pkgs/by-name/az/azure-cli/package.nix
+@@ -26,14 +26,14 @@
+ }:
  
- buildPythonPackage rec {
-   pname = "azure-multiapi-storage";
--  version = "1.3.0";
-+  version = "1.4.0";
-   pyproject = true;
+ let
+-  version = "2.70.0";
++  version = "2.71.0";
  
-   disabled = pythonOlder "3.9";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-tlKogIs39tIoMVl3p/YConfPdPrpX9oc9WqQ+FuhgQk=";
-+    hash = "sha256-RfFd+1xL2ouWJ3NLXMcsRfQ215bi4ha+iCOcYXjND3E=";
+   src = fetchFromGitHub {
+     name = "azure-cli-${version}-src";
+     owner = "Azure";
+     repo = "azure-cli";
+     rev = "azure-cli-${version}";
+-    hash = "sha256-vvX/LkG8qA53AxVlvq7FSTqbVblvE5xbDq4V0SINCAk=";
++    hash = "sha256-vtuDgj3UJCmKxYg0OgG59ezQh7HlscNywz61BHDzJF8=";
    };
  
-   build-system = [ setuptools ];
+   # put packages that needs to be overridden in the py package scope

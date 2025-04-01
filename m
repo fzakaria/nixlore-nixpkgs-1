@@ -1,19 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/docling-serve: init
-Date: Tue, 01 Apr 2025 14:17:40 +0000
-Message-ID: <395098.r2732878487@nixpkgs.nixlore.dev>
-In-Reply-To: <395098@nixpkgs.nixlore.dev>
-References: <395098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] gitlab: 17.9.3 -> 17.10.1
+Date: Tue, 01 Apr 2025 14:18:00 +0000
+Message-ID: <395180.c2769535050@nixpkgs.nixlore.dev>
+In-Reply-To: <395180@nixpkgs.nixlore.dev>
+References: <395180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395098#pullrequestreview-2732878487
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395180#issuecomment-2769535050
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Missing the entry in the release notes. Otherwise, LGTM.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Command: `nixpkgs-review pr 395180`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- gitaly
+- gitlab
+- gitlab-ee
+- gitlab-pages
+- gitlab-shell
+- gitlab-workhorse

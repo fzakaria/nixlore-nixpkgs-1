@@ -1,41 +1,40 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] yt-dlp: 2025.03.25 -> 2025.03.26
-Date: Tue, 01 Apr 2025 15:00:37 +0000
-Message-ID: <395203.patch.f0c77fd66e52@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] owntone: 28.11 -> 28.12
+Date: Tue, 01 Apr 2025 15:00:38 +0000
+Message-ID: <395203.patch.454aaed2c295@nixpkgs.nixlore.dev>
 In-Reply-To: <395203@nixpkgs.nixlore.dev>
 References: <395203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395203/commits/f0c77fd66e526f10ca7d6bd850e27cab2142c6e6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395203/commits/454aaed2c2957d5b55bde2dd7a64c720062a2a88
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2025.03.26
-Diff: https://github.com/yt-dlp/yt-dlp/compare/2025.03.25...2025.03.26
-(cherry picked from commit 4aaf95d9d33fca3a3ebf628d20590f7217dff6a3)
+(cherry picked from commit 1aec991753418e8ea4902d60519254942b2073b5)
 ---
- pkgs/by-name/yt/yt-dlp/package.nix | 4 ++--
+ pkgs/by-name/ow/owntone/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/yt/yt-dlp/package.nix b/pkgs/by-name/yt/yt-dlp/package.nix
-index 05c0bc68b689..103118fe43a3 100644
---- a/pkgs/by-name/yt/yt-dlp/package.nix
-+++ b/pkgs/by-name/yt/yt-dlp/package.nix
-@@ -17,13 +17,13 @@ python3Packages.buildPythonApplication rec {
-   # The websites yt-dlp deals with are a very moving target. That means that
-   # downloads break constantly. Because of that, updates should always be backported
-   # to the latest stable release.
--  version = "2025.3.25";
-+  version = "2025.3.26";
-   pyproject = true;
+diff --git a/pkgs/by-name/ow/owntone/package.nix b/pkgs/by-name/ow/owntone/package.nix
+index 5246cd9814b2..4fcfb8cd2616 100644
+--- a/pkgs/by-name/ow/owntone/package.nix
++++ b/pkgs/by-name/ow/owntone/package.nix
+@@ -37,14 +37,14 @@
+ }:
  
-   src = fetchPypi {
-     inherit version;
-     pname = "yt_dlp";
--    hash = "sha256-x/QlFvnfMdrvU8yiWQI5QBzzHbfE6spnZnz9gvLgric=";
-+    hash = "sha256-R0Vhcrx6iNuhxRn+QtgAh6j1MMA9LL8k4GCkH48fbss=";
+ stdenv.mkDerivation (finalAttrs: {
+-  version = "28.11";
++  version = "28.12";
+   pname = "owntone";
+ 
+   src = fetchFromGitHub {
+     owner = "owntone";
+     repo = "owntone-server";
+     tag = "${finalAttrs.version}";
+-    hash = "sha256-lUelBZy7kAJ9tkvVbmxfXHiANJvhrnQydZkWiuoYTNU=";
++    hash = "sha256-Mj3G1+Hwa/zl0AM4SO6TcB4W3WJkpIDzrSPEFx0vaEk=";
    };
  
-   build-system = with python3Packages; [
+   nativeBuildInputs = [

@@ -1,42 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python3Packages.bitarray: 3.1.0 -> 3.3.0
-Date: Tue, 01 Apr 2025 12:01:40 +0000
-Message-ID: <395156.patch.fd9288dce4d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python3Packages.bokeh: 3.6.3 -> 3.7.2
+Date: Tue, 01 Apr 2025 12:01:41 +0000
+Message-ID: <395156.patch.65f5cb0b7768@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/fd9288dce4d92477416086ec5eebf41e45eb1cf4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/65f5cb0b77686737fec4ef3f080ee558e5e925f5
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ilanschnell/bitarray/raw/3.3.0/CHANGE_LOG
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/bitarray/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bokeh/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bitarray/default.nix b/pkgs/development/python-modules/bitarray/default.nix
-index 0f1e74be5faa..fae1cf96cc82 100644
---- a/pkgs/development/python-modules/bitarray/default.nix
-+++ b/pkgs/development/python-modules/bitarray/default.nix
-@@ -9,14 +9,14 @@
- 
+diff --git a/pkgs/development/python-modules/bokeh/default.nix b/pkgs/development/python-modules/bokeh/default.nix
+index 6a914db34713..1e0cecd6e26e 100644
+--- a/pkgs/development/python-modules/bokeh/default.nix
++++ b/pkgs/development/python-modules/bokeh/default.nix
+@@ -26,6 +26,7 @@
+   geckodriver,
+   isort,
+   json5,
++  narwhals,
+   nbconvert,
+   networkx,
+   psutil,
+@@ -45,14 +46,14 @@
  buildPythonPackage rec {
-   pname = "bitarray";
--  version = "3.1.0";
-+  version = "3.3.0";
+   pname = "bokeh";
+   # update together with panel which is not straightforward
+-  version = "3.6.3";
++  version = "3.7.2";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
+   disabled = pythonOlder "3.9";
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-cXVxcaRerFh4KGHEkTe6O+0NpIkVUxGFf2n06br4H6Q=";
-+    hash = "sha256-BEkJzmO3et9XOd5A4vYhRzRT6dS9uRPvLRTBhaRTLOc=";
+-    hash = "sha256-m4HWqepi51oEoanZ+TGUIBaJC+7Jq10SmipEMs9ZXAo=";
++    hash = "sha256-gMIYhc7CdkMazU25L4McceuZnqmVRwznd+DFd7DPwdg=";
    };
  
-   build-system = [ setuptools ];
+   patches = [
+@@ -85,6 +86,7 @@ buildPythonPackage rec {
+     geckodriver
+     isort
+     json5
++    narwhals
+     nbconvert
+     networkx
+     psutil

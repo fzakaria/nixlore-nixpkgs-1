@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clash-meta: 1.19.3 -> 1.19.4
-Date: Tue, 01 Apr 2025 20:34:33 +0000
-Message-ID: <395277.patch.817996705e4e@nixpkgs.nixlore.dev>
-In-Reply-To: <395277@nixpkgs.nixlore.dev>
-References: <395277@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
+Date: Tue, 01 Apr 2025 20:34:35 +0000
+Message-ID: <395063.c2770621078@nixpkgs.nixlore.dev>
+In-Reply-To: <395063@nixpkgs.nixlore.dev>
+References: <395063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395277/commits/817996705e4e626781c8e23da07e66ea78963ef2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2770621078
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mihomo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> things pulling both libsoups after this PR: https://termbin.com/h8my things pulling both libsoups before this PR: https://termbin.com/82av generated with https://git.grimmauld.de/Grimmauld/nix-closure-thingy/src/branch/main/shared-deps.py
 
-diff --git a/pkgs/by-name/mi/mihomo/package.nix b/pkgs/by-name/mi/mihomo/package.nix
-index e7abb69102c0..760dd240bcf3 100644
---- a/pkgs/by-name/mi/mihomo/package.nix
-+++ b/pkgs/by-name/mi/mihomo/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "mihomo";
--  version = "1.19.3";
-+  version = "1.19.4";
- 
-   src = fetchFromGitHub {
-     owner = "MetaCubeX";
-     repo = "mihomo";
-     rev = "v${version}";
--    hash = "sha256-NzxH6rgr85oHmkMxh3rLbYXJoQKOsngeTazAV3SvRCg=";
-+    hash = "sha256-A/+BUnW7ge4y99W2rAUBAAqxO1L0M9oO0WSnLN1NnXQ=";
-   };
- 
--  vendorHash = "sha256-dQNdOTFcfk53Snu01XLGB3PTiU1Ex/QQvykfopIdk2M=";
-+  vendorHash = "sha256-VBDVtzI3GwxviLaAVUboHTtHaMQviiCUnB7ncgri+xc=";
- 
-   excludedPackages = [ "./test" ];
- 
+So it's a net positive then :P, this pr

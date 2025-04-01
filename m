@@ -1,46 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pychromecast: 14.0.6 -> 14.0.7
-Date: Tue, 01 Apr 2025 21:50:40 +0000
-Message-ID: <395303.c2770767218@nixpkgs.nixlore.dev>
-In-Reply-To: <395303@nixpkgs.nixlore.dev>
-References: <395303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pynmeagps: 1.0.46 -> 1.0.48
+Date: Tue, 01 Apr 2025 21:51:19 +0000
+Message-ID: <395306.merged.1743544279@nixpkgs.nixlore.dev>
+In-Reply-To: <395306@nixpkgs.nixlore.dev>
+References: <395306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395303#issuecomment-2770767218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395306
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395303`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- mkchromecast
-- mkchromecast.dist
-
-  :white_check_mark: 16 packages built:
-
-- displaycal
-- displaycal.dist
-- gnomecast
-- gnomecast.dist
-- home-assistant-component-tests.cast
-- home-assistant-component-tests.lovelace
-- pulseaudio-dlna
-- pulseaudio-dlna.dist
-- python312Packages.pychromecast
-- python312Packages.pychromecast.dist
-- python313Packages.pychromecast
-- python313Packages.pychromecast.dist
-- sublime-music
-- sublime-music.dist
-- tauon
-- tauon.dist
+Merged into master as 90f4663347cf0ab57c48fdd63a3c8027abddd14a.

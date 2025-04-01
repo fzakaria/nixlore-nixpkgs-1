@@ -1,89 +1,49 @@
-From: "Adam Chance" <6444703+drakon64@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-auditable: format
-Date: Tue, 01 Apr 2025 20:42:02 +0000
-Message-ID: <395282.patch.f9f3259660de@nixpkgs.nixlore.dev>
-In-Reply-To: <395282@nixpkgs.nixlore.dev>
-References: <395282@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1351 -> 3.0.1352
+Date: Tue, 01 Apr 2025 20:42:17 +0000
+Message-ID: <395283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395282/commits/f9f3259660dedce61dca5e4d1b2471072ec1e810
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395283
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/rust/cargo-auditable.nix        | 48 ++++++++++++-------
- 1 file changed, 32 insertions(+), 16 deletions(-)
+Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1351...3.0.1352
 
-diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
-index 77185f267b5b..bbe89acbe41a 100644
---- a/pkgs/development/compilers/rust/cargo-auditable.nix
-+++ b/pkgs/development/compilers/rust/cargo-auditable.nix
-@@ -1,4 +1,11 @@
--{ lib, buildPackages, fetchFromGitHub, makeRustPlatform, installShellFiles, stdenv }:
-+{
-+  lib,
-+  buildPackages,
-+  fetchFromGitHub,
-+  makeRustPlatform,
-+  installShellFiles,
-+  stdenv,
-+}:
- 
- let
-   args = rec {
-@@ -24,7 +31,10 @@ let
-       mainProgram = "cargo-auditable";
-       homepage = "https://github.com/rust-secure-code/cargo-auditable";
-       changelog = "https://github.com/rust-secure-code/cargo-auditable/blob/v${version}/cargo-auditable/CHANGELOG.md";
--      license = with licenses; [ mit /* or */ asl20 ];
-+      license = with licenses; [
-+        mit # or
-+        asl20
-+      ];
-       maintainers = with maintainers; [ figsoda ];
-       broken = stdenv.hostPlatform != stdenv.buildPlatform;
-     };
-@@ -37,21 +47,27 @@ let
-     };
-   };
- 
--  bootstrap = rustPlatform.buildRustPackage (args // {
--    auditable = false;
--  });
-+  bootstrap = rustPlatform.buildRustPackage (
-+    args
-+    // {
-+      auditable = false;
-+    }
-+  );
- in
- 
--rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (args // {
--  nativeBuildInputs = [
--    installShellFiles
--  ];
-+rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (
-+  args
-+  // {
-+    nativeBuildInputs = [
-+      installShellFiles
-+    ];
- 
--  postInstall = ''
--    installManPage cargo-auditable/cargo-auditable.1
--  '';
-+    postInstall = ''
-+      installManPage cargo-auditable/cargo-auditable.1
-+    '';
- 
--  passthru = {
--    inherit bootstrap;
--  };
--})
-+    passthru = {
-+      inherit bootstrap;
-+    };
-+  }
-+)
+Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1352/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395283
+base-commit: 3e7cde4eb2be78f499b13d0b8a12ce37974f1d61

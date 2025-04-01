@@ -1,18 +1,15 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: init at 1.9.1
-Date: Tue, 01 Apr 2025 21:55:45 +0000
-Message-ID: <395287.c2770775067@nixpkgs.nixlore.dev>
-In-Reply-To: <395287@nixpkgs.nixlore.dev>
-References: <395287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.certipy: 0.2.1 -> 0.2.2
+Date: Tue, 01 Apr 2025 21:55:55 +0000
+Message-ID: <395154.r2734130473@nixpkgs.nixlore.dev>
+In-Reply-To: <395154@nixpkgs.nixlore.dev>
+References: <395154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395287#issuecomment-2770775067
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395154#pullrequestreview-2734130473
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Function called without required argument "dateutil" at ormsgpack/default.nix:13,
-> did you mean "dateutils"?
-
-@sigmagnificent I realized I needed python3Packages.python-dateutil
+Duplicate of #394288

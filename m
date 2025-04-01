@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_hyprlandPlugins.hy3_0.47.0-1_=E2=86=92_0.48?= =?utf-8?q?.0?=
-Date: Tue, 01 Apr 2025 13:48:25 +0000
-Message-ID: <395126.closed.1743515305@nixpkgs.nixlore.dev>
-In-Reply-To: <395126@nixpkgs.nixlore.dev>
-References: <395126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.magic-wormhole-mailbox-server: migrate to runTest
+Date: Tue, 01 Apr 2025 13:49:25 +0000
+Message-ID: <395158.merged.1743515365@nixpkgs.nixlore.dev>
+In-Reply-To: <395158@nixpkgs.nixlore.dev>
+References: <395158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395126
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395158
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 3e20b1e31a4039cc10c7fdc4f8e98bcce8765754.

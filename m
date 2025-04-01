@@ -1,89 +1,27 @@
-From: "Adam Chance" <6444703+drakon64@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cargo-auditable: format
-Date: Tue, 01 Apr 2025 20:56:35 +0000
-Message-ID: <395289.patch.16988f537aec@nixpkgs.nixlore.dev>
-In-Reply-To: <395289@nixpkgs.nixlore.dev>
-References: <395289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: init at 1.9.1
+Date: Tue, 01 Apr 2025 20:57:11 +0000
+Message-ID: <395287.rc2023667344@nixpkgs.nixlore.dev>
+In-Reply-To: <395287.patch.3f4333a98a40@nixpkgs.nixlore.dev>
+References: <395287@nixpkgs.nixlore.dev> <395287.patch.3f4333a98a40@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395289/commits/16988f537aecb03e956ed1fe0bd445e184e3cc20
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395287#discussion_r2023667344
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../compilers/rust/cargo-auditable.nix        | 48 ++++++++++++-------
- 1 file changed, 32 insertions(+), 16 deletions(-)
+> diff --git a/pkgs/development/python-modules/ormsgpack/default.nix b/pkgs/development/python-modules/ormsgpack/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    repo = "ormsgpack";
+> +    rev = version;
+> +    hash = "sha256-lFKHXTYtYEjtu+nXemQnB0yjkFD69gr0n7XfJ1Hy3J0=";
+> +  };
+> +
+> +  cargoDeps = rustPlatform.importCargoLock {
+> +    lockFile = ./Cargo.lock;
+> +  };
 
-diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
-index 77185f267b5b..bbe89acbe41a 100644
---- a/pkgs/development/compilers/rust/cargo-auditable.nix
-+++ b/pkgs/development/compilers/rust/cargo-auditable.nix
-@@ -1,4 +1,11 @@
--{ lib, buildPackages, fetchFromGitHub, makeRustPlatform, installShellFiles, stdenv }:
-+{
-+  lib,
-+  buildPackages,
-+  fetchFromGitHub,
-+  makeRustPlatform,
-+  installShellFiles,
-+  stdenv,
-+}:
- 
- let
-   args = rec {
-@@ -24,7 +31,10 @@ let
-       mainProgram = "cargo-auditable";
-       homepage = "https://github.com/rust-secure-code/cargo-auditable";
-       changelog = "https://github.com/rust-secure-code/cargo-auditable/blob/v${version}/cargo-auditable/CHANGELOG.md";
--      license = with licenses; [ mit /* or */ asl20 ];
-+      license = with licenses; [
-+        mit # or
-+        asl20
-+      ];
-       maintainers = with maintainers; [ figsoda ];
-       broken = stdenv.hostPlatform != stdenv.buildPlatform;
-     };
-@@ -37,21 +47,27 @@ let
-     };
-   };
- 
--  bootstrap = rustPlatform.buildRustPackage (args // {
--    auditable = false;
--  });
-+  bootstrap = rustPlatform.buildRustPackage (
-+    args
-+    // {
-+      auditable = false;
-+    }
-+  );
- in
- 
--rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (args // {
--  nativeBuildInputs = [
--    installShellFiles
--  ];
-+rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (
-+  args
-+  // {
-+    nativeBuildInputs = [
-+      installShellFiles
-+    ];
- 
--  postInstall = ''
--    installManPage cargo-auditable/cargo-auditable.1
--  '';
-+    postInstall = ''
-+      installManPage cargo-auditable/cargo-auditable.1
-+    '';
- 
--  passthru = {
--    inherit bootstrap;
--  };
--})
-+    passthru = {
-+      inherit bootstrap;
-+    };
-+  }
-+)
+SInce the [Cargo.lock is available upstream](https://github.com/aviramha/ormsgpack/blob/master/Cargo.lock), it would be nice if you could use `fetchCargoVendor`, to avoid adding the lock file to nixpkgs (see #327064)

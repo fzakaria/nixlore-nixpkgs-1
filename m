@@ -1,21 +1,38 @@
-From: "ppenguin" <ppenguin@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OVMF.fd: Hardcoded directory on virt-manager (can break if profile don't referrence ovmf in the configuration after nix-collect-garbage)
-Date: Fri, 28 Mar 2025 20:04:02 +0000
-Message-ID: <378894.c2762337207@nixpkgs.nixlore.dev>
-In-Reply-To: <378894@nixpkgs.nixlore.dev>
-References: <378894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] LycheeSlicer: init at 7.3.1
+Date: Tue, 01 Apr 2025 19:53:45 +0000
+Message-ID: <378845.rc2023591703@nixpkgs.nixlore.dev>
+In-Reply-To: <378845.patch.f7b90766f139@nixpkgs.nixlore.dev>
+References: <378845@nixpkgs.nixlore.dev> <378845.patch.f7b90766f139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378894#issuecomment-2762337207
-X-GitHub-Login: ppenguin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378845#discussion_r2023591703
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having the same problem, it appears `libvirtd` takes the paths of the firmware from the `json` files and then hardcodes these in the VM definition. So you'd need to "refresh" the VM xml after each garbage-collect.
+> diff --git a/pkgs/by-name/ly/LycheeSlicer/package.nix b/pkgs/by-name/ly/LycheeSlicer/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "All-in-one 3D slicer for resin and FDM printers";
+> +    homepage = "https://lychee.mango3d.io/";
+> +    license = licenses.unfree;
+> +    maintainers = with maintainers; [ tarinaky ];
+> +    platforms = [ "x86_64-linux" ];
+> +    mainProgram = "lychee";
+> +  };
 
-If we would agree that we only need one active `qemu` package instance on a given NixOS system, we should probably write `/run/qemu/...` or `/run/libvirtd/...` paths instead of store paths to the `json` files?
+```suggestion
+  meta = {
+    description = "All-in-one 3D slicer for resin and FDM printers";
+    homepage = "https://lychee.mango3d.io/";
+    license = lib.licenses.unfree;
+    maintainers = with lib.maintainers; [ tarinaky ];
+    platforms = [ "x86_64-linux" ];
+    mainProgram = "lychee";
+  };
+```
 
-BUT: since here we rely on `systemd.tmpfiles.rules` for both the `/var` and `/run` links, we can only activate this in a NixOS module (service), not in a package. Not sure if there are use cases where a package (standalone `qemu` maybe?) would access the `json` in `/var/lib/` and be pointed to a non-existent `/run` path then? If this is not the case we could have the `libvirtd` module consistently take care of this like in @mjm proposal?
-
-EDIT: I just tried the PR, actually I mistook it for a fix also related to the EFI firmware, which was my main problem, but this seems to be notably missing?
+See #371862.

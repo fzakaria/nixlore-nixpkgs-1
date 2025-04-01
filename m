@@ -1,49 +1,122 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "figsoda" <figsoda@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.11] cargo-auditable: 0.6.2 -> 0.6.5
-Date: Tue, 01 Apr 2025 20:42:00 +0000
-Message-ID: <395282@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cargo-auditable: 0.6.2 -> 0.6.5
+Date: Tue, 01 Apr 2025 20:42:01 +0000
+Message-ID: <395282.patch.acab1c1dfc8e@nixpkgs.nixlore.dev>
+In-Reply-To: <395282@nixpkgs.nixlore.dev>
+References: <395282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395282/commits/acab1c1dfc8e05f0ca09f6c29c0e2a856888ffa0
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport https://github.com/NixOS/nixpkgs/pull/355792 to NixOS 24.11.
+Diff: https://github.com/rust-secure-code/cargo-auditable/compare/v0.6.2...v0.6.5
 
-This is required for supporting Rust Edition 2024. While this is not natively supported by NixOS 24.11, it is supported when using a Rust overlay.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/rust-secure-code/cargo-auditable/blob/v0.6.5/cargo-auditable/CHANGELOG.md
+(cherry picked from commit 6c61c502464af20f9a9847fc76b07d0971fb5812)
 ---
+ .../compilers/rust/cargo-auditable.nix        | 66 +++++++------------
+ 1 file changed, 23 insertions(+), 43 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395282
-base-commit: 07bba54a1e6c02a6e88cecf4d6a8ef487956fb29
+diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
+index e05827031933..77185f267b5b 100644
+--- a/pkgs/development/compilers/rust/cargo-auditable.nix
++++ b/pkgs/development/compilers/rust/cargo-auditable.nix
+@@ -1,44 +1,30 @@
+-{
+-  lib,
+-  buildPackages,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  makeRustPlatform,
+-  installShellFiles,
+-  stdenv,
+-}:
++{ lib, buildPackages, fetchFromGitHub, makeRustPlatform, installShellFiles, stdenv }:
+ 
+ let
+   args = rec {
+     pname = "cargo-auditable";
+-    version = "0.6.2";
++    version = "0.6.5";
+ 
+     src = fetchFromGitHub {
+       owner = "rust-secure-code";
+       repo = pname;
+       rev = "v${version}";
+-      sha256 = "sha256-ERIzx9Fveanq7/aWcB2sviTxIahvSu0sTwgpGf/aYE8=";
++      sha256 = "sha256-zjv2/qZM0vRyz45DeKRtPHaamv2iLtjpSedVTEXeDr8=";
+     };
+ 
+-    patches = [
+-      (fetchpatch {
+-        name = "rust-1.77-tests.patch";
+-        url = "https://github.com/rust-secure-code/cargo-auditable/commit/5317a27244fc428335c4e7a1d066ae0f65f0d496.patch";
+-        hash = "sha256-UblGseiSC/2eE4rcnTgYzxAMrutHFSdxKTHqKj1mX5o=";
+-      })
+-    ];
++    cargoHash = "sha256-uNoqWT3gVslGEPcyrfFeOquvSlLzZbPO4yM1YJeD8N4=";
+ 
+-    cargoHash = "sha256-4o3ctun/8VcBRuj+j0Yaawdkyn6Z6LPp+FTyhPxQWU8=";
++    checkFlags = [
++      # requires wasm32-unknown-unknown target
++      "--skip=test_wasm"
++    ];
+ 
+     meta = with lib; {
+       description = "Tool to make production Rust binaries auditable";
+       mainProgram = "cargo-auditable";
+       homepage = "https://github.com/rust-secure-code/cargo-auditable";
+       changelog = "https://github.com/rust-secure-code/cargo-auditable/blob/v${version}/cargo-auditable/CHANGELOG.md";
+-      license = with licenses; [
+-        mit # or
+-        asl20
+-      ];
++      license = with licenses; [ mit /* or */ asl20 ];
+       maintainers = with maintainers; [ figsoda ];
+       broken = stdenv.hostPlatform != stdenv.buildPlatform;
+     };
+@@ -51,27 +37,21 @@ let
+     };
+   };
+ 
+-  bootstrap = rustPlatform.buildRustPackage (
+-    args
+-    // {
+-      auditable = false;
+-    }
+-  );
++  bootstrap = rustPlatform.buildRustPackage (args // {
++    auditable = false;
++  });
+ in
+ 
+-rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (
+-  args
+-  // {
+-    nativeBuildInputs = [
+-      installShellFiles
+-    ];
++rustPlatform.buildRustPackage.override { cargo-auditable = bootstrap; } (args // {
++  nativeBuildInputs = [
++    installShellFiles
++  ];
+ 
+-    postInstall = ''
+-      installManPage cargo-auditable/cargo-auditable.1
+-    '';
++  postInstall = ''
++    installManPage cargo-auditable/cargo-auditable.1
++  '';
+ 
+-    passthru = {
+-      inherit bootstrap;
+-    };
+-  }
+-)
++  passthru = {
++    inherit bootstrap;
++  };
++})

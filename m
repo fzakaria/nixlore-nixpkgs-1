@@ -1,27 +1,56 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nanokoala" <nanokoala@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/attrsets: add mapAttrsToListRecursive(Cond) function
-Date: Tue, 01 Apr 2025 17:31:41 +0000
-Message-ID: <395160.rc2023371536@nixpkgs.nixlore.dev>
-In-Reply-To: <395160.patch.e5ac84e29c4b@nixpkgs.nixlore.dev>
-References: <395160@nixpkgs.nixlore.dev> <395160.patch.e5ac84e29c4b@nixpkgs.nixlore.dev>
+Subject: Package request: dockge
+Date: Tue, 01 Apr 2025 17:32:51 +0000
+Message-ID: <395237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395160#discussion_r2023371536
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395237
+X-GitHub-Login: nanokoala
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -1208,6 +1208,102 @@ rec {
-> [...]
-> +      recurse = path:
-> +        mapAttrsToList
-> +          (name: value:
-> +            if isAttrs value && cond (path ++ [ name ]) value
-> +            then recurse (path ++ [ name ]) value
-> +            else f (path ++ [ name ]) value);
-> +    in
-> +    flatten (recurse [ ] set);
+### Describe the package
 
-This behavior is similar to `mapAttrsRecursiveCond`, which is good and deserves a mention in the docs.
+A fancy, easy-to-use and reactive self-hosted docker compose.yaml stack-oriented manager.
+
+### Upstream homepage
+
+https://dockge.kuma.pet
+
+### Source URL
+
+https://github.com/louislam/dockge
+
+### License
+
+mit
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395237

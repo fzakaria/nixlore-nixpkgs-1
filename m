@@ -1,21 +1,26 @@
-From: "rdmark" <rdmark@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: 4.1.2 -> 4.2.0
-Date: Tue, 01 Apr 2025 06:03:43 +0000
-Message-ID: <394933.rc2022196398@nixpkgs.nixlore.dev>
-In-Reply-To: <394933.patch.5ecb2f292979@nixpkgs.nixlore.dev>
-References: <394933@nixpkgs.nixlore.dev> <394933.patch.5ecb2f292979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmph: init at 2.0.2
+Date: Tue, 01 Apr 2025 06:13:54 +0000
+Message-ID: <394955.c2768264958@nixpkgs.nixlore.dev>
+In-Reply-To: <394955@nixpkgs.nixlore.dev>
+References: <394955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394933#discussion_r2022196398
-X-GitHub-Login: rdmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394955#issuecomment-2768264958
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
-> @@ -24,17 +24,23 @@
->    dbus,
->    docbook-xsl-nons,
->    libxslt,
+## `nixpkgs-review` result
 
-As mentioned elsewhere, remove these two and add cmark instead.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394955`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cmph

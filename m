@@ -1,53 +1,39 @@
-From: "yuannan" <yuannan@users.noreply.github.com>
+From: "yuannan" <1994977-yuannan@users.noreply.gitlab.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Updated lenovo-legion-app: 0.0.19-unstable-2025-02-20 -> 0.0.20-unstable-2025-04-01 for kernel 6.14
-Date: Tue, 01 Apr 2025 22:21:22 +0000
-Message-ID: <395316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lenovo-legion-app: 0.0.19-unstable-2025-02-20 -> 0.0.20-unstable-2025-04-01
+Date: Tue, 01 Apr 2025 22:21:23 +0000
+Message-ID: <395316.patch.2fd262d36e69@nixpkgs.nixlore.dev>
+In-Reply-To: <395316@nixpkgs.nixlore.dev>
+References: <395316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395316/commits/2fd262d36e6936ff7371432e52c68bcdd736baad
 X-GitHub-Login: yuannan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated this to enable compilation for Linux 6.14 by including PR: https://github.com/johnfanv2/LenovoLegionLinux/pull/304
-
-Fixes: https://github.com/johnfanv2/LenovoLegionLinux/issues/308
-
-@ulrikstrid
-@realsnick
-@chn
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/lenovo-legion/app.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395316
-base-commit: 63228598d21eb8f8827859bcd25c1eb79305abce
+diff --git a/pkgs/os-specific/linux/lenovo-legion/app.nix b/pkgs/os-specific/linux/lenovo-legion/app.nix
+index 86ea88b54618..911ee6f4b56c 100644
+--- a/pkgs/os-specific/linux/lenovo-legion/app.nix
++++ b/pkgs/os-specific/linux/lenovo-legion/app.nix
+@@ -8,13 +8,13 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "lenovo-legion-app";
+-  version = "0.0.19-unstable-2025-02-20";
++  version = "0.0.20-unstable-2025-04-01";
+ 
+   src = fetchFromGitHub {
+     owner = "johnfanv2";
+     repo = "LenovoLegionLinux";
+-    rev = "43f2ad0ea67b69f509a0c5f0254272fe85f3b070";
+-    hash = "sha256-k7CHL59tRjfly1xV+TXjNitkhV7q6qtMhuc+QO5ASkI=";
++    rev = "19fef88dbbb077d99052e06f3cd9a3675e7bf3aa";
++    hash = "sha256-0lQ6LyfjZ1/dc6QjB4a1aBcfxY5lIJJEonwuy9a4V4I=";
+   };
+ 
+   sourceRoot = "${src.name}/python/legion_linux";

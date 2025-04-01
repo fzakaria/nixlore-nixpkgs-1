@@ -1,45 +1,133 @@
-From: "dvn0" <dvn0@users.noreply.github.com>
+From: "Devan Carpenter" <git@dvn.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vors: init at 3.1.0
-Date: Tue, 01 Apr 2025 17:10:13 +0000
-Message-ID: <395233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vors: init at 3.1.0
+Date: Tue, 01 Apr 2025 17:10:14 +0000
+Message-ID: <395233.patch.bb4541c6a34c@nixpkgs.nixlore.dev>
+In-Reply-To: <395233@nixpkgs.nixlore.dev>
+References: <395233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395233/commits/bb4541c6a34c363630d16ec01075949ee2c46b3f
 X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vo/vors/package.nix | 108 +++++++++++++++++++++++++++++++
+ 1 file changed, 108 insertions(+)
+ create mode 100644 pkgs/by-name/vo/vors/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395233
-base-commit: 155d1c0aa91f1e7a11693ee96e385bbea87a5a65
+diff --git a/pkgs/by-name/vo/vors/package.nix b/pkgs/by-name/vo/vors/package.nix
+new file mode 100644
+index 000000000000..b8c6dc90f9e5
+--- /dev/null
++++ b/pkgs/by-name/vo/vors/package.nix
+@@ -0,0 +1,108 @@
++{
++  curl,
++  fetchurl,
++  lib,
++  genericUpdater,
++  go,
++  perl,
++  stdenv,
++  writeShellScript,
++  zstd,
++  pkg-config,
++  opusfile,
++  sox,
++  makeWrapper,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vors";
++  version = "3.1.0";
++
++  src = fetchurl {
++    url = "http://www.vors.stargrave.org/download/vors-${finalAttrs.version}.tar.zst";
++    hash = "sha256-ZRQI96j0n00eh1qxO8NgJeOQPU9bfzHoHa45xQNuzv8=";
++  };
++
++  buildInputs = [
++    go
++    opusfile
++    sox
++  ];
++
++  nativeBuildInputs = [
++    zstd
++    pkg-config
++    perl
++    makeWrapper
++  ];
++
++  preConfigure = "export GOCACHE=$NIX_BUILD_TOP/gocache";
++
++  buildPhase = ''
++    runHook preBuild
++    ./mk-non-static
++    mkdir -p ./local/lib # Required to prevent building libopusfile
++    ./build
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p "$out"/bin
++    cp -f bin/* "$out"/bin
++    chmod 755 "$out"/bin/*
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    wrapProgram "$out"/bin/vors-client \
++        --prefix PATH : ${lib.makeBinPath [ sox ]}
++  '';
++
++  enableParallelBuilding = true;
++
++  passthru.updateScript = genericUpdater {
++    versionLister = writeShellScript "vors-versionLister" ''
++      ${curl}/bin/curl -s ${finalAttrs.meta.downloadPage} | ${perl}/bin/perl -lne 'print $1 if /td.*>([0-9.]+)</'
++    '';
++  };
++
++  meta = {
++    broken = stdenv.hostPlatform.isDarwin;
++    description = "Very simple and usable multi-user VoIP solution";
++    downloadPage = "http://www.vors.stargrave.org/Install.html";
++    homepage = "http://www.vors.stargrave.org/";
++    license = lib.licenses.gpl3Only;
++    longDescription = ''
++      VoRS – Vo(IP) Really Simple. Very simple and usable multi-user
++      VoIP solution. Some kind of alternative to Mumble without
++      gaming-related features.
++
++      Mumble has wonderful simplicity and workability, but its
++      client is written on Qt, which requires hundreds of megabytes
++      of additional libraries to build it up. And users tend to
++      complain about its newer client versions quality and
++      convenience.
++
++      So let’s write as simple VoIP talking client as it is possible,
++      without compromising convenience and simplicity for the user!
++      I just want a simple command, which only requires to specify
++      the server’s address with the key to just immediately talk
++      with someone.
++
++      No GUI requirement. Why would someone need a GUI for voice
++      application? But a fancy real-time refreshing TUI would be
++      desirable. Mumble tends to output no information, sometimes
++      hiding the fact of a problem and that everything stopped
++      working.
++
++      Mono-cypher, mono-codec protocol.
++
++      Maximal easiness of usage: here is your address, key, do me good.
++    '';
++    maintainers = with lib.maintainers; [
++      dvn0
++    ];
++    platforms = lib.platforms.all;
++  };
++})

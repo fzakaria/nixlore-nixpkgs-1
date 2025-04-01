@@ -1,47 +1,59 @@
-From: "phodina" <phodina@users.noreply.github.com>
+From: "Petr Hodina" <petr.hodina@luxonis.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qdl: unstable-2024-06-10 -> unstable-2025-19-03
-Date: Tue, 01 Apr 2025 16:15:21 +0000
-Message-ID: <395220@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qdl: unstable-2024-06-10 -> 0-unstable-2025-03-19
+Date: Tue, 01 Apr 2025 16:15:22 +0000
+Message-ID: <395220.patch.6cfef31b932d@nixpkgs.nixlore.dev>
+In-Reply-To: <395220@nixpkgs.nixlore.dev>
+References: <395220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395220/commits/6cfef31b932d7f6a6d6fe73d8811b0b570d6dbbc
 X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to detect and work with QCS8550 SoC.
-
-Also removed the `with lib`
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qd/qdl/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395220
-base-commit: 3449d76857c8948ea6718d062add81b44ecf2b3a
+diff --git a/pkgs/by-name/qd/qdl/package.nix b/pkgs/by-name/qd/qdl/package.nix
+index 7edc70d122c7..991385f72052 100644
+--- a/pkgs/by-name/qd/qdl/package.nix
++++ b/pkgs/by-name/qd/qdl/package.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "qdl";
+-  version = "unstable-2024-06-10";
++  version = "0-unstable-2025-03-19";
+ 
+   src = fetchFromGitHub {
+     owner = "linux-msm";
+     repo = "qdl";
+-    rev = "cbd46184d33af597664e08aff2b9181ae2f87aa6";
+-    sha256 = "sha256-0PeOunYXY0nEEfGFGdguf5+GNN950GhPfMaD8h1ez/8=";
++    rev = "30ac3a8abcfb0825157185f11e595d0c7562c0df";
++    hash = "sha256-5ZV39whIm8qJIBLNdAsR2e8+f0jYjwE9dGNgh6ARPUY=";
+   };
+ 
+   nativeBuildInputs = [ pkg-config ];
+@@ -33,15 +33,15 @@ stdenv.mkDerivation {
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/linux-msm/qdl";
+     description = "Tool for flashing images to Qualcomm devices";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [
+       muscaln
+       anas
+     ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+     mainProgram = "qdl";
+   };
+ 

@@ -1,31 +1,27 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strfry: init at 1.0.4
-Date: Tue, 01 Apr 2025 15:45:27 +0000
-Message-ID: <385587.rc2023129116@nixpkgs.nixlore.dev>
-In-Reply-To: <385587.patch.e6b51c9110db@nixpkgs.nixlore.dev>
-References: <385587@nixpkgs.nixlore.dev> <385587.patch.e6b51c9110db@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnix: init at 1.0.3
+Date: Tue, 01 Apr 2025 15:55:40 +0000
+Message-ID: <385761.rc2023146346@nixpkgs.nixlore.dev>
+In-Reply-To: <385761.rc2022923821@nixpkgs.nixlore.dev>
+References: <385761@nixpkgs.nixlore.dev> <385761.rc2022923821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385587#discussion_r2023129116
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385761#discussion_r2023146346
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/strfry/package.nix b/pkgs/by-name/st/strfry/package.nix
-> @@ -0,0 +1,66 @@
+> diff --git a/pkgs/by-name/om/omnix/package.nix b/pkgs/by-name/om/omnix/package.nix
+> @@ -0,0 +1,134 @@
 > [...]
-> +
-> +  meta = {
-> +    description = "Strfry: A nostr relay implementation in C++";
-> +    homepage = "https://github.com/hoytech/strfry";
-> +    mainProgram = "strfry";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ felixzieger ];
-> +    platforms = lib.platforms.unix;
+> +      repo = "true";
+> +      rev = "6ecb49143ca31b140a5273f1575746ba93c3f698";
+> +      hash = "sha256-L9eyTL7njtPBUYmZRYFKCzQFDgua9U9oE7UwCzjZfl8=";
+> +    };
+> +    INSPECT_FLAKE = fetchFromGitHub {
+> +      owner = "juspay";
+> +      repo = "inspect";
+> +      rev = "inventory-for-systems";
 
-Doesn't build on darwin
-```suggestion
-    platforms = lib.platforms.unix;
-    broken = stdenv.hostPlatform.isDarwin;
-```
+Done

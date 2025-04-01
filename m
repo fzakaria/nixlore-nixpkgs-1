@@ -1,15 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "dhess" <dhess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocle: init at 0.8.0
-Date: Tue, 01 Apr 2025 14:10:10 +0000
-Message-ID: <395071.c2769497310@nixpkgs.nixlore.dev>
-In-Reply-To: <395071@nixpkgs.nixlore.dev>
-References: <395071@nixpkgs.nixlore.dev>
+Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
+Date: Tue, 01 Apr 2025 14:10:11 +0000
+Message-ID: <395169.c2769497372@nixpkgs.nixlore.dev>
+In-Reply-To: <395169@nixpkgs.nixlore.dev>
+References: <395169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395071#issuecomment-2769497310
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2769497372
+X-GitHub-Login: dhess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package outputs look good and both the `aarch64-linux` and `x86_64-linux` binaries can be run successfully.
+I don't recall how I ended up choosing `-pgtk` after abandoning `-macport` (due to `-macport` not keeping up with recent CVEs), but it has been working fine on macOS for at least a few years, prior to today.

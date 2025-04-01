@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "dasJ" <dasJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] saunafs: 4.8.0 -> 4.8.1
-Date: Tue, 01 Apr 2025 18:42:18 +0000
-Message-ID: <394985.merged.1743532938@nixpkgs.nixlore.dev>
-In-Reply-To: <394985@nixpkgs.nixlore.dev>
-References: <394985@nixpkgs.nixlore.dev>
+Subject: Re: nixfmt-tree: fails to format after overriding
+Date: Tue, 01 Apr 2025 18:42:31 +0000
+Message-ID: <395045.closed.1743532951@nixpkgs.nixlore.dev>
+In-Reply-To: <395045@nixpkgs.nixlore.dev>
+References: <395045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394985
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395045
+X-GitHub-Login: dasJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 31c8df7192c9e5196c5a141b3098afa679c027b3.
+Closed.

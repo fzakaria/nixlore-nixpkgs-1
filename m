@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python3Packages.expandvars: 0.12.0 -> 1.0.0
-Date: Tue, 01 Apr 2025 12:02:06 +0000
-Message-ID: <395156.patch.31d3bd558447@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python3Packages.expiring-dict: 1.1.1 -> 1.1.2
+Date: Tue, 01 Apr 2025 12:02:07 +0000
+Message-ID: <395156.patch.69569c9e683b@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/31d3bd558447fa60db9dfd2003cd1f86d7a7e171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/69569c9e683bc50c67233ab82b181321211a7d45
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,40 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/expandvars/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/expiring-dict/default.nix       | 14 +++++++++-----
+ 1 file changed, 9 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/expandvars/default.nix b/pkgs/development/python-modules/expandvars/default.nix
-index b295a8c6640e..3a2c00137820 100644
---- a/pkgs/development/python-modules/expandvars/default.nix
-+++ b/pkgs/development/python-modules/expandvars/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/development/python-modules/expiring-dict/default.nix b/pkgs/development/python-modules/expiring-dict/default.nix
+index 8001dadabb5e..eade04f7d8b7 100644
+--- a/pkgs/development/python-modules/expiring-dict/default.nix
++++ b/pkgs/development/python-modules/expiring-dict/default.nix
+@@ -2,20 +2,24 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   sortedcontainers,
+ }:
  
  buildPythonPackage rec {
-   pname = "expandvars";
--  version = "0.12.0";
-+  version = "1.0.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.6";
+   pname = "expiring-dict";
+-  version = "1.1.1";
+-  format = "setuptools";
++  version = "1.1.2";
++  pyproject = true;
  
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-fRrfpVcoz0tdgS7OPQh3A/rqlT4MChp4QV3p31Ak2EQ=";
-+    hash = "sha256-8EBwuCYCZBhfgRQs2F5d+c7vcinoNsWEQwLEzPoAww0=";
+-    inherit pname version;
+-    hash = "sha256-J3lC7cYNWxI0V8GkaGmMlJI9v6yNQLJjuSHATmlA3Ak=";
++    pname = "expiring_dict";
++    inherit version;
++    hash = "sha256-yoy4AjBOrlszoj7EwZAZthCt/aUMvEyb+jrVws04djE=";
    };
  
-   nativeBuildInputs = [ hatchling ];
+-  propagatedBuildInputs = [ sortedcontainers ];
++  build-system = [ setuptools ];
++
++  dependencies = [ sortedcontainers ];
+ 
+   pythonImportsCheck = [ "expiring_dict" ];
+ 

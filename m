@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.binary-cache{no-compression,xz}: migrate to runTest
-Date: Tue, 01 Apr 2025 21:38:27 +0000
-Message-ID: <395261.merged.1743543507@nixpkgs.nixlore.dev>
-In-Reply-To: <395261@nixpkgs.nixlore.dev>
-References: <395261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uiua-unstable: 0.15.0-rc.1 -> 0.15.0-rc.2
+Date: Tue, 01 Apr 2025 21:38:56 +0000
+Message-ID: <395254.r2734104321@nixpkgs.nixlore.dev>
+In-Reply-To: <395254@nixpkgs.nixlore.dev>
+References: <395254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395261
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395254#pullrequestreview-2734104321
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f0f90f2cad31897661caef263f98a30b1a1d1bc.
+Approved.
+
+LGTM
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

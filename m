@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "WillsterJohnson" <WillsterJohnson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab: 17.9.3 -> 17.10.1
-Date: Tue, 01 Apr 2025 13:27:37 +0000
-Message-ID: <393503.c2769363125@nixpkgs.nixlore.dev>
-In-Reply-To: <393503@nixpkgs.nixlore.dev>
-References: <393503@nixpkgs.nixlore.dev>
+Subject: Re: obs-studio: browser dock option missing
+Date: Tue, 01 Apr 2025 14:49:50 +0000
+Message-ID: <393285.c2769637449@nixpkgs.nixlore.dev>
+In-Reply-To: <393285@nixpkgs.nixlore.dev>
+References: <393285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393503#issuecomment-2769363125
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393285#issuecomment-2769637449
+X-GitHub-Login: WillsterJohnson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #395180
+welp, something changed throughout today - got my browser sources back after updating tonight, and I've got the browser docks too. Guess it's reached unstable

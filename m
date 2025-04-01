@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fn-cli: 0.6.39 -> 0.6.40
-Date: Tue, 01 Apr 2025 21:24:09 +0000
-Message-ID: <395188.merged.1743542649@nixpkgs.nixlore.dev>
-In-Reply-To: <395188@nixpkgs.nixlore.dev>
-References: <395188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiomqtt: 2.3.0 -> 2.3.1
+Date: Tue, 01 Apr 2025 21:24:19 +0000
+Message-ID: <395285.merged.1743542659@nixpkgs.nixlore.dev>
+In-Reply-To: <395285@nixpkgs.nixlore.dev>
+References: <395285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395188
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395285
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eda9ef78854f76b225845d5d2b40879a079b59a6.
+Merged into master as 806a11903aa0fff7114edaba7bc062a8a8e98593.

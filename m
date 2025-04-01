@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Tombert" <Tombert@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lxpanel: fix build with gcc14, modernize
-Date: Tue, 01 Apr 2025 12:27:34 +0000
-Message-ID: <395103.c2769194833@nixpkgs.nixlore.dev>
-In-Reply-To: <395103@nixpkgs.nixlore.dev>
-References: <395103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdevelop: 5.5.226 -> 5.5.228
+Date: Tue, 01 Apr 2025 12:27:37 +0000
+Message-ID: <395153.r2732520202@nixpkgs.nixlore.dev>
+In-Reply-To: <395153@nixpkgs.nixlore.dev>
+References: <395153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395103#issuecomment-2769194833
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395153#pullrequestreview-2732520202
+X-GitHub-Login: Tombert
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I love the effort you put in the PR descriptions, great work!
+Approved.
+
+Reviewed-by: Tombert <Tombert@users.noreply.github.com>

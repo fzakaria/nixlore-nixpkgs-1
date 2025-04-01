@@ -1,27 +1,29 @@
-From: "felixzieger" <felixzieger@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strfry: init at 1.0.4
-Date: Tue, 01 Apr 2025 08:33:41 +0000
-Message-ID: <385587.rc2022405408@nixpkgs.nixlore.dev>
-In-Reply-To: <385587.rc2017093669@nixpkgs.nixlore.dev>
-References: <385587@nixpkgs.nixlore.dev> <385587.rc2017093669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnix: init at 1.0.3
+Date: Tue, 01 Apr 2025 13:33:24 +0000
+Message-ID: <385761.rc2022869052@nixpkgs.nixlore.dev>
+In-Reply-To: <385761.patch.84f6e47e3101@nixpkgs.nixlore.dev>
+References: <385761@nixpkgs.nixlore.dev> <385761.patch.84f6e47e3101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385587#discussion_r2022405408
-X-GitHub-Login: felixzieger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385761#discussion_r2022869052
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/strfry.nix b/nixos/modules/services/web-apps/strfry.nix
-> @@ -0,0 +1,162 @@
+> diff --git a/pkgs/by-name/om/omnix/package.nix b/pkgs/by-name/om/omnix/package.nix
+> @@ -0,0 +1,119 @@
 > [...]
-> +      maxNumTags = 2000;
-> +      maxTagValSize = 1024;
-> +    };
-> +
-> +    relay = {
-> +      bind = "127.0.0.1";
-> +      port = 7777;
-> +      nofiles = 1000000;
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  pkg-config,
+> +  installShellFiles,
+> +  openssl,
+> +  cachix,
+> +}:
+> +rustPlatform.buildRustPackage rec {
 
-I now configure `systemd.services.strfry.serviceConfig.LimitNOFILE` to match the default.
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```

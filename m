@@ -1,26 +1,17 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickwit: 0.8.2 -> 0.8.2-unstable-2025-04-14
-Date: Tue, 01 Apr 2025 15:34:04 +0000
-Message-ID: <394720.c2769778519@nixpkgs.nixlore.dev>
-In-Reply-To: <394720@nixpkgs.nixlore.dev>
-References: <394720@nixpkgs.nixlore.dev>
+Subject: Re: valgrind fails to build on macOS
+Date: Tue, 01 Apr 2025 15:35:06 +0000
+Message-ID: <394843.c2769781383@nixpkgs.nixlore.dev>
+In-Reply-To: <394843@nixpkgs.nixlore.dev>
+References: <394843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394720#issuecomment-2769778519
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394843#issuecomment-2769781383
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I don't have any Darwin machines that I could test on, so no plans from my end.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 394720`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- quickwit
+What confuses me, portfolio is listed as x86 linux, so you are building that with unsupported system flag?

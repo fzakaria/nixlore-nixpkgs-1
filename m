@@ -1,27 +1,19 @@
-From: "dkowis" <dkowis@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/vmagent: 24.11 vmagent is json when it needs to be yaml
-Date: Tue, 01 Apr 2025 18:46:43 +0000
-Message-ID: <394736.c2770386203@nixpkgs.nixlore.dev>
-In-Reply-To: <394736@nixpkgs.nixlore.dev>
-References: <394736@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Brother MFC-J4335DW driver
+Date: Tue, 01 Apr 2025 18:58:56 +0000
+Message-ID: <395055.c2770415104@nixpkgs.nixlore.dev>
+In-Reply-To: <395055@nixpkgs.nixlore.dev>
+References: <395055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394736#issuecomment-2770386203
-X-GitHub-Login: dkowis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395055#issuecomment-2770415104
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> On the initial report it was minimal cut, likely due to having it open in a terminal, that was shorter than the log. The new log contains everything, but sadly not much more information that is useful.
-> 
-> At the end its just saying that it can not unmarshal begining with line 1 to some `ScrapeConfig` If the yaml does not contain secrets, you could share it, so that we could take a look, in case there are secrets you could also just change them to placeholder.
-> 
-> > Thanks for the help, and sorry for the noise!
-> 
-> You are welcome, from an outside perspective without knowing that it looks strange that its true! with 25.05 (and unstable already), there are some improvements on that side around the vm modules in nixpkgs and vmagent config is also pre-check prior activation (running vmagent with `-dryrun` and failing if it fails), which is a big win
+my package works for the specific printer i have ... supporting your driver should be a similar effort as this:
 
-Ultimately it was my problem in the configs https://forge.light.kow.is/kowis-projects/nixos-configuration/commit/6e33f3ed0c5e56c6423428638e3be8a79a6d4385
+https://github.com/NixOS/nixpkgs/pull/279265
 
-I had a top level `scrape_configs:` that was not needed as [per a single line in the documentation](https://docs.victoriametrics.com/vmagent/#loading-scrape-configs-from-multiple-files) that I missed several times
-
-That, and the json/yaml confusion I got hung up on.
+how much nix packaging do you know @WesleyAC  ?

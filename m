@@ -1,47 +1,298 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.buildbot: migrate to runTest
-Date: Tue, 01 Apr 2025 19:52:37 +0000
-Message-ID: <395270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.buildbot: migrate to runTest
+Date: Tue, 01 Apr 2025 19:52:38 +0000
+Message-ID: <395270.patch.5179f4621cb4@nixpkgs.nixlore.dev>
+In-Reply-To: <395270@nixpkgs.nixlore.dev>
+References: <395270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395270/commits/5179f4621cb4dea41797ff39e9ee6d4cebe9b9d2
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/buildbot.nix  | 241 +++++++++++++++++++-------------------
+ 2 files changed, 120 insertions(+), 123 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395270
-base-commit: 0e553a831e4c154d623c3b4b862d0daf6215ec8e
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index d1fe552bbc1f..2c34ed642fde 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -258,7 +258,7 @@ in
+   btrbk-no-timer = handleTest ./btrbk-no-timer.nix { };
+   btrbk-section-order = handleTest ./btrbk-section-order.nix { };
+   budgie = handleTest ./budgie.nix { };
+-  buildbot = handleTest ./buildbot.nix { };
++  buildbot = runTest ./buildbot.nix;
+   buildkite-agents = handleTest ./buildkite-agents.nix { };
+   c2fmzq = handleTest ./c2fmzq.nix { };
+   caddy = handleTest ./caddy.nix { };
+diff --git a/nixos/tests/buildbot.nix b/nixos/tests/buildbot.nix
+index 0f974594c275..1f734199c103 100644
+--- a/nixos/tests/buildbot.nix
++++ b/nixos/tests/buildbot.nix
+@@ -1,141 +1,138 @@
+ # Test ensures buildbot master comes up correctly and workers can connect
++{ pkgs, ... }:
++{
++  name = "buildbot";
+ 
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  {
+-    name = "buildbot";
++  nodes = {
++    bbmaster =
++      { pkgs, ... }:
++      {
++        services.buildbot-master = {
++          enable = true;
+ 
+-    nodes = {
+-      bbmaster =
+-        { pkgs, ... }:
+-        {
+-          services.buildbot-master = {
+-            enable = true;
+-
+-            # NOTE: use fake repo due to no internet in hydra ci
+-            factorySteps = [
+-              "steps.Git(repourl='git://gitrepo/fakerepo.git', mode='incremental')"
+-              "steps.ShellCommand(command=['bash', 'fakerepo.sh'])"
+-            ];
+-            changeSource = [
+-              "changes.GitPoller('git://gitrepo/fakerepo.git', workdir='gitpoller-workdir', branch='master', pollInterval=300)"
+-            ];
+-          };
+-          networking.firewall.allowedTCPPorts = [
+-            8010
+-            8011
+-            9989
++          # NOTE: use fake repo due to no internet in hydra ci
++          factorySteps = [
++            "steps.Git(repourl='git://gitrepo/fakerepo.git', mode='incremental')"
++            "steps.ShellCommand(command=['bash', 'fakerepo.sh'])"
+           ];
+-          environment.systemPackages = with pkgs; [
+-            git
+-            buildbot-full
++          changeSource = [
++            "changes.GitPoller('git://gitrepo/fakerepo.git', workdir='gitpoller-workdir', branch='master', pollInterval=300)"
+           ];
+         };
++        networking.firewall.allowedTCPPorts = [
++          8010
++          8011
++          9989
++        ];
++        environment.systemPackages = with pkgs; [
++          git
++          buildbot-full
++        ];
++      };
+ 
+-      bbworker =
+-        { pkgs, ... }:
+-        {
+-          services.buildbot-worker = {
+-            enable = true;
+-            masterUrl = "bbmaster:9989";
+-          };
+-          environment.systemPackages = with pkgs; [
+-            git
+-            buildbot-worker
+-          ];
++    bbworker =
++      { pkgs, ... }:
++      {
++        services.buildbot-worker = {
++          enable = true;
++          masterUrl = "bbmaster:9989";
+         };
++        environment.systemPackages = with pkgs; [
++          git
++          buildbot-worker
++        ];
++      };
+ 
+-      gitrepo =
+-        { pkgs, ... }:
+-        {
+-          services.openssh.enable = true;
+-          networking.firewall.allowedTCPPorts = [
+-            22
+-            9418
++    gitrepo =
++      { pkgs, ... }:
++      {
++        services.openssh.enable = true;
++        networking.firewall.allowedTCPPorts = [
++          22
++          9418
++        ];
++        environment.systemPackages = with pkgs; [ git ];
++        systemd.services.git-daemon = {
++          description = "Git daemon for the test";
++          wantedBy = [ "multi-user.target" ];
++          after = [
++            "network.target"
++            "sshd.service"
+           ];
+-          environment.systemPackages = with pkgs; [ git ];
+-          systemd.services.git-daemon = {
+-            description = "Git daemon for the test";
+-            wantedBy = [ "multi-user.target" ];
+-            after = [
+-              "network.target"
+-              "sshd.service"
+-            ];
+-
+-            serviceConfig.Restart = "always";
+-            path = with pkgs; [
+-              coreutils
+-              git
+-              openssh
+-            ];
+-            environment = {
+-              HOME = "/root";
+-            };
+-            preStart = ''
+-              git config --global user.name 'Nobody Fakeuser'
+-              git config --global user.email 'nobody\@fakerepo.com'
+-              rm -rvf /srv/repos/fakerepo.git /tmp/fakerepo
+-              mkdir -pv /srv/repos/fakerepo ~/.ssh
+-              ssh-keyscan -H gitrepo > ~/.ssh/known_hosts
+-              cat ~/.ssh/known_hosts
+ 
+-              mkdir -p /src/repos/fakerepo
+-              cd /srv/repos/fakerepo
+-              rm -rf *
+-              git init
+-              echo -e '#!/bin/sh\necho fakerepo' > fakerepo.sh
+-              cat fakerepo.sh
+-              touch .git/git-daemon-export-ok
+-              git add fakerepo.sh .git/git-daemon-export-ok
+-              git commit -m fakerepo
+-            '';
+-            script = ''
+-              git daemon --verbose --export-all --base-path=/srv/repos --reuseaddr
+-            '';
++          serviceConfig.Restart = "always";
++          path = with pkgs; [
++            coreutils
++            git
++            openssh
++          ];
++          environment = {
++            HOME = "/root";
+           };
++          preStart = ''
++            git config --global user.name 'Nobody Fakeuser'
++            git config --global user.email 'nobody\@fakerepo.com'
++            rm -rvf /srv/repos/fakerepo.git /tmp/fakerepo
++            mkdir -pv /srv/repos/fakerepo ~/.ssh
++            ssh-keyscan -H gitrepo > ~/.ssh/known_hosts
++            cat ~/.ssh/known_hosts
++
++            mkdir -p /src/repos/fakerepo
++            cd /srv/repos/fakerepo
++            rm -rf *
++            git init
++            echo -e '#!/bin/sh\necho fakerepo' > fakerepo.sh
++            cat fakerepo.sh
++            touch .git/git-daemon-export-ok
++            git add fakerepo.sh .git/git-daemon-export-ok
++            git commit -m fakerepo
++          '';
++          script = ''
++            git daemon --verbose --export-all --base-path=/srv/repos --reuseaddr
++          '';
+         };
+-    };
++      };
++  };
+ 
+-    testScript = ''
+-      gitrepo.wait_for_unit("git-daemon.service")
+-      gitrepo.wait_for_unit("multi-user.target")
++  testScript = ''
++    gitrepo.wait_for_unit("git-daemon.service")
++    gitrepo.wait_for_unit("multi-user.target")
+ 
+-      with subtest("Repo is accessible via git daemon"):
+-          bbmaster.systemctl("start network-online.target")
+-          bbmaster.wait_for_unit("network-online.target")
+-          bbmaster.succeed("rm -rfv /tmp/fakerepo")
+-          bbmaster.succeed("git clone git://gitrepo/fakerepo /tmp/fakerepo")
++    with subtest("Repo is accessible via git daemon"):
++        bbmaster.systemctl("start network-online.target")
++        bbmaster.wait_for_unit("network-online.target")
++        bbmaster.succeed("rm -rfv /tmp/fakerepo")
++        bbmaster.succeed("git clone git://gitrepo/fakerepo /tmp/fakerepo")
+ 
+-      with subtest("Master service and worker successfully connect"):
+-          bbmaster.wait_for_unit("buildbot-master.service")
+-          bbmaster.wait_until_succeeds("curl --fail -s --head http://bbmaster:8010")
+-          bbworker.systemctl("start network-online.target")
+-          bbworker.wait_for_unit("network-online.target")
+-          bbworker.succeed("nc -z bbmaster 8010")
+-          bbworker.succeed("nc -z bbmaster 9989")
+-          bbworker.wait_for_unit("buildbot-worker.service")
++    with subtest("Master service and worker successfully connect"):
++        bbmaster.wait_for_unit("buildbot-master.service")
++        bbmaster.wait_until_succeeds("curl --fail -s --head http://bbmaster:8010")
++        bbworker.systemctl("start network-online.target")
++        bbworker.wait_for_unit("network-online.target")
++        bbworker.succeed("nc -z bbmaster 8010")
++        bbworker.succeed("nc -z bbmaster 9989")
++        bbworker.wait_for_unit("buildbot-worker.service")
+ 
+-      with subtest("Stop buildbot worker"):
+-          bbmaster.succeed("systemctl -l --no-pager status buildbot-master")
+-          bbmaster.succeed("systemctl stop buildbot-master")
+-          bbworker.fail("nc -z bbmaster 8010")
+-          bbworker.fail("nc -z bbmaster 9989")
+-          bbworker.succeed("systemctl -l --no-pager status buildbot-worker")
+-          bbworker.succeed("systemctl stop buildbot-worker")
++    with subtest("Stop buildbot worker"):
++        bbmaster.succeed("systemctl -l --no-pager status buildbot-master")
++        bbmaster.succeed("systemctl stop buildbot-master")
++        bbworker.fail("nc -z bbmaster 8010")
++        bbworker.fail("nc -z bbmaster 9989")
++        bbworker.succeed("systemctl -l --no-pager status buildbot-worker")
++        bbworker.succeed("systemctl stop buildbot-worker")
+ 
+-      with subtest("Buildbot daemon mode works"):
+-          bbmaster.succeed(
+-              "buildbot create-master /tmp",
+-              "mv -fv /tmp/master.cfg.sample /tmp/master.cfg",
+-              "sed -i 's/8010/8011/' /tmp/master.cfg",
+-              "buildbot start /tmp",
+-              "nc -z bbmaster 8011",
+-          )
+-          bbworker.wait_until_succeeds("curl --fail -s --head http://bbmaster:8011")
+-          bbmaster.wait_until_succeeds("buildbot stop /tmp")
+-          bbworker.fail("nc -z bbmaster 8011")
+-    '';
++    with subtest("Buildbot daemon mode works"):
++        bbmaster.succeed(
++            "buildbot create-master /tmp",
++            "mv -fv /tmp/master.cfg.sample /tmp/master.cfg",
++            "sed -i 's/8010/8011/' /tmp/master.cfg",
++            "buildbot start /tmp",
++            "nc -z bbmaster 8011",
++        )
++        bbworker.wait_until_succeeds("curl --fail -s --head http://bbmaster:8011")
++        bbmaster.wait_until_succeeds("buildbot stop /tmp")
++        bbworker.fail("nc -z bbmaster 8011")
++  '';
+ 
+-    meta.maintainers = pkgs.lib.teams.buildbot.members;
+-  }
+-)
++  meta.maintainers = pkgs.lib.teams.buildbot.members;
++}

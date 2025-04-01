@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python3Packages.markuppy: 1.14 -> 1.18
-Date: Tue, 01 Apr 2025 12:02:54 +0000
-Message-ID: <395156.patch.ec3617e24750@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3Packages.mesa: 3.1.3 -> 3.1.5
+Date: Tue, 01 Apr 2025 12:02:55 +0000
+Message-ID: <395156.patch.12748e81f2b9@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/ec3617e24750cfc2d4c1155f316a1ea5b859a854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/12748e81f2b9f1ba088f028c73dbf683ae3b37dd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/markuppy/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/mesa/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/markuppy/default.nix b/pkgs/development/python-modules/markuppy/default.nix
-index 4b376f6894ec..97ba3e34528f 100644
---- a/pkgs/development/python-modules/markuppy/default.nix
-+++ b/pkgs/development/python-modules/markuppy/default.nix
-@@ -2,19 +2,21 @@
-   lib,
-   fetchPypi,
-   buildPythonPackage,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
+index 1cdea2bf73d5..e34ce49d24ec 100644
+--- a/pkgs/development/python-modules/mesa/default.nix
++++ b/pkgs/development/python-modules/mesa/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "markuppy";
--  version = "1.14";
--  format = "setuptools";
-+  version = "1.18";
-+  pyproject = true;
+   pname = "mesa";
+-  version = "3.1.3";
++  version = "3.1.5";
+   format = "setuptools";
  
+   # According to their docs, this library is for Python 3+.
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
    src = fetchPypi {
--    pname = "MarkupPy";
--    inherit version;
--    hash = "sha256-Gt7iwKVCrzeP6EVI/29rAWjzy39Ca0aWEDiivPqtDV8=";
-+    inherit pname version;
-+    hash = "sha256-VA8xuDUHYmAzk2iJCsT0TrOXHXX9vZe0n6H4tmhVE9M=";
+     pname = "mesa";
+     inherit version;
+-    hash = "sha256-sM9k3fkk0RMU3OPF8JISOspw+KoR7PXHPK7IMIGAS78=";
++    hash = "sha256-ZXWQrCwA8PCRNBGpVNxXrpxfx5wMtKPH2djmxqRwwdA=";
    };
  
-+  build-system = [ setuptools ];
-+
-   # has no tests
-   doCheck = false;
- 
+   propagatedBuildInputs = [

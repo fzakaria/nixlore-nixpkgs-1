@@ -1,26 +1,81 @@
 From: "Hyphastorm" <luke@hyphastorm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 71/72] Remove embedded repository
-Date: Tue, 01 Apr 2025 12:37:34 +0000
-Message-ID: <395161.patch.2d18e891f645@nixpkgs.nixlore.dev>
+Subject: [PATCH 72/72] style: format Nix files according to RFC 166 style
+Date: Tue, 01 Apr 2025 12:37:35 +0000
+Message-ID: <395161.patch.0e7ad245b99f@nixpkgs.nixlore.dev>
 In-Reply-To: <395161@nixpkgs.nixlore.dev>
 References: <395161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/2d18e891f64532fe4cccc42a086f9b808bce8acb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/0e7ad245b99f3b8986374a0bed38887cc136173e
 X-GitHub-Login: Hyphastorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- temp/wfs-tools | 1 -
- 1 file changed, 1 deletion(-)
- delete mode 160000 temp/wfs-tools
+ .../tools/filesystems/wfs-tools/default.nix   | 20 +++++++++++--------
+ .../pkgs/tools/filesystems/wfs-tools/test.nix |  9 +++++----
+ 2 files changed, 17 insertions(+), 12 deletions(-)
 
-diff --git a/temp/wfs-tools b/temp/wfs-tools
-deleted file mode 160000
-index 98b5979d9652..000000000000
---- a/temp/wfs-tools
-+++ /dev/null
-@@ -1 +0,0 @@
--Subproject commit 98b5979d9652e6b51cd240e5a7dfa5289cbc9303
+diff --git a/nixpkgs/pkgs/tools/filesystems/wfs-tools/default.nix b/nixpkgs/pkgs/tools/filesystems/wfs-tools/default.nix
+index 0c16fac5996f..439a1919c9ab 100644
+--- a/nixpkgs/pkgs/tools/filesystems/wfs-tools/default.nix
++++ b/nixpkgs/pkgs/tools/filesystems/wfs-tools/default.nix
+@@ -1,9 +1,10 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, makeWrapper
+-, fuse
+-, unzip
++{
++  lib,
++  stdenv,
++  fetchurl,
++  makeWrapper,
++  fuse,
++  unzip,
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -15,7 +16,10 @@ stdenv.mkDerivation rec {
+     hash = "sha256-lISRaVl39tr7ZD2yLyFaQ/2iyr1WJsWiXsqfOSe1lBU=";
+   };
+ 
+-  nativeBuildInputs = [ makeWrapper unzip ];
++  nativeBuildInputs = [
++    makeWrapper
++    unzip
++  ];
+ 
+   buildInputs = [ fuse ];
+ 
+@@ -42,4 +46,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ Hyphastorm ];
+     platforms = platforms.linux;
+   };
+-} 
+\ No newline at end of file
++}
+diff --git a/nixpkgs/pkgs/tools/filesystems/wfs-tools/test.nix b/nixpkgs/pkgs/tools/filesystems/wfs-tools/test.nix
+index 621966266245..08895fd4f1f9 100644
+--- a/nixpkgs/pkgs/tools/filesystems/wfs-tools/test.nix
++++ b/nixpkgs/pkgs/tools/filesystems/wfs-tools/test.nix
+@@ -1,6 +1,7 @@
+-{ lib
+-, stdenv
+-, wfs-tools
++{
++  lib,
++  stdenv,
++  wfs-tools,
+ }:
+ 
+ stdenv.mkDerivation {
+@@ -16,4 +17,4 @@ stdenv.mkDerivation {
+ 
+     touch $out
+   '';
+-} 
+\ No newline at end of file
++}

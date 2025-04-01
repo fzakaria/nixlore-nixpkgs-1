@@ -1,27 +1,17 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: init at 1.9.1
-Date: Tue, 01 Apr 2025 21:48:27 +0000
-Message-ID: <395287.rc2023722175@nixpkgs.nixlore.dev>
-In-Reply-To: <395287.rc2023667344@nixpkgs.nixlore.dev>
-References: <395287@nixpkgs.nixlore.dev> <395287.rc2023667344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pychromecast: 14.0.6 -> 14.0.7
+Date: Tue, 01 Apr 2025 21:50:06 +0000
+Message-ID: <395303.r2734122055@nixpkgs.nixlore.dev>
+In-Reply-To: <395303@nixpkgs.nixlore.dev>
+References: <395303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395287#discussion_r2023722175
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395303#pullrequestreview-2734122055
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ormsgpack/default.nix b/pkgs/development/python-modules/ormsgpack/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +    repo = "ormsgpack";
-> +    rev = version;
-> +    hash = "sha256-lFKHXTYtYEjtu+nXemQnB0yjkFD69gr0n7XfJ1Hy3J0=";
-> +  };
-> +
-> +  cargoDeps = rustPlatform.importCargoLock {
-> +    lockFile = ./Cargo.lock;
-> +  };
+Approved.
 
-Done.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

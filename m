@@ -1,15 +1,17 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] netbox_4_2: 4.2.3 -> 4.2.6, nixos/tests/netbox: Adjust tests for Netbox 4.2.5+
-Date: Tue, 01 Apr 2025 15:21:31 +0000
-Message-ID: <394329.c2769742410@nixpkgs.nixlore.dev>
-In-Reply-To: <394329@nixpkgs.nixlore.dev>
-References: <394329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.busylight-for-humans: 0.33.2 -> 0.33.3
+Date: Tue, 01 Apr 2025 15:48:27 +0000
+Message-ID: <394286.r2733197604@nixpkgs.nixlore.dev>
+In-Reply-To: <394286@nixpkgs.nixlore.dev>
+References: <394286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394329#issuecomment-2769742410
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394286#pullrequestreview-2733197604
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: Conni2461 <Conni2461@users.noreply.github.com>

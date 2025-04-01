@@ -1,140 +1,49 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.beanstalkd: migrate to runTest
-Date: Tue, 01 Apr 2025 21:14:46 +0000
-Message-ID: <395299.patch.dc3df2d066f6@nixpkgs.nixlore.dev>
-In-Reply-To: <395299@nixpkgs.nixlore.dev>
-References: <395299@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.mypy-boto3-builder: 8.9.2 -> 8.10.1
+Date: Tue, 01 Apr 2025 21:14:55 +0000
+Message-ID: <395300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395299/commits/dc3df2d066f6e064638d9592aca56c21f746c9da
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395300
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #386873
----
- nixos/tests/all-tests.nix  |   2 +-
- nixos/tests/beanstalkd.nix | 102 ++++++++++++++++++-------------------
- 2 files changed, 51 insertions(+), 53 deletions(-)
+Diff: https://github.com/youtype/mypy_boto3_builder/compare/refs/tags/8.9.2...8.10.1
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 754f97cec858..31a4aa7ee60d 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -228,7 +228,7 @@ in
-   babeld = runTest ./babeld.nix;
-   bazarr = runTest ./bazarr.nix;
-   bcachefs = runTestOn [ "x86_64-linux" "aarch64-linux" ] ./bcachefs.nix;
--  beanstalkd = handleTest ./beanstalkd.nix { };
-+  beanstalkd = runTest ./beanstalkd.nix;
-   bees = handleTest ./bees.nix { };
-   benchexec = handleTest ./benchexec.nix { };
-   binary-cache = handleTest ./binary-cache.nix { compression = "zstd"; };
-diff --git a/nixos/tests/beanstalkd.nix b/nixos/tests/beanstalkd.nix
-index a04b2396aae1..587c4c6638b2 100644
---- a/nixos/tests/beanstalkd.nix
-+++ b/nixos/tests/beanstalkd.nix
-@@ -1,52 +1,50 @@
--import ./make-test-python.nix (
--  { pkgs, lib, ... }:
--
--  let
--    pythonEnv = pkgs.python3.withPackages (p: [ p.beanstalkc ]);
--
--    produce = pkgs.writeScript "produce.py" ''
--      #!${pythonEnv.interpreter}
--      import beanstalkc
--
--      queue = beanstalkc.Connection(host='localhost', port=11300, parse_yaml=False);
--      queue.put(b'this is a job')
--      queue.put(b'this is another job')
--    '';
--
--    consume = pkgs.writeScript "consume.py" ''
--      #!${pythonEnv.interpreter}
--      import beanstalkc
--
--      queue = beanstalkc.Connection(host='localhost', port=11300, parse_yaml=False);
--
--      job = queue.reserve(timeout=0)
--      print(job.body.decode('utf-8'))
--      job.delete()
--    '';
--
--  in
--  {
--    name = "beanstalkd";
--    meta.maintainers = [ lib.maintainers.aanderse ];
--
--    nodes.machine =
--      { ... }:
--      {
--        services.beanstalkd.enable = true;
--      };
--
--    testScript = ''
--      start_all()
--
--      machine.wait_for_unit("beanstalkd.service")
--
--      machine.succeed("${produce}")
--      assert "this is a job\n" == machine.succeed(
--          "${consume}"
--      )
--      assert "this is another job\n" == machine.succeed(
--          "${consume}"
--      )
--    '';
--  }
--)
-+{ pkgs, lib, ... }:
-+
-+let
-+  pythonEnv = pkgs.python3.withPackages (p: [ p.beanstalkc ]);
-+
-+  produce = pkgs.writeScript "produce.py" ''
-+    #!${pythonEnv.interpreter}
-+    import beanstalkc
-+
-+    queue = beanstalkc.Connection(host='localhost', port=11300, parse_yaml=False);
-+    queue.put(b'this is a job')
-+    queue.put(b'this is another job')
-+  '';
-+
-+  consume = pkgs.writeScript "consume.py" ''
-+    #!${pythonEnv.interpreter}
-+    import beanstalkc
-+
-+    queue = beanstalkc.Connection(host='localhost', port=11300, parse_yaml=False);
-+
-+    job = queue.reserve(timeout=0)
-+    print(job.body.decode('utf-8'))
-+    job.delete()
-+  '';
-+
-+in
-+{
-+  name = "beanstalkd";
-+  meta.maintainers = [ lib.maintainers.aanderse ];
-+
-+  nodes.machine =
-+    { ... }:
-+    {
-+      services.beanstalkd.enable = true;
-+    };
-+
-+  testScript = ''
-+    start_all()
-+
-+    machine.wait_for_unit("beanstalkd.service")
-+
-+    machine.succeed("${produce}")
-+    assert "this is a job\n" == machine.succeed(
-+        "${consume}"
-+    )
-+    assert "this is another job\n" == machine.succeed(
-+        "${consume}"
-+    )
-+  '';
-+}
+Changelog: https://github.com/youtype/mypy_boto3_builder/releases/tag/8.10.1
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395300
+base-commit: 48ba75a76ba3ad03e040b8f06315f2855a3edb7a

@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.mesa: 3.1.3 -> 3.1.5
-Date: Tue, 01 Apr 2025 12:02:55 +0000
-Message-ID: <395156.patch.12748e81f2b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] python3Packages.mindsdb-evaluator: 0.0.15 -> 0.0.16
+Date: Tue, 01 Apr 2025 12:02:56 +0000
+Message-ID: <395156.patch.6be4c6b26d83@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/12748e81f2b9f1ba088f028c73dbf683ae3b37dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/6be4c6b26d83a49be21c09ff4f1d57f7143ef5b8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/mesa/default.nix | 4 ++--
+ pkgs/development/python-modules/mindsdb-evaluator/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mesa/default.nix b/pkgs/development/python-modules/mesa/default.nix
-index 1cdea2bf73d5..e34ce49d24ec 100644
---- a/pkgs/development/python-modules/mesa/default.nix
-+++ b/pkgs/development/python-modules/mesa/default.nix
+diff --git a/pkgs/development/python-modules/mindsdb-evaluator/default.nix b/pkgs/development/python-modules/mindsdb-evaluator/default.nix
+index ddf33f5ef005..3abef9cf4cda 100644
+--- a/pkgs/development/python-modules/mindsdb-evaluator/default.nix
++++ b/pkgs/development/python-modules/mindsdb-evaluator/default.nix
 @@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "mesa";
--  version = "3.1.3";
-+  version = "3.1.5";
-   format = "setuptools";
+   pname = "mindsdb-evaluator";
+-  version = "0.0.15";
++  version = "0.0.16";
+   pyproject = true;
  
-   # According to their docs, this library is for Python 3+.
+   disabled = pythonOlder "3.8";
 @@ -22,7 +22,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "mesa";
+     pname = "mindsdb_evaluator";
      inherit version;
--    hash = "sha256-sM9k3fkk0RMU3OPF8JISOspw+KoR7PXHPK7IMIGAS78=";
-+    hash = "sha256-ZXWQrCwA8PCRNBGpVNxXrpxfx5wMtKPH2djmxqRwwdA=";
+-    hash = "sha256-/3xRPrKzYAdSlY+sQxwCUzKhf3NJBSyWG2Q0ZKb6v3U=";
++    hash = "sha256-92XGu6ob1AfOoqcB/hqDf+lSDAUjZ5SPju5FkpcbOHA=";
    };
  
-   propagatedBuildInputs = [
+   build-system = [ poetry-core ];

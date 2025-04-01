@@ -1,195 +1,98 @@
 From: "koolkdev" <koolkdev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/72] wfs-extract: Add --dump-usr-dir flag to skip corrupted wfs header and dump /usr directory (#31)
-Date: Tue, 01 Apr 2025 12:37:08 +0000
-Message-ID: <395161.patch.1f810265536c@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/72] Changes for tree nodes allocator (#29)
+Date: Tue, 01 Apr 2025 12:37:09 +0000
+Message-ID: <395161.patch.99fc1994e484@nixpkgs.nixlore.dev>
 In-Reply-To: <395161@nixpkgs.nixlore.dev>
 References: <395161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/1f810265536c4f24d9297718f0d79189f1298dbe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/99fc1994e4847f084dd187bd85d4a74c49f45345
 X-GitHub-Login: Hyphastorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- wfs-extract/src/main.cpp       | 51 ++++++++++++++++++++++++++++++++--
- wfs-file-injector/src/main.cpp |  9 +++++-
- wfs-fuse/src/main.cpp          |  9 +++++-
- wfs-info/src/main.cpp          |  9 +++++-
- wfs-reencryptor/src/main.cpp   |  9 +++++-
- wfslib                         |  2 +-
- 6 files changed, 81 insertions(+), 8 deletions(-)
+ wfs-info/src/main.cpp        | 17 ++++++++---------
+ wfs-reencryptor/src/main.cpp |  4 ++--
+ wfslib                       |  2 +-
+ 3 files changed, 11 insertions(+), 12 deletions(-)
 
-diff --git a/wfs-extract/src/main.cpp b/wfs-extract/src/main.cpp
-index 44e1c7143ab0..20cd662ede34 100644
---- a/wfs-extract/src/main.cpp
-+++ b/wfs-extract/src/main.cpp
-@@ -89,7 +89,7 @@ std::optional<std::vector<std::byte>> get_key(std::string type,
- 
- int main(int argc, char* argv[]) {
-   try {
--    bool verbose;
-+    bool verbose, dump_usr_dir;
-     std::string input_path, output_path, type, dump_path;
-     std::optional<std::string> seeprom_path, otp_path;
- 
-@@ -106,7 +106,8 @@ int main(int argc, char* argv[]) {
-       desc.add_options()("output", boost::program_options::value<std::string>(&output_path)->required(),
-                          "ouput directory")("dump-path",
-                                             boost::program_options::value<std::string>(&dump_path)->default_value("/"),
--                                            "directory to dump (default: \"/\")")("verbose", "verbose output");
-+                                            "directory to dump (default: \"/\")")("verbose", "verbose output")(
-+          "dump-usr-dir", "skip wfs header and extract the /usr dir (recover from wfs corruptions)");
-       boost::program_options::variables_map vm;
-       boost::program_options::store(boost::program_options::parse_command_line(argc, argv, desc), vm);
- 
-@@ -128,6 +129,7 @@ int main(int argc, char* argv[]) {
-         seeprom_path = vm["seeprom"].as<std::string>();
- 
-       verbose = vm.count("verbose");
-+      dump_usr_dir = vm.count("dump-usr-dir");
- 
-       if (type != "usb" && type != "mlc" && type != "plain")
-         throw boost::program_options::error("Invalid input type (valid types: usb/mlc/plain)");
-@@ -144,9 +146,52 @@ int main(int argc, char* argv[]) {
- 
-     auto key = get_key(type, otp_path, seeprom_path);
-     auto device = std::make_shared<FileDevice>(input_path, 9);
--    Wfs::DetectDeviceSectorSizeAndCount(device, key);
-     dump_path = std::filesystem::path(dump_path).generic_string();
-     boost::trim_if(dump_path, boost::is_any_of("/"));
-+
-+    // Recovery mode
-+    if (dump_usr_dir) {
-+      auto wfs_with_usr_dir = Recovery::OpenUsrDirectoryWithoutWfsHeader(device, key);
-+      if (!wfs_with_usr_dir.has_value()) {
-+        if (wfs_with_usr_dir.error() == WfsError::kInvalidWfsVersion) {
-+          std::cerr
-+              << "Error: Didn't find directory at the expected location, either the /usr dir is also corrupted or "
-+                 "the keys are wrong";
-+        } else {
-+          throw WfsException(wfs_with_usr_dir.error());
-+        }
-+        return 1;
-+      }
-+      // Adjust the dump path, as our dir is /usr
-+      if (!dump_path.empty()) {
-+        if (dump_path == "usr") {
-+          dump_path = "";
-+        } else if (dump_path.starts_with("usr/")) {
-+          dump_path = dump_path.substr(4);
-+        } else {
-+          std::cerr << "Error: can only dump the /usr directory in this mode";
-+          return 1;
-+        }
-+      }
-+      auto dir = (*wfs_with_usr_dir)->GetDirectory(dump_path);
-+      if (!dir) {
-+        std::cerr << "Error: Didn't find directory /usr/" << dump_path << " in wfs" << std::endl;
-+        return 1;
-+      }
-+      dumpdir(std::filesystem::path(output_path), dir, "usr/" + dump_path, verbose);
-+      std::cout << "Done!" << std::endl;
-+      return 0;
-+    }
-+
-+    // Regular mode
-+    auto detection_result = Recovery::DetectDeviceParams(device, key);
-+    if (detection_result.has_value()) {
-+      if (*detection_result == WfsError::kInvalidWfsVersion)
-+        std::cerr << "Error: Incorrect WFS version, possible wrong keys";
-+      else
-+        throw WfsException(*detection_result);
-+      return 1;
-+    }
-     auto dir = Wfs(device, key).GetDirectory(dump_path);
-     if (!dir) {
-       std::cerr << "Error: Didn't find directory " << dump_path << " in wfs" << std::endl;
-diff --git a/wfs-file-injector/src/main.cpp b/wfs-file-injector/src/main.cpp
-index d29764316aa4..2ec125187fac 100644
---- a/wfs-file-injector/src/main.cpp
-+++ b/wfs-file-injector/src/main.cpp
-@@ -106,7 +106,14 @@ int main(int argc, char* argv[]) {
-     input_file.seekg(0, std::ios::beg);
- 
-     auto device = std::make_shared<FileDevice>(input_path, 9, 0, false);
--    Wfs::DetectDeviceSectorSizeAndCount(device, key);
-+    auto detection_result = Recovery::DetectDeviceParams(device, key);
-+    if (detection_result.has_value()) {
-+      if (*detection_result == WfsError::kInvalidWfsVersion)
-+        std::cerr << "Error: Incorrect WFS version, possible wrong keys";
-+      else
-+        throw WfsException(*detection_result);
-+      return 1;
-+    }
-     auto file = Wfs(device, key).GetFile(inject_path);
-     if (!file) {
-       std::cerr << "Error: Didn't find file " << inject_path << " in wfs" << std::endl;
-diff --git a/wfs-fuse/src/main.cpp b/wfs-fuse/src/main.cpp
-index 5dbd4410459b..95d016c635c6 100644
---- a/wfs-fuse/src/main.cpp
-+++ b/wfs-fuse/src/main.cpp
-@@ -224,7 +224,14 @@ int main(int argc, char* argv[]) {
-   try {
-     auto key = get_key(param.type, otp_path, seeprom_path);
-     auto device = std::make_shared<FileDevice>(param.file, 9);
--    Wfs::DetectDeviceSectorSizeAndCount(device, key);
-+    auto detection_result = Recovery::DetectDeviceParams(device, key);
-+    if (detection_result.has_value()) {
-+      if (*detection_result == WfsError::kInvalidWfsVersion)
-+        std::cerr << "Error: Incorrect WFS version, possible wrong keys";
-+      else
-+        throw WfsException(*detection_result);
-+      return 1;
-+    }
-     wfs.reset(new Wfs(device, key));
-   } catch (std::exception& e) {
-     std::cerr << "Error: " << e.what() << std::endl;
 diff --git a/wfs-info/src/main.cpp b/wfs-info/src/main.cpp
-index b3bf979bf86c..24976a9ece3f 100644
+index 24976a9ece3f..34f9f13099f5 100644
 --- a/wfs-info/src/main.cpp
 +++ b/wfs-info/src/main.cpp
-@@ -164,7 +164,14 @@ int main(int argc, char* argv[]) {
+@@ -15,8 +15,8 @@
+ #include <vector>
  
-     auto key = get_key(type, otp_path, seeprom_path);
-     auto device = std::make_shared<FileDevice>(input_path, 9);
--    Wfs::DetectDeviceSectorSizeAndCount(device, key);
-+    auto detection_result = Recovery::DetectDeviceParams(device, key);
-+    if (detection_result.has_value()) {
-+      if (*detection_result == WfsError::kInvalidWfsVersion)
-+        std::cerr << "Error: Incorrect WFS version, possible wrong keys";
-+      else
-+        throw WfsException(*detection_result);
-+      return 1;
-+    }
-     std::cout << "Allocator state:" << std::endl;
-     dumpdir(0, throw_if_error(Wfs(device, key).GetRootArea()->GetRootDirectory()), {});
-     std::cout << "Done!" << std::endl;
+ #include <wfslib/wfslib.h>
+-#include "../../wfslib/src/area.h"                   // TOOD: Public header?
+-#include "../../wfslib/src/free_blocks_allocator.h"  // TOOD: Public header?
++#include "../../wfslib/src/area.h"                        // TOOD: Public header?
++#include "../../wfslib/src/free_blocks_allocator_tree.h"  // TOOD: Public header?
+ 
+ std::string inline prettify_path(const std::filesystem::path& path) {
+   return "/" + path.generic_string();
+@@ -24,19 +24,18 @@ std::string inline prettify_path(const std::filesystem::path& path) {
+ 
+ constexpr int blocks_counts[] = {0, 3, 6, 10, 14, 18, 22, 26};
+ 
+-void dumpArea(int depth, const std::filesystem::path& path, const std::shared_ptr<const Area>& area) {
++void dumpArea(int depth, const std::filesystem::path& path, const std::shared_ptr<Area>& area) {
+   std::string padding(depth, '\t');
+   std::cout << std::format("{}Area {} [0x{:08x}-0x{:08x}]:\n", padding, prettify_path(path), area->BlockNumber(),
+                            area->AbsoluteBlockNumber(area->BlocksCount()));
+ 
+   padding += '\t';
+-  auto allocator = throw_if_error(area->GetFreeBlocksAllocator());
+-  std::cout << std::format("{}Free blocks: 0x{:08x}\n", padding, allocator->header()->free_blocks_count.value());
++  std::shared_ptr<const FreeBlocksAllocator> allocator = throw_if_error(area->GetFreeBlocksAllocator());
++  std::cout << std::format("{}Free blocks: 0x{:08x}\n", padding, allocator->extra_header()->free_blocks_count.value());
+   std::cout << std::format("{}Free metadata blocks: 0x{:08x}\n", padding,
+-                           allocator->header()->free_metadata_blocks_count.value());
++                           allocator->extra_header()->free_metadata_blocks_count.value());
+   std::cout << std::format("{}Free metadata block: 0x{:08x}\n", padding,
+-                           area->AbsoluteBlockNumber(allocator->header()->free_metadata_block.value()));
+-  std::cout << std::format("{}Unknown: 0x{:08x}\n", padding, allocator->header()->unknown.value());
++                           area->AbsoluteBlockNumber(allocator->extra_header()->free_metadata_block.value()));
+ 
+   if (depth == 0) {
+     auto transactions_area = throw_if_error(area->GetTransactionsArea1());
+@@ -45,7 +44,7 @@ void dumpArea(int depth, const std::filesystem::path& path, const std::shared_pt
+   }
+ 
+   std::map<uint32_t, uint32_t> free_ranges;
+-  for (const auto& [tree_block_number, free_tree] : allocator->tree()) {
++  for (const auto& [tree_block_number, free_tree] : *allocator) {
+     int size = 0;
+     for (const auto& free_tree_per_size : free_tree) {
+       for (const auto& [block_number, blocks_count] : free_tree_per_size) {
 diff --git a/wfs-reencryptor/src/main.cpp b/wfs-reencryptor/src/main.cpp
-index 3698bb4236c8..ee546bc69147 100644
+index ee546bc69147..00ec88223588 100644
 --- a/wfs-reencryptor/src/main.cpp
 +++ b/wfs-reencryptor/src/main.cpp
-@@ -236,7 +236,14 @@ int main(int argc, char* argv[]) {
-     auto output_key = get_key(output_type, output_otp_path, output_seeprom_path);
+@@ -19,7 +19,7 @@
+ // TOOD: Public header?
+ #include "../../wfslib/src/area.h"
+ #include "../../wfslib/src/device_encryption.h"
+-#include "../../wfslib/src/free_blocks_allocator.h"
++#include "../../wfslib/src/free_blocks_allocator_tree.h"
  
-     auto input_device = std::make_shared<FileDevice>(input_path, 9, 0, !!output_path);
--    Wfs::DetectDeviceSectorSizeAndCount(input_device, input_key);
-+    auto detection_result = Recovery::DetectDeviceParams(input_device, input_key);
-+    if (detection_result.has_value()) {
-+      if (*detection_result == WfsError::kInvalidWfsVersion)
-+        std::cerr << "Error: Incorrect WFS version, possible wrong keys";
-+      else
-+        throw WfsException(*detection_result);
-+      return 1;
-+    }
- 
-     auto output_device = output_path ? std::make_shared<FileDevice>(*output_path, input_device->Log2SectorSize(),
-                                                                     input_device->SectorsCount(),
+ class ReencryptorBlocksDevice final : public BlocksDevice {
+  public:
+@@ -79,7 +79,7 @@ void exploreDir(const std::shared_ptr<Directory>& dir, const std::filesystem::pa
+     auto area = dir->area();
+     try {
+       auto allocator = throw_if_error(area->GetFreeBlocksAllocator());
+-      for (const auto& [tree_block_number, free_tree] : allocator->tree()) {
++      for (const auto& [tree_block_number, free_tree] : *allocator) {
+         for (const auto& free_tree_per_size : free_tree) {
+           for (const auto& [block_number, blocks_count] : free_tree_per_size) {
+             std::ignore = block_number;
 diff --git a/wfslib b/wfslib
-index 12c50e9d2b47..e7ffec2154b6 160000
+index e7ffec2154b6..56c34e781ef6 160000
 --- a/wfslib
 +++ b/wfslib
 @@ -1 +1 @@
--Subproject commit 12c50e9d2b47ddde2febba02e630cb1a2cb153cb
-+Subproject commit e7ffec2154b61459ae0fde5a5581186d6ae1ab17
+-Subproject commit e7ffec2154b61459ae0fde5a5581186d6ae1ab17
++Subproject commit 56c34e781ef691b2f0830e7135fbf50a26bbed81

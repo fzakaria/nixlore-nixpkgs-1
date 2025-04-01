@@ -1,153 +1,54 @@
-From: "K900" <me@0upti.me>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] treewide: drop allowGitDependencies hack
-Date: Tue, 01 Apr 2025 11:24:17 +0000
-Message-ID: <395147.patch.b6fb91950c34@nixpkgs.nixlore.dev>
-In-Reply-To: <395147@nixpkgs.nixlore.dev>
-References: <395147@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos-rebuild{-ng,}: Don't eval nixos closure before validating image variants.
+Date: Tue, 01 Apr 2025 11:24:38 +0000
+Message-ID: <395148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395147/commits/b6fb91950c34fe6eacd7c3afca74f7a638374d4f
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395148
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../version-management/mercurial/default.nix  |  1 -
- .../build-support/rust/fetch-cargo-vendor.nix | 19 +++++++------------
- pkgs/by-name/md/mdbook/package.nix            |  7 ++-----
- .../compilers/rust/cargo-auditable.nix        |  1 -
- .../development/interpreters/ruby/default.nix |  1 -
- pkgs/tools/package-management/lix/default.nix |  2 --
- pkgs/tools/text/mdbook-linkcheck/default.nix  |  7 ++-----
- 7 files changed, 11 insertions(+), 27 deletions(-)
+Because we want to be able to list variants even if one of them might
+not eval correctly.
 
-diff --git a/pkgs/applications/version-management/mercurial/default.nix b/pkgs/applications/version-management/mercurial/default.nix
-index dac493910d9a..3b6270bf8c65 100644
---- a/pkgs/applications/version-management/mercurial/default.nix
-+++ b/pkgs/applications/version-management/mercurial/default.nix
-@@ -55,7 +55,6 @@ let
-         rustPlatform.fetchCargoVendor {
-           inherit src;
-           name = "mercurial-${version}";
--          allowGitDependencies = false;
-           hash = "sha256-k/K1BupCqnlB++2T7hJxu82yID0jG8HwLNmb2eyx29o=";
-           sourceRoot = "mercurial-${version}/rust";
-         }
-diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-index ce015b099382..5f5a16440778 100644
---- a/pkgs/build-support/rust/fetch-cargo-vendor.nix
-+++ b/pkgs/build-support/rust/fetch-cargo-vendor.nix
-@@ -35,9 +35,6 @@ in
-   name ? if args ? pname && args ? version then "${args.pname}-${args.version}" else "cargo-deps",
-   hash ? (throw "fetchCargoVendor requires a `hash` value to be set for ${name}"),
-   nativeBuildInputs ? [ ],
--  # This is mostly for breaking infinite recursion where dependencies
--  # of nix-prefetch-git use fetchCargoVendor.
--  allowGitDependencies ? true,
-   ...
- }@args:
- 
-@@ -58,15 +55,13 @@ let
- 
-       impureEnvVars = lib.fetchers.proxyImpureEnvVars;
- 
--      nativeBuildInputs =
--        [
--          fetchCargoVendorUtil
--          cacert
--        ]
--        ++ lib.optionals allowGitDependencies [
--          nix-prefetch-git
--        ]
--        ++ nativeBuildInputs;
-+      nativeBuildInputs = [
-+        fetchCargoVendorUtil
-+        cacert
-+        # break loop of nix-prefetch-git -> git-lfs -> asciidoctor -> ruby (yjit) -> fetchCargoVendor -> nix-prefetch-git
-+        # Cargo does not currently handle git-lfs: https://github.com/rust-lang/cargo/issues/9692
-+        (nix-prefetch-git.override { git-lfs = null; })
-+      ] ++ nativeBuildInputs;
- 
-       buildPhase = ''
-         runHook preBuild
-diff --git a/pkgs/by-name/md/mdbook/package.nix b/pkgs/by-name/md/mdbook/package.nix
-index cd6c6ebe79b9..21d3dd72fba7 100644
---- a/pkgs/by-name/md/mdbook/package.nix
-+++ b/pkgs/by-name/md/mdbook/package.nix
-@@ -22,11 +22,8 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-XTvC2pGRVat0kOybNb9TziG32wDVexnFx2ahmpUFmaA=";
-   };
- 
--  cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
--    allowGitDependencies = false;
--    hash = "sha256-ASPRBAB+elJuyXpPQBm3WI97wD3mjoO1hw0fNHc+KAw=";
--  };
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-ASPRBAB+elJuyXpPQBm3WI97wD3mjoO1hw0fNHc+KAw=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-diff --git a/pkgs/development/compilers/rust/cargo-auditable.nix b/pkgs/development/compilers/rust/cargo-auditable.nix
-index a8cd829c59d0..95143226b041 100644
---- a/pkgs/development/compilers/rust/cargo-auditable.nix
-+++ b/pkgs/development/compilers/rust/cargo-auditable.nix
-@@ -21,7 +21,6 @@ let
- 
-     cargoDeps = rustPlatform.fetchCargoVendor {
-       inherit pname version src;
--      allowGitDependencies = false;
-       hash = "sha256-oTPGmoGlNfPVZ6qha/oXyPJp94fT2cNlVggbIGHf2bc=";
-     };
- 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index befb945e1fe4..20aee447d6aa 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -224,7 +224,6 @@ let
-               rustPlatform.fetchCargoVendor {
-                 inherit (finalAttrs) src;
-                 sourceRoot = "${finalAttrs.pname}-${version}/${finalAttrs.cargoRoot}";
--                allowGitDependencies = false;
-                 hash =
-                   assert cargoHash != null;
-                   cargoHash;
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index 5c351b2542a2..d6b44473fd9c 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -89,7 +89,6 @@ lib.makeExtensible (self: {
-       docCargoDeps = rustPlatform.fetchCargoVendor {
-         name = "lix-doc-${version}";
-         inherit src;
--        allowGitDependencies = false;
-         sourceRoot = "${src.name or src}/lix-doc";
-         hash = "sha256-VPcrf78gfLlkTRrcbLkPgLOk0o6lsOJBm6HYLvavpNU=";
-       };
-@@ -120,7 +119,6 @@ lib.makeExtensible (self: {
-       docCargoDeps = rustPlatform.fetchCargoVendor {
-         name = "lix-doc-${version}";
-         inherit src;
--        allowGitDependencies = false;
-         sourceRoot = "${src.name or src}/lix-doc";
-         hash = "sha256-U820gvcbQIBaFr2OWPidfFIDXycDFGgXX1NpWDDqENs=";
-       };
-diff --git a/pkgs/tools/text/mdbook-linkcheck/default.nix b/pkgs/tools/text/mdbook-linkcheck/default.nix
-index 3d544fd4068d..474f4f5004c5 100644
---- a/pkgs/tools/text/mdbook-linkcheck/default.nix
-+++ b/pkgs/tools/text/mdbook-linkcheck/default.nix
-@@ -21,11 +21,8 @@ rustPlatform.buildRustPackage rec {
-     sha256 = "sha256-ZbraChBHuKAcUA62EVHZ1RygIotNEEGv24nhSPAEj00=";
-   };
- 
--  cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit pname version src;
--    allowGitDependencies = false;
--    hash = "sha256-Tt7ljjWv2CMtP/ELZNgSH/ifmBk/42+E0r9ZXQEJNP8=";
--  };
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-Tt7ljjWv2CMtP/ELZNgSH/ifmBk/42+E0r9ZXQEJNP8=";
- 
-   buildInputs = if stdenv.hostPlatform.isDarwin then [ Security ] else [ openssl ];
- 
+The eager evaluation was caused by us querying for the resulting image
+file name to early and is fixed by calling nix-instantiate/nix eval
+twice now, once for the variants, once for the image file name.
+
+fixes #394626
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395148
+base-commit: ca139fa2acc6de8deacecda4dae10902cae23a0b

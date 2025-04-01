@@ -1,39 +1,100 @@
-From: "Stefan Mayrhofer" <stefan.mayrhofer@dfm-notlicht.at>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] walker: 0.12.16 -> 0.12.19
-Date: Tue, 01 Apr 2025 09:14:34 +0000
-Message-ID: <395124.patch.7eeb573de739@nixpkgs.nixlore.dev>
-In-Reply-To: <395124@nixpkgs.nixlore.dev>
-References: <395124@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pesign: fix build with gcc14, modernize
+Date: Tue, 01 Apr 2025 09:19:55 +0000
+Message-ID: <395125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395124/commits/7eeb573de739a5786257f8aed663e09475126db6
-X-GitHub-Login: Stefichen5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395125
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update walker to version 0.12.19
----
- pkgs/by-name/wa/walker/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+pesign: fix build with gcc14
 
-diff --git a/pkgs/by-name/wa/walker/package.nix b/pkgs/by-name/wa/walker/package.nix
-index 0638fef14f46..c8f596c4e730 100644
---- a/pkgs/by-name/wa/walker/package.nix
-+++ b/pkgs/by-name/wa/walker/package.nix
-@@ -13,13 +13,13 @@
- 
- buildGoModule rec {
-   pname = "walker";
--  version = "0.12.16";
-+  version = "0.12.19";
- 
-   src = fetchFromGitHub {
-     owner = "abenz1267";
-     repo = "walker";
-     rev = "v${version}";
--    hash = "sha256-llOQyKh9IBaHXIZzHeve+YhDJmg2oOHYrg4UJRGIqLs=";
-+    hash = "sha256-XOOYalJ+6V/O/fhC5gEDk2m1yZ2e5DofRRIi8ETHgoQ=";
-   };
- 
-   vendorHash = "sha256-6PPNVnsH1eU4fLcZpxiBoHCzN/TUUxfTfmxDsBDPDKQ=";
+- add patch from upstream commit:
+https://github.com/rhboot/pesign/commit/1f9e2fa0b4d872fdd01ca3ba81b04dfb1211a187
+that fixes `calloc-transposed-args` error with gcc14:
+```
+pesigcheck.c: In function 'check_signature':
+pesigcheck.c:243:34: error: 'calloc' sizes specified with 'sizeof' in the
+earlier argument and not in the later argument
+[-Werror=calloc-transposed-args]
+  243 |         reasonps = calloc(sizeof(struct reason), 512);
+      |                                  ^~~~~~
+pesigcheck.c:243:34: note: earlier argument should specify number of
+elements, later size of each element
+pesigcheck.c:284:53: error: 'calloc' sizes specified with 'sizeof' in the
+ earlier argument and not in the later argument
+[-Werror=calloc-transposed-args]
+  284 |                         new_reasons = calloc(sizeof(struct reason), num_reasons);
+      |                                                     ^~~~~~
+pesigcheck.c:284:53: note: earlier argument should specify number of
+elements, later size of each element
+```
+---
+
+pesign: modernize
+
+- replace `rec` with `finalAttrs`
+- remove `with lib;` from `meta`
+- replace `rev` with `tag` in `src`
+
+---
+
+Fixes build failure or `pesign` since update to GCC 14 in #356812:
+https://hydra.nixos.org/job/nixos/trunk-combined/nixpkgs.pesign.x86_64-linux
+https://hydra.nixos.org/build/293052069
+
+Log:
+```text
+pesigcheck.c: In function 'check_signature':
+pesigcheck.c:243:34: error: 'calloc' sizes specified with 'sizeof' in the earlier argument and not in the later argument [-Werror=calloc-transposed-args]
+  243 |         reasonps = calloc(sizeof(struct reason), 512);
+      |                                  ^~~~~~
+pesigcheck.c:243:34: note: earlier argument should specify number of elements, later size of each element
+pesigcheck.c:284:53: error: 'calloc' sizes specified with 'sizeof' in the earlier argument and not in the later argument [-Werror=calloc-transposed-args]
+  284 |                         new_reasons = calloc(sizeof(struct reason), num_reasons);
+      |                                                     ^~~~~~
+pesigcheck.c:284:53: note: earlier argument should specify number of elements, later size of each element
+cc1: all warnings being treated as errors
+make[1]: *** [/build/source/Make.rules:34: pesigcheck.o] Error 1
+make[1]: Leaving directory '/build/source/src'
+make: *** [Makefile:29: all] Error 2
+```
+Tracking issue: #388196
+Upstream PR with fix: https://github.com/rhboot/pesign/pull/119
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395125
+base-commit: bb50a5ba4592aa1ece024242cb5fb03873f3bdfa

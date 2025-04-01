@@ -1,44 +1,61 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
-Date: Tue, 01 Apr 2025 17:01:11 +0000
-Message-ID: <394954.c2770008802@nixpkgs.nixlore.dev>
-In-Reply-To: <394954@nixpkgs.nixlore.dev>
-References: <394954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kitty: 0.40.1->0.41.1
+Date: Tue, 01 Apr 2025 17:02:17 +0000
+Message-ID: <394677.c2770014540@nixpkgs.nixlore.dev>
+In-Reply-To: <394677@nixpkgs.nixlore.dev>
+References: <394677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#issuecomment-2770008802
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394677#issuecomment-2770014540
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 394954`
+Command: `nixpkgs-review pr 394677`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14201273007
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
 
 ---
 ### `x86_64-darwin`
 
   :x: 4 packages failed to build:
 
-- python312Packages.simpy
-- python312Packages.simpy.dist
-- python313Packages.simpy
-- python313Packages.simpy.dist
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
 
-  :white_check_mark: 12 packages built:
+---
+### `aarch64-darwin`
 
-- python312Packages.plotille
-- python312Packages.plotille.dist
-- python312Packages.pytest-shared-session-scope
-- python312Packages.pytest-shared-session-scope.dist
-- python312Packages.swh-perfecthash
-- python312Packages.swh-perfecthash.dist
-- python313Packages.plotille
-- python313Packages.plotille.dist
-- python313Packages.pytest-shared-session-scope
-- python313Packages.pytest-shared-session-scope.dist
-- python313Packages.swh-perfecthash
-- python313Packages.swh-perfecthash.dist
+  :x: 4 packages failed to build:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo

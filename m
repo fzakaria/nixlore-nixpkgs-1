@@ -1,61 +1,57 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kitty: 0.40.1->0.41.1
-Date: Tue, 01 Apr 2025 17:02:17 +0000
-Message-ID: <394677.c2770014540@nixpkgs.nixlore.dev>
-In-Reply-To: <394677@nixpkgs.nixlore.dev>
-References: <394677@nixpkgs.nixlore.dev>
+Subject: Re: epson-escpr2: `File "/nix/store/...-cups-progs/lib/cups/filter/epson-escpr-wrapper2" not available: No such file or directory`
+Date: Tue, 01 Apr 2025 17:02:53 +0000
+Message-ID: <394969.c2770018506@nixpkgs.nixlore.dev>
+In-Reply-To: <394969@nixpkgs.nixlore.dev>
+References: <394969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394677#issuecomment-2770014540
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394969#issuecomment-2770018506
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Sadly the path that you are providing is cutted in the interesting part. 
+When i am rebuilding escpr2 for 24.11 the path for the wrapper should be `/nix/store/cjkp6s6rdxia1zzarfrjvcwqys6s8fs4-epson-inkjet-printer-escpr2-1.2.28/lib/cups/filter/epson-escpr-wrapper2`
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Is that also the path for you?
 
-Command: `nixpkgs-review pr 394677`
+I can print without any issues on unstable.
 
-Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14201273007
+Syslog
 
----
-### `x86_64-linux`
+```
+Apr 01 18:06:29 pointalpha systemd[1]: Started CUPS Scheduler.
+Apr 01 18:06:29 pointalpha cupsd[3819]: REQUEST localhost - - "POST / HTTP/1.1" 200 563 Create-Printer-Subscriptions successful-ok
+Apr 01 18:06:30 pointalpha cupsd[3819]: Subscription 5040 has expired...
+Apr 01 18:07:00 pointalpha cupsd[3819]: Saving printers.conf...
+Apr 01 18:07:00 pointalpha cupsd[3819]: Saving subscriptions.conf...
+Apr 01 18:58:40 pointalpha cupsd[3819]: REQUEST localhost - - "POST / HTTP/1.1" 200 451 Create-Printer-Subscriptions successful-ok
+Apr 01 18:58:48 pointalpha cupsd[3819]: [Job ???] Request file type is application/vnd.cups-pdf-banner.
+Apr 01 18:58:48 pointalpha cupsd[3819]: [Job 1] Adding start banner page "none".
+Apr 01 18:58:48 pointalpha cupsd[3819]: [Job 1] Adding end banner page "none".
+Apr 01 18:58:48 pointalpha cupsd[3819]: [Job 1] File of type application/vnd.cups-pdf-banner queued by "shawn".
+Apr 01 18:58:48 pointalpha cupsd[3819]: [Job 1] Queued on "ET-3750_Series" by "shawn".
+Apr 01 18:58:48 pointalpha cupsd[3819]: [Job 1] Started filter /nix/store/6fz9qyw41vlqjkfhpbwlxw3jrqc010z0-cups-progs/lib/cups/filter/universal (PID 33526)
+Apr 01 18:58:48 pointalpha cupsd[3819]: [Job 1] Started filter /nix/store/6fz9qyw41vlqjkfhpbwlxw3jrqc010z0-cups-progs/lib/cups/filter/epson-escpr-wrapper2 (PID 33527)
+Apr 01 18:58:48 pointalpha cupsd[3819]: [Job 1] Started backend /nix/store/6fz9qyw41vlqjkfhpbwlxw3jrqc010z0-cups-progs/lib/cups/backend/dnssd (PID 33528)
+Apr 01 18:58:48 pointalpha cupsd[3819]: REQUEST localhost - - "POST /printers/ET-3750_Series HTTP/1.1" 200 426 Print-Job successful-ok
+Apr 01 18:59:10 pointalpha cupsd[3819]: Saving printers.conf...
+Apr 01 18:59:10 pointalpha cupsd[3819]: Saving job.cache...
+Apr 01 18:59:10 pointalpha cupsd[3819]: Saving subscriptions.conf...
+Apr 01 18:59:46 pointalpha cupsd[3819]: ET-3750_Series shawn 1 [01/Apr/2025:18:59:46 +0200] total 1 - localhost Testseite - -
+Apr 01 18:59:46 pointalpha cupsd[3819]: [Job 1] Job completed.
+Apr 01 18:59:50 pointalpha cupsd[3819]: Saving printers.conf...
+Apr 01 18:59:50 pointalpha cupsd[3819]: Saving job.cache...
+Apr 01 18:59:50 pointalpha cupsd[3819]: Saving subscriptions.conf...
 
-  :white_check_mark: 4 packages built:
 
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+❯ readlink /nix/store/6fz9qyw41vlqjkfhpbwlxw3jrqc010z0-cups-progs/lib/cups/filter/epson-escpr-wrapper2
+/nix/store/xmh3az37r4lsvr2l39rnsf6j5h9pql28-epson-inkjet-printer-escpr2-1.2.28/lib/cups/filter/epson-escpr-wrapper2
 
----
-### `aarch64-linux`
+```
 
-  :white_check_mark: 4 packages built:
+How did you setup the driver? As you left out that info i would be interested in the part of that config. 
 
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-
----
-### `x86_64-darwin`
-
-  :x: 4 packages failed to build:
-
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- kitty
-- kitty.kitten
-- kitty.shell_integration
-- kitty.terminfo
+I am using also KDE and printing test pages from the kde printer settings for driver updates (if there is nothing on my "to be printed"-queue).

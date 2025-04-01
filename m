@@ -1,129 +1,154 @@
 From: "koolkdev" <koolkdev@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/72] update wfslib
-Date: Tue, 01 Apr 2025 12:36:33 +0000
-Message-ID: <395161.patch.73bde5aa41e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/72] replace boost::filesystem with std::filesystem
+Date: Tue, 01 Apr 2025 12:36:34 +0000
+Message-ID: <395161.patch.616a74cc3277@nixpkgs.nixlore.dev>
 In-Reply-To: <395161@nixpkgs.nixlore.dev>
 References: <395161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/73bde5aa41e4cabb27e29cbf4fd42a2fa6d4ae73
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395161/commits/616a74cc3277d93f723d8937ccb998e14045ab53
 X-GitHub-Login: Hyphastorm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/build.yml    | 2 +-
- wfs-extract/src/main.cpp       | 4 ++--
- wfs-file-injector/src/main.cpp | 8 ++++----
- wfs-fuse/src/wfs-fuse.cpp      | 6 +++---
- wfslib                         | 2 +-
- 5 files changed, 11 insertions(+), 11 deletions(-)
+ vcpkg.json                       |  1 -
+ wfs-extract/CMakeLists.txt       |  3 +--
+ wfs-extract/src/main.cpp         | 23 +++++++++++++----------
+ wfs-file-injector/CMakeLists.txt |  3 +--
+ wfs-file-injector/src/main.cpp   |  1 -
+ wfslib                           |  2 +-
+ 6 files changed, 16 insertions(+), 17 deletions(-)
 
-diff --git a/.github/workflows/build.yml b/.github/workflows/build.yml
-index 83fef704704e..693601708da1 100644
---- a/.github/workflows/build.yml
-+++ b/.github/workflows/build.yml
-@@ -6,7 +6,7 @@ jobs:
-   build:
-     strategy:
-       matrix:
--        platform: [ubuntu-latest, macos-latest, windows-latest]
-+        platform: [ubuntu-latest, windows-latest] # macos-latest
-     runs-on: ${{matrix.platform}}
+diff --git a/vcpkg.json b/vcpkg.json
+index 00a0568e9922..57e2a568743d 100644
+--- a/vcpkg.json
++++ b/vcpkg.json
+@@ -4,7 +4,6 @@
+   "dependencies": [
+     "boost-endian",
+     "boost-format",
+-    "boost-filesystem",
+     "boost-iostreams",
+     "boost-program-options",
+     "cryptopp"
+diff --git a/wfs-extract/CMakeLists.txt b/wfs-extract/CMakeLists.txt
+index 2f50432f316b..5c06ed3bb6f1 100644
+--- a/wfs-extract/CMakeLists.txt
++++ b/wfs-extract/CMakeLists.txt
+@@ -13,7 +13,7 @@ if (BUILD_STATIC_MSVC)
+         MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+ endif()
  
-     steps:
+-find_package(Boost 1.70.0 COMPONENTS filesystem program_options REQUIRED)
++find_package(Boost 1.70.0 COMPONENTS program_options REQUIRED)
+ get_property(wfs_include_dirs TARGET wfslib PROPERTY INCLUDE_DIRECTORIES)
+ 
+ target_include_directories(${PROJECT_NAME} PRIVATE ${wfs_include_dirs})
+@@ -22,6 +22,5 @@ target_link_libraries(${PROJECT_NAME}
+     PRIVATE
+         wfslib
+         Boost::boost
+-        Boost::filesystem
+         Boost::program_options
+ )
 diff --git a/wfs-extract/src/main.cpp b/wfs-extract/src/main.cpp
-index 77cb208d7552..c6c8e4c83dc7 100644
+index c6c8e4c83dc7..457dcec1727a 100644
 --- a/wfs-extract/src/main.cpp
 +++ b/wfs-extract/src/main.cpp
-@@ -35,7 +35,7 @@ void dumpdir(const boost::filesystem::path& target,
+@@ -5,9 +5,9 @@
+  * of the MIT license.  See the LICENSE file for details.
+  */
+ 
+-#include <boost/filesystem.hpp>
+ #include <boost/program_options.hpp>
+ #include <cstdio>
++#include <filesystem>
+ #include <fstream>
+ #include <iostream>
+ #include <memory>
+@@ -15,23 +15,25 @@
+ 
+ #include <wfslib/wfslib.h>
+ 
+-void dumpdir(const boost::filesystem::path& target,
++void dumpdir(const std::filesystem::path& target,
+              const std::shared_ptr<Directory>& dir,
+-             const boost::filesystem::path& path,
++             const std::filesystem::path& path,
++             const std::string& pretty_path,
+              bool verbose) {
+-  if (!boost::filesystem::exists(target / path)) {
+-    if (!boost::filesystem::create_directories(target / path)) {
++  if (!std::filesystem::exists(target / path)) {
++    if (!std::filesystem::create_directories(target / path)) {
+       std::cerr << "Error: Failed to create directory " << (target / path) << std::endl;
+       return;
+     }
+   }
+   try {
+     for (auto item : *dir) {
+-      boost::filesystem::path npath = path / item->GetRealName();
++      auto const npath = path / item->GetRealName();
++      auto const npretty_path = pretty_path + (pretty_path.ends_with("/") ? "" : "/") + item->GetRealName();
+       if (verbose)
+-        std::cout << "Dumping " << npath << std::endl;
++        std::cout << "Dumping " << npretty_path << std::endl;
+       if (item->IsDirectory())
+-        dumpdir(target, std::dynamic_pointer_cast<Directory>(item), npath, verbose);
++        dumpdir(target, std::dynamic_pointer_cast<Directory>(item), npath, npretty_path, verbose);
        else if (item->IsFile()) {
          auto file = std::dynamic_pointer_cast<File>(item);
          std::ofstream output_file((target / npath).string(), std::ios::binary | std::ios::out);
--        size_t to_read = file->GetSize();
-+        size_t to_read = file->Size();
-         File::stream stream(file);
-         std::array<char, 0x2000> data;
-         while (to_read > 0) {
-@@ -102,7 +102,7 @@ int main(int argc, char* argv[]) {
+@@ -134,8 +136,9 @@ int main(int argc, char* argv[]) {
        return 1;
      }
+     std::cout << "Dumping..." << std::endl;
+-    dumpdir(boost::filesystem::path(vm["output"].as<std::string>()), dir, boost::filesystem::path(""),
+-            !!vm.count("verbose"));
++    auto pretty_path = vm["dump-path"].as<std::string>();
++    dumpdir(std::filesystem::path(vm["output"].as<std::string>()), dir, std::filesystem::path(""),
++            vm["dump-path"].as<std::string>(), !!vm.count("verbose"));
+     std::cout << "Done!" << std::endl;
+   } catch (std::exception& e) {
+     std::cerr << "Error: " << e.what() << std::endl;
+diff --git a/wfs-file-injector/CMakeLists.txt b/wfs-file-injector/CMakeLists.txt
+index f820e69f862d..1db589b9776b 100644
+--- a/wfs-file-injector/CMakeLists.txt
++++ b/wfs-file-injector/CMakeLists.txt
+@@ -13,7 +13,7 @@ if (BUILD_STATIC_MSVC)
+         MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+ endif()
  
--    std::vector<uint8_t> key;
-+    std::vector<std::byte> key;
-     std::unique_ptr<OTP> otp;
-     // open otp
-     try {
+-find_package(Boost 1.70.0 COMPONENTS filesystem program_options REQUIRED)
++find_package(Boost 1.70.0 COMPONENTS program_options REQUIRED)
+ get_property(wfs_include_dirs TARGET wfslib PROPERTY INCLUDE_DIRECTORIES)
+ 
+ target_include_directories(${PROJECT_NAME} PRIVATE ${wfs_include_dirs})
+@@ -22,6 +22,5 @@ target_link_libraries(${PROJECT_NAME}
+     PRIVATE
+         wfslib
+         Boost::boost
+-        Boost::filesystem
+         Boost::program_options
+ )
 diff --git a/wfs-file-injector/src/main.cpp b/wfs-file-injector/src/main.cpp
-index 3f10573cd82e..0159e269f6ae 100644
+index 0159e269f6ae..e753deebb4f6 100644
 --- a/wfs-file-injector/src/main.cpp
 +++ b/wfs-file-injector/src/main.cpp
-@@ -64,7 +64,7 @@ int main(int argc, char* argv[]) {
-       return 1;
-     }
+@@ -5,7 +5,6 @@
+  * of the MIT license.  See the LICENSE file for details.
+  */
  
--    std::vector<uint8_t> key;
-+    std::vector<std::byte> key;
-     std::unique_ptr<OTP> otp;
-     // open otp
-     try {
-@@ -108,9 +108,9 @@ int main(int argc, char* argv[]) {
-       std::cerr << "Error: Didn't find file " << vm["inject-path"].as<std::string>() << " in wfs" << std::endl;
-       return 1;
-     }
--    if (file_size > file->GetSizeOnDisk()) {
-+    if (file_size > file->SizeOnDisk()) {
-       std::cerr << "Error: File to inject too big (wanted size: " << file_size
--                << " bytes, available size: " << file->GetSizeOnDisk() << ")" << std::endl;
-+                << " bytes, available size: " << file->SizeOnDisk() << ")" << std::endl;
-       return 1;
-     }
-     File::stream stream(file);
-@@ -128,7 +128,7 @@ int main(int argc, char* argv[]) {
-     }
-     input_file.close();
-     stream.close();
--    if (file_size < file->GetSize()) {
-+    if (file_size < file->Size()) {
-       file->Resize(file_size);
-     }
-     std::cout << "Done!" << std::endl;
-diff --git a/wfs-fuse/src/wfs-fuse.cpp b/wfs-fuse/src/wfs-fuse.cpp
-index 995fe6a1ea39..19dc0eefbdb8 100644
---- a/wfs-fuse/src/wfs-fuse.cpp
-+++ b/wfs-fuse/src/wfs-fuse.cpp
-@@ -26,7 +26,7 @@ static int wfs_getattr(const char* path, struct stat* stbuf) {
-     return -ENOENT;
-   if (item->IsDirectory()) {
-     stbuf->st_mode = S_IFDIR | 0755;
--    stbuf->st_nlink = 2 + std::dynamic_pointer_cast<Directory>(item)->GetItemsCount();
-+    stbuf->st_nlink = 2 + std::dynamic_pointer_cast<Directory>(item)->Size();
-   } else if (item->IsLink()) {
-     stbuf->st_mode = S_IFLNK | 0777;
-     stbuf->st_nlink = 1;
-@@ -34,7 +34,7 @@ static int wfs_getattr(const char* path, struct stat* stbuf) {
-   } else if (item->IsFile()) {
-     stbuf->st_mode = S_IFREG | 0444;
-     stbuf->st_nlink = 1;
--    stbuf->st_size = std::dynamic_pointer_cast<File>(item)->GetSize();
-+    stbuf->st_size = std::dynamic_pointer_cast<File>(item)->Size();
-   } else {
-     // Should not happen
-     return -ENOENT;
-@@ -194,7 +194,7 @@ int main(int argc, char* argv[]) {
-   }
- 
-   try {
--    std::vector<uint8_t> key;
-+    std::vector<std::byte> key;
-     std::unique_ptr<OTP> otp;
-     // open otp
-     try {
+-#include <boost/filesystem.hpp>
+ #include <boost/program_options.hpp>
+ #include <cstdio>
+ #include <fstream>
 diff --git a/wfslib b/wfslib
-index a30a3badbfca..5bb2e9df2760 160000
+index 5bb2e9df2760..df403d58f09e 160000
 --- a/wfslib
 +++ b/wfslib
 @@ -1 +1 @@
--Subproject commit a30a3badbfca5752b4a12dd32816598ac19e2dcf
-+Subproject commit 5bb2e9df276095ba6e84f29725e09100333ac044
+-Subproject commit 5bb2e9df276095ba6e84f29725e09100333ac044
++Subproject commit df403d58f09e4dfcaa957cc4e61bcc8a81f8f564

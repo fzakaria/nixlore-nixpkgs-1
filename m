@@ -1,15 +1,15 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: NixOS `apply` script [refactor + feature]
-Date: Sat, 01 Mar 2025 08:48:52 +0000
-Message-ID: <266290.reopened.1740818932@nixpkgs.nixlore.dev>
-In-Reply-To: <266290@nixpkgs.nixlore.dev>
-References: <266290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.types.anything: Add functionArgs
+Date: Tue, 01 Apr 2025 01:08:52 +0000
+Message-ID: <266105.c2767769303@nixpkgs.nixlore.dev>
+In-Reply-To: <266105@nixpkgs.nixlore.dev>
+References: <266105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266290
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/266105#issuecomment-2767769303
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Recently found myself in want of this, but it looks like this PR was abandoned. Any interest in reviving it, or should I open a new one?

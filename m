@@ -1,17 +1,20 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkosi: 25.3 -> 25.3-unstable-2025-04-01
-Date: Tue, 01 Apr 2025 19:26:27 +0000
-Message-ID: <395114.r2733843730@nixpkgs.nixlore.dev>
-In-Reply-To: <395114@nixpkgs.nixlore.dev>
-References: <395114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] pnpm: 10.7.0 -> 10.7.1
+Date: Tue, 01 Apr 2025 19:26:33 +0000
+Message-ID: <395256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395114#pullrequestreview-2733843730
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395256
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #395230.
 
-Reviewed-by: malt3 <malt3@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395256
+base-commit: 333d19c8b58402b94834ec7e0b58d83c0a0ba658

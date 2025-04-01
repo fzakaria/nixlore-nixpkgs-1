@@ -1,27 +1,17 @@
-From: "99jte" <99jte@users.noreply.github.com>
+From: "kfiz" <kfiz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Fix khelpcenter manpages
-Date: Tue, 01 Apr 2025 09:20:58 +0000
-Message-ID: <389602.rc2022484650@nixpkgs.nixlore.dev>
-In-Reply-To: <389602.rc2011331434@nixpkgs.nixlore.dev>
-References: <389602@nixpkgs.nixlore.dev> <389602.rc2011331434@nixpkgs.nixlore.dev>
+Subject: Re: netatalk: cannot create afp files
+Date: Tue, 01 Apr 2025 09:33:31 +0000
+Message-ID: <389617.c2768763344@nixpkgs.nixlore.dev>
+In-Reply-To: <389617@nixpkgs.nixlore.dev>
+References: <389617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389602#discussion_r2022484650
-X-GitHub-Login: 99jte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389617#issuecomment-2768763344
+X-GitHub-Login: kfiz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/gear/khelpcenter/default.nix b/pkgs/kde/gear/khelpcenter/default.nix
-> @@ -1,14 +1,29 @@
-> [...]
-> +    (replaceVars ./use_nix_paths_for_mansearch_utilities.patch {
-> +      inherit man-db;
-> +    })
-> +  ];
-> +  # Manpages need the worker in kio-extras
-> +  postFixup = ''
-> +    mkdir -p $out/nix-support
-> +    echo "${kio-extras}" > $out/nix-support/depends
+> Can you take a look at [#394933](https://github.com/NixOS/nixpkgs/pull/394933) ? I'll give it a test later today.
 
-Thx (for posterity's sake, it seems to be picking up on DBus .service files)
+That works for me.

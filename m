@@ -1,27 +1,20 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/attrsets: add mapAttrsToListRecursive(Cond) function
-Date: Tue, 01 Apr 2025 17:17:56 +0000
-Message-ID: <395160.rc2023319591@nixpkgs.nixlore.dev>
-In-Reply-To: <395160.patch.e5ac84e29c4b@nixpkgs.nixlore.dev>
-References: <395160@nixpkgs.nixlore.dev> <395160.patch.e5ac84e29c4b@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
+Date: Tue, 01 Apr 2025 17:23:12 +0000
+Message-ID: <395063.r2733501578@nixpkgs.nixlore.dev>
+In-Reply-To: <395063@nixpkgs.nixlore.dev>
+References: <395063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395160#discussion_r2023319591
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#pullrequestreview-2733501578
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
-> @@ -1208,6 +1208,102 @@ rec {
-> [...]
-> +    mapAttrsToListRecursiveCond (path: as: true) f set;
-> +
-> +  /**
-> +    Like `mapAttrsToListRecursive`, but it takes an additional predicate to
-> +    decide whether to recurse into an attribute set. If the predicate returns
-> +    false, `mapAttrsToListRecursiveCond` does not recurse, but instead applies
-> +    the mapping function. If the predicate returns true, it does recurse
-> +    without applying the mapping function.
+Changes requested.
 
-The mapping function _is_ applied recursively though.
+Care needs to be taken. `gupnp` pulls in `libsoup_2_4`, while `gupnp_1_6` pulls in `libsoup_3` so this PR “changes allegiance” of `libnice`. If a package transitively depending on `libnice` still somehow pulls in `libsoup_2`, it will likely crash at runtime as symbols from `libsoup_2` will clash with the ones from `libsoup_3`.
+
+- At least `farstream` depends on both `libnice` and `gupnp-igd`.
+- Telepathy stuff will almost certainly be broken as well, and there are some dependents in KDE, IIRC. Though Telepathy is basically unmaintained nowadays and can probably be removed.

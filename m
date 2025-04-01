@@ -1,46 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "slashformotion" <slashformotion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] arduino-create-agent: 1.6.1 -> 1.7.0
-Date: Tue, 01 Apr 2025 14:45:58 +0000
-Message-ID: <395199.patch.5ad8c5cc3849@nixpkgs.nixlore.dev>
-In-Reply-To: <395199@nixpkgs.nixlore.dev>
-References: <395199@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_nats-server_2.11.0_=E2=86=92_2.11.1?=
+Date: Tue, 01 Apr 2025 14:48:55 +0000
+Message-ID: <395200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395199/commits/5ad8c5cc384918fbc99846ff84bde06ebbbb25a7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395200
+X-GitHub-Login: slashformotion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ar/arduino-create-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ar/arduino-create-agent/package.nix b/pkgs/by-name/ar/arduino-create-agent/package.nix
-index 1f3a0995cad8..093eee137e65 100644
---- a/pkgs/by-name/ar/arduino-create-agent/package.nix
-+++ b/pkgs/by-name/ar/arduino-create-agent/package.nix
-@@ -8,20 +8,20 @@
- 
- buildGoModule rec {
-   pname = "arduino-create-agent";
--  version = "1.6.1";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "arduino";
-     repo = "arduino-create-agent";
-     rev = "${version}";
--    hash = "sha256-TWyjF/2F3ub+sGFOTWc3kv2w6SRrvDaBSztOki32oxc=";
-+    hash = "sha256-L77LDMe6KTwQ2qAx3OT1O27h4DhAjZzcs8WL/N7E8hI=";
-   };
- 
-   patches = [
-     ./updater.patch
-   ];
- 
--  vendorHash = "sha256-SV0Cw0MrAufBleloG1m4qNPme03cBj0UgQGL7jY1wY4=";
-+  vendorHash = "sha256-Nrw7l3nV1sMVWs1HECQJYohKiD0gPvWQOLD7eohEd1A=";
- 
-   ldflags = [
-     "-X github.com/arduino/arduino-create-agent/version.versionString=${version}"
+- Unstable (25.05)
+
+### Package name
+
+nats-server
+
+### Upstream version
+
+2.11.1
+
+### Nixpkgs version
+
+2.11.0
+
+### Changelog
+
+https://github.com/nats-io/nats-server/releases/tag/v2.11.1-binary
+
+### Notify maintainers
+
+@swdunlop @derekcollison 
+
+PS: update for CVE
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395200

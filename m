@@ -1,19 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] build(deps): bump actions/create-github-app-token from 1.11.7 to 1.12.0
-Date: Tue, 01 Apr 2025 19:48:21 +0000
-Message-ID: <394892.r2733895394@nixpkgs.nixlore.dev>
-In-Reply-To: <394892@nixpkgs.nixlore.dev>
-References: <394892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kaminpar: init at 3.5.1
+Date: Tue, 01 Apr 2025 19:51:25 +0000
+Message-ID: <394871.r2733901199@nixpkgs.nixlore.dev>
+In-Reply-To: <394871@nixpkgs.nixlore.dev>
+References: <394871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394892#pullrequestreview-2733895394
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394871#pullrequestreview-2733901199
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-1.12.0 allows getting more fine-grained tokens by explicitly specifying the privileges needed. We should look into that and see whether that makes sense for us to use.
-
-No other fixes or so, thus blocking so that we don't forget to check that.
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>

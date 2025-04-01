@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python3Packages.hyperframe: 6.0.1 -> 6.1.0
-Date: Tue, 01 Apr 2025 12:02:33 +0000
-Message-ID: <395156.patch.3c8f29bb94d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python3Packages.jenkinsapi: 0.3.13 -> 0.3.14
+Date: Tue, 01 Apr 2025 12:02:34 +0000
+Message-ID: <395156.patch.64822a6e886e@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/3c8f29bb94d88fa23f00e1ec8b4899d0cb7dbfbf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/64822a6e886e590dd6bd5ff968725c51ed1880cc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,36 +14,25 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/hyperframe/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/jenkinsapi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hyperframe/default.nix b/pkgs/development/python-modules/hyperframe/default.nix
-index e82b3b21c8b6..97fc966ce984 100644
---- a/pkgs/development/python-modules/hyperframe/default.nix
-+++ b/pkgs/development/python-modules/hyperframe/default.nix
-@@ -2,19 +2,22 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/jenkinsapi/default.nix b/pkgs/development/python-modules/jenkinsapi/default.nix
+index 72cea1d05e4c..299a6e90c9a4 100644
+--- a/pkgs/development/python-modules/jenkinsapi/default.nix
++++ b/pkgs/development/python-modules/jenkinsapi/default.nix
+@@ -15,12 +15,12 @@
  
  buildPythonPackage rec {
-   pname = "hyperframe";
--  version = "6.0.1";
--  format = "setuptools";
-+  version = "6.1.0";
-+  pyproject = true;
+   pname = "jenkinsapi";
+-  version = "0.3.13";
++  version = "0.3.14";
+   format = "pyproject";
  
    src = fetchPypi {
      inherit pname version;
--    sha256 = "ae510046231dc8e9ecb1a6586f63d2347bf4c8905914aa84ba585ae85f28a914";
-+    hash = "sha256-9jCQigCFSnreq9Y4K0OSOkxM1Lgh/LUn5queFTgqOwg=";
+-    hash = "sha256-JGqYpj5h9UoV0WEFyxVIjFZwc030HobHrw1dnAryQLk=";
++    hash = "sha256-G+Wj1gu5e4/VqdnUR34iAeB+RyWn1CwOsWhGu4eeS5c=";
    };
  
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   pythonImportsCheck = [ "hyperframe" ];
+   patches = [ ./pytest-warn-none.patch ];

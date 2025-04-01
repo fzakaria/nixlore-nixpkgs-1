@@ -1,43 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jnv: 0.5.0 -> 0.6.0
-Date: Tue, 01 Apr 2025 19:49:43 +0000
-Message-ID: <395269.patch.a5b4c7f3a2a5@nixpkgs.nixlore.dev>
-In-Reply-To: <395269@nixpkgs.nixlore.dev>
-References: <395269@nixpkgs.nixlore.dev>
+Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
+Date: Tue, 01 Apr 2025 19:51:32 +0000
+Message-ID: <395169.c2770530244@nixpkgs.nixlore.dev>
+In-Reply-To: <395169@nixpkgs.nixlore.dev>
+References: <395169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395269/commits/a5b4c7f3a2a58012b41ee225a070d7e31f801814
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2770530244
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jn/jnv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+In this [article](https://clarkkromenaker.com/post/library-dynamic-loading-mac/) it says about `@loader_path`:
 
-diff --git a/pkgs/by-name/jn/jnv/package.nix b/pkgs/by-name/jn/jnv/package.nix
-index 3bb0a3a5f2c7..e42b7fb671f9 100644
---- a/pkgs/by-name/jn/jnv/package.nix
-+++ b/pkgs/by-name/jn/jnv/package.nix
-@@ -7,17 +7,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "jnv";
--  version = "0.5.0";
-+  version = "0.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "ynqa";
-     repo = "jnv";
-     rev = "v${version}";
--    hash = "sha256-ouWtMos4g9uIFEFeukgq8VgcxlSCzJnSYFNdNmOD5C8=";
-+    hash = "sha256-HKZ+hF5Y7vTA4EODSAd9xYJHaipv5YukTl470ejPLtM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-83xZy8LAe1IE58WAsM6loIxV7pO9n9pgMpjCHrWkHwc=";
-+  cargoHash = "sha256-VLVoURqmUhhekNZ0a75bwjvSiLfaQ79IlltbmWVyBrI=";
- 
-   buildInputs = lib.optional stdenv.hostPlatform.isDarwin (
-     with darwin.apple_sdk.frameworks;
+```
+This keyword resolves to the loading object’s path at runtime.
+Note I said “loading object” and not “executable.”
+This is primarily meant for situations where libraries depend on other libraries.
+```
+
+which seems likely to be affected by the security change on *dyld*, as described above.

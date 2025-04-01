@@ -1,15 +1,61 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] immich: 1.130.3 -> 1.131.2
-Date: Tue, 01 Apr 2025 18:00:20 +0000
-Message-ID: <395004.c2770273000@nixpkgs.nixlore.dev>
-In-Reply-To: <395004@nixpkgs.nixlore.dev>
-References: <395004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kitty: 0.40.1->0.41.1
+Date: Tue, 01 Apr 2025 18:05:07 +0000
+Message-ID: <394677.c2770287397@nixpkgs.nixlore.dev>
+In-Reply-To: <394677@nixpkgs.nixlore.dev>
+References: <394677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395004#issuecomment-2770273000
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394677#issuecomment-2770287397
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 394677`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14202555680
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+
+---
+### `x86_64-darwin`
+
+  :x: 4 packages failed to build:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo
+
+---
+### `aarch64-darwin`
+
+  :x: 4 packages failed to build:
+
+- kitty
+- kitty.kitten
+- kitty.shell_integration
+- kitty.terminfo

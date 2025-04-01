@@ -1,46 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.227.1 -> 1.228.0
-Date: Tue, 01 Apr 2025 18:51:19 +0000
-Message-ID: <395251.patch.ec798cb3b130@nixpkgs.nixlore.dev>
-In-Reply-To: <395251@nixpkgs.nixlore.dev>
-References: <395251@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
+Date: Tue, 01 Apr 2025 18:55:26 +0000
+Message-ID: <395063.rc2023514589@nixpkgs.nixlore.dev>
+In-Reply-To: <395063.rc2023483732@nixpkgs.nixlore.dev>
+References: <395063@nixpkgs.nixlore.dev> <395063.rc2023483732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395251/commits/ec798cb3b130e7ab2385258f34cc8b9ab0fca6d3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#discussion_r2023514589
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasm-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
+> @@ -29,18 +28,18 @@ stdenv.mkDerivation rec {
+> [...]
+>      # Fix generating data
+>      # Note: upstream is not willing to merge our fix
+>      # https://gitlab.freedesktop.org/libnice/libnice/merge_requests/35#note_98871
+> -    (fetchpatch {
+> -      url = "https://gitlab.freedesktop.org/libnice/libnice/commit/d470c4bf4f2449f7842df26ca1ce1efb63452bc6.patch";
+> -      sha256 = "0z74vizf92flfw1m83p7yz824vfykmnm0xbnk748bnnyq186i6mg";
+> -    })
+> +    ./meson-fixes-for-nix.patch
 
-diff --git a/pkgs/by-name/wa/wasm-tools/package.nix b/pkgs/by-name/wa/wasm-tools/package.nix
-index 9f2bdfe3bd80..f76ee2bb3183 100644
---- a/pkgs/by-name/wa/wasm-tools/package.nix
-+++ b/pkgs/by-name/wa/wasm-tools/package.nix
-@@ -6,20 +6,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.227.1";
-+  version = "1.228.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "wasm-tools";
-     rev = "v${version}";
--    hash = "sha256-+Xf3DWrC1ddSw8GQqqFEfLa11MzMWGLsqbYJvV7g04U=";
-+    hash = "sha256-lVrZCjLhSCyD3aEr6IyRZejqwdiT89w0/ppmQE8Thto=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-MhqvGfuVkYwapZTblTZ06OuaE0bl985aFt4LnVE0PRU=";
-+  cargoHash = "sha256-yUOgQRdducguVinceeIs9PGk8Pq9Y24I3KbsRcCWpAY=";
-   cargoBuildFlags = [
-     "--package"
-     "wasm-tools"
+Thanks. Could you please also mention that the patch is not needed with recent Meson as the reason for removal in the commit message?

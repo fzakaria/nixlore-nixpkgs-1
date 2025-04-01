@@ -1,15 +1,15 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
-Date: Tue, 01 Apr 2025 14:10:11 +0000
-Message-ID: <395169.c2769497372@nixpkgs.nixlore.dev>
-In-Reply-To: <395169@nixpkgs.nixlore.dev>
-References: <395169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-scripts: just don't depend on Nix
+Date: Tue, 01 Apr 2025 14:11:04 +0000
+Message-ID: <395147.c2769501543@nixpkgs.nixlore.dev>
+In-Reply-To: <395147@nixpkgs.nixlore.dev>
+References: <395147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2769497372
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395147#issuecomment-2769501543
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't recall how I ended up choosing `-pgtk` after abandoning `-macport` (due to `-macport` not keeping up with recent CVEs), but it has been working fine on macOS for at least a few years, prior to today.
+Some looking later, Cargo does not support git-lfs at all, so stubbing it out is a non-issue, at least for now.

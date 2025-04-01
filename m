@@ -1,43 +1,29 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.yfinance: 0.2.54 -> 0.2.55
-Date: Tue, 01 Apr 2025 21:46:03 +0000
-Message-ID: <395310.patch.140f2af47be3@nixpkgs.nixlore.dev>
-In-Reply-To: <395310@nixpkgs.nixlore.dev>
-References: <395310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: init at 1.9.1
+Date: Tue, 01 Apr 2025 21:46:15 +0000
+Message-ID: <395287.rc2023719977@nixpkgs.nixlore.dev>
+In-Reply-To: <395287.rc2023668932@nixpkgs.nixlore.dev>
+References: <395287@nixpkgs.nixlore.dev> <395287.rc2023668932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395310/commits/140f2af47be3422e76ca149dcad0b80f95b59e3b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395287#discussion_r2023719977
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ranaroussi/yfinance/compare/refs/tags/0.2.54...0.2.55
+> diff --git a/pkgs/development/python-modules/ormsgpack/default.nix b/pkgs/development/python-modules/ormsgpack/default.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    owner = "aviramha";
+> +    repo = "ormsgpack";
+> +    rev = version;
+> +    hash = "sha256-lFKHXTYtYEjtu+nXemQnB0yjkFD69gr0n7XfJ1Hy3J0=";
+> +  };
+> +
+> +  cargoDeps = rustPlatform.importCargoLock {
+> +    lockFile = ./Cargo.lock;
 
-Changelog: https://github.com/ranaroussi/yfinance/blob/0.2.55/CHANGELOG.rst
----
- pkgs/development/python-modules/yfinance/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thank you. That's what I get for using nix-init. :(
 
-diff --git a/pkgs/development/python-modules/yfinance/default.nix b/pkgs/development/python-modules/yfinance/default.nix
-index 9ae0e9d47450..ea5761f87117 100644
---- a/pkgs/development/python-modules/yfinance/default.nix
-+++ b/pkgs/development/python-modules/yfinance/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "yfinance";
--  version = "0.2.54";
-+  version = "0.2.55";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "ranaroussi";
-     repo = "yfinance";
-     tag = version;
--    hash = "sha256-Jdp1X62cPalAHRGU4nsQEZGSicbZsZnYjW1idYX13tA=";
-+    hash = "sha256-F/FUdPVtgs6aQt5jzf+UCZf/CXBZtgDXATvr+qlKjpU=";
-   };
- 
-   build-system = [ setuptools ];
+Fixed.

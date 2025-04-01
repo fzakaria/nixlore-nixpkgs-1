@@ -1,26 +1,27 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasm-tools: 1.227.1 -> 1.228.0
-Date: Tue, 01 Apr 2025 19:04:18 +0000
-Message-ID: <395251.c2770428454@nixpkgs.nixlore.dev>
-In-Reply-To: <395251@nixpkgs.nixlore.dev>
-References: <395251@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
+Date: Tue, 01 Apr 2025 19:04:30 +0000
+Message-ID: <395063.rc2023528572@nixpkgs.nixlore.dev>
+In-Reply-To: <395063.rc2023483732@nixpkgs.nixlore.dev>
+References: <395063@nixpkgs.nixlore.dev> <395063.rc2023483732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395251#issuecomment-2770428454
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#discussion_r2023528572
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
+> @@ -29,18 +28,18 @@ stdenv.mkDerivation rec {
+> [...]
+>      # Fix generating data
+>      # Note: upstream is not willing to merge our fix
+>      # https://gitlab.freedesktop.org/libnice/libnice/merge_requests/35#note_98871
+> -    (fetchpatch {
+> -      url = "https://gitlab.freedesktop.org/libnice/libnice/commit/d470c4bf4f2449f7842df26ca1ce1efb63452bc6.patch";
+> -      sha256 = "0z74vizf92flfw1m83p7yz824vfykmnm0xbnk748bnnyq186i6mg";
+> -    })
+> +    ./meson-fixes-for-nix.patch
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395251`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- wasm-tools
+Sure :) (also what with the errors btw)

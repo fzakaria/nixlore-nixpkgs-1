@@ -1,15 +1,15 @@
-From: "christoph-heiss" <christoph-heiss@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yarr: 2.4 -> 2.5, nixos/yarr: init
-Date: Tue, 01 Apr 2025 08:08:20 +0000
-Message-ID: <393922.c2768536159@nixpkgs.nixlore.dev>
-In-Reply-To: <393922@nixpkgs.nixlore.dev>
-References: <393922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc14: 14-20241116 -> 14.2.1.20250322
+Date: Tue, 01 Apr 2025 08:09:01 +0000
+Message-ID: <393857.c2768537950@nixpkgs.nixlore.dev>
+In-Reply-To: <393857@nixpkgs.nixlore.dev>
+References: <393857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393922#issuecomment-2768536159
-X-GitHub-Login: christoph-heiss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393857#issuecomment-2768537950
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sikmir Are you still interested in maintaining this package / using it?
+In any case I suspect the `tests/ls/acl.sh` failure is not `gcc`-induced, but related to the ACL support on the filesystem where `coreutils` is built by `nix-daemon`.

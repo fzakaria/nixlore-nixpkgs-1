@@ -1,46 +1,38 @@
-From: "philipp8101" <philipp8101@users.noreply.github.com>
+From: "Philipp Conrad" <philipp8101@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bat-extras: 2024.07.10 -> 2024.08.24
-Date: Tue, 01 Apr 2025 22:36:23 +0000
-Message-ID: <395320@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bat-extras: 2024.07.10 -> 2024.08.24
+Date: Tue, 01 Apr 2025 22:36:24 +0000
+Message-ID: <395320.patch.7529d77091a5@nixpkgs.nixlore.dev>
+In-Reply-To: <395320@nixpkgs.nixlore.dev>
+References: <395320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395320
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395320/commits/7529d77091a5ff9416c31ae580be4dfdddc72868
 X-GitHub-Login: philipp8101
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #395166
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/misc/bat-extras/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395320
-base-commit: 6a96a6c27bd8be6360d4d7c12e906e574d21a516
+diff --git a/pkgs/tools/misc/bat-extras/default.nix b/pkgs/tools/misc/bat-extras/default.nix
+index 323b1dc21cc7..184b1bd39113 100644
+--- a/pkgs/tools/misc/bat-extras/default.nix
++++ b/pkgs/tools/misc/bat-extras/default.nix
+@@ -39,13 +39,13 @@ let
+   # This includes the complete source so the per-script derivations can run the tests.
+   core = stdenv.mkDerivation rec {
+     pname = "bat-extras";
+-    version = "2024.07.10";
++    version = "2024.08.24";
+ 
+     src = fetchFromGitHub {
+       owner = "eth-p";
+       repo = "bat-extras";
+       rev = "v${version}";
+-      hash = "sha256-6IRAKSy5f/WcQZBcJKVSweTjHLznzdxhsyx074bXnUQ=";
++      hash = "sha256-xkND/w6UNC58dC8WrsifwjqU9ZI4yUUq+ZljkhhUNT8=";
+       fetchSubmodules = true;
+     };
+ 

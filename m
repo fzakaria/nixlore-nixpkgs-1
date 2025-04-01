@@ -1,42 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] python3Packages.azure-mgmt-kusto: 3.3.0 -> 3.4.0
-Date: Tue, 01 Apr 2025 12:01:32 +0000
-Message-ID: <395156.patch.ec2e2e2e7de4@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] python3Packages.azure-mgmt-postgresqlflexibleservers: 1.1.0b1 -> 1.1.0
+Date: Tue, 01 Apr 2025 12:01:33 +0000
+Message-ID: <395156.patch.3ee9a5d83f57@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/ec2e2e2e7de4112269fe608bd699a03d6e5cfd13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/3ee9a5d83f579d1428a59d9f431b7ca94a93e2bf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-kusto_3.4.0/sdk/kusto/azure-mgmt-kusto/CHANGELOG.md
-
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/azure-mgmt-kusto/default.nix | 4 ++--
+ .../azure-mgmt-postgresqlflexibleservers/default.nix          | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-kusto/default.nix b/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-index 9892b1c34dec..97c1a8b4f20d 100644
---- a/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-kusto/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/azure-mgmt-postgresqlflexibleservers/default.nix b/pkgs/development/python-modules/azure-mgmt-postgresqlflexibleservers/default.nix
+index 1fac1a7bfaff..f2aeb55a13b3 100644
+--- a/pkgs/development/python-modules/azure-mgmt-postgresqlflexibleservers/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-postgresqlflexibleservers/default.nix
+@@ -12,13 +12,13 @@
  
  buildPythonPackage rec {
-   pname = "azure-mgmt-kusto";
--  version = "3.3.0";
-+  version = "3.4.0";
+   pname = "azure-mgmt-postgresqlflexibleservers";
+-  version = "1.1.0b1";
++  version = "1.1.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
- 
    src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-PmGGtyVrYFCMnpiCq9x9uwoMboDO1ePlGAJzrMTj3ps=";
-+    hash = "sha256-K8keApefYp/u7cTZuWNYhltVlFethunG+ccJpAgyDmM=";
+     pname = "azure_mgmt_postgresqlflexibleservers";
+     inherit version;
+-    hash = "sha256-X/AkFBzTsgNO4SU8K9h1w8QAoxOoZfnvvoTyVbwE3K0=";
++    hash = "sha256-nt6di6Y+nSh5y3StyQPGSa87xUYKAnhyh7DNGNdUrxQ=";
    };
  
-   build-system = [ setuptools ];
+   build-system = [

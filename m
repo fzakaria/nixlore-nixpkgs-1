@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "mightyiam" <mightyiam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
-Date: Tue, 01 Apr 2025 17:26:01 +0000
-Message-ID: <395063.rc2023355870@nixpkgs.nixlore.dev>
-In-Reply-To: <395063.patch.75402017233e@nixpkgs.nixlore.dev>
-References: <395063@nixpkgs.nixlore.dev> <395063.patch.75402017233e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Modules.highctidh: init at 1.0.2025051200
+Date: Tue, 01 Apr 2025 17:27:54 +0000
+Message-ID: <395228.r2733523792@nixpkgs.nixlore.dev>
+In-Reply-To: <395228@nixpkgs.nixlore.dev>
+References: <395228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#discussion_r2023355870
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395228#pullrequestreview-2733523792
+X-GitHub-Login: mightyiam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
-> @@ -39,7 +39,13 @@ stdenv.mkDerivation rec {
-> [...]
->        url = "https://gitlab.freedesktop.org/libnice/libnice/commit/d470c4bf4f2449f7842df26ca1ce1efb63452bc6.patch";
-> -      sha256 = "0z74vizf92flfw1m83p7yz824vfykmnm0xbnk748bnnyq186i6mg";
-> +      hash = "sha256-r5poUMDe2oXImXZ1UG2d3m0i0PfnDlQDd9SJ5H7c5Hw=";
-> +    })
-> +    # Bumps the gupnp_igd_dep version requested to 1.6
-> +    # https://gitlab.freedesktop.org/libnice/libnice/-/merge_requests/255
-> +    (fetchpatch {
-> +      url = "https://gitlab.freedesktop.org/libnice/libnice/commit/7255d6376fad2c88eaadf1278ee8947181230866.patch";
+This C library also provides Python bindings (ang Go bindings but I haven't gottern 'round to those yet). But upstream claims there's no way to reuse built C libraries when building the python module (explanation that I don't understand in code comment).
 
-Not sure if unmerged patches are guaranteed to persist on GitLab (e.g. if the author decides to force push), it might be safer to pull the patch in-tree.
+This is my best attempt at trying to
+
+- keep it inside `pkgs/by-name`
+- reuse facts between the two packages
+- allow the `finalAttrs` pattern
+
+If it's nonsense or outrageous, don't hold back--I've been through everything.

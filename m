@@ -1,27 +1,20 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gcc14: 14-20241116 -> 14.2.1.20250322
-Date: Tue, 01 Apr 2025 07:56:53 +0000
-Message-ID: <393857.c2768507763@nixpkgs.nixlore.dev>
+Date: Tue, 01 Apr 2025 08:06:24 +0000
+Message-ID: <393857.c2768531383@nixpkgs.nixlore.dev>
 In-Reply-To: <393857@nixpkgs.nixlore.dev>
 References: <393857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393857#issuecomment-2768507763
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393857#issuecomment-2768531383
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ISTM that `coreutils` are broken on `aarch64-linux` with this change - i had to do `doCheck = false;` to make them build
-
-the test failing was:
+Probably because the test was skipped on ofborg:
 
 ```
-ERROR: tests/ls/acl
-===================
-
-acl.sh: set-up failure:
-ERROR tests/ls/acl.sh (exit status: 99)
+acl.sh: skipped test: This test requires a local user named bin.
+SKIP: tests/ls/acl.sh
 ```
-
-But the `coreutils` `aarch64-linux` build went just fine in the CI - https://logs.ofborg.org/?key=nixos/nixpkgs.393857&attempt_id=386a2662-3de9-4881-b25a-42299f7ac29a so I guess the build failure has to do something with my setup

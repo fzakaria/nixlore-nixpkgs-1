@@ -1,23 +1,18 @@
-From: "Continous" <Continous@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.decora-wifi: init at 1.4
-Date: Tue, 01 Apr 2025 07:41:48 +0000
-Message-ID: <394560.c2768470815@nixpkgs.nixlore.dev>
-In-Reply-To: <394560@nixpkgs.nixlore.dev>
-References: <394560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: reduce closure size to avoid infrecs, remove allowGitDependencies flag
+Date: Tue, 01 Apr 2025 07:49:11 +0000
+Message-ID: <394853.c2768488763@nixpkgs.nixlore.dev>
+In-Reply-To: <394853@nixpkgs.nixlore.dev>
+References: <394853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394560#issuecomment-2768470815
-X-GitHub-Login: Continous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394853#issuecomment-2768488763
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello,
-> 
-> Is there still anything to do here?
-> 
-> Could you please make sure your 3 commits are correctly formatted (see this comment [#394560 (review)](https://github.com/NixOS/nixpkgs/pull/394560#pullrequestreview-2727973647)) ?
-> 
-> Thanks!
+We have rebuilds because of the `useFetchCargoVendor` and `cargoHash` values are passed to the builder even if they don't do anything.
 
-I believe I should be all cleaned up here if you wouldn't mind doing a quick look-over.
+I could revert back to using `cargoDeps = rustPlatform.fetchCargoVendor {...}` so that there would be no rebuilds.
+Is that better?

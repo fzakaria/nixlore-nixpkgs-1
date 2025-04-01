@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicedb: 1.41.0 -> 1.42.0
-Date: Tue, 01 Apr 2025 13:10:34 +0000
-Message-ID: <395175.patch.fcf435e05cb4@nixpkgs.nixlore.dev>
-In-Reply-To: <395175@nixpkgs.nixlore.dev>
-References: <395175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/docling-serve: init
+Date: Tue, 01 Apr 2025 13:13:50 +0000
+Message-ID: <395098.c2769322503@nixpkgs.nixlore.dev>
+In-Reply-To: <395098@nixpkgs.nixlore.dev>
+References: <395098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395175/commits/fcf435e05cb408d56faeb9b00496330de17622a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395098#issuecomment-2769322503
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/spicedb/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/servers/spicedb/default.nix b/pkgs/servers/spicedb/default.nix
-index 655be06ba7f4..6a246b696c92 100644
---- a/pkgs/servers/spicedb/default.nix
-+++ b/pkgs/servers/spicedb/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "spicedb";
--  version = "1.41.0";
-+  version = "1.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "authzed";
-     repo = "spicedb";
-     rev = "v${version}";
--    hash = "sha256-baCHn9GqCwFVZ4cr1pnVUsq5+u26ETEyMLdf39cJ0Yg=";
-+    hash = "sha256-7E9wbPi82F9mqqEsnK96a376QRu9NnpdZRAFB0pe1Lc=";
-   };
- 
--  vendorHash = "sha256-ln4OL1ZLS+UwmmSSofTrvuvBpj5fSN5YQkATkc5sCyM=";
-+  vendorHash = "sha256-mjzVMtTLJiimzQcXntd2JTIDQS7ndRqosxCVorzcn54=";
- 
-   ldflags = [
-     "-X 'github.com/jzelinskie/cobrautil/v2.Version=${src.rev}'"
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395098`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- docling (python312Packages.docling)
+- docling-serve (python312Packages.docling-serve)
+- docling-serve.dist (python312Packages.docling-serve.dist)
+- docling.dist (python312Packages.docling.dist)
+- python313Packages.docling
+- python313Packages.docling-serve
+- python313Packages.docling-serve.dist
+- python313Packages.docling.dist

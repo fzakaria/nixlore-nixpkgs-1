@@ -1,47 +1,51 @@
-From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
+From: "Nicolas Goudry" <goudry.nicolas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitkraken: 10.8.0 -> 11.0.0
-Date: Tue, 01 Apr 2025 15:30:38 +0000
-Message-ID: <395212@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitkraken: 10.8.0 -> 11.0.0
+Date: Tue, 01 Apr 2025 15:30:39 +0000
+Message-ID: <395212.patch.37290199a664@nixpkgs.nixlore.dev>
+In-Reply-To: <395212@nixpkgs.nixlore.dev>
+References: <395212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395212
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395212/commits/37290199a6648a1e501839e07f6f9be95e4c58cc
 X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Release notes](https://help.gitkraken.com/gitkraken-desktop/current/#version-11-0-0)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/gitkraken/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395212
-base-commit: 963f97c0792f299d42f6ff9245618383bbce825e
+diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
+index 3e84389d343f..8f3d34548a38 100644
+--- a/pkgs/by-name/gi/gitkraken/package.nix
++++ b/pkgs/by-name/gi/gitkraken/package.nix
+@@ -57,24 +57,24 @@
+ 
+ let
+   pname = "gitkraken";
+-  version = "10.8.0";
++  version = "11.0.0";
+ 
+   throwSystem = throw "Unsupported system: ${stdenv.hostPlatform.system}";
+ 
+   srcs = {
+     x86_64-linux = fetchzip {
+       url = "https://release.axocdn.com/linux/GitKraken-v${version}.tar.gz";
+-      hash = "sha256-BsNrCnRqgUPSEgYTCLj4Rz8tG/iehgmDhfllG7UEBW8=";
++      hash = "sha256-rUOBCxquTw5wh5cK0AEGmIMq808tZQe5E90V7lGRuNY=";
+     };
+ 
+     x86_64-darwin = fetchzip {
+       url = "https://release.axocdn.com/darwin/GitKraken-v${version}.zip";
+-      hash = "sha256-YuRj9uR3BnFJHtZ4Y/RcQbI+4e5YPpadhnlNnoHC5oA=";
++      hash = "sha256-L2OLlHY8iix7HcI5TowZapqtrsvB/KWigdndQWIIIFU=";
+     };
+ 
+     aarch64-darwin = fetchzip {
+       url = "https://release.axocdn.com/darwin-arm64/GitKraken-v${version}.zip";
+-      hash = "sha256-Xn+RLGafIVDRLtT7gHUlREax5CxPHWIpZOLFPNnm5cg=";
++      hash = "sha256-Rk6hSQ12CQl+vDYl17p0fQ74RpfOYhjMqrKZJ0/d1dw=";
+     };
+   };
+ 

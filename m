@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python3Packages.dbus-python: 1.3.2 -> 1.4.0
-Date: Tue, 01 Apr 2025 12:01:53 +0000
-Message-ID: <395156.patch.f2355396eafb@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python3Packages.deep-chainmap: 0.1.1 -> 0.1.2
+Date: Tue, 01 Apr 2025 12:01:54 +0000
+Message-ID: <395156.patch.68adfa31396c@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/f2355396eafb598a817bd8d86e45832fde18221e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/68adfa31396cfb8b997bab93c59c083d8e43c3bd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,38 +14,26 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/dbus-python/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/deep-chainmap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus-python/default.nix b/pkgs/development/python-modules/dbus-python/default.nix
-index 756cd75ed6ad..12f0246f8401 100644
---- a/pkgs/development/python-modules/dbus-python/default.nix
-+++ b/pkgs/development/python-modules/dbus-python/default.nix
-@@ -20,7 +20,7 @@ lib.fix (
-   finalPackage:
-   buildPythonPackage rec {
-     pname = "dbus-python";
--    version = "1.3.2";
-+    version = "1.4.0";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/deep-chainmap/default.nix b/pkgs/development/python-modules/deep-chainmap/default.nix
+index 15238b0f5f17..f682de99cbad 100644
+--- a/pkgs/development/python-modules/deep-chainmap/default.nix
++++ b/pkgs/development/python-modules/deep-chainmap/default.nix
+@@ -6,13 +6,13 @@
  
-     disabled = isPyPy;
-@@ -32,7 +32,7 @@ lib.fix (
+ buildPythonPackage rec {
+   pname = "deep-chainmap";
+-  version = "0.1.1";
++  version = "0.1.2";
+   format = "setuptools";
  
-     src = fetchPypi {
-       inherit pname version;
--      hash = "sha256-rWeBkwhhi1BpU3viN/jmjKHH/Mle5KEh/mhFsUGCSPg=";
-+      hash = "sha256-mRZm5Jj2Db8+Sbi3Z49VWbimUDT99hquYs3s232Jx3A=";
-     };
+   src = fetchPypi {
+     pname = "deep_chainmap";
+     inherit version;
+-    hash = "sha256-6K7dyB5iQzzw3lXLcU10SVsiHZ+SAXhz9DSCkYnPQAA=";
++    hash = "sha256-R7Pfh+1bYJ7LCU+0SyZi2XGOsgL1zWiMkp1z9HD1I1w=";
+   };
  
-     patches = [
-@@ -48,9 +48,6 @@ lib.fix (
-       # we provide patchelf natively, not through the python package
-       sed -i '/patchelf/d' pyproject.toml
- 
--      # dont run autotols configure phase
--      rm configure.ac configure
--
-       patchShebangs test/*.sh
-     '';
- 
+   # Tests are not published to pypi

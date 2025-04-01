@@ -1,27 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocle: init at 0.8.0
-Date: Tue, 01 Apr 2025 21:15:02 +0000
-Message-ID: <395071.rc2023687494@nixpkgs.nixlore.dev>
-In-Reply-To: <395071.patch.3086bb9365b4@nixpkgs.nixlore.dev>
-References: <395071@nixpkgs.nixlore.dev> <395071.patch.3086bb9365b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.amaranth-boards: 0-unstable-2025-03-18 -> 0-unstable-2025-03-29
+Date: Tue, 01 Apr 2025 21:15:06 +0000
+Message-ID: <395064.r2734062413@nixpkgs.nixlore.dev>
+In-Reply-To: <395064@nixpkgs.nixlore.dev>
+References: <395064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395071#discussion_r2023687494
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395064#pullrequestreview-2734062413
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/monocle/package.nix b/pkgs/by-name/mo/monocle/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "bgpkit";
-> +    repo = "monocle";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-vpGCYU/vW4cQFuAWxa+ZkuKLB4NSs5tPW2iWVE8iPAk=";
-> +  };
-> +
+Approved.
 
-add versionCheckHook and nix-update-script
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

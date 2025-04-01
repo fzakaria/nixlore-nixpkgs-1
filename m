@@ -1,17 +1,17 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Full treewide Nix format and enforcement [skip treewide]
-Date: Tue, 01 Apr 2025 18:36:26 +0000
-Message-ID: <380990.r2733726544@nixpkgs.nixlore.dev>
+Date: Tue, 01 Apr 2025 18:36:41 +0000
+Message-ID: <380990.r2733727095@nixpkgs.nixlore.dev>
 In-Reply-To: <380990@nixpkgs.nixlore.dev>
 References: <380990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380990#pullrequestreview-2733726544
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380990#pullrequestreview-2733727095
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>

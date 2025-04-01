@@ -1,43 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.jupyterlab-git: 0.50.2 -> 0.51.0
-Date: Tue, 01 Apr 2025 12:02:39 +0000
-Message-ID: <395156.patch.cec42d0c3d4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.jupyterlab: 4.3.4 -> 4.3.6
+Date: Tue, 01 Apr 2025 12:02:40 +0000
+Message-ID: <395156.patch.f8ff0cb2f6da@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/cec42d0c3d4c871ee40b95adf9e0f6474f278867
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/f8ff0cb2f6da14818265113f1a455e925bf456bf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jupyterlab/jupyterlab-git/blob/v0.51.0/CHANGELOG.md
+https://github.com/jupyterlab/jupyterlab/blob/v4.3.6/CHANGELOG.md
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/jupyterlab-git/default.nix | 4 ++--
+ pkgs/development/python-modules/jupyterlab/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyterlab-git/default.nix b/pkgs/development/python-modules/jupyterlab-git/default.nix
-index 1ab347130ae1..74073f617def 100644
---- a/pkgs/development/python-modules/jupyterlab-git/default.nix
-+++ b/pkgs/development/python-modules/jupyterlab-git/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/jupyterlab/default.nix b/pkgs/development/python-modules/jupyterlab/default.nix
+index 119d1decc47b..1e582a3f08bf 100644
+--- a/pkgs/development/python-modules/jupyterlab/default.nix
++++ b/pkgs/development/python-modules/jupyterlab/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "jupyterlab-git";
--  version = "0.50.2";
-+  version = "0.51.0";
+   pname = "jupyterlab";
+-  version = "4.3.4";
++  version = "4.3.6";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
+ 
    src = fetchPypi {
-     pname = "jupyterlab_git";
-     inherit version;
--    hash = "sha256-zu/chWMsr0maBItDRFnQO15iFmWAHp23GXvUhvXTNDM=";
-+    hash = "sha256-qWkkZsYgYq8uBZY2BJra3ef3H9ZWTOd6obdSaMYUF7M=";
+     inherit pname version;
+-    hash = "sha256-8LubCaBHZuNCPMzC/CMWmqL/7c34cT6eD7M8rAtoWdA=";
++    hash = "sha256-KQD/2/yp7TfErX/do+t2WC/ZRdRpYq86xkdBri1rL/Q=";
    };
  
-   nativeBuildInputs = [
+   build-system = [

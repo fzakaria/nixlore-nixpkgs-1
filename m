@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubo: 0.34.0 -> 0.34.1
-Date: Tue, 01 Apr 2025 06:41:35 +0000
-Message-ID: <395036.c2768332392@nixpkgs.nixlore.dev>
-In-Reply-To: <395036@nixpkgs.nixlore.dev>
-References: <395036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llama-index-llms-openai: 0.3.25 -> 0.3.29
+Date: Tue, 01 Apr 2025 06:48:29 +0000
+Message-ID: <394924.r2731521350@nixpkgs.nixlore.dev>
+In-Reply-To: <394924@nixpkgs.nixlore.dev>
+References: <394924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395036#issuecomment-2768332392
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394924#pullrequestreview-2731521350
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

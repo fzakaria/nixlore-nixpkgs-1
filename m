@@ -1,10 +1,12 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "misilelab" <misileminecord@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sdl2-compat: 2.32.52 -> 2.32.54
-Date: Tue, 01 Apr 2025 16:56:44 +0000
-Message-ID: <395227@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sdl2-compat: 2.32.52 -> 2.32.54
+Date: Tue, 01 Apr 2025 16:56:45 +0000
+Message-ID: <395227.patch.f64a287d96ad@nixpkgs.nixlore.dev>
+In-Reply-To: <395227@nixpkgs.nixlore.dev>
+References: <395227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395227
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395227/commits/f64a287d96ad7783e10f17b2c703078ea3ba0346
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,36 +14,45 @@ Content-Transfer-Encoding: 8bit
 
 https://github.com/libsdl-org/sdl2-compat/releases/tag/release-2.32.54
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: misilelab <misileminecord@gmail.com>
 ---
+ pkgs/by-name/sd/sdl2-compat/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395227
-base-commit: ee225c165373407b02dd0b4dd5b4bb5fc30a8342
+diff --git a/pkgs/by-name/sd/sdl2-compat/package.nix b/pkgs/by-name/sd/sdl2-compat/package.nix
+index 571619c61ff7..23da12cc8057 100644
+--- a/pkgs/by-name/sd/sdl2-compat/package.nix
++++ b/pkgs/by-name/sd/sdl2-compat/package.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "sdl2-compat";
+-  version = "2.32.52";
++  version = "2.32.54";
+ 
+   src = fetchFromGitHub {
+     owner = "libsdl-org";
+     repo = "sdl2-compat";
+     tag = "release-${finalAttrs.version}";
+-    hash = "sha256-adtFcBFclfub//KGpxqObuTIZbh9r4k/jdJEnP1Hzpw=";
++    hash = "sha256-tkiKJ/YPipeqAiioWZKlL1dXKPnvbW57v97rtITpV0Y=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -68,7 +68,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postFixup = ''
+     # allow as a drop in replacement for SDL2
+     # Can be removed after treewide switch from pkg-config to pkgconf
+-    ln -s $dev/lib/pkgconfig/sdl2_compat.pc $dev/lib/pkgconfig/sdl2.pc
++    ln -s $dev/lib/pkgconfig/sdl2-compat.pc $dev/lib/pkgconfig/sdl2.pc
+   '';
+ 
+   passthru = {
+@@ -108,6 +108,6 @@ stdenv.mkDerivation (finalAttrs: {
+       marcin-serwin
+     ];
+     platforms = lib.platforms.all;
+-    pkgConfigModules = [ "sdl2_compat" ];
++    pkgConfigModules = [ "sdl2-compat" ];
+   };
+ })

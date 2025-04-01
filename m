@@ -1,25 +1,29 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] imgui: add docking and multi-viewports support, 1.91.4 -> 1.91.9b
-Date: Tue, 01 Apr 2025 14:12:43 +0000
-Message-ID: <394529.rc2022951139@nixpkgs.nixlore.dev>
-In-Reply-To: <394529.patch.c98699be130b@nixpkgs.nixlore.dev>
-References: <394529@nixpkgs.nixlore.dev> <394529.patch.c98699be130b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.busylight-for-humans: 0.33.2 -> 0.33.3
+Date: Tue, 01 Apr 2025 14:25:57 +0000
+Message-ID: <394286.c2769565271@nixpkgs.nixlore.dev>
+In-Reply-To: <394286@nixpkgs.nixlore.dev>
+References: <394286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394529#discussion_r2022951139
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394286#issuecomment-2769565271
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/imgui/default.nix b/pkgs/development/libraries/imgui/default.nix
-> @@ -41,9 +41,27 @@
->    IMGUI_FREETYPE ? false,
->    IMGUI_FREETYPE_LUNASVG ? false,
->    IMGUI_USE_WCHAR32 ? false,
-> -}@args:
-> +  # Enable docking and multi-viewports features[^2]
-> +  # [^2]: https://github.com/ocornut/imgui/wiki/Docking
-> +  dockingSupport ? false,
+## `nixpkgs-review` result
 
-Thanks for the contribution and for volunteering to maintain the package! Reflecting if we really want a boolean argument here, or just `overrideAttrs (_: { src = ...; })`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394286`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.busylight-for-humans
+- python312Packages.busylight-for-humans.dist
+- python313Packages.busylight-for-humans
+- python313Packages.busylight-for-humans.dist

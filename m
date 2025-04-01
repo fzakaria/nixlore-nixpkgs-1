@@ -1,17 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "lovesegfault" <lovesegfault@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages.httpx: doesn't work without SSL_CERT_FILE set
-Date: Tue, 01 Apr 2025 12:45:30 +0000
-Message-ID: <394380.c2769241358@nixpkgs.nixlore.dev>
-In-Reply-To: <394380@nixpkgs.nixlore.dev>
-References: <394380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 2.47.1510 -> 2.48.1517
+Date: Tue, 01 Apr 2025 13:21:42 +0000
+Message-ID: <394491.merged.1743513702@nixpkgs.nixlore.dev>
+In-Reply-To: <394491@nixpkgs.nixlore.dev>
+References: <394491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394380#issuecomment-2769241358
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394491
+X-GitHub-Login: lovesegfault
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shouldn't the httpx package have a setup hook that takes care of this?
-
-Probably.
+Merged into master as ca139fa2acc6de8deacecda4dae10902cae23a0b.

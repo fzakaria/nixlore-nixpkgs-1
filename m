@@ -1,113 +1,91 @@
 From: "Brian McGee" <brian@bmcgee.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] age: add a convenience function for wrapping with plugins
-Date: Tue, 01 Apr 2025 14:07:38 +0000
-Message-ID: <395189.patch.5e4381c1c4e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] sops: add a convenience function for wrapping age plugins
+Date: Tue, 01 Apr 2025 14:07:39 +0000
+Message-ID: <395189.patch.5d9c67a8f791@nixpkgs.nixlore.dev>
 In-Reply-To: <395189@nixpkgs.nixlore.dev>
 References: <395189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395189/commits/5e4381c1c4e73b3d560dd5d8940806f9720ca02f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395189/commits/5d9c67a8f79143a9e7da17f333122d27ab53e819
 X-GitHub-Login: brianmcgee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ag/age/package.nix | 48 ++++++++++++++++++++++++++-------
- 1 file changed, 39 insertions(+), 9 deletions(-)
+ pkgs/by-name/so/sops/package.nix | 32 +++++++++++++++++++++++++-------
+ 1 file changed, 25 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ag/age/package.nix b/pkgs/by-name/ag/age/package.nix
-index da7380a91475..91c368133fc2 100644
---- a/pkgs/by-name/ag/age/package.nix
-+++ b/pkgs/by-name/ag/age/package.nix
-@@ -3,16 +3,22 @@
-   buildGoModule,
-   fetchFromGitHub,
+diff --git a/pkgs/by-name/so/sops/package.nix b/pkgs/by-name/so/sops/package.nix
+index 4705134f6b27..0a80ffce37f4 100644
+--- a/pkgs/by-name/so/sops/package.nix
++++ b/pkgs/by-name/so/sops/package.nix
+@@ -5,16 +5,19 @@
    installShellFiles,
-+  age-plugin-tpm,
-+  age-plugin-ledger,
-+  age-plugin-yubikey,
-+  age-plugin-fido2-hmac,
+   versionCheckHook,
+   nix-update-script,
 +  makeWrapper,
 +  runCommand,
++  age,
  }:
  
 -buildGoModule rec {
 +buildGoModule (final: {
-   pname = "age";
-   version = "1.2.1";
+   pname = "sops";
+   version = "3.10.1";
  
    src = fetchFromGitHub {
-     owner = "FiloSottile";
-     repo = "age";
--    rev = "v${version}";
-+    rev = "v${final.version}";
-     hash = "sha256-9ZJdrmqBj43zSvStt0r25wjSfnvitdx3GYtM3urHcaA=";
+     owner = "getsops";
+-    repo = pname;
+-    tag = "v${version}";
++    repo = final.pname;
++    tag = "v${final.version}";
+     hash = "sha256-LdsuN243oQ/L6LYgynb7Kw60alXn5IfUfhY0WaZFVCU=";
    };
  
-@@ -21,10 +27,12 @@ buildGoModule rec {
+@@ -25,10 +28,13 @@ buildGoModule rec {
    ldflags = [
      "-s"
      "-w"
--    "-X main.Version=${version}"
-+    "-X main.Version=${final.version}"
+-    "-X github.com/getsops/sops/v3/version.Version=${version}"
++    "-X github.com/getsops/sops/v3/version.Version=${final.version}"
    ];
  
 -  nativeBuildInputs = [ installShellFiles ];
 +  nativeBuildInputs = [
 +    installShellFiles
++    makeWrapper
 +  ];
  
-   preInstall = ''
-     installManPage doc/*.1
-@@ -32,10 +40,10 @@ buildGoModule rec {
+   postInstall = ''
+     installShellCompletion --cmd sops --bash ${./bash_autocomplete}
+@@ -41,10 +47,22 @@ buildGoModule rec {
  
-   doInstallCheck = true;
-   installCheckPhase = ''
--    if [[ "$("$out/bin/${pname}" --version)" == "${version}" ]]; then
--      echo '${pname} smoke check passed'
-+    if [[ "$("$out/bin/${final.pname}" --version)" == "${final.version}" ]]; then
-+      echo '${final.pname} smoke check passed'
-     else
--      echo '${pname} smoke check failed'
-+      echo '${final.pname} smoke check failed'
-       return 1
-     fi
-   '';
-@@ -46,12 +54,34 @@ buildGoModule rec {
-     "TestScript/plugin"
-   ];
+   passthru.updateScript = nix-update-script { };
  
-+  # group age plugins together
-+  passthru.plugins = {
-+    inherit
-+      age-plugin-tpm
-+      age-plugin-ledger
-+      age-plugin-yubikey
-+      age-plugin-fido2-hmac
-+      ;
-+  };
-+
-+  # convenience function for wrapping sops with plugins
-+  passthru.withPlugins =
++  # wrap sops with age plugins
++  passthru.withAgePlugins =
 +    filter:
-+    runCommand "age-${final.version}-with-plugins"
++    runCommand "sops-${final.version}-with-age-plugins"
 +      {
 +        nativeBuildInputs = [ makeWrapper ];
 +      }
 +      ''
-+        makeWrapper ${lib.getBin final.finalPackage}/bin/age $out/bin/age \
-+          --prefix PATH : "${lib.makeBinPath (filter final.passthru.plugins)}"
++        makeWrapper ${lib.getBin final.finalPackage}/bin/sops $out/bin/sops \
++          --prefix PATH : "${lib.makeBinPath (filter age.passthru.plugins)}"
 +      '';
 +
-   meta = with lib; {
--    changelog = "https://github.com/FiloSottile/age/releases/tag/v${version}";
-+    changelog = "https://github.com/FiloSottile/age/releases/tag/v${final.version}";
-     homepage = "https://age-encryption.org/";
-     description = "Modern encryption tool with small explicit keys";
-     license = licenses.bsd3;
-     mainProgram = "age";
-     maintainers = with maintainers; [ tazjin ];
+   meta = {
+     homepage = "https://getsops.io/";
+     description = "Simple and flexible tool for managing secrets";
+-    changelog = "https://github.com/getsops/sops/blob/v${version}/CHANGELOG.rst";
++    changelog = "https://github.com/getsops/sops/blob/v${final.version}/CHANGELOG.rst";
+     mainProgram = "sops";
+     maintainers = with lib.maintainers; [
+       Scrumplex
+@@ -52,4 +70,4 @@ buildGoModule rec {
+     ];
+     license = lib.licenses.mpl20;
    };
 -}
 +})

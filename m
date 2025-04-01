@@ -1,20 +1,27 @@
 From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
-Date: Tue, 01 Apr 2025 17:23:12 +0000
-Message-ID: <395063.r2733501578@nixpkgs.nixlore.dev>
-In-Reply-To: <395063@nixpkgs.nixlore.dev>
-References: <395063@nixpkgs.nixlore.dev>
+Date: Tue, 01 Apr 2025 17:26:01 +0000
+Message-ID: <395063.rc2023355870@nixpkgs.nixlore.dev>
+In-Reply-To: <395063.patch.75402017233e@nixpkgs.nixlore.dev>
+References: <395063@nixpkgs.nixlore.dev> <395063.patch.75402017233e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#pullrequestreview-2733501578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#discussion_r2023355870
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/li/libnice/package.nix b/pkgs/by-name/li/libnice/package.nix
+> @@ -39,7 +39,13 @@ stdenv.mkDerivation rec {
+> [...]
+>        url = "https://gitlab.freedesktop.org/libnice/libnice/commit/d470c4bf4f2449f7842df26ca1ce1efb63452bc6.patch";
+> -      sha256 = "0z74vizf92flfw1m83p7yz824vfykmnm0xbnk748bnnyq186i6mg";
+> +      hash = "sha256-r5poUMDe2oXImXZ1UG2d3m0i0PfnDlQDd9SJ5H7c5Hw=";
+> +    })
+> +    # Bumps the gupnp_igd_dep version requested to 1.6
+> +    # https://gitlab.freedesktop.org/libnice/libnice/-/merge_requests/255
+> +    (fetchpatch {
+> +      url = "https://gitlab.freedesktop.org/libnice/libnice/commit/7255d6376fad2c88eaadf1278ee8947181230866.patch";
 
-Care needs to be taken. `gupnp` pulls in `libsoup_2_4`, while `gupnp_1_6` pulls in `libsoup_3` so this PR “changes allegiance” of `libnice`. If a package transitively depending on `libnice` still somehow pulls in `libsoup_2`, it will likely crash at runtime as symbols from `libsoup_2` will clash with the ones from `libsoup_3`.
-
-- At least `farstream` depends on both `libnice` and `gupnp-igd`.
-- Telepathy stuff will almost certainly be broken as well, and there are some dependents in KDE, IIRC. Though Telepathy is basically unmaintained nowadays and can probably be removed.
+Not sure if unmerged patches are guaranteed to persist on GitLab (e.g. if the author decides to force push), it might be safer to pull the patch in-tree.

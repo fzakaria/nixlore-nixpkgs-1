@@ -1,56 +1,29 @@
-From: "minhtrancccp" <minhtrancccp@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_`bat-extras`_2024.07.10_=E2=86=92_3860f0f?=
-Date: Tue, 01 Apr 2025 12:52:14 +0000
-Message-ID: <395166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aiowebdav2: 0.4.4 -> 0.4.5
+Date: Tue, 01 Apr 2025 12:54:08 +0000
+Message-ID: <395073.c2769265129@nixpkgs.nixlore.dev>
+In-Reply-To: <395073@nixpkgs.nixlore.dev>
+References: <395073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395166
-X-GitHub-Login: minhtrancccp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395073#issuecomment-2769265129
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-bat-extras
-
-### Upstream version
-
-3860f0f1481f1d0e117392030f55ef19cc018ee4
-
-### Nixpkgs version
-
-2024.07.10
-
-### Changelog
-
-https://github.com/eth-p/bat-extras/compare/v2024.07.10...3860f0f1481f1d0e117392030f55ef19cc018ee4
-
-### Notify maintainers
-
-@bbigras 
+Command: `nixpkgs-review pr 395073`
 
 ---
+### `aarch64-darwin`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 4 packages built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/395166
+- python312Packages.aiowebdav2
+- python312Packages.aiowebdav2.dist
+- python313Packages.aiowebdav2
+- python313Packages.aiowebdav2.dist

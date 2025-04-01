@@ -1,22 +1,17 @@
-From: "rkochar" <rkochar@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins.vim-fold-cycle: init at 2020-05-11
-Date: Tue, 01 Apr 2025 20:29:49 +0000
-Message-ID: <395263.rc2023634465@nixpkgs.nixlore.dev>
-In-Reply-To: <395263.rc2023586088@nixpkgs.nixlore.dev>
-References: <395263@nixpkgs.nixlore.dev> <395263.rc2023586088@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
+Date: Tue, 01 Apr 2025 20:31:18 +0000
+Message-ID: <395063.c2770614721@nixpkgs.nixlore.dev>
+In-Reply-To: <395063@nixpkgs.nixlore.dev>
+References: <395063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395263#discussion_r2023634465
-X-GitHub-Login: rkochar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2770614721
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
-> @@ -21403,4 +21425,5 @@ final: prev: {
->      meta.hydraPlatforms = [ ];
->    };
->  
-> +
-
-I did not make these changes. I did `nix-shell -p vimPluginsUpdater --run 'vim-plugins-updater add "embear/vim-foldsearch"'` and this came out. I will fix it. (There might be a bug in the updater tool)
+things pulling both libsoups after this PR: https://termbin.com/h8my
+things pulling both libsoups before this PR: https://termbin.com/82av
+generated with https://git.grimmauld.de/Grimmauld/nix-closure-thingy/src/branch/main/shared-deps.py

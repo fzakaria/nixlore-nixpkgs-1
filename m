@@ -1,47 +1,59 @@
-From: "Tanya" <tanyaarora1866@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.datafusion: 40.1.0 -> 46.0.0
-Date: Tue, 01 Apr 2025 04:08:00 +0000
-Message-ID: <395068.patch.8d3b99c91ad7@nixpkgs.nixlore.dev>
-In-Reply-To: <395068@nixpkgs.nixlore.dev>
-References: <395068@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_python3Packages.deltalake_0.20.1_=E2=86=92_0.25?= =?utf-8?q?.4?=
+Date: Tue, 01 Apr 2025 04:09:59 +0000
+Message-ID: <395069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395068/commits/8d3b99c91ad79555216dc2c49574c38b21904a36
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395069
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/datafusion/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
-index 3584e4be235f..47063a503f0a 100644
---- a/pkgs/development/python-modules/datafusion/default.nix
-+++ b/pkgs/development/python-modules/datafusion/default.nix
-@@ -36,7 +36,7 @@ in
- 
- buildPythonPackage rec {
-   pname = "datafusion";
--  version = "40.1.0";
-+  version = "46.0.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-@@ -44,13 +44,13 @@ buildPythonPackage rec {
-     owner = "apache";
-     repo = "arrow-datafusion-python";
-     tag = version;
--    hash = "sha256-5WOSlx4XW9zO6oTY16lWQElShLv0ubflVPfSSEGrFgg=";
-+    hash = "sha256-jzCHNxqoMf5Meh8sPnaifKvJ2Q+zk/c5l15JeulcMf8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     name = "datafusion-cargo-deps";
-     inherit src;
--    hash = "sha256-xUpchV4UFEX1HkCpClOwxnEfGLVlOIX4UmzYKiUth9U=";
-+    hash = "sha256-KgEMvwy7ZGcmuO3VFEj6qd3500lbEjKzT+kke3OnpSY=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+- Unstable (25.05)
+
+### Package name
+
+python3Packages.datalake
+
+### Upstream version
+
+0.25.4
+
+### Nixpkgs version
+
+0.20.1
+
+### Changelog
+
+https://github.com/delta-io/delta-rs/releases/tag/python-v0.25.4
+
+### Notify maintainers
+
+@kfollesdal 
+@MortenSlingsby 
+@harvidsen 
+@andershus 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395069

@@ -1,15 +1,27 @@
-From: "dhess" <dhess@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
-Date: Tue, 01 Apr 2025 15:12:24 +0000
-Message-ID: <395169.c2769707377@nixpkgs.nixlore.dev>
-In-Reply-To: <395169@nixpkgs.nixlore.dev>
-References: <395169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archipelago-minecraft: 0.5.1 -> 0.6.0
+Date: Tue, 01 Apr 2025 15:14:09 +0000
+Message-ID: <395198.c2769713427@nixpkgs.nixlore.dev>
+In-Reply-To: <395198@nixpkgs.nixlore.dev>
+References: <395198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2769707377
-X-GitHub-Login: dhess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395198#issuecomment-2769713427
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, native compliation has been working on all Emacs variants on macOS since it was enabled in `nixpkgs`. I have been bouncing between `emacs-pgtk` and `emacs-macport` for a long time.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395198`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- archipelago
+- archipelago-minecraft

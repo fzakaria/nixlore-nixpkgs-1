@@ -1,26 +1,25 @@
-From: "britter" <britter@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gammastep: 2.0.9 -> 2.0.11
-Date: Tue, 01 Apr 2025 08:14:24 +0000
-Message-ID: <395106.c2768551232@nixpkgs.nixlore.dev>
-In-Reply-To: <395106@nixpkgs.nixlore.dev>
-References: <395106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
+Date: Tue, 01 Apr 2025 08:15:34 +0000
+Message-ID: <395109.rc2022375165@nixpkgs.nixlore.dev>
+In-Reply-To: <395109.patch.2d41bd05c2b7@nixpkgs.nixlore.dev>
+References: <395109@nixpkgs.nixlore.dev> <395109.patch.2d41bd05c2b7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395106#issuecomment-2768551232
-X-GitHub-Login: britter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#discussion_r2022375165
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/cn/cnsprcy/package.nix b/pkgs/by-name/cn/cnsprcy/package.nix
+> @@ -1,33 +1,51 @@
+>  {
+> -  lib,
+> +  lib, # Dependencies/arguments
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I don't think we need comments, here, unless we're explaining some non-basic things like why a test is skipped or why we did some ambiguous things.
 
-Command: `nixpkgs-review pr 395106`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- gammastep
+```suggestion
+  lib,
+```

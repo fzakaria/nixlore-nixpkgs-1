@@ -1,17 +1,27 @@
-From: "bgamari" <bgamari@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cc-wrapper: Warning when passing --target to clang
-Date: Tue, 01 Apr 2025 14:28:42 +0000
-Message-ID: <395191.c2769573869@nixpkgs.nixlore.dev>
-In-Reply-To: <395191@nixpkgs.nixlore.dev>
-References: <395191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Sops + age plugin wrapper
+Date: Tue, 01 Apr 2025 14:30:05 +0000
+Message-ID: <395189.rc2022984374@nixpkgs.nixlore.dev>
+In-Reply-To: <395189.patch.5d9c67a8f791@nixpkgs.nixlore.dev>
+References: <395189@nixpkgs.nixlore.dev> <395189.patch.5d9c67a8f791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395191#issuecomment-2769573869
-X-GitHub-Login: bgamari
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395189#discussion_r2022984374
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To be clear, GHC (and others) have had trouble (e.g. [#20162](https://gitlab.haskell.org/ghc/ghc/-/issues/20162)) on Rosetta-enabled Darwin platforms as `clang` will produce code for the build platform, which is somewhat hard to predict with multi-architecture executables. Explicitly specifying `--target` is the only reliable way that we have found to eliminate this source of flakiness.
+> diff --git a/pkgs/by-name/so/sops/package.nix b/pkgs/by-name/so/sops/package.nix
+> @@ -28,19 +32,34 @@ buildGoModule rec {
+> [...]
+> -  '';
+> +  postInstall =
+> +    ''
+> +      installShellCompletion --cmd sops --bash ${./bash_autocomplete}
+> +      installShellCompletion --cmd sops --zsh ${./zsh_autocomplete}
+> +    ''
+> +    + (lib.optionalString (ageWithPlugins != null) ''
+> +      wrapProgram "$out/bin/sops" \
 
-I would recommend that the warning to be dropped and an error introduced in its place when the requested target is incompatible with that which the wrapper expects.
+Should we not rather make this another derivation that does `makeWrapper ${sops}/bin/sops $out/bin/sops ...`? Than we don't have to recompile sops everytime we add plugins.

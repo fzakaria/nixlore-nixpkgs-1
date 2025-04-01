@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] python3Packages.holoviews: 1.20.0 -> 1.20.2
-Date: Tue, 01 Apr 2025 12:02:32 +0000
-Message-ID: <395156.patch.0398de04a7de@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] python3Packages.hyperframe: 6.0.1 -> 6.1.0
+Date: Tue, 01 Apr 2025 12:02:33 +0000
+Message-ID: <395156.patch.3c8f29bb94d8@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/0398de04a7dec79ca1ea86e48ee5906a76de7711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/3c8f29bb94d88fa23f00e1ec8b4899d0cb7dbfbf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,27 +14,36 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- pkgs/development/python-modules/holoviews/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hyperframe/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/holoviews/default.nix b/pkgs/development/python-modules/holoviews/default.nix
-index 15c610848a87..6ba1909b2d7e 100644
---- a/pkgs/development/python-modules/holoviews/default.nix
-+++ b/pkgs/development/python-modules/holoviews/default.nix
-@@ -24,14 +24,14 @@
+diff --git a/pkgs/development/python-modules/hyperframe/default.nix b/pkgs/development/python-modules/hyperframe/default.nix
+index e82b3b21c8b6..97fc966ce984 100644
+--- a/pkgs/development/python-modules/hyperframe/default.nix
++++ b/pkgs/development/python-modules/hyperframe/default.nix
+@@ -2,19 +2,22 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "holoviews";
--  version = "1.20.0";
-+  version = "1.20.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
+   pname = "hyperframe";
+-  version = "6.0.1";
+-  format = "setuptools";
++  version = "6.1.0";
++  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
--    hash = "sha256-KdGDBF+vo9hG3tqZnZaHuZuKvcGowGcS5Ur6V2uwKz4=";
-+    hash = "sha256-jHi3mGAc468xUjZnxtHLQN+NeBJJ6+u9ssX2FDVl5tg=";
+-    sha256 = "ae510046231dc8e9ecb1a6586f63d2347bf4c8905914aa84ba585ae85f28a914";
++    hash = "sha256-9jCQigCFSnreq9Y4K0OSOkxM1Lgh/LUn5queFTgqOwg=";
    };
  
-   postPatch = ''
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   pythonImportsCheck = [ "hyperframe" ];

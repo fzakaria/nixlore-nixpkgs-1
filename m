@@ -1,27 +1,19 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildstream: init at 2.4.1
-Date: Sat, 29 Mar 2025 11:24:49 +0000
-Message-ID: <383451.rc2019778291@nixpkgs.nixlore.dev>
-In-Reply-To: <383451.rc2019429303@nixpkgs.nixlore.dev>
-References: <383451@nixpkgs.nixlore.dev> <383451.rc2019429303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: when building with js backend, output jsexe directory alongside executable
+Date: Tue, 01 Apr 2025 18:37:24 +0000
+Message-ID: <383528.c2770365131@nixpkgs.nixlore.dev>
+In-Reply-To: <383528@nixpkgs.nixlore.dev>
+References: <383528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383451#discussion_r2019778291
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383528#issuecomment-2770365131
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
-> @@ -0,0 +1,69 @@
-> [...]
-> +    lzip
-> +    patch
-> +  ];
-> +
-> +  nativeBuildInputs = with python3Packages; [
-> +    bubblewrap
-> +  ];
-> +
+Well, I have been putting of this PR because I don’t get it.^^
 
-OK, so I worked on this some more last night, but after adding more packages to `nativeCheckInputs` for the tests to pass, I ran into an error that I'm not sure how to resolve.
+The "problem" is that the jsexe directory is missing, I guess? Why do we need it?
+
+Yeah, I think the only way to avoid the mismatch is by reusing an existing blank line for the optionalString.

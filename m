@@ -1,12 +1,12 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] python3Packages.hg-evolve: 11.1.7.post1 -> 11.1.8
-Date: Tue, 01 Apr 2025 12:02:31 +0000
-Message-ID: <395156.patch.c96a38951689@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] python3Packages.holoviews: 1.20.0 -> 1.20.2
+Date: Tue, 01 Apr 2025 12:02:32 +0000
+Message-ID: <395156.patch.0398de04a7de@nixpkgs.nixlore.dev>
 In-Reply-To: <395156@nixpkgs.nixlore.dev>
 References: <395156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/c96a38951689d0c56c34f53f02450f6530147538
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395156/commits/0398de04a7dec79ca1ea86e48ee5906a76de7711
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 This commit was automatically generated using update-python-libraries.
 ---
- .../development/python-modules/hg-evolve/default.nix | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/holoviews/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hg-evolve/default.nix b/pkgs/development/python-modules/hg-evolve/default.nix
-index 76310ea1cef2..d332237010f2 100644
---- a/pkgs/development/python-modules/hg-evolve/default.nix
-+++ b/pkgs/development/python-modules/hg-evolve/default.nix
-@@ -3,18 +3,22 @@
-   buildPythonPackage,
-   fetchPypi,
-   mercurial,
-+  setuptools,
- }:
+diff --git a/pkgs/development/python-modules/holoviews/default.nix b/pkgs/development/python-modules/holoviews/default.nix
+index 15c610848a87..6ba1909b2d7e 100644
+--- a/pkgs/development/python-modules/holoviews/default.nix
++++ b/pkgs/development/python-modules/holoviews/default.nix
+@@ -24,14 +24,14 @@
  
  buildPythonPackage rec {
-   pname = "hg-evolve";
--  version = "11.1.7.post1";
--  format = "setuptools";
-+  version = "11.1.8";
-+  pyproject = true;
+   pname = "holoviews";
+-  version = "1.20.0";
++  version = "1.20.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
  
    src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-2HQ1suTpNhiiMDef470+Lp/tRMvU0vUM0Vq3AEb6i24=";
-+    pname = "hg_evolve";
-+    inherit version;
-+    hash = "sha256-JIberZCiRmxPkn0P+Dsps42jHWhkA1hLKGXPlbb+APU=";
+     inherit pname version;
+-    hash = "sha256-KdGDBF+vo9hG3tqZnZaHuZuKvcGowGcS5Ur6V2uwKz4=";
++    hash = "sha256-jHi3mGAc468xUjZnxtHLQN+NeBJJ6+u9ssX2FDVl5tg=";
    };
  
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ mercurial ];
- 
-   checkPhase = ''
+   postPatch = ''

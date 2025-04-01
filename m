@@ -1,26 +1,21 @@
-From: "Rishik-Y" <Rishik-Y@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re-isearch: unstable-2022-03-24 -> 2.20220925.4.0a-unstable-2025-03-16
-Date: Tue, 01 Apr 2025 12:55:57 +0000
-Message-ID: <393952.rc2022801278@nixpkgs.nixlore.dev>
-In-Reply-To: <393952.rc2020585148@nixpkgs.nixlore.dev>
-References: <393952@nixpkgs.nixlore.dev> <393952.rc2020585148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.torch: build torch.distributed on darwin
+Date: Tue, 01 Apr 2025 14:32:43 +0000
+Message-ID: <393885.c2769586703@nixpkgs.nixlore.dev>
+In-Reply-To: <393885@nixpkgs.nixlore.dev>
+References: <393885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393952#discussion_r2022801278
-X-GitHub-Login: Rishik-Y
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393885#issuecomment-2769586703
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/re-isearch/package.nix b/pkgs/by-name/re/re-isearch/package.nix
-> @@ -7,14 +7,14 @@
->    libnsl,
->  }:
->  
-> -stdenv.mkDerivation {
-> +stdenv.mkDerivation (finalAttr: {
->    pname = "re-Isearch";
-> -  version = "unstable-2022-03-24";
-> +  version = "2.20220925.4.0a";
+Ah but patching `CppExtension` also doesn't work because then:
 
-Ah, Sorry about it, just fixed it.
+```
+error: cycle detected in build of '/nix/store/1blqzljjza4dcklvhj0vgd868lha054p-python3.12-torch-2.5.1.drv' in the references of output 'dev' from output 'out'
+```
+
+So the class has to be in main output; and it can't refer to `dev`. So includes also have to be in the main output. Perhaps `cmake` files are different though.

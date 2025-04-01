@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulsar: 1.127.0 -> 1.127.1
-Date: Tue, 01 Apr 2025 21:09:30 +0000
-Message-ID: <395034.merged.1743541770@nixpkgs.nixlore.dev>
-In-Reply-To: <395034@nixpkgs.nixlore.dev>
-References: <395034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soft-serve: 0.8.4 -> 0.8.5
+Date: Tue, 01 Apr 2025 21:09:49 +0000
+Message-ID: <395032.r2734053506@nixpkgs.nixlore.dev>
+In-Reply-To: <395032@nixpkgs.nixlore.dev>
+References: <395032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395034
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395032#pullrequestreview-2734053506
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c09a2dd9a2188415e960c8f2ee68d1791f359311.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

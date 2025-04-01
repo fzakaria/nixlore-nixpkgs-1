@@ -1,36 +1,60 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] vectorscan: fix cross-compile
-Date: Tue, 01 Apr 2025 13:58:56 +0000
-Message-ID: <395187.patch.52f8ed7d1f1c@nixpkgs.nixlore.dev>
-In-Reply-To: <395187@nixpkgs.nixlore.dev>
-References: <395187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monocle: init at 0.8.0
+Date: Tue, 01 Apr 2025 13:58:57 +0000
+Message-ID: <395071.rc2022918431@nixpkgs.nixlore.dev>
+In-Reply-To: <395071.patch.3086bb9365b4@nixpkgs.nixlore.dev>
+References: <395071@nixpkgs.nixlore.dev> <395071.patch.3086bb9365b4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395187/commits/52f8ed7d1f1c3226e42126c6135c5f5ea4d712e8
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395071#discussion_r2022918431
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7f338aad226d63423d512a3e79035f0837c7a07f)
----
- pkgs/by-name/ve/vectorscan/package.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+> diff --git a/pkgs/by-name/mo/monocle/package.nix b/pkgs/by-name/mo/monocle/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  checkFlags = [
+> +    "--skip=datasets::as2org::tests::test_crawling"
+> +    "--skip=datasets::ip::tests::test_fetch_ip_info"
+> +    "--skip=datasets::rpki::validator::tests::test_bgp"
+> +    "--skip=datasets::rpki::validator::tests::test_list_asn"
+> +    "--skip=datasets::rpki::validator::tests::test_list_prefix"
+> +    "--skip=datasets::rpki::validator::tests::test_validation"
+> +  ];
 
-diff --git a/pkgs/by-name/ve/vectorscan/package.nix b/pkgs/by-name/ve/vectorscan/package.nix
-index 860ea03f7a2d..7ac93806d006 100644
---- a/pkgs/by-name/ve/vectorscan/package.nix
-+++ b/pkgs/by-name/ve/vectorscan/package.nix
-@@ -23,6 +23,12 @@ stdenv.mkDerivation rec {
-     hash = "sha256-wz2oIhau/vjnri3LOyPZSCFAWg694FTLVt7+SZYEsL4=";
-   };
- 
-+  postPatch = ''
-+    substituteInPlace cmake/build_wrapper.sh \
-+      --replace-fail 'nm' '${stdenv.cc.targetPrefix}nm' \
-+      --replace-fail 'objcopy' '${stdenv.cc.targetPrefix}objcopy'
-+  '';
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+```suggestion
+{
+  lib,
+  rustPlatform,
+  fetchFromGitHub,
+  nix-update-script,
+}:
+
+rustPlatform.buildRustPackage rec {
+  pname = "monocle";
+  version = "0.8.0";
+
+  src = fetchFromGitHub {
+    owner = "bgpkit";
+    repo = "monocle";
+    tag = "v${version}";
+    hash = "sha256-vpGCYU/vW4cQFuAWxa+ZkuKLB4NSs5tPW2iWVE8iPAk=";
+  };
+
+  useFetchCargoVendor = true;
+  cargoHash = "sha256-1wouA1REbPHm/v4ZB76gfgDPweNV3nztf6XxKdu42GQ=";
+
+  # require internet access
+  checkFlags = [
+    "--skip=datasets::as2org::tests::test_crawling"
+    "--skip=datasets::ip::tests::test_fetch_ip_info"
+    "--skip=datasets::rpki::validator::tests::test_bgp"
+    "--skip=datasets::rpki::validator::tests::test_list_asn"
+    "--skip=datasets::rpki::validator::tests::test_list_prefix"
+    "--skip=datasets::rpki::validator::tests::test_validation"
+  ];
+  
+  passthru.updateScript = nix-update-script { };
+```

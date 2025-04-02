@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] firejail: 0.9.72 -> 0.9.74
-Date: Wed, 02 Apr 2025 06:23:48 +0000
-Message-ID: <393185.c2771453186@nixpkgs.nixlore.dev>
-In-Reply-To: <393185@nixpkgs.nixlore.dev>
-References: <393185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] SDL2: point alias to sdl2-compat
+Date: Wed, 02 Apr 2025 06:42:11 +0000
+Message-ID: <393386.c2771483911@nixpkgs.nixlore.dev>
+In-Reply-To: <393386@nixpkgs.nixlore.dev>
+References: <393386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393185#issuecomment-2771453186
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393386#issuecomment-2771483911
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #395390
+So how should `love` import it?
+
+`SDL2` in `nixpkgs` happens to be built against `libX11`, that causes `SDL2`'s `<SDL_syswm.h>` to use `libX11`. It's not like users of `SDL2` can pick another backend.

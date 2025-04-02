@@ -1,27 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "hucancode" <hucancode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
-Date: Wed, 02 Apr 2025 06:27:28 +0000
-Message-ID: <394954.rc2024149524@nixpkgs.nixlore.dev>
-In-Reply-To: <394954.rc2023667472@nixpkgs.nixlore.dev>
-References: <394954@nixpkgs.nixlore.dev> <394954.rc2023667472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: 0.6.6 -> 0.7.0
+Date: Wed, 02 Apr 2025 06:36:11 +0000
+Message-ID: <394608.rc2024158931@nixpkgs.nixlore.dev>
+In-Reply-To: <394608.rc2021271355@nixpkgs.nixlore.dev>
+References: <394608@nixpkgs.nixlore.dev> <394608.rc2021271355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#discussion_r2024149524
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394608#discussion_r2024158931
+X-GitHub-Login: hucancode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytest-shared-session-scope/default.nix b/pkgs/development/python-modules/pytest-shared-session-scope/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/by-name/c3/c3c/package.nix b/pkgs/by-name/c3/c3c/package.nix
+> @@ -1,62 +1,87 @@
 > [...]
-> +    pytest-xdist
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pythonImportsCheck = [ "pytest_shared_session_scope" ];
-> +
-> +  meta = {
-> +    description = "Pytest session-scoped fixture that works with xdist";
+> -  doInstallCheck = true;
+> -
+>    meta = with lib; {
+>      description = "Compiler for the C3 language";
+>      homepage = "https://github.com/c3lang/c3c";
+>      license = licenses.lgpl3Only;
+>      maintainers = with maintainers; [
+> +      luc65r
 
-Fixed.
+So should I remove upstream devs and add myself and previous nixpkgs package maintainers?

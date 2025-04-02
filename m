@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud31Packages.apps.memories: package by hand to remove pre-compiled binaries; nextcloud31Packages.apps.recognize: more cleanup
-Date: Wed, 02 Apr 2025 19:47:33 +0000
-Message-ID: <388067.rc2025485213@nixpkgs.nixlore.dev>
-In-Reply-To: <388067.rc2012979750@nixpkgs.nixlore.dev>
-References: <388067@nixpkgs.nixlore.dev> <388067.rc2012979750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
+Date: Wed, 02 Apr 2025 21:09:03 +0000
+Message-ID: <388463.c2773749120@nixpkgs.nixlore.dev>
+In-Reply-To: <388463@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388067#discussion_r2025485213
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2773749120
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/apps/paths.diff b/pkgs/servers/nextcloud/packages/apps/paths.diff
-
-I renamed the patch for now to not have a super generic name.
+includeFiles seems like a great option, actually. Originally I was thinking special keys in the settings option but this is a lot simpler and should be equally as powerful.

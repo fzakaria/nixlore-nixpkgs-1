@@ -1,78 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] element-call: 0.7.1 -> 0.9.0
-Date: Wed, 02 Apr 2025 15:07:01 +0000
-Message-ID: <395513.patch.177b8efa4c3c@nixpkgs.nixlore.dev>
-In-Reply-To: <395513@nixpkgs.nixlore.dev>
-References: <395513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbytesize: fix unreproducible builds by compiling .pyc files in the build phase
+Date: Wed, 02 Apr 2025 15:07:36 +0000
+Message-ID: <395486.c2772896269@nixpkgs.nixlore.dev>
+In-Reply-To: <395486@nixpkgs.nixlore.dev>
+References: <395486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395513/commits/177b8efa4c3c7a49bdb4381dabd64f49c540fb58
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395486#issuecomment-2772896269
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/element-call/releases/tag/v0.7.2
-https://github.com/element-hq/element-call/releases/tag/v0.8.0
-https://github.com/element-hq/element-call/releases/tag/v0.9.0
----
- pkgs/by-name/el/element-call/package.nix | 23 +++++------------------
- 1 file changed, 5 insertions(+), 18 deletions(-)
+> I wonder if it wouldn't make more sense to have this in the `postBuild` phase? (but then the `substituteInPlace` would need to move there as well I suppose). Might be worth an experiment but otherwise this is LGTM.
 
-diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
-index 6a15c2169b2b..d2da74943ee1 100644
---- a/pkgs/by-name/el/element-call/package.nix
-+++ b/pkgs/by-name/el/element-call/package.nix
-@@ -5,36 +5,23 @@
-   fetchYarnDeps,
-   yarnConfigHook,
-   yarnBuildHook,
--  yarnInstallHook,
-   nodejs,
- }:
- 
--let
--  inherit (stdenv.hostPlatform) system;
--  throwSystem = throw "Unsupported system: ${system}";
--  offlineCacheHash =
--    {
--      x86_64-linux = "sha256-bjWPoci9j3LZnOfDgmRVqQp1L2tXBwHQOryn+p5B1Mc=";
--      aarch64-linux = "sha256-bjWPoci9j3LZnOfDgmRVqQp1L2tXBwHQOryn+p5B1Mc=";
--      x86_64-darwin = "sha256-bjWPoci9j3LZnOfDgmRVqQp1L2tXBwHQOryn+p5B1Mc=";
--      aarch64-darwin = "sha256-bjWPoci9j3LZnOfDgmRVqQp1L2tXBwHQOryn+p5B1Mc=";
--    }
--    .${system} or throwSystem;
--in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "element-call";
--  version = "0.7.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "element-call";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-HmkFr2DroN1uNNH2pnRwE7vsJsEPLYU6yhroiuR/E6Q=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-BugR5aXDxIQ9WOhaqXEoo0FdZHnYSvoqDoRJLDd4PUk=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${finalAttrs.src}/yarn.lock";
--    hash = offlineCacheHash;
-+    hash = "sha256-7dUSt1k/5N6BaYrT272J6xxDGgloAsDw1dCFh327Itc=";
-   };
- 
-   nativeBuildInputs = [
-@@ -53,10 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   meta = with lib; {
-+    changelog = "https://github.com/element-hq/element-call/releases/tag/${finalAttrs.src.tag}";
-     homepage = "https://github.com/element-hq/element-call";
-     description = "Group calls powered by Matrix";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ kilimnik ];
--    mainProgram = "element-call";
-   };
- })
+Hmm... I just tried to move everything to a postBuild phase now and it seems that the file bytesize.py doesn’t exist at the expected path during the build, which is causing the substituteInPlace command to fail.
+
+```sh
+Can't list '/nix/store/4v8wyyxig7rg85fdzdhfgycrzl7ama31-libbytesize-2.11/lib/python3.12/site-packages/bytesize'
+substitute(): ERROR: file '/nix/store/4v8wyyxig7rg85fdzdhfgycrzl7ama31-libbytesize-2.11/lib/python3.12/site-packages/bytesize/bytesize.py' does not exist
+error: builder for '/nix/store/hvi4vcd5qgfr54yz5qaydxp27j4lljdb-libbytesize-2.11.drv' failed with exit code 1
+```
+I tried to list the contents of the output in a postBuild step but it still same `No such file or directory`. I can't seem to figure out why this is happening yet

@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages.prettier-plugin-toml: drop
-Date: Wed, 02 Apr 2025 11:39:46 +0000
-Message-ID: <392478.c2772291147@nixpkgs.nixlore.dev>
-In-Reply-To: <392478@nixpkgs.nixlore.dev>
-References: <392478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: drop copumpkin from maintainers
+Date: Wed, 02 Apr 2025 12:34:16 +0000
+Message-ID: <392486.c2772421982@nixpkgs.nixlore.dev>
+In-Reply-To: <392486@nixpkgs.nixlore.dev>
+References: <392486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392478#issuecomment-2772291147
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392486#issuecomment-2772421982
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's still useful via plain wrappe
-
-Such a wrapper should be provided by the prettier package as described above, in which case it would be obvious why the package is useful.
+@bengsparks I hope you don't mind, but I prefer to keep this PR focused to the task at hand, especially considering the fallout from the first approach. You could just wait until this is merged to avoid a merge conflict, or is that urgent in any way?

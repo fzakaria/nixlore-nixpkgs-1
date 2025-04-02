@@ -1,27 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] envoy-bin: init at 1.33.2
-Date: Tue, 01 Apr 2025 23:18:26 +0000
-Message-ID: <395023.rc2023794077@nixpkgs.nixlore.dev>
-In-Reply-To: <395023.rc2023691666@nixpkgs.nixlore.dev>
-References: <395023@nixpkgs.nixlore.dev> <395023.rc2023691666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] immich-public-proxy: 1.9.0 -> 1.9.1
+Date: Wed, 02 Apr 2025 00:17:41 +0000
+Message-ID: <394988.merged.1743553061@nixpkgs.nixlore.dev>
+In-Reply-To: <394988@nixpkgs.nixlore.dev>
+References: <394988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395023#discussion_r2023794077
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394988
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/envoy-bin/package.nix b/pkgs/by-name/en/envoy-bin/package.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +  buildInputs = [ makeWrapper ];
-> +
-> +  dontUnpack = true;
-> +  dontBuild = true;
-> +
-> +  installPhase = ''
-> +    mkdir -p $out/bin
-> +    install -m755 $src $out/bin/envoy
-
-Thanks for catching that.
+Merged into master as 5946fdab1a56e42e010151bff4c3e2efef58e2c0.

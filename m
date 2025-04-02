@@ -1,15 +1,28 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.libclc: refactor
-Date: Wed, 02 Apr 2025 12:44:59 +0000
-Message-ID: <394796.merged.1743597899@nixpkgs.nixlore.dev>
-In-Reply-To: <394796@nixpkgs.nixlore.dev>
-References: <394796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] [Backport release-24.11] electron-{source,bin,chromedriver}: 33.4.5 -> 33.4.8, 34.3.3 -> 34.4.1, 35.0.3 -> 35.1.2
+Date: Wed, 02 Apr 2025 12:50:28 +0000
+Message-ID: <394984.c2772464544@nixpkgs.nixlore.dev>
+In-Reply-To: <394984@nixpkgs.nixlore.dev>
+References: <394984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394796
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394984#issuecomment-2772464544
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3d9f74651d01b73e9c46d89bf17d5103e48ab307.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394984`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- electron-chromedriver_34
+- electron_34
+- electron_34-bin

@@ -1,33 +1,50 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] substituteAll: deprecate
-Date: Wed, 02 Apr 2025 17:24:20 +0000
-Message-ID: <395275.rc2025278023@nixpkgs.nixlore.dev>
-In-Reply-To: <395275.rc2023742782@nixpkgs.nixlore.dev>
-References: <395275@nixpkgs.nixlore.dev> <395275.rc2023742782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.django_5: 5.1.7 -> 5.1.8
+Date: Wed, 02 Apr 2025 17:25:26 +0000
+Message-ID: <395539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395275#discussion_r2025278023
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395539
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/substitute/substitute-all.nix b/pkgs/build-support/substitute/substitute-all.nix
-> @@ -6,21 +6,24 @@ let
-> [...]
-> -  throw ''
-> -    Argument names for `pkgs.substituteAll` must:
-> -      - start with a lower case ASCII letter
-> -      - only contain ASCII letters, digits and underscores
-> -    Found invalid argument names: ${lib.concatStringsSep ", " invalidArgs}.
-> -  ''
-> +# TODO(@wolfgangwalther): Remove substituteAll, the nix function, after 25.05 branch-off.
-> +lib.warn "substituteAll is deprecated and will be removed in 25.11. Use replaceVars instead." (
+https://docs.djangoproject.com/en/5.1/releases/5.1.8/
+https://www.djangoproject.com/weblog/2025/apr/02/security-releases/
 
-> With the warning, substituteAll will already be forbidden in **nixpkgs** from now on, correct?
+Fixes: CVE-2025-27556
 
-Yes, that's my understanding.
+## Things done
 
-> (I'd really just like to get rid of that thing... :D)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Yeah, OK, let's go. I buy the half a year thing.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395539
+base-commit: b19d7721ae9325afb9ba3729a09a18d203ccd6e6

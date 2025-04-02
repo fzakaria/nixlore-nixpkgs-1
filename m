@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocle: init at 0.8.0
-Date: Wed, 02 Apr 2025 21:04:39 +0000
-Message-ID: <395071.merged.1743627879@nixpkgs.nixlore.dev>
-In-Reply-To: <395071@nixpkgs.nixlore.dev>
-References: <395071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: 0.45.1 -> 0.47.1
+Date: Wed, 02 Apr 2025 21:05:18 +0000
+Message-ID: <395536.r2737588186@nixpkgs.nixlore.dev>
+In-Reply-To: <395536@nixpkgs.nixlore.dev>
+References: <395536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395071
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395536#pullrequestreview-2737588186
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ee1fcc0150b3daab0af7c0d4b2ac826a005bf3c9.
+Approved.
+
+Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>

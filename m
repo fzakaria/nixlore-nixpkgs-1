@@ -1,43 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/41] python313Packages.dbus-fast: 2.33.0 -> 2.44.1
-Date: Wed, 02 Apr 2025 23:03:06 +0000
-Message-ID: <395618.patch.1ebaff04ae0e@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/41] python313Packages.habluetooth: 3.25.0 -> 3.38.0
+Date: Wed, 02 Apr 2025 23:03:07 +0000
+Message-ID: <395618.patch.6509ee876b0d@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/1ebaff04ae0e2df3443d42b6078f2dd5a9b51e99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/6509ee876b0db86df43b8798b26a4998944e079a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/dbus-fast/compare/refs/tags/v2.33.0...v2.44.1
+Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/refs/tags/v3.25.0...v3.38.0
 
-Changelog: https://github.com/Bluetooth-Devices/dbus-fast/blob/v2.44.1/CHANGELOG.md
+Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v3.38.0/CHANGELOG.md
 ---
- pkgs/development/python-modules/dbus-fast/default.nix | 4 ++--
+ pkgs/development/python-modules/habluetooth/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
-index 49d9a1d4c7e0..2597b09d8eb4 100644
---- a/pkgs/development/python-modules/dbus-fast/default.nix
-+++ b/pkgs/development/python-modules/dbus-fast/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
+index 92db13c51c0f..010934f47b71 100644
+--- a/pkgs/development/python-modules/habluetooth/default.nix
++++ b/pkgs/development/python-modules/habluetooth/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "dbus-fast";
--  version = "2.33.0";
-+  version = "2.44.1";
+   pname = "habluetooth";
+-  version = "3.25.0";
++  version = "3.38.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.11";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
      owner = "Bluetooth-Devices";
-     repo = "dbus-fast";
+     repo = "habluetooth";
      tag = "v${version}";
--    hash = "sha256-U6NAEhoEcphAuvaAA2en4Ka4yFHiKPINl5CvtxE7FaI=";
-+    hash = "sha256-r9F/3H/Bagi9QJHZDEsa80dglVE9vS1f9Cqt7CZWn8Y=";
+-    hash = "sha256-+3AcxRkTU61MuUGL+dc6ETn3poDatHGr6hWN9b+cVc8=";
++    hash = "sha256-eqsWm5g/D94NgoBbfh3uudcUOs4aekg4nHw2fODtTOA=";
    };
  
-   # The project can build both an optimized cython version and an unoptimized
+   build-system = [

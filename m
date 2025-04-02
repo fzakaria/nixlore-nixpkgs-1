@@ -1,15 +1,27 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: darwin.linux-builder: Does not start on macOS 15.2
-Date: Tue, 01 Apr 2025 06:03:23 +0000
-Message-ID: <375907.c2768186218@nixpkgs.nixlore.dev>
-In-Reply-To: <375907@nixpkgs.nixlore.dev>
-References: <375907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rundeck: init
+Date: Wed, 02 Apr 2025 08:22:56 +0000
+Message-ID: <375846.rc2024324620@nixpkgs.nixlore.dev>
+In-Reply-To: <375846.rc1979813074@nixpkgs.nixlore.dev>
+References: <375846@nixpkgs.nixlore.dev> <375846.rc1979813074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/375907#issuecomment-2768186218
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r2024324620
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream has released version 9.2.3, which includes this patch. This issue can be closed once #394698 is merged.
+> diff --git a/nixos/modules/services/web-apps/rundeck.nix b/nixos/modules/services/web-apps/rundeck.nix
+> @@ -0,0 +1,550 @@
+> [...]
+> +              ${pkgs.libuuid}/bin/uuidgen > "$UUID_FILE"
+> +              chmod 640 "$UUID_FILE"
+> +              chown ${cfg.user}:${cfg.group} "$UUID_FILE"
+> +            fi
+> +
+> +            # Generate SSH
+> +            if [ ! -f ${cfg.dataDir}/.ssh/id_rsa ]; then
+> +              ${pkgs.openssh}/bin/ssh-keygen -t rsa -b 4096 -N "" -f ${cfg.dataDir}/.ssh/id_rsa
+
+Fixed

@@ -1,15 +1,27 @@
-From: "brian14708" <brian14708@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-init: python specify dependencies package as arguments
-Date: Wed, 02 Apr 2025 08:21:29 +0000
-Message-ID: <395366.c2771776991@nixpkgs.nixlore.dev>
-In-Reply-To: <395366@nixpkgs.nixlore.dev>
-References: <395366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.395 -> 3.2.396
+Date: Wed, 02 Apr 2025 08:22:07 +0000
+Message-ID: <395397.c2771778877@nixpkgs.nixlore.dev>
+In-Reply-To: <395397@nixpkgs.nixlore.dev>
+References: <395397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395366#issuecomment-2771776991
-X-GitHub-Login: brian14708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395397#issuecomment-2771778877
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395397`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- checkov
+- checkov.dist

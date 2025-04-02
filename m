@@ -1,35 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "cole-h" <cole-h@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eza: 0.20.24 -> 0.21.0
-Date: Wed, 02 Apr 2025 19:15:44 +0000
-Message-ID: <395483.c2773476125@nixpkgs.nixlore.dev>
-In-Reply-To: <395483@nixpkgs.nixlore.dev>
-References: <395483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] flake: fix `nix flake check --all-systems --no-build` again
+Date: Wed, 02 Apr 2025 19:16:27 +0000
+Message-ID: <395520.c2773478187@nixpkgs.nixlore.dev>
+In-Reply-To: <395520@nixpkgs.nixlore.dev>
+References: <395520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395483#issuecomment-2773476125
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395520#issuecomment-2773478187
+X-GitHub-Login: cole-h
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395483`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- eza
-- eza.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- eza
-- eza.man
+Gonna revert this so CI can pass in the meantime, then I'll make https://github.com/NixOS/nixpkgs/pull/395558 my comprehensive fix (I actually missed something somehow... :grimacing: )

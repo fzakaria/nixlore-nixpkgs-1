@@ -1,50 +1,161 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gitlint: move to by-name, cleanup, fix
-Date: Wed, 02 Apr 2025 13:23:39 +0000
-Message-ID: <395485@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gitlint: move to by-name
+Date: Wed, 02 Apr 2025 13:23:40 +0000
+Message-ID: <395485.patch.a3d845106efa@nixpkgs.nixlore.dev>
+In-Reply-To: <395485@nixpkgs.nixlore.dev>
+References: <395485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395485
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395485/commits/a3d845106efa21af90308b6024cced80fb142bc7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **gitlint: move to by-name**
-- **gitlint: fix and cleanup**
-
-cc @ethancedwards8 @fabaff @matthiasbeyer
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../version-management/gitlint/default.nix    | 57 -------------------
+ pkgs/by-name/gi/gitlint/package.nix           | 57 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 57 insertions(+), 59 deletions(-)
+ delete mode 100644 pkgs/applications/version-management/gitlint/default.nix
+ create mode 100644 pkgs/by-name/gi/gitlint/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395485
-base-commit: 34c0cc106d1ec5ae8dff1a516759531c1ed93015
+diff --git a/pkgs/applications/version-management/gitlint/default.nix b/pkgs/applications/version-management/gitlint/default.nix
+deleted file mode 100644
+index a23e4476d90e..000000000000
+--- a/pkgs/applications/version-management/gitlint/default.nix
++++ /dev/null
+@@ -1,57 +0,0 @@
+-{
+-  lib,
+-  buildPythonApplication,
+-  fetchFromGitHub,
+-  gitMinimal,
+-  python3,
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "gitlint";
+-  version = "0.19.1";
+-  format = "pyproject";
+-
+-  src = fetchFromGitHub {
+-    owner = "jorisroovers";
+-    repo = "gitlint";
+-    tag = "v${version}";
+-    hash = "sha256-4SGkkC4LjZXTDXwK6jMOIKXR1qX76CasOwSqv8XUrjs=";
+-  };
+-
+-  # Upstream split the project into gitlint and gitlint-core to
+-  # simplify the dependency handling
+-  sourceRoot = "${src.name}/gitlint-core";
+-
+-  nativeBuildInputs = with python3.pkgs; [
+-    hatch-vcs
+-    hatchling
+-  ];
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    arrow
+-    click
+-    sh
+-  ];
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    gitMinimal
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [
+-    "gitlint"
+-  ];
+-
+-  meta = with lib; {
+-    description = "Linting for your git commit messages";
+-    homepage = "https://jorisroovers.com/gitlint/";
+-    changelog = "https://github.com/jorisroovers/gitlint/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
+-      ethancedwards8
+-      fab
+-      matthiasbeyer
+-    ];
+-    mainProgram = "gitlint";
+-  };
+-}
+diff --git a/pkgs/by-name/gi/gitlint/package.nix b/pkgs/by-name/gi/gitlint/package.nix
+new file mode 100644
+index 000000000000..a23e4476d90e
+--- /dev/null
++++ b/pkgs/by-name/gi/gitlint/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildPythonApplication,
++  fetchFromGitHub,
++  gitMinimal,
++  python3,
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "gitlint";
++  version = "0.19.1";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "jorisroovers";
++    repo = "gitlint";
++    tag = "v${version}";
++    hash = "sha256-4SGkkC4LjZXTDXwK6jMOIKXR1qX76CasOwSqv8XUrjs=";
++  };
++
++  # Upstream split the project into gitlint and gitlint-core to
++  # simplify the dependency handling
++  sourceRoot = "${src.name}/gitlint-core";
++
++  nativeBuildInputs = with python3.pkgs; [
++    hatch-vcs
++    hatchling
++  ];
++
++  propagatedBuildInputs = with python3.pkgs; [
++    arrow
++    click
++    sh
++  ];
++
++  nativeCheckInputs = with python3.pkgs; [
++    gitMinimal
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [
++    "gitlint"
++  ];
++
++  meta = with lib; {
++    description = "Linting for your git commit messages";
++    homepage = "https://jorisroovers.com/gitlint/";
++    changelog = "https://github.com/jorisroovers/gitlint/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [
++      ethancedwards8
++      fab
++      matthiasbeyer
++    ];
++    mainProgram = "gitlint";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b6f0798ba1e4..01cee5c744ab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1385,8 +1385,6 @@ with pkgs;
+     pythonPackages = python3Packages;
+   };
+ 
+-  gitlint = python3Packages.callPackage ../applications/version-management/gitlint { };
+-
+   gitmux = callPackage ../applications/version-management/gitmux { };
+ 
+   gittyup = libsForQt5.callPackage ../applications/version-management/gittyup { };

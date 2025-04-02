@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Wed, 02 Apr 2025 15:27:32 +0000
-Message-ID: <391520.rc2025082829@nixpkgs.nixlore.dev>
-In-Reply-To: <391520.patch.a709b70b896d@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev> <391520.patch.a709b70b896d@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 15:29:10 +0000
+Message-ID: <391520.rc2025085556@nixpkgs.nixlore.dev>
+In-Reply-To: <391520.rc2025082829@nixpkgs.nixlore.dev>
+References: <391520@nixpkgs.nixlore.dev> <391520.rc2025082829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#discussion_r2025082829
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#discussion_r2025085556
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        test_result = sub.run(
 > +            [bins["tree-sitter"], "test"],
 
-Shouldn't we do such checks in `checkPhase`?
+We do above https://github.com/NixOS/nixpkgs/pull/391520/files#diff-9864f57536a58149343f51f3cf58a239e47aa779966cff69917a8675df44eaa3R46-R52

@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amberol: 2024.2 -> 2025.1
-Date: Wed, 02 Apr 2025 09:20:55 +0000
-Message-ID: <394952.c2771957076@nixpkgs.nixlore.dev>
-In-Reply-To: <394952@nixpkgs.nixlore.dev>
-References: <394952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] open-policy-agent: skip tests that require network, enable __darwinAllowLocalNetworking
+Date: Wed, 02 Apr 2025 09:21:30 +0000
+Message-ID: <394921.rc2024439035@nixpkgs.nixlore.dev>
+In-Reply-To: <394921.rc2021070513@nixpkgs.nixlore.dev>
+References: <394921@nixpkgs.nixlore.dev> <394921.rc2021070513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394952#issuecomment-2771957076
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394921#discussion_r2024439035
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/op/open-policy-agent/package.nix b/pkgs/by-name/op/open-policy-agent/package.nix
+> @@ -43,9 +43,14 @@ buildGoModule rec {
+> [...]
+>    );
+>  
+> -  checkFlags = lib.optionals (!enableWasmEval) [
+> -    "-skip=TestRegoTargetWasmAndTargetPluginDisablesIndexingTopdownStages"
+> -  ];
+> +  checkFlags =
+> +    [
+> +      # Skip tests that requires network, not available in the nix sandbox
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-394952-to-release-24.11 origin/release-24.11
-cd .worktree/backport-394952-to-release-24.11
-git switch --create backport-394952-to-release-24.11
-git cherry-pick -x 03ae574dbcd82dcdd0d3a6ad4d9720a791c27d11
-```
+Ok!

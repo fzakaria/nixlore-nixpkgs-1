@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c3c: 0.6.6 -> 0.7.0
-Date: Wed, 02 Apr 2025 06:44:54 +0000
-Message-ID: <394608.c2771488924@nixpkgs.nixlore.dev>
-In-Reply-To: <394608@nixpkgs.nixlore.dev>
-References: <394608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
+Date: Wed, 02 Apr 2025 06:45:21 +0000
+Message-ID: <394954.r2734816476@nixpkgs.nixlore.dev>
+In-Reply-To: <394954@nixpkgs.nixlore.dev>
+References: <394954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394608#issuecomment-2771488924
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#pullrequestreview-2734816476
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes. The `Eval` checks are critical and prevent merging.
+Approved.
+
+LGTM! Good job
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kddockwidgets: 2.2.1 -> 2.2.3
-Date: Wed, 02 Apr 2025 13:46:38 +0000
-Message-ID: <395491.patch.6eb097fb52d4@nixpkgs.nixlore.dev>
-In-Reply-To: <395491@nixpkgs.nixlore.dev>
-References: <395491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlint: move to by-name, cleanup, fix
+Date: Wed, 02 Apr 2025 13:47:01 +0000
+Message-ID: <395485.merged.1743601621@nixpkgs.nixlore.dev>
+In-Reply-To: <395485@nixpkgs.nixlore.dev>
+References: <395485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395491/commits/6eb097fb52d449666671725e540f26507fc1a01e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395485
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/kddockwidgets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/kddockwidgets/default.nix b/pkgs/development/libraries/kddockwidgets/default.nix
-index 23a401804dbb..d9aa3433644d 100644
---- a/pkgs/development/libraries/kddockwidgets/default.nix
-+++ b/pkgs/development/libraries/kddockwidgets/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "KDDockWidgets";
--  version = "2.2.1";
-+  version = "2.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "KDAB";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-DxRySKhQ15OpstjCO6FJ9edV7z8/rECN2+o5T63vFzQ=";
-+    sha256 = "sha256-VDLHED/QKxccZ18WEPV7GPdr3v7VaizDa5sZq7ei5+g=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Merged into master as ffd520efcd33e56f5cf3fb4bd71ecad690a14fa2.

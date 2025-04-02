@@ -1,29 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.swh-export: init at 1.8.0
-Date: Wed, 02 Apr 2025 20:07:41 +0000
-Message-ID: <395541.rc2025509475@nixpkgs.nixlore.dev>
-In-Reply-To: <395541.patch.48ff1824abfa@nixpkgs.nixlore.dev>
-References: <395541@nixpkgs.nixlore.dev> <395541.patch.48ff1824abfa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdigidocpp: drop xercesc and xsd, drop xsd entirely
+Date: Wed, 02 Apr 2025 20:11:32 +0000
+Message-ID: <395543.c2773615073@nixpkgs.nixlore.dev>
+In-Reply-To: <395543@nixpkgs.nixlore.dev>
+References: <395543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395541#discussion_r2025509475
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395543#issuecomment-2773615073
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apache-orc/package.nix b/pkgs/by-name/ap/apache-orc/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    owner = "apache";
-> +    repo = "orc";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-Ib02mIUQaLEVwIBv5xdKDyX+FeI8vhh9+5hM7miKwHo=";
-> +  };
-> +
-> +  patches = [
-> +    # Patch that add 2 missing imports in source files
-
-```suggestion
-    # Patch that adds 2 missing imports in source files
-```
+FWIW `xsd` does get active upstream releases (including one from this year), but they changed build system to `build2` and split it into a bunch of packages and I couldn’t for the life of me get it to build – some issue with `build2`’s `libpkgconf` integration and our build environment. It’s one of the very few things keeping GCC 9 around so I’d be happy to see it updated or dropped.

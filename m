@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests.docker{rootless,registry,tools-overlay,tools-cross}: migrate to runTest
-Date: Wed, 02 Apr 2025 22:29:39 +0000
-Message-ID: <395516.merged.1743632979@nixpkgs.nixlore.dev>
-In-Reply-To: <395516@nixpkgs.nixlore.dev>
-References: <395516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.django_5: 5.1.7 -> 5.1.8
+Date: Wed, 02 Apr 2025 22:32:28 +0000
+Message-ID: <395539.merged.1743633148@nixpkgs.nixlore.dev>
+In-Reply-To: <395539@nixpkgs.nixlore.dev>
+References: <395539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395516
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395539
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 39feb5ab8b6eba1619ad2c5ec8184d55ddd40c0f.
+Merged into master as c5eedb98f939b5c9a4225134566b722a63e2df15.

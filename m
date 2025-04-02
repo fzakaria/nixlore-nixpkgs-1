@@ -1,13 +1,13 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go: write down toolchain/builder upgrade policy; introduce go_latest/buildGoLatestModule
-Date: Wed, 02 Apr 2025 13:22:41 +0000
-Message-ID: <384229.rc2024821853@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 13:41:41 +0000
+Message-ID: <384229.rc2024857499@nixpkgs.nixlore.dev>
 In-Reply-To: <384229.rc2024805855@nixpkgs.nixlore.dev>
 References: <384229@nixpkgs.nixlore.dev> <384229.rc2024805855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384229#discussion_r2024821853
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384229#discussion_r2024857499
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +If `gopls` is compiled for Go 1.23, it won't work for projects that require Go 1.24.
 > +We name packages that must be built with the latest toolchain to work as expected `toolchain-latest`.
 
-Thanks for coming back to this. I think the confusion here is that you expect some kind of _explicit_ expression of a package _set_, but what is actually meant here is an implicit notation/naming of a number of packages that require go_latest to work properly, nothing more. This is just for the sake of being able to talk about these packages and not represented on the nix level in any way.
+Oh, so it's like
 
-Maybe it is all in all more confusing to introduce these in such a formal way, and I should just skip on it.
+> **Definition(a "toolchain-latest" package)** ...is a package that can only be built against the latest toolchain?
 
-Also, I note that `set` is used at the beginning of the paragraph, which suggests it is an nix attribute set, but it isn't. I removed the word `set` from the last sentence in my fixup but overlooked it at the beginning.
+or
+
+> **Definition.** We call a package **"toolchain-latest"** if ...

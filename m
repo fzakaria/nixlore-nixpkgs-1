@@ -1,65 +1,25 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GoldsteinE" <GoldsteinE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.inline-snapshot: 0.20.5 -> 0.21.3
-Date: Wed, 02 Apr 2025 19:42:00 +0000
-Message-ID: <395578.patch.a8dd816e19f6@nixpkgs.nixlore.dev>
-In-Reply-To: <395578@nixpkgs.nixlore.dev>
-References: <395578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.7.2 -> 0.8.2
+Date: Wed, 02 Apr 2025 19:43:52 +0000
+Message-ID: <395559.c2773561413@nixpkgs.nixlore.dev>
+In-Reply-To: <395559@nixpkgs.nixlore.dev>
+References: <395559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395578/commits/a8dd816e19f64caf98e9ff6282363be0fc57ac7a
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395559#issuecomment-2773561413
+X-GitHub-Login: GoldsteinE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/15r10nk/inline-snapshot/blob/0.21.3/CHANGELOG.md
----
- .../development/python-modules/inline-snapshot/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+##### Reviewed points
 
-diff --git a/pkgs/development/python-modules/inline-snapshot/default.nix b/pkgs/development/python-modules/inline-snapshot/default.nix
-index 03f450d6dd10..82f9f6ef8990 100644
---- a/pkgs/development/python-modules/inline-snapshot/default.nix
-+++ b/pkgs/development/python-modules/inline-snapshot/default.nix
-@@ -13,6 +13,7 @@
-   pydantic,
-   pyright,
-   pytest-freezer,
-+  pytest-mock,
-   pytest-subtests,
-   pytest-xdist,
-   pytestCheckHook,
-@@ -26,7 +27,7 @@
- 
- buildPythonPackage rec {
-   pname = "inline-snapshot";
--  version = "0.20.5";
-+  version = "0.21.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -35,7 +36,7 @@ buildPythonPackage rec {
-     owner = "15r10nk";
-     repo = "inline-snapshot";
-     tag = version;
--    hash = "sha256-hIOavNdD2SaYuvG1rdlIkVRALjaJDfXkanrlF9TcPo0=";
-+    hash = "sha256-ll2wSSTr2QEUXE5liYw+JhcYsTEcJCWWTFXRagd6fCw=";
-   };
- 
-   build-system = [ hatchling ];
-@@ -61,6 +62,7 @@ buildPythonPackage rec {
-     pydantic
-     pyright
-     pytest-freezer
-+    pytest-mock
-     pytest-subtests
-     pytest-xdist
-     pytestCheckHook
-@@ -72,7 +74,6 @@ buildPythonPackage rec {
-   disabledTestPaths = [
-     # Tests don't play nice with pytest-xdist
-     "tests/test_typing.py"
--    "tests/test_formating.py"
-   ];
- 
-   meta = with lib; {
+- [x] package name fits guidelines
+- [x] package version fits guidelines
+- [x] package builds on x86_64-linux
+- [x] executables tested on x86_64-linux
+- [x] PR contains no new patches
+
+##### Possible improvements
+
+- `jjui --version` shows `(devel)` instead of the version number. This was already the case in master, but it probably should be fixed. (No idea if this can be easily fixed though, it seems like the problem might be coming from `buildGoModule`?)

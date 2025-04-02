@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kiria-moe" <kiria-moe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.duo-client: 5.4.0 -> 5.5.0
-Date: Wed, 02 Apr 2025 11:12:03 +0000
-Message-ID: <395452.patch.31d3df329165@nixpkgs.nixlore.dev>
-In-Reply-To: <395452@nixpkgs.nixlore.dev>
-References: <395452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trojan-go: fix functionalities
+Date: Wed, 02 Apr 2025 11:19:28 +0000
+Message-ID: <395140.rc2024620622@nixpkgs.nixlore.dev>
+In-Reply-To: <395140.rc2023682933@nixpkgs.nixlore.dev>
+References: <395140@nixpkgs.nixlore.dev> <395140.rc2023682933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395452/commits/31d3df3291651626f01e20dd2d7b44d09c2ec133
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395140#discussion_r2024620622
+X-GitHub-Login: kiria-moe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/duo-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/tr/trojan-go/package.nix b/pkgs/by-name/tr/trojan-go/package.nix
+> @@ -14,11 +14,28 @@ buildGoModule rec {
+> [...]
+>  
+>    vendorHash = "sha256-c6H/8/dmCWasFKVR15U/kty4AzQAqmiL/VLKrPtH+s4=";
+>  
+> +  ldflags = [
+> +    "-X github.com/p4gefau1t/trojan-go/constant.Version=v${version}"
+> +    "-X github.com/p4gefau1t/trojan-go/constant.Commit=${
+> +      lib.commitIdFromGitRepo ((builtins.toString src) + "/.git")
+> +    }"
 
-diff --git a/pkgs/development/python-modules/duo-client/default.nix b/pkgs/development/python-modules/duo-client/default.nix
-index bc095ea4039b..f07516f642ba 100644
---- a/pkgs/development/python-modules/duo-client/default.nix
-+++ b/pkgs/development/python-modules/duo-client/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "duo-client";
--  version = "5.4.0";
-+  version = "5.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "duosecurity";
-     repo = "duo_client_python";
-     tag = version;
--    hash = "sha256-CZfB40TMTNhs2sGPVobcs3poSsYJ03qDjVoADlvLi88=";
-+    hash = "sha256-5ZPs2099G9oBbDpComNDP3c4B0NjWirBMZY4orO9YfA=";
-   };
- 
-   postPatch = ''
+I found https://discourse.nixos.org/t/keep-git-folder-in-when-fetching-a-git-repo/8590/2 and https://github.com/NixOS/nixpkgs/issues/8567 when I'm trying reproducing the same result in the github actions. These two threads said that `leaveDotGit=true` in `fetchgit` is not reproducible yet. It seems that we have to set the commit id to `v${version}` if that's what you meant.

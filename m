@@ -1,15 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdigidocpp: drop xercesc and xsd, drop xsd entirely
-Date: Wed, 02 Apr 2025 20:11:32 +0000
-Message-ID: <395543.c2773615073@nixpkgs.nixlore.dev>
-In-Reply-To: <395543@nixpkgs.nixlore.dev>
-References: <395543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openvpn: 2.6.13 -> 2.6.14
+Date: Wed, 02 Apr 2025 20:15:25 +0000
+Message-ID: <395526.c2773622485@nixpkgs.nixlore.dev>
+In-Reply-To: <395526@nixpkgs.nixlore.dev>
+References: <395526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395543#issuecomment-2773615073
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395526#issuecomment-2773622485
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW `xsd` does get active upstream releases (including one from this year), but they changed build system to `build2` and split it into a bunch of packages and I couldn’t for the life of me get it to build – some issue with `build2`’s `libpkgconf` integration and our build environment. It’s one of the very few things keeping GCC 9 around so I’d be happy to see it updated or dropped.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395526 --package nixosTests.initrd-network-openvpn --package nixosTests.systemd-initrd-networkd-openvpn`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.initrd-network-openvpn
+- nixosTests.systemd-initrd-networkd-openvpn

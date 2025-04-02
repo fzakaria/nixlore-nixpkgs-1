@@ -1,26 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] code-cursor: fixes
-Date: Wed, 02 Apr 2025 20:41:13 +0000
-Message-ID: <395545.c2773689088@nixpkgs.nixlore.dev>
-In-Reply-To: <395545@nixpkgs.nixlore.dev>
-References: <395545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lexilang: 1.0.5 -> 1.0.6
+Date: Wed, 02 Apr 2025 20:43:04 +0000
+Message-ID: <395546.r2737532477@nixpkgs.nixlore.dev>
+In-Reply-To: <395546@nixpkgs.nixlore.dev>
+References: <395546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395545#issuecomment-2773689088
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395546#pullrequestreview-2737532477
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395545`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- code-cursor
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

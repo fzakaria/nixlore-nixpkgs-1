@@ -1,15 +1,26 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdigidocpp: drop xercesc and xsd, drop xsd entirely
-Date: Wed, 02 Apr 2025 20:40:58 +0000
-Message-ID: <395543.c2773688626@nixpkgs.nixlore.dev>
-In-Reply-To: <395543@nixpkgs.nixlore.dev>
-References: <395543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] code-cursor: fixes
+Date: Wed, 02 Apr 2025 20:41:13 +0000
+Message-ID: <395545.c2773689088@nixpkgs.nixlore.dev>
+In-Reply-To: <395545@nixpkgs.nixlore.dev>
+References: <395545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395543#issuecomment-2773688626
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395545#issuecomment-2773689088
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I updated the commit message and throw message, PTAL.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395545`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- code-cursor

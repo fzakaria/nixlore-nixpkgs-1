@@ -1,64 +1,27 @@
-From: "tobiasbaehr" <tobiasbaehr@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrazer-daemon: 3.9.0 -> 3.10.1
-Date: Tue, 01 Apr 2025 22:26:18 +0000
-Message-ID: <384992.c2770822910@nixpkgs.nixlore.dev>
-In-Reply-To: <384992@nixpkgs.nixlore.dev>
-References: <384992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/movim: H2O support, H2O + Ejabberd + `runTest`
+Date: Wed, 02 Apr 2025 08:41:57 +0000
+Message-ID: <385040.rc2024357640@nixpkgs.nixlore.dev>
+In-Reply-To: <385040.patch.585b1bbffa5c@nixpkgs.nixlore.dev>
+References: <385040@nixpkgs.nixlore.dev> <385040.patch.585b1bbffa5c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384992#issuecomment-2770822910
-X-GitHub-Login: tobiasbaehr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385040#discussion_r2024357640
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -786,14 +786,12 @@ in
+> [...]
+> -  movim = discoverTests (import ./web-apps/movim { inherit handleTestOn; });
+> +  movim = import ./web-apps/movim { inherit recurseIntoAttrs runTest; };
+>    mpd = handleTest ./mpd.nix { };
+>    mpv = handleTest ./mpv.nix { };
+>    mtp = handleTest ./mtp.nix { };
+>    multipass = handleTest ./multipass.nix { };
+>    mumble = handleTest ./mumble.nix { };
+> -  # Fails on aarch64-linux at the PDF creation step - need to debug this on an
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 384992`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- linuxKernel.packages.linux_5_4_hardened.openrazer
-- linuxPackages_5_4_hardened.openrazer
-
-  :white_check_mark: 34 packages built:
-
-- linuxKernel.packages.linux_5_10.openrazer
-- linuxPackages_5_10_hardened.openrazer (linuxKernel.packages.linux_5_10_hardened.openrazer)
-- linuxKernel.packages.linux_5_15.openrazer
-- linuxPackages_5_15_hardened.openrazer (linuxKernel.packages.linux_5_15_hardened.openrazer)
-- linuxKernel.packages.linux_5_4.openrazer
-- linuxKernel.packages.linux_6_1.openrazer
-- linuxPackages.openrazer (linuxKernel.packages.linux_6_12.openrazer)
-- linuxPackages_hardened.openrazer (linuxPackages_6_12_hardened.openrazer)
-- linuxKernel.packages.linux_6_13.openrazer
-- linuxPackages_6_13_hardened.openrazer (linuxKernel.packages.linux_6_13_hardened.openrazer)
-- linuxPackages_latest.openrazer (linuxKernel.packages.linux_6_14.openrazer)
-- linuxPackages_6_1_hardened.openrazer (linuxKernel.packages.linux_6_1_hardened.openrazer)
-- linuxKernel.packages.linux_6_6.openrazer
-- linuxPackages_6_6_hardened.openrazer (linuxKernel.packages.linux_6_6_hardened.openrazer)
-- linuxPackages_ham.openrazer (linuxKernel.packages.linux_ham.openrazer)
-- linuxPackages_latest-libre.openrazer (linuxKernel.packages.linux_latest_libre.openrazer)
-- linuxPackages-libre.openrazer (linuxKernel.packages.linux_libre.openrazer)
-- linuxPackages_lqx.openrazer (linuxKernel.packages.linux_lqx.openrazer)
-- linuxPackages_xanmod.openrazer (linuxKernel.packages.linux_xanmod.openrazer)
-- linuxPackages_xanmod_latest.openrazer (linuxKernel.packages.linux_xanmod_latest.openrazer ,linuxPackages_xanmod_stable.openrazer)
-- linuxPackages_zen.openrazer (linuxKernel.packages.linux_zen.openrazer)
-- openrazer-daemon (python312Packages.openrazer-daemon)
-- openrazer-daemon.dist (python312Packages.openrazer-daemon.dist)
-- openrazer-daemon.man (python312Packages.openrazer-daemon.man)
-- polychromatic
-- python312Packages.openrazer
-- python312Packages.openrazer.dist
-- python313Packages.openrazer
-- python313Packages.openrazer-daemon
-- python313Packages.openrazer-daemon.dist
-- python313Packages.openrazer-daemon.man
-- python313Packages.openrazer.dist
-- razer-cli
-- razer-cli.dist
+you accidentially dropped these comments.

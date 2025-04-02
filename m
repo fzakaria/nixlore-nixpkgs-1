@@ -1,26 +1,22 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] vpkedit: init at 4.4.2
-Date: Wed, 02 Apr 2025 06:11:49 +0000
-Message-ID: <391455.c2771433844@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 06:20:50 +0000
+Message-ID: <391455.r2734773131@nixpkgs.nixlore.dev>
 In-Reply-To: <391455@nixpkgs.nixlore.dev>
 References: <391455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391455#issuecomment-2771433844
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391455#pullrequestreview-2734773131
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+All good! Thank you for your patience @SeraphimRP !
+I have just force-pushed minor changes so that we could avoid yet another review round.
 
-Command: `nixpkgs-review pr 391455`
+Good job :)
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vpkedit
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

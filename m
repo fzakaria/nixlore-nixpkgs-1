@@ -1,17 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdigidocpp: drop xercesc and xsd, drop xsd entirely
-Date: Wed, 02 Apr 2025 20:31:35 +0000
-Message-ID: <395543.c2773663910@nixpkgs.nixlore.dev>
-In-Reply-To: <395543@nixpkgs.nixlore.dev>
-References: <395543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.duo-client: 5.4.0 -> 5.5.0
+Date: Wed, 02 Apr 2025 20:31:37 +0000
+Message-ID: <395452.r2737505439@nixpkgs.nixlore.dev>
+In-Reply-To: <395452@nixpkgs.nixlore.dev>
+References: <395452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395543#issuecomment-2773663910
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395452#pullrequestreview-2737505439
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> FWIW `xsd` does get active upstream releases (including one from this year), but they changed build system to `build2` and split it into a bunch of packages and I couldn’t for the life of me get it to build – some issue with `build2`’s `libpkgconf` integration and our build environment. It’s one of the very few things keeping GCC 9 around so I’d be happy to see it updated or dropped.
+Approved.
 
-Ok, so we update the commit messages and wordings a bit, and then this is good to go?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

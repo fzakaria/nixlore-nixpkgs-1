@@ -1,47 +1,125 @@
-From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
+From: "Rishabh" <40533251+Rishabh5321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] new package: better-control 5.8
-Date: Wed, 02 Apr 2025 15:06:57 +0000
-Message-ID: <395512@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] Added Pkgs for Better-control
+Date: Wed, 02 Apr 2025 15:06:58 +0000
+Message-ID: <395512.patch.15dc8c31088e@nixpkgs.nixlore.dev>
+In-Reply-To: <395512@nixpkgs.nixlore.dev>
+References: <395512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395512/commits/15dc8c31088e9330ec600d684b2bc596be5caa9f
 X-GitHub-Login: Rishabh5321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Addition of better-control app a brand new control panel app
-https://github.com/quantumvoid0/better-control
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/be/better-control/package.nix | 100 +++++++++++++++++++++
+ 1 file changed, 100 insertions(+)
+ create mode 100644 pkgs/by-name/be/better-control/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395512
-base-commit: 50bfb2f2f8aadf0c32e892cd6e9a66eb16351bdf
+diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
+new file mode 100644
+index 000000000000..7be1c1ac8d00
+--- /dev/null
++++ b/pkgs/by-name/be/better-control/package.nix
+@@ -0,0 +1,100 @@
++{ lib
++, stdenv
++, fetchzip
++, gtk3
++, networkmanager
++, bluez
++, pipewire
++, brightnessctl
++, python3
++, power-profiles-daemon
++, gammastep
++, libpulseaudio
++, pulseaudio
++, pkg-config
++, wrapGAppsHook
++, makeWrapper
++, desktop-file-utils
++, python3Packages
++}:
++
++stdenv.mkDerivation rec {
++  pname = "better-control";
++  version = "5.8";
++
++  src = fetchzip {
++    url = "https://github.com/quantumvoid0/better-control/archive/refs/tags/${version}.zip";
++    sha256 = "1kijpnkyjvvjyvkk30h0x6n37jr77w14gi5ccasvcj0vlvngdm0m";
++  };
++
++  buildInputs = [
++    gtk3
++    networkmanager
++    bluez
++    pipewire
++    brightnessctl
++    python3
++    python3Packages.pygobject3
++    python3Packages.dbus-python
++    python3Packages.pydbus
++    python3Packages.psutil
++    power-profiles-daemon
++    python3Packages.qrcode
++    python3Packages.requests
++    python3Packages.pillow
++    python3Packages.pycairo
++    gammastep
++    libpulseaudio
++    pulseaudio
++  ];
++
++  nativeBuildInputs = [ pkg-config wrapGAppsHook makeWrapper desktop-file-utils ];
++
++  dontBuild = true;
++  sourceRoot = "source/";
++
++  installPhase = ''
++    mkdir -p $out/bin $out/share/better-control $out/share/applications
++    cp -r src/* $out/share/better-control/
++    cat > $out/bin/better-control << EOF
++    #!/bin/sh
++    exec python3 $out/share/better-control/better_control.py "\$@"
++    EOF
++    chmod +x $out/bin/better-control
++
++    cat > $out/share/applications/better-control.desktop << EOF
++    [Desktop Entry]
++    Type=Application
++    Name=Control Center
++    GenericName=Control Center
++    Comment=Fast & feature-rich control center
++    TryExec=better-control
++    StartupNotify=true
++    Exec=$out/bin/better-control
++    Icon=settings
++    Categories=System;Control;Settings;
++    EOF
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/better-control \
++      --prefix PATH : ${lib.makeBinPath [
++        python3 brightnessctl networkmanager bluez pipewire power-profiles-daemon
++        gammastep libpulseaudio pulseaudio
++      ]} \
++      --prefix GI_TYPELIB_PATH : "${lib.makeSearchPath "lib/girepository-1.0" [
++        gtk3 python3Packages.pygobject3
++      ]}" \
++      --set PYTHONPATH "$PYTHONPATH:${python3Packages.pygobject3}/${python3.sitePackages}" \
++      --set DBUS_SYSTEM_BUS_ADDRESS "unix:path=/run/dbus/system_bus_socket"
++  '';
++
++  meta = with lib; {
++    description = "A system control panel utility";
++    homepage = "https://github.com/quantumvoid0/better-control";
++    license = licenses.gpl3Only;
++    platforms = platforms.linux;
++    mainProgram = "better-control";
++    maintainers = with maintainers; [ quantumvoid nekrooo ];
++  };
++}

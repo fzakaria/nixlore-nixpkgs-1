@@ -1,23 +1,27 @@
-From: "gmodena" <gmodena@users.noreply.github.com>
+From: "in-a-dil-emma" <in-a-dil-emma@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] Flatpak: NixOS-integrated Flatpak package management
-Date: Wed, 02 Apr 2025 09:02:41 +0000
-Message-ID: <347605.c2771904743@nixpkgs.nixlore.dev>
-In-Reply-To: <347605@nixpkgs.nixlore.dev>
-References: <347605@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 09:22:40 +0000
+Message-ID: <347605.rc2024441089@nixpkgs.nixlore.dev>
+In-Reply-To: <347605.rc2022895885@nixpkgs.nixlore.dev>
+References: <347605@nixpkgs.nixlore.dev> <347605.rc2022895885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347605#issuecomment-2771904743
-X-GitHub-Login: gmodena
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347605#discussion_r2024441089
+X-GitHub-Login: in-a-dil-emma
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> CC @in-a-dil-emma @gmodena if they want to chime in.
+> diff --git a/nixos/modules/services/desktops/flatpak.nix b/nixos/modules/services/desktops/flatpak.nix
+> @@ -22,12 +62,73 @@ in
+> [...]
+> +        );
+> +        default = null;
+> +        example = {
+> +          name = "flathub";
+> +          url = "https://flathub.org/repo/flathub.flatpakrepo";
+> +        };
+> +        description = "Flatpak remote to add. If null, no remote will be added automatically.";
+> +      };
 
-This looks like a  great effort!
- 
-However, I’d like to understand the governance and decision-making process for adding this capability. I see a risk of introducing a non-trivial maintenance burden by providing an alternative packaging system inside `nixpkgs`.
-
-If you decide to go down this route, what capabilities do you plan to implement? Installing and updating apps are part of the lifecycle, but other aspects might not be as straightforward (e.g., installing from flatpakref and bundles). Do you plan to manage overrides? 
-
-Have you considered upstreaming either [nix-flatpak](https://github.com/gmodena/nix-flatpak) (disclaimer: I'm the author/maintainer) or [declarative-flatpak](https://github.com/in-a-dil-emma/declarative-flatpak) instead of re-implementing from scratch? Both offer a number of features that you'd eventually end up reimplementing here. There's a risk IMHO of fragmentation of what's offered in-and-out tree.
+I suggest using an attrset to declare remotes. IIRC flatpak cannot have duplicate remote names.

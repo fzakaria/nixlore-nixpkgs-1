@@ -1,15 +1,23 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "juuyokka" <juuyokka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vcv-rack 2.6.0: Fails to launch with segfault
-Date: Wed, 02 Apr 2025 19:45:57 +0000
-Message-ID: <393113.c2773565502@nixpkgs.nixlore.dev>
-In-Reply-To: <393113@nixpkgs.nixlore.dev>
-References: <393113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] emacs-macport: 29.4 -> 30.1
+Date: Wed, 02 Apr 2025 20:26:33 +0000
+Message-ID: <393512.rc2025544304@nixpkgs.nixlore.dev>
+In-Reply-To: <393512.rc2020332891@nixpkgs.nixlore.dev>
+References: <393512@nixpkgs.nixlore.dev> <393512.rc2020332891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393113#issuecomment-2773565502
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393512#discussion_r2025544304
+X-GitHub-Login: juuyokka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm able to build and run Rack 2.6.3 on x86_64-linux from #332358 with NixOS 24.11. No text is shown in the menus and dialogs, so probably a font rendering issue, but also creating a new patch just leaves the whole VCV Rack empty.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -12847,11 +12847,10 @@ with pkgs;
+>      emacs30-nox
+>      emacs30-pgtk
+>  
+> -    emacs28-macport
+> -    emacs29-macport
+
+I added aliases, but I'm not sure exactly where to add it to release notes.

@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.evosax: 0.1.6 -> 0.2.0
-Date: Wed, 02 Apr 2025 06:30:41 +0000
-Message-ID: <395323.r2734789707@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 06:33:16 +0000
+Message-ID: <395323.merged.1743575596@nixpkgs.nixlore.dev>
 In-Reply-To: <395323@nixpkgs.nixlore.dev>
 References: <395323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395323#pullrequestreview-2734789707
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395323
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merged into master as 56f90ebe3ed7fa33081743f29884cda5b0ee7a62.

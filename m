@@ -1,47 +1,57 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/lib/test-driver: add wait_for_unit_active_state function
-Date: Wed, 02 Apr 2025 23:46:37 +0000
-Message-ID: <395622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/lib/test-driver: add wait_for_unit_active_state function
+Date: Wed, 02 Apr 2025 23:46:38 +0000
+Message-ID: <395622.patch.f3f9e4a77090@nixpkgs.nixlore.dev>
+In-Reply-To: <395622@nixpkgs.nixlore.dev>
+References: <395622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395622/commits/f3f9e4a770900b55a8d57043fb170afa40d05e9b
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait for a systemd unit to get into the given state. More generic version of `wait_for_unit` which only waits for the `"active"` state and throws on the `"failed"` and `"inactive"` state. This is useful to assert that a unit failed for example.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Wait for a systemd unit to get into the given state.
+More generic version of `wait_for_unit` which only waits for the
+`"active"` state and throws on the `"failed"` and `"inactive"` state.
+This is useful to assert that a unit failed for example.
 ---
+ .../test-driver/src/test_driver/machine.py    | 24 +++++++++++++++++++
+ 1 file changed, 24 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395622
-base-commit: 330dc348c0ae8f00c42f15dfb31ab0bb17190735
+diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
+index cba386ae86b4..d03651c20ae6 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine.py
++++ b/nixos/lib/test-driver/src/test_driver/machine.py
+@@ -397,6 +397,30 @@ class Machine:
+         self.monitor.send(message)
+         return self.wait_for_monitor_prompt()
+ 
++    def wait_for_unit_active_state(
++        self, unit: str, desired_state: str, user: str | None = None, timeout: int = 900
++    ) -> None:
++        """
++        Wait for a systemd unit to get into the given state.
++        More generic version of `wait_for_unit` which only waits for the
++        `"active"` state and throws on the `"failed"` and `"inactive"` state.
++        This is useful to assert that a unit failed for example.
++        """
++
++        def check_state(last_try: bool) -> bool:
++            current_state = self.get_unit_property(unit, "ActiveState", user)
++            if last_try and current_state != desired_state:
++                raise Exception(
++                    f'unit "{unit}" reached state "{current_state}", expected "{desired_state}"'
++                )
++            return current_state == desired_state
++
++        with self.nested(
++            f"waiting for unit {unit} to reach state {desired_state}"
++            + (f" with user {user}" if user is not None else "")
++        ):
++            retry(check_state, timeout)
++
+     def wait_for_unit(
+         self, unit: str, user: str | None = None, timeout: int = 900
+     ) -> None:

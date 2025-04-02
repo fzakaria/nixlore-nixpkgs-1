@@ -1,34 +1,48 @@
 From: "gbtb" <37017396+gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nvtopPackages: removed old aliases
-Date: Wed, 02 Apr 2025 09:29:44 +0000
-Message-ID: <395432.patch.d03a8059f0e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nvtopPackages: applied formatting
+Date: Wed, 02 Apr 2025 09:29:45 +0000
+Message-ID: <395432.patch.ff38a754a4bd@nixpkgs.nixlore.dev>
 In-Reply-To: <395432@nixpkgs.nixlore.dev>
 References: <395432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395432/commits/d03a8059f0e79fd78080074fca6b9feea5e161ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395432/commits/ff38a754a4bd6350b49109b0ba77e02eb713c0de
 X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/aliases.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/tools/system/nvtop/build-nvtop.nix | 2 +-
+ pkgs/tools/system/nvtop/default.nix     | 5 ++++-
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 7808fc468fef..6ffaaa3f9ca9 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1241,11 +1241,6 @@ mapAliases {
-   nux = throw "nux has been removed because it has been abandoned for 4 years"; # Added 2025-03-22
-   nvidia-podman = throw "podman should use the Container Device Interface (CDI) instead. See https://web.archive.org/web/20240729183805/https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/install-guide.html#configuring-podman"; # Added 2024-08-02
-   nvidia-thrust = throw "nvidia-thrust has been removed because the project was deprecated; use cudaPackages.cuda_cccl";
--  nvtop = lib.warnOnInstantiate "nvtop has been renamed to nvtopPackages.full" nvtopPackages.full; # Added 2024-02-25
--  nvtop-amd = lib.warnOnInstantiate "nvtop-amd has been renamed to nvtopPackages.amd" nvtopPackages.amd; # Added 2024-02-25
--  nvtop-nvidia = lib.warnOnInstantiate "nvtop-nvidia has been renamed to nvtopPackages.nvidia" nvtopPackages.nvidia; # Added 2024-02-25
--  nvtop-intel = lib.warnOnInstantiate "nvtop-intel has been renamed to nvtopPackages.intel" nvtopPackages.intel; # Added 2024-02-25
--  nvtop-msm = lib.warnOnInstantiate "nvtop-msm has been renamed to nvtopPackages.msm" nvtopPackages.msm; # Added 2024-02-25
- 
-   ### O ###
- 
+diff --git a/pkgs/tools/system/nvtop/build-nvtop.nix b/pkgs/tools/system/nvtop/build-nvtop.nix
+index 8a7aa093df94..c379493e8aee 100644
+--- a/pkgs/tools/system/nvtop/build-nvtop.nix
++++ b/pkgs/tools/system/nvtop/build-nvtop.nix
+@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "PANTHOR_SUPPORT" panthor)
+     (cmakeBool "ASCEND_SUPPORT" ascend)
+     (cmakeBool "V3D_SUPPORT" v3d)
+-    (cmakeBool "TPU_SUPPORT" tpu) #requires libtpuinfo which is not packaged yet
++    (cmakeBool "TPU_SUPPORT" tpu) # requires libtpuinfo which is not packaged yet
+   ];
+   nativeBuildInputs = [
+     cmake
+diff --git a/pkgs/tools/system/nvtop/default.nix b/pkgs/tools/system/nvtop/default.nix
+index a8d9a3ed3029..d9eb3f973dca 100644
+--- a/pkgs/tools/system/nvtop/default.nix
++++ b/pkgs/tools/system/nvtop/default.nix
+@@ -14,7 +14,10 @@ let
+   ];
+   # these GPU families are partially supported upstream, they are also tricky to build in nixpkgs
+   # volunteers with specific hardware needed to build and test these package variants
+-  additionalGPUFamilies = [ "ascend" "tpu" ];
++  additionalGPUFamilies = [
++    "ascend"
++    "tpu"
++  ];
+   defaultSupport = builtins.listToAttrs (
+     # apple can only build on darwin, and it can't build everything else, and vice versa
+     builtins.map (gpu: {

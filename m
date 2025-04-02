@@ -1,15 +1,16 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "BodeDimitri" <BodeDimitri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-slack: init at a9ba2f9249bdc5df69a1349122d1769e7e48c9e1
-Date: Tue, 11 Feb 2025 18:55:27 +0000
-Message-ID: <297221.closed.1739300127@nixpkgs.nixlore.dev>
-In-Reply-To: <297221@nixpkgs.nixlore.dev>
-References: <297221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add nixos/ly module and package update
+Date: Wed, 02 Apr 2025 00:39:19 +0000
+Message-ID: <297434.c2770982265@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297221
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2770982265
+X-GitHub-Login: BodeDimitri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+For those who are still searching for the configs in the configurations.nix
+`services.displayManager.ly.enable = true;`

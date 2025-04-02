@@ -1,10 +1,12 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "Chris Dombroski" <cdombroski@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zwave-js-ui: 9.32.0 -> 10.1.4
-Date: Wed, 02 Apr 2025 13:31:28 +0000
-Message-ID: <395488@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zwave-js-ui: 9.32.0 -> 10.1.4
+Date: Wed, 02 Apr 2025 13:31:29 +0000
+Message-ID: <395488.patch.a73e528f7385@nixpkgs.nixlore.dev>
+In-Reply-To: <395488@nixpkgs.nixlore.dev>
+References: <395488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395488/commits/a73e528f73853e8735972a809f6d3da79e940e55
 X-GitHub-Login: cdombroski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,30 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/zwave-js/zwave-js-ui/compare/refs/tags/v9.32.0...v10.1.4
 
 Changelog: https://github.com/zwave-js/zwave-js-ui/blob/v10.1.4/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/zw/zwave-js-ui/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395488
-base-commit: 3958ae7bb80037da5f41f45cc2ab543b6c0ec805
+diff --git a/pkgs/by-name/zw/zwave-js-ui/package.nix b/pkgs/by-name/zw/zwave-js-ui/package.nix
+index d8dd3c074eb1..75e46d5e9de9 100644
+--- a/pkgs/by-name/zw/zwave-js-ui/package.nix
++++ b/pkgs/by-name/zw/zwave-js-ui/package.nix
+@@ -7,15 +7,15 @@
+ 
+ buildNpmPackage rec {
+   pname = "zwave-js-ui";
+-  version = "9.32.0";
++  version = "10.1.4";
+ 
+   src = fetchFromGitHub {
+     owner = "zwave-js";
+     repo = "zwave-js-ui";
+     tag = "v${version}";
+-    hash = "sha256-DZm3IoLc28YMbwWL6+qHd5BSyRQswRatEvGmwuIzBZM=";
++    hash = "sha256-J0H+iZh7+Y4SXszcTWZJAfqH5KdTbfjDcwIVafQNjF8=";
+   };
+-  npmDepsHash = "sha256-FZ/iStpC5DiNthV42/QAzek261ZUAL1DOEIixVlArZ0=";
++  npmDepsHash = "sha256-RfTBbg3f93+qBZpy6a73lQhDshb/gcHQ9mJqFdHX8Ww=";
+ 
+   passthru.tests.zwave-js-ui = nixosTests.zwave-js-ui;
+ 

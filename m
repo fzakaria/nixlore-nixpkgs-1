@@ -1,15 +1,20 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf: 136.0.4-1 -> 137.0-1
-Date: Wed, 02 Apr 2025 12:34:03 +0000
-Message-ID: <395365.merged.1743597243@nixpkgs.nixlore.dev>
-In-Reply-To: <395365@nixpkgs.nixlore.dev>
-References: <395365@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] librewolf: 136.0.4-1 -> 137.0-1
+Date: Wed, 02 Apr 2025 12:34:38 +0000
+Message-ID: <395464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395365
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395464
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc5f1c11e0a639d1c28a04ac799aa5d995f15b25.
+Bot-based backport to `release-24.11`, triggered by a label in #395365.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395464
+base-commit: 7cf2c5687329d32a55908345383199a2035ada9c

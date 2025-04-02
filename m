@@ -1,41 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 33/41] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.223 -> 0.13.232
-Date: Wed, 02 Apr 2025 23:03:28 +0000
-Message-ID: <395618.patch.85f037169009@nixpkgs.nixlore.dev>
+Subject: [PATCH 34/41] home-assistant-custom-components.emporia_vue: 0.10.1 -> 0.10.2-pre
+Date: Wed, 02 Apr 2025 23:03:29 +0000
+Message-ID: <395618.patch.4127c373e876@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/85f037169009dbdf1bf394cb8761baf8022a317a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/4127c373e8768e5b0759b8a79b59cc58d6b6ad3d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.232/CHANGELOG.md
+https://github.com/magico13/ha-emporia-vue/releases/tag/v0.10.2-pre
 ---
- .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
+ .../home-assistant/custom-components/emporia_vue/package.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-index 1830ed38cbd9..05341b413213 100644
---- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-+++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix b/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
+index c4a1d9893f42..f87b9576fb40 100644
+--- a/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/emporia_vue/package.nix
+@@ -8,13 +8,13 @@
+ buildHomeAssistantComponent rec {
+   owner = "magico13";
+   domain = "emporia_vue";
+-  version = "0.10.1";
++  version = "0.10.2-pre";
  
- buildPythonPackage rec {
-   pname = "pytest-homeassistant-custom-component";
--  version = "0.13.223";
-+  version = "0.13.232";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.12";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "MatthewFlamm";
-     repo = "pytest-homeassistant-custom-component";
-     rev = "refs/tags/${version}";
--    hash = "sha256-mt8byu88r76cVkZlu8LSiInm/jwboauo6YblY2aTulA=";
-+    hash = "sha256-LHdkU89YzILPZFf/EgnCdPCG4tk1s5V7tpDsNtEaAak=";
+   src = fetchFromGitHub {
+     owner = "magico13";
+     repo = "ha-emporia-vue";
+     rev = "v${version}";
+-    hash = "sha256-OfJvln80ek/+4PURk23REhIyUckAEZ+Ybb5rZyKs6h4=";
++    hash = "sha256-mXzgd0dFwnwFCG0+9825uOrYhv2SNuLAOO1Unq6Kw/w=";
    };
  
-   build-system = [ setuptools ];
+   dependencies = [

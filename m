@@ -1,27 +1,17 @@
-From: "Continous" <Continous@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.decora-wifi: init at 1.4
-Date: Wed, 02 Apr 2025 17:30:28 +0000
-Message-ID: <394560.rc2025286262@nixpkgs.nixlore.dev>
-In-Reply-To: <394560.rc2025178433@nixpkgs.nixlore.dev>
-References: <394560@nixpkgs.nixlore.dev> <394560.rc2025178433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixVersions.nix_2_27: init (and refactor _2_26)
+Date: Wed, 02 Apr 2025 17:37:56 +0000
+Message-ID: <394957.c2773271826@nixpkgs.nixlore.dev>
+In-Reply-To: <394957@nixpkgs.nixlore.dev>
+References: <394957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394560#discussion_r2025286262
-X-GitHub-Login: Continous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394957#issuecomment-2773271826
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/decora-wifi/default.nix b/pkgs/development/python-modules/decora-wifi/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "decora_wifi";
-> +  version = "1.4";
-> +  pyproject = true;
-> +
-> +  #No tag in github, so fetchPypi is OK to use.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Issue opened.
+https://discourse.nixos.org/t/nix-2-27-0-released/62003/4

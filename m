@@ -1,43 +1,44 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/41] python313Packages.bellows: 0.43.0 -> 0.44.0
-Date: Wed, 02 Apr 2025 23:03:22 +0000
-Message-ID: <395618.patch.c7a738378549@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/41] python313Packages.zha-quirks: 0.0.134 -> 0.0.136
+Date: Wed, 02 Apr 2025 23:03:23 +0000
+Message-ID: <395618.patch.a61c656b7aa8@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/c7a7383785496dbec8fd4fc43558f996aa025530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/a61c656b7aa86b755196cba080c7a6f3c1e13c79
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/bellows/compare/refs/tags/0.43.0...0.44.0
+Diff: https://github.com/zigpy/zha-device-handlers/compare/refs/tags/0.0.134...0.0.136
 
-Changelog: https://github.com/zigpy/bellows/releases/tag/0.44.0
+Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.135
+           https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.136
 ---
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index 6d5328814ac7..301f22512cf8 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -18,7 +18,7 @@
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index b43705f3b185..3e2f7135a96d 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.43.0";
-+  version = "0.44.0";
+   pname = "zha-quirks";
+-  version = "0.0.134";
++  version = "0.0.136";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.12";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "bellows";
+     repo = "zha-device-handlers";
      tag = version;
--    hash = "sha256-RbhFvoNYR4wHKKbbMKLP4Dsx0pIJnwBOP49waRHg0qk=";
-+    hash = "sha256-9CuZGorTqay09ZHrUDoorYew8vvDV6pyxMuik7/QKJ4=";
+-    hash = "sha256-9h9Fsn15/1fZIiZEyGPIzuyxmGs7L4PyEwH/K2cRSgU=";
++    hash = "sha256-WoLs8/IqKt0rxALmObim+NnaTRq/VAecrkrbirktm+A=";
    };
  
    postPatch = ''

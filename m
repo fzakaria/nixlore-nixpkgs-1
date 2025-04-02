@@ -1,42 +1,90 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/41] python313Packages.bleak-esphome: 2.11.0 -> 2.12.0
-Date: Wed, 02 Apr 2025 23:02:59 +0000
-Message-ID: <395618.patch.2fa444aa928f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/41] python313Packages.hdate: 0.11.1 -> 1.0.3
+Date: Wed, 02 Apr 2025 23:03:00 +0000
+Message-ID: <395618.patch.5e54c8d235b2@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/2fa444aa928fd187706141aecaefa060c8cc0587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/5e54c8d235b2b0cffab8d80db8676ac4079dc6ec
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bluetooth-devices/bleak-esphome/compare/refs/tags/v2.11.0...v2.12.0
+Diff: https://github.com/py-libhdate/py-libhdate/compare/refs/tags/v0.11.1...v1.0.3
 
-Changelog: https://github.com/bluetooth-devices/bleak-esphome/blob/v2.12.0/CHANGELOG.md
+Changelog: https://github.com/py-libhdate/py-libhdate/blob/v1.0.3/CHANGELOG.md
 ---
- pkgs/development/python-modules/bleak-esphome/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/hdate/default.nix          | 30 ++++++++++++-------
+ 1 file changed, 20 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bleak-esphome/default.nix b/pkgs/development/python-modules/bleak-esphome/default.nix
-index 88f21c0273b6..cbf1c6dc8dbf 100644
---- a/pkgs/development/python-modules/bleak-esphome/default.nix
-+++ b/pkgs/development/python-modules/bleak-esphome/default.nix
-@@ -19,14 +19,14 @@
+diff --git a/pkgs/development/python-modules/hdate/default.nix b/pkgs/development/python-modules/hdate/default.nix
+index 689f0c586686..5a91b644479f 100644
+--- a/pkgs/development/python-modules/hdate/default.nix
++++ b/pkgs/development/python-modules/hdate/default.nix
+@@ -3,24 +3,25 @@
+   astral,
+   buildPythonPackage,
+   fetchFromGitHub,
++  hypothesis,
++  num2words,
+   pdm-backend,
++  pytest-timeout,
++  pytest-xdist,
+   pytestCheckHook,
+-  pythonOlder,
+-  pytz,
++  syrupy,
+ }:
  
  buildPythonPackage rec {
-   pname = "bleak-esphome";
--  version = "2.11.0";
-+  version = "2.12.0";
+   pname = "hdate";
+-  version = "0.11.1";
++  version = "1.0.3";
    pyproject = true;
  
+-  disabled = pythonOlder "3.8";
+-
    src = fetchFromGitHub {
-     owner = "bluetooth-devices";
-     repo = "bleak-esphome";
+     owner = "py-libhdate";
+     repo = "py-libhdate";
      tag = "v${version}";
--    hash = "sha256-5APHpb2h//krpgVJs6pOPLapGZFzbFKNjFxDqpNyApQ=";
-+    hash = "sha256-dR4KuaJWrWTVDWY11E/MRF12jCvOlC8c2flDOnkPjxw=";
+-    hash = "sha256-Il20aKOPQi4J4hWQEMEQOnLdBSHCOu214YE6pxeYbfI=";
++    hash = "sha256-J2ZbfzQdQSlnwcygwapDKkvZIx2VrlaaRe244V8Zt5c=";
    };
  
-   postPatch = ''
+   pythonRelaxDeps = [
+@@ -32,11 +33,20 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
+-    astral
+-    pytz
++    num2words
+   ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  optional-dependencies = {
++    astral = [ astral ];
++  };
++
++  nativeCheckInputs = [
++    hypothesis
++    pytest-timeout
++    pytest-xdist
++    pytestCheckHook
++    syrupy
++  ];
+ 
+   pytestFlagsArray = [ "tests" ];
+ 
+@@ -45,7 +55,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python module for Jewish/Hebrew date and Zmanim";
+     homepage = "https://github.com/py-libhdate/py-libhdate";
+-    changelog = "https://github.com/py-libhdate/py-libhdate/releases/tag/v${version}";
++    changelog = "https://github.com/py-libhdate/py-libhdate/blob/${src.tag}/CHANGELOG.md";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ fab ];
+   };

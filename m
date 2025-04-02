@@ -1,15 +1,23 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.swh-export: init at 1.8.0
-Date: Wed, 02 Apr 2025 21:49:36 +0000
-Message-ID: <395541.merged.1743630576@nixpkgs.nixlore.dev>
-In-Reply-To: <395541@nixpkgs.nixlore.dev>
-References: <395541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.collidoscope: cleanup, fix tests in the darwin sandbox
+Date: Wed, 02 Apr 2025 21:51:12 +0000
+Message-ID: <395476.rc2025652564@nixpkgs.nixlore.dev>
+In-Reply-To: <395476.rc2025645636@nixpkgs.nixlore.dev>
+References: <395476@nixpkgs.nixlore.dev> <395476.rc2025645636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395476#discussion_r2025652564
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1cf930441cb78d945de1cc64ed47deea6a33a8d4.
+> diff --git a/pkgs/development/python-modules/collidoscope/default.nix b/pkgs/development/python-modules/collidoscope/default.nix
+> @@ -37,10 +45,12 @@ buildPythonPackage rec {
+>      "-v"
+>    ];
+>  
+> -  meta = with lib; {
+> +  __darwinAllowLocalNetworking = true;
+
+Tests were trying to bind ports which is not allowed by default in the darwin sandbox.

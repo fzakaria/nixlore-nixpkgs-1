@@ -1,74 +1,45 @@
-From: "K900" <me@0upti.me>
+From: "DivitMittal" <DivitMittal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gamescope: 3.16.2 -> 3.16.3
-Date: Wed, 02 Apr 2025 05:50:59 +0000
-Message-ID: <395381.patch.b3a07ffccb83@nixpkgs.nixlore.dev>
-In-Reply-To: <395381@nixpkgs.nixlore.dev>
-References: <395381@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] whatsapp-for-mac: 2.24.23.82 -> 2.25.8.76
+Date: Wed, 02 Apr 2025 05:53:10 +0000
+Message-ID: <395382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395381/commits/b3a07ffccb83b85476885e885efbc03a29accb27
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395382
+X-GitHub-Login: DivitMittal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ValveSoftware/gamescope/compare/refs/tags/3.16.2...3.16.3
----
- pkgs/by-name/ga/gamescope/package.nix        |  6 ++----
- pkgs/by-name/ga/gamescope/scripts-path.patch | 13 -------------
- 2 files changed, 2 insertions(+), 17 deletions(-)
- delete mode 100644 pkgs/by-name/ga/gamescope/scripts-path.patch
+## Things done
 
-diff --git a/pkgs/by-name/ga/gamescope/package.nix b/pkgs/by-name/ga/gamescope/package.nix
-index 6d983af50fbd..54b9f6261972 100644
---- a/pkgs/by-name/ga/gamescope/package.nix
-+++ b/pkgs/by-name/ga/gamescope/package.nix
-@@ -48,19 +48,18 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gamescope";
--  version = "3.16.2";
-+  version = "3.16.3";
- 
-   src = fetchFromGitHub {
-     owner = "ValveSoftware";
-     repo = "gamescope";
-     tag = finalAttrs.version;
-     fetchSubmodules = true;
--    hash = "sha256-vKl2wYAt051+1IaCGB1ylGa83WTS+neqZwtQ/4MyCck=";
-+    hash = "sha256-4Pbyv+EAgwjabVJ4oW3jSmi0Rzpe+BxCN8mM5/beEco=";
-   };
- 
-   patches = [
-     # Make it look for data in the right place
--    ./scripts-path.patch
-     ./shaders-path.patch
-     # patch relative gamescopereaper path with absolute
-     ./gamescopereaper.patch
-@@ -70,7 +69,6 @@ stdenv.mkDerivation (finalAttrs: {
-   # so `placeholder "out"` ends up pointing to the wrong place
-   postPatch = ''
-     substituteInPlace src/reshade_effect_manager.cpp --replace-fail "@out@" "$out"
--    substituteInPlace src/Script/Script.cpp --replace-fail "@out@" "$out"
- 
-     # Patching shebangs in the main `libdisplay-info` build
-     patchShebangs subprojects/libdisplay-info/tool/gen-search-table.py
-diff --git a/pkgs/by-name/ga/gamescope/scripts-path.patch b/pkgs/by-name/ga/gamescope/scripts-path.patch
-deleted file mode 100644
-index 331ede9e537f..000000000000
---- a/pkgs/by-name/ga/gamescope/scripts-path.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/Script/Script.cpp b/src/Script/Script.cpp
--index a104ee9..f7cfc8b 100644
----- a/src/Script/Script.cpp
--+++ b/src/Script/Script.cpp
--@@ -130,7 +130,7 @@ namespace gamescope
--         }
--         else
--         {
---            RunFolder( "/usr/share/gamescope/scripts", true );
--+            RunFolder( "@out@/share/gamescope/scripts", true );
--             RunFolder( "/etc/gamescope/scripts", true );
--         }
-- 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395382
+base-commit: 3d9975f7ddd68f4267f347644958707e913bef2d

@@ -1,15 +1,17 @@
-From: "DivitMittal" <DivitMittal@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'NixOS:master' into whatsapp-darwin-bump
-Date: Wed, 02 Apr 2025 05:53:13 +0000
-Message-ID: <395382.patch.12d912a7cd04@nixpkgs.nixlore.dev>
-In-Reply-To: <395382@nixpkgs.nixlore.dev>
-References: <395382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-solaredge-exporter: init at 0.1.5
+Date: Wed, 02 Apr 2025 05:56:05 +0000
+Message-ID: <395123.r2734734690@nixpkgs.nixlore.dev>
+In-Reply-To: <395123@nixpkgs.nixlore.dev>
+References: <395123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395382/commits/12d912a7cd04bf12074ed3e41bac069a1ecb323a
-X-GitHub-Login: DivitMittal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395123#pullrequestreview-2734734690
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 12d912a7cd04bf12074ed3e41bac069a1ecb323a is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] hypre: 2.32.0 -> 2.33.0
-Date: Wed, 02 Apr 2025 20:22:57 +0000
-Message-ID: <395587.patch.64b287d3a57b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] hypre: fix pname
+Date: Wed, 02 Apr 2025 20:22:58 +0000
+Message-ID: <395587.patch.bc333b3174c9@nixpkgs.nixlore.dev>
 In-Reply-To: <395587@nixpkgs.nixlore.dev>
 References: <395587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395587/commits/64b287d3a57b2a3ef31d71d0b63c7d2b12b27724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395587/commits/bc333b3174c91990062b97d3c3097d53f6b064b4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hypre/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/hy/hypre/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/hy/hypre/package.nix b/pkgs/by-name/hy/hypre/package.nix
-index 227cba66fac9..4f29921b1a19 100644
+index 4f29921b1a19..8e8985df6b5c 100644
 --- a/pkgs/by-name/hy/hypre/package.nix
 +++ b/pkgs/by-name/hy/hypre/package.nix
-@@ -7,13 +7,13 @@
+@@ -6,7 +6,7 @@
+ }:
  
  stdenv.mkDerivation (finalAttrs: {
-   name = "hypre";
--  version = "2.32.0";
-+  version = "2.33.0";
+-  name = "hypre";
++  pname = "hypre";
+   version = "2.33.0";
  
    src = fetchFromGitHub {
-     owner = "hypre-space";
-     repo = "hypre";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-h16+nZ6+GfddfBJDF6sphuZ9Sff++PxW2R58XgJsnsI=";
-+    hash = "sha256-OrpClN9xd+8DdELVnI4xBg3Ih/BaoBiO0w/QrFjUclw=";
-   };
- 
-   sourceRoot = "${finalAttrs.src.name}/src";

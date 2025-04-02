@@ -1,43 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/41] python313Packages.habluetooth: 3.25.0 -> 3.38.0
-Date: Wed, 02 Apr 2025 23:03:07 +0000
-Message-ID: <395618.patch.6509ee876b0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/41] python313Packages.hass-nabucasa: 0.92.0 -> 0.95.0
+Date: Wed, 02 Apr 2025 23:03:08 +0000
+Message-ID: <395618.patch.4d34996b1fe7@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/6509ee876b0db86df43b8798b26a4998944e079a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/4d34996b1fe7a10098aeeef2a7d1de9ff75f5df0
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Bluetooth-Devices/habluetooth/compare/refs/tags/v3.25.0...v3.38.0
+Diff: https://github.com/nabucasa/hass-nabucasa/compare/refs/tags/0.92.0...0.95.0
 
-Changelog: https://github.com/Bluetooth-Devices/habluetooth/blob/v3.38.0/CHANGELOG.md
+Changelog: https://github.com/NabuCasa/hass-nabucasa/releases/tag/0.95.0
 ---
- pkgs/development/python-modules/habluetooth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/hass-nabucasa/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/habluetooth/default.nix b/pkgs/development/python-modules/habluetooth/default.nix
-index 92db13c51c0f..010934f47b71 100644
---- a/pkgs/development/python-modules/habluetooth/default.nix
-+++ b/pkgs/development/python-modules/habluetooth/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/hass-nabucasa/default.nix b/pkgs/development/python-modules/hass-nabucasa/default.nix
+index 930cdc526631..4ce17430f524 100644
+--- a/pkgs/development/python-modules/hass-nabucasa/default.nix
++++ b/pkgs/development/python-modules/hass-nabucasa/default.nix
+@@ -23,16 +23,16 @@
  
  buildPythonPackage rec {
-   pname = "habluetooth";
--  version = "3.25.0";
-+  version = "3.38.0";
+   pname = "hass-nabucasa";
+-  version = "0.92.0";
++  version = "0.95.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = "habluetooth";
-     tag = "v${version}";
--    hash = "sha256-+3AcxRkTU61MuUGL+dc6ETn3poDatHGr6hWN9b+cVc8=";
-+    hash = "sha256-eqsWm5g/D94NgoBbfh3uudcUOs4aekg4nHw2fODtTOA=";
+-  disabled = pythonOlder "3.12";
++  disabled = pythonOlder "3.13";
+ 
+   src = fetchFromGitHub {
+     owner = "nabucasa";
+     repo = "hass-nabucasa";
+     tag = version;
+-    hash = "sha256-OwU3HxUj8M3/3Xv+9WPNbV8sVVR8S9u9U3mSK/P+4o8=";
++    hash = "sha256-KSGEgMgZ0fHot7hfT0sDl/4aZOsWT8CE+R5ebCqhLAA=";
    };
  
-   build-system = [
+   pythonRelaxDeps = [ "acme" ];

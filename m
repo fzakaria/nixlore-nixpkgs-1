@@ -1,96 +1,107 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] exercise-timer: init at 1.8.1
-Date: Wed, 02 Apr 2025 10:05:57 +0000
-Message-ID: <395438.patch.cc940c97ea4d@nixpkgs.nixlore.dev>
-In-Reply-To: <395438@nixpkgs.nixlore.dev>
-References: <395438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-ecoflow-exporter: init ecoflow nixos module integration
+Date: Wed, 02 Apr 2025 10:06:26 +0000
+Message-ID: <395428.c2772080443@nixpkgs.nixlore.dev>
+In-Reply-To: <395428@nixpkgs.nixlore.dev>
+References: <395428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395438/commits/cc940c97ea4d8997fac29affadeb12e223616fc4
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395428#issuecomment-2772080443
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ex/exercise-timer/package.nix | 71 ++++++++++++++++++++++
- 1 file changed, 71 insertions(+)
- create mode 100644 pkgs/by-name/ex/exercise-timer/package.nix
+example testcases (something for https://wiki.nixos.org/wiki/ecoflow?)
+=> default web interface prometheus         http://localhost:9090
+=> default web interface grafana            http://localhost:3000  (initial user/password = admin/admin)
+=> import grafana dashboard at your choice: https://grafana.com/grafana/dashboards/17812-ecoflow
 
-diff --git a/pkgs/by-name/ex/exercise-timer/package.nix b/pkgs/by-name/ex/exercise-timer/package.nix
-new file mode 100644
-index 000000000000..0f28d728448b
---- /dev/null
-+++ b/pkgs/by-name/ex/exercise-timer/package.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  stdenv,
-+  alsa-lib,
-+  appstream-glib,
-+  cargo,
-+  desktop-file-utils,
-+  fetchFromGitHub,
-+  glib,
-+  gtk4,
-+  libadwaita,
-+  meson,
-+  ninja,
-+  nix-update-script,
-+  pkg-config,
-+  rustPlatform,
-+  rustc,
-+  wrapGAppsHook4,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "exercise-timer";
-+  version = "1.8.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "mfep";
-+    repo = "exercise-timer";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-6MBSUYFZ8nMZX7acam8T0uJWb9E2/L9vnKzJq14p4BY=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-fmY89VGv9tSMaILFnAVTAyp9PWGsvSCZ/9DfF5LI3xM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    appstream-glib
-+    cargo
-+    desktop-file-utils
-+    glib
-+    gtk4
-+    meson
-+    ninja
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustc
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    libadwaita
-+  ];
-+
-+  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Timer app for high intensity interval training";
-+    homepage = "https://apps.gnome.org/Hiit/";
-+    changelog = "https://github.com/mfep/exercise-timer/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = lib.teams.gnome-circle.members;
-+    mainProgram = "hiit";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+example rest api (cloud-access):
+```nix
+{config, ...}: {
+  environment.etc."ecoflow-access-key".text = ''xxxxdxxxxxxxxxxx'';
+  environment.etc."ecoflow-secret-key".text = ''xxxxxxxxxxxxxxxx'';
+  services = {
+    prometheus = {
+      enable = true;
+      exporters.ecoflow = {
+        enable = true;
+        exporterType = "rest";
+        # config example with agenix secrets:
+        # ecoflowAccessKeyFile = config.age.secrets.ecoflow-access-key.path;
+        # ecoflowSecretKeyFile = config.age.secrets.ecoflow-secret-key.path;
+      };
+      scrapeConfigs = [
+        {
+          job_name = "ecoflow";
+          static_configs = [
+            {
+              targets = ["127.0.0.1:${toString config.services.prometheus.exporters.ecoflow.port}"];
+            }
+          ];
+        }
+      ];
+    };
+    grafana = {
+      enable = true;
+      provision = {
+        enable = true;
+        datasources.settings.datasources = [
+          {
+            name = "Prometheus";
+            type = "prometheus";
+            url = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
+          }
+        ];
+      };
+    };
+  };
+}
+```
+
+
+example rest local lan mqtt:
+```nix
+{config, ...}: {
+  environment.etc."ecoflow-email".text = ''ecoflow@example.net'';
+  environment.etc."ecoflow-password".text = ''my-supersecret-ecoflow-password'';
+  environment.etc."ecoflow-devices".text = ''R330000,R340000,NC420000,...'';
+  services = {
+    prometheus = {
+      enable = true;
+      exporters.ecoflow = {
+        enable = true;
+        exporterType = "mqtt";
+        # config example with agenix secrets:
+        # ecoflowEmailFile = config.age.secrets.ecoflow-email.path;
+        # ecoflowPasswordFile = config.age.secrets.ecoflow-password.path;
+        # ecoflowDevicesFile = config.age.secrets.ecoflow-devices.path;
+      };
+      scrapeConfigs = [
+        {
+          job_name = "ecoflow";
+          static_configs = [
+            {
+              targets = ["127.0.0.1:${toString config.services.prometheus.exporters.ecoflow.port}"];
+            }
+          ];
+        }
+      ];
+    };
+    grafana = {
+      enable = true;
+      provision = {
+        enable = true;
+        datasources.settings.datasources = [
+          {
+            name = "Prometheus";
+            type = "prometheus";
+            url = "http://${config.services.prometheus.listenAddress}:${toString config.services.prometheus.port}";
+          }
+        ];
+      };
+    };
+  };
+}
+```

@@ -1,15 +1,20 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
-Date: Wed, 02 Apr 2025 08:52:01 +0000
-Message-ID: <395109.r2735267203@nixpkgs.nixlore.dev>
-In-Reply-To: <395109@nixpkgs.nixlore.dev>
-References: <395109@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] nixos/nextcloud: check if ownership of datadir and config is correct
+Date: Wed, 02 Apr 2025 08:52:32 +0000
+Message-ID: <395421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#pullrequestreview-2735267203
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395421
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This update was a bit more involved than I initially though, but it should work with these changes. I also suggest renaming the package to `cnspr` since that's what we're building now, but this can be done in a follow-up PR.
+Bot-based backport to `release-24.11`, triggered by a label in #379581.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395421
+base-commit: 7cf2c5687329d32a55908345383199a2035ada9c

@@ -1,38 +1,38 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/28] exult: add missing libX11
-Date: Wed, 02 Apr 2025 14:20:32 +0000
-Message-ID: <395499.patch.cf0491511d9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/28] scummvm: add missing libX11
+Date: Wed, 02 Apr 2025 14:20:33 +0000
+Message-ID: <395499.patch.47539b7a0d36@nixpkgs.nixlore.dev>
 In-Reply-To: <395499@nixpkgs.nixlore.dev>
 References: <395499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395499/commits/cf0491511d9dd78dd1cc8cc26f8f3d1e887d7750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395499/commits/47539b7a0d36c333777cebf65331320260c2d224
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/exult/default.nix | 2 ++
+ pkgs/games/scummvm/default.nix | 2 ++
  1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/games/exult/default.nix b/pkgs/games/exult/default.nix
-index 4f26dbed108a..a672be370e69 100644
---- a/pkgs/games/exult/default.nix
-+++ b/pkgs/games/exult/default.nix
-@@ -10,6 +10,7 @@
-   libogg,
-   libtool,
+diff --git a/pkgs/games/scummvm/default.nix b/pkgs/games/scummvm/default.nix
+index ea8b0bf1cf0c..fe583be48a4a 100644
+--- a/pkgs/games/scummvm/default.nix
++++ b/pkgs/games/scummvm/default.nix
+@@ -16,6 +16,7 @@
    libvorbis,
+   libGLU,
+   libGL,
 +  libX11,
-   pkg-config,
+   SDL2,
    zlib,
-   enableTools ? false,
-@@ -48,6 +49,7 @@ stdenv.mkDerivation rec {
-       SDL2
-       libogg
+   Cocoa,
+@@ -65,6 +66,7 @@ stdenv.mkDerivation rec {
+       libtheora
        libvorbis
+       SDL2
 +      libX11
        zlib
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+     ];
+ 

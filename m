@@ -1,46 +1,55 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.visual-whitespace-nvim: init at 2025-03-31
-Date: Wed, 02 Apr 2025 00:36:34 +0000
-Message-ID: <395337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.visual-whitespace-nvim: init at 2025-03-31
+Date: Wed, 02 Apr 2025 00:36:35 +0000
+Message-ID: <395337.patch.0c505839a052@nixpkgs.nixlore.dev>
+In-Reply-To: <395337@nixpkgs.nixlore.dev>
+References: <395337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395337/commits/0c505839a052ca3e122e9b0c7378c083168da948
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-https://github.com/mcauley-penney/visual-whitespace.nvim
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395337
-base-commit: 5946fdab1a56e42e010151bff4c3e2efef58e2c0
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 22a0d230ef9d..3bf595b2e8d5 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -20882,6 +20882,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  visual-whitespace-nvim = buildVimPlugin {
++    pname = "visual-whitespace.nvim";
++    version = "2025-03-31";
++    src = fetchFromGitHub {
++      owner = "mcauley-penney";
++      repo = "visual-whitespace.nvim";
++      rev = "2bdf159a49a8ed4e715b81d6e0f975dcc1751c53";
++      sha256 = "1s5iifvwznpf1dflp6y604khrmpkwx49nnv7xmm2c1jbwn0l5nyl";
++    };
++    meta.homepage = "https://github.com/mcauley-penney/visual-whitespace.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   vs-tasks-nvim = buildVimPlugin {
+     pname = "vs-tasks.nvim";
+     version = "2025-03-17";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 0b111594a9ae..12d51e1e71e5 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -1602,6 +1602,7 @@ https://github.com/jubnzv/virtual-types.nvim/,HEAD,
+ https://github.com/vim-scripts/vis/,,
+ https://github.com/navicore/vissort.vim/,,
+ https://github.com/liuchengxu/vista.vim/,,
++https://github.com/mcauley-penney/visual-whitespace.nvim/,HEAD,
+ https://github.com/EthanJWright/vs-tasks.nvim/,HEAD,
+ https://github.com/Mofiqul/vscode.nvim/,,
+ https://github.com/dylanaraps/wal.vim/,,

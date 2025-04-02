@@ -1,42 +1,47 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] python3Packages.httpx: unset SSL_CERT_FILE in hook
-Date: Wed, 02 Apr 2025 07:07:48 +0000
-Message-ID: <395400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] python3Packages.httpx: unset SSL_CERT_FILE in hook
+Date: Wed, 02 Apr 2025 07:07:49 +0000
+Message-ID: <395400.patch.42cd6e85f78b@nixpkgs.nixlore.dev>
+In-Reply-To: <395400@nixpkgs.nixlore.dev>
+References: <395400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395400/commits/42cd6e85f78b7cf1296de9c7916df972486cabac
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes downstream test failures. httpx always reads `SSL_CERT_FILE`, stdenv sets it to `/no-cert-file.crt` which does not exist.
-
-Fixes #394380
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux: `httpx`, others still building
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This fixes downstream test failures.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/395400
-base-commit: 8dcc425d081e776589fcfe4c1be5e037c2dbb6ec
+ pkgs/development/python-modules/httpx/default.nix   | 4 ++++
+ pkgs/development/python-modules/httpx/setup-hook.sh | 5 +++++
+ 2 files changed, 9 insertions(+)
+ create mode 100644 pkgs/development/python-modules/httpx/setup-hook.sh
+
+diff --git a/pkgs/development/python-modules/httpx/default.nix b/pkgs/development/python-modules/httpx/default.nix
+index 3d0041508d8f..e63970de3118 100644
+--- a/pkgs/development/python-modules/httpx/default.nix
++++ b/pkgs/development/python-modules/httpx/default.nix
+@@ -108,6 +108,10 @@ buildPythonPackage rec {
+ 
+   __darwinAllowLocalNetworking = true;
+ 
++  # stdenv's fake SSL_CERT_FILE breaks default http transport constructor with:
++  # FileNotFoundError: [Errno 2] No such file or directory
++  setupHook = ./setup-hook.sh;
++
+   meta = with lib; {
+     changelog = "https://github.com/encode/httpx/blob/${src.rev}/CHANGELOG.md";
+     description = "Next generation HTTP client";
+diff --git a/pkgs/development/python-modules/httpx/setup-hook.sh b/pkgs/development/python-modules/httpx/setup-hook.sh
+new file mode 100644
+index 000000000000..7e9ced07b69c
+--- /dev/null
++++ b/pkgs/development/python-modules/httpx/setup-hook.sh
+@@ -0,0 +1,5 @@
++httpxSslCertFileUnset() {
++    unset SSL_CERT_FILE
++}
++
++postHooks+=(httpxSslCertFileUnset)

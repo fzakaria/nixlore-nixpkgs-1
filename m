@@ -1,30 +1,42 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ci/compare: Bring back nix stats comparison
-Date: Wed, 02 Apr 2025 07:05:23 +0000
-Message-ID: <395113.c2771529531@nixpkgs.nixlore.dev>
-In-Reply-To: <395113@nixpkgs.nixlore.dev>
-References: <395113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] python3Packages.httpx: unset SSL_CERT_FILE in hook
+Date: Wed, 02 Apr 2025 07:07:48 +0000
+Message-ID: <395400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395113#issuecomment-2771529531
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395400
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not clear what we're comparing. Any chance we could put up reports for these?
-> 
->     1. evaluating (all?) packages
-> 
->     2. a realistic desktop configuration
-> 
-> 
-> Bonus points: 3. a basic server configuration
+This fixes downstream test failures. httpx always reads `SSL_CERT_FILE`, stdenv sets it to `/no-cert-file.crt` which does not exist.
 
-Absolutely I think we should have that. Instead of these context-less numbers hanging around.
-If we stick with outputting the result into the `step-sumary` we might run into limits (1024k filesize max).
+Fixes #394380
 
-I would incorporate your review points into this PR. But wouldn't pack more features yet and see how it works with this basic setup. 
+## Things done
 
-cc @infinisil any way of putting longer performance reports somewhere? Maybe use artifacts and have a link collection then?
-Just playing with some ideas if we go ahead to implement roberts suggestions later on.
+- Built on platform(s)
+  - [x] x86_64-linux: `httpx`, others still building
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395400
+base-commit: 8dcc425d081e776589fcfe4c1be5e037c2dbb6ec

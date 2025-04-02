@@ -1,27 +1,27 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/movim: H2O support, H2O + Ejabberd + `runTest`
-Date: Wed, 02 Apr 2025 08:43:19 +0000
-Message-ID: <385040.rc2024362531@nixpkgs.nixlore.dev>
-In-Reply-To: <385040.rc2024357640@nixpkgs.nixlore.dev>
-References: <385040@nixpkgs.nixlore.dev> <385040.rc2024357640@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 08:43:56 +0000
+Message-ID: <385040.rc2024365452@nixpkgs.nixlore.dev>
+In-Reply-To: <385040.rc2006252524@nixpkgs.nixlore.dev>
+References: <385040@nixpkgs.nixlore.dev> <385040.rc2006252524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385040#discussion_r2024362531
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385040#discussion_r2024365452
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -786,14 +786,12 @@ in
+> diff --git a/nixos/tests/web-apps/movim/ejabberd-h2o.nix b/nixos/tests/web-apps/movim/ejabberd-h2o.nix
+> @@ -0,0 +1,262 @@
 > [...]
-> -  movim = discoverTests (import ./web-apps/movim { inherit handleTestOn; });
-> +  movim = import ./web-apps/movim { inherit recurseIntoAttrs runTest; };
->    mpd = handleTest ./mpd.nix { };
->    mpv = handleTest ./mpv.nix { };
->    mtp = handleTest ./mtp.nix { };
->    multipass = handleTest ./multipass.nix { };
->    mumble = handleTest ./mumble.nix { };
-> -  # Fails on aarch64-linux at the PDF creation step - need to debug this on an
+> +      JID = "${username}@${ejabberd.domain}";
+> +      username = "romeo";
+> +      password = "juliet";
+> +    };
+> +  };
+> +  # In the future this may be the default setup
+> +  # See: https://github.com/NixOS/nixpkgs/pull/312316
+> +  ejabberd_config_file =
 
-Good catch but this did _not_ show up in my merge conflict resolution last night.
+Please add these three github comments as comments to the code itself. It's important hints for someone checking out the test code; they shouldn't need to find the PR introducing it to find hints on how to understand it better.

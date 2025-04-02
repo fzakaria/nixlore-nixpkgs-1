@@ -1,26 +1,17 @@
-From: "chivay" <chivay@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flexbv-free: init at 5.0687
-Date: Wed, 02 Apr 2025 22:12:44 +0000
-Message-ID: <395609.c2773848105@nixpkgs.nixlore.dev>
-In-Reply-To: <395609@nixpkgs.nixlore.dev>
-References: <395609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grimblast: 0.1-unstable-2025-03-17 -> 0.1-unstable-2025-03-31
+Date: Wed, 02 Apr 2025 22:14:37 +0000
+Message-ID: <395599.r2737712661@nixpkgs.nixlore.dev>
+In-Reply-To: <395599@nixpkgs.nixlore.dev>
+References: <395599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395609#issuecomment-2773848105
-X-GitHub-Login: chivay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395599#pullrequestreview-2737712661
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- flexbv-free
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

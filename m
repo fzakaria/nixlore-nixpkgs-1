@@ -1,24 +1,24 @@
-From: "sergei1152" <sergei1152@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: flutter329: Unable to build apk
-Date: Wed, 02 Apr 2025 06:43:56 +0000
-Message-ID: <395096.c2771487074@nixpkgs.nixlore.dev>
-In-Reply-To: <395096@nixpkgs.nixlore.dev>
-References: <395096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nix-prefetch-scripts: just don't depend on Nix
+Date: Wed, 02 Apr 2025 06:45:01 +0000
+Message-ID: <395147.rc2024169147@nixpkgs.nixlore.dev>
+In-Reply-To: <395147.rc2023158367@nixpkgs.nixlore.dev>
+References: <395147@nixpkgs.nixlore.dev> <395147.rc2023158367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395096#issuecomment-2771487074
-X-GitHub-Login: sergei1152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395147#discussion_r2024169147
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I also can't build the APK on flutter 3.2.9. Maybe this is a different issue, but seems like something in flutter is trying to read something from its sdk path, which can't happen since nix is read only? Just a guess though. 
+> diff --git a/pkgs/build-support/rust/fetch-cargo-vendor.nix b/pkgs/build-support/rust/fetch-cargo-vendor.nix
+> @@ -35,9 +35,6 @@ in
+>    name ? if args ? pname && args ? version then "${args.pname}-${args.version}" else "cargo-deps",
+>    hash ? (throw "fetchCargoVendor requires a `hash` value to be set for ${name}"),
+>    nativeBuildInputs ? [ ],
+> -  # This is mostly for breaking infinite recursion where dependencies
+> -  # of nix-prefetch-git use fetchCargoVendor.
+> -  allowGitDependencies ? true,
 
-Using flutter 3.2.4 seems to work (using flutter324 package).
-
-```
-Execution failed for task ':18b71d647a:compileKotlin'.
-[        ] > java.nio.file.NoSuchFileException: /nix/store/8vnzihpqgg3ccl0zbvav0fmmzwij8pdc-flutter-wrapped-3.29.2-sdk-links/packages/flutter_tools/gradle/.gradle/kotlin/sessions/kotlin-compiler-18069360964799590179.salive
-```
-
-[flutter329kotlin.log](https://github.com/user-attachments/files/19562510/flutter329kotlin.log)
+Oh yeah, true, it takes `...`, so we should be good.

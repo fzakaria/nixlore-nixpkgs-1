@@ -1,17 +1,15 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flake: fix `nix flake check --all-systems --no-build` again
-Date: Wed, 02 Apr 2025 19:03:52 +0000
-Message-ID: <395520.c2773452838@nixpkgs.nixlore.dev>
-In-Reply-To: <395520@nixpkgs.nixlore.dev>
-References: <395520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: common-config.nix patch for 6.15
+Date: Wed, 02 Apr 2025 19:03:57 +0000
+Message-ID: <395374.closed.1743620637@nixpkgs.nixlore.dev>
+In-Reply-To: <395374@nixpkgs.nixlore.dev>
+References: <395374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395520#issuecomment-2773452838
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395374
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, it checks out nixpkgs into a subdirectory.... "cool", PR incoming.
-
-https://github.com/NixOS/nixpkgs/pull/395558
+Closed without merging.

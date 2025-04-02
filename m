@@ -1,15 +1,17 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Sh0g0-1758" <Sh0g0-1758@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] collabora-online: 24.04.6-1 -> 24.04.13-2
-Date: Wed, 02 Apr 2025 17:07:05 +0000
-Message-ID: <393618.merged.1743613625@nixpkgs.nixlore.dev>
-In-Reply-To: <393618@nixpkgs.nixlore.dev>
-References: <393618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alive2: 0-unstable-2024-09-23 -> 20.0, Add update script
+Date: Wed, 02 Apr 2025 17:08:20 +0000
+Message-ID: <393980.r2737010333@nixpkgs.nixlore.dev>
+In-Reply-To: <393980@nixpkgs.nixlore.dev>
+References: <393980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393618
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393980#pullrequestreview-2737010333
+X-GitHub-Login: Sh0g0-1758
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b19d7721ae9325afb9ba3729a09a18d203ccd6e6.
+Approved.
+
+Reviewed-by: Sh0g0-1758 <Sh0g0-1758@users.noreply.github.com>

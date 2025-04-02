@@ -1,42 +1,38 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/28] mlt: add missing libX11
-Date: Wed, 02 Apr 2025 14:20:31 +0000
-Message-ID: <395499.patch.275445ecc0c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/28] exult: add missing libX11
+Date: Wed, 02 Apr 2025 14:20:32 +0000
+Message-ID: <395499.patch.cf0491511d9d@nixpkgs.nixlore.dev>
 In-Reply-To: <395499@nixpkgs.nixlore.dev>
 References: <395499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395499/commits/275445ecc0c9242b70510bef9c005d11e1790b16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395499/commits/cf0491511d9dd78dd1cc8cc26f8f3d1e887d7750
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/mlt/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/games/exult/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/libraries/mlt/default.nix b/pkgs/development/libraries/mlt/default.nix
-index 75355eb4c4c9..5053e998158c 100644
---- a/pkgs/development/libraries/mlt/default.nix
-+++ b/pkgs/development/libraries/mlt/default.nix
-@@ -14,6 +14,7 @@
-   libsamplerate,
+diff --git a/pkgs/games/exult/default.nix b/pkgs/games/exult/default.nix
+index 4f26dbed108a..a672be370e69 100644
+--- a/pkgs/games/exult/default.nix
++++ b/pkgs/games/exult/default.nix
+@@ -10,6 +10,7 @@
+   libogg,
+   libtool,
    libvorbis,
-   libxml2,
 +  libX11,
-   makeWrapper,
-   movit,
-   opencv4,
-@@ -109,9 +110,11 @@ stdenv.mkDerivation rec {
-     ]
-     ++ lib.optionals enableSDL1 [
-       SDL
-+      libX11
-     ]
-     ++ lib.optionals enableSDL2 [
+   pkg-config,
+   zlib,
+   enableTools ? false,
+@@ -48,6 +49,7 @@ stdenv.mkDerivation rec {
        SDL2
+       libogg
+       libvorbis
 +      libX11
-     ];
- 
-   outputs = [
+       zlib
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [

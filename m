@@ -1,27 +1,15 @@
-From: "TessyJames28" <TessyJames28@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Arandr nondeterministic fix
-Date: Wed, 02 Apr 2025 05:38:50 +0000
-Message-ID: <395245.rc2024102653@nixpkgs.nixlore.dev>
-In-Reply-To: <395245.rc2023534750@nixpkgs.nixlore.dev>
-References: <395245@nixpkgs.nixlore.dev> <395245.rc2023534750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_24: 1.24.1 -> 1.24.2
+Date: Wed, 02 Apr 2025 05:39:25 +0000
+Message-ID: <395229.closed.1743572365@nixpkgs.nixlore.dev>
+In-Reply-To: <395229@nixpkgs.nixlore.dev>
+References: <395229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395245#discussion_r2024102653
-X-GitHub-Login: TessyJames28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395229
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arandr/package.nix b/pkgs/by-name/ar/arandr/package.nix
-> @@ -16,11 +17,22 @@ buildPythonApplication rec {
-> [...]
-> +  #url = "https://christian.amsuess.com/tools/arandr/files/${pname}-${version}.tar.gz";
-> +  #hash = "sha256-5Mu+Npi7gSs5V3CHAXS+AJS7rrOREFqBH5X0LrGCrgI=";
-> +  #};
-> +
-> +  src = fetchFromGitLab {
-> +    owner = "arandr";
-> +    repo = "arandr";
-> +    rev = version;
-
-Done
+Closed without merging.

@@ -1,21 +1,17 @@
-From: "kurnevsky" <kurnevsky@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nodePackages.prettier-plugin-toml: drop
-Date: Wed, 02 Apr 2025 11:35:48 +0000
-Message-ID: <392478.c2772281929@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 11:39:46 +0000
+Message-ID: <392478.c2772291147@nixpkgs.nixlore.dev>
 In-Reply-To: <392478@nixpkgs.nixlore.dev>
 References: <392478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392478#issuecomment-2772281929
-X-GitHub-Login: kurnevsky
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392478#issuecomment-2772291147
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree, but I still don't think it's a good justification for removing it, especially if it's not broken. It's still useful via plain wrapper:
+> It's still useful via plain wrappe
 
-```nix
-(pkgs.writeShellScriptBin "prettier" ''
-  ${pkgs.nodePackages.prettier}/bin/prettier --plugin "${pkgs.nodePackages.prettier-plugin-toml}/lib/node_modules/prettier-plugin-toml/lib/index.cjs" "$@"
-'')
-```
+Such a wrapper should be provided by the prettier package as described above, in which case it would be obvious why the package is useful.

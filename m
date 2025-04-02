@@ -1,15 +1,27 @@
-From: "cole-h" <cole-h@users.noreply.github.com>
+From: "klemensn" <klemensn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] flake: fix `nix flake check --all-systems --no-build` again
-Date: Wed, 02 Apr 2025 19:16:27 +0000
-Message-ID: <395520.c2773478187@nixpkgs.nixlore.dev>
-In-Reply-To: <395520@nixpkgs.nixlore.dev>
-References: <395520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdigidocpp: drop xercesc and xsd, drop xsd entirely
+Date: Wed, 02 Apr 2025 19:17:56 +0000
+Message-ID: <395543.c2773484962@nixpkgs.nixlore.dev>
+In-Reply-To: <395543@nixpkgs.nixlore.dev>
+References: <395543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395520#issuecomment-2773478187
-X-GitHub-Login: cole-h
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395543#issuecomment-2773484962
+X-GitHub-Login: klemensn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Gonna revert this so CI can pass in the meantime, then I'll make https://github.com/NixOS/nixpkgs/pull/395558 my comprehensive fix (I actually missed something somehow... :grimacing: )
+> xsd is outdated and unmaintained upstream, stopped building in nixpkgs, 
+
+Upstream looks active:
+https://www.codesynthesis.com/products/xsd/
+https://www.codesynthesis.com/pipermail/xsd-announcements/2023/000043.html
+https://www.codesynthesis.com/pipermail/xsd-announcements/2024/000044.html
+
+> cc @mmahut @kn
+
+That's not me.
+
+The libdigidocpp bits are certainly right.
+On OpenBSD I did the update to 4.1.0 when it came out and it builds without xsd (I just forgot to remove the dependency).

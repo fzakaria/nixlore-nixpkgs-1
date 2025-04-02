@@ -1,49 +1,63 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] eza: minor clean up
-Date: Wed, 02 Apr 2025 19:30:32 +0000
-Message-ID: <395573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] eza: use finalAttrs pattern
+Date: Wed, 02 Apr 2025 19:30:33 +0000
+Message-ID: <395573.patch.4891878c1746@nixpkgs.nixlore.dev>
+In-Reply-To: <395573@nixpkgs.nixlore.dev>
+References: <395573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395573/commits/4891878c1746a4186f340f0e1193acbccf89a243
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Use `finalAttrs` pattern,
-- remove use of `with lib;`, and
-- use `tag` attribute for `fetchFromGitHub`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ez/eza/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395573
-base-commit: 4195e28e3202b153567968ff5824f598c419162c
+diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
+index e94704b0e3ea..da3332090303 100644
+--- a/pkgs/by-name/ez/eza/package.nix
++++ b/pkgs/by-name/ez/eza/package.nix
+@@ -13,14 +13,14 @@
+   exaAlias ? true,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "eza";
+   version = "0.21.0";
+ 
+   src = fetchFromGitHub {
+     owner = "eza-community";
+     repo = "eza";
+-    rev = "v${version}";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-edBFMqY+61kFumLTcVFgnmhE4d+bMVz+udR5h02kDk0=";
+   };
+ 
+@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage rec {
+   postInstall =
+     ''
+       for page in eza.1 eza_colors.5 eza_colors-explanation.5; do
+-        sed "s/\$version/v${version}/g" "man/$page.md" |
++        sed "s/\$version/v${finalAttrs.version}/g" "man/$page.md" |
+           pandoc --standalone -f markdown -t man >"man/$page"
+       done
+       installManPage man/eza.1 man/eza_colors.5 man/eza_colors-explanation.5
+@@ -70,7 +70,7 @@ rustPlatform.buildRustPackage rec {
+       written in Rust, so it’s small, fast, and portable.
+     '';
+     homepage = "https://github.com/eza-community/eza";
+-    changelog = "https://github.com/eza-community/eza/releases/tag/v${version}";
++    changelog = "https://github.com/eza-community/eza/releases/tag/v${finalAttrs.version}";
+     license = licenses.eupl12;
+     mainProgram = "eza";
+     maintainers = with maintainers; [
+@@ -80,4 +80,4 @@ rustPlatform.buildRustPackage rec {
+     ];
+     platforms = platforms.unix ++ platforms.windows;
+   };
+-}
++})

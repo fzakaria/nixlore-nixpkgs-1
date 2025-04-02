@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
-Date: Wed, 02 Apr 2025 06:45:21 +0000
-Message-ID: <394954.r2734816476@nixpkgs.nixlore.dev>
-In-Reply-To: <394954@nixpkgs.nixlore.dev>
-References: <394954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] c3c: 0.6.6 -> 0.7.0
+Date: Wed, 02 Apr 2025 06:45:26 +0000
+Message-ID: <394608.rc2024169651@nixpkgs.nixlore.dev>
+In-Reply-To: <394608.rc2021271355@nixpkgs.nixlore.dev>
+References: <394608@nixpkgs.nixlore.dev> <394608.rc2021271355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#pullrequestreview-2734816476
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394608#discussion_r2024169651
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/c3/c3c/package.nix b/pkgs/by-name/c3/c3c/package.nix
+> @@ -1,62 +1,87 @@
+> [...]
+> -  doInstallCheck = true;
+> -
+>    meta = with lib; {
+>      description = "Compiler for the C3 language";
+>      homepage = "https://github.com/c3lang/c3c";
+>      license = licenses.lgpl3Only;
+>      maintainers = with maintainers; [
+> +      luc65r
 
-LGTM! Good job
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+You should only add yourself, yes.

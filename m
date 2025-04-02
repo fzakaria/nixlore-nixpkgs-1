@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-language-server: 1.292.0 -> 1.294.0
-Date: Wed, 02 Apr 2025 06:15:12 +0000
-Message-ID: <395372.c2771439100@nixpkgs.nixlore.dev>
-In-Reply-To: <395372@nixpkgs.nixlore.dev>
-References: <395372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {tor,mullvad}-browser: 14.0.7 -> 14.0.9
+Date: Wed, 02 Apr 2025 06:16:58 +0000
+Message-ID: <395328.merged.1743574618@nixpkgs.nixlore.dev>
+In-Reply-To: <395328@nixpkgs.nixlore.dev>
+References: <395328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395372#issuecomment-2771439100
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395328
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 72771d32aaa8f890c9b50ae16bb00633861ba527.

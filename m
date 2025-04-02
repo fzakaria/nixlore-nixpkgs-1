@@ -1,15 +1,27 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "Continous" <Continous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: collabora-online
-Date: Wed, 02 Apr 2025 17:07:07 +0000
-Message-ID: <394999.closed.1743613627@nixpkgs.nixlore.dev>
-In-Reply-To: <394999@nixpkgs.nixlore.dev>
-References: <394999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.decora-wifi: init at 1.4
+Date: Wed, 02 Apr 2025 17:30:28 +0000
+Message-ID: <394560.rc2025286262@nixpkgs.nixlore.dev>
+In-Reply-To: <394560.rc2025178433@nixpkgs.nixlore.dev>
+References: <394560@nixpkgs.nixlore.dev> <394560.rc2025178433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394999
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394560#discussion_r2025286262
+X-GitHub-Login: Continous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/development/python-modules/decora-wifi/default.nix b/pkgs/development/python-modules/decora-wifi/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "decora_wifi";
+> +  version = "1.4";
+> +  pyproject = true;
+> +
+> +  #No tag in github, so fetchPypi is OK to use.
+
+Issue opened.

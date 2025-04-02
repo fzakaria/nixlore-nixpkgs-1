@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: aider-chat add browser optional dependencies
-Date: Mon, 31 Mar 2025 22:58:33 +0000
-Message-ID: <367141.closed.1743461913@nixpkgs.nixlore.dev>
-In-Reply-To: <367141@nixpkgs.nixlore.dev>
-References: <367141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
+Date: Wed, 02 Apr 2025 09:04:18 +0000
+Message-ID: <367406.c2771909816@nixpkgs.nixlore.dev>
+In-Reply-To: <367406@nixpkgs.nixlore.dev>
+References: <367406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367141
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2771909816
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Updated, with a mention in the nixpkgs release notes.

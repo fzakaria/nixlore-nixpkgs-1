@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] android-studio-tools: 11076708 -> 13114758
-Date: Wed, 02 Apr 2025 22:51:44 +0000
-Message-ID: <395617.patch.8c4d43b78aff@nixpkgs.nixlore.dev>
-In-Reply-To: <395617@nixpkgs.nixlore.dev>
-References: <395617@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/41] home-assistant: 2025.3.4 -> 2025.4.0
+Date: Wed, 02 Apr 2025 23:02:55 +0000
+Message-ID: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395617/commits/8c4d43b78aff010f548e2b188bdad007e2c69b7b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5030f160f49390e98cf16cf37c1f61f56c15f197)
----
- pkgs/by-name/an/android-studio-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+https://www.home-assistant.io/blog/2025/04/02/release-20254
 
-diff --git a/pkgs/by-name/an/android-studio-tools/package.nix b/pkgs/by-name/an/android-studio-tools/package.nix
-index 699f7405eb34..0cd30e449e93 100644
---- a/pkgs/by-name/an/android-studio-tools/package.nix
-+++ b/pkgs/by-name/an/android-studio-tools/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "android-studio-tools";
--  version = "11076708";
-+  version = "13114758";
- 
-   src = fetchzip {
-     # The only difference between the Linux and Mac versions is a single comment at the top of all the scripts
-     # Therefore, we will use the Linux version and just patch the comment
--    url = "https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip";
--    hash = "sha256-NjxJzHRT2/zZ9YzzjqaMVxpOELkDneQgc1/y1GUnZow=";
-+    url = "https://dl.google.com/android/repository/commandlinetools-linux-13114758_latest.zip";
-+    hash = "sha256-dt8nwjL8wyRfBZOedCPYXh7zyeMUeH0gOPpTcpxCegU=";
-   };
- 
-   postPatch =
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+closes https://github.com/NixOS/nixpkgs/pull/389881
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395618
+base-commit: 1cb902e7f03e4bebcc58e6df492f55db0786008b

@@ -1,15 +1,16 @@
-From: "codebam" <codebam@users.noreply.github.com>
+From: "dbirks" <dbirks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libvirt: switch to socket based daemons
-Date: Wed, 02 Apr 2025 22:10:24 +0000
-Message-ID: <393051.c2773844936@nixpkgs.nixlore.dev>
-In-Reply-To: <393051@nixpkgs.nixlore.dev>
-References: <393051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.5.6 -> 1.5.9
+Date: Wed, 02 Apr 2025 22:25:26 +0000
+Message-ID: <393033.c2773868466@nixpkgs.nixlore.dev>
+In-Reply-To: <393033@nixpkgs.nixlore.dev>
+References: <393033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393051#issuecomment-2773844936
-X-GitHub-Login: codebam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393033#issuecomment-2773868466
+X-GitHub-Login: dbirks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've tested this by booting Windows 11 (UEFI + TPM), Nixos Plasma (UEFI), and Rocky Linux (BIOS). Networking and everything works as expected. I also tested creating a new image using Nixos Plasma and it worked as expected.
+Pulled rumboon's latest commit to this branch since I was looking for 1.5.9 too:
+https://github.com/NixOS/nixpkgs/pull/395608

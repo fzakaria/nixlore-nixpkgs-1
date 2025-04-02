@@ -1,15 +1,37 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated lenovo-legion-app: 0.0.19-unstable-2025-02-20 -> 0.0.20-unstable-2025-04-01 for kernel 6.14
-Date: Wed, 02 Apr 2025 10:16:38 +0000
-Message-ID: <395316.merged.1743588998@nixpkgs.nixlore.dev>
-In-Reply-To: <395316@nixpkgs.nixlore.dev>
-References: <395316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fabric-ai: 1.4.122 -> 1.4.167
+Date: Wed, 02 Apr 2025 10:21:11 +0000
+Message-ID: <395430.r2735777302@nixpkgs.nixlore.dev>
+In-Reply-To: <395430@nixpkgs.nixlore.dev>
+References: <395430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395316
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395430#pullrequestreview-2735777302
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b56fcd9c3aec70187caf88b4f44c8ffa2f182e35.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395430`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fabric-ai
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fabric-ai
+
+Reviewed-by: matteo-pacini <matteo-pacini@users.noreply.github.com>

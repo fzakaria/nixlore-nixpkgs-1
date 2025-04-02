@@ -1,78 +1,43 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/41] python313Packages.meteofrance-api: 1.3.0 -> 1.4.0
-Date: Wed, 02 Apr 2025 23:03:04 +0000
-Message-ID: <395618.patch.bf0e223a7b83@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/41] python313Packages.nettigo-air-monitor: 4.0.0 -> 4.1.0
+Date: Wed, 02 Apr 2025 23:03:05 +0000
+Message-ID: <395618.patch.2794702a72da@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/bf0e223a7b832cb96a32895a70d5446028cbbc30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/2794702a72daee0f4c6b45566ccebfdbd6541a7a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hacf-fr/meteofrance-api/compare/refs/tags/v1.3.0...v1.4.0
+Diff: https://github.com/bieniu/nettigo-air-monitor/compare/refs/tags/4.0.0...4.1.0
 
-Changelog: https://github.com/hacf-fr/meteofrance-api/releases/tag/v1.4.0
+Changelog: https://github.com/bieniu/nettigo-air-monitor/releases/tag/4.1.0
 ---
- .../meteofrance-api/default.nix               | 20 ++++++-------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+ .../python-modules/nettigo-air-monitor/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/meteofrance-api/default.nix b/pkgs/development/python-modules/meteofrance-api/default.nix
-index 9894770ae392..7435395da31a 100644
---- a/pkgs/development/python-modules/meteofrance-api/default.nix
-+++ b/pkgs/development/python-modules/meteofrance-api/default.nix
-@@ -8,35 +8,27 @@
-   pytz,
-   requests,
-   requests-mock,
--  typing-extensions,
--  urllib3,
- }:
+diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
+index 9f2760721063..d818ec69c9a0 100644
+--- a/pkgs/development/python-modules/nettigo-air-monitor/default.nix
++++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "meteofrance-api";
--  version = "1.3.0";
-+  version = "1.4.0";
+   pname = "nettigo-air-monitor";
+-  version = "4.0.0";
++  version = "4.1.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "hacf-fr";
-     repo = "meteofrance-api";
-     tag = "v${version}";
--    hash = "sha256-uSrVK6LwCDyvsjzGl4xQd8585Hl6sp2Ua9ly0wqnC1Y=";
-+    hash = "sha256-5zqmzPbzC9IUZ+y1FRh+u1gds/ZdGeRm5/ajQf8UKTQ=";
+   disabled = pythonOlder "3.12";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "bieniu";
+     repo = "nettigo-air-monitor";
+     tag = version;
+-    hash = "sha256-aYlnaFim4ezZ/nOAf1m6iIfE4NGswtEmPsslfrTd5tI=";
++    hash = "sha256-tGadB2v3UIgX/v3Cvx95bEOpoOtQXGizk24FelKpidc=";
    };
  
--  nativeBuildInputs = [
--    poetry-core
--  ];
--
--  pythonRelaxDeps = [ "urllib3" ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     pytz
-     requests
--    typing-extensions
--    urllib3
-   ];
- 
-   nativeCheckInputs = [
-@@ -64,10 +56,10 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Module to access information from the Meteo-France API";
--    mainProgram = "meteofrance-api";
-     homepage = "https://github.com/hacf-fr/meteofrance-api";
-     changelog = "https://github.com/hacf-fr/meteofrance-api/releases/tag/v${version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "meteofrance-api";
-   };
- }
+   build-system = [ setuptools ];

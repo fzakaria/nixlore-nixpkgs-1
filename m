@@ -1,44 +1,45 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/41] python313Packages.zha: 0.0.53 -> 0.0.55
-Date: Wed, 02 Apr 2025 23:03:24 +0000
-Message-ID: <395618.patch.c2478e9dfb4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/41] python313Packages.zwave-js-server-python: 0.61.0 -> 0.62.0
+Date: Wed, 02 Apr 2025 23:03:25 +0000
+Message-ID: <395618.patch.ddece3e6c33e@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/c2478e9dfb4c8e236cd05e62962315d52cd27615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/ddece3e6c33eed6c4be4a7e42678b26883004ef5
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zha/compare/refs/tags/0.0.53...0.0.55
+Diff: https://github.com/home-assistant-libs/zwave-js-server-python/compare/refs/tags/0.61.0...0.62.0
 
-Changelog: https://github.com/zigpy/zha/releases/tag/0.0.54
-           https://github.com/zigpy/zha/releases/tag/0.0.55
+Changelog: https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.62.0
 ---
- pkgs/development/python-modules/zha/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/zwave-js-server-python/default.nix       | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zha/default.nix b/pkgs/development/python-modules/zha/default.nix
-index 1d32f8f6d1d8..527283d544f3 100644
---- a/pkgs/development/python-modules/zha/default.nix
-+++ b/pkgs/development/python-modules/zha/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+index ad8fb97f4e1b..edb9c5aa450a 100644
+--- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
++++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
+@@ -12,16 +12,16 @@
  
  buildPythonPackage rec {
-   pname = "zha";
--  version = "0.0.53";
-+  version = "0.0.55";
+   pname = "zwave-js-server-python";
+-  version = "0.61.0";
++  version = "0.62.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "zha";
+-  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.12";
+ 
+   src = fetchFromGitHub {
+     owner = "home-assistant-libs";
+     repo = "zwave-js-server-python";
      tag = version;
--    hash = "sha256-EszxMIdZKmw1q9WNyeTSMaGU9or/6oBe7VGOzXMkUzg=";
-+    hash = "sha256-LiHJk7xVdIqNl6BTfwlch3jqQm/MvbrKSExhOR5KD0c=";
+-    hash = "sha256-bIo+Kggk8vQHtdey36WunhTR3x8nfySVaJOyZDzKXRk=";
++    hash = "sha256-V/YydWNSjZVvHeeDNMUTEtMQL6/oJvyXtTG/akELjEs=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];

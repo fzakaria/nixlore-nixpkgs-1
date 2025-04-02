@@ -1,16 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] mistral-rs: fix cuda support
-Date: Mon, 31 Mar 2025 10:05:46 +0000
-Message-ID: <343254.c2765760990@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 10:48:21 +0000
+Message-ID: <343254.c2772177037@nixpkgs.nixlore.dev>
 In-Reply-To: <343254@nixpkgs.nixlore.dev>
 References: <343254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343254#issuecomment-2765760990
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343254#issuecomment-2772177037
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe we can start by merging that. At least it builds...
-It is probably working on a non-NixOS host, with `nixGL`, but I haven't tested.
+> > > stat("/usr/bin/nvidia-modprobe", 0x7ffd9152d5b0) = -1 ENOENT (No such file or directory)
+> > > openat(AT_FDCWD, "/dev/nvidia-uvm", O_RDWR|O_CLOEXEC) = -1 ENOENT (No such file or directory)
+> > > openat(AT_FDCWD, "/dev/nvidia-uvm", O_RDWR) = -1 ENOENT (No such file or directory)
+> > > ioctl(-2, _IOC(_IOC_NONE, 0, 0x2, 0x3000), 0) = -1 EBADF (Bad file descriptor)
+> > 
+> > 
+> > Are you running this inside a namespace with any kind of confinement? Systemd service, `DynamicUser`, `ProtectXXXXXX`, `DevicePolicy`?
+> 
+> No, not that I know of...
+
+Does /dev/nvidia-uvm exist for you outside the sandbox? We've had several reports on failing to softload nvidia-uvm iirc

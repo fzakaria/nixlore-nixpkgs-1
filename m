@@ -1,43 +1,43 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/41] python313Packages.nettigo-air-monitor: 4.0.0 -> 4.1.0
-Date: Wed, 02 Apr 2025 23:03:05 +0000
-Message-ID: <395618.patch.2794702a72da@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/41] python313Packages.dbus-fast: 2.33.0 -> 2.44.1
+Date: Wed, 02 Apr 2025 23:03:06 +0000
+Message-ID: <395618.patch.1ebaff04ae0e@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/2794702a72daee0f4c6b45566ccebfdbd6541a7a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/1ebaff04ae0e2df3443d42b6078f2dd5a9b51e99
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bieniu/nettigo-air-monitor/compare/refs/tags/4.0.0...4.1.0
+Diff: https://github.com/Bluetooth-Devices/dbus-fast/compare/refs/tags/v2.33.0...v2.44.1
 
-Changelog: https://github.com/bieniu/nettigo-air-monitor/releases/tag/4.1.0
+Changelog: https://github.com/Bluetooth-Devices/dbus-fast/blob/v2.44.1/CHANGELOG.md
 ---
- .../python-modules/nettigo-air-monitor/default.nix            | 4 ++--
+ pkgs/development/python-modules/dbus-fast/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-index 9f2760721063..d818ec69c9a0 100644
---- a/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-+++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
+diff --git a/pkgs/development/python-modules/dbus-fast/default.nix b/pkgs/development/python-modules/dbus-fast/default.nix
+index 49d9a1d4c7e0..2597b09d8eb4 100644
+--- a/pkgs/development/python-modules/dbus-fast/default.nix
++++ b/pkgs/development/python-modules/dbus-fast/default.nix
 @@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "nettigo-air-monitor";
--  version = "4.0.0";
-+  version = "4.1.0";
+   pname = "dbus-fast";
+-  version = "2.33.0";
++  version = "2.44.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.12";
+   disabled = pythonOlder "3.9";
 @@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "bieniu";
-     repo = "nettigo-air-monitor";
-     tag = version;
--    hash = "sha256-aYlnaFim4ezZ/nOAf1m6iIfE4NGswtEmPsslfrTd5tI=";
-+    hash = "sha256-tGadB2v3UIgX/v3Cvx95bEOpoOtQXGizk24FelKpidc=";
+     owner = "Bluetooth-Devices";
+     repo = "dbus-fast";
+     tag = "v${version}";
+-    hash = "sha256-U6NAEhoEcphAuvaAA2en4Ka4yFHiKPINl5CvtxE7FaI=";
++    hash = "sha256-r9F/3H/Bagi9QJHZDEsa80dglVE9vS1f9Cqt7CZWn8Y=";
    };
  
-   build-system = [ setuptools ];
+   # The project can build both an optimized cython version and an unoptimized

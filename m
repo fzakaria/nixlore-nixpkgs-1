@@ -1,32 +1,78 @@
-From: "Rishabh5321" <40533251+Rishabh5321@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] Changes removed Maintainer for now
+Subject: [PATCH 1/1] element-call: 0.7.1 -> 0.9.0
 Date: Wed, 02 Apr 2025 15:07:01 +0000
-Message-ID: <395512.patch.69724d3e98b5@nixpkgs.nixlore.dev>
-In-Reply-To: <395512@nixpkgs.nixlore.dev>
-References: <395512@nixpkgs.nixlore.dev>
+Message-ID: <395513.patch.177b8efa4c3c@nixpkgs.nixlore.dev>
+In-Reply-To: <395513@nixpkgs.nixlore.dev>
+References: <395513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395512/commits/69724d3e98b5a8ab4837a903ab2b375dd6468262
-X-GitHub-Login: Rishabh5321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395513/commits/177b8efa4c3c7a49bdb4381dabd64f49c540fb58
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/element-hq/element-call/releases/tag/v0.7.2
+https://github.com/element-hq/element-call/releases/tag/v0.8.0
+https://github.com/element-hq/element-call/releases/tag/v0.9.0
 ---
- pkgs/by-name/be/better-control/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/by-name/el/element-call/package.nix | 23 +++++------------------
+ 1 file changed, 5 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
-index d00ef6f42192..6cdde694f372 100644
---- a/pkgs/by-name/be/better-control/package.nix
-+++ b/pkgs/by-name/be/better-control/package.nix
-@@ -113,9 +113,5 @@ stdenv.mkDerivation rec {
-     license = licenses.gpl3Only;
-     platforms = platforms.linux;
-     mainProgram = "better-control";
--    maintainers = with maintainers; [
--      quantumvoid
--      nekrooo
--    ];
+diff --git a/pkgs/by-name/el/element-call/package.nix b/pkgs/by-name/el/element-call/package.nix
+index 6a15c2169b2b..d2da74943ee1 100644
+--- a/pkgs/by-name/el/element-call/package.nix
++++ b/pkgs/by-name/el/element-call/package.nix
+@@ -5,36 +5,23 @@
+   fetchYarnDeps,
+   yarnConfigHook,
+   yarnBuildHook,
+-  yarnInstallHook,
+   nodejs,
+ }:
+ 
+-let
+-  inherit (stdenv.hostPlatform) system;
+-  throwSystem = throw "Unsupported system: ${system}";
+-  offlineCacheHash =
+-    {
+-      x86_64-linux = "sha256-bjWPoci9j3LZnOfDgmRVqQp1L2tXBwHQOryn+p5B1Mc=";
+-      aarch64-linux = "sha256-bjWPoci9j3LZnOfDgmRVqQp1L2tXBwHQOryn+p5B1Mc=";
+-      x86_64-darwin = "sha256-bjWPoci9j3LZnOfDgmRVqQp1L2tXBwHQOryn+p5B1Mc=";
+-      aarch64-darwin = "sha256-bjWPoci9j3LZnOfDgmRVqQp1L2tXBwHQOryn+p5B1Mc=";
+-    }
+-    .${system} or throwSystem;
+-in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "element-call";
+-  version = "0.7.1";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "element-hq";
+     repo = "element-call";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-HmkFr2DroN1uNNH2pnRwE7vsJsEPLYU6yhroiuR/E6Q=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-BugR5aXDxIQ9WOhaqXEoo0FdZHnYSvoqDoRJLDd4PUk=";
    };
- }
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = offlineCacheHash;
++    hash = "sha256-7dUSt1k/5N6BaYrT272J6xxDGgloAsDw1dCFh327Itc=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -53,10 +40,10 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = with lib; {
++    changelog = "https://github.com/element-hq/element-call/releases/tag/${finalAttrs.src.tag}";
+     homepage = "https://github.com/element-hq/element-call";
+     description = "Group calls powered by Matrix";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ kilimnik ];
+-    mainProgram = "element-call";
+   };
+ })

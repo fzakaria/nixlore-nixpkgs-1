@@ -1,17 +1,27 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Updated lenovo-legion-app: 0.0.19-unstable-2025-02-20 -> 0.0.20-unstable-2025-04-01 for kernel 6.14
-Date: Wed, 02 Apr 2025 05:58:01 +0000
-Message-ID: <395316.r2734737585@nixpkgs.nixlore.dev>
-In-Reply-To: <395316@nixpkgs.nixlore.dev>
-References: <395316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-solaredge-exporter: init at 0.1.5
+Date: Wed, 02 Apr 2025 06:00:53 +0000
+Message-ID: <395123.rc2024122393@nixpkgs.nixlore.dev>
+In-Reply-To: <395123.rc2023684391@nixpkgs.nixlore.dev>
+References: <395123@nixpkgs.nixlore.dev> <395123.rc2023684391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395316#pullrequestreview-2734737585
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395123#discussion_r2024122393
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pr/prometheus-solaredge-exporter/package.nix b/pkgs/by-name/pr/prometheus-solaredge-exporter/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +      find "$out" -name .git -print0 | xargs -0 rm -rf
+> +    '';
+> +  };
+> +
+> +  # do not use real BuildDate, but fixed imagenary (commit date) for binary reproducibility
+> +  preBuild = ''
+> +    ldflags+=" -X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)"
+> +  '';
 
-Reviewed-by: ulrikstrid <ulrikstrid@users.noreply.github.com>
+ok, thank you, commit updated - maybe adding a commitDate export from popular fetchFromGithub script could solve this in general?

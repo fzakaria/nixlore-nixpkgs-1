@@ -1,91 +1,42 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/41] python313Packages.mastodon-py: 1.8.1 -> 2.0.1
-Date: Wed, 02 Apr 2025 23:03:09 +0000
-Message-ID: <395618.patch.d5d09184204d@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/41] python313Packages.music-assistant-models: 1.1.30 -> 1.1.43
+Date: Wed, 02 Apr 2025 23:03:10 +0000
+Message-ID: <395618.patch.9e4da276db81@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/d5d09184204d7d6ed07f321044ba796f7a7e6060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/9e4da276db811606bd1e7e771445090380a7079d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/halcy/Mastodon.py/compare/1.8.1...v2.0.1
+Diff: https://github.com/music-assistant/models/compare/refs/tags/1.1.30...1.1.43
 
-Changelog: https://github.com/halcy/Mastodon.py/blob/v2.0.1/CHANGELOG.rst
+Changelog: https://github.com/music-assistant/models/blob/1.1.43/CHANGELOG.md
 ---
- .../python-modules/mastodon-py/default.nix    | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ .../python-modules/music-assistant-models/default.nix         | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mastodon-py/default.nix b/pkgs/development/python-modules/mastodon-py/default.nix
-index cb2caaf45922..fc46268ecc6a 100644
---- a/pkgs/development/python-modules/mastodon-py/default.nix
-+++ b/pkgs/development/python-modules/mastodon-py/default.nix
-@@ -9,8 +9,8 @@
-   python-dateutil,
-   python-magic,
-   requests,
--  six,
-   pytestCheckHook,
-+  pytest-cov-stub,
-   pytest-mock,
-   pytest-vcr,
-   requests-mock,
-@@ -19,29 +19,24 @@
+diff --git a/pkgs/development/python-modules/music-assistant-models/default.nix b/pkgs/development/python-modules/music-assistant-models/default.nix
+index 8ade60f250bd..6cae3bad249d 100644
+--- a/pkgs/development/python-modules/music-assistant-models/default.nix
++++ b/pkgs/development/python-modules/music-assistant-models/default.nix
+@@ -20,14 +20,14 @@
  
  buildPythonPackage rec {
-   pname = "mastodon-py";
--  version = "1.8.1";
-+  version = "2.0.1";
+   pname = "music-assistant-models";
+-  version = "1.1.30"; # Must be compatible with music-assistant-client package
++  version = "1.1.43"; # Must be compatible with music-assistant-client package
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "halcy";
-     repo = "Mastodon.py";
--    tag = version;
--    hash = "sha256-r0AAUjd2MBfZANEpyztMNyaQTlGWvWoUVjJNO1eL218=";
-+    tag = "v${version}";
-+    hash = "sha256-Sqvn7IIzkGnIjMGek1QS4pLXI+LoKykJsVnr/X1QH7U=";
+     owner = "music-assistant";
+     repo = "models";
+     tag = version;
+-    hash = "sha256-ZLTRHarjVFAk+tYPkgLm192rE+C82vNzqs8PmJhGSeg=";
++    hash = "sha256-0SBNxpiBAKlAQe7eJTp+BwGNY52OTt37TksKrp9nfz4=";
    };
  
--  postPatch = ''
--    sed -i '/addopts/d' setup.cfg
--  '';
-+  build-system = [ setuptools ];
- 
--  nativeBuildInputs = [ setuptools ];
--
--  propagatedBuildInputs = [
-+  dependencies = [
-     blurhash
-     decorator
-     python-dateutil
-     python-magic
-     requests
--    six
-   ];
- 
-   optional-dependencies = {
-@@ -54,10 +49,10 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-+    pytest-cov-stub
-     pytest-mock
-     pytest-vcr
-     requests-mock
--    setuptools
-   ] ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-   disabledTests = [
-@@ -70,7 +65,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "mastodon" ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/halcy/Mastodon.py/blob/${src.rev}/CHANGELOG.rst";
-+    changelog = "https://github.com/halcy/Mastodon.py/blob/${src.tag}/CHANGELOG.rst";
-     description = "Python wrapper for the Mastodon API";
-     homepage = "https://github.com/halcy/Mastodon.py";
-     license = licenses.mit;
+   postPatch = ''

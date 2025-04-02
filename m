@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild-ng: add systemd-run to switch-to-configuration
-Date: Wed, 02 Apr 2025 11:33:53 +0000
-Message-ID: <380918.c2772277439@nixpkgs.nixlore.dev>
-In-Reply-To: <380918@nixpkgs.nixlore.dev>
-References: <380918@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: jemalloc
+Date: Wed, 02 Apr 2025 14:52:34 +0000
+Message-ID: <380852.c2772820481@nixpkgs.nixlore.dev>
+In-Reply-To: <380852@nixpkgs.nixlore.dev>
+References: <380852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380918#issuecomment-2772277439
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380852#issuecomment-2772820481
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nixos-rebuild-ng nixos-rebuild-ng.passthru.tests
+We have a likely solution in #393724. I intend to merge it soon, but if any of the downstream projects tagged in this issue would like to take it for a spin that'd be much appreciated!

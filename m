@@ -1,47 +1,87 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.typed-ast: 1.5.4 -> 1.5.5, disable on python 3.13
-Date: Wed, 02 Apr 2025 09:12:02 +0000
-Message-ID: <395426@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.typed-ast: 1.5.4 -> 1.5.5
+Date: Wed, 02 Apr 2025 09:12:03 +0000
+Message-ID: <395426.patch.2fa3e1401375@nixpkgs.nixlore.dev>
+In-Reply-To: <395426@nixpkgs.nixlore.dev>
+References: <395426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395426/commits/2fa3e14013756c68fccec60993bcac8274b72ccd
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/python/typed_ast/compare/1.5.4...1.5.5
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/typed-ast/default.nix      | 33 +++++++++----------
+ 1 file changed, 16 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395426
-base-commit: c4b114988d6c45c779c4554f074062effd9d1c2e
+diff --git a/pkgs/development/python-modules/typed-ast/default.nix b/pkgs/development/python-modules/typed-ast/default.nix
+index 9cf774443302..da5da6112d83 100644
+--- a/pkgs/development/python-modules/typed-ast/default.nix
++++ b/pkgs/development/python-modules/typed-ast/default.nix
+@@ -1,36 +1,35 @@
+ {
+   lib,
+   buildPythonPackage,
++  pythonAtLeast,
+   fetchFromGitHub,
++  setuptools,
+   pytest,
+-  pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "typed-ast";
+-  version = "1.5.4";
+-  format = "setuptools";
++  version = "1.5.5";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.6";
++  # error: unknown type name ‘PyFutureFeatures’
++  disabled = pythonAtLeast "3.13";
+ 
+   src = fetchFromGitHub {
+     owner = "python";
+     repo = "typed_ast";
+-    rev = version;
+-    hash = "sha256-GRmKw7SRrrIIb61VeB8GLhSKCmLUd54AA+GAf43vor8=";
++    tag = version;
++    hash = "sha256-A/FA6ngu8/bbpKW9coJ7unm9GQezGuDhgBWjOhAxm2o=";
+   };
+ 
+-  nativeCheckInputs = [ pytest ];
+-
+-  checkPhase = ''
+-    runHook preCheck
++  build-system = [
++    setuptools
++  ];
+ 
+-    # We can't use pytestCheckHook because that invokes pytest with python -m pytest
+-    # which adds the current directory to sys.path at the beginning.
+-    # _That_ version of the typed_ast module doesn't have the C extensions we need.
+-    pytest
++  nativeCheckInputs = [ pytest ];
+ 
+-    runHook postCheck
++  preCheck = ''
++    rm -rf typed_ast
+   '';
+ 
+   pythonImportsCheck = [
+@@ -40,10 +39,10 @@ buildPythonPackage rec {
+     "typed_ast.conversions"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python AST modules with type comment support";
+     homepage = "https://github.com/python/typed_ast";
+-    license = licenses.asl20;
++    license = lib.licenses.asl20;
+     maintainers = [ ];
+   };
+ }

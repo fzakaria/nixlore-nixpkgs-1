@@ -1,27 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c3c: 0.6.6 -> 0.7.0
-Date: Wed, 02 Apr 2025 06:45:26 +0000
-Message-ID: <394608.rc2024169651@nixpkgs.nixlore.dev>
-In-Reply-To: <394608.rc2021271355@nixpkgs.nixlore.dev>
-References: <394608@nixpkgs.nixlore.dev> <394608.rc2021271355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autoPatchPkgConfigHook: init
+Date: Wed, 02 Apr 2025 06:51:49 +0000
+Message-ID: <394610.c2771502270@nixpkgs.nixlore.dev>
+In-Reply-To: <394610@nixpkgs.nixlore.dev>
+References: <394610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394608#discussion_r2024169651
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#issuecomment-2771502270
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/c3/c3c/package.nix b/pkgs/by-name/c3/c3c/package.nix
-> @@ -1,62 +1,87 @@
-> [...]
-> -  doInstallCheck = true;
-> -
->    meta = with lib; {
->      description = "Compiler for the C3 language";
->      homepage = "https://github.com/c3lang/c3c";
->      license = licenses.lgpl3Only;
->      maintainers = with maintainers; [
-> +      luc65r
-
-You should only add yourself, yes.
+Sorry for making you rewrite this! But I absolutely love the new version.

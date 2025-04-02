@@ -1,10 +1,10 @@
 From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_mono_6.12.0.182_=E2=86=92_6.14.0?=
-Date: Wed, 02 Apr 2025 07:31:30 +0000
-Message-ID: <395408@nixpkgs.nixlore.dev>
+Subject: Update Request: msbuild 16.10.1+xamarinxplat.2021.05.26.14.00
+Date: Wed, 02 Apr 2025 07:32:32 +0000
+Message-ID: <395409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395408
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395409
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,21 +12,21 @@ Content-Transfer-Encoding: 8bit
 
 ### Nixpkgs version
 
-- Unstable (25.05)
+Please select a version.
 
 ### Package name
 
-mono
+msbuild
 
 ### Upstream version
 
-6.14.0
+dotnet-sdk_8
 
 ### Nixpkgs version
 
-6.12.0.182
+dotnet-sdk-6
 
-The package was moved to: https://gitlab.winehq.org/mono/mono
+It uses EOL dependency: https://github.com/NixOS/nixpkgs/blob/4af373b42d159bc47cd976e52d053475eca0400e/pkgs/by-name/ms/msbuild/package.nix#L15
 
 ### Notify maintainers
 
@@ -51,4 +51,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/395408
+GitHub: https://github.com/NixOS/nixpkgs/issues/395409

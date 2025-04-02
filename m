@@ -1,22 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/grafana-agent: remove
-Date: Wed, 02 Apr 2025 20:45:46 +0000
-Message-ID: <395514.rc2025571518@nixpkgs.nixlore.dev>
-In-Reply-To: <395514.rc2025165359@nixpkgs.nixlore.dev>
-References: <395514@nixpkgs.nixlore.dev> <395514.rc2025165359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ormsgpack: init at 1.9.1
+Date: Wed, 02 Apr 2025 20:47:06 +0000
+Message-ID: <395287.r2737542833@nixpkgs.nixlore.dev>
+In-Reply-To: <395287@nixpkgs.nixlore.dev>
+References: <395287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395514#discussion_r2025571518
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395287#pullrequestreview-2737542833
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-> @@ -747,6 +747,7 @@ mapAliases {
->    gobby5 = throw "'gobby5' has been renamed to/replaced by 'gobby'"; # Converted to throw 2024-10-17
->    gradle_6 = throw "Gradle 6 has been removed, as it is end-of-life (https://endoflife.date/gradle) and has many vulnerabilities that are not resolved until Gradle 7."; # Added 2024-10-30
->    gradle_6-unwrapped = throw "Gradle 6 has been removed, as it is end-of-life (https://endoflife.date/gradle) and has many vulnerabilities that are not resolved until Gradle 7."; # Added 2024-10-30
-> +  grafana-agent = throw "Grafana Agent has been removed, as it only works with an EOL compiler and will become EOL during the 25.05 release"; # Added 2025-04-02
+Approved.
 
-done
+Reviewed-by: drupol <drupol@users.noreply.github.com>

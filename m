@@ -1,51 +1,81 @@
-From: "gbtb" <gbtb@users.noreply.github.com>
+From: "gbtb" <37017396+gbtb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] Nvtop 3.2.0
-Date: Wed, 02 Apr 2025 09:29:42 +0000
-Message-ID: <395432@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nvtopPackages.full: 3.1.0 -> 3.2.0
+Date: Wed, 02 Apr 2025 09:29:43 +0000
+Message-ID: <395432.patch.6d8e8aa10344@nixpkgs.nixlore.dev>
+In-Reply-To: <395432@nixpkgs.nixlore.dev>
+References: <395432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395432
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395432/commits/6d8e8aa1034401b7f7c5bcdf52629913d158766a
 X-GitHub-Login: gbtb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-* Updated nvtop based on ryantm automated PR https://github.com/NixOS/nixpkgs/pull/394325.
-* Added support for V3D and TPU gpu architectures to the package
-* Removed old aliases
-* Disabled ryantm bot for the package with a comment, since update frequency is moderate and usually requires manual intervention anyway, and there is no simple way to disable an update for all packages except one (full).
-* Tested full and amd variants on my laptop. As usual, some testing from folks with different gpu vendors is desirable.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/nvtop/build-nvtop.nix | 12 +++++++++---
+ pkgs/tools/system/nvtop/default.nix     |  3 ++-
+ 2 files changed, 11 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395432
-base-commit: c509a0d7a8e76c8314f5806b857c35af28a44e9b
+diff --git a/pkgs/tools/system/nvtop/build-nvtop.nix b/pkgs/tools/system/nvtop/build-nvtop.nix
+index c63e4d9a18d6..8a7aa093df94 100644
+--- a/pkgs/tools/system/nvtop/build-nvtop.nix
++++ b/pkgs/tools/system/nvtop/build-nvtop.nix
+@@ -19,6 +19,8 @@
+   panfrost ? false,
+   panthor ? false,
+   ascend ? false,
++  v3d ? false,
++  tpu ? false,
+ }:
+ 
+ let
+@@ -34,17 +36,19 @@ let
+       }" \
+       $out/bin/nvtop
+   '';
+-  needDrm = (amd || msm || panfrost || panthor);
++  needDrm = (amd || msm || panfrost || panthor || intel);
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "nvtop";
+-  version = "3.1.0";
++  version = "3.2.0";
+ 
++  # between generation of multiple update PRs for each package flavor and manual updates I choose manual updates
++  # nixpkgs-update: no auto update
+   src = fetchFromGitHub {
+     owner = "Syllo";
+     repo = "nvtop";
+     rev = finalAttrs.version;
+-    hash = "sha256-MkkBY2PR6FZnmRMqv9MWqwPWRgixfkUQW5TWJtHEzwA=";
++    hash = "sha256-8iChT55L2NSnHg8tLIry0rgi/4966MffShE0ib+2ywc=";
+   };
+ 
+   cmakeFlags = with lib.strings; [
+@@ -58,6 +62,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (cmakeBool "PANFROST_SUPPORT" panfrost)
+     (cmakeBool "PANTHOR_SUPPORT" panthor)
+     (cmakeBool "ASCEND_SUPPORT" ascend)
++    (cmakeBool "V3D_SUPPORT" v3d)
++    (cmakeBool "TPU_SUPPORT" tpu) #requires libtpuinfo which is not packaged yet
+   ];
+   nativeBuildInputs = [
+     cmake
+diff --git a/pkgs/tools/system/nvtop/default.nix b/pkgs/tools/system/nvtop/default.nix
+index 7e9653102bef..a8d9a3ed3029 100644
+--- a/pkgs/tools/system/nvtop/default.nix
++++ b/pkgs/tools/system/nvtop/default.nix
+@@ -10,10 +10,11 @@ let
+     "nvidia"
+     "panfrost"
+     "panthor"
++    "v3d"
+   ];
+   # these GPU families are partially supported upstream, they are also tricky to build in nixpkgs
+   # volunteers with specific hardware needed to build and test these package variants
+-  additionalGPUFamilies = [ "ascend" ];
++  additionalGPUFamilies = [ "ascend" "tpu" ];
+   defaultSupport = builtins.listToAttrs (
+     # apple can only build on darwin, and it can't build everything else, and vice versa
+     builtins.map (gpu: {

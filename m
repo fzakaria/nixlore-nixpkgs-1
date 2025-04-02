@@ -1,45 +1,84 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.*: torch.distributed is now enabled on darwin too
-Date: Wed, 02 Apr 2025 21:23:10 +0000
-Message-ID: <395602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.{pylance,pytorch-metric-learning,skorch}: torch.distributed is now enabled on darwin too
+Date: Wed, 02 Apr 2025 21:23:11 +0000
+Message-ID: <395602.patch.1d2fe24fa4b3@nixpkgs.nixlore.dev>
+In-Reply-To: <395602@nixpkgs.nixlore.dev>
+References: <395602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395602/commits/1d2fe24fa4b39fee2aa9c9fd42bdf88589fb0f1a
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
+ .../development/python-modules/pylance/default.nix | 12 ------------
+ .../pytorch-metric-learning/default.nix            |  4 ----
+ pkgs/development/python-modules/skorch/default.nix | 14 +++++++++-----
+ 3 files changed, 9 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395602
-base-commit: 47ef6f56d4e473a814c546948f5c2c99f4d522e2
+diff --git a/pkgs/development/python-modules/pylance/default.nix b/pkgs/development/python-modules/pylance/default.nix
+index 417c7b733c73..598b87e2906a 100644
+--- a/pkgs/development/python-modules/pylance/default.nix
++++ b/pkgs/development/python-modules/pylance/default.nix
+@@ -105,18 +105,6 @@ buildPythonPackage rec {
+     ++ lib.optionals (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isAarch64) [
+       # OSError: LanceError(IO): Resources exhausted: Failed to allocate additional 1245184 bytes for ExternalSorter[0]...
+       "test_merge_insert_large"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # AttributeError: module 'torch.distributed' has no attribute 'is_initialized'
+-      "test_blob_api"
+-      "test_convert_int_tensors"
+-      "test_filtered_sampling_odd_batch_size"
+-      "test_ground_truth"
+-      "test_index_cast_centroids"
+-      "test_index_with_no_centroid_movement"
+-      "test_iter_filter"
+-      "test_iter_over_dataset_fixed_shape_tensor"
+-      "test_iter_over_dataset_fixed_size_lists"
+     ];
+ 
+   meta = {
+diff --git a/pkgs/development/python-modules/pytorch-metric-learning/default.nix b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+index af57233b9cf2..de7ed5ebecd2 100644
+--- a/pkgs/development/python-modules/pytorch-metric-learning/default.nix
++++ b/pkgs/development/python-modules/pytorch-metric-learning/default.nix
+@@ -85,10 +85,6 @@ buildPythonPackage rec {
+       "test_list_of_text"
+       "test_untrained_indexer"
+     ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # AttributeError: module 'torch.distributed' has no attribute 'init_process_group'
+-      "test_single_proc"
+-    ]
+     ++ lib.optionals cudaSupport [
+       # crashes with SIGBART
+       "test_accuracy_calculator_and_faiss_with_torch_and_numpy"
+diff --git a/pkgs/development/python-modules/skorch/default.nix b/pkgs/development/python-modules/skorch/default.nix
+index 76b9b7ef2994..e7053c8e6a2b 100644
+--- a/pkgs/development/python-modules/skorch/default.nix
++++ b/pkgs/development/python-modules/skorch/default.nix
+@@ -72,11 +72,15 @@ buildPythonPackage rec {
+       # tries to import `transformers` and download HuggingFace data
+       "skorch/tests/test_hf.py"
+     ]
+-    ++ lib.optionals (stdenv.hostPlatform.system != "x86_64-linux") [
+-      # torch.distributed is disabled by default in darwin
+-      # aarch64-linux also failed these tests
+-      "skorch/tests/test_history.py"
+-    ];
++    ++ lib.optionals
++      (stdenv.hostPlatform.system != "x86_64-linux" && stdenv.hostPlatform.system != "aarch64-darwin")
++      [
++        # these tests fail when running in parallel for multiple platforms with:
++        # "RuntimeError: The server socket has failed to listen on any local
++        # network address because they use the same hardcoded port." For now,
++        # running for one platform per OS to avoid spurious failures.
++        "skorch/tests/test_history.py"
++      ];
+ 
+   pythonImportsCheck = [ "skorch" ];
+ 

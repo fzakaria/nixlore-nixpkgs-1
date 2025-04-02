@@ -1,17 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "hensoko" <hensoko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
-Date: Wed, 02 Apr 2025 12:38:36 +0000
-Message-ID: <392804.c2772432840@nixpkgs.nixlore.dev>
-In-Reply-To: <392804@nixpkgs.nixlore.dev>
-References: <392804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloud-spreed-signaling: init at 2.0.3
+Date: Wed, 02 Apr 2025 15:55:10 +0000
+Message-ID: <392811.c2773040009@nixpkgs.nixlore.dev>
+In-Reply-To: <392811@nixpkgs.nixlore.dev>
+References: <392811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#issuecomment-2772432840
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392811#issuecomment-2773040009
+X-GitHub-Login: hensoko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think you'll need to open a new PR.
-
-tysm, lessons learned
+Im currently preparing a module but am still in a testing phase right now

@@ -1,15 +1,15 @@
-From: "nekowinston" <nekowinston@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tree-sitter: add wasm feature
-Date: Wed, 02 Apr 2025 11:15:01 +0000
-Message-ID: <394870.c2772234935@nixpkgs.nixlore.dev>
-In-Reply-To: <394870@nixpkgs.nixlore.dev>
-References: <394870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] imagemagick: 7.1.1-46 -> 7.1.1-47
+Date: Wed, 02 Apr 2025 11:37:37 +0000
+Message-ID: <394775.merged.1743593857@nixpkgs.nixlore.dev>
+In-Reply-To: <394775@nixpkgs.nixlore.dev>
+References: <394775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394870#issuecomment-2772234935
-X-GitHub-Login: nekowinston
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394775
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for somehow accidentally including the latest commit to master while rebasing (polkadot)
+Merged into master as a48ac61656b816988a8620237fc590b68ae81136.

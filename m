@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] intel-compute-runtime: 25.09.32961.5 -> 25.09.32961.7
-Date: Wed, 02 Apr 2025 09:08:38 +0000
-Message-ID: <395327.r2735521550@nixpkgs.nixlore.dev>
-In-Reply-To: <395327@nixpkgs.nixlore.dev>
-References: <395327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iwe: 0.0.27 -> 0.0.30
+Date: Wed, 02 Apr 2025 09:09:38 +0000
+Message-ID: <395331.r2735528334@nixpkgs.nixlore.dev>
+In-Reply-To: <395331@nixpkgs.nixlore.dev>
+References: <395331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395327#pullrequestreview-2735521550
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395331#pullrequestreview-2735528334
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>

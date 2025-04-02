@@ -1,15 +1,15 @@
-From: "kpcyrd" <kpcyrd@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apt-swarm: init at 0.5.0
-Date: Tue, 01 Apr 2025 21:40:44 +0000
-Message-ID: <391877.c2770749182@nixpkgs.nixlore.dev>
-In-Reply-To: <391877@nixpkgs.nixlore.dev>
-References: <391877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] OWNERS: add @jhol as Docker tools owner
+Date: Wed, 02 Apr 2025 04:46:23 +0000
+Message-ID: <391621.c2771329545@nixpkgs.nixlore.dev>
+In-Reply-To: <391621@nixpkgs.nixlore.dev>
+References: <391621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391877#issuecomment-2770749182
-X-GitHub-Login: kpcyrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391621#issuecomment-2771329545
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome, thanks!
+Adding the `ci/OWNERS` changes in https://github.com/NixOS/nixpkgs/pull/387173. Closing.

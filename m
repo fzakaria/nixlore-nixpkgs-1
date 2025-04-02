@@ -1,15 +1,15 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-policy-agent: skip tests that require network, enable __darwinAllowLocalNetworking
-Date: Wed, 02 Apr 2025 09:27:36 +0000
-Message-ID: <394921.c2771974700@nixpkgs.nixlore.dev>
-In-Reply-To: <394921@nixpkgs.nixlore.dev>
-References: <394921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] judy: make build reproducible by removing timestamps from manpages and LC_UUID on macos
+Date: Wed, 02 Apr 2025 09:34:25 +0000
+Message-ID: <394620.c2771992244@nixpkgs.nixlore.dev>
+In-Reply-To: <394620@nixpkgs.nixlore.dev>
+References: <394620@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394921#issuecomment-2771974700
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394620#issuecomment-2771992244
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does `__darwinAllowLocalNetworking = true;` help for this one?
+Done! https://sourceforge.net/p/judy/patches/7/

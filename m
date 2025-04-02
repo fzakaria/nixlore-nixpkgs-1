@@ -1,15 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.libunwind: refactor
-Date: Wed, 02 Apr 2025 15:14:15 +0000
-Message-ID: <394778.r2736660918@nixpkgs.nixlore.dev>
-In-Reply-To: <394778@nixpkgs.nixlore.dev>
-References: <394778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.decora-wifi: init at 1.4
+Date: Wed, 02 Apr 2025 16:15:21 +0000
+Message-ID: <394560.rc2025178433@nixpkgs.nixlore.dev>
+In-Reply-To: <394560.patch.d56c66433cfb@nixpkgs.nixlore.dev>
+References: <394560@nixpkgs.nixlore.dev> <394560.patch.d56c66433cfb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394778#pullrequestreview-2736660918
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394560#discussion_r2025178433
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/development/python-modules/decora-wifi/default.nix b/pkgs/development/python-modules/decora-wifi/default.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "decora_wifi";
+> +  version = "1.4";
+> +  pyproject = true;
+> +
+> +  #No tag in github, so fetchPypi is OK to use.
+
+Please open an upstream issue asking for tags.

@@ -1,17 +1,27 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] magic-vlsi: 8.3.522 -> 8.3.524
-Date: Wed, 02 Apr 2025 06:25:34 +0000
-Message-ID: <394599.r2734780933@nixpkgs.nixlore.dev>
-In-Reply-To: <394599@nixpkgs.nixlore.dev>
-References: <394599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] python312Packages.swh-storage: init at 3.1.0
+Date: Wed, 02 Apr 2025 06:26:44 +0000
+Message-ID: <394954.rc2024148727@nixpkgs.nixlore.dev>
+In-Reply-To: <394954.rc2023662774@nixpkgs.nixlore.dev>
+References: <394954@nixpkgs.nixlore.dev> <394954.rc2023662774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394599#pullrequestreview-2734780933
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394954#discussion_r2024148727
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/simpy/default.nix b/pkgs/development/python-modules/simpy/default.nix
+> @@ -21,22 +23,39 @@ buildPythonPackage rec {
+> [...]
+> -  meta = with lib; {
+> +  pytestFlags = [
+> +    "tests"
+> +  ];
+> +
+> +  disabledTests =
+> +    lib.optionals (pythonAtLeast "3.13") [
+> +      # Failing on python >= 3.13
 
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+Fixed.

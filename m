@@ -1,56 +1,46 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/41] home-assistant.python.pkgs.home-assistant-intents: 2025.3.5 -> 2025.3.28
-Date: Wed, 02 Apr 2025 23:03:14 +0000
-Message-ID: <395618.patch.faae6938b757@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/41] nixos/tests/home-assistant: update for 2025.4.0
+Date: Wed, 02 Apr 2025 23:03:15 +0000
+Message-ID: <395618.patch.c829a6d7ce86@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/faae6938b7574c87293ea6dd9c7583a8af4d4262
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/c829a6d7ce86284ca4eb6282c081766bc04598f3
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant/intents-package/compare/refs/tags/2025.3.5...2025.3.28
+Remove the shelly component, as it now has a dependency on a bluetooth
+setup, which is not easy to provide in the test environment. Enabling
+`hardware.bluetooth.enable` is insufficient.
 
-Changelog: https://github.com/home-assistant/intents/releases/tag/2025.3.12
-           https://github.com/home-assistant/intents/releases/tag/2025.3.23
-           https://github.com/home-assistant/intents/releases/tag/2025.3.24
-           https://github.com/home-assistant/intents/releases/tag/2025.3.28
+Turn up the loglevel to `debug`, so we can still see which integrations
+get set up. This is used for for checking whether all our ways of setting
+up integrations still work.
 ---
- pkgs/servers/home-assistant/intents.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ nixos/tests/home-assistant.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
-index 88d705f8b9a6..99cfdadb9148 100644
---- a/pkgs/servers/home-assistant/intents.nix
-+++ b/pkgs/servers/home-assistant/intents.nix
-@@ -22,7 +22,7 @@
+diff --git a/nixos/tests/home-assistant.nix b/nixos/tests/home-assistant.nix
+index 0420eb86d5e8..ce2cf17fab56 100644
+--- a/nixos/tests/home-assistant.nix
++++ b/nixos/tests/home-assistant.nix
+@@ -85,7 +85,6 @@ in
  
- buildPythonPackage rec {
-   pname = "home-assistant-intents";
--  version = "2025.3.5";
-+  version = "2025.3.28";
-   pyproject = true;
+           # include some popular integrations, that absolutely shouldn't break
+           knx = { };
+-          shelly = { };
+           zha = { };
  
-   disabled = pythonOlder "3.9";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     repo = "intents-package";
-     rev = "refs/tags/${version}";
-     fetchSubmodules = true;
--    hash = "sha256-4FYmj6EqcNxPzXJVM0svyJIoeMSBnINNfvOda4B9Jic=";
-+    hash = "sha256-p1AQYwlMas6GLzg4ZsypDaUsQs74drKqfXA8uJ2K+xw=";
-   };
+           # set up a wake-on-lan switch to test capset capability required
+@@ -108,7 +107,7 @@ in
  
-   build-system = [
-@@ -62,6 +62,9 @@ buildPythonPackage rec {
-     "intents/tests"
-   ];
+           # https://www.home-assistant.io/integrations/logger/
+           logger = {
+-            default = "info";
++            default = "debug";
+           };
+         };
  
-+  # requires hassil 3.0.0, but Home Assistant is stuck on 2.2.3
-+  doCheck = false;
-+
-   meta = with lib; {
-     changelog = "https://github.com/home-assistant/intents/releases/tag/${version}";
-     description = "Intents to be used with Home Assistant";

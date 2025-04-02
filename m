@@ -1,102 +1,56 @@
-From: "kpcyrd" <git@rxv.cc>
+From: "hervyqa" <hervyqa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sh4d0wup: init at 0.11.0
-Date: Wed, 02 Apr 2025 09:30:36 +0000
-Message-ID: <395433.patch.68f90f4481c4@nixpkgs.nixlore.dev>
-In-Reply-To: <395433@nixpkgs.nixlore.dev>
-References: <395433@nixpkgs.nixlore.dev>
+Subject: Package request: sourcepawn-studio
+Date: Wed, 02 Apr 2025 09:33:33 +0000
+Message-ID: <395434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395433/commits/68f90f4481c480681e7a0858893c3bf8cb39d2db
-X-GitHub-Login: kpcyrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395434
+X-GitHub-Login: hervyqa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/sh4d0wup/package.nix | 77 ++++++++++++++++++++++++++++
- 1 file changed, 77 insertions(+)
- create mode 100644 pkgs/by-name/sh/sh4d0wup/package.nix
+### Describe the package
 
-diff --git a/pkgs/by-name/sh/sh4d0wup/package.nix b/pkgs/by-name/sh/sh4d0wup/package.nix
-new file mode 100644
-index 000000000000..93ef3f73bd6e
---- /dev/null
-+++ b/pkgs/by-name/sh/sh4d0wup/package.nix
-@@ -0,0 +1,77 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  gcc,
-+  go,
-+  makeWrapper,
-+  nix-update-script,
-+  openssl,
-+  pcsclite,
-+  pkg-config,
-+  podman,
-+  rustPlatform,
-+  rustc,
-+  sequoia-sq,
-+  shared-mime-info,
-+  versionCheckHook,
-+  xz, # for liblzma
-+  zstd,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sh4d0wup";
-+  version = "0.11.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "kpcyrd";
-+    repo = "sh4d0wup";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-gzkh+JYwuYvdNljB6agEVd7WxqJ5lI3sseY3BlkLmXs=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-FjRlKlOX78QClzhhFhkZuaOLA6XpFziSghJltlRPt20=";
-+
-+  nativeBuildInputs = [
-+    makeWrapper
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    openssl
-+    pcsclite
-+    xz
-+    zstd
-+  ];
-+  postInstall = ''
-+    wrapProgram $out/bin/sh4d0wup \
-+      --prefix XDG_DATA_DIRS : "${shared-mime-info}/share"
-+  '';
-+
-+  checkInputs = [ sequoia-sq ];
-+  preCheck = ''
-+    export XDG_DATA_DIRS=$XDG_DATA_DIRS:${shared-mime-info}/share
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  passthru.updateScript = nix-update-script { };
-+
-+  env = {
-+    OPENSSL_NO_VENDOR = 1;
-+    SH4D0WUP_GCC_BINARY = lib.getExe gcc;
-+    SH4D0WUP_GO_BINARY = lib.getExe go;
-+    SH4D0WUP_PODMAN_BINARY = lib.getExe podman;
-+    SH4D0WUP_RUSTC_BINARY = lib.getExe' rustc "rustc";
-+    SH4D0WUP_SQ_BINARY = lib.getExe sequoia-sq;
-+  };
-+
-+  meta = {
-+    description = "Signing-key abuse and update exploitation framework";
-+    homepage = "https://github.com/kpcyrd/sh4d0wup";
-+    changelog = "https://github.com/kpcyrd/sh4d0wup/releases/tag/v${finalAttrs.version}";
-+    mainProgram = "sh4d0wup";
-+    license = with lib.licenses; [ gpl3Plus ];
-+    maintainers = with lib.maintainers; [ kpcyrd ];
-+    platforms = lib.platforms.all;
-+  };
-+})
+VSCode extension and LSP implementation for the [SourcePawn](https://github.com/alliedmodders/sourcepawn) programming language written in Rust.
+
+### Upstream homepage
+
+https://sarrus1.github.io/sourcepawn-studio
+
+### Source URL
+
+https://github.com/Sarrus1/sourcepawn-studio
+
+### License
+
+MIT license
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395434

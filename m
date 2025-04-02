@@ -1,15 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.django_5: 5.1.7 -> 5.1.8
-Date: Wed, 02 Apr 2025 22:32:28 +0000
-Message-ID: <395539.merged.1743633148@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 22:33:00 +0000
+Message-ID: <395539.c2773879589@nixpkgs.nixlore.dev>
 In-Reply-To: <395539@nixpkgs.nixlore.dev>
 References: <395539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395539
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395539#issuecomment-2773879589
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c5eedb98f939b5c9a4225134566b722a63e2df15.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-395539-to-release-24.11 origin/release-24.11
+cd .worktree/backport-395539-to-release-24.11
+git switch --create backport-395539-to-release-24.11
+git cherry-pick -x 51fe010f333dd960a11e8e9fd3ae22cb9e321ddd
+```

@@ -1,20 +1,26 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] livekit-cli: 1.5.1 -> 2.4.1
-Date: Wed, 02 Apr 2025 15:07:49 +0000
-Message-ID: <395364.c2772896943@nixpkgs.nixlore.dev>
-In-Reply-To: <395364@nixpkgs.nixlore.dev>
-References: <395364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zzuf: fix build with gcc14, modernize
+Date: Wed, 02 Apr 2025 15:11:18 +0000
+Message-ID: <395508.c2772907062@nixpkgs.nixlore.dev>
+In-Reply-To: <395508@nixpkgs.nixlore.dev>
+References: <395508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395364#issuecomment-2772896943
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395508#issuecomment-2772907062
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't escape the commit message using back ticks. That was just for escaping it in my comment to show how it should look.
+## `nixpkgs-review` result
 
-![image](https://github.com/user-attachments/assets/d90dc349-472f-45df-a300-14f7f218558f)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-sorry for being so pedantic. ^^
-now you just need to rebase it onto a newer version of nixpkgs to fix the merge conflict.
+Command: `nixpkgs-review pr 395508`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zzuf

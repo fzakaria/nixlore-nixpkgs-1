@@ -1,49 +1,70 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.tensorflow-metadata: 1.16.1 -> 1.17.0
-Date: Wed, 02 Apr 2025 21:09:25 +0000
-Message-ID: <395597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.tensorflow-metadata: 1.16.1 -> 1.17.0
+Date: Wed, 02 Apr 2025 21:09:26 +0000
+Message-ID: <395597.patch.1dc252f155ac@nixpkgs.nixlore.dev>
+In-Reply-To: <395597@nixpkgs.nixlore.dev>
+References: <395597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395597/commits/1dc252f155ac1a71523f7e37921b0b8e126b3948
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/tensorflow/metadata/compare/refs/tags/v1.16.1...v1.17.0
-
-cc @ndl
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tensorflow-metadata/default.nix           | 20 +++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395597
-base-commit: ee1fcc0150b3daab0af7c0d4b2ac826a005bf3c9
+diff --git a/pkgs/development/python-modules/tensorflow-metadata/default.nix b/pkgs/development/python-modules/tensorflow-metadata/default.nix
+index 19c5eefa5d0a..3d1c3fa3ad23 100644
+--- a/pkgs/development/python-modules/tensorflow-metadata/default.nix
++++ b/pkgs/development/python-modules/tensorflow-metadata/default.nix
+@@ -1,23 +1,27 @@
+ {
+-  absl-py,
++  lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
++  absl-py,
+   googleapis-common-protos,
+   protobuf,
+-  setuptools,
+-  lib,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "tensorflow-metadata";
+-  version = "1.16.1";
++  version = "1.17.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tensorflow";
+     repo = "metadata";
+     tag = "v${version}";
+-    hash = "sha256-MP5P4kFACT1guZVU3f9YrnKeQaUK0Tnu7edKRy4yvlM=";
++    hash = "sha256-DD37l5Sqsn6m9mrRagKi/pi3GKjhO1HzEkEfmnhItqI=";
+   };
+ 
+   patches = [ ./build.patch ];
+@@ -43,10 +47,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "tensorflow_metadata" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Standard representations for metadata that are useful when training machine learning models with TensorFlow";
+     homepage = "https://github.com/tensorflow/metadata";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ ndl ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ndl ];
+   };
+ }

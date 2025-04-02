@@ -1,17 +1,47 @@
-From: "Svenum" <Svenum@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] tail-tray: 0.2.18 -> 0.2.19
-Date: Wed, 02 Apr 2025 06:24:04 +0000
-Message-ID: <395389.r2734778374@nixpkgs.nixlore.dev>
-In-Reply-To: <395389@nixpkgs.nixlore.dev>
-References: <395389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.visual-whitespace-nvim: init at 2025-03-31
+Date: Wed, 02 Apr 2025 06:26:05 +0000
+Message-ID: <395337.c2771456848@nixpkgs.nixlore.dev>
+In-Reply-To: <395337@nixpkgs.nixlore.dev>
+References: <395337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395389#pullrequestreview-2734778374
-X-GitHub-Login: Svenum
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395337#issuecomment-2771456848
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: Svenum <Svenum@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395337 --package vimPlugins.visual-whitespace-nvim`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.visual-whitespace-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.visual-whitespace-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.visual-whitespace-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.visual-whitespace-nvim

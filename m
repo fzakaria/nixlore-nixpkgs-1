@@ -1,47 +1,50 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beamPackages: fix recursion into correct beamPackages
-Date: Wed, 02 Apr 2025 01:04:49 +0000
-Message-ID: <395346@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beamPackages: fix recursion into correct beamPackages
+Date: Wed, 02 Apr 2025 01:04:50 +0000
+Message-ID: <395346.patch.10fc4179600f@nixpkgs.nixlore.dev>
+In-Reply-To: <395346@nixpkgs.nixlore.dev>
+References: <395346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395346/commits/10fc4179600fc1796f473088dc3604e4d45a3a38
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Minimal is picking up the full beam, and not beam_minimal as expected. beam erlang closure is ~1.5GB and beam_minimal is ~150MB, so let's fix this.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Minimal is picking up the full beam, and not beam_minimal as expected.
+beam erlang closure is ~1.5GB and beam_minimal is ~150MB, so let's fix this.
 ---
+ pkgs/top-level/all-packages.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395346
-base-commit: 89624d61a6b9fe7212e45e65ed155fd0b54668b5
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2abb8a327f4..5d27c6b2c9a6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7442,17 +7442,17 @@ with pkgs;
+   beamPackages = dontRecurseIntoAttrs beam27Packages;
+   beamMinimalPackages = dontRecurseIntoAttrs beamMinimal27Packages;
+ 
+-  beam25Packages = recurseIntoAttrs beam.packages.erlang_25;
+-  beam26Packages = recurseIntoAttrs beam.packages.erlang_26;
+-  beam27Packages = recurseIntoAttrs beam.packages.erlang_27;
++  beam25Packages = recurseIntoAttrs beam.packages.erlang_25.beamPackages;
++  beam26Packages = recurseIntoAttrs beam.packages.erlang_26.beamPackages;
++  beam27Packages = recurseIntoAttrs beam.packages.erlang_27.beamPackages;
+   # 28 is pre-release
+-  beam28Packages = dontRecurseIntoAttrs beam.packages.erlang_28;
++  beam28Packages = dontRecurseIntoAttrs beam.packages.erlang_28.beamPackages;
+ 
+-  beamMinimal25Packages = recurseIntoAttrs beam_minimal.packages.erlang_25;
+-  beamMinimal26Packages = recurseIntoAttrs beam_minimal.packages.erlang_26;
+-  beamMinimal27Packages = recurseIntoAttrs beam_minimal.packages.erlang_27;
++  beamMinimal25Packages = recurseIntoAttrs beam_minimal.packages.erlang_25.beamPackages;
++  beamMinimal26Packages = recurseIntoAttrs beam_minimal.packages.erlang_26.beamPackages;
++  beamMinimal27Packages = recurseIntoAttrs beam_minimal.packages.erlang_27.beamPackages;
+   # 28 is pre-release
+-  beamMinimal28Packages = dontRecurseIntoAttrs beam_minimal.packages.erlang_28;
++  beamMinimal28Packages = dontRecurseIntoAttrs beam_minimal.packages.erlang_28.beamPackages;
+ 
+   erlang_language_platform = callPackage ../by-name/er/erlang-language-platform/package.nix { };
+ 

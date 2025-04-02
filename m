@@ -1,46 +1,53 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] docs/release-notes: document go_latest, buildGoLatestModule, Go upgrade policy
-Date: Wed, 02 Apr 2025 12:19:23 +0000
-Message-ID: <395462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] go/policy: some clarification
+Date: Wed, 02 Apr 2025 12:19:24 +0000
+Message-ID: <395462.patch.dff25816ade7@nixpkgs.nixlore.dev>
+In-Reply-To: <395462@nixpkgs.nixlore.dev>
+References: <395462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395462/commits/dff25816ade78bab25d992759980198933fca2cc
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Follow up to https://github.com/NixOS/nixpkgs/pull/384229
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
+ pkgs/build-support/go/README.md | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395462
-base-commit: 6491478c106d6bd9a7b0e49168fb4320a52b9ff8
+diff --git a/pkgs/build-support/go/README.md b/pkgs/build-support/go/README.md
+index 89f0f83f019d..9a0b59836921 100644
+--- a/pkgs/build-support/go/README.md
++++ b/pkgs/build-support/go/README.md
+@@ -3,14 +3,13 @@
+ Go promises that "programs written to the Go 1 specification will continue to compile and run correctly, unchanged, over the lifetime of that specification" [1].
+ Newer toolchain versions should build projects developed against older toolchains without problems.
+ 
++**Definition(a "toolchain-breaking" package):**
+ There are however Go packages depending on internal APIs of the toolchain/runtime/stdlib that are not covered by the Go compatibility promise.
+-These packages may break on toolchain updates.
+-We name packages that (often) break on toolchain updates `toolchain-breaking`.
++These packages may break on toolchain minor version upgrades.
+ 
+-There is another set of packages that depends on the toolchain, but in another way:
+-Packages providing development support for the Go language (like `gopls`, `golangci-lint`,...) must be compiled with the version they should be used for.
++**Definition(a "toolchain-latest" package):**
++Packages providing development support for the Go language (like `gopls`, `golangci-lint`,...) depend on the toolchain in another way: they must be compiled at least with the version they should be used for.
+ If `gopls` is compiled for Go 1.23, it won't work for projects that require Go 1.24.
+-We name packages that must be built with the latest toolchain to work as expected `toolchain-latest`.
+ 
+ Go only ever has two supported toolchains. With a new minor release, the second last Go toolchain is automatically end of life, meaning it won't receive security updates anymore.
+ 
+@@ -26,7 +25,9 @@ Based on this, we align on the following policy for toolchain/builder upgrades:
+     A comment MUST be added explaining why this is the case for a certain package.
+     It is important to keep the number of packages using this builder within nixpkgs low, so the bump won't cause a mass rebuild.
+ 
+-    Consumer outside of nixpkgs on the other hand MAY rely on this toolchain/builder if they prefer being upgraded earlier to the newest toolchain.
++    `go_latest` MUST not point to release candidates of Go.
++
++    Consumer outside of nixpkgs on the other hand MAY rely on this toolchain/builder if they prefer being upgraded earlier to the newest toolchain minor version.
+ 
+ 3. Packages in `toolchain-breaking` SHOULD pin a toolchain version by using a builder with a fixed Go version (`buildGo1xxModule`).
+   The use of `buildGo1xxModule` MUST be accompanied with a comment explaining why this has a dependency on a specific Go version.

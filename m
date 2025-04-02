@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `python311Packages.hypothesis` build failure on x86_64-linux as of `a971794a`
-Date: Sat, 29 Mar 2025 17:39:30 +0000
-Message-ID: <287911.c2763867265@nixpkgs.nixlore.dev>
-In-Reply-To: <287911@nixpkgs.nixlore.dev>
-References: <287911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
+Date: Wed, 02 Apr 2025 14:52:56 +0000
+Message-ID: <287852.rc2025002747@nixpkgs.nixlore.dev>
+In-Reply-To: <287852.patch.ba8b6022112a@nixpkgs.nixlore.dev>
+References: <287852@nixpkgs.nixlore.dev> <287852.patch.ba8b6022112a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/287911#issuecomment-2763867265
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r2025002747
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I recently opened #393637 for Hypothesis health check failures. They affect many packages.
+> diff --git a/doc/languages-frameworks/factor.section.md b/doc/languages-frameworks/factor.section.md
+> @@ -0,0 +1,231 @@
+> [...]
+> +   Vocabularies must reside under `lib/factor/<root>/<vocab>` with the name-giving vocabulary being in `lib/factor/<vocabRoot>/<vocabName>`.
+> +   All directories in `lib/factor` are copied to `out/`.
+> +
+> +For instance, packaging the Bresenham algorithm for line interpolation looks like this, see `pkgs/development/compilers/factor-lang/vocabs/bresenham` for the complete file:
+> +```nix
+> +{
+> +  factorPackages,
+> +  fetchFromGitHub
+
+This should have a trailing comma if we are trying to match the RFC style

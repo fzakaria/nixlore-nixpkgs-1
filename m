@@ -1,87 +1,56 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.typed-ast: 1.5.4 -> 1.5.5
-Date: Wed, 02 Apr 2025 09:12:03 +0000
-Message-ID: <395426.patch.2fa3e1401375@nixpkgs.nixlore.dev>
-In-Reply-To: <395426@nixpkgs.nixlore.dev>
-References: <395426@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_curl-cffi_0.7.4_=E2=86=92_0.10.0?=
+Date: Wed, 02 Apr 2025 09:13:13 +0000
+Message-ID: <395427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395426/commits/2fa3e14013756c68fccec60993bcac8274b72ccd
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395427
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/python/typed_ast/compare/1.5.4...1.5.5
----
- .../python-modules/typed-ast/default.nix      | 33 +++++++++----------
- 1 file changed, 16 insertions(+), 17 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/typed-ast/default.nix b/pkgs/development/python-modules/typed-ast/default.nix
-index 9cf774443302..da5da6112d83 100644
---- a/pkgs/development/python-modules/typed-ast/default.nix
-+++ b/pkgs/development/python-modules/typed-ast/default.nix
-@@ -1,36 +1,35 @@
- {
-   lib,
-   buildPythonPackage,
-+  pythonAtLeast,
-   fetchFromGitHub,
-+  setuptools,
-   pytest,
--  pythonOlder,
- }:
- 
- buildPythonPackage rec {
-   pname = "typed-ast";
--  version = "1.5.4";
--  format = "setuptools";
-+  version = "1.5.5";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  # error: unknown type name ‘PyFutureFeatures’
-+  disabled = pythonAtLeast "3.13";
- 
-   src = fetchFromGitHub {
-     owner = "python";
-     repo = "typed_ast";
--    rev = version;
--    hash = "sha256-GRmKw7SRrrIIb61VeB8GLhSKCmLUd54AA+GAf43vor8=";
-+    tag = version;
-+    hash = "sha256-A/FA6ngu8/bbpKW9coJ7unm9GQezGuDhgBWjOhAxm2o=";
-   };
- 
--  nativeCheckInputs = [ pytest ];
--
--  checkPhase = ''
--    runHook preCheck
-+  build-system = [
-+    setuptools
-+  ];
- 
--    # We can't use pytestCheckHook because that invokes pytest with python -m pytest
--    # which adds the current directory to sys.path at the beginning.
--    # _That_ version of the typed_ast module doesn't have the C extensions we need.
--    pytest
-+  nativeCheckInputs = [ pytest ];
- 
--    runHook postCheck
-+  preCheck = ''
-+    rm -rf typed_ast
-   '';
- 
-   pythonImportsCheck = [
-@@ -40,10 +39,10 @@ buildPythonPackage rec {
-     "typed_ast.conversions"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python AST modules with type comment support";
-     homepage = "https://github.com/python/typed_ast";
--    license = licenses.asl20;
-+    license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
- }
+- Unstable (25.05)
+
+### Package name
+
+curl-cffi
+
+### Upstream version
+
+0.10.0
+
+### Nixpkgs version
+
+0.7.4
+
+### Changelog
+
+https://github.com/lexiforest/curl_cffi/compare/v0.7.4...v0.10.0
+
+### Notify maintainers
+
+@chuangzhu 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395427

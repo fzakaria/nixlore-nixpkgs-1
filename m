@@ -1,15 +1,17 @@
-From: "hensoko" <hensoko@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud-spreed-signaling: init at 2.0.3
-Date: Wed, 02 Apr 2025 15:55:10 +0000
-Message-ID: <392811.c2773040009@nixpkgs.nixlore.dev>
-In-Reply-To: <392811@nixpkgs.nixlore.dev>
-References: <392811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.5.6 -> 1.5.9
+Date: Wed, 02 Apr 2025 19:08:38 +0000
+Message-ID: <393033.c2773462123@nixpkgs.nixlore.dev>
+In-Reply-To: <393033@nixpkgs.nixlore.dev>
+References: <393033@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392811#issuecomment-2773040009
-X-GitHub-Login: hensoko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393033#issuecomment-2773462123
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Im currently preparing a module but am still in a testing phase right now
+Hi @rumboon, I'm sorry I didn't see this. Please feel free to ping either of us maintainers in the future. (We're supposed to be added as reviewers automatically.) 
+
+I'm going to approve this now. Windsurf just dropped 1.6 but it's good to wait a bit for them to shake out any bugs before making a major upgrade.

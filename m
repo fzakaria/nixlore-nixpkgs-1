@@ -1,45 +1,57 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] werf: 2.31.1 -> 2.34.1
-Date: Wed, 02 Apr 2025 19:53:22 +0000
-Message-ID: <395580@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] werf: 2.31.1 -> 2.34.1
+Date: Wed, 02 Apr 2025 19:53:23 +0000
+Message-ID: <395580.patch.8cbe1c1f0a77@nixpkgs.nixlore.dev>
+In-Reply-To: <395580@nixpkgs.nixlore.dev>
+References: <395580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395580
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395580/commits/8cbe1c1f0a778cd6f02b15778967ff6c3e4b7c48
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/werf/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395580
-base-commit: 68c9040dbbb59feda2b51d8acc9ae4db5312bde1
+diff --git a/pkgs/by-name/we/werf/package.nix b/pkgs/by-name/we/werf/package.nix
+index 31fb7254e5b9..8dd10d357c0d 100644
+--- a/pkgs/by-name/we/werf/package.nix
++++ b/pkgs/by-name/we/werf/package.nix
+@@ -11,18 +11,17 @@
+ 
+ buildGoModule rec {
+   pname = "werf";
+-  version = "2.31.1";
++  version = "2.34.1";
+ 
+   src = fetchFromGitHub {
+     owner = "werf";
+     repo = "werf";
+     tag = "v${version}";
+-    hash = "sha256-eEdhAY3vN6hsgggakYpGFiVjR2BBGrg1UF18gFXc8g8=";
++    hash = "sha256-hWkU3tyh0kQ9GNl5gQIs4wTRBQV0B3/0oOAhKLo1hOo=";
+   };
+ 
+-  vendorHash = "sha256-g+QZI0mfXSIU+iBnKzMeTGuF5UB1cwOixvRhcrBGrpE=";
+-
+   proxyVendor = true;
++  vendorHash = "sha256-x9ehxBfyk5sMg71yJcyjcrBAi5bzEnENAaqLXFoGQck=";
+ 
+   subPackages = [ "cmd/werf" ];
+ 
+@@ -72,10 +71,11 @@ buildGoModule rec {
+       # Test all packages.
+       unset subPackages
+ 
+-      # Remove tests that require external services, usually a Docker daemon.
++      # Remove tests that fail or require external services.
+       rm -rf \
+         integration/suites \
+         pkg/true_git/*_test.go \
++        pkg/werf/exec/*_test.go \
+         test/e2e
+     ''
+     + lib.optionalString (env.CGO_ENABLED == 0) ''

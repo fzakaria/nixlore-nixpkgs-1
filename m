@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Staging-24.11] cargo-auditable: 0.6.2 -> 0.6.5
-Date: Wed, 02 Apr 2025 12:08:37 +0000
-Message-ID: <395289.merged.1743595717@nixpkgs.nixlore.dev>
-In-Reply-To: <395289@nixpkgs.nixlore.dev>
-References: <395289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] livekit-cli: 1.5.1 -> 2.4.1
+Date: Wed, 02 Apr 2025 12:09:23 +0000
+Message-ID: <395364.c2772361415@nixpkgs.nixlore.dev>
+In-Reply-To: <395364@nixpkgs.nixlore.dev>
+References: <395364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395289
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395364#issuecomment-2772361415
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.11 as 9d7bb8d9a4be540b014d7d5cb8aab753b9dc8179.
+Updating this one would be better.

@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pathy: mark broken
-Date: Wed, 02 Apr 2025 12:10:47 +0000
-Message-ID: <394786.merged.1743595847@nixpkgs.nixlore.dev>
-In-Reply-To: <394786@nixpkgs.nixlore.dev>
-References: <394786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixVersions.nix_2_27: init (and refactor _2_26)
+Date: Wed, 02 Apr 2025 12:10:56 +0000
+Message-ID: <394957.c2772365041@nixpkgs.nixlore.dev>
+In-Reply-To: <394957@nixpkgs.nixlore.dev>
+References: <394957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394786
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394957#issuecomment-2772365041
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0a3ea9fec0aee719e82e0f52f6a45a34c51bd3a.
+See also: https://github.com/NixOS/nixpkgs/pull/395451

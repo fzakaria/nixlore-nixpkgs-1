@@ -1,17 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "novmar" <novmar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.4.47 -> 0.4.48
-Date: Wed, 02 Apr 2025 19:47:10 +0000
-Message-ID: <395379.c2773568176@nixpkgs.nixlore.dev>
-In-Reply-To: <395379@nixpkgs.nixlore.dev>
-References: <395379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jitsi-meet-electron: 2025.1.0 -> 2025.2.0
+Date: Wed, 02 Apr 2025 19:47:56 +0000
+Message-ID: <395459.c2773569955@nixpkgs.nixlore.dev>
+In-Reply-To: <395459@nixpkgs.nixlore.dev>
+References: <395459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395379#issuecomment-2773568176
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395459#issuecomment-2773569955
+X-GitHub-Login: novmar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @trofi could you please rebase to the master? The `cargoDeps = rustPlatform.fetchCargoVendor` section was replaced recently in [b6fb919#diff-64d1380ec3303cb8cd9ce46eb90a204132598d5e0597529ab56fba4d63c264b5](https://github.com/NixOS/nixpkgs/commit/b6fb91950c34fe6eacd7c3afca74f7a638374d4f#diff-64d1380ec3303cb8cd9ce46eb90a204132598d5e0597529ab56fba4d63c264b5)
-
-Rebased against current `master`. Thank you!
+Quick test passed,  meet started, makes call.

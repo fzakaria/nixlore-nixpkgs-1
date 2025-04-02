@@ -1,13 +1,13 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinocchio: 3.4.0 -> 3.5.0
-Date: Wed, 02 Apr 2025 23:42:30 +0000
-Message-ID: <395588.c2773976255@nixpkgs.nixlore.dev>
-In-Reply-To: <395588@nixpkgs.nixlore.dev>
-References: <395588@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.11] python313Packages.django_5: 5.1.7 -> 5.1.8
+Date: Wed, 02 Apr 2025 23:46:28 +0000
+Message-ID: <395616.c2773980253@nixpkgs.nixlore.dev>
+In-Reply-To: <395616@nixpkgs.nixlore.dev>
+References: <395616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395588#issuecomment-2773976255
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395616#issuecomment-2773980253
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,102 +16,66 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395588`
+Command: `nixpkgs-review pr 395616`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 43 packages built:
+  :fast_forward: 1 package marked as broken and skipped:
 
-- aligator
-- aligator.doc
-- crocoddyl
-- crocoddyl.doc
-- mim-solvers
-- ndcurves
-- ndcurves.doc
-- pinocchio
-- pinocchio.doc
-- proxsuite-nlp
-- proxsuite-nlp.doc
-- python312Packages.aligator
-- python312Packages.aligator.doc
-- python312Packages.crocoddyl
-- python312Packages.crocoddyl.doc
-- python312Packages.example-robot-data
-- python312Packages.example-robot-data.doc
-- python312Packages.mim-solvers
-- python312Packages.ndcurves
-- python312Packages.ndcurves.doc
-- python312Packages.pinocchio
-- python312Packages.pinocchio.doc
-- python312Packages.proxsuite-nlp
-- python312Packages.proxsuite-nlp.doc
-- python312Packages.tsid
-- python312Packages.tsid.doc
-- python313Packages.aligator
-- python313Packages.aligator.doc
-- python313Packages.crocoddyl
-- python313Packages.crocoddyl.doc
-- python313Packages.example-robot-data
-- python313Packages.example-robot-data.doc
-- python313Packages.mim-solvers
-- python313Packages.ndcurves
-- python313Packages.ndcurves.doc
-- python313Packages.pinocchio
-- python313Packages.pinocchio.doc
-- python313Packages.proxsuite-nlp
-- python313Packages.proxsuite-nlp.doc
-- python313Packages.tsid
-- python313Packages.tsid.doc
-- tsid
-- tsid.doc
+- netbox_4_0
 
----
-### `aarch64-darwin`
+  :x: 37 packages failed to build:
 
-  :white_check_mark: 43 packages built:
+- netbox (netbox_4_1)
+- python311Packages.netbox-bgp
+- python311Packages.netbox-bgp.dist
+- python311Packages.netbox-documents
+- python311Packages.netbox-documents.dist
+- python311Packages.netbox-floorplan-plugin
+- python311Packages.netbox-floorplan-plugin.dist
+- python311Packages.netbox-interface-synchronization
+- python311Packages.netbox-interface-synchronization.dist
+- python311Packages.netbox-napalm-plugin
+- python311Packages.netbox-napalm-plugin.dist
+- python311Packages.netbox-plugin-prometheus-sd
+- python311Packages.netbox-plugin-prometheus-sd.dist
+- python311Packages.netbox-qrcode
+- python311Packages.netbox-qrcode.dist
+- python311Packages.netbox-reorder-rack
+- python311Packages.netbox-reorder-rack.dist
+- python311Packages.netbox-topology-views
+- python311Packages.netbox-topology-views.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
 
-- aligator
-- aligator.doc
-- crocoddyl
-- crocoddyl.doc
-- mim-solvers
-- ndcurves
-- ndcurves.doc
-- pinocchio
-- pinocchio.doc
-- proxsuite-nlp
-- proxsuite-nlp.doc
-- python312Packages.aligator
-- python312Packages.aligator.doc
-- python312Packages.crocoddyl
-- python312Packages.crocoddyl.doc
-- python312Packages.example-robot-data
-- python312Packages.example-robot-data.doc
-- python312Packages.mim-solvers
-- python312Packages.ndcurves
-- python312Packages.ndcurves.doc
-- python312Packages.pinocchio
-- python312Packages.pinocchio.doc
-- python312Packages.proxsuite-nlp
-- python312Packages.proxsuite-nlp.doc
-- python312Packages.tsid
-- python312Packages.tsid.doc
-- python313Packages.aligator
-- python313Packages.aligator.doc
-- python313Packages.crocoddyl
-- python313Packages.crocoddyl.doc
-- python313Packages.example-robot-data
-- python313Packages.example-robot-data.doc
-- python313Packages.mim-solvers
-- python313Packages.ndcurves
-- python313Packages.ndcurves.doc
-- python313Packages.pinocchio
-- python313Packages.pinocchio.doc
-- python313Packages.proxsuite-nlp
-- python313Packages.proxsuite-nlp.doc
-- python313Packages.tsid
-- python313Packages.tsid.doc
-- tsid
-- tsid.doc
+  :white_check_mark: 12 packages built:
+
+- healthchecks
+- paperless-ngx
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.django_5
+- python311Packages.django_5.dist
+- python312Packages.django_5
+- python312Packages.django_5.dist
+- weblate
+- weblate.dist
+- weblate.static

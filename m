@@ -1,27 +1,32 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "Conni2461" <Conni2461@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-solaredge-exporter: init at 0.1.5
-Date: Wed, 02 Apr 2025 06:00:53 +0000
-Message-ID: <395123.rc2024122393@nixpkgs.nixlore.dev>
-In-Reply-To: <395123.rc2023684391@nixpkgs.nixlore.dev>
-References: <395123@nixpkgs.nixlore.dev> <395123.rc2023684391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_23: 23.10.0 -> 23.11.0
+Date: Wed, 02 Apr 2025 06:04:02 +0000
+Message-ID: <395193.c2771421917@nixpkgs.nixlore.dev>
+In-Reply-To: <395193@nixpkgs.nixlore.dev>
+References: <395193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395123#discussion_r2024122393
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395193#issuecomment-2771421917
+X-GitHub-Login: Conni2461
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prometheus-solaredge-exporter/package.nix b/pkgs/by-name/pr/prometheus-solaredge-exporter/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +      find "$out" -name .git -print0 | xargs -0 rm -rf
-> +    '';
-> +  };
-> +
-> +  # do not use real BuildDate, but fixed imagenary (commit date) for binary reproducibility
-> +  preBuild = ''
-> +    ldflags+=" -X github.com/prometheus/common/version.BuildDate=$(cat BUILD_COMMIT_DATE)"
-> +  '';
+## `nixpkgs-review` result
 
-ok, thank you, commit updated - maybe adding a commitDate export from popular fetchFromGithub script could solve this in general?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395193`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- corepack_23 (corepack_latest)
+- devmode
+- nodejs-slim_23 (nodejs-slim_latest)
+- nodejs-slim_23.libv8 (nodejs-slim_latest.libv8)
+- nodejs_23 (nodejs_latest)
+- nodejs_23.libv8 (nodejs_latest.libv8)
+- tailwindcss-language-server

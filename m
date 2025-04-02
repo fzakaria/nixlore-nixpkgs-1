@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.keras: 3.9.1 -> 3.9.2
-Date: Wed, 02 Apr 2025 23:34:25 +0000
-Message-ID: <395604.c2773967138@nixpkgs.nixlore.dev>
-In-Reply-To: <395604@nixpkgs.nixlore.dev>
-References: <395604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinocchio: 3.4.0 -> 3.5.0
+Date: Wed, 02 Apr 2025 23:42:30 +0000
+Message-ID: <395588.c2773976255@nixpkgs.nixlore.dev>
+In-Reply-To: <395588@nixpkgs.nixlore.dev>
+References: <395588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395604#issuecomment-2773967138
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395588#issuecomment-2773976255
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,85 +16,102 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395604`
+Command: `nixpkgs-review pr 395588`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 10 packages marked as broken and skipped:
+  :white_check_mark: 43 packages built:
 
-- python312Packages.elegy
-- python312Packages.elegy.dist
-- python312Packages.objax
-- python312Packages.objax.dist
-- python312Packages.oryx
-- python312Packages.oryx.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- python312Packages.treex
-- python312Packages.treex.dist
+- aligator
+- aligator.doc
+- crocoddyl
+- crocoddyl.doc
+- mim-solvers
+- ndcurves
+- ndcurves.doc
+- pinocchio
+- pinocchio.doc
+- proxsuite-nlp
+- proxsuite-nlp.doc
+- python312Packages.aligator
+- python312Packages.aligator.doc
+- python312Packages.crocoddyl
+- python312Packages.crocoddyl.doc
+- python312Packages.example-robot-data
+- python312Packages.example-robot-data.doc
+- python312Packages.mim-solvers
+- python312Packages.ndcurves
+- python312Packages.ndcurves.doc
+- python312Packages.pinocchio
+- python312Packages.pinocchio.doc
+- python312Packages.proxsuite-nlp
+- python312Packages.proxsuite-nlp.doc
+- python312Packages.tsid
+- python312Packages.tsid.doc
+- python313Packages.aligator
+- python313Packages.aligator.doc
+- python313Packages.crocoddyl
+- python313Packages.crocoddyl.doc
+- python313Packages.example-robot-data
+- python313Packages.example-robot-data.doc
+- python313Packages.mim-solvers
+- python313Packages.ndcurves
+- python313Packages.ndcurves.doc
+- python313Packages.pinocchio
+- python313Packages.pinocchio.doc
+- python313Packages.proxsuite-nlp
+- python313Packages.proxsuite-nlp.doc
+- python313Packages.tsid
+- python313Packages.tsid.doc
+- tsid
+- tsid.doc
 
-  :x: 62 packages failed to build:
+---
+### `aarch64-darwin`
 
-- minari (python312Packages.minari)
-- minari.dist (python312Packages.minari.dist)
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.deepface
-- python312Packages.deepface.dist
-- python312Packages.distrax
-- python312Packages.distrax.dist
-- python312Packages.edward
-- python312Packages.edward.dist
-- python312Packages.evosax
-- python312Packages.evosax.dist
-- python312Packages.flax
-- python312Packages.flax.dist
-- python312Packages.flowjax
-- python312Packages.flowjax.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.keras
-- python312Packages.keras.dist
-- python312Packages.mhcflurry
-- python312Packages.mhcflurry.dist
-- python312Packages.mtcnn
-- python312Packages.mtcnn.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
-- python312Packages.nutpie
-- python312Packages.nutpie.dist
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.pymc
-- python312Packages.pymc.dist
-- python312Packages.pytensor
-- python312Packages.pytensor.dist
-- python312Packages.retinaface
-- python312Packages.retinaface.dist
-- python312Packages.rlax
-- python312Packages.rlax.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.stable-baselines3
-- python312Packages.stable-baselines3.dist
-- python312Packages.tensorflow-probability
-- python312Packages.tensorflow-probability.dist
-- python312Packages.tianshou
-- python312Packages.tianshou.dist
-- python312Packages.vqgan-jax
-- python312Packages.vqgan-jax.dist
-- python312Packages.waymax
-- python312Packages.waymax.dist
+  :white_check_mark: 43 packages built:
+
+- aligator
+- aligator.doc
+- crocoddyl
+- crocoddyl.doc
+- mim-solvers
+- ndcurves
+- ndcurves.doc
+- pinocchio
+- pinocchio.doc
+- proxsuite-nlp
+- proxsuite-nlp.doc
+- python312Packages.aligator
+- python312Packages.aligator.doc
+- python312Packages.crocoddyl
+- python312Packages.crocoddyl.doc
+- python312Packages.example-robot-data
+- python312Packages.example-robot-data.doc
+- python312Packages.mim-solvers
+- python312Packages.ndcurves
+- python312Packages.ndcurves.doc
+- python312Packages.pinocchio
+- python312Packages.pinocchio.doc
+- python312Packages.proxsuite-nlp
+- python312Packages.proxsuite-nlp.doc
+- python312Packages.tsid
+- python312Packages.tsid.doc
+- python313Packages.aligator
+- python313Packages.aligator.doc
+- python313Packages.crocoddyl
+- python313Packages.crocoddyl.doc
+- python313Packages.example-robot-data
+- python313Packages.example-robot-data.doc
+- python313Packages.mim-solvers
+- python313Packages.ndcurves
+- python313Packages.ndcurves.doc
+- python313Packages.pinocchio
+- python313Packages.pinocchio.doc
+- python313Packages.proxsuite-nlp
+- python313Packages.proxsuite-nlp.doc
+- python313Packages.tsid
+- python313Packages.tsid.doc
+- tsid
+- tsid.doc

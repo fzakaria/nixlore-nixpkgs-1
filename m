@@ -1,79 +1,49 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "carschandler" <carschandler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scotty: init at 0.4.1
-Date: Wed, 02 Apr 2025 03:15:44 +0000
-Message-ID: <395363.patch.2d40122e73e7@nixpkgs.nixlore.dev>
-In-Reply-To: <395363@nixpkgs.nixlore.dev>
-References: <395363@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] livekit-cli: 1.5.1 -> 2.4.1
+Date: Wed, 02 Apr 2025 03:17:16 +0000
+Message-ID: <395364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395363/commits/2d40122e73e724d3880076c28ae6e7d43de955aa
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395364
+X-GitHub-Login: carschandler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scotty/package.nix | 54 ++++++++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/sc/scotty/package.nix
+***NOTE***: executable name has changed from `livekit-cli` to `lk`
 
-diff --git a/pkgs/by-name/sc/scotty/package.nix b/pkgs/by-name/sc/scotty/package.nix
-new file mode 100644
-index 000000000000..4b9fa3a0ac09
---- /dev/null
-+++ b/pkgs/by-name/sc/scotty/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  stdenv,
-+  buildGoModule,
-+  fetchFromSourcehut,
-+  nix-update-script,
-+  testers,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "scotty";
-+  version = "0.4.1";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~phw";
-+    repo = "scotty";
-+    rev = "v${finalAttrs.version}";
-+    hash = "sha256-R9MgX5Am//9ULNKWqfH/JthMhqg4FFitOds7wU5iDSU=";
-+  };
-+
-+  # Otherwise checks fail with `panic: open /etc/protocols: operation not permitted` when sandboxing is enabled on Darwin
-+  # https://github.com/NixOS/nixpkgs/pull/381645#issuecomment-2656211797
-+  modPostBuild = ''
-+    substituteInPlace vendor/modernc.org/libc/honnef.co/go/netdb/netdb.go \
-+      --replace-fail '!os.IsNotExist(err)' '!os.IsNotExist(err) && !os.IsPermission(err)'
-+  '';
-+
-+  vendorHash = "sha256-DxtouPfysXsr436YwK9V88rff1hf9Ga7EYytZxxLd/g=";
-+
-+  env = {
-+    # *Some* locale is required to be set
-+    # https://git.sr.ht/~phw/scotty/tree/04eddfda33cc6f0b87dc0fcea43d5c4f50923ddc/item/internal/i18n/i18n.go#L30
-+    LC_ALL = "C.UTF-8";
-+  };
-+
-+  passthru = {
-+    tests.version = testers.testVersion {
-+      # See above
-+      command = "LC_ALL='C.UTF-8' scotty --version";
-+      package = finalAttrs.finalPackage;
-+    };
-+
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Transfers your listens between various music listen tracking and streaming services";
-+    homepage = "https://git.sr.ht/~phw/scotty";
-+    changelog = "https://git.sr.ht/~phw/scotty/refs/v${finalAttrs.version}";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ getchoo ];
-+    mainProgram = "scotty";
-+  };
-+})
+Version bump
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395364
+base-commit: aff39662c6f2d63190cdf6dabe94129da1dd8292

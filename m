@@ -1,22 +1,17 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] collabora-online: 24.04.6-1 -> 24.04.13-2
-Date: Wed, 02 Apr 2025 16:38:09 +0000
-Message-ID: <393618.r2736935008@nixpkgs.nixlore.dev>
-In-Reply-To: <393618@nixpkgs.nixlore.dev>
-References: <393618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alive2: 0-unstable-2024-09-23 -> 20.0, Add update script
+Date: Wed, 02 Apr 2025 16:39:12 +0000
+Message-ID: <393980.r2736937316@nixpkgs.nixlore.dev>
+In-Reply-To: <393980@nixpkgs.nixlore.dev>
+References: <393980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393618#pullrequestreview-2736935008
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393980#pullrequestreview-2736937316
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Looks good to me :+1: 
-
-And works in nextcloud :)
-![image](https://github.com/user-attachments/assets/8266f618-a1fa-44c2-800b-9ece63d7347f)
-
-Reviewed-by: beardhatcode <beardhatcode@users.noreply.github.com>
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

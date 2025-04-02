@@ -1,104 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 32/41] python313Packages.slixmpp: fix build and modernize
-Date: Wed, 02 Apr 2025 23:03:27 +0000
-Message-ID: <395618.patch.c7115c1fc3ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 33/41] home-assistant.python.pkgs.pytest-homeassistant-custom-component: 0.13.223 -> 0.13.232
+Date: Wed, 02 Apr 2025 23:03:28 +0000
+Message-ID: <395618.patch.85f037169009@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/c7115c1fc3aec28b024a75c8fbe4010bb23bdaae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/85f037169009dbdf1bf394cb8761baf8022a317a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/MatthewFlamm/pytest-homeassistant-custom-component/blob/refs/tags/0.13.232/CHANGELOG.md
 ---
- .../python-modules/slixmpp/default.nix        | 46 +++++++++++++++----
- 1 file changed, 36 insertions(+), 10 deletions(-)
+ .../home-assistant/pytest-homeassistant-custom-component.nix  | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/slixmpp/default.nix b/pkgs/development/python-modules/slixmpp/default.nix
-index cad4defb2dfb..1a7d410e790d 100644
---- a/pkgs/development/python-modules/slixmpp/default.nix
-+++ b/pkgs/development/python-modules/slixmpp/default.nix
-@@ -3,19 +3,23 @@
-   buildPythonPackage,
-   aiodns,
-   aiohttp,
-+  cryptography,
-+  defusedxml,
-+  emoji,
-   fetchPypi,
-   gnupg,
-   pyasn1,
-   pyasn1-modules,
-   pytestCheckHook,
-   replaceVars,
-+  rustPlatform,
-   pythonOlder,
- }:
+diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+index 1830ed38cbd9..05341b413213 100644
+--- a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
++++ b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "slixmpp";
-   version = "1.10.0";
--  format = "setuptools";
-+  pyproject = true;
+   pname = "pytest-homeassistant-custom-component";
+-  version = "0.13.223";
++  version = "0.13.232";
+   pyproject = true;
  
-   disabled = pythonOlder "3.9";
- 
-@@ -24,25 +28,47 @@ buildPythonPackage rec {
-     hash = "sha256-RrxdAVB8tChcglXOXHF8C19o5U38HxcSiDmY1tciV4o=";
+   disabled = pythonOlder "3.12";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "MatthewFlamm";
+     repo = "pytest-homeassistant-custom-component";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-mt8byu88r76cVkZlu8LSiInm/jwboauo6YblY2aTulA=";
++    hash = "sha256-LHdkU89YzILPZFf/EgnCdPCG4tk1s5V7tpDsNtEaAak=";
    };
  
--  propagatedBuildInputs = [
-+  patches = [
-+    (replaceVars ./hardcode-gnupg-path.patch {
-+      inherit gnupg;
-+    })
-+  ];
-+
-+  build-system = with rustPlatform; [
-+    cargoSetupHook
-+    maturinBuildHook
-+  ];
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit pname src;
-+    hash = "sha256-CeuClBYEG2YCm5lnxFs5RhjIgYEOe76rzHpauLZeQR0=";
-+  };
-+
-+  dependencies = [
-     aiodns
--    aiohttp
-     pyasn1
-     pyasn1-modules
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  optional-dependencies = {
-+    xep-0363 = [ aiohttp ];
-+    xep-0444-compliance = [ emoji ];
-+    xep-0464 = [ cryptography ];
-+    safer-xml-parserig = [ defusedxml ];
-+  };
- 
--  patches = [
--    (replaceVars ./hardcode-gnupg-path.patch {
--      inherit gnupg;
--    })
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
-+
-+  preCheck = ''
-+    # don't test against pure python version in the source tree
-+    rm -rf slixmpp
-+  '';
- 
-   disabledTestPaths = [
-+    # Exclude integration tests
-+    "itests/"
-     # Exclude live tests
-     "tests/live_test.py"
--    "tests/test_xep_0454.py"
-   ];
- 
-   pythonImportsCheck = [ "slixmpp" ];
+   build-system = [ setuptools ];

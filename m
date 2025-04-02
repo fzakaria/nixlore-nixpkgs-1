@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.mypy-boto3-cleanrooms: 1.37.15 -> 1.37.25
-Date: Wed, 02 Apr 2025 06:57:54 +0000
-Message-ID: <395398.patch.bfc4651b66ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.mypy-boto3-sagemaker: 1.37.23 -> 1.37.25
+Date: Wed, 02 Apr 2025 06:57:55 +0000
+Message-ID: <395398.patch.4b9458013023@nixpkgs.nixlore.dev>
 In-Reply-To: <395398@nixpkgs.nixlore.dev>
 References: <395398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395398/commits/bfc4651b66ca2beba222c5424013c36c692754d3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395398/commits/4b945801302399557f4ca7af8093a33b036b20e9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 3141803a988b..dafef1b82f61 100644
+index dafef1b82f61..313c8550b3f9 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -210,8 +210,8 @@ rec {
-       "sha256-FINgDMmIhMn5M/qVGE3rzZJZEU121rDXNQYa39veAYk=";
+@@ -1174,8 +1174,8 @@ rec {
+       "sha256-c0vXkW5sR7JkdzvsS/rMFme9EwY1x5eZAbRWYKew0v4=";
  
-   mypy-boto3-cleanrooms =
--    buildMypyBoto3Package "cleanrooms" "1.37.15"
--      "sha256-6hJ2F3fQMPHe8VEcd4ZSb7zyeVs4rG3agDHTyICkCsE=";
-+    buildMypyBoto3Package "cleanrooms" "1.37.25"
-+      "sha256-Ip+23aT3OV6Asmfds4m9Du/itEy0W1IiSxwhW57sby4=";
+   mypy-boto3-sagemaker =
+-    buildMypyBoto3Package "sagemaker" "1.37.23"
+-      "sha256-w3zuzIXvQvxRv9unOJjBv2lnXXRA2tycfo3KCz4l9p4=";
++    buildMypyBoto3Package "sagemaker" "1.37.25"
++      "sha256-HDTInC3myzlGgbJ/mSUmcSdoUuRxC0RP/D1BicDy0P8=";
  
-   mypy-boto3-cloud9 =
-     buildMypyBoto3Package "cloud9" "1.37.0"
+   mypy-boto3-sagemaker-a2i-runtime =
+     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.37.0"

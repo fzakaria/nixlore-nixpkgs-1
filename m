@@ -1,17 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: escape variables in wrapper script
-Date: Wed, 02 Apr 2025 10:00:21 +0000
-Message-ID: <395005.r2735725148@nixpkgs.nixlore.dev>
-In-Reply-To: <395005@nixpkgs.nixlore.dev>
-References: <395005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastnetmon-advanced: 2.0.370 -> 2.0.371
+Date: Wed, 02 Apr 2025 10:14:54 +0000
+Message-ID: <394912.merged.1743588894@nixpkgs.nixlore.dev>
+In-Reply-To: <394912@nixpkgs.nixlore.dev>
+References: <394912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395005#pullrequestreview-2735725148
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394912
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+Merged into master as deaa81cfebcc86fd16be4e63decd84addcfecf3d.

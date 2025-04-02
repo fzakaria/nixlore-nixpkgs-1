@@ -1,44 +1,43 @@
-From: "Fabian Affolter" <fabian@affolter-engineering.ch>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/41] python313Packages.fyta-cli: 0.7.0 -> 0.7.2
-Date: Wed, 02 Apr 2025 23:03:02 +0000
-Message-ID: <395618.patch.71f43287829f@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/41] python313Packages.gios: 5.0.0 -> 6.0.0
+Date: Wed, 02 Apr 2025 23:03:03 +0000
+Message-ID: <395618.patch.ce83e1e0193b@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/71f43287829f165d98865e8f7f5142907bef11a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/ce83e1e0193b198d61dd2a3047c43524f64fa47f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dontinelli/fyta_cli/compare/refs/tags/v0.7.0...v0.7.2
+Diff: https://github.com/bieniu/gios/compare/refs/tags/5.0.0...6.0.0
 
-Changelog: https://github.com/dontinelli/fyta_cli/releases/tag/v0.7.1
-           https://github.com/dontinelli/fyta_cli/releases/tag/v0.7.2
+Changelog: https://github.com/bieniu/gios/releases/tag/6.0.0
 ---
- pkgs/development/python-modules/fyta-cli/default.nix | 4 ++--
+ pkgs/development/python-modules/gios/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fyta-cli/default.nix b/pkgs/development/python-modules/fyta-cli/default.nix
-index edbd7f92a62f..75c6d6e7c1f1 100644
---- a/pkgs/development/python-modules/fyta-cli/default.nix
-+++ b/pkgs/development/python-modules/fyta-cli/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/gios/default.nix b/pkgs/development/python-modules/gios/default.nix
+index 11f83067ee54..9272dcd18b06 100644
+--- a/pkgs/development/python-modules/gios/default.nix
++++ b/pkgs/development/python-modules/gios/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "fyta-cli";
--  version = "0.7.0";
-+  version = "0.7.2";
+   pname = "gios";
+-  version = "5.0.0";
++  version = "6.0.0";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "dontinelli";
-     repo = "fyta_cli";
-     tag = "v${version}";
--    hash = "sha256-OgpQh7WyZynFd308TjIGkQNoy8TFu9gynbDiLueqB/0=";
-+    hash = "sha256-YYH15ZuRZirSFC7No1goY/afk2BGtCCykcZAnCDdq7U=";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "bieniu";
+     repo = "gios";
+     tag = version;
+-    hash = "sha256-J+LCu7wMuc3dYghvkKq58GcBAa76X5IPUWe7qCQwjjI=";
++    hash = "sha256-SCVyEHxTV+6+3mLh8HEutRXHV2Xt0JzOrNnIKtIcFXw=";
    };
  
-   build-system = [ hatchling ];
+   build-system = [ setuptools ];

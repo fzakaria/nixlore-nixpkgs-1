@@ -1,41 +1,17 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Svenum" <Svenum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firejail: 0.9.72 -> 0.9.74 (#393185)
-Date: Wed, 02 Apr 2025 06:23:49 +0000
-Message-ID: <395390.patch.d45e9346f030@nixpkgs.nixlore.dev>
-In-Reply-To: <395390@nixpkgs.nixlore.dev>
-References: <395390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] tail-tray: 0.2.18 -> 0.2.19
+Date: Wed, 02 Apr 2025 06:24:04 +0000
+Message-ID: <395389.r2734778374@nixpkgs.nixlore.dev>
+In-Reply-To: <395389@nixpkgs.nixlore.dev>
+References: <395389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395390/commits/d45e9346f03010c76f890de48c23d10d47f68fbf
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395389#pullrequestreview-2734778374
+X-GitHub-Login: Svenum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* firejail: 0.9.72 -> 0.9.74
+Approved.
 
-(cherry picked from commit 334908311378eb662451bfe4c9ea61b97688cda4)
----
- pkgs/by-name/fi/firejail/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/fi/firejail/package.nix b/pkgs/by-name/fi/firejail/package.nix
-index b998bf6f583a..dcf9348383c4 100644
---- a/pkgs/by-name/fi/firejail/package.nix
-+++ b/pkgs/by-name/fi/firejail/package.nix
-@@ -11,13 +11,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "firejail";
--  version = "0.9.72";
-+  version = "0.9.74";
- 
-   src = fetchFromGitHub {
-     owner = "netblue30";
-     repo = "firejail";
-     rev = version;
--    sha256 = "sha256-XAlb6SSyY2S1iWDaulIlghQ16OGvT/wBCog95/nxkog=";
-+    sha256 = "sha256-BKEW2IWatzePGREAA479eaP6bJb1i2fRs/GZcyLinrM=";
-   };
- 
-   nativeBuildInputs = [
+Reviewed-by: Svenum <Svenum@users.noreply.github.com>

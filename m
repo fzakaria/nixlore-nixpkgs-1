@@ -1,48 +1,124 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] zint: 2.13.0 -> 2.15.0
-Date: Wed, 02 Apr 2025 22:40:51 +0000
-Message-ID: <395614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] zint: 2.13.0 -> 2.15.0
+Date: Wed, 02 Apr 2025 22:40:52 +0000
+Message-ID: <395614.patch.29a546bbf5a6@nixpkgs.nixlore.dev>
+In-Reply-To: <395614@nixpkgs.nixlore.dev>
+References: <395614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395614/commits/29a546bbf5a6f2097e8b71546ef714976493ef87
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **zint: 2.13.0 -> 2.15.0**
-- **zint: move to by-name**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/zint/default.nix | 59 +++++++++++++--------
+ 1 file changed, 37 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395614
-base-commit: f55cd8fec500ba5637df8dce51cfe360bc5ebf4d
+diff --git a/pkgs/development/libraries/zint/default.nix b/pkgs/development/libraries/zint/default.nix
+index 8badae678e11..2b5e89f38c33 100644
+--- a/pkgs/development/libraries/zint/default.nix
++++ b/pkgs/development/libraries/zint/default.nix
+@@ -2,33 +2,45 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  wrapQtAppsHook,
+   cmake,
++  ninja,
++  libpng,
+   qtbase,
+   qtsvg,
+   qttools,
+-  testers,
+-  zint,
++  versionCheckHook,
++  wrapQtAppsHook,
++  zlib,
+ }:
+-
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "zint";
+-  version = "2.13.0";
++  version = "2.15.0";
++
++  outputs = [
++    "out"
++    "lib"
++    "dev"
++  ];
+ 
+   src = fetchFromGitHub {
+     owner = "zint";
+     repo = "zint";
+-    rev = version;
+-    hash = "sha256-/ILq/7A8Lffe2NuiABiV3KeYXapuL1SO55Qk3wXfC/8=";
++    tag = finalAttrs.version;
++    hash = "sha256-+dXIU66HIS2mE0pa99UemMMFBGCYjupUX8P7q3G7Nis=";
+   };
+ 
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
++  postPatch = ''
++    # Fix cmake file installation
++    # https://github.com/zint/zint/pull/8
++    substituteInPlace CMakeLists.txt \
++      --replace-fail 'DESTINATION "''${CMAKE_INSTALL_DATADIR}/zint"' 'DESTINATION lib/cmake/zint'
++    substituteInPlace backend/CMakeLists.txt \
++      --replace-fail 'DESTINATION "''${CMAKE_INSTALL_DATADIR}/zint"' 'DESTINATION lib/cmake/zint'
++  '';
+ 
+   nativeBuildInputs = [
+     cmake
++    ninja
+     wrapQtAppsHook
+   ];
+ 
+@@ -38,7 +50,15 @@ stdenv.mkDerivation rec {
+     qttools
+   ];
+ 
+-  cmakeFlags = [ "-DZINT_QT6:BOOL=ON" ];
++  propagatedBuildInputs = [
++    libpng
++    zlib
++  ];
++
++  cmakeFlags = [ (lib.cmakeBool "ZINT_QT6" true) ];
++
++  doInstallCheck = true;
++  nativeCheckInputs = [ versionCheckHook ];
+ 
+   postInstall = ''
+     install -Dm644 -t $out/share/applications $src/zint-qt.desktop
+@@ -46,12 +66,6 @@ stdenv.mkDerivation rec {
+     install -Dm644 -t $out/share/icons/hicolor/scalable/apps $src/frontend_qt/images/scalable/zint-qt.svg
+   '';
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = zint;
+-    command = "zint --version";
+-    inherit version;
+-  };
+-
+   meta = with lib; {
+     description = "Barcode generating tool and library";
+     longDescription = ''
+@@ -61,9 +75,10 @@ stdenv.mkDerivation rec {
+       developers access to the capabilities of Zint.
+     '';
+     homepage = "https://www.zint.org.uk";
+-    changelog = "https://github.com/zint/zint/blob/${version}/ChangeLog";
++    changelog = "https://github.com/zint/zint/blob/${finalAttrs.src.rev}/ChangeLog";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ azahi ];
++    maintainers = [ lib.maintainers.azahi ];
+     platforms = platforms.all;
++    mainProgram = "zint";
+   };
+-}
++})

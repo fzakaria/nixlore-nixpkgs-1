@@ -1,17 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] substituteAll: deprecate
-Date: Wed, 02 Apr 2025 17:26:37 +0000
-Message-ID: <395275.c2773248607@nixpkgs.nixlore.dev>
-In-Reply-To: <395275@nixpkgs.nixlore.dev>
-References: <395275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: fix availability of libexec tools
+Date: Wed, 02 Apr 2025 17:31:54 +0000
+Message-ID: <395155.r2737061641@nixpkgs.nixlore.dev>
+In-Reply-To: <395155@nixpkgs.nixlore.dev>
+References: <395155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395275#issuecomment-2773248607
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395155#pullrequestreview-2737061641
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should we immediately deprecate the bash function substituteAll as well? We have not replaced its usage throughout nixpkgs, yet, but even if we add bash/docs warnings now, eval would not fail, so we don't need to wait with deprecation until we're clean.
+This looks good to me.  Unfortunatelly, I can't judge on the purpose of those additional programs, but the for-loop was obviously broken and gets fixed here.  I tested only superficially: The package still builds, and `gpg -d` still decrypts files.
 
-I don't have a strong opinion other than that going off half-cocked is a bad idea. We're tracking the removal of the Nix function / build helper in https://github.com/NixOS/nixpkgs/issues/237216, not the Bash function, as I read it. So let's keep the course and merge this.
+Note: Due to the large number of package rebuilds, this pull request should probably be targeted to the `staging` branch -- [maybe after being rebased onto a merge base of `master` and `staging`](https://github.com/NixOS/nixpkgs/blob/b19d7721ae9325afb9ba3729a09a18d203ccd6e6/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).

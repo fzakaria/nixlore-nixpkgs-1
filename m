@@ -1,53 +1,104 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/41] python313Packages.pushover-complete: fix and modernize build
-Date: Wed, 02 Apr 2025 23:03:26 +0000
-Message-ID: <395618.patch.282668a6cf70@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/41] python313Packages.slixmpp: fix build and modernize
+Date: Wed, 02 Apr 2025 23:03:27 +0000
+Message-ID: <395618.patch.c7115c1fc3ae@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/282668a6cf707436f4f5a175dd8ace6e60ab619e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/c7115c1fc3aec28b024a75c8fbe4010bb23bdaae
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pushover-complete/default.nix      | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ .../python-modules/slixmpp/default.nix        | 46 +++++++++++++++----
+ 1 file changed, 36 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pushover-complete/default.nix b/pkgs/development/python-modules/pushover-complete/default.nix
-index 9b8a2e5f06d7..855be914b0c3 100644
---- a/pkgs/development/python-modules/pushover-complete/default.nix
-+++ b/pkgs/development/python-modules/pushover-complete/default.nix
-@@ -2,7 +2,7 @@
-   lib,
+diff --git a/pkgs/development/python-modules/slixmpp/default.nix b/pkgs/development/python-modules/slixmpp/default.nix
+index cad4defb2dfb..1a7d410e790d 100644
+--- a/pkgs/development/python-modules/slixmpp/default.nix
++++ b/pkgs/development/python-modules/slixmpp/default.nix
+@@ -3,19 +3,23 @@
    buildPythonPackage,
+   aiodns,
+   aiohttp,
++  cryptography,
++  defusedxml,
++  emoji,
    fetchPypi,
--  isPy27,
-+  setuptools,
-   requests,
-   six,
+   gnupg,
+   pyasn1,
+   pyasn1-modules,
    pytestCheckHook,
-@@ -13,16 +13,17 @@
+   replaceVars,
++  rustPlatform,
+   pythonOlder,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "pushover-complete";
-   version = "1.2.0";
+   pname = "slixmpp";
+   version = "1.10.0";
 -  format = "setuptools";
--  disabled = isPy27;
 +  pyproject = true;
  
-   src = fetchPypi {
-     pname = "pushover_complete";
-     inherit version;
--    sha256 = "sha256-v0+JgShJMEdVXJ1xZD4UCKZzgV+uOuOstPn3nWtHDJw=";
-+    hash = "sha256-v0+JgShJMEdVXJ1xZD4UCKZzgV+uOuOstPn3nWtHDJw=";
+   disabled = pythonOlder "3.9";
+ 
+@@ -24,25 +28,47 @@ buildPythonPackage rec {
+     hash = "sha256-RrxdAVB8tChcglXOXHF8C19o5U38HxcSiDmY1tciV4o=";
    };
  
 -  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
++  patches = [
++    (replaceVars ./hardcode-gnupg-path.patch {
++      inherit gnupg;
++    })
++  ];
++
++  build-system = with rustPlatform; [
++    cargoSetupHook
++    maturinBuildHook
++  ];
++
++  cargoDeps = rustPlatform.fetchCargoVendor {
++    inherit pname src;
++    hash = "sha256-CeuClBYEG2YCm5lnxFs5RhjIgYEOe76rzHpauLZeQR0=";
++  };
 +
 +  dependencies = [
-     requests
-     six
+     aiodns
+-    aiohttp
+     pyasn1
+     pyasn1-modules
    ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  optional-dependencies = {
++    xep-0363 = [ aiohttp ];
++    xep-0444-compliance = [ emoji ];
++    xep-0464 = [ cryptography ];
++    safer-xml-parserig = [ defusedxml ];
++  };
+ 
+-  patches = [
+-    (replaceVars ./hardcode-gnupg-path.patch {
+-      inherit gnupg;
+-    })
+-  ];
++  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
++
++  preCheck = ''
++    # don't test against pure python version in the source tree
++    rm -rf slixmpp
++  '';
+ 
+   disabledTestPaths = [
++    # Exclude integration tests
++    "itests/"
+     # Exclude live tests
+     "tests/live_test.py"
+-    "tests/test_xep_0454.py"
+   ];
+ 
+   pythonImportsCheck = [ "slixmpp" ];

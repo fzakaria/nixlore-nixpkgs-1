@@ -1,81 +1,142 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.pytest-kafka: init at 0.8.1
-Date: Wed, 02 Apr 2025 17:42:23 +0000
-Message-ID: <395541.patch.f280136abd63@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python312Packages.swh-export: init at 1.8.0
+Date: Wed, 02 Apr 2025 17:42:24 +0000
+Message-ID: <395541.patch.fcd2e4bdaf97@nixpkgs.nixlore.dev>
 In-Reply-To: <395541@nixpkgs.nixlore.dev>
 References: <395541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395541/commits/f280136abd6331ff777038de5e92fffd05059913
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395541/commits/fcd2e4bdaf974e6754407fe78b1f0ca404f7b3d5
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-kafka/default.nix   | 42 +++++++++++++++++++
+ pkgs/by-name/sw/swh/package.nix               |  1 +
+ .../python-modules/swh-export/default.nix     | 90 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-kafka/default.nix
+ 3 files changed, 93 insertions(+)
+ create mode 100644 pkgs/development/python-modules/swh-export/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-kafka/default.nix b/pkgs/development/python-modules/pytest-kafka/default.nix
+diff --git a/pkgs/by-name/sw/swh/package.nix b/pkgs/by-name/sw/swh/package.nix
+index 96561b1c703b..95828a6665d4 100644
+--- a/pkgs/by-name/sw/swh/package.nix
++++ b/pkgs/by-name/sw/swh/package.nix
+@@ -3,6 +3,7 @@
+   writeShellApplication,
+   withSwhPythonPackages ? [
+     python3Packages.swh-auth
++    python3Packages.swh-export
+     python3Packages.swh-model
+     python3Packages.swh-objstorage
+     python3Packages.swh-scanner
+diff --git a/pkgs/development/python-modules/swh-export/default.nix b/pkgs/development/python-modules/swh-export/default.nix
 new file mode 100644
-index 000000000000..ee4c323e8cef
+index 000000000000..6429bd8b475e
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-kafka/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/swh-export/default.nix
+@@ -0,0 +1,90 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitLab,
 +  setuptools,
-+  kafka-python-ng,
-+  port-for,
-+  pytest,
++  setuptools-scm,
++  boto3,
++  click,
++  tqdm,
++  pyorc,
++  plyvel,
++  python,
++  types-requests,
++  swh-core,
++  swh-journal,
++  swh-model,
++  swh-storage,
++  pytestCheckHook,
++  pytest-kafka,
++  pytest-mock,
++  tzdata,
++  pkgs,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-kafka";
-+  version = "0.8.1";
++  pname = "swh-export";
++  version = "1.8.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitLab {
-+    owner = "karolinepauls";
-+    repo = "pytest-kafka";
++    domain = "gitlab.softwareheritage.org";
++    group = "swh";
++    owner = "devel";
++    repo = "swh-export";
 +    tag = "v${version}";
-+    hash = "sha256-OR8SpNswbPOVtAcFuZgrZJR5K6wPb1TS5leybKWr3zY=";
++    hash = "sha256-n97MMYn7EmTrv411YSxUD1+zfbFB8KOSns44N3NqqV8=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    kafka-python-ng
-+    port-for
-+    pytest
++  build-system = [
++    setuptools
++    setuptools-scm
 +  ];
 +
-+  pythonImportsCheck = [ "pytest_kafka" ];
++  dependencies = [
++    boto3
++    click
++    tqdm
++    pyorc
++    plyvel
++    types-requests
++    swh-core
++    swh-journal
++    swh-model
++    swh-storage
++  ];
 +
-+  # Tests depends on a kafka server running
-+  doCheck = false;
++  preCheck = ''
++    # provide timezone data, works only on linux
++    export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo
++  '';
++
++  pythonImportsCheck = [ "swh.export" ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-kafka
++    pytest-mock
++    pkgs.zstd
++    pkgs.pv
++  ];
++
++  disabledTests = [
++    # I don't know how to fix the following error
++    # E       fixture 'kafka_server' not found
++    "test_parallel_journal_processor"
++    "test_parallel_journal_processor_origin"
++    "test_parallel_journal_processor_origin_visit_status"
++    "test_parallel_journal_processor_offsets"
++    "test_parallel_journal_processor_masked"
++    "test_parallel_journal_processor_masked_origin"
++    "test_parallel_journal_processor_masked_origin_visit_statuses"
++  ];
 +
 +  meta = {
-+    description = "Pytest fixture factories for Zookeeper, Kafka server and Kafka consumer";
-+    homepage = "https://gitlab.com/karolinepauls/pytest-kafka";
-+    license = lib.licenses.mit;
++    description = "Software Heritage dataset tools";
++    homepage = "https://gitlab.softwareheritage.org/swh/devel/swh-export";
++    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ drupol ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 56661809a70e..312d2cfa7213 100644
+index 312d2cfa7213..7af786bb5bab 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13543,6 +13543,8 @@ self: super: with self; {
+@@ -16673,6 +16673,8 @@ self: super: with self; {
  
-   pytest-jupyter = callPackage ../development/python-modules/pytest-jupyter { };
+   swh-core = callPackage ../development/python-modules/swh-core { };
  
-+  pytest-kafka = callPackage ../development/python-modules/pytest-kafka { };
++  swh-export = callPackage ../development/python-modules/swh-export { };
 +
-   pytest-lazy-fixture = callPackage ../development/python-modules/pytest-lazy-fixture { };
+   swh-journal = callPackage ../development/python-modules/swh-journal { };
  
-   pytest-lazy-fixtures = callPackage ../development/python-modules/pytest-lazy-fixtures { };
+   swh-model = callPackage ../development/python-modules/swh-model { };

@@ -1,51 +1,81 @@
-From: "no-ej" <no-ej@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_session-desktop_1.13.2_=E2=86=92_1.15.2?=
-Date: Wed, 02 Apr 2025 23:48:37 +0000
-Message-ID: <395623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.11] python313Packages.django_5: 5.1.7 -> 5.1.8
+Date: Wed, 02 Apr 2025 23:53:15 +0000
+Message-ID: <395616.c2773994158@nixpkgs.nixlore.dev>
+In-Reply-To: <395616@nixpkgs.nixlore.dev>
+References: <395616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395623
-X-GitHub-Login: no-ej
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395616#issuecomment-2773994158
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (24.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-session-desktop
-
-### Upstream version
-
-1.15.2 
-
-### Nixpkgs version
-
-1.13.2
-
-### Changelog
-
-https://github.com/session-foundation/session-desktop/releases/tag/v1.15.2
-
-### Notify maintainers
-
-@Alexnortung (@cyewashish is 404, should be removed from the list of maintainers)
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+Command: `nixpkgs-review pr 395616`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/395623
+### `x86_64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- netbox_4_0
+
+  :x: 10 packages failed to build:
+
+- python311Packages.netbox-floorplan-plugin
+- python311Packages.netbox-floorplan-plugin.dist
+- python311Packages.netbox-napalm-plugin
+- python311Packages.netbox-napalm-plugin.dist
+- python311Packages.netbox-plugin-prometheus-sd
+- python311Packages.netbox-plugin-prometheus-sd.dist
+- python311Packages.netbox-qrcode
+- python311Packages.netbox-qrcode.dist
+- python311Packages.netbox-topology-views
+- python311Packages.netbox-topology-views.dist
+
+  :white_check_mark: 39 packages built:
+
+- healthchecks
+- netbox (netbox_4_1)
+- paperless-ngx
+- pretalx
+- pretalx.dist
+- pretalx.static
+- python311Packages.django_5
+- python311Packages.django_5.dist
+- python311Packages.netbox-bgp
+- python311Packages.netbox-bgp.dist
+- python311Packages.netbox-documents
+- python311Packages.netbox-documents.dist
+- python311Packages.netbox-interface-synchronization
+- python311Packages.netbox-interface-synchronization.dist
+- python311Packages.netbox-reorder-rack
+- python311Packages.netbox-reorder-rack.dist
+- python312Packages.django_5
+- python312Packages.django_5.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- weblate
+- weblate.dist
+- weblate.static

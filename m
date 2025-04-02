@@ -1,43 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/41] python313Packages.zigpy: 0.77.1 -> 0.78.0
-Date: Wed, 02 Apr 2025 23:03:20 +0000
-Message-ID: <395618.patch.d84901d23ab2@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/41] python313Packages.zigpy-znp: 0.13.1 -> 0.14.0
+Date: Wed, 02 Apr 2025 23:03:21 +0000
+Message-ID: <395618.patch.7e18b416f361@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/d84901d23ab249718902bb9c3fd27dbe5e111f7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/7e18b416f3615563faf5ab95bdf720dead9710e9
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zigpy/compare/refs/tags/0.77.1...0.78.0
+Diff: https://github.com/zigpy/zigpy-znp/compare/refs/tags/v0.13.1...v0.14.0
 
-Changelog: https://github.com/zigpy/zigpy/releases/tag/0.78.0
+Changelog: https://github.com/zigpy/zigpy-znp/releases/tag/v0.14.0
 ---
- pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ pkgs/development/python-modules/zigpy-znp/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index ae7c4a8b6d40..a9b9fde8ec90 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -27,7 +27,7 @@
+diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
+index 1831638ec1d8..22aa4294a376 100644
+--- a/pkgs/development/python-modules/zigpy-znp/default.nix
++++ b/pkgs/development/python-modules/zigpy-znp/default.nix
+@@ -19,7 +19,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.77.1";
-+  version = "0.78.0";
+   pname = "zigpy-znp";
+-  version = "0.13.1";
++  version = "0.14.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "zigpy";
-     tag = version;
--    hash = "sha256-gvgGRTZc+JT0seeDyiu59Bxxp7J/gGIO0rCCtTeS9t4=";
-+    hash = "sha256-7ckpg1ukuASWtTdQn/P0KfXaMo5l2NyB9alCXeTarEU=";
+     repo = pname;
+     tag = "v${version}";
+-    hash = "sha256-6ApwGB6VvG+XiE8U85gg/EWnYniMb+1fqmNwtHGcf/I=";
++    hash = "sha256-vYB04vEFqpqrjJMS73mtYXakp7lEIJjB+tT0SF9hpWM=";
    };
  
    postPatch = ''

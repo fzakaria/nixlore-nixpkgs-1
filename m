@@ -1,45 +1,20 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.django_5: 5.1.7 -> 5.1.8
-Date: Wed, 02 Apr 2025 22:48:52 +0000
-Message-ID: <395616.patch.d4d11f5f6ff7@nixpkgs.nixlore.dev>
-In-Reply-To: <395616@nixpkgs.nixlore.dev>
-References: <395616@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] android-studio-tools: 11076708 -> 13114758
+Date: Wed, 02 Apr 2025 22:51:43 +0000
+Message-ID: <395617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395616/commits/d4d11f5f6ff71909b801820bbeb2bb9191059bd9
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395617
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.djangoproject.com/en/5.1/releases/5.1.8/
-https://www.djangoproject.com/weblog/2025/apr/02/security-releases/
+Bot-based backport to `release-24.11`, triggered by a label in #393870.
 
-Fixes: CVE-2025-27556
-(cherry picked from commit 51fe010f333dd960a11e8e9fd3ae22cb9e321ddd)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/django/5.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
-index f5d530658ea0..7cc55507944a 100644
---- a/pkgs/development/python-modules/django/5.nix
-+++ b/pkgs/development/python-modules/django/5.nix
-@@ -43,7 +43,7 @@
- 
- buildPythonPackage rec {
-   pname = "django";
--  version = "5.1.7";
-+  version = "5.1.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -52,7 +52,7 @@ buildPythonPackage rec {
-     owner = "django";
-     repo = "django";
-     rev = "refs/tags/${version}";
--    hash = "sha256-BxhHqWpTZLcx46RofnXzZ5nj4xDPcj7hNng9ppUN5Hw=";
-+    hash = "sha256-TZjqB9khEHnkkxYvAC/RzAvOIwdemh0uT4UVdosMq6M=";
-   };
- 
-   patches =
+GitHub: https://github.com/NixOS/nixpkgs/pull/395617
+base-commit: e098a2010d62015ecad4bcbbddce70aba8e32035

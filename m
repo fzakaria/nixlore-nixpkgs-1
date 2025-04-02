@@ -1,63 +1,99 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] beam: collapse beam_nox into beam_minimal and enable systemd by default
-Date: Wed, 02 Apr 2025 01:37:05 +0000
-Message-ID: <395352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] beam: collapse beam_nox into beam_minimal and enable systemd by default
+Date: Wed, 02 Apr 2025 01:37:06 +0000
+Message-ID: <395352.patch.51e060773cf0@nixpkgs.nixlore.dev>
+In-Reply-To: <395352@nixpkgs.nixlore.dev>
+References: <395352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395352/commits/51e060773cf0fca5f5136399d1d5e62830f73ed0
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Removes `beam_nox` in favor of `beam_minimal`, which will have systemd support enabled by default on available platforms.
-
-This does increase the minimal closure size, but it seems acceptable to me considering many will have a systemd already.
-```
-# with systemd
-NAR Size: 111.9 MiB | Closure Size: 296.44 MiB
-# without systemd
-NAR Size: 111.89 MiB | Closure Size: 169.47 MiB
-```
-Another downside is that I can't figure out how to override this setting for the entire package set, but only for erlang itself.
-```
-nix-repl> (beam_minimal.packages.erlang.erlang.override { systemdSupport = false; }).buildInputs
-[
-  «derivation /nix/store/810sfqjz9q9zi3wh5rsp8vg98sqg8c30-ncurses-6.5.drv»
-  «derivation /nix/store/z1hzmg700hskbh8al2zd3vxiirmklgk6-openssl-3.4.1.drv»
-  «derivation /nix/store/m6fq0k2l3kgbxabywyl8sih5mfnf6fa2-zlib-1.3.1.drv»
-]
-```
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/erlang/generic-builder.nix | 4 +++-
+ pkgs/top-level/aliases.nix                               | 2 ++
+ pkgs/top-level/all-packages.nix                          | 9 +--------
+ 3 files changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395352
-base-commit: 89624d61a6b9fe7212e45e65ed155fd0b54668b5
+diff --git a/pkgs/development/interpreters/erlang/generic-builder.nix b/pkgs/development/interpreters/erlang/generic-builder.nix
+index 01ab649261e5..7c33178708dd 100644
+--- a/pkgs/development/interpreters/erlang/generic-builder.nix
++++ b/pkgs/development/interpreters/erlang/generic-builder.nix
+@@ -21,7 +21,8 @@
+   parallelBuild ? false,
+   systemd,
+   wxSupport ? true,
+-  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd, # systemd support in epmd
++  # systemd support for epmd
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+   # updateScript deps
+   writeScript,
+   common-updater-scripts,
+@@ -50,6 +51,7 @@
+   odbcSupport ? false,
+   odbcPackages ? [ unixODBC ],
+   opensslPackage ? openssl,
++  systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd,
+   wxPackages ? [
+     libGL
+     libGLU
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 72f7ad96e985..a6e17de07793 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -324,6 +324,7 @@ mapAliases {
+   bashInteractive_5 = throw "'bashInteractive_5' has been renamed to/replaced by 'bashInteractive'"; # Converted to throw 2024-10-17
+   bash_5 = throw "'bash_5' has been renamed to/replaced by 'bash'"; # Converted to throw 2024-10-17
+   BeatSaberModManager = beatsabermodmanager; # Added 2024-06-12
++  beam_nox = throw "beam_nox has been removed in favor of beam_minimal or beamMinimalPackages"; # Added 2025-04-01
+   beatsabermodmanager = throw "'beatsabermodmanager' has been removed due to lack of upstream maintainenance. Consider using 'bs-manager' instead"; # Added 2025-03-18
+   betterbird = throw "betterbird has been removed as there were insufficient maintainer resources to keep up with security updates"; # Added 2024-10-25
+   betterbird-unwrapped = throw "betterbird has been removed as there were insufficient maintainer resources to keep up with security updates"; # Added 2024-10-25
+@@ -562,6 +563,7 @@ mapAliases {
+ 
+   erlang_24 = throw "erlang_24 has been removed as it is unmaintained upstream";
+   erlang_27-rc3 = throw "erlang_27-rc3 has been removed in favor of erlang_27"; # added 2024-05-20
++  erlang_nox = throw "erlang_nox has been removed in favor of beam_minimal.packages.erlang or beamMinimalPackages.erlang"; # added 2025-04-01
+   erlangR24 = throw "erlangR24 has been removed in favor of erlang_24"; # added 2024-05-24
+   erlangR24_odbc = throw "erlangR24_odbc has been removed in favor of erlang_24_odbc"; # added 2024-05-24
+   erlangR24_javac = throw "erlangR24_javac has been removed in favor of erlang_24_javac"; # added 2024-05-24
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f2abb8a327f4..3f0e703b0fac 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1047,7 +1047,7 @@ with pkgs;
+   };
+ 
+   akkoma = callPackage ../by-name/ak/akkoma/package.nix {
+-    beamPackages = beam_nox.packages.erlang_26.extend (
++    beamPackages = beam_minimal.packages.erlang_26.extend (
+       self: super: {
+         elixir = self.elixir_1_16;
+         rebar3 = self.rebar3WithPlugins {
+@@ -7399,14 +7399,9 @@ with pkgs;
+   };
+ 
+   beam = callPackage ./beam-packages.nix { };
+-  beam_nox = callPackage ./beam-packages.nix {
+-    beam = beam_nox;
+-    wxSupport = false;
+-  };
+   beam_minimal = callPackage ./beam-packages.nix {
+     beam = beam_minimal;
+     wxSupport = false;
+-    systemdSupport = false;
+   };
+ 
+   inherit (beam.interpreters)
+@@ -7424,8 +7419,6 @@ with pkgs;
+     elixir-ls
+     ;
+ 
+-  erlang_nox = beam_nox.interpreters.erlang;
+-
+   inherit (beam.packages.erlang)
+     erlang-ls
+     ex_doc

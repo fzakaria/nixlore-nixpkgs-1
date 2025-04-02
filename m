@@ -1,24 +1,27 @@
-From: "mrBliss" <mrBliss@users.noreply.github.com>
+From: "dolphinau" <dolphinau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: add option to load pool credentials into kernel keyring
-Date: Mon, 31 Mar 2025 08:01:32 +0000
-Message-ID: <324918.rc2020569250@nixpkgs.nixlore.dev>
-In-Reply-To: <324918.patch.9a1d8f09cfc3@nixpkgs.nixlore.dev>
-References: <324918@nixpkgs.nixlore.dev> <324918.patch.9a1d8f09cfc3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeref: init at 0.3.3
+Date: Wed, 02 Apr 2025 09:10:15 +0000
+Message-ID: <324581.rc2024419476@nixpkgs.nixlore.dev>
+In-Reply-To: <324581.rc1968002692@nixpkgs.nixlore.dev>
+References: <324581@nixpkgs.nixlore.dev> <324581.rc1968002692@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324918#discussion_r2020569250
-X-GitHub-Login: mrBliss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324581#discussion_r2024419476
+X-GitHub-Login: dolphinau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-> @@ -325,6 +325,8 @@ in
->          '';
->        };
-> 
-> +      useKeyringForCredentials = lib.mkEnableOption "Uses the kernel keyring for encryption credentials with keyname=zfs-<poolame>";
+> diff --git a/pkgs/development/python-modules/rectangle-packer/default.nix b/pkgs/development/python-modules/rectangle-packer/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "rectangle-packer";
+> +  version = "2.0.2";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
 
-```suggestion
-      useKeyringForCredentials = lib.mkEnableOption "Uses the kernel keyring for encryption credentials with keyname=zfs-<poolname>";
-```
+Version 2.0.4 released @wchresta !

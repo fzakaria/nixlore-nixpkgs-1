@@ -1,45 +1,53 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/41] python313Packages.zwave-js-server-python: 0.61.0 -> 0.62.0
-Date: Wed, 02 Apr 2025 23:03:25 +0000
-Message-ID: <395618.patch.ddece3e6c33e@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/41] python313Packages.pushover-complete: fix and modernize build
+Date: Wed, 02 Apr 2025 23:03:26 +0000
+Message-ID: <395618.patch.282668a6cf70@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/ddece3e6c33eed6c4be4a7e42678b26883004ef5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/282668a6cf707436f4f5a175dd8ace6e60ab619e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/home-assistant-libs/zwave-js-server-python/compare/refs/tags/0.61.0...0.62.0
-
-Changelog: https://github.com/home-assistant-libs/zwave-js-server-python/releases/tag/0.62.0
 ---
- .../python-modules/zwave-js-server-python/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pushover-complete/default.nix      | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zwave-js-server-python/default.nix b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-index ad8fb97f4e1b..edb9c5aa450a 100644
---- a/pkgs/development/python-modules/zwave-js-server-python/default.nix
-+++ b/pkgs/development/python-modules/zwave-js-server-python/default.nix
-@@ -12,16 +12,16 @@
- 
+diff --git a/pkgs/development/python-modules/pushover-complete/default.nix b/pkgs/development/python-modules/pushover-complete/default.nix
+index 9b8a2e5f06d7..855be914b0c3 100644
+--- a/pkgs/development/python-modules/pushover-complete/default.nix
++++ b/pkgs/development/python-modules/pushover-complete/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
+-  isPy27,
++  setuptools,
+   requests,
+   six,
+   pytestCheckHook,
+@@ -13,16 +13,17 @@
  buildPythonPackage rec {
-   pname = "zwave-js-server-python";
--  version = "0.61.0";
-+  version = "0.62.0";
-   pyproject = true;
+   pname = "pushover-complete";
+   version = "1.2.0";
+-  format = "setuptools";
+-  disabled = isPy27;
++  pyproject = true;
  
--  disabled = pythonOlder "3.11";
-+  disabled = pythonOlder "3.12";
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
-     repo = "zwave-js-server-python";
-     tag = version;
--    hash = "sha256-bIo+Kggk8vQHtdey36WunhTR3x8nfySVaJOyZDzKXRk=";
-+    hash = "sha256-V/YydWNSjZVvHeeDNMUTEtMQL6/oJvyXtTG/akELjEs=";
+   src = fetchPypi {
+     pname = "pushover_complete";
+     inherit version;
+-    sha256 = "sha256-v0+JgShJMEdVXJ1xZD4UCKZzgV+uOuOstPn3nWtHDJw=";
++    hash = "sha256-v0+JgShJMEdVXJ1xZD4UCKZzgV+uOuOstPn3nWtHDJw=";
    };
  
-   build-system = [ setuptools ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     requests
+     six
+   ];

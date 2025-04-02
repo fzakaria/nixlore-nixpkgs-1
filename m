@@ -1,17 +1,15 @@
-From: "edolstra" <edolstra@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3: disable static darwin builds
-Date: Wed, 02 Apr 2025 17:53:39 +0000
-Message-ID: <395401.r2737109691@nixpkgs.nixlore.dev>
-In-Reply-To: <395401@nixpkgs.nixlore.dev>
-References: <395401@nixpkgs.nixlore.dev>
+Subject: Re: code-cursor: app fails to launch when clicking the icon
+Date: Wed, 02 Apr 2025 17:53:53 +0000
+Message-ID: <395542.c2773304534@nixpkgs.nixlore.dev>
+In-Reply-To: <395542@nixpkgs.nixlore.dev>
+References: <395542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395401#pullrequestreview-2737109691
-X-GitHub-Login: edolstra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395542#issuecomment-2773304534
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: edolstra <edolstra@users.noreply.github.com>
+Thank you! Is this happening on 0.45.14 or 0.47.8? The versions after 45 changed their packaging; I explicitly patch the .desktop file starting with 0.47.x

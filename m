@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] material-maker: fix crash by using export templates from nixpkgs
-Date: Wed, 02 Apr 2025 02:05:39 +0000
-Message-ID: <394389.merged.1743559539@nixpkgs.nixlore.dev>
-In-Reply-To: <394389@nixpkgs.nixlore.dev>
-References: <394389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crowdsec: 1.6.5 -> 1.6.8
+Date: Wed, 02 Apr 2025 06:34:38 +0000
+Message-ID: <394266.closed.1743575678@nixpkgs.nixlore.dev>
+In-Reply-To: <394266@nixpkgs.nixlore.dev>
+References: <394266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394389
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394266
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 99bb443ae33b5e0c0d6e2468797a58a398e175cf.
+Closed without merging.

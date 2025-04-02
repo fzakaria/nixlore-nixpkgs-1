@@ -1,90 +1,43 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/41] python313Packages.hdate: 0.11.1 -> 1.0.3
-Date: Wed, 02 Apr 2025 23:03:00 +0000
-Message-ID: <395618.patch.5e54c8d235b2@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/41] python313Packages.aiocomelit: 0.11.1 -> 0.11.3
+Date: Wed, 02 Apr 2025 23:03:01 +0000
+Message-ID: <395618.patch.a58a42932a7e@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/5e54c8d235b2b0cffab8d80db8676ac4079dc6ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/a58a42932a7e5668016ffb846ef7243c71ab0b5c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/py-libhdate/py-libhdate/compare/refs/tags/v0.11.1...v1.0.3
+Diff: https://github.com/chemelli74/aiocomelit/compare/refs/tags/v0.11.1...v0.11.3
 
-Changelog: https://github.com/py-libhdate/py-libhdate/blob/v1.0.3/CHANGELOG.md
+Changelog: https://github.com/chemelli74/aiocomelit/blob/v0.11.3/CHANGELOG.md
 ---
- .../python-modules/hdate/default.nix          | 30 ++++++++++++-------
- 1 file changed, 20 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/aiocomelit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hdate/default.nix b/pkgs/development/python-modules/hdate/default.nix
-index 689f0c586686..5a91b644479f 100644
---- a/pkgs/development/python-modules/hdate/default.nix
-+++ b/pkgs/development/python-modules/hdate/default.nix
-@@ -3,24 +3,25 @@
-   astral,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  hypothesis,
-+  num2words,
-   pdm-backend,
-+  pytest-timeout,
-+  pytest-xdist,
-   pytestCheckHook,
--  pythonOlder,
--  pytz,
-+  syrupy,
- }:
+diff --git a/pkgs/development/python-modules/aiocomelit/default.nix b/pkgs/development/python-modules/aiocomelit/default.nix
+index dcb9bd041c1d..23d5ebfa7aa1 100644
+--- a/pkgs/development/python-modules/aiocomelit/default.nix
++++ b/pkgs/development/python-modules/aiocomelit/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "hdate";
+   pname = "aiocomelit";
 -  version = "0.11.1";
-+  version = "1.0.3";
++  version = "0.11.3";
    pyproject = true;
  
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "py-libhdate";
-     repo = "py-libhdate";
+   disabled = pythonOlder "3.12";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "chemelli74";
+     repo = "aiocomelit";
      tag = "v${version}";
--    hash = "sha256-Il20aKOPQi4J4hWQEMEQOnLdBSHCOu214YE6pxeYbfI=";
-+    hash = "sha256-J2ZbfzQdQSlnwcygwapDKkvZIx2VrlaaRe244V8Zt5c=";
+-    hash = "sha256-1iXfqLxZVrw9A3W7K34pPolbwdrFPSj0zXTJT7mgpYs=";
++    hash = "sha256-Hl5yUEtBFfx+p2WQssI7M+TgEiO5VvgIdWoFZMCjCUY=";
    };
  
-   pythonRelaxDeps = [
-@@ -32,11 +33,20 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
--    astral
--    pytz
-+    num2words
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  optional-dependencies = {
-+    astral = [ astral ];
-+  };
-+
-+  nativeCheckInputs = [
-+    hypothesis
-+    pytest-timeout
-+    pytest-xdist
-+    pytestCheckHook
-+    syrupy
-+  ];
- 
-   pytestFlagsArray = [ "tests" ];
- 
-@@ -45,7 +55,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python module for Jewish/Hebrew date and Zmanim";
-     homepage = "https://github.com/py-libhdate/py-libhdate";
--    changelog = "https://github.com/py-libhdate/py-libhdate/releases/tag/v${version}";
-+    changelog = "https://github.com/py-libhdate/py-libhdate/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ fab ];
-   };
+   build-system = [ poetry-core ];

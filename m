@@ -1,98 +1,53 @@
-From: "taha-yassine" <taha-yassine@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: code-cursor: app fails to launch when clicking the icon
-Date: Wed, 02 Apr 2025 17:49:02 +0000
-Message-ID: <395542@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] libdigidocpp: drop xercesc and xsd, drop xsd entirely
+Date: Wed, 02 Apr 2025 17:50:19 +0000
+Message-ID: <395543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395542
-X-GitHub-Login: taha-yassine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395543
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Since https://github.com/open-eid/libdigidocpp/commit/79d700149c349bd0d44a2b35e0181d1ff149230f, libdigidoc doesn't need xercesc and xsd anymore.
 
-- Unstable (25.05)
+It now uses libxml2/xmsec1.
 
-### Describe the bug
+xsd is outdated, pulls in gcc9Stdenv, stopped building in nixpkgs, and was only used in libdigidocpp, so we can just drop it entirely now.
 
-The `code-cursor` package installs a `.desktop` file where the `Exec=` key points directly to the raw application binary (`$out/share/cursor/cursor`) instead of the Nix wrapper script (`$out/bin/cursor`).
+cc @mmahut @klemensn
 
-This causes the application to fail when launched from a desktop environment (like Gnome) because the necessary environment is not set up.
+## Things done
 
-Running the wrapper script (`$out/bin/cursor`) directly from a terminal works correctly.
-
-### Steps to reproduce
-
-1. Attempt to launch Cursor by clicking its icon.
-2. Observe that the application window does not appear.
-3. Open a terminal and run the wrapper script directly using its full store path (find it via `which cursor`). Observe that Cursor launches successfully.
-4. In the terminal, attempt to run the raw binary directly using its full store path (`$out/share/cursor/cursor`). Observe the failure and error messages.
-
-### Expected behaviour
-
-Clicking the Cursor application icon should launch the application successfully.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-these 7 paths will be fetched (0.77 MiB download, 10.28 MiB unpacked):
-  /nix/store/p751fjd81h3926ivxsq0x20lz5j7yscc-file-5.45
-  /nix/store/gnd8f9h2ycxrfrvrga508c4n9cxy6720-gcc-wrapper-13.3.0
-  /nix/store/d8qbcrirc6jidfacy0qa50zy07i15xcz-gnu-config-2024-01-01
-  /nix/store/m3da56j3r7h4hp0kr8v1xsnk16x900yf-gnumake-4.4.1
-  /nix/store/9wwkzvmrlv43y71rbw8sbh9bamc62a16-patchelf-0.15.0
-  /nix/store/szfi0xd0cwdaldhkp8vlgi7jfv662nmd-stdenv-linux
-  /nix/store/i9ymkbklv1q9yzl7wwx7300wbkqdln0r-update-autotools-gnu-config-scripts-hook
-copying path '/nix/store/d8qbcrirc6jidfacy0qa50zy07i15xcz-gnu-config-2024-01-01' from 'https://cache.nixos.org'...
-copying path '/nix/store/p751fjd81h3926ivxsq0x20lz5j7yscc-file-5.45' from 'https://cache.nixos.org'...
-copying path '/nix/store/gnd8f9h2ycxrfrvrga508c4n9cxy6720-gcc-wrapper-13.3.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/m3da56j3r7h4hp0kr8v1xsnk16x900yf-gnumake-4.4.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/9wwkzvmrlv43y71rbw8sbh9bamc62a16-patchelf-0.15.0' from 'https://cache.nixos.org'...
-copying path '/nix/store/i9ymkbklv1q9yzl7wwx7300wbkqdln0r-update-autotools-gnu-config-scripts-hook' from 'https://cache.nixos.org'...
-copying path '/nix/store/szfi0xd0cwdaldhkp8vlgi7jfv662nmd-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.13.9, NixOS, 24.11 (Vicuna), 24.11.20250330.7ffe0ed`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.13`
- - channels(root): `"nixos-23.11, unstable"`
- - nixpkgs: `/nix/store/szpwkdrxwjkd3hwi8cqviscfdgg2jzz5-source`
-
-### Notify maintainers
-
-@sarahec 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/395542
+GitHub: https://github.com/NixOS/nixpkgs/pull/395543
+base-commit: 3891b9dd43df46f5a5835790ce8c7b0e13298046

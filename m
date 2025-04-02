@@ -1,27 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libdigidocpp: drop xercesc and xsd, drop xsd entirely
-Date: Wed, 02 Apr 2025 19:35:16 +0000
-Message-ID: <395543.c2773530021@nixpkgs.nixlore.dev>
-In-Reply-To: <395543@nixpkgs.nixlore.dev>
-References: <395543@nixpkgs.nixlore.dev>
+Subject: Re: How to resolve formatting-related conflicts
+Date: Wed, 02 Apr 2025 19:39:29 +0000
+Message-ID: <395247.c2773545202@nixpkgs.nixlore.dev>
+In-Reply-To: <395247@nixpkgs.nixlore.dev>
+References: <395247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395543#issuecomment-2773530021
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395247#issuecomment-2773545202
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > xsd is outdated and unmaintained upstream, stopped building in nixpkgs,
-> 
-> Upstream looks active: https://www.codesynthesis.com/products/xsd/ https://www.codesynthesis.com/pipermail/xsd-announcements/2023/000043.html https://www.codesynthesis.com/pipermail/xsd-announcements/2024/000044.html
-> 
-> > cc @mmahut @kn
-> 
-> That's not me.
-> 
-> The libdigidocpp bits are certainly right. On OpenBSD I did the update to 4.1.0 when it came out and it builds without xsd (I just forgot to remove the dependency).
+Might be good to mention that the cloned nixpkgs's `master` branch should be using an up-to-date rev to prevent rebasing issues.
 
-I can also just drop the unused dependencies, and mark xsd as broken. Not really aiming to attempt bumping and hoping it'll fix it, just for the eventuality of someone using this outside of nixpkgs.
-
-Even if upstream did a few more releases, it hasn't been touched in nixpkgs for years, is not referenced anywhere else, and also one of the only two remaining packages using `gcc9Stdenv`, so I'd rather see it removed.
+I kept on running into conflict issues and didn't realize that I had to update my clone's `master` branch.

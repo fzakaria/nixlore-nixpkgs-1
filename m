@@ -1,67 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/41] python313Packages.tesla-fleet-api: 0.9.13 -> 1.0.17
-Date: Wed, 02 Apr 2025 23:03:19 +0000
-Message-ID: <395618.patch.f3d39263d455@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/41] python313Packages.zigpy: 0.77.1 -> 0.78.0
+Date: Wed, 02 Apr 2025 23:03:20 +0000
+Message-ID: <395618.patch.d84901d23ab2@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/f3d39263d4558487fb1bb2ae74052f8fdc133351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/d84901d23ab249718902bb9c3fd27dbe5e111f7c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Teslemetry/python-tesla-fleet-api/compare/refs/tags/v0.9.13...v1.0.17
----
- .../python-modules/tesla-fleet-api/default.nix           | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+Diff: https://github.com/zigpy/zigpy/compare/refs/tags/0.77.1...0.78.0
 
-diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-index 0118c7ca0a27..f66ef53f039b 100644
---- a/pkgs/development/python-modules/tesla-fleet-api/default.nix
-+++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
-@@ -3,6 +3,8 @@
-   aiofiles,
-   aiohttp,
-   aiolimiter,
-+  bleak,
-+  bleak-retry-connector,
-   buildPythonPackage,
-   cryptography,
-   fetchFromGitHub,
-@@ -13,7 +15,7 @@
+Changelog: https://github.com/zigpy/zigpy/releases/tag/0.78.0
+---
+ pkgs/development/python-modules/zigpy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
+index ae7c4a8b6d40..a9b9fde8ec90 100644
+--- a/pkgs/development/python-modules/zigpy/default.nix
++++ b/pkgs/development/python-modules/zigpy/default.nix
+@@ -27,7 +27,7 @@
  
  buildPythonPackage rec {
-   pname = "tesla-fleet-api";
--  version = "0.9.13";
-+  version = "1.0.17";
+   pname = "zigpy";
+-  version = "0.77.1";
++  version = "0.78.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -22,7 +24,7 @@ buildPythonPackage rec {
-     owner = "Teslemetry";
-     repo = "python-tesla-fleet-api";
-     tag = "v${version}";
--    hash = "sha256-Q+nALf5SBDjh6s6d8lZhFVIkz0vGvzRD8OgXX6v8mJY=";
-+    hash = "sha256-3JLC+GXFNBy7xEPuk/ajVROp6IzZ7Jul+1VyOMB7t58=";
+   disabled = pythonOlder "3.9";
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zigpy";
+     tag = version;
+-    hash = "sha256-gvgGRTZc+JT0seeDyiu59Bxxp7J/gGIO0rCCtTeS9t4=";
++    hash = "sha256-7ckpg1ukuASWtTdQn/P0KfXaMo5l2NyB9alCXeTarEU=";
    };
  
-   build-system = [ setuptools ];
-@@ -31,6 +33,8 @@ buildPythonPackage rec {
-     aiofiles
-     aiohttp
-     aiolimiter
-+    bleak
-+    bleak-retry-connector
-     cryptography
-     protobuf
-   ];
-@@ -43,7 +47,6 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python library for Tesla Fleet API and Teslemetry";
-     homepage = "https://github.com/Teslemetry/python-tesla-fleet-api";
--    changelog = "https://github.com/Teslemetry/python-tesla-fleet-api/releases/tag/v${version}";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
+   postPatch = ''

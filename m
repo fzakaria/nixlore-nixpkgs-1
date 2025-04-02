@@ -1,90 +1,53 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.pyporscheconnectapi: init at 0.2.3
-Date: Wed, 02 Apr 2025 20:10:29 +0000
-Message-ID: <395583.patch.1e1d2eb81b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <395583@nixpkgs.nixlore.dev>
-References: <395583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rr: 5.8.0 -> 5.9.0
+Date: Wed, 02 Apr 2025 20:13:54 +0000
+Message-ID: <395584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395583/commits/1e1d2eb81b4deb88715f137c6202fd5d9a7c638b
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395584
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python client library for Porsche Connect API
+Upstream description:
+https://github.com/rr-debugger/rr/releases/tag/5.9.0
+https://github.com/rr-debugger/rr/compare/5.8.0...5.9.0
 
-https://github.com/CJNE/pyporscheconnectapi
+What I care about in this update is gaining Meteor Lake support.
+
+## Things done
+
+I have built this and tested it on a Meteor Lake system and it works (modulo known [and old] bugs: https://github.com/rr-debugger/rr/issues/3338).
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../pyporscheconnectapi/default.nix           | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyporscheconnectapi/default.nix
 
-diff --git a/pkgs/development/python-modules/pyporscheconnectapi/default.nix b/pkgs/development/python-modules/pyporscheconnectapi/default.nix
-new file mode 100644
-index 000000000000..13ee074de752
---- /dev/null
-+++ b/pkgs/development/python-modules/pyporscheconnectapi/default.nix
-@@ -0,0 +1,48 @@
-+{
-+  lib,
-+  beautifulsoup4,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  httpx,
-+  rich,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pyporscheconnectapi";
-+  version = "0.2.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "CJNE";
-+    repo = "pyporscheconnectapi";
-+    tag = version;
-+    hash = "sha256-MQYhIp+DUYcRKAEwcT8qzrFY043b33BHR8jma3jR0lE=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail '"pytest-runner"' ""
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    beautifulsoup4
-+    httpx
-+    rich
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "pyporscheconnectapi" ];
-+
-+  meta = {
-+    description = "Python client library for Porsche Connect API";
-+    homepage = "https://github.com/CJNE/pyporscheconnectapi";
-+    changelog = "https://github.com/CJNE/pyporscheconnectapi/releases/tag/${src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f1d6ddb041a0..dd9b7333774d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -12873,6 +12873,8 @@ self: super: with self; {
- 
-   pypoolstation = callPackage ../development/python-modules/pypoolstation { };
- 
-+  pyporscheconnectapi = callPackage ../development/python-modules/pyporscheconnectapi { };
-+
-   pyppeteer = callPackage ../development/python-modules/pyppeteer { };
- 
-   pyppmd = callPackage ../development/python-modules/pyppmd { };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395584
+base-commit: 5f74c144d3f5b7848f188702b030a339b6d0c46f

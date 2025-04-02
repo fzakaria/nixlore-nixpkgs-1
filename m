@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixVersions.nix_2_27: init (and refactor _2_26)
-Date: Wed, 02 Apr 2025 07:43:32 +0000
-Message-ID: <394957.c2771611711@nixpkgs.nixlore.dev>
-In-Reply-To: <394957@nixpkgs.nixlore.dev>
-References: <394957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] thunderbird-128: 128.8.0esr -> 128.8.1esr
+Date: Wed, 02 Apr 2025 08:04:52 +0000
+Message-ID: <394854.merged.1743581092@nixpkgs.nixlore.dev>
+In-Reply-To: <394854@nixpkgs.nixlore.dev>
+References: <394854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394957#issuecomment-2771611711
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394854
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixing pkgsStatic.git and disabling static python3 on macOS: https://github.com/NixOS/nixpkgs/pull/395401
+Merged into release-24.11 as f3e33516d730b600baf50439ace40e4a8198ee2e.

@@ -1,57 +1,95 @@
 From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/lib/test-driver: add wait_for_unit_active_state function
-Date: Wed, 02 Apr 2025 23:46:38 +0000
-Message-ID: <395622.patch.f3f9e4a77090@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests/nixos-test-driver/unit-active-state: init
+Date: Wed, 02 Apr 2025 23:46:39 +0000
+Message-ID: <395622.patch.1c4bf04a5a31@nixpkgs.nixlore.dev>
 In-Reply-To: <395622@nixpkgs.nixlore.dev>
 References: <395622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395622/commits/f3f9e4a770900b55a8d57043fb170afa40d05e9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395622/commits/1c4bf04a5a31cedb23e2c72f16ed379bd8a5f71f
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait for a systemd unit to get into the given state.
-More generic version of `wait_for_unit` which only waits for the
-`"active"` state and throws on the `"failed"` and `"inactive"` state.
-This is useful to assert that a unit failed for example.
 ---
- .../test-driver/src/test_driver/machine.py    | 24 +++++++++++++++++++
- 1 file changed, 24 insertions(+)
+ nixos/tests/all-tests.nix                     |  1 +
+ .../nixos-test-driver/unit-active-state.nix   | 57 +++++++++++++++++++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 nixos/tests/nixos-test-driver/unit-active-state.nix
 
-diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
-index cba386ae86b4..d03651c20ae6 100644
---- a/nixos/lib/test-driver/src/test_driver/machine.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine.py
-@@ -397,6 +397,30 @@ class Machine:
-         self.monitor.send(message)
-         return self.wait_for_monitor_prompt()
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0d75a616e23a..9cd1f59b2582 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -163,6 +163,7 @@ in
+           [[ 143 = $(cat $failed/testBuildFailure.exit) ]]
+           touch $out
+         '';
++    unit-active-state = runTest ./nixos-test-driver/unit-active-state.nix;
+   };
  
-+    def wait_for_unit_active_state(
-+        self, unit: str, desired_state: str, user: str | None = None, timeout: int = 900
-+    ) -> None:
-+        """
-+        Wait for a systemd unit to get into the given state.
-+        More generic version of `wait_for_unit` which only waits for the
-+        `"active"` state and throws on the `"failed"` and `"inactive"` state.
-+        This is useful to assert that a unit failed for example.
-+        """
+   # NixOS vm tests and non-vm unit tests
+diff --git a/nixos/tests/nixos-test-driver/unit-active-state.nix b/nixos/tests/nixos-test-driver/unit-active-state.nix
+new file mode 100644
+index 000000000000..5c926b555bc7
+--- /dev/null
++++ b/nixos/tests/nixos-test-driver/unit-active-state.nix
+@@ -0,0 +1,57 @@
++{
++  name = "nixos-test-driver.unit-active-state";
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      systemd.services.test = {
++        serviceConfig.Type = "notify-reload";
++        path = [ pkgs.systemd ];
++        script = ''
++          set -x
++          startup() {
++            sleep 5
++            systemd-notify --ready --status="Started up"
++          }
 +
-+        def check_state(last_try: bool) -> bool:
-+            current_state = self.get_unit_property(unit, "ActiveState", user)
-+            if last_try and current_state != desired_state:
-+                raise Exception(
-+                    f'unit "{unit}" reached state "{current_state}", expected "{desired_state}"'
-+                )
-+            return current_state == desired_state
++          process() {
++            systemd-notify --status="Processing"
++            sleep 5
++          }
 +
-+        with self.nested(
-+            f"waiting for unit {unit} to reach state {desired_state}"
-+            + (f" with user {user}" if user is not None else "")
-+        ):
-+            retry(check_state, timeout)
++          reload() {
++            reloading=0
++            systemd-notify --reloading --status="Reloading"
++            sleep 5
++            systemd-notify --ready --status="Reloaded"
++            sleep 5
++          }
 +
-     def wait_for_unit(
-         self, unit: str, user: str | None = None, timeout: int = 900
-     ) -> None:
++          stop() {
++            systemd-notify --stop --status="Stopping"
++            sleep 5
++            exit 1
++          }
++
++          trap reload SIGHUP
++          trap stop SIGTERM
++
++          startup
++          while true; do
++            process
++          done
++        '';
++      };
++    };
++  testScript = ''
++    machine.wait_for_unit_active_state("test.service", "inactive", timeout=10)
++    machine.succeed("systemctl start --no-block test.service")
++    machine.wait_for_unit_active_state("test.service", "activating", timeout=10)
++    machine.wait_for_unit_active_state("test.service", "active", timeout=10)
++    machine.succeed("systemctl reload --no-block test.service")
++    machine.wait_for_unit_active_state("test.service", "reloading", timeout=10)
++    machine.wait_for_unit_active_state("test.service", "active")
++    machine.succeed("systemctl stop --no-block test.service", timeout=10)
++    machine.wait_for_unit_active_state("test.service", "deactivating", timeout=10)
++    machine.wait_for_unit_active_state("test.service", "failed", timeout=10)
++  '';
++}

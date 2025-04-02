@@ -1,17 +1,15 @@
-From: "wangxiaoerYah" <wangxiaoerYah@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] halo: 2.20.17 -> 2.20.18
-Date: Wed, 02 Apr 2025 09:17:24 +0000
-Message-ID: <395422.r2735579857@nixpkgs.nixlore.dev>
-In-Reply-To: <395422@nixpkgs.nixlore.dev>
-References: <395422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskellPackages.haskell-language-server: fix deps
+Date: Wed, 02 Apr 2025 09:19:52 +0000
+Message-ID: <395339.merged.1743585592@nixpkgs.nixlore.dev>
+In-Reply-To: <395339@nixpkgs.nixlore.dev>
+References: <395339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395422#pullrequestreview-2735579857
-X-GitHub-Login: wangxiaoerYah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395339
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wangxiaoerYah <wangxiaoerYah@users.noreply.github.com>
+Merged into haskell-updates as 3bdd07d0eea65ab4f3d67903b124772dd3029b98.

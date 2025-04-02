@@ -1,13 +1,13 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] go: write down toolchain/builder upgrade policy; introduce go_latest/buildGoLatestModule
-Date: Wed, 02 Apr 2025 14:23:43 +0000
-Message-ID: <384229.rc2024942148@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 14:31:58 +0000
+Message-ID: <384229.rc2024958269@nixpkgs.nixlore.dev>
 In-Reply-To: <384229.rc2024805855@nixpkgs.nixlore.dev>
 References: <384229@nixpkgs.nixlore.dev> <384229.rc2024805855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384229#discussion_r2024942148
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384229#discussion_r2024958269
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +If `gopls` is compiled for Go 1.23, it won't work for projects that require Go 1.24.
 > +We name packages that must be built with the latest toolchain to work as expected `toolchain-latest`.
 
-Exactly!
+Maybe it's the backquotes that made me see it as a piece of code

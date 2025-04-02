@@ -1,83 +1,49 @@
-From: "myypo" <nikirsmcgl@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] postgres-lsp: 0-unstable-2024-03-24 -> 0.5.0
-Date: Wed, 02 Apr 2025 19:39:37 +0000
-Message-ID: <395576.patch.bccab8b1c7e0@nixpkgs.nixlore.dev>
-In-Reply-To: <395576@nixpkgs.nixlore.dev>
-References: <395576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python313Packages.smolagents: 1.12.0 -> 1.13.0
+Date: Wed, 02 Apr 2025 19:41:50 +0000
+Message-ID: <395577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395576/commits/bccab8b1c7e06363e22576d6482175cab5b3206e
-X-GitHub-Login: myypo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395577
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/postgres-lsp/package.nix | 36 +++++++++++++++---------
- 1 file changed, 22 insertions(+), 14 deletions(-)
+Diff: https://github.com/huggingface/smolagents/compare/refs/tags/v1.12.0...v1.13.0
 
-diff --git a/pkgs/by-name/po/postgres-lsp/package.nix b/pkgs/by-name/po/postgres-lsp/package.nix
-index 29603e99439a..be8814b96a81 100644
---- a/pkgs/by-name/po/postgres-lsp/package.nix
-+++ b/pkgs/by-name/po/postgres-lsp/package.nix
-@@ -2,38 +2,46 @@
-   lib,
-   rustPlatform,
-   fetchFromGitHub,
--  protobuf,
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "postgres-lsp";
--  version = "0-unstable-2024-03-24";
-+  version = "0.5.0";
- 
-   src = fetchFromGitHub {
--    owner = "supabase";
--    repo = "postgres_lsp";
--    rev = "43ca9b675cb152ca7f38cfa6aff6dd2131dfa9a2";
--    hash = "sha256-n7Qbt9fGzC0CcleAtTWDInPz4oaPjI+pvIPrR5EYJ9U=";
-+    owner = "supabase-community";
-+    repo = "postgres-language-server";
-+    tag = finalAttrs.version;
-+    hash = "sha256-JRCuqJvC+OBdYe2JORwOfghr7smVLsROwrhk5H+SSkc=";
-     fetchSubmodules = true;
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-9T3bm/TSjnFeF8iE4338I44espnFq6l36yOq8YFPaPQ=";
-+  cargoHash = "sha256-lUZpjX3HljOXi0Wt2xZCUru8uinWlngLEs5wlqfFiJA=";
- 
-   nativeBuildInputs = [
--    protobuf
-     rustPlatform.bindgenHook
-   ];
- 
--  cargoBuildFlags = [ "-p=postgres_lsp" ];
--  cargoTestFlags = finalAttrs.cargoBuildFlags;
-+  env = {
-+    SQLX_OFFLINE = 1;
-+
-+    # As specified in the upstream: https://github.com/supabase-community/postgres-language-server/blob/main/.github/workflows/release.yml
-+    RUSTFLAGS = "-C strip=symbols -C codegen-units=1";
-+    PGT_VERSION = finalAttrs.version;
-+  };
- 
--  RUSTC_BOOTSTRAP = 1; # We need rust unstable features
-+  cargoBuildFlags = [ "-p=pgt_cli" ];
-+  cargoTestFlags = finalAttrs.cargoBuildFlags;
-+  checkFlags = [
-+    # Tries to write to the file system relatively to the current path
-+    "--skip=syntax_error"
-+  ];
- 
-   meta = {
--    description = "Language Server for Postgres";
--    homepage = "https://github.com/supabase/postgres_lsp";
-+    description = "Tools and language server for Postgres";
-+    homepage = "https://pgtools.dev";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ figsoda ];
--    mainProgram = "postgres_lsp";
-+    mainProgram = "postgrestools";
-   };
- })
+Changelog: https://github.com/huggingface/smolagents/releases/tag/vv1.13.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395577
+base-commit: 89a0c1b7675bb1852e4f9ea2a3f351da754653d0

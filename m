@@ -1,100 +1,45 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages_20: 20.1.1 -> 20.1.2
-Date: Wed, 02 Apr 2025 15:50:40 +0000
-Message-ID: <395507.c2773025704@nixpkgs.nixlore.dev>
-In-Reply-To: <395507@nixpkgs.nixlore.dev>
-References: <395507@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.emojis: init at 0.7.0
+Date: Wed, 02 Apr 2025 15:51:18 +0000
+Message-ID: <395523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395507#issuecomment-2773025704
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395523
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395507`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- llvmPackages_20.mlir
-- llvmPackages_20.mlir.dev
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 4 packages failed to build:
-
-- llvmPackages_20.libc-full
-- llvmPackages_20.libc-full.dev
-- wapiti
-- wapiti.dist
-
-  :white_check_mark: 63 packages built:
-
-- bolt_20 (llvmPackages_20.bolt)
-- bolt_20.dev (llvmPackages_20.bolt.dev)
-- bpf-linker
-- clang_20 (llvmPackages_20.clang, llvmPackages_20.libstdcxxClang)
-- lld_20 (llvmPackages_20.lld)
-- lld_20.dev (llvmPackages_20.lld.dev)
-- lld_20.lib (llvmPackages_20.lld.lib)
-- lldb_20 (llvmPackages_20.lldb)
-- lldb_20.dev (llvmPackages_20.lldb.dev)
-- llvmPackages_20.bintools
-- llvmPackages_20.bintools-unwrapped
-- llvmPackages_20.bintoolsNoLibc
-- llvmPackages_20.clang-manpages
-- llvmPackages_20.clang-tools
-- llvmPackages_20.libclang (llvmPackages_20.clang-unwrapped)
-- llvmPackages_20.libclang.dev (llvmPackages_20.clang-unwrapped.dev)
-- llvmPackages_20.libclang.lib (llvmPackages_20.clang-unwrapped.lib)
-- llvmPackages_20.libclang.python (llvmPackages_20.clang-unwrapped.python)
-- llvmPackages_20.clangNoLibcNoRt (llvmPackages_20.clangNoCompilerRt)
-- llvmPackages_20.clangNoCompilerRtWithLibc
-- llvmPackages_20.clangNoLibc (llvmPackages_20.clangNoLibcWithBasicRt)
-- llvmPackages_20.clangNoLibcxx (llvmPackages_20.clangWithLibcAndBasicRt)
-- llvmPackages_20.clangUseLLVM
-- llvmPackages_20.clangWithLibcAndBasicRtAndLibcxx
-- llvmPackages_20.compiler-rt (llvmPackages_20.compiler-rt-libc)
-- llvmPackages_20.compiler-rt.dev (llvmPackages_20.compiler-rt-libc.dev)
-- llvmPackages_20.compiler-rt-no-libc
-- llvmPackages_20.compiler-rt-no-libc.dev
-- llvmPackages_20.libc (llvmPackages_20.libc-overlay)
-- llvmPackages_20.libcxx
-- llvmPackages_20.libcxx.dev
-- llvmPackages_20.libcxxClang
-- llvmPackages_20.libcxxStdenv
-- llvm_20 (llvmPackages_20.llvm)
-- llvm_20.dev (llvmPackages_20.llvm.dev)
-- llvm_20.lib (llvmPackages_20.llvm.lib)
-- llvm_20.python (llvmPackages_20.llvm.python)
-- llvmPackages_20.libunwind
-- llvmPackages_20.libunwind.dev
-- llvmPackages_20.lldb-manpages
-- llvmPackages_20.lldbPlugins.llef
-- llvmPackages_20.llvm-manpages
-- llvmPackages_20.openmp
-- llvmPackages_20.openmp.dev
-- llvmPackages_20.stdenv
-- llvmPackages_20.tblgen
-- mitmproxy (python312Packages.mitmproxy)
-- mitmproxy.dist (python312Packages.mitmproxy.dist)
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- python312Packages.mitmproxy-linux
-- python312Packages.mitmproxy-linux.dist
-- python312Packages.mitmproxy-rs
-- python312Packages.mitmproxy-rs.dist
-- python313Packages.mitmproxy
-- python313Packages.mitmproxy-linux
-- python313Packages.mitmproxy-linux.dist
-- python313Packages.mitmproxy-rs
-- python313Packages.mitmproxy-rs.dist
-- python313Packages.mitmproxy.dist
-- tests.cc-wrapper.llvmTests.llvmPackages_20.clang
-- tests.cc-wrapper.llvmTests.llvmPackages_20.libcxx
-- tests.cc-wrapper.supported
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395523
+base-commit: 79a8a723b9d3a67e93b804c225660b484331e1d8

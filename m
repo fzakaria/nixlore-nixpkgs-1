@@ -1,69 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "alexshpilkin" <alexshpilkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vectorcode: add enableLsp toggle (defaults to true)
-Date: Wed, 02 Apr 2025 13:28:33 +0000
-Message-ID: <395487.patch.a8e2aa357113@nixpkgs.nixlore.dev>
-In-Reply-To: <395487@nixpkgs.nixlore.dev>
-References: <395487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] der-ascii: 0.5.0 -> 0.6.0
+Date: Wed, 02 Apr 2025 13:29:55 +0000
+Message-ID: <395481.c2772573292@nixpkgs.nixlore.dev>
+In-Reply-To: <395481@nixpkgs.nixlore.dev>
+References: <395481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395487/commits/a8e2aa357113393de338e9ecc5039b7f364acf31
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395481#issuecomment-2772573292
+X-GitHub-Login: alexshpilkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vectorcode/package.nix | 33 +++++++++++++++-----------
- 1 file changed, 19 insertions(+), 14 deletions(-)
+Basic functionality seems OK as far as my usecase at least, and the [upstream changelog](https://github.com/google/der-ascii/releases/tag/v0.6.0) suggests minor changes:
+```
+Add support for RELATIVE-OID
 
-diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-index 018214f14b05..1a3636d3e707 100644
---- a/pkgs/by-name/ve/vectorcode/package.nix
-+++ b/pkgs/by-name/ve/vectorcode/package.nix
-@@ -3,6 +3,8 @@
-   python3Packages,
-   fetchFromGitHub,
-   versionCheckHook,
-+
-+  lspSupport ? true,
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -21,20 +23,23 @@ python3Packages.buildPythonApplication rec {
-     pdm-backend
-   ];
- 
--  dependencies = with python3Packages; [
--    chromadb
--    httpx
--    numpy
--    pathspec
--    psutil
--    pygments
--    sentence-transformers
--    shtab
--    tabulate
--    transformers
--    tree-sitter
--    tree-sitter-language-pack
--  ];
-+  dependencies =
-+    with python3Packages;
-+    [
-+      chromadb
-+      httpx
-+      numpy
-+      pathspec
-+      psutil
-+      pygments
-+      sentence-transformers
-+      shtab
-+      tabulate
-+      transformers
-+      tree-sitter
-+      tree-sitter-language-pack
-+    ]
-+    ++ lib.optionals lspSupport optional-dependencies.lsp;
- 
-   optional-dependencies = with python3Packages; {
-     intel = [
+Mirroring the 1.2.3 syntax for OIDs, a relative OID is .1.2.3. Note this
+does mean .1 will be read as a relative OID, but 0.1 was already read as
+an OID. If we ever feel the need to support ASN.1's weird floating point
+bits, we'll probably need to do something more complicated anyway.
+
+This seems to have some precedent in at least the examples of RFC 9090.
+Interestingly, https://oid-base.com/faq.htm#mib cites the opposite
+convention.
+```

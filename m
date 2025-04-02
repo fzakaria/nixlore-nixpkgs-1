@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixVersions.nix_2_27: init (and refactor _2_26)
-Date: Wed, 02 Apr 2025 12:10:56 +0000
-Message-ID: <394957.c2772365041@nixpkgs.nixlore.dev>
-In-Reply-To: <394957@nixpkgs.nixlore.dev>
-References: <394957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] routino: 3.4.1 -> 3.4.2
+Date: Wed, 02 Apr 2025 12:11:13 +0000
+Message-ID: <394771.merged.1743595873@nixpkgs.nixlore.dev>
+In-Reply-To: <394771@nixpkgs.nixlore.dev>
+References: <394771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394957#issuecomment-2772365041
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394771
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See also: https://github.com/NixOS/nixpkgs/pull/395451
+Merged into master as 2f176b5def86e2afdb4dafafb86cbefa31cac91e.

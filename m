@@ -1,19 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.netbox-plugin-prometheus-sd: 1.1.2 -> 1.2.0
-Date: Wed, 02 Apr 2025 06:58:27 +0000
-Message-ID: <395375.r2734842262@nixpkgs.nixlore.dev>
-In-Reply-To: <395375@nixpkgs.nixlore.dev>
-References: <395375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages: Plasma 6.3.3 -> 6.3.4
+Date: Wed, 02 Apr 2025 06:58:32 +0000
+Message-ID: <395385.merged.1743577112@nixpkgs.nixlore.dev>
+In-Reply-To: <395385@nixpkgs.nixlore.dev>
+References: <395385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395375#pullrequestreview-2734842262
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395385
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 93022a465f6443f2d54de09b0686bb31fc944992.

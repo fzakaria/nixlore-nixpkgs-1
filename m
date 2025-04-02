@@ -1,15 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "TwoClocks" <TwoClocks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Haven: init at 1.0.5
-Date: Wed, 02 Apr 2025 15:44:07 +0000
-Message-ID: <383897.merged.1743608647@nixpkgs.nixlore.dev>
-In-Reply-To: <383897@nixpkgs.nixlore.dev>
-References: <383897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jextract: 2024-03-13 -> 2025-01-22 (JDK 23)
+Date: Wed, 02 Apr 2025 21:55:16 +0000
+Message-ID: <384028.c2773822451@nixpkgs.nixlore.dev>
+In-Reply-To: <384028@nixpkgs.nixlore.dev>
+References: <384028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383897
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384028#issuecomment-2773822451
+X-GitHub-Login: TwoClocks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 015d924d345ad7f9500b0129d219130dbfb998aa.
+I'm getting the same jmod error on x86_64-linux

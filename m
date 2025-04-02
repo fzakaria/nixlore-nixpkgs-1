@@ -1,17 +1,27 @@
-From: "sandydoo" <sandydoo@users.noreply.github.com>
+From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc96{3,4}: fix builds on aarch64-linux
-Date: Wed, 02 Apr 2025 12:42:40 +0000
-Message-ID: <390688.c2772443708@nixpkgs.nixlore.dev>
-In-Reply-To: <390688@nixpkgs.nixlore.dev>
-References: <390688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python3Packages.emojis: init at 0.7.0
+Date: Wed, 02 Apr 2025 14:10:35 +0000
+Message-ID: <390828.rc2024916531@nixpkgs.nixlore.dev>
+In-Reply-To: <390828.rc2024483055@nixpkgs.nixlore.dev>
+References: <390828@nixpkgs.nixlore.dev> <390828.rc2024483055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390688#issuecomment-2772443708
-X-GitHub-Login: sandydoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390828#discussion_r2024916531
+X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However I am confused by those haskell.nix references. Does haskell.nix use nixpkgs ghcs for bootstraping?
+> diff --git a/pkgs/development/python-modules/emojis/default.nix b/pkgs/development/python-modules/emojis/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    owner = "alexandrevicenzi";
+> +    repo = "emojis";
+> +    tag = "v${version}";
+> +    hash = "sha256-rr/BM39U1j8EL8b/YojclI4h0NnOCdoMlecR/1f9ISg=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    pandoc
 
-Correct. It will now try to use 9.6.6 if available: https://github.com/input-output-hk/haskell.nix/pull/2342/files
+Okay. Will mark as resolved.

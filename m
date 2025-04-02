@@ -1,51 +1,82 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "PAEPCKE, Michael" <git@paepcke.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-tibber-exporter: init tibber nixos module integration
-Date: Wed, 02 Apr 2025 06:51:20 +0000
-Message-ID: <395393@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-tibber-exporter: init tibber nixos module integration
+Date: Wed, 02 Apr 2025 06:51:21 +0000
+Message-ID: <395393.patch.72857eab9f57@nixpkgs.nixlore.dev>
+In-Reply-To: <395393@nixpkgs.nixlore.dev>
+References: <395393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395393
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395393/commits/72857eab9f577157ca606015cec5861ba104b63f
 X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/terjesannum/tibber-exporter
-(tldr: prometheus / grafana / iot / energy price and meter reading monitoring)
-
--> integration helps user to make use of existing package: pkgs.prometheus-tibber-exporter
--> updates: read api token from file, ready for agenix or soaps, replace upstream default bind port choice
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../monitoring/prometheus/exporters.nix       |  1 +
+ .../prometheus/exporters/tibber.nix           | 44 +++++++++++++++++++
+ 2 files changed, 45 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/tibber.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395393
-base-commit: 230479874c95697578c56179905e4acf97d23e4d
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index caf7afcc1e07..fd3a66b0eac4 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -122,6 +122,7 @@ let
+         "statsd"
+         "surfboard"
+         "systemd"
++        "tibber"
+         "unbound"
+         "unpoller"
+         "v2ray"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/tibber.nix b/nixos/modules/services/monitoring/prometheus/exporters/tibber.nix
+new file mode 100644
+index 000000000000..670f23a54d20
+--- /dev/null
++++ b/nixos/modules/services/monitoring/prometheus/exporters/tibber.nix
+@@ -0,0 +1,44 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.services.prometheus.exporters.tibber;
++  inherit (lib) mkOption types concatStringsSep;
++in
++{
++  port = 9489;
++  extraOpts = {
++    apiTokenPath = mkOption {
++      type = types.path;
++      default = null;
++      description = ''
++        Add here the path to your personal Tibber API Token ('Bearer Token') File.
++        Get your personal Tibber API Token here: https://developer.tibber.com
++        Do not share your personal plaintext Tibber API Token via github. (see: ryantm/agenix, mic92/sops)
++      '';
++    };
++  };
++  serviceOpts = {
++    script = ''
++      export TIBBER_TOKEN="$(cat ${toString cfg.apiTokenPath})"
++      exec ${pkgs.prometheus-tibber-exporter}/bin/tibber-exporter --listen-address ${cfg.listenAddress}:${toString cfg.port} ${concatStringsSep " \\\n  " cfg.extraFlags}
++    '';
++    serviceConfig = {
++      AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ];
++      CapabilityBoundingSet = [ "CAP_NET_BIND_SERVICE" ];
++      MemoryDenyWriteExecute = true;
++      NoNewPrivileges = true;
++      ProtectSystem = "strict";
++      Restart = "on-failure";
++      RestrictAddressFamilies = [
++        "AF_INET"
++        "AF_INET6"
++      ];
++      RestrictNamespaces = true;
++      User = "prometheus"; # context needed to runtime access encrypted token and secrets
++    };
++  };
++}

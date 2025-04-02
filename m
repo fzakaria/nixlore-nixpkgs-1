@@ -1,41 +1,15 @@
-From: "pongo1231" <pongo1999712@gmail.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] persistent-evdev: don't use python3Packages
-Date: Wed, 02 Apr 2025 17:00:13 +0000
-Message-ID: <395537.patch.8636485550a0@nixpkgs.nixlore.dev>
-In-Reply-To: <395537@nixpkgs.nixlore.dev>
-References: <395537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetch-cargo-vendor: Fix utility to merge instead of erroring out.
+Date: Wed, 02 Apr 2025 17:02:30 +0000
+Message-ID: <395510.c2773198599@nixpkgs.nixlore.dev>
+In-Reply-To: <395510@nixpkgs.nixlore.dev>
+References: <395510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395537/commits/8636485550a0842097b67a95f0216068fe6a7f77
-X-GitHub-Login: pongo1231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395510#issuecomment-2773198599
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/persistent-evdev/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/persistent-evdev/default.nix b/pkgs/servers/persistent-evdev/default.nix
-index 36f125c913fa..088607dbb592 100644
---- a/pkgs/servers/persistent-evdev/default.nix
-+++ b/pkgs/servers/persistent-evdev/default.nix
-@@ -2,7 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  python3Packages,
-+  evdev,
-+  pyudev,
- }:
- 
- buildPythonPackage rec {
-@@ -17,7 +18,7 @@ buildPythonPackage rec {
-     sha256 = "d0i6DL/qgDELet4ew2lyVqzd9TApivRxL3zA3dcsQXY=";
-   };
- 
--  propagatedBuildInputs = with python3Packages; [
-+  propagatedBuildInputs = [
-     evdev
-     pyudev
-   ];
+@TomaSajt I agree, that's the same fix.

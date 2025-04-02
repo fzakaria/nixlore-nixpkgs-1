@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.swh-export: init at 1.8.0
-Date: Wed, 02 Apr 2025 21:23:20 +0000
-Message-ID: <395541.rc2025625102@nixpkgs.nixlore.dev>
-In-Reply-To: <395541.rc2025602051@nixpkgs.nixlore.dev>
-References: <395541@nixpkgs.nixlore.dev> <395541.rc2025602051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cosmic[-greeter]: minor corrections
+Date: Wed, 02 Apr 2025 21:28:34 +0000
+Message-ID: <395521.merged.1743629314@nixpkgs.nixlore.dev>
+In-Reply-To: <395521@nixpkgs.nixlore.dev>
+References: <395521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395541#discussion_r2025625102
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395521
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyorc/default.nix b/pkgs/development/python-modules/pyorc/default.nix
-> @@ -0,0 +1,70 @@
-> [...]
-> +
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +    pkgs.apache-orc
-> +  ];
-> +
-> +  meta = {
-> +    changelog = "https://github.com/noirello/pyorc/blob/${src.rev}/CHANGELOG.rst";
-
-Fixed.
+Merged into master as eb11ce28e3b06d79a3ea782db4183941393c0e2c.

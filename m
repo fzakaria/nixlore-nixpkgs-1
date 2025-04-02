@@ -1,55 +1,79 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crystal_1_14: drop
-Date: Wed, 02 Apr 2025 14:24:26 +0000
-Message-ID: <395500@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crystal_1_14: drop
+Date: Wed, 02 Apr 2025 14:24:27 +0000
+Message-ID: <395500.patch.fe1a6e383e5a@nixpkgs.nixlore.dev>
+In-Reply-To: <395500@nixpkgs.nixlore.dev>
+References: <395500@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395500
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395500/commits/fe1a6e383e5a4d3925e182c998b81f78ccec8bc8
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://crystal-lang.org/releases
+We no longer need to keep around the latest version released with a
+stable NixOS since Crystal has been at 1.x for a while now.
 
-We no longer need to keep around the latest version released with a stable NixOS since Crystal has been at 1.x for a while now.
-
-Most software in nixpkgs should be able to be built with the latest version of Crystal. Software depending on internal APIs should have their build failures reported upstream since other distributions won't ship older versions of Crystal.
-
-cc @peterhoeg for adding the original comment
-
-Part of https://github.com/NixOS/nixpkgs/issues/380143
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Most software in nixpkgs should be able to be built with the latest
+version of Crystal. Software depending on internal APIs should have
+their build failures reported upstream since other distributions won't
+ship older versions of Crystal.
 ---
+ pkgs/development/compilers/crystal/default.nix | 10 ----------
+ pkgs/top-level/aliases.nix                     |  1 +
+ pkgs/top-level/all-packages.nix                |  1 -
+ 3 files changed, 1 insertion(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395500
-base-commit: b6394649ac2845136aff210a6d6566d1f9579e22
+diff --git a/pkgs/development/compilers/crystal/default.nix b/pkgs/development/compilers/crystal/default.nix
+index f87a4a0ab37d..70075782c456 100644
+--- a/pkgs/development/compilers/crystal/default.nix
++++ b/pkgs/development/compilers/crystal/default.nix
+@@ -29,8 +29,6 @@
+   zlib,
+ }:
+ 
+-# We need to keep around at least the latest version released with a stable
+-# NixOS
+ let
+   archs = {
+     x86_64-linux = "linux-x86_64";
+@@ -301,14 +299,6 @@ rec {
+     llvmPackages = llvmPackages_15;
+   };
+ 
+-  crystal_1_14 = generic {
+-    version = "1.14.1";
+-    sha256 = "sha256-cQWK92BfksOW8GmoXn4BmPGJ7CLyLAeKccOffQMh5UU=";
+-    binary = binaryCrystal_1_10;
+-    llvmPackages = llvmPackages_18;
+-    doCheck = false; # Some compiler spec problems on x86-64_linux with the .0 release
+-  };
+-
+   crystal_1_15 = generic {
+     version = "1.15.1";
+     sha256 = "sha256-L/Q8yZdDq/wn4kJ+zpLfi4pxznAtgjxTCbLnEiCC2K0=";
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 7808fc468fef..650bf3fd19d9 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -433,6 +433,7 @@ mapAliases {
+   crystal_1_8 = throw "'crystal_1_8' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-13
+   crystal_1_9 = throw "'crystal_1_9' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-13
+   crystal_1_12 = throw "'crystal_1_12' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-02-19
++  crystal_1_14 = throw "'crystal_1_14' has been removed as it is obsolete and no longer used in the tree. Consider using 'crystal' instead"; # Added 2025-04-02
+   clash-geoip = throw "'clash-geoip' has been removed. Consider using 'dbip-country-lite' instead."; # added 2024-10-19
+   clash-verge = throw "'clash-verge' has been removed, as it was broken and unmaintained. Consider using 'clash-verge-rev' or 'clash-nyanpasu' instead"; # Added 2024-09-17
+   clasp = clingo; # added 2022-12-22
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b6f0798ba1e4..845f2a4719d6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5951,7 +5951,6 @@ with pkgs;
+ 
+   inherit (darwin.apple_sdk_11_0.callPackage ../development/compilers/crystal { })
+     crystal_1_11
+-    crystal_1_14
+     crystal_1_15
+     crystal
+     ;

@@ -1,80 +1,29 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "supinie" <supinie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.collidoscope: cleanup, fix tests in the darwin sandbox
-Date: Wed, 02 Apr 2025 13:05:38 +0000
-Message-ID: <395476.patch.f3dbef37ea78@nixpkgs.nixlore.dev>
-In-Reply-To: <395476@nixpkgs.nixlore.dev>
-References: <395476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
+Date: Wed, 02 Apr 2025 13:05:40 +0000
+Message-ID: <395109.rc2024791111@nixpkgs.nixlore.dev>
+In-Reply-To: <395109.rc2024378340@nixpkgs.nixlore.dev>
+References: <395109@nixpkgs.nixlore.dev> <395109.rc2024378340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395476/commits/f3dbef37ea78f8533e095ef308c43eb70298a6ce
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#discussion_r2024791111
+X-GitHub-Login: supinie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/collidoscope/default.nix   | 28 +++++++++++++------
- 1 file changed, 19 insertions(+), 9 deletions(-)
+> diff --git a/pkgs/by-name/cn/cnsprcy/package.nix b/pkgs/by-name/cn/cnsprcy/package.nix
+> @@ -5,19 +5,29 @@
+> [...]
+> +  cargoLock = {
+> +    # upstream no longer includes the lockfile
+> +    lockFile = ./Cargo.lock;
+> +  };
+> +
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
+> +  '';
 
-diff --git a/pkgs/development/python-modules/collidoscope/default.nix b/pkgs/development/python-modules/collidoscope/default.nix
-index 2ad63e83c081..b8c334bb6736 100644
---- a/pkgs/development/python-modules/collidoscope/default.nix
-+++ b/pkgs/development/python-modules/collidoscope/default.nix
-@@ -1,7 +1,8 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-+  setuptools,
-   babelfont,
-   kurbopy,
-   fonttools,
-@@ -9,19 +10,26 @@
-   tqdm,
-   uharfbuzz,
-   unittestCheckHook,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "collidoscope";
-   version = "0.6.5";
--  format = "setuptools";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-D7MzJ8FZjA/NSXCqCJQ9a02FPPi3t4W0q65wRIDcfSA=";
-+  src = fetchFromGitHub {
-+    owner = "googlefonts";
-+    repo = "collidoscope";
-+    tag = "v${version}";
-+    hash = "sha256-1tKbv+i2gbUFJa94xSEj5BrEpZ0+ULgglkYvGMP4NXw=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     babelfont
-     kurbopy
-     fonttools
-@@ -37,10 +45,12 @@ buildPythonPackage rec {
-     "-v"
-   ];
- 
--  meta = with lib; {
-+  __darwinAllowLocalNetworking = true;
-+
-+  meta = {
-     description = "Python library to detect glyph collisions in fonts";
-     homepage = "https://github.com/googlefonts/collidoscope";
--    license = licenses.mit;
--    maintainers = with maintainers; [ danc86 ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ danc86 ];
-   };
- }
+I've been speaking some more with the upstream author (they've followed this PR a little), and they might be able to push another minor version bump to resolve this needing patch.
+
+Of course, happy to merge this now with the patch, and update later alongside upstream.

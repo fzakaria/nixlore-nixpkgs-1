@@ -1,58 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: MinSudo
-Date: Wed, 02 Apr 2025 07:34:12 +0000
-Message-ID: <395410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] {tor,mullvad}-browser: 14.0.7 -> 14.0.9
+Date: Wed, 02 Apr 2025 07:34:17 +0000
+Message-ID: <395386.merged.1743579257@nixpkgs.nixlore.dev>
+In-Reply-To: <395386@nixpkgs.nixlore.dev>
+References: <395386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395410
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395386
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
-
-MinSudo is a lightweight POSIX-style Sudo implementation for Windows.
-
-It makes user possible to use elevated console apps in non-elevated consoles.
-
-### Upstream homepage
-
-https://github.com/M2Team/NanaRun
-
-### Source URL
-
-https://github.com/M2Team/NanaRun
-
-### License
-
-mit
-
-### Platforms
-
-Exotic
-
-### Additional context
-
-Needs: https://github.com/NixOS/nixpkgs/issues/395409
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/395410
+Merged into release-24.11 as 13fb742cf47e65020f20cee6b896ec9d987ce4e0.

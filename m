@@ -1,15 +1,15 @@
-From: "lilyinstarlight" <lilyinstarlight@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cosmic[-greeter]: minor corrections
-Date: Wed, 02 Apr 2025 21:10:50 +0000
-Message-ID: <395521.r2737598651@nixpkgs.nixlore.dev>
-In-Reply-To: <395521@nixpkgs.nixlore.dev>
-References: <395521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdigidocpp: drop xercesc and xsd, drop xsd entirely
+Date: Wed, 02 Apr 2025 21:14:56 +0000
+Message-ID: <395543.merged.1743628496@nixpkgs.nixlore.dev>
+In-Reply-To: <395543@nixpkgs.nixlore.dev>
+References: <395543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395521#pullrequestreview-2737598651
-X-GitHub-Login: lilyinstarlight
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395543
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an improvement and the comments that are carried over are no longer misleading now, thank you!
+Merged into master as da5faea5ea777ae8eb8e5a60f3c4108a76ab02f6.

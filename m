@@ -1,15 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: code-cursor: app fails to launch when clicking the icon
-Date: Wed, 02 Apr 2025 17:53:53 +0000
-Message-ID: <395542.c2773304534@nixpkgs.nixlore.dev>
-In-Reply-To: <395542@nixpkgs.nixlore.dev>
-References: <395542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.40.1 -> 2.0.1
+Date: Wed, 02 Apr 2025 17:54:48 +0000
+Message-ID: <395413.c2773307045@nixpkgs.nixlore.dev>
+In-Reply-To: <395413@nixpkgs.nixlore.dev>
+References: <395413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395542#issuecomment-2773304534
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395413#issuecomment-2773307045
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you! Is this happening on 0.45.14 or 0.47.8? The versions after 45 changed their packaging; I explicitly patch the .desktop file starting with 0.47.x
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395413`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- bruno
+- bruno-cli

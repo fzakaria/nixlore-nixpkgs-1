@@ -1,53 +1,62 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "Jade Lovelace" <jadel@mercury.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rr: 5.8.0 -> 5.9.0
-Date: Wed, 02 Apr 2025 20:13:54 +0000
-Message-ID: <395584@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add lf- back again
+Date: Wed, 02 Apr 2025 20:13:55 +0000
+Message-ID: <395584.patch.9fb4eb70cfe9@nixpkgs.nixlore.dev>
+In-Reply-To: <395584@nixpkgs.nixlore.dev>
+References: <395584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395584
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395584/commits/9fb4eb70cfe966dc75e014d21f6dc9b714cf1319
 X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream description:
-https://github.com/rr-debugger/rr/releases/tag/5.9.0
-https://github.com/rr-debugger/rr/compare/5.8.0...5.9.0
+For practical purposes it is useful to be on the list, especially given
+I maintain nixpkgs things at work.
 
-What I care about in this update is gaining Meteor Lake support.
-
-## Things done
-
-I have built this and tested it on a Meteor Lake system and it works (modulo known [and old] bugs: https://github.com/rr-debugger/rr/issues/3338).
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also adds wiggles to the lix ping list since she's actively involved in
+lix dev recently.
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ maintainers/team-list.nix       | 3 +++
+ 2 files changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395584
-base-commit: 5f74c144d3f5b7848f188702b030a339b6d0c46f
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 1c905067113e..369c7344f9f9 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13545,6 +13545,12 @@
+     githubId = 13804737;
+     keys = [ { fingerprint = "7FE2 113A A08B 695A C8B8  DDE6 AE53 B4C2 E58E DD45"; } ];
+   };
++  lf- = {
++    name = "Jade Lovelace";
++    github = "lf-";
++    githubId = 6652840;
++    matrix = "@jade_:matrix.org";
++  };
+   lgbishop = {
+     email = "lachlan.bishop@hotmail.com";
+     github = "lgbishop";
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index d6555816ea74..e1df0e2714d7 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -813,6 +813,7 @@ with lib.maintainers;
+       _9999years
+       Gabriella439
+       curran
++      lf-
+     ];
+     scope = "Group registry for packages maintained by Mercury";
+     shortName = "Mercury Employees";
+@@ -836,6 +837,8 @@ with lib.maintainers;
+     members = [
+       raitobezarius
+       qyriad
++      _9999years
++      lf-
+     ];
+     scope = "Maintain the Lix package manager inside of Nixpkgs.";
+     shortName = "Lix ecosystem";

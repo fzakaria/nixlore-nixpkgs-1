@@ -1,16 +1,29 @@
-From: "taha-yassine" <taha-yassine@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: code-cursor: app fails to launch when clicking the icon
-Date: Wed, 02 Apr 2025 18:01:31 +0000
-Message-ID: <395542.c2773322683@nixpkgs.nixlore.dev>
-In-Reply-To: <395542@nixpkgs.nixlore.dev>
-References: <395542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3: disable static darwin builds
+Date: Wed, 02 Apr 2025 18:02:35 +0000
+Message-ID: <395401.c2773325675@nixpkgs.nixlore.dev>
+In-Reply-To: <395401@nixpkgs.nixlore.dev>
+References: <395401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395542#issuecomment-2773322683
-X-GitHub-Login: taha-yassine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395401#issuecomment-2773325675
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm having this issue with 0.47.8. It was working before.
-I think the patching is the issue because the .desktop points to `$out/share/cursor/cursor` which isn't wrapped. `which cursor` returns `$out/share/bin/cursor` which works as expected.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395401`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- nixStatic
+- nixStatic.dev
+- nixStatic.doc
+- nixStatic.man

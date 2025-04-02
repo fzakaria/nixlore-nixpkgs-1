@@ -1,17 +1,15 @@
-From: "Conni2461" <Conni2461@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_23: 23.10.0 -> 23.11.0
-Date: Wed, 02 Apr 2025 06:05:30 +0000
-Message-ID: <395193.r2734748499@nixpkgs.nixlore.dev>
-In-Reply-To: <395193@nixpkgs.nixlore.dev>
-References: <395193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycrdt: 0.12.10 -> 0.12.11
+Date: Wed, 02 Apr 2025 06:06:57 +0000
+Message-ID: <395321.merged.1743574017@nixpkgs.nixlore.dev>
+In-Reply-To: <395321@nixpkgs.nixlore.dev>
+References: <395321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395193#pullrequestreview-2734748499
-X-GitHub-Login: Conni2461
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395321
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Conni2461 <Conni2461@users.noreply.github.com>
+Merged into master as a4862fc814f40bfb94170ded0563419295556308.

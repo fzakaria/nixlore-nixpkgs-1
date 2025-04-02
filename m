@@ -1,17 +1,17 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.openafs: Patch for Linux kernel 6.14
-Date: Wed, 02 Apr 2025 17:16:48 +0000
-Message-ID: <393507.r2737028943@nixpkgs.nixlore.dev>
-In-Reply-To: <393507@nixpkgs.nixlore.dev>
-References: <393507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
+Date: Wed, 02 Apr 2025 17:37:56 +0000
+Message-ID: <393359.c2773271850@nixpkgs.nixlore.dev>
+In-Reply-To: <393359@nixpkgs.nixlore.dev>
+References: <393359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393507#pullrequestreview-2737028943
-X-GitHub-Login: spacefrogg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2773271850
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: spacefrogg <spacefrogg@users.noreply.github.com>
+https://discourse.nixos.org/t/nix-2-27-0-released/62003/4

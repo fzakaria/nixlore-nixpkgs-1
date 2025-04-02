@@ -1,17 +1,56 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hwdata: 0.393 -> 0.395
-Date: Wed, 02 Apr 2025 14:02:09 +0000
-Message-ID: <395495.r2736394121@nixpkgs.nixlore.dev>
-In-Reply-To: <395495@nixpkgs.nixlore.dev>
-References: <395495@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_anki_24.11_=E2=86=92_25.02?=
+Date: Wed, 02 Apr 2025 14:07:02 +0000
+Message-ID: <395496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395495#pullrequestreview-2736394121
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395496
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+### Nixpkgs version
 
-Our `configureFlags` are no longer necessary since `0.393`
+- Unstable (25.05)
+
+### Package name
+
+anki
+
+### Upstream version
+
+25.02
+
+### Nixpkgs version
+
+24.11
+
+### Changelog
+
+https://github.com/ankitects/anki/releases/tag/25.02
+
+### Notify maintainers
+
+@euank @oxij 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395496

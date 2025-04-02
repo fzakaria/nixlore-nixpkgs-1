@@ -1,40 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/41] python312Packages.python-roborock: 2.12.2 -> 2.16.1
-Date: Wed, 02 Apr 2025 23:03:17 +0000
-Message-ID: <395618.patch.eae7a6666203@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/41] python313Packages.python-tado: 0.18.6 -> 0.18.9
+Date: Wed, 02 Apr 2025 23:03:18 +0000
+Message-ID: <395618.patch.4f2c4b72723e@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/eae7a6666203760eeb82cb85225a2f9ba81e61a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/4f2c4b72723e933475a341f898fc43d7ef10d07d
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-roborock/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/wmalgadey/PyTado/compare/refs/tags/0.18.6...0.18.9
 
-diff --git a/pkgs/development/python-modules/python-roborock/default.nix b/pkgs/development/python-modules/python-roborock/default.nix
-index 92aa4936b982..dffbe89f6264 100644
---- a/pkgs/development/python-modules/python-roborock/default.nix
-+++ b/pkgs/development/python-modules/python-roborock/default.nix
-@@ -22,7 +22,7 @@
+Changelog: https://github.com/wmalgadey/PyTado/releases/tag/0.18.9
+---
+ pkgs/development/python-modules/python-tado/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
+index 4f5e6b14ad6d..42ebdadce993 100644
+--- a/pkgs/development/python-modules/python-tado/default.nix
++++ b/pkgs/development/python-modules/python-tado/default.nix
+@@ -5,7 +5,6 @@
+   pytest-cov-stub,
+   pytest-mock,
+   pytestCheckHook,
+-  pythonOlder,
+   requests,
+   responses,
+   setuptools,
+@@ -13,16 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "python-roborock";
--  version = "2.12.2";
-+  version = "2.16.1";
+   pname = "python-tado";
+-  version = "0.18.6";
++  version = "0.18.9";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "humbertogontijo";
-     repo = "python-roborock";
-     tag = "v${version}";
--    hash = "sha256-QAv4R4Nnn+BcPp0ktf7riKt+ZvaZTF5KI9sjjtDH3SY=";
-+    hash = "sha256-zQlNBQm+dBmw+kydNlqJU1D0KKuywyuNCqm0/BslWi0=";
+-  disabled = pythonOlder "3.5";
+-
+   src = fetchFromGitHub {
+     owner = "wmalgadey";
+     repo = "PyTado";
+     tag = version;
+-    hash = "sha256-pDT159TY1PEG3TLoIaNy5VVpIklclgOvFy4W5HKy7uM=";
++    hash = "sha256-zGz3ySD+7zkHY/+IS2Kfrp9Y64It+rrEF7ImwbZG7ks=";
    };
  
-   postPatch = ''
+   build-system = [ setuptools ];
+@@ -50,7 +47,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "PyTado" ];
+ 
+   meta = with lib; {
+-    description = "Python binding for Tado web API. Pythonize your central heating!";
++    description = "Python binding for Tado web API";
+     homepage = "https://github.com/wmalgadey/PyTado";
+     changelog = "https://github.com/wmalgadey/PyTado/releases/tag/${src.tag}";
+     license = licenses.gpl3Plus;

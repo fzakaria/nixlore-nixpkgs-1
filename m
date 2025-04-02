@@ -1,13 +1,13 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 1.0.2 -> 1.0.3
-Date: Wed, 02 Apr 2025 19:09:43 +0000
-Message-ID: <395511.c2773464328@nixpkgs.nixlore.dev>
-In-Reply-To: <395511@nixpkgs.nixlore.dev>
-References: <395511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.typed-ast: 1.5.4 -> 1.5.5, disable on python 3.13
+Date: Wed, 02 Apr 2025 19:10:10 +0000
+Message-ID: <395426.c2773465230@nixpkgs.nixlore.dev>
+In-Reply-To: <395426@nixpkgs.nixlore.dev>
+References: <395426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395511#issuecomment-2773464328
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395426#issuecomment-2773465230
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,18 +16,21 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395511`
+Command: `nixpkgs-review pr 395426`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 11 packages built:
 
-- ly
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ly
+- noto-fonts-color-emoji
+- python312Packages.aiosonic
+- python312Packages.aiosonic.dist
+- python312Packages.nototools
+- python312Packages.nototools.dist
+- python312Packages.typed-ast
+- python312Packages.typed-ast.dist
+- signal-desktop
+- signal-desktop-source
+- twitter-color-emoji
+- whatsapp-emoji-font

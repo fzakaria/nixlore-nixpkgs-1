@@ -1,27 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.emojis: init at 0.7.0
-Date: Wed, 02 Apr 2025 12:40:05 +0000
-Message-ID: <390828.rc2024743246@nixpkgs.nixlore.dev>
-In-Reply-To: <390828.rc2024477757@nixpkgs.nixlore.dev>
-References: <390828@nixpkgs.nixlore.dev> <390828.rc2024477757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc96{3,4}: fix builds on aarch64-linux
+Date: Wed, 02 Apr 2025 12:42:40 +0000
+Message-ID: <390688.c2772443708@nixpkgs.nixlore.dev>
+In-Reply-To: <390688@nixpkgs.nixlore.dev>
+References: <390688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390828#discussion_r2024743246
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390688#issuecomment-2772443708
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/emojis/default.nix b/pkgs/development/python-modules/emojis/default.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +buildPythonPackage {
-> +  pname = "emojis";
-> +  inherit version;
-> +  pyproject = true;
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  disabled = pythonOlder "3.4";
+> However I am confused by those haskell.nix references. Does haskell.nix use nixpkgs ghcs for bootstraping?
 
-You can just drop the line, the package seems to be supported for all python releases we ship (and then some)
+Correct. It will now try to use 9.6.6 if available: https://github.com/input-output-hk/haskell.nix/pull/2342/files

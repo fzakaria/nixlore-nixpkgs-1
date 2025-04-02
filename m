@@ -1,40 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "codebam" <codebam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krep: init at 0.3.4
-Date: Wed, 02 Apr 2025 21:36:34 +0000
-Message-ID: <392965.c2773795433@nixpkgs.nixlore.dev>
-In-Reply-To: <392965@nixpkgs.nixlore.dev>
-References: <392965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvirt: switch to socket based daemons
+Date: Wed, 02 Apr 2025 22:10:24 +0000
+Message-ID: <393051.c2773844936@nixpkgs.nixlore.dev>
+In-Reply-To: <393051@nixpkgs.nixlore.dev>
+References: <393051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392965#issuecomment-2773795433
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393051#issuecomment-2773844936
+X-GitHub-Login: codebam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Still looks buggy, e.g.
-
-```
-$ seq 1 10000 > /tmp/x && krep '11' /tmp/x | head -n20
-Warning: Line printing forces single-threaded mode (-t ignored).
-/tmp/x:11
-/tmp/x:110
-/tmp/x:111
-112
-113
-114
-115
-116
-117
-118
-119
-120
-121
-122
-123
-124
-125
-126
-127
-128
-```
+I've tested this by booting Windows 11 (UEFI + TPM), Nixos Plasma (UEFI), and Rocky Linux (BIOS). Networking and everything works as expected. I also tested creating a new image using Nixos Plasma and it worked as expected.

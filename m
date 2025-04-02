@@ -1,26 +1,27 @@
-From: "octvs" <octvs@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnupg: fix availability of libexec tools
-Date: Wed, 02 Apr 2025 19:34:16 +0000
-Message-ID: <395155.c2773527157@nixpkgs.nixlore.dev>
-In-Reply-To: <395155@nixpkgs.nixlore.dev>
-References: <395155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libdigidocpp: drop xercesc and xsd, drop xsd entirely
+Date: Wed, 02 Apr 2025 19:35:16 +0000
+Message-ID: <395543.c2773530021@nixpkgs.nixlore.dev>
+In-Reply-To: <395543@nixpkgs.nixlore.dev>
+References: <395543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395155#issuecomment-2773527157
-X-GitHub-Login: octvs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395543#issuecomment-2773530021
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Unfortunatelly, I can't judge on the purpose of those additional programs,
+> > xsd is outdated and unmaintained upstream, stopped building in nixpkgs,
+> 
+> Upstream looks active: https://www.codesynthesis.com/products/xsd/ https://www.codesynthesis.com/pipermail/xsd-announcements/2023/000043.html https://www.codesynthesis.com/pipermail/xsd-announcements/2024/000044.html
+> 
+> > cc @mmahut @kn
+> 
+> That's not me.
+> 
+> The libdigidocpp bits are certainly right. On OpenBSD I did the update to 4.1.0 when it came out and it builds without xsd (I just forgot to remove the dependency).
 
-Well, the use case I have is to imperatively unlock keys via
-`gpg-preset-passphrase`, so that any process depending on them can run without
-user input. 
+I can also just drop the unused dependencies, and mark xsd as broken. Not really aiming to attempt bumping and hoping it'll fix it, just for the eventuality of someone using this outside of nixpkgs.
 
-> Note: Due to the large number of package rebuilds, this pull request should
-> probably be targeted to the `staging` branch -- [maybe after being rebased
-> onto a merge base of `master` and
-> `staging`](https://github.com/NixOS/nixpkgs/blob/b19d7721ae9325afb9ba3729a09a18d203ccd6e6/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
-
-Thanks for the information, done!
+Even if upstream did a few more releases, it hasn't been touched in nixpkgs for years, is not referenced anywhere else, and also one of the only two remaining packages using `gcc9Stdenv`, so I'd rather see it removed.

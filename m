@@ -1,19 +1,42 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slade: 3.2.6 -> 3.2.7
-Date: Tue, 01 Apr 2025 20:26:03 +0000
-Message-ID: <375215.r2733969556@nixpkgs.nixlore.dev>
-In-Reply-To: <375215@nixpkgs.nixlore.dev>
-References: <375215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] joplin-desktop: add multiarch update script
+Date: Wed, 02 Apr 2025 16:54:44 +0000
+Message-ID: <375286.c2773181606@nixpkgs.nixlore.dev>
+In-Reply-To: <375286@nixpkgs.nixlore.dev>
+References: <375286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375215#pullrequestreview-2733969556
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375286#issuecomment-2773181606
+X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Builds and works (when insecure package `freeimage` is allowed), approved.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Reviewed-by: polygon <polygon@users.noreply.github.com>
+Command: `nixpkgs-review pr 375286`
+
+Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/14225047292
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- joplin-desktop
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- joplin-desktop
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- joplin-desktop

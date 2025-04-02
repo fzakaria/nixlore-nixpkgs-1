@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/41] home-assistant-custom-components.tuya_local: 2025.2.2 -> 2025.3.0
-Date: Wed, 02 Apr 2025 23:03:33 +0000
-Message-ID: <395618.patch.1ca31de92455@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/41] home-assistant-custom-components.yoto_ha: 1.23.2 -> 1.24.0
+Date: Wed, 02 Apr 2025 23:03:34 +0000
+Message-ID: <395618.patch.43e44191fd29@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/1ca31de92455459a7441e00bbe5e6b795fc4e3b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/43e44191fd29b177d31577ddd9f564105b786643
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/make-all/tuya-local/releases/tag/2025.3.0
+https://github.com/cdnninja/yoto_ha/releases/tag/v1.24.0
 ---
- .../home-assistant/custom-components/tuya_local/package.nix   | 4 ++--
+ .../home-assistant/custom-components/yoto_ha/package.nix      | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-index c7956ef85c1c..5bcb72bda07c 100644
---- a/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/tuya_local/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
+index e2259c87ee42..9677303ec4c1 100644
+--- a/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/yoto_ha/package.nix
+@@ -8,13 +8,13 @@
  buildHomeAssistantComponent rec {
-   owner = "make-all";
-   domain = "tuya_local";
--  version = "2025.2.2";
-+  version = "2025.3.0";
+   owner = "cdnninja";
+   domain = "yoto";
+-  version = "1.23.2";
++  version = "1.24.0";
  
    src = fetchFromGitHub {
-     inherit owner;
-     repo = "tuya-local";
-     tag = version;
--    hash = "sha256-RwPbFIDXSXFzR2sck1EUvQL+1o8Ppb5clsIAHhYxX5o=";
-+    hash = "sha256-CkH2Njv9qdGlnEo3RP64Lz4ys62W6DxYC/TSl/lndPI=";
+     owner = "cdnninja";
+     repo = "yoto_ha";
+     tag = "v${version}";
+-    hash = "sha256-RErsZGSoBhBGg852znZq6W8oDZmDDoPTZihUBhWCO5w=";
++    hash = "sha256-vlUPVKG6PAkQbROd/Pn5gf48/QWl2GAs3xGCnwX0ENU=";
    };
  
    dependencies = [

@@ -1,38 +1,47 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/28] super-tux-kart: add missing libX11
-Date: Wed, 02 Apr 2025 14:20:35 +0000
-Message-ID: <395499.patch.80f26ccec172@nixpkgs.nixlore.dev>
-In-Reply-To: <395499@nixpkgs.nixlore.dev>
-References: <395499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins.jule-nvim: init at 2025-02-22
+Date: Wed, 02 Apr 2025 14:22:58 +0000
+Message-ID: <395235.c2772730372@nixpkgs.nixlore.dev>
+In-Reply-To: <395235@nixpkgs.nixlore.dev>
+References: <395235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395499/commits/80f26ccec172ed3347e2a11a6a0f6d6a37e14fc9
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395235#issuecomment-2772730372
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/super-tux-kart/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/games/super-tux-kart/default.nix b/pkgs/games/super-tux-kart/default.nix
-index 31aaf3a5f46b..d7a1294b3d51 100644
---- a/pkgs/games/super-tux-kart/default.nix
-+++ b/pkgs/games/super-tux-kart/default.nix
-@@ -16,6 +16,7 @@
-   freetype,
-   libjpeg,
-   libpng,
-+  libX11,
-   harfbuzz,
-   mcpp,
-   wiiuse,
-@@ -106,6 +107,7 @@ stdenv.mkDerivation rec {
-       curl
-       libjpeg
-       libpng
-+      libX11
-       harfbuzz
-       mcpp
-       wiiuse
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395235 --package vimPlugins.jule-nvim`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.jule-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.jule-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.jule-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.jule-nvim

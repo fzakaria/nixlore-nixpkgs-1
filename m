@@ -1,17 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.4.47 -> 0.4.48
-Date: Wed, 02 Apr 2025 06:23:37 +0000
-Message-ID: <395379.c2771452874@nixpkgs.nixlore.dev>
-In-Reply-To: <395379@nixpkgs.nixlore.dev>
-References: <395379@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] firejail: 0.9.72 -> 0.9.74
+Date: Wed, 02 Apr 2025 06:23:48 +0000
+Message-ID: <395390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395379#issuecomment-2771452874
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395390
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matthiasbeyer merge not permitted (#305350): 
-CommitterPR: pr author is not committer
-R-Ryantm Maintainer merge: pr author is not r-ryantm
+Bot-based backport to `release-24.11`, triggered by a label in #393185.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395390
+base-commit: 815093ce8e930c28e801dea5dc570ff1de64bab7

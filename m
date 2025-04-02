@@ -1,10 +1,12 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.django_5: 5.1.7 -> 5.1.8
-Date: Wed, 02 Apr 2025 17:25:26 +0000
-Message-ID: <395539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.django_5: 5.1.7 -> 5.1.8
+Date: Wed, 02 Apr 2025 17:25:27 +0000
+Message-ID: <395539.patch.51fe010f333d@nixpkgs.nixlore.dev>
+In-Reply-To: <395539@nixpkgs.nixlore.dev>
+References: <395539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395539/commits/51fe010f333dd960a11e8e9fd3ae22cb9e321ddd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,37 +16,65 @@ https://docs.djangoproject.com/en/5.1/releases/5.1.8/
 https://www.djangoproject.com/weblog/2025/apr/02/security-releases/
 
 Fixes: CVE-2025-27556
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/django/5.nix      | 10 ++--------
+ ...t-rgument-to-LogEntry-objects-log_actions.diff | 15 ---------------
+ 2 files changed, 2 insertions(+), 23 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/django/Restored-single_object-rgument-to-LogEntry-objects-log_actions.diff
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395539
-base-commit: b19d7721ae9325afb9ba3729a09a18d203ccd6e6
+diff --git a/pkgs/development/python-modules/django/5.nix b/pkgs/development/python-modules/django/5.nix
+index c79c8a7f8c34..29513cee0ea7 100644
+--- a/pkgs/development/python-modules/django/5.nix
++++ b/pkgs/development/python-modules/django/5.nix
+@@ -44,7 +44,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "django";
+-  version = "5.1.7";
++  version = "5.1.8";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.10";
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+     owner = "django";
+     repo = "django";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-BxhHqWpTZLcx46RofnXzZ5nj4xDPcj7hNng9ppUN5Hw=";
++    hash = "sha256-TZjqB9khEHnkkxYvAC/RzAvOIwdemh0uT4UVdosMq6M=";
+   };
+ 
+   patches =
+@@ -72,12 +72,6 @@ buildPythonPackage rec {
+         url = "https://github.com/django/django/commit/12f4f95405c7857cbf2f4bf4d0261154aac31676.patch";
+         hash = "sha256-+K20/V8sh036Ox9U7CSPgfxue7f28Sdhr3MsB7erVOk=";
+       })
+-
+-      # fix regression which breaks django-import-export
+-      # https://github.com/django-import-export/django-import-export/pull/2045
+-      # https://github.com/django/django/pull/19233
+-      # manual backport because commit doesn't apply on stable cleanly
+-      ./Restored-single_object-rgument-to-LogEntry-objects-log_actions.diff
+     ]
+     ++ lib.optionals withGdal [
+       (replaceVars ./django_5_set_geos_gdal_lib.patch {
+diff --git a/pkgs/development/python-modules/django/Restored-single_object-rgument-to-LogEntry-objects-log_actions.diff b/pkgs/development/python-modules/django/Restored-single_object-rgument-to-LogEntry-objects-log_actions.diff
+deleted file mode 100644
+index 6831797f1fda..000000000000
+--- a/pkgs/development/python-modules/django/Restored-single_object-rgument-to-LogEntry-objects-log_actions.diff
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/django/contrib/admin/models.py b/django/contrib/admin/models.py
+-index 345b8cf341..2ed78d775b 100644
+---- a/django/contrib/admin/models.py
+-+++ b/django/contrib/admin/models.py
+-@@ -51,7 +51,9 @@ def log_action(
+-             change_message=change_message,
+-         )
+- 
+--    def log_actions(self, user_id, queryset, action_flag, change_message=""):
+-+    def log_actions(
+-+        self, user_id, queryset, action_flag, change_message="", *, single_object=False
+-+    ):
+-         # RemovedInDjango60Warning.
+-         if type(self).log_action != LogEntryManager.log_action:
+-             warnings.warn(

@@ -1,49 +1,69 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/cosmic[-greeter]: minor corrections
-Date: Wed, 02 Apr 2025 15:45:53 +0000
-Message-ID: <395521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/cosmic-greeter: minor corrections
+Date: Wed, 02 Apr 2025 15:45:54 +0000
+Message-ID: <395521.patch.c657d02c4fd8@nixpkgs.nixlore.dev>
+In-Reply-To: <395521@nixpkgs.nixlore.dev>
+References: <395521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395521/commits/c657d02c4fd867c30534d74e01417decc1617fb8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Addresses https://github.com/NixOS/nixpkgs/pull/392837#pullrequestreview-2733691271.
-
-cc @thefossguy @HeitorAugustoLN @nyabinary @ahoneybun
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/desktop-managers/cosmic.nix        | 8 ++------
+ .../modules/services/display-managers/cosmic-greeter.nix  | 2 +-
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395521
-base-commit: d4df4cfbe37a5ad79d44a5538be0b9cffed19dcd
+diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
+index a6aa7cc3e826..576cbe1438ec 100644
+--- a/nixos/modules/services/desktop-managers/cosmic.nix
++++ b/nixos/modules/services/desktop-managers/cosmic.nix
+@@ -7,7 +7,6 @@
+   config,
+   lib,
+   pkgs,
+-  utils,
+   ...
+ }:
+ 
+@@ -97,14 +96,11 @@ in
+     systemd = {
+       packages = [ pkgs.cosmic-session ];
+       user.targets = {
++        # TODO: remove when upstream has XDG autostart support
+         cosmic-session = {
+           wants = [ "xdg-desktop-autostart.target" ];
+           before = [ "xdg-desktop-autostart.target" ];
+         };
+-        tray = {
+-          description = "Cosmic Tray Target";
+-          requires = [ "graphical-session-pre.target" ];
+-        };
+       };
+     };
+ 
+@@ -125,7 +121,7 @@ in
+     services.displayManager.sessionPackages = [ pkgs.cosmic-session ];
+     services.libinput.enable = true;
+     services.upower.enable = true;
+-    # Setup PAM authentication for the `cosmic-greeter` user
++    # Required for screen locker
+     security.pam.services.cosmic-greeter = { };
+ 
+     # Good to have defaults
+diff --git a/nixos/modules/services/display-managers/cosmic-greeter.nix b/nixos/modules/services/display-managers/cosmic-greeter.nix
+index 64cd8667b365..aa4243cfa700 100644
+--- a/nixos/modules/services/display-managers/cosmic-greeter.nix
++++ b/nixos/modules/services/display-managers/cosmic-greeter.nix
+@@ -59,7 +59,7 @@ in
+       createHome = true;
+       group = "cosmic-greeter";
+     };
+-    # Setup PAM authentication for the `cosmic-greeter` user
++    # Required for authentication
+     security.pam.services.cosmic-greeter = { };
+ 
+     hardware.graphics.enable = true;

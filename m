@@ -1,27 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] checkov: 3.2.395 -> 3.2.396
-Date: Wed, 02 Apr 2025 08:22:07 +0000
-Message-ID: <395397.c2771778877@nixpkgs.nixlore.dev>
-In-Reply-To: <395397@nixpkgs.nixlore.dev>
-References: <395397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.mypy-boto3-*: updates
+Date: Wed, 02 Apr 2025 08:22:20 +0000
+Message-ID: <395398.merged.1743582140@nixpkgs.nixlore.dev>
+In-Reply-To: <395398@nixpkgs.nixlore.dev>
+References: <395398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395397#issuecomment-2771778877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395398
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395397`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- checkov
-- checkov.dist
+Merged into master as 2bff4b049cadacf6d3529491ad3d8ee67f6cf666.

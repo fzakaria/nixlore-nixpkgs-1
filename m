@@ -1,42 +1,47 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/41] python313Packages.python-linkplay: 0.2.1 -> 0.2.2
-Date: Wed, 02 Apr 2025 23:03:12 +0000
-Message-ID: <395618.patch.d4820a591d5c@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/41] home-assistant.python.pkgs.home-assistant-frontend: 20250306.0 -> 20250401.0
+Date: Wed, 02 Apr 2025 23:03:13 +0000
+Message-ID: <395618.patch.ffb41d4dae8d@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/d4820a591d5cf952b9a63322b9c0b7449f9725bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/ffb41d4dae8dfebc601a3b9bb2a0940eb8351a90
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Velleman/python-linkplay/compare/refs/tags/v0.2.1...v0.2.2
-
-Changelog: https://github.com/Velleman/python-linkplay/releases/tag/v0.2.2
+Changelog: https://github.com/home-assistant/frontend/releases/tag/20250312.0
+           https://github.com/home-assistant/frontend/releases/tag/20250326.0
+           https://github.com/home-assistant/frontend/releases/tag/20250327.0
+           https://github.com/home-assistant/frontend/releases/tag/20250327.1
+           https://github.com/home-assistant/frontend/releases/tag/20250328.0
+           https://github.com/home-assistant/frontend/releases/tag/20250331.0
+           https://github.com/home-assistant/frontend/releases/tag/20250401.0
 ---
- pkgs/development/python-modules/python-linkplay/default.nix | 4 ++--
+ pkgs/servers/home-assistant/frontend.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-linkplay/default.nix b/pkgs/development/python-modules/python-linkplay/default.nix
-index 7d0f1849ea15..f2866b530c2f 100644
---- a/pkgs/development/python-modules/python-linkplay/default.nix
-+++ b/pkgs/development/python-modules/python-linkplay/default.nix
-@@ -15,14 +15,14 @@
+diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
+index 54b4b316e9ff..a40480769441 100644
+--- a/pkgs/servers/home-assistant/frontend.nix
++++ b/pkgs/servers/home-assistant/frontend.nix
+@@ -8,7 +8,7 @@ buildPythonPackage rec {
+   # the frontend version corresponding to a specific home-assistant version can be found here
+   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
+   pname = "home-assistant-frontend";
+-  version = "20250306.0";
++  version = "20250401.0";
+   format = "wheel";
  
- buildPythonPackage rec {
-   pname = "python-linkplay";
--  version = "0.2.1";
-+  version = "0.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Velleman";
-     repo = "python-linkplay";
-     tag = "v${version}";
--    hash = "sha256-R4swSS+aOAygGRUPoJhJSutx6JEaO+QS1IL6nWEBTnw=";
-+    hash = "sha256-K5MDpMza5z3CYuGymXusZ5WMmmN/6rVxegiiO8RtOTc=";
+   src = fetchPypi {
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+     pname = "home_assistant_frontend";
+     dist = "py3";
+     python = "py3";
+-    hash = "sha256-Nsh5zCyD72bjQ89BW5lmHdyWW9rxo+v2AW5fSOux/OA=";
++    hash = "sha256-EgNXMXVjGnNB4Q1U1HDXMNhJcMaVC9W1w2g4W83INOY=";
    };
  
-   build-system = [ setuptools ];
+   # there is nothing to strip in this package

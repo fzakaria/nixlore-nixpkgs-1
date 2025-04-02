@@ -1,15 +1,35 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Flakebi" <Flakebi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] thunderbird-128: 128.8.0esr -> 128.8.1esr
-Date: Wed, 02 Apr 2025 08:04:52 +0000
-Message-ID: <394854.merged.1743581092@nixpkgs.nixlore.dev>
-In-Reply-To: <394854@nixpkgs.nixlore.dev>
-References: <394854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tika: 2.6.0 -> 3.1.0
+Date: Wed, 02 Apr 2025 08:11:53 +0000
+Message-ID: <394974.r2735050473@nixpkgs.nixlore.dev>
+In-Reply-To: <394974@nixpkgs.nixlore.dev>
+References: <394974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394854
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394974#pullrequestreview-2735050473
+X-GitHub-Login: Flakebi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f3e33516d730b600baf50439ace40e4a8198ee2e.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394974`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.tika
+- python312Packages.tika.dist
+- python313Packages.tika
+- python313Packages.tika.dist
+- tocpdf
+- tocpdf.dist
+
+Reviewed-by: Flakebi <Flakebi@users.noreply.github.com>

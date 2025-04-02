@@ -1,15 +1,16 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] darkplaces: add missing xorg.libX11 depend
-Date: Wed, 02 Apr 2025 05:44:41 +0000
-Message-ID: <395329.merged.1743572681@nixpkgs.nixlore.dev>
-In-Reply-To: <395329@nixpkgs.nixlore.dev>
-References: <395329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go_1_24: 1.24.1 -> 1.24.2
+Date: Wed, 02 Apr 2025 05:44:55 +0000
+Message-ID: <395229.c2771396683@nixpkgs.nixlore.dev>
+In-Reply-To: <395229@nixpkgs.nixlore.dev>
+References: <395229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395329
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395229#issuecomment-2771396683
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c220a1a8f85179b584a1a66432dc77a802cd5148.
+Sorry, thought the open cycle would go to master, but it is is staging-next-24.11.
+Opened https://github.com/NixOS/nixpkgs/pull/395380 against staging.

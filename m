@@ -1,61 +1,67 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/41] python313Packages.python-tado: 0.18.6 -> 0.18.9
-Date: Wed, 02 Apr 2025 23:03:18 +0000
-Message-ID: <395618.patch.4f2c4b72723e@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/41] python313Packages.tesla-fleet-api: 0.9.13 -> 1.0.17
+Date: Wed, 02 Apr 2025 23:03:19 +0000
+Message-ID: <395618.patch.f3d39263d455@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/4f2c4b72723e933475a341f898fc43d7ef10d07d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/f3d39263d4558487fb1bb2ae74052f8fdc133351
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wmalgadey/PyTado/compare/refs/tags/0.18.6...0.18.9
-
-Changelog: https://github.com/wmalgadey/PyTado/releases/tag/0.18.9
+Diff: https://github.com/Teslemetry/python-tesla-fleet-api/compare/refs/tags/v0.9.13...v1.0.17
 ---
- pkgs/development/python-modules/python-tado/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../python-modules/tesla-fleet-api/default.nix           | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
-index 4f5e6b14ad6d..42ebdadce993 100644
---- a/pkgs/development/python-modules/python-tado/default.nix
-+++ b/pkgs/development/python-modules/python-tado/default.nix
-@@ -5,7 +5,6 @@
-   pytest-cov-stub,
-   pytest-mock,
-   pytestCheckHook,
--  pythonOlder,
-   requests,
-   responses,
-   setuptools,
-@@ -13,16 +12,14 @@
+diff --git a/pkgs/development/python-modules/tesla-fleet-api/default.nix b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+index 0118c7ca0a27..f66ef53f039b 100644
+--- a/pkgs/development/python-modules/tesla-fleet-api/default.nix
++++ b/pkgs/development/python-modules/tesla-fleet-api/default.nix
+@@ -3,6 +3,8 @@
+   aiofiles,
+   aiohttp,
+   aiolimiter,
++  bleak,
++  bleak-retry-connector,
+   buildPythonPackage,
+   cryptography,
+   fetchFromGitHub,
+@@ -13,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "python-tado";
--  version = "0.18.6";
-+  version = "0.18.9";
+   pname = "tesla-fleet-api";
+-  version = "0.9.13";
++  version = "1.0.17";
    pyproject = true;
  
--  disabled = pythonOlder "3.5";
--
-   src = fetchFromGitHub {
-     owner = "wmalgadey";
-     repo = "PyTado";
-     tag = version;
--    hash = "sha256-pDT159TY1PEG3TLoIaNy5VVpIklclgOvFy4W5HKy7uM=";
-+    hash = "sha256-zGz3ySD+7zkHY/+IS2Kfrp9Y64It+rrEF7ImwbZG7ks=";
+   disabled = pythonOlder "3.10";
+@@ -22,7 +24,7 @@ buildPythonPackage rec {
+     owner = "Teslemetry";
+     repo = "python-tesla-fleet-api";
+     tag = "v${version}";
+-    hash = "sha256-Q+nALf5SBDjh6s6d8lZhFVIkz0vGvzRD8OgXX6v8mJY=";
++    hash = "sha256-3JLC+GXFNBy7xEPuk/ajVROp6IzZ7Jul+1VyOMB7t58=";
    };
  
    build-system = [ setuptools ];
-@@ -50,7 +47,7 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "PyTado" ];
- 
+@@ -31,6 +33,8 @@ buildPythonPackage rec {
+     aiofiles
+     aiohttp
+     aiolimiter
++    bleak
++    bleak-retry-connector
+     cryptography
+     protobuf
+   ];
+@@ -43,7 +47,6 @@ buildPythonPackage rec {
    meta = with lib; {
--    description = "Python binding for Tado web API. Pythonize your central heating!";
-+    description = "Python binding for Tado web API";
-     homepage = "https://github.com/wmalgadey/PyTado";
-     changelog = "https://github.com/wmalgadey/PyTado/releases/tag/${src.tag}";
-     license = licenses.gpl3Plus;
+     description = "Python library for Tesla Fleet API and Teslemetry";
+     homepage = "https://github.com/Teslemetry/python-tesla-fleet-api";
+-    changelog = "https://github.com/Teslemetry/python-tesla-fleet-api/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
+   };

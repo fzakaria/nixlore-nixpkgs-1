@@ -1,15 +1,15 @@
-From: "bouk" <bouk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opentelemetry-collector: validate config
-Date: Wed, 02 Apr 2025 09:42:16 +0000
-Message-ID: <392701.c2772014032@nixpkgs.nixlore.dev>
-In-Reply-To: <392701@nixpkgs.nixlore.dev>
-References: <392701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python313Packages.google-api-python-client: don't depend on oauth2client
+Date: Wed, 02 Apr 2025 12:08:55 +0000
+Message-ID: <392968.merged.1743595735@nixpkgs.nixlore.dev>
+In-Reply-To: <392968@nixpkgs.nixlore.dev>
+References: <392968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392701#issuecomment-2772014032
-X-GitHub-Login: bouk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392968
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@phozzy could you take a look at this one as well?
+Merged into master as 5dc4e9c36290c0f27323929c1cb1306f5d723be1.

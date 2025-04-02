@@ -1,12 +1,12 @@
 From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amnezia-vpn: fix openvpn; refactor install and fixup
-Date: Wed, 02 Apr 2025 19:57:09 +0000
-Message-ID: <394130.rc2025497205@nixpkgs.nixlore.dev>
-In-Reply-To: <394130.rc2025477508@nixpkgs.nixlore.dev>
-References: <394130@nixpkgs.nixlore.dev> <394130.rc2025477508@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 19:57:56 +0000
+Message-ID: <394130.rc2025498212@nixpkgs.nixlore.dev>
+In-Reply-To: <394130.rc2025476850@nixpkgs.nixlore.dev>
+References: <394130@nixpkgs.nixlore.dev> <394130.rc2025476850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394130#discussion_r2025497205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394130#discussion_r2025498212
 X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/am/amnezia-vpn/package.nix b/pkgs/by-name/am/amnezia-vpn/package.nix
 > @@ -107,31 +105,31 @@ stdenv.mkDerivation (finalAttrs: {
 > [...]
->  
-> -  qtWrapperArgs = [
-> -    ''--prefix PATH : ${
-> -      lib.makeBinPath [
-> -        procps
-> -        iproute2
-> -        sudo
-> -      ]
+> -  postInstall = ''
+>      mkdir -p $out/bin $out/libexec $out/share/applications $out/share/pixmaps $out/lib/systemd/system
+> -    cp client/AmneziaVPN service/server/AmneziaVPN-service $out/bin/
+> -    cp ../deploy/data/linux/client/bin/update-resolv-conf.sh $out/libexec/
+> -    cp ../AppDir/AmneziaVPN.desktop $out/share/applications/
+> -    cp ../deploy/data/linux/AmneziaVPN.png $out/share/pixmaps/
+> -    cp ../deploy/data/linux/AmneziaVPN.service $out/lib/systemd/system/
+> +    install -m755 client/AmneziaVPN service/server/AmneziaVPN-service $out/bin/
 
-yep
+done

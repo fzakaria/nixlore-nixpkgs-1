@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] amnezia-vpn: fix openvpn; refactor install and fixup
-Date: Wed, 02 Apr 2025 19:41:38 +0000
-Message-ID: <394130.rc2025478368@nixpkgs.nixlore.dev>
-In-Reply-To: <394130.patch.b4fc0f82bc03@nixpkgs.nixlore.dev>
-References: <394130@nixpkgs.nixlore.dev> <394130.patch.b4fc0f82bc03@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 19:53:38 +0000
+Message-ID: <394130.rc2025492915@nixpkgs.nixlore.dev>
+In-Reply-To: <394130.rc2025478368@nixpkgs.nixlore.dev>
+References: <394130@nixpkgs.nixlore.dev> <394130.rc2025478368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394130#discussion_r2025478368
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394130#discussion_r2025492915
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    buildInputs = [
 > +    bash
 
-Why bash?
+To patch shebang in libexec/update-resolv-conf.sh

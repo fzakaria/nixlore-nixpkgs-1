@@ -1,27 +1,17 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rundeck: init
-Date: Wed, 02 Apr 2025 08:22:56 +0000
-Message-ID: <375846.rc2024324620@nixpkgs.nixlore.dev>
-In-Reply-To: <375846.rc1979813074@nixpkgs.nixlore.dev>
-References: <375846@nixpkgs.nixlore.dev> <375846.rc1979813074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opencv: switch to openexr_3
+Date: Wed, 02 Apr 2025 08:54:56 +0000
+Message-ID: <375774.c2771879881@nixpkgs.nixlore.dev>
+In-Reply-To: <375774@nixpkgs.nixlore.dev>
+References: <375774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375846#discussion_r2024324620
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375774#issuecomment-2771879881
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/rundeck.nix b/nixos/modules/services/web-apps/rundeck.nix
-> @@ -0,0 +1,550 @@
-> [...]
-> +              ${pkgs.libuuid}/bin/uuidgen > "$UUID_FILE"
-> +              chmod 640 "$UUID_FILE"
-> +              chown ${cfg.user}:${cfg.group} "$UUID_FILE"
-> +            fi
-> +
-> +            # Generate SSH
-> +            if [ ! -f ${cfg.dataDir}/.ssh/id_rsa ]; then
-> +              ${pkgs.openssh}/bin/ssh-keygen -t rsa -b 4096 -N "" -f ${cfg.dataDir}/.ssh/id_rsa
+So after digging, only the Gui tests are failing, and only with nix-build. If I do the `runPhase phase` directly in a nix-shell, they pass correctly. They are not even enabled by default, so I think we should safely ignore those failures.
 
-Fixed
+This is ready to merge.

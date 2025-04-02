@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/immich: Add accelerationDevices config option for hardware acceleration
-Date: Mon, 31 Mar 2025 00:31:02 +0000
-Message-ID: <376339.c2764838322@nixpkgs.nixlore.dev>
-In-Reply-To: <376339@nixpkgs.nixlore.dev>
-References: <376339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: nixfmt tree
+Date: Wed, 02 Apr 2025 15:00:28 +0000
+Message-ID: <376179.c2772867788@nixpkgs.nixlore.dev>
+In-Reply-To: <376179@nixpkgs.nixlore.dev>
+References: <376179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376339#issuecomment-2764838322
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376179#issuecomment-2772867788
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/immich-and-cuda-accelerated-machine-learning/58330/5
+Closing since there's the treewide nixfmt + LLVM refactorings.

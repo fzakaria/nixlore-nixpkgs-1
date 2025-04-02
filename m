@@ -1,43 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/41] python313Packages.zigpy-znp: 0.13.1 -> 0.14.0
-Date: Wed, 02 Apr 2025 23:03:21 +0000
-Message-ID: <395618.patch.7e18b416f361@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/41] python313Packages.bellows: 0.43.0 -> 0.44.0
+Date: Wed, 02 Apr 2025 23:03:22 +0000
+Message-ID: <395618.patch.c7a738378549@nixpkgs.nixlore.dev>
 In-Reply-To: <395618@nixpkgs.nixlore.dev>
 References: <395618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/7e18b416f3615563faf5ab95bdf720dead9710e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395618/commits/c7a7383785496dbec8fd4fc43558f996aa025530
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/zigpy-znp/compare/refs/tags/v0.13.1...v0.14.0
+Diff: https://github.com/zigpy/bellows/compare/refs/tags/0.43.0...0.44.0
 
-Changelog: https://github.com/zigpy/zigpy-znp/releases/tag/v0.14.0
+Changelog: https://github.com/zigpy/bellows/releases/tag/0.44.0
 ---
- pkgs/development/python-modules/zigpy-znp/default.nix | 4 ++--
+ pkgs/development/python-modules/bellows/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy-znp/default.nix b/pkgs/development/python-modules/zigpy-znp/default.nix
-index 1831638ec1d8..22aa4294a376 100644
---- a/pkgs/development/python-modules/zigpy-znp/default.nix
-+++ b/pkgs/development/python-modules/zigpy-znp/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
+index 6d5328814ac7..301f22512cf8 100644
+--- a/pkgs/development/python-modules/bellows/default.nix
++++ b/pkgs/development/python-modules/bellows/default.nix
+@@ -18,7 +18,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy-znp";
--  version = "0.13.1";
-+  version = "0.14.0";
+   pname = "bellows";
+-  version = "0.43.0";
++  version = "0.44.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.8";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-6ApwGB6VvG+XiE8U85gg/EWnYniMb+1fqmNwtHGcf/I=";
-+    hash = "sha256-vYB04vEFqpqrjJMS73mtYXakp7lEIJjB+tT0SF9hpWM=";
+     repo = "bellows";
+     tag = version;
+-    hash = "sha256-RbhFvoNYR4wHKKbbMKLP4Dsx0pIJnwBOP49waRHg0qk=";
++    hash = "sha256-9CuZGorTqay09ZHrUDoorYew8vvDV6pyxMuik7/QKJ4=";
    };
  
    postPatch = ''

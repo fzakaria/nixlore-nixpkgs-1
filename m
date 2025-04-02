@@ -1,27 +1,19 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Tue, 01 Apr 2025 23:24:59 +0000
-Message-ID: <388463.rc2023798476@nixpkgs.nixlore.dev>
-In-Reply-To: <388463.rc2023777147@nixpkgs.nixlore.dev>
-References: <388463@nixpkgs.nixlore.dev> <388463.rc2023777147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pass-secret-service: unstable-2022-07-18 -> 0-unstable-2023-12-16
+Date: Wed, 02 Apr 2025 01:16:21 +0000
+Message-ID: <388531.r2734335783@nixpkgs.nixlore.dev>
+In-Reply-To: <388531@nixpkgs.nixlore.dev>
+References: <388531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2023798476
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388531#pullrequestreview-2734335783
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -272,22 +198,131 @@ let
-> [...]
-> +      default =
-> +        if versionAtLeast (lib.versions.majorMinor cfg.package.version) "2.4" then
-> +          cfg.package.version
-> +        else
-> +          null;
-> +      type = with lib.types; nullOr str;
-> +      description = "Dovecot storage file format version, uses the same versioning as Dovecot.";
-> +    };
+Approved.
 
-Actually, hm, maybe keep these if you use them to influence other values in the module and not just purely for inserting into the config file.
+LGTM
+
+Reviewed-by: Lykos153 <Lykos153@users.noreply.github.com>

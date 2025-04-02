@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] spicedb: 1.41.0 -> 1.42.0
-Date: Wed, 02 Apr 2025 20:17:42 +0000
-Message-ID: <395175.r2737467502@nixpkgs.nixlore.dev>
+Date: Wed, 02 Apr 2025 20:17:46 +0000
+Message-ID: <395175.merged.1743625066@nixpkgs.nixlore.dev>
 In-Reply-To: <395175@nixpkgs.nixlore.dev>
 References: <395175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395175#pullrequestreview-2737467502
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395175
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 04b0ed3926fd2efe154a31f3fc16d4d6359d7a72.

@@ -1,21 +1,26 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-prefetch-scripts: just don't depend on Nix
-Date: Wed, 02 Apr 2025 07:39:57 +0000
-Message-ID: <395147.r2734946937@nixpkgs.nixlore.dev>
-In-Reply-To: <395147@nixpkgs.nixlore.dev>
-References: <395147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lunacy: 11.1 -> 11.2.1
+Date: Wed, 02 Apr 2025 07:41:04 +0000
+Message-ID: <395333.c2771606608@nixpkgs.nixlore.dev>
+In-Reply-To: <395333@nixpkgs.nixlore.dev>
+References: <395333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395147#pullrequestreview-2734946937
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395333#issuecomment-2771606608
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Hopefully we don't break anything.
+Command: `nixpkgs-review pr 395333`
 
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lunacy

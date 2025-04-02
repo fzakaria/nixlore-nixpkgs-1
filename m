@@ -1,120 +1,52 @@
-From: "Heitor Augusto" <44377258+HeitorAugustoLN@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos/cosmic: add alternative session support
-Date: Wed, 02 Apr 2025 22:47:58 +0000
-Message-ID: <395615.patch.589ed2dbcec7@nixpkgs.nixlore.dev>
-In-Reply-To: <395615@nixpkgs.nixlore.dev>
-References: <395615@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-24.11] python313Packages.django_5: 5.1.7 -> 5.1.8
+Date: Wed, 02 Apr 2025 22:48:51 +0000
+Message-ID: <395616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395615/commits/589ed2dbcec783c9a6fa674fc19e7bbf582e26d7
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395616
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This commit introduces options to allow using alternative compositors with the COSMIC desktop environment.
+https://docs.djangoproject.com/en/5.1/releases/5.1.8/
+https://www.djangoproject.com/weblog/2025/apr/02/security-releases/
 
-The following options have been added:
-- `services.desktopManager.cosmic.extraSessions`: A list of alternative sessions to enable (e.g., "niri", "sway").
-- `services.desktopManager.cosmic.defaultSession`: A boolean to control the default `cosmic-comp` session, which can now be disabled.
+Fixes: CVE-2025-27556
 
-When an extra session is selected, the corresponding NixOS module for the compositor is enabled, ensuring proper integration. The session files from `pkgs.cosmic-ext-extra-sessions` are also installed.
+(cherry picked from commit 51fe010f333dd960a11e8e9fd3ae22cb9e321ddd) #395539
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../services/desktop-managers/cosmic.nix      | 40 ++++++++++++++++++-
- 1 file changed, 38 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/desktop-managers/cosmic.nix b/nixos/modules/services/desktop-managers/cosmic.nix
-index 4a3e6982b933..42e0cd2079c2 100644
---- a/nixos/modules/services/desktop-managers/cosmic.nix
-+++ b/nixos/modules/services/desktop-managers/cosmic.nix
-@@ -13,8 +13,11 @@
- 
- let
-   cfg = config.services.desktopManager.cosmic;
-+
-+  extraSessionPkgs = map (name: pkgs.cosmic-ext-extra-sessions.${name}) cfg.extraSessions;
-   notExcluded = pkg: utils.disablePackageByName pkg config.environment.cosmic.excludePackages;
-   excludedCorePkgs = lib.lists.intersectLists corePkgs config.environment.cosmic.excludePackages;
-+
-   # **ONLY ADD PACKAGES WITHOUT WHICH COSMIC CRASHES, NOTHING ELSE**
-   corePkgs =
-     with pkgs;
-@@ -22,7 +25,6 @@ let
-       cosmic-applets
-       cosmic-applibrary
-       cosmic-bg
--      cosmic-comp
-       cosmic-files
-       config.services.displayManager.cosmic-greeter.package
-       cosmic-idle
-@@ -36,6 +38,7 @@ let
-       cosmic-settings-daemon
-       cosmic-workspaces-epoch
-     ]
-+    ++ lib.optionals cfg.defaultSession [ cosmic-comp ]
-     ++ lib.optionals cfg.xwayland.enable [
-       # Why would you want to enable XWayland but exclude the package
-       # providing XWayland support? Doesn't make sense. Add `xwayland` to the
-@@ -50,6 +53,26 @@ in
-     services.desktopManager.cosmic = {
-       enable = lib.mkEnableOption "COSMIC desktop environment";
- 
-+      defaultSession = lib.mkEnableOption "the default COSMIC session" // {
-+        default = true;
-+      };
-+
-+      extraSessions = lib.mkOption {
-+        type = lib.types.listOf (
-+          lib.types.enum [
-+            "niri"
-+            "sway"
-+            "miracle"
-+          ]
-+        );
-+        default = [ ];
-+        example = [
-+          "niri"
-+          "sway"
-+        ];
-+        description = "Alternative sessions to install for the COSMIC environment.";
-+      };
-+
-       showExcludedPkgsWarning = lib.mkEnableOption "the warning for excluding core packages" // {
-         default = true;
-       };
-@@ -68,6 +91,17 @@ in
-   };
- 
-   config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.defaultSession || cfg.extraSessions != [ ];
-+        message = "COSMIC is enabled, but no session is configured. Enable `services.desktopManager.cosmic.defaultSession` or specify `services.desktopManager.cosmic.extraSessions`.";
-+      }
-+    ];
-+
-+    programs.niri.enable = lib.mkIf (builtins.elem "niri" cfg.extraSessions) true;
-+    programs.sway.enable = lib.mkIf (builtins.elem "sway" cfg.extraSessions) true;
-+    programs.wayland.miracle-wm.enable = lib.mkIf (builtins.elem "miracle" cfg.extraSessions) true;
-+
-     # Environment packages
-     environment.pathsToLink = [
-       "/share/backgrounds"
-@@ -77,6 +111,7 @@ in
-     ];
-     environment.systemPackages = utils.removePackagesByName (
-       corePkgs
-+      ++ extraSessionPkgs
-       ++ (
-         with pkgs;
-         [
-@@ -148,7 +183,8 @@ in
-     security.polkit.enable = true;
-     security.rtkit.enable = true;
-     services.accounts-daemon.enable = true;
--    services.displayManager.sessionPackages = [ pkgs.cosmic-session ];
-+    services.displayManager.sessionPackages =
-+      (lib.optionals cfg.defaultSession [ pkgs.cosmic-session ]) ++ extraSessionPkgs;
-     services.libinput.enable = true;
-     services.upower.enable = true;
-     # Required for screen locker
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395616
+base-commit: e098a2010d62015ecad4bcbbddce70aba8e32035

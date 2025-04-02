@@ -1,19 +1,49 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] collabora-online: 24.04.6-1 -> 24.04.13-2
-Date: Wed, 02 Apr 2025 15:46:35 +0000
-Message-ID: <393618.c2773011113@nixpkgs.nixlore.dev>
-In-Reply-To: <393618@nixpkgs.nixlore.dev>
-References: <393618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] alive2: 0-unstable-2024-09-23 -> 20.0, Add update script
+Date: Wed, 02 Apr 2025 16:28:24 +0000
+Message-ID: <393980.c2773122256@nixpkgs.nixlore.dev>
+In-Reply-To: <393980@nixpkgs.nixlore.dev>
+References: <393980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393618#issuecomment-2773011113
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393980#issuecomment-2773122256
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@beardhatcode thanks for investigating and fixing the failure.
+## `nixpkgs-review` result
 
-@pyrox0 I force pushed on your branch to add the patch from https://github.com/CollaboraOnline/online/pull/11464.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-It's building locally, please review/test on your side (and approve if you want to). I can merge the PR once it's been tested by other people.
+Command: `nixpkgs-review pr 393980`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14224438226
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- alive2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- alive2
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- alive2
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- alive2

@@ -1,47 +1,78 @@
-From: "chivay" <chivay@users.noreply.github.com>
+From: "Hubert Jasudowicz" <hubert.jasudowicz@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flexbv-free: init at 5.0687
-Date: Wed, 02 Apr 2025 22:12:37 +0000
-Message-ID: <395609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flexbv-free: init at 5.0687
+Date: Wed, 02 Apr 2025 22:12:38 +0000
+Message-ID: <395609.patch.45666a27c051@nixpkgs.nixlore.dev>
+In-Reply-To: <395609@nixpkgs.nixlore.dev>
+References: <395609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395609/commits/45666a27c05123b62221da26558a9e59aa607086
 X-GitHub-Login: chivay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Add flexbv-free. Closes #387536
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/flexbv-free/package.nix | 53 +++++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
+ create mode 100644 pkgs/by-name/fl/flexbv-free/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395609
-base-commit: 31d8ecb6a04b0a6a1348e5176a8d4061c0672c17
+diff --git a/pkgs/by-name/fl/flexbv-free/package.nix b/pkgs/by-name/fl/flexbv-free/package.nix
+new file mode 100644
+index 000000000000..1a27bdd0e1e0
+--- /dev/null
++++ b/pkgs/by-name/fl/flexbv-free/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  stdenvNoCC,
++  wrapGAppsHook3,
++  fontconfig,
++  SDL2,
++  gtk3,
++  glib,
++  fetchurl,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "flexbv-free";
++  version = "5.0687";
++
++  src = fetchurl {
++    url = "https://pldaniels.com/flexbv5/free/FlexBVFree-${finalAttrs.version}-linux.tar.gz";
++    hash = "sha256-xwpRQiEvBl8RVJjgoPA93I6Fu3MDIslYAUiW3gNO5GM=";
++  };
++
++  nativeBuildInputs = [ wrapGAppsHook3 ];
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin
++    install -m 755 flexbv $out/bin/
++
++    runHook postInstall
++  '';
++
++  preFixup = ''
++    gappsWrapperArgs+=(
++      --prefix LD_LIBRARY_PATH : ${
++        lib.makeLibraryPath [
++          fontconfig
++          SDL2
++          gtk3
++          glib
++        ]
++      }
++      )
++  '';
++
++  meta = {
++    description = "Modern Boardview software for Win, macOS and Linux";
++    homepage = "https://pldaniels.com/flexbv5/";
++    license = lib.licenses.unfree;
++    mainProgram = "flexbv";
++    maintainers = with lib.maintainers; [ chivay ];
++    platforms = [ "x86_64-linux" ];
++    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++  };
++})

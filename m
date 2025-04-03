@@ -1,27 +1,56 @@
-From: "cortsf" <cortsf@users.noreply.github.com>
+From: "mirkolenz" <mirkolenz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inv-sig-helper: 0-unstable-2025-03-27 -> 0-unstable-2025-04-03
-Date: Thu, 03 Apr 2025 19:47:57 +0000
-Message-ID: <395818.rc2027639211@nixpkgs.nixlore.dev>
-In-Reply-To: <395818.rc2027618209@nixpkgs.nixlore.dev>
-References: <395818@nixpkgs.nixlore.dev> <395818.rc2027618209@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_neovide_0.14.1_=E2=86=92_0.15.0?=
+Date: Thu, 03 Apr 2025 19:48:26 +0000
+Message-ID: <395840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395818#discussion_r2027639211
-X-GitHub-Login: cortsf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395840
+X-GitHub-Login: mirkolenz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/inv-sig-helper/package.nix b/pkgs/by-name/in/inv-sig-helper/package.nix
-> @@ -16,13 +16,13 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "iv-org";
->      repo = "inv_sig_helper";
-> -    rev = "1c70bf6375d9f31a459d8d1e409dd3fb5d5f175c";
-> -    hash = "sha256-MGU7MXFZkJjM0OGiqxs2RQGbPaiRB23w78iZKSo/4hk=";
-> +  rev = "9073c15822c33ffefa27b55ef2d05fbddfc03273";
-> +  hash = "sha256-HVaux1QzN625f9rS2J1i3es/ZMjvVqKTY6MvBdcgg/o=";
+### Nixpkgs version
 
-Fixed with new commit including the (also fixed) updater.
+- Unstable (25.05)
+
+### Package name
+
+neovide
+
+### Upstream version
+
+0.15.0
+
+### Nixpkgs version
+
+0.14.1
+
+### Changelog
+
+https://github.com/neovide/neovide/releases/tag/0.15.0
+
+### Notify maintainers
+
+@ck3d 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395840

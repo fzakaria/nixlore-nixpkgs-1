@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] snis-unwrapped: 1.0.6 -> 1.0.8
-Date: Thu, 03 Apr 2025 17:13:50 +0000
-Message-ID: <395795.patch.8fdb2043f259@nixpkgs.nixlore.dev>
-In-Reply-To: <395795@nixpkgs.nixlore.dev>
-References: <395795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] modrinth-app: 0.9.0 -> 0.9.3
+Date: Thu, 03 Apr 2025 17:14:14 +0000
+Message-ID: <395796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395795/commits/8fdb2043f2590248e0eff58ec47472693f6bdb97
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395796
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sn/snis-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #395691.
 
-diff --git a/pkgs/by-name/sn/snis-unwrapped/package.nix b/pkgs/by-name/sn/snis-unwrapped/package.nix
-index 51ac65f3f8d2..abf3e1fe61e2 100644
---- a/pkgs/by-name/sn/snis-unwrapped/package.nix
-+++ b/pkgs/by-name/sn/snis-unwrapped/package.nix
-@@ -27,13 +27,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "snis";
--  version = "1.0.6";
-+  version = "1.0.8";
- 
-   src = fetchFromGitHub {
-     owner = "smcameron";
-     repo = "space-nerds-in-space";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-QfRH/YWu2BS5Dn47DmaPqoXe0SVFaBxaBIuE6Pq2XwY=";
-+    hash = "sha256-WxxJW0o4PtOhmloeRLqxJahJwWlGpcdpQjrjrah+Ixk=";
-   };
- 
-   enableParallelBuilding = true;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395796
+base-commit: 6d6c5624422f92fcacd9f70779e635da8763e98f

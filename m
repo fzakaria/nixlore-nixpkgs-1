@@ -1,17 +1,16 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "nshalman" <nshalman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] archipelago-minecraft: 0.5.1 -> 0.6.0
-Date: Thu, 03 Apr 2025 14:16:53 +0000
-Message-ID: <395198.r2740044091@nixpkgs.nixlore.dev>
-In-Reply-To: <395198@nixpkgs.nixlore.dev>
-References: <395198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jnv: modernize
+Date: Thu, 03 Apr 2025 15:28:34 +0000
+Message-ID: <395272.c2776187378@nixpkgs.nixlore.dev>
+In-Reply-To: <395272@nixpkgs.nixlore.dev>
+References: <395272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395198#pullrequestreview-2740044091
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395272#issuecomment-2776187378
+X-GitHub-Login: nshalman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MinerSebas <MinerSebas@users.noreply.github.com>
+Looks like the bot's update (#395269) has already been merged. If any of this modernization is still needed, please rebase.
+Thanks!!

@@ -1,43 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "cortsf" <cortsf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruffle: 0-nightly-2025-03-28 -> 0-nightly-2025-04-03
-Date: Thu, 03 Apr 2025 22:41:16 +0000
-Message-ID: <395877.patch.c1f38d2c5ce3@nixpkgs.nixlore.dev>
-In-Reply-To: <395877@nixpkgs.nixlore.dev>
-References: <395877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inv-sig-helper: 0-unstable-2025-03-27 -> 0-unstable-2025-04-03
+Date: Thu, 03 Apr 2025 22:42:06 +0000
+Message-ID: <395818.c2777152308@nixpkgs.nixlore.dev>
+In-Reply-To: <395818@nixpkgs.nixlore.dev>
+References: <395818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395877/commits/c1f38d2c5ce3ce351240e84e7ba657e8fc467862
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395818#issuecomment-2777152308
+X-GitHub-Login: cortsf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/ruffle/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Thanks. However the script should not be interactive. It should also be set in `passthru.updateScript`. By the way, why wouldn't `nix-update-script` do the job here?
 
-diff --git a/pkgs/by-name/ru/ruffle/package.nix b/pkgs/by-name/ru/ruffle/package.nix
-index a6d38c66de49..7330bb888093 100644
---- a/pkgs/by-name/ru/ruffle/package.nix
-+++ b/pkgs/by-name/ru/ruffle/package.nix
-@@ -23,17 +23,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "ruffle";
--  version = "0-nightly-2025-03-28";
-+  version = "0-nightly-2025-04-03";
- 
-   src = fetchFromGitHub {
-     owner = "ruffle-rs";
-     repo = "ruffle";
-     tag = lib.strings.removePrefix "0-" finalAttrs.version;
--    hash = "sha256-p2EEoHXseIXms4Xjyi3aNWCU0W9slXkeqrCrPvq1BjI=";
-+    hash = "sha256-qhHX+ZnVZOsyzapbvTl/86LM9/GUd+/IkRdVXkmiNT4=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-RcCIt6xVZaQA7eSgKngHtsGafHFwv1bISK0XKWoNWtI=";
-+  cargoHash = "sha256-VDVm6CRq1x2ZZCgz96pvtCwwhq1igWYF3/55ECrwPxg=";
-   cargoBuildFlags = lib.optional withRuffleTools "--workspace";
- 
-   env =
+Didn't knew about `passthru.updateScript` 🤣. `passthru.updateScript = unstableGitUpdater { };` does the job, there is no need for a new script.

@@ -1,49 +1,85 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] incus: build and expose documentation
-Date: Thu, 03 Apr 2025 13:43:31 +0000
-Message-ID: <395767@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] pythonPackages.canonical-sphinx-extensions: init at 0.0.27
+Date: Thu, 03 Apr 2025 13:43:32 +0000
+Message-ID: <395767.patch.08fdacb5a7e9@nixpkgs.nixlore.dev>
+In-Reply-To: <395767@nixpkgs.nixlore.dev>
+References: <395767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395767
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395767/commits/08fdacb5a7e9c1eb320c58a9b812d8cb7086cd4a
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The cloud-init documentation is likely still broken, but this should enable most of the documentation in the UI. I looked into building cloud-init's docs so that we can pull `objects.inv` from our own package, but it's a bit more involved than I was ready to tackle.
-
-Partial: #389787
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../canonical-sphinx-extensions/default.nix   | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/development/python-modules/canonical-sphinx-extensions/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395767
-base-commit: 667e1644a77a36dbffdb210baf05aa18df870f00
+diff --git a/pkgs/development/python-modules/canonical-sphinx-extensions/default.nix b/pkgs/development/python-modules/canonical-sphinx-extensions/default.nix
+new file mode 100644
+index 000000000000..1ad27acb2833
+--- /dev/null
++++ b/pkgs/development/python-modules/canonical-sphinx-extensions/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  beautifulsoup4,
++  docutils,
++  gitpython,
++  requests,
++  sphinx,
++}:
++
++buildPythonPackage rec {
++  pname = "canonical-sphinx-extensions";
++  version = "0.0.27";
++  pyproject = true;
++
++  src = fetchPypi {
++    pname = "canonical_sphinx_extensions";
++    inherit version;
++    hash = "sha256-ZorSmn+PAVS8xO7X3zk6u3W7pn3JB9w0PhFAXzv6l78=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
++    beautifulsoup4
++    docutils
++    gitpython
++    requests
++    sphinx
++  ];
++
++  doCheck = false;
++
++  meta = {
++    description = "A collection of Sphinx extensions used by Canonical documentation";
++    homepage = "https://pypi.org/project/canonical-sphinx-extensions";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6d1b37581114..d7ac01cb0adf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2192,6 +2192,10 @@ self: super: with self; {
+ 
+   canmatrix = callPackage ../development/python-modules/canmatrix { };
+ 
++  canonical-sphinx-extensions =
++    callPackage ../development/python-modules/canonical-sphinx-extensions
++      { };
++
+   canonicaljson = callPackage ../development/python-modules/canonicaljson { };
+ 
+   canopen = callPackage ../development/python-modules/canopen { };

@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] 1password-gui{,-beta} 8.10.70, 8.10.70-24.BETA
-Date: Wed, 02 Apr 2025 23:44:12 +0000
-Message-ID: <395369.merged.1743637452@nixpkgs.nixlore.dev>
-In-Reply-To: <395369@nixpkgs.nixlore.dev>
-References: <395369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hydra: switch to runTest, refactor
+Date: Thu, 03 Apr 2025 00:11:53 +0000
+Message-ID: <395334.merged.1743639113@nixpkgs.nixlore.dev>
+In-Reply-To: <395334@nixpkgs.nixlore.dev>
+References: <395334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395369
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395334
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 330dc348c0ae8f00c42f15dfb31ab0bb17190735.
+Merged into master as b16f158e1b15509ef7ad19032f1b80646f514151.

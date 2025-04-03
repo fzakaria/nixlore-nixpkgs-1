@@ -1,15 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.resend: 2.6.0 -> 2.7.0
-Date: Thu, 03 Apr 2025 06:21:31 +0000
-Message-ID: <395665.merged.1743661291@nixpkgs.nixlore.dev>
-In-Reply-To: <395665@nixpkgs.nixlore.dev>
-References: <395665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] better-control: init at 6.11.6
+Date: Thu, 03 Apr 2025 06:24:44 +0000
+Message-ID: <395656.c2774615032@nixpkgs.nixlore.dev>
+In-Reply-To: <395656@nixpkgs.nixlore.dev>
+References: <395656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395665
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395656#issuecomment-2774615032
+X-GitHub-Login: Rishabh5321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1fe17de25fdf98f1ff43d4a12e8ee6a3a9aa5411.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395656 --package better-control`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- better-control

@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.deebot-client: 12.4.0 -> 12.5.0
-Date: Thu, 03 Apr 2025 20:00:55 +0000
-Message-ID: <395674.c2776794831@nixpkgs.nixlore.dev>
-In-Reply-To: <395674@nixpkgs.nixlore.dev>
-References: <395674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tgpt: 2.9.2 -> 2.9.3
+Date: Thu, 03 Apr 2025 20:00:58 +0000
+Message-ID: <395675.c2776794938@nixpkgs.nixlore.dev>
+In-Reply-To: <395675@nixpkgs.nixlore.dev>
+References: <395675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395674#issuecomment-2776794831
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395675#issuecomment-2776794938
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,13 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395674`
+Command: `nixpkgs-review pr 395675`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 1 package built:
 
-- home-assistant-component-tests.ecovacs
-- python313Packages.deebot-client
-- python313Packages.deebot-client.dist
+- tgpt

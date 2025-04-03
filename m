@@ -1,49 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ytmusicapi: 1.10.2 -> 1.10.3
-Date: Thu, 03 Apr 2025 15:46:47 +0000
-Message-ID: <395788.patch.6ea1ef1177a8@nixpkgs.nixlore.dev>
-In-Reply-To: <395788@nixpkgs.nixlore.dev>
-References: <395788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jjui: 0.7.2 -> 0.8.2
+Date: Thu, 03 Apr 2025 15:49:03 +0000
+Message-ID: <395559.c2776244481@nixpkgs.nixlore.dev>
+In-Reply-To: <395559@nixpkgs.nixlore.dev>
+References: <395559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395788/commits/6ea1ef1177a836ddb3986087e5ca16b0a6e6d337
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395559#issuecomment-2776244481
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ytmusicapi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/development/python-modules/ytmusicapi/default.nix b/pkgs/development/python-modules/ytmusicapi/default.nix
-index 2ffa04801c85..8c9d734b5dc5 100644
---- a/pkgs/development/python-modules/ytmusicapi/default.nix
-+++ b/pkgs/development/python-modules/ytmusicapi/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "ytmusicapi";
--  version = "1.10.2";
-+  version = "1.10.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "sigma67";
-     repo = "ytmusicapi";
-     tag = version;
--    hash = "sha256-w3UNuLjCF7wGHmx04T4mESA4jHc7vEcScvSh9Lu6o+w=";
-+    hash = "sha256-0JTuTGHAWG4lMKMvvtuNTRiYlfPsbhCNoGS0TJBZdCc=";
-   };
- 
-   build-system = [ setuptools-scm ];
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Python API for YouTube Music";
-     homepage = "https://github.com/sigma67/ytmusicapi";
--    changelog = "https://github.com/sigma67/ytmusicapi/releases/tag/${version}";
-+    changelog = "https://github.com/sigma67/ytmusicapi/releases/tag/${src.tag}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ dotlambda ];
-     mainProgram = "ytmusicapi";
+Interestingly enough, jjui stopped loading the log with this PR. It builds, but when run, I am stuck on `loading`, no matter which repository (both small and large ones) I open jjui in. I presume you all approving the PR have not had this issue?

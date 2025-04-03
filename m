@@ -1,31 +1,28 @@
 From: "HHR2020" <HHR2020@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] joplin-desktop: add multiarch update script
-Date: Thu, 03 Apr 2025 15:14:51 +0000
-Message-ID: <375286.r2740258152@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 15:32:03 +0000
+Message-ID: <375286.c2776197331@nixpkgs.nixlore.dev>
 In-Reply-To: <375286@nixpkgs.nixlore.dev>
 References: <375286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375286#pullrequestreview-2740258152
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375286#issuecomment-2776197331
 X-GitHub-Login: HHR2020
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Please replace
-```
-      install -Dm644 ${appimageContents}/@joplinapp-desktop.desktop $out/share/applications/joplin.desktop
-      install -Dm644 ${appimageContents}/@joplinapp-desktop.png $out/share/pixmaps/joplin.png
-```
-with
-```
-      install -Dm644 ${appimageContents}/joplin.desktop $out/share/applications/joplin.desktop
-      install -Dm644 ${appimageContents}/joplin.png $out/share/pixmaps/joplin.png
-```
-because of a rename in upstream.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-And please update to 3.2.13.
+Command: `nixpkgs-review pr 375286`
 
-Other changes LGTM.
+Logs: https://github.com/HHR2020/nixpkgs-review-gha/actions/runs/14246897814
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- joplin-desktop

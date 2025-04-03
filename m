@@ -1,90 +1,49 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonRelaxBuildDepsHook: init
-Date: Thu, 03 Apr 2025 14:02:11 +0000
-Message-ID: <382125.c2775899952@nixpkgs.nixlore.dev>
-In-Reply-To: <382125@nixpkgs.nixlore.dev>
-References: <382125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glslviewer: refactor
+Date: Thu, 03 Apr 2025 15:54:55 +0000
+Message-ID: <382417.c2776259468@nixpkgs.nixlore.dev>
+In-Reply-To: <382417@nixpkgs.nixlore.dev>
+References: <382417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382125#issuecomment-2775899952
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382417#issuecomment-2776259468
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 382125`
+Command: `nixpkgs-review pr 382417`
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 29 packages built:
-
-- ansible (ansible_2_18, python312Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
-- ansible_2_16
-- ansible_2_16.dist
-- ansible_2_17
-- ansible_2_17.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- nixpkgs-manual
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.ansible-kernel
-- python312Packages.ansible-kernel.dist
-- python312Packages.ansible-runner
-- python312Packages.ansible-runner.dist
-- python312Packages.ansible-vault-rw
-- python312Packages.ansible-vault-rw.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-- python312Packages.pytest-testinfra
-- python312Packages.pytest-testinfra.dist
-- python312Packages.pythonRelaxBuildDepsHook
-- python313Packages.pythonRelaxBuildDepsHook
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14247135629
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 30 packages built:
+  :white_check_mark: 1 package built:
 
-- ansible (ansible_2_18, python312Packages.ansible-core)
-- ansible-later
-- ansible-later.dist
-- ansible-lint
-- ansible-lint.dist
-- ansible-navigator
-- ansible-navigator.dist
-- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
-- ansible_2_16
-- ansible_2_16.dist
-- ansible_2_17
-- ansible_2_17.dist
-- molecule (python312Packages.molecule)
-- molecule.dist (python312Packages.molecule.dist)
-- nixpkgs-manual
-- python312Packages.ansible-compat
-- python312Packages.ansible-compat.dist
-- python312Packages.ansible-kernel
-- python312Packages.ansible-kernel.dist
-- python312Packages.ansible-runner
-- python312Packages.ansible-runner.dist
-- python312Packages.ansible-vault-rw
-- python312Packages.ansible-vault-rw.dist
-- python312Packages.pytest-ansible
-- python312Packages.pytest-ansible.dist
-- python312Packages.pytest-testinfra
-- python312Packages.pytest-testinfra.dist
-- python312Packages.pythonRelaxBuildDepsHook
-- python313Packages.pythonRelaxBuildDepsHook
-- scap-security-guide
+- glslviewer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glslviewer
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- glslviewer
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- glslviewer

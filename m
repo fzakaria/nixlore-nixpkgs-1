@@ -1,45 +1,71 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.bitwuzla-cxx: init at 0.6.1
-Date: Thu, 03 Apr 2025 11:10:48 +0000
-Message-ID: <395726@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.bitwuzla-cxx: init at 0.6.1
+Date: Thu, 03 Apr 2025 11:10:49 +0000
+Message-ID: <395726.patch.932484b6b706@nixpkgs.nixlore.dev>
+In-Reply-To: <395726@nixpkgs.nixlore.dev>
+References: <395726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395726/commits/932484b6b7065d36e10c71212b98c5e18bd347ab
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/bitwuzla-cxx/default.nix    | 32 +++++++++++++++++++
+ pkgs/top-level/ocaml-packages.nix             |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/ocaml-modules/bitwuzla-cxx/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395726
-base-commit: a33460deb8d793f7d724eff42223bb32c4edc8b2
+diff --git a/pkgs/development/ocaml-modules/bitwuzla-cxx/default.nix b/pkgs/development/ocaml-modules/bitwuzla-cxx/default.nix
+new file mode 100644
+index 000000000000..873394f1c01a
+--- /dev/null
++++ b/pkgs/development/ocaml-modules/bitwuzla-cxx/default.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  buildDunePackage,
++  fetchurl,
++  zarith,
++}:
++
++let
++  version = "0.6.1";
++in
++
++buildDunePackage {
++  pname = "bitwuzla-cxx";
++  inherit version;
++
++  minimalOCamlVersion = "4.12";
++
++  src = fetchurl {
++    url = "https://github.com/bitwuzla/ocaml-bitwuzla/releases/download/${version}/bitwuzla-cxx-${version}.tbz";
++    hash = "sha256-QgZy0a4QPVkgiB+lhEw40pE9TeuOOeMowtUb0F+BN6c=";
++  };
++
++  propagatedBuildInputs = [ zarith ];
++
++  meta = {
++    description = "OCaml binding for the SMT solver Bitwuzla C++ API";
++    homepage = "https://bitwuzla.github.io/";
++    changelog = "https://raw.githubusercontent.com/bitwuzla/ocaml-bitwuzla/refs/tags/${version}/CHANGES.md";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.vbgl ];
++  };
++}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index 70752bdc7a55..f25dcb505633 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -116,6 +116,8 @@ let
+ 
+         bitv = callPackage ../development/ocaml-modules/bitv { };
+ 
++        bitwuzla-cxx = callPackage ../development/ocaml-modules/bitwuzla-cxx { };
++
+         bjack = callPackage ../development/ocaml-modules/bjack {
+           inherit (pkgs.darwin.apple_sdk.frameworks) Accelerate CoreAudio;
+         };

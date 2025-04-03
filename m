@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytensor: 2.28.3 -> 2.30.2
-Date: Thu, 03 Apr 2025 09:21:46 +0000
-Message-ID: <390960.merged.1743672106@nixpkgs.nixlore.dev>
-In-Reply-To: <390960@nixpkgs.nixlore.dev>
-References: <390960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc96{3,4}: fix builds on aarch64-linux
+Date: Thu, 03 Apr 2025 09:27:51 +0000
+Message-ID: <390688.c2775061286@nixpkgs.nixlore.dev>
+In-Reply-To: <390688@nixpkgs.nixlore.dev>
+References: <390688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390960
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390688#issuecomment-2775061286
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d3ad6efac7ef8cf5f8cc3be9176068ac4b6cd81.
+I think this is fine to fix, but I'd prefer to just pick the [upstream patch](https://gitlab.haskell.org/ghc/ghc/-/commit/1e48c43483693398001bfb0ae644a3558bf6a9f3).

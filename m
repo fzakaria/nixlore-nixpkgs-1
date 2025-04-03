@@ -1,27 +1,28 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] libcdio: refactor
-Date: Thu, 03 Apr 2025 17:58:22 +0000
-Message-ID: <393134.rc2027498622@nixpkgs.nixlore.dev>
-In-Reply-To: <393134.rc2024285787@nixpkgs.nixlore.dev>
-References: <393134@nixpkgs.nixlore.dev> <393134.rc2024285787@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 18:51:29 +0000
+Message-ID: <393134.c2776654349@nixpkgs.nixlore.dev>
+In-Reply-To: <393134@nixpkgs.nixlore.dev>
+References: <393134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393134#discussion_r2027498622
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393134#issuecomment-2776654349
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libcdio/package.nix b/pkgs/by-name/li/libcdio/package.nix
-> @@ -0,0 +1,94 @@
-> [...]
-> +  ];
-> +
-> +  passthru = {
-> +    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
-> +    updateScript = nix-update-script { };
-> +  };
-> +
-> +  meta = with lib; {
+Are you sure you want to use fetchFromGitHub? While the current release
+didn’t properly mirror its tag, the GNU Savannah mirror has recent
+commits & the documentation says there should also be a code @
+https://git.savannah.gnu.org/cgit/libcdio.git/refs/
 
-added
+If the tag was there, then you could have used
+https://git.savannah.gnu.org/cgit/libcdio.git/snapshot/libcdio-release-2.2.0.tar.gz
+as a secondary urls mirror link which would be better for all the
+times that Microsoft’s forge, GitHub, goes down.
+
+I emailed one of the maintainers to get feedback on whether or not the
+tag will be mirrored (which in hindsight I should have CCd you). If he
+messages back with a confirmation, I believe we should revert that
+commit & add the mirror as a fallback.

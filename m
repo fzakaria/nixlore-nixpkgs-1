@@ -1,43 +1,40 @@
 From: "Wroclaw" <wroclaw223@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/33] remarkable-mouse: don't use python3Packages for dependencies
-Date: Thu, 03 Apr 2025 15:25:14 +0000
-Message-ID: <395785.patch.b1f5a3630457@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/33] sumorobot-manager: use python instead of python3
+Date: Thu, 03 Apr 2025 15:25:15 +0000
+Message-ID: <395785.patch.9ce28dc726de@nixpkgs.nixlore.dev>
 In-Reply-To: <395785@nixpkgs.nixlore.dev>
 References: <395785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395785/commits/b1f5a36304576c5ebf738a3dc3c6b81b9ac3f046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395785/commits/9ce28dc726de193292550b1eedf4a763f568724b
 X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../misc/remarkable/remarkable-mouse/default.nix           | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ .../science/robotics/sumorobot-manager/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix b/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
-index 5a85f5ab4867..65f704a8a8d6 100644
---- a/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
-+++ b/pkgs/applications/misc/remarkable/remarkable-mouse/default.nix
-@@ -2,7 +2,10 @@
+diff --git a/pkgs/applications/science/robotics/sumorobot-manager/default.nix b/pkgs/applications/science/robotics/sumorobot-manager/default.nix
+index 32f442fc688a..226d83b6beda 100644
+--- a/pkgs/applications/science/robotics/sumorobot-manager/default.nix
++++ b/pkgs/applications/science/robotics/sumorobot-manager/default.nix
+@@ -1,7 +1,7 @@
+ {
    lib,
-   buildPythonApplication,
-   fetchPypi,
--  python3Packages,
-+  libevdev,
-+  paramiko,
-+  pynput,
-+  screeninfo,
- }:
- 
- buildPythonApplication rec {
-@@ -14,7 +17,7 @@ buildPythonApplication rec {
-     hash = "sha256-82P9tE3jiUlKBGZCiWDoL+9VJ06Bc+If+aMfcEEU90U=";
+   stdenv,
+-  python3,
++  python,
+   qt5,
+   fetchFromGitHub,
+   wrapPython,
+@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
+     sha256 = "07snhwmqqp52vdgr66vx50zxx0nmpmns5cdjgh50hzlhji2z1fl9";
    };
  
--  propagatedBuildInputs = with python3Packages; [
-+  propagatedBuildInputs = [
-     screeninfo
-     paramiko
-     pynput
+-  buildInputs = [ python3 ];
++  buildInputs = [ python ];
+   pythonPath = [
+     pyqt5.dev
+     pyserial

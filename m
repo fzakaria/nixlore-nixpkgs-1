@@ -1,44 +1,17 @@
-From: "Charlie Root" <charlie@charlieroot.dev>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sunshine: fix /bin/sleep in systemd service
-Date: Thu, 03 Apr 2025 13:21:12 +0000
-Message-ID: <395760.patch.119116544170@nixpkgs.nixlore.dev>
-In-Reply-To: <395760@nixpkgs.nixlore.dev>
-References: <395760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eza: minor clean up
+Date: Thu, 03 Apr 2025 13:22:13 +0000
+Message-ID: <395573.c2775774160@nixpkgs.nixlore.dev>
+In-Reply-To: <395573@nixpkgs.nixlore.dev>
+References: <395573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395760/commits/119116544170381bd214f4c138bd649b809b6f37
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395573#issuecomment-2775774160
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sunshine's systemd service has hardcoded '/bin/sleep'. This fixes it by
-replacing '/bin/sleep' with the full nix path to sleep from coretuils.
+> well, since we're doing this, might as well replace the legacy platforms with the new `lib.systems.inspect.*` stuff.
 
-Resolves Issue #395748.
----
- pkgs/by-name/su/sunshine/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/su/sunshine/package.nix b/pkgs/by-name/su/sunshine/package.nix
-index 9a79973dfe2f..6a0de7ef3ef2 100644
---- a/pkgs/by-name/su/sunshine/package.nix
-+++ b/pkgs/by-name/su/sunshine/package.nix
-@@ -47,6 +47,7 @@
-   miniupnpc,
-   nlohmann_json,
-   config,
-+  coreutils,
-   cudaSupport ? config.cudaSupport,
-   cudaPackages ? { },
- }:
-@@ -200,7 +201,8 @@ stdenv'.mkDerivation rec {
- 
-     substituteInPlace packaging/linux/sunshine.service.in \
-       --subst-var-by PROJECT_DESCRIPTION 'Self-hosted game stream host for Moonlight' \
--      --subst-var-by SUNSHINE_EXECUTABLE_PATH $out/bin/sunshine
-+      --subst-var-by SUNSHINE_EXECUTABLE_PATH $out/bin/sunshine \
-+      --replace-fail '/bin/sleep' '${lib.getExe' coreutils "sleep"}'
-   '';
- 
-   preBuild = ''
+How does that work in this context?

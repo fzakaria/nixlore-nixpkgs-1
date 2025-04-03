@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.kanboard: migrate to runTest
-Date: Thu, 03 Apr 2025 19:04:04 +0000
-Message-ID: <393333.merged.1743707044@nixpkgs.nixlore.dev>
-In-Reply-To: <393333@nixpkgs.nixlore.dev>
-References: <393333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xz: 5.6.4 -> 5.8.1
+Date: Thu, 03 Apr 2025 19:29:12 +0000
+Message-ID: <393310.c2776735359@nixpkgs.nixlore.dev>
+In-Reply-To: <393310@nixpkgs.nixlore.dev>
+References: <393310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393333
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393310#issuecomment-2776735359
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e7241d62601ceef2351aaabaeeee93a4e9f490a2.
+Trying a merge of this PR with staging at https://hydra.nixos.org/eval/1814217 (as Hydra is otherwise almost idle right now, and it's hard for me to test multiple platforms)

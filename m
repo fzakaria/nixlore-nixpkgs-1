@@ -1,36 +1,72 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] ffmpeg_4: backport build fix
-Date: Thu, 03 Apr 2025 21:35:48 +0000
-Message-ID: <395862.patch.314a27784d8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] python312Packages.celery: add some optdepends
+Date: Thu, 03 Apr 2025 21:35:49 +0000
+Message-ID: <395862.patch.738b39cb3db7@nixpkgs.nixlore.dev>
 In-Reply-To: <395862@nixpkgs.nixlore.dev>
 References: <395862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/314a27784d8f762e22d78199e89a485dd19ddf0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/738b39cb3db7193c2cb399723baecbfc11e542ec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These are required for tests, and are currently pulled in
+mostly via accidental propagation.
 ---
- pkgs/development/libraries/ffmpeg/generic.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ .../python-modules/celery/default.nix            | 16 +++++++++++++++-
+ 1 file changed, 15 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 83c324ab38a1..6b6842189201 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -424,6 +424,13 @@ stdenv.mkDerivation (
+diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
+index 3f2b0a1b8653..80af56b68c1c 100644
+--- a/pkgs/development/python-modules/celery/default.nix
++++ b/pkgs/development/python-modules/celery/default.nix
+@@ -1,6 +1,8 @@
+ {
+   lib,
+   stdenv,
++  azure-identity,
++  azure-storage-blob,
+   billiard,
+   buildPythonPackage,
+   click-didyoumean,
+@@ -8,6 +10,8 @@
+   click-repl,
+   click,
+   fetchPypi,
++  gevent,
++  google-cloud-firestore,
+   google-cloud-storage,
+   kombu,
+   moto,
+@@ -15,6 +19,7 @@
+   nixosTests,
+   pymongo,
+   redis,
++  pydantic,
+   pytest-celery,
+   pytest-click,
+   pytest-subtests,
+@@ -56,11 +61,20 @@ buildPythonPackage rec {
+   ];
  
-     patches =
-       [ ]
-+      ++ optionals (lib.versionOlder version "5") [
-+        (fetchpatch2 {
-+          name = "rename_iszero";
-+          url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/b27ae2c0b704e83f950980102bc3f12f9ec17cb0";
-+          hash = "sha256-l1t4LcUDSW757diNu69NzvjenW5Mxb5aYtXz64Yl9gs=";
-+        })
-+      ]
-       ++ optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2") [
-         (fetchpatch2 {
-           # this can be removed post 6.1
+   optional-dependencies = {
+-    gcs = [ google-cloud-storage ];
++    azureblockblob = [
++      azure-identity
++      azure-storage-blob
++    ];
++    gevent = [ gevent ];
++    gcs = [
++      google-cloud-firestore
++      google-cloud-storage
++    ];
+     mongodb = [ pymongo ];
+     msgpack = [ msgpack ];
+     yaml = [ pyyaml ];
+     redis = [ redis ];
++    pydantic = [ pydantic ];
+   };
+ 
+   nativeCheckInputs = [

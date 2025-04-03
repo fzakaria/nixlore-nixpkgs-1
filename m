@@ -1,19 +1,22 @@
-From: "Jayman2000" <Jayman2000@users.noreply.github.com>
+From: "luis-caldas" <luis-caldas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pytest-regressions: disable failing test for i686
-Date: Thu, 03 Apr 2025 12:11:06 +0000
-Message-ID: <388204.r2739625557@nixpkgs.nixlore.dev>
-In-Reply-To: <388204@nixpkgs.nixlore.dev>
-References: <388204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cromite: init at 134.0.6998.108
+Date: Thu, 03 Apr 2025 13:48:59 +0000
+Message-ID: <388315.rc2027041366@nixpkgs.nixlore.dev>
+In-Reply-To: <388315.rc2019415880@nixpkgs.nixlore.dev>
+References: <388315@nixpkgs.nixlore.dev> <388315.rc2019415880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388204#pullrequestreview-2739625557
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388315#discussion_r2027041366
+X-GitHub-Login: luis-caldas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/cr/cromite/package.nix b/pkgs/by-name/cr/cromite/package.nix
+> @@ -0,0 +1,266 @@
+> +{
+> +  fetchurl,
+> +  lib,
+> +  makeWrapper,
 
-I tested the code that’s in this PR, and I was no longer able to reproduce the bug. I can confirm that this does fix #387297.
-
-Reviewed-by: Jayman2000 <Jayman2000@users.noreply.github.com>
+#330471 & #172583

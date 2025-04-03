@@ -1,51 +1,40 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 070/100] python312Packages.dist-meta: fix build
-Date: Thu, 03 Apr 2025 21:35:37 +0000
-Message-ID: <395862.patch.bdf7a09f1b1c@nixpkgs.nixlore.dev>
+Subject: [PATCH 071/100] python312Packages.shippinglabel: fix build
+Date: Thu, 03 Apr 2025 21:35:38 +0000
+Message-ID: <395862.patch.245ad604c43c@nixpkgs.nixlore.dev>
 In-Reply-To: <395862@nixpkgs.nixlore.dev>
 References: <395862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/bdf7a09f1b1c26e8385a84af31e711b275ed45c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/245ad604c43c2f8ee895d8c6e52a6f96a4145ca3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/dist-meta/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../development/python-modules/shippinglabel/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dist-meta/default.nix b/pkgs/development/python-modules/dist-meta/default.nix
-index e16025f1f64e..f13ee43c6e11 100644
---- a/pkgs/development/python-modules/dist-meta/default.nix
-+++ b/pkgs/development/python-modules/dist-meta/default.nix
-@@ -5,6 +5,8 @@
-   setuptools,
+diff --git a/pkgs/development/python-modules/shippinglabel/default.nix b/pkgs/development/python-modules/shippinglabel/default.nix
+index b4e8e18e44e0..fa4633ad5371 100644
+--- a/pkgs/development/python-modules/shippinglabel/default.nix
++++ b/pkgs/development/python-modules/shippinglabel/default.nix
+@@ -6,6 +6,8 @@
+   dist-meta,
+   dom-toml,
    domdf-python-tools,
-   handy-archives,
 +  hatchling,
 +  hatch-requirements-txt,
    packaging,
+   typing-extensions,
  }:
- buildPythonPackage rec {
-@@ -13,7 +15,8 @@ buildPythonPackage rec {
-   pyproject = true;
- 
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "dist_meta";
-+    inherit version;
-     hash = "sha256-+hbr1VdHRKCVlqs0IIOhHXIJ2NBc8yiR0cmFvn7Ay9c=";
-   };
- 
-@@ -22,14 +25,11 @@ buildPythonPackage rec {
-   dependencies = [
+@@ -27,13 +29,10 @@ buildPythonPackage rec {
      domdf-python-tools
-     handy-archives
+     packaging
+     typing-extensions
 +    hatchling
 +    hatch-requirements-txt
-     packaging
    ];
  
 -  postPatch = ''
@@ -54,5 +43,5 @@ index e16025f1f64e..f13ee43c6e11 100644
 -  '';
 -
    meta = {
-     description = "Parse and create Python distribution metadata.";
-     homepage = "https://github.com/repo-helper/dist-meta";
+     description = "Utilities for handling packages.";
+     homepage = "https://github.com/domdfcoding/shippinglabel";

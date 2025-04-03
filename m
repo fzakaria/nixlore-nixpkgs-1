@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netcat: Add `meta.description`
-Date: Thu, 03 Apr 2025 11:58:41 +0000
-Message-ID: <391033.merged.1743681521@nixpkgs.nixlore.dev>
-In-Reply-To: <391033@nixpkgs.nixlore.dev>
-References: <391033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lib/modules: Init lib.mkDefinition
+Date: Thu, 03 Apr 2025 13:04:24 +0000
+Message-ID: <390983.c2775724684@nixpkgs.nixlore.dev>
+In-Reply-To: <390983@nixpkgs.nixlore.dev>
+References: <390983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391033
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390983#issuecomment-2775724684
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5c0f28f511f223e44a15c836a2813da39935f2cb.
+Imo feel free to merge when you have it addressed :)

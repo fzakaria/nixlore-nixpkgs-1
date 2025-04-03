@@ -1,49 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pyatmo: 8.1.0 -> 9.0.0
-Date: Thu, 03 Apr 2025 06:14:26 +0000
-Message-ID: <395670.patch.ea01694bf331@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.pyatmo: update disabled
+Date: Thu, 03 Apr 2025 06:14:27 +0000
+Message-ID: <395670.patch.93190ee3a52e@nixpkgs.nixlore.dev>
 In-Reply-To: <395670@nixpkgs.nixlore.dev>
 References: <395670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395670/commits/ea01694bf331a7f4587132551d169bf63a112f4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395670/commits/93190ee3a52e6cfbf4364f6dbe1eaa163fdd588c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyatmo/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyatmo/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pyatmo/default.nix b/pkgs/development/python-modules/pyatmo/default.nix
-index 849ce582b805..ccfad0af0fc2 100644
+index ccfad0af0fc2..91a8e322dec9 100644
 --- a/pkgs/development/python-modules/pyatmo/default.nix
 +++ b/pkgs/development/python-modules/pyatmo/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyatmo";
--  version = "8.1.0";
-+  version = "9.0.0";
+@@ -20,7 +20,7 @@ buildPythonPackage rec {
+   version = "9.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "jabesq";
-     repo = "pyatmo";
-     tag = "v${version}";
--    hash = "sha256-SRuBV7XWt4Myks7kbUzGAscggspUbRoLOvYNiorF8To=";
-+    hash = "sha256-DGtfXM0Bfo5iyJ66/Bm5rQB2/ZYA+ZhlkUci1viynWY=";
-   };
+-  disabled = pythonOlder "3.10";
++  disabled = pythonOlder "3.11";
  
-   pythonRelaxDeps = [
-@@ -57,7 +57,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Simple API to access Netatmo weather station data";
-     homepage = "https://github.com/jabesq/pyatmo";
--    changelog = "https://github.com/jabesq/pyatmo/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/jabesq/pyatmo/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = [ ];
-   };
+   src = fetchFromGitHub {
+     owner = "jabesq";

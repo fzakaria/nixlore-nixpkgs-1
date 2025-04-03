@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Parth" <Parth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/gancio: add sendmail to path, make cli easier to use
-Date: Thu, 03 Apr 2025 13:56:51 +0000
-Message-ID: <395737.merged.1743688611@nixpkgs.nixlore.dev>
-In-Reply-To: <395737@nixpkgs.nixlore.dev>
-References: <395737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lockbook: 0.9.20 -> 0.9.21
+Date: Thu, 03 Apr 2025 13:58:41 +0000
+Message-ID: <395643.r2739966022@nixpkgs.nixlore.dev>
+In-Reply-To: <395643@nixpkgs.nixlore.dev>
+References: <395643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395737
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395643#pullrequestreview-2739966022
+X-GitHub-Login: Parth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a124d5554224a4291a18274f96ad89f5aa6f113.
+Approved.
+
+Reviewed-by: Parth <Parth@users.noreply.github.com>

@@ -1,47 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eval-exec" <eval-exec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.libpysal: add changelog to meta
-Date: Thu, 03 Apr 2025 05:44:55 +0000
-Message-ID: <395667.patch.6f0b0855d58f@nixpkgs.nixlore.dev>
-In-Reply-To: <395667@nixpkgs.nixlore.dev>
-References: <395667@nixpkgs.nixlore.dev>
+Subject: Package request: awrit
+Date: Thu, 03 Apr 2025 05:46:49 +0000
+Message-ID: <395668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395667/commits/6f0b0855d58f198d229db83dbeafed90642c3153
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395668
+X-GitHub-Login: eval-exec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/libpysal/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+### Describe the package
 
-diff --git a/pkgs/development/python-modules/libpysal/default.nix b/pkgs/development/python-modules/libpysal/default.nix
-index c2de395698ac..007677277968 100644
---- a/pkgs/development/python-modules/libpysal/default.nix
-+++ b/pkgs/development/python-modules/libpysal/default.nix
-@@ -24,6 +24,7 @@ buildPythonPackage rec {
-   pname = "libpysal";
-   version = "4.13.0";
-   pyproject = true;
-+
-   disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-@@ -35,7 +36,7 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools-scm ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     beautifulsoup4
-     fiona
-     geopandas
-@@ -81,6 +82,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Library of spatial analysis functions";
-     homepage = "https://pysal.org/libpysal/";
-+    changelog = "https://github.com/pysal/libpysal/releases/tag/${src.tag}";
-     license = lib.licenses.bsd3;
-     maintainers = lib.teams.geospatial.members;
-   };
+A full graphical web browser for Kitty terminal with mouse and keyboard support
+
+### Upstream homepage
+
+https://github.com/chase/awrit
+
+### Source URL
+
+https://github.com/chase/awrit
+
+### License
+
+BSD-3-Clause license
+
+### Platforms
+
+x86_64-linux
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395668

@@ -1,15 +1,28 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] openbao: add module and tests
-Date: Thu, 03 Apr 2025 02:17:14 +0000
-Message-ID: <386878.closed.1743646634@nixpkgs.nixlore.dev>
-In-Reply-To: <386878@nixpkgs.nixlore.dev>
-References: <386878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kuzu, python3Packages.kuzu: init at 0.9.0
+Date: Thu, 03 Apr 2025 02:27:37 +0000
+Message-ID: <386879.c2774208487@nixpkgs.nixlore.dev>
+In-Reply-To: <386879@nixpkgs.nixlore.dev>
+References: <386879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386878
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386879#issuecomment-2774208487
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- kuzu
+- kuzu.dev
+- kuzu.lib

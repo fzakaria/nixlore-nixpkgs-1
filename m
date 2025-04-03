@@ -1,47 +1,41 @@
 From: "Wroclaw" <wroclaw223@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/33] mkosi: use python instead of python3
-Date: Thu, 03 Apr 2025 15:25:06 +0000
-Message-ID: <395785.patch.5390bbab35c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/33] persistent-evdev: don't use python3Packages for dependencies
+Date: Thu, 03 Apr 2025 15:25:07 +0000
+Message-ID: <395785.patch.f8d1ce873ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <395785@nixpkgs.nixlore.dev>
 References: <395785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395785/commits/5390bbab35c658b539341602e6a169a16b34314e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395785/commits/f8d1ce873ae7c01102625e1f2b471697e806c2ff
 X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/virtualization/mkosi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/persistent-evdev/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-index 5dcf220a6107..6f2fdc6eefe4 100644
---- a/pkgs/tools/virtualization/mkosi/default.nix
-+++ b/pkgs/tools/virtualization/mkosi/default.nix
-@@ -2,7 +2,6 @@
+diff --git a/pkgs/servers/persistent-evdev/default.nix b/pkgs/servers/persistent-evdev/default.nix
+index 36f125c913fa..088607dbb592 100644
+--- a/pkgs/servers/persistent-evdev/default.nix
++++ b/pkgs/servers/persistent-evdev/default.nix
+@@ -2,7 +2,8 @@
    lib,
+   buildPythonPackage,
    fetchFromGitHub,
-   stdenv,
--  python3,
-   systemd,
-   pandoc,
-   kmod,
-@@ -16,6 +15,7 @@
-   replaceVars,
+-  python3Packages,
++  evdev,
++  pyudev,
+ }:
  
-   # Python packages
-+  python,
-   setuptools,
-   setuptools-scm,
-   wheel,
-@@ -46,7 +46,7 @@ let
-     withKernelInstall = true;
+ buildPythonPackage rec {
+@@ -17,7 +18,7 @@ buildPythonPackage rec {
+     sha256 = "d0i6DL/qgDELet4ew2lyVqzd9TApivRxL3zA3dcsQXY=";
    };
  
--  python3pefile = python3.withPackages (_: [ pefile ]);
-+  python3pefile = python.withPackages (_: [ pefile ]);
- 
-   deps =
-     [
+-  propagatedBuildInputs = with python3Packages; [
++  propagatedBuildInputs = [
+     evdev
+     pyudev
+   ];

@@ -1,13 +1,13 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] pythonPackages: prevent incorrect package definitions
-Date: Thu, 03 Apr 2025 09:45:50 +0000
-Message-ID: <394838.rc2026614928@nixpkgs.nixlore.dev>
-In-Reply-To: <394838.patch.f42cd833c14d@nixpkgs.nixlore.dev>
-References: <394838@nixpkgs.nixlore.dev> <394838.patch.f42cd833c14d@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 10:17:19 +0000
+Message-ID: <394838.rc2026674227@nixpkgs.nixlore.dev>
+In-Reply-To: <394838.rc2026614928@nixpkgs.nixlore.dev>
+References: <394838@nixpkgs.nixlore.dev> <394838.rc2026614928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394838#discussion_r2026614928
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394838#discussion_r2026674227
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,13 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +  # Note: `{ python3, python3Packages, ... }: with python3Packages; [ ... python3 ]` still works, since `with` has lower priority.
 > +  pythonPackages = throw "do not use pythonPackages when building Python packages, specify each used package as a separate argument"; # do not remove
 
-Does `pythonPackages` have to be included?
-
-I know that its usage breaks cross-compilation because callPackage won't resolve native packages (which can be sidestepped by buildPackages), but on the other hand, right now, it is the easiest way to implement data-driven package definitions.
-
-We have Nix and flakes only as a secondary environment, and thus, I have to make sure that for some developers, it is out of the way. We take dependencies from pyproject.toml and generate packages based on that. Recently, I extracted that logic to a shared repository here: https://gitlab.com/Cynerd/flakepy.
-
-With this, the only option I have is probably to generate a package function with `toFile` and import it. That seems to me like a nasty approach where data could easily leak to the code and cause issues.
-
-
-As a side note this doesn't work correctly as you get `Alias pythonPackages is still in python-packages.nix` instead of this error.
+Not sure what you mean. This only breaks stuff like `python3.pkgs.pythonPackages`, in that case you can just use `python3.pkgs` instead.
+If you have a specific example please elaborate.

@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Yohann Boniface" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 020/100] gosec: 2.22.2 -> 2.22.3
-Date: Thu, 03 Apr 2025 21:42:27 +0000
-Message-ID: <395864.patch.2789c83e9c0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 021/100] linux-doc: fix build (#395281)
+Date: Thu, 03 Apr 2025 21:42:28 +0000
+Message-ID: <395864.patch.9fbc4bf2d3c2@nixpkgs.nixlore.dev>
 In-Reply-To: <395864@nixpkgs.nixlore.dev>
 References: <395864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/2789c83e9c0d696bc44516c80c599c87c8279316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/9fbc4bf2d3c2f8c8339e536c1abd69c7c89617fe
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gosec/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/kernel/htmldocs.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/go/gosec/package.nix b/pkgs/by-name/go/gosec/package.nix
-index c066b645df68..79b2d9bfd682 100644
---- a/pkgs/by-name/go/gosec/package.nix
-+++ b/pkgs/by-name/go/gosec/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/os-specific/linux/kernel/htmldocs.nix b/pkgs/os-specific/linux/kernel/htmldocs.nix
+index f6c02fc5ea7e..bfd7de475e17 100644
+--- a/pkgs/os-specific/linux/kernel/htmldocs.nix
++++ b/pkgs/os-specific/linux/kernel/htmldocs.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation {
+     patchShebangs \
+       Documentation/sphinx/parse-headers.pl \
+       scripts/{get_abi.pl,get_feat.pl,kernel-doc,sphinx-pre-install} \
+-      tools/net/ynl/ynl-gen-rst.py
++      tools/net/ynl/pyynl/ynl_gen_rst.py
+   '';
  
- buildGoModule rec {
-   pname = "gosec";
--  version = "2.22.2";
-+  version = "2.22.3";
- 
-   src = fetchFromGitHub {
-     owner = "securego";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-j9MRMtINGPn4Hn9Z3+19/Q+Weu277WVONXKtJf9x5Cc=";
-+    hash = "sha256-MQ/dDK2t9H7bSsr5MMtlKySLAJIDimRbpATHyOYxrBo=";
-   };
- 
--  vendorHash = "sha256-lZFTmf4/J3NDdawfp2WpPoaVxepbyazIyC8ahOwPcZo=";
-+  vendorHash = "sha256-R1w+dHx3Aond6DmwCHRVZXmUABWfpsbLgcDW67Ukz0E=";
- 
-   subPackages = [
-     "cmd/gosec"
+   FONTCONFIG_FILE = makeFontsConf {

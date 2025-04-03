@@ -1,27 +1,26 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eza: minor clean up
-Date: Thu, 03 Apr 2025 16:43:28 +0000
-Message-ID: <395573.rc2027395058@nixpkgs.nixlore.dev>
-In-Reply-To: <395573.rc2027389336@nixpkgs.nixlore.dev>
-References: <395573@nixpkgs.nixlore.dev> <395573.rc2027389336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] better-control: init at 6.11.6
+Date: Thu, 03 Apr 2025 16:45:12 +0000
+Message-ID: <395656.c2776389541@nixpkgs.nixlore.dev>
+In-Reply-To: <395656@nixpkgs.nixlore.dev>
+References: <395656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395573#discussion_r2027395058
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395656#issuecomment-2776389541
+X-GitHub-Login: Rishabh5321
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-> @@ -70,14 +70,14 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    maintainers = with maintainers; [
-> +    maintainers = with lib.maintainers; [
->        cafkafk
->        _9glenda
->        sigmasquadron
->      ];
-> -    platforms = platforms.unix ++ platforms.windows;
-> +    platforms = with lib.platforms; unix ++ windows;
+## `nixpkgs-review` result
 
-Shouldn’t this be a logical _or_ instead?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395656 --package better-control`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- better-control

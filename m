@@ -1,24 +1,59 @@
-From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] better-control: init at 6.11.6
-Date: Thu, 03 Apr 2025 06:24:44 +0000
-Message-ID: <395656.c2774615032@nixpkgs.nixlore.dev>
-In-Reply-To: <395656@nixpkgs.nixlore.dev>
-References: <395656@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.mypy-boto3-*: updates
+Date: Thu, 03 Apr 2025 06:26:22 +0000
+Message-ID: <395672.c2774617679@nixpkgs.nixlore.dev>
+In-Reply-To: <395672@nixpkgs.nixlore.dev>
+References: <395672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395656#issuecomment-2774615032
-X-GitHub-Login: Rishabh5321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395672#issuecomment-2774617679
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+## `nixpkgs-review` result
+
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395656 --package better-control`
+Command: `nixpkgs-review pr 395672`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 34 packages built:
 
-- better-control
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.mypy-boto3-codebuild
+- python312Packages.mypy-boto3-codebuild.dist
+- python312Packages.mypy-boto3-ecr
+- python312Packages.mypy-boto3-ecr.dist
+- python312Packages.mypy-boto3-ecs
+- python312Packages.mypy-boto3-ecs.dist
+- python312Packages.mypy-boto3-lexv2-models
+- python312Packages.mypy-boto3-lexv2-models.dist
+- python312Packages.mypy-boto3-medialive
+- python312Packages.mypy-boto3-medialive.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.botocore-stubs
+- python313Packages.botocore-stubs.dist
+- python313Packages.mypy-boto3-codebuild
+- python313Packages.mypy-boto3-codebuild.dist
+- python313Packages.mypy-boto3-ecr
+- python313Packages.mypy-boto3-ecr.dist
+- python313Packages.mypy-boto3-ecs
+- python313Packages.mypy-boto3-ecs.dist
+- python313Packages.mypy-boto3-lexv2-models
+- python313Packages.mypy-boto3-lexv2-models.dist
+- python313Packages.mypy-boto3-medialive
+- python313Packages.mypy-boto3-medialive.dist
+- python313Packages.types-aiobotocore
+- python313Packages.types-aiobotocore.dist

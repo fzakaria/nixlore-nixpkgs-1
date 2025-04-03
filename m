@@ -1,15 +1,22 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-comp: remove useXWayland option
-Date: Thu, 03 Apr 2025 19:32:51 +0000
-Message-ID: <395817.c2776742539@nixpkgs.nixlore.dev>
-In-Reply-To: <395817@nixpkgs.nixlore.dev>
-References: <395817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badlion-client: add missing libxshmfence in appimage
+Date: Thu, 03 Apr 2025 19:33:21 +0000
+Message-ID: <395784.rc2027621350@nixpkgs.nixlore.dev>
+In-Reply-To: <395784.rc2027616810@nixpkgs.nixlore.dev>
+References: <395784@nixpkgs.nixlore.dev> <395784.rc2027616810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395817#issuecomment-2776742539
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395784#discussion_r2027621350
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So why do we not want to wrap cosmic-comp with Xwayland, requiring Xwayland to be globally, but we do want to wrap COSMIC apps with the icon paths rather than requiring them to be globally installed?  Shouldn't we at least be consistent?
+> diff --git a/pkgs/by-name/ba/badlion-client/package.nix b/pkgs/by-name/ba/badlion-client/package.nix
+> @@ -20,6 +20,8 @@ in
+>  appimageTools.wrapType2 {
+>    inherit pname version src;
+>  
+> +  extraPkgs = pkgs: [ pkgs.xorg.libxshmfence ];
+
+Add `xorg` in the inputs instead.

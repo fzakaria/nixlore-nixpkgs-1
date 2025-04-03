@@ -1,54 +1,122 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Neyts Zupan" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] Merge "master-with-treewide-nixfmt" into haskell-updates
-Date: Thu, 03 Apr 2025 21:42:07 +0000
-Message-ID: <395864@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] paretosecurity: 0.0.96 -> 0.1.3
+Date: Thu, 03 Apr 2025 21:42:08 +0000
+Message-ID: <395864.patch.3c6b1cf6f60d@nixpkgs.nixlore.dev>
+In-Reply-To: <395864@nixpkgs.nixlore.dev>
+References: <395864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/3c6b1cf6f60dd2e786c6ed11a22eab790863d41b
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#371032 currently has quite some merge conflicts after the treewide nixfmt run in #380990.
-
-I tried to merge the current merge base of master and staging back into haskell-updates, but this isn't easy. The approaches in #395247 are targeting smaller branches and rebases, but not a merge of this size:
-- The auto-rebase script doesn't apply here.
-- The "mergetool" approach is currently buggy in terms of correctness (https://github.com/NixOS/nixfmt/pull/291), but with the number of conflicts in this case, it just hangs and never finishes, anyway.
-
-Thus, I used a better approach: I wrote a [custom git merge driver](https://git-scm.com/docs/gitattributes#_defining_a_custom_merge_driver). This kicks in **before** the conflicts arise, runs nixfmt on all sides, then merges the files. The result is applied here.
-
-The merge-driver consists of:
-- Addition to `.git/config`:
-  ```
-  [merge "nixfmt"]
-  	driver = ./merge-driver.sh %A %O %B -L %X -L %S -L %Y
-  ```
-- Addition to `.gitattributes`:
-  ```
-  *.nix merge=nixfmt
-  ```
-- `merge-driver.sh`:
-  ```bash
-  #!/usr/bin/env nix-shell
-  #!nix-shell -i bash -p bash moreutils nixfmt-rfc-style
-  set -euxo pipefail
-
-  cat $1 | nixfmt | sponge $1
-  cat $2 | nixfmt | sponge $2
-  cat $3 | nixfmt | sponge $3
-
-  git merge-file "$@"
-  ```
-
-This gave me zero merge conflicts, except for a true conflict in the release notes. I am quite confident in the result, but a second pair of eyes would be good.
-
+Also:
+ * Fix PATH for systemd services
+ * Make UI tests faster and more robust by setting low resolution
 ---
+ nixos/modules/services/security/paretosecurity.nix | 14 ++++++++++++++
+ nixos/tests/paretosecurity.nix                     | 11 +++++++++--
+ pkgs/by-name/pa/paretosecurity/package.nix         |  6 +++---
+ 3 files changed, 26 insertions(+), 5 deletions(-)
 
-Additionally, there is the question of how to deal with the auto-generated `hackage-packages.nix` file. I'm not sure whether that was explicitly discussed as part of the treewide formatting effort or just happened to be formatted, too.
-
-Here, I took the pragmatic approach and added a `nixfmt` call to the script generating this file. (Can't currently test this, because the regeneration script has broken haskell dependencies on the branch currently.)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395864
-base-commit: 646c26ebd028cf8a50d25d7c54f3f548708d4de2
+diff --git a/nixos/modules/services/security/paretosecurity.nix b/nixos/modules/services/security/paretosecurity.nix
+index 9ec196eee6a0..a1080ede8431 100644
+--- a/nixos/modules/services/security/paretosecurity.nix
++++ b/nixos/modules/services/security/paretosecurity.nix
+@@ -24,6 +24,17 @@
+     # dependencies here. This creates the necessary symlinks in the proper locations.
+     systemd.sockets.paretosecurity.wantedBy = [ "sockets.target" ];
+ 
++    # In NixOS, systemd services are configured with minimal PATH. However,
++    # paretosecurity helper looks for installed software to do its job, so
++    # it needs the full system PATH. For example, it runs `iptables` to see if
++    # firewall is configured. And it looks for various password managers to see
++    # if one is installed.
++    # The `paretosecurity-user` timer service that is configured lower has
++    # the same need.
++    systemd.services.paretosecurity.serviceConfig.Environment = [
++      "PATH=${config.system.path}/bin:${config.system.path}/sbin"
++    ];
++
+     # Enable the tray icon and timer services if the trayIcon option is enabled
+     systemd.user = lib.mkIf config.services.paretosecurity.trayIcon {
+       services.paretosecurity-trayicon = {
+@@ -31,6 +42,9 @@
+       };
+       services.paretosecurity-user = {
+         wantedBy = [ "graphical-session.target" ];
++        serviceConfig.Environment = [
++          "PATH=${config.system.path}/bin:${config.system.path}/sbin"
++        ];
+       };
+       timers.paretosecurity-user = {
+         wantedBy = [ "timers.target" ];
+diff --git a/nixos/tests/paretosecurity.nix b/nixos/tests/paretosecurity.nix
+index a2b9317c678f..bf9af17e2f5e 100644
+--- a/nixos/tests/paretosecurity.nix
++++ b/nixos/tests/paretosecurity.nix
+@@ -29,6 +29,8 @@
+         package = patchedPareto;
+       };
+ 
++      networking.firewall.enable = true;
++
+     };
+ 
+   nodes.dashboard =
+@@ -64,6 +66,12 @@
+       services.displayManager.autoLogin = {
+         enable = true;
+         user = "alice";
++
++      };
++
++      virtualisation.resolution = {
++        x = 640;
++        y = 480;
+       };
+ 
+       environment.systemPackages = [ pkgs.xdotool ];
+@@ -94,7 +102,6 @@
+       + " --skip 21830a4e-84f1-48fe-9c5b-beab436b2cdb"  # Disk encryption
+       + " --skip 44e4754a-0b42-4964-9cc2-b88b2023cb1e"  # Pareto Security is up to date
+       + " --skip f962c423-fdf5-428a-a57a-827abc9b253e"  # Password manager installed
+-      + " --skip 2e46c89a-5461-4865-a92e-3b799c12034a"  # Firewall is enabled
+       + "'"
+     )
+ 
+@@ -117,7 +124,7 @@
+     ]:
+         status, out = xfce.systemctl("is-enabled " + unit, "alice")
+         assert status == 0, f"Unit {unit} is not enabled (status: {status}): {out}"
+-    xfce.succeed("xdotool mousemove 850 10")
++    xfce.succeed("xdotool mousemove 460 10")
+     xfce.wait_for_text("Pareto Security")
+     xfce.succeed("xdotool click 1")
+     xfce.wait_for_text("Run Checks")
+diff --git a/pkgs/by-name/pa/paretosecurity/package.nix b/pkgs/by-name/pa/paretosecurity/package.nix
+index e6b5232d75cb..25728d4e32a3 100644
+--- a/pkgs/by-name/pa/paretosecurity/package.nix
++++ b/pkgs/by-name/pa/paretosecurity/package.nix
+@@ -9,16 +9,16 @@
+ 
+ buildGoModule rec {
+   pname = "paretosecurity";
+-  version = "0.0.96";
++  version = "0.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "ParetoSecurity";
+     repo = "agent";
+     rev = version;
+-    hash = "sha256-SyeIGSDvrnOvyOJ0zC8CulpaMa+iZeRaMTJUSydz2tw=";
++    hash = "sha256-ovyfHqLCf5U3UR1HfoA+UQhqLZ6IaILcpqptPRQsb60=";
+   };
+ 
+-  vendorHash = "sha256-O/OF3Y6HiiikMxf657k9eIM7UfkicIImAUxVVf/TgR8=";
++  vendorHash = "sha256-7mKAFkKGpBOjXc3J/sfF3k3pJF53tFybXZgbfJInuSY=";
+   proxyVendor = true;
+ 
+   ldflags = [

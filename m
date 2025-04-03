@@ -1,60 +1,20 @@
-From: "quasipedia" <quasipedia@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pam-fprint-grosshack
-Date: Thu, 03 Apr 2025 17:48:29 +0000
-Message-ID: <395807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] yandex-disk: fix missing libstdc++.so.6
+Date: Thu, 03 Apr 2025 17:50:01 +0000
+Message-ID: <395808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395807
-X-GitHub-Login: quasipedia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395808
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
+Bot-based backport to `release-24.11`, triggered by a label in #391887.
 
-This package allows PAM to check **SIMULTANEOUSLY** for either a valid fingerprint OR a valid password.
-
-### Upstream homepage
-
-https://gitlab.com/mishakmak/pam-fprint-grosshack
-
-### Source URL
-
-https://gitlab.com/mishakmak/pam-fprint-grosshack
-
-### License
-
-GNU GPL v2
-
-### Platforms
-
-_No response_
-
-### Additional context
-
-The "check both fprint and pwd" behaviour is desidreable because there are situation in which either a finger or the fingerprint reader may be unavailable, such as:
-- wet or dirty hands
-- laptop docked with lid closed
-- hardware failure
-- account that needs to be accessed by several people / more people than slots to register fingerprints
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-
-
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/395807
+GitHub: https://github.com/NixOS/nixpkgs/pull/395808
+base-commit: f59f67b69cc5a3cb361c4ddef853ff1579c0a6a6

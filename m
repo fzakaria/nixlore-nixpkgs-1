@@ -1,23 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
-Date: Thu, 03 Apr 2025 08:29:55 +0000
-Message-ID: <395109.c2774881825@nixpkgs.nixlore.dev>
-In-Reply-To: <395109@nixpkgs.nixlore.dev>
-References: <395109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libbytesize: fix unreproducible builds by compiling .pyc files in the build phase
+Date: Thu, 03 Apr 2025 08:40:01 +0000
+Message-ID: <395486.c2774906401@nixpkgs.nixlore.dev>
+In-Reply-To: <395486@nixpkgs.nixlore.dev>
+References: <395486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#issuecomment-2774881825
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395486#issuecomment-2774906401
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's okay. Fortunately for us, formatting is now done across all of the repository's code. To do this, you must:
+> Also will you like me to make this changes in my current pr or we should stick with postInstall?. The latter feels cleaner to me. :)
 
-```shellSession
-$ git fetch upstream
-$ git rebase upstream/master
-$ nix fmt
-```
-
-Then everything will be formatted properly. You can then do a [git reset](https://github.com/NixOS/nixpkgs/pull/395109#discussion_r2022647042) and create new commits.
+I agree - good to understand the phases better but in this case the added complexity doesn't seem worth it.

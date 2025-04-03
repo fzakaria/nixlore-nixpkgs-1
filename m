@@ -1,15 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentimestamps-client: python specify dependencies package as arguments
-Date: Thu, 03 Apr 2025 09:03:53 +0000
-Message-ID: <395453.merged.1743671033@nixpkgs.nixlore.dev>
-In-Reply-To: <395453@nixpkgs.nixlore.dev>
-References: <395453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 87.0 -> 91.0
+Date: Thu, 03 Apr 2025 09:09:11 +0000
+Message-ID: <395529.c2774991680@nixpkgs.nixlore.dev>
+In-Reply-To: <395529@nixpkgs.nixlore.dev>
+References: <395529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395453
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395529#issuecomment-2774991680
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a70469d1ee33f2ad27ea4e0a88617bb6a54c8d02.
+> ```
+>   src = fetchFromGitea {
+>     domain = "codeberg.org";
+>     owner = "mbunkus";
+>     repo = "mkvtoolnix";
+>     tag = "release-${finalAttrs.version}";
+>     hash = "";
+>   };
+> ```
+> 
+> would be more appropriate
+> 
+> and you could change rec to finalAttrs too, while at it
+
+sure, just gimme a min

@@ -1,48 +1,40 @@
 From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] biliass: 2.2.0 -> 2.2.2
-Date: Thu, 03 Apr 2025 18:36:07 +0000
-Message-ID: <395820.patch.e79c9763368a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yutto: 2.0.2 -> 2.0.3
+Date: Thu, 03 Apr 2025 18:36:08 +0000
+Message-ID: <395820.patch.0a770aa906f4@nixpkgs.nixlore.dev>
 In-Reply-To: <395820@nixpkgs.nixlore.dev>
 References: <395820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395820/commits/e79c9763368ae5e9658e1fe83119fe171105d585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395820/commits/0a770aa906f44572febd917e447c0733c8a0629a
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/biliass/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/yu/yutto/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/biliass/default.nix b/pkgs/development/python-modules/biliass/default.nix
-index edd936983d4b..f58f280dae5e 100644
---- a/pkgs/development/python-modules/biliass/default.nix
-+++ b/pkgs/development/python-modules/biliass/default.nix
-@@ -10,14 +10,14 @@
+diff --git a/pkgs/by-name/yu/yutto/package.nix b/pkgs/by-name/yu/yutto/package.nix
+index de4afe172838..8d33084bc7cc 100644
+--- a/pkgs/by-name/yu/yutto/package.nix
++++ b/pkgs/by-name/yu/yutto/package.nix
+@@ -8,7 +8,7 @@
  
- buildPythonPackage rec {
-   pname = "biliass";
--  version = "2.2.0";
-+  version = "2.2.2";
+ python3Packages.buildPythonApplication rec {
+   pname = "yutto";
+-  version = "2.0.2";
++  version = "2.0.3";
    pyproject = true;
  
-   src = fetchFromGitHub {
+   pythonRelaxDeps = true;
+@@ -17,7 +17,7 @@ python3Packages.buildPythonApplication rec {
      owner = "yutto-dev";
      repo = "yutto";
-     tag = "biliass@${version}";
--    hash = "sha256-IrzFjjMNuD5UgdccHxIxZoeZpM1PGtVQRTWHOocnmAU=";
-+    hash = "sha256-IQokpJbUhR8FMCJcxPSDD1X1o+Lb2j1G7d/jFEsR/Eg=";
+     tag = "v${version}";
+-    hash = "sha256-msq74sGnUHkaf+e6SFYAtu9nzcXnr+PU21g2O7uR5M0=";
++    hash = "sha256-giwCLA9M1XR0neLJVfO017Q1wK34yVQpOxUzgShDJL0=";
    };
  
-   sourceRoot = "${src.name}/packages/biliass";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-       src
-       ;
-     sourceRoot = "${sourceRoot}/${cargoRoot}";
--    hash = "sha256-yR2eVsomepIh9ILon7PrAj2EBgI/vwN3JgRSR/3R1Mk=";
-+    hash = "sha256-tkHl6z0En+od//fCGJXK/p8Dz5KDOXltHrXhxHmHL6U=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+   build-system = with python3Packages; [ hatchling ];

@@ -1,237 +1,52 @@
 From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] shipwright: update darwin dependencies and use applyPatches
-Date: Thu, 03 Apr 2025 21:51:35 +0000
-Message-ID: <395867.patch.ea7859639368@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] shipwright: include git build details
+Date: Thu, 03 Apr 2025 21:51:36 +0000
+Message-ID: <395867.patch.10218c015dcd@nixpkgs.nixlore.dev>
 In-Reply-To: <395867@nixpkgs.nixlore.dev>
 References: <395867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395867/commits/ea7859639368d4f0b1f39cfa783aa137a37ee2b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395867/commits/10218c015dcdee2a1c0118f3e838ed11ca891e8a
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added Darwin deps
-    Metal.hpp, a macOS Metal C++ wrapper header library
-    apple-sdk_13 (macOS 13.0+), required by the above
-    spdlog
-
-Removed hardcoded "/build/source/*" paths, they do not work on Darwin
-    Rewritten imgui' and stormlib' using applyPatches, so they end up in
-the nix store, and we don't need to specify absolute paths
-
-Simplified postInstallPhase(few things have changed since 8.x.x)
-
-Author: Matteo Pacini <m@matteopacini.me>
+These git commands can't run in the sandbox, so populate them ourselves
 ---
- pkgs/by-name/sh/shipwright/package.nix | 120 ++++++++++++-------------
- 1 file changed, 58 insertions(+), 62 deletions(-)
+ pkgs/by-name/sh/shipwright/package.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
 diff --git a/pkgs/by-name/sh/shipwright/package.nix b/pkgs/by-name/sh/shipwright/package.nix
-index 5cbd8e1984bf..e0b49a975314 100644
+index e0b49a975314..91bc93f90f6b 100644
 --- a/pkgs/by-name/sh/shipwright/package.nix
 +++ b/pkgs/by-name/sh/shipwright/package.nix
-@@ -1,4 +1,5 @@
- {
-+  apple-sdk_13,
-   stdenv,
-   cmake,
-   lsb-release,
-@@ -6,7 +7,6 @@
-   lib,
-   fetchFromGitHub,
-   fetchurl,
--  fetchpatch,
-   copyDesktopItems,
-   makeDesktopItem,
-   python3,
-@@ -27,6 +27,8 @@
-   tinyxml-2,
-   spdlog,
-   writeTextFile,
-+  fixDarwinDylibNames,
-+  applyPatches,
-   shipwright,
- }:
- 
-@@ -41,11 +43,16 @@ let
-     hash = "sha256-rXC4akz9BaKzr/C2CryZC6RGk6+fGVG7RsQryUFUUk0=";
+@@ -119,6 +119,14 @@ stdenv.mkDerivation (finalAttrs: {
+     tag = finalAttrs.version;
+     hash = "sha256-xmRUUMjQt3CFJ0GxlUsUqmp//XTRWik3jSD4auql7Nk=";
+     fetchSubmodules = true;
++    deepClone = true;
++    postFetch = ''
++      cd $out
++      git branch --show-current > GIT_BRANCH
++      git rev-parse --short=7 HEAD > GIT_COMMIT_HASH
++      git describe --tags --abbrev=0 --exact-match HEAD > GIT_COMMIT_TAG
++      rm -rf .git
++    '';
    };
  
--  imgui' = fetchFromGitHub {
--    owner = "ocornut";
--    repo = "imgui";
--    tag = "v1.91.6-docking";
--    hash = "sha256-28wyzzwXE02W5vbEdRCw2iOF8ONkb3M3Al8XlYBvz1A=";
-+  imgui' = applyPatches {
-+    src = fetchFromGitHub {
-+      owner = "ocornut";
-+      repo = "imgui";
-+      tag = "v1.91.6-docking";
-+      hash = "sha256-28wyzzwXE02W5vbEdRCw2iOF8ONkb3M3Al8XlYBvz1A=";
-+    };
-+    patches = [
-+      "${shipwright.src}/libultraship/cmake/dependencies/patches/imgui-fixes-and-config.patch"
-+    ];
-   };
- 
-   libgfxd = fetchFromGitHub {
-@@ -76,19 +83,31 @@ let
-     hash = "sha256-xUsVponmofMsdeLsI6+kQuPg436JS3PBl00IZ5sg3Vw=";
-   };
- 
--  stormlib' = fetchFromGitHub {
--    owner = "ladislav-zezula";
--    repo = "StormLib";
--    tag = "v9.25";
--    hash = "sha256-HTi2FKzKCbRaP13XERUmHkJgw8IfKaRJvsK3+YxFFdc=";
-+  stormlib' = applyPatches {
-+    src = fetchFromGitHub {
-+      owner = "ladislav-zezula";
-+      repo = "StormLib";
-+      tag = "v9.25";
-+      hash = "sha256-HTi2FKzKCbRaP13XERUmHkJgw8IfKaRJvsK3+YxFFdc=";
-+    };
-+    patches = [
-+      "${shipwright.src}/libultraship/cmake/dependencies/patches/stormlib-optimizations.patch"
-+    ];
-   };
- 
-   thread_pool = fetchFromGitHub {
-     owner = "bshoshany";
-     repo = "thread-pool";
--    rev = "v4.1.0";
-+    tag = "v4.1.0";
-     hash = "sha256-zhRFEmPYNFLqQCfvdAaG5VBNle9Qm8FepIIIrT9sh88=";
-   };
-+
-+  metalcpp = fetchFromGitHub {
-+    owner = "briaguya-ai";
-+    repo = "single-header-metal-cpp";
-+    tag = "macOS13_iOS16";
-+    hash = "sha256-CSYIpmq478bla2xoPL/cGYKIWAeiORxyFFZr0+ixd7I";
-+  };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "shipwright";
-@@ -123,6 +142,7 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       libicns
-       darwin.sigtool
-+      fixDarwinDylibNames
-     ];
- 
-   buildInputs =
-@@ -132,28 +152,37 @@ stdenv.mkDerivation (finalAttrs: {
-       SDL2
-       SDL2_net
-       libpng
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isLinux [
--      libpulseaudio
--      zenity
-       libzip
-       nlohmann_json
-       tinyxml-2
-       spdlog
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isLinux [
-+      libpulseaudio
-+      zenity
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # Metal.hpp requires macOS 13.x min.
-+      apple-sdk_13
-     ];
- 
--  cmakeFlags = [
--    (lib.cmakeBool "BUILD_REMOTE_CONTROL" true)
--    (lib.cmakeBool "NON_PORTABLE" true)
--    (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "${placeholder "out"}/lib")
--    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_IMGUI" "/build/source/build/_deps/imgui-src")
--    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_LIBGFXD" "${libgfxd}")
--    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_PRISM" "${prism}")
--    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_STORMLIB" "/build/source/build/_deps/stormlib-src")
--    (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_THREADPOOL" "${thread_pool}")
--  ];
-+  cmakeFlags =
-+    [
-+      (lib.cmakeBool "BUILD_REMOTE_CONTROL" true)
-+      (lib.cmakeBool "NON_PORTABLE" true)
-+      (lib.cmakeFeature "CMAKE_INSTALL_PREFIX" "${placeholder "out"}/lib")
-+      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_IMGUI" "${imgui'}")
-+      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_LIBGFXD" "${libgfxd}")
-+      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_PRISM" "${prism}")
-+      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_STORMLIB" "${stormlib'}")
-+      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_THREADPOOL" "${thread_pool}")
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_METALCPP" "${metalcpp}")
-+      (lib.cmakeFeature "FETCHCONTENT_SOURCE_DIR_SPDLOG" "${spdlog}")
-+    ];
- 
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-int-conversion -Wno-implicit-int";
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-int-conversion -Wno-implicit-int -Wno-elaborated-enum-base";
- 
-   dontAddPrefix = true;
- 
-@@ -165,24 +194,7 @@ stdenv.mkDerivation (finalAttrs: {
-     cp ${stb'} ./stb/${stb'.name}
-     cp ${stb_impl} ./stb/${stb_impl.name}
-     substituteInPlace libultraship/cmake/dependencies/common.cmake \
--      --replace-fail "\''${STB_DIR}" "/build/source/stb"
--  '';
--
--  postPatch = ''
--    # use the soh patched deps when building
--
--    mkdir -p ./build/_deps/imgui-src
--    cp -R --no-preserve=mode,ownership ${imgui'}/* ./build/_deps/imgui-src
--    pushd ./build/_deps/imgui-src
--    patch -p1 < ${shipwright.src}/libultraship/cmake/dependencies/patches/imgui-fixes-and-config.patch
--    popd
--
--    mkdir -p ./build/_deps/stormlib-src
--    cp -R --no-preserve=mode,ownership ${stormlib'}/* ./build/_deps/stormlib-src
--    pushd ./build/_deps/stormlib-src
--    patch -p1 < ${shipwright.src}/libultraship/cmake/dependencies/patches/stormlib-optimizations.patch
--    popd
--
-+      --replace-fail "\''${STB_DIR}" "$(readlink -f ./stb)"
+   patches = [
+@@ -197,6 +205,13 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail "\''${STB_DIR}" "$(readlink -f ./stb)"
    '';
  
++  postPatch = ''
++    substituteInPlace soh/src/boot/build.c.in \
++    --replace-fail "@CMAKE_PROJECT_GIT_BRANCH@" "$(cat GIT_BRANCH)" \
++    --replace-fail "@CMAKE_PROJECT_GIT_COMMIT_HASH@" "$(cat GIT_COMMIT_HASH)" \
++    --replace-fail "@CMAKE_PROJECT_GIT_COMMIT_TAG@" "$(cat GIT_COMMIT_TAG)"
++  '';
++
    postBuild = ''
-@@ -215,11 +227,6 @@ stdenv.mkDerivation (finalAttrs: {
- 
-       mv $out/MacOS $out/Applications/soh.app/Contents/MacOS
- 
--      # Wrapper
--      cp $src/soh/macosx/soh-macos.sh.in $out/Applications/soh.app/Contents/MacOS/soh
--      chmod +x $out/Applications/soh.app/Contents/MacOS/soh
--      patchShebangs $out/Applications/soh.app/Contents/MacOS/soh
--
-       # "lib" contains all resources that are in "Resources" in the official bundle.
-       # We move them to the right place and symlink them back to $out/lib,
-       # as that's where the game expects them.
-@@ -231,19 +238,8 @@ stdenv.mkDerivation (finalAttrs: {
-       # Copy icons
-       cp -r ../build/macosx/soh.icns $out/Applications/soh.app/Contents/Resources/soh.icns
- 
--      # Fix executable
--      install_name_tool -change @executable_path/../Frameworks/libSDL2-2.0.0.dylib \
--                        ${SDL2}/lib/libSDL2-2.0.0.dylib \
--                        $out/Applications/soh.app/Contents/Resources/soh-macos
--      install_name_tool -change @executable_path/../Frameworks/libGLEW.2.2.0.dylib \
--                        ${glew}/lib/libGLEW.2.2.0.dylib \
--                        $out/Applications/soh.app/Contents/Resources/soh-macos
--      install_name_tool -change @executable_path/../Frameworks/libpng16.16.dylib \
--                        ${libpng}/lib/libpng16.16.dylib \
--                        $out/Applications/soh.app/Contents/Resources/soh-macos
--
-       # Codesign (ad-hoc)
--      codesign -f -s - $out/Applications/soh.app/Contents/Resources/soh-macos
-+      codesign -f -s - $out/Applications/soh.app/Contents/MacOS/soh
-     '';
- 
-   fixupPhase = lib.optionalString stdenv.hostPlatform.isLinux ''
+     cp ${gamecontrollerdb}/gamecontrollerdb.txt gamecontrollerdb.txt
+     mv ../libultraship/src/graphic/Fast3D/shaders ../soh/assets/custom

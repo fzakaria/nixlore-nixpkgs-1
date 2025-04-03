@@ -1,45 +1,79 @@
-From: "Alejo47" <Alejo47@users.noreply.github.com>
+From: "Alejo Pereyra" <alejo@alejo.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] r2modman: 3.1.50 to 3.1.57
-Date: Thu, 03 Apr 2025 04:53:26 +0000
-Message-ID: <395661@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] r2modman: 3.1.50 to 3.1.57
+Date: Thu, 03 Apr 2025 04:53:27 +0000
+Message-ID: <395661.patch.41ef74c23547@nixpkgs.nixlore.dev>
+In-Reply-To: <395661@nixpkgs.nixlore.dev>
+References: <395661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395661
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395661/commits/41ef74c23547904498b1b1c323f9ddc7c0b0569a
 X-GitHub-Login: Alejo47
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/r2/r2modman/package.nix            | 8 ++++----
+ pkgs/by-name/r2/r2modman/steam-launch-fix.patch | 8 +++-----
+ 2 files changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395661
-base-commit: 5051ae6744b993fcfab221e8bd38f8bc26f88393
+diff --git a/pkgs/by-name/r2/r2modman/package.nix b/pkgs/by-name/r2/r2modman/package.nix
+index 27f5b40a9537..ce5073e41d83 100644
+--- a/pkgs/by-name/r2/r2modman/package.nix
++++ b/pkgs/by-name/r2/r2modman/package.nix
+@@ -15,18 +15,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "r2modman";
+-  version = "3.1.50";
++  version = "3.1.57";
+ 
+   src = fetchFromGitHub {
+     owner = "ebkr";
+     repo = "r2modmanPlus";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-WmF7tH5PiaggyvP/klWwNgaLKVhIoApxDtwwLpug52A=";
++    hash = "sha256-1b24tclqXGx85BGFYL9cbthLScVWau2OmRh9YElfCLs=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-ntXZ4gRXRqiPQxdwXDsLxGdBqUV5eboy9ntTlJsz9FA=";
++    hash = "sha256-3SMvUx+TwUmOur/50HDLWt0EayY5tst4YANWIlXdiPQ=";
+   };
+ 
+   patches = [
+@@ -87,7 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+     makeWrapper '${lib.getExe electron}' "$out/bin/r2modman" \
+       --inherit-argv0 \
+       --add-flags "$out/share/r2modman" \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}"
+ 
+     runHook postInstall
+   '';
+diff --git a/pkgs/by-name/r2/r2modman/steam-launch-fix.patch b/pkgs/by-name/r2/r2modman/steam-launch-fix.patch
+index 4a52c8fdb359..acd0a2114e13 100644
+--- a/pkgs/by-name/r2/r2modman/steam-launch-fix.patch
++++ b/pkgs/by-name/r2/r2modman/steam-launch-fix.patch
+@@ -1,8 +1,6 @@
+-diff --git a/src/r2mm/launching/runners/linux/SteamGameRunner_Linux.ts b/src/r2mm/launching/runners/linux/SteamGameRunner_Linux.ts
+-index ddee0e9..fc9ffca 100644
+ --- a/src/r2mm/launching/runners/linux/SteamGameRunner_Linux.ts
+ +++ b/src/r2mm/launching/runners/linux/SteamGameRunner_Linux.ts
+-@@ -61,15 +61,9 @@ export default class SteamGameRunner_Linux extends GameRunnerProvider {
++@@ -64,15 +64,8 @@
+      async start(game: Game, args: string): Promise<void | R2Error> {
+  
+          const settings = await ManagerSettings.getSingleton(game);
+@@ -11,8 +9,8 @@ index ddee0e9..fc9ffca 100644
+ -            return steamDir;
+ -        }
+ -
+--        LoggerProvider.instance.Log(LogSeverity.INFO, `Steam directory is: ${steamDir}`);
+- 
++-        LoggerProvider.instance.Log(LogSeverity.INFO, `Steam folder is: ${steamDir}`);
++-
+          try {
+ -            const cmd = `"${steamDir}/steam.sh" -applaunch ${game.activePlatform.storeIdentifier} ${args} ${settings.getContext().gameSpecific.launchParameters}`;
+ +            const cmd = `steam -applaunch ${game.activePlatform.storeIdentifier} ${args} ${settings.getContext().gameSpecific.launchParameters}`;

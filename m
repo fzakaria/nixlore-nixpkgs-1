@@ -1,15 +1,15 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/services.mysql: add galera cluster options
-Date: Thu, 03 Apr 2025 14:36:46 +0000
-Message-ID: <388978.c2776009047@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 16:31:25 +0000
+Message-ID: <388978.c2776352445@nixpkgs.nixlore.dev>
 In-Reply-To: <388978@nixpkgs.nixlore.dev>
 References: <388978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388978#issuecomment-2776009047
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388978#issuecomment-2776352445
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How is adding a changelog entry done?
+You put an entry in `nixos/doc/manual/release-notes/rl-2505.section.md` (section Other Notable Changes, I think)

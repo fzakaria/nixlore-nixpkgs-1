@@ -1,26 +1,27 @@
-From: "Rishabh5321" <Rishabh5321@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] better-control: init at 6.11.6
-Date: Thu, 03 Apr 2025 11:28:27 +0000
-Message-ID: <395656.c2775456069@nixpkgs.nixlore.dev>
-In-Reply-To: <395656@nixpkgs.nixlore.dev>
-References: <395656@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 11:28:44 +0000
+Message-ID: <395656.rc2026805183@nixpkgs.nixlore.dev>
+In-Reply-To: <395656.patch.5ea028a8f6ac@nixpkgs.nixlore.dev>
+References: <395656@nixpkgs.nixlore.dev> <395656.patch.5ea028a8f6ac@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395656#issuecomment-2775456069
-X-GitHub-Login: Rishabh5321
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395656#discussion_r2026805183
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +    Type=Application
+> +    Name=Better Control
+> +    Comment=System control panel utility
+> +    Exec=$out/bin/better-control
+> +    Icon=better-control
+> +    Categories=Utility;System;
+> +    Terminal=false
+> +    EOF
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395656 --package better-control`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- better-control
+Use `makeDesktopItem` please.

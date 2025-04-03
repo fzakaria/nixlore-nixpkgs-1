@@ -1,43 +1,104 @@
 From: "Wroclaw" <wroclaw223@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 28/33] python3Packages.mkdocs-linkcheck: don't use pythonPackages for dependencies
-Date: Thu, 03 Apr 2025 15:25:12 +0000
-Message-ID: <395785.patch.a723d554fce7@nixpkgs.nixlore.dev>
+Subject: [PATCH 29/33] python3Packages.semgrep: don't use pythonPackages for dependencies
+Date: Thu, 03 Apr 2025 15:25:13 +0000
+Message-ID: <395785.patch.e6c6acdd0733@nixpkgs.nixlore.dev>
 In-Reply-To: <395785@nixpkgs.nixlore.dev>
 References: <395785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395785/commits/a723d554fce709a77ec776f1a236e627a41c93bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395785/commits/e6c6acdd073376ae9e1fc6dd9b16f3a7323f7acc
 X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/mkdocs-linkcheck/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/semgrep/default.nix        | 53 ++++++++++---------
+ 1 file changed, 27 insertions(+), 26 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mkdocs-linkcheck/default.nix b/pkgs/development/python-modules/mkdocs-linkcheck/default.nix
-index 7d2336f52fb4..8da7fda26f2e 100644
---- a/pkgs/development/python-modules/mkdocs-linkcheck/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-linkcheck/default.nix
-@@ -1,9 +1,10 @@
- {
-   lib,
-+  aiohttp,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/semgrep/default.nix b/pkgs/development/python-modules/semgrep/default.nix
+index 52b9d08a56bf..91abd5bea075 100644
+--- a/pkgs/development/python-modules/semgrep/default.nix
++++ b/pkgs/development/python-modules/semgrep/default.nix
+@@ -4,7 +4,6 @@
    fetchFromGitHub,
-   pythonOlder,
+   semgrep-core,
+   buildPythonPackage,
 -  pythonPackages,
-+  requests,
+ 
+   pytestCheckHook,
+   git,
+@@ -12,27 +11,32 @@
+   # python packages
+   attrs,
+   boltons,
+-  colorama,
+   click,
+   click-option-group,
++  colorama,
++  defusedxml,
++  flaky,
+   glom,
++  jsonschema,
++  opentelemetry-api,
++  opentelemetry-exporter-otlp-proto-http,
++  opentelemetry-instrumentation-requests,
++  opentelemetry-sdk,
++  packaging,
++  peewee,
++  pytest-freezegun,
++  pytest-mock,
++  pytest-snapshot,
++  python-lsp-jsonrpc,
+   requests,
+   rich,
+   ruamel-yaml,
++  tomli,
+   tqdm,
+-  packaging,
+-  jsonschema,
+-  wcmatch,
+-  peewee,
+-  defusedxml,
+-  urllib3,
++  types-freezegun,
+   typing-extensions,
+-  python-lsp-jsonrpc,
+-  tomli,
+-  opentelemetry-api,
+-  opentelemetry-sdk,
+-  opentelemetry-exporter-otlp-proto-http,
+-  opentelemetry-instrumentation-requests,
++  urllib3,
++  wcmatch,
  }:
  
- buildPythonPackage {
-@@ -20,7 +21,7 @@ buildPythonPackage {
-     hash = "sha256-z59F7zUKZKIQSiTlE6wGbGDecPMeruNgltWUYfDf8jY=";
-   };
+ # testing locally post build:
+@@ -106,18 +110,15 @@ buildPythonPackage rec {
  
--  propagatedBuildInputs = with pythonPackages; [
-+  propagatedBuildInputs = [
-     aiohttp
-     requests
-   ];
+   doCheck = true;
+ 
+-  nativeCheckInputs =
+-    [
+-      git
+-      pytestCheckHook
+-    ]
+-    ++ (with pythonPackages; [
+-      flaky
+-      pytest-snapshot
+-      pytest-mock
+-      pytest-freezegun
+-      types-freezegun
+-    ]);
++  nativeCheckInputs = [
++    git
++    pytestCheckHook
++    flaky
++    pytest-snapshot
++    pytest-mock
++    pytest-freezegun
++    types-freezegun
++  ];
+ 
+   disabledTestPaths = [
+     "tests/default/e2e"

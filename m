@@ -1,8 +1,8 @@
 From: "soopyc" <soopyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/anubis: init module
-Date: Thu, 03 Apr 2025 00:53:41 +0000
-Message-ID: <392018.closed.1743641621@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 00:53:47 +0000
+Message-ID: <392018.reopened.1743641627@nixpkgs.nixlore.dev>
 In-Reply-To: <392018@nixpkgs.nixlore.dev>
 References: <392018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

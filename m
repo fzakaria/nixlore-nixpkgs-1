@@ -1,51 +1,54 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] fittrackee: v0.9.3 -> v0.9.4
-Date: Thu, 03 Apr 2025 12:54:15 +0000
-Message-ID: <395755@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312modules.humanize: v4.12.1 -> v4.12.2
+Date: Thu, 03 Apr 2025 12:54:16 +0000
+Message-ID: <395755.patch.559dfd1013f0@nixpkgs.nixlore.dev>
+In-Reply-To: <395755@nixpkgs.nixlore.dev>
+References: <395755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395755/commits/559dfd1013f067cb1d829c7eaa0298cbb75c8e28
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fittrackee Changelog: https://github.com/SamR1/FitTrackee/releases/tag/v0.9.4
-
-required bumping python humanize
-
-Python Humanize Changelog: https://github.com/python-humanize/humanize/releases/tag/4.12.2
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+changelog: https://github.com/python-humanize/humanize/releases/tag/4.12.2
 ---
+ pkgs/development/python-modules/humanize/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395755
-base-commit: 8bc6cf8907b5f38851c7c0a7599bfa2ccf0a29eb
+diff --git a/pkgs/development/python-modules/humanize/default.nix b/pkgs/development/python-modules/humanize/default.nix
+index 7017be60e707..d9e166c9b2f9 100644
+--- a/pkgs/development/python-modules/humanize/default.nix
++++ b/pkgs/development/python-modules/humanize/default.nix
+@@ -13,7 +13,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "humanize";
+-  version = "4.12.1";
++  version = "4.12.2";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.9";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "python-humanize";
+     repo = "humanize";
+     tag = version;
+-    hash = "sha256-sj7c44KQ5jGkmans2EyAn9qMS4+GGu3hcSt7PRiTGKk=";
++    hash = "sha256-MGWjh7C9JXTwH+eLyrjU0pjcZ2+oH925eiqHgBS8198=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -31,12 +31,6 @@ buildPythonPackage rec {
+     gettext
+   ];
+ 
+-  postPatch = ''
+-    # Remove dependency on pytest-cov
+-    substituteInPlace pyproject.toml --replace-fail \
+-      '"ignore:sys.monitoring isn'"'"'t available, using default core:coverage.exceptions.CoverageWarning",' ""
+-  '';
+-
+   postBuild = ''
+     scripts/generate-translation-binaries.sh
+   '';

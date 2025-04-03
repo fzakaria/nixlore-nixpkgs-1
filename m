@@ -1,27 +1,23 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "ymstnt" <ymstnt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_Request:_beeper_3.110.1_=E2=86=92_4.0.623?=
-Date: Thu, 03 Apr 2025 05:46:15 +0000
-Message-ID: <389967.c2774556256@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 06:13:37 +0000
+Message-ID: <389967.c2774596232@nixpkgs.nixlore.dev>
 In-Reply-To: <389967@nixpkgs.nixlore.dev>
 References: <389967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389967#issuecomment-2774556256
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389967#issuecomment-2774596232
+X-GitHub-Login: ymstnt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for sharing and explaining. Yes, I did read that the desktop app was based off of the Texts.com base, that didn't fully register until now. IIRC, the version (`4.0.522`) I originally tried to build on nix actually had a renamed binary (`beepertexts`), which is probably why I just changed the `pname` altogether. Your approach makes more sense.
+> Another question - can you explain the `postExtract` script?
 > 
-> Do you know how the updater script is supposed to be used? My guess is it's a shell script that's exposed to the executable when you click "Check for updates" - is that right?
+> When you say `# disable creating a desktop file and icon in the home folder during runtime` do you mean that the appImage would actually try to create a desktop file every time?
 
-Hi! The update script is ran by a service account daily I believe. It will attempt to check for updates to the package and actually submit a PR for us for that update.
+Yes, I've found that upon running Beeper, the app itself puts stuff into the home folder, including a .desktop entry and its own icon. 
 
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates
+However, that is done poorly, has some attributes set wrong. Those still override the .desktop entry and icon created by nix, but because of those wrong attributes, your DE will ignore it, no launcher entry will show up.
 
-I explained it a little bit in another PR so I'll find the link in a moment.
-
-https://github.com/NixOS/nixpkgs/pull/361944
-
-As you noted, the URL for Beeper changed so the updater script never caught the new update. Thanks for realizing that and creating a new PR!
+I haven't checked if this behavior is still there.

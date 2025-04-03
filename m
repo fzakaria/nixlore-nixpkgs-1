@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ly: 1.0.2 -> 1.0.3
-Date: Thu, 03 Apr 2025 20:06:00 +0000
-Message-ID: <395511.merged.1743710760@nixpkgs.nixlore.dev>
-In-Reply-To: <395511@nixpkgs.nixlore.dev>
-References: <395511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arduino-ide: 2.3.4 -> 2.3.5
+Date: Thu, 03 Apr 2025 20:06:18 +0000
+Message-ID: <395503.r2741015302@nixpkgs.nixlore.dev>
+In-Reply-To: <395503@nixpkgs.nixlore.dev>
+References: <395503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395511
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395503#pullrequestreview-2741015302
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 490fd7bd79b985a3d407da4dc1feaafa79eb79d0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

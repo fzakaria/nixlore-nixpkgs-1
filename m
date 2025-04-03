@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xz: 5.6.4 -> 5.8.1
-Date: Thu, 03 Apr 2025 18:59:24 +0000
-Message-ID: <393310.c2776672573@nixpkgs.nixlore.dev>
-In-Reply-To: <393310@nixpkgs.nixlore.dev>
-References: <393310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.kanboard: migrate to runTest
+Date: Thu, 03 Apr 2025 19:04:04 +0000
+Message-ID: <393333.merged.1743707044@nixpkgs.nixlore.dev>
+In-Reply-To: <393333@nixpkgs.nixlore.dev>
+References: <393333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393310#issuecomment-2776672573
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393333
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs an update to 5.8.1.
-
-https://github.com/tukaani-project/xz/security/advisories/GHSA-6cc8-p5mm-29w2
-
- cc @leona-ya
+Merged into master as e7241d62601ceef2351aaabaeeee93a4e9f490a2.

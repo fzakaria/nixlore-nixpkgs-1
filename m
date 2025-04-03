@@ -1,33 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tanya" <tanyaarora1866@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] vscode-extensions.ms-python.isort: 2023.13.13171013 -> 2025.0.0
-Date: Thu, 03 Apr 2025 21:43:22 +0000
-Message-ID: <395864.patch.e6ee7d8b116d@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] fangfrisch 1.9.0 -> 1.9.2
+Date: Thu, 03 Apr 2025 21:43:23 +0000
+Message-ID: <395864.patch.d395872e2b89@nixpkgs.nixlore.dev>
 In-Reply-To: <395864@nixpkgs.nixlore.dev>
 References: <395864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/e6ee7d8b116d3e0ebe8bcc9cb93bad88f39e2e86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/d395872e2b8904e8061f1e7d675a4f76c9f20463
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/vscode/extensions/ms-python.isort/default.nix     | 4 ++--
+ pkgs/by-name/fa/fangfrisch/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix b/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix
-index 06b7c1dceab7..599216b831ea 100644
---- a/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/ms-python.isort/default.nix
-@@ -7,8 +7,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     publisher = "ms-python";
-     name = "isort";
--    version = "2023.13.13171013";
--    hash = "sha256-UBV9i3LPVv60+toy+kJvESAuJHRmH/uEIwjTidYUXLc=";
-+    version = "2025.0.0";
-+    hash = "sha256-nwt9Pv084jt9nWvxSXLIWu7981UGSbCgVRTrFfJA6q4=";
+diff --git a/pkgs/by-name/fa/fangfrisch/package.nix b/pkgs/by-name/fa/fangfrisch/package.nix
+index 529b57f48f16..48e1726c7518 100644
+--- a/pkgs/by-name/fa/fangfrisch/package.nix
++++ b/pkgs/by-name/fa/fangfrisch/package.nix
+@@ -4,7 +4,7 @@
+   fetchFromGitHub,
+ }:
+ let
+-  version = "1.9.0";
++  version = "1.9.2";
+ in
+ python3.pkgs.buildPythonApplication {
+   pname = "fangfrisch";
+@@ -15,7 +15,7 @@ python3.pkgs.buildPythonApplication {
+     owner = "rseichter";
+     repo = "fangfrisch";
+     tag = version;
+-    hash = "sha256-B2fVXVYzrtWMh/WjgFBOqrq8Jt+jqudbtpY/w4rJG08=";
++    hash = "sha256-8upIh9Z+ismvuKcuEe+gJ4W9NLw/Wq15zjFpy8X9yVo=";
    };
-   meta = with lib; {
-     description = "Import sorting extension for Visual Studio Code using isort";
+ 
+   nativeBuildInputs = [

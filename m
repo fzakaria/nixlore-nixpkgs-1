@@ -1,20 +1,40 @@
-From: "Alexnortung" <Alexnortung@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] session-desktop: 1.13.2 -> 1.15.2
-Date: Thu, 03 Apr 2025 11:19:05 +0000
-Message-ID: <395653.r2739487462@nixpkgs.nixlore.dev>
-In-Reply-To: <395653@nixpkgs.nixlore.dev>
-References: <395653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/codeberg-pages: init
+Date: Thu, 03 Apr 2025 11:19:59 +0000
+Message-ID: <395725.rc2026786332@nixpkgs.nixlore.dev>
+In-Reply-To: <395725.patch.1d108073d9d0@nixpkgs.nixlore.dev>
+References: <395725@nixpkgs.nixlore.dev> <395725.patch.1d108073d9d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395653#pullrequestreview-2739487462
-X-GitHub-Login: Alexnortung
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395725#discussion_r2026786332
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/codeberg-pages.nix b/nixos/modules/services/web-apps/codeberg-pages.nix
+> @@ -0,0 +1,148 @@
+> [...]
+> +        '';
+> +      };
+> +    };
+> +  };
+> +
+> +  config = mkIf cfg.enable {
+> +    systemd = {
+> +      tmpfiles.rules = [ "d '${cfg.stateDir}' 0750 ${cfg.user} ${cfg.group} - -" ];
 
-Thank you!
-Builds and runs as usual on my machine
+Please use `tmpfiles.settings` instead.
 
-Reviewed-by: Alexnortung <Alexnortung@users.noreply.github.com>
+```suggestion
+      tmpfiles.settings = {
+        "10-codeberge-pages" = {
+          ${cfg.statedir} = {
+            d = {
+              inherit (cfg) group user;
+              mode = "0750";
+            };
+          };
+        };
+      };
+```

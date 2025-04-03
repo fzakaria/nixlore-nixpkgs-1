@@ -1,17 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] persistent-evdev: fix python3Packages eval failure
+Subject: [PATCH 067/100] nixos/pocket-id: init, pocket-id: init at 0.45.0 (#381867)
 Date: Thu, 03 Apr 2025 21:43:14 +0000
-Message-ID: <395844.r2741236551@nixpkgs.nixlore.dev>
-In-Reply-To: <395844@nixpkgs.nixlore.dev>
-References: <395844@nixpkgs.nixlore.dev>
+Message-ID: <395864.patch.f3cfb1c5ff24@nixpkgs.nixlore.dev>
+In-Reply-To: <395864@nixpkgs.nixlore.dev>
+References: <395864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395844#pullrequestreview-2741236551
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/f3cfb1c5ff2405d33224e79c49bea44d13f8be62
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+[nixlore: commit f3cfb1c5ff2405d33224e79c49bea44d13f8be62 is a merge and has no patch of its own.]

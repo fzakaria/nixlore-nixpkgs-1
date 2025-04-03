@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "quasipedia" <quasipedia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] metabase: 0.52.8 -> 0.54.1, migrate to by-name, format
-Date: Thu, 03 Apr 2025 14:17:50 +0000
-Message-ID: <389311.c2775947925@nixpkgs.nixlore.dev>
-In-Reply-To: <389311@nixpkgs.nixlore.dev>
-References: <389311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: init at 0.10.9-unstable-2025-03-11
+Date: Thu, 03 Apr 2025 20:16:06 +0000
+Message-ID: <389363.c2776823119@nixpkgs.nixlore.dev>
+In-Reply-To: <389363@nixpkgs.nixlore.dev>
+References: <389363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389311#issuecomment-2775947925
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389363#issuecomment-2776823119
+X-GitHub-Login: quasipedia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Sorry for the noob question... I was following this issue and I would have expected that on merge, the `logseq` package would have become available on the `unstable` channel... but it hasn't happened.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5348
+Where can I read about the workflow from package request to package availability?

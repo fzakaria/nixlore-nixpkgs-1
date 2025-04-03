@@ -1,42 +1,31 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.lightning-utilities: 0.14.2 -> 0.14.3
-Date: Thu, 03 Apr 2025 20:24:06 +0000
-Message-ID: <395846.patch.c990c34610f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.finetuning-scheduler: allow networking in darwin sandbox
+Date: Thu, 03 Apr 2025 20:24:07 +0000
+Message-ID: <395846.patch.e0d1ba392759@nixpkgs.nixlore.dev>
 In-Reply-To: <395846@nixpkgs.nixlore.dev>
 References: <395846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395846/commits/c990c34610f0c1b144cec7c97749f102128a22f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395846/commits/e0d1ba3927594447f2949d0d3c19d465c4ca9ff3
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Lightning-AI/utilities/compare/refs/tags/v0.14.2...v0.14.3
-
-Changelog: https://github.com/Lightning-AI/utilities/releases/tag/v0.14.3
 ---
- .../python-modules/lightning-utilities/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/finetuning-scheduler/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/lightning-utilities/default.nix b/pkgs/development/python-modules/lightning-utilities/default.nix
-index 53e3fce11053..3b854baab5e7 100644
---- a/pkgs/development/python-modules/lightning-utilities/default.nix
-+++ b/pkgs/development/python-modules/lightning-utilities/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/finetuning-scheduler/default.nix b/pkgs/development/python-modules/finetuning-scheduler/default.nix
+index 3f98b37ed0b2..7ed20b6d9aa0 100644
+--- a/pkgs/development/python-modules/finetuning-scheduler/default.nix
++++ b/pkgs/development/python-modules/finetuning-scheduler/default.nix
+@@ -73,6 +73,8 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "lightning-utilities";
--  version = "0.14.2";
-+  version = "0.14.3";
-   pyproject = true;
+   pythonImportsCheck = [ "finetuning_scheduler" ];
  
-   src = fetchFromGitHub {
-     owner = "Lightning-AI";
-     repo = "utilities";
-     tag = "v${version}";
--    hash = "sha256-erjDDK7XJrq4Ast/RgQhEDQfDplUGMhWt4kakEzi8z8=";
-+    hash = "sha256-MI2dhcxYZJw+EMO05m+W/yE5UlNBB2AHltb0XDamxMc=";
-   };
- 
-   postPatch = ''
++  __darwinAllowLocalNetworking = true;
++
+   meta = {
+     description = "PyTorch Lightning extension for foundation model experimentation with flexible fine-tuning schedules";
+     homepage = "https://finetuning-scheduler.readthedocs.io";

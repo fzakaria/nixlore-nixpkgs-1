@@ -1,31 +1,20 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.rustaceanvim: 6.0.0 -> 6.0.1
-Date: Thu, 03 Apr 2025 23:00:11 +0000
-Message-ID: <395879.c2777173239@nixpkgs.nixlore.dev>
-In-Reply-To: <395879@nixpkgs.nixlore.dev>
-References: <395879@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] inv-sig-helper: 0-unstable-2025-03-27 -> 0-unstable-2025-04-03
+Date: Thu, 03 Apr 2025 23:00:23 +0000
+Message-ID: <395880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395879#issuecomment-2777173239
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395880
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #395818.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395879`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- lua51Packages.rustaceanvim
-- luaPackages.rustaceanvim (lua52Packages.rustaceanvim)
-- lua53Packages.rustaceanvim
-- lua54Packages.rustaceanvim
-- luajitPackages.rustaceanvim
-- vimPlugins.rustaceanvim
+GitHub: https://github.com/NixOS/nixpkgs/pull/395880
+base-commit: bdb91860de2f719b57eef819b5617762f7120c70

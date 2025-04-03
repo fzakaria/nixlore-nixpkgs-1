@@ -1,40 +1,30 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] projectm-sdl-cpp: fix missing libGL and libX11
-Date: Thu, 03 Apr 2025 07:01:58 +0000
-Message-ID: <395680.patch.741fd25763f1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fteqw: fix missing libGL
+Date: Thu, 03 Apr 2025 07:01:59 +0000
+Message-ID: <395680.patch.1a9fbf997c6a@nixpkgs.nixlore.dev>
 In-Reply-To: <395680@nixpkgs.nixlore.dev>
 References: <395680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395680/commits/741fd25763f110c0d5a68f71fa5919f2d096115f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395680/commits/1a9fbf997c6a50b1204ebe0529b88b07389da72f
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/projectm-sdl-cpp/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/games/fteqw/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-index 26d3ce9e1c88..e7d9679e20cc 100644
---- a/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-+++ b/pkgs/by-name/pr/projectm-sdl-cpp/package.nix
-@@ -4,6 +4,8 @@
-   fetchFromGitHub,
-   cmake,
-   libprojectm,
-+  libGL,
-+  libX11,
-   poco,
-   utf8proc,
-   SDL2,
-@@ -43,6 +45,8 @@ stdenv.mkDerivation {
-     libprojectm
-     poco
-     utf8proc
-+    libGL
-+    libX11
-     SDL2
-   ];
- 
+diff --git a/pkgs/games/fteqw/default.nix b/pkgs/games/fteqw/default.nix
+index c99c4b28bee5..c6b959e61e65 100644
+--- a/pkgs/games/fteqw/default.nix
++++ b/pkgs/games/fteqw/default.nix
+@@ -36,6 +36,7 @@
+         libmad
+         SDL2
+         SDL2_mixer
++        libGL
+         libpng
+         alsa-lib
+         gnutls

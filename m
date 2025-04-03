@@ -1,47 +1,66 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/security: init lsm option
-Date: Thu, 03 Apr 2025 20:47:32 +0000
-Message-ID: <395855@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/security: init lsm option
+Date: Thu, 03 Apr 2025 20:47:33 +0000
+Message-ID: <395855.patch.b8402295a4cb@nixpkgs.nixlore.dev>
+In-Reply-To: <395855@nixpkgs.nixlore.dev>
+References: <395855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395855
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395855/commits/b8402295a4cb2ce9faf688dc09bff94887373fe8
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This adds a `security.lsm` option, this is useful for managing many LSMs at the same time. Eventually, I hope to add an option so the LSMs list would either go into the boot parameters or inside kernel as a patch. Just for now, this is a boot parameter.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix      |  1 +
+ nixos/modules/security/default.nix | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 nixos/modules/security/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395855
-base-commit: 3e25744694e97205bc63cb1ca499aaae39e3b708
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 0a23a0d0d653..00ffbcd6dfb1 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -366,6 +366,7 @@
+   ./security/auditd.nix
+   ./security/ca.nix
+   ./security/chromium-suid-sandbox.nix
++  ./security/default.nix
+   ./security/dhparams.nix
+   ./security/doas.nix
+   ./security/duosec.nix
+diff --git a/nixos/modules/security/default.nix b/nixos/modules/security/default.nix
+new file mode 100644
+index 000000000000..c8baad1a3dd9
+--- /dev/null
++++ b/nixos/modules/security/default.nix
+@@ -0,0 +1,28 @@
++{ config, lib, ... }:
++let
++  cfg = config.security;
++in
++{
++  options = {
++    security.lsm = lib.mkOption {
++      type = lib.types.uniq (lib.types.listOf lib.types.str);
++      default = [ ];
++      description = ''
++        A list of the LSMs to initialize in order.
++      '';
++    };
++  };
++
++  config = lib.mkIf (lib.lists.length cfg.lsm > 0) {
++    assertions = [
++      {
++        assertion = builtins.length (lib.filter (lib.hasPrefix "security=") config.boot.kernelParams) == 0;
++        message = "security parameter in boot.kernelParams cannot be used when security.lsm is used";
++      }
++    ];
++
++    boot.kernelParams = [
++      "lsm=${lib.concatStringsSep "," cfg.lsm}"
++    ];
++  };
++}

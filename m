@@ -1,30 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.skrl: add changelog
-Date: Thu, 03 Apr 2025 11:56:18 +0000
-Message-ID: <395738.patch.4c4e9dee4540@nixpkgs.nixlore.dev>
-In-Reply-To: <395738@nixpkgs.nixlore.dev>
-References: <395738@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_rustc_1.85_=E2=86=92_1.86?=
+Date: Thu, 03 Apr 2025 11:56:36 +0000
+Message-ID: <395722.c2775520785@nixpkgs.nixlore.dev>
+In-Reply-To: <395722@nixpkgs.nixlore.dev>
+References: <395722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395738/commits/4c4e9dee4540307a296a99f79fa48c726408b377
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395722#issuecomment-2775520785
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/skrl/default.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/python-modules/skrl/default.nix b/pkgs/development/python-modules/skrl/default.nix
-index 349b25aa8d96..49ccd8740f92 100644
---- a/pkgs/development/python-modules/skrl/default.nix
-+++ b/pkgs/development/python-modules/skrl/default.nix
-@@ -63,6 +63,7 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Reinforcement learning library using PyTorch focusing on readability and simplicity";
-+    changelog = "https://github.com/Toni-SM/skrl/releases/tag/${version}";
-     homepage = "https://skrl.readthedocs.io";
-     license = licenses.mit;
-     maintainers = with maintainers; [ bcdarwin ];
+resolved by https://github.com/NixOS/nixpkgs/pull/395734

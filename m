@@ -1,51 +1,33 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] javascript-typescript-langserver: remove broken symlinks
-Date: Thu, 03 Apr 2025 16:11:57 +0000
-Message-ID: <395792@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] javascript-typescript-langserver: remove broken symlinks
+Date: Thu, 03 Apr 2025 16:11:58 +0000
+Message-ID: <395792.patch.0a07e91eaa74@nixpkgs.nixlore.dev>
+In-Reply-To: <395792@nixpkgs.nixlore.dev>
+References: <395792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395792
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395792/commits/0a07e91eaa74aa123965d319f6be75d76d07c096
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://hydra.nixos.org/build/293017992/nixlog/1
-
-Although I'm not sure if it's worth keeping the package as the upstream has been archived and isn't maintained for almost 5 years.
-
-There is an official LSP for typescript and we have it packaged [typescript-language-server](https://search.nixos.org/packages?channel=unstable&show=typescript-language-server&from=0&size=50&sort=relevance&type=packages&query=typescript-language-server)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ja/javascript-typescript-langserver/package.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395792
-base-commit: 145788209964395ae1fbe63a099ecdc6a22da683
+diff --git a/pkgs/by-name/ja/javascript-typescript-langserver/package.nix b/pkgs/by-name/ja/javascript-typescript-langserver/package.nix
+index 46d6136d49ee..a68a6761872d 100644
+--- a/pkgs/by-name/ja/javascript-typescript-langserver/package.nix
++++ b/pkgs/by-name/ja/javascript-typescript-langserver/package.nix
+@@ -17,6 +17,10 @@ buildNpmPackage rec {
+ 
+   npmDepsHash = "sha256-nHGTi1aH9YY01dzBeNyUEUEswrdjZPWaoycDVZZmIAA=";
+ 
++  postInstall = ''
++    find $out/lib/node_modules -xtype l -delete
++  '';
++
+   meta = {
+     description = "JavaScript and TypeScript code intelligence through the Language Server Protocol";
+     homepage = "https://github.com/sourcegraph/javascript-typescript-langserver";

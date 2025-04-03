@@ -1,80 +1,88 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pythonPackages.sphinx-reredirects: init at 0.1.6
-Date: Thu, 03 Apr 2025 13:43:33 +0000
-Message-ID: <395767.patch.9d55c960ba2c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pythonPackages.pyspelling: init at 2.10
+Date: Thu, 03 Apr 2025 13:43:34 +0000
+Message-ID: <395767.patch.e06dd5475e7b@nixpkgs.nixlore.dev>
 In-Reply-To: <395767@nixpkgs.nixlore.dev>
 References: <395767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395767/commits/9d55c960ba2c44941d18d0b6815987667b492fad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395767/commits/e06dd5475e7bd5ea408a5797b9a21311e569a7e7
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sphinx-reredirects/default.nix            | 41 +++++++++++++++++++
+ .../python-modules/pyspelling/default.nix     | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/sphinx-reredirects/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyspelling/default.nix
 
-diff --git a/pkgs/development/python-modules/sphinx-reredirects/default.nix b/pkgs/development/python-modules/sphinx-reredirects/default.nix
+diff --git a/pkgs/development/python-modules/pyspelling/default.nix b/pkgs/development/python-modules/pyspelling/default.nix
 new file mode 100644
-index 000000000000..8fc57ab6d1f0
+index 000000000000..78b5871c07b1
 --- /dev/null
-+++ b/pkgs/development/python-modules/sphinx-reredirects/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/pyspelling/default.nix
+@@ -0,0 +1,49 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
-+  setuptools,
-+  sphinx,
++  hatchling,
++  beautifulsoup4,
++  html5lib,
++  lxml,
++  markdown,
++  pyyaml,
++  soupsieve,
++  wcmatch,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sphinx-reredirects";
-+  version = "0.1.6";
++  pname = "pyspelling";
++  version = "2.10";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    pname = "sphinx_reredirects";
-+    inherit version;
-+    hash = "sha256-xJHLpUX2e+lpdQhyeBjYYmYmNmJFrmRFb+KfN+m76mQ=";
++    inherit pname version;
++    hash = "sha256-rNZxM8G3zs1BDj1EieYfLksfC2rPGubEjCQPuyFynDc=";
 +  };
 +
 +  build-system = [
-+    setuptools
++    hatchling
 +  ];
 +
 +  dependencies = [
-+    sphinx
++    beautifulsoup4
++    html5lib
++    lxml
++    markdown
++    pyyaml
++    soupsieve
++    wcmatch
 +  ];
 +
 +  pythonImportsCheck = [
-+    "sphinx_reredirects"
++    "pyspelling"
 +  ];
 +
 +  meta = {
-+    description = "Handles redirects for moved pages in Sphinx documentation projects";
-+    homepage = "https://pypi.org/project/sphinx-reredirects";
-+    license = with lib.licenses; [
-+      bsd3
-+      mit
-+    ];
++    description = "Spell checker";
++    homepage = "https://pypi.org/project/pyspelling";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d7ac01cb0adf..d638ae3aba7b 100644
+index d638ae3aba7b..18b328e3f7c8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -16171,6 +16171,8 @@ self: super: with self; {
+@@ -13326,6 +13326,8 @@ self: super: with self; {
  
-   sphinx-pytest = callPackage ../development/python-modules/sphinx-pytest { };
+   pyspellchecker = callPackage ../development/python-modules/pyspellchecker { };
  
-+  sphinx-reredirects = callPackage ../development/python-modules/sphinx-reredirects { };
++  pyspelling = callPackage ../development/python-modules/pyspelling { };
 +
-   sphinx-rtd-dark-mode = callPackage ../development/python-modules/sphinx-rtd-dark-mode { };
+   pyspf = callPackage ../development/python-modules/pyspf { };
  
-   sphinx-rtd-theme = callPackage ../development/python-modules/sphinx-rtd-theme { };
+   pyspice = callPackage ../development/python-modules/pyspice { };

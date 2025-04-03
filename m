@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "anpin" <anpin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hexxy: 0-unstable-2024-09-29 -> 0.1.1
-Date: Thu, 03 Apr 2025 11:21:20 +0000
-Message-ID: <393867.merged.1743679280@nixpkgs.nixlore.dev>
-In-Reply-To: <393867@nixpkgs.nixlore.dev>
-References: <393867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codeium: 1.42.3 -> 1.42.4
+Date: Thu, 03 Apr 2025 11:22:23 +0000
+Message-ID: <393628.c2775441081@nixpkgs.nixlore.dev>
+In-Reply-To: <393628@nixpkgs.nixlore.dev>
+References: <393628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393867
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393628#issuecomment-2775441081
+X-GitHub-Login: anpin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as acb6b253f13964afac73ee683f34422744f41d66.
+@NixOS/nixpkgs-merge-bot merge

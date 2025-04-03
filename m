@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: fix reproducibility issues
-Date: Thu, 03 Apr 2025 07:04:17 +0000
-Message-ID: <393724.c2774682870@nixpkgs.nixlore.dev>
-In-Reply-To: <393724@nixpkgs.nixlore.dev>
-References: <393724@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gappa:_1.4.0_=E2=86=92_1.6.0?=
+Date: Thu, 03 Apr 2025 07:07:33 +0000
+Message-ID: <393636.merged.1743664053@nixpkgs.nixlore.dev>
+In-Reply-To: <393636@nixpkgs.nixlore.dev>
+References: <393636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393724#issuecomment-2774682870
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393636
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Seems like you need to override the version or we’ll need to revert this.
-
-I'll follow up
+Merged into master as 52fb9fdcf08726630284310461f2517e4ecee830.

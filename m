@@ -1,50 +1,46 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] pythonPackages.canonical-sphinx-extensions: init at 0.0.27
-Date: Thu, 03 Apr 2025 13:43:32 +0000
-Message-ID: <395767.patch.08fdacb5a7e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pythonPackages.sphinx-reredirects: init at 0.1.6
+Date: Thu, 03 Apr 2025 13:43:33 +0000
+Message-ID: <395767.patch.9d55c960ba2c@nixpkgs.nixlore.dev>
 In-Reply-To: <395767@nixpkgs.nixlore.dev>
 References: <395767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395767/commits/08fdacb5a7e9c1eb320c58a9b812d8cb7086cd4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395767/commits/9d55c960ba2c44941d18d0b6815987667b492fad
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../canonical-sphinx-extensions/default.nix   | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  4 ++
- 2 files changed, 48 insertions(+)
- create mode 100644 pkgs/development/python-modules/canonical-sphinx-extensions/default.nix
+ .../sphinx-reredirects/default.nix            | 41 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 43 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-reredirects/default.nix
 
-diff --git a/pkgs/development/python-modules/canonical-sphinx-extensions/default.nix b/pkgs/development/python-modules/canonical-sphinx-extensions/default.nix
+diff --git a/pkgs/development/python-modules/sphinx-reredirects/default.nix b/pkgs/development/python-modules/sphinx-reredirects/default.nix
 new file mode 100644
-index 000000000000..1ad27acb2833
+index 000000000000..8fc57ab6d1f0
 --- /dev/null
-+++ b/pkgs/development/python-modules/canonical-sphinx-extensions/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/development/python-modules/sphinx-reredirects/default.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  setuptools,
-+  beautifulsoup4,
-+  docutils,
-+  gitpython,
-+  requests,
 +  sphinx,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "canonical-sphinx-extensions";
-+  version = "0.0.27";
++  pname = "sphinx-reredirects";
++  version = "0.1.6";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    pname = "canonical_sphinx_extensions";
++    pname = "sphinx_reredirects";
 +    inherit version;
-+    hash = "sha256-ZorSmn+PAVS8xO7X3zk6u3W7pn3JB9w0PhFAXzv6l78=";
++    hash = "sha256-xJHLpUX2e+lpdQhyeBjYYmYmNmJFrmRFb+KfN+m76mQ=";
 +  };
 +
 +  build-system = [
@@ -52,34 +48,33 @@ index 000000000000..1ad27acb2833
 +  ];
 +
 +  dependencies = [
-+    beautifulsoup4
-+    docutils
-+    gitpython
-+    requests
 +    sphinx
 +  ];
 +
-+  doCheck = false;
++  pythonImportsCheck = [
++    "sphinx_reredirects"
++  ];
 +
 +  meta = {
-+    description = "A collection of Sphinx extensions used by Canonical documentation";
-+    homepage = "https://pypi.org/project/canonical-sphinx-extensions";
-+    license = lib.licenses.asl20;
++    description = "Handles redirects for moved pages in Sphinx documentation projects";
++    homepage = "https://pypi.org/project/sphinx-reredirects";
++    license = with lib.licenses; [
++      bsd3
++      mit
++    ];
 +    maintainers = with lib.maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6d1b37581114..d7ac01cb0adf 100644
+index d7ac01cb0adf..d638ae3aba7b 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2192,6 +2192,10 @@ self: super: with self; {
+@@ -16171,6 +16171,8 @@ self: super: with self; {
  
-   canmatrix = callPackage ../development/python-modules/canmatrix { };
+   sphinx-pytest = callPackage ../development/python-modules/sphinx-pytest { };
  
-+  canonical-sphinx-extensions =
-+    callPackage ../development/python-modules/canonical-sphinx-extensions
-+      { };
++  sphinx-reredirects = callPackage ../development/python-modules/sphinx-reredirects { };
 +
-   canonicaljson = callPackage ../development/python-modules/canonicaljson { };
+   sphinx-rtd-dark-mode = callPackage ../development/python-modules/sphinx-rtd-dark-mode { };
  
-   canopen = callPackage ../development/python-modules/canopen { };
+   sphinx-rtd-theme = callPackage ../development/python-modules/sphinx-rtd-theme { };

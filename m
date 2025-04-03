@@ -1,43 +1,40 @@
-From: "K900" <me@0upti.me>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] nodejs_18: hack to fix build
-Date: Thu, 03 Apr 2025 21:35:59 +0000
-Message-ID: <395862.patch.68d28ae1bbe6@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] python313Packages.python-tado: 0.18.9 -> 0.18.11
+Date: Thu, 03 Apr 2025 21:36:00 +0000
+Message-ID: <395862.patch.10db1344c6a0@nixpkgs.nixlore.dev>
 In-Reply-To: <395862@nixpkgs.nixlore.dev>
 References: <395862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/68d28ae1bbe6bbce4f1513a3753c4297aa03f3c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/10db1344c6a08a88f069c747d03c45d02be8350c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It should be dropped soon.
+https://github.com/wmalgadey/PyTado/releases/tag/0.18.11
 ---
- pkgs/development/web/nodejs/nodejs.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/python-tado/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
-index e98021bb7e91..6155ce4d4f9d 100644
---- a/pkgs/development/web/nodejs/nodejs.nix
-+++ b/pkgs/development/web/nodejs/nodejs.nix
-@@ -442,9 +442,18 @@ let
-         ];
+diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
+index 42ebdadce993..09f820832cac 100644
+--- a/pkgs/development/python-modules/python-tado/default.nix
++++ b/pkgs/development/python-modules/python-tado/default.nix
+@@ -12,14 +12,14 @@
  
-       postInstall =
-+        let
-+          # nodejs_18 does not have node_js2c, and we don't want to rebuild the other ones
-+          # FIXME: fix this cleanly in staging
-+          tools =
-+            if majorVersion == "18" then
-+              "{bytecode_builtins_list_generator,mksnapshot,torque,gen-regexp-special-case}"
-+            else
-+              "{bytecode_builtins_list_generator,mksnapshot,torque,node_js2c,gen-regexp-special-case}";
-+        in
-         lib.optionalString (stdenv.hostPlatform == stdenv.buildPlatform) ''
-           mkdir -p $dev/bin
--          cp out/Release/{bytecode_builtins_list_generator,mksnapshot,torque,node_js2c,gen-regexp-special-case} $dev/bin
-+          cp out/Release/${tools} $dev/bin
-         ''
-         + ''
+ buildPythonPackage rec {
+   pname = "python-tado";
+-  version = "0.18.9";
++  version = "0.18.11";
+   pyproject = true;
  
+   src = fetchFromGitHub {
+     owner = "wmalgadey";
+     repo = "PyTado";
+     tag = version;
+-    hash = "sha256-zGz3ySD+7zkHY/+IS2Kfrp9Y64It+rrEF7ImwbZG7ks=";
++    hash = "sha256-99qUwTcDWkiP4vqiCHI5ukY/KoEtuefietOyvJdowaE=";
+   };
+ 
+   build-system = [ setuptools ];

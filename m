@@ -1,47 +1,68 @@
-From: "wrbbz" <wrbbz@users.noreply.github.com>
+From: "Arsenii Zorin" <me@wrb.bz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudflared: 2025.2.1 -> 2025.4.0
-Date: Thu, 03 Apr 2025 09:39:55 +0000
-Message-ID: <395713@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudflared: 2025.2.1 -> 2025.4.0
+Date: Thu, 03 Apr 2025 09:39:56 +0000
+Message-ID: <395713.patch.cf1af042a660@nixpkgs.nixlore.dev>
+In-Reply-To: <395713@nixpkgs.nixlore.dev>
+References: <395713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395713/commits/cf1af042a660fe1311403eddf5ed01e50037f44f
 X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cloudflare/cloudflared/compare/2025.2.1...2025.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/cloudflared/default.nix        | 24 +++----------------
+ 1 file changed, 3 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395713
-base-commit: 22db21828f12c5f11e54aa6ed874f794efae2b8d
+diff --git a/pkgs/applications/networking/cloudflared/default.nix b/pkgs/applications/networking/cloudflared/default.nix
+index 1449e5040fd4..6099d7ac2d46 100644
+--- a/pkgs/applications/networking/cloudflared/default.nix
++++ b/pkgs/applications/networking/cloudflared/default.nix
+@@ -7,31 +7,15 @@
+   gitUpdater,
+ }:
+ 
+-let
+-  # https://github.com/cloudflare/cloudflared/issues/1151#issuecomment-1888819250
+-  # buildGoModule = buildGoModule.override {
+-  #   go = buildPackages.go_1_22.overrideAttrs {
+-  #     pname = "cloudflare-go";
+-  #     version = "1.22.2-devel-cf";
+-  #     src = fetchFromGitHub {
+-  #       owner = "cloudflare";
+-  #       repo = "go";
+-  #       rev = "ec0a014545f180b0c74dfd687698657a9e86e310";
+-  #       sha256 = "sha256-oQQ9Jyh8TphZSCaHqaugTL7v0aeZjyOdVACz86I2KvU=";
+-  #     };
+-  #   };
+-  # };
+-in
+-
+ buildGoModule rec {
+   pname = "cloudflared";
+-  version = "2025.2.1";
++  version = "2025.4.0";
+ 
+   src = fetchFromGitHub {
+     owner = "cloudflare";
+     repo = "cloudflared";
+     tag = version;
+-    hash = "sha256-RiHEUs1I9ErYBQF28la6kqU3BW968PVT+K7uGUVr6Ec=";
++    hash = "sha256-PKF7wP/ueLLhV8k3nMUm/c5fkg+7CwRf1oLnx0qbcA0=";
+   };
+ 
+   vendorHash = null;
+@@ -105,10 +89,8 @@ buildGoModule rec {
+       thoughtpolice
+       piperswe
+       qjoly
++      wrbbz
+     ];
+     mainProgram = "cloudflared";
+-    # cloudflared requires a fork of go 1.22 to build (see override above),
+-    # but go 1.22 is EOL and the toolchain has been removed from nixpkgs.
+-    broken = true;
+   };
+ }

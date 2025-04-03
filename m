@@ -1,19 +1,15 @@
-From: "rafaeloledo" <rafaeloledo@users.noreply.github.com>
+From: "lromor" <lromor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: After 24.05 upgrade Google chrome and electron based apps loose microphone after some time
-Date: Sun, 30 Mar 2025 01:29:03 +0000
-Message-ID: <319095.c2764329374@nixpkgs.nixlore.dev>
-In-Reply-To: <319095@nixpkgs.nixlore.dev>
-References: <319095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add usrBinEnv setup hook for running scripts with `#!/usr/bin/env` shebang during build without patching them
+Date: Thu, 03 Apr 2025 15:16:41 +0000
+Message-ID: <319420.c2776143851@nixpkgs.nixlore.dev>
+In-Reply-To: <319420@nixpkgs.nixlore.dev>
+References: <319420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/319095#issuecomment-2764329374
-X-GitHub-Login: rafaeloledo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319420#issuecomment-2776143851
+X-GitHub-Login: lromor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-24.05 EOL channel, suggest you using a more recent nixpkgs branch
-
-i've recently faced some bugs with Hyprland on 24.11, if i'm using stable versions some features may break and don't get any fix updates
-
-may it apply for your use case too
+Would it be a possibility to add to the sandbox environment the usual `/use/bin/env` path at a nix level?

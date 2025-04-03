@@ -1,15 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] android-studio-tools: 11076708 -> 13114758
-Date: Wed, 02 Apr 2025 22:51:44 +0000
-Message-ID: <393870.c2773905275@nixpkgs.nixlore.dev>
-In-Reply-To: <393870@nixpkgs.nixlore.dev>
-References: <393870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: fix reproducibility issues
+Date: Thu, 03 Apr 2025 02:14:04 +0000
+Message-ID: <393724.c2774150336@nixpkgs.nixlore.dev>
+In-Reply-To: <393724@nixpkgs.nixlore.dev>
+References: <393724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393870#issuecomment-2773905275
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393724#issuecomment-2774150336
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Getting this on `staging` which breaks stuff that conditions on the version:
+
+```c
+#define JEMALLOC_VERSION "0.0.0-0-g000000missing_version_try_git_fetch_tags"
+#define JEMALLOC_VERSION_MAJOR 0
+#define JEMALLOC_VERSION_MINOR 0
+#define JEMALLOC_VERSION_BUGFIX 0
+#define JEMALLOC_VERSION_NREV 0
+#define JEMALLOC_VERSION_GID "000000missin"
+#define JEMALLOC_VERSION_GID_IDENT 000000missin
+```
+
+Seems like you need to override the version or we’ll need to revert this.

@@ -1,15 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] mattermost: 9.11.11 -> 10.5.2; use formats.json; squash systemd-tmpfiles warning
-Date: Wed, 02 Apr 2025 17:14:50 +0000
-Message-ID: <376838.c2773224692@nixpkgs.nixlore.dev>
-In-Reply-To: <376838@nixpkgs.nixlore.dev>
-References: <376838@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_python3.pkgs.dataclass-wizard:_0.22.2_=E2=86=92?= =?utf-8?q?_0.35.0?=
+Date: Thu, 03 Apr 2025 13:15:22 +0000
+Message-ID: <376785.c2775754521@nixpkgs.nixlore.dev>
+In-Reply-To: <376785@nixpkgs.nixlore.dev>
+References: <376785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376838#issuecomment-2773224692
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376785#issuecomment-2775754521
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Strange. I get successful nixpkgs-review builds on the community aarch64 builder and my personal EPYC 4 machine, but a failed ofborg build involving MariaDB.
+Hi @codifryed !  Apologies for taking so long to get back to this, I've been quite ill the last months  :grimacing: 
+
+I fixed the `nixfmt` issue, feel free to (re)review.

@@ -1,15 +1,15 @@
-From: "llakala" <llakala@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Thu, 03 Apr 2025 04:53:42 +0000
-Message-ID: <391520.c2774490871@nixpkgs.nixlore.dev>
-In-Reply-To: <391520@nixpkgs.nixlore.dev>
-References: <391520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] authentik,authentik.outposts.{ldap,radius,proxy}: 2025.2.1 -> 2025.2.3
+Date: Thu, 03 Apr 2025 10:30:57 +0000
+Message-ID: <391292.c2775273980@nixpkgs.nixlore.dev>
+In-Reply-To: <391292@nixpkgs.nixlore.dev>
+References: <391292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#issuecomment-2774490871
-X-GitHub-Login: llakala
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391292#issuecomment-2775273980
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this is heading into staging, it might be good to try to get some fixes in before the next cycle for some of the more prolific grammars - I see `tree-sitter-nix` is listed as broken, for example. Not in this PR, obviously, but ideally we can prevent some of these breakages from making it to `nixos-unstable`.
+@FliegendeWurst or @wegank could you merge this? I do not have commit access

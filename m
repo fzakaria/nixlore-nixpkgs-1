@@ -1,17 +1,27 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/freenet: refactor, migrate to runTest
-Date: Thu, 03 Apr 2025 14:41:04 +0000
-Message-ID: <391886.r2740150205@nixpkgs.nixlore.dev>
-In-Reply-To: <391886@nixpkgs.nixlore.dev>
-References: <391886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yandex-disk: fix missing libstdc++.so.6
+Date: Thu, 03 Apr 2025 14:42:33 +0000
+Message-ID: <391887.rc2027163217@nixpkgs.nixlore.dev>
+In-Reply-To: <391887.rc2027112455@nixpkgs.nixlore.dev>
+References: <391887@nixpkgs.nixlore.dev> <391887.rc2027112455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391886#pullrequestreview-2740150205
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391887#discussion_r2027163217
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ya/yandex-disk/package.nix b/pkgs/by-name/ya/yandex-disk/package.nix
+> @@ -10,21 +10,20 @@
+> [...]
+> -        gcclib = "${lib.getLib stdenv.cc.cc}/lib";
+> -        sha256 = "sha256-28dmdnJf+qh9r3F0quwlYXB/UqcOzcHzuzFq8vt2bf0=";
+> -        webarchive = "20220519080430";
+> -      };
+> +
+> +  p = if stdenv.hostPlatform.is64bit then {
+> +      arch = "x86_64";
+> +      gcclib = "${lib.getLib stdenv.cc.cc}/lib";
 
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Thank you, you can call me Johnny-come-lately now.

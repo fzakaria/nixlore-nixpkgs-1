@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "flacks" <flacks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.lldb: refactor
-Date: Thu, 03 Apr 2025 14:46:51 +0000
-Message-ID: <394788.c2776041062@nixpkgs.nixlore.dev>
-In-Reply-To: <394788@nixpkgs.nixlore.dev>
-References: <394788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deskflow: 1.20.1 -> 1.21.2
+Date: Thu, 03 Apr 2025 15:25:42 +0000
+Message-ID: <394769.c2776170815@nixpkgs.nixlore.dev>
+In-Reply-To: <394769@nixpkgs.nixlore.dev>
+References: <394769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394788#issuecomment-2776041062
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394769#issuecomment-2776170815
+X-GitHub-Login: flacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done
+LGTM

@@ -1,45 +1,55 @@
-From: "glwbr" <glwbr@users.noreply.github.com>
+From: "Glauber Santana" <glauber.silva14@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.incline-nvim: init at 2025-03-24
-Date: Thu, 03 Apr 2025 14:30:05 +0000
-Message-ID: <395777@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.incline-nvim: init at 2025-03-24
+Date: Thu, 03 Apr 2025 14:30:06 +0000
+Message-ID: <395777.patch.d85caa10c614@nixpkgs.nixlore.dev>
+In-Reply-To: <395777@nixpkgs.nixlore.dev>
+References: <395777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395777
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395777/commits/d85caa10c6144f7c4d123f92951bc7285fb27c89
 X-GitHub-Login: glwbr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 2 files changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395777
-base-commit: 2bfc080955153be0be56724be6fa5477b4eefabb
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 7cb069ac6a0a..a6bfce69d460 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -6129,6 +6129,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  incline-nvim = buildVimPlugin {
++    pname = "incline.nvim";
++    version = "2025-03-24";
++    src = fetchFromGitHub {
++      owner = "b0o";
++      repo = "incline.nvim";
++      rev = "27040695b3bbfcd3257669037bd008d1a892831d";
++      sha256 = "1frm25a0fa13x6ihimi94p21pipxs93s3bbapjjhzmg4z08npj75";
++    };
++    meta.homepage = "https://github.com/b0o/incline.nvim/";
++    meta.hydraPlatforms = [ ];
++  };
++
+   increment-activator = buildVimPlugin {
+     pname = "increment-activator";
+     version = "2024-03-20";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 652f800cf5ff..2bbafd674a4f 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -469,6 +469,7 @@ https://github.com/HakonHarnes/img-clip.nvim/,HEAD,
+ https://github.com/lewis6991/impatient.nvim/,,
+ https://github.com/backdround/improved-search.nvim/,HEAD,
+ https://github.com/smjonas/inc-rename.nvim/,HEAD,
++https://github.com/b0o/incline.nvim/,HEAD,
+ https://github.com/nishigori/increment-activator/,,
+ https://github.com/haya14busa/incsearch-easymotion.vim/,,
+ https://github.com/haya14busa/incsearch.vim/,,

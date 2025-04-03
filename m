@@ -1,28 +1,17 @@
-From: "davidesantangelo" <davidesantangelo@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krep: init at 0.3.4
-Date: Thu, 03 Apr 2025 09:43:48 +0000
-Message-ID: <392965.c2775112522@nixpkgs.nixlore.dev>
-In-Reply-To: <392965@nixpkgs.nixlore.dev>
-References: <392965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/cosmic-greeter: init; nixos/cosmic: init
+Date: Thu, 03 Apr 2025 12:25:18 +0000
+Message-ID: <392837.c2775624258@nixpkgs.nixlore.dev>
+In-Reply-To: <392837@nixpkgs.nixlore.dev>
+References: <392837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392965#issuecomment-2775112522
-X-GitHub-Login: davidesantangelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392837#issuecomment-2775624258
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Version 0.3.4 passes tests and seems to work fine. Match printing (or tracking?) is a little slow but not too bad.
-> 
-> ```
-> $ seq 1 100000 > /tmp/x; pat=1; LANG= time krep $pat /tmp/x | wc -l; LANG= time rg $pat /tmp/x | wc -l
-> Warning: Line printing forces single-threaded mode (-t ignored).
-> 1.94user 0.00system 0:01.95elapsed 99%CPU (0avgtext+0avgdata 3328maxresident)k
-> 0inputs+0outputs (0major+400minor)pagefaults 0swaps
-> 40963
-> 0.00user 0.00system 0:00.00elapsed 80%CPU (0avgtext+0avgdata 6656maxresident)k
-> 0inputs+0outputs (0major+698minor)pagefaults 0swaps
-> 40952
-> ```
+~~Could you address the new review comments in another PR?~~
 
-yes I am working to improve speed on all architectures. Thanks!
+EDIT: I see that the fix has been merged already, thanks GaetanLeepage

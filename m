@@ -1,123 +1,41 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "chrisheib" <chrisheib@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] awsume: enable tests, add optional dependencies, cleanup
-Date: Thu, 03 Apr 2025 22:09:24 +0000
-Message-ID: <395873.patch.f8ee25623143@nixpkgs.nixlore.dev>
-In-Reply-To: <395873@nixpkgs.nixlore.dev>
-References: <395873@nixpkgs.nixlore.dev>
+Subject: Build failure: smartgithg (again...)
+Date: Thu, 03 Apr 2025 22:10:09 +0000
+Message-ID: <395874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395873/commits/f8ee256231430a76d15a3908de06cb114a60fac1
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395874
+X-GitHub-Login: chrisheib
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/awsume/default.nix | 55 ++++++++++++++++++++++-------
- 1 file changed, 42 insertions(+), 13 deletions(-)
+@jraygauthier 
 
-diff --git a/pkgs/tools/admin/awsume/default.nix b/pkgs/tools/admin/awsume/default.nix
-index 98cba0c23403..7763ab6376cd 100644
---- a/pkgs/tools/admin/awsume/default.nix
-+++ b/pkgs/tools/admin/awsume/default.nix
-@@ -4,36 +4,51 @@
-   installShellFiles,
-   buildPythonApplication,
-   fetchFromGitHub,
-+  bash,
-   boto3,
-   colorama,
-   psutil,
-   pluggy,
-+  pytestCheckHook,
-+  levenshtein,
-   pyyaml,
-   setuptools,
-+  writableTmpDirAsHomeHook,
-+  xmltodict,
- }:
- 
- buildPythonApplication rec {
-   pname = "awsume";
-   version = "4.5.5";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "trek10inc";
-     repo = "awsume";
--    rev = version;
--    sha256 = "sha256-lm9YANYckyHDoNbB1wytBm55iyBmUuxFPmZupfpReqc=";
-+    tag = version;
-+    hash = "sha256-lm9YANYckyHDoNbB1wytBm55iyBmUuxFPmZupfpReqc=";
-   };
- 
--  AWSUME_SKIP_ALIAS_SETUP = 1;
-+  env.AWSUME_SKIP_ALIAS_SETUP = 1;
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  propagatedBuildInputs = [
-+  buildInputs = [
-+    bash
-+  ];
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-     colorama
-     boto3
-     psutil
-     pluggy
-+    levenshtein
-     pyyaml
--    setuptools
-+    xmltodict
-   ];
- 
-   postPatch = ''
-@@ -43,21 +58,35 @@ buildPythonApplication rec {
-   '';
- 
-   postInstall = ''
-+    patchShebangs --update --host $out/bin/awsume
-     installShellCompletion --cmd awsume \
--      --bash <(PYTHONPATH=./awsume/configure ${python}/bin/python3 -c"import autocomplete; print(autocomplete.SCRIPTS['bash'])") \
--      --zsh <(PYTHONPATH=./awsume/configure ${python}/bin/python3 -c"import autocomplete; print(autocomplete.ZSH_AUTOCOMPLETE_FUNCTION)") \
--      --fish <(PYTHONPATH=./awsume/configure ${python}/bin/python3 -c"import autocomplete; print(autocomplete.SCRIPTS['fish'])") \
-+      --bash <(PYTHONPATH=./awsume/configure ${python.pythonOnBuildForHost.interpreter} -c"import autocomplete; print(autocomplete.SCRIPTS['bash'])") \
-+      --zsh <(PYTHONPATH=./awsume/configure ${python.pythonOnBuildForHost.interpreter} -c"import autocomplete; print(autocomplete.ZSH_AUTOCOMPLETE_FUNCTION)") \
-+      --fish <(PYTHONPATH=./awsume/configure ${python.pythonOnBuildForHost.interpreter} -c"import autocomplete; print(autocomplete.SCRIPTS['fish'])") \
- 
-     rm -f $out/bin/awsume.bat
-   '';
- 
--  doCheck = false;
-+  doCheck = true;
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    writableTmpDirAsHomeHook
-+  ];
-+
-+  disabledTests = [
-+    # rely on configuration setup in $HOME
-+    "test_safe_print"
-+    "test_safe_print_color"
-+    "test_safe_print_end"
-+    "test_safe_print_ignore_color_on_windows"
-+  ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Utility for easily assuming AWS IAM roles from the command line";
--    homepage = "https://github.com/trek10inc/awsume";
--    license = [ licenses.mit ];
-+    homepage = "https://awsu.me/";
-+    license = [ lib.licenses.mit ];
-     mainProgram = "awsume";
--    maintainers = [ maintainers.nilp0inter ];
-+    maintainers = [ lib.maintainers.nilp0inter ];
-   };
- }
+```
+trying https://www.syntevo.com/downloads/smartgit/smartgit-linux-23_1_3.tar.gz
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100    92  100    92    0     0   2060      0 --:--:-- --:--:-- --:--:--  2090
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+curl: (22) The requested URL returned error: 404
+error: cannot download smartgit-linux-23_1_3.tar.gz from any mirror
+error: builder for '/nix/store/3w743qr7gbvq83bd8265yfqrxb41mssm-smartgit-linux-23_1_3.tar.gz.drv' failed with exit code 1;
+       last 8 log lines:
+       >
+       > trying https://www.syntevo.com/downloads/smartgit/smartgit-linux-23_1_3.tar.gz
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       > 100    92  100    92    0     0   2060      0 --:--:-- --:--:-- --:--:--  2090
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > error: cannot download smartgit-linux-23_1_3.tar.gz from any mirror
+       For full logs, run 'nix-store -l /nix/store/3w743qr7gbvq83bd8265yfqrxb41mssm-smartgit-linux-23_1_3.tar.gz.drv'.
+```
+
+Seems like syntevo did remove the 'old' version of smartgit from their mirrors again... See #225278
+
+https://github.com/NixOS/nixpkgs/blob/44a69ed688786e98a101f02b712c313f1ade37ab/pkgs/by-name/sm/smartgithg/package.nix#L104
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395874

@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] llvmPackages_{12,13,14,15,16,17,18,19,20,git}.mlir: refactor
-Date: Thu, 03 Apr 2025 16:31:21 +0000
-Message-ID: <394794.merged.1743697881@nixpkgs.nixlore.dev>
-In-Reply-To: <394794@nixpkgs.nixlore.dev>
-References: <394794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox-devedition-unwrapped: 137.0b8 -> 137.0b10
+Date: Thu, 03 Apr 2025 16:44:12 +0000
+Message-ID: <394822.c2776387431@nixpkgs.nixlore.dev>
+In-Reply-To: <394822@nixpkgs.nixlore.dev>
+References: <394822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394794
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394822#issuecomment-2776387431
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 649e4d405e144ccc30954725c9af154927936687.
+Any plans to backport this as well?

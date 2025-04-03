@@ -1,29 +1,27 @@
 From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Thu, 03 Apr 2025 13:52:14 +0000
-Message-ID: <287852.rc2027049954@nixpkgs.nixlore.dev>
-In-Reply-To: <287852.rc2026735476@nixpkgs.nixlore.dev>
-References: <287852@nixpkgs.nixlore.dev> <287852.rc2026735476@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 14:01:19 +0000
+Message-ID: <287852.rc2027069636@nixpkgs.nixlore.dev>
+In-Reply-To: <287852.rc2026755595@nixpkgs.nixlore.dev>
+References: <287852@nixpkgs.nixlore.dev> <287852.rc2026755595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r2027049954
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r2027069636
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/factor-lang/adjust-paths-in-unit-tests.patch b/pkgs/development/compilers/factor-lang/adjust-paths-in-unit-tests.patch
-> @@ -1,28 +1,29 @@
+> diff --git a/pkgs/development/compilers/factor-lang/mk-vocab.nix b/pkgs/development/compilers/factor-lang/mk-vocab.nix
+> @@ -0,0 +1,65 @@
 > [...]
-> +
->   { f } [ "" find-in-path ] unit-test
->   { t } [
->  -    "ls" find-in-path { "/bin/ls" "/usr/bin/ls" } member?
->  +    "ls" find-in-path not not
->   ] unit-test
-> -
-> +
+> +      #    single-vocab packages.
+> +      attrs.installPhase or ''
+> +        runHook preInstall
+> +        mkdir -p "$out/lib/factor/${finalAttrs.vocabRoot}/${finalAttrs.vocabName}"
+> +        if [ -d "lib/factor/${finalAttrs.vocabRoot}/${finalAttrs.vocabName}" ]; then
+> +            for f in lib/factor/* ; do
+> +                if [ -d "$f" ]; then
+> +                    cp -r "$f" "$out/lib/factor"
 
-This line is part of the context of the original file.
-
-EDIT: For clarification, and as a context line in a diff, it must start with a space character.
+These two are not equivalent. The output of `find` also contains the original `lib/factor` directory, not just the sub directories.

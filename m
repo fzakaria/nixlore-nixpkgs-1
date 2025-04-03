@@ -1,27 +1,28 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tests/fluent-bit: add regression test for #395128
-Date: Thu, 03 Apr 2025 19:59:31 +0000
-Message-ID: <395625.rc2027652268@nixpkgs.nixlore.dev>
-In-Reply-To: <395625.rc2027424976@nixpkgs.nixlore.dev>
-References: <395625@nixpkgs.nixlore.dev> <395625.rc2027424976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.deebot-client: 12.4.0 -> 12.5.0
+Date: Thu, 03 Apr 2025 20:00:55 +0000
+Message-ID: <395674.c2776794831@nixpkgs.nixlore.dev>
+In-Reply-To: <395674@nixpkgs.nixlore.dev>
+References: <395674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395625#discussion_r2027652268
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395674#issuecomment-2776794831
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/fluent-bit.nix b/nixos/tests/fluent-bit.nix
-> @@ -28,12 +28,30 @@ import ./make-test-python.nix (
-> [...]
->          systemd.services.fluent-bit.serviceConfig.LogsDirectory = "fluent-bit";
-> +
-> +        systemd.services.fluent-bit-regression-395128 = {
-> +          serviceConfig.Type = "oneshot";
-> +          serviceConfig.RemainAfterExit = true;
-> +          script = ''
-> +            for i in {1..20}; do
-> +              # logs get zstd-compressed when larger than 1024 bytes
+## `nixpkgs-review` result
 
-https://www.freedesktop.org/software/systemd/man/latest/journald.conf.html#Compress=
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395674`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- home-assistant-component-tests.ecovacs
+- python313Packages.deebot-client
+- python313Packages.deebot-client.dist

@@ -1,25 +1,27 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs/wrapper.nix: link included executables by their resolved paths
-Date: Thu, 03 Apr 2025 09:56:43 +0000
-Message-ID: <395705.rc2026634377@nixpkgs.nixlore.dev>
-In-Reply-To: <395705.rc2026631089@nixpkgs.nixlore.dev>
-References: <395705@nixpkgs.nixlore.dev> <395705.rc2026631089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastfetch: 2.39.1 -> 2.40.0
+Date: Thu, 03 Apr 2025 09:58:32 +0000
+Message-ID: <395655.c2775154706@nixpkgs.nixlore.dev>
+In-Reply-To: <395655@nixpkgs.nixlore.dev>
+References: <395655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395705#discussion_r2026634377
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395655#issuecomment-2775154706
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper.nix b/pkgs/applications/editors/emacs/build-support/wrapper.nix
-> @@ -125,9 +125,18 @@ runCommand (lib.appendToName "with-packages" emacs).name
->              local origin_path=$2
->              local dest_path=$3
->  
-> -            # Add the path to the search path list, but only if it exists
-> +            # Add the path to the search path list, but only if it exists.
-> +            # Executables in /bin are linked by their resolved paths in case they are
-> +            # relative symlinks (which break when 'lndir'ed as is).
+## `nixpkgs-review` result
 
-One more push with a link to the issue and i'm done :sweat_smile:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395655`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- fastfetch
+- fastfetch.man

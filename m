@@ -1,12 +1,12 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib.packagesFromDirectoryRecursive: mark directories with `recurseIntoAttrs`
-Date: Thu, 03 Apr 2025 14:05:35 +0000
-Message-ID: <369421.c2775910786@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 14:07:54 +0000
+Message-ID: <369421.c2775918298@nixpkgs.nixlore.dev>
 In-Reply-To: <369421@nixpkgs.nixlore.dev>
 References: <369421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369421#issuecomment-2775910786
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369421#issuecomment-2775918298
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,31 +19,27 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 369421`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :fast_forward: 2 packages blacklisted:
+  :x: 10 packages failed to build:
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :x: 5 packages failed to build:
-
+- freebsd.makeMinimal
+- freebsd.ports
+- netbsd.libterminfo
 - openbsd.cap_mkdb
+- openbsd.makedev
+- openbsd.makefs
 - openbsd.mount
 - openbsd.pfctl
 - openbsd.su
 - openbsd.sysctl
 
-  :white_check_mark: 63 packages built:
+  :white_check_mark: 52 packages built:
 
 - freebsd.boot-install
-- freebsd.compat
 - freebsd.freebsdSetupHook
-- freebsd.libnetbsd
 - freebsd.lorder
 - freebsd.lorder.man
-- freebsd.makeMinimal
-- freebsd.ports
 - freebsd.source
 - freebsd.xargs-j
 - netbsd.column
@@ -57,7 +53,6 @@ Command: `nixpkgs-review pr 369421`
 - netbsd.getconf
 - netbsd.getent
 - netbsd.install
-- netbsd.libterminfo
 - netbsd.lorder
 - netbsd.make-rules
 - netbsd.makeMinimal
@@ -74,15 +69,9 @@ Command: `nixpkgs-review pr 369421`
 - netbsd.tsort
 - netbsd.uudecode
 - nixpkgs-manual
-- openbsd.boot-config
-- openbsd.boot-ctags
-- openbsd.compat
-- openbsd.compatHook
 - openbsd.lorder
 - openbsd.make-rules
 - openbsd.makeMinimal
-- openbsd.makedev
-- openbsd.makefs
 - openbsd.openbsdSetupHook
 - openbsd.source
 - tests.install-shell-files.install-bin

@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "kpcyrd" <kpcyrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: 1.85.0 -> 1.86.0
-Date: Thu, 03 Apr 2025 13:00:38 +0000
-Message-ID: <395734.c2775714660@nixpkgs.nixlore.dev>
-In-Reply-To: <395734@nixpkgs.nixlore.dev>
-References: <395734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apt-swarm: 0.5.0 -> 0.5.1
+Date: Thu, 03 Apr 2025 13:02:06 +0000
+Message-ID: <395750.r2739767984@nixpkgs.nixlore.dev>
+In-Reply-To: <395750@nixpkgs.nixlore.dev>
+References: <395750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395734#issuecomment-2775714660
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395750#pullrequestreview-2739767984
+X-GitHub-Login: kpcyrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built fd.x86_64-darwin and fd.aarch64-darwin.
+Approved.
+
+Reviewed-by: kpcyrd <kpcyrd@users.noreply.github.com>

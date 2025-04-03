@@ -1,49 +1,48 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/agorakit: add phpPackage option and pass it to fpm pool
-Date: Thu, 03 Apr 2025 14:54:53 +0000
-Message-ID: <395781@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/agorakit: add phpPackage option and pass it to fpm pool
+Date: Thu, 03 Apr 2025 14:54:54 +0000
+Message-ID: <395781.patch.d96daf7fdd51@nixpkgs.nixlore.dev>
+In-Reply-To: <395781@nixpkgs.nixlore.dev>
+References: <395781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395781/commits/d96daf7fdd5155496013c5e2db21094aa7e6d8d3
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To align phpfpm package version with cli. Similar to https://github.com/NixOS/nixpkgs/pull/395761
-
-Agorakit wasn't failing, but it's better to prevent potential future issues.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/web-apps/agorakit.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395781
-base-commit: 2bfc080955153be0be56724be6fa5477b4eefabb
+diff --git a/nixos/modules/services/web-apps/agorakit.nix b/nixos/modules/services/web-apps/agorakit.nix
+index b7c86d7585dd..7ee53222dc4f 100644
+--- a/nixos/modules/services/web-apps/agorakit.nix
++++ b/nixos/modules/services/web-apps/agorakit.nix
+@@ -13,7 +13,7 @@ let
+ 
+   user = cfg.user;
+   group = cfg.group;
+-  php = lib.getExe pkgs.php82;
++  php = lib.getExe cfg.phpPackage;
+ 
+   # shell script for local administration
+   artisan = pkgs.writeScriptBin "agorakit" ''
+@@ -35,6 +35,8 @@ in
+   options.services.agorakit = {
+     enable = mkEnableOption "agorakit";
+ 
++    phpPackage = mkPackageOption pkgs "php82" { };
++
+     user = mkOption {
+       default = "agorakit";
+       description = "User agorakit runs as.";
+@@ -340,6 +342,7 @@ in
+ 
+     services.phpfpm.pools.agorakit = {
+       inherit user group;
++      phpPackage = cfg.phpPackage;
+       phpOptions = ''
+         log_errors = on
+         post_max_size = ${cfg.maxUploadSize}

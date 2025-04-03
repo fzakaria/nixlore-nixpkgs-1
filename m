@@ -1,21 +1,28 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Thu, 03 Apr 2025 16:47:51 +0000
-Message-ID: <385143.c2776395495@nixpkgs.nixlore.dev>
-In-Reply-To: <385143@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 17:29:01 +0000
+Message-ID: <385143.rc2027457490@nixpkgs.nixlore.dev>
+In-Reply-To: <385143.patch.d92a2231ef86@nixpkgs.nixlore.dev>
+References: <385143@nixpkgs.nixlore.dev> <385143.patch.d92a2231ef86@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2776395495
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r2027457490
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, AFAICT this is ready to land. I just synced my locally-overridden module with this one, and adjusted the failure mode I had discovered after a while. I also wrote the pending release notes.
+> diff --git a/nixos/doc/manual/development/option-types.section.md b/nixos/doc/manual/development/option-types.section.md
+> @@ -139,6 +139,10 @@ merging is handled.
+>  
+>  :   A type for the top level Nixpkgs package set.
+>  
+> +`types.extensionFunction`
+> +
+> +:   A type for an extension function (ie. overlay) to the Nixpkgs package set.
 
-As future work I'll maybe add the `containers.<name>.autoDesync` option, but I won't be doing that as part of this PR just yet, to avoid landing too much at once.
+```suggestion
+:   An extension function (e.g. `final: prev: { }`). Typically used to overlay the Nixpkgs package set or other "extensible" attrsets.
+```
 
-AFAICT all negative comments have been handled, with the documentation now very explicit on the potential issues that could arise, and only recommending known-good setups. The only remaining question is the naming of the option, that [seems to have no clear winner](https://github.com/NixOS/nixpkgs/pull/385143#issuecomment-2726010299).
-
-I also upped the PR in the matrix communities a few times with no new comments, so if I don't hear someone yelling at me within like a week, I'll probably land this :smile:
+It would probably be better to move the "(e.g.)" bit to a separate line/paragraph, for clarity and/or to offer _actual_ examples. There are a few examples of multi-line type docs elsewhere in this file.

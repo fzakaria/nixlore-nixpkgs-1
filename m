@@ -1,51 +1,51 @@
 From: "Adam C. Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] pythonPackages.pyspelling: init at 2.10
-Date: Thu, 03 Apr 2025 13:43:34 +0000
-Message-ID: <395767.patch.e06dd5475e7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] pythonPackages.sphinx-remove-toctrees: init at 1.0.0.post1
+Date: Thu, 03 Apr 2025 13:43:35 +0000
+Message-ID: <395767.patch.923ae1752801@nixpkgs.nixlore.dev>
 In-Reply-To: <395767@nixpkgs.nixlore.dev>
 References: <395767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395767/commits/e06dd5475e7bd5ea408a5797b9a21311e569a7e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395767/commits/923ae1752801ed0be8adb897237c66c1afbf2845
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyspelling/default.nix     | 49 +++++++++++++++++++
+ .../sphinx-remove-toctrees/default.nix        | 60 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyspelling/default.nix
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sphinx-remove-toctrees/default.nix
 
-diff --git a/pkgs/development/python-modules/pyspelling/default.nix b/pkgs/development/python-modules/pyspelling/default.nix
+diff --git a/pkgs/development/python-modules/sphinx-remove-toctrees/default.nix b/pkgs/development/python-modules/sphinx-remove-toctrees/default.nix
 new file mode 100644
-index 000000000000..78b5871c07b1
+index 000000000000..7f381ff997bd
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyspelling/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/sphinx-remove-toctrees/default.nix
+@@ -0,0 +1,60 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchPypi,
 +  hatchling,
-+  beautifulsoup4,
-+  html5lib,
-+  lxml,
-+  markdown,
-+  pyyaml,
-+  soupsieve,
-+  wcmatch,
++  sphinx,
++  pre-commit,
++  ipython,
++  myst-parser,
++  sphinx-book-theme,
++  pytest,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyspelling";
-+  version = "2.10";
++  pname = "sphinx-remove-toctrees";
++  version = "1.0.0.post1";
 +  pyproject = true;
 +
 +  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-rNZxM8G3zs1BDj1EieYfLksfC2rPGubEjCQPuyFynDc=";
++    pname = "sphinx_remove_toctrees";
++    inherit version;
++    hash = "sha256-SAjR7fFRwG7/bSw5Iux+vJ/Tqhdi3hsuFnSjf1rJzi0=";
 +  };
 +
 +  build-system = [
@@ -53,36 +53,47 @@ index 000000000000..78b5871c07b1
 +  ];
 +
 +  dependencies = [
-+    beautifulsoup4
-+    html5lib
-+    lxml
-+    markdown
-+    pyyaml
-+    soupsieve
-+    wcmatch
++    sphinx
 +  ];
 +
++  optional-dependencies = {
++    code_style = [
++      pre-commit
++    ];
++    docs = [
++      ipython
++      myst-parser
++      sphinx-book-theme
++    ];
++    tests = [
++      ipython
++      myst-parser
++      pytest
++      sphinx-book-theme
++    ];
++  };
++
 +  pythonImportsCheck = [
-+    "pyspelling"
++    "sphinx_remove_toctrees"
 +  ];
 +
 +  meta = {
-+    description = "Spell checker";
-+    homepage = "https://pypi.org/project/pyspelling";
++    description = "Reduce your documentation build size by selectively removing toctrees from pages";
++    homepage = "https://pypi.org/project/sphinx-remove-toctrees/";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d638ae3aba7b..18b328e3f7c8 100644
+index 18b328e3f7c8..49d580780596 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13326,6 +13326,8 @@ self: super: with self; {
+@@ -16175,6 +16175,8 @@ self: super: with self; {
  
-   pyspellchecker = callPackage ../development/python-modules/pyspellchecker { };
+   sphinx-reredirects = callPackage ../development/python-modules/sphinx-reredirects { };
  
-+  pyspelling = callPackage ../development/python-modules/pyspelling { };
++  sphinx-remove-toctrees = callPackage ../development/python-modules/sphinx-remove-toctrees { };
 +
-   pyspf = callPackage ../development/python-modules/pyspf { };
+   sphinx-rtd-dark-mode = callPackage ../development/python-modules/sphinx-rtd-dark-mode { };
  
-   pyspice = callPackage ../development/python-modules/pyspice { };
+   sphinx-rtd-theme = callPackage ../development/python-modules/sphinx-rtd-theme { };

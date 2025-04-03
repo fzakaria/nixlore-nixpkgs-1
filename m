@@ -1,44 +1,42 @@
-From: "Artturin" <Artturin@artturin.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] bluespec: Add a simple `installCheckPhase`
-Date: Thu, 03 Apr 2025 21:42:45 +0000
-Message-ID: <395864.patch.fd4d38d93153@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] all-the-package-names: 2.0.2117 -> 2.0.2128
+Date: Thu, 03 Apr 2025 21:42:46 +0000
+Message-ID: <395864.patch.f7f726bc891e@nixpkgs.nixlore.dev>
 In-Reply-To: <395864@nixpkgs.nixlore.dev>
 References: <395864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/fd4d38d9315327da30f7a3cd81ad4fa3eeb0305d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/f7f726bc891ed71c5cd9be7d46c4572697c31249
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/bl/bluespec/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/al/all-the-package-names/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/bl/bluespec/package.nix b/pkgs/by-name/bl/bluespec/package.nix
-index 3a7ca3d8d7be..5f9fd46c3aa0 100644
---- a/pkgs/by-name/bl/bluespec/package.nix
-+++ b/pkgs/by-name/bl/bluespec/package.nix
-@@ -223,6 +223,7 @@ stdenv.mkDerivation rec {
-   '';
+diff --git a/pkgs/by-name/al/all-the-package-names/package.nix b/pkgs/by-name/al/all-the-package-names/package.nix
+index 2b578f86bb47..545cdc0548ed 100644
+--- a/pkgs/by-name/al/all-the-package-names/package.nix
++++ b/pkgs/by-name/al/all-the-package-names/package.nix
+@@ -7,16 +7,16 @@
  
-   doCheck = true;
-+  doInstallCheck = true;
+ buildNpmPackage rec {
+   pname = "all-the-package-names";
+-  version = "2.0.2117";
++  version = "2.0.2128";
  
-   # TODO To fix check-suite:
-   # On darwin
-@@ -281,6 +282,13 @@ stdenv.mkDerivation rec {
-     )
-   '';
+   src = fetchFromGitHub {
+     owner = "nice-registry";
+     repo = "all-the-package-names";
+     tag = "v${version}";
+-    hash = "sha256-jcExEGUtBMeKesdYVkkJSlJ59HhHZUAqhVvXkJVZp8g=";
++    hash = "sha256-x//g+TetH8wT6RP3W4f+exPOpiTBMTfEIJr2SgxyrmE=";
+   };
  
-+  installCheckPhase = ''
-+    output="$($out/bin/bsc 2>&1 || true)"
-+    echo "bsc output:"
-+    echo "$output"
-+    echo "$output" | grep -q "to get help"
-+  '';
-+
-   meta = {
-     description = "Toolchain for the Bluespec Hardware Definition Language";
-     homepage = "https://github.com/B-Lang-org/bsc";
+-  npmDepsHash = "sha256-2SrPy3OybchYATCs0bmU1dZGBCKGhto1M1fPk68V/h8=";
++  npmDepsHash = "sha256-MUDeXJk+WqKGEuUlEqb3SUdh3P/gQMWgF78SboksJ2M=";
+ 
+   passthru.updateScript = nix-update-script { };
+ 

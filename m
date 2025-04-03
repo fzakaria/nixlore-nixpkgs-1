@@ -1,32 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
-Date: Thu, 03 Apr 2025 09:35:25 +0000
-Message-ID: <395109.rc2026594092@nixpkgs.nixlore.dev>
-In-Reply-To: <395109.patch.2d41bd05c2b7@nixpkgs.nixlore.dev>
-References: <395109@nixpkgs.nixlore.dev> <395109.patch.2d41bd05c2b7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 87.0 -> 91.0
+Date: Thu, 03 Apr 2025 09:48:25 +0000
+Message-ID: <395529.rc2026619217@nixpkgs.nixlore.dev>
+In-Reply-To: <395529.patch.f548ef6931d0@nixpkgs.nixlore.dev>
+References: <395529@nixpkgs.nixlore.dev> <395529.patch.f548ef6931d0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#discussion_r2026594092
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395529#discussion_r2026619217
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cn/cnsprcy/package.nix b/pkgs/by-name/cn/cnsprcy/package.nix
-> @@ -5,30 +5,42 @@
->    sqlite,
->  }:
+> diff --git a/pkgs/applications/video/mkvtoolnix/default.nix b/pkgs/applications/video/mkvtoolnix/default.nix
+> @@ -53,24 +53,18 @@ let
+> [...]
+> -    rev = "release-${version}";
+> -    hash = "sha256-UU57ZgH1sxCXspwfKXScw08aJYiv+k526U8q8N1tA+4=";
+> +    tag = "release-${finalAttrs.version}";
+> +    hash = "sha256-cBzW8zj2JxzhdMkvs8nWiBID/8FSMT7FkrZ78c0f0ts=";
+>    };
 >  
-> -rustPlatform.buildRustPackage {
-> -  pname = "cnsprcy";
-> -  version = "0.2.0";
-> +rustPlatform.buildRustPackage (finalAttrs: {
-> +  pname = "cnspr";
+> -  patches = [
+> -    (fetchpatch2 {
 
-Just noticed this. We don't want to change the name of the package, yet.
-
-After you make the change, you can run `git commit --all --amend` and it will be commit to the previous commit which is `cnsprcy: 0.2.0 -> 0.3.2`, then you can just push
-
-```suggestion
-  pname = "cnsprcy";
-```
+Forgot to remove `fetchpatch2` from the inputs.

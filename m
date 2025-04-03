@@ -1,40 +1,123 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] awsume: enable tests, add optional dependencies, cleanup
-Date: Thu, 03 Apr 2025 22:09:23 +0000
-Message-ID: <395873@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] awsume: enable tests, add optional dependencies, cleanup
+Date: Thu, 03 Apr 2025 22:09:24 +0000
+Message-ID: <395873.patch.f8ee25623143@nixpkgs.nixlore.dev>
+In-Reply-To: <395873@nixpkgs.nixlore.dev>
+References: <395873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395873
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395873/commits/f8ee256231430a76d15a3908de06cb114a60fac1
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/395873
-base-commit: 68116eead86a8eb1f827024fe214f471817e931c
+ pkgs/tools/admin/awsume/default.nix | 55 ++++++++++++++++++++++-------
+ 1 file changed, 42 insertions(+), 13 deletions(-)
+
+diff --git a/pkgs/tools/admin/awsume/default.nix b/pkgs/tools/admin/awsume/default.nix
+index 98cba0c23403..7763ab6376cd 100644
+--- a/pkgs/tools/admin/awsume/default.nix
++++ b/pkgs/tools/admin/awsume/default.nix
+@@ -4,36 +4,51 @@
+   installShellFiles,
+   buildPythonApplication,
+   fetchFromGitHub,
++  bash,
+   boto3,
+   colorama,
+   psutil,
+   pluggy,
++  pytestCheckHook,
++  levenshtein,
+   pyyaml,
+   setuptools,
++  writableTmpDirAsHomeHook,
++  xmltodict,
+ }:
+ 
+ buildPythonApplication rec {
+   pname = "awsume";
+   version = "4.5.5";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "trek10inc";
+     repo = "awsume";
+-    rev = version;
+-    sha256 = "sha256-lm9YANYckyHDoNbB1wytBm55iyBmUuxFPmZupfpReqc=";
++    tag = version;
++    hash = "sha256-lm9YANYckyHDoNbB1wytBm55iyBmUuxFPmZupfpReqc=";
+   };
+ 
+-  AWSUME_SKIP_ALIAS_SETUP = 1;
++  env.AWSUME_SKIP_ALIAS_SETUP = 1;
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+-  propagatedBuildInputs = [
++  buildInputs = [
++    bash
++  ];
++
++  build-system = [
++    setuptools
++  ];
++
++  dependencies = [
+     colorama
+     boto3
+     psutil
+     pluggy
++    levenshtein
+     pyyaml
+-    setuptools
++    xmltodict
+   ];
+ 
+   postPatch = ''
+@@ -43,21 +58,35 @@ buildPythonApplication rec {
+   '';
+ 
+   postInstall = ''
++    patchShebangs --update --host $out/bin/awsume
+     installShellCompletion --cmd awsume \
+-      --bash <(PYTHONPATH=./awsume/configure ${python}/bin/python3 -c"import autocomplete; print(autocomplete.SCRIPTS['bash'])") \
+-      --zsh <(PYTHONPATH=./awsume/configure ${python}/bin/python3 -c"import autocomplete; print(autocomplete.ZSH_AUTOCOMPLETE_FUNCTION)") \
+-      --fish <(PYTHONPATH=./awsume/configure ${python}/bin/python3 -c"import autocomplete; print(autocomplete.SCRIPTS['fish'])") \
++      --bash <(PYTHONPATH=./awsume/configure ${python.pythonOnBuildForHost.interpreter} -c"import autocomplete; print(autocomplete.SCRIPTS['bash'])") \
++      --zsh <(PYTHONPATH=./awsume/configure ${python.pythonOnBuildForHost.interpreter} -c"import autocomplete; print(autocomplete.ZSH_AUTOCOMPLETE_FUNCTION)") \
++      --fish <(PYTHONPATH=./awsume/configure ${python.pythonOnBuildForHost.interpreter} -c"import autocomplete; print(autocomplete.SCRIPTS['fish'])") \
+ 
+     rm -f $out/bin/awsume.bat
+   '';
+ 
+-  doCheck = false;
++  doCheck = true;
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++  ];
++
++  disabledTests = [
++    # rely on configuration setup in $HOME
++    "test_safe_print"
++    "test_safe_print_color"
++    "test_safe_print_end"
++    "test_safe_print_ignore_color_on_windows"
++  ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Utility for easily assuming AWS IAM roles from the command line";
+-    homepage = "https://github.com/trek10inc/awsume";
+-    license = [ licenses.mit ];
++    homepage = "https://awsu.me/";
++    license = [ lib.licenses.mit ];
+     mainProgram = "awsume";
+-    maintainers = [ maintainers.nilp0inter ];
++    maintainers = [ lib.maintainers.nilp0inter ];
+   };
+ }

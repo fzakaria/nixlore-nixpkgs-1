@@ -1,27 +1,20 @@
-From: "purpole" <purpole@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sccmhunter: 1.0.8 -> 1.0.9
-Date: Thu, 03 Apr 2025 17:21:19 +0000
-Message-ID: <395798.c2776466670@nixpkgs.nixlore.dev>
-In-Reply-To: <395798@nixpkgs.nixlore.dev>
-References: <395798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] sdl3: 3.2.8 -> 3.2.10
+Date: Thu, 03 Apr 2025 17:22:01 +0000
+Message-ID: <395800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395798#issuecomment-2776466670
-X-GitHub-Login: purpole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395800
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #395231.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395798`
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- sccmhunter
-- sccmhunter.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/395800
+base-commit: 6d6c5624422f92fcacd9f70779e635da8763e98f

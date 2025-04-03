@@ -1,41 +1,45 @@
 From: "Wroclaw" <wroclaw223@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/33] persistent-evdev: don't use python3Packages for dependencies
-Date: Thu, 03 Apr 2025 15:25:07 +0000
-Message-ID: <395785.patch.f8d1ce873ae7@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/33] pixel2svg: don't use python310Packages for dependencies
+Date: Thu, 03 Apr 2025 15:25:08 +0000
+Message-ID: <395785.patch.d34252171d61@nixpkgs.nixlore.dev>
 In-Reply-To: <395785@nixpkgs.nixlore.dev>
 References: <395785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395785/commits/f8d1ce873ae7c01102625e1f2b471697e806c2ff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395785/commits/d34252171d61ebab30d1dd0953b8b7bf6a891cdf
 X-GitHub-Login: amozeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/persistent-evdev/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/tools/graphics/pixel2svg/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/persistent-evdev/default.nix b/pkgs/servers/persistent-evdev/default.nix
-index 36f125c913fa..088607dbb592 100644
---- a/pkgs/servers/persistent-evdev/default.nix
-+++ b/pkgs/servers/persistent-evdev/default.nix
-@@ -2,7 +2,8 @@
+diff --git a/pkgs/tools/graphics/pixel2svg/default.nix b/pkgs/tools/graphics/pixel2svg/default.nix
+index 1135804cde70..006c47f87660 100644
+--- a/pkgs/tools/graphics/pixel2svg/default.nix
++++ b/pkgs/tools/graphics/pixel2svg/default.nix
+@@ -2,10 +2,11 @@
    lib,
    buildPythonPackage,
-   fetchFromGitHub,
--  python3Packages,
-+  evdev,
-+  pyudev,
+   fetchurl,
+-  python310Packages,
++  pillow,
++  svgwrite,
  }:
  
- buildPythonPackage rec {
-@@ -17,7 +18,7 @@ buildPythonPackage rec {
-     sha256 = "d0i6DL/qgDELet4ew2lyVqzd9TApivRxL3zA3dcsQXY=";
+-python310Packages.buildPythonPackage rec {
++buildPythonPackage rec {
+   pname = "pixel2svg";
+   version = "0.3.0";
+ 
+@@ -14,7 +15,7 @@ python310Packages.buildPythonPackage rec {
+     sha256 = "sha256-aqcTTmZKcdRdVd8GGz5cuaQ4gjPapVJNtiiZu22TZgQ=";
    };
  
--  propagatedBuildInputs = with python3Packages; [
+-  propagatedBuildInputs = with python310Packages; [
 +  propagatedBuildInputs = [
-     evdev
-     pyudev
+     pillow
+     svgwrite
    ];

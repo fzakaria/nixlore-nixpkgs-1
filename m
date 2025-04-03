@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] erlang_25: remove as end of life
-Date: Thu, 03 Apr 2025 21:56:01 +0000
-Message-ID: <394990.merged.1743717361@nixpkgs.nixlore.dev>
-In-Reply-To: <394990@nixpkgs.nixlore.dev>
-References: <394990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ipmitool: 1.8.19 -> 1.8.19-unstable-2023-01-12
+Date: Thu, 03 Apr 2025 22:22:35 +0000
+Message-ID: <394962.c2777125826@nixpkgs.nixlore.dev>
+In-Reply-To: <394962@nixpkgs.nixlore.dev>
+References: <394962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394990
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394962#issuecomment-2777125826
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 176239bc1007d1dacd3c55bfab9902ef0b736d00.
+Rebased on top of the big nixfmt PR to avoid merge conflicts and remove nixfmt commit.

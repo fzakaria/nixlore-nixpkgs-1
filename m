@@ -1,40 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "malSet" <malSet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vale: 3.10.0 -> 3.11.0
-Date: Thu, 03 Apr 2025 03:10:23 +0000
-Message-ID: <395650.patch.203a6080a324@nixpkgs.nixlore.dev>
-In-Reply-To: <395650@nixpkgs.nixlore.dev>
-References: <395650@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_shipwright_8.0.6_=E2=86=92_9.0.0?=
+Date: Thu, 03 Apr 2025 03:19:58 +0000
+Message-ID: <395651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395650/commits/203a6080a3245f374ac4b98652616242359074ae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395651
+X-GitHub-Login: malSet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/vale/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/va/vale/package.nix b/pkgs/by-name/va/vale/package.nix
-index a3dd78ea4c21..b75fe852fb43 100644
---- a/pkgs/by-name/va/vale/package.nix
-+++ b/pkgs/by-name/va/vale/package.nix
-@@ -11,7 +11,7 @@
- 
- buildGoModule rec {
-   pname = "vale";
--  version = "3.10.0";
-+  version = "3.11.0";
- 
-   subPackages = [ "cmd/vale" ];
- 
-@@ -19,7 +19,7 @@ buildGoModule rec {
-     owner = "errata-ai";
-     repo = "vale";
-     rev = "v${version}";
--    hash = "sha256-aZ+ihq4ft6HpKBZu7idq0m298WSxBubuEsIPNLvu1RU=";
-+    hash = "sha256-NJ8QmF2ZGlbkHhc0OQSVl11pQDHO88KL/MLr+8ABLYs=";
-   };
- 
-   vendorHash = "sha256-Zhhp/qbwGTQEZ28S+p7GJodwQcnkFNqNU7WCZKdeoz0=";
+- Unstable (25.05)
+
+### Package name
+
+shipwright
+
+### Upstream version
+
+9.0.0
+
+### Nixpkgs version
+
+8.0.6
+
+### Changelog
+
+https://www.shipofharkinian.com/changelog#blair-alfa-9-0-0
+
+### Notify maintainers
+
+@j0lol @matteo-pacini
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/395651

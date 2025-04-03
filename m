@@ -1,29 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] better-control: init at 6.11.6
-Date: Thu, 03 Apr 2025 10:04:17 +0000
-Message-ID: <395656.rc2026648555@nixpkgs.nixlore.dev>
-In-Reply-To: <395656.patch.5ea028a8f6ac@nixpkgs.nixlore.dev>
-References: <395656@nixpkgs.nixlore.dev> <395656.patch.5ea028a8f6ac@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Emacs_on_macOS_=E2=80=94_build_failure_prevents_the_applica?= =?utf-8?q?tion_from_opening?=
+Date: Thu, 03 Apr 2025 10:06:36 +0000
+Message-ID: <395703.closed.1743674796@nixpkgs.nixlore.dev>
+In-Reply-To: <395703@nixpkgs.nixlore.dev>
+References: <395703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395656#discussion_r2026648555
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395703
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/better-control/package.nix b/pkgs/by-name/be/better-control/package.nix
-> @@ -0,0 +1,120 @@
-> [...]
-> +
-> +  format = "other";
-> +
-> +  nativeBuildInputs = [
-> +    desktop-file-utils
-> +    wrapGAppsHook4
-> +    gobject-introspection
-> +    makeWrapper
-
-```suggestion
-    makeBinaryWrapper
-```
+Closed as a duplicate.

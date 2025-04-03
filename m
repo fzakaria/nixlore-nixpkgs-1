@@ -1,73 +1,49 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "spacefrogg" <spacefrogg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dispad: drop
-Date: Thu, 03 Apr 2025 20:26:32 +0000
-Message-ID: <395847.patch.5e7c1b535905@nixpkgs.nixlore.dev>
-In-Reply-To: <395847@nixpkgs.nixlore.dev>
-References: <395847@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] factor-lang: 0.99 -> 0.100
+Date: Thu, 03 Apr 2025 20:26:40 +0000
+Message-ID: <395848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395847/commits/5e7c1b53590529ae770ce6538aba498c32459cb6
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395848
+X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/di/dispad/package.nix | 35 ------------------------------
- pkgs/top-level/aliases.nix         |  1 +
- 2 files changed, 1 insertion(+), 35 deletions(-)
- delete mode 100644 pkgs/by-name/di/dispad/package.nix
+Keep 0.99 around as they are not 100% backwards compatible.
 
-diff --git a/pkgs/by-name/di/dispad/package.nix b/pkgs/by-name/di/dispad/package.nix
-deleted file mode 100644
-index c74e108ded06..000000000000
---- a/pkgs/by-name/di/dispad/package.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  libX11,
--  libXi,
--  libconfuse,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "dispad";
--  version = "0.3.1";
--
--  src = fetchFromGitHub {
--    owner = "BlueDragonX";
--    repo = "dispad";
--    rev = "v${version}";
--    hash = "sha256-PtwvaNtnCm3Y+6vlxPDc21RyIA2v3vkMOHpoGFxNFng=";
--  };
--
--  buildInputs = [
--    libX11
--    libXi
--    libconfuse
--  ];
--
--  meta = with lib; {
--    description = "Small daemon for disabling trackpads while typing";
--    homepage = "https://github.com/BlueDragonX/dispad";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ zimbatm ];
--    platforms = platforms.linux;
--    mainProgram = "dispad";
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 3d57844709e6..ebad76789d55 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -509,6 +509,7 @@ mapAliases {
-   dibbler = throw "dibbler was removed because it is not maintained anymore"; # Added 2024-05-14
-   dillong = throw "'dillong' has been removed, as upstream is abandoned since 2021-12-13. Use either 'dillo' or 'dillo-plus'. The latter integrates features from dillong."; # Added 2024-10-07
-   diskonaut = throw "'diskonaut' was removed due to lack of upstream maintenance"; # Added 2025-01-25
-+  dispad = throw "dispad has been remove because it doesn't compile and has been unmaintained since 2014"; # Added 2025-04-25
-   dleyna-core = dleyna; # Added 2025-04-19
-   dleyna-connector-dbus = dleyna; # Added 2025-04-19
-   dleyna-renderer = dleyna; # Added 2025-04-19
+Fixes #393387
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395848
+base-commit: af9c43c470c4dcc6768897b6b1828a5a18c47770

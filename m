@@ -1,33 +1,15 @@
-From: "Defelo" <mail@defelo.de>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.uiua-lang.uiua-vscode: 0.0.61 -> 0.0.62
-Date: Thu, 03 Apr 2025 18:31:57 +0000
-Message-ID: <395819.patch.4c7653cc3928@nixpkgs.nixlore.dev>
-In-Reply-To: <395819@nixpkgs.nixlore.dev>
-References: <395819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-comp: remove useXWayland option
+Date: Thu, 03 Apr 2025 18:34:21 +0000
+Message-ID: <395817.c2776619420@nixpkgs.nixlore.dev>
+In-Reply-To: <395817@nixpkgs.nixlore.dev>
+References: <395817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395819/commits/4c7653cc3928aa05fd79ddd4e01ef915b40ed43c
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395817#issuecomment-2776619420
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index af8b2895dd41..5ffe51880b44 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5038,8 +5038,8 @@ let
-         mktplcRef = {
-           name = "uiua-vscode";
-           publisher = "uiua-lang";
--          version = "0.0.61";
--          hash = "sha256-cKiIva4nzROp+bbwkMxBvguLMXVe/9uGcdhVhLxmae0=";
-+          version = "0.0.62";
-+          hash = "sha256-Fq3NmCL17QVAmOmFWSkxc0qRwCRDsRbkeRzwyP02Nq4=";
-         };
-         meta = {
-           description = "VSCode language extension for Uiua";
+Running a build now, but I don't expect any issues since this is how the [NixOS COSMIC](https://github.com/lilyinstarlight/nixos-cosmic) binary cache is built

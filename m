@@ -1,22 +1,17 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Mephistophiles" <Mephistophiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: keep VERSION in header file
-Date: Thu, 03 Apr 2025 09:20:18 +0000
-Message-ID: <395689.rc2026565011@nixpkgs.nixlore.dev>
-In-Reply-To: <395689.rc2026549921@nixpkgs.nixlore.dev>
-References: <395689@nixpkgs.nixlore.dev> <395689.rc2026549921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simple-http-server: 0.6.10 -> 0.6.12
+Date: Thu, 03 Apr 2025 09:22:47 +0000
+Message-ID: <395694.r2739106728@nixpkgs.nixlore.dev>
+In-Reply-To: <395694@nixpkgs.nixlore.dev>
+References: <395694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395689#discussion_r2026565011
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395694#pullrequestreview-2739106728
+X-GitHub-Login: Mephistophiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-> @@ -48,10 +51,14 @@ stdenv.mkDerivation rec {
->      autogen
->      autoconf
->      automake
-> +    git
+Approved.
 
-thx, updated!
+Reviewed-by: Mephistophiles <Mephistophiles@users.noreply.github.com>

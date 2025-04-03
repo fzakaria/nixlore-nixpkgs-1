@@ -1,17 +1,29 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ejabberd:_24.12_=E2=86=92_25.03?=
-Date: Thu, 03 Apr 2025 10:34:38 +0000
-Message-ID: <394082.c2775285911@nixpkgs.nixlore.dev>
-In-Reply-To: <394082@nixpkgs.nixlore.dev>
-References: <394082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xee: init at 0.1.5
+Date: Thu, 03 Apr 2025 11:59:18 +0000
+Message-ID: <394358.rc2026849766@nixpkgs.nixlore.dev>
+In-Reply-To: <394358.patch.440cfec75a7d@nixpkgs.nixlore.dev>
+References: <394358@nixpkgs.nixlore.dev> <394358.patch.440cfec75a7d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394082#issuecomment-2775285911
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394358#discussion_r2026849766
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/processone/ejabberd/commit/f38f81159d1a46c9de817b67d3ea548d694901fe
+> diff --git a/pkgs/by-name/xe/xee/package.nix b/pkgs/by-name/xe/xee/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +      elif sys.argv == ["git", "status", "-s"]:
+> +          pass
+> +      elif sys.argv == ["git", "log", "-1", "--pretty=%ct"]:
+> +          print(os.environ.get("SOURCE_DATE_EPOCH", "0"))
+> +      else:
+> +          raise RuntimeError(sys.argv[1:])
+> +    '')
+> +  ];
 
-This commit seems like it could be related but I don’t know
+Dafuq?
+
+:laughing:

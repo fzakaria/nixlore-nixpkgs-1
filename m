@@ -1,16 +1,15 @@
-From: "Anninzy" <Anninzy@users.noreply.github.com>
+From: "bstanderline" <bstanderline@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] xdg-desktop-portal-termfilechooser: init at 0.4.0
-Date: Tue, 01 Apr 2025 19:59:05 +0000
-Message-ID: <372528.c2770545622@nixpkgs.nixlore.dev>
-In-Reply-To: <372528@nixpkgs.nixlore.dev>
-References: <372528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix: add Zabbix 7.2 version
+Date: Thu, 03 Apr 2025 09:27:09 +0000
+Message-ID: <372271.c2775059006@nixpkgs.nixlore.dev>
+In-Reply-To: <372271@nixpkgs.nixlore.dev>
+References: <372271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372528#issuecomment-2770545622
-X-GitHub-Login: Anninzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372271#issuecomment-2775059006
+X-GitHub-Login: bstanderline
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That's alright, I'll try to figure out what went wrong
-Thanks for your help
+@bb4242 Can you update this to 7.2.5 please? Otherwise, looks good :)

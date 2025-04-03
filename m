@@ -1,32 +1,46 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python313Packages.python-swiftclient: fix src pname
-Date: Thu, 03 Apr 2025 21:34:37 +0000
-Message-ID: <395862.patch.114e3e714858@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] jemalloc: fix cross-compilation
+Date: Thu, 03 Apr 2025 21:34:38 +0000
+Message-ID: <395862.patch.d19326f7391c@nixpkgs.nixlore.dev>
 In-Reply-To: <395862@nixpkgs.nixlore.dev>
 References: <395862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/114e3e714858fa8ee6b5d82ab746f27aebaf4209
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/d19326f7391cc11511e43ea475416a57994e1491
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/python-swiftclient/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Follow-up on https://github.com/NixOS/nixpkgs/pull/393724
 
-diff --git a/pkgs/development/python-modules/python-swiftclient/default.nix b/pkgs/development/python-modules/python-swiftclient/default.nix
-index 32da9e14476d..9cd3685fa015 100644
---- a/pkgs/development/python-modules/python-swiftclient/default.nix
-+++ b/pkgs/development/python-modules/python-swiftclient/default.nix
-@@ -19,7 +19,8 @@ buildPythonPackage rec {
-   disabled = pythonOlder "3.6";
+Not *sure* why this works, but following the lead of `jbig2dec`
+---
+ pkgs/development/libraries/jemalloc/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
+index da833969e67f..0eea127c8c39 100644
+--- a/pkgs/development/libraries/jemalloc/default.nix
++++ b/pkgs/development/libraries/jemalloc/default.nix
+@@ -50,13 +50,13 @@ stdenv.mkDerivation rec {
+     automake
+   ];
  
-   src = fetchPypi {
--    inherit pname version;
-+    pname = "python_swiftclient";
-+    inherit version;
-     hash = "sha256-r9dXV1PY5JYXrcsRVQGH/QsSD82Bnx54LAtTjy0JN3M=";
-   };
+-  preConfigure =
+-    ''
+-      ./autogen.sh
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      export LDFLAGS="$LDFLAGS -Wl,-no_uuid -Wl,-install_name,@rpath/libjemalloc.2.dylib";
+-    '';
++  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    export LDFLAGS="$LDFLAGS -Wl,-no_uuid -Wl,-install_name,@rpath/libjemalloc.2.dylib";
++  '';
++
++  # TODO: switch to autoreconfHook when updating beyond 5.3.0
++  # https://github.com/jemalloc/jemalloc/issues/2346
++  configureScript = "./autogen.sh";
  
+   configureFlags =
+     [

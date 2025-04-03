@@ -1,42 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scalr-cli: 0.16.2 -> 0.17.0
-Date: Thu, 03 Apr 2025 13:05:41 +0000
-Message-ID: <395757.patch.6853f2513470@nixpkgs.nixlore.dev>
-In-Reply-To: <395757@nixpkgs.nixlore.dev>
-References: <395757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: keep VERSION in header file
+Date: Thu, 03 Apr 2025 13:07:20 +0000
+Message-ID: <395689.c2775732596@nixpkgs.nixlore.dev>
+In-Reply-To: <395689@nixpkgs.nixlore.dev>
+References: <395689@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395757/commits/6853f251347027cdafc28d54c9efb20a94a0f6c1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395689#issuecomment-2775732596
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scalr-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/sc/scalr-cli/package.nix b/pkgs/by-name/sc/scalr-cli/package.nix
-index 0198f6c72e70..4eaef65d6cb9 100644
---- a/pkgs/by-name/sc/scalr-cli/package.nix
-+++ b/pkgs/by-name/sc/scalr-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "scalr-cli";
--  version = "0.16.2";
-+  version = "0.17.0";
- 
-   src = fetchFromGitHub {
-     owner = "Scalr";
-     repo = "scalr-cli";
-     rev = "v${version}";
--    hash = "sha256-Pw3ZEmQHlRmhEINQRQ21aCt6t1f7aqH/n8zfIzOF0lo=";
-+    hash = "sha256-mDcirYhqpfeS2Wt9MnYPmTn/QZa85vlrN2uUkA1+7A4=";
-   };
- 
--  vendorHash = "sha256-0p4f+KKD04IFAUQG8F3b+2sx9suYemt3wbgSNNOOIlk=";
-+  vendorHash = "sha256-TUf+0Z0yBDOpzMuETn+FCAPXWvQltjRhwQ3Xz0X6YOI=";
- 
-   ldflags = [
-     "-s"
+Would it be a good idea to use the postFetch hook, extract the commit it, then delete the .git directory ? This would prevent the .git directory in subsequent phases. WDYT?

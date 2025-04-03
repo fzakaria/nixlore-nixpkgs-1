@@ -1,33 +1,15 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "autrimpo" <autrimpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] javascript-typescript-langserver: remove broken symlinks
-Date: Thu, 03 Apr 2025 16:11:58 +0000
-Message-ID: <395792.patch.0a07e91eaa74@nixpkgs.nixlore.dev>
-In-Reply-To: <395792@nixpkgs.nixlore.dev>
-References: <395792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: 2.4.4 -> 2.5.0
+Date: Thu, 03 Apr 2025 16:16:04 +0000
+Message-ID: <395790.c2776312903@nixpkgs.nixlore.dev>
+In-Reply-To: <395790@nixpkgs.nixlore.dev>
+References: <395790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395792/commits/0a07e91eaa74aa123965d319f6be75d76d07c096
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395790#issuecomment-2776312903
+X-GitHub-Login: autrimpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/javascript-typescript-langserver/package.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/by-name/ja/javascript-typescript-langserver/package.nix b/pkgs/by-name/ja/javascript-typescript-langserver/package.nix
-index 46d6136d49ee..a68a6761872d 100644
---- a/pkgs/by-name/ja/javascript-typescript-langserver/package.nix
-+++ b/pkgs/by-name/ja/javascript-typescript-langserver/package.nix
-@@ -17,6 +17,10 @@ buildNpmPackage rec {
- 
-   npmDepsHash = "sha256-nHGTi1aH9YY01dzBeNyUEUEswrdjZPWaoycDVZZmIAA=";
- 
-+  postInstall = ''
-+    find $out/lib/node_modules -xtype l -delete
-+  '';
-+
-   meta = {
-     description = "JavaScript and TypeScript code intelligence through the Language Server Protocol";
-     homepage = "https://github.com/sourcegraph/javascript-typescript-langserver";
+Maybe "Renamed the slimproto provider to squeezelite" should be added to the NixOS release notes? Seems to be the only breaking change but I can imagine it can surprise people upgrading.

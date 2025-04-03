@@ -1,10 +1,12 @@
-From: "spacefrogg" <spacefrogg@users.noreply.github.com>
+From: "Michael Raitza" <spacefrogg-git@spacefrogg.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] factor-lang: 0.99 -> 0.100
-Date: Thu, 03 Apr 2025 20:26:40 +0000
-Message-ID: <395848@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] factor-lang: 0.99 -> 0.100
+Date: Thu, 03 Apr 2025 20:26:41 +0000
+Message-ID: <395848.patch.812a744582c4@nixpkgs.nixlore.dev>
+In-Reply-To: <395848@nixpkgs.nixlore.dev>
+References: <395848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395848
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395848/commits/812a744582c45aa1b85151fa921894b8e6683fec
 X-GitHub-Login: spacefrogg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,114 @@ Content-Transfer-Encoding: 8bit
 Keep 0.99 around as they are not 100% backwards compatible.
 
 Fixes #393387
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/factor-lang/0.100.nix    |  9 +++++++++
+ pkgs/development/compilers/factor-lang/0.99.nix     |  9 +++++++++
+ .../development/compilers/factor-lang/unwrapped.nix | 10 +++++-----
+ pkgs/top-level/all-packages.nix                     | 13 +++++++++++--
+ pkgs/top-level/factor-packages.nix                  |  3 ++-
+ 5 files changed, 36 insertions(+), 8 deletions(-)
+ create mode 100644 pkgs/development/compilers/factor-lang/0.100.nix
+ create mode 100644 pkgs/development/compilers/factor-lang/0.99.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395848
-base-commit: af9c43c470c4dcc6768897b6b1828a5a18c47770
+diff --git a/pkgs/development/compilers/factor-lang/0.100.nix b/pkgs/development/compilers/factor-lang/0.100.nix
+new file mode 100644
+index 000000000000..64751dad76a9
+--- /dev/null
++++ b/pkgs/development/compilers/factor-lang/0.100.nix
+@@ -0,0 +1,9 @@
++{ callPackage, fetchurl }:
++
++callPackage ./unwrapped.nix (rec {
++  version = "0.100";
++  src = fetchurl {
++    url = "https://downloads.factorcode.org/releases/${version}/factor-src-${version}.zip";
++    hash = "sha256-ei1x6mgEoDVe1mKfoWSGC9RgZCONovAPYfIdAlOGi+0=";
++  };
++})
+diff --git a/pkgs/development/compilers/factor-lang/0.99.nix b/pkgs/development/compilers/factor-lang/0.99.nix
+new file mode 100644
+index 000000000000..88c234213af9
+--- /dev/null
++++ b/pkgs/development/compilers/factor-lang/0.99.nix
+@@ -0,0 +1,9 @@
++{ callPackage, fetchurl }:
++
++callPackage ./unwrapped.nix (rec {
++  version = "0.99";
++  src = fetchurl {
++    url = "https://downloads.factorcode.org/releases/${version}/factor-src-${version}.zip";
++    sha256 = "f5626bb3119bd77de9ac3392fdbe188bffc26557fab3ea34f7ca21e372a8443e";
++  };
++})
+diff --git a/pkgs/development/compilers/factor-lang/unwrapped.nix b/pkgs/development/compilers/factor-lang/unwrapped.nix
+index 8d7b6dae6661..a8b733a0a2bd 100644
+--- a/pkgs/development/compilers/factor-lang/unwrapped.nix
++++ b/pkgs/development/compilers/factor-lang/unwrapped.nix
+@@ -8,16 +8,16 @@
+   ncurses,
+   tzdata,
+   unzip,
++
++  # Version-specific attributes
++  version,
++  src,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "factor-lang";
+-  version = "0.99";
+ 
+-  src = fetchurl {
+-    url = "https://downloads.factorcode.org/releases/${finalAttrs.version}/factor-src-${finalAttrs.version}.zip";
+-    sha256 = "f5626bb3119bd77de9ac3392fdbe188bffc26557fab3ea34f7ca21e372a8443e";
+-  };
++  inherit src version;
+ 
+   patches = [
+     # Use full path to image while bootstrapping
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a732d145d65..ccc01130c6bb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9272,8 +9272,17 @@ with pkgs;
+     inherit (darwin.apple_sdk.frameworks) Carbon OpenGL;
+   };
+ 
+-  factorPackages = callPackage ./factor-packages.nix { };
+-  factor-lang = factorPackages.factor-lang;
++  factorPackages-0_99 = callPackage ./factor-packages.nix {
++    factor-unwrapped = callPackage ../development/compilers/factor-lang/0.99.nix { };
++  };
++  factorPackages-0_100 = callPackage ./factor-packages.nix {
++    factor-unwrapped = callPackage ../development/compilers/factor-lang/0.100.nix { };
++  };
++  factorPackages = factorPackages-0_100;
++
++  factor-lang-0_99 = factorPackages-0_99.factor-lang;
++  factor-lang-0_100 = factorPackages-0_100.factor-lang;
++  factor-lang = factor-lang-0_100;
+ 
+   far2l = callPackage ../applications/misc/far2l {
+     inherit (darwin.apple_sdk.frameworks)
+diff --git a/pkgs/top-level/factor-packages.nix b/pkgs/top-level/factor-packages.nix
+index eae05e694130..5ddc4ad86599 100644
+--- a/pkgs/top-level/factor-packages.nix
++++ b/pkgs/top-level/factor-packages.nix
+@@ -1,6 +1,7 @@
+ {
+   lib,
+   pkgs,
++  factor-unwrapped,
+   overrides ? (self: super: { }),
+ }:
+ 
+@@ -17,7 +18,7 @@ let
+           { };
+       buildFactorVocab = callPackage ../development/compilers/factor-lang/mk-vocab.nix { };
+ 
+-      factor-unwrapped = callPackage ../development/compilers/factor-lang/unwrapped.nix { };
++      inherit factor-unwrapped;
+ 
+       factor-lang = callPackage ../development/compilers/factor-lang/wrapper.nix { };
+       factor-no-gui = callPackage ../development/compilers/factor-lang/wrapper.nix {

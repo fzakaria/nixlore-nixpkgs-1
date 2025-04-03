@@ -1,16 +1,21 @@
-From: "nshalman" <nshalman@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] jnv: modernize
-Date: Thu, 03 Apr 2025 15:28:34 +0000
-Message-ID: <395272.c2776187378@nixpkgs.nixlore.dev>
-In-Reply-To: <395272@nixpkgs.nixlore.dev>
-References: <395272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: fix availability of libexec tools
+Date: Thu, 03 Apr 2025 15:28:54 +0000
+Message-ID: <395155.c2776188650@nixpkgs.nixlore.dev>
+In-Reply-To: <395155@nixpkgs.nixlore.dev>
+References: <395155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395272#issuecomment-2776187378
-X-GitHub-Login: nshalman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395155#issuecomment-2776188650
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like the bot's update (#395269) has already been merged. If any of this modernization is still needed, please rebase.
-Thanks!!
+> Did you mean "shouldn't" here?
+
+Woops, yep you are indeed right.
+
+> The failing tests passed now, as suspected it was somehow caused by the `rebase to merge-base with staging` part, a fresh branch fixed the issue.
+
+:+1:

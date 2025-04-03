@@ -1,15 +1,20 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lockbook-desktop: 0.9.20 -> 0.9.21
-Date: Thu, 03 Apr 2025 14:01:49 +0000
-Message-ID: <395644.c2775898716@nixpkgs.nixlore.dev>
-In-Reply-To: <395644@nixpkgs.nixlore.dev>
-References: <395644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] lockbook-desktop: 0.9.20 -> 0.9.21
+Date: Thu, 03 Apr 2025 14:02:21 +0000
+Message-ID: <395774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395644#issuecomment-2775898716
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395774
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Bot-based backport to `release-24.11`, triggered by a label in #395644.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395774
+base-commit: 6d6c5624422f92fcacd9f70779e635da8763e98f

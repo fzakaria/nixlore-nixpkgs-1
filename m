@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] docs/release-notes: document go_latest, buildGoLatestModule, Go upgrade policy
-Date: Thu, 03 Apr 2025 13:07:39 +0000
-Message-ID: <395462.c2775733501@nixpkgs.nixlore.dev>
-In-Reply-To: <395462@nixpkgs.nixlore.dev>
-References: <395462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 87.0 -> 91.0
+Date: Thu, 03 Apr 2025 13:36:30 +0000
+Message-ID: <395529.c2775819016@nixpkgs.nixlore.dev>
+In-Reply-To: <395529@nixpkgs.nixlore.dev>
+References: <395529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395462#issuecomment-2775733501
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395529#issuecomment-2775819016
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge tried to clarify the discussed policy points in the first commit of this PR.
+@Busy535 theres an error, please help

@@ -1,21 +1,51 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "irisjae" <irisjae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: llvmPackages.compiler-rt-nolibc
-Date: Thu, 03 Apr 2025 07:44:32 +0000
-Message-ID: <380604.c2774766891@nixpkgs.nixlore.dev>
-In-Reply-To: <380604@nixpkgs.nixlore.dev>
-References: <380604@nixpkgs.nixlore.dev>
+Subject: Re: Passwordless user sudo broken
+Date: Thu, 03 Apr 2025 08:47:44 +0000
+Message-ID: <380625.c2774925408@nixpkgs.nixlore.dev>
+In-Reply-To: <380625@nixpkgs.nixlore.dev>
+References: <380625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380604#issuecomment-2774766891
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380625#issuecomment-2774925408
+X-GitHub-Login: irisjae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am getting the same error while trying to build [#prootTermux-aarch64](https://github.com/nix-community/nix-on-droid/blob/5d88ff2519e4952f8d22472b52c531bb5f1635fc/scripts/deploy.sh#L62) with a newer `nixpkgs` than the one that is used currently. While it is not using the exact same compiler-rt variant that this issue is about (`compiler-rt-static-aarch64-unknown-linux-android-18.1.8`), I think they are related.
+Passwordless sudo, ssh, and login finally work with the following NixOS module (add a path to this file to your `imports`). However, making this work was way too difficult in my opinion (it all used to just work).
 
-It seems like it is caused by 7043e14baac7db2a9cfaf23043ef94501269f42a (#297144).
+```
+# allow-empty-passwords.nix
+{ config, pkgs, ... }
+:
 
-I am new to NixOS and I am not that familiar with LLVM, so I have not had much luck finding out why this issue occurs, but as a workaround you can revert the commit.
+	let
 
-Edit: The tree has changed a fair bit so it is difficult to revert as an easy fix, but the commit before it was merged works.
+	inherit (pkgs .lib) types mkOption mkDefault;
+	inherit (types) attrsOf submodule;
+
+	in
+
+	{
+	options =
+		{
+		security .pam .services = 
+			mkOption 
+			{
+			type = attrsOf (submodule { config .allowNullPassword = mkDefault true; });
+			}
+			;
+		services .openssh .settings .PermitEmptyPasswords = 
+			mkOption 
+			{
+			default = "yes";
+			}
+			;
+		}
+		;
+	}
+```
+
+I think it's reasonable that the default for `PermitEmptyPasswords` is set to `no` for ssh, but not letting a user with empty passwords sudo or login seems a bit much. Perhaps a warning should be added?
+
+The commit I suspected in my previous comment is probably not directly relevant. It seems that commit patches some code in PAM that was later removed anyway, so I'm guessing some other change in PAM broke empty passwords.

@@ -1,17 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eza: minor clean up
-Date: Thu, 03 Apr 2025 13:22:13 +0000
-Message-ID: <395573.c2775774160@nixpkgs.nixlore.dev>
-In-Reply-To: <395573@nixpkgs.nixlore.dev>
-References: <395573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust: 1.85.0 -> 1.86.0
+Date: Thu, 03 Apr 2025 13:23:43 +0000
+Message-ID: <395734.merged.1743686623@nixpkgs.nixlore.dev>
+In-Reply-To: <395734@nixpkgs.nixlore.dev>
+References: <395734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395573#issuecomment-2775774160
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395734
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> well, since we're doing this, might as well replace the legacy platforms with the new `lib.systems.inspect.*` stuff.
-
-How does that work in this context?
+Merged into staging as 1670be595d43ce03a674a872c15fa11d2e385f7a.

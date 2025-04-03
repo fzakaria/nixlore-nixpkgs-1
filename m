@@ -1,15 +1,15 @@
-From: "avrahamappel" <avrahamappel@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Update solargraph gem and rubyPackages
+Subject: Re: [PATCH 0/1] kafkactl: 5.6.0 -> 5.7.0
 Date: Thu, 03 Apr 2025 20:07:25 +0000
-Message-ID: <395060.c2776807104@nixpkgs.nixlore.dev>
-In-Reply-To: <395060@nixpkgs.nixlore.dev>
-References: <395060@nixpkgs.nixlore.dev>
+Message-ID: <395497.merged.1743710845@nixpkgs.nixlore.dev>
+In-Reply-To: <395497@nixpkgs.nixlore.dev>
+References: <395497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395060#issuecomment-2776807104
-X-GitHub-Login: avrahamappel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395497
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah ok moving back to master then thanks @kirillrdy
+Merged into master as 87c566d34f4439358fbb3377532373eba9126029.

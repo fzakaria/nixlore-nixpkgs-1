@@ -1,15 +1,17 @@
-From: "RamReso" <RamReso@users.noreply.github.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minikube: 1.34.0 -> 1.35.0
-Date: Thu, 03 Apr 2025 07:26:58 +0000
-Message-ID: <374193.c2774728853@nixpkgs.nixlore.dev>
-In-Reply-To: <374193@nixpkgs.nixlore.dev>
-References: <374193@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Silex
+Date: Thu, 03 Apr 2025 21:17:53 +0000
+Message-ID: <374126.c2776939506@nixpkgs.nixlore.dev>
+In-Reply-To: <374126@nixpkgs.nixlore.dev>
+References: <374126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374193#issuecomment-2774728853
-X-GitHub-Login: RamReso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/374126#issuecomment-2776939506
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would like to use the new version of Minikube, so it would be nice if we could find a solution for this.
+I've lost interest, and nobody else has shown interest, so I'm closing this for now.
+
+If you're interesting in Silex being packaged, feel free to reopen the issue!

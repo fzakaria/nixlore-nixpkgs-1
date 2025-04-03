@@ -1,33 +1,90 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pythonRelaxBuildDepsHook: init
-Date: Thu, 03 Apr 2025 13:08:18 +0000
-Message-ID: <382125.rc2026962735@nixpkgs.nixlore.dev>
-In-Reply-To: <382125.rc1956658253@nixpkgs.nixlore.dev>
-References: <382125@nixpkgs.nixlore.dev> <382125.rc1956658253@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 14:02:11 +0000
+Message-ID: <382125.c2775899952@nixpkgs.nixlore.dev>
+In-Reply-To: <382125@nixpkgs.nixlore.dev>
+References: <382125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382125#discussion_r2026962735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382125#issuecomment-2775899952
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py b/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py
-> @@ -0,0 +1,42 @@
-> [...]
-> +        r = Requirement(name)
-> +        r.specifier = SpecifierSet(spec)
-> +        return r
-> +
-> +    relaxDeps = {
-> +        name: requirementWithSpec(name, spec)
-> +        for name, spec in relexDeps.items()
-> +    }
+## `nixpkgs-review` result
 
-I take that back: the list form permits writing something like `[ "foo =1" "foo =2" ]`, which would be messier to even just find and error-out on.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-While the attrset form diverges from `pythonRelaxDeps`' (current) API, it entirely obviate this issue, so I believe this should be the only accepted form instead.
+Command: `nixpkgs-review pr 382125`
 
-FWIW, it looks like `pythonRelaxDepsHook` does not check either for redundant entries.
+---
+### `aarch64-darwin`
 
-What do you think, @ShamrockLee ?
+  :white_check_mark: 29 packages built:
+
+- ansible (ansible_2_18, python312Packages.ansible-core)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible-navigator
+- ansible-navigator.dist
+- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
+- ansible_2_16
+- ansible_2_16.dist
+- ansible_2_17
+- ansible_2_17.dist
+- molecule (python312Packages.molecule)
+- molecule.dist (python312Packages.molecule.dist)
+- nixpkgs-manual
+- python312Packages.ansible-compat
+- python312Packages.ansible-compat.dist
+- python312Packages.ansible-kernel
+- python312Packages.ansible-kernel.dist
+- python312Packages.ansible-runner
+- python312Packages.ansible-runner.dist
+- python312Packages.ansible-vault-rw
+- python312Packages.ansible-vault-rw.dist
+- python312Packages.pytest-ansible
+- python312Packages.pytest-ansible.dist
+- python312Packages.pytest-testinfra
+- python312Packages.pytest-testinfra.dist
+- python312Packages.pythonRelaxBuildDepsHook
+- python313Packages.pythonRelaxBuildDepsHook
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 30 packages built:
+
+- ansible (ansible_2_18, python312Packages.ansible-core)
+- ansible-later
+- ansible-later.dist
+- ansible-lint
+- ansible-lint.dist
+- ansible-navigator
+- ansible-navigator.dist
+- ansible.dist (ansible_2_18.dist, python312Packages.ansible-core.dist)
+- ansible_2_16
+- ansible_2_16.dist
+- ansible_2_17
+- ansible_2_17.dist
+- molecule (python312Packages.molecule)
+- molecule.dist (python312Packages.molecule.dist)
+- nixpkgs-manual
+- python312Packages.ansible-compat
+- python312Packages.ansible-compat.dist
+- python312Packages.ansible-kernel
+- python312Packages.ansible-kernel.dist
+- python312Packages.ansible-runner
+- python312Packages.ansible-runner.dist
+- python312Packages.ansible-vault-rw
+- python312Packages.ansible-vault-rw.dist
+- python312Packages.pytest-ansible
+- python312Packages.pytest-ansible.dist
+- python312Packages.pytest-testinfra
+- python312Packages.pytest-testinfra.dist
+- python312Packages.pythonRelaxBuildDepsHook
+- python313Packages.pythonRelaxBuildDepsHook
+- scap-security-guide

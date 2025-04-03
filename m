@@ -1,72 +1,63 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python312Packages.celery: add some optdepends
-Date: Thu, 03 Apr 2025 21:35:49 +0000
-Message-ID: <395862.patch.738b39cb3db7@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python312Packages.kazoo: remove old unused test stuff
+Date: Thu, 03 Apr 2025 21:35:50 +0000
+Message-ID: <395862.patch.a7dcc8b8fab6@nixpkgs.nixlore.dev>
 In-Reply-To: <395862@nixpkgs.nixlore.dev>
 References: <395862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/738b39cb3db7193c2cb399723baecbfc11e542ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/a7dcc8b8fab6f5ba3bc1908aa3ecfe9da682c18b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These are required for tests, and are currently pulled in
-mostly via accidental propagation.
 ---
- .../python-modules/celery/default.nix            | 16 +++++++++++++++-
- 1 file changed, 15 insertions(+), 1 deletion(-)
+ .../python-modules/kazoo/default.nix          | 25 -------------------
+ 1 file changed, 25 deletions(-)
 
-diff --git a/pkgs/development/python-modules/celery/default.nix b/pkgs/development/python-modules/celery/default.nix
-index 3f2b0a1b8653..80af56b68c1c 100644
---- a/pkgs/development/python-modules/celery/default.nix
-+++ b/pkgs/development/python-modules/celery/default.nix
-@@ -1,6 +1,8 @@
- {
+diff --git a/pkgs/development/python-modules/kazoo/default.nix b/pkgs/development/python-modules/kazoo/default.nix
+index 21927ef81def..538e8e525601 100644
+--- a/pkgs/development/python-modules/kazoo/default.nix
++++ b/pkgs/development/python-modules/kazoo/default.nix
+@@ -2,12 +2,6 @@
    lib,
-   stdenv,
-+  azure-identity,
-+  azure-storage-blob,
-   billiard,
    buildPythonPackage,
-   click-didyoumean,
-@@ -8,6 +10,8 @@
-   click-repl,
-   click,
    fetchPypi,
-+  gevent,
-+  google-cloud-firestore,
-   google-cloud-storage,
-   kombu,
-   moto,
-@@ -15,6 +19,7 @@
-   nixosTests,
-   pymongo,
-   redis,
-+  pydantic,
-   pytest-celery,
-   pytest-click,
-   pytest-subtests,
-@@ -56,11 +61,20 @@ buildPythonPackage rec {
-   ];
+-  six,
+-  eventlet,
+-  gevent,
+-  mock,
+-  coverage,
+-  openjdk8_headless,
+ }:
  
-   optional-dependencies = {
--    gcs = [ google-cloud-storage ];
-+    azureblockblob = [
-+      azure-identity
-+      azure-storage-blob
-+    ];
-+    gevent = [ gevent ];
-+    gcs = [
-+      google-cloud-firestore
-+      google-cloud-storage
-+    ];
-     mongodb = [ pymongo ];
-     msgpack = [ msgpack ];
-     yaml = [ pyyaml ];
-     redis = [ redis ];
-+    pydantic = [ pydantic ];
+ buildPythonPackage rec {
+@@ -20,27 +14,8 @@ buildPythonPackage rec {
+     hash = "sha256-kFeWrk9MEr1OSukubl0BhDnmtWyM+7JIJTYuebIw2rE=";
    };
  
-   nativeCheckInputs = [
+-  propagatedBuildInputs = [ six ];
+-  buildInputs = [
+-    eventlet
+-    gevent
+-    mock
+-    coverage
+-    openjdk8_headless
+-  ];
+-
+-  # not really needed
+-  preBuild = ''
+-    sed -i '/flake8/d' setup.py
+-  '';
+-
+-  preCheck = ''
+-    sed -i 's/test_unicode_auth/noop/' kazoo/tests/test_client.py
+-  '';
+-
+   # tests take a long time to run and leave threads hanging
+   doCheck = false;
+-  #ZOOKEEPER_PATH = "${pkgs.zookeeper}";
+ 
+   meta = with lib; {
+     homepage = "https://kazoo.readthedocs.org";

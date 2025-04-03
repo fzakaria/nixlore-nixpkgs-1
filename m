@@ -1,26 +1,24 @@
-From: "Cynerd" <Cynerd@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pythonPackages: prevent incorrect package definitions
-Date: Thu, 03 Apr 2025 10:31:22 +0000
-Message-ID: <394838.rc2026705744@nixpkgs.nixlore.dev>
-In-Reply-To: <394838.rc2026614928@nixpkgs.nixlore.dev>
-References: <394838@nixpkgs.nixlore.dev> <394838.rc2026614928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kitty: 0.40.1->0.41.1
+Date: Thu, 03 Apr 2025 11:16:35 +0000
+Message-ID: <394677.c2775423600@nixpkgs.nixlore.dev>
+In-Reply-To: <394677@nixpkgs.nixlore.dev>
+References: <394677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394838#discussion_r2026705744
-X-GitHub-Login: Cynerd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394677#issuecomment-2775423600
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-> @@ -33,6 +33,31 @@ in
->    ### Deprecated aliases - for backward compatibility
->  
->  mapAliases ({
-> +  # Prevent incorrect Python packaging attempts.
-> +  # Note: `{ python3, python3Packages, ... }: with python3Packages; [ ... python3 ]` still works, since `with` has lower priority.
-> +  pythonPackages = throw "do not use pythonPackages when building Python packages, specify each used package as a separate argument"; # do not remove
+```
+johnrtitor@darwin01 ~ % nix build "github:nixos/nixpkgs/refs/pull/394677/merge#kitty" --print-out-paths --system "x86_64-darwin"
+/nix/store/phzb8lrzvrkf00fm7hcarspwycgv4502-kitty-0.41.1
+```
+```
+johnrtitor@darwin01 ~ % nix build "github:nixos/nixpkgs/refs/pull/394677/merge#kitty" --print-out-paths
+/nix/store/cimc5vlfpj6knfffkh8b21kyvy0942pz-kitty-0.41.1
+```
 
-Oh you are right. I forgot that I can use `python.pkgs` to access packages anyway. In that case I can switch to that.
-
-Just to explain I am using overlay on the python package set with `pythonPackagesExtensions` and there `pythonPackages` is of course an intuitive way to access packages for the python version the package targets. Of course the same applies for `python` thus as you stated `python.pkgs` is the same as `pythonPackages`.
+LGTM

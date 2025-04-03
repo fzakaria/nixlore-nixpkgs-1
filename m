@@ -1,15 +1,25 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: keep VERSION in header file
-Date: Thu, 03 Apr 2025 09:52:23 +0000
-Message-ID: <395689.c2775137977@nixpkgs.nixlore.dev>
-In-Reply-To: <395689@nixpkgs.nixlore.dev>
-References: <395689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs/wrapper.nix: link included executables by their resolved paths
+Date: Thu, 03 Apr 2025 09:53:24 +0000
+Message-ID: <395705.rc2026627606@nixpkgs.nixlore.dev>
+In-Reply-To: <395705.rc2026621410@nixpkgs.nixlore.dev>
+References: <395705@nixpkgs.nixlore.dev> <395705.rc2026621410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395689#issuecomment-2775137977
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395705#discussion_r2026627606
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't we just add `-O2` explicitly in `NIX_CFLAGS_COMPILE` or something to override the `-O3`, instead of having to patch and rerun autotools?
+> diff --git a/pkgs/applications/editors/emacs/build-support/wrapper.nix b/pkgs/applications/editors/emacs/build-support/wrapper.nix
+> @@ -125,9 +125,18 @@ runCommand (lib.appendToName "with-packages" emacs).name
+>              local origin_path=$2
+>              local dest_path=$3
+>  
+> -            # Add the path to the search path list, but only if it exists
+> +            # Add the path to the search path list, but only if it exists.
+> +            # Executables in /bin are linked by their resolved paths, the rest of
+> +            # the dirs - as is.
+
+Also, note that it is more than OK to reference an issue or a PR (by #<number>), if that makes it clearer.

@@ -1,24 +1,17 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "9999years" <9999years@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badlion-client: add missing libxshmfence in appimage
-Date: Thu, 03 Apr 2025 19:30:29 +0000
-Message-ID: <395784.rc2027616810@nixpkgs.nixlore.dev>
-In-Reply-To: <395784.patch.67c1dfe101d3@nixpkgs.nixlore.dev>
-References: <395784@nixpkgs.nixlore.dev> <395784.patch.67c1dfe101d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rr: 5.8.0 -> 5.9.0
+Date: Thu, 03 Apr 2025 19:31:21 +0000
+Message-ID: <395584.r2740940912@nixpkgs.nixlore.dev>
+In-Reply-To: <395584@nixpkgs.nixlore.dev>
+References: <395584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395784#discussion_r2027616810
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395584#pullrequestreview-2740940912
+X-GitHub-Login: 9999years
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/badlion-client/package.nix b/pkgs/by-name/ba/badlion-client/package.nix
-> @@ -20,6 +20,8 @@ in
->  appimageTools.wrapType2 {
->    inherit pname version src;
->  
-> +  extraPkgs = pkgs: [ pkgs.xorg.libxshmfence ];
+Approved.
 
-```suggestion
-  extraPkgs = [ xorg.libxshmfence ];
-```
+Reviewed-by: 9999years <9999years@users.noreply.github.com>

@@ -1,47 +1,27 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "cortsf" <cortsf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] textpieces: 4.1.1-1 -> 4.2.0
-Date: Thu, 03 Apr 2025 19:44:59 +0000
-Message-ID: <395839.patch.f4890983c4ba@nixpkgs.nixlore.dev>
-In-Reply-To: <395839@nixpkgs.nixlore.dev>
-References: <395839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inv-sig-helper: 0-unstable-2025-03-27 -> 0-unstable-2025-04-03
+Date: Thu, 03 Apr 2025 19:47:57 +0000
+Message-ID: <395818.rc2027639211@nixpkgs.nixlore.dev>
+In-Reply-To: <395818.rc2027618209@nixpkgs.nixlore.dev>
+References: <395818@nixpkgs.nixlore.dev> <395818.rc2027618209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395839/commits/f4890983c4ba74d440c7ea816e95fbf8d09bfa47
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395818#discussion_r2027639211
+X-GitHub-Login: cortsf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/liferooter/textpieces/-/compare/v4.1.1-1..v4.2.0
----
- pkgs/by-name/te/textpieces/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/by-name/in/inv-sig-helper/package.nix b/pkgs/by-name/in/inv-sig-helper/package.nix
+> @@ -16,13 +16,13 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "iv-org";
+>      repo = "inv_sig_helper";
+> -    rev = "1c70bf6375d9f31a459d8d1e409dd3fb5d5f175c";
+> -    hash = "sha256-MGU7MXFZkJjM0OGiqxs2RQGbPaiRB23w78iZKSo/4hk=";
+> +  rev = "9073c15822c33ffefa27b55ef2d05fbddfc03273";
+> +  hash = "sha256-HVaux1QzN625f9rS2J1i3es/ZMjvVqKTY6MvBdcgg/o=";
 
-diff --git a/pkgs/by-name/te/textpieces/package.nix b/pkgs/by-name/te/textpieces/package.nix
-index 2dfb547531ce..8030ac5638bc 100644
---- a/pkgs/by-name/te/textpieces/package.nix
-+++ b/pkgs/by-name/te/textpieces/package.nix
-@@ -20,18 +20,18 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "textpieces";
--  version = "4.1.1-1";
-+  version = "4.2.0";
- 
-   src = fetchFromGitLab {
-     owner = "liferooter";
-     repo = "textpieces";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-+CmlJrND61w1qXSUgIsacBoJcmmf9eLI2GSvDJbXv44=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JFHDPzVRD3HZI9+TBCe92xTcuIPAF/iD8hIiYPgetLc=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit (finalAttrs) src;
--    hash = "sha256-fpnXMzQFne/TnRgjWy47nVlcwXFZJG4S+VD+D6bz5iQ=";
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-SMNyPo0y8376wjuZVyu3jMjfPgddEMrqCPvUzsYa0xc=";
-   };
- 
-   nativeBuildInputs = [
+Fixed with new commit including the (also fixed) updater.

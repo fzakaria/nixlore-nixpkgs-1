@@ -1,35 +1,26 @@
-From: "dunxen" <dunxen@users.noreply.github.com>
+From: "momeemt" <momeemt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] liana: 9.0 -> 10.0
-Date: Thu, 03 Apr 2025 14:47:32 +0000
-Message-ID: <395770.r2740179078@nixpkgs.nixlore.dev>
-In-Reply-To: <395770@nixpkgs.nixlore.dev>
-References: <395770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distribution: 3.0.0-rc.4 -> 3.0.0
+Date: Thu, 03 Apr 2025 14:52:40 +0000
+Message-ID: <395747.c2776062370@nixpkgs.nixlore.dev>
+In-Reply-To: <395747@nixpkgs.nixlore.dev>
+References: <395747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395770#pullrequestreview-2740179078
-X-GitHub-Login: dunxen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395747#issuecomment-2776062370
+X-GitHub-Login: momeemt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-Oh, yay. First review by r-ryantm for liana/lianad :sunglasses:
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395770`
-
-I've also run the `liana` application and tested on signet.
-Everything seems to be in order.
+Command: `nixpkgs-review pr 395747`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
-- liana
-
-Reviewed-by: dunxen <dunxen@users.noreply.github.com>
+- distribution

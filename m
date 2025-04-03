@@ -1,30 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesen: 2.0.0-unstable-2024-12-25 -> 2.0.0-unstable-2025-04-01
-Date: Wed, 02 Apr 2025 23:02:44 +0000
-Message-ID: <383102.r2737780974@nixpkgs.nixlore.dev>
-In-Reply-To: <383102@nixpkgs.nixlore.dev>
-References: <383102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whisperx: init at 3.3.2
+Date: Thu, 03 Apr 2025 17:31:48 +0000
+Message-ID: <383191.c2776488312@nixpkgs.nixlore.dev>
+In-Reply-To: <383191@nixpkgs.nixlore.dev>
+References: <383191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383102#pullrequestreview-2737780974
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383191#issuecomment-2776488312
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383102`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mesen
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+This PR is still on hold, as while `ctranslate2`'s and `faster-whisper`'s versions have been unpinned on master, `onnxruntime` has now been pinned to `1.19.0`, but nixpkgs has moved to `1.21.0`.

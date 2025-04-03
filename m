@@ -1,35 +1,19 @@
 From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
-Date: Thu, 03 Apr 2025 09:59:09 +0000
-Message-ID: <395109.c2775156554@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 10:00:03 +0000
+Message-ID: <395109.r2739224027@nixpkgs.nixlore.dev>
 In-Reply-To: <395109@nixpkgs.nixlore.dev>
 References: <395109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#issuecomment-2775156554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#pullrequestreview-2739224027
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Looks good, well done @OluchiTheAnalyst and welcome to nixpkgs!
 
-Command: `nixpkgs-review pr 395109`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14239980614
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cnsprcy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- cnsprcy
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

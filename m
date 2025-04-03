@@ -1,22 +1,15 @@
-From: "luis-caldas" <luis-caldas@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cromite: init at 134.0.6998.108
-Date: Thu, 03 Apr 2025 13:48:59 +0000
-Message-ID: <388315.rc2027041366@nixpkgs.nixlore.dev>
-In-Reply-To: <388315.rc2019415880@nixpkgs.nixlore.dev>
-References: <388315@nixpkgs.nixlore.dev> <388315.rc2019415880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gale: 1.3.1 -> 1.5.6
+Date: Thu, 03 Apr 2025 18:14:10 +0000
+Message-ID: <388492.merged.1743704050@nixpkgs.nixlore.dev>
+In-Reply-To: <388492@nixpkgs.nixlore.dev>
+References: <388492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388315#discussion_r2027041366
-X-GitHub-Login: luis-caldas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388492
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cr/cromite/package.nix b/pkgs/by-name/cr/cromite/package.nix
-> @@ -0,0 +1,266 @@
-> +{
-> +  fetchurl,
-> +  lib,
-> +  makeWrapper,
-
-#330471 & #172583
+Merged into master as ec9f770a25e2f1496f644428032f8d51b84a82d3.

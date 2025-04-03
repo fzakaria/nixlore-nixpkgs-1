@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 87.0 -> 91.0
-Date: Thu, 03 Apr 2025 16:54:29 +0000
-Message-ID: <395529.c2776409610@nixpkgs.nixlore.dev>
-In-Reply-To: <395529@nixpkgs.nixlore.dev>
-References: <395529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] itstool: fix cross, fix python warnings
+Date: Thu, 03 Apr 2025 16:54:58 +0000
+Message-ID: <395150.merged.1743699298@nixpkgs.nixlore.dev>
+In-Reply-To: <395150@nixpkgs.nixlore.dev>
+References: <395150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395529#issuecomment-2776409610
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395150
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If using pgks/by-name the package entry should be removed from all-packages.nix; you can leave the mkvtoolnix-cli override, though.
+Merged into staging as c458e2bc1a2e25af3f6b391003356f1463a75009.

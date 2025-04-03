@@ -1,26 +1,26 @@
-From: "Alejo47" <Alejo47@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] r2modman: 3.1.50 to 3.1.57
-Date: Thu, 03 Apr 2025 04:58:37 +0000
-Message-ID: <395661.c2774496111@nixpkgs.nixlore.dev>
-In-Reply-To: <395661@nixpkgs.nixlore.dev>
-References: <395661@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plemoljp: 2.0.3 -> 2.0.4
+Date: Thu, 03 Apr 2025 05:04:29 +0000
+Message-ID: <395562.c2774504283@nixpkgs.nixlore.dev>
+In-Reply-To: <395562@nixpkgs.nixlore.dev>
+References: <395562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395661#issuecomment-2774496111
-X-GitHub-Login: Alejo47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395562#issuecomment-2774504283
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Failed a CI
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+>Eval / Eval nixpkgs with aliases enabled (pull_request_target)
 
-Command: `nixpkgs-review pr 395661`
+```
+  nix --experimental-features 'nix-command flakes' flake check --all-systems --no-build
 
----
-### `x86_64-linux`
+path '/home/runner/work/nixpkgs/nixpkgs' does not contain a 'flake.nix', searching up
+error: could not find a flake.nix file
+```
 
-  :white_check_mark: 1 package built:
-
-- r2modman
+It looks an unrelated issue of this package. Since https://github.com/NixOS/nixpkgs/pull/395520 and fixed in https://github.com/NixOS/nixpkgs/pull/395564

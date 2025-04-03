@@ -1,33 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] vscode-extensions.mongodb.mongodb-vscode: 1.12.1 -> 1.13.0
-Date: Thu, 03 Apr 2025 21:43:24 +0000
-Message-ID: <395864.patch.1ae8dc30ed63@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] trdl-client: 0.8.7 -> 0.9.0
+Date: Thu, 03 Apr 2025 21:43:25 +0000
+Message-ID: <395864.patch.43023159f699@nixpkgs.nixlore.dev>
 In-Reply-To: <395864@nixpkgs.nixlore.dev>
 References: <395864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/1ae8dc30ed63051529618f5c055eb8f64f81923d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/43023159f699aa8e9787d78300030eeadf04be76
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../vscode/extensions/mongodb.mongodb-vscode/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/tr/trdl-client/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-index 531be9bba85e..4d5cbbc44878 100644
---- a/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "mongodb-vscode";
-     publisher = "mongodb";
--    version = "1.12.1";
--    hash = "sha256-jbR6NGYgDYArCHqMHKPXuht7UViw0Ii3Uc8IqTGTe8k=";
-+    version = "1.13.0";
-+    hash = "sha256-xOwffd2//P7wS+uuUmuIU0ITOH1pj35h53F1HhvGNMo=";
+diff --git a/pkgs/by-name/tr/trdl-client/package.nix b/pkgs/by-name/tr/trdl-client/package.nix
+index 121c792fbc58..b0ba4f81af4e 100644
+--- a/pkgs/by-name/tr/trdl-client/package.nix
++++ b/pkgs/by-name/tr/trdl-client/package.nix
+@@ -8,18 +8,18 @@
+ 
+ buildGoModule rec {
+   pname = "trdl-client";
+-  version = "0.8.7";
++  version = "0.9.0";
+ 
+   src = fetchFromGitHub {
+     owner = "werf";
+     repo = "trdl";
+     rev = "v${version}";
+-    hash = "sha256-4RN2vrTP4horjDvuuFJbQhToL/4boIuaG+efoTbmebI=";
++    hash = "sha256-f7gyGGClMk/5+FCivuLasiIG/Ty17yeJ8qQ/GVEbC14=";
    };
  
-   meta = {
+   sourceRoot = "${src.name}/client";
+ 
+-  vendorHash = "sha256-f7FPeR+us3WvwqzcSQLbkKv905CCIAAm+HNV2FFF8OY=";
++  vendorHash = "sha256-veSgWyk1ytHRNHuuZJBV+1rqGDsdEb01CImm+EexFCk=";
+ 
+   subPackages = [ "cmd/trdl" ];
+ 

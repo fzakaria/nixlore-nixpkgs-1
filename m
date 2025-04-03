@@ -1,28 +1,15 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.111.0 -> 1.111.1
-Date: Thu, 03 Apr 2025 08:13:02 +0000
-Message-ID: <395555.c2774840485@nixpkgs.nixlore.dev>
-In-Reply-To: <395555@nixpkgs.nixlore.dev>
-References: <395555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
+Date: Thu, 03 Apr 2025 08:18:06 +0000
+Message-ID: <395109.c2774853397@nixpkgs.nixlore.dev>
+In-Reply-To: <395109@nixpkgs.nixlore.dev>
+References: <395109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395555#issuecomment-2774840485
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#issuecomment-2774853397
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395555`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 3 packages built:
-
-- circt
-- circt.dev
-- circt.lib
+@OluchiTheAnalyst please take a moment to examine what the issues with CI are before pushing your changes to avoid abusing it. You can also tell us what you think is wrong and we'll help you move forward.

@@ -1,17 +1,15 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.111.0 -> 1.111.1
-Date: Thu, 03 Apr 2025 12:42:44 +0000
-Message-ID: <395555.r2739710380@nixpkgs.nixlore.dev>
-In-Reply-To: <395555@nixpkgs.nixlore.dev>
-References: <395555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bun: 1.2.7 -> 1.2.8
+Date: Thu, 03 Apr 2025 12:47:04 +0000
+Message-ID: <395072.merged.1743684424@nixpkgs.nixlore.dev>
+In-Reply-To: <395072@nixpkgs.nixlore.dev>
+References: <395072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395555#pullrequestreview-2739710380
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395072
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pineapplehunter <pineapplehunter@users.noreply.github.com>
+Merged into master as 8bc6cf8907b5f38851c7c0a7599bfa2ccf0a29eb.

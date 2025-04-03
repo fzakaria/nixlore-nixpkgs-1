@@ -1,24 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.apprise: 1.9.2 -> 1.9.3
-Date: Thu, 03 Apr 2025 18:24:12 +0000
-Message-ID: <395296.c2776599197@nixpkgs.nixlore.dev>
-In-Reply-To: <395296@nixpkgs.nixlore.dev>
-References: <395296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tile38: 1.34.1 -> 1.34.2
+Date: Thu, 03 Apr 2025 18:33:14 +0000
+Message-ID: <395357.r2740802588@nixpkgs.nixlore.dev>
+In-Reply-To: <395357@nixpkgs.nixlore.dev>
+References: <395357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395296#issuecomment-2776599197
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395357#pullrequestreview-2740802588
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-395296-to-release-24.11 origin/release-24.11
-cd .worktree/backport-395296-to-release-24.11
-git switch --create backport-395296-to-release-24.11
-git cherry-pick -x 54be451a0f3ce4905b2614ed37ad6cac92af3a96
-```
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

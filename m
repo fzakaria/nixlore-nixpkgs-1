@@ -1,15 +1,29 @@
-From: "Dylouwu" <Dylouwu@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] modrinth-app: 0.9.0 -> 0.9.3
-Date: Thu, 03 Apr 2025 14:08:45 +0000
-Message-ID: <395691.c2775920957@nixpkgs.nixlore.dev>
-In-Reply-To: <395691@nixpkgs.nixlore.dev>
-References: <395691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] koji: 2.2.0 -> 3.2.0
+Date: Thu, 03 Apr 2025 14:11:03 +0000
+Message-ID: <395704.rc2027089017@nixpkgs.nixlore.dev>
+In-Reply-To: <395704.patch.798b0863a6a6@nixpkgs.nixlore.dev>
+References: <395704@nixpkgs.nixlore.dev> <395704.patch.798b0863a6a6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395691#issuecomment-2775920957
-X-GitHub-Login: Dylouwu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395704#discussion_r2027089017
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the reply! I'll take your suggestions into account next time. Regarding the scaling issue, I encountered the same problem with `modrinth-app-0.9.0`, both in its wrapped and unwrapped forms, when building directly from nixpkgs. Because of this, I assumed it was expected behavior when testing the version bump, and it should work correctly when the package is installed normally.
+> diff --git a/pkgs/by-name/ko/koji/package.nix b/pkgs/by-name/ko/koji/package.nix
+> @@ -1,45 +1,74 @@
+> [...]
+> +  stdenv,
+>    rustPlatform,
+>    fetchFromGitHub,
+>    pkg-config,
+>    perl,
+>    udev,
+>    openssl,
+> +  git,
+
+```suggestion
+  gitMinimal,
+```

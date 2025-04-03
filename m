@@ -1,103 +1,153 @@
-From: "Mirza Arnaut" <mirza.arnaut45@gmail.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] copilot-language-server: add fhs version (#393260)
-Date: Thu, 03 Apr 2025 21:43:06 +0000
-Message-ID: <395864.patch.249b8edca06f@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] rssguard: move package to by-name scheme
+Date: Thu, 03 Apr 2025 21:43:07 +0000
+Message-ID: <395864.patch.20d81559e362@nixpkgs.nixlore.dev>
 In-Reply-To: <395864@nixpkgs.nixlore.dev>
 References: <395864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/249b8edca06f58cd5ac3a16950bb6d6c724f35ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864/commits/20d81559e36235edd3324a4455baa9c59e98b62f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../co/copilot-language-server/package.nix    | 29 +++++++++++++++----
- pkgs/top-level/all-packages.nix               |  2 ++
- 2 files changed, 26 insertions(+), 5 deletions(-)
+ .../feedreaders/rssguard/default.nix          | 53 -------------------
+ pkgs/by-name/rs/rssguard/package.nix          | 53 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 53 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/networking/feedreaders/rssguard/default.nix
+ create mode 100644 pkgs/by-name/rs/rssguard/package.nix
 
-diff --git a/pkgs/by-name/co/copilot-language-server/package.nix b/pkgs/by-name/co/copilot-language-server/package.nix
-index c0d97ed5723a..f03224ab18f4 100644
---- a/pkgs/by-name/co/copilot-language-server/package.nix
-+++ b/pkgs/by-name/co/copilot-language-server/package.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   stdenvNoCC,
-+  buildFHSEnv,
-   fetchzip,
-   nix-update-script,
- }:
-@@ -24,8 +25,24 @@ let
-     }
-     ."${stdenvNoCC.hostPlatform.system}"
-       or (throw "Unsupported system: ${stdenvNoCC.hostPlatform.system}");
--in
- 
-+  executableName = "copilot-language-server";
-+  fhs =
-+    { package }:
-+    buildFHSEnv {
-+      name = package.meta.mainProgram;
-+      version = package.version;
-+      targetPkgs = pkgs: [ pkgs.stdenv.cc.cc.lib ];
-+      runScript = lib.getExe package;
+diff --git a/pkgs/applications/networking/feedreaders/rssguard/default.nix b/pkgs/applications/networking/feedreaders/rssguard/default.nix
+deleted file mode 100644
+index 70c1f17bcfd1..000000000000
+--- a/pkgs/applications/networking/feedreaders/rssguard/default.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  kdePackages,
+-  wrapGAppsHook4,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "rssguard";
+-  version = "4.8.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "martinrotter";
+-    repo = pname;
+-    tag = version;
+-    sha256 = "sha256-C5iA5qK8+FhCUeFtyskY/vd4evaYS3TY1SHAc83/36w=";
+-  };
+-
+-  buildInputs = [
+-    kdePackages.qtwebengine
+-    kdePackages.qttools
+-    kdePackages.mpvqt
+-    kdePackages.full
+-  ];
+-  nativeBuildInputs = [
+-    cmake
+-    wrapGAppsHook4
+-    kdePackages.wrapQtAppsHook
+-  ];
+-  cmakeFlags = with lib; [
+-    (cmakeFeature "CMAKE_BUILD_TYPE" "\"Release\"")
+-  ];
+-
+-  meta = with lib; {
+-    description = "Simple RSS/Atom feed reader with online synchronization";
+-    mainProgram = "rssguard";
+-    longDescription = ''
+-      RSS Guard is a simple, light and easy-to-use RSS/ATOM feed aggregator
+-      developed using Qt framework and with online feed synchronization support
+-      for ownCloud/Nextcloud.
+-    '';
+-    homepage = "https://github.com/martinrotter/rssguard";
+-    changelog = "https://github.com/martinrotter/rssguard/releases/tag/${version}";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [
+-      jluttine
+-      tebriel
+-    ];
+-  };
+-}
+diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
+new file mode 100644
+index 000000000000..70c1f17bcfd1
+--- /dev/null
++++ b/pkgs/by-name/rs/rssguard/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  kdePackages,
++  wrapGAppsHook4,
++}:
 +
-+      meta = package.meta // {
-+        description =
-+          package.meta.description
-+          + " (FHS-wrapped, expand package details for further information when to use it)";
-+        longDescription = "Use this version if you encounter an error like `Could not start dynamically linked executable` or `SyntaxError: Invalid or unexpected token` (see nixpkgs issue [391730](https://github.com/NixOS/nixpkgs/issues/391730)).";
-+      };
-+    };
-+in
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "copilot-language-server";
-   version = "1.294.0";
-@@ -36,18 +53,20 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     stripRoot = false;
-   };
- 
--  npmDepsHash = "sha256-PLX/mN7xu8gMh2BkkyTncP3+rJ3nBmX+pHxl0ONXbe4=";
-   installPhase = ''
-     runHook preInstall
- 
--    install -Dt "$out"/bin "${os}-${arch}"/copilot-language-server
-+    install "${os}-${arch}/${executableName}" -Dm755 -t "$out"/bin
- 
-     runHook postInstall
-   '';
- 
-   dontStrip = true;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    fhs = fhs { package = finalAttrs.finalPackage; };
++stdenv.mkDerivation rec {
++  pname = "rssguard";
++  version = "4.8.2";
++
++  src = fetchFromGitHub {
++    owner = "martinrotter";
++    repo = pname;
++    tag = version;
++    sha256 = "sha256-C5iA5qK8+FhCUeFtyskY/vd4evaYS3TY1SHAc83/36w=";
 +  };
- 
-   meta = {
-     description = "Use GitHub Copilot with any editor or IDE via the Language Server Protocol";
-@@ -60,7 +79,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-       shortName = "GitHub Copilot License";
-       url = "https://github.com/customer-terms/github-copilot-product-specific-terms";
-     };
--    mainProgram = "copilot-language-server";
-+    mainProgram = executableName;
-     platforms = [
-       "x86_64-linux"
-       "aarch64-linux"
++
++  buildInputs = [
++    kdePackages.qtwebengine
++    kdePackages.qttools
++    kdePackages.mpvqt
++    kdePackages.full
++  ];
++  nativeBuildInputs = [
++    cmake
++    wrapGAppsHook4
++    kdePackages.wrapQtAppsHook
++  ];
++  cmakeFlags = with lib; [
++    (cmakeFeature "CMAKE_BUILD_TYPE" "\"Release\"")
++  ];
++
++  meta = with lib; {
++    description = "Simple RSS/Atom feed reader with online synchronization";
++    mainProgram = "rssguard";
++    longDescription = ''
++      RSS Guard is a simple, light and easy-to-use RSS/ATOM feed aggregator
++      developed using Qt framework and with online feed synchronization support
++      for ownCloud/Nextcloud.
++    '';
++    homepage = "https://github.com/martinrotter/rssguard";
++    changelog = "https://github.com/martinrotter/rssguard/releases/tag/${version}";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [
++      jluttine
++      tebriel
++    ];
++  };
++}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11a44028da68..e7687e393439 100644
+index 11a44028da68..d5ab629e7342 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -359,6 +359,8 @@ with pkgs;
- 
-   coolercontrol = recurseIntoAttrs (callPackage ../applications/system/coolercontrol { });
- 
-+  copilot-language-server-fhs = copilot-language-server.fhs;
-+
-   curv = callPackage ../by-name/cu/curv/package.nix {
-     openexr = openexr_3;
+@@ -15592,8 +15592,6 @@ with pkgs;
+   roxctl = callPackage ../applications/networking/cluster/roxctl {
    };
+ 
+-  rssguard = libsForQt5.callPackage ../applications/networking/feedreaders/rssguard { };
+-
+   scx = recurseIntoAttrs (callPackage ../os-specific/linux/scx { });
+ 
+   shogun = callPackage ../applications/science/machine-learning/shogun {

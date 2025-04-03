@@ -1,69 +1,56 @@
 From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] as31: fix build with gcc14
-Date: Thu, 03 Apr 2025 20:41:49 +0000
-Message-ID: <395853.patch.f4066cd966b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] as31: fix src and meta.homepage
+Date: Thu, 03 Apr 2025 20:41:50 +0000
+Message-ID: <395853.patch.e023c0d0b802@nixpkgs.nixlore.dev>
 In-Reply-To: <395853@nixpkgs.nixlore.dev>
 References: <395853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395853/commits/f4066cd966b57780c8c964158e1fbeb386a63ea6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395853/commits/e023c0d0b8027cdd7857446f2a8ba8086af20d80
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add patch from debian:
-https://salsa.debian.org/debian/as31/-/blob/76735fbf1fb00ce70ffd98385137908b7bd9bd5c/debian/patches/update_sizebuf_types.patch
-fixing `incompatible-pointer-types` errors with gcc14:
+- change `src` to debian mirror (hash did not change), because previous
+url requires auth now:
 ```
-run.c: In function 'run_as31':
-run.c:109:41: error: passing argument 2 of 'getline' from incompatible pointer type
-  109 |                 if (getline(&lineBuffer,&sizeBuf,finPre) == -1)
-      |                                         ^~~~~~~~
-      |                                         |
-      |                                         int *
-In file included from /nix/store/kj8hbqx4ds9qm9mq7hyikxyfwwg13kzj-glibc-2.40-36-dev/include/stdio.h:966,
-                 from run.c:2:
-/nix/store/kj8hbqx4ds9qm9mq7hyikxyfwwg13kzj-glibc-2.40-36-dev/include/bits/stdio.h:118:36:
-note: expected 'size_t *' {aka 'long unsigned int *'} but argument is of type 'int *'
-  118 | getline (char **__lineptr, size_t *__n, FILE *__stream)
-      |                            ~~~~~~~~^~~
-run.c:135:68: error: passing argument 2 of 'getline' from incompatible pointer type
-  135 |                                         if (getline(&incLineBuffer,&incSizeBuf,includeFile) == -1)
-      |                                                                    ^~~~~~~~~~~
-      |                                                                    |
-      |                                                                    int *
-/nix/store/kj8hbqx4ds9qm9mq7hyikxyfwwg13kzj-glibc-2.40-36-dev/include/bits/stdio.h:118:36:
-note: expected 'size_t *' {aka 'long unsigned int *'} but argument is of type 'int *'
-  118 | getline (char **__lineptr, size_t *__n, FILE *__stream)
-      |                            ~~~~~~~~^~~
+nix-build -A as31.src --check
+trying http://wiki.erazor-zone.de/_media/wiki:projects:linux:as31:as31-2.3.1.tar.gz
+...
+curl: (22) The requested URL returned error: 401
+error: cannot download as31-2.3.1.tar.gz from any mirror
+```
+
+- change `meta.homepage` because previous url requires auth now:
+```
+curl "http://wiki.erazor-zone.de/wiki:projects:linux:as31" -v
+...
+< HTTP/1.1 401 Unauthorized
 ```
 ---
- pkgs/by-name/as/as31/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/as/as31/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/as/as31/package.nix b/pkgs/by-name/as/as31/package.nix
-index 2936f7a79958..d2ba3b530cd1 100644
+index d2ba3b530cd1..765b1df7603e 100644
 --- a/pkgs/by-name/as/as31/package.nix
 +++ b/pkgs/by-name/as/as31/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-   bison,
- }:
+@@ -11,7 +11,7 @@ stdenv.mkDerivation rec {
+   version = "2.3.1";
  
-@@ -18,6 +19,12 @@ stdenv.mkDerivation rec {
-   patches = [
-     # Check return value of getline in run.c
-     ./0000-getline-break.patch
-+
-+    # fix build with gcc14
-+    (fetchpatch {
-+      url = "https://salsa.debian.org/debian/as31/-/raw/76735fbf1fb00ce70ffd98385137908b7bd9bd5c/debian/patches/update_sizebuf_types.patch";
-+      hash = "sha256-ERrPdY0afKwXmdSLoWmWR55nKfvmieGlz+nhwFWRnrM=";
-+    })
+   src = fetchurl {
+-    url = "http://wiki.erazor-zone.de/_media/wiki:projects:linux:as31:${pname}-${version}.tar.gz";
++    url = "mirror://debian/pool/main/a/as31/${pname}_${version}.orig.tar.gz";
+     name = "${pname}-${version}.tar.gz";
+     hash = "sha256-zSEyWHFon5nyq717Mpmdv1XZ5Hz0e8ZABqsP8M83c1U=";
+   };
+@@ -42,7 +42,7 @@ stdenv.mkDerivation rec {
    ];
  
-   postPatch = ''
+   meta = with lib; {
+-    homepage = "http://wiki.erazor-zone.de/wiki:projects:linux:as31";
++    homepage = "https://www.pjrc.com/tech/8051/tools/as31-doc.html";
+     description = "8031/8051 assembler";
+     mainProgram = "as31";
+     license = licenses.gpl2Plus;

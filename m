@@ -1,19 +1,22 @@
-From: "stigtsp" <stigtsp@users.noreply.github.com>
+From: "octvs" <octvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gnupg: fix availability of libexec tools
-Date: Thu, 03 Apr 2025 10:14:05 +0000
-Message-ID: <395155.r2739265731@nixpkgs.nixlore.dev>
+Date: Thu, 03 Apr 2025 10:15:52 +0000
+Message-ID: <395155.c2775210913@nixpkgs.nixlore.dev>
 In-Reply-To: <395155@nixpkgs.nixlore.dev>
 References: <395155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395155#pullrequestreview-2739265731
-X-GitHub-Login: stigtsp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395155#issuecomment-2775210913
+X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Two automated GitHub tests are failing, but I can't see why.  The diff should
+> be alright.
 
-Diff LGTM
+Yeah, I'm looking at the exact same cause, maybe I've messed up with the
+ 
+> being rebased onto a merge base of master and staging
 
-Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>
+part suggested above.

@@ -1,19 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkvtoolnix: 87.0 -> 91.0
-Date: Thu, 03 Apr 2025 12:13:10 +0000
-Message-ID: <395529.r2739630941@nixpkgs.nixlore.dev>
-In-Reply-To: <395529@nixpkgs.nixlore.dev>
-References: <395529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-directory-connector: 2025.1.0 -> 2025.3.0
+Date: Thu, 03 Apr 2025 12:19:01 +0000
+Message-ID: <395279.closed.1743682741@nixpkgs.nixlore.dev>
+In-Reply-To: <395279@nixpkgs.nixlore.dev>
+References: <395279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395529#pullrequestreview-2739630941
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395279
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Built and tested. Looks good.
-
-Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>
+Closed without merging.

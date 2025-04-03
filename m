@@ -1,41 +1,56 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] python312Packages.shippinglabel: fix build
-Date: Thu, 03 Apr 2025 21:35:38 +0000
-Message-ID: <395862.patch.245ad604c43c@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] python312Packages.pyproject-parser: fix build
+Date: Thu, 03 Apr 2025 21:35:39 +0000
+Message-ID: <395862.patch.09a1a639b233@nixpkgs.nixlore.dev>
 In-Reply-To: <395862@nixpkgs.nixlore.dev>
 References: <395862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/245ad604c43c2f8ee895d8c6e52a6f96a4145ca3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862/commits/09a1a639b2332bc4913b92e95b84b71b282864e8
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/shippinglabel/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ .../python-modules/pyproject-parser/default.nix      | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/shippinglabel/default.nix b/pkgs/development/python-modules/shippinglabel/default.nix
-index b4e8e18e44e0..fa4633ad5371 100644
---- a/pkgs/development/python-modules/shippinglabel/default.nix
-+++ b/pkgs/development/python-modules/shippinglabel/default.nix
-@@ -6,6 +6,8 @@
-   dist-meta,
+diff --git a/pkgs/development/python-modules/pyproject-parser/default.nix b/pkgs/development/python-modules/pyproject-parser/default.nix
+index b3d7dde5b1c5..a8449da00a12 100644
+--- a/pkgs/development/python-modules/pyproject-parser/default.nix
++++ b/pkgs/development/python-modules/pyproject-parser/default.nix
+@@ -10,6 +10,8 @@
+   docutils,
    dom-toml,
    domdf-python-tools,
 +  hatchling,
 +  hatch-requirements-txt,
+   natsort,
    packaging,
-   typing-extensions,
- }:
-@@ -27,13 +29,10 @@ buildPythonPackage rec {
+   readme-renderer,
+@@ -23,7 +25,8 @@ buildPythonPackage rec {
+   pyproject = true;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "pyproject_parser";
++    inherit version;
+     hash = "sha256-/x3bXUJsbYs4rXPNotXK8/VohSy04M+Gk0XInoyg+3Y=";
+   };
+ 
+@@ -34,6 +37,8 @@ buildPythonPackage rec {
+     attrs
+     dom-toml
      domdf-python-tools
-     packaging
-     typing-extensions
 +    hatchling
 +    hatch-requirements-txt
-   ];
+     natsort
+     packaging
+     shippinglabel
+@@ -53,11 +58,6 @@ buildPythonPackage rec {
+     ] ++ readme-renderer.optional-dependencies.md;
+   };
  
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
@@ -43,5 +58,5 @@ index b4e8e18e44e0..fa4633ad5371 100644
 -  '';
 -
    meta = {
-     description = "Utilities for handling packages.";
-     homepage = "https://github.com/domdfcoding/shippinglabel";
+     description = "Parser for ‘pyproject.toml’";
+     homepage = "https://github.com/repo-helper/pyproject-parser";

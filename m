@@ -1,47 +1,39 @@
-From: "cortsf" <cortsf@users.noreply.github.com>
+From: "Franco Cortesi" <cortesifranco3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] inv-sig-helper: 0-unstable-2025-03-27 -> 0-unstable-2025-04-03
-Date: Thu, 03 Apr 2025 18:31:30 +0000
-Message-ID: <395818@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] inv-sig-helper: 0-unstable-2025-03-27 -> 0-unstable-2025-04-03
+Date: Thu, 03 Apr 2025 18:31:31 +0000
+Message-ID: <395818.patch.cd8ab2609459@nixpkgs.nixlore.dev>
+In-Reply-To: <395818@nixpkgs.nixlore.dev>
+References: <395818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395818
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395818/commits/cd8ab2609459e1d73da395f6f47da66da9c68405
 X-GitHub-Login: cortsf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update rev
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/inv-sig-helper/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395818
-base-commit: 1d09c579c12869453d98dd35f6ff9d28dc32e869
+diff --git a/pkgs/by-name/in/inv-sig-helper/package.nix b/pkgs/by-name/in/inv-sig-helper/package.nix
+index 32c722b7153d..1cecccd3ce49 100644
+--- a/pkgs/by-name/in/inv-sig-helper/package.nix
++++ b/pkgs/by-name/in/inv-sig-helper/package.nix
+@@ -16,13 +16,13 @@
+ 
+ rustPlatform.buildRustPackage {
+   pname = "inv-sig-helper";
+-  version = "0-unstable-2025-03-27";
++  version = "0-unstable-2025-04-03";
+ 
+   src = fetchFromGitHub {
+     owner = "iv-org";
+     repo = "inv_sig_helper";
+-    rev = "1c70bf6375d9f31a459d8d1e409dd3fb5d5f175c";
+-    hash = "sha256-MGU7MXFZkJjM0OGiqxs2RQGbPaiRB23w78iZKSo/4hk=";
++    rev = "9073c15822c33ffefa27b55ef2d05fbddfc03273";
++    hash = "sha256-HVaux1QzN625f9rS2J1i3es/ZMjvVqKTY6MvBdcgg/o=";
+   };
+ 
+   useFetchCargoVendor = true;

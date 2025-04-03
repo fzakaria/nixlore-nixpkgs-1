@@ -1,13 +1,13 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exercise-timer: init at 1.8.1
-Date: Thu, 03 Apr 2025 16:44:36 +0000
-Message-ID: <395438.c2776388278@nixpkgs.nixlore.dev>
-In-Reply-To: <395438@nixpkgs.nixlore.dev>
-References: <395438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] jnv: modernize
+Date: Thu, 03 Apr 2025 16:49:34 +0000
+Message-ID: <395272.c2776399026@nixpkgs.nixlore.dev>
+In-Reply-To: <395272@nixpkgs.nixlore.dev>
+References: <395272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395438#issuecomment-2776388278
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395272#issuecomment-2776399026
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395438`
+Command: `nixpkgs-review pr 395272`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
   :white_check_mark: 1 package built:
 
-- exercise-timer
+- jnv

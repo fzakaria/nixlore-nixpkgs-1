@@ -1,15 +1,15 @@
-From: "c2main" <c2main@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: parser bug ? Unexpected error from `flake.nix`
-Date: Fri, 04 Apr 2025 05:58:11 +0000
-Message-ID: <395935.closed.1743746291@nixpkgs.nixlore.dev>
-In-Reply-To: <395935@nixpkgs.nixlore.dev>
-References: <395935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ryubing: update meta.homepage and meta.changelog
+Date: Fri, 04 Apr 2025 05:58:16 +0000
+Message-ID: <395802.c2777628932@nixpkgs.nixlore.dev>
+In-Reply-To: <395802@nixpkgs.nixlore.dev>
+References: <395802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395935
-X-GitHub-Login: c2main
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395802#issuecomment-2777628932
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'll update the homepage link, when I have time.

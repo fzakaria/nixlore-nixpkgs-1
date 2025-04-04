@@ -1,21 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] postgresql: always build with JIT enabled
-Date: Fri, 04 Apr 2025 20:35:51 +0000
-Message-ID: <391950.rc2029405803@nixpkgs.nixlore.dev>
-In-Reply-To: <391950.rc2024327766@nixpkgs.nixlore.dev>
-References: <391950@nixpkgs.nixlore.dev> <391950.rc2024327766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix kmscon module
+Date: Fri, 04 Apr 2025 23:16:31 +0000
+Message-ID: <391574.rc2029540354@nixpkgs.nixlore.dev>
+In-Reply-To: <391574.rc2029050426@nixpkgs.nixlore.dev>
+References: <391574@nixpkgs.nixlore.dev> <391574.rc2029050426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391950#discussion_r2029405803
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#discussion_r2029540354
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -409,6 +409,9 @@ let
->  
->            # Stop lib depending on the -dev output of llvm
->            remove-references-to -t ${llvmPackages.llvm.dev} "$out/lib/llvmjit${dlSuffix}"
+> diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
+> @@ -112,7 +112,7 @@ in
+>        serviceConfig.ExecStart = [
+>          ""
+>          ''
+> -          ${pkgs.kmscon}/bin/kmscon "--vt=%I" ${cfg.extraOptions} --seats=seat0 --no-switchvt --configdir ${configDir} --login -- ${pkgs.shadow}/bin/login -p ${autologinArg}
+> +          ${pkgs.kmscon}/bin/kmscon "--vt=%I" ${cfg.extraOptions} --no-switchvt --no-drm --configdir ${configDir} --login -- ${pkgs.shadow}/bin/login -p ${autologinArg}
 
-This clearly shows that I didn't test `pkgsStatic`, yet. Will do that and then see what to do. Hopefully it still builds with clang now.
+alphabetical order, got it

@@ -1,15 +1,35 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tiny-cuda-nn: mark as broken when !cudaSupport
-Date: Fri, 04 Apr 2025 15:43:55 +0000
-Message-ID: <395593.c2779136809@nixpkgs.nixlore.dev>
-In-Reply-To: <395593@nixpkgs.nixlore.dev>
-References: <395593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luau-lsp: init at 1.45.0
+Date: Fri, 04 Apr 2025 15:53:00 +0000
+Message-ID: <395892.c2779160158@nixpkgs.nixlore.dev>
+In-Reply-To: <395892@nixpkgs.nixlore.dev>
+References: <395892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395593#issuecomment-2779136809
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395892#issuecomment-2779160158
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll wait for the explanation, but to clarify, I only care about this package broken during build because it pops up as a failure when I run `nixpkgs-review` for unrelated packages (like `pytorch`) and so I have to take a look into why it fails. If you believe the package shouldn't be built at all, I am happy to oblige.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 395892`
+
+Logs: https://github.com/Jappie3/nixpkgs-review-gha/actions/runs/14269121715
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau-lsp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau-lsp

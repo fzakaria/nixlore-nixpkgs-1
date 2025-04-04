@@ -1,37 +1,47 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postgresqlPackages.pg_auto_failover: 2.1 -> 2.2
-Date: Fri, 04 Apr 2025 20:24:15 +0000
-Message-ID: <396118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postgresqlPackages.pg_auto_failover: 2.1 -> 2.2
+Date: Fri, 04 Apr 2025 20:24:16 +0000
+Message-ID: <396118.patch.0ecb1549b417@nixpkgs.nixlore.dev>
+In-Reply-To: <396118@nixpkgs.nixlore.dev>
+References: <396118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396118/commits/0ecb1549b417d5df10ae4ef15a8a61aac2e4d506
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog:
-https://github.com/hapostgres/pg_auto_failover/releases/tag/v2.2
-
-Supports PostgreSQL 17.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396118
-base-commit: e39c2791369b362637649eb62dfd7fcdd253fbfb
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
+index d041e3dc5863..f6769715e8e9 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
+@@ -8,13 +8,13 @@
+ 
+ postgresqlBuildExtension rec {
+   pname = "pg_auto_failover";
+-  version = "2.1";
++  version = "2.2";
+ 
+   src = fetchFromGitHub {
+     owner = "citusdata";
+     repo = "pg_auto_failover";
+     tag = "v${version}";
+-    hash = "sha256-OIWykfFbVskrkPG/zSmZtZjc+W956KSfIzK7f5QOqpI=";
++    hash = "sha256-lsnVry+5n08kLOun8u0B7XFvI5ijTKJtFJ84fixMHe4=";
+   };
+ 
+   buildInputs = postgresql.buildInputs;
+@@ -27,8 +27,5 @@ postgresqlBuildExtension rec {
+     maintainers = [ ];
+     platforms = postgresql.meta.platforms;
+     license = lib.licenses.postgresql;
+-    # PostgreSQL 17 support issue upstream: https://github.com/hapostgres/pg_auto_failover/issues/1048
+-    # Check after next package update.
+-    broken = lib.versionAtLeast postgresql.version "17" && version == "2.1";
+   };
+ }

@@ -1,25 +1,17 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport 24.11] jetbrains.plugins: update
-Date: Fri, 04 Apr 2025 07:58:54 +0000
-Message-ID: <393659.c2777866196@nixpkgs.nixlore.dev>
-In-Reply-To: <393659@nixpkgs.nixlore.dev>
-References: <393659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vmware-workstation: 17.6.1 -> 17.6.3, switch to requireFile
+Date: Fri, 04 Apr 2025 08:04:57 +0000
+Message-ID: <393795.c2777878645@nixpkgs.nixlore.dev>
+In-Reply-To: <393795@nixpkgs.nixlore.dev>
+References: <393795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393659#issuecomment-2777866196
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393795#issuecomment-2777878645
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> idea-ultimate and pycharm-professional are now working perfectly
+> Can integration of this one be expedited? vmware-workstation is broken on NixOS right now and it's not just unstable that's affected.
 
-That is very good to hear!
-
-> The build fails with error: Plugin with id 9568 does not support IDE idea-community.
-
-This is due to the plugin with id `9568` (it is the plugin "go") not being marked compatible with other IDEs than Goland and IDEA Ultimate. This is also correct as per [upstreams documentation](https://plugins.jetbrains.com/plugin/9568-go).
-
-> but they don't work even on nixpkgs-unstable
-
-That also makes that unrelated to this PR. If you want to use these plugins, make sure you are using IDEs that are compatible.
+@siflfran  See https://github.com/NixOS/nixpkgs/issues/392841#issuecomment-2777875962 as a workaround for now

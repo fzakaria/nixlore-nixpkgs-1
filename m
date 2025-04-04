@@ -1,19 +1,15 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud31Packages.apps.memories: package by hand to remove pre-compiled binaries; nextcloud31Packages.apps.recognize: more cleanup
-Date: Fri, 04 Apr 2025 06:50:21 +0000
-Message-ID: <388067.r2741930562@nixpkgs.nixlore.dev>
-In-Reply-To: <388067@nixpkgs.nixlore.dev>
-References: <388067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox_4_2: 4.2.3 -> 4.2.5
+Date: Fri, 04 Apr 2025 09:24:13 +0000
+Message-ID: <388515.c2778058764@nixpkgs.nixlore.dev>
+In-Reply-To: <388515@nixpkgs.nixlore.dev>
+References: <388515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388067#pullrequestreview-2741930562
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388515#issuecomment-2778058764
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Turns out we also need to set `memories.exiftool_no_local` to false.
-
-I suggest to re-add the exception such that it shows up in the logs. If the user sees the failed to set they might look there.
+Superseeded by #394329

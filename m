@@ -1,22 +1,19 @@
-From: "faukah" <faukah@users.noreply.github.com>
+From: "lzcunt" <lzcunt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badlion-client: add missing libxshmfence in appimage
-Date: Fri, 04 Apr 2025 11:51:09 +0000
-Message-ID: <395784.rc2028666244@nixpkgs.nixlore.dev>
-In-Reply-To: <395784.rc2027616810@nixpkgs.nixlore.dev>
-References: <395784@nixpkgs.nixlore.dev> <395784.rc2027616810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 9.2.1 -> 9.2.2
+Date: Fri, 04 Apr 2025 12:01:15 +0000
+Message-ID: <395866.r2742751563@nixpkgs.nixlore.dev>
+In-Reply-To: <395866@nixpkgs.nixlore.dev>
+References: <395866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395784#discussion_r2028666244
-X-GitHub-Login: faukah
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395866#pullrequestreview-2742751563
+X-GitHub-Login: lzcunt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/badlion-client/package.nix b/pkgs/by-name/ba/badlion-client/package.nix
-> @@ -20,6 +20,8 @@ in
->  appimageTools.wrapType2 {
->    inherit pname version src;
->  
-> +  extraPkgs = pkgs: [ pkgs.xorg.libxshmfence ];
+Approved.
 
-just drop the later commit and rename the earlier one and it should be fine
+passes UEFI tests on x86_64 and aarch64, will run BIOS tests against #391368 when I'm home -- I doubt they will cause any issues as the BIOS tests and UEFI tests use the same limine config, can be merged without blocking on me.
+
+Reviewed-by: lzcunt <lzcunt@users.noreply.github.com>

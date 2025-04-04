@@ -1,27 +1,22 @@
-From: "liff" <liff@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] gradle: Improve toolchains test
-Date: Fri, 04 Apr 2025 10:52:29 +0000
-Message-ID: <395965.rc2028583226@nixpkgs.nixlore.dev>
-In-Reply-To: <395965.patch.6901ff202614@nixpkgs.nixlore.dev>
-References: <395965@nixpkgs.nixlore.dev> <395965.patch.6901ff202614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: cross compile
+Date: Fri, 04 Apr 2025 10:52:30 +0000
+Message-ID: <395996.r2742588111@nixpkgs.nixlore.dev>
+In-Reply-To: <395996@nixpkgs.nixlore.dev>
+References: <395996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395965#discussion_r2028583226
-X-GitHub-Login: liff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395996#pullrequestreview-2742588111
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/build-managers/gradle/tests/toolchains/src/main/java/Main.java b/pkgs/development/tools/build-managers/gradle/tests/toolchains/src/main/java/Main.java
-> @@ -0,0 +1,5 @@
-> +public class Main {
-> +    public static void main(String[] args) {
-> +        System.out.println("hello");
+Approved.
 
-How about:
+Tested by building on x86_64-linux:
+- [x] pkgs.jemalloc
+- [x] pkgsCross.aarch64-multiplatform.jemalloc
+- [x] pkgsCross.riscv64.jemalloc
 
-```suggestion
-        System.out.println(System.getProperty("java.version"));
-```
-
-and verify that in the test?
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

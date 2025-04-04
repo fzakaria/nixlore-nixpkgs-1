@@ -1,15 +1,49 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] LycheeSlicer: init at 7.3.1
-Date: Wed, 02 Apr 2025 06:37:25 +0000
-Message-ID: <378845.merged.1743575845@nixpkgs.nixlore.dev>
-In-Reply-To: <378845@nixpkgs.nixlore.dev>
-References: <378845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] distrobox: 1.8.1 -> 1.8.1.2
+Date: Fri, 04 Apr 2025 18:18:51 +0000
+Message-ID: <378634.c2779460013@nixpkgs.nixlore.dev>
+In-Reply-To: <378634@nixpkgs.nixlore.dev>
+References: <378634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378845
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378634#issuecomment-2779460013
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8486d69b36ebd4285d9bdab96092109de2a1701d.
+# [nixpkgs-reviewd](https://github.com/nixosbrasil/nixpkgs-reviewd) workflow finished
+
+**Status and logs**: https://github.com/phanirithvij/nixpkgs-reviewd/actions/runs/14271318485
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378634`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- apx
+- apx-gui
+- boxbuddy
+- distrobox
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 378634`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- apx
+- apx-gui
+- boxbuddy
+- distrobox

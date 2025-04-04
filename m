@@ -1,153 +1,20 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rssguard: move package to by-name scheme
-Date: Fri, 04 Apr 2025 14:57:15 +0000
-Message-ID: <396057.patch.20d81559e362@nixpkgs.nixlore.dev>
-In-Reply-To: <396057@nixpkgs.nixlore.dev>
-References: <396057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] erlang_27: 27.3.1 -> 27.3.2
+Date: Fri, 04 Apr 2025 15:09:53 +0000
+Message-ID: <396058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396057/commits/20d81559e36235edd3324a4455baa9c59e98b62f
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396058
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../feedreaders/rssguard/default.nix          | 53 -------------------
- pkgs/by-name/rs/rssguard/package.nix          | 53 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 53 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/applications/networking/feedreaders/rssguard/default.nix
- create mode 100644 pkgs/by-name/rs/rssguard/package.nix
+Bot-based backport to `release-24.11`, triggered by a label in #396040.
 
-diff --git a/pkgs/applications/networking/feedreaders/rssguard/default.nix b/pkgs/applications/networking/feedreaders/rssguard/default.nix
-deleted file mode 100644
-index 70c1f17bcfd1..000000000000
---- a/pkgs/applications/networking/feedreaders/rssguard/default.nix
-+++ /dev/null
-@@ -1,53 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  cmake,
--  kdePackages,
--  wrapGAppsHook4,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "rssguard";
--  version = "4.8.2";
--
--  src = fetchFromGitHub {
--    owner = "martinrotter";
--    repo = pname;
--    tag = version;
--    sha256 = "sha256-C5iA5qK8+FhCUeFtyskY/vd4evaYS3TY1SHAc83/36w=";
--  };
--
--  buildInputs = [
--    kdePackages.qtwebengine
--    kdePackages.qttools
--    kdePackages.mpvqt
--    kdePackages.full
--  ];
--  nativeBuildInputs = [
--    cmake
--    wrapGAppsHook4
--    kdePackages.wrapQtAppsHook
--  ];
--  cmakeFlags = with lib; [
--    (cmakeFeature "CMAKE_BUILD_TYPE" "\"Release\"")
--  ];
--
--  meta = with lib; {
--    description = "Simple RSS/Atom feed reader with online synchronization";
--    mainProgram = "rssguard";
--    longDescription = ''
--      RSS Guard is a simple, light and easy-to-use RSS/ATOM feed aggregator
--      developed using Qt framework and with online feed synchronization support
--      for ownCloud/Nextcloud.
--    '';
--    homepage = "https://github.com/martinrotter/rssguard";
--    changelog = "https://github.com/martinrotter/rssguard/releases/tag/${version}";
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--    maintainers = with maintainers; [
--      jluttine
--      tebriel
--    ];
--  };
--}
-diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
-new file mode 100644
-index 000000000000..70c1f17bcfd1
---- /dev/null
-+++ b/pkgs/by-name/rs/rssguard/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  kdePackages,
-+  wrapGAppsHook4,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "rssguard";
-+  version = "4.8.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "martinrotter";
-+    repo = pname;
-+    tag = version;
-+    sha256 = "sha256-C5iA5qK8+FhCUeFtyskY/vd4evaYS3TY1SHAc83/36w=";
-+  };
-+
-+  buildInputs = [
-+    kdePackages.qtwebengine
-+    kdePackages.qttools
-+    kdePackages.mpvqt
-+    kdePackages.full
-+  ];
-+  nativeBuildInputs = [
-+    cmake
-+    wrapGAppsHook4
-+    kdePackages.wrapQtAppsHook
-+  ];
-+  cmakeFlags = with lib; [
-+    (cmakeFeature "CMAKE_BUILD_TYPE" "\"Release\"")
-+  ];
-+
-+  meta = with lib; {
-+    description = "Simple RSS/Atom feed reader with online synchronization";
-+    mainProgram = "rssguard";
-+    longDescription = ''
-+      RSS Guard is a simple, light and easy-to-use RSS/ATOM feed aggregator
-+      developed using Qt framework and with online feed synchronization support
-+      for ownCloud/Nextcloud.
-+    '';
-+    homepage = "https://github.com/martinrotter/rssguard";
-+    changelog = "https://github.com/martinrotter/rssguard/releases/tag/${version}";
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [
-+      jluttine
-+      tebriel
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 11a44028da68..d5ab629e7342 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15592,8 +15592,6 @@ with pkgs;
-   roxctl = callPackage ../applications/networking/cluster/roxctl {
-   };
- 
--  rssguard = libsForQt5.callPackage ../applications/networking/feedreaders/rssguard { };
--
-   scx = recurseIntoAttrs (callPackage ../os-specific/linux/scx { });
- 
-   shogun = callPackage ../applications/science/machine-learning/shogun {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396058
+base-commit: c7421cc9a631fea98015e84a290148fd99ffd2ba

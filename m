@@ -1,35 +1,27 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.starship: migrate to runTest
-Date: Fri, 04 Apr 2025 16:07:21 +0000
-Message-ID: <396019.c2779191377@nixpkgs.nixlore.dev>
-In-Reply-To: <396019@nixpkgs.nixlore.dev>
-References: <396019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bluespec: Fix wrong executable name for bsc
+Date: Fri, 04 Apr 2025 16:09:07 +0000
+Message-ID: <396049.rc2029092571@nixpkgs.nixlore.dev>
+In-Reply-To: <396049.rc2029048332@nixpkgs.nixlore.dev>
+References: <396049@nixpkgs.nixlore.dev> <396049.rc2029048332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396019#issuecomment-2779191377
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396049#discussion_r2029092571
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They pass locally. Hm.
+> diff --git a/pkgs/by-name/bl/bluespec/package.nix b/pkgs/by-name/bl/bluespec/package.nix
+> @@ -212,12 +214,16 @@ stdenv.mkDerivation rec {
+> [...]
+>    postFixup = ''
+>      # https://github.com/B-Lang-org/bsc/blob/65e3a87a17f6b9cf38cbb7b6ad7a4473f025c098/src/comp/bsc.hs#L1839
+> -    wrapProgram $out/bin/bsc --prefix PATH : ${
+> -      lib.makeBinPath (if stdenv.hostPlatform.isDarwin then [ cctools ] else [ targetPackages.stdenv.cc ])
+> -    }
+> +    # `/bin/bsc` is a bash script which the script name to call the binary in the `/bin/core` directory
+> +    # thus wrapping `/bin/bsc` messes up the scriptname detection in it.
+> +    wrapProgram $out/bin/core/bsc \
 
-```
-(finished: waiting for unit default.target, in 11.15 seconds)
-machine: must succeed: expect-bash
-(finished: must succeed: expect-bash, in 0.16 seconds)
-machine: must succeed: expect-fish
-(finished: must succeed: expect-fish, in 0.28 seconds)
-machine: must succeed: expect-zsh
-(finished: must succeed: expect-zsh, in 3.12 seconds)
-(finished: run the VM test script, in 14.82 seconds)
-test script finished in 14.85s
-cleanup
-kill machine (pid 11)
-qemu-system-x86_64: terminating on signal 15 from pid 8 (/nix/store/f2krmq3iv5nibcvn4rw7nrnrciqprdkh-python3-3.12.9/bin/python3.12)
-kill vlan (pid 9)
-(finished: cleanup, in 0.00 seconds)
-/nix/store/qcxx9bbs8p2bsw7b4w87z681vg3wf54r-vm-test-run-starship
-
-Compilation finished at Fri Apr  4 18:11:04, duration 55.1 s
-```
+Maybe $out/share/bluespec? I sadly cannot think of a package right now which is similar.

@@ -1,34 +1,15 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship-sf64: init at 2.0.0
-Date: Fri, 04 Apr 2025 22:50:11 +0000
-Message-ID: <395865.r2744242967@nixpkgs.nixlore.dev>
-In-Reply-To: <395865@nixpkgs.nixlore.dev>
-References: <395865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprprop: 0.1-unstable-2025-03-17 -> 0.1-unstable-2025-03-31
+Date: Fri, 04 Apr 2025 22:53:39 +0000
+Message-ID: <395882.merged.1743807219@nixpkgs.nixlore.dev>
+In-Reply-To: <395882@nixpkgs.nixlore.dev>
+References: <395882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395865#pullrequestreview-2744242967
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395882
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Building & playing great. Good job!
-
-![Screenshot_20250404_174405](https://github.com/user-attachments/assets/efc547e4-6499-4770-8dcd-f4446c099c7e)
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395865`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- starship-sf64
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+Merged into master as f9f91492042402e41a4894d0e356da6c0b62c524.

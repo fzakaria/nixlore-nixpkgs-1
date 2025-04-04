@@ -1,27 +1,15 @@
 From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] bluespec: Fix wrong executable name for bsc
-Date: Fri, 04 Apr 2025 19:43:46 +0000
-Message-ID: <396049.rc2029349134@nixpkgs.nixlore.dev>
-In-Reply-To: <396049.rc2029048332@nixpkgs.nixlore.dev>
-References: <396049@nixpkgs.nixlore.dev> <396049.rc2029048332@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 19:44:00 +0000
+Message-ID: <396049.merged.1743795840@nixpkgs.nixlore.dev>
+In-Reply-To: <396049@nixpkgs.nixlore.dev>
+References: <396049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396049#discussion_r2029349134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396049
 X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bluespec/package.nix b/pkgs/by-name/bl/bluespec/package.nix
-> @@ -212,12 +214,16 @@ stdenv.mkDerivation rec {
-> [...]
->    postFixup = ''
->      # https://github.com/B-Lang-org/bsc/blob/65e3a87a17f6b9cf38cbb7b6ad7a4473f025c098/src/comp/bsc.hs#L1839
-> -    wrapProgram $out/bin/bsc --prefix PATH : ${
-> -      lib.makeBinPath (if stdenv.hostPlatform.isDarwin then [ cctools ] else [ targetPackages.stdenv.cc ])
-> -    }
-> +    # `/bin/bsc` is a bash script which the script name to call the binary in the `/bin/core` directory
-> +    # thus wrapping `/bin/bsc` messes up the scriptname detection in it.
-> +    wrapProgram $out/bin/core/bsc \
-
-I'll do it but I'll merge this now so bsc is unbroken quickly.
+Merged into master as 062fe11ef91d187c1675008da1a43402fe9c0b06.

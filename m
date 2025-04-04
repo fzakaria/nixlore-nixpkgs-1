@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MrFreezeex" <MrFreezeex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.tuxguitar: migrate to runTest
-Date: Fri, 04 Apr 2025 17:19:04 +0000
-Message-ID: <396010.merged.1743787144@nixpkgs.nixlore.dev>
-In-Reply-To: <396010@nixpkgs.nixlore.dev>
-References: <396010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] protonmail-bridge-gui: 3.18.0 -> 3.19.0
+Date: Fri, 04 Apr 2025 17:25:51 +0000
+Message-ID: <395993.r2743693124@nixpkgs.nixlore.dev>
+In-Reply-To: <395993@nixpkgs.nixlore.dev>
+References: <395993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396010
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395993#pullrequestreview-2743693124
+X-GitHub-Login: MrFreezeex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6f910a2f73fdbdcb71371dbbecd2c697a8e7c95.
+Approved.
+
+Thanks! 🙏
+
+Reviewed-by: MrFreezeex <MrFreezeex@users.noreply.github.com>

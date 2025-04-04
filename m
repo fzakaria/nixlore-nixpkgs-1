@@ -1,33 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.mongodb.mongodb-vscode: 1.12.1 -> 1.13.0
-Date: Fri, 04 Apr 2025 18:51:16 +0000
-Message-ID: <396091.patch.1ae8dc30ed63@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.mongodb.mongodb-vscode: 1.12.1 -> 1.13.0
+Date: Fri, 04 Apr 2025 18:52:41 +0000
+Message-ID: <396091.merged.1743792761@nixpkgs.nixlore.dev>
 In-Reply-To: <396091@nixpkgs.nixlore.dev>
 References: <396091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396091/commits/1ae8dc30ed63051529618f5c055eb8f64f81923d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396091
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/mongodb.mongodb-vscode/default.nix      | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix b/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-index 531be9bba85e..4d5cbbc44878 100644
---- a/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/mongodb.mongodb-vscode/default.nix
-@@ -4,8 +4,8 @@ vscode-utils.buildVscodeMarketplaceExtension {
-   mktplcRef = {
-     name = "mongodb-vscode";
-     publisher = "mongodb";
--    version = "1.12.1";
--    hash = "sha256-jbR6NGYgDYArCHqMHKPXuht7UViw0Ii3Uc8IqTGTe8k=";
-+    version = "1.13.0";
-+    hash = "sha256-xOwffd2//P7wS+uuUmuIU0ITOH1pj35h53F1HhvGNMo=";
-   };
- 
-   meta = {
+Merged into master as 591add2695714ebfdf3d6707b1376da068a640f9.

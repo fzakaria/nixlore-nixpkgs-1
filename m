@@ -1,15 +1,33 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openomf: init at 0.8.1
-Date: Thu, 03 Apr 2025 23:04:50 +0000
-Message-ID: <382398.c2777178375@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 10:50:38 +0000
+Message-ID: <382398.c2778301839@nixpkgs.nixlore.dev>
 In-Reply-To: <382398@nixpkgs.nixlore.dev>
 References: <382398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382398#issuecomment-2777178375
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382398#issuecomment-2778301839
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped to 0.8.0. I changed the Darwin steps as the [build instructions](https://github.com/omf2097/openomf/blob/master/BUILD.md#data-files) specify to put them in `resources`. If someone could test it, I'd greatly appreciate it!
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382398`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openomf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openomf

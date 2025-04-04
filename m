@@ -1,27 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openbao: init, 2.2.0 -> 2.2.1
-Date: Fri, 04 Apr 2025 03:31:19 +0000
-Message-ID: <394995.rc2028034280@nixpkgs.nixlore.dev>
-In-Reply-To: <394995.rc2027793005@nixpkgs.nixlore.dev>
-References: <394995@nixpkgs.nixlore.dev> <394995.rc2027793005@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.ocamlformat-mlx:_0.26.2.0_?= =?utf-8?q?=E2=86=92_0.27.0.0?=
+Date: Fri, 04 Apr 2025 04:24:40 +0000
+Message-ID: <394812.merged.1743740680@nixpkgs.nixlore.dev>
+In-Reply-To: <394812@nixpkgs.nixlore.dev>
+References: <394812@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394995#discussion_r2028034280
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394812
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/openbao.nix b/nixos/modules/services/security/openbao.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +                description = ''
-> +                  Specifies the address to bind to for listening.
-> +                '';
-> +              };
-> +
-> +              cluster_address = lib.mkOption {
-> +                type = lib.types.str;
-> +                default = "127.0.0.1:8201";
-
-I copied the defaults from openbao's docs.
+Merged into master as 1aff6add433419109b367b9c4ac0851047e82d36.

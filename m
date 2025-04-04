@@ -1,31 +1,41 @@
 From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cups-pdf: misc improvements in package, module, vmtest
-Date: Fri, 04 Apr 2025 00:15:36 +0000
-Message-ID: <387364.rc2027908995@nixpkgs.nixlore.dev>
-In-Reply-To: <387364.patch.74838606a066@nixpkgs.nixlore.dev>
-References: <387364@nixpkgs.nixlore.dev> <387364.patch.74838606a066@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 00:20:37 +0000
+Message-ID: <387364.rc2027911765@nixpkgs.nixlore.dev>
+In-Reply-To: <387364.patch.ce5e427987eb@nixpkgs.nixlore.dev>
+References: <387364@nixpkgs.nixlore.dev> <387364.patch.ce5e427987eb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387364#discussion_r2027908995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387364#discussion_r2027911765
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/cups-pdf.nix b/nixos/tests/cups-pdf.nix
-> @@ -1,47 +1,45 @@
-> [...]
-> +        text = f"test text {name}".upper()
-> +        machine.wait_until_succeeds(f"lpstat -v {name}")
-> +        machine.succeed(f"su - alice -c 'echo -e \"\n  {text}\" | lp -d {name}'")
-> +        # wait until the pdf files are completely produced and readable by alice
-> +        machine.wait_until_succeeds(f"su - alice -c 'pdfinfo /var/spool/cups-pdf-{name}/users/alice/*.pdf'")
-> +        machine.succeed(f"cp /var/spool/cups-pdf-{name}/users/alice/*.pdf /tmp/{name}.pdf")
-> +        machine.copy_from_vm(f"/tmp/{name}.pdf", "")
-> +        run(f"${lib.getExe' hostPkgs.imagemagickBig "magick"} -density 300 $out/{name}.pdf $out/{name}.jpeg", shell=True, check=True)
+> diff --git a/pkgs/by-name/cu/cups-pdf-to-pdf/package.nix b/pkgs/by-name/cu/cups-pdf-to-pdf/package.nix
+> @@ -21,7 +21,7 @@ stdenv.mkDerivation {
+>    buildInputs = [ cups ];
+>  
+>    postPatch = ''
+> -    sed -r 's|(gscall, size, ")cp |\1${coreutils}/bin/cp |' cups-pdf.c -i
+> +    sed -r 's|(gscall, size, ")cp |\1${lib.getExe' coreutils "cp"} |' cups-pdf.c -i
 
-`imageMagickBig.meta.mainProgram` is `"magick"`, so we can use the non-prime `getExe` here:
+Would it be practical to use `substituteInPlace` and `--replace-fail` instead of `sed` here? Generally, this is preferred over using `sed`.
+
+Something like:
 
 ```suggestion
-        run(f"${lib.getExe hostPkgs.imagemagickBig} -density 300 $out/{name}.pdf $out/{name}.jpeg", shell=True, check=True)
+    substituteInPlace cups-pdf.c \
+      --replace-fail \
+        'gscall, size, "cp ' \
+        'gscall, size, "${lib.getExe' coreutils "cp"} '
+```
+
+or maybe even:
+
+```suggestion
+    substituteInPlace cups-pdf.c \
+      --replace-fail \
+        '"cp ' \
+        '"${lib.getExe' coreutils "cp"} '
 ```

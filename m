@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tricktron" <tricktron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant: pin jellyfin-apiclient-python to version 1.10.0
-Date: Fri, 04 Apr 2025 16:29:39 +0000
-Message-ID: <396064.merged.1743784179@nixpkgs.nixlore.dev>
-In-Reply-To: <396064@nixpkgs.nixlore.dev>
-References: <396064@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bashunit: init at 0.19.0
+Date: Fri, 04 Apr 2025 16:31:15 +0000
+Message-ID: <396063.rc2029120223@nixpkgs.nixlore.dev>
+In-Reply-To: <396063.rc2029094293@nixpkgs.nixlore.dev>
+References: <396063@nixpkgs.nixlore.dev> <396063.rc2029094293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396064
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396063#discussion_r2029120223
+X-GitHub-Login: tricktron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d142f5ee8a1bc234868d9ea5bcc7c0db708651e1.
+> diff --git a/pkgs/by-name/ba/bashunit/package.nix b/pkgs/by-name/ba/bashunit/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +    runHook preBuild
+> +    ./build.sh
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -m555 -D bin/bashunit $out/bin/bashunit
+
+@emaryn True that :+1: . I changed it back to 755. Thank you for the quick review.

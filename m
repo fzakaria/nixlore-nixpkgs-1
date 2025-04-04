@@ -1,10 +1,12 @@
-From: "jcollie" <jcollie@users.noreply.github.com>
+From: "Jeffrey C. Ollie" <jeff@ocjtech.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] figlet: modernize package
-Date: Fri, 04 Apr 2025 18:08:45 +0000
-Message-ID: <396078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] figlet: modernize package
+Date: Fri, 04 Apr 2025 18:08:46 +0000
+Message-ID: <396078.patch.0104c3cb706b@nixpkgs.nixlore.dev>
+In-Reply-To: <396078@nixpkgs.nixlore.dev>
+References: <396078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396078/commits/0104c3cb706bb7e236771c0b6eaafecf7de17e12
 X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,62 @@ Content-Transfer-Encoding: 8bit
 1. Add `meta.mainProgram`.
 2. Use `finalAttrs` instead of `rec`.
 3. Update hashes to the new style.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fi/figlet/package.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396078
-base-commit: f3cfb1c5ff2405d33224e79c49bea44d13f8be62
+diff --git a/pkgs/by-name/fi/figlet/package.nix b/pkgs/by-name/fi/figlet/package.nix
+index 5b13d3631fc1..edc900d718b1 100644
+--- a/pkgs/by-name/fi/figlet/package.nix
++++ b/pkgs/by-name/fi/figlet/package.nix
+@@ -5,15 +5,14 @@
+   fetchpatch,
+   fetchzip,
+ }:
+-
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "figlet";
+   version = "2.2.5";
+ 
+   # some tools can be found here ftp://ftp.figlet.org/pub/figlet/util/
+   src = fetchurl {
+-    url = "ftp://ftp.figlet.org/pub/figlet/program/unix/figlet-${version}.tar.gz";
+-    sha256 = "0za1ax15x7myjl8jz271ybly8ln9kb9zhm1gf6rdlxzhs07w925z";
++    url = "ftp://ftp.figlet.org/pub/figlet/program/unix/figlet-${finalAttrs.version}.tar.gz";
++    sha256 = "sha256-v4jED9Dwd9qycS9U+NOayVLk6fLhiC8Rlb6eXkJXQX0=";
+   };
+ 
+   contributed = fetchzip {
+@@ -25,12 +24,12 @@ stdenv.mkDerivation rec {
+     (fetchpatch {
+       url = "https://git.alpinelinux.org/aports/plain/main/figlet/musl-fix-cplusplus-decls.patch?h=3.4-stable&id=71776c73a6f04b6f671430f702bcd40b29d48399";
+       name = "musl-fix-cplusplus-decls.patch";
+-      sha256 = "1720zgrfk9makznqkbjrnlxm7nnhk6zx7g458fv53337n3g3zn7j";
++      sha256 = "sha256-8tg/3rBnjFG2Q4W807+Z0NpTO7VZrontn6qm6fL7QJw=";
+     })
+     (fetchpatch {
+       url = "https://github.com/cmatsuoka/figlet/commit/9a50c1795bc32e5a698b855131ee87c8d7762c9e.patch";
+       name = "unistd-on-darwin.patch";
+-      sha256 = "hyfY87N+yuAwjsBIjpgvcdJ1IbzlR4A2yUJQSzShCRI=";
++      sha256 = "sha256-hyfY87N+yuAwjsBIjpgvcdJ1IbzlR4A2yUJQSzShCRI=";
+     })
+   ];
+ 
+@@ -40,7 +39,7 @@ stdenv.mkDerivation rec {
+     "LD:=$(CC)"
+   ];
+ 
+-  postInstall = "cp -ar ${contributed}/* $out/share/figlet/";
++  postInstall = "cp -ar ${finalAttrs.contributed}/* $out/share/figlet/";
+ 
+   doCheck = true;
+ 
+@@ -50,5 +49,6 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.afl21;
+     maintainers = with lib.maintainers; [ ehmry ];
+     platforms = lib.platforms.unix;
++    mainProgram = "figlet";
+   };
+-}
++})

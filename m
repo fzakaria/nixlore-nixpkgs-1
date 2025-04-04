@@ -1,19 +1,26 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luau-lsp: init at 1.45.0
-Date: Fri, 04 Apr 2025 15:53:01 +0000
-Message-ID: <395892.r2743496435@nixpkgs.nixlore.dev>
-In-Reply-To: <395892@nixpkgs.nixlore.dev>
-References: <395892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.29.8 -> 1.30.1
+Date: Fri, 04 Apr 2025 16:05:42 +0000
+Message-ID: <395946.c2779187672@nixpkgs.nixlore.dev>
+In-Reply-To: <395946@nixpkgs.nixlore.dev>
+References: <395946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395892#pullrequestreview-2743496435
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395946#issuecomment-2779187672
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Jappie3 <Jappie3@users.noreply.github.com>
+Command: `nixpkgs-review pr 395946`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- proton-pass

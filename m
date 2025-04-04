@@ -1,17 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.passlib: restore old name in distinfo
-Date: Fri, 04 Apr 2025 16:19:13 +0000
-Message-ID: <396065.c2779217065@nixpkgs.nixlore.dev>
-In-Reply-To: <396065@nixpkgs.nixlore.dev>
-References: <396065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] adidnsdump: 1.3.1-unstable-2023-12-13 -> 1.4.0
+Date: Fri, 04 Apr 2025 16:20:45 +0000
+Message-ID: <396068.c2779220328@nixpkgs.nixlore.dev>
+In-Reply-To: <396068@nixpkgs.nixlore.dev>
+References: <396068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396065#issuecomment-2779217065
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396068#issuecomment-2779220328
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't we have the problem the other way around when packages update to the newer version themselves?
+## `nixpkgs-review` result
 
-The newer version is not on PyPI. This is a fork.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396068`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- adidnsdump
+- adidnsdump.dist

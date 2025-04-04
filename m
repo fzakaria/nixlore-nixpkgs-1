@@ -1,15 +1,15 @@
-From: "tanya1866" <tanya1866@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_neovide_0.14.1_=E2=86=92_0.15.0?=
-Date: Fri, 04 Apr 2025 04:50:23 +0000
-Message-ID: <395840.c2777549763@nixpkgs.nixlore.dev>
-In-Reply-To: <395840@nixpkgs.nixlore.dev>
-References: <395840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cue: 0.12.0 -> 0.12.1
+Date: Fri, 04 Apr 2025 04:51:43 +0000
+Message-ID: <395898.c2777551037@nixpkgs.nixlore.dev>
+In-Reply-To: <395898@nixpkgs.nixlore.dev>
+References: <395898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395840#issuecomment-2777549763
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395898#issuecomment-2777551037
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pr coming shortly
+@NixOS/nixpkgs-merge-bot merge

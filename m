@@ -1,19 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2024-09-23 -> 0-unstable-2024-12-12
-Date: Fri, 04 Apr 2025 14:54:48 +0000
-Message-ID: <395804.r2743294465@nixpkgs.nixlore.dev>
-In-Reply-To: <395804@nixpkgs.nixlore.dev>
-References: <395804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] koji: 2.2.0 -> 3.2.0
+Date: Fri, 04 Apr 2025 15:08:04 +0000
+Message-ID: <395704.r2743333763@nixpkgs.nixlore.dev>
+In-Reply-To: <395704@nixpkgs.nixlore.dev>
+References: <395704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395804#pullrequestreview-2743294465
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395704#pullrequestreview-2743333763
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-LGTM
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+Can you please update the second commit message to: `koji: 2.2.0 -> 3.2.0` (as mentioned in the contributing guide)

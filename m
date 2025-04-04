@@ -1,15 +1,31 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] speed-cloudflare-cli: init at 2.0.3-unstable-2024-05-15
-Date: Fri, 04 Apr 2025 19:33:17 +0000
-Message-ID: <394982.r2743928441@nixpkgs.nixlore.dev>
-In-Reply-To: <394982@nixpkgs.nixlore.dev>
-References: <394982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slint-viewer: init at 1.10.0
+Date: Fri, 04 Apr 2025 19:37:58 +0000
+Message-ID: <394944.rc2029343551@nixpkgs.nixlore.dev>
+In-Reply-To: <394944.patch.dc2a52164dc5@nixpkgs.nixlore.dev>
+References: <394944@nixpkgs.nixlore.dev> <394944.patch.dc2a52164dc5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394982#pullrequestreview-2743928441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394944#discussion_r2029343551
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-commit and pr title should also be updated, otherwise lgtm
+> diff --git a/pkgs/by-name/sl/slint-viewer/package.nix b/pkgs/by-name/sl/slint-viewer/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +      qtsvg
+> +      wrapQtAppsHook
+> +    ]
+> +  );
+> +
+> +  # There are no tests
+> +  doCheck = false;
+> +
+
+```suggestion
+
+   passthru.updateScript = nix-update-script { };
+
+```

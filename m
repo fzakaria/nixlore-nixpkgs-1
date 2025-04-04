@@ -1,17 +1,29 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waveterm: 0.11.1 -> 0.11.2
-Date: Fri, 04 Apr 2025 18:57:42 +0000
-Message-ID: <389734.r2743868935@nixpkgs.nixlore.dev>
-In-Reply-To: <389734@nixpkgs.nixlore.dev>
-References: <389734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ecryptfs-helper: remove package
+Date: Fri, 04 Apr 2025 19:55:46 +0000
+Message-ID: <389968.rc2029360791@nixpkgs.nixlore.dev>
+In-Reply-To: <389968@nixpkgs.nixlore.dev>
+References: <389968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389734#pullrequestreview-2743868935
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389968#discussion_r2029360791
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ec/ecryptfs-helper/package.nix b/pkgs/by-name/ec/ecryptfs-helper/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  stdenvNoCC,
+> +  fetchurl,
+> +  python3,
+> +}:
+> +
+> +stdenvNoCC.mkDerivation {
+> +  pname = "ecryptfs-helper";
+> +  version = "unstable-2023-01-10";
 
-please update all hash
+```suggestion
+  version = "0-unstable-2023-01-10";
+```

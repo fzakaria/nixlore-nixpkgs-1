@@ -1,63 +1,49 @@
 From: "Sarah Clark" <seclark@nextquestion.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] python312Packages.langgraph-checkpoint: 2.0.16 -> 2.0.24
-Date: Fri, 04 Apr 2025 19:15:25 +0000
-Message-ID: <396103.patch.350453b75fb1@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] python312Packages.langgraph-checkpoint-postgres: 2.0.15->2.0.19
+Date: Fri, 04 Apr 2025 19:15:26 +0000
+Message-ID: <396103.patch.412cfc3ee3cf@nixpkgs.nixlore.dev>
 In-Reply-To: <396103@nixpkgs.nixlore.dev>
 References: <396103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396103/commits/350453b75fb110f2f24842cff739152dcbb9ec16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396103/commits/412cfc3ee3cf4d35dece232af7b9e0eef22daef1
 X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langgraph-checkpoint/default.nix  | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+ .../langgraph-checkpoint-postgres/default.nix               | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-index e2a9e47b6244..a6ead03a494d 100644
---- a/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-@@ -9,6 +9,7 @@
-   # dependencies
-   langchain-core,
-   msgpack,
-+  ormsgpack,
+diff --git a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
+index 1a79d08a275e..ebd5eb24b6d0 100644
+--- a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
++++ b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
+@@ -9,7 +9,7 @@
  
-   # testing
-   dataclasses-json,
-@@ -22,26 +23,27 @@
+   # dependencies
+   langgraph-checkpoint,
+-  orjson,
++  ormsgpack,
+   psycopg,
+   psycopg-pool,
+ 
+@@ -26,7 +26,7 @@
  
  buildPythonPackage rec {
-   pname = "langgraph-checkpoint";
--  version = "2.0.16";
-+  version = "2.0.24";
+   pname = "langgraph-checkpoint-postgres";
+-  version = "2.0.15";
++  version = "2.0.19";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langgraph";
-     tag = "checkpoint==${version}";
--    hash = "sha256-HieCzNM+z7d0UGL8QOyjNP5P2IbLf0x0xhaUCWM/c0k=";
-+    hash = "sha256-NlTpBXBeADlIHQDlt0muJEuoKOgXiAtAo8GoU5CsvZo=";
-   };
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
  
-   sourceRoot = "${src.name}/libs/checkpoint";
- 
-   build-system = [ poetry-core ];
- 
--  dependencies = [ langchain-core ];
-+  dependencies = [
-+    langchain-core
+   dependencies = [
+     langgraph-checkpoint
+-    orjson
 +    ormsgpack
-+  ];
- 
-   propagatedBuildInputs = [ msgpack ];
- 
--  pythonRelaxDeps = [ "msgpack" ]; # Can drop after msgpack 1.0.10 lands in nixpkgs
--
-   pythonImportsCheck = [ "langgraph.checkpoint" ];
- 
-   nativeCheckInputs = [
+     psycopg
+     psycopg-pool
+   ];

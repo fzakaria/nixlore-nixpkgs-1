@@ -1,47 +1,153 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rssguard: move package to by-name scheme
-Date: Fri, 04 Apr 2025 14:57:14 +0000
-Message-ID: <396057@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rssguard: move package to by-name scheme
+Date: Fri, 04 Apr 2025 14:57:15 +0000
+Message-ID: <396057.patch.20d81559e362@nixpkgs.nixlore.dev>
+In-Reply-To: <396057@nixpkgs.nixlore.dev>
+References: <396057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396057/commits/20d81559e36235edd3324a4455baa9c59e98b62f
 X-GitHub-Login: tebriel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Moved the package to follow the new scheme to appease the merge bot as in https://github.com/NixOS/nixpkgs/pull/395164#issuecomment-2769540837
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../feedreaders/rssguard/default.nix          | 53 -------------------
+ pkgs/by-name/rs/rssguard/package.nix          | 53 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 53 insertions(+), 55 deletions(-)
+ delete mode 100644 pkgs/applications/networking/feedreaders/rssguard/default.nix
+ create mode 100644 pkgs/by-name/rs/rssguard/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396057
-base-commit: eb3ca1d59d13197d3d5d45db7eb90bf70e0d31bb
+diff --git a/pkgs/applications/networking/feedreaders/rssguard/default.nix b/pkgs/applications/networking/feedreaders/rssguard/default.nix
+deleted file mode 100644
+index 70c1f17bcfd1..000000000000
+--- a/pkgs/applications/networking/feedreaders/rssguard/default.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  cmake,
+-  kdePackages,
+-  wrapGAppsHook4,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "rssguard";
+-  version = "4.8.2";
+-
+-  src = fetchFromGitHub {
+-    owner = "martinrotter";
+-    repo = pname;
+-    tag = version;
+-    sha256 = "sha256-C5iA5qK8+FhCUeFtyskY/vd4evaYS3TY1SHAc83/36w=";
+-  };
+-
+-  buildInputs = [
+-    kdePackages.qtwebengine
+-    kdePackages.qttools
+-    kdePackages.mpvqt
+-    kdePackages.full
+-  ];
+-  nativeBuildInputs = [
+-    cmake
+-    wrapGAppsHook4
+-    kdePackages.wrapQtAppsHook
+-  ];
+-  cmakeFlags = with lib; [
+-    (cmakeFeature "CMAKE_BUILD_TYPE" "\"Release\"")
+-  ];
+-
+-  meta = with lib; {
+-    description = "Simple RSS/Atom feed reader with online synchronization";
+-    mainProgram = "rssguard";
+-    longDescription = ''
+-      RSS Guard is a simple, light and easy-to-use RSS/ATOM feed aggregator
+-      developed using Qt framework and with online feed synchronization support
+-      for ownCloud/Nextcloud.
+-    '';
+-    homepage = "https://github.com/martinrotter/rssguard";
+-    changelog = "https://github.com/martinrotter/rssguard/releases/tag/${version}";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [
+-      jluttine
+-      tebriel
+-    ];
+-  };
+-}
+diff --git a/pkgs/by-name/rs/rssguard/package.nix b/pkgs/by-name/rs/rssguard/package.nix
+new file mode 100644
+index 000000000000..70c1f17bcfd1
+--- /dev/null
++++ b/pkgs/by-name/rs/rssguard/package.nix
+@@ -0,0 +1,53 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  kdePackages,
++  wrapGAppsHook4,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "rssguard";
++  version = "4.8.2";
++
++  src = fetchFromGitHub {
++    owner = "martinrotter";
++    repo = pname;
++    tag = version;
++    sha256 = "sha256-C5iA5qK8+FhCUeFtyskY/vd4evaYS3TY1SHAc83/36w=";
++  };
++
++  buildInputs = [
++    kdePackages.qtwebengine
++    kdePackages.qttools
++    kdePackages.mpvqt
++    kdePackages.full
++  ];
++  nativeBuildInputs = [
++    cmake
++    wrapGAppsHook4
++    kdePackages.wrapQtAppsHook
++  ];
++  cmakeFlags = with lib; [
++    (cmakeFeature "CMAKE_BUILD_TYPE" "\"Release\"")
++  ];
++
++  meta = with lib; {
++    description = "Simple RSS/Atom feed reader with online synchronization";
++    mainProgram = "rssguard";
++    longDescription = ''
++      RSS Guard is a simple, light and easy-to-use RSS/ATOM feed aggregator
++      developed using Qt framework and with online feed synchronization support
++      for ownCloud/Nextcloud.
++    '';
++    homepage = "https://github.com/martinrotter/rssguard";
++    changelog = "https://github.com/martinrotter/rssguard/releases/tag/${version}";
++    license = licenses.gpl3Plus;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [
++      jluttine
++      tebriel
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 11a44028da68..d5ab629e7342 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15592,8 +15592,6 @@ with pkgs;
+   roxctl = callPackage ../applications/networking/cluster/roxctl {
+   };
+ 
+-  rssguard = libsForQt5.callPackage ../applications/networking/feedreaders/rssguard { };
+-
+   scx = recurseIntoAttrs (callPackage ../os-specific/linux/scx { });
+ 
+   shogun = callPackage ../applications/science/machine-learning/shogun {

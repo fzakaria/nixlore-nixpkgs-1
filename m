@@ -1,47 +1,246 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.cgit: migrate to runTest
-Date: Fri, 04 Apr 2025 19:09:38 +0000
-Message-ID: <396099@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.cgit: migrate to runTest
+Date: Fri, 04 Apr 2025 19:09:39 +0000
+Message-ID: <396099.patch.33f2784b7c7f@nixpkgs.nixlore.dev>
+In-Reply-To: <396099@nixpkgs.nixlore.dev>
+References: <396099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396099
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396099/commits/33f2784b7c7feb227c67b2d90b7de312a60b7b57
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/cgit.nix      | 192 +++++++++++++++++++-------------------
+ 2 files changed, 96 insertions(+), 98 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396099
-base-commit: 1cfe5a5d42ffad942afef996cafba0090a9ae7fe
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 132bd5d64d22..b9e35151dec5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -294,7 +294,7 @@ in
+   ] ./ceph-single-node-bluestore-dmcrypt.nix { };
+   certmgr = handleTest ./certmgr.nix { };
+   cfssl = handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./cfssl.nix { };
+-  cgit = handleTest ./cgit.nix { };
++  cgit = runTest ./cgit.nix;
+   charliecloud = handleTest ./charliecloud.nix { };
+   chromadb = runTest ./chromadb.nix;
+   chromium = (handleTestOn [ "aarch64-linux" "x86_64-linux" ] ./chromium.nix { }).stable or { };
+diff --git a/nixos/tests/cgit.nix b/nixos/tests/cgit.nix
+index fce3dc16b854..2c48e6bde47d 100644
+--- a/nixos/tests/cgit.nix
++++ b/nixos/tests/cgit.nix
+@@ -1,113 +1,111 @@
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  let
+-    robotsTxt = pkgs.writeText "cgit-robots.txt" ''
+-      User-agent: *
+-      Disallow: /
+-    '';
+-  in
+-  {
+-    name = "cgit";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ schnusch ];
+-    };
++{ pkgs, ... }:
++let
++  robotsTxt = pkgs.writeText "cgit-robots.txt" ''
++    User-agent: *
++    Disallow: /
++  '';
++in
++{
++  name = "cgit";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ schnusch ];
++  };
+ 
+-    nodes = {
+-      server =
+-        { ... }:
+-        {
+-          services.cgit."localhost" = {
+-            enable = true;
+-            package = pkgs.cgit.overrideAttrs (
+-              { postInstall, ... }:
+-              {
+-                postInstall = ''
+-                  ${postInstall}
+-                  cp ${robotsTxt} "$out/cgit/robots.txt"
+-                '';
+-              }
+-            );
+-            nginx.location = "/(c)git/";
+-            repos = {
+-              some-repo = {
+-                path = "/tmp/git/some-repo";
+-                desc = "some-repo description";
+-              };
+-            };
+-            settings = {
+-              readme = [
+-                ":README.md"
+-                ":date.txt"
+-              ];
++  nodes = {
++    server =
++      { ... }:
++      {
++        services.cgit."localhost" = {
++          enable = true;
++          package = pkgs.cgit.overrideAttrs (
++            { postInstall, ... }:
++            {
++              postInstall = ''
++                ${postInstall}
++                cp ${robotsTxt} "$out/cgit/robots.txt"
++              '';
++            }
++          );
++          nginx.location = "/(c)git/";
++          repos = {
++            some-repo = {
++              path = "/tmp/git/some-repo";
++              desc = "some-repo description";
+             };
+           };
+-
+-          environment.systemPackages = [ pkgs.git ];
++          settings = {
++            readme = [
++              ":README.md"
++              ":date.txt"
++            ];
++          };
+         };
+-    };
+ 
+-    testScript =
+-      { nodes, ... }:
+-      ''
+-        start_all()
++        environment.systemPackages = [ pkgs.git ];
++      };
++  };
++
++  testScript =
++    { nodes, ... }:
++    ''
++      start_all()
+ 
+-        server.wait_for_unit("nginx.service")
+-        server.wait_for_unit("network.target")
+-        server.wait_for_open_port(80)
++      server.wait_for_unit("nginx.service")
++      server.wait_for_unit("network.target")
++      server.wait_for_open_port(80)
+ 
+-        server.succeed("curl -fsS http://localhost/%28c%29git/cgit.css")
++      server.succeed("curl -fsS http://localhost/%28c%29git/cgit.css")
+ 
+-        server.succeed("curl -fsS http://localhost/%28c%29git/robots.txt | diff -u - ${robotsTxt}")
++      server.succeed("curl -fsS http://localhost/%28c%29git/robots.txt | diff -u - ${robotsTxt}")
+ 
+-        server.succeed(
+-            "curl -fsS http://localhost/%28c%29git/ | grep -F 'some-repo description'"
+-        )
++      server.succeed(
++          "curl -fsS http://localhost/%28c%29git/ | grep -F 'some-repo description'"
++      )
+ 
+-        server.fail("curl -fsS http://localhost/robots.txt")
++      server.fail("curl -fsS http://localhost/robots.txt")
+ 
+-        server.succeed("sudo -u cgit ${pkgs.writeShellScript "setup-cgit-test-repo" ''
+-          set -e
+-          git init --bare -b master /tmp/git/some-repo
+-          git init -b master reference
+-          cd reference
+-          git remote add origin /tmp/git/some-repo
+-          { echo -n "cgit NixOS Test at "; date; } > date.txt
+-          git add date.txt
+-          git -c user.name=test -c user.email=test@localhost commit -m 'add date'
+-          git push -u origin master
+-        ''}")
++      server.succeed("sudo -u cgit ${pkgs.writeShellScript "setup-cgit-test-repo" ''
++        set -e
++        git init --bare -b master /tmp/git/some-repo
++        git init -b master reference
++        cd reference
++        git remote add origin /tmp/git/some-repo
++        { echo -n "cgit NixOS Test at "; date; } > date.txt
++        git add date.txt
++        git -c user.name=test -c user.email=test@localhost commit -m 'add date'
++        git push -u origin master
++      ''}")
+ 
+-        # test web download
+-        server.succeed(
+-            "curl -fsS 'http://localhost/%28c%29git/some-repo/plain/date.txt?id=master' | diff -u reference/date.txt -"
+-        )
++      # test web download
++      server.succeed(
++          "curl -fsS 'http://localhost/%28c%29git/some-repo/plain/date.txt?id=master' | diff -u reference/date.txt -"
++      )
+ 
+-        # test http clone
+-        server.succeed(
+-           "git clone http://localhost/%28c%29git/some-repo && diff -u reference/date.txt some-repo/date.txt"
+-        )
++      # test http clone
++      server.succeed(
++         "git clone http://localhost/%28c%29git/some-repo && diff -u reference/date.txt some-repo/date.txt"
++      )
+ 
+-        # test list settings by greping for the fallback readme
+-        server.succeed(
+-            "curl -fsS 'http://localhost/%28c%29git/some-repo/about/' | grep -F 'cgit NixOS Test at'"
+-        )
++      # test list settings by greping for the fallback readme
++      server.succeed(
++          "curl -fsS 'http://localhost/%28c%29git/some-repo/about/' | grep -F 'cgit NixOS Test at'"
++      )
+ 
+-        # add real readme
+-        server.succeed("sudo -u cgit ${pkgs.writeShellScript "cgit-commit-readme" ''
+-          set -e
+-          echo '# cgit NixOS test README' > reference/README.md
+-          git -C reference add README.md
+-          git -C reference -c user.name=test -c user.email=test@localhost commit -m 'add readme'
+-          git -C reference push
+-        ''}")
++      # add real readme
++      server.succeed("sudo -u cgit ${pkgs.writeShellScript "cgit-commit-readme" ''
++        set -e
++        echo '# cgit NixOS test README' > reference/README.md
++        git -C reference add README.md
++        git -C reference -c user.name=test -c user.email=test@localhost commit -m 'add readme'
++        git -C reference push
++      ''}")
+ 
+-        # test list settings by greping for the real readme
+-        server.succeed(
+-            "curl -fsS 'http://localhost/%28c%29git/some-repo/about/' | grep -F '# cgit NixOS test README'"
+-        )
+-        server.fail(
+-            "curl -fsS 'http://localhost/%28c%29git/some-repo/about/' | grep -F 'cgit NixOS Test at'"
+-        )
+-      '';
+-  }
+-)
++      # test list settings by greping for the real readme
++      server.succeed(
++          "curl -fsS 'http://localhost/%28c%29git/some-repo/about/' | grep -F '# cgit NixOS test README'"
++      )
++      server.fail(
++          "curl -fsS 'http://localhost/%28c%29git/some-repo/about/' | grep -F 'cgit NixOS Test at'"
++      )
++    '';
++}

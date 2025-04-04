@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concessio: 0.1.9 -> 0.1.10
-Date: Fri, 04 Apr 2025 21:25:19 +0000
-Message-ID: <395823.c2779757080@nixpkgs.nixlore.dev>
-In-Reply-To: <395823@nixpkgs.nixlore.dev>
-References: <395823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uiua: 0.14.1 -> 0.15.0
+Date: Fri, 04 Apr 2025 21:26:18 +0000
+Message-ID: <395819.merged.1743801978@nixpkgs.nixlore.dev>
+In-Reply-To: <395819@nixpkgs.nixlore.dev>
+References: <395819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395823#issuecomment-2779757080
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395819
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #396128
+Merged into master as 88668a90ae178c43c459b31283f771a3e9061c0c.

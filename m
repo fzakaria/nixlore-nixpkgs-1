@@ -1,15 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lokalise2-cli: 3.1.1 -> 3.1.2
-Date: Fri, 04 Apr 2025 19:33:51 +0000
-Message-ID: <396001.merged.1743795231@nixpkgs.nixlore.dev>
-In-Reply-To: <396001@nixpkgs.nixlore.dev>
-References: <396001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bluespec: Fix wrong executable name for bsc
+Date: Fri, 04 Apr 2025 19:43:46 +0000
+Message-ID: <396049.rc2029349134@nixpkgs.nixlore.dev>
+In-Reply-To: <396049.rc2029048332@nixpkgs.nixlore.dev>
+References: <396049@nixpkgs.nixlore.dev> <396049.rc2029048332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396001
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396049#discussion_r2029349134
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f3dfda1e5b65541000b3f03109da3bd3634bc9c.
+> diff --git a/pkgs/by-name/bl/bluespec/package.nix b/pkgs/by-name/bl/bluespec/package.nix
+> @@ -212,12 +214,16 @@ stdenv.mkDerivation rec {
+> [...]
+>    postFixup = ''
+>      # https://github.com/B-Lang-org/bsc/blob/65e3a87a17f6b9cf38cbb7b6ad7a4473f025c098/src/comp/bsc.hs#L1839
+> -    wrapProgram $out/bin/bsc --prefix PATH : ${
+> -      lib.makeBinPath (if stdenv.hostPlatform.isDarwin then [ cctools ] else [ targetPackages.stdenv.cc ])
+> -    }
+> +    # `/bin/bsc` is a bash script which the script name to call the binary in the `/bin/core` directory
+> +    # thus wrapping `/bin/bsc` messes up the scriptname detection in it.
+> +    wrapProgram $out/bin/core/bsc \
+
+I'll do it but I'll merge this now so bsc is unbroken quickly.

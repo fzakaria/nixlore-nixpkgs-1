@@ -1,16 +1,32 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird3: 3.0.1 -> 3.1.0
-Date: Fri, 04 Apr 2025 10:20:05 +0000
-Message-ID: <395932.c2778238409@nixpkgs.nixlore.dev>
-In-Reply-To: <395932@nixpkgs.nixlore.dev>
-References: <395932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uiua: 0.14.1 -> 0.15.0
+Date: Fri, 04 Apr 2025 10:27:36 +0000
+Message-ID: <395819.r2742535645@nixpkgs.nixlore.dev>
+In-Reply-To: <395819@nixpkgs.nixlore.dev>
+References: <395819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395932#issuecomment-2778238409
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395819#pullrequestreview-2742535645
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #395990
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395819`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- uiua (uiua-unstable)
+- uiua386
+- vscode-extensions.uiua-lang.uiua-vscode
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

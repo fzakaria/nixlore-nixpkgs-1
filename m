@@ -1,47 +1,70 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixosTests: init cosmic modules
-Date: Fri, 04 Apr 2025 21:46:06 +0000
-Message-ID: <396131@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nixosTests: add base configuration for the COSMIC modules
+Date: Fri, 04 Apr 2025 21:46:07 +0000
+Message-ID: <396131.patch.c03bb8d275b1@nixpkgs.nixlore.dev>
+In-Reply-To: <396131@nixpkgs.nixlore.dev>
+References: <396131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396131
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396131/commits/c03bb8d275b19cc2667293099923e4e24bc7b229
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/cosmic/config-base.nix | 45 ++++++++++++++++++++++++++++++
+ 1 file changed, 45 insertions(+)
+ create mode 100644 nixos/tests/cosmic/config-base.nix
 
-cc: @nyabinary @a-kenji @HeitorAugustoLN @GaetanLepage @ahoneybun
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396131
-base-commit: ceb8b4a5f971e23daa64c05e7070561620ba0f04
+diff --git a/nixos/tests/cosmic/config-base.nix b/nixos/tests/cosmic/config-base.nix
+new file mode 100644
+index 000000000000..687a0368630b
+--- /dev/null
++++ b/nixos/tests/cosmic/config-base.nix
+@@ -0,0 +1,45 @@
++{ pkgs, ... }:
++
++{
++  imports = [ ../common/user-account.nix ];
++
++  services = {
++    displayManager.cosmic-greeter.enable = true;
++
++    # For `cosmic-store` to be added to `environment.systemPackages`
++    # and for it to work correctly because Flatpak is a runtime
++    # dependency of `cosmic-store`.
++    flatpak.enable = true;
++
++    desktopManager.cosmic = {
++      enable = true;
++
++      # Yes, XWayland is enabled by default at the moment, but let's
++      # force enable it in case the default changes down the road, for
++      # whatever reason.
++      xwayland.enable = true;
++    };
++  };
++
++  environment.systemPackages = with pkgs; [
++    # These two packages are used to check if a window was opened
++    # under the COSMIC session or not. Kinda important.
++    # TODO: Move the check from the test module to
++    # `nixos/lib/test-driver/src/test_driver/machine.py` so more
++    # Wayland-only testing can be done using the existing testing
++    # infrastructure.
++    jq
++    lswt
++  ];
++
++  # So far, all COSMIC tests launch a few GUI applications. In doing
++  # so, the default allocated memory to the guest of 1024M quickly
++  # poses a very high risk of an OOM-shutdown which is worse than an
++  # OOM-kill. Because now, the test failed, but not for a genuine
++  # reason, but an OOM-shutdown. That's an inconclusive failure
++  # which might possibly mask an actual failure. Not enabling
++  # systemd-oomd because we need said applications running for a
++  # few seconds. So instead, bump the allocated memory to the guest
++  # from 1024M to 4x; 4096M.
++  virtualisation.memorySize = 4096;
++}

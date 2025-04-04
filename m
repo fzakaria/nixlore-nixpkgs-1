@@ -1,67 +1,69 @@
 From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.*: torch.distributed is now enabled on darwin too
-Date: Fri, 04 Apr 2025 14:27:30 +0000
-Message-ID: <395602.c2778892146@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 14:29:22 +0000
+Message-ID: <395602.c2778897607@nixpkgs.nixlore.dev>
 In-Reply-To: <395602@nixpkgs.nixlore.dev>
 References: <395602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395602#issuecomment-2778892146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395602#issuecomment-2778897607
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+`captum` failed because their test suite reuses the same port for distributed connectivity (we may need to patch that to allow to build it for multiple python versions at once).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`webdataset` fails with:
+```
+tests/webdataset/test_cache.py .....                                     [  3%]
+tests/webdataset/test_compat.py ................................         [ 25%]
+tests/webdataset/test_decode.py .                                        [ 26%]
+tests/webdataset/test_filters.py ........................                [ 42%]
+tests/webdataset/test_gopen.py .                                         [ 43%]
+tests/webdataset/test_loaders.py .....                                   [ 46%]
+tests/webdataset/test_mix.py ...                                         [ 48%]
+tests/webdataset/test_obsolete.py sssssssss                              [ 55%]
+tests/webdataset/test_shardlists.py ..............                       [ 64%]
+tests/webdataset/test_shuffles.py ....                                   [ 67%]
+tests/webdataset/test_utils.py ...                                       [ 69%]
+tests/webdataset/test_writer.py .......                                  [ 74%]
+tests/webdataset/test_yamlspecs.py sss                                   [ 76%]
+tests/wids/test_wids.py ...F....................                         [ 93%]
+tests/wids/test_wids_cleanup.py .                                        [ 93%]
+tests/wids/test_wids_lru.py ......                                       [ 97%]
+tests/wsds/test_wsds_datasets.py ...                                     [100%]
 
-Command: `nixpkgs-review pr 395602`
+=================================== FAILURES ===================================
+________________________________ TestGz.test_gz ________________________________
 
----
-### `aarch64-darwin`
+self = <test_wids.TestGz object at 0x13f4c1450>
 
-  :fast_forward: 2 packages marked as broken and skipped:
+    def test_gz(self):
+        dataset = wids.ShardListDataset(
+            [dict(url="testdata/testgz.tar", nsamples=1000)]
+        )
+        assert len(dataset) == 1000
+>       sample = dataset[0]
 
-- python312Packages.cleanlab
-- python312Packages.cleanlab.dist
+tests/wids/test_wids.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+wids/wids.py:500: in __getitem__
+    shard, inner_idx, desc = self.get_shard(index)
+wids/wids.py:495: in get_shard
+    shard = self.cache.get_shard(url)
+wids/wids.py:302: in get_shard
+    with download_and_open(url, local) as stream:
+wids/wids_dl.py:128: in download_and_open
+    with ULockFile(local + ".lock"):
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
 
-  :x: 6 packages failed to build:
+self = <wids.wids_dl.ULockFile object at 0x13f2a91d0>
 
-- python313Packages.captum
-- python313Packages.captum.dist
-- python313Packages.open-clip-torch
-- python313Packages.open-clip-torch.dist
-- python313Packages.webdataset
-- python313Packages.webdataset.dist
+    def __enter__(self):
+>       self.lockfile = open(self.lockfile_path, "w")
+E       PermissionError: [Errno 13] Permission denied: '/tmp/_wids_cache/testdata%2Ftestgz.tar.lock'
 
-  :white_check_mark: 28 packages built:
-
-- python312Packages.captum
-- python312Packages.captum.dist
-- python312Packages.lancedb
-- python312Packages.lancedb.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pylance
-- python312Packages.pylance.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-- python312Packages.skorch
-- python312Packages.skorch.dist
-- python312Packages.webdataset
-- python312Packages.webdataset.dist
-- python313Packages.lancedb
-- python313Packages.lancedb.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pylance
-- python313Packages.pylance.dist
-- python313Packages.pytorch-metric-learning
-- python313Packages.pytorch-metric-learning.dist
-- rclip
-- rclip.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+wids/wids_dl.py:26: PermissionError
+```
+Not sure why it doesn't fail in hydra. (Yet.) Will take a look.

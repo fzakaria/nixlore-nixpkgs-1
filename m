@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ihm: 2.3 -> 2.4
-Date: Fri, 04 Apr 2025 22:00:30 +0000
-Message-ID: <395943.merged.1743804030@nixpkgs.nixlore.dev>
-In-Reply-To: <395943@nixpkgs.nixlore.dev>
-References: <395943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cobalt: 0.19.8 -> 0.19.9
+Date: Fri, 04 Apr 2025 22:01:23 +0000
+Message-ID: <395936.r2744179807@nixpkgs.nixlore.dev>
+In-Reply-To: <395936@nixpkgs.nixlore.dev>
+References: <395936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395936#pullrequestreview-2744179807
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da7f70277c330951cc032c568ae5a2de8481d1c2.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

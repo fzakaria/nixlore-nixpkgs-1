@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib.systems: deprecate `==` comparison between elaborated platforms
-Date: Fri, 04 Apr 2025 17:37:50 +0000
-Message-ID: <380005.rc2029207954@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 19:22:29 +0000
+Message-ID: <380005.rc2029323200@nixpkgs.nixlore.dev>
 In-Reply-To: <380005.rc2029193134@nixpkgs.nixlore.dev>
 References: <380005@nixpkgs.nixlore.dev> <380005.rc2029193134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380005#discussion_r2029207954
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380005#discussion_r2029323200
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 >        # test crashes on aarch64
 >        "tests/test_transport.py"
 
-This was introduced in https://github.com/NixOS/nixpkgs/pull/169414, which does not really shine more light on it. It seems that only x86_64-linux and aarch64-linux were tested.
+cc authors: @gador and @SuperSandro2000

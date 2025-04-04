@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-24.11] firefox-devedition-unwrapped: 137.0b6 -> 137.0b10
-Date: Fri, 04 Apr 2025 21:20:05 +0000
-Message-ID: <395960.merged.1743801605@nixpkgs.nixlore.dev>
-In-Reply-To: <395960@nixpkgs.nixlore.dev>
-References: <395960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tagparser: 12.4.0 -> 12.5.0
+Date: Fri, 04 Apr 2025 22:13:31 +0000
+Message-ID: <395966.r2744194956@nixpkgs.nixlore.dev>
+In-Reply-To: <395966@nixpkgs.nixlore.dev>
+References: <395966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395960
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395966#pullrequestreview-2744194956
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as e03b6b9c2a6b8488ca5b5bb388f337588c1dc566.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

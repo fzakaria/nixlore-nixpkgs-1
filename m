@@ -1,44 +1,15 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.bind: migrate to runTest
-Date: Fri, 04 Apr 2025 18:58:12 +0000
-Message-ID: <396097.patch.10de31a04d45@nixpkgs.nixlore.dev>
-In-Reply-To: <396097@nixpkgs.nixlore.dev>
-References: <396097@nixpkgs.nixlore.dev>
+Subject: Re: pay-respects: home manager with zsh fails
+Date: Fri, 04 Apr 2025 19:01:56 +0000
+Message-ID: <396083.c2779532808@nixpkgs.nixlore.dev>
+In-Reply-To: <396083@nixpkgs.nixlore.dev>
+References: <396083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396097/commits/10de31a04d457bcc78663d3fa2891cd4ea189718
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396083#issuecomment-2779532808
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #386873
----
- nixos/tests/all-tests.nix | 2 +-
- nixos/tests/bind.nix      | 3 ++-
- 2 files changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 132bd5d64d22..e7046842e22a 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -243,7 +243,7 @@ in
-     imports = [ ./binary-cache.nix ];
-     _module.args.compression = "xz";
-   };
--  bind = handleTest ./bind.nix { };
-+  bind = runTest ./bind.nix;
-   bird = handleTest ./bird.nix { };
-   birdwatcher = handleTest ./birdwatcher.nix { };
-   bitbox-bridge = runTest ./bitbox-bridge.nix;
-diff --git a/nixos/tests/bind.nix b/nixos/tests/bind.nix
-index 5eb75392a382..3b2edec9d19e 100644
---- a/nixos/tests/bind.nix
-+++ b/nixos/tests/bind.nix
-@@ -1,4 +1,5 @@
--import ./make-test-python.nix {
-+{ ... }:
-+{
-   name = "bind";
- 
-   nodes.machine =
+Seems like an issue with the `home-manager` module. Please don't raise `home-manager` issues in Nixpkgs.

@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.moodle: migrate to runTest
-Date: Fri, 04 Apr 2025 21:01:58 +0000
-Message-ID: <396092.merged.1743800518@nixpkgs.nixlore.dev>
-In-Reply-To: <396092@nixpkgs.nixlore.dev>
-References: <396092@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_fangfrisch_1.9.0_=E2=86=92_1.9.2?=
+Date: Fri, 04 Apr 2025 21:09:48 +0000
+Message-ID: <396084.c2779736136@nixpkgs.nixlore.dev>
+In-Reply-To: <396084@nixpkgs.nixlore.dev>
+References: <396084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396092
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396084#issuecomment-2779736136
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d35ea57a326f81986f04278f11e5b381d793807.
+Thank you for your work! Ive used this for a while now and i never had a problem with it.
+Actually someone else made the PR for this one. I should add an update script so that updates get made automatically. Ill try to get some time this weekend.
+If you ever need anything, feel free to tag me, im very grateful for what you made, thank you again !

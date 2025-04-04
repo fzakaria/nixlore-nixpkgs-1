@@ -1,48 +1,82 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zashboard: init at 1.77.0
-Date: Fri, 04 Apr 2025 22:56:03 +0000
-Message-ID: <396143@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zashboard: init at 1.77.0
+Date: Fri, 04 Apr 2025 22:56:04 +0000
+Message-ID: <396143.patch.39a621dc5341@nixpkgs.nixlore.dev>
+In-Reply-To: <396143@nixpkgs.nixlore.dev>
+References: <396143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396143
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396143/commits/39a621dc5341ac00c58c7843eb923ccad25cefc1
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A Dashboard Using Clash API. https://github.com/Zephyruso/zashboard
-copy from #380665
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/za/zashboard/package.nix | 57 +++++++++++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/za/zashboard/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396143
-base-commit: 0ccc0f9894f6b89032df99ff1cbee7586c61024f
+diff --git a/pkgs/by-name/za/zashboard/package.nix b/pkgs/by-name/za/zashboard/package.nix
+new file mode 100644
+index 000000000000..55fc5b4c88b7
+--- /dev/null
++++ b/pkgs/by-name/za/zashboard/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  pnpm_9,
++  nodejs,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "zashboard";
++  version = "1.77.0";
++
++  src = fetchFromGitHub {
++    owner = "Zephyruso";
++    repo = "zashboard";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-cjl8yrmx0mpaHRs3uNV6oqpi5/aO4LNsvIv+IPlQEjE=";
++  };
++
++  nativeBuildInputs = [
++    pnpm_9.configHook
++    nodejs
++  ];
++
++  pnpmDeps = pnpm_9.fetchDeps {
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-7mptT9cPhxz1VMtAtU2Na99xLtAoGcUHC0ca87Dv5Ng=";
++  };
++
++  buildPhase = ''
++    runHook preBuild
++
++    pnpm run build
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r dist $out
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Dashboard Using Clash API";
++    homepage = "https://github.com/Zephyruso/zashboard";
++    changelog = "https://github.com/Zephyruso/zashboard/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ emaryn ];
++  };
++})

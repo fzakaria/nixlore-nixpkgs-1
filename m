@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove darwin.apple_sdk.frameworks (1)
-Date: Fri, 04 Apr 2025 07:50:40 +0000
-Message-ID: <394183.c2777849562@nixpkgs.nixlore.dev>
-In-Reply-To: <394183@nixpkgs.nixlore.dev>
-References: <394183@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ejabberd:_24.12_=E2=86=92_25.03?=
+Date: Fri, 04 Apr 2025 08:01:54 +0000
+Message-ID: <394082.c2777872231@nixpkgs.nixlore.dev>
+In-Reply-To: <394082@nixpkgs.nixlore.dev>
+References: <394082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394183#issuecomment-2777849562
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394082#issuecomment-2777872231
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LGTM in principle. Was this manual work or is the tool available for inspection?
-
-It's manual.
+@ofborg test movim

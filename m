@@ -1,17 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] websurfx: 1.23.6 -> 1.24.6
-Date: Fri, 04 Apr 2025 13:10:38 +0000
-Message-ID: <395986.r2742954395@nixpkgs.nixlore.dev>
-In-Reply-To: <395986@nixpkgs.nixlore.dev>
-References: <395986@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jemalloc: cross compile
+Date: Fri, 04 Apr 2025 13:14:42 +0000
+Message-ID: <395996.c2778705447@nixpkgs.nixlore.dev>
+In-Reply-To: <395996@nixpkgs.nixlore.dev>
+References: <395996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395986#pullrequestreview-2742954395
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395996#issuecomment-2778705447
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+I guess we need to backport the fix for https://github.com/jemalloc/jemalloc/issues/2346.

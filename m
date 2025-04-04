@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] postgresql: always build with JIT enabled
-Date: Fri, 04 Apr 2025 20:32:37 +0000
-Message-ID: <391950.rc2029402957@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 20:33:12 +0000
+Message-ID: <391950.rc2029403550@nixpkgs.nixlore.dev>
 In-Reply-To: <391950.rc2024288235@nixpkgs.nixlore.dev>
 References: <391950@nixpkgs.nixlore.dev> <391950.rc2024288235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391950#discussion_r2029402957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391950#discussion_r2029403550
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,13 +19,4 @@ Content-Transfer-Encoding: 8bit
 >              "doc"
 > +            "jit"
 
-We already have this for both lib & out:
-
-```nix
-          disallowedRequisites = [
-            stdenv'.cc
-            llvmPackages.llvm.out
-          ] ++ (map lib.getDev (builtins.filter (drv: drv ? "dev") finalAttrs.buildInputs));
-```
-
-Do you mean something different / on top?
+Ah, we need to add this check for the **jit** output as well, now that we moved the relevant code there.

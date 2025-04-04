@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.bind: migrate to runTest
-Date: Fri, 04 Apr 2025 21:16:19 +0000
-Message-ID: <396097.merged.1743801379@nixpkgs.nixlore.dev>
-In-Reply-To: <396097@nixpkgs.nixlore.dev>
-References: <396097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.homepage-dashboard: migrate to runTest
+Date: Fri, 04 Apr 2025 21:16:35 +0000
+Message-ID: <396104.merged.1743801395@nixpkgs.nixlore.dev>
+In-Reply-To: <396104@nixpkgs.nixlore.dev>
+References: <396104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396097
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396104
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 781d3863a4d21559fa0f6fff7bd4664cc852b2e2.
+Merged into master as b7c12d6b289160e1b722244393d9b0b9db138c96.

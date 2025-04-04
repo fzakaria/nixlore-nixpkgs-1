@@ -1,12 +1,12 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qcp: init at 0.9.2
-Date: Fri, 04 Apr 2025 20:19:00 +0000
-Message-ID: <361923.rc2029389749@nixpkgs.nixlore.dev>
-In-Reply-To: <361923.patch.9e5a17c737d2@nixpkgs.nixlore.dev>
-References: <361923@nixpkgs.nixlore.dev> <361923.patch.9e5a17c737d2@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 20:23:44 +0000
+Message-ID: <361923.rc2029394145@nixpkgs.nixlore.dev>
+In-Reply-To: <361923.rc2029389749@nixpkgs.nixlore.dev>
+References: <361923@nixpkgs.nixlore.dev> <361923.rc2029389749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361923#discussion_r2029389749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361923#discussion_r2029394145
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,7 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    license = lib.licenses.agpl3Only;
 > +    maintainers = with lib.maintainers; [ poptart ];
 
-```suggestion
-    maintainers = with lib.maintainers; [ poptart ];
-    platforms = lib.platforms.linux;
-```
+actually it's fine to leave platforms as the default, even if it's untested upstream

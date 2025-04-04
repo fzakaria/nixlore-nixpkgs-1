@@ -1,17 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jemalloc: cross compile
-Date: Fri, 04 Apr 2025 13:29:56 +0000
-Message-ID: <395996.c2778739850@nixpkgs.nixlore.dev>
-In-Reply-To: <395996@nixpkgs.nixlore.dev>
-References: <395996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: build in hydra
+Date: Fri, 04 Apr 2025 13:32:13 +0000
+Message-ID: <396026.c2778745422@nixpkgs.nixlore.dev>
+In-Reply-To: <396026@nixpkgs.nixlore.dev>
+References: <396026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395996#issuecomment-2778739850
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396026#issuecomment-2778745422
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I guess we need to backport the fix for [jemalloc/jemalloc#2346](https://github.com/jemalloc/jemalloc/issues/2346).
-
-nice find - perhaps let's just leave a note to do this when upgrading, though?
+The binary builds are just here to validate functionality of our source builds. I'm not a fan of allocating the space for both of them.

@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nextcloud31Packages.apps.memories: package by hand to remove pre-compiled binaries; nextcloud31Packages.apps.recognize: more cleanup
-Date: Fri, 04 Apr 2025 09:56:18 +0000
-Message-ID: <388067.rc2028494221@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 10:08:17 +0000
+Message-ID: <388067.rc2028520776@nixpkgs.nixlore.dev>
 In-Reply-To: <388067.rc2028187301@nixpkgs.nixlore.dev>
 References: <388067@nixpkgs.nixlore.dev> <388067.rc2028187301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388067#discussion_r2028494221
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388067#discussion_r2028520776
+X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,8 @@ Content-Transfer-Encoding: 8bit
 > ++        if (in_array($key, array("memories.exiftool", "memories.vod.ffmpeg", "memories.vod.ffprobe", "memories.vod.path"))) {
 > ++            return;
 
-I really do not want to do that and fill the log app with more logs that are not actionable. I already have way to much noise in there which just exists.
+There is a small popup
 
-We already have some options which are fixed by nextcloud and reverted on restart. We maybe need to write that somewhere down.
+![image](https://github.com/user-attachments/assets/18a862f8-8a6d-48c1-a818-0da3f1fc902f)
 
-Also when just changing the setting in the admin UI there is no feedback that the request failed. It is logged in the browser console and in the log app.
+I don't thing the popup will show if you just do return. And it only logs a message when you do an edit in the settings, which is almost never.

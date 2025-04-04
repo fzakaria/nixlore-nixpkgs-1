@@ -1,17 +1,29 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] qcp: init at 0.9.2
-Date: Tue, 25 Mar 2025 23:45:30 +0000
-Message-ID: <361923.c2752782406@nixpkgs.nixlore.dev>
-In-Reply-To: <361923@nixpkgs.nixlore.dev>
-References: <361923@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 20:15:51 +0000
+Message-ID: <361923.rc2029386949@nixpkgs.nixlore.dev>
+In-Reply-To: <361923.patch.9e5a17c737d2@nixpkgs.nixlore.dev>
+References: <361923@nixpkgs.nixlore.dev> <361923.patch.9e5a17c737d2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361923#issuecomment-2752782406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361923#discussion_r2029386949
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Is darwin support essential for this PR to be accepted?
+> diff --git a/pkgs/by-name/qc/qcp/package.nix b/pkgs/by-name/qc/qcp/package.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  versionCheckProgramArg = "--version";
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Experimental high-performance remote file copy utility for long-distance internet connections";
+> +    homepage = "https://github.com/crazyscot/qcp";
+> +    changelog = "https://github.com/crazyscot/qcp/releases/tag/v{finalAttrs.version}";
 
-It's fine is darwin isn't supported
+```suggestion
+    changelog = "https://github.com/crazyscot/qcp/releases/tag/v${finalAttrs.version}";
+```

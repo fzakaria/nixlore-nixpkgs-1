@@ -1,26 +1,20 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
-Date: Fri, 04 Apr 2025 12:50:06 +0000
-Message-ID: <395991.rc2028757299@nixpkgs.nixlore.dev>
-In-Reply-To: <395991.rc2028668070@nixpkgs.nixlore.dev>
-References: <395991@nixpkgs.nixlore.dev> <395991.rc2028668070@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] paretosecurity: 0.0.96 -> 0.1.3
+Date: Fri, 04 Apr 2025 12:50:12 +0000
+Message-ID: <396023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#discussion_r2028757299
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396023
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
-> @@ -193,8 +193,9 @@ let
->              "${placeholder "out"}/rplugin.vim"
->            ]
->            ++ lib.optionals finalAttrs.wrapRc [
-> -            "--add-flags"
-> -            "-u ${writeText "init.lua" rcContent}"
-> +            "--set"
-> +            "VIMINIT"
-> +            "lua dofile([[${writeText "init.lua" rcContent}]])"
+Bot-based backport to `release-24.11`, triggered by a label in #395837.
 
-hmmm. I would need to check the env var in vimscript actually would probably be better
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396023
+base-commit: d33c4315c62f82260d89ed665a7700af640ddd93

@@ -1,57 +1,169 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "commiterate" <111539270+commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-runner: Add main program, version check hook, and Nix update script. Fix Darwin builds.
-Date: Fri, 04 Apr 2025 02:11:08 +0000
-Message-ID: <395906@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-runner: Add main program, version check hook, and Nix update script. Fix Darwin builds.
+Date: Fri, 04 Apr 2025 02:11:09 +0000
+Message-ID: <395906.patch.89933df82694@nixpkgs.nixlore.dev>
+In-Reply-To: <395906@nixpkgs.nixlore.dev>
+References: <395906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395906
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395906/commits/89933df8269453af8df19d5149c9b1cd916f4830
 X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add main program.
-- Add version check hook.
-- Add Nix update script.
-- Fix Darwin builds.
-  - Allow local networking.
-  - Remove X.509 tests.
-- Minor cleanup.
-  - Switch from `rec` to `finalAttrs`.
-  - Switch fetcher from `rev` to `tag`.
-  - Reorder attributes according to [stdenv phase ordering](https://nixos.org/manual/nixpkgs/stable#sec-stdenv-phases).
-  - Remove `meta.platforms` to use the one included with `buildGoModule`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/gitlab-runner/package.nix | 109 +++++++++++++---------
+ 1 file changed, 66 insertions(+), 43 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395906
-base-commit: 28452ee79f02d75c02a1eaf64a12de7c2acd3082
+diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+index 99385cc926af..bbf6b3592832 100644
+--- a/pkgs/by-name/gi/gitlab-runner/package.nix
++++ b/pkgs/by-name/gi/gitlab-runner/package.nix
+@@ -1,80 +1,103 @@
+ {
+   lib,
++  stdenv,
++  bash,
+   buildGoModule,
+   fetchFromGitLab,
+-  bash,
++  nix-update-script,
++  versionCheckHook,
+ }:
+ 
+-let
+-  version = "17.2.0";
+-in
+-buildGoModule rec {
+-  inherit version;
++buildGoModule (finalAttrs: {
+   pname = "gitlab-runner";
+-
+-  commonPackagePath = "gitlab.com/gitlab-org/gitlab-runner/common";
+-  ldflags = [
+-    "-X ${commonPackagePath}.NAME=gitlab-runner"
+-    "-X ${commonPackagePath}.VERSION=${version}"
+-    "-X ${commonPackagePath}.REVISION=v${version}"
+-  ];
+-
+-  # For patchShebangs
+-  buildInputs = [ bash ];
+-
+-  vendorHash = "sha256-1MwHss76apA9KoFhEU6lYiUACrPMGYzjhds6nTyNuJI=";
++  version = "17.2.0";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org";
+     repo = "gitlab-runner";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-a2Igy4DS3fYTvPW1vvDrH/DjMQ4lG9cm/P3mFr+y9s4=";
+   };
+ 
++  vendorHash = "sha256-1MwHss76apA9KoFhEU6lYiUACrPMGYzjhds6nTyNuJI=";
++
++  # For patchShebangs
++  nativeBuildInputs = [ bash ];
++
+   patches = [
+     ./fix-shell-path.patch
+     ./remove-bash-test.patch
+   ];
+ 
+-  prePatch = ''
+-    # Remove some tests that can't work during a nix build
++  prePatch =
++    ''
++      # Remove some tests that can't work during a nix build
+ 
+-    # Requires to run in a git repo
+-    sed -i "s/func TestCacheArchiverAddingUntrackedFiles/func OFF_TestCacheArchiverAddingUntrackedFiles/" commands/helpers/file_archiver_test.go
+-    sed -i "s/func TestCacheArchiverAddingUntrackedUnicodeFiles/func OFF_TestCacheArchiverAddingUntrackedUnicodeFiles/" commands/helpers/file_archiver_test.go
++      # Requires to run in a git repo
++      sed -i "s/func TestCacheArchiverAddingUntrackedFiles/func OFF_TestCacheArchiverAddingUntrackedFiles/" commands/helpers/file_archiver_test.go
++      sed -i "s/func TestCacheArchiverAddingUntrackedUnicodeFiles/func OFF_TestCacheArchiverAddingUntrackedUnicodeFiles/" commands/helpers/file_archiver_test.go
+ 
+-    # No writable developer environment
+-    rm common/build_test.go
+-    rm common/build_settings_test.go
+-    rm executors/custom/custom_test.go
++      # No writable developer environment
++      rm common/build_test.go
++      rm common/build_settings_test.go
++      rm executors/custom/custom_test.go
+ 
+-    # No docker during build
+-    rm executors/docker/terminal_test.go
+-    rm executors/docker/docker_test.go
+-    rm helpers/docker/auth/auth_test.go
+-    rm executors/docker/services_test.go
+-  '';
++      # No docker during build
++      rm executors/docker/terminal_test.go
++      rm executors/docker/docker_test.go
++      rm helpers/docker/auth/auth_test.go
++      rm executors/docker/services_test.go
++    ''
++    + lib.optionalString stdenv.buildPlatform.isDarwin ''
++      # No keychain access during build breaks X.509 certificate tests
++      rm helpers/certificate/x509_test.go
++      rm network/client_test.go
++    '';
+ 
+   excludedPackages = [
+     # CI helper script for pushing images to Docker and ECR registries
++    #
+     # https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4139
+     "./scripts/sync-docker-images"
+   ];
+ 
+-  postInstall = ''
+-    install packaging/root/usr/share/gitlab-runner/clear-docker-cache $out/bin
+-  '';
++  ldflags =
++    let
++      ldflagsPackageVariablePrefix = "gitlab.com/gitlab-org/gitlab-runner/common";
++    in
++    [
++      "-X ${ldflagsPackageVariablePrefix}.NAME=gitlab-runner"
++      "-X ${ldflagsPackageVariablePrefix}.VERSION=${finalAttrs.version}"
++      "-X ${ldflagsPackageVariablePrefix}.REVISION=${finalAttrs.src.tag}"
++    ];
+ 
+   preCheck = ''
+     # Make the tests pass outside of GitLab CI
+     export CI=0
+   '';
+ 
+-  meta = with lib; {
++  # Many tests start servers which bind to ports
++  __darwinAllowLocalNetworking = true;
++
++  postInstall = ''
++    install packaging/root/usr/share/gitlab-runner/clear-docker-cache $out/bin
++  '';
++
++  doInstallCheck = true;
++
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  versionCheckProgramArg = "--version";
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
+     description = "GitLab Runner the continuous integration executor of GitLab";
+-    license = licenses.mit;
+-    homepage = "https://docs.gitlab.com/runner/";
+-    platforms = platforms.unix ++ platforms.darwin;
+-    maintainers = with maintainers; [ zimbatm ] ++ teams.gitlab.members;
++    homepage = "https://docs.gitlab.com/runner";
++    license = lib.licenses.mit;
++    mainProgram = "gitlab-runner";
++    maintainers = with lib.maintainers; [ zimbatm ] ++ lib.teams.gitlab.members;
+   };
+-}
++})

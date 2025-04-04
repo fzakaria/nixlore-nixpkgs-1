@@ -1,47 +1,127 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.github-runner: migrate to runTest
-Date: Fri, 04 Apr 2025 22:03:13 +0000
-Message-ID: <396133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.github-runner: migrate to runTest
+Date: Fri, 04 Apr 2025 22:03:14 +0000
+Message-ID: <396133.patch.754a229d74ed@nixpkgs.nixlore.dev>
+In-Reply-To: <396133@nixpkgs.nixlore.dev>
+References: <396133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396133/commits/754a229d74ed1e201b9715ed49967162ba489145
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix     |  2 +-
+ nixos/tests/github-runner.nix | 82 +++++++++++++++++------------------
+ 2 files changed, 41 insertions(+), 43 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396133
-base-commit: 2e1c9060a35fc797663ee92f120cf34dbebb3d0e
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index b932dd0f6cf0..541d31e82599 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -516,7 +516,7 @@ in
+   ghostunnel = handleTest ./ghostunnel.nix { };
+   gitdaemon = handleTest ./gitdaemon.nix { };
+   gitea = handleTest ./gitea.nix { giteaPackage = pkgs.gitea; };
+-  github-runner = handleTest ./github-runner.nix { };
++  github-runner = runTest ./github-runner.nix;
+   gitlab = runTest ./gitlab.nix;
+   gitolite = handleTest ./gitolite.nix { };
+   gitolite-fcgiwrap = handleTest ./gitolite-fcgiwrap.nix { };
+diff --git a/nixos/tests/github-runner.nix b/nixos/tests/github-runner.nix
+index ffc0dbcc374b..847da352ca6c 100644
+--- a/nixos/tests/github-runner.nix
++++ b/nixos/tests/github-runner.nix
+@@ -1,49 +1,47 @@
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  {
+-    name = "github-runner";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ veehaitch ];
+-    };
+-    nodes.machine =
+-      { pkgs, ... }:
+-      {
+-        services.github-runners.test = {
+-          enable = true;
+-          url = "https://github.com/yaxitech";
+-          tokenFile = builtins.toFile "github-runner.token" "not-so-secret";
+-        };
+-
+-        services.github-runners.test-disabled = {
+-          enable = false;
+-          url = "https://github.com/yaxitech";
+-          tokenFile = builtins.toFile "github-runner.token" "not-so-secret";
+-        };
+-
+-        systemd.services.dummy-github-com = {
+-          wantedBy = [ "multi-user.target" ];
+-          before = [ "github-runner-test.service" ];
+-          script = "${pkgs.netcat}/bin/nc -Fl 443 | true && touch /tmp/registration-connect";
+-        };
+-        networking.hosts."127.0.0.1" = [ "api.github.com" ];
++{ pkgs, ... }:
++{
++  name = "github-runner";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ veehaitch ];
++  };
++  nodes.machine =
++    { pkgs, ... }:
++    {
++      services.github-runners.test = {
++        enable = true;
++        url = "https://github.com/yaxitech";
++        tokenFile = builtins.toFile "github-runner.token" "not-so-secret";
++      };
++
++      services.github-runners.test-disabled = {
++        enable = false;
++        url = "https://github.com/yaxitech";
++        tokenFile = builtins.toFile "github-runner.token" "not-so-secret";
+       };
+ 
+-    testScript = ''
+-      start_all()
++      systemd.services.dummy-github-com = {
++        wantedBy = [ "multi-user.target" ];
++        before = [ "github-runner-test.service" ];
++        script = "${pkgs.netcat}/bin/nc -Fl 443 | true && touch /tmp/registration-connect";
++      };
++      networking.hosts."127.0.0.1" = [ "api.github.com" ];
++    };
++
++  testScript = ''
++    start_all()
+ 
+-      machine.wait_for_unit("dummy-github-com")
++    machine.wait_for_unit("dummy-github-com")
+ 
+-      try:
+-        machine.wait_for_unit("github-runner-test")
+-      except Exception:
+-        pass
++    try:
++      machine.wait_for_unit("github-runner-test")
++    except Exception:
++      pass
+ 
+-      out = machine.succeed("journalctl -u github-runner-test")
+-      assert "Self-hosted runner registration" in out, "did not read runner registration header"
++    out = machine.succeed("journalctl -u github-runner-test")
++    assert "Self-hosted runner registration" in out, "did not read runner registration header"
+ 
+-      machine.wait_until_succeeds("test -f /tmp/registration-connect")
++    machine.wait_until_succeeds("test -f /tmp/registration-connect")
+ 
+-      machine.fail("systemctl list-unit-files | grep test-disabled")
+-    '';
+-  }
+-)
++    machine.fail("systemctl list-unit-files | grep test-disabled")
++  '';
++}

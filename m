@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python312Packages.mypy-boto3-route53: 1.37.15 -> 1.37.27
-Date: Fri, 04 Apr 2025 16:22:09 +0000
-Message-ID: <396072.patch.81ee1f148c22@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python312Packages.mypy-boto3-sagemaker: 1.37.25 -> 1.37.27
+Date: Fri, 04 Apr 2025 16:22:10 +0000
+Message-ID: <396072.patch.8266265f6960@nixpkgs.nixlore.dev>
 In-Reply-To: <396072@nixpkgs.nixlore.dev>
 References: <396072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396072/commits/81ee1f148c22de39cb0c9b47e38d47fcdf9a1ade
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396072/commits/8266265f6960c54101c73ada862afba988883385
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 49ea86bfbb56..ecfb97eb817e 100644
+index ecfb97eb817e..3fd6545374cc 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1134,8 +1134,8 @@ rec {
-       "sha256-axaTu4XmHGc3a/Uzs1/0IqLJdZFBfEQ9pzi42XW11y0=";
+@@ -1174,8 +1174,8 @@ rec {
+       "sha256-c0vXkW5sR7JkdzvsS/rMFme9EwY1x5eZAbRWYKew0v4=";
  
-   mypy-boto3-route53 =
--    buildMypyBoto3Package "route53" "1.37.15"
--      "sha256-sXSxaqe0kqx1ZCinJKI67ekBZW81RwoC1fSEDrlCDc4=";
-+    buildMypyBoto3Package "route53" "1.37.27"
-+      "sha256-9K+1O7X5Ey2xED7rFT5Qfv8XGAxzGYIdf2SGqb95KqE=";
+   mypy-boto3-sagemaker =
+-    buildMypyBoto3Package "sagemaker" "1.37.25"
+-      "sha256-HDTInC3myzlGgbJ/mSUmcSdoUuRxC0RP/D1BicDy0P8=";
++    buildMypyBoto3Package "sagemaker" "1.37.27"
++      "sha256-DgY+LFW6PzwYsFbJ7Fjs4fzlWe45ZEAa2zo1is87a8Y=";
  
-   mypy-boto3-route53-recovery-cluster =
-     buildMypyBoto3Package "route53-recovery-cluster" "1.37.0"
+   mypy-boto3-sagemaker-a2i-runtime =
+     buildMypyBoto3Package "sagemaker-a2i-runtime" "1.37.0"

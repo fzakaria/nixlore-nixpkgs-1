@@ -1,15 +1,26 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_movim:_0.29.2_=E2=86=92_0.30?=
-Date: Fri, 04 Apr 2025 12:40:29 +0000
-Message-ID: <396020.c2778624052@nixpkgs.nixlore.dev>
-In-Reply-To: <396020@nixpkgs.nixlore.dev>
-References: <396020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
+Date: Fri, 04 Apr 2025 12:42:08 +0000
+Message-ID: <395991.rc2028745879@nixpkgs.nixlore.dev>
+In-Reply-To: <395991.rc2028668070@nixpkgs.nixlore.dev>
+References: <395991@nixpkgs.nixlore.dev> <395991.rc2028668070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396020#issuecomment-2778624052
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#discussion_r2028745879
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently running this in production with no immediate noticeable issues.
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -193,8 +193,9 @@ let
+>              "${placeholder "out"}/rplugin.vim"
+>            ]
+>            ++ lib.optionals finalAttrs.wrapRc [
+> -            "--add-flags"
+> -            "-u ${writeText "init.lua" rcContent}"
+> +            "--set"
+> +            "VIMINIT"
+> +            "lua dofile([[${writeText "init.lua" rcContent}]])"
+
+I'm not suggesting we shouldn't make this change. I'm just wondering if we can improve on it.

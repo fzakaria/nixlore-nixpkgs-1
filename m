@@ -1,49 +1,129 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] vmware-workstation: allow overriding, update meta attrs, refactor
-Date: Fri, 04 Apr 2025 10:05:57 +0000
-Message-ID: <395985@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] vmware-workstation: make overridable
+Date: Fri, 04 Apr 2025 10:05:58 +0000
+Message-ID: <395985.patch.5eaebff88194@nixpkgs.nixlore.dev>
+In-Reply-To: <395985@nixpkgs.nixlore.dev>
+References: <395985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395985/commits/5eaebff88194af0a0811cc107490604c74d25aef
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Depends on https://github.com/NixOS/nixpkgs/pull/393795~~
-
-This PR makes it easier to override `vmware-workstation`. Previously when overriding the `src`, you had to also override [other things](https://github.com/NixOS/nixpkgs/issues/392841#issuecomment-2777875962). I also added other refactoring changes.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../by-name/vm/vmware-workstation/package.nix | 31 +++++++++----------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395985
-base-commit: 9bd18013d7763b245c881015119d91390e46d70f
+diff --git a/pkgs/by-name/vm/vmware-workstation/package.nix b/pkgs/by-name/vm/vmware-workstation/package.nix
+index 2f8a60403087..79414bbd0381 100644
+--- a/pkgs/by-name/vm/vmware-workstation/package.nix
++++ b/pkgs/by-name/vm/vmware-workstation/package.nix
+@@ -33,7 +33,8 @@
+   unzip,
+ }:
+ 
+-let
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vmware-workstation";
+   # base - versions
+   version = "17.6.3";
+   build = "24583834";
+@@ -45,13 +46,13 @@ let
+   unlockerSrc = fetchFromGitHub {
+     owner = "paolo-projects";
+     repo = "unlocker";
+-    rev = "${unlockerVersion}";
++    rev = "${finalAttrs.unlockerVersion}";
+     sha256 = "sha256-JSEW1gqQuLGRkathlwZU/TnG6dL/xWKW4//SfE+kO0A=";
+   };
+ 
+   vmware-unpack-env = buildFHSEnv {
+     pname = "vmware-unpack-env";
+-    inherit version;
++    inherit (finalAttrs) version;
+     targetPkgs = pkgs: [ zlib ];
+   };
+ 
+@@ -62,10 +63,6 @@ let
+       ln -s $out/lib/libreadline.so $out/lib/libreadline.so.6
+     '';
+   };
+-in
+-stdenv.mkDerivation rec {
+-  pname = "vmware-workstation";
+-  inherit version build;
+ 
+   buildInputs = [
+     libxslt
+@@ -102,29 +99,29 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs =
+     [
+       python3
+-      vmware-unpack-env
++      finalAttrs.vmware-unpack-env
+       autoPatchelfHook
+       makeWrapper
+     ]
+     ++ lib.optionals enableInstaller [
+       bzip2
+       sqlite
+-      readline70_compat63
++      finalAttrs.readline70_compat63
+     ]
+     ++ lib.optionals enableMacOSGuests [ unzip ];
+ 
+   src = requireFile {
+-    name = "VMware-Workstation-Full-${version}-${build}.x86_64.bundle";
++    name = "VMware-Workstation-Full-${finalAttrs.version}-${finalAttrs.build}.x86_64.bundle";
+     url = "https://support.broadcom.com/group/ecx/productdownloads?subfamily=VMware%20Workstation%20Pro&freeDownloads=true";
+     hash = "sha256-eVdZF3KN7UxtC4n0q2qBvpp3PADuto0dEqwNsSVHjuA=";
+   };
+ 
+   unpackPhase = ''
+-    ${vmware-unpack-env}/bin/vmware-unpack-env -c "sh ${src} --extract unpacked"
++    ${finalAttrs.vmware-unpack-env}/bin/vmware-unpack-env -c "sh ${finalAttrs.src} --extract unpacked"
+   '';
+ 
+   postPatch = lib.optionalString enableMacOSGuests ''
+-    cp -R "${unlockerSrc}" unlocker/
++    cp -R "${finalAttrs.unlockerSrc}" unlocker/
+ 
+     substituteInPlace unlocker/unlocker.py --replace \
+       "/usr/lib/vmware/bin/" "$out/lib/vmware/bin"
+@@ -167,7 +164,7 @@ stdenv.mkDerivation rec {
+       cp ${./vmware-installer-bootstrap} $out/etc/vmware-installer/bootstrap
+       sed -i -e "s,@@INSTALLERDIR@@,$dest," $out/etc/vmware-installer/bootstrap
+       sed -i -e "s,@@IVERSION@@,$vmware_installer_version," $out/etc/vmware-installer/bootstrap
+-      sed -i -e "s,@@BUILD@@,${build}," $out/etc/vmware-installer/bootstrap
++      sed -i -e "s,@@BUILD@@,${finalAttrs.build}," $out/etc/vmware-installer/bootstrap
+ 
+       # create database of vmware guest tools (avoids vmware fetching them later)
+       mkdir -p $out/etc/vmware-installer/components
+@@ -181,7 +178,7 @@ stdenv.mkDerivation rec {
+         component_version=$(cat unpacked/$component/manifest.xml | grep -oPm1 "(?<=<version>)[^<]+")
+         component_core_id=$([ "$component" == "vmware-installer" ] && echo "-1" || echo "1")
+         type=$([ "$component" == "vmware-workstation" ] && echo "0" || echo "1")
+-        sqlite3 "$database_filename" "INSERT INTO components(name,version,buildNumber,component_core_id,longName,description,type) VALUES('$component','$component_version',${build},$component_core_id,'$component','$component',$type);"
++        sqlite3 "$database_filename" "INSERT INTO components(name,version,buildNumber,component_core_id,longName,description,type) VALUES('$component','$component_version',${finalAttrs.build},$component_core_id,'$component','$component',$type);"
+         mkdir -p $out/etc/vmware-installer/components/$component
+         cp -r $folder/* $out/etc/vmware-installer/components/$component
+       done
+@@ -195,8 +192,8 @@ stdenv.mkDerivation rec {
+     ## VMware Config
+     echo "Installing VMware Config"
+     cp ${./vmware-config} $out/etc/vmware/config
+-    sed -i -e "s,@@VERSION@@,${version}," $out/etc/vmware/config
+-    sed -i -e "s,@@BUILD@@,${build}," $out/etc/vmware/config
++    sed -i -e "s,@@VERSION@@,${finalAttrs.version}," $out/etc/vmware/config
++    sed -i -e "s,@@BUILD@@,${finalAttrs.build}," $out/etc/vmware/config
+     sed -i -e "s,@@PREFIXDIR@@,$out," $out/etc/vmware/config
+ 
+     ## VMware VMX
+@@ -390,4 +387,4 @@ stdenv.mkDerivation rec {
+       vifino
+     ];
+   };
+-}
++})

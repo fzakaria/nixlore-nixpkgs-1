@@ -1,15 +1,25 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: gritql
-Date: Fri, 04 Apr 2025 17:11:25 +0000
-Message-ID: <379833.c2779318784@nixpkgs.nixlore.dev>
-In-Reply-To: <379833@nixpkgs.nixlore.dev>
-References: <379833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.systems: deprecate `==` comparison between elaborated platforms
+Date: Fri, 04 Apr 2025 17:30:05 +0000
+Message-ID: <380005.rc2029193134@nixpkgs.nixlore.dev>
+In-Reply-To: <380005@nixpkgs.nixlore.dev>
+References: <380005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/379833#issuecomment-2779318784
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380005#discussion_r2029193134
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Working on it in #396075
+> diff --git a/pkgs/development/python-modules/sentry-sdk/1.nix b/pkgs/development/python-modules/sentry-sdk/1.nix
+> @@ -116,7 +116,7 @@ buildPythonPackage rec {
+>        # upgrade dependencies, so don't bother testing them.
+>        "tests/integrations/"
+>      ]
+> -    ++ lib.optionals (stdenv.buildPlatform != "x86_64-linux") [
+> +    ++ lib.optionals (stdenv.buildPlatform.system != "x86_64-linux") [
+>        # test crashes on aarch64
+>        "tests/test_transport.py"
+
+Based on the comment, I'm guessing this should be `buildPlatform.isAarch64`

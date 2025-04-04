@@ -1,47 +1,55 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] industrializer: unbreak on gcc 14, modernize
-Date: Fri, 04 Apr 2025 18:21:39 +0000
-Message-ID: <396082@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] industrializer: unbreak on gcc 14, modernize
+Date: Fri, 04 Apr 2025 18:21:40 +0000
+Message-ID: <396082.patch.37c745398e13@nixpkgs.nixlore.dev>
+In-Reply-To: <396082@nixpkgs.nixlore.dev>
+References: <396082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396082
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396082/commits/37c745398e138559441de0deaef5f8199184cc83
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/in/industrializer/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396082
-base-commit: c51405fb1bf519fde1d7fa0346835b58bc0d90a2
+diff --git a/pkgs/by-name/in/industrializer/package.nix b/pkgs/by-name/in/industrializer/package.nix
+index a17f3c448964..6c51086f6521 100644
+--- a/pkgs/by-name/in/industrializer/package.nix
++++ b/pkgs/by-name/in/industrializer/package.nix
+@@ -15,12 +15,13 @@
+   pkg-config,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "industrializer";
+   version = "0.2.7";
++
+   src = fetchurl {
+-    url = "mirror://sourceforge/project/${pname}/ps${pname}-${version}.tar.xz";
+-    sha256 = "0k688k2wppam351by7cp9m7an09yligzd89padr8viqy63gkdk6v";
++    url = "mirror://sourceforge/project/industrializer/psindustrializer-${finalAttrs.version}.tar.xz";
++    hash = "sha256-28w23zAex41yUzeh9l+kPgGrTk2XHb9CGVXdy8VEyEw=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -42,6 +43,9 @@ stdenv.mkDerivation rec {
+ 
+   preConfigure = "./autogen.sh";
+ 
++  # jack.c:190:5: error: initialization of 'const gchar * (*)(int)' {aka 'const char * (*)(int)'} from incompatible pointer type 'const char * (*)(int * (*)())
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
++
+   meta = {
+     description = "This program generates synthesized percussion sounds using physical modelling";
+     longDescription = ''
+@@ -54,4 +58,4 @@ stdenv.mkDerivation rec {
+     platforms = lib.platforms.linux;
+     mainProgram = "psindustrializer";
+   };
+-}
++})

@@ -1,15 +1,17 @@
-From: "cdombroski" <cdombroski@users.noreply.github.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zwave-js-ui: 9.32.0 -> 10.1.4
-Date: Fri, 04 Apr 2025 13:05:15 +0000
-Message-ID: <395488.closed.1743771915@nixpkgs.nixlore.dev>
-In-Reply-To: <395488@nixpkgs.nixlore.dev>
-References: <395488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kikit: 1.7.1 -> 1.7.2, python3.pkgs.pcbnewtransition: 0.5.0 -> 0.5.2: Fix kikit build
+Date: Fri, 04 Apr 2025 13:25:07 +0000
+Message-ID: <395213.c2778728769@nixpkgs.nixlore.dev>
+In-Reply-To: <395213@nixpkgs.nixlore.dev>
+References: <395213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395488
-X-GitHub-Login: cdombroski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395213#issuecomment-2778728769
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Yikes, I don't know how I screwed that up. I don't think upstream has force pushed. Thank you! Fixed.
+
+I've confirmed that this still builds and runs.

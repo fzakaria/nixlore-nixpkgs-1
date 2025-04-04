@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3: Fixing excessive memory usage for overriden python in cross-compile
-Date: Fri, 04 Apr 2025 21:26:37 +0000
-Message-ID: <394541.merged.1743801997@nixpkgs.nixlore.dev>
-In-Reply-To: <394541@nixpkgs.nixlore.dev>
-References: <394541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protonup-qt: 2.11.1 -> 2.12.0
+Date: Fri, 04 Apr 2025 23:34:27 +0000
+Message-ID: <394417.r2744276170@nixpkgs.nixlore.dev>
+In-Reply-To: <394417@nixpkgs.nixlore.dev>
+References: <394417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394541
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394417#pullrequestreview-2744276170
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 175fb278c19bdf1ca021cdbe476695ca1519eaf1.
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

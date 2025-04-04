@@ -1,49 +1,48 @@
 From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python-transip: init at 0.6.0
-Date: Fri, 04 Apr 2025 14:20:36 +0000
-Message-ID: <396048.patch.43a13b990e32@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] octodns-providers.transip: init at 0.0.4
+Date: Fri, 04 Apr 2025 14:20:37 +0000
+Message-ID: <396048.patch.d6cbe3f82e90@nixpkgs.nixlore.dev>
 In-Reply-To: <396048@nixpkgs.nixlore.dev>
 References: <396048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396048/commits/43a13b990e320e523e128a5e1a943ac2294332e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396048/commits/d6cbe3f82e90940b037d9064f9a11b1745b2c29f
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-transip/default.nix | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-transip/default.nix
+ .../octodns/providers/transip/default.nix     | 48 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  1 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/tools/networking/octodns/providers/transip/default.nix
 
-diff --git a/pkgs/development/python-modules/python-transip/default.nix b/pkgs/development/python-modules/python-transip/default.nix
+diff --git a/pkgs/tools/networking/octodns/providers/transip/default.nix b/pkgs/tools/networking/octodns/providers/transip/default.nix
 new file mode 100644
-index 000000000000..95c3997123c1
+index 000000000000..70557d0ae799
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-transip/default.nix
++++ b/pkgs/tools/networking/octodns/providers/transip/default.nix
 @@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  octodns,
 +  pytestCheckHook,
 +  setuptools,
-+  requests,
-+  cryptography,
-+  responses,
++  python-transip,
 +}:
 +buildPythonPackage rec {
-+  pname = "python-transip";
-+  version = "0.6.0";
++  pname = "octodns-transip";
++  version = "0.0.4";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "roaldnefs";
-+    repo = "python-transip";
++    owner = "octodns";
++    repo = "octodns-transip";
 +    tag = "v${version}";
-+    hash = "sha256-HjlUwItkR81dyFGfY/YbHXI5k/IWUgzfikw5i4+yNWU=";
++    hash = "sha256-Mq5UwhU7hPK3RgD3TWz6l8Qjtv7VN5TP+3b4ESN2jGs=";
 +  };
 +
 +  build-system = [
@@ -51,37 +50,37 @@ index 000000000000..95c3997123c1
 +  ];
 +
 +  dependencies = [
-+    requests
-+    cryptography
++    octodns
++    python-transip
 +  ];
 +
++  env.OCTODNS_RELEASE = 1;
++
 +  pythonImportsCheck = [
-+    "transip"
++    "octodns_transip"
 +  ];
 +
 +  nativeCheckInputs = [
-+    responses
 +    pytestCheckHook
 +  ];
 +
 +  meta = {
-+    description = "Python wrapper for the TransIP REST API V6";
-+    homepage = "https://github.com/roaldnefs/python-transip";
-+    changelog = "https://github.com/roaldnefs/python-transip/blob/${src.tag}/CHANGELOG.md";
-+    license = lib.licenses.lgpl3;
++    description = "octoDNS provider that targets Transip DNS";
++    homepage = "https://github.com/octodns/octodns-transip";
++    changelog = "https://github.com/octodns/octodns-transip/blob/${src.tag}/CHANGELOG.md";
++    license = lib.licenses.mit;
 +    maintainers = [ lib.maintainers.provokateurin ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 23bce3243eca..91357bc83f53 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14210,6 +14210,8 @@ self: super: with self; {
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2c61658d858f..5c4d97a0af9a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -428,6 +428,7 @@ with pkgs;
+     powerdns = python3Packages.callPackage ../tools/networking/octodns/providers/powerdns { };
+     cloudflare = python3Packages.callPackage ../tools/networking/octodns/providers/cloudflare { };
+     ddns = python3Packages.callPackage ../tools/networking/octodns/providers/ddns { };
++    transip = python3Packages.callPackage ../tools/networking/octodns/providers/transip { };
+   };
  
-   python-toolbox = callPackage ../development/python-modules/python-toolbox { };
- 
-+  python-transip = callPackage ../development/python-modules/python-transip { };
-+
-   python-troveclient = callPackage ../development/python-modules/python-troveclient { };
- 
-   python-trovo = callPackage ../development/python-modules/python-trovo { };
+   oletools = with python3.pkgs; toPythonApplication oletools;

@@ -1,75 +1,53 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] docker_28: init at 28.0.4
-Date: Fri, 04 Apr 2025 10:26:20 +0000
-Message-ID: <395992.patch.def7c4179c39@nixpkgs.nixlore.dev>
-In-Reply-To: <395992@nixpkgs.nixlore.dev>
-References: <395992@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] protonmail-bridge-gui: 3.18.0 -> 3.19.0
+Date: Fri, 04 Apr 2025 10:27:20 +0000
+Message-ID: <395993@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395992/commits/def7c4179c39541651a253d390c77c78aa69715b
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395993
+X-GitHub-Login: daniel-fahey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/docker/cli/compare/v27.5.1...v28.0.4
-https://github.com/moby/moby/compare/v27.5.1...v28.0.4
+Supersedes https://github.com/NixOS/nixpkgs/pull/395176 that failed to build `protonmail-bridge-gui`. Updates both `protonmail-bridge` and `protonmail-bridge-gui` 3.18.0 -> 3.19.0, upstream changes affect the GUI only:
 
-Milestones / Changelogs:
-28.0.0
-https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A28.0.0
-https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A28.0.0
-28.0.1
-https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A28.0.1
-https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A28.0.1
-28.0.2
-https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A28.0.2
-https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A28.0.2
-28.0.3
-https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A28.0.3
-https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A28.0.3
-28.0.4
-https://github.com/docker/cli/issues?q=is%3Aclosed+milestone%3A28.0.4
-https://github.com/moby/moby/issues?q=is%3Aclosed+milestone%3A28.0.4
+> BRIDGE-316: Update Qt to latest LTS version 6.8.2.
 
-(cherry picked from commit fd12c6f71fc9b4a0850be1c731985baa2306d7c6)
+(see [upstream changelog](https://github.com/ProtonMail/proton-bridge/blob/v3.19.0/Changelog.md))
+
+Key difference from #395176 is a fix on the patch for ICU version dependency.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../applications/virtualization/docker/default.nix | 14 ++++++++++++++
- pkgs/top-level/all-packages.nix                    |  1 +
- 2 files changed, 15 insertions(+)
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 7ef6b9ed0ada..17f37c5231b1 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -451,4 +451,18 @@ rec {
-     tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-   };
- 
-+  docker_28 = callPackage dockerGen rec {
-+    version = "28.0.4";
-+    cliRev = "v${version}";
-+    cliHash = "sha256-DLUcmxbCxJs3EA96SGaesA+GzvHq6DC2vrGe5PvA0dE=";
-+    mobyRev = "v${version}";
-+    mobyHash = "sha256-yvz8MUOU61OuphPaIDu6+1wsbCXkIxJYQKK0fhcVwp0=";
-+    runcRev = "v1.2.6";
-+    runcHash = "sha256-XMN+YKdQOQeOLLwvdrC6Si2iAIyyHD5RgZbrOHrQE/g=";
-+    containerdRev = "v1.7.27";
-+    containerdHash = "sha256-H94EHnfW2Z59KcHcbfJn+BipyZiNUvHe50G5EXbrIps=";
-+    tiniRev = "v0.19.0";
-+    tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-+  };
-+
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2add9f5e2192..6f82737a07b6 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -15227,6 +15227,7 @@ with pkgs;
-     docker_25
-     docker_26
-     docker_27
-+    docker_28
-     ;
- 
-   docker = docker_27;
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395993
+base-commit: c661447ed3c66687d93a844712b1c3df21e139b9

@@ -1,22 +1,17 @@
-From: "pixilie" <pixilie@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] badlion-client: add missing libxshmfence in appimage
-Date: Fri, 04 Apr 2025 21:19:55 +0000
-Message-ID: <395784.rc2029449689@nixpkgs.nixlore.dev>
-In-Reply-To: <395784.rc2027616810@nixpkgs.nixlore.dev>
-References: <395784@nixpkgs.nixlore.dev> <395784.rc2027616810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] koji: 2.2.0 -> 3.2.0
+Date: Fri, 04 Apr 2025 21:20:12 +0000
+Message-ID: <395704.r2744126032@nixpkgs.nixlore.dev>
+In-Reply-To: <395704@nixpkgs.nixlore.dev>
+References: <395704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395784#discussion_r2029449689
-X-GitHub-Login: pixilie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395704#pullrequestreview-2744126032
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ba/badlion-client/package.nix b/pkgs/by-name/ba/badlion-client/package.nix
-> @@ -20,6 +20,8 @@ in
->  appimageTools.wrapType2 {
->    inherit pname version src;
->  
-> +  extraPkgs = pkgs: [ pkgs.xorg.libxshmfence ];
+Approved.
 
-No problem, thanks anyway
+Reviewed-by: drupol <drupol@users.noreply.github.com>

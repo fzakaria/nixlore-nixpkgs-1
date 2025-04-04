@@ -1,17 +1,47 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_python3.pkgs.dataclass-wizard:_0.22.2_=E2=86=92?= =?utf-8?q?_0.35.0?=
-Date: Thu, 03 Apr 2025 13:15:22 +0000
-Message-ID: <376785.c2775754521@nixpkgs.nixlore.dev>
-In-Reply-To: <376785@nixpkgs.nixlore.dev>
-References: <376785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: Clarify `optional-dependencies' are only for explicit dep groups
+Date: Fri, 04 Apr 2025 03:35:34 +0000
+Message-ID: <377049.c2777480999@nixpkgs.nixlore.dev>
+In-Reply-To: <377049@nixpkgs.nixlore.dev>
+References: <377049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376785#issuecomment-2775754521
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377049#issuecomment-2777480999
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @codifryed !  Apologies for taking so long to get back to this, I've been quite ill the last months  :grimacing: 
+## `nixpkgs-review` result
 
-I fixed the `nixfmt` issue, feel free to (re)review.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 377049`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual

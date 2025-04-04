@@ -1,15 +1,19 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "dunxen" <dunxen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shipwright: 8.0.6 -> 9.0.2, update darwin dependencies and use applyPatches, include git build details, fix dev builds
-Date: Fri, 04 Apr 2025 21:48:49 +0000
-Message-ID: <395867.c2779785868@nixpkgs.nixlore.dev>
-In-Reply-To: <395867@nixpkgs.nixlore.dev>
-References: <395867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liana: 9.0 -> 10.0
+Date: Fri, 04 Apr 2025 21:51:01 +0000
+Message-ID: <395770.c2779788122@nixpkgs.nixlore.dev>
+In-Reply-To: <395770@nixpkgs.nixlore.dev>
+References: <395770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395867#issuecomment-2779785868
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395770#issuecomment-2779788122
+X-GitHub-Login: dunxen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matteo-pacini Thank you I've applied your diff and credited you
+> `version = "10.0"; # keep in sync with lianad`, where is the `lianad` PR?
+
+Here https://github.com/NixOS/nixpkgs/pull/395769
+
+It's not essential that they're "atomically" in sync, or anything. `liana` is a GUI application and `lianad` is a daemon + CLI.

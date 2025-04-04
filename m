@@ -1,42 +1,128 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nix-update: 1.10.0 -> 1.11.0
-Date: Fri, 04 Apr 2025 14:09:48 +0000
-Message-ID: <396045.patch.b494878375c6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nix-update: simplify expression
+Date: Fri, 04 Apr 2025 14:09:49 +0000
+Message-ID: <396045.patch.991ddfebd853@nixpkgs.nixlore.dev>
 In-Reply-To: <396045@nixpkgs.nixlore.dev>
 References: <396045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396045/commits/b494878375c609b59ec0d09855e775f5ced90a01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396045/commits/991ddfebd8539981f77c2567ac99b394935a2f4a
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Mic92/nix-update/compare/refs/tags/1.10.0...1.11.0
-
-Changelog: https://github.com/Mic92/nix-update/releases/tag/1.11.0
 ---
- pkgs/by-name/ni/nix-update/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ni/nix-update/package.nix | 98 +++++++++++++-------------
+ 1 file changed, 48 insertions(+), 50 deletions(-)
 
 diff --git a/pkgs/by-name/ni/nix-update/package.nix b/pkgs/by-name/ni/nix-update/package.nix
-index 6e32a46cbe6c..fd0194e180f6 100644
+index fd0194e180f6..ce343a85db56 100644
 --- a/pkgs/by-name/ni/nix-update/package.nix
 +++ b/pkgs/by-name/ni/nix-update/package.nix
-@@ -11,14 +11,14 @@
- let
-   self = python3Packages.buildPythonApplication {
-     pname = "nix-update";
--    version = "1.10.0";
-+    version = "1.11.0";
-     pyproject = true;
+@@ -6,57 +6,55 @@
+   nix-prefetch-git,
+   nixpkgs-review,
+   python3Packages,
++  nix-update,
+ }:
  
-     src = fetchFromGitHub {
-       owner = "Mic92";
-       repo = "nix-update";
-       tag = self.version;
--      hash = "sha256-fGs/EdCEoDA9N5gPtHU6CaDZo9e/aqW6pm6atsjK7PI=";
-+      hash = "sha256-G5YehePEMhTgxCnLp8Dg+bDHvOe+QltlCkQHVwMtYx0=";
-     };
+-let
+-  self = python3Packages.buildPythonApplication {
+-    pname = "nix-update";
+-    version = "1.11.0";
+-    pyproject = true;
+-
+-    src = fetchFromGitHub {
+-      owner = "Mic92";
+-      repo = "nix-update";
+-      tag = self.version;
+-      hash = "sha256-G5YehePEMhTgxCnLp8Dg+bDHvOe+QltlCkQHVwMtYx0=";
+-    };
+-
+-    build-system = [ python3Packages.setuptools ];
+-
+-    makeWrapperArgs = [
+-      "--prefix"
+-      "PATH"
+-      ":"
+-      (lib.makeBinPath [
+-        nix
+-        nix-prefetch-git
+-        nixpkgs-review
+-      ])
+-    ];
++python3Packages.buildPythonApplication rec {
++  pname = "nix-update";
++  version = "1.11.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "Mic92";
++    repo = "nix-update";
++    tag = version;
++    hash = "sha256-G5YehePEMhTgxCnLp8Dg+bDHvOe+QltlCkQHVwMtYx0=";
++  };
++
++  build-system = [ python3Packages.setuptools ];
++
++  makeWrapperArgs = [
++    "--prefix"
++    "PATH"
++    ":"
++    (lib.makeBinPath [
++      nix
++      nix-prefetch-git
++      nixpkgs-review
++    ])
++  ];
++
++  checkPhase = ''
++    runHook preCheck
  
-     build-system = [ python3Packages.setuptools ];
+-    checkPhase = ''
+-      runHook preCheck
+-
+-      $out/bin/nix-update --help >/dev/null
+-
+-      runHook postCheck
+-    '';
+-
+-    passthru = {
+-      nix-update-script = callPackage ./nix-update-script.nix { nix-update = self; };
+-    };
+-
+-    meta = {
+-      description = "Swiss-knife for updating nix packages";
+-      homepage = "https://github.com/Mic92/nix-update/";
+-      changelog = "https://github.com/Mic92/nix-update/releases/tag/${self.version}";
+-      license = lib.licenses.mit;
+-      maintainers = with lib.maintainers; [
+-        figsoda
+-        mic92
+-      ];
+-      mainProgram = "nix-update";
+-    };
++    $out/bin/nix-update --help >/dev/null
++
++    runHook postCheck
++  '';
++
++  passthru = {
++    nix-update-script = callPackage ./nix-update-script.nix { inherit nix-update; };
++  };
++
++  meta = {
++    description = "Swiss-knife for updating nix packages";
++    homepage = "https://github.com/Mic92/nix-update/";
++    changelog = "https://github.com/Mic92/nix-update/releases/tag/${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      figsoda
++      mic92
++    ];
++    mainProgram = "nix-update";
+   };
+-in
+-self
++}

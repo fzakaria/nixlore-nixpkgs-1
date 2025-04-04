@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.langgraph-checkpoint-duckdb: removed
-Date: Fri, 04 Apr 2025 21:17:12 +0000
-Message-ID: <396094.r2744122228@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 21:17:29 +0000
+Message-ID: <396094.merged.1743801449@nixpkgs.nixlore.dev>
 In-Reply-To: <396094@nixpkgs.nixlore.dev>
 References: <396094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396094#pullrequestreview-2744122228
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396094
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 3abb5a75c5317186a3670d4766dd48d27aad66a4.

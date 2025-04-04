@@ -1,29 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luau-lsp: init at 1.45.0
-Date: Fri, 04 Apr 2025 19:36:30 +0000
-Message-ID: <395892.rc2029341553@nixpkgs.nixlore.dev>
-In-Reply-To: <395892.patch.3ac12307ee22@nixpkgs.nixlore.dev>
-References: <395892@nixpkgs.nixlore.dev> <395892.patch.3ac12307ee22@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] erlang-language-platform: 2025-02-13 -> 2025-04-02
+Date: Fri, 04 Apr 2025 19:59:18 +0000
+Message-ID: <395699.c2779626356@nixpkgs.nixlore.dev>
+In-Reply-To: <395699@nixpkgs.nixlore.dev>
+References: <395699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395892#discussion_r2029341553
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395699#issuecomment-2779626356
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +
-> +  # https://github.com/JohnnyMorganz/luau-lsp/issues/743#issuecomment-2293315812
-> +  patches = [ ./cmakelists.patch ];
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  cmakeFlags = [ "-DCMAKE_BUILD_TYPE=Release" ];
-> +
+Ahh that's why there are duplicates. I'm guessing this is because it's `erlang_language_platform` in all-packages.nix, but `erlang-language-platform` in by-name, so there are duplicate packages. I would recommend picking one (probably hyphenated) and removing the other.
 
-```suggestion
-```
-That's default, see https://github.com/NixOS/nixpkgs/blob/0f3dfda1e5b65541000b3f03109da3bd3634bc9c/pkgs/by-name/cm/cmake/setup-hook.sh#L109
+So, remove the entire `erlang_language_platform` from all-packages.nix, and add it to `pkgs/top-level/aliases.nix` with a throw pointing to `erlang-language-platform`. There's not much value in having both IMO.
+
+Feel free to ping me for review.

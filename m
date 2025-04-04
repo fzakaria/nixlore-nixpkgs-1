@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.django-phonenumber-field: build locale files
-Date: Fri, 04 Apr 2025 09:01:12 +0000
-Message-ID: <395958.merged.1743757272@nixpkgs.nixlore.dev>
-In-Reply-To: <395958@nixpkgs.nixlore.dev>
-References: <395958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2024-09-23 -> 0-unstable-2024-12-12
+Date: Fri, 04 Apr 2025 09:05:59 +0000
+Message-ID: <395804.c2778016435@nixpkgs.nixlore.dev>
+In-Reply-To: <395804@nixpkgs.nixlore.dev>
+References: <395804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395958
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395804#issuecomment-2778016435
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bb4c51ae59635b0732565c1d817949fcacaa861a.
+Remember, you can run `nix fmt` locally to make sure the formatting is correct.

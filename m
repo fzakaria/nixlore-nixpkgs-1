@@ -1,17 +1,17 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "elikoga" <elikoga@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espup: Set passthru.updateScript
-Date: Fri, 04 Apr 2025 12:24:26 +0000
-Message-ID: <392535.r2742812173@nixpkgs.nixlore.dev>
-In-Reply-To: <392535@nixpkgs.nixlore.dev>
-References: <392535@nixpkgs.nixlore.dev>
+Subject: Re: nixos/vscode: Disable symbol stripping for VSCode
+Date: Fri, 04 Apr 2025 13:41:49 +0000
+Message-ID: <392444.c2778767736@nixpkgs.nixlore.dev>
+In-Reply-To: <392444@nixpkgs.nixlore.dev>
+References: <392444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392535#pullrequestreview-2742812173
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392444#issuecomment-2778767736
+X-GitHub-Login: elikoga
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@eadwu @Synthetica9 @bobby285271 @johnrtitor @JeffLabonte I didn't make progress on this further than what is already outlined and linked here.
 
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+This issue is rather a "vscode is completely broken" issue. I believe it's somewhat related to patchElf and the fixup phase

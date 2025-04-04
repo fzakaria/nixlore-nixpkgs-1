@@ -1,39 +1,32 @@
-From: =?utf-8?q?Jos=C3=A9_Romildo?= <malaquias@gmail.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whitesur-gtk-theme: 2024-11-18 -> 2025-04-03
-Date: Fri, 04 Apr 2025 12:19:48 +0000
-Message-ID: <396015.patch.7e4779dd0a70@nixpkgs.nixlore.dev>
-In-Reply-To: <396015@nixpkgs.nixlore.dev>
-References: <396015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
+Date: Fri, 04 Apr 2025 12:20:40 +0000
+Message-ID: <395991.rc2028706205@nixpkgs.nixlore.dev>
+In-Reply-To: <395991.rc2028668070@nixpkgs.nixlore.dev>
+References: <395991@nixpkgs.nixlore.dev> <395991.rc2028668070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396015/commits/7e4779dd0a709ed0bde6f9168a18a39d8b747b72
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#discussion_r2028706205
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/vinceliuice/whitesur-gtk-theme/compare/2024-11-18...2025-04-03
----
- pkgs/by-name/wh/whitesur-gtk-theme/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -193,8 +193,9 @@ let
+>              "${placeholder "out"}/rplugin.vim"
+>            ]
+>            ++ lib.optionals finalAttrs.wrapRc [
+> -            "--add-flags"
+> -            "-u ${writeText "init.lua" rcContent}"
+> +            "--set"
+> +            "VIMINIT"
+> +            "lua dofile([[${writeText "init.lua" rcContent}]])"
 
-diff --git a/pkgs/by-name/wh/whitesur-gtk-theme/package.nix b/pkgs/by-name/wh/whitesur-gtk-theme/package.nix
-index a79e58a143c5..0fdb72fd553e 100644
---- a/pkgs/by-name/wh/whitesur-gtk-theme/package.nix
-+++ b/pkgs/by-name/wh/whitesur-gtk-theme/package.nix
-@@ -94,13 +94,13 @@ lib.checkListOfEnum "${pname}: window control buttons variants" [ "normal" "alt"
-   stdenv.mkDerivation
-   rec {
-     pname = "whitesur-gtk-theme";
--    version = "2024-11-18";
-+    version = "2025-04-03";
- 
-     src = fetchFromGitHub {
-       owner = "vinceliuice";
-       repo = pname;
-       rev = version;
--      hash = "sha256-SSGb7EdJN8E4N8b98VO7oFTeOmhKEo/0qhso9410ihg=";
-+      hash = "sha256-XSghDBpxAjdQMB9tyV2NIM6j/AzmzsnybGGDYi7u3BQ=";
-     };
- 
-     nativeBuildInputs = [
+for what its worth, nixCats does this and it works well. VIMINIT is called in step b of the quoted section, in the same place a normal user init.lua would be sourced. It is techincally most accurate.
+
+https://github.com/BirdeeHub/nixCats-nvim/blob/0bb051b15e2c2bd4d63532317a84ca24740c0d1c/builder/wrapper.nix#L121
+
+Im calling a global because the file is already cached to get the user config directory for adding to runtime path in the --cmd flag I supply, but the PR does the same thing basically for wrapNeovim and wrapNeovimUnstable (as wrapNeovim still calls wrapNeovimUnstable I believe)
+
+It was an easy change to add here and good for accuracy so I figured I would do it.

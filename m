@@ -1,70 +1,100 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixosTests: add base configuration for the COSMIC modules
-Date: Fri, 04 Apr 2025 21:46:07 +0000
-Message-ID: <396131.patch.c03bb8d275b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixosTests.cosmic: init
+Date: Fri, 04 Apr 2025 21:46:08 +0000
+Message-ID: <396131.patch.827462e3d679@nixpkgs.nixlore.dev>
 In-Reply-To: <396131@nixpkgs.nixlore.dev>
 References: <396131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396131/commits/c03bb8d275b19cc2667293099923e4e24bc7b229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396131/commits/827462e3d679d95ebf2654c9b384517c19a3a05a
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/cosmic/config-base.nix | 45 ++++++++++++++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 nixos/tests/cosmic/config-base.nix
+ nixos/tests/all-tests.nix     |  1 +
+ nixos/tests/cosmic/cosmic.nix | 62 +++++++++++++++++++++++++++++++++++
+ 2 files changed, 63 insertions(+)
+ create mode 100644 nixos/tests/cosmic/cosmic.nix
 
-diff --git a/nixos/tests/cosmic/config-base.nix b/nixos/tests/cosmic/config-base.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c71655064c11..2fa1092b38bb 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -338,6 +338,7 @@ in
+   containers-unified-hierarchy = handleTest ./containers-unified-hierarchy.nix { };
+   convos = handleTest ./convos.nix { };
+   corerad = handleTest ./corerad.nix { };
++  cosmic = runTest ./cosmic/cosmic.nix;
+   coturn = handleTest ./coturn.nix { };
+   couchdb = handleTest ./couchdb.nix { };
+   crabfit = handleTest ./crabfit.nix { };
+diff --git a/nixos/tests/cosmic/cosmic.nix b/nixos/tests/cosmic/cosmic.nix
 new file mode 100644
-index 000000000000..687a0368630b
+index 000000000000..e03b42868b16
 --- /dev/null
-+++ b/nixos/tests/cosmic/config-base.nix
-@@ -0,0 +1,45 @@
++++ b/nixos/tests/cosmic/cosmic.nix
+@@ -0,0 +1,62 @@
 +{ pkgs, ... }:
 +
 +{
-+  imports = [ ../common/user-account.nix ];
-+
-+  services = {
-+    displayManager.cosmic-greeter.enable = true;
-+
-+    # For `cosmic-store` to be added to `environment.systemPackages`
-+    # and for it to work correctly because Flatpak is a runtime
-+    # dependency of `cosmic-store`.
-+    flatpak.enable = true;
-+
-+    desktopManager.cosmic = {
-+      enable = true;
-+
-+      # Yes, XWayland is enabled by default at the moment, but let's
-+      # force enable it in case the default changes down the road, for
-+      # whatever reason.
-+      xwayland.enable = true;
-+    };
++  name = "cosmic";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ thefossguy ];
 +  };
 +
-+  environment.systemPackages = with pkgs; [
-+    # These two packages are used to check if a window was opened
-+    # under the COSMIC session or not. Kinda important.
-+    # TODO: Move the check from the test module to
-+    # `nixos/lib/test-driver/src/test_driver/machine.py` so more
-+    # Wayland-only testing can be done using the existing testing
-+    # infrastructure.
-+    jq
-+    lswt
-+  ];
++  nodes.machine =
++    { ... }:
++    {
++      imports = [ ./config-base.nix ];
++    };
 +
-+  # So far, all COSMIC tests launch a few GUI applications. In doing
-+  # so, the default allocated memory to the guest of 1024M quickly
-+  # poses a very high risk of an OOM-shutdown which is worse than an
-+  # OOM-kill. Because now, the test failed, but not for a genuine
-+  # reason, but an OOM-shutdown. That's an inconclusive failure
-+  # which might possibly mask an actual failure. Not enabling
-+  # systemd-oomd because we need said applications running for a
-+  # few seconds. So instead, bump the allocated memory to the guest
-+  # from 1024M to 4x; 4096M.
-+  virtualisation.memorySize = 4096;
++  testScript =
++    { nodes, ... }:
++    let
++      user = nodes.machine.users.users.alice;
++    in
++    ''
++      from time import sleep
++
++      machine.wait_for_unit("graphical.target")
++      # Sleep for 10 seconds for ensuring that `greetd` loads the
++      # password prompt for the login screen properly.
++      sleep(10)
++
++      with subtest("cosmic-session login"):
++          machine.send_chars("${user.password}\n", delay=0.2)
++          # _One_ of the final processes to start as part of the
++          # `cosmic-session` target is the Workspaces applet. So, wait
++          # for it to start. The process existing means that COSMIC
++          # now handles any opened windows from now on.
++          machine.wait_until_succeeds("pgrep --uid ${toString user.uid} --full 'cosmic-panel-button com.system76.CosmicWorkspaces'")
++
++      # The best way to test for Wayland and XWayland is to launch
++      # the GUI applications and see the results yourself.
++      with subtest("Launch applications"):
++          # key: binary_name
++          # value: "app-id" as reported by `lswt`
++          gui_apps_to_launch = {}
++
++          # We want to ensure that the first-party applications
++          # start/launch properly.
++          #gui_apps_to_launch['cosmic-edit'] = 'com.system76.CosmicEdit' # `cosmic-edit` crashes, disable temporarily
++          gui_apps_to_launch['cosmic-files'] = 'com.system76.CosmicFiles'
++          gui_apps_to_launch['cosmic-player'] = 'com.system76.CosmicPlayer'
++          gui_apps_to_launch['cosmic-settings'] = 'com.system76.CosmicSettings'
++          gui_apps_to_launch['cosmic-store'] = 'com.system76.CosmicStore'
++          gui_apps_to_launch['cosmic-term'] = 'com.system76.CosmicTerm'
++
++          for gui_app in gui_apps_to_launch:
++              # Note: $DISPLAY is usually `:1` with manual login
++              machine.succeed(f"su - ${user.name} -c 'DISPLAY=:1 {gui_app} >&2 &'", timeout=5)
++              # Nix builds the following non-commented expression to the following:
++              #                              `su - alice -c 'WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 lswt --json | jq ".toplevels" | grep "^    \\"app-id\\": \\"{gui_apps_to_launch[gui_app]}\\"$"' `
++              machine.wait_until_succeeds(f''''su - ${user.name} -c 'WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/${toString user.uid} lswt --json | jq ".toplevels" | grep "^    \\"app-id\\": \\"{gui_apps_to_launch[gui_app]}\\"$"' '''', timeout=30)
++              machine.succeed(f"pkill {gui_app}", timeout=5)
++
++      machine.shutdown()
++    '';
 +}

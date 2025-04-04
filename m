@@ -1,16 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "OluchiTheAnalyst" <OluchiTheAnalyst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.globus-sdk: 3.52.0 -> 3.54.0
-Date: Fri, 04 Apr 2025 06:18:47 +0000
-Message-ID: <395942.c2777656307@nixpkgs.nixlore.dev>
-In-Reply-To: <395942@nixpkgs.nixlore.dev>
-References: <395942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2024-09-23 -> 0-unstable-2024-12-12
+Date: Fri, 04 Apr 2025 06:22:47 +0000
+Message-ID: <395804.rc2028162504@nixpkgs.nixlore.dev>
+In-Reply-To: <395804.rc2027559748@nixpkgs.nixlore.dev>
+References: <395804@nixpkgs.nixlore.dev> <395804.rc2027559748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395942#issuecomment-2777656307
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395804#discussion_r2028162504
+X-GitHub-Login: OluchiTheAnalyst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Bot-wxt1221 merge not permitted (#305350): 
-pkgs/development/python-modules/globus-sdk/default.nix is not in pkgs/by-name/
+> diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+> @@ -52,7 +51,13 @@ mkYarnPackage rec {
+> [...]
+>      license = lib.licenses.mit;
+>      platforms = lib.platforms.all;
+> -    maintainers = with lib.maintainers; [ shogo ];
+> +    maintainers =
+> +      with lib.maintainers;
+> +      [
+> +        shogo
+> +        oluchitheanalyst
+
+Alright 👍🏼

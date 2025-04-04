@@ -1,15 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] azure-cli: 2.70.0 -> 2.71.0
-Date: Fri, 04 Apr 2025 15:06:50 +0000
-Message-ID: <395080.merged.1743779210@nixpkgs.nixlore.dev>
-In-Reply-To: <395080@nixpkgs.nixlore.dev>
-References: <395080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/attrsets: add mapAttrsToListRecursive(Cond) function
+Date: Fri, 04 Apr 2025 15:15:58 +0000
+Message-ID: <395160.c2779029653@nixpkgs.nixlore.dev>
+In-Reply-To: <395160@nixpkgs.nixlore.dev>
+References: <395160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395080
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395160#issuecomment-2779029653
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c35cf079e688aa70fa46348868e327f903e16246.
+I re‐implemented the function using `concatMap` instead of `concatLists` + `mapAttrsToList`, which should be more efficient according to the Nix reference manual.
+
+To avoid repeating `path ++ [ name ]` and `set.${name}` I introduced a second function `mapRecursive` into the recursion, I am however not sure if that is considered good style. `let` bindings for the new path and value would be an alternative if call stack depth is of concern.

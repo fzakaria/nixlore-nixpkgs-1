@@ -1,17 +1,17 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] kikit: 1.7.1 -> 1.7.2, python3.pkgs.pcbnewtransition: 0.5.0 -> 0.5.2: Fix kikit build
-Date: Fri, 04 Apr 2025 13:25:07 +0000
-Message-ID: <395213.c2778728769@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 13:45:49 +0000
+Message-ID: <395213.c2778779198@nixpkgs.nixlore.dev>
 In-Reply-To: <395213@nixpkgs.nixlore.dev>
 References: <395213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395213#issuecomment-2778728769
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395213#issuecomment-2778779198
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yikes, I don't know how I screwed that up. I don't think upstream has force pushed. Thank you! Fixed.
+The previous version did build successfully in CI, so something fishy is going on.
 
-I've confirmed that this still builds and runs.
+EDIT: see e.g. https://github.com/NixOS/nixpkgs/runs/39785855079

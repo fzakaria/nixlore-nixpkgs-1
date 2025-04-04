@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eask-cli: 0.10.3 -> 0.11.0
-Date: Fri, 04 Apr 2025 07:13:39 +0000
-Message-ID: <395950.patch.bcfd895b66b0@nixpkgs.nixlore.dev>
-In-Reply-To: <395950@nixpkgs.nixlore.dev>
-References: <395950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2024-09-23 -> 0-unstable-2024-12-12
+Date: Fri, 04 Apr 2025 07:14:33 +0000
+Message-ID: <395804.rc2028247876@nixpkgs.nixlore.dev>
+In-Reply-To: <395804.patch.08c74d53e482@nixpkgs.nixlore.dev>
+References: <395804@nixpkgs.nixlore.dev> <395804.patch.08c74d53e482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395950/commits/bcfd895b66b0ccd400b579d4302c856a368b916f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395804#discussion_r2028247876
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ea/eask-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+> @@ -52,7 +53,12 @@ mkYarnPackage rec {
+> [...]
+>      platforms = lib.platforms.all;
+> -    maintainers = with lib.maintainers; [ shogo ];
+> +    maintainers =
+> +      with lib.maintainers;
+> +      [
+> +        shogo
+> +      ]
+> +      ++ lib.teams.ngi.members;
 
-diff --git a/pkgs/by-name/ea/eask-cli/package.nix b/pkgs/by-name/ea/eask-cli/package.nix
-index 75c90e3dc604..1e826d8cf3f0 100644
---- a/pkgs/by-name/ea/eask-cli/package.nix
-+++ b/pkgs/by-name/ea/eask-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildNpmPackage rec {
-   pname = "eask-cli";
--  version = "0.10.3";
-+  version = "0.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "emacs-eask";
-     repo = "cli";
-     rev = version;
--    hash = "sha256-PDWPamX3Jp28VLvyx5ZXtQ8sNTlYcwP3TlVPOgwnek8=";
-+    hash = "sha256-xMay2HGw5vGvGIrbjCk0LNn5bvSiHbnpjfdGdO7BpQ4=";
-   };
- 
--  npmDepsHash = "sha256-1VWTL4BzvSHmVIyteHkjVqLPtbrhD2MMg/I+4mnPBIw=";
-+  npmDepsHash = "sha256-8/2DCFlQ0bQt9uajWm17qqp2zc8scHdscL6n/laSZZ8=";
- 
-   dontBuild = true;
- 
+No need to make the diff bigger than what it needs to be:
+
+```suggestion
+    maintainers = with lib.maintainers; [ shogo ] ++ lib.teams.ngi.members;
+```

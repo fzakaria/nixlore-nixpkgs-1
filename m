@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "thomie" <thomie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] haskell-generic-builder: fix bug when buildTarget does not depend on library
-Date: Fri, 04 Apr 2025 20:48:11 +0000
-Message-ID: <392228.rc2029417746@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 21:03:45 +0000
+Message-ID: <392228.rc2029431730@nixpkgs.nixlore.dev>
 In-Reply-To: <392228.rc2020235711@nixpkgs.nixlore.dev>
 References: <392228@nixpkgs.nixlore.dev> <392228.rc2020235711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392228#discussion_r2029417746
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392228#discussion_r2029431730
+X-GitHub-Login: thomie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +    (enableFeature (doCheck && buildTarget == "") "tests")
 > +    (enableFeature (doBenchmark && buildTarget == "") "benchmarks")
 
-I still don't understand what would happen in the simple case:
-- I rely on the default for `doCheck=true`.
-- I set a `buildTarget`
+Yes they will run, but you do need to list the tests in your `buildTarget` (as in the `hercules-ci-agent` example).
 
-Are the tests run or not?
+If you don't list them in your `buildTarget` then the checkPhase will fail with "Error: Setup: No test suites enabled." (before these changes, it would fail with "cannot execute: required file not found").

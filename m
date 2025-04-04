@@ -1,47 +1,80 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "Benjamin Sparks" <b.sparks@alugha.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.fiat: drop
-Date: Fri, 04 Apr 2025 23:04:51 +0000
-Message-ID: <396145@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.fiat: drop
+Date: Fri, 04 Apr 2025 23:04:52 +0000
+Message-ID: <396145.patch.9c4551f3a386@nixpkgs.nixlore.dev>
+In-Reply-To: <396145@nixpkgs.nixlore.dev>
+References: <396145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396145
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396145/commits/9c4551f3a386f4367ad1bfb21ce80b8a2e2228e1
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required Python2 for building. Build diff should be 0 across all platforms.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/fiat/HEAD.nix | 42 ----------------------
+ pkgs/top-level/coq-packages.nix            |  1 -
+ 2 files changed, 43 deletions(-)
+ delete mode 100644 pkgs/development/coq-modules/fiat/HEAD.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396145
-base-commit: f9f91492042402e41a4894d0e356da6c0b62c524
+diff --git a/pkgs/development/coq-modules/fiat/HEAD.nix b/pkgs/development/coq-modules/fiat/HEAD.nix
+deleted file mode 100644
+index 5fd9ebb53692..000000000000
+--- a/pkgs/development/coq-modules/fiat/HEAD.nix
++++ /dev/null
+@@ -1,42 +0,0 @@
+-{
+-  lib,
+-  mkCoqDerivation,
+-  coq,
+-  python27,
+-  version ? null,
+-}:
+-
+-mkCoqDerivation {
+-  pname = "fiat";
+-  owner = "mit-plv";
+-  repo = "fiat";
+-  displayVersion = {
+-    fiat = v: "unstable-${v}";
+-  };
+-  inherit version;
+-  defaultVersion = if coq.coq-version == "8.5" then "2016-10-24" else null;
+-  release."2016-10-24".rev = "7feb6c64be9ebcc05924ec58fe1463e73ec8206a";
+-  release."2016-10-24".sha256 = "16y57vibq3f5i5avgj80f4i3aw46wdwzx36k5d3pf3qk17qrlrdi";
+-
+-  mlPlugin = true;
+-  buildInputs = [ python27 ];
+-
+-  prePatch = "patchShebangs etc/coq-scripts";
+-
+-  doCheck = false;
+-
+-  enableParallelBuilding = false;
+-  buildPhase = "make -j$NIX_BUILD_CORES";
+-
+-  installPhase = ''
+-    COQLIB=$out/lib/coq/${coq.coq-version}/
+-    mkdir -p $COQLIB/user-contrib/Fiat
+-    cp -pR src/* $COQLIB/user-contrib/Fiat
+-  '';
+-
+-  meta = {
+-    homepage = "http://plv.csail.mit.edu/fiat/";
+-    description = "Library for the Coq proof assistant for synthesizing efficient correct-by-construction programs from declarative specifications";
+-    maintainers = with lib.maintainers; [ jwiegley ];
+-  };
+-}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index 9e4fb8ee16af..7d432736eb88 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -101,7 +101,6 @@ let
+       equations = callPackage ../development/coq-modules/equations { };
+       ExtLib = callPackage ../development/coq-modules/ExtLib { };
+       extructures = callPackage ../development/coq-modules/extructures { };
+-      fiat_HEAD = callPackage ../development/coq-modules/fiat/HEAD.nix { };
+       flocq = callPackage ../development/coq-modules/flocq { };
+       fourcolor = callPackage ../development/coq-modules/fourcolor { };
+       gaia = callPackage ../development/coq-modules/gaia { };

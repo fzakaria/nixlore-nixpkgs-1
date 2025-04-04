@@ -1,22 +1,16 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
-Date: Fri, 04 Apr 2025 20:32:51 +0000
-Message-ID: <395991.c2779679485@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 21:07:40 +0000
+Message-ID: <395991.c2779732472@nixpkgs.nixlore.dev>
 In-Reply-To: <395991@nixpkgs.nixlore.dev>
 References: <395991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#issuecomment-2779679485
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#issuecomment-2779732472
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > just to avoid breaking changes where people were relying on the program not working correctly.
-> 
-> I don't see a "wrap with config" wrapper _ignoring_ system config so that _only_ the wrapped config is used as "not working correctly".
-> 
-> Users who wrap a program with their own custom config typically expect that to be the _only_ config that the program will read; therefore it is usually assumed that config in `/etc`, `XDG_CONFIG_HOME`, and `XDG_CONFIG_DIRS` will be ignored.
-> 
-
-Agreed, seems weird for a wrapper to force impurity.
+The current neovim wrapper doesn't ignore rtp scripts (plugin/ftplugin/...) in `$XDG_CONFIG_HOME/$NVIM_APPNAME`, so it isn't pure anyway.
+I don't think the point of using `-u` is purity.

@@ -1,12 +1,12 @@
 From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
-Date: Fri, 04 Apr 2025 12:46:34 +0000
-Message-ID: <395991.rc2028752223@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 12:50:06 +0000
+Message-ID: <395991.rc2028757299@nixpkgs.nixlore.dev>
 In-Reply-To: <395991.rc2028668070@nixpkgs.nixlore.dev>
 References: <395991@nixpkgs.nixlore.dev> <395991.rc2028668070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#discussion_r2028752223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#discussion_r2028757299
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +            "VIMINIT"
 > +            "lua dofile([[${writeText "init.lua" rcContent}]])"
 
-should we add os.getenv?
-
-Check viminit first?
+hmmm. I would need to check the env var in vimscript actually would probably be better

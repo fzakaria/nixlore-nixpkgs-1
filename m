@@ -1,88 +1,45 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procmail: always use system `strstr`
-Date: Fri, 04 Apr 2025 09:31:12 +0000
-Message-ID: <395971.patch.5d3b4af481f5@nixpkgs.nixlore.dev>
-In-Reply-To: <395971@nixpkgs.nixlore.dev>
-References: <395971@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] nixos/onlyoffice: misc cleanup
+Date: Fri, 04 Apr 2025 09:38:34 +0000
+Message-ID: <395972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395971/commits/5d3b4af481f54a46a3939b5bb95e6c3ab352c1dd
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395972
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream procmail build system uses a small benchmark to determine
-what `strstr` implementation to use: the system one or a bespoke one.
+## Things done
 
-We'd like our packaging to be deterministic, so this patch (credits to
-Bernhard Wiedemann of openSUSE) fixes the detection to always use the
-system `strstr`.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Potentially fixes https://github.com/NixOS/nixpkgs/issues/384714
 ---
- pkgs/by-name/pr/procmail/package.nix        |  3 ++
- pkgs/by-name/pr/procmail/reproducible.patch | 40 +++++++++++++++++++++
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/by-name/pr/procmail/reproducible.patch
 
-diff --git a/pkgs/by-name/pr/procmail/package.nix b/pkgs/by-name/pr/procmail/package.nix
-index f5e2f75bbacd..47f77406421d 100644
---- a/pkgs/by-name/pr/procmail/package.nix
-+++ b/pkgs/by-name/pr/procmail/package.nix
-@@ -16,6 +16,9 @@ stdenv.mkDerivation rec {
-   };
- 
-   patches = [
-+    # Avoid benchmarking the build machine to determine compilation results
-+    # https://build.opensuse.org/projects/server:mail/packages/procmail/files/reproducible.patch?expand=1
-+    ./reproducible.patch
-     # Fix clang-16 and gcc-14 build failures:
-     #   https://github.com/BuGlessRB/procmail/pull/7
-     (fetchpatch {
-diff --git a/pkgs/by-name/pr/procmail/reproducible.patch b/pkgs/by-name/pr/procmail/reproducible.patch
-new file mode 100644
-index 000000000000..7098b1789fb1
---- /dev/null
-+++ b/pkgs/by-name/pr/procmail/reproducible.patch
-@@ -0,0 +1,40 @@
-+https://bugzilla.opensuse.org/show_bug.cgi?id=1041534
-+
-+Avoid benchmarking the build machine
-+to determine compilation results
-+
-+Index: procmail-3.24/src/autoconf
-+===================================================================
-+--- procmail-3.24.orig/src/autoconf
-++++ procmail-3.24/src/autoconf
-+@@ -951,6 +951,7 @@ void*realloc(),*malloc();
-+ #endif
-+ int main()
-+ { char*p=malloc(1),*q=0;
-++#if 0
-+   size_t len,last,max=BLKSIZ*64;	      /* 1M on non-SMALLHEAP systems */
-+   int count=0;
-+   for(last=len=INITIAL;len<=max+INITIAL;len+=BLKSIZ)
-+@@ -968,6 +969,7 @@ int main()
-+    { puts("#define INEFFICIENTrealloc");
-+      exit(1);
-+    }
-++#endif
-+   exit(0);
-+ }
-+ HERE
-+@@ -1248,10 +1250,9 @@ int main(argc,argv)int argc;const char*a
-+ 	if(!iter)
-+ 	   iter=1;
-+ 	printf("\
-+-/* Your system's strstr() is %.2f times %sER than my C-routine */\n",
-+-	 syscnt>=iter?(double)syscnt/iter:(double)iter/syscnt,
-+-	 syscnt>=iter?"SLOW":"FAST");
-+-	if(syscnt>iter+iter/16)		  /* if at least 1.0625 times slower */
-++/* Your system's strstr() is %sER than my C-routine */\n",
-++	 "FAST");
-++	if(0)		  /* always use system strstr to have reproducible binaries */
-+ 	   printf("\
-+ #define SLOWstrstr\t\t\t      /* using my substitute instead */\n");
-+       }
-+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395972
+base-commit: 068a5dea6760b6d9aac44f7843eba3c60257bc3e

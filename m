@@ -1,47 +1,47 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "offsetcyan" <offsetcyan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] postgresqlPackages.pg_auto_failover: 2.1 -> 2.2
-Date: Fri, 04 Apr 2025 20:24:16 +0000
-Message-ID: <396118.patch.0ecb1549b417@nixpkgs.nixlore.dev>
-In-Reply-To: <396118@nixpkgs.nixlore.dev>
-References: <396118@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] erlang_language_platform: rename to erlang-language-platform
+Date: Fri, 04 Apr 2025 20:32:04 +0000
+Message-ID: <396119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396118/commits/0ecb1549b417d5df10ae4ef15a8a61aac2e4d506
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396119
+X-GitHub-Login: offsetcyan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+erlang_language_platform using underscores in all-packages.nix but hypens in by-name seems to trigger r-ryantm to open PRs for both package names. this PR fixes the naming and creates an alias.
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-index d041e3dc5863..f6769715e8e9 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_auto_failover.nix
-@@ -8,13 +8,13 @@
- 
- postgresqlBuildExtension rec {
-   pname = "pg_auto_failover";
--  version = "2.1";
-+  version = "2.2";
- 
-   src = fetchFromGitHub {
-     owner = "citusdata";
-     repo = "pg_auto_failover";
-     tag = "v${version}";
--    hash = "sha256-OIWykfFbVskrkPG/zSmZtZjc+W956KSfIzK7f5QOqpI=";
-+    hash = "sha256-lsnVry+5n08kLOun8u0B7XFvI5ijTKJtFJ84fixMHe4=";
-   };
- 
-   buildInputs = postgresql.buildInputs;
-@@ -27,8 +27,5 @@ postgresqlBuildExtension rec {
-     maintainers = [ ];
-     platforms = postgresql.meta.platforms;
-     license = lib.licenses.postgresql;
--    # PostgreSQL 17 support issue upstream: https://github.com/hapostgres/pg_auto_failover/issues/1048
--    # Check after next package update.
--    broken = lib.versionAtLeast postgresql.version "17" && version == "2.1";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396119
+base-commit: f9f91492042402e41a4894d0e356da6c0b62c524

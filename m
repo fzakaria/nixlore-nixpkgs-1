@@ -1,15 +1,15 @@
-From: "craftablescience" <craftablescience@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: VPKEdit
-Date: Fri, 04 Apr 2025 05:40:18 +0000
-Message-ID: <395423.c2777608179@nixpkgs.nixlore.dev>
-In-Reply-To: <395423@nixpkgs.nixlore.dev>
-References: <395423@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkvtoolnix: 87.0 -> 91.0
+Date: Fri, 04 Apr 2025 05:45:23 +0000
+Message-ID: <395529.merged.1743745523@nixpkgs.nixlore.dev>
+In-Reply-To: <395529@nixpkgs.nixlore.dev>
+References: <395529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395423#issuecomment-2777608179
-X-GitHub-Login: craftablescience
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395529
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/391455
+Merged into master as 6be65cb82fec5dcfb8e3c86e3d2d0caeba115cca.

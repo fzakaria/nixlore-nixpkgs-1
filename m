@@ -1,35 +1,47 @@
-From: "Thierry Delafontaine" <thierry@delafontaine.xyz>
+From: "tmssngr" <tmssngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] codechecker: add `distutils` to `propagatedBuildInputs`
-Date: Fri, 04 Apr 2025 08:54:08 +0000
-Message-ID: <395967.patch.30c4b3714709@nixpkgs.nixlore.dev>
-In-Reply-To: <395967@nixpkgs.nixlore.dev>
-References: <395967@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [release-24.11] smartgithg: 23.1.3 -> 23.1.5
+Date: Fri, 04 Apr 2025 08:57:44 +0000
+Message-ID: <395968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395967/commits/30c4b3714709ef88ea140434e8f7f5491891d484
-X-GitHub-Login: delafthi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395968
+X-GitHub-Login: tmssngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python 3.12 removed the `distutils` module, which causes
-errors when running CodeChecker sub-commands.
-This patch adds `distutils` to ensure compatibility with Python 3.12.
+Fix directory and upgrade version. See #395874.
 
-Related: [Ericsson/codechecker#4350](https://github.com/Ericsson/codechecker/issues/4350)
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/co/codechecker/package.nix | 1 +
- 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/co/codechecker/package.nix b/pkgs/by-name/co/codechecker/package.nix
-index f09011e8e68b..1c4317670a65 100644
---- a/pkgs/by-name/co/codechecker/package.nix
-+++ b/pkgs/by-name/co/codechecker/package.nix
-@@ -68,6 +68,7 @@ python3Packages.buildPythonApplication rec {
-   ];
- 
-   propagatedBuildInputs = with python3Packages; [
-+    distutils # required in python312 to call subcommands (see https://github.com/Ericsson/codechecker/issues/4350)
-     lxml
-     sqlalchemy
-     alembic
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395968
+base-commit: b2090b63ec275c7815ff11887c6a87a923fe3234

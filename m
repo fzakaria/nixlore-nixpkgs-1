@@ -1,26 +1,40 @@
-From: "Daru-san" <Daru-san@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hmcl: 3.6.11 -> 3.6.12
-Date: Fri, 04 Apr 2025 11:02:50 +0000
-Message-ID: <395999.c2778361205@nixpkgs.nixlore.dev>
-In-Reply-To: <395999@nixpkgs.nixlore.dev>
-References: <395999@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_decasify:_0.8.0_=E2=86=92_0.10.1?=
+Date: Fri, 04 Apr 2025 11:13:32 +0000
+Message-ID: <396002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395999#issuecomment-2778361205
-X-GitHub-Login: Daru-san
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396002
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This represents several upstream version bumps but there are no particularly relevant build changes that would affect packaging.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+## Things done
 
-Command: `nixpkgs-review pr 395999`
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- hmcl
+GitHub: https://github.com/NixOS/nixpkgs/pull/396002
+base-commit: f0ad54468ec95f79b80f5e67805054afc1b7034c

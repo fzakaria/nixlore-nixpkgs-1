@@ -1,24 +1,49 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tiny-cuda-nn: mark as broken when !cudaSupport
-Date: Fri, 04 Apr 2025 14:50:19 +0000
-Message-ID: <395593.c2778958372@nixpkgs.nixlore.dev>
-In-Reply-To: <395593@nixpkgs.nixlore.dev>
-References: <395593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2024-09-23 -> 0-unstable-2024-12-12
+Date: Fri, 04 Apr 2025 14:53:54 +0000
+Message-ID: <395804.c2778967850@nixpkgs.nixlore.dev>
+In-Reply-To: <395804@nixpkgs.nixlore.dev>
+References: <395804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395593#issuecomment-2778958372
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395804#issuecomment-2778967850
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to pass at least
+## `nixpkgs-review` result
 
-```nix
-{
-  allowUnfree = true;
-  cudaSupport = true;
-}
-```
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-EDIT: sorry, on my phone, longer explanation about why CUDA isn’t built by default and the tooling is conditioned on those being set later today
+Command: `nixpkgs-review pr 395804`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14267764670
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dokieli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dokieli

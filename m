@@ -1,122 +1,54 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "britter" <britter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.qcodes-contrib-drivers: 0.22.0 -> 0.23.0
-Date: Fri, 04 Apr 2025 08:34:15 +0000
-Message-ID: <395964.patch.d3780887fa0c@nixpkgs.nixlore.dev>
-In-Reply-To: <395964@nixpkgs.nixlore.dev>
-References: <395964@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] gradle: Improve toolchains test
+Date: Fri, 04 Apr 2025 08:49:00 +0000
+Message-ID: <395965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395964/commits/d3780887fa0c2d81bd73ba5d055ecc41f5765085
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395965
+X-GitHub-Login: britter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/QCoDeS/Qcodes_contrib_drivers/compare/refs/tags/v0.22.0...v0.23.0
+Previously the test relied on the output of the javaToolchains task and
+therefore on the way that toolchains are passed to Gradle. This was
+brittle in case we want to change the way of how we supply toolchains to
+Gradle (see e.g. #366929).
 
-Changelog: https://github.com/QCoDeS/Qcodes_contrib_drivers/releases/tag/v0.23.0
+After this change, instead of inspecting the output of javaToolchains,
+the toolchains test now tries to assemble a project using a toolchain
+that was passed via the gradle.override.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../qcodes-contrib-drivers/default.nix        | 44 +++++++++----------
- 1 file changed, 20 insertions(+), 24 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-index 9f4bd2cf0de6..ef5048090a7a 100644
---- a/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-+++ b/pkgs/development/python-modules/qcodes-contrib-drivers/default.nix
-@@ -1,65 +1,65 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
--  pythonOlder,
-   fetchFromGitHub,
--  fetchpatch2,
-+
-+  # build-system
-   setuptools,
-   versioningit,
-+
-+  # dependencies
-+  autobahn,
-   cffi,
--  qcodes,
-   packaging,
-   pandas,
--  pytestCheckHook,
-+  qcodes,
-+  python-dotenv,
-+
-+  # tests
-   pytest-mock,
-+  pytestCheckHook,
-   pyvisa-sim,
--  stdenv,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "qcodes-contrib-drivers";
--  version = "0.22.0";
-+  version = "0.23.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "QCoDeS";
-     repo = "Qcodes_contrib_drivers";
-     tag = "v${version}";
--    sha256 = "sha256-/W5oC5iqYifMR3/s7aSQ2yTJNmkemkc0KVxIU0Es3zY=";
-+    hash = "sha256-m2idBaQl2OVhrY5hcLTeXY6BycGf0ufa/ySgxaU2L/4=";
-   };
- 
--  patches = [
--    (fetchpatch2 {
--      name = "numpy-v2-compat.patch";
--      url = "https://github.com/QCoDeS/Qcodes_contrib_drivers/commit/fc792779dbc0b023bdccfe8877dac192d75a88db.patch?full_index=1";
--      hash = "sha256-G+/IVG9a4mOFudpqEpI+Q/+WwF6lm2nRKjODCdzWHe0=";
--    })
--  ];
--
-   build-system = [
-     setuptools
-     versioningit
-   ];
- 
-   dependencies = [
-+    autobahn
-     cffi
--    qcodes
-     packaging
-     pandas
-+    qcodes
-+    python-dotenv
-   ];
- 
-   nativeCheckInputs = [
--    pytestCheckHook
-     pytest-mock
-+    pytestCheckHook
-     pyvisa-sim
-+    writableTmpDirAsHomeHook
-   ];
- 
-   pythonImportsCheck = [ "qcodes_contrib_drivers" ];
- 
-   disabledTests =
--    lib.optionals (stdenv.hostPlatform.isDarwin) [
-+    lib.optionals stdenv.hostPlatform.isDarwin [
-       # At index 13 diff: 'sour6:volt 0.29000000000000004' != 'sour6:volt 0.29'
-       "test_stability_diagram_external"
-     ]
-@@ -68,10 +68,6 @@ buildPythonPackage rec {
-       "test_stability_diagram_external"
-     ];
- 
--  postInstall = ''
--    export HOME="$TMPDIR"
--  '';
--
-   meta = {
-     description = "User contributed drivers for QCoDeS";
-     homepage = "https://github.com/QCoDeS/Qcodes_contrib_drivers";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/395965
+base-commit: ff9f777dd73f2adba0435c11c6377963833fc337

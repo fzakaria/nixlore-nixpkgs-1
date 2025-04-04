@@ -1,15 +1,17 @@
-From: "tmssngr" <tmssngr@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smartgit: 24.1.2 -> 24.1.3
-Date: Fri, 04 Apr 2025 09:00:04 +0000
-Message-ID: <395956.closed.1743757204@nixpkgs.nixlore.dev>
-In-Reply-To: <395956@nixpkgs.nixlore.dev>
-References: <395956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.django-phonenumber-field: build locale files
+Date: Fri, 04 Apr 2025 09:00:45 +0000
+Message-ID: <395958.r2742295308@nixpkgs.nixlore.dev>
+In-Reply-To: <395958@nixpkgs.nixlore.dev>
+References: <395958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395956
-X-GitHub-Login: tmssngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395958#pullrequestreview-2742295308
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

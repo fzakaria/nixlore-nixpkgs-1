@@ -1,41 +1,35 @@
 From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Fri, 04 Apr 2025 10:27:14 +0000
-Message-ID: <388463.rc2028552067@nixpkgs.nixlore.dev>
-In-Reply-To: <388463.rc2023777147@nixpkgs.nixlore.dev>
-References: <388463@nixpkgs.nixlore.dev> <388463.rc2023777147@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 11:45:08 +0000
+Message-ID: <388463.rc2028658819@nixpkgs.nixlore.dev>
+In-Reply-To: <388463.rc2023791207@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev> <388463.rc2023791207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2028552067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2028658819
 X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
-> @@ -272,22 +198,131 @@ let
+> @@ -672,11 +716,15 @@ in
 > [...]
-> +      default =
-> +        if versionAtLeast (lib.versions.majorMinor cfg.package.version) "2.4" then
-> +          cfg.package.version
-> +        else
-> +          null;
-> +      type = with lib.types; nullOr str;
-> +      description = "Dovecot storage file format version, uses the same versioning as Dovecot.";
-> +    };
+> +        ${if (cfg.mailUser != null) then cfg.mailUser else cfg.settings.mail_uid} =
+> +          {
+> +            description = "Virtual Mail User";
+> +            isSystemUser = true;
+> +          }
+> +          // optionalAttrs (cfg.mailGroup != null || cfg.settings.mail_gid != null) {
+> +            group = if (cfg.mailGroup != null) then cfg.mailGroup else cfg.settings.gid;
+> +          };
 
-It's not. You should exclusively read from cfg.settings regardless when generating the config file and you need to handle what happens when they are set in cfg.settings anyway.
+No please, now it's even more duplicated code for something that really doesn't have to be, and now createMailUser is used inconsistently.
 
-```nix
-let
-  configVersion = cfg.settings.dovecot_config_version or null;
-  storageVersion = cfg.settings.dovecot_storage_version or null;
-  remainingSettings = builtins.removeAttrs cfg.settings ["dovecot_config_version" "dovecot_storage_version"];
-in ''
-  ${optionalString (configVersion != null) (formatKeyValue "" "dovecot_config_version" configVersion)}
-  ${optionalString (storageVersion != null) (formatKeyValue "" "dovecot_storage_version" storageVersion)}
-  ${toDoveConf remainingSettings}
-''
-```
+I like to not have the module read from settings other than to generate the config file text (i.e. with createMailUser, also have mailUser and mailGroup next to it). It seems preferrable to me to have related options in the same subtree or whatever you want to call it.
 
-You don't have to put dovecot_storage_version at the top anyway, it can just be sorted normally, so this would just be down to dovecot_config_version.
+The RFC 42 example does the opposite, reading directly from settings though (but it doesn't have a createUser option): https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md#part-1-1
+
+So, reading just from cfg.settings works fine for me too (and either remove mailUser/mailGroup, or just have them set the values in cfg.settings and deprecate them).
+
+But don't read from both of them inline like that! There should be a single source of truth for the user and group in the module, whichever it is.

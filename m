@@ -1,17 +1,27 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
-Date: Fri, 04 Apr 2025 00:19:33 +0000
-Message-ID: <367406.c2777260112@nixpkgs.nixlore.dev>
-In-Reply-To: <367406@nixpkgs.nixlore.dev>
-References: <367406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/paperless: mirror upstream admin user creation more closely
+Date: Fri, 04 Apr 2025 15:23:51 +0000
+Message-ID: <367545.rc2029025719@nixpkgs.nixlore.dev>
+In-Reply-To: <367545.rc2016270013@nixpkgs.nixlore.dev>
+References: <367545@nixpkgs.nixlore.dev> <367545.rc2016270013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2777260112
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367545#discussion_r2029025719
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@autra Do you have a list of packages whose (directly depending) `openexr` version is changed in this PR? We could tag the maintainers of those packages.
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -374,17 +374,20 @@ in
+> [...]
+> -        superuserState="$PAPERLESS_ADMIN_USER:$PAPERLESS_ADMIN_PASSWORD"
+> -        superuserStateFile="${cfg.dataDir}/superuser-state"
+> -
+> -        if [[ $(cat "$superuserStateFile" 2>/dev/null) != "$superuserState" ]]; then
+> -          ${cfg.package}/bin/paperless-ngx manage_superuser
+> -          echo "$superuserState" > "$superuserStateFile"
+> +
+> +        if ${lib.boolToString (cfg.passwordFile != null)} || [[ -n $PAPERLESS_ADMIN_PASSWORD ]]; then
 
-Treewide PRs like this is prone to merge conflicts during prolonged reviewing. Let's merge it before the feature freeze to make the upcoming release more secure.
+`-n` is more explizit

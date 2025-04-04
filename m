@@ -1,27 +1,15 @@
-From: "gaelj" <gaelj@users.noreply.github.com>
+From: "digitalrane" <digitalrane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.textual-image: init at 0.8.2
-Date: Fri, 04 Apr 2025 07:19:28 +0000
-Message-ID: <393357.rc2028253971@nixpkgs.nixlore.dev>
-In-Reply-To: <393357.rc2015018916@nixpkgs.nixlore.dev>
-References: <393357@nixpkgs.nixlore.dev> <393357.rc2015018916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xen multiboot kernel to bootspec and package, refactor boot options, add xen bootspec support to Limine
+Date: Fri, 04 Apr 2025 07:37:21 +0000
+Message-ID: <393287.c2777823733@nixpkgs.nixlore.dev>
+In-Reply-To: <393287@nixpkgs.nixlore.dev>
+References: <393287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393357#discussion_r2028253971
-X-GitHub-Login: gaelj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287#issuecomment-2777823733
+X-GitHub-Login: digitalrane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/textual-image/default.nix b/pkgs/development/python-modules/textual-image/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +
-> +  dependencies = [
-> +    pillow
-> +    rich
-> +  ];
-> +
-> +  pythonImportsCheck = [ "textual_image" ];
-> +
-
-@ethancedwards8 is it OK for you now ?
+@phip1611 - thank you, that's really helpful. I did find that issue earlier when I was seeing if there were any multiboot2+uefi related issues already - and it led me to find the `CONFIG_EFI_SET_VIRTUAL_ADDRESS_MAP` Kconfig setting in Xen which I'm going to try and enable and see if that helps. Thanks for the suggestion!

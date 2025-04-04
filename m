@@ -1,83 +1,38 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.lighttpd: migrate to runTest
-Date: Fri, 04 Apr 2025 12:15:47 +0000
-Message-ID: <396014.patch.8f0d4225d4ac@nixpkgs.nixlore.dev>
-In-Reply-To: <396014@nixpkgs.nixlore.dev>
-References: <396014@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
+Date: Fri, 04 Apr 2025 12:17:41 +0000
+Message-ID: <395991.rc2028701656@nixpkgs.nixlore.dev>
+In-Reply-To: <395991.rc2028668070@nixpkgs.nixlore.dev>
+References: <395991@nixpkgs.nixlore.dev> <395991.rc2028668070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396014/commits/8f0d4225d4aca60386844933164e92b6660d00b3
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#discussion_r2028701656
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #386873
----
- nixos/tests/all-tests.nix |  2 +-
- nixos/tests/lighttpd.nix  | 42 +++++++++++++++++++--------------------
- 2 files changed, 21 insertions(+), 23 deletions(-)
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -193,8 +193,9 @@ let
+>              "${placeholder "out"}/rplugin.vim"
+>            ]
+>            ++ lib.optionals finalAttrs.wrapRc [
+> -            "--add-flags"
+> -            "-u ${writeText "init.lua" rcContent}"
+> +            "--set"
+> +            "VIMINIT"
+> +            "lua dofile([[${writeText "init.lua" rcContent}]])"
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 9ee7f01fef1b..2c6fa25761a4 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -703,7 +703,7 @@ in
-   libvirtd = handleTest ./libvirtd.nix { };
-   lidarr = handleTest ./lidarr.nix { };
-   lightdm = handleTest ./lightdm.nix { };
--  lighttpd = handleTest ./lighttpd.nix { };
-+  lighttpd = runTest ./lighttpd.nix;
-   limesurvey = handleTest ./limesurvey.nix { };
-   limine = import ./limine { inherit runTest; };
-   listmonk = handleTestOn [ "x86_64-linux" "aarch64-linux" ] ./listmonk.nix { };
-diff --git a/nixos/tests/lighttpd.nix b/nixos/tests/lighttpd.nix
-index 271dc19ef68c..db08fdf3de22 100644
---- a/nixos/tests/lighttpd.nix
-+++ b/nixos/tests/lighttpd.nix
-@@ -1,25 +1,23 @@
--import ./make-test-python.nix (
--  { lib, pkgs, ... }:
--  {
--    name = "lighttpd";
--    meta.maintainers = with lib.maintainers; [ bjornfor ];
-+{ lib, pkgs, ... }:
-+{
-+  name = "lighttpd";
-+  meta.maintainers = with lib.maintainers; [ bjornfor ];
- 
--    nodes = {
--      server = {
--        services.lighttpd.enable = true;
--        services.lighttpd.document-root = pkgs.runCommand "document-root" { } ''
--          mkdir -p "$out"
--          echo "hello nixos test" > "$out/file.txt"
--        '';
--      };
-+  nodes = {
-+    server = {
-+      services.lighttpd.enable = true;
-+      services.lighttpd.document-root = pkgs.runCommand "document-root" { } ''
-+        mkdir -p "$out"
-+        echo "hello nixos test" > "$out/file.txt"
-+      '';
-     };
-+  };
- 
--    testScript = ''
--      start_all()
--      server.wait_for_unit("lighttpd.service")
--      res = server.succeed("curl --fail http://localhost/file.txt")
--      assert "hello nixos test" in res, f"bad server response: '{res}'"
--      server.succeed("systemctl reload lighttpd")
--    '';
--  }
--)
-+  testScript = ''
-+    start_all()
-+    server.wait_for_unit("lighttpd.service")
-+    res = server.succeed("curl --fail http://localhost/file.txt")
-+    assert "hello nixos test" in res, f"bad server response: '{res}'"
-+    server.succeed("systemctl reload lighttpd")
-+  '';
-+}
+> With -u, VIMINIT is skipped and never checked anyway.
+
+^
+
+The problem with -u is it skips ALL that stuff.
+
+Previously it was completely irrelevant
+
+Now, they can set it again in a later wrapper arg and it will overwrite I think?
+
+The generatedWrapperArgs is after that one, which users can pass stuff to.
+
+So the effect is that users of pkgs.wrapNeovim can actually overwrite that now.

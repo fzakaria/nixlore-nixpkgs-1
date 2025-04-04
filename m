@@ -1,45 +1,99 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [staging-next] I fell down an AVIF hole
-Date: Fri, 04 Apr 2025 10:41:05 +0000
-Message-ID: <395997@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] libyuv: 1787 -> 1908, remove old hacks, run tests
+Date: Fri, 04 Apr 2025 10:41:06 +0000
+Message-ID: <395997.patch.e90e273aa468@nixpkgs.nixlore.dev>
+In-Reply-To: <395997@nixpkgs.nixlore.dev>
+References: <395997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395997/commits/e90e273aa46889da84173ce6eb01b469684fd91b
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libyuv/link-library-against-libjpeg.patch | 11 -------
+ pkgs/by-name/li/libyuv/package.nix            | 29 ++++++++++++-------
+ 2 files changed, 19 insertions(+), 21 deletions(-)
+ delete mode 100644 pkgs/by-name/li/libyuv/link-library-against-libjpeg.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395997
-base-commit: 3e36efbd9ad61e85a56ff7edb4586d9059525585
+diff --git a/pkgs/by-name/li/libyuv/link-library-against-libjpeg.patch b/pkgs/by-name/li/libyuv/link-library-against-libjpeg.patch
+deleted file mode 100644
+index d0f3d2968462..000000000000
+--- a/pkgs/by-name/li/libyuv/link-library-against-libjpeg.patch
++++ /dev/null
+@@ -1,11 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 636531ee..af1b0e4e 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -39,6 +39,7 @@ INCLUDE ( FindJPEG )
+- if (JPEG_FOUND)
+-   include_directories( ${JPEG_INCLUDE_DIR} )
+-   target_link_libraries( yuvconvert ${JPEG_LIBRARY} )
+-+  target_link_libraries( ${ly_lib_shared} ${JPEG_LIBRARY} )
+-   add_definitions( -DHAVE_JPEG )
+- endif()
+diff --git a/pkgs/by-name/li/libyuv/package.nix b/pkgs/by-name/li/libyuv/package.nix
+index 549d4853f1f9..20587c52e87e 100644
+--- a/pkgs/by-name/li/libyuv/package.nix
++++ b/pkgs/by-name/li/libyuv/package.nix
+@@ -4,31 +4,30 @@
+   fetchgit,
+   cmake,
+   libjpeg,
++  gtest,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "libyuv";
+-  version = "1787"; # Defined in: include/libyuv/version.h
++  version = "1908"; # Defined in: include/libyuv/version.h
+ 
+   src = fetchgit {
+     url = "https://chromium.googlesource.com/libyuv/libyuv.git";
+-    rev = "eb6e7bb63738e29efd82ea3cf2a115238a89fa51"; # refs/heads/stable
+-    hash = "sha256-DtRYoaAXb9ZD2OLiKbzKzH5vzuu+Lzu4eHaDgPB9hjU=";
++    rev = "b7a857659f8485ee3c6769c27a3e74b0af910746"; # upstream does not do tagged releases
++    hash = "sha256-4Irs+hlAvr6v5UKXmKHhg4IK3cTWdsFWxt1QTS0rizU=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+   ];
+ 
+-  # NEON does not work on aarch64, we disable it
+-  cmakeFlags = lib.optionals stdenv.hostPlatform.isAarch64 [
+-    "-DCMAKE_CXX_FLAGS=-DLIBYUV_DISABLE_NEON"
++  cmakeFlags = [
++    "-DUNIT_TEST=ON"
+   ];
+ 
+-  buildInputs = [ libjpeg ];
+-
+-  patches = [
+-    ./link-library-against-libjpeg.patch
++  buildInputs = [
++    libjpeg
++    gtest
+   ];
+ 
+   postPatch = ''
+@@ -40,6 +39,16 @@ stdenv.mkDerivation {
+       --replace "@VERSION@" "$version"
+   '';
+ 
++  doCheck = true;
++
++  checkPhase = ''
++    runHook preCheck
++
++    ./libyuv_unittest
++
++    runHook postCheck
++  '';
++
+   meta = with lib; {
+     homepage = "https://chromium.googlesource.com/libyuv/libyuv";
+     description = "Open source project that includes YUV scaling and conversion functionality";

@@ -1,31 +1,20 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ltris: adopt
-Date: Fri, 04 Apr 2025 18:41:40 +0000
-Message-ID: <396087.patch.f3843a0a7d10@nixpkgs.nixlore.dev>
-In-Reply-To: <396087@nixpkgs.nixlore.dev>
-References: <396087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fangfrisch: 1.9.0 -> 1.9.2
+Date: Fri, 04 Apr 2025 18:44:22 +0000
+Message-ID: <396088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396087/commits/f3843a0a7d109c8855cd36ed82677bc4cb0e7be2
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396088
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lt/ltris/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Update fangfrisch: 1.9.0 -> 1.9.2
+[Changelog](https://github.com/rseichter/fangfrisch/blob/master/CHANGELOG.rst)
+Closes #396084
+Maintainer: @happysalada
 
-diff --git a/pkgs/by-name/lt/ltris/package.nix b/pkgs/by-name/lt/ltris/package.nix
-index 6ff26d57b6c5..3c31f4ecc819 100644
---- a/pkgs/by-name/lt/ltris/package.nix
-+++ b/pkgs/by-name/lt/ltris/package.nix
-@@ -38,7 +38,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Tetris clone from the LGames series";
-     license = with lib.licenses; [ gpl3Plus ];
-     mainProgram = "ltris2";
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = with lib.maintainers; [ marcin-serwin ];
-     platforms = lib.platforms.all;
-     broken = stdenv.hostPlatform.isDarwin;
-   };
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396088
+base-commit: f8c4e5e70b0733ab44362702457662e2e6f3082e

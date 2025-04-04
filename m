@@ -1,27 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bluespec: Fix wrong executable name for bsc
-Date: Fri, 04 Apr 2025 15:37:32 +0000
-Message-ID: <396049.rc2029048332@nixpkgs.nixlore.dev>
-In-Reply-To: <396049.patch.fd4d38d93153@nixpkgs.nixlore.dev>
-References: <396049@nixpkgs.nixlore.dev> <396049.patch.fd4d38d93153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
+Date: Fri, 04 Apr 2025 15:41:39 +0000
+Message-ID: <395991.r2743396261@nixpkgs.nixlore.dev>
+In-Reply-To: <395991@nixpkgs.nixlore.dev>
+References: <395991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396049#discussion_r2029048332
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#pullrequestreview-2743396261
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bl/bluespec/package.nix b/pkgs/by-name/bl/bluespec/package.nix
-> @@ -212,12 +214,16 @@ stdenv.mkDerivation rec {
-> [...]
->    postFixup = ''
->      # https://github.com/B-Lang-org/bsc/blob/65e3a87a17f6b9cf38cbb7b6ad7a4473f025c098/src/comp/bsc.hs#L1839
-> -    wrapProgram $out/bin/bsc --prefix PATH : ${
-> -      lib.makeBinPath (if stdenv.hostPlatform.isDarwin then [ cctools ] else [ targetPackages.stdenv.cc ])
-> -    }
-> +    # `/bin/bsc` is a bash script which the script name to call the binary in the `/bin/core` directory
-> +    # thus wrapping `/bin/bsc` messes up the scriptname detection in it.
-> +    wrapProgram $out/bin/core/bsc \
+So, to oversimplify: the main change here is that `/etc/nvim/sysinit.vim` will be sourced before the wrapped config.[^1]
 
-In $out/bin there should be no directories in the first place 😓
+That's a breaking change, since some users may be relying on system config being ignored.
+
+IMO neither approach is “better,” and either may be more suitable depending on the situation and the user's intention.
+
+I could be persuaded either way regarding which approach is better for _most_ users and should be used by the wrapper; or if both techniques were supported, which should be the default behaviour.
+
+[^1]: and support for the `exrc` option, but I _was_ oversimplifying

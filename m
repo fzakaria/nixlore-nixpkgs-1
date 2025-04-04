@@ -1,17 +1,15 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "TheColorman" <TheColorman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vmware-workstation: 17.6.1 -> 17.6.3, switch to requireFile
-Date: Fri, 04 Apr 2025 21:34:04 +0000
-Message-ID: <393795.r2744146183@nixpkgs.nixlore.dev>
-In-Reply-To: <393795@nixpkgs.nixlore.dev>
-References: <393795@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: 2.10.0 -> 2.11.0
+Date: Fri, 04 Apr 2025 21:50:36 +0000
+Message-ID: <393854.c2779787656@nixpkgs.nixlore.dev>
+In-Reply-To: <393854@nixpkgs.nixlore.dev>
+References: <393854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393795#pullrequestreview-2744146183
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393854#issuecomment-2779787656
+X-GitHub-Login: TheColorman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vifino <vifino@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge LGTM

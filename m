@@ -1,21 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-bad: disable nvcodec on aarch64
-Date: Fri, 04 Apr 2025 10:10:52 +0000
-Message-ID: <395983.c2778213102@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 10:11:47 +0000
+Message-ID: <395983.merged.1743761507@nixpkgs.nixlore.dev>
 In-Reply-To: <395983@nixpkgs.nixlore.dev>
 References: <395983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395983#issuecomment-2778213102
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395983
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ## `nixpkgs-review` result
-> 
-> Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-> 
-> Command: `nixpkgs-review pr 395983`
-
-zero rebuilds on x86_64-linux, that is as i intended.
+Merged into staging-next as 791ebbeca5675b703163be49f711ae3ebdab3b8e.

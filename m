@@ -1,99 +1,26 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pysaml2: 7.5.0 -> 7.5.2
-Date: Fri, 04 Apr 2025 09:09:55 +0000
-Message-ID: <381222.c2778025690@nixpkgs.nixlore.dev>
-In-Reply-To: <381222@nixpkgs.nixlore.dev>
-References: <381222@nixpkgs.nixlore.dev>
+Date: Fri, 04 Apr 2025 09:11:09 +0000
+Message-ID: <381222.rc2028423183@nixpkgs.nixlore.dev>
+In-Reply-To: <381222.patch.768d5fa4e31c@nixpkgs.nixlore.dev>
+References: <381222@nixpkgs.nixlore.dev> <381222.patch.768d5fa4e31c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381222#issuecomment-2778025690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381222#discussion_r2028423183
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/pysaml2/default.nix b/pkgs/development/python-modules/pysaml2/default.nix
+> @@ -25,7 +26,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pysaml2";
+> -  version = "7.5.0";
+> +  version = "7.5.2";
+>    format = "pyproject";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 381222`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- python312Packages.djangosaml2
-- python312Packages.djangosaml2.dist
-- python312Packages.pysaml2
-- python312Packages.pysaml2.dist
-- python313Packages.djangosaml2
-- python313Packages.djangosaml2.dist
-- python313Packages.pysaml2
-- python313Packages.pysaml2.dist
-- seahub
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 20 packages built:
-
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- python312Packages.djangosaml2
-- python312Packages.djangosaml2.dist
-- python312Packages.pysaml2
-- python312Packages.pysaml2.dist
-- python313Packages.djangosaml2
-- python313Packages.djangosaml2.dist
-- python313Packages.pysaml2
-- python313Packages.pysaml2.dist
-- seahub
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.djangosaml2
-- python312Packages.djangosaml2.dist
-- python312Packages.pysaml2
-- python312Packages.pysaml2.dist
-- python313Packages.djangosaml2
-- python313Packages.djangosaml2.dist
-- python313Packages.pysaml2
-- python313Packages.pysaml2.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.djangosaml2
-- python312Packages.djangosaml2.dist
-- python312Packages.pysaml2
-- python312Packages.pysaml2.dist
-- python313Packages.djangosaml2
-- python313Packages.djangosaml2.dist
-- python313Packages.pysaml2
-- python313Packages.pysaml2.dist
+```suggestion
+  pyproject = true;
+```

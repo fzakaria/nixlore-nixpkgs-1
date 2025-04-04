@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2024-09-23 -> 0-unstable-2024-12-12
-Date: Fri, 04 Apr 2025 08:09:10 +0000
-Message-ID: <395804.c2777887052@nixpkgs.nixlore.dev>
-In-Reply-To: <395804@nixpkgs.nixlore.dev>
-References: <395804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] eask-cli: 0.10.3 -> 0.11.0
+Date: Fri, 04 Apr 2025 08:13:02 +0000
+Message-ID: <395950.c2777894966@nixpkgs.nixlore.dev>
+In-Reply-To: <395950@nixpkgs.nixlore.dev>
+References: <395950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395804#issuecomment-2777887052
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395950#issuecomment-2777894966
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OluchiTheAnalyst Could you change the commit and PR titles to fit the [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions)? Also, try rebasing on top of the latest master, that will probably fix the CI checks.
+@NixOS/nixpkgs-merge-bot merge

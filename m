@@ -1,42 +1,47 @@
-From: "Qiming Chu" <cchuqiming@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant: pin jellyfin-apiclient-python to version 1.10.0
-Date: Fri, 04 Apr 2025 15:40:21 +0000
-Message-ID: <396064.patch.40bd63a475c3@nixpkgs.nixlore.dev>
-In-Reply-To: <396064@nixpkgs.nixlore.dev>
-References: <396064@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] python313Packages.passlib: restore old name in distinfo
+Date: Fri, 04 Apr 2025 15:40:45 +0000
+Message-ID: <396065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396064/commits/40bd63a475c362475ef10d4ff3a3dcce4d166fe8
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396065
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Qiming Chu <cchuqiming@gmail.com>
----
- pkgs/servers/home-assistant/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
+See https://github.com/ThirVondukr/passlib/commit/3aa413190081fa4627f67dd7a61fce18838f1135#r154867574
 
-diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
-index 78eff4e2231f..1a25a9bf1007 100644
---- a/pkgs/servers/home-assistant/default.nix
-+++ b/pkgs/servers/home-assistant/default.nix
-@@ -151,6 +151,18 @@ let
-         ];
-       });
- 
-+      # Pinned due to home-assistant still needing 1.10.0 verison
-+      # Remove this when home-assistant upates the jellyfin-apiclient-python version
-+      jellyfin-apiclient-python = super.jellyfin-apiclient-python.overridePythonAttrs (oldAttrs: rec {
-+        version = "1.10.0";
-+        src = fetchFromGitHub {
-+          owner = "jellyfin";
-+          repo = "jellyfin-apiclient-python";
-+          tag = "v${version}";
-+          hash = "sha256-H1FqypNuVIZ17cFdNDEmmKICswxJkUGq2LhlingbCVk=";
-+        };
-+      });
-+
-       # acme and thus hass-nabucasa doesn't support josepy v2
-       # https://github.com/certbot/certbot/issues/10185
-       josepy = super.josepy.overridePythonAttrs (old: rec {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396065
+base-commit: 149216437b2371192d3d34b8bf1117e0913ea21f

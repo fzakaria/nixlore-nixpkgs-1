@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "satr14washere" <satr14washere@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-04-03
-Date: Fri, 04 Apr 2025 12:22:18 +0000
-Message-ID: <395862.c2778539974@nixpkgs.nixlore.dev>
-In-Reply-To: <395862@nixpkgs.nixlore.dev>
-References: <395862@nixpkgs.nixlore.dev>
+Subject: Re: thinkfan: "thinkpad_acpi doesn't seem to support fan_control" when its enabled
+Date: Fri, 04 Apr 2025 12:41:38 +0000
+Message-ID: <395739.c2778627623@nixpkgs.nixlore.dev>
+In-Reply-To: <395739@nixpkgs.nixlore.dev>
+References: <395739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862#issuecomment-2778539974
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395739#issuecomment-2778627623
+X-GitHub-Login: satr14washere
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#396017
+i just realized im using the testing kernel this whole time, ill test it later because i dont have my laptop on me right now.

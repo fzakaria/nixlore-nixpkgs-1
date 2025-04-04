@@ -1,36 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] Revert "python313Packages.bundlewrap: drop passlib constraint"
-Date: Fri, 04 Apr 2025 15:40:48 +0000
-Message-ID: <396065.patch.ff5687c783bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python313Packages.mitmproxy: relax h2 version constraint
+Date: Fri, 04 Apr 2025 15:40:49 +0000
+Message-ID: <396065.patch.fa3bc563c86d@nixpkgs.nixlore.dev>
 In-Reply-To: <396065@nixpkgs.nixlore.dev>
 References: <396065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396065/commits/ff5687c783bd98543c581314228e477e1b7bd1fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396065/commits/fa3bc563c86d85aabcac79a149958623e34953ee
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit a97b72577880b9658ed83dc5da5595582a9ed7a7.
 ---
- pkgs/development/python-modules/bundlewrap/default.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/python-modules/mitmproxy/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/bundlewrap/default.nix b/pkgs/development/python-modules/bundlewrap/default.nix
-index 05efac3ed97c..98d07040218b 100644
---- a/pkgs/development/python-modules/bundlewrap/default.nix
-+++ b/pkgs/development/python-modules/bundlewrap/default.nix
-@@ -31,12 +31,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index 0b24d3e1a41b..cc2a56ea2544 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -51,6 +51,7 @@ buildPythonPackage rec {
    };
  
-   build-system = [ setuptools ];
--
--  pythonRemoveDeps = [
--    # distinfo renamed to libpass, but still imports as passlib
--    "passlib"
--  ];
--
-   dependencies = [
-     setuptools
-     cryptography
+   pythonRelaxDeps = [
++    "h2"
+     "passlib"
+     "protobuf"
+     "pyparsing"

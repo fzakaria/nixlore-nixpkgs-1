@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] closurecompiler: 20240317 -> 20250407
-Date: Fri, 04 Apr 2025 13:53:18 +0000
-Message-ID: <396035.patch.182acd7fc721@nixpkgs.nixlore.dev>
-In-Reply-To: <396035@nixpkgs.nixlore.dev>
-References: <396035@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] linux-doc: fix build
+Date: Fri, 04 Apr 2025 13:56:52 +0000
+Message-ID: <396036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396035/commits/182acd7fc72116b60aa7418ad4d421b122ecef2f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396036
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/closurecompiler/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #395281.
 
-diff --git a/pkgs/by-name/cl/closurecompiler/package.nix b/pkgs/by-name/cl/closurecompiler/package.nix
-index e2f0033080ef..99579703b5bc 100644
---- a/pkgs/by-name/cl/closurecompiler/package.nix
-+++ b/pkgs/by-name/cl/closurecompiler/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "closure-compiler";
--  version = "20240317";
-+  version = "20250407";
- 
-   src = fetchurl {
-     url = "mirror://maven/com/google/javascript/closure-compiler/v${version}/closure-compiler-v${version}.jar";
--    sha256 = "sha256-axJQrCHAW90gncUV2bYDezC1VVooTddB/wWRqChIt84=";
-+    sha256 = "sha256-T9qZBdjeV+pa5d+wRGSAwmP1Kn7laZTuFuDOxqadhVQ=";
-   };
- 
-   dontUnpack = true;
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396036
+base-commit: 717517bd238306c3a0761936aba590dc8008bd04

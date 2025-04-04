@@ -1,43 +1,26 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sudo-rs: 0.2.4 -> 0.2.5
-Date: Fri, 04 Apr 2025 13:48:36 +0000
-Message-ID: <396033.patch.fbf2fbcea5e0@nixpkgs.nixlore.dev>
-In-Reply-To: <396033@nixpkgs.nixlore.dev>
-References: <396033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
+Date: Fri, 04 Apr 2025 13:52:04 +0000
+Message-ID: <395991.rc2028856379@nixpkgs.nixlore.dev>
+In-Reply-To: <395991.rc2028818564@nixpkgs.nixlore.dev>
+References: <395991@nixpkgs.nixlore.dev> <395991.rc2028818564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396033/commits/fbf2fbcea5e0bc7df7c50be49ee9ea6c7082b4c6
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#discussion_r2028856379
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/trifectatechfoundation/sudo-rs/releases/tag/v0.2.5
----
- pkgs/by-name/su/sudo-rs/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+> @@ -193,8 +193,9 @@ let
+>              "${placeholder "out"}/rplugin.vim"
+>            ]
+>            ++ lib.optionals finalAttrs.wrapRc [
+> -            "--add-flags"
+> -            "-u ${writeText "init.lua" rcContent}"
+> +            "--set"
 
-diff --git a/pkgs/by-name/su/sudo-rs/package.nix b/pkgs/by-name/su/sudo-rs/package.nix
-index 9908c3de7ecc..2706ef823421 100644
---- a/pkgs/by-name/su/sudo-rs/package.nix
-+++ b/pkgs/by-name/su/sudo-rs/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "sudo-rs";
--  version = "0.2.4";
-+  version = "0.2.5";
- 
-   src = fetchFromGitHub {
-     owner = "trifectatechfoundation";
-     repo = "sudo-rs";
-     rev = "v${version}";
--    hash = "sha256-jzK/AkBtS2XxxRaSYk5wsaj1IbLlcqyyMk3AqambkKs=";
-+    hash = "sha256-apvMcn/1dV9uujyoHikiOxregwWtAFPvrZvYjd3XQwM=";
-   };
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-0NzHmpf/0YwtgVPkhMpBqxuQQAmKghZ5cZbIr5taM4o=";
-+  cargoHash = "sha256-EAfNg7hUsynFZ+EcUqeD9o44BakBYIMgxRXc4vcl8HY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Actually, i think --set-default is better tbh. Will update in a sec. I actually wil probably update nixCats too.
+
+Especially because in nixCats the user can set `VIMINIT=lua some; stuff; nixCats.init_main()` lol

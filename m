@@ -1,47 +1,62 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkosi: rename python3 -> python
-Date: Fri, 04 Apr 2025 13:18:07 +0000
-Message-ID: <396025@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkosi: rename python3 -> python
+Date: Fri, 04 Apr 2025 13:18:08 +0000
+Message-ID: <396025.patch.0f8342b5f490@nixpkgs.nixlore.dev>
+In-Reply-To: <396025@nixpkgs.nixlore.dev>
+References: <396025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396025
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396025/commits/0f8342b5f490334c96e2f2984c089a6d21b01032
 X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes a build failure that mkosi runs into since https://github.com/NixOS/nixpkgs/pull/394838
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/virtualization/mkosi/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396025
-base-commit: 969f612109ea4e9b0fe8ccea9e5ae4182e34eac2
+diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
+index 6f2fdc6eefe4..1163a909fec3 100644
+--- a/pkgs/tools/virtualization/mkosi/default.nix
++++ b/pkgs/tools/virtualization/mkosi/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   fetchFromGitHub,
+   stdenv,
++  python,
+   systemd,
+   pandoc,
+   kmod,
+@@ -15,13 +16,11 @@
+   replaceVars,
+ 
+   # Python packages
+-  python,
+   setuptools,
+   setuptools-scm,
+   wheel,
+   buildPythonApplication,
+   pytestCheckHook,
+-  pefile,
+ 
+   # Optional dependencies
+   withQemu ? false,
+@@ -46,7 +45,7 @@ let
+     withKernelInstall = true;
+   };
+ 
+-  python3pefile = python.withPackages (_: [ pefile ]);
++  pythonWithPefile = python.withPackages (ps: [ ps.pefile ]);
+ 
+   deps =
+     [
+@@ -85,7 +84,7 @@ buildPythonApplication rec {
+     [
+       (replaceVars ./0001-Use-wrapped-binaries-instead-of-Python-interpreter.patch {
+         UKIFY = "${systemdForMkosi}/lib/systemd/ukify";
+-        PYTHON_PEFILE = "${python3pefile}/bin/python3.12";
++        PYTHON_PEFILE = lib.getExe pythonWithPefile;
+         NIX_PATH = toString (lib.makeBinPath deps);
+         MKOSI_SANDBOX = null; # will be replaced in postPatch
+       })

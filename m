@@ -1,35 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Revert "mailman: remove passlib constraint"
-Date: Fri, 04 Apr 2025 15:40:50 +0000
-Message-ID: <396065.patch.8924a0565162@nixpkgs.nixlore.dev>
-In-Reply-To: <396065@nixpkgs.nixlore.dev>
-References: <396065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: pin jellyfin-apiclient-python to version 1.10.0
+Date: Fri, 04 Apr 2025 15:51:45 +0000
+Message-ID: <396064.r2743493791@nixpkgs.nixlore.dev>
+In-Reply-To: <396064@nixpkgs.nixlore.dev>
+References: <396064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396065/commits/8924a056516219d7100ac0f76bd6a79857271e0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396064#pullrequestreview-2743493791
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 0c1b9474d86bbca1fad0ce7288115b6547aaaf9e.
----
- pkgs/servers/mail/mailman/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/servers/mail/mailman/package.nix b/pkgs/servers/mail/mailman/package.nix
-index 6e0df870b378..cb5dc354cf74 100644
---- a/pkgs/servers/mail/mailman/package.nix
-+++ b/pkgs/servers/mail/mailman/package.nix
-@@ -26,11 +26,6 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
--  pythonRemoveDeps = [
--    # distinfo renamed to libpass
--    "passlib"
--  ];
--
-   dependencies = with python3.pkgs; [
-     aiosmtpd
-     alembic
+This should not be causing any rebuilds.

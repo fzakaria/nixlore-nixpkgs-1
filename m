@@ -1,18 +1,22 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "pixilie" <pixilie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] love_0_10: add missing xorg.libX11 depend
-Date: Fri, 04 Apr 2025 20:18:07 +0000
-Message-ID: <395871.c2779657371@nixpkgs.nixlore.dev>
-In-Reply-To: <395871@nixpkgs.nixlore.dev>
-References: <395871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badlion-client: add missing libxshmfence in appimage
+Date: Fri, 04 Apr 2025 21:19:55 +0000
+Message-ID: <395784.rc2029449689@nixpkgs.nixlore.dev>
+In-Reply-To: <395784.rc2027616810@nixpkgs.nixlore.dev>
+References: <395784@nixpkgs.nixlore.dev> <395784.rc2027616810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395871#issuecomment-2779657371
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395784#discussion_r2029449689
+X-GitHub-Login: pixilie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh, good point/ Proposed `staging-next` cherry-pick as:
-- https://github.com/NixOS/nixpkgs/pull/396117
+> diff --git a/pkgs/by-name/ba/badlion-client/package.nix b/pkgs/by-name/ba/badlion-client/package.nix
+> @@ -20,6 +20,8 @@ in
+>  appimageTools.wrapType2 {
+>    inherit pname version src;
+>  
+> +  extraPkgs = pkgs: [ pkgs.xorg.libxshmfence ];
 
-As it's the same commit it should not cause problems when `staging-next` and `staging` merge again.
+No problem, thanks anyway

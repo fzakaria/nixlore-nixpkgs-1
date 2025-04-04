@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python312Packages.mypy-boto3-sesv2: 1.37.24 -> 1.37.27
-Date: Fri, 04 Apr 2025 16:22:11 +0000
-Message-ID: <396072.patch.efa192cc9b97@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python312Packages.mypy-boto3-transcribe: 1.37.5 -> 1.37.27
+Date: Fri, 04 Apr 2025 16:22:12 +0000
+Message-ID: <396072.patch.a38c7fd8bef2@nixpkgs.nixlore.dev>
 In-Reply-To: <396072@nixpkgs.nixlore.dev>
 References: <396072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396072/commits/efa192cc9b97f60919e7ae50d459be98ec15c050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396072/commits/a38c7fd8bef26c21973a84bceb844dc9e7f7a85e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 3fd6545374cc..ca0f359deae8 100644
+index ca0f359deae8..5e6e21d41b90 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -1254,8 +1254,8 @@ rec {
-       "sha256-hD2HVQKPSoNJ/t8VVOkaz+kVV3bF9DXLvYh6vG15GvM=";
+@@ -1366,8 +1366,8 @@ rec {
+       "sha256-mGqJUJF826MADOYCDXwPNbk+x82zumHRb+cTazCEzAY=";
  
-   mypy-boto3-sesv2 =
--    buildMypyBoto3Package "sesv2" "1.37.24"
--      "sha256-g0RNkpXVarw0EbB04cby6HLjCuyPwWEeN9pjI3/jL2U=";
-+    buildMypyBoto3Package "sesv2" "1.37.27"
-+      "sha256-rJ0eb2xRnLf0LO1DW7L955QcCBdE3LtWjsvDUN+HFi8=";
+   mypy-boto3-transcribe =
+-    buildMypyBoto3Package "transcribe" "1.37.5"
+-      "sha256-UonLSCWk8CUYjVBkxwbwxnR+NdQnsFTx11dZXIesDv0=";
++    buildMypyBoto3Package "transcribe" "1.37.27"
++      "sha256-UW0b40n+M8za5guDPxhU5cRvtbkqzX6G7M2UaxNq5ws=";
  
-   mypy-boto3-shield =
-     buildMypyBoto3Package "shield" "1.37.0"
+   mypy-boto3-transfer =
+     buildMypyBoto3Package "transfer" "1.37.24"

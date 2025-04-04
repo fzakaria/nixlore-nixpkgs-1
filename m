@@ -1,17 +1,26 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_movim:_0.29.2_=E2=86=92_0.30?=
-Date: Fri, 04 Apr 2025 13:18:21 +0000
-Message-ID: <396020.r2742975221@nixpkgs.nixlore.dev>
-In-Reply-To: <396020@nixpkgs.nixlore.dev>
-References: <396020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mkosi: rename python3 -> python
+Date: Fri, 04 Apr 2025 13:20:38 +0000
+Message-ID: <396025.rc2028804641@nixpkgs.nixlore.dev>
+In-Reply-To: <396025.patch.0f8342b5f490@nixpkgs.nixlore.dev>
+References: <396025@nixpkgs.nixlore.dev> <396025.patch.0f8342b5f490@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396020#pullrequestreview-2742975221
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396025#discussion_r2028804641
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
+> @@ -85,7 +85,7 @@ buildPythonApplication rec {
+>      [
+>        (replaceVars ./0001-Use-wrapped-binaries-instead-of-Python-interpreter.patch {
+>          UKIFY = "${systemdForMkosi}/lib/systemd/ukify";
+> -        PYTHON_PEFILE = "${python3pefile}/bin/python3.12";
+> +        PYTHON_PEFILE = "${pythonWithPefile}/bin/python3.12";
 
-Reviewed-by: jfly <jfly@users.noreply.github.com>
+```suggestion
+        PYTHON_PEFILE = lib.getExe pythonWithPefile;
+```
+Would be accurate for different default Python version

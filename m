@@ -1,27 +1,17 @@
-From: "cafkafk" <cafkafk@users.noreply.github.com>
+From: "phip1611" <phip1611@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eza: minor clean up
-Date: Fri, 04 Apr 2025 07:59:24 +0000
-Message-ID: <395573.rc2028312283@nixpkgs.nixlore.dev>
-In-Reply-To: <395573.rc2027389336@nixpkgs.nixlore.dev>
-References: <395573@nixpkgs.nixlore.dev> <395573.rc2027389336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] limine: 9.2.1 -> 9.2.2
+Date: Fri, 04 Apr 2025 08:02:33 +0000
+Message-ID: <395866.r2742157559@nixpkgs.nixlore.dev>
+In-Reply-To: <395866@nixpkgs.nixlore.dev>
+References: <395866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395573#discussion_r2028312283
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395866#pullrequestreview-2742157559
+X-GitHub-Login: phip1611
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ez/eza/package.nix b/pkgs/by-name/ez/eza/package.nix
-> @@ -70,14 +70,14 @@ rustPlatform.buildRustPackage rec {
-> [...]
-> -    maintainers = with maintainers; [
-> +    maintainers = with lib.maintainers; [
->        cafkafk
->        _9glenda
->        sigmasquadron
->      ];
-> -    platforms = platforms.unix ++ platforms.windows;
-> +    platforms = with lib.platforms; unix ++ windows;
+Approved.
 
-This seems like a more complicated change than originally intended by this PR, perhaps you can open a separate PR that fixes this after the fact, so we don't end up overloading this?
+Reviewed-by: phip1611 <phip1611@users.noreply.github.com>

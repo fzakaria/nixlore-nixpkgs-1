@@ -1,15 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gosec: 2.22.2 -> 2.22.3
-Date: Fri, 04 Apr 2025 15:35:13 +0000
-Message-ID: <396043.merged.1743780913@nixpkgs.nixlore.dev>
-In-Reply-To: <396043@nixpkgs.nixlore.dev>
-References: <396043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bluespec: Fix wrong executable name for bsc
+Date: Fri, 04 Apr 2025 15:37:32 +0000
+Message-ID: <396049.rc2029048332@nixpkgs.nixlore.dev>
+In-Reply-To: <396049.patch.fd4d38d93153@nixpkgs.nixlore.dev>
+References: <396049@nixpkgs.nixlore.dev> <396049.patch.fd4d38d93153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396049#discussion_r2029048332
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as db28e75617f1c33ca1c1243f3f681f46012bd3f2.
+> diff --git a/pkgs/by-name/bl/bluespec/package.nix b/pkgs/by-name/bl/bluespec/package.nix
+> @@ -212,12 +214,16 @@ stdenv.mkDerivation rec {
+> [...]
+>    postFixup = ''
+>      # https://github.com/B-Lang-org/bsc/blob/65e3a87a17f6b9cf38cbb7b6ad7a4473f025c098/src/comp/bsc.hs#L1839
+> -    wrapProgram $out/bin/bsc --prefix PATH : ${
+> -      lib.makeBinPath (if stdenv.hostPlatform.isDarwin then [ cctools ] else [ targetPackages.stdenv.cc ])
+> -    }
+> +    # `/bin/bsc` is a bash script which the script name to call the binary in the `/bin/core` directory
+> +    # thus wrapping `/bin/bsc` messes up the scriptname detection in it.
+> +    wrapProgram $out/bin/core/bsc \
+
+In $out/bin there should be no directories in the first place 😓

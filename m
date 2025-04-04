@@ -1,36 +1,48 @@
 From: "jolheiser" <git@jolheiser.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add jolheiser
-Date: Fri, 04 Apr 2025 16:21:29 +0000
-Message-ID: <396070.patch.eafe219c06de@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] git-pr: update package license and output, add jolheiser to maintainers
+Date: Fri, 04 Apr 2025 16:21:30 +0000
+Message-ID: <396070.patch.74b6c3d3854e@nixpkgs.nixlore.dev>
 In-Reply-To: <396070@nixpkgs.nixlore.dev>
 References: <396070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396070/commits/eafe219c06deed702d875e4ba45c286020cacbab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396070/commits/74b6c3d3854eaa8b5b3a70a96c55374cc54f5060
 X-GitHub-Login: jolheiser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The license has always been MIT, this commit just updates the meta to reflect that.
+
+There is also a web output that is now renamed similarly to the ssh binary.
+
 Signed-off-by: jolheiser <git@jolheiser.com>
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/gi/git-pr/package.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 014ac42e06cd..e1f79ce2369f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11706,6 +11706,12 @@
-     name = "Johan Larsson";
-     keys = [ { fingerprint = "F0D6 BDE7 C7D1 6B3F 7883  73E7 2A41 C0FE DD6F F540"; } ];
+diff --git a/pkgs/by-name/gi/git-pr/package.nix b/pkgs/by-name/gi/git-pr/package.nix
+index eb7b97817832..abfd057f27a8 100644
+--- a/pkgs/by-name/gi/git-pr/package.nix
++++ b/pkgs/by-name/gi/git-pr/package.nix
+@@ -19,13 +19,17 @@ buildGoModule rec {
+ 
+   postInstall = ''
+     mv $out/bin/ssh $out/bin/git-ssh
++    mv $out/bin/web $out/bin/git-web
+   '';
+ 
+   meta = {
+     homepage = "https://pr.pico.sh";
+     description = "Simple git collaboration tool";
+-    license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ sigmanificient ];
+-    mainProgram = "git-pr";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
++      sigmanificient
++      jolheiser
++    ];
++    mainProgram = "git-ssh";
    };
-+  jolheiser = {
-+    email = "nixpkgs@jolheiser.com";
-+    github = "jolheiser";
-+    githubId = 42128690;
-+    name = "John Olheiser";
-+  };
-   jonaenz = {
-     name = "Jona Enzinger";
-     email = "5xt3zyy5l@mozmail.com";
+ }

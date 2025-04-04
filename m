@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Discussion about the use of `sudo` and `--use-remote-sudo` with `nixos-rebuild` (`switch`)
-Date: Fri, 04 Apr 2025 01:03:21 +0000
-Message-ID: <381814.c2777312116@nixpkgs.nixlore.dev>
-In-Reply-To: <381814@nixpkgs.nixlore.dev>
-References: <381814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/pocket-id: init, pocket-id: init at 0.45.0
+Date: Fri, 04 Apr 2025 18:04:42 +0000
+Message-ID: <381867.c2779435008@nixpkgs.nixlore.dev>
+In-Reply-To: <381867@nixpkgs.nixlore.dev>
+References: <381867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/381814#issuecomment-2777312116
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/381867#issuecomment-2779435008
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elbasel42: I don't know what you're asking. There are relevant links on the original issue post pointing to some scattered discussions about `--use-remote-sudo`.
+Change lgtm, and `.#nixosTests.pocket-id` works fine :)

@@ -1,69 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-update: 1.10.0 -> 1.11.0
-Date: Fri, 04 Apr 2025 14:25:40 +0000
-Message-ID: <396045.c2778887339@nixpkgs.nixlore.dev>
-In-Reply-To: <396045@nixpkgs.nixlore.dev>
-References: <396045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
+Date: Fri, 04 Apr 2025 14:26:35 +0000
+Message-ID: <395991.r2743189124@nixpkgs.nixlore.dev>
+In-Reply-To: <395991@nixpkgs.nixlore.dev>
+References: <395991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396045#issuecomment-2778887339
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#pullrequestreview-2743189124
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm on my mobile, so I can't run nixpkgs-review, but this looks like an improvement to me.
 
-Command: `nixpkgs-review pr 396045`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- chirpstack-concentratord
-- gcalcli
-- gcalcli.dist
-- kcl
-- nix-update
-- nix-update.dist
-- sus-compiler
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- chirpstack-concentratord
-- gcalcli
-- gcalcli.dist
-- kcl
-- nix-update
-- nix-update.dist
-- sus-compiler
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- gcalcli
-- gcalcli.dist
-- kcl
-- nix-update
-- nix-update.dist
-- sus-compiler
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- gcalcli
-- gcalcli.dist
-- kcl
-- nix-update
-- nix-update.dist
-- sus-compiler
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] libargs: 6.4.6 -> 6.4.7
-Date: Fri, 04 Apr 2025 07:52:27 +0000
-Message-ID: <395957.patch.697e6157d3f4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zsync2: fix build
+Date: Fri, 04 Apr 2025 07:52:28 +0000
+Message-ID: <395957.patch.861dd08ccf92@nixpkgs.nixlore.dev>
 In-Reply-To: <395957@nixpkgs.nixlore.dev>
 References: <395957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395957/commits/697e6157d3f4d8a90a1bd5c44072941aab0dd04f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395957/commits/861dd08ccf92e80bd91a67dace55c6b6301485d5
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libargs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/zs/zsync2/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/by-name/li/libargs/package.nix b/pkgs/by-name/li/libargs/package.nix
-index a6841f541bf7..584aa6df8b28 100644
---- a/pkgs/by-name/li/libargs/package.nix
-+++ b/pkgs/by-name/li/libargs/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/by-name/zs/zsync2/package.nix b/pkgs/by-name/zs/zsync2/package.nix
+index 70a204eafab6..c39eee9baa76 100644
+--- a/pkgs/by-name/zs/zsync2/package.nix
++++ b/pkgs/by-name/zs/zsync2/package.nix
+@@ -53,6 +53,8 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "USE_SYSTEM_ARGS" true)
+   ];
  
- stdenv.mkDerivation rec {
-   pname = "args";
--  version = "6.4.6";
-+  version = "6.4.7";
- 
-   src = fetchFromGitHub {
-     owner = "Taywee";
-     repo = "args";
-     rev = version;
--    sha256 = "sha256-2gH3h3QAl0+XVULt/fR2UUGKNIxTUmnRRdxPOFdpVy4=";
-+    sha256 = "sha256-IQzhbXl1CfEV164EjulKrOUdCTZNZAFgVyzxk4rTNlU=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
++
+   meta = {
+     description = "Rewrite of the advanced file download/sync tool zsync";
+     homepage = "https://github.com/AppImageCommunity/zsync2";

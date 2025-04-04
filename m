@@ -1,32 +1,32 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python313Packages.python-cinderclient: fix src pname
-Date: Fri, 04 Apr 2025 12:20:58 +0000
-Message-ID: <396017.patch.0b5aa8ea5c66@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python313Packages.python-keystoneclient: fix src pname
+Date: Fri, 04 Apr 2025 12:20:59 +0000
+Message-ID: <396017.patch.adaa21c49ff5@nixpkgs.nixlore.dev>
 In-Reply-To: <396017@nixpkgs.nixlore.dev>
 References: <396017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396017/commits/0b5aa8ea5c662dda10417f6f0eefdd7e1be5cfe4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396017/commits/adaa21c49ff52787ced679fc4002388694795622
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/python-cinderclient/default.nix | 3 ++-
+ .../python-modules/python-keystoneclient/default.nix           | 3 ++-
  1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/python-cinderclient/default.nix b/pkgs/development/python-modules/python-cinderclient/default.nix
-index ad3499a8b94d..216f5914e788 100644
---- a/pkgs/development/python-modules/python-cinderclient/default.nix
-+++ b/pkgs/development/python-modules/python-cinderclient/default.nix
-@@ -29,7 +29,8 @@ buildPythonPackage rec {
-   disabled = pythonOlder "3.9";
+diff --git a/pkgs/development/python-modules/python-keystoneclient/default.nix b/pkgs/development/python-modules/python-keystoneclient/default.nix
+index cdb63735998e..0ea5c5a15acc 100644
+--- a/pkgs/development/python-modules/python-keystoneclient/default.nix
++++ b/pkgs/development/python-modules/python-keystoneclient/default.nix
+@@ -23,7 +23,8 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.8";
  
    src = fetchPypi {
 -    inherit pname version;
-+    pname = "python_cinderclient";
++    pname = "python_keystoneclient";
 +    inherit version;
-     hash = "sha256-GMRQHlSWd5hNhbCxD9B0770mXjCt0qeW0oF2BVqNfc8=";
+     hash = "sha256-ch3irsdxAHY4nGdO4ntnEul9hsfg/0h7C0QJyPzuEOc=";
    };
  

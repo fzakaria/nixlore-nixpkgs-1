@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] koji: 2.2.0 -> 3.2.0
-Date: Fri, 04 Apr 2025 21:20:19 +0000
-Message-ID: <395704.merged.1743801619@nixpkgs.nixlore.dev>
-In-Reply-To: <395704@nixpkgs.nixlore.dev>
-References: <395704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mailsuite: 1.9.20 -> 1.10.0
+Date: Fri, 04 Apr 2025 21:23:35 +0000
+Message-ID: <395824.r2744130095@nixpkgs.nixlore.dev>
+In-Reply-To: <395824@nixpkgs.nixlore.dev>
+References: <395824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395704
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395824#pullrequestreview-2744130095
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58d18fe1397583f7ca4c5a5900d73cc5deb4306f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

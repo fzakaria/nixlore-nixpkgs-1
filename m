@@ -1,30 +1,35 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python313Packages.mitmproxy: relax h2 version constraint
-Date: Fri, 04 Apr 2025 15:40:49 +0000
-Message-ID: <396065.patch.fa3bc563c86d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] Revert "mailman: remove passlib constraint"
+Date: Fri, 04 Apr 2025 15:40:50 +0000
+Message-ID: <396065.patch.8924a0565162@nixpkgs.nixlore.dev>
 In-Reply-To: <396065@nixpkgs.nixlore.dev>
 References: <396065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396065/commits/fa3bc563c86d85aabcac79a149958623e34953ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396065/commits/8924a056516219d7100ac0f76bd6a79857271e0c
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This reverts commit 0c1b9474d86bbca1fad0ce7288115b6547aaaf9e.
 ---
- pkgs/development/python-modules/mitmproxy/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/servers/mail/mailman/package.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 0b24d3e1a41b..cc2a56ea2544 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -51,6 +51,7 @@ buildPythonPackage rec {
-   };
+diff --git a/pkgs/servers/mail/mailman/package.nix b/pkgs/servers/mail/mailman/package.nix
+index 6e0df870b378..cb5dc354cf74 100644
+--- a/pkgs/servers/mail/mailman/package.nix
++++ b/pkgs/servers/mail/mailman/package.nix
+@@ -26,11 +26,6 @@ buildPythonPackage rec {
+     setuptools
+   ];
  
-   pythonRelaxDeps = [
-+    "h2"
-     "passlib"
-     "protobuf"
-     "pyparsing"
+-  pythonRemoveDeps = [
+-    # distinfo renamed to libpass
+-    "passlib"
+-  ];
+-
+   dependencies = with python3.pkgs; [
+     aiosmtpd
+     alembic

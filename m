@@ -1,15 +1,20 @@
-From: "daniel-fahey" <daniel-fahey@users.noreply.github.com>
+From: "harvidsen" <harvidsen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-bridge: 3.18.0 -> 3.19.0
-Date: Fri, 04 Apr 2025 10:29:12 +0000
-Message-ID: <395176.closed.1743762552@nixpkgs.nixlore.dev>
-In-Reply-To: <395176@nixpkgs.nixlore.dev>
-References: <395176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deltalake: 0.20.1 -> 0.25.5
+Date: Fri, 04 Apr 2025 10:32:31 +0000
+Message-ID: <395174.c2778264982@nixpkgs.nixlore.dev>
+In-Reply-To: <395174@nixpkgs.nixlore.dev>
+References: <395174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395176
-X-GitHub-Login: daniel-fahey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395174#issuecomment-2778264982
+X-GitHub-Login: harvidsen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm getting
+```
+       > Checking runtime dependencies for deltalake-0.25.4-cp39-abi3-linux_x86_64.whl
+       >   - pyarrow<19,>=16 not satisfied by version 19.0.1
+```
+perhaps we can relaxdeps for pyarrow?

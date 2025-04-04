@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "niklasbeinghaus" <niklasbeinghaus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libsfdo: 0.1.3 -> 0.1.4
-Date: Fri, 04 Apr 2025 13:22:05 +0000
-Message-ID: <396027.patch.6ce0214b71e3@nixpkgs.nixlore.dev>
-In-Reply-To: <396027@nixpkgs.nixlore.dev>
-References: <396027@nixpkgs.nixlore.dev>
+Subject: Package request: Headlamp
+Date: Fri, 04 Apr 2025 13:23:16 +0000
+Message-ID: <396028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396027/commits/6ce0214b71e3ee33a095da15492d058412eb4b76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396028
+X-GitHub-Login: niklasbeinghaus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsfdo/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the package
 
-diff --git a/pkgs/by-name/li/libsfdo/package.nix b/pkgs/by-name/li/libsfdo/package.nix
-index 2095b8a4efce..650bf2778629 100644
---- a/pkgs/by-name/li/libsfdo/package.nix
-+++ b/pkgs/by-name/li/libsfdo/package.nix
-@@ -10,14 +10,14 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libsfdo";
--  version = "0.1.3";
-+  version = "0.1.4";
- 
-   src = fetchFromGitLab {
-     domain = "gitlab.freedesktop.org";
-     owner = "vyivel";
-     repo = "libsfdo";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-9jCfCIB07mmJ6aWQHvXaxYhEMNikUw/W1xrpmh6FKbo=";
-+    hash = "sha256-xT1pKKElwKSd43XTKuBY+9rogquV1IAAYgWV5lEpAHk=";
-   };
- 
-   strictDeps = true;
+Headlamp is a user-friendly Kubernetes UI focused on extensibility.
+
+### Upstream homepage
+
+https://headlamp.dev/
+
+### Source URL
+
+https://github.com/headlamp-k8s/headlamp
+
+### License
+
+Apache 2.0
+
+### Platforms
+
+aarch64-darwin, x86_64-linux, aarch64-linux, x86_64-darwin
+
+### Additional context
+
+_No response_
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### For this package's maintainers:
+
+
+Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/396028

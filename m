@@ -1,67 +1,35 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman: 5.4.1 -> 5.5.1
-Date: Fri, 04 Apr 2025 14:24:34 +0000
-Message-ID: <395569.c2778884120@nixpkgs.nixlore.dev>
-In-Reply-To: <395569@nixpkgs.nixlore.dev>
-References: <395569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2024-09-23 -> 0-unstable-2024-12-12
+Date: Fri, 04 Apr 2025 14:24:53 +0000
+Message-ID: <395804.rc2028912977@nixpkgs.nixlore.dev>
+In-Reply-To: <395804.patch.08c74d53e482@nixpkgs.nixlore.dev>
+References: <395804@nixpkgs.nixlore.dev> <395804.patch.08c74d53e482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395569#issuecomment-2778884120
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395804#discussion_r2028912977
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/do/dokieli/package.nix b/pkgs/by-name/do/dokieli/package.nix
+> @@ -1,37 +1,46 @@
+> [...]
+> +    hash = "sha256-CzSyQVyeJVOP8NCsa7ST3atG87V1KPSBzTRi0brMFYw=";
+>    };
+>  
+>    offlineCache = fetchYarnDeps {
+> -    yarnLock = src + "/yarn.lock";
+> -    hash = "sha256-TEXCCLFhpwHZJ8zRGsC7J6EwNaFpIi+CZ3L5uilebK4=";
+> +    yarnLock = "${finalAttrs.src}/yarn.lock";
+> +    hash = "sha256-bw5HszcHZ60qgYgm4qfhZEYXjJAQ2DXhWU0Reqb9VpQ=";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Try setting the hash to this:
 
-Command: `nixpkgs-review pr 395569`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- ansible-navigator
-- ansible-navigator.dist
-- apx
-- apx-gui
-- out-of-tree
-- podman
-- podman.man
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- ansible-navigator
-- ansible-navigator.dist
-- apx
-- apx-gui
-- out-of-tree
-- podman
-- podman.man
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- ansible-navigator
-- ansible-navigator.dist
-- out-of-tree
-- podman
-- podman.man
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- ansible-navigator
-- ansible-navigator.dist
-- out-of-tree
-- podman
-- podman.man
+```suggestion
+    hash =
+      if stdenv.hostPlatform.isDarwin then
+        "sha256-bw5HszcHZ60qgYgm4qfhZEYXjJAQ2DXhWU0Reqb9VpQ="
+      else
+        "sha256-rwHBDBWZe4cdTyL7lNkB4nlpd5MWzbTU6kzdLBWcq0M=";
+```

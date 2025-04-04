@@ -1,12 +1,12 @@
 From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] docker_28: init at 28.0.4
-Date: Fri, 04 Apr 2025 14:59:00 +0000
-Message-ID: <395992.c2778984272@nixpkgs.nixlore.dev>
-In-Reply-To: <395992@nixpkgs.nixlore.dev>
-References: <395992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] docker_25: 25.0.6 -> 25.0.8
+Date: Fri, 04 Apr 2025 14:59:38 +0000
+Message-ID: <395994.c2778985992@nixpkgs.nixlore.dev>
+In-Reply-To: <395994@nixpkgs.nixlore.dev>
+References: <395994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395992#issuecomment-2778984272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395994#issuecomment-2778985992
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

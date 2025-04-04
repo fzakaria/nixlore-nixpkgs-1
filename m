@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal-desktop: Excessive "A message from <yourself> couldn't be delivered"
-Date: Fri, 04 Apr 2025 08:49:19 +0000
-Message-ID: <395815.c2777978366@nixpkgs.nixlore.dev>
-In-Reply-To: <395815@nixpkgs.nixlore.dev>
-References: <395815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shipwright: 8.0.6 -> 9.0.2, update darwin dependencies and use applyPatches, include git build details, fix dev builds
+Date: Fri, 04 Apr 2025 08:59:50 +0000
+Message-ID: <395867.c2778001531@nixpkgs.nixlore.dev>
+In-Reply-To: <395867@nixpkgs.nixlore.dev>
+References: <395867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395815#issuecomment-2777978366
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395867#issuecomment-2778001531
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't test it right now on Linux because I am waiting for https://www.phoronix.com/news/KDE-Plasma-6.3.4-Fixes-Crashes
+@qubitnano Thanks for this, will send out a patch for Darwin shortly 💯

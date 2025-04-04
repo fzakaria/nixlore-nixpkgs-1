@@ -1,44 +1,59 @@
 From: "Sophie Taylor" <sophie@spacekitteh.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/opentelemetry-collector: use systemd service script option
-Date: Fri, 04 Apr 2025 04:25:56 +0000
-Message-ID: <395925.patch.f25993b981bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/opentelemetry-collector:Add script options
+Date: Fri, 04 Apr 2025 04:25:57 +0000
+Message-ID: <395925.patch.5003d96fb5ed@nixpkgs.nixlore.dev>
 In-Reply-To: <395925@nixpkgs.nixlore.dev>
 References: <395925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395925/commits/f25993b981bb88b04f1e71bb870d9944f5c4f1c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395925/commits/5003d96fb5ed94e6e252ba4f986c34877404bcd6
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/monitoring/opentelemetry-collector.nix        | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../monitoring/opentelemetry-collector.nix    | 29 +++++++++----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
 diff --git a/nixos/modules/services/monitoring/opentelemetry-collector.nix b/nixos/modules/services/monitoring/opentelemetry-collector.nix
-index 125dec00b6cf..e39b08056d71 100644
+index e39b08056d71..d0ebd3dae09c 100644
 --- a/nixos/modules/services/monitoring/opentelemetry-collector.nix
 +++ b/nixos/modules/services/monitoring/opentelemetry-collector.nix
-@@ -60,8 +60,7 @@ in
-     systemd.services.opentelemetry-collector = {
-       description = "Opentelemetry Collector Service Daemon";
-       wantedBy = [ "multi-user.target" ];
--
--      serviceConfig =
-+      script =
-         let
-           conf =
-             if cfg.configFile == null then
-@@ -69,8 +68,10 @@ in
+@@ -68,22 +68,21 @@ in
              else
                cfg.configFile;
          in
-+          "${getExe opentelemetry-collector} --config=file:${conf}";
-+
-+      serviceConfig =
-         {
--          ExecStart = "${getExe opentelemetry-collector} --config=file:${conf}";
-           DynamicUser = true;
-           Restart = "always";
-           ProtectSystem = "full";
+-          "${getExe opentelemetry-collector} --config=file:${conf}";
++          "${getExe opentelemetry-collector} --config=file:${conf} $1";
+ 
+-      serviceConfig =
+-        {
+-          DynamicUser = true;
+-          Restart = "always";
+-          ProtectSystem = "full";
+-          DevicePolicy = "closed";
+-          NoNewPrivileges = true;
+-          WorkingDirectory = "%S/opentelemetry-collector";
+-          StateDirectory = "opentelemetry-collector";
+-          SupplementaryGroups = [
+-            # allow to read the systemd journal for opentelemetry-collector
+-            "systemd-journal"
+-          ];
+-        };
++      serviceConfig = {
++        DynamicUser = true;
++        Restart = "always";
++        ProtectSystem = "full";
++        DevicePolicy = "closed";
++        NoNewPrivileges = true;
++        WorkingDirectory = "%S/opentelemetry-collector";
++        StateDirectory = "opentelemetry-collector";
++        SupplementaryGroups = [
++          # allow to read the systemd journal for opentelemetry-collector
++          "systemd-journal"
++        ];
++      };
+     };
+   };
+ }

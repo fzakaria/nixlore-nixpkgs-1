@@ -1,31 +1,41 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "dblsaiko" <dblsaiko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nextcloud31Packages.apps.memories: package by hand to remove pre-compiled binaries; nextcloud31Packages.apps.recognize: more cleanup
-Date: Fri, 04 Apr 2025 10:08:17 +0000
-Message-ID: <388067.rc2028520776@nixpkgs.nixlore.dev>
-In-Reply-To: <388067.rc2028187301@nixpkgs.nixlore.dev>
-References: <388067@nixpkgs.nixlore.dev> <388067.rc2028187301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
+Date: Fri, 04 Apr 2025 10:27:14 +0000
+Message-ID: <388463.rc2028552067@nixpkgs.nixlore.dev>
+In-Reply-To: <388463.rc2023777147@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev> <388463.rc2023777147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388067#discussion_r2028520776
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#discussion_r2028552067
+X-GitHub-Login: dblsaiko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/apps/memories-paths.diff b/pkgs/servers/nextcloud/packages/apps/memories-paths.diff
-> @@ -0,0 +1,31 @@
+> diff --git a/nixos/modules/services/mail/dovecot.nix b/nixos/modules/services/mail/dovecot.nix
+> @@ -272,22 +198,131 @@ let
 > [...]
-> +@@ -154,6 +161,12 @@ public static function get(string $key, mixed $default = null): mixed
-> +      */
-> +     public static function set(string $key, mixed $value): void
-> +     {
-> ++        // Ignore those paths and always use the nix paths.
-> ++        // We cannot return a proper error message except a 500 here without changing the code to much.
-> ++        if (in_array($key, array("memories.exiftool", "memories.vod.ffmpeg", "memories.vod.ffprobe", "memories.vod.path"))) {
-> ++            return;
+> +      default =
+> +        if versionAtLeast (lib.versions.majorMinor cfg.package.version) "2.4" then
+> +          cfg.package.version
+> +        else
+> +          null;
+> +      type = with lib.types; nullOr str;
+> +      description = "Dovecot storage file format version, uses the same versioning as Dovecot.";
+> +    };
 
-There is a small popup
+It's not. You should exclusively read from cfg.settings regardless when generating the config file and you need to handle what happens when they are set in cfg.settings anyway.
 
-![image](https://github.com/user-attachments/assets/18a862f8-8a6d-48c1-a818-0da3f1fc902f)
+```nix
+let
+  configVersion = cfg.settings.dovecot_config_version or null;
+  storageVersion = cfg.settings.dovecot_storage_version or null;
+  remainingSettings = builtins.removeAttrs cfg.settings ["dovecot_config_version" "dovecot_storage_version"];
+in ''
+  ${optionalString (configVersion != null) (formatKeyValue "" "dovecot_config_version" configVersion)}
+  ${optionalString (storageVersion != null) (formatKeyValue "" "dovecot_storage_version" storageVersion)}
+  ${toDoveConf remainingSettings}
+''
+```
 
-I don't thing the popup will show if you just do return. And it only logs a message when you do an edit in the settings, which is almost never.
+You don't have to put dovecot_storage_version at the top anyway, it can just be sorted normally, so this would just be down to dovecot_config_version.

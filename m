@@ -1,12 +1,12 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python312Packages.mypy-boto3-chime-sdk-voice: 1.37.0 -> 1.37.27
-Date: Fri, 04 Apr 2025 16:22:07 +0000
-Message-ID: <396072.patch.895df12b3fcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python312Packages.mypy-boto3-opensearch: 1.37.0 -> 1.37.27
+Date: Fri, 04 Apr 2025 16:22:08 +0000
+Message-ID: <396072.patch.ff43a052bc34@nixpkgs.nixlore.dev>
 In-Reply-To: <396072@nixpkgs.nixlore.dev>
 References: <396072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396072/commits/895df12b3fcbc96ed756ad9577813344a1c87afb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396072/commits/ff43a052bc34d339405a7d08d033eb0c7168b967
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mypy-boto3/default.nix b/pkgs/development/python-modules/mypy-boto3/default.nix
-index 5195b54bc1e5..a4541aee42f8 100644
+index a4541aee42f8..49ea86bfbb56 100644
 --- a/pkgs/development/python-modules/mypy-boto3/default.nix
 +++ b/pkgs/development/python-modules/mypy-boto3/default.nix
-@@ -206,8 +206,8 @@ rec {
-       "sha256-c7p/kch9H2Skn48ue8emfMkt5+mTmLZWEeuAuAhvX0w=";
+@@ -970,8 +970,8 @@ rec {
+       "sha256-L+XFhueTb9fq32oyVVbysBMXgds1UlXryqRwiDOI+Io=";
  
-   mypy-boto3-chime-sdk-voice =
--    buildMypyBoto3Package "chime-sdk-voice" "1.37.0"
--      "sha256-FINgDMmIhMn5M/qVGE3rzZJZEU121rDXNQYa39veAYk=";
-+    buildMypyBoto3Package "chime-sdk-voice" "1.37.27"
-+      "sha256-j7HoSHz0ZBmVBruvlMNFfYMgGrYYvKSPVy/NoGXsE70=";
+   mypy-boto3-opensearch =
+-    buildMypyBoto3Package "opensearch" "1.37.0"
+-      "sha256-i+EBCV4AIOaSam0MYrtnqD+BPvr5CraDzOownJ18VmI=";
++    buildMypyBoto3Package "opensearch" "1.37.27"
++      "sha256-I6WTuWXwC7c8LcRUTKn2VRNntm5DYmxnT8NEjha0LGA=";
  
-   mypy-boto3-cleanrooms =
-     buildMypyBoto3Package "cleanrooms" "1.37.25"
+   mypy-boto3-opensearchserverless =
+     buildMypyBoto3Package "opensearchserverless" "1.37.0"

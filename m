@@ -1,28 +1,30 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re-isearch: unstable-2022-03-24 -> 2.20220925.4.0a-unstable-2025-03-16
-Date: Fri, 04 Apr 2025 13:42:42 +0000
-Message-ID: <393952.rc2028841148@nixpkgs.nixlore.dev>
-In-Reply-To: <393952.rc2024520658@nixpkgs.nixlore.dev>
-References: <393952@nixpkgs.nixlore.dev> <393952.rc2024520658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ergogen: init at 4.1.0
+Date: Fri, 04 Apr 2025 15:56:17 +0000
+Message-ID: <393730.rc2029076208@nixpkgs.nixlore.dev>
+In-Reply-To: <393730.patch.4f5e15251434@nixpkgs.nixlore.dev>
+References: <393730@nixpkgs.nixlore.dev> <393730.patch.4f5e15251434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393952#discussion_r2028841148
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393730#discussion_r2029076208
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/re-isearch/package.nix b/pkgs/by-name/re/re-isearch/package.nix
-> @@ -7,14 +7,14 @@
->    libnsl,
->  }:
->  
-> -stdenv.mkDerivation {
-> +stdenv.mkDerivation (finalAttr: {
->    pname = "re-Isearch";
-> -  version = "unstable-2022-03-24";
-> +  version = "unstable-2025-03-16";
+> diff --git a/pkgs/by-name/er/ergogen/package.nix b/pkgs/by-name/er/ergogen/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +  makeCacheWritable = true;
+> +  dontNpmBuild = true;
+> +  npmPackFlags = [ "--ignore-scripts" ];
+> +  NODE_OPTIONS = "--openssl-legacy-provider";
+> +
+> +  meta = {
+> +    description = "Ergonomic keyboard layout generator.";
+> +    homepage = "https://ergogen.xyz";
 
-> Why are we adding that?
-
-https://github.com/NixOS/nixpkgs/blob/4676dc850d54f85657ac93c2680f7af9e82699d5/pkgs/README.md#versioning
+```suggestion
+    homepage = "https://ergogen.xyz";
+    mainProgram = "ergogen";
+```

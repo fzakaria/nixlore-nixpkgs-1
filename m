@@ -1,55 +1,39 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bzflag: Move to by-name
-Date: Fri, 04 Apr 2025 22:49:53 +0000
-Message-ID: <395192.c2779864952@nixpkgs.nixlore.dev>
-In-Reply-To: <395192@nixpkgs.nixlore.dev>
-References: <395192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sh4d0wup: init at 0.11.0
+Date: Fri, 04 Apr 2025 23:53:15 +0000
+Message-ID: <395433.rc2029558958@nixpkgs.nixlore.dev>
+In-Reply-To: <395433.rc2029286580@nixpkgs.nixlore.dev>
+References: <395433@nixpkgs.nixlore.dev> <395433.rc2029286580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395192#issuecomment-2779864952
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395433#discussion_r2029558958
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will it still pickup Carbon and Coreservices in the Darwin SDK?
+> diff --git a/pkgs/by-name/sh/sh4d0wup/package.nix b/pkgs/by-name/sh/sh4d0wup/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  rustc,
+> +  sequoia-sq,
+> +  shared-mime-info,
+> +  xz, # for liblzma
+> +  zstd,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
 
-________________________________
-From: Weijia Wang ***@***.***>
-Sent: Friday, April 4, 2025 4:56:36 PM
-To: NixOS/nixpkgs ***@***.***>
-Cc: guylamar2006 ***@***.***>; Author ***@***.***>
-Subject: Re: [NixOS/nixpkgs] bzflag: Move to by-name (PR #395192)
+```nix
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "sh4d0wup";
+  version = "0.11.0";
 
-nixpkgs-review result
-
-Generated using nixpkgs-review<https://github.com/Mic92/nixpkgs-review>.
-
-Command: nixpkgs-review pr 395192
-
-________________________________
-aarch64-darwin
-✅ 1 package built:
-
-  *   bzflag
-
-—
-Reply to this email directly, view it on GitHub<https://github.com/NixOS/nixpkgs/pull/395192#issuecomment-2779793816>, or unsubscribe<https://github.com/notifications/unsubscribe-auth/ABCYCOEAI2GSDVR26RH3KCL2X35ZJAVCNFSM6AAAAAB2HB7AMSVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDONZZG44TGOBRGY>.
-You are receiving this because you authored the thread.Message ID: ***@***.***>
-
-[wegank]wegank left a comment (NixOS/nixpkgs#395192)<https://github.com/NixOS/nixpkgs/pull/395192#issuecomment-2779793816>
-nixpkgs-review result
-
-Generated using nixpkgs-review<https://github.com/Mic92/nixpkgs-review>.
-
-Command: nixpkgs-review pr 395192
-
-________________________________
-aarch64-darwin
-✅ 1 package built:
-
-  *   bzflag
-
-—
-Reply to this email directly, view it on GitHub<https://github.com/NixOS/nixpkgs/pull/395192#issuecomment-2779793816>, or unsubscribe<https://github.com/notifications/unsubscribe-auth/ABCYCOEAI2GSDVR26RH3KCL2X35ZJAVCNFSM6AAAAAB2HB7AMSVHI2DSMVQWIX3LMV43OSLTON2WKQ3PNVWWK3TUHMZDONZZG44TGOBRGY>.
-You are receiving this because you authored the thread.Message ID: ***@***.***>
+  src = fetchFromGitHub {
+    owner = "kpcyrd";
+    repo = "sh4d0wup";
+    tag = "v${finalAttrs.version}";
+    hash = "sha256-gzkh+JYwuYvdNljB6agEVd7WxqJ5lI3sseY3BlkLmXs=";
+  };
+})
+```

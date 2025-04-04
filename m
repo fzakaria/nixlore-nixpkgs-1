@@ -1,45 +1,73 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ltris: 1.2.8 -> 2.0.3; adopt
-Date: Fri, 04 Apr 2025 18:41:38 +0000
-Message-ID: <396087@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ltris: 1.2.8 -> 2.0.3
+Date: Fri, 04 Apr 2025 18:41:39 +0000
+Message-ID: <396087.patch.937f87321865@nixpkgs.nixlore.dev>
+In-Reply-To: <396087@nixpkgs.nixlore.dev>
+References: <396087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396087/commits/937f873218656658eea12162c926c0cd4e926dfa
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lt/ltris/package.nix | 26 +++++++++++++++-----------
+ 1 file changed, 15 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396087
-base-commit: dda88ef7866925e0c4c3f66224c22332eae5b6fb
+diff --git a/pkgs/by-name/lt/ltris/package.nix b/pkgs/by-name/lt/ltris/package.nix
+index 8e0f4ba3cd5f..6ff26d57b6c5 100644
+--- a/pkgs/by-name/lt/ltris/package.nix
++++ b/pkgs/by-name/lt/ltris/package.nix
+@@ -1,24 +1,28 @@
+ {
+   lib,
+-  SDL,
+-  SDL_mixer,
++  sdl2-compat,
++  SDL2_mixer,
++  SDL2_image,
++  SDL2_ttf,
+   directoryListingUpdater,
+   fetchurl,
+   stdenv,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+-  pname = "lgames-ltris";
+-  version = "1.2.8";
++  pname = "ltris";
++  version = "2.0.3";
+ 
+   src = fetchurl {
+-    url = "mirror://sourceforge/lgames/ltris-${finalAttrs.version}.tar.gz";
+-    hash = "sha256-2e5haaU2pqkBk82qiF/3HQgSBVPHP09UwW+TQqpGUqA=";
++    url = "mirror://sourceforge/lgames/ltris2-${finalAttrs.version}.tar.gz";
++    hash = "sha256-+w8WTASYj/AWcBg9W3dmZ0cyCmlZNhDZ0l/WwhRfJRk=";
+   };
+ 
+   buildInputs = [
+-    SDL
+-    SDL_mixer
++    sdl2-compat
++    SDL2_mixer
++    SDL2_image
++    SDL2_ttf
+   ];
+ 
+   hardeningDisable = [ "format" ];
+@@ -32,10 +36,10 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     homepage = "https://lgames.sourceforge.io/LTris/";
+     description = "Tetris clone from the LGames series";
+-    license = with lib.licenses; [ gpl2Plus ];
+-    mainProgram = "ltris";
++    license = with lib.licenses; [ gpl3Plus ];
++    mainProgram = "ltris2";
+     maintainers = with lib.maintainers; [ ];
+-    inherit (SDL.meta) platforms;
++    platforms = lib.platforms.all;
+     broken = stdenv.hostPlatform.isDarwin;
+   };
+ })

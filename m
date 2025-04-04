@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] weaviate: 1.29.1 -> 1.30.1
-Date: Fri, 04 Apr 2025 05:23:14 +0000
-Message-ID: <395934.patch.e88a9b669c25@nixpkgs.nixlore.dev>
-In-Reply-To: <395934@nixpkgs.nixlore.dev>
-References: <395934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bird2: 2.16.1 -> 2.17
+Date: Fri, 04 Apr 2025 05:23:25 +0000
+Message-ID: <395931.c2777587851@nixpkgs.nixlore.dev>
+In-Reply-To: <395931@nixpkgs.nixlore.dev>
+References: <395931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395934/commits/e88a9b669c25bcebce56cb666d9e78566dee4c70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395931#issuecomment-2777587851
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/we/weaviate/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/we/weaviate/package.nix b/pkgs/by-name/we/weaviate/package.nix
-index ef0e55faacb4..587798733f30 100644
---- a/pkgs/by-name/we/weaviate/package.nix
-+++ b/pkgs/by-name/we/weaviate/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "weaviate";
--  version = "1.29.1";
-+  version = "1.30.1";
- 
-   src = fetchFromGitHub {
-     owner = "weaviate";
-     repo = "weaviate";
-     rev = "v${version}";
--    hash = "sha256-Akg0iY5M3X6ztKxhNEkhi03VnbNpNW7/Vcbv2KB6X54=";
-+    hash = "sha256-Rxi21DifRnOzUgPO3U74LMQ/27NwvYzcj3INplTT1j4=";
-   };
- 
--  vendorHash = "sha256-U2ean49ESKmcQ3fTtd6y9MwfWPr6tolvgioyKbQsBmU=";
-+  vendorHash = "sha256-jXfVPdORMBOAl3Od3GknGo7Qtfb4H3RqGYdI6Jx1/5I=";
- 
-   subPackages = [ "cmd/weaviate-server" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395931`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bird2
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bird2

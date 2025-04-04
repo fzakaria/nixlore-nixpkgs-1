@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: stuntrally
-Date: Fri, 04 Apr 2025 08:14:02 +0000
-Message-ID: <395951.c2777896974@nixpkgs.nixlore.dev>
-In-Reply-To: <395951@nixpkgs.nixlore.dev>
-References: <395951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dokieli: 0-unstable-2024-09-23 -> 0-unstable-2024-12-12
+Date: Fri, 04 Apr 2025 08:22:01 +0000
+Message-ID: <395804.c2777914648@nixpkgs.nixlore.dev>
+In-Reply-To: <395804@nixpkgs.nixlore.dev>
+References: <395804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395951#issuecomment-2777896974
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395804#issuecomment-2777914648
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/395959
+No, since it's an update we need to use the format `pkgs-name: from -> to`

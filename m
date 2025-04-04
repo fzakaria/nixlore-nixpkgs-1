@@ -1,17 +1,22 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixfmt-rfc-style: 2025-03-03 -> 2025-04-04
-Date: Fri, 04 Apr 2025 12:28:25 +0000
-Message-ID: <396013.r2742829652@nixpkgs.nixlore.dev>
-In-Reply-To: <396013@nixpkgs.nixlore.dev>
-References: <396013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/onlyoffice: misc cleanup
+Date: Fri, 04 Apr 2025 12:28:38 +0000
+Message-ID: <395972.rc2028724477@nixpkgs.nixlore.dev>
+In-Reply-To: <395972.rc2028472895@nixpkgs.nixlore.dev>
+References: <395972@nixpkgs.nixlore.dev> <395972.rc2028472895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396013#pullrequestreview-2742829652
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395972#discussion_r2028724477
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/onlyoffice.nix b/nixos/modules/services/web-apps/onlyoffice.nix
+> @@ -124,26 +124,23 @@ in
+>              "~ ^(\\/[\\d]+\\.[\\d]+\\.[\\d]+[\\.|-][\\w]+)?\\/(document_editor_service_worker\\.js)$".extraConfig =
+>                ''
+>                  expires 365d;
+> -                # gzip_static on;
 
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+I am not a fan of keeping commented code with no action attached to it.

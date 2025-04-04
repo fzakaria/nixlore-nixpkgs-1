@@ -1,42 +1,15 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pavucontrol: remove libpressureaudio build input
-Date: Fri, 04 Apr 2025 21:14:17 +0000
-Message-ID: <396127.patch.9bf1c6850bdb@nixpkgs.nixlore.dev>
-In-Reply-To: <396127@nixpkgs.nixlore.dev>
-References: <396127@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nebula: Systemd Service cannot access key file [permission denied] making module unusable
+Date: Fri, 04 Apr 2025 21:14:47 +0000
+Message-ID: <396108.c2779742893@nixpkgs.nixlore.dev>
+In-Reply-To: <396108@nixpkgs.nixlore.dev>
+References: <396108@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396127/commits/9bf1c6850bdb4d8cf65811941bf8e8562764f6f8
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396108#issuecomment-2779742893
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libpressureaudio` is an alternative to `libpulseaudio` which is also
-present in the build inputs. Since the latter is listed earlier, it
-shadows the `libpressureaudio` during pkg-config lookup which means that
-it's unused. This just bloats the closure for no reason.
----
- pkgs/by-name/pa/pavucontrol/package.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/by-name/pa/pavucontrol/package.nix b/pkgs/by-name/pa/pavucontrol/package.nix
-index a7ca399e4946..bb0c09158d8c 100644
---- a/pkgs/by-name/pa/pavucontrol/package.nix
-+++ b/pkgs/by-name/pa/pavucontrol/package.nix
-@@ -15,7 +15,6 @@
-   wrapGAppsHook4,
-   meson,
-   ninja,
--  libpressureaudio,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -37,7 +36,6 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.optionals withLibcanberra libcanberra-gtk3)
-     json-glib
-     adwaita-icon-theme
--    libpressureaudio
-   ];
- 
-   nativeBuildInputs = [
+Oh, I see the issue. Nebula keys are intended to be in /etc; I usually make an /etc/nebula or get my secret manager to deploy it there and then make sure it's got the nebula-${network} user and group. The unit has PrivateHome = true, so that explains what you are seeing. You'll likely have to override the unit for your deployment or keep it in /etc.

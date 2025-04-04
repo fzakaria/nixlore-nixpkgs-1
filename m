@@ -1,40 +1,24 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] python313Packages.boto3-stubs: 1.37.26 -> 1.37.27
-Date: Fri, 04 Apr 2025 16:22:14 +0000
-Message-ID: <396072.patch.edb3bdd29947@nixpkgs.nixlore.dev>
-In-Reply-To: <396072@nixpkgs.nixlore.dev>
-References: <396072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant: pin jellyfin-apiclient-python to version 1.10.0
+Date: Fri, 04 Apr 2025 16:23:24 +0000
+Message-ID: <396064.rc2029109972@nixpkgs.nixlore.dev>
+In-Reply-To: <396064.rc2029103973@nixpkgs.nixlore.dev>
+References: <396064@nixpkgs.nixlore.dev> <396064.rc2029103973@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396072/commits/edb3bdd29947dd590fdba9aa4abd26d4fa00a955
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396064#discussion_r2029109972
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+> @@ -363,6 +363,18 @@ let
+>          };
+>        });
+>  
+> +      # Pinned due to home-assistant still needing 1.10.0 verison
+> +      # Remove this when home-assistant upates the jellyfin-apiclient-python version
+> +      jellyfin-apiclient-python = super.jellyfin-apiclient-python.overridePythonAttrs (oldAttrs: rec {
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index 8e533813fbe1..bd67e851476d 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -359,7 +359,7 @@
- 
- buildPythonPackage rec {
-   pname = "boto3-stubs";
--  version = "1.37.26";
-+  version = "1.37.27";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -367,7 +367,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "boto3_stubs";
-     inherit version;
--    hash = "sha256-GdIYvWcTsvcxbIauQAg6xVSL7RmFA8YM+YhqTQGJZeI=";
-+    hash = "sha256-qzErE4igpVsgwKCnm+etOUux6ueK4TofCe8aE0Mwf3E=";
-   };
- 
-   build-system = [ setuptools ];
+Reordered and pushed a new commits.

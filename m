@@ -1,87 +1,24 @@
-From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixosTests.homepage-dashboard: migrate to runTest
-Date: Fri, 04 Apr 2025 19:17:30 +0000
-Message-ID: <396104.patch.8fbb437033d8@nixpkgs.nixlore.dev>
-In-Reply-To: <396104@nixpkgs.nixlore.dev>
-References: <396104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.langgraph-checkpoint-duckdb: removed
+Date: Fri, 04 Apr 2025 19:17:53 +0000
+Message-ID: <396094.rc2029318910@nixpkgs.nixlore.dev>
+In-Reply-To: <396094.rc2029316657@nixpkgs.nixlore.dev>
+References: <396094@nixpkgs.nixlore.dev> <396094.rc2029316657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396104/commits/8fbb437033d8c44c2075b340bc2af9aa35453170
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396094#discussion_r2029318910
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #386873
----
- nixos/tests/all-tests.nix          |  2 +-
- nixos/tests/homepage-dashboard.nix | 44 ++++++++++++++----------------
- 2 files changed, 22 insertions(+), 24 deletions(-)
+> diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+> @@ -349,6 +349,7 @@ mapAliases ({
+>    lammps-cython = throw "lammps-cython no longer builds and is unmaintained"; # added 2021-07-04
+>    langchain-standard-tests = langchain-tests; # added 2025-01-22
+>    langchainplus-sdk = langsmith; # added 2023-08-01
+> +  langgraph-checkpoint-duckdb = throw "langgraph-checkpoint-duckdb has been removed as of langgraph 0.2.63"; # added 2024-01-07
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 132bd5d64d22..cb41b17e77a4 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -584,7 +584,7 @@ in
-   herbstluftwm = handleTest ./herbstluftwm.nix { };
-   homebox = handleTest ./homebox.nix { };
-   homer = handleTest ./homer { };
--  homepage-dashboard = handleTest ./homepage-dashboard.nix { };
-+  homepage-dashboard = runTest ./homepage-dashboard.nix;
-   honk = runTest ./honk.nix;
-   installed-tests = pkgs.recurseIntoAttrs (handleTest ./installed-tests { });
-   invidious = handleTest ./invidious.nix { };
-diff --git a/nixos/tests/homepage-dashboard.nix b/nixos/tests/homepage-dashboard.nix
-index ed70ead01820..d654dcaf53df 100644
---- a/nixos/tests/homepage-dashboard.nix
-+++ b/nixos/tests/homepage-dashboard.nix
-@@ -1,28 +1,26 @@
--import ./make-test-python.nix (
--  { lib, ... }:
--  {
--    name = "homepage-dashboard";
--    meta.maintainers = with lib.maintainers; [ jnsgruk ];
-+{ lib, ... }:
-+{
-+  name = "homepage-dashboard";
-+  meta.maintainers = with lib.maintainers; [ jnsgruk ];
- 
--    nodes.machine = _: {
--      services.homepage-dashboard = {
--        enable = true;
--        settings.title = "test title rodUsEagid"; # something random/unique
--      };
-+  nodes.machine = _: {
-+    services.homepage-dashboard = {
-+      enable = true;
-+      settings.title = "test title rodUsEagid"; # something random/unique
-     };
-+  };
- 
--    testScript = ''
--      # Ensure the services are started on managed machine
--      machine.wait_for_unit("homepage-dashboard.service")
--      machine.wait_for_open_port(8082)
--      machine.succeed("curl --fail http://localhost:8082/")
-+  testScript = ''
-+    # Ensure the services are started on managed machine
-+    machine.wait_for_unit("homepage-dashboard.service")
-+    machine.wait_for_open_port(8082)
-+    machine.succeed("curl --fail http://localhost:8082/")
- 
--      # Ensure /etc/homepage-dashboard is created.
--      machine.succeed("test -d /etc/homepage-dashboard")
-+    # Ensure /etc/homepage-dashboard is created.
-+    machine.succeed("test -d /etc/homepage-dashboard")
- 
--      # Ensure that we see the custom title *only in the managed config*
--      page = machine.succeed("curl --fail http://localhost:8082/")
--      assert "test title rodUsEagid" in page, "Custom title not found"
--    '';
--  }
--)
-+    # Ensure that we see the custom title *only in the managed config*
-+    page = machine.succeed("curl --fail http://localhost:8082/")
-+    assert "test title rodUsEagid" in page, "Custom title not found"
-+  '';
-+}
+Burned by Copilot. Aaargh!
+
+Fixed

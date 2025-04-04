@@ -1,15 +1,21 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "norpol" <norpol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cosmic-greeter: add autologin support
-Date: Fri, 04 Apr 2025 17:34:09 +0000
-Message-ID: <395741.c2779364610@nixpkgs.nixlore.dev>
-In-Reply-To: <395741@nixpkgs.nixlore.dev>
-References: <395741@nixpkgs.nixlore.dev>
+Subject: Re: signal-desktop: Excessive "A message from <yourself> couldn't be delivered"
+Date: Fri, 04 Apr 2025 17:42:37 +0000
+Message-ID: <395815.c2779394515@nixpkgs.nixlore.dev>
+In-Reply-To: <395815@nixpkgs.nixlore.dev>
+References: <395815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395741#issuecomment-2779364610
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395815#issuecomment-2779394515
+X-GitHub-Login: norpol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I have verified this not only on my end but also have a test written. This is the final dependency of the tests that I will push once this is merged.
+Thanks for your quick reply @Mic92. Signal Desktop works besides that random popping up of the messages, I haven't had any new errors popping up since then. Mostly sharing it in case others are also running into this problem.
+
+Here is my debug log (link is valid for 30 days)
+
+e908067217d10b718d9d42436205f33c2d101189fefd0eeee13c165d1052e31c
+
+`https://debuglogs.org/desktop/7.47.0/<replace ID here so it doesn't get scraped>.gz`

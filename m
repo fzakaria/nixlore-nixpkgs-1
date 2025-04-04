@@ -1,27 +1,26 @@
-From: "kpcyrd" <kpcyrd@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sh4d0wup: init at 0.11.0
-Date: Fri, 04 Apr 2025 21:18:52 +0000
-Message-ID: <395433.rc2029448712@nixpkgs.nixlore.dev>
-In-Reply-To: <395433.rc2029286580@nixpkgs.nixlore.dev>
-References: <395433@nixpkgs.nixlore.dev> <395433.rc2029286580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bzflag: Move to by-name
+Date: Fri, 04 Apr 2025 21:56:14 +0000
+Message-ID: <395192.c2779793816@nixpkgs.nixlore.dev>
+In-Reply-To: <395192@nixpkgs.nixlore.dev>
+References: <395192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395433#discussion_r2029448712
-X-GitHub-Login: kpcyrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395192#issuecomment-2779793816
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/sh4d0wup/package.nix b/pkgs/by-name/sh/sh4d0wup/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  rustc,
-> +  sequoia-sq,
-> +  shared-mime-info,
-> +  xz, # for liblzma
-> +  zstd,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
+## `nixpkgs-review` result
 
-can you give me an example? :) I've done it like this in other packages too.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395192`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bzflag

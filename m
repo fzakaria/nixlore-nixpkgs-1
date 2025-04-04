@@ -1,70 +1,48 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "BirdeeHub" <robindbor@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
-Date: Fri, 04 Apr 2025 10:24:19 +0000
-Message-ID: <395991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
+Date: Fri, 04 Apr 2025 10:24:20 +0000
+Message-ID: <395991.patch.b418b2aa6782@nixpkgs.nixlore.dev>
+In-Reply-To: <395991@nixpkgs.nixlore.dev>
+References: <395991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991/commits/b418b2aa6782f1db0297a8c9ce18b532040fca31
 X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wrap neovim config using VIMINIT rather than -u
-
--u skips several initialization steps
-
-from `:h startup`
-```
-     a. The system vimrc file is read for initializations.  If
-	nvim/sysinit.vim file exists in one of $XDG_CONFIG_DIRS, it will be
-	used.  Otherwise the system vimrc file is used. The path of this file
-	is given by the |:version| command.  Usually it's "$VIM/sysinit.vim".
-```
-```
-     c. If the 'exrc' option is on (which is NOT the default), the current
-	directory is searched for the following files, in order of precedence:
-	- ".nvim.lua"
-	- ".nvimrc"
-	- ".exrc"
-	The first that exists is used, the others are ignored.
-```
-b is ommitted here because skipping b is actually the intent of wrapRc
-
-Using VIMINIT causes the config init.lua to be sourced during step b as intended, bringing it in line with normal config initialization.
-
-With -u, VIMINIT is skipped and never checked anyway.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/neovim.section.md   | 2 +-
+ pkgs/applications/editors/neovim/wrapper.nix | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/395991
-base-commit: 0a6bc066dae9825b444922f6798a9a89aeb34d71
+diff --git a/doc/languages-frameworks/neovim.section.md b/doc/languages-frameworks/neovim.section.md
+index 3a701a9edad0..111fb77c8bd2 100644
+--- a/doc/languages-frameworks/neovim.section.md
++++ b/doc/languages-frameworks/neovim.section.md
+@@ -59,7 +59,7 @@ For instance, `sqlite-lua` needs `g:sqlite_clib_path` to be set to work. Nixpkgs
+ - `neovimRcContent`: Extra vimL code sourced by the generated `init.lua`.
+ - `wrapperArgs`: Extra arguments forwarded to the `makeWrapper` call.
+ - `wrapRc`: Nix, not being able to write in your `$HOME`, loads the
+-  generated Neovim configuration via its  `-u` argument, i.e. : `-u /nix/store/...generatedInit.lua`. This has side effects like preventing Neovim from reading your config in `$XDG_CONFIG_HOME` (see bullet 7 of [`:help startup`](https://neovim.io/doc/user/starting.html#_initialization) in Neovim). Disable it if you want to generate your own wrapper. You can still reuse while reusing the logic of the nixpkgs wrapper and access the generated config via `neovim.passthru.initRc`.
++  generated Neovim configuration via the `$VIMINIT` environment variable, i.e. : `export VIMINIT='lua dofile("/nix/store/...generatedInit.lua")'`. This has side effects like preventing Neovim from reading your config in `$XDG_CONFIG_HOME` (see bullet 7 of [`:help startup`](https://neovim.io/doc/user/starting.html#_initialization) in Neovim). Disable it if you want to generate your own wrapper. You can still reuse while reusing the logic of the nixpkgs wrapper and access the generated config via `neovim.passthru.initRc`.
+ - `plugins`: A list of plugins to add to the wrapper.
+ 
+ ```
+diff --git a/pkgs/applications/editors/neovim/wrapper.nix b/pkgs/applications/editors/neovim/wrapper.nix
+index 65dc227aa042..eec889819eab 100644
+--- a/pkgs/applications/editors/neovim/wrapper.nix
++++ b/pkgs/applications/editors/neovim/wrapper.nix
+@@ -193,8 +193,9 @@ let
+             "${placeholder "out"}/rplugin.vim"
+           ]
+           ++ lib.optionals finalAttrs.wrapRc [
+-            "--add-flags"
+-            "-u ${writeText "init.lua" rcContent}"
++            "--set-default"
++            "VIMINIT"
++            "lua dofile([[${writeText "init.lua" rcContent}]])"
+           ]
+           ++ finalAttrs.generatedWrapperArgs;
+ 

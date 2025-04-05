@@ -1,17 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Noodlez1232" <Noodlez1232@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] gitlab: 17.9.3 -> 17.10.1
-Date: Sat, 05 Apr 2025 22:06:09 +0000
-Message-ID: <395180.r2744994904@nixpkgs.nixlore.dev>
-In-Reply-To: <395180@nixpkgs.nixlore.dev>
-References: <395180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fedistar: 1.11.1 -> 1.11.2
+Date: Sat, 05 Apr 2025 22:29:38 +0000
+Message-ID: <395424.c2781117064@nixpkgs.nixlore.dev>
+In-Reply-To: <395424@nixpkgs.nixlore.dev>
+References: <395424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395180#pullrequestreview-2744994904
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395424#issuecomment-2781117064
+X-GitHub-Login: Noodlez1232
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

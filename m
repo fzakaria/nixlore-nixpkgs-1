@@ -1,27 +1,27 @@
-From: "kpcyrd" <kpcyrd@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sh4d0wup: init at 0.11.0
-Date: Sat, 05 Apr 2025 09:41:16 +0000
-Message-ID: <395433.rc2029825832@nixpkgs.nixlore.dev>
-In-Reply-To: <395433.rc2029287348@nixpkgs.nixlore.dev>
-References: <395433@nixpkgs.nixlore.dev> <395433.rc2029287348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vors: init at 3.1.0
+Date: Sat, 05 Apr 2025 10:41:15 +0000
+Message-ID: <395233.rc2029837085@nixpkgs.nixlore.dev>
+In-Reply-To: <395233.patch.bb4541c6a34c@nixpkgs.nixlore.dev>
+References: <395233@nixpkgs.nixlore.dev> <395233.patch.bb4541c6a34c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395433#discussion_r2029825832
-X-GitHub-Login: kpcyrd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395233#discussion_r2029837085
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/sh4d0wup/package.nix b/pkgs/by-name/sh/sh4d0wup/package.nix
-> @@ -0,0 +1,71 @@
+> diff --git a/pkgs/by-name/vo/vors/package.nix b/pkgs/by-name/vo/vors/package.nix
+> @@ -0,0 +1,108 @@
 > [...]
-> +    OPENSSL_NO_VENDOR = 1;
-> +    SH4D0WUP_GCC_BINARY = lib.getExe gcc;
-> +    SH4D0WUP_GO_BINARY = lib.getExe go;
-> +    SH4D0WUP_PODMAN_BINARY = lib.getExe podman;
-> +    SH4D0WUP_RUSTC_BINARY = lib.getExe' rustc "rustc";
-> +    SH4D0WUP_SQ_BINARY = lib.getExe sequoia-sq;
-> +  };
+> +    runHook postBuild
+> +  '';
 > +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p "$out"/bin
+> +    cp -f bin/* "$out"/bin
+> +    chmod 755 "$out"/bin/*
 
-Done
+Could use GNU `install` here.

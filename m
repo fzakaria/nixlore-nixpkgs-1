@@ -1,59 +1,57 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] meshlab: disable download
-Date: Sat, 05 Apr 2025 11:11:28 +0000
-Message-ID: <396295.patch.6630a62a862a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] levmar: modernize
+Date: Sat, 05 Apr 2025 11:11:29 +0000
+Message-ID: <396295.patch.42363e0080c9@nixpkgs.nixlore.dev>
 In-Reply-To: <396295@nixpkgs.nixlore.dev>
 References: <396295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396295/commits/6630a62a862acff987cefc0ae352783b424c8eeb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396295/commits/42363e0080c9a0e8ff22b4883153811b7bdee78a
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/meshlab/package.nix | 23 ++++++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+ pkgs/by-name/le/levmar/package.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/me/meshlab/package.nix b/pkgs/by-name/me/meshlab/package.nix
-index 9428810296af..952baf725407 100644
---- a/pkgs/by-name/me/meshlab/package.nix
-+++ b/pkgs/by-name/me/meshlab/package.nix
-@@ -33,6 +33,26 @@ let
-     tag = "v2.6.3";
-     hash = "sha256-IyezvHzgLRyc3z8HdNsQMqDEhP+Ytw0stFNak3C8lTo=";
+diff --git a/pkgs/by-name/le/levmar/package.nix b/pkgs/by-name/le/levmar/package.nix
+index 0212cae30f62..441ca6c04894 100644
+--- a/pkgs/by-name/le/levmar/package.nix
++++ b/pkgs/by-name/le/levmar/package.nix
+@@ -4,19 +4,19 @@
+   fetchurl,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "levmar";
+   version = "2.6";
+ 
+   src = fetchurl {
+-    url = "https://www.ics.forth.gr/~lourakis/levmar/${pname}-${version}.tgz";
+-    sha256 = "1mxsjip9x782z6qa6k5781wjwpvj5aczrn782m9yspa7lhgfzx1v";
++    url = "https://www.ics.forth.gr/~lourakis/levmar/levmar-${finalAttrs.version}.tgz";
++    hash = "sha256-O/TvHqRHXe1TFejY/Jkqcl8ueUCnTKOw+QKdnm6Uutc=";
    };
-+
-+  downloads = [
-+    "DLL_EMBREE"
-+    "SOURCE_BOOST"
-+    "SOURCE_CGAL"
-+    "SOURCE_EMBREE"
-+    "SOURCE_LEVMAR"
-+    "SOURCE_LIB3DS"
-+    "SOURCE_LIBE57"
-+    "SOURCE_LIBIGL"
-+    "SOURCE_MUPARSER"
-+    "SOURCE_NEXUS"
-+    "SOURCE_OPENCTM"
-+    "SOURCE_QHULL"
-+    "SOURCE_STRUCTURE_SYNTH"
-+    "SOURCE_TINYGLTF"
-+    "SOURCE_U3D"
-+    "SOURCE_XERCE"
-+  ];
-+  cmakeFlagsDisallowDownload = lib.map (x: "-DMESHLAB_ALLOW_DOWNLOAD_${x}=OFF") downloads;
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "meshlab";
-@@ -96,7 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   cmakeFlags = [
-     "-DVCGDIR=${vcg.src}"
--  ];
-+  ]
-+  ++ cmakeFlagsDisallowDownload;
+-  patchPhase = ''
+-    substituteInPlace levmar.h --replace "define HAVE_LAPACK" "undef HAVE_LAPACK"
++  postPatch = ''
++    substituteInPlace levmar.h --replace-fail "define HAVE_LAPACK" "undef HAVE_LAPACK"
+     sed -i 's/LAPACKLIBS=.*/LAPACKLIBS=/' Makefile
+-    substituteInPlace Makefile --replace "gcc" "${stdenv.cc.targetPrefix}cc"
++    substituteInPlace Makefile --replace-fail "gcc" "${stdenv.cc.targetPrefix}cc"
+   '';
  
-   postFixup = ''
-     patchelf --add-needed $out/lib/meshlab/libmeshlab-common.so $out/bin/.meshlab-wrapped
+   installPhase = ''
+@@ -29,6 +29,7 @@ stdenv.mkDerivation rec {
+     description = "ANSI C implementations of Levenberg-Marquardt, usable also from C++";
+     homepage = "https://www.ics.forth.gr/~lourakis/levmar/";
+     license = lib.licenses.gpl2Plus;
++    maintainers = [ ];
+     platforms = lib.platforms.all;
+   };
+-}
++})

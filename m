@@ -1,45 +1,78 @@
-From: "aaronjheng" <aaronjheng@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] clash-rs: 0.7.5 -> 0.7.7
-Date: Sat, 05 Apr 2025 12:34:28 +0000
-Message-ID: <396317@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] clash-rs: 0.7.5 -> 0.7.7
+Date: Sat, 05 Apr 2025 12:34:29 +0000
+Message-ID: <396317.patch.9557f3be47e9@nixpkgs.nixlore.dev>
+In-Reply-To: <396317@nixpkgs.nixlore.dev>
+References: <396317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396317/commits/9557f3be47e9a6527c4d6db8e7c5f465b8a63f45
 X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cl/clash-rs/package.nix            | 16 ++++++++++------
+ pkgs/by-name/cl/clash-rs/unbounded-shifts.patch | 13 +++++++++++++
+ 2 files changed, 23 insertions(+), 6 deletions(-)
+ create mode 100644 pkgs/by-name/cl/clash-rs/unbounded-shifts.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396317
-base-commit: 2c1be791a9afbd2706621c348474efff58da25f8
+diff --git a/pkgs/by-name/cl/clash-rs/package.nix b/pkgs/by-name/cl/clash-rs/package.nix
+index 0155e8d72370..b0dc46f1cc28 100644
+--- a/pkgs/by-name/cl/clash-rs/package.nix
++++ b/pkgs/by-name/cl/clash-rs/package.nix
+@@ -5,19 +5,23 @@
+   protobuf,
+   versionCheckHook,
+ }:
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "clash-rs";
+-  version = "0.7.5";
++  version = "0.7.7";
+ 
+   src = fetchFromGitHub {
+     owner = "Watfaq";
+     repo = "clash-rs";
+-    tag = "v${version}";
+-    hash = "sha256-c4XF0F2ifTvbXTMGiJc1EaGTlS/X5ilZTpXe01uHs4Y=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-x89sFBQ6bAIHvaRTCxqKKgFKo7PpquVze0R6VicwrJw=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-ZSwNlknpZ0zKj+sklmO14Ey5DPZ0Wk9xxMiXwIiuRd0=";
++  cargoHash = "sha256-jfc0Rmt9eEN3ds5Rakj+IcJcUa28CbhiSu4AfqHurf0=";
++
++  patches = [
++    ./unbounded-shifts.patch
++  ];
+ 
+   nativeInstallCheckInputs = [
+     protobuf
+@@ -53,4 +57,4 @@ rustPlatform.buildRustPackage rec {
+     maintainers = with lib.maintainers; [ aaronjheng ];
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+   };
+-}
++})
+diff --git a/pkgs/by-name/cl/clash-rs/unbounded-shifts.patch b/pkgs/by-name/cl/clash-rs/unbounded-shifts.patch
+new file mode 100644
+index 000000000000..ab6c43b7a264
+--- /dev/null
++++ b/pkgs/by-name/cl/clash-rs/unbounded-shifts.patch
+@@ -0,0 +1,13 @@
++diff --git a/clash_lib/src/lib.rs b/clash_lib/src/lib.rs
++index 6ada034..420e465 100644
++--- a/clash_lib/src/lib.rs
+++++ b/clash_lib/src/lib.rs
++@@ -2,7 +2,7 @@
++ #![feature(ip)]
++ #![feature(sync_unsafe_cell)]
++ #![feature(let_chains)]
++-#![cfg_attr(not(version("1.86.0")), feature(unbounded_shifts))]
+++#![feature(unbounded_shifts)]
++ 
++ #[macro_use]
++ extern crate anyhow;

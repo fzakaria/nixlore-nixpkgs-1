@@ -1,27 +1,21 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] postgresql: always build with JIT enabled
-Date: Sat, 05 Apr 2025 16:55:57 +0000
-Message-ID: <391950.rc2029923376@nixpkgs.nixlore.dev>
-In-Reply-To: <391950.patch.9f3bea8dca5d@nixpkgs.nixlore.dev>
-References: <391950@nixpkgs.nixlore.dev> <391950.patch.9f3bea8dca5d@nixpkgs.nixlore.dev>
+Date: Sat, 05 Apr 2025 17:54:50 +0000
+Message-ID: <391950.c2781017324@nixpkgs.nixlore.dev>
+In-Reply-To: <391950@nixpkgs.nixlore.dev>
+References: <391950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391950#discussion_r2029923376
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391950#issuecomment-2781017324
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
-> @@ -172,51 +172,67 @@ let
-> [...]
-> +              "out"
-> +              "dev"
-> +              "doc"
-> +              "man"
-> +            ] ++ lib.optionals jitSupport [ "jit" ];
-> +            disallowedRequisites = [
-> +              stdenv'.cc
-> +              llvmPackages.llvm.out
+Ok, this should be good now. I tested:
+- All `nixosTests.postgresql` on aarch64-linux and x86_64-linux. :heavy_check_mark: 
+- Building `postgresql_jit` in all 5 Versions on all 4 main platforms + cross to FreeBSD. :heavy_check_mark: 
+- Building `postgresql` in all 5 Versions in pkgsStatic on aarch64-linux and x86_64-linux. :heavy_check_mark: 
+- Building `postgresql` in all 5 Versions in pkgsMusl. :x: 
 
-We also want to make sure then that `llvmPackages.llvm.lib` isn't leaked into this output, right?
+pkgsMusl fails the tests with some diff for EXPLAIN output in the regression tests. This appears to be the case already **before** this PR, I will investigate when that broke, but not in here.

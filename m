@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] netmaker: 0.30.0 -> 0.90.0
-Date: Sat, 05 Apr 2025 08:29:34 +0000
-Message-ID: <396255.patch.886c08adccca@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] rmg-wayland: 0.7.7 -> 0.7.8
+Date: Sat, 05 Apr 2025 08:29:35 +0000
+Message-ID: <396255.patch.fd5237aeadcf@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/886c08adcccabbfdecabc0995d0f9e8122ee5ed3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/fd5237aeadcf02422bca04ea2f518eadf7a70123
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/netmaker/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/rm/rmg/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/netmaker/default.nix b/pkgs/applications/networking/netmaker/default.nix
-index 4df72311568d..1b6d530016b2 100644
---- a/pkgs/applications/networking/netmaker/default.nix
-+++ b/pkgs/applications/networking/netmaker/default.nix
-@@ -13,16 +13,16 @@
+diff --git a/pkgs/by-name/rm/rmg/package.nix b/pkgs/by-name/rm/rmg/package.nix
+index 62c326b36bfc..5558fd286168 100644
+--- a/pkgs/by-name/rm/rmg/package.nix
++++ b/pkgs/by-name/rm/rmg/package.nix
+@@ -29,13 +29,13 @@
  
- buildGoModule rec {
-   pname = "netmaker";
--  version = "0.30.0";
-+  version = "0.90.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "rmg";
+-  version = "0.7.7";
++  version = "0.7.8";
  
    src = fetchFromGitHub {
-     owner = "gravitl";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Z2omesoEB6lJFy8ph6CFTb6XWsdgsvEG+i49dXmaC0Y=";
-+    hash = "sha256-/7tj3SuTa2lSMgN4f2/OutzoPvAN7ARK1RKTLlMw13Y=";
+     owner = "Rosalie241";
+     repo = "RMG";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-Jwp3DXCh30TLBALXdnu6IubT4Y/8NGjJoSj7WwPp8Q8=";
++    hash = "sha256-ijoXKZbK4tm1KQ4I7R/g12tCUqrg4wRRRBCPPL03WEk=";
    };
  
--  vendorHash = "sha256-PYkjJ17hS0E0ncsUdrGWRn+3dEwZxS1nD0UjSDQflQ8=";
-+  vendorHash = "sha256-Yd9vwdIwAGinIr/RLGdb4N9hsDeMu9aB2Z1EVnlxxtA=";
- 
-   inherit subPackages;
- 
+   nativeBuildInputs = [

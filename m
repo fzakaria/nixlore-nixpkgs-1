@@ -1,17 +1,17 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "iKramp" <iKramp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-comp: remove useXWayland option
-Date: Sat, 05 Apr 2025 11:14:39 +0000
-Message-ID: <395817.c2780667589@nixpkgs.nixlore.dev>
-In-Reply-To: <395817@nixpkgs.nixlore.dev>
-References: <395817@nixpkgs.nixlore.dev>
+Subject: Re: gns3-server: gns3 server fails to find qemu binary when running as a service
+Date: Sat, 05 Apr 2025 11:35:29 +0000
+Message-ID: <395811.c2780675744@nixpkgs.nixlore.dev>
+In-Reply-To: <395811@nixpkgs.nixlore.dev>
+References: <395811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395817#issuecomment-2780667589
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395811#issuecomment-2780675744
+X-GitHub-Login: iKramp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I agree with @GetPsyched on the xwayland path pollution being a nit and a bigger priority being fixing the cache miss. Let's get this merged before #396131 or it would become pointless.
+I found a workaround, no clue why this works, but it does for now. Install both the service AND the regular package of gns3-server. Then, before using gns3 stop the service, and use the local server. Apparently there is something in the service installation code that allows the non-service to function without the ubridge error
 
-I wouldn't say it becomes pointless, merging this would mean that Hydra would only ever have to build `cosmic-comp` once rather than twice once the other PR is merged
+(edit) even this workaround doesn't work for me now and i'm not sure how i got it to such a weird state earlier

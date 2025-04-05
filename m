@@ -1,188 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.11.3 -> 0.11.4
-Date: Sat, 05 Apr 2025 12:34:15 +0000
-Message-ID: <396305.c2780699249@nixpkgs.nixlore.dev>
-In-Reply-To: <396305@nixpkgs.nixlore.dev>
-References: <396305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clash-rs: 0.7.5 -> 0.7.7
+Date: Sat, 05 Apr 2025 12:34:28 +0000
+Message-ID: <396317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396305#issuecomment-2780699249
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396317
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396305`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 77 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- home-assistant-component-tests.mcp
-- home-assistant-component-tests.mcp_server
-- maigret
-- maigret.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- nbqa
-- nbqa.dist
-- nixpkgs-openjdk-updater
-- nixpkgs-openjdk-updater.dist
-- openapi-python-client
-- openapi-python-client.dist
-- oterm
-- oterm.dist
-- python312Packages.ifcopenshell
-- python312Packages.mcp
-- python312Packages.mcp.dist
-- python312Packages.mcpadapt
-- python312Packages.mcpadapt.dist
-- python312Packages.mypy-boto3-builder
-- python312Packages.mypy-boto3-builder.dist
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.pytest-ruff
-- python312Packages.pytest-ruff.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.ruff
-- python312Packages.ruff.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- python313Packages.ifcopenshell
-- python313Packages.marimo
-- python313Packages.marimo.dist
-- python313Packages.mcp
-- python313Packages.mcp.dist
-- python313Packages.mcpadapt
-- python313Packages.mcpadapt.dist
-- python313Packages.mypy-boto3-builder
-- python313Packages.mypy-boto3-builder.dist
-- python313Packages.pyhanko
-- python313Packages.pyhanko.dist
-- python313Packages.pytest-examples
-- python313Packages.pytest-examples.dist
-- python313Packages.pytest-ruff
-- python313Packages.pytest-ruff.dist
-- python313Packages.python-lsp-ruff
-- python313Packages.python-lsp-ruff.dist
-- python313Packages.ruff
-- python313Packages.ruff.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.xhtml2pdf
-- python313Packages.xhtml2pdf.dist
-- python313Packages.xsdata
-- python313Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- tests.devShellTools.nixos
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- vectorcode
-- vectorcode.dist
-- vscode-extensions.charliermarsh.ruff
-- vunnel
-- vunnel.dist
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- vectorcode
-- vectorcode.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 75 packages built:
-
-- dmarc-metrics-exporter
-- dmarc-metrics-exporter.dist
-- home-assistant-component-tests.mcp
-- home-assistant-component-tests.mcp_server
-- maigret
-- maigret.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- nbqa
-- nbqa.dist
-- nixpkgs-openjdk-updater
-- nixpkgs-openjdk-updater.dist
-- openapi-python-client
-- openapi-python-client.dist
-- oterm
-- oterm.dist
-- python312Packages.ifcopenshell
-- python312Packages.mcp
-- python312Packages.mcp.dist
-- python312Packages.mcpadapt
-- python312Packages.mcpadapt.dist
-- python312Packages.mypy-boto3-builder
-- python312Packages.mypy-boto3-builder.dist
-- python312Packages.pyhanko
-- python312Packages.pyhanko.dist
-- python312Packages.pytest-examples
-- python312Packages.pytest-examples.dist
-- python312Packages.pytest-ruff
-- python312Packages.pytest-ruff.dist
-- python312Packages.python-lsp-ruff
-- python312Packages.python-lsp-ruff.dist
-- python312Packages.ruff
-- python312Packages.ruff.dist
-- python312Packages.smolagents
-- python312Packages.smolagents.dist
-- python312Packages.xhtml2pdf
-- python312Packages.xhtml2pdf.dist
-- python312Packages.xsdata
-- python312Packages.xsdata.dist
-- python313Packages.ifcopenshell
-- python313Packages.marimo
-- python313Packages.marimo.dist
-- python313Packages.mcp
-- python313Packages.mcp.dist
-- python313Packages.mcpadapt
-- python313Packages.mcpadapt.dist
-- python313Packages.mypy-boto3-builder
-- python313Packages.mypy-boto3-builder.dist
-- python313Packages.pyhanko
-- python313Packages.pyhanko.dist
-- python313Packages.pytest-examples
-- python313Packages.pytest-examples.dist
-- python313Packages.pytest-ruff
-- python313Packages.pytest-ruff.dist
-- python313Packages.python-lsp-ruff
-- python313Packages.python-lsp-ruff.dist
-- python313Packages.ruff
-- python313Packages.ruff.dist
-- python313Packages.smolagents
-- python313Packages.smolagents.dist
-- python313Packages.xhtml2pdf
-- python313Packages.xhtml2pdf.dist
-- python313Packages.xsdata
-- python313Packages.xsdata.dist
-- ruff
-- ruff-lsp
-- ruff-lsp.dist
-- tests.devShellTools.nixos
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- vscode-extensions.charliermarsh.ruff
-- vunnel
-- vunnel.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396317
+base-commit: 2c1be791a9afbd2706621c348474efff58da25f8

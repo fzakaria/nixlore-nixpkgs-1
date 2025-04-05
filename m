@@ -1,54 +1,51 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] meshlab{,-unstable}: add darwin support
-Date: Sat, 05 Apr 2025 11:12:18 +0000
-Message-ID: <396295.c2780666694@nixpkgs.nixlore.dev>
-In-Reply-To: <396295@nixpkgs.nixlore.dev>
-References: <396295@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gallia: 1.9.0 -> 2.0.0a4
+Date: Sat, 05 Apr 2025 11:13:07 +0000
+Message-ID: <396296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396295#issuecomment-2780666694
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396296
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am working on adding Darwin support for [meshlab](https://github.com/cnr-isti-vclab/meshlab), which is a Qt-based application that includes many plugins. I successfully built it and was able to run the application, but unfortunately, none of the plugins are loading.
+Diff: https://github.com/Fraunhofer-AISEC/gallia/compare/refs/tags/v1.9.0...2.0.0a4
 
-The error messages I am encountering are as follows:
-```
-› QT_DEBUG_PLUGINS=1 ./result/Applications/meshlab.app/Contents/MacOS/meshlab
-...
-QMachOParser: '/nix/store/rmzvmf0hplp85d43ngcsic84kcxlzmsw-meshlab-2023.12/Applications/meshlab.app/Contents/PlugIns/libdecorate_background.so' is not a valid Mach-O binary (not a dynamic library)
-QMachOParser: '/nix/store/rmzvmf0hplp85d43ngcsic84kcxlzmsw-meshlab-2023.12/Applications/meshlab.app/Contents/PlugIns/libdecorate_base.so' is not a valid Mach-O binary (not a dynamic library)
-QMachOParser: '/nix/store/rmzvmf0hplp85d43ngcsic84kcxlzmsw-meshlab-2023.12/Applications/meshlab.app/Contents/PlugIns/libdecorate_raster_proj.so' is not a valid Mach-O binary (not a dynamic library)
-QMachOParser: '/nix/store/rmzvmf0hplp85d43ngcsic84kcxlzmsw-meshlab-2023.12/Applications/meshlab.app/Contents/PlugIns/libdecorate_shadow.so' is not a valid Mach-O binary (not a dynamic library)
-QMachOParser: '/nix/store/rmzvmf0hplp85d43ngcsic84kcxlzmsw-meshlab-2023.12/Applications/meshlab.app/Contents/PlugIns/libedit_align.so' is not a valid Mach-O binary (not a dynamic library)
-QMachOParser: '/nix/store/rmzvmf0hplp85d43ngcsic84kcxlzmsw-meshlab-2023.12/Applications/meshlab.app/Contents/PlugIns/libedit_manipulators.so' is not a valid Mach-O binary (not a dynamic library)
-QMachOParser: '/nix/store/rmzvmf0hplp85d43ngcsic84kcxlzmsw-meshlab-2023.12/Applications/meshlab.app/Contents/PlugIns/libedit_measure.so' is not a valid Mach-O binary (not a dynamic library)
-QMachOParser: '/nix/store/rmzvmf0hplp85d43ngcsic84kcxlzmsw-meshlab-2023.12/Applications/meshlab.app/Contents/PlugIns/libedit_paint.so' is not a valid Mach-O binary (not a dynamic library)
-...
-```
-I don't see any dynamic dependency errors:
-```
-› otool -L result/Applications/meshlab.app/Contents/MacOS/.meshlab-wrapped 
-result/Applications/meshlab.app/Contents/MacOS/.meshlab-wrapped:
-	/nix/store/rmzvmf0hplp85d43ngcsic84kcxlzmsw-meshlab-2023.12/lib/libmeshlab-common-gui.dylib (compatibility version 0.0.0, current version 0.0.0)
-	/System/Library/Frameworks/OpenGL.framework/Versions/A/OpenGL (compatibility version 1.0.0, current version 1.0.0)
-	/nix/store/rmzvmf0hplp85d43ngcsic84kcxlzmsw-meshlab-2023.12/lib/libmeshlab-common.dylib (compatibility version 0.0.0, current version 0.0.0)
-	/nix/store/sxghqbd8n3dbqwj96kaa0a10y7rpj88b-qtbase-5.15.16/lib/libQt5Network.5.dylib (compatibility version 5.15.0, current version 5.15.16)
-	/nix/store/sxghqbd8n3dbqwj96kaa0a10y7rpj88b-qtbase-5.15.16/lib/libQt5OpenGL.5.dylib (compatibility version 5.15.0, current version 5.15.16)
-	/nix/store/sxghqbd8n3dbqwj96kaa0a10y7rpj88b-qtbase-5.15.16/lib/libQt5Widgets.5.dylib (compatibility version 5.15.0, current version 5.15.16)
-	/nix/store/sxghqbd8n3dbqwj96kaa0a10y7rpj88b-qtbase-5.15.16/lib/libQt5Gui.5.dylib (compatibility version 5.15.0, current version 5.15.16)
-	/System/Library/Frameworks/AGL.framework/Versions/A/AGL (compatibility version 1.0.0, current version 1.0.0)
-	/nix/store/sxghqbd8n3dbqwj96kaa0a10y7rpj88b-qtbase-5.15.16/lib/libQt5Xml.5.dylib (compatibility version 5.15.0, current version 5.15.16)
-	/nix/store/sxghqbd8n3dbqwj96kaa0a10y7rpj88b-qtbase-5.15.16/lib/libQt5Core.5.dylib (compatibility version 5.15.0, current version 5.15.16)
-	/nix/store/h9gjlmn79071nixwwdhi4rc86jbmir5d-openmp-18.1.8/lib/libomp.dylib (compatibility version 5.0.0, current version 5.0.0)
-	/nix/store/4lkjqxs6lwlzq10mirr8p17pl12mqlpy-glew-2.2.0/lib/libGLEW.2.2.dylib (compatibility version 2.2.0, current version 2.2.0)
-	/nix/store/m1frh81sdsab2v03n49ai9l5yhzn8s2x-libcxx-18.1.8/lib/libc++.1.0.dylib (compatibility version 1.0.0, current version 1.0.0)
-	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1292.100.5)
+Changelog: https://github.com/Fraunhofer-AISEC/gallia/releases/tag/v2.0.0a4
 
-› otool -L result/Applications/meshlab.app/Contents/PlugIns/libio_base.so
-result/Applications/meshlab.app/Contents/PlugIns/libio_base.so:
-	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1292.100.5)
-```
-Is there any guidance for debugging or documentation regarding Qt on Nix? Any help would be appreciated!
+Fix build
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396296
+base-commit: e201cb72a914248abfe4f89f60130e0bd1601e99

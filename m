@@ -1,15 +1,19 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "Malix-Labs" <Malix-Labs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: beeper is not in the user's timezone
-Date: Tue, 25 Mar 2025 20:46:53 +0000
-Message-ID: <309683.c2752507918@nixpkgs.nixlore.dev>
-In-Reply-To: <309683@nixpkgs.nixlore.dev>
-References: <309683@nixpkgs.nixlore.dev>
+Subject: Re: Zed Editor package can't use language servers
+Date: Sat, 05 Apr 2025 10:45:46 +0000
+Message-ID: <309662.c2780655196@nixpkgs.nixlore.dev>
+In-Reply-To: <309662@nixpkgs.nixlore.dev>
+References: <309662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309683#issuecomment-2752507918
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309662#issuecomment-2780655196
+X-GitHub-Login: Malix-Labs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@samfundev welcome to the dark side. nixos+homemanager is the way to go
+@niklaskorz :
+
+> `pkgs.zed-editor.fhs`
+
+Did you mean `pkgs.zed-editor-fhs` instead?

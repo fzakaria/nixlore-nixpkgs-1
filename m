@@ -1,15 +1,23 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutls: drop lzip and lzo dependencies
-Date: Sat, 05 Apr 2025 15:59:54 +0000
-Message-ID: <396356.c2780872132@nixpkgs.nixlore.dev>
-In-Reply-To: <396356@nixpkgs.nixlore.dev>
-References: <396356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gale: add glib-networking to fix icon loading
+Date: Sat, 05 Apr 2025 16:00:02 +0000
+Message-ID: <396363.c2780872290@nixpkgs.nixlore.dev>
+In-Reply-To: <396363@nixpkgs.nixlore.dev>
+References: <396363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396356#issuecomment-2780872132
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396363#issuecomment-2780872290
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That command shows a derivation.  I don't think that has to do anything with the result, runtime dependencies, etc.  It's derivation before attempting to build.
+If you have the `gh` cli tool set up you can run `gh pr checkout 396363`
+
+If you don't, you can also just clone my fork of nixpkgs and check out the gale branch.
+
+If you don't want to clone the repo you can also just do
+`nix-shell -I nixpkgs=https://github.com/TomaSajt/nixpkgs/archive/gale.zip -p gale`
+and run `gale`
+
+This last one is the easiest.

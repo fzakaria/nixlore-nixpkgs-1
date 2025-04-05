@@ -1,15 +1,59 @@
-From: "scriptod911" <scriptod911@users.noreply.github.com>
+From: "CuboidRaptor" <CuboidRaptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
-Date: Sat, 05 Apr 2025 13:42:08 +0000
-Message-ID: <396271.c2780730400@nixpkgs.nixlore.dev>
-In-Reply-To: <396271@nixpkgs.nixlore.dev>
-References: <396271@nixpkgs.nixlore.dev>
+Subject: Update Request: nixos-artwork.wallpapers
+Date: Sat, 05 Apr 2025 13:42:27 +0000
+Message-ID: <396347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2780730400
-X-GitHub-Login: scriptod911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396347
+X-GitHub-Login: CuboidRaptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Given that trade-off between immediate integration/deduplication benefits and potential future maintenance burden, how heavily do we usually weigh the benefits of proper Qt integration via the hook versus the risk of future breakage specifically related to swapping out these core Qt/SSL/ICU libs for pre-built applications like this?
+`pkgs/data/misc/nixos-artwork/wallpapers.nix` is missing some wallpapers, i.e. `nineish-catppuccin-*`.
+This is similar to #314837, but with the newer wallpapers.
+
+### Nixpkgs version
+
+- Unstable (25.05)
+
+### Package name
+
+nixos-artwork
+
+### Upstream version
+
+N/A
+
+### Nixpkgs version
+
+N/A
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+There are no maintainers listed in the `meta`.
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/396347

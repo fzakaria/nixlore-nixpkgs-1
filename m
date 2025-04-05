@@ -1,124 +1,49 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] meshlab: add darwin support
-Date: Sat, 05 Apr 2025 11:11:32 +0000
-Message-ID: <396295.patch.47703c4434be@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] meshlab-unstable: modernize
+Date: Sat, 05 Apr 2025 11:11:33 +0000
+Message-ID: <396295.patch.9f7318cc3952@nixpkgs.nixlore.dev>
 In-Reply-To: <396295@nixpkgs.nixlore.dev>
 References: <396295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396295/commits/47703c4434bebbae89c1192d0c7346d058fc9d92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396295/commits/9f7318cc3952a6e639d28f2d9783230c87cfbfd9
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/meshlab/package.nix | 45 ++++++++++++++++++++++++-----
- pkgs/top-level/all-packages.nix     |  5 ++++
- 2 files changed, 42 insertions(+), 8 deletions(-)
+ pkgs/by-name/me/meshlab-unstable/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/me/meshlab/package.nix b/pkgs/by-name/me/meshlab/package.nix
-index 02c320270d5a..bb9781aced4d 100644
---- a/pkgs/by-name/me/meshlab/package.nix
-+++ b/pkgs/by-name/me/meshlab/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
-+  llvmPackages,
-   libsForQt5,
-   libGLU,
-   lib3ds,
-@@ -94,10 +95,12 @@ stdenv.mkDerivation (finalAttrs: {
-     corto
-     openctm
-     structuresynth
-+  ]
-+  ++ lib.optionals stdenv.cc.isClang [
-+    llvmPackages.openmp
-   ];
- 
--  preConfigure = ''
--    substituteAll ${./meshlab.desktop} resources/linux/meshlab.desktop
-+  postPatch = ''
-     substituteInPlace src/external/tinygltf.cmake \
-       --replace-fail '$'{MESHLAB_EXTERNAL_DOWNLOAD_DIR}/tinygltf-2.6.3 ${tinygltf-src}
-     substituteInPlace src/external/libigl.cmake \
-@@ -112,6 +115,16 @@ stdenv.mkDerivation (finalAttrs: {
-       --replace-warn "MD5 ''${SSYNTH_MD5}" ""
-     substituteInPlace src/common_gui/CMakeLists.txt \
-       --replace-warn "MESHLAB_LIB_INSTALL_DIR" "CMAKE_INSTALL_LIBDIR"
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isLinux ''
-+    substituteAll ${./meshlab.desktop} resources/linux/meshlab.desktop
-+  ''
-+  + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    substituteInPlace src/meshlab/CMakeLists.txt \
-+      --replace-fail "set_additional_settings_info_plist(" "# set_additional_settings_info_plist(" \
-+      --replace-fail "	TARGET meshlab" "#	TARGET meshlab" \
-+      --replace-fail "	FILE \''${MESHLAB_BUILD_DISTRIB_DIR}/meshlab.app/Contents/Info.plist)" \
-+                     "#	FILE \''${MESHLAB_BUILD_DISTRIB_DIR}/meshlab.app/Contents/Info.plist)"
-   '';
- 
-   cmakeFlags = [
-@@ -119,15 +132,31 @@ stdenv.mkDerivation (finalAttrs: {
-   ]
-   ++ cmakeFlagsDisallowDownload;
- 
--  postFixup = ''
--    patchelf --add-needed $out/lib/meshlab/libmeshlab-common.so $out/bin/.meshlab-wrapped
-+  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/{Applications,bin,lib}
-+    mv $out/meshlab.app $out/Applications/
-+    ln $out/Applications/meshlab.app/Contents/Frameworks/libmeshlab-common.dylib $out/lib/
-+    makeWrapper $out/{Applications/meshlab.app/Contents/MacOS,bin}/meshlab
-   '';
- 
-+  # The hook will wrap all the plugin binaries, make they are not a
-+  # valid plugin. So we have to wrap the main app manually.
-+  # See: https://github.com/NixOS/nixpkgs/pull/396295#issuecomment-3137779781
-+  dontWrapQtApps = stdenv.hostPlatform.isDarwin;
-+
-   # display a black screen on wayland, so force XWayland for now.
-   # Might be fixed when upstream will be ready for Qt6.
--  qtWrapperArgs = [
--    "--set QT_QPA_PLATFORM xcb"
--  ];
-+  qtWrapperArgs = lib.optional stdenv.hostPlatform.isLinux "--set QT_QPA_PLATFORM xcb";
-+
-+  postFixup =
-+    lib.optionalString stdenv.hostPlatform.isLinux ''
-+      patchelf --add-needed $out/lib/meshlab/libmeshlab-common.so $out/bin/.meshlab-wrapped
-+    ''
-+    + lib.optionalString stdenv.hostPlatform.isDarwin ''
-+      wrapQtApp "$out/Applications/meshlab.app/Contents/MacOS/meshlab"
-+      install_name_tool -change libopenctm.dylib "${lib.getOutput "out" openctm}/lib/libopenctm.dylib" \
-+        "$out/Applications/meshlab.app/Contents/PlugIns/libio_ctm.so"
-+    '';
- 
-   meta = {
-     description = "System for processing and editing 3D triangular meshes";
-@@ -135,6 +164,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.meshlab.net/";
-     license = lib.licenses.gpl3Only;
-     maintainers = [ ];
--    platforms = with lib.platforms; linux;
-+    platforms = with lib.platforms; linux ++ darwin;
+diff --git a/pkgs/by-name/me/meshlab-unstable/package.nix b/pkgs/by-name/me/meshlab-unstable/package.nix
+index 23ea4b2c63c9..539f51baba50 100644
+--- a/pkgs/by-name/me/meshlab-unstable/package.nix
++++ b/pkgs/by-name/me/meshlab-unstable/package.nix
+@@ -29,14 +29,15 @@ let
+   tinygltf-src = fetchFromGitHub {
+     owner = "syoyo";
+     repo = "tinygltf";
+-    rev = "v2.6.3";
++    tag = "v2.6.3";
+     hash = "sha256-IyezvHzgLRyc3z8HdNsQMqDEhP+Ytw0stFNak3C8lTo=";
    };
- })
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e5f6ca7bd24b..99519b4bbbc0 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -13008,6 +13008,11 @@ with pkgs;
- 
-   mercurialFull = mercurial.override { fullBuild = true; };
- 
-+  meshlab = callPackage ../by-name/me/meshlab/package.nix {
-+    stdenv = if stdenv.hostPlatform.isDarwin then llvmPackages_18.stdenv else stdenv;
-+    llvmPackages = llvmPackages_18;
-+  };
 +
-   meshcentral = callPackage ../tools/admin/meshcentral { };
- 
-   michabo = libsForQt5.callPackage ../applications/misc/michabo { };
+   # requires submodules to build
+   lib3mf-src = fetchFromGitHub {
+     owner = "3MFConsortium";
+     repo = "lib3mf";
+-    rev = "v2.3.2";
++    tag = "v2.3.2";
+     fetchSubmodules = true;
+     hash = "sha256-pKjnN9H6/A2zPvzpFed65J+mnNwG/dkSE2/pW7IlN58=";
+   };
+@@ -50,7 +51,7 @@ stdenv.mkDerivation {
+     repo = "meshlab";
+     # note that this is in branch devel
+     rev = "72142583980b6dbfc5b85c6cca226a72f48497a9";
+-    sha256 = "1q7qga4d82pvpcbsp9pi2i7nzdbflhp6q0d3y31kpch9r3r9pzks";
++    hash = "sha256-ev6b8sgJsjvD8KMBbC6kbrVvTxTxpqsXu/sK1Ih6+OA=";
+     # needed for an updated version of vcg in their submodule
+     fetchSubmodules = true;
+   };

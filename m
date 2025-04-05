@@ -1,45 +1,27 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "scriptod911" <scriptod911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raycast: 1.94.0 -> 1.94.3
-Date: Sat, 05 Apr 2025 11:16:07 +0000
-Message-ID: <396297.patch.42ca5b977dc5@nixpkgs.nixlore.dev>
-In-Reply-To: <396297@nixpkgs.nixlore.dev>
-References: <396297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sat, 05 Apr 2025 11:16:16 +0000
+Message-ID: <396271.rc2029843953@nixpkgs.nixlore.dev>
+In-Reply-To: <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev> <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396297/commits/42ca5b977dc5727450f66d78c291bd351d8a1204
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#discussion_r2029843953
+X-GitHub-Login: scriptod911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/raycast/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fr/freedownloadmanager/package.nix b/pkgs/by-name/fr/freedownloadmanager/package.nix
+> @@ -0,0 +1,115 @@
+> [...]
+> +  '';
+> +
+> +  meta = lib {
+> +    description = "Download manager supporting many protocols";
+> +    homepage = "https://www.freedownloadmanager.org";
+> +    license = lib.licenses.unfree;
+> +    platforms = [ "x86_64-linux" ];
+> +    sourceProvenance = lib.sourceTypes [ binaryNativeCode ];
 
-diff --git a/pkgs/by-name/ra/raycast/package.nix b/pkgs/by-name/ra/raycast/package.nix
-index e4952620dae8..65379cf36eb7 100644
---- a/pkgs/by-name/ra/raycast/package.nix
-+++ b/pkgs/by-name/ra/raycast/package.nix
-@@ -12,19 +12,19 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.94.0";
-+  version = "1.94.3";
- 
-   src =
-     {
-       aarch64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=arm";
--        hash = "sha256-jSGlMh+8K27lpz8oLxTGLaER5x1+CeLhGK7pITJ12rQ=";
-+        hash = "sha256-SKKNdALkA8W7YNlq8Y6t8iT1NpIxcODIFaSq7Nfqydw=";
-       };
-       x86_64-darwin = fetchurl {
-         name = "Raycast.dmg";
-         url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=x86_64";
--        hash = "sha256-pmmKPSnr6/mixdNCfgpvBu7n8hWT/U1YyV0DwOhqfhk=";
-+        hash = "sha256-G5u9w8xjJn6UFLOwiq835rvZfuEIqn4SQSFL4awlgtc=";
-       };
-     }
-     .${stdenvNoCC.system} or (throw "raycast: ${stdenvNoCC.system} is unsupported.");
+Oh thank you.

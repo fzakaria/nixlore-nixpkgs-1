@@ -1,32 +1,38 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pyswitchbot: 0.58.0 -> 0.59.0
+Subject: [PATCH 001/100] kubernetes-helm: make completion generation platform-dependant
 Date: Sat, 05 Apr 2025 08:29:28 +0000
-Message-ID: <396233.c2780582166@nixpkgs.nixlore.dev>
-In-Reply-To: <396233@nixpkgs.nixlore.dev>
-References: <396233@nixpkgs.nixlore.dev>
+Message-ID: <396255.patch.2ef1ede96a43@nixpkgs.nixlore.dev>
+In-Reply-To: <396255@nixpkgs.nixlore.dev>
+References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396233#issuecomment-2780582166
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/2ef1ede96a43bb3975588f379fdf54e8d3af09fe
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396233`
-
 ---
-### `x86_64-linux`
+ pkgs/applications/networking/cluster/helm/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-  :white_check_mark: 7 packages built:
-
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.shelly
-- home-assistant-component-tests.switchbot
-- python312Packages.pyswitchbot
-- python312Packages.pyswitchbot.dist
-- python313Packages.pyswitchbot
-- python313Packages.pyswitchbot.dist
+diff --git a/pkgs/applications/networking/cluster/helm/default.nix b/pkgs/applications/networking/cluster/helm/default.nix
+index 952c18256874..6e8d21a74a1a 100644
+--- a/pkgs/applications/networking/cluster/helm/default.nix
++++ b/pkgs/applications/networking/cluster/helm/default.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  stdenv,
+   buildGoModule,
+   fetchFromGitHub,
+   installShellFiles,
+@@ -57,7 +58,7 @@ buildGoModule rec {
+   '';
+ 
+   nativeBuildInputs = [ installShellFiles ];
+-  postInstall = ''
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+     $out/bin/helm completion bash > helm.bash
+     $out/bin/helm completion zsh > helm.zsh
+     $out/bin/helm completion fish > helm.fish

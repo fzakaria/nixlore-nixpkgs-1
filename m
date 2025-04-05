@@ -1,19 +1,27 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.owslib: 0.32.1 -> 0.33.0
-Date: Sat, 05 Apr 2025 13:22:58 +0000
-Message-ID: <396328.r2744897572@nixpkgs.nixlore.dev>
-In-Reply-To: <396328@nixpkgs.nixlore.dev>
-References: <396328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: fix unreproducible build (manpage dates, fish completions)
+Date: Sat, 05 Apr 2025 13:26:06 +0000
+Message-ID: <396150.rc2029871814@nixpkgs.nixlore.dev>
+In-Reply-To: <396150.rc2029809887@nixpkgs.nixlore.dev>
+References: <396150@nixpkgs.nixlore.dev> <396150.rc2029809887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396328#pullrequestreview-2744897572
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396150#discussion_r2029871814
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ki/kitty/fix-fish-completion-ordering.patch b/pkgs/by-name/ki/kitty/fix-fish-completion-ordering.patch
+> @@ -0,0 +1,18 @@
+> [...]
+> + 	"strings"
+> + 
+> + 	"kitty/tools/cli/markup"
+> +@@ -22,6 +23,7 @@
+> + 	}
+> + 	if len(commands) == 0 {
+> + 		commands = append(commands, utils.Keys(all_commands)...)
+> ++		sort.Strings(commands)
 
-LGTM
-
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+Done!

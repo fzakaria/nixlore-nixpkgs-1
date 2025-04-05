@@ -1,49 +1,90 @@
-From: "gavinDunlap" <gavinDunlap@users.noreply.github.com>
+From: "Matt McHenry" <github@matt.mchenryfamily.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pros-cli: init at 3.5.5
-Date: Sat, 05 Apr 2025 15:51:23 +0000
-Message-ID: <396371@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] eclipses: standardize name/version attributes
+Date: Sat, 05 Apr 2025 15:51:24 +0000
+Message-ID: <396370.patch.7d7ac5d164d5@nixpkgs.nixlore.dev>
+In-Reply-To: <396370@nixpkgs.nixlore.dev>
+References: <396370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396371
-X-GitHub-Login: gavinDunlap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396370/commits/7d7ac5d164d58aca402657e1a02aae0ec9630f6b
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation
+* set pname rather than name in the generateEclipse function
 
-This package is used for vex robotics, and is something i think would be of great assist to those doing vex robotics, I use this, and rather than having a custom package having it in the official repositories would make it a lot easier, I also wanted to contribute to nixpkgs somehow, and this was something i could contribute.
+* use the standard 'version' attribute name rather than the ad-hoc
+  'productVersion' attribute when calling buildEclipseUnversioned
 
-## Things done
+* pass 'pname' and 'version' through to mkDerivation, and let it
+  derive 'name', per standard convention
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+* update generation of the '-configuration' argument to use 'version'
 
+fixes:
+
+    The derivation has no version attribute, so do not know how to figure out the version while doing an updateScript update
+
+... during automated update process introduced in 5bb31f951854
 ---
+ pkgs/applications/editors/eclipse/build-eclipse.nix | 8 ++++----
+ pkgs/applications/editors/eclipse/default.nix       | 6 ++----
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396371
-base-commit: a8a99d386cc61f808b0fe2cd160ce9cfb11881e2
+diff --git a/pkgs/applications/editors/eclipse/build-eclipse.nix b/pkgs/applications/editors/eclipse/build-eclipse.nix
+index 829ab15e622c..1b42cc2311fe 100644
+--- a/pkgs/applications/editors/eclipse/build-eclipse.nix
++++ b/pkgs/applications/editors/eclipse/build-eclipse.nix
+@@ -21,15 +21,15 @@
+ }:
+ 
+ {
+-  name,
++  pname,
+   src ? builtins.getAttr stdenv.hostPlatform.system sources,
+   sources ? null,
+   description,
+-  productVersion,
++  version,
+ }:
+ 
+ stdenv.mkDerivation rec {
+-  inherit name src;
++  inherit pname version src;
+ 
+   desktopItem = makeDesktopItem {
+     name = "Eclipse";
+@@ -98,7 +98,7 @@ stdenv.mkDerivation rec {
+       } \
+       --prefix GIO_EXTRA_MODULES : "${glib-networking}/lib/gio/modules" \
+       --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
+-      --add-flags "-configuration \$HOME/.eclipse/''${productId}_${productVersion}/configuration"
++      --add-flags "-configuration \$HOME/.eclipse/''${productId}_${version}/configuration"
+ 
+     # Create desktop item.
+     mkdir -p $out/share/applications
+diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
+index db85c9ccfb4c..d84e0b0e42bd 100644
+--- a/pkgs/applications/editors/eclipse/default.nix
++++ b/pkgs/applications/editors/eclipse/default.nix
+@@ -70,9 +70,7 @@ let
+   };
+   buildEclipse =
+     eclipseData:
+-    buildEclipseUnversioned (
+-      eclipseData // { productVersion = "${platform_major}.${platform_minor}"; }
+-    );
++    buildEclipseUnversioned (eclipseData // { version = "${platform_major}.${platform_minor}"; });
+ 
+   generateEclipse =
+     id:
+@@ -85,7 +83,7 @@ let
+       {
+         name = "eclipse-${lib.strings.toLower id}";
+         value = buildEclipse {
+-          name = "eclipse-${lib.strings.toLower id}-${platform_major}.${platform_minor}";
++          pname = "eclipse-${lib.strings.toLower id}";
+           inherit description;
+           src = fetchurl {
+             url =

@@ -1,19 +1,17 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libmp3splt: fix buffer overflow
-Date: Sat, 05 Apr 2025 22:49:26 +0000
-Message-ID: <396257.r2744999846@nixpkgs.nixlore.dev>
-In-Reply-To: <396257@nixpkgs.nixlore.dev>
-References: <396257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] comrak: 0.37.0 -> 0.38.0
+Date: Sat, 05 Apr 2025 22:49:36 +0000
+Message-ID: <396385.r2744999865@nixpkgs.nixlore.dev>
+In-Reply-To: <396385@nixpkgs.nixlore.dev>
+References: <396385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396257#pullrequestreview-2744999846
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396385#pullrequestreview-2744999865
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

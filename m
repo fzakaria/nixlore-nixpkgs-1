@@ -1,39 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sh4d0wup: init at 0.11.0
-Date: Fri, 04 Apr 2025 23:53:15 +0000
-Message-ID: <395433.rc2029558958@nixpkgs.nixlore.dev>
-In-Reply-To: <395433.rc2029286580@nixpkgs.nixlore.dev>
-References: <395433@nixpkgs.nixlore.dev> <395433.rc2029286580@nixpkgs.nixlore.dev>
+Subject: Re: How to resolve formatting-related conflicts
+Date: Sat, 05 Apr 2025 00:26:31 +0000
+Message-ID: <395247.c2779947547@nixpkgs.nixlore.dev>
+In-Reply-To: <395247@nixpkgs.nixlore.dev>
+References: <395247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395433#discussion_r2029558958
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395247#issuecomment-2779947547
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sh/sh4d0wup/package.nix b/pkgs/by-name/sh/sh4d0wup/package.nix
-> @@ -0,0 +1,71 @@
-> [...]
-> +  rustc,
-> +  sequoia-sq,
-> +  shared-mime-info,
-> +  xz, # for liblzma
-> +  zstd,
-> +}:
-> +
-> +rustPlatform.buildRustPackage rec {
+I run into this a bunch:
 
-```nix
-rustPlatform.buildRustPackage (finalAttrs: {
-  pname = "sh4d0wup";
-  version = "0.11.0";
-
-  src = fetchFromGitHub {
-    owner = "kpcyrd";
-    repo = "sh4d0wup";
-    tag = "v${finalAttrs.version}";
-    hash = "sha256-gzkh+JYwuYvdNljB6agEVd7WxqJ5lI3sseY3BlkLmXs=";
-  };
-})
 ```
+Auto-rebasing commit 374e6bcc403e02a35e07b650463c01a52b13a7c8 with command 'nix-shell --run treefmt'
+Rebasing on top of the previous commit, might need to manually resolve conflicts
+Successfully rebased and updated refs/heads/feat/toolchain-attrs.
+Reapplying the commit on each commit of our branch
+Cannot create a new backup.
+A previous backup already exists in refs/original/
+Force overwriting the backup with -f
+```
+
+`rm -rf .git/refs/original` fixes the issue but feels wrong

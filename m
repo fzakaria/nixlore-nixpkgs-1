@@ -1,15 +1,15 @@
-From: "oatberry" <oatberry@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnetCorePackages.combinePackages: add "metadata" to linked paths
-Date: Sat, 05 Apr 2025 03:15:17 +0000
-Message-ID: <396181.c2780167854@nixpkgs.nixlore.dev>
-In-Reply-To: <396181@nixpkgs.nixlore.dev>
-References: <396181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geant4: 11.3.0 -> 11.3.1
+Date: Sat, 05 Apr 2025 03:44:19 +0000
+Message-ID: <396169.merged.1743824659@nixpkgs.nixlore.dev>
+In-Reply-To: <396169@nixpkgs.nixlore.dev>
+References: <396169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396181#issuecomment-2780167854
-X-GitHub-Login: oatberry
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396169
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the force-push, I accidentally based my initial commit on a much older commit in `master` with some whitespace differences notable enough from today to make for a merge conflict. After rebasing my branch on a fresh pull of `master` I double-checked my examples to make sure they still apply today.
+Merged into master as a9e9363a1101283aa5f7059eb322e3076a96ea91.

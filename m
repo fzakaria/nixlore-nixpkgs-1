@@ -1,15 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] fastnetmon-advanced: 2.0.370 -> 2.0.371
-Date: Sat, 05 Apr 2025 19:56:26 +0000
-Message-ID: <395441.merged.1743882986@nixpkgs.nixlore.dev>
-In-Reply-To: <395441@nixpkgs.nixlore.dev>
-References: <395441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] unofficial-homestuck-collection: init at 2.7.2
+Date: Sat, 05 Apr 2025 20:11:36 +0000
+Message-ID: <395534.c2781078369@nixpkgs.nixlore.dev>
+In-Reply-To: <395534@nixpkgs.nixlore.dev>
+References: <395534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395441
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395534#issuecomment-2781078369
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as d1f3e53ed03cf7e945c08e589b47084edcc1bf79.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395534`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- unofficial-homestuck-collection

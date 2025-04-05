@@ -1,17 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codechecker: enable build on `aarch64-darwin`
-Date: Sat, 05 Apr 2025 06:21:46 +0000
-Message-ID: <395969.c2780290845@nixpkgs.nixlore.dev>
-In-Reply-To: <395969@nixpkgs.nixlore.dev>
-References: <395969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codechecker: add `distutils` to `propagatedBuildInputs`
+Date: Sat, 05 Apr 2025 07:26:06 +0000
+Message-ID: <395967.r2744791727@nixpkgs.nixlore.dev>
+In-Reply-To: <395967@nixpkgs.nixlore.dev>
+References: <395967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395969#issuecomment-2780290845
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395967#pullrequestreview-2744791727
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@felixsinger merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+Approved.
+
+Reviewed-by: felixsinger <felixsinger@users.noreply.github.com>

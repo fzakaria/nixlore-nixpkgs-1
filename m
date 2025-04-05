@@ -1,27 +1,15 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: fix unreproducible build (manpage dates, fish completions)
-Date: Sat, 05 Apr 2025 13:26:06 +0000
-Message-ID: <396150.rc2029871814@nixpkgs.nixlore.dev>
-In-Reply-To: <396150.rc2029809887@nixpkgs.nixlore.dev>
-References: <396150@nixpkgs.nixlore.dev> <396150.rc2029809887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: use a string for versionCheckProgramArg where possible
+Date: Sat, 05 Apr 2025 13:26:19 +0000
+Message-ID: <396306.merged.1743859579@nixpkgs.nixlore.dev>
+In-Reply-To: <396306@nixpkgs.nixlore.dev>
+References: <396306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396150#discussion_r2029871814
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396306
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kitty/fix-fish-completion-ordering.patch b/pkgs/by-name/ki/kitty/fix-fish-completion-ordering.patch
-> @@ -0,0 +1,18 @@
-> [...]
-> + 	"strings"
-> + 
-> + 	"kitty/tools/cli/markup"
-> +@@ -22,6 +23,7 @@
-> + 	}
-> + 	if len(commands) == 0 {
-> + 		commands = append(commands, utils.Keys(all_commands)...)
-> ++		sort.Strings(commands)
-
-Done!
+Merged into master as 24b1c958984a89d495a2b5fbc1c8b13b8f51d4cc.

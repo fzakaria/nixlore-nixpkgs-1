@@ -1,71 +1,59 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] meshlab: modernize
-Date: Sat, 05 Apr 2025 11:11:27 +0000
-Message-ID: <396295.patch.8f2056b9efa3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] meshlab: disable download
+Date: Sat, 05 Apr 2025 11:11:28 +0000
+Message-ID: <396295.patch.6630a62a862a@nixpkgs.nixlore.dev>
 In-Reply-To: <396295@nixpkgs.nixlore.dev>
 References: <396295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396295/commits/8f2056b9efa347e16a7639912b454624378947d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396295/commits/6630a62a862acff987cefc0ae352783b424c8eeb
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/meshlab/package.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/by-name/me/meshlab/package.nix | 23 ++++++++++++++++++++++-
+ 1 file changed, 22 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/me/meshlab/package.nix b/pkgs/by-name/me/meshlab/package.nix
-index c78afc438302..9428810296af 100644
+index 9428810296af..952baf725407 100644
 --- a/pkgs/by-name/me/meshlab/package.nix
 +++ b/pkgs/by-name/me/meshlab/package.nix
-@@ -30,21 +30,26 @@ let
-   tinygltf-src = fetchFromGitHub {
-     owner = "syoyo";
-     repo = "tinygltf";
--    rev = "v2.6.3";
-+    tag = "v2.6.3";
+@@ -33,6 +33,26 @@ let
+     tag = "v2.6.3";
      hash = "sha256-IyezvHzgLRyc3z8HdNsQMqDEhP+Ytw0stFNak3C8lTo=";
    };
- in
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "meshlab";
-   version = "2023.12";
- 
-   src = fetchFromGitHub {
-     owner = "cnr-isti-vclab";
-     repo = "meshlab";
--    rev = "MeshLab-${version}";
--    sha256 = "sha256-AdUAWS741RQclYaSE3Tz1/I0YSinNAnfSaqef+Tib8Y=";
-+    tag = "MeshLab-${finalAttrs.version}";
-+    hash = "sha256-AdUAWS741RQclYaSE3Tz1/I0YSinNAnfSaqef+Tib8Y=";
-   };
- 
-+  nativeBuildInputs = [
-+    cmake
-+    libsForQt5.wrapQtAppsHook
-+  ];
 +
-   buildInputs = [
-     libGLU
-     libsForQt5.qtbase
-@@ -71,11 +76,6 @@ stdenv.mkDerivation rec {
-     structuresynth
-   ];
++  downloads = [
++    "DLL_EMBREE"
++    "SOURCE_BOOST"
++    "SOURCE_CGAL"
++    "SOURCE_EMBREE"
++    "SOURCE_LEVMAR"
++    "SOURCE_LIB3DS"
++    "SOURCE_LIBE57"
++    "SOURCE_LIBIGL"
++    "SOURCE_MUPARSER"
++    "SOURCE_NEXUS"
++    "SOURCE_OPENCTM"
++    "SOURCE_QHULL"
++    "SOURCE_STRUCTURE_SYNTH"
++    "SOURCE_TINYGLTF"
++    "SOURCE_U3D"
++    "SOURCE_XERCE"
++  ];
++  cmakeFlagsDisallowDownload = lib.map (x: "-DMESHLAB_ALLOW_DOWNLOAD_${x}=OFF") downloads;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "meshlab";
+@@ -96,7 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
  
--  nativeBuildInputs = [
--    cmake
--    libsForQt5.wrapQtAppsHook
+   cmakeFlags = [
+     "-DVCGDIR=${vcg.src}"
 -  ];
--
-   preConfigure = ''
-     substituteAll ${./meshlab.desktop} resources/linux/meshlab.desktop
-     substituteInPlace src/external/tinygltf.cmake \
-@@ -116,4 +116,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ ];
-     platforms = with lib.platforms; linux;
-   };
--}
-+})
++  ]
++  ++ cmakeFlagsDisallowDownload;
+ 
+   postFixup = ''
+     patchelf --add-needed $out/lib/meshlab/libmeshlab-common.so $out/bin/.meshlab-wrapped

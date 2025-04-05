@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] cargo-embassy: init at 0.3.4
-Date: Sat, 05 Apr 2025 20:08:20 +0000
-Message-ID: <396381.merged.1743883700@nixpkgs.nixlore.dev>
-In-Reply-To: <396381@nixpkgs.nixlore.dev>
-References: <396381@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.10.6 -> 10.10.7
+Date: Sat, 05 Apr 2025 20:08:37 +0000
+Message-ID: <396414.merged.1743883717@nixpkgs.nixlore.dev>
+In-Reply-To: <396414@nixpkgs.nixlore.dev>
+References: <396414@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396381
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396414
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as d7461e0664360d90fb07ab7cb28c78360755ecfa.
+Merged into master as 6d92d0f6c16037c58c4ed37625cb42f196cfaad4.

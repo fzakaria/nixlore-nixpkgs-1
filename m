@@ -1,40 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python313Packages.python-tado: 0.18.9 -> 0.18.11
-Date: Sat, 05 Apr 2025 22:38:33 +0000
-Message-ID: <396441.patch.10db1344c6a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python313Packages.bring-api: 1.0.2 -> 1.1.0
+Date: Sat, 05 Apr 2025 22:38:34 +0000
+Message-ID: <396441.patch.db6ea8eeb168@nixpkgs.nixlore.dev>
 In-Reply-To: <396441@nixpkgs.nixlore.dev>
 References: <396441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396441/commits/10db1344c6a08a88f069c747d03c45d02be8350c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396441/commits/db6ea8eeb168ce46ddf165f3272f386005316c0c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/wmalgadey/PyTado/releases/tag/0.18.11
+https://github.com/miaucl/bring-api/releases/tag/1.1.0
 ---
- pkgs/development/python-modules/python-tado/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/bring-api/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-tado/default.nix b/pkgs/development/python-modules/python-tado/default.nix
-index 42ebdadce993..09f820832cac 100644
---- a/pkgs/development/python-modules/python-tado/default.nix
-+++ b/pkgs/development/python-modules/python-tado/default.nix
-@@ -12,14 +12,14 @@
+diff --git a/pkgs/development/python-modules/bring-api/default.nix b/pkgs/development/python-modules/bring-api/default.nix
+index 51157da219da..336d56fc8491 100644
+--- a/pkgs/development/python-modules/bring-api/default.nix
++++ b/pkgs/development/python-modules/bring-api/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "python-tado";
--  version = "0.18.9";
-+  version = "0.18.11";
+   pname = "bring-api";
+-  version = "1.0.2";
++  version = "1.1.0";
    pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "wmalgadey";
-     repo = "PyTado";
+   disabled = pythonOlder "3.11";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "miaucl";
+     repo = "bring-api";
      tag = version;
--    hash = "sha256-zGz3ySD+7zkHY/+IS2Kfrp9Y64It+rrEF7ImwbZG7ks=";
-+    hash = "sha256-99qUwTcDWkiP4vqiCHI5ukY/KoEtuefietOyvJdowaE=";
+-    hash = "sha256-GBRPC4oTCTy8MdGNsPYrgB8Lji0ojRL3Z4ELTe543PY=";
++    hash = "sha256-OxY9G7zy5VSpTOARoManJNvMg6ghIK0KJunanSgXKm0=";
    };
  
    build-system = [ setuptools ];
+@@ -53,7 +53,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Module to access the Bring! shopping lists API";
+     homepage = "https://github.com/miaucl/bring-api";
+-    changelog = "https://github.com/miaucl/bring-api/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/miaucl/bring-api/releases/tag/${src.tag}";
+     license = licenses.mit;
+     maintainers = with maintainers; [ fab ];
+   };

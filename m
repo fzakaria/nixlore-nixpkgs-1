@@ -1,23 +1,29 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Redhawk18" <Redhawk18@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pros-cli: init at 3.5.5
-Date: Sat, 05 Apr 2025 15:53:41 +0000
-Message-ID: <396371.rc2029902824@nixpkgs.nixlore.dev>
-In-Reply-To: <396371.patch.48f96713ce61@nixpkgs.nixlore.dev>
-References: <396371@nixpkgs.nixlore.dev> <396371.patch.48f96713ce61@nixpkgs.nixlore.dev>
+Subject: Re: pkgs/gale: can't use it
+Date: Sat, 05 Apr 2025 15:54:06 +0000
+Message-ID: <396148.c2780869266@nixpkgs.nixlore.dev>
+In-Reply-To: <396148@nixpkgs.nixlore.dev>
+References: <396148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396371#discussion_r2029902824
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396148#issuecomment-2780869266
+X-GitHub-Login: Redhawk18
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/pros-cli/package.nix b/pkgs/by-name/pr/pros-cli/package.nix
-> @@ -0,0 +1,57 @@
-> +{
-> +  fetchFromGitHub,
-> +  pkgs,
+Here
+@hustlerone 
 
-```suggestion
-  gcc-arm-embedded,
+~/.config/com.kesomannen.gale/prefs.json
+```json
+{
+  "steamExePath": "/run/current-system/sw/bin/steam",
+  "steamLibraryDir": "/home/redhawk/.local/share/Steam",
+  "dataDir": "/home/redhawk/.local/share/com.kesomannen.gale",
+  "cacheDirOld": null,
+  "fetchModsAutomatically": true,
+  "zoomFactor": 1.0,
+  "gamePrefs": {}
+}
 ```

@@ -1,50 +1,78 @@
-From: "noahfraiture" <noahfraiture@users.noreply.github.com>
+From: "Noah" <pro@noahcode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] foodfetch: init at 0.1.1
-Date: Sat, 05 Apr 2025 01:21:17 +0000
-Message-ID: <396172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] foodfetch: init at 0.1.1
+Date: Sat, 05 Apr 2025 01:21:18 +0000
+Message-ID: <396172.patch.e16a290a9c13@nixpkgs.nixlore.dev>
+In-Reply-To: <396172@nixpkgs.nixlore.dev>
+References: <396172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396172/commits/e16a290a9c1316fd4d484b206d94d7f8a93a7164
 X-GitHub-Login: noahfraiture
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Foodfetch is a simple fetch tool to get recipes with a picture of the recipe in ascii.
-https://github.com/noahfraiture/foodfetch.git
+Apply suggestions from code review
 
-## Things done
+Co-authored-by: emaryn <197520219+emaryn@users.noreply.github.com>
 
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+fix
 
-https://github.com/NixOS/nixpkgs/pull/396167 : minor update changing a panic in a log https://github.com/wavetermdev/waveterm/compare/v0.11.1...v0.11.2
+Update pkgs/by-name/fo/foodfetch/package.nix
 
+Co-authored-by: awwpotato <153149335+awwpotato@users.noreply.github.com>
+
+Update pkgs/by-name/fo/foodfetch/package.nix
+
+Co-authored-by: awwpotato <153149335+awwpotato@users.noreply.github.com>
 ---
+ pkgs/by-name/fo/foodfetch/package.nix | 40 +++++++++++++++++++++++++++
+ 1 file changed, 40 insertions(+)
+ create mode 100644 pkgs/by-name/fo/foodfetch/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396172
-base-commit: f4e5e7ad39ef108856ec7442e62fe26f5ff70479
+diff --git a/pkgs/by-name/fo/foodfetch/package.nix b/pkgs/by-name/fo/foodfetch/package.nix
+new file mode 100644
+index 000000000000..83b2f0b9a864
+--- /dev/null
++++ b/pkgs/by-name/fo/foodfetch/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  openssl,
++  pkg-config,
++  versionCheckHook,
++  nix-update-script,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "foodfetch";
++  version = "0.1.1";
++  src = fetchFromGitHub {
++    owner = "noahfraiture";
++    repo = "foodfetch";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-TUgj3zS18lCtkyxYrG4f156YqFSCGXzfbK6b+Owacto=";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-ZPV6sDQHV+G0HxRAVlcilh4tCCQspTnxnH1aHxVP8tI=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [ openssl ];
++
++  doInstallCheck = true;
++  nativeInstallCheck = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    changelog = "https://github.com/noahfraiture/foodfetch/releases/tag/v${finalAttrs.version}";
++    description = "Yet another fetch to quickly get recipes";
++    homepage = "https://github.com/noahfraiture/foodfetch";
++    license = lib.licenses.mit;
++    mainProgram = "foodfetch";
++    maintainers = with lib.maintainers; [ noahfraiture ];
++  };
++})

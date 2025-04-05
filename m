@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "scriptod911" <scriptod911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha-agent: 1.9.7 -> 1.10.0
-Date: Sat, 05 Apr 2025 11:09:00 +0000
-Message-ID: <396280.c2780665071@nixpkgs.nixlore.dev>
-In-Reply-To: <396280@nixpkgs.nixlore.dev>
-References: <396280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sat, 05 Apr 2025 11:10:38 +0000
+Message-ID: <396271.c2780665717@nixpkgs.nixlore.dev>
+In-Reply-To: <396271@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396280#issuecomment-2780665071
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2780665717
+X-GitHub-Login: scriptod911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Oh I'm quite idotic, using incorrect syntax. lib.sourceTypes is an attribute set.

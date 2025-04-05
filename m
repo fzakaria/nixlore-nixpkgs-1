@@ -1,27 +1,15 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [broken] livekit-libwebrtc: m114 -> 125-unstable-2025-03-24
-Date: Sat, 05 Apr 2025 01:28:25 +0000
-Message-ID: <396016.rc2029634854@nixpkgs.nixlore.dev>
-In-Reply-To: <396016.rc2029511544@nixpkgs.nixlore.dev>
-References: <396016@nixpkgs.nixlore.dev> <396016.rc2029511544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: build in hydra
+Date: Sat, 05 Apr 2025 03:21:25 +0000
+Message-ID: <396026.c2780170392@nixpkgs.nixlore.dev>
+In-Reply-To: <396026@nixpkgs.nixlore.dev>
+References: <396026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396016#discussion_r2029634854
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396026#issuecomment-2780170392
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/livekit-libwebrtc/package.nix b/pkgs/by-name/li/livekit-libwebrtc/package.nix
-> @@ -95,20 +95,29 @@ stdenv.mkDerivation {
-> [...]
->        })
->        # Required for dynamically linking to ffmpeg libraries and exposing symbols
->        ./0001-shared-libraries.patch
->      ]
->      ++ lib.optionals stdenv.hostPlatform.isDarwin [
->        ./0002-disable-narrowing-const-reference.patch
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
-
-Thanks yeah, I didn't find a way to get it from gitiles, so I resorted to copying it instead
+I reverted all but the main wrapper setting. AFAIU this will build wrapped derivations for all from-source flavors. For Linux, the overhead will be very minimal since most files in the wrapped derivation are symlinks to the original. For Darwin, the overhead is higher because the wrapper has to copy a lot of files into the new wrapped derivation (the total output size is ~100Mb).

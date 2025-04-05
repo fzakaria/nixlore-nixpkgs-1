@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libbytesize: fix cross compilation
-Date: Sat, 05 Apr 2025 15:03:35 +0000
-Message-ID: <396061.merged.1743865415@nixpkgs.nixlore.dev>
-In-Reply-To: <396061@nixpkgs.nixlore.dev>
-References: <396061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lttng-ust: Migrate to by-name
+Date: Sat, 05 Apr 2025 15:04:37 +0000
+Message-ID: <396360.c2780812343@nixpkgs.nixlore.dev>
+In-Reply-To: <396360@nixpkgs.nixlore.dev>
+References: <396360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396061
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396360#issuecomment-2780812343
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6504a9b478826101beac7f1e6e050eb6faf7006d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396360`

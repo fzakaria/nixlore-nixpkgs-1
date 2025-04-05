@@ -1,15 +1,39 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.39.5 -> 2.39.6
-Date: Sat, 05 Apr 2025 22:45:05 +0000
-Message-ID: <396409.merged.1743893105@nixpkgs.nixlore.dev>
-In-Reply-To: <396409@nixpkgs.nixlore.dev>
-References: <396409@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsend: init at 1.5.1
+Date: Sat, 05 Apr 2025 22:45:23 +0000
+Message-ID: <396431.c2781121168@nixpkgs.nixlore.dev>
+In-Reply-To: <396431@nixpkgs.nixlore.dev>
+References: <396431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396409
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396431#issuecomment-2781121168
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2d1acf37ce1b8900762bb6b8044831b20c909f74.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 396431`
+
+Logs: https://github.com/haylinmoore/nixpkgs-review-gha/actions/runs/14286472969
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- windsend
+- windsend.debug
+- windsend.pubcache
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- windsend
+- windsend.debug
+- windsend.pubcache

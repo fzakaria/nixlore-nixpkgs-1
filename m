@@ -1,19 +1,27 @@
-From: "marrrt93" <marrrt93@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: zulucrypt
-Date: Sat, 05 Apr 2025 08:25:22 +0000
-Message-ID: <396254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitty: fix unreproducible build (manpage dates, fish completions)
+Date: Sat, 05 Apr 2025 08:25:24 +0000
+Message-ID: <396150.rc2029809887@nixpkgs.nixlore.dev>
+In-Reply-To: <396150.patch.44a881fcf815@nixpkgs.nixlore.dev>
+References: <396150@nixpkgs.nixlore.dev> <396150.patch.44a881fcf815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396254
-X-GitHub-Login: marrrt93
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396150#discussion_r2029809887
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-zuluCrypt is a front end to cryptsetup and tcplay and it allows easy management of encrypted block devices 
+> diff --git a/pkgs/by-name/ki/kitty/fix-fish-completion-ordering.patch b/pkgs/by-name/ki/kitty/fix-fish-completion-ordering.patch
+> @@ -0,0 +1,18 @@
+> [...]
+> + 	"strings"
+> + 
+> + 	"kitty/tools/cli/markup"
+> +@@ -22,6 +23,7 @@
+> + 	}
+> + 	if len(commands) == 0 {
+> + 		commands = append(commands, utils.Keys(all_commands)...)
+> ++		sort.Strings(commands)
 
-See: https://github.com/mhogomchungu/zuluCrypt
-https://mhogomchungu.github.io/zuluCrypt/
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/396254
+could you propose this upstream as well?

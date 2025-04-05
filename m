@@ -1,45 +1,148 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "hellwolf" <hellwolf@freehell.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] build haskell-language-server for ghc912
-Date: Sat, 05 Apr 2025 20:56:05 +0000
-Message-ID: <396423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] build haskell-language-server for ghc912
+Date: Sat, 05 Apr 2025 20:56:06 +0000
+Message-ID: <396423.patch.444f6a6c9a71@nixpkgs.nixlore.dev>
+In-Reply-To: <396423@nixpkgs.nixlore.dev>
+References: <396423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396423/commits/444f6a6c9a714b2ab5615b40c6017450875b489e
 X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../configuration-ghc-9.12.x.nix              | 96 ++++++++++++++++++-
+ 1 file changed, 93 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396423
-base-commit: 646c26ebd028cf8a50d25d7c54f3f548708d4de2
+diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+index 921a029525ec..5813e29d8ffe 100644
+--- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
++++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
+@@ -77,27 +77,83 @@ with haskellLib;
+   unix = null;
+   xhtml = null;
+ 
+-  doctest = self.doctest_0_23_0;
+-
+   extra = doDistribute self.extra_1_8; # compatible with base 4.21
+   htree = doDistribute self.htree_0_2_0_0;
+   tagged = doDistribute self.tagged_0_8_9;
+   time-compat = doDistribute (doJailbreak self.time-compat_1_9_8); # too strict lower bound on QuickCheck
+   ghc-syntax-highlighter = doDistribute self.ghc-syntax-highlighter_0_0_13_0;
+-  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_12_1_20250105;
+   ghc-lib = doDistribute self.ghc-lib_9_12_1_20250105;
++  # A given major version of ghc-exactprint only supports one version of GHC.
++  ghc-exactprint = doDistribute self.ghc-exactprint_1_12_0_0;
++  ghc-exactprint_1_12_0_0 = addBuildDepends [
++    self.Diff
++    self.extra
++    self.ghc-paths
++    self.silently
++    self.syb
++    self.HUnit
++  ] super.ghc-exactprint_1_12_0_0;
++  ghc-lib-parser = doDistribute self.ghc-lib-parser_9_12_2_20250320;
++  ghc-lib-parser-ex = doDistribute self.ghc-lib-parser-ex_9_12_0_0;
++  hlint = doDistribute self.hlint_3_10;
++  ormolu = doDistribute super.ormolu_0_8_0_0;
++  apply-refact = doDistribute super.apply-refact_0_15_0_0;
+ 
+   #
+   # Jailbreaks
+   #
+   lucid = doJailbreak super.lucid; # base <4.21
++  extensions = doDistribute (doJailbreak self.extensions_0_1_0_3); # hedgehog >=1.0 && <1.5, hspec-hedgehog >=0.0.1 && <0.2
++  hie-compat = doJailbreak super.hie-compat; # base <4.21
++  hiedb = doJailbreak super.hiedb; # base >=4.12 && <4.21, ghc >=8.6 && <9.11
+   ed25519 = doJailbreak super.ed25519; # https://github.com/thoughtpolice/hs-ed25519/issues/39
++  ghc-trace-events = doJailbreak super.ghc-trace-events; # base <4.21
++  cpphs = overrideCabal (drv: {
++    # jail break manually the conditional dependencies
++    postPatch = ''
++      sed -i 's/time >=1.5 \&\& <1.13/time >=1.5 \&\& <=1.14/g' cpphs.cabal
++    '';
++  }) super.cpphs;
++  vector = doJailbreak super.vector; # doctest >=0.15 && <0.24
++  binary-instances = doJailbreak super.binary-instances; # base >=4.6.0.1 && <4.21, tagged >=0.8.8 && <0.8.9
++  cabal-install-parsers = doJailbreak super.cabal-install-parsers; # base, Cabal-syntax, etc.
+   http-api-data = doJailbreak super.http-api-data; # base < 4.21
+   servant = doJailbreak super.servant; # base < 4.21
++  co-log-core = doJailbreak super.co-log-core; # doctest >=0.16.0 && <0.24
+ 
++  #
+   # Test suite issues
++  #
++
+   call-stack = dontCheck super.call-stack; # https://github.com/sol/call-stack/issues/19
+ 
++  relude = dontCheck super.relude;
++
++  doctest = doDistribute (
++    overrideCabal (drv: {
++      testFlags = drv.testFlags or [ ] ++ [
++        # These tests require cabal-install (would cause infinite recursion)
++        "--skip=/Cabal.Options"
++        "--skip=/Cabal.Paths/paths"
++        "--skip=/Cabal.ReplOptions" # >= 0.23
++      ];
++    }) self.doctest_0_24_0
++  );
++
++  # https://github.com/typeable/generic-arbitrary/issues/18
++  generic-arbitrary = overrideCabal (drv: {
++    patches = drv.patches or [ ] ++ [
++      (pkgs.fetchpatch {
++        name = "hellwolf:fix-recursive-test-hidding-unit";
++        url = "https://github.com/typeable/generic-arbitrary/commit/133b80be93e6744f21e0e5ed4180a24c589f92e4.patch";
++        sha256 = "sha256-z9EVcD1uNAYUOVTwmCCnrEFFOvFB7lD94Y6BwGVwVRQ=";
++      })
++    ];
++  }) super.generic-arbitrary;
++
++  # Unreported: GHC crashes
++  generic-lens = dontCheck super.generic-lens;
++
+   # Cabal 3.14 regression (incorrect datadir in tests): https://github.com/haskell/cabal/issues/10717
+   alex = overrideCabal (drv: {
+     preCheck =
+@@ -109,4 +165,38 @@ with haskellLib;
+ 
+   # https://github.com/sjakobi/newtype-generics/pull/28/files
+   newtype-generics = warnAfterVersion "0.6.2" (doJailbreak super.newtype-generics);
++
++  #
++  # Things having lots of issues
++  #
++
++  fourmolu = doDistribute (
++    dontCheck (
++      super.fourmolu_0_18_0_0.override {
++        # Diff >=1 && <2
++        Diff = super.Diff_1_0_2;
++      }
++    )
++  );
++
++  doctest-parallel = overrideCabal (drv: {
++    patches = drv.patches or [ ] ++ [
++      (pkgs.fetchpatch {
++        name = "doctest-0.23.0-ghc-9.12.patch";
++        url = "https://github.com/martijnbastiaan/doctest-parallel/commit/d3df7aa5d223f3daeb676c8a7efe093ee743d54f.patch";
++        sha256 = "sha256-92CtqBCulfOTjLAeC205cIrqL/2CBP1YFLijTVcTD2M=";
++        includes = [ "src/Test/DocTest/Helpers.hs" ];
++      })
++    ];
++  }) (dontCheck (doJailbreak super.doctest-parallel)); # Cabal >=2.4 && <3.13
++
++  haskell-language-server = disableCabalFlag "retrie" (
++    disableCabalFlag "stylishhaskel" (
++      super.haskell-language-server.override {
++        stylish-haskell = null;
++        floskell = null;
++        retrie = null;
++      }
++    )
++  );
+ }

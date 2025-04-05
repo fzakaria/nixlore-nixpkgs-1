@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "kpcyrd" <kpcyrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: drop `dmrauh`
-Date: Sat, 05 Apr 2025 08:24:55 +0000
-Message-ID: <395467.merged.1743841495@nixpkgs.nixlore.dev>
-In-Reply-To: <395467@nixpkgs.nixlore.dev>
-References: <395467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sh4d0wup: init at 0.11.0
+Date: Sat, 05 Apr 2025 09:41:11 +0000
+Message-ID: <395433.rc2029825821@nixpkgs.nixlore.dev>
+In-Reply-To: <395433.rc2029286580@nixpkgs.nixlore.dev>
+References: <395433@nixpkgs.nixlore.dev> <395433.rc2029286580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395467
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395433#discussion_r2029825821
+X-GitHub-Login: kpcyrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 23e00055a20d49209554e17f1d181707ed6c21d0.
+> diff --git a/pkgs/by-name/sh/sh4d0wup/package.nix b/pkgs/by-name/sh/sh4d0wup/package.nix
+> @@ -0,0 +1,71 @@
+> [...]
+> +  rustc,
+> +  sequoia-sq,
+> +  shared-mime-info,
+> +  xz, # for liblzma
+> +  zstd,
+> +}:
+> +
+> +rustPlatform.buildRustPackage rec {
+
+Thanks, done ✅

@@ -1,59 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yandex-cloud: 0.145.0 -> 0.146.1
-Date: Sat, 05 Apr 2025 08:47:03 +0000
-Message-ID: <396260.patch.06538005c937@nixpkgs.nixlore.dev>
-In-Reply-To: <396260@nixpkgs.nixlore.dev>
-References: <396260@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] turned to cargo hash
+Date: Sat, 05 Apr 2025 08:47:04 +0000
+Message-ID: <396259.patch.e9e0ae85fe30@nixpkgs.nixlore.dev>
+In-Reply-To: <396259@nixpkgs.nixlore.dev>
+References: <396259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396260/commits/06538005c9371d99329c3c5fff2bceac895a6d31
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396259/commits/e9e0ae85fe30e68026665ed0de3dbca902cb59ae
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yandex-cloud/sources.json | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/by-name/be/bevy_skein/package.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/ya/yandex-cloud/sources.json b/pkgs/by-name/ya/yandex-cloud/sources.json
-index 186f39fab5c9..112c735d5701 100644
---- a/pkgs/by-name/ya/yandex-cloud/sources.json
-+++ b/pkgs/by-name/ya/yandex-cloud/sources.json
-@@ -1,25 +1,25 @@
- {
--  "version": "0.145.0",
-+  "version": "0.146.1",
-   "binaries": {
-     "aarch64-darwin": {
--      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.145.0/darwin/arm64/yc",
--      "hash": "sha256-TYceYoir13NUvvxwhAdLrVpiJ1DgYCq5bE/GS9eNJTo="
-+      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.146.1/darwin/arm64/yc",
-+      "hash": "sha256-CB8TjVYK7BvfMxGa/i4/Nx/6CDVEO942yC+FvSGPVdQ="
-     },
-     "aarch64-linux": {
--      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.145.0/linux/arm64/yc",
--      "hash": "sha256-7Y//gt9vLAubd/LPgbMafSEC/Qz9vXK6m3NSMysF1/Q="
-+      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.146.1/linux/arm64/yc",
-+      "hash": "sha256-Lftf19hdhw/vulo3jwMxfoIWkGrKZIFh8GmslLXzUng="
-     },
-     "i686-linux": {
--      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.145.0/linux/386/yc",
--      "hash": "sha256-ykLtSuAdMpR+c5gu3L5iO9AZlw4NrsV8TPGdkHsDQ/4="
-+      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.146.1/linux/386/yc",
-+      "hash": "sha256-2RQHVU7uglR7FQDJQQ5KnFkNtVsMeO9RAH1g0OX28vQ="
-     },
-     "x86_64-darwin": {
--      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.145.0/darwin/amd64/yc",
--      "hash": "sha256-TlgK5RK6u94N/IsMEsL1+57cMx9d/MokLJrfXPpMEPk="
-+      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.146.1/darwin/amd64/yc",
-+      "hash": "sha256-Qvp3HiHlg6ddReTFRSpc2MDQgnwcQohF1ugFhzWR0os="
-     },
-     "x86_64-linux": {
--      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.145.0/linux/amd64/yc",
--      "hash": "sha256-bOY5908sOHjZN0L6aF/YXVHoS8r/W82nRg/2FFtjibI="
-+      "url": "https://storage.yandexcloud.net/yandexcloud-yc/release/0.146.1/linux/amd64/yc",
-+      "hash": "sha256-yHl67bzX4HKcaaAH2dRNI6+bWfvM90Zkh/qkXC3Cw14="
-     }
-   }
- }
+diff --git a/pkgs/by-name/be/bevy_skein/package.nix b/pkgs/by-name/be/bevy_skein/package.nix
+index 222663b970a0..0ceffb6ab8a0 100644
+--- a/pkgs/by-name/be/bevy_skein/package.nix
++++ b/pkgs/by-name/be/bevy_skein/package.nix
+@@ -12,6 +12,7 @@
+ rustPlatform.buildRustPackage rec {
+   pname = "bevy_skein";
+   version = "0.2.0-rc.1";
++
+   src = fetchFromGitHub {
+     owner = "rust-adventure";
+     repo = "skein";
+@@ -19,12 +20,8 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-OjOb+bAWApHIjt4EsfM/fscB7T5chArRuUGb5RbYuTk=";
+   };
+ 
+-  cargoLock = {
+-    lockFile = "${src}/Cargo.lock";
+-    outputHashes = {
+-      # You'll need to add output hashes for any git dependencies here
+-    };
+-  };
++  # Use cargoHash instead of cargoSha256 (which is deprecated in newer Nixpkgs)
++  cargoHash = "sha256-75VKMeIv9tnNMVBNrOTRJBBoXP6kabTBqIv2oUdiDUo=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+   buildInputs =
+@@ -32,7 +29,7 @@ rustPlatform.buildRustPackage rec {
+     ++ lib.optionals stdenv.isLinux [
+       alsa-lib
+       udev
+-    ] # Add ALSA for Linux
++    ]
+     ++ lib.optionals stdenv.isDarwin [
+       darwin.apple_sdk.frameworks.Security
+       darwin.apple_sdk.frameworks.SystemConfiguration

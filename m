@@ -1,129 +1,47 @@
-From: "scriptod911" <70215102+scriptod911@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] freedownloadmanager: init at 6.26.1.6177
-Date: Sat, 05 Apr 2025 09:26:54 +0000
-Message-ID: <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
-In-Reply-To: <396271@nixpkgs.nixlore.dev>
-References: <396271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.shippinglabel: fix build
+Date: Sat, 05 Apr 2025 09:30:04 +0000
+Message-ID: <396272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271/commits/2304860b302a57c4b7ad31c0929a7a9c9bc97c0e
-X-GitHub-Login: scriptod911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396272
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../fr/freedownloadmanager/package.nix        | 104 ++++++++++++++++++
- 1 file changed, 104 insertions(+)
- create mode 100644 pkgs/by-name/fr/freedownloadmanager/package.nix
+analogous to https://github.com/NixOS/nixpkgs/pull/396269 (same upstream dev)
 
-diff --git a/pkgs/by-name/fr/freedownloadmanager/package.nix b/pkgs/by-name/fr/freedownloadmanager/package.nix
-new file mode 100644
-index 000000000000..a642e5fd15cb
---- /dev/null
-+++ b/pkgs/by-name/fr/freedownloadmanager/package.nix
-@@ -0,0 +1,104 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchurl,
-+  dpkg,
-+  kdePackages,
-+  gtk3,
-+  atk,
-+  cairo,
-+  gdk-pixbuf,
-+  pango,
-+  openssl,
-+  icu,
-+  mysql80,
-+  libdrm,
-+  autoPatchelfHook,
-+  patchelf,
-+  desktop-file-utils,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "freedownloadmanager";
-+  version = "6.26.1.6177";
-+
-+  src = fetchurl {
-+    url = "http://debrepo.freedownloadmanager.org/pool/main/f/freedownloadmanager/freedownloadmanager_${finalAttrs.version}_amd64.deb";
-+    hash = "sha256-yjyRB/4vnVXB8ZmicZxsrENCCUtp7bRR0YY5x0JtmTg=";
-+  };
-+
-+  nativeBuildInputs = [
-+    dpkg
-+    autoPatchelfHook
-+    patchelf
-+    kdePackages.wrapQtAppsHook
-+    desktop-file-utils
-+  ];
-+
-+  buildInputs = [
-+    kdePackages.qtbase
-+    kdePackages.qtdeclarative
-+    kdePackages.qtmultimedia
-+    kdePackages.qtwayland
-+    kdePackages.qt5compat
-+
-+    gtk3
-+    atk
-+    cairo
-+    gdk-pixbuf
-+    pango
-+
-+    openssl
-+    icu
-+    mysql80
-+    libdrm
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/opt $out/share/applications $out/share/pixmaps
-+
-+    cp -r opt/freedownloadmanager $out/opt/
-+    cp -r usr/share/applications/* $out/share/applications/
-+
-+    ln -s $out/opt/freedownloadmanager/fdm $out/bin/fdm
-+    ln -s $out/opt/freedownloadmanager/icon.png $out/share/pixmaps/freedownloadmanager.png
-+
-+    local desktopFile="$out/share/applications/freedownloadmanager.desktop"
-+
-+    desktop-file-edit \
-+      --set-key=Exec --set-value=fdm \
-+      --set-key=Icon --set-value=freedownloadmanager \
-+      "$desktopFile"
-+
-+    local sql_plugin_dir="$out/opt/freedownloadmanager/plugins/sqldrivers"
-+    if [ -f "$sql_plugin_dir/libqsqlmimer.so" ]; then
-+      patchelf --remove-needed libmimerapi.so "$sql_plugin_dir/libqsqlmimer.so" || echo "Warning: Failed to patch libqsqlmimer.so"
-+    fi
-+
-+    if [ ! -f "$sql_plugin_dir/libqsqlmysql.so" ]; then
-+      echo "Warning: MySQL plugin libqsqlmysql.so not found."
-+    fi
-+
-+    runHook postInstall
-+  '';
-+
-+  preFixup = ''
-+    local lib_dir="$out/opt/freedownloadmanager/lib"
-+    rm -vf $lib_dir/libQt6*.so.6
-+    rm -vf $lib_dir/libicu*.so.*
-+    rm -vf $lib_dir/libcrypto.so*
-+    rm -vf $lib_dir/libssl.so*
-+  '';
-+
-+  meta = {
-+    description = "Download manager supporting many protocols";
-+    homepage = "https://www.freedownloadmanager.org";
-+    license = lib.licenses.unfree;
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ scriptod ];
-+    mainProgram = "fdm";
-+  };
-+})
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396272
+base-commit: 5ee44006365d2b2f184eef6dd6a2ec64561d8a4a

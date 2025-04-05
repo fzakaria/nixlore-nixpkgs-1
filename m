@@ -1,31 +1,19 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.langgraph*: fix `updateScript`, upgrade to latest
-Date: Sat, 05 Apr 2025 23:16:38 +0000
-Message-ID: <396103.rc2029991113@nixpkgs.nixlore.dev>
-In-Reply-To: <396103.rc2029990054@nixpkgs.nixlore.dev>
-References: <396103@nixpkgs.nixlore.dev> <396103.rc2029990054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: email update for user 2hexed
+Date: Sat, 05 Apr 2025 23:21:20 +0000
+Message-ID: <396422.r2745002964@nixpkgs.nixlore.dev>
+In-Reply-To: <396422@nixpkgs.nixlore.dev>
+References: <396422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396103#discussion_r2029991113
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396422#pullrequestreview-2745002964
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langgraph-prebuilt/default.nix b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  pytest-mock,
-> +  pytestCheckHook,
-> +
-> +  # passthru
-> +  nix-update-script,
-> +}:
-> +# langgraph-prebuilt isn't meant to be a standalone package but is bundled into langgraph at build time.
-> +# It exists so the langgraph team can iterate on it without having to rebuild langgraph.
+Approved.
 
-I could go back to having this be a subpackage inside the langgraph derivation. I pulled it out for two reasons:
-1. -prebuilt's lifecycle is independent from langgraph, and
-2. I ran into a blocker in trying to get auto-update working (the update tools aren't handing subpackages properly)
+sad to see a move *to* gmail, but alas
 
-I don't have a strong bias for one approach over the other.
+Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>

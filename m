@@ -1,18 +1,17 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/documentation: Can building man-cache be sped up?
-Date: Sat, 05 Apr 2025 21:25:33 +0000
-Message-ID: <384499.c2781099715@nixpkgs.nixlore.dev>
-In-Reply-To: <384499@nixpkgs.nixlore.dev>
-References: <384499@nixpkgs.nixlore.dev>
+Subject: Re: installShellFiles: add support for additional shells in `installShellCompletion`
+Date: Sat, 05 Apr 2025 21:58:24 +0000
+Message-ID: <384084.c2781108648@nixpkgs.nixlore.dev>
+In-Reply-To: <384084@nixpkgs.nixlore.dev>
+References: <384084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384499#issuecomment-2781099715
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384084#issuecomment-2781108648
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm also experiencing the same. Happens for me since I have moved to fish.
+powershell: https://github.com/PowerShell/PowerShell/issues/17582
 
-The module contains this:
-https://github.com/NixOS/nixpkgs/blob/443424323ed4ff51b4f4314af39e0f57bb103586/nixos/modules/programs/fish.nix#L160-L161
+There's no standard dir, though https://github.com/PowerShell/UnixCompleters could be used to reuse zsh/bash completions. I don't use powershell but if that works then ps could be removed from the list.

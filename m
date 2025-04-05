@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.11] amberol: 2024.2 -> 2025.1
-Date: Sat, 05 Apr 2025 20:52:42 +0000
-Message-ID: <395440.merged.1743886362@nixpkgs.nixlore.dev>
-In-Reply-To: <395440@nixpkgs.nixlore.dev>
-References: <395440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prometheus-solaredge-exporter: init at 0.1.5
+Date: Sat, 05 Apr 2025 20:59:27 +0000
+Message-ID: <395123.r2744985775@nixpkgs.nixlore.dev>
+In-Reply-To: <395123@nixpkgs.nixlore.dev>
+References: <395123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395440
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395123#pullrequestreview-2744985775
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as d312779313925721ef53aff62040eb8a032c4429.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

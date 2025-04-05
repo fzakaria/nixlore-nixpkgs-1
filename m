@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "scriptod911" <scriptod911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.snowflake-connector-python: fix build; relax pyopenssl
-Date: Sat, 05 Apr 2025 10:03:31 +0000
-Message-ID: <396142.r2744853803@nixpkgs.nixlore.dev>
-In-Reply-To: <396142@nixpkgs.nixlore.dev>
-References: <396142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sat, 05 Apr 2025 10:03:45 +0000
+Message-ID: <396271.c2780641080@nixpkgs.nixlore.dev>
+In-Reply-To: <396271@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396142#pullrequestreview-2744853803
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2780641080
+X-GitHub-Login: scriptod911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Finally it passed formatting checks.

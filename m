@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] astal.io: 0-unstable-2025-03-17 -> 0-unstable-2025-03-21
-Date: Sat, 05 Apr 2025 08:29:42 +0000
-Message-ID: <396255.patch.4643643b2d4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] cockpit: 331 -> 336.2
+Date: Sat, 05 Apr 2025 08:29:43 +0000
+Message-ID: <396255.patch.b3a673ebe9ab@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/4643643b2d4e089b0ac0db61856c0c6062edecb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/b3a673ebe9ab059b15bdd61cfd51783fdaef19c2
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/astal/buildAstalModule.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/co/cockpit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/astal/buildAstalModule.nix b/pkgs/development/libraries/astal/buildAstalModule.nix
-index 4a3e148212d2..5ef28e83396b 100644
---- a/pkgs/development/libraries/astal/buildAstalModule.nix
-+++ b/pkgs/development/libraries/astal/buildAstalModule.nix
-@@ -39,7 +39,7 @@ let
-       cleanArgs args
-       // {
-         pname = "astal-${name}";
--        version = "0-unstable-2025-03-17";
-+        version = "0-unstable-2025-03-21";
+diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
+index a5a4baf1c97d..b71bd6670dd4 100644
+--- a/pkgs/by-name/co/cockpit/package.nix
++++ b/pkgs/by-name/co/cockpit/package.nix
+@@ -37,13 +37,13 @@
  
-         __structuredAttrs = true;
-         strictDeps = true;
-@@ -47,8 +47,8 @@ let
-         src = fetchFromGitHub {
-           owner = "Aylur";
-           repo = "astal";
--          rev = "e5a8e3b60e41d06450284baf7008abe4ac27a53d";
--          hash = "sha256-8gWNDDVS7TqLiS+eR1XhfMHBeknmTzLQ3ItB40OK3p0=";
-+          rev = "dc0e5d37abe9424c53dcbd2506a4886ffee6296e";
-+          hash = "sha256-5WgfJAeBpxiKbTR/gJvxrGYfqQRge5aUDcGKmU1YZ1Q=";
-         };
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "cockpit";
+-  version = "331";
++  version = "336.2";
  
-         sourceRoot = "${finalAttrs.src.name}/${sourceRoot}";
+   src = fetchFromGitHub {
+     owner = "cockpit-project";
+     repo = "cockpit";
+     tag = finalAttrs.version;
+-    hash = "sha256-G0L1ZcvjUCSNkDvYoyConymZ4bsEye03t5K15EyI008=";
++    hash = "sha256-QRtKxrOIGZuAj+NrnXDpnejJQ/lm0hP/JqZyVZn/VL0=";
+     fetchSubmodules = true;
+   };
+ 

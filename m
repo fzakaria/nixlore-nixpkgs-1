@@ -1,27 +1,27 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] yaziPlugins.mediainfo: init at 25.2.7-unstable-2025-04-5
-Date: Sat, 05 Apr 2025 04:18:25 +0000
-Message-ID: <396196.patch.a204dc4b7232@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] yaziPlugins.restore: init at 25.2.7-unstable-2025-04-04
+Date: Sat, 05 Apr 2025 04:18:26 +0000
+Message-ID: <396196.patch.b762826ab8d6@nixpkgs.nixlore.dev>
 In-Reply-To: <396196@nixpkgs.nixlore.dev>
 References: <396196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/a204dc4b723236a152abdf898164ab0c49035683
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/b762826ab8d6f05d0204b601349c650f3fe64c2c
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ya/yazi/plugins/mediainfo/default.nix     | 31 +++++++++++++++++++
+ .../ya/yazi/plugins/restore/default.nix       | 31 +++++++++++++++++++
  1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/restore/default.nix
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix b/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/restore/default.nix b/pkgs/by-name/ya/yazi/plugins/restore/default.nix
 new file mode 100644
-index 000000000000..ffcbd12286be
+index 000000000000..be3bb09d22a8
 --- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/restore/default.nix
 @@ -0,0 +1,31 @@
 +{
 +  lib,
@@ -29,14 +29,14 @@ index 000000000000..ffcbd12286be
 +  fetchFromGitHub,
 +}:
 +stdenvNoCC.mkDerivation {
-+  pname = "mediainfo.yazi";
-+  version = "25.2.7-unstable-2025-04-05";
++  pname = "restore.yazi";
++  version = "25.2.7-unstable-2025-04-04";
 +
 +  src = fetchFromGitHub {
 +    owner = "boydaihungst";
-+    repo = "mediainfo.yazi";
-+    rev = "436cb5f04d6e5e86ddc0386527254d87b7751ec8";
-+    hash = "sha256-oFp8mJ62FsJX46mKQ7/o6qXPC9qx3+oSfqS0cKUZETI=";
++    repo = "restore.yazi";
++    rev = "328dd888c1e2b9b0cb5dc806f099e3164e179620";
++    hash = "sha256-3Z8P25u9bffdjrPjxLRWUQn6MdBS+vyElUBkgV4EUwY=";
 +  };
 +
 +  installPhase = ''
@@ -48,8 +48,8 @@ index 000000000000..ffcbd12286be
 +  '';
 +
 +  meta = {
-+    description = "Yazi plugin for previewing media files.";
-+    homepage = "https://github.com/boydaihungst/mediainfo.yazi";
++    description = "Undo/Recover trashed files/folders.";
++    homepage = "https://github.com/boydaihungst/restore.yazi";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ khaneliman ];
 +  };

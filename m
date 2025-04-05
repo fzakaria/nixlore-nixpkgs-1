@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kernelshark: 2.3.2 -> 2.4.0
-Date: Sat, 05 Apr 2025 12:42:08 +0000
-Message-ID: <396322.patch.4d5243832db9@nixpkgs.nixlore.dev>
-In-Reply-To: <396322@nixpkgs.nixlore.dev>
-References: <396322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] jujutsu: mark as vulnerable
+Date: Sat, 05 Apr 2025 12:42:17 +0000
+Message-ID: <396212.merged.1743856937@nixpkgs.nixlore.dev>
+In-Reply-To: <396212@nixpkgs.nixlore.dev>
+References: <396212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396322/commits/4d5243832db967cb6441b3bca7da5045267abe51
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396212
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/trace-cmd/kernelshark.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix b/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
-index 74a179d8b2d3..5ab8049a50cf 100644
---- a/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
-+++ b/pkgs/os-specific/linux/trace-cmd/kernelshark.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "kernelshark";
--  version = "2.3.2";
-+  version = "2.4.0";
- 
-   src = fetchzip {
-     url = "https://git.kernel.org/pub/scm/utils/trace-cmd/kernel-shark.git/snapshot/kernelshark-v${finalAttrs.version}.tar.gz";
--    hash = "sha256-+Vi1Tj42bAxJKgGqVXbCYywqQAdz5y+Zv2hQH8iaJkM=";
-+    hash = "sha256-OT6ClyZRE+pxWwm+sfzvN3CnoCIyxcAiVsi1fdzaT4M=";
-   };
- 
-   outputs = [ "out" ];
+Merged into release-24.11 as 6b8dbb1d0e728b1281e14bd23b7626224b5a5e31.

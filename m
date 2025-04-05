@@ -1,42 +1,105 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nezha-agent: 1.9.7 -> 1.10.0
-Date: Sat, 05 Apr 2025 09:59:57 +0000
-Message-ID: <396280.patch.b7d49fd5a504@nixpkgs.nixlore.dev>
-In-Reply-To: <396280@nixpkgs.nixlore.dev>
-References: <396280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.snowflake-connector-python: fix build; relax pyopenssl
+Date: Sat, 05 Apr 2025 10:01:44 +0000
+Message-ID: <396142.c2780640370@nixpkgs.nixlore.dev>
+In-Reply-To: <396142@nixpkgs.nixlore.dev>
+References: <396142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396280/commits/b7d49fd5a5042838aacca53a7cb9849895137074
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396142#issuecomment-2780640370
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ne/nezha-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ne/nezha-agent/package.nix b/pkgs/by-name/ne/nezha-agent/package.nix
-index c37cd9bff9f1..f9d29fee33f7 100644
---- a/pkgs/by-name/ne/nezha-agent/package.nix
-+++ b/pkgs/by-name/ne/nezha-agent/package.nix
-@@ -8,16 +8,16 @@
- }:
- buildGoModule rec {
-   pname = "nezha-agent";
--  version = "1.9.7";
-+  version = "1.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "nezhahq";
-     repo = "agent";
-     tag = "v${version}";
--    hash = "sha256-Kggdd6mSMI04YiBkF93X+LYf2pmLccB6n9LC1tBKMgk=";
-+    hash = "sha256-Pmfq9yk78mesxSzg7YdrL8KjHL6vRHPrAuNM7StRmus=";
-   };
- 
--  vendorHash = "sha256-klwWNTKR7Vdqg3BDDMTyfnVfC+XZ+sFV/17pq7YdJTs=";
-+  vendorHash = "sha256-g7F/kkA9BXJj8oTFt0IrvloOyGNIE//tQg+ND7aJokg=";
- 
-   ldflags = [
-     "-s"
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 396142`
+
+Logs: https://github.com/GaetanLepage/nixpkgs-review-gha/actions/runs/14280748378
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.snowflake-sqlalchemy
+- python312Packages.snowflake-sqlalchemy.dist
+- python313Packages.snowflake-sqlalchemy
+- python313Packages.snowflake-sqlalchemy.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+- python312Packages.snowflake-connector-python
+- python312Packages.snowflake-connector-python.dist
+- python313Packages.snowflake-connector-python
+- python313Packages.snowflake-connector-python.dist
+- snowflake-cli
+- snowflake-cli.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.snowflake-sqlalchemy
+- python312Packages.snowflake-sqlalchemy.dist
+- python313Packages.snowflake-sqlalchemy
+- python313Packages.snowflake-sqlalchemy.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+- python312Packages.snowflake-connector-python
+- python312Packages.snowflake-connector-python.dist
+- python313Packages.snowflake-connector-python
+- python313Packages.snowflake-connector-python.dist
+- snowflake-cli
+- snowflake-cli.dist
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.snowflake-sqlalchemy
+- python312Packages.snowflake-sqlalchemy.dist
+- python313Packages.snowflake-sqlalchemy
+- python313Packages.snowflake-sqlalchemy.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+- python312Packages.snowflake-connector-python
+- python312Packages.snowflake-connector-python.dist
+- python313Packages.snowflake-connector-python
+- python313Packages.snowflake-connector-python.dist
+- snowflake-cli
+- snowflake-cli.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.snowflake-sqlalchemy
+- python312Packages.snowflake-sqlalchemy.dist
+- python313Packages.snowflake-sqlalchemy
+- python313Packages.snowflake-sqlalchemy.dist
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.dbt-snowflake
+- python312Packages.dbt-snowflake.dist
+- python312Packages.snowflake-connector-python
+- python312Packages.snowflake-connector-python.dist
+- python313Packages.snowflake-connector-python
+- python313Packages.snowflake-connector-python.dist
+- snowflake-cli
+- snowflake-cli.dist

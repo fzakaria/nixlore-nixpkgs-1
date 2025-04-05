@@ -1,41 +1,36 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] dolibarr: 21.0.0 -> 21.0.1
-Date: Sat, 05 Apr 2025 08:30:25 +0000
-Message-ID: <396255.patch.bac7f2836320@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] magic-vlsi: 8.3.522 -> 8.3.524
+Date: Sat, 05 Apr 2025 08:30:26 +0000
+Message-ID: <396255.patch.c0156c412f6c@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/bac7f2836320d3b527987382aa99903cc4368f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/c0156c412f6c09277bcbc829d5be0be5036ffea7
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Dolibarr/dolibarr/compare/refs/tags/21.0.0...refs/tags/21.0.1
-
-Changelog: https://github.com/Dolibarr/dolibarr/releases/tag/21.0.1
 ---
- pkgs/by-name/do/dolibarr/package.nix | 4 ++--
+ pkgs/by-name/ma/magic-vlsi/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
-index ba87da6065cb..8c0ac47b5ff1 100644
---- a/pkgs/by-name/do/dolibarr/package.nix
-+++ b/pkgs/by-name/do/dolibarr/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
+index 7cb7a5bbcbba..6f82114d2cb5 100644
+--- a/pkgs/by-name/ma/magic-vlsi/package.nix
++++ b/pkgs/by-name/ma/magic-vlsi/package.nix
+@@ -15,11 +15,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dolibarr";
--  version = "21.0.0";
-+  version = "21.0.1";
+ stdenv.mkDerivation rec {
+   pname = "magic-vlsi";
+-  version = "8.3.522";
++  version = "8.3.524";
  
-   src = fetchFromGitHub {
-     owner = "Dolibarr";
-     repo = "dolibarr";
-     tag = finalAttrs.version;
--    hash = "sha256-OTYX9CZ1gQlAOsrWIMJwhH8QPDM2J3MM183/Tj18jHg=";
-+    hash = "sha256-aOFqfXsT1kmQwIB8clLMQaMeZtsyIYCxCGqaGCjlBRY=";
+   src = fetchurl {
+     url = "http://opencircuitdesign.com/magic/archive/magic-${version}.tgz";
+-    sha256 = "sha256-haXmCVnPPAry4n9EpVWS5UclK6PCA8J9OFlw4jPMGw4=";
++    sha256 = "sha256-PmnxTICQlcrdA+Xd0VP9pC66hsOBhxxKRlQUk1NFHcI=";
    };
  
-   dontBuild = true;
+   nativeBuildInputs = [ python3 ];

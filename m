@@ -1,23 +1,49 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: fix and improve some `src`s
-Date: Sat, 05 Apr 2025 21:37:19 +0000
-Message-ID: <391262.rc2029975692@nixpkgs.nixlore.dev>
-In-Reply-To: <391262.rc2029973983@nixpkgs.nixlore.dev>
-References: <391262@nixpkgs.nixlore.dev> <391262.rc2029973983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinfoil-cli: init at 0.0.11
+Date: Sat, 05 Apr 2025 22:03:43 +0000
+Message-ID: <391189.c2781110259@nixpkgs.nixlore.dev>
+In-Reply-To: <391189@nixpkgs.nixlore.dev>
+References: <391189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391262#discussion_r2029975692
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391189#issuecomment-2781110259
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/klog/default.nix b/pkgs/applications/radio/klog/default.nix
-> @@ -17,7 +17,7 @@ stdenv.mkDerivation rec {
->    version = "1.3.2";
->  
->    src = fetchurl {
-> -    url = "https://download.savannah.nongnu.org/releases/klog/${pname}-${version}.tar.gz";
-> +    url = "mirror://savannah/${pname}/${pname}-${version}.tar.gz";
+## `nixpkgs-review` result
 
-We usually avoid reusing pname, saw it too late.
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 391189`
+
+Logs: https://github.com/haylinmoore/nixpkgs-review-gha/actions/runs/14286140748
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tinfoil-cli
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- tinfoil-cli
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tinfoil-cli
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- tinfoil-cli

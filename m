@@ -1,43 +1,44 @@
-From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
+From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] librewolf-unwrapped: 136.0.4-1 -> 137.0-3
-Date: Sat, 05 Apr 2025 08:30:20 +0000
-Message-ID: <396255.patch.60335dcbdac7@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] python3.pkgs.pcbnewtransition: 0.5.0 -> 0.5.2
+Date: Sat, 05 Apr 2025 08:30:21 +0000
+Message-ID: <396255.patch.cb51a6a99a59@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/60335dcbdac753a2f3a08992be25206e4826bdd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/cb51a6a99a598ce66b17076fcdd37a0f90b3cc44
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously reverted in 5fa303c382290270de12479432c7195d08b0a42a due to
-an upstream issue, but that has now been resolved with `-3` release.
-
-See also https://codeberg.org/librewolf/issues/issues/2400
+It looks like they've started publishing sdists with lowercase filenames
+(`pcbnewtransition-X.Y.Z.tar.gz` rather than
+`pcbnewTransition-X.Y.Z.tar.gz`).
 ---
- .../networking/browsers/librewolf/src.json             | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../development/python-modules/pcbnewtransition/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/librewolf/src.json b/pkgs/applications/networking/browsers/librewolf/src.json
-index 510aab612186..ca549a1b0f3f 100644
---- a/pkgs/applications/networking/browsers/librewolf/src.json
-+++ b/pkgs/applications/networking/browsers/librewolf/src.json
-@@ -1,11 +1,11 @@
- {
--  "packageVersion": "136.0.4-1",
-+  "packageVersion": "137.0-3",
-   "source": {
--    "rev": "136.0.4-1",
--    "hash": "sha256-ymW9vj4CariMaswrMQRKYEvTofFRjc50gF9EmTuhsRA="
-+    "rev": "137.0-3",
-+    "hash": "sha256-3E8xjruyAHoOklvSt4sH6DY6cIzcOEFy8v3UhqKSpdI="
-   },
-   "firefox": {
--    "version": "136.0.4",
--    "hash": "sha512-wiUqpi0BXO1lNMsqwHH2gImZe0ZpAIPMHv9LrTBq5shlQ3Ge0tNfb5c790Rn1qBKukYNMJwG3qQl52xyDjROKA=="
-+    "version": "137.0",
-+    "hash": "sha512-gaLAzBT/wuSeSTeebCq1bPtuE7ZmZqZPOr/0SkO7Ln3BcnTTJdHCCvBi1Av/gGPXiNSy+TGnpkbbiwcgTKa0gQ=="
-   }
- }
+diff --git a/pkgs/development/python-modules/pcbnewtransition/default.nix b/pkgs/development/python-modules/pcbnewtransition/default.nix
+index f5a674d3763d..77d59c1851c8 100644
+--- a/pkgs/development/python-modules/pcbnewtransition/default.nix
++++ b/pkgs/development/python-modules/pcbnewtransition/default.nix
+@@ -8,15 +8,15 @@
+ }:
+ buildPythonPackage rec {
+   pname = "pcbnewtransition";
+-  version = "0.5.0";
++  version = "0.5.2";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+-    pname = "pcbnewTransition";
++    inherit pname;
+     inherit version;
+-    hash = "sha256-4XNcnQzUWpY0NEfS2bdtkedvG4lY79jaPe0QqTWNW6s=";
++    hash = "sha256-zLnvbu0G2mJKCHLCjbIKHBqSfdEyhR+1afkOFU++TfI=";
+   };
+ 
+   propagatedBuildInputs = [ kicad ];

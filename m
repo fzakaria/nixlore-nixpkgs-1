@@ -1,74 +1,58 @@
 From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] tree-sitter-grammars: Enable grammar testing
-Date: Sat, 05 Apr 2025 14:19:22 +0000
-Message-ID: <391520.c2780746162@nixpkgs.nixlore.dev>
+Date: Sat, 05 Apr 2025 14:19:45 +0000
+Message-ID: <391520.c2780746462@nixpkgs.nixlore.dev>
 In-Reply-To: <391520@nixpkgs.nixlore.dev>
 References: <391520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#issuecomment-2780746162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391520#issuecomment-2780746462
 X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I manually removed the failing tests:
-
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review`
+Command: `nixpkgs-review --package vimPlugins`
 
 ---
 ### `x86_64-linux`
 
-  :fast_forward: 38 packages marked as broken and skipped:
+  :x: 91 packages failed to build:
 
-- diffsitter
-- lua54Packages.neotest
-- lua54Packages.papis-nvim
-- lua54Packages.sqlite
-- tree-sitter-grammars.tree-sitter-cpp
-- tree-sitter-grammars.tree-sitter-dart
-- tree-sitter-grammars.tree-sitter-eex
-- tree-sitter-grammars.tree-sitter-elisp
-- tree-sitter-grammars.tree-sitter-elixir
-- tree-sitter-grammars.tree-sitter-elm
-- tree-sitter-grammars.tree-sitter-fish
-- tree-sitter-grammars.tree-sitter-gleam
-- tree-sitter-grammars.tree-sitter-glimmer
-- tree-sitter-grammars.tree-sitter-graphql
-- tree-sitter-grammars.tree-sitter-haskell
-- tree-sitter-grammars.tree-sitter-hcl
-- tree-sitter-grammars.tree-sitter-just
-- tree-sitter-grammars.tree-sitter-latex
-- tree-sitter-grammars.tree-sitter-lua
-- tree-sitter-grammars.tree-sitter-make
-- tree-sitter-grammars.tree-sitter-markdown-inline
-- tree-sitter-grammars.tree-sitter-nix
-- tree-sitter-grammars.tree-sitter-norg
-- tree-sitter-grammars.tree-sitter-perl
-- tree-sitter-grammars.tree-sitter-r
-- tree-sitter-grammars.tree-sitter-river
-- tree-sitter-grammars.tree-sitter-scss
-- tree-sitter-grammars.tree-sitter-solidity
-- tree-sitter-grammars.tree-sitter-sparql
-- tree-sitter-grammars.tree-sitter-sql
-- tree-sitter-grammars.tree-sitter-tiger
-- tree-sitter-grammars.tree-sitter-tsq
-- tree-sitter-grammars.tree-sitter-typst
-- tree-sitter-grammars.tree-sitter-vim
-- tree-sitter-grammars.tree-sitter-vue
-- tree-sitter-grammars.tree-sitter-wing
-- tree-sitter-grammars.tree-sitter-yaml
-- vimPlugins.one-nvim
-
-  :x: 62 packages failed to build:
-
-- lua51Packages.fzf-lua
-- lua52Packages.fzf-lua
+- vimPlugins.compiler-nvim
+- vimPlugins.hardhat-nvim
+- vimPlugins.neotest
+- vimPlugins.neotest-bash
+- vimPlugins.neotest-dart
+- vimPlugins.neotest-deno
+- vimPlugins.neotest-dotnet
+- vimPlugins.neotest-elixir
+- vimPlugins.neotest-foundry
+- vimPlugins.neotest-go
+- vimPlugins.neotest-golang
+- vimPlugins.neotest-gradle
 - vimPlugins.neotest-gtest
+- vimPlugins.neotest-haskell
+- vimPlugins.neotest-java
+- vimPlugins.neotest-jest
+- vimPlugins.neotest-minitest
+- vimPlugins.neotest-mocha
+- vimPlugins.neotest-pest
+- vimPlugins.neotest-phpunit
+- vimPlugins.neotest-playwright
+- vimPlugins.neotest-plenary
+- vimPlugins.neotest-python
+- vimPlugins.neotest-rspec
+- vimPlugins.neotest-rust
+- vimPlugins.neotest-scala
+- vimPlugins.neotest-testthat
+- vimPlugins.neotest-vitest
+- vimPlugins.neotest-zig
+- vimPlugins.nvim-coverage
 - vimPlugins.nvim-test
 - vimPlugins.nvim-treesitter-parsers.agda
 - vimPlugins.nvim-treesitter-parsers.arduino
@@ -128,164 +112,11 @@ Command: `nixpkgs-review`
 - vimPlugins.nvim-treesitter-parsers.wing
 - vimPlugins.nvim-treesitter-parsers.wit
 - vimPlugins.nvim-treesitter-parsers.xcompose
+- vimPlugins.overseer-nvim
+- vimPlugins.rustaceanvim
 
-  :white_check_mark: 2158 packages built:
+  :white_check_mark: 1989 packages built:
 
-- gnvim
-- lua51Packages.haskell-tools-nvim
-- lua51Packages.lualine-nvim
-- lua51Packages.lz-n
-- lua51Packages.lze
-- lua51Packages.lzextras
-- lua51Packages.lzn-auto-require
-- lua51Packages.neorg
-- lua51Packages.neotest
-- lua51Packages.nlua
-- lua51Packages.nvim-nio
-- lua51Packages.papis-nvim
-- lua51Packages.pathlib-nvim
-- lua51Packages.rest-nvim
-- lua51Packages.rocks-config-nvim
-- lua51Packages.rocks-dev-nvim
-- lua51Packages.rocks-git-nvim
-- lua51Packages.rocks-nvim
-- lua51Packages.rtp-nvim
-- lua51Packages.rustaceanvim
-- lua51Packages.sqlite
-- lua52Packages.neotest
-- lua52Packages.nlua
-- lua52Packages.papis-nvim
-- lua52Packages.sqlite
-- lua53Packages.fzf-lua
-- lua53Packages.neotest
-- lua53Packages.nlua
-- lua53Packages.papis-nvim
-- lua53Packages.sqlite
-- lua54Packages.fzf-lua
-- lua54Packages.nlua
-- luajitPackages.fzf-lua
-- luajitPackages.haskell-tools-nvim
-- luajitPackages.lualine-nvim
-- luajitPackages.lz-n
-- luajitPackages.lze
-- luajitPackages.lzextras
-- luajitPackages.lzn-auto-require
-- luajitPackages.neorg
-- luajitPackages.neotest
-- luajitPackages.nlua
-- luajitPackages.nvim-nio
-- luajitPackages.papis-nvim
-- luajitPackages.pathlib-nvim
-- luajitPackages.rest-nvim
-- luajitPackages.rocks-config-nvim
-- luajitPackages.rocks-dev-nvim
-- luajitPackages.rocks-git-nvim
-- luajitPackages.rocks-nvim
-- luajitPackages.rtp-nvim
-- luajitPackages.rustaceanvim
-- luajitPackages.sqlite
-- lunarvim
-- neovide
-- neovim
-- neovim-qt
-- neovim-qt-unwrapped
-- neovim-remote
-- neovim-remote.dist
-- neovim-unwrapped
-- neovim-unwrapped.debug
-- nvimpager
-- panvimdoc
-- spacevim
-- tree-sitter-grammars.tree-sitter-bash
-- tree-sitter-grammars.tree-sitter-beancount
-- tree-sitter-grammars.tree-sitter-bibtex
-- tree-sitter-grammars.tree-sitter-bitbake
-- tree-sitter-grammars.tree-sitter-bqn
-- tree-sitter-grammars.tree-sitter-c
-- tree-sitter-grammars.tree-sitter-c-sharp
-- tree-sitter-grammars.tree-sitter-clojure
-- tree-sitter-grammars.tree-sitter-cmake
-- tree-sitter-grammars.tree-sitter-comment
-- tree-sitter-grammars.tree-sitter-commonlisp
-- tree-sitter-grammars.tree-sitter-css
-- tree-sitter-grammars.tree-sitter-cuda
-- tree-sitter-grammars.tree-sitter-cue
-- tree-sitter-grammars.tree-sitter-devicetree
-- tree-sitter-grammars.tree-sitter-dockerfile
-- tree-sitter-grammars.tree-sitter-dot
-- tree-sitter-grammars.tree-sitter-earthfile
-- tree-sitter-grammars.tree-sitter-embedded-template
-- tree-sitter-grammars.tree-sitter-erlang
-- tree-sitter-grammars.tree-sitter-factor
-- tree-sitter-grammars.tree-sitter-fennel
-- tree-sitter-grammars.tree-sitter-fortran
-- tree-sitter-grammars.tree-sitter-gdscript
-- tree-sitter-grammars.tree-sitter-glsl
-- tree-sitter-grammars.tree-sitter-go
-- tree-sitter-grammars.tree-sitter-godot-resource
-- tree-sitter-grammars.tree-sitter-gomod
-- tree-sitter-grammars.tree-sitter-gowork
-- tree-sitter-grammars.tree-sitter-heex
-- tree-sitter-grammars.tree-sitter-hjson
-- tree-sitter-grammars.tree-sitter-html
-- tree-sitter-grammars.tree-sitter-http
-- tree-sitter-grammars.tree-sitter-hyprlang
-- tree-sitter-grammars.tree-sitter-janet-simple
-- tree-sitter-grammars.tree-sitter-java
-- tree-sitter-grammars.tree-sitter-javascript
-- tree-sitter-grammars.tree-sitter-jsdoc
-- tree-sitter-grammars.tree-sitter-json
-- tree-sitter-grammars.tree-sitter-json5
-- tree-sitter-grammars.tree-sitter-jsonnet
-- tree-sitter-grammars.tree-sitter-julia
-- tree-sitter-grammars.tree-sitter-kdl
-- tree-sitter-grammars.tree-sitter-koka
-- tree-sitter-grammars.tree-sitter-kotlin
-- tree-sitter-grammars.tree-sitter-ledger
-- tree-sitter-grammars.tree-sitter-llvm
-- tree-sitter-grammars.tree-sitter-markdown
-- tree-sitter-grammars.tree-sitter-nickel
-- tree-sitter-grammars.tree-sitter-norg-meta
-- tree-sitter-grammars.tree-sitter-nu
-- tree-sitter-grammars.tree-sitter-ocaml
-- tree-sitter-grammars.tree-sitter-ocaml-interface
-- tree-sitter-grammars.tree-sitter-org-nvim
-- tree-sitter-grammars.tree-sitter-pgn
-- tree-sitter-grammars.tree-sitter-php
-- tree-sitter-grammars.tree-sitter-pioasm
-- tree-sitter-grammars.tree-sitter-prisma
-- tree-sitter-grammars.tree-sitter-proto
-- tree-sitter-grammars.tree-sitter-pug
-- tree-sitter-grammars.tree-sitter-python
-- tree-sitter-grammars.tree-sitter-ql
-- tree-sitter-grammars.tree-sitter-ql-dbscheme
-- tree-sitter-grammars.tree-sitter-query
-- tree-sitter-grammars.tree-sitter-regex
-- tree-sitter-grammars.tree-sitter-rego
-- tree-sitter-grammars.tree-sitter-rst
-- tree-sitter-grammars.tree-sitter-ruby
-- tree-sitter-grammars.tree-sitter-rust
-- tree-sitter-grammars.tree-sitter-scala
-- tree-sitter-grammars.tree-sitter-scheme
-- tree-sitter-grammars.tree-sitter-smithy
-- tree-sitter-grammars.tree-sitter-supercollider
-- tree-sitter-grammars.tree-sitter-surface
-- tree-sitter-grammars.tree-sitter-svelte
-- tree-sitter-grammars.tree-sitter-talon
-- tree-sitter-grammars.tree-sitter-templ
-- tree-sitter-grammars.tree-sitter-tera
-- tree-sitter-grammars.tree-sitter-tlaplus
-- tree-sitter-grammars.tree-sitter-toml
-- tree-sitter-grammars.tree-sitter-tsx
-- tree-sitter-grammars.tree-sitter-turtle
-- tree-sitter-grammars.tree-sitter-twig
-- tree-sitter-grammars.tree-sitter-typescript
-- tree-sitter-grammars.tree-sitter-uiua
-- tree-sitter-grammars.tree-sitter-verilog
-- tree-sitter-grammars.tree-sitter-wgsl
-- tree-sitter-grammars.tree-sitter-yang
-- tree-sitter-grammars.tree-sitter-zig
-- vim-startuptime
 - vimPlugins.BetterLua-vim
 - vimPlugins.BufOnly-vim
 - vimPlugins.ChatGPT-nvim
@@ -575,7 +406,6 @@ Command: `nixpkgs-review`
 - vimPlugins.committia-vim
 - vimPlugins.competitest-nvim
 - vimPlugins.compiler-explorer-nvim
-- vimPlugins.compiler-nvim
 - vimPlugins.completion-buffers
 - vimPlugins.completion-nvim
 - vimPlugins.completion-tabnine
@@ -701,6 +531,7 @@ Command: `nixpkgs-review`
 - vimPlugins.fcitx-vim
 - vimPlugins.fennel-vim
 - vimPlugins.ferret
+- vimPlugins.fidget-nvim
 - vimPlugins.file-line
 - vimPlugins.fileline-nvim
 - vimPlugins.firenvim
@@ -749,6 +580,7 @@ Command: `nixpkgs-review`
 - vimPlugins.gitignore-vim
 - vimPlugins.gitlab-vim
 - vimPlugins.gitlinker-nvim
+- vimPlugins.gitsigns-nvim
 - vimPlugins.gitv
 - vimPlugins.glance-nvim
 - vimPlugins.gleam-vim
@@ -777,7 +609,6 @@ Command: `nixpkgs-review`
 - vimPlugins.gundo-vim
 - vimPlugins.gv-vim
 - vimPlugins.gx-nvim
-- vimPlugins.hardhat-nvim
 - vimPlugins.hardtime-nvim
 - vimPlugins.hare-vim
 - vimPlugins.harpoon
@@ -814,6 +645,7 @@ Command: `nixpkgs-review`
 - vimPlugins.idris-vim
 - vimPlugins.idris2-nvim
 - vimPlugins.idris2-vim
+- vimPlugins.image-nvim
 - vimPlugins.img-clip-nvim
 - vimPlugins.impatient-nvim
 - vimPlugins.improved-search-nvim
@@ -899,6 +731,7 @@ Command: `nixpkgs-review`
 - vimPlugins.lsp-format-nvim
 - vimPlugins.lsp-inlayhints-nvim
 - vimPlugins.lsp-overloads-nvim
+- vimPlugins.lsp-progress-nvim
 - vimPlugins.lsp-rooter-nvim
 - vimPlugins.lsp-status-nvim
 - vimPlugins.lsp-zero-nvim
@@ -913,8 +746,10 @@ Command: `nixpkgs-review`
 - vimPlugins.lua-async
 - vimPlugins.lualine-lsp-progress
 - vimPlugins.lualine-nvim
+- vimPlugins.luasnip
 - vimPlugins.luasnip-latex-snippets-nvim
 - vimPlugins.luatab-nvim
+- vimPlugins.lush-nvim
 - vimPlugins.lushtags
 - vimPlugins.luvit-meta
 - vimPlugins.lz-n
@@ -943,6 +778,7 @@ Command: `nixpkgs-review`
 - vimPlugins.meson
 - vimPlugins.messenger-nvim
 - vimPlugins.miasma-nvim
+- vimPlugins.middleclass
 - vimPlugins.midnight-nvim
 - vimPlugins.mind-nvim
 - vimPlugins.mini-ai
@@ -985,6 +821,7 @@ Command: `nixpkgs-review`
 - vimPlugins.mini-statusline
 - vimPlugins.mini-surround
 - vimPlugins.mini-tabline
+- vimPlugins.mini-test
 - vimPlugins.mini-trailspace
 - vimPlugins.mini-visits
 - vimPlugins.minimap-vim
@@ -1046,32 +883,6 @@ Command: `nixpkgs-review`
 - vimPlugins.neosnippet-snippets
 - vimPlugins.neosnippet-vim
 - vimPlugins.neoterm
-- vimPlugins.neotest
-- vimPlugins.neotest-bash
-- vimPlugins.neotest-dart
-- vimPlugins.neotest-deno
-- vimPlugins.neotest-dotnet
-- vimPlugins.neotest-elixir
-- vimPlugins.neotest-foundry
-- vimPlugins.neotest-go
-- vimPlugins.neotest-golang
-- vimPlugins.neotest-gradle
-- vimPlugins.neotest-haskell
-- vimPlugins.neotest-java
-- vimPlugins.neotest-jest
-- vimPlugins.neotest-minitest
-- vimPlugins.neotest-mocha
-- vimPlugins.neotest-pest
-- vimPlugins.neotest-phpunit
-- vimPlugins.neotest-playwright
-- vimPlugins.neotest-plenary
-- vimPlugins.neotest-python
-- vimPlugins.neotest-rspec
-- vimPlugins.neotest-rust
-- vimPlugins.neotest-scala
-- vimPlugins.neotest-testthat
-- vimPlugins.neotest-vitest
-- vimPlugins.neotest-zig
 - vimPlugins.neovim-ayu
 - vimPlugins.neovim-fuzzy
 - vimPlugins.neovim-sensible
@@ -1103,7 +914,9 @@ Command: `nixpkgs-review`
 - vimPlugins.nord-vim
 - vimPlugins.nordic-nvim
 - vimPlugins.notifier-nvim
+- vimPlugins.notmuch-vim (vimPlugins.notmuch-vim.bindingconfig, vimPlugins.notmuch-vim.emacs, vimPlugins.notmuch-vim.info, vimPlugins.notmuch-vim.man, vimPlugins.notmuch-vim.vim)
 - vimPlugins.nterm-nvim
+- vimPlugins.nui-nvim
 - vimPlugins.null-ls-nvim
 - vimPlugins.numb-nvim
 - vimPlugins.nvchad
@@ -1117,13 +930,13 @@ Command: `nixpkgs-review`
 - vimPlugins.nvim-bqf
 - vimPlugins.nvim-bufdel
 - vimPlugins.nvim-cm-racer
+- vimPlugins.nvim-cmp
 - vimPlugins.nvim-code-action-menu
 - vimPlugins.nvim-cokeline
 - vimPlugins.nvim-colorizer-lua
 - vimPlugins.nvim-comment
 - vimPlugins.nvim-completion-manager
 - vimPlugins.nvim-config-local
-- vimPlugins.nvim-coverage
 - vimPlugins.nvim-cursorline
 - vimPlugins.nvim-dap
 - vimPlugins.nvim-dap-cortex-debug
@@ -1481,6 +1294,7 @@ Command: `nixpkgs-review`
 - vimPlugins.nvim-ufo
 - vimPlugins.nvim-unception
 - vimPlugins.nvim-various-textobjs
+- vimPlugins.nvim-web-devicons
 - vimPlugins.nvim-whichkey-setup-lua
 - vimPlugins.nvim-window-picker
 - vimPlugins.nvim-yarp
@@ -1495,6 +1309,7 @@ Command: `nixpkgs-review`
 - vimPlugins.oceanic-material
 - vimPlugins.oceanic-next
 - vimPlugins.octo-nvim
+- vimPlugins.oil-nvim
 - vimPlugins.ollama-nvim
 - vimPlugins.omni-vim
 - vimPlugins.omnisharp-extended-lsp-nvim
@@ -1510,10 +1325,10 @@ Command: `nixpkgs-review`
 - vimPlugins.openingh-nvim
 - vimPlugins.openscad-nvim
 - vimPlugins.org-roam-nvim
+- vimPlugins.orgmode
 - vimPlugins.other-nvim
 - vimPlugins.otter-nvim
 - vimPlugins.outline-nvim
-- vimPlugins.overseer-nvim
 - vimPlugins.oxocarbon-nvim
 - vimPlugins.package-info-nvim
 - vimPlugins.packer-nvim
@@ -1523,6 +1338,7 @@ Command: `nixpkgs-review`
 - vimPlugins.papercolor-theme
 - vimPlugins.papercolor-theme-slim
 - vimPlugins.papis-nvim
+- vimPlugins.parinfer-rust
 - vimPlugins.parpar-nvim
 - vimPlugins.parrot-nvim
 - vimPlugins.pckr-nvim
@@ -1538,6 +1354,7 @@ Command: `nixpkgs-review`
 - vimPlugins.plantuml-previewer-vim
 - vimPlugins.plantuml-syntax
 - vimPlugins.playground
+- vimPlugins.plenary-nvim
 - vimPlugins.poimandres-nvim
 - vimPlugins.pomo-nvim
 - vimPlugins.pony-vim-syntax
@@ -1601,7 +1418,6 @@ Command: `nixpkgs-review`
 - vimPlugins.rtp-nvim
 - vimPlugins.rust-tools-nvim
 - vimPlugins.rust-vim
-- vimPlugins.rustaceanvim
 - vimPlugins.rzls-nvim
 - vimPlugins.sad-vim
 - vimPlugins.salt-vim
@@ -1667,6 +1483,7 @@ Command: `nixpkgs-review`
 - vimPlugins.stylish-nvim
 - vimPlugins.substitute-nvim
 - vimPlugins.substrata-nvim
+- vimPlugins.supermaven-nvim
 - vimPlugins.supertab
 - vimPlugins.surround-nvim
 - vimPlugins.sved
@@ -1710,7 +1527,9 @@ Command: `nixpkgs-review`
 - vimPlugins.telescope-glyph-nvim
 - vimPlugins.telescope-live-grep-args-nvim
 - vimPlugins.telescope-lsp-handlers-nvim
+- vimPlugins.telescope-manix
 - vimPlugins.telescope-media-files-nvim
+- vimPlugins.telescope-nvim
 - vimPlugins.telescope-project-nvim
 - vimPlugins.telescope-sg
 - vimPlugins.telescope-smart-history-nvim
@@ -2287,5 +2106,3 @@ Command: `nixpkgs-review`
 - vimPlugins.zoomwintab-vim
 - vimPlugins.zotcite
 - vimPlugins.zoxide-vim
-- vimPluginsUpdater
-- vimacs

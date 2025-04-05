@@ -1,18 +1,18 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python313Packages.aiohomeconnect: 0.16.3 -> 0.17.0
-Date: Sat, 05 Apr 2025 08:13:25 +0000
-Message-ID: <396249@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.pysmartthings: 3.0.1 -> 3.0.2
+Date: Sat, 05 Apr 2025 08:13:37 +0000
+Message-ID: <396250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396250
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/MartinHjelmare/aiohomeconnect/compare/refs/tags/v0.16.3...v0.17.0
+Diff: https://github.com/andrewsayre/pysmartthings/compare/refs/tags/v3.0.1...v3.0.2
 
-Changelog: https://github.com/MartinHjelmare/aiohomeconnect/blob/refs/tags/v0.17.0/CHANGELOG.md
+Changelog: https://github.com/andrewsayre/pysmartthings/releases/tag/v3.0.2
 
 ## Things done
 
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/396249
-base-commit: 3ba0eab894a9beeab7ff208a985dc689abce3df3
+GitHub: https://github.com/NixOS/nixpkgs/pull/396250
+base-commit: a5726e568075f1415492a2a32c03a41aaa093d5f

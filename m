@@ -1,19 +1,28 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "mainrs" <mainrs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
-Date: Sat, 05 Apr 2025 14:38:30 +0000
-Message-ID: <396271.c2780769273@nixpkgs.nixlore.dev>
-In-Reply-To: <396271@nixpkgs.nixlore.dev>
-References: <396271@nixpkgs.nixlore.dev>
+Subject: just: enable completions for other shell types
+Date: Sat, 05 Apr 2025 14:40:07 +0000
+Message-ID: <396359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2780769273
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396359
+X-GitHub-Login: mainrs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks @dtomvan, that QML cleanup tip is solid, 168M to 46M is a huge win and definitely lines up with the goal of keeping things lean.
+Currently, the package installs completions for `bash`, `fish` and `zsh` by invoking the `just --completions` command and saving the output to disk.
 
-To be clear, it only _replaces_ the DEB Qt/QML libs with the nixpkgs ones. So in a vacuum this only moves the libs to a different place in the nix store.
+The program also provides completions for other shells:
+```
+$ nix run nixpkgs#just -- --completions 
+error: a value is required for '--completions <SHELL>' but none was supplied
+  [possible values: bash, elvish, fish, nushell, powershell, zsh]
+```
+At least completions for nushell and elvish could be added. I am not sure if the used `installShellCompletion` command supporst other shells though.
 
-But for plasma users or other people heavily relying on the Qt ecosystem this probably does save them a little over 100MiB when they install FDM from hydra. (are binary packages built by hydra, I thougjt not?)
+*Maintainers*:
+
+@xrelkd @06kellyjac
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/396359

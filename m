@@ -1,37 +1,26 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "PaleNeutron" <PaleNeutron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/modules: fix part-db package
-Date: Fri, 04 Apr 2025 22:23:19 +0000
-Message-ID: <388313.c2779822885@nixpkgs.nixlore.dev>
-In-Reply-To: <388313@nixpkgs.nixlore.dev>
-References: <388313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Dataframe_image init
+Date: Sat, 05 Apr 2025 15:21:02 +0000
+Message-ID: <388352.rc2029896207@nixpkgs.nixlore.dev>
+In-Reply-To: <388352.patch.f8f3422e6bd1@nixpkgs.nixlore.dev>
+References: <388352@nixpkgs.nixlore.dev> <388352.patch.f8f3422e6bd1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388313#issuecomment-2779822885
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388352#discussion_r2029896207
+X-GitHub-Login: PaleNeutron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/dataframe_image/default.nix b/pkgs/development/python-modules/dataframe_image/default.nix
+> @@ -0,0 +1,126 @@
+> +{
+> +  stdenv,
+> +  pkgs,
+> +  lib,
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  python3Packages,
+> +  texlive,
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 388313`
-
-Logs: https://github.com/felbinger/nixpkgs-review-gha/actions/runs/14275127941
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+I'm not familiar with nixpkgs, if it could, texlive could be marked as optional. It is only used during export notebook contains dataframe to pdf.

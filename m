@@ -1,21 +1,15 @@
-From: "nitrocb" <nitrocb@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: signal desktop missing emojis...
-Date: Tue, 01 Apr 2025 11:40:23 +0000
-Message-ID: <364993.c2769077756@nixpkgs.nixlore.dev>
-In-Reply-To: <364993@nixpkgs.nixlore.dev>
-References: <364993@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_localstack_3.7.2_=E2=86=92_4.0.3?=
+Date: Sat, 05 Apr 2025 21:48:03 +0000
+Message-ID: <364997.c2781106011@nixpkgs.nixlore.dev>
+In-Reply-To: <364997@nixpkgs.nixlore.dev>
+References: <364997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364993#issuecomment-2769077756
-X-GitHub-Login: nitrocb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364997#issuecomment-2781106011
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same issue with signal desktop version 7.46.0:
-
-![Image](https://github.com/user-attachments/assets/f9c41945-9d7d-483e-9491-70bd5c7d58b0)
-
-![Image](https://github.com/user-attachments/assets/558c6360-e4d6-4f93-b4b3-e42a75559e1c)
-
-I tried the locale configuration from @imol-ai above already, but with no luck.
+[localstack](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=localstack) is at 4.2.0 by now.

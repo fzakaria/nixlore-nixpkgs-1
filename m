@@ -1,15 +1,26 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "sdht0" <sdht0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutls: drop lzip and lzo dependencies
-Date: Sat, 05 Apr 2025 17:11:27 +0000
-Message-ID: <396356.c2780965152@nixpkgs.nixlore.dev>
-In-Reply-To: <396356@nixpkgs.nixlore.dev>
-References: <396356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checksec: 2.6.0 -> 3.0.2
+Date: Sat, 05 Apr 2025 17:11:35 +0000
+Message-ID: <396386.c2780965210@nixpkgs.nixlore.dev>
+In-Reply-To: <396386@nixpkgs.nixlore.dev>
+References: <396386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396356#issuecomment-2780965152
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396386#issuecomment-2780965210
+X-GitHub-Login: sdht0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What you see is `libidn2` which is a dependency of `glibc`.  maybe we should... just make everything use this bootstrap `libidn2`.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- checksec

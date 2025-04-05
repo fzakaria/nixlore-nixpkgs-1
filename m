@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] puffin: 2.1.1 -> 2.1.3
-Date: Sat, 05 Apr 2025 19:09:37 +0000
-Message-ID: <396410.patch.47057f279e84@nixpkgs.nixlore.dev>
-In-Reply-To: <396410@nixpkgs.nixlore.dev>
-References: <396410@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Colcon
+Date: Sat, 05 Apr 2025 19:10:47 +0000
+Message-ID: <396406.c2781047870@nixpkgs.nixlore.dev>
+In-Reply-To: <396406@nixpkgs.nixlore.dev>
+References: <396406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396410/commits/47057f279e845e8417d9754a9e8e6e6f7e735c1a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396406#issuecomment-2781047870
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pu/puffin/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> You should also take this chance to change your commits; This PR currently only requires 1 commit, which should be read: `python3Packages.colcon: init at 0.19.0`.
+> 
+> While the lengthy text from the first commit is amusing, it does not fit contributing guidelines given in CONTRIBUTING.md
 
-diff --git a/pkgs/by-name/pu/puffin/package.nix b/pkgs/by-name/pu/puffin/package.nix
-index ac3959e111c4..07205ed25b61 100644
---- a/pkgs/by-name/pu/puffin/package.nix
-+++ b/pkgs/by-name/pu/puffin/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "puffin";
--  version = "2.1.1";
-+  version = "2.1.3";
- 
-   src = fetchFromGitHub {
-     owner = "siddhantac";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-5lglIiVOsxnMbeR/E3O5TaMtoR5DJACWjStE4d7hDao=";
-+    hash = "sha256-1qF5KOu2Se49Dw8QrSeUYIx9Yf0MCY/nbLu9IFnHxpA=";
-   };
- 
-   vendorHash = "sha256-ZxAqR3D5VUtbntktrpnywPG3m9rq1utO4fdum0Qe6TU=";
+unfortunately, i don't know how to rewrite commit messages. moreover, i think commit message is an apt description of the tool.

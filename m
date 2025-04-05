@@ -1,63 +1,20 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] mautrix-signal: 0.8.0 -> 0.8.1
-Date: Sat, 05 Apr 2025 19:25:09 +0000
-Message-ID: <393944.c2781052775@nixpkgs.nixlore.dev>
-In-Reply-To: <393944@nixpkgs.nixlore.dev>
-References: <393944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] voms: 2.1.0 -> 2.1.2
+Date: Sat, 05 Apr 2025 19:56:15 +0000
+Message-ID: <393894.c2781063001@nixpkgs.nixlore.dev>
+In-Reply-To: <393894@nixpkgs.nixlore.dev>
+References: <393894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393944#issuecomment-2781052775
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393894#issuecomment-2781063001
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+There's currently some issues with my CERN account. I need a week or two before I'm able to test it.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+As it's just a patch release, I think it's safe to merge as long as `xrootd`, `xrootd.tests` and `root` build.
 
-Command: `nixpkgs-review pr 393944`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- mautrix-signal
-
-  :white_check_mark: 1 package built:
-
-- libsignal-ffi
-
----
-### `aarch64-linux`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- mautrix-signal
-
-  :white_check_mark: 1 package built:
-
-- libsignal-ffi
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- mautrix-signal
-
-  :white_check_mark: 1 package built:
-
-- libsignal-ffi
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 1 package marked as broken and skipped:
-
-- mautrix-signal
-
-  :white_check_mark: 1 package built:
-
-- libsignal-ffi
+@ofborg build xrootd xrootd.tests
+@ofborg build root

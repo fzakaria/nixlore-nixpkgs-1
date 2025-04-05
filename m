@@ -1,17 +1,19 @@
-From: "rvolosatovs" <rvolosatovs@users.noreply.github.com>
+From: "marrrt93" <marrrt93@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: fix unreproducible build (manpage dates, fish completions)
-Date: Sat, 05 Apr 2025 08:22:56 +0000
-Message-ID: <396150.r2744816027@nixpkgs.nixlore.dev>
-In-Reply-To: <396150@nixpkgs.nixlore.dev>
-References: <396150@nixpkgs.nixlore.dev>
+Subject: zulucrypt
+Date: Sat, 05 Apr 2025 08:25:22 +0000
+Message-ID: <396254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396150#pullrequestreview-2744816027
-X-GitHub-Login: rvolosatovs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396254
+X-GitHub-Login: marrrt93
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+zuluCrypt is a front end to cryptsetup and tcplay and it allows easy management of encrypted block devices 
 
-Reviewed-by: rvolosatovs <rvolosatovs@users.noreply.github.com>
+See: https://github.com/mhogomchungu/zuluCrypt
+https://mhogomchungu.github.io/zuluCrypt/
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/396254

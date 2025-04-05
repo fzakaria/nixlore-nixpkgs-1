@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 009/100] klipper: 0.12.0-unstable-2025-03-12 -> 0.12.0-unstable-2025-03-25
-Date: Sat, 05 Apr 2025 08:29:36 +0000
-Message-ID: <396255.patch.4adf8159d9b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 010/100] dnscrypt-proxy: 2.1.7 -> 2.1.8
+Date: Sat, 05 Apr 2025 08:29:37 +0000
+Message-ID: <396255.patch.fed72c385a5e@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/4adf8159d9b4aa70edf0fc73af3aa667eabf009d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/fed72c385a5e7de401e4074340dd6151506ce0f6
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/klipper/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/dn/dnscrypt-proxy/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/klipper/default.nix b/pkgs/servers/klipper/default.nix
-index ec6f9539fac9..274dbcf2cf35 100644
---- a/pkgs/servers/klipper/default.nix
-+++ b/pkgs/servers/klipper/default.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/dn/dnscrypt-proxy/package.nix b/pkgs/by-name/dn/dnscrypt-proxy/package.nix
+index 92d43baaa160..0084aa0c5120 100644
+--- a/pkgs/by-name/dn/dnscrypt-proxy/package.nix
++++ b/pkgs/by-name/dn/dnscrypt-proxy/package.nix
+@@ -7,7 +7,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "klipper";
--  version = "0.12.0-unstable-2025-03-12";
-+  version = "0.12.0-unstable-2025-03-25";
+ buildGoModule rec {
+   pname = "dnscrypt-proxy";
+-  version = "2.1.7";
++  version = "2.1.8";
  
-   src = fetchFromGitHub {
-     owner = "KevinOConnor";
-     repo = "klipper";
--    rev = "d886c1761bbdfd23833996489afba6b75f312a4a";
--    sha256 = "sha256-I8Epwh0NcWtz2T2qAuKOv6iXBO8GmNdCR86HOgUPKCU=";
-+    rev = "68dbbc8d411d0d4961fd0837b00244a6bba1eefd";
-+    sha256 = "sha256-H9zoytYqmQmKevAiE8Y/gFcfIcC/zypBF8bH6yEi8m0=";
+   vendorHash = null;
+ 
+@@ -17,7 +17,7 @@ buildGoModule rec {
+     owner = "DNSCrypt";
+     repo = "dnscrypt-proxy";
+     rev = version;
+-    sha256 = "sha256-s0ooICual87+y/DMppuTQtNzZRRCg/42SQImDrPVRng=";
++    sha256 = "sha256-/D5RE8AbI9i9TVdFQCYW8OLPU4TgIIDRsZfWEyXo92g=";
    };
  
-   sourceRoot = "${src.name}/klippy";
+   passthru.tests = { inherit (nixosTests) dnscrypt-proxy2; };

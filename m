@@ -1,27 +1,27 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/29] yaziPlugins.miller: init at 0-unstable-2025-08-28
-Date: Sat, 05 Apr 2025 04:18:24 +0000
-Message-ID: <396196.patch.009f451af174@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/29] yaziPlugins.mediainfo: init at 25.2.7-unstable-2025-04-5
+Date: Sat, 05 Apr 2025 04:18:25 +0000
+Message-ID: <396196.patch.a204dc4b7232@nixpkgs.nixlore.dev>
 In-Reply-To: <396196@nixpkgs.nixlore.dev>
 References: <396196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/009f451af174131b5356863e45000bbbf691025d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/a204dc4b723236a152abdf898164ab0c49035683
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ya/yazi/plugins/miller/default.nix        | 31 +++++++++++++++++++
+ .../ya/yazi/plugins/mediainfo/default.nix     | 31 +++++++++++++++++++
  1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/miller/default.nix
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/miller/default.nix b/pkgs/by-name/ya/yazi/plugins/miller/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix b/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
 new file mode 100644
-index 000000000000..c83f51648c1d
+index 000000000000..ffcbd12286be
 --- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/miller/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/mediainfo/default.nix
 @@ -0,0 +1,31 @@
 +{
 +  lib,
@@ -29,14 +29,14 @@ index 000000000000..c83f51648c1d
 +  fetchFromGitHub,
 +}:
 +stdenvNoCC.mkDerivation {
-+  pname = "miller.yazi";
-+  version = "0-unstable-2024-08-28";
++  pname = "mediainfo.yazi";
++  version = "25.2.7-unstable-2025-04-05";
 +
 +  src = fetchFromGitHub {
-+    owner = "Reledia";
-+    repo = "miller.yazi";
-+    rev = "40e02654725a9902b689114537626207cbf23436";
-+    hash = "sha256-GXZZ/vI52rSw573hoMmspnuzFoBXDLcA0fqjF76CdnY=";
++    owner = "boydaihungst";
++    repo = "mediainfo.yazi";
++    rev = "436cb5f04d6e5e86ddc0386527254d87b7751ec8";
++    hash = "sha256-oFp8mJ62FsJX46mKQ7/o6qXPC9qx3+oSfqS0cKUZETI=";
 +  };
 +
 +  installPhase = ''
@@ -48,8 +48,8 @@ index 000000000000..c83f51648c1d
 +  '';
 +
 +  meta = {
-+    description = "Miller, now in yazi.";
-+    homepage = "https://github.com/Reledia/miller.yazi";
++    description = "Yazi plugin for previewing media files.";
++    homepage = "https://github.com/boydaihungst/mediainfo.yazi";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ khaneliman ];
 +  };

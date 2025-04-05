@@ -1,30 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "scriptod911" <scriptod911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.whirlpool-sixth-sense: 0.19.1 -> 0.20.0
-Date: Sat, 05 Apr 2025 12:26:43 +0000
-Message-ID: <396312.c2780696273@nixpkgs.nixlore.dev>
-In-Reply-To: <396312@nixpkgs.nixlore.dev>
-References: <396312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sat, 05 Apr 2025 12:26:45 +0000
+Message-ID: <396271.c2780696291@nixpkgs.nixlore.dev>
+In-Reply-To: <396271@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396312#issuecomment-2780696273
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2780696291
+X-GitHub-Login: scriptod911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Whats up from it building for virtually everything else other than x86_64 Linux? I reached this check output before but I couldn't really understand.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+From what I can see there is the maintainer error for some reason:
 
-Command: `nixpkgs-review pr 396312`
+```nix
+error: undefined variable 'scriptod911'
 
----
-### `x86_64-linux`
+at /nix/store/rsdiar264d1l1nivijl7y3zx2gvrykni-source/pkgs/by-name/fr/freedownloadmanager/package.nix:97:43:
+   96|     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+   97|     maintainers = with lib.maintainers; [ scriptod911 ];
+     |                                           ^
+   98|     mainProgram = "fdm";
+```
 
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.whirlpool
-- python312Packages.whirlpool-sixth-sense
-- python312Packages.whirlpool-sixth-sense.dist
-- python313Packages.whirlpool-sixth-sense
-- python313Packages.whirlpool-sixth-sense.dist
+But I'm not sure how this is only failing for x86_64 or even why it is failing. I clearly defined myself as a maintainer.

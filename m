@@ -1,42 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] lima: 1.0.6 -> 1.0.7
-Date: Sat, 05 Apr 2025 08:29:39 +0000
-Message-ID: <396255.patch.bf084b82011e@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] python313Packages.syrupy: 4.9.0 -> 4.9.1
+Date: Sat, 05 Apr 2025 08:29:40 +0000
+Message-ID: <396255.patch.bb9c3928dc0d@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/bf084b82011e9f7fc6c928baf05c4bb49c0afdae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/bb9c3928dc0dade8a39806af7180abb87d714286
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/lima/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Diff: https://github.com/syrupy-project/syrupy/compare/refs/tags/v4.9.0...v4.9.1
 
-diff --git a/pkgs/applications/virtualization/lima/default.nix b/pkgs/applications/virtualization/lima/default.nix
-index 705aef607045..6365ef7d44c8 100644
---- a/pkgs/applications/virtualization/lima/default.nix
-+++ b/pkgs/applications/virtualization/lima/default.nix
-@@ -14,16 +14,16 @@
+Changelog: https://github.com/syrupy-project/syrupy/blob/v4.9.1/CHANGELOG.md
+---
+ pkgs/development/python-modules/syrupy/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/syrupy/default.nix b/pkgs/development/python-modules/syrupy/default.nix
+index e3ba1bd77b63..36f4c0b81a71 100644
+--- a/pkgs/development/python-modules/syrupy/default.nix
++++ b/pkgs/development/python-modules/syrupy/default.nix
+@@ -10,14 +10,14 @@
  
- buildGoModule rec {
-   pname = "lima";
--  version = "1.0.6";
-+  version = "1.0.7";
+ buildPythonPackage rec {
+   pname = "syrupy";
+-  version = "4.9.0";
++  version = "4.9.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "lima-vm";
-     repo = "lima";
-     rev = "v${version}";
--    hash = "sha256-3K2RC4cPoIuDePTOYzY+ejmBFZwgYDvCtoe/ZLX66sc=";
-+    hash = "sha256-pwSLQlYPJNzvXuW6KLmQoaafQyf3o6fjVAfKe9RJ3UE=";
+     owner = "syrupy-project";
+     repo = "syrupy";
+     tag = "v${version}";
+-    hash = "sha256-zG+dKCfJex4Njg0WludqQcgRU1BCf4HQhzd31/kCeCI=";
++    hash = "sha256-AK4cB7MiL52oRUV6ArNj94srMsEpk/YQdjJ5tnjrAYM=";
    };
  
--  vendorHash = "sha256-tjogQUD+F/3ALlJwpdDKdXHRcYB+n0EuJ81TB1VKKDY=";
-+  vendorHash = "sha256-JxrUX22yNb5/tZIBWDiBaMLOpEnOk+2lZdpzCjjqO4E=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+   build-system = [ poetry-core ];

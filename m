@@ -1,15 +1,30 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abcl: 1.9.3 -> 1.9.2
-Date: Sat, 05 Apr 2025 18:46:04 +0000
-Message-ID: <396291.c2781038908@nixpkgs.nixlore.dev>
-In-Reply-To: <396291@nixpkgs.nixlore.dev>
-References: <396291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Colcon
+Date: Sat, 05 Apr 2025 18:48:00 +0000
+Message-ID: <396406.rc2029944830@nixpkgs.nixlore.dev>
+In-Reply-To: <396406.patch.e4652a2e4730@nixpkgs.nixlore.dev>
+References: <396406@nixpkgs.nixlore.dev> <396406.patch.e4652a2e4730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396291#issuecomment-2781038908
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396406#discussion_r2029944830
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The strange reason is that upstream seems to have skipped updating some of their web pages, so there are some pages continuing to advertise 1.9.2 as latest…
+> diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "colcon-core";
+> +  version = "0.19.0";
+> +  src = fetchFromGitHub {
+> +    owner = "colcon";
+> +    repo = "colcon-core";
+> +    rev = version;
+
+```diff
+- rev = version;
++ tag = version;
+```

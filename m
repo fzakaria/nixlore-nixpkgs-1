@@ -1,15 +1,17 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs/gale: can't use it
-Date: Sat, 05 Apr 2025 15:55:20 +0000
-Message-ID: <396148.c2780869686@nixpkgs.nixlore.dev>
-In-Reply-To: <396148@nixpkgs.nixlore.dev>
-References: <396148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pros-cli: init at 3.5.5
+Date: Sat, 05 Apr 2025 15:57:20 +0000
+Message-ID: <396371.c2780870849@nixpkgs.nixlore.dev>
+In-Reply-To: <396371@nixpkgs.nixlore.dev>
+References: <396371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396148#issuecomment-2780869686
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396371#issuecomment-2780870849
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an nixos problem, not a nixpkgs problem. The problem is nixos doesn't return the `/run` path for applications, you have to set it up manually.
+Please keep 2 commits:
+* maintainers: add maningreen
+* pros-cli: init at 3.5.5

@@ -1,29 +1,29 @@
-From: "scriptod911" <scriptod911@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
-Date: Sat, 05 Apr 2025 12:26:45 +0000
-Message-ID: <396271.c2780696291@nixpkgs.nixlore.dev>
-In-Reply-To: <396271@nixpkgs.nixlore.dev>
-References: <396271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.karton-classifier: 2.0.0 -> 2.1.0
+Date: Sat, 05 Apr 2025 12:26:52 +0000
+Message-ID: <396314.c2780696316@nixpkgs.nixlore.dev>
+In-Reply-To: <396314@nixpkgs.nixlore.dev>
+References: <396314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2780696291
-X-GitHub-Login: scriptod911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396314#issuecomment-2780696316
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whats up from it building for virtually everything else other than x86_64 Linux? I reached this check output before but I couldn't really understand.
+## `nixpkgs-review` result
 
-From what I can see there is the maintainer error for some reason:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-error: undefined variable 'scriptod911'
+Command: `nixpkgs-review pr 396314`
 
-at /nix/store/rsdiar264d1l1nivijl7y3zx2gvrykni-source/pkgs/by-name/fr/freedownloadmanager/package.nix:97:43:
-   96|     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-   97|     maintainers = with lib.maintainers; [ scriptod911 ];
-     |                                           ^
-   98|     mainProgram = "fdm";
-```
+---
+### `x86_64-linux`
 
-But I'm not sure how this is only failing for x86_64 or even why it is failing. I clearly defined myself as a maintainer.
+  :white_check_mark: 4 packages built:
+
+- python312Packages.karton-classifier
+- python312Packages.karton-classifier.dist
+- python313Packages.karton-classifier
+- python313Packages.karton-classifier.dist

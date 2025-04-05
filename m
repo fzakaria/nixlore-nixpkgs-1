@@ -1,48 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.peft: 0.15.0 -> 0.15.1
-Date: Sat, 05 Apr 2025 08:32:37 +0000
-Message-ID: <396256.patch.49b705bc2496@nixpkgs.nixlore.dev>
-In-Reply-To: <396256@nixpkgs.nixlore.dev>
-References: <396256@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libmp3splt: fix buffer overflow
+Date: Sat, 05 Apr 2025 08:37:31 +0000
+Message-ID: <396257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396256/commits/49b705bc2496fd8e7428af5bf5db67051ee9ec7b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396257
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/peft/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+mp3splt is currently broken due to this issue: https://github.com/mp3splt/mp3splt/issues/367
 
-diff --git a/pkgs/development/python-modules/peft/default.nix b/pkgs/development/python-modules/peft/default.nix
-index c0acbfd1ac70..e93638f1bff3 100644
---- a/pkgs/development/python-modules/peft/default.nix
-+++ b/pkgs/development/python-modules/peft/default.nix
-@@ -31,14 +31,14 @@
- 
- buildPythonPackage rec {
-   pname = "peft";
--  version = "0.15.0";
-+  version = "0.15.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "huggingface";
-     repo = "peft";
-     tag = "v${version}";
--    hash = "sha256-vR0FoBDsSMQiSGgqMegPqPvDgq00fqF7d+jKvqgeCAg=";
-+    hash = "sha256-oGDRGg1FmDJPFyDy6n4CiWmQjG0VibW7tLXYGBNq25c=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -107,7 +107,7 @@ buildPythonPackage rec {
-   meta = {
-     homepage = "https://github.com/huggingface/peft";
-     description = "State-of-the art parameter-efficient fine tuning";
--    changelog = "https://github.com/huggingface/peft/releases/tag/v${version}";
-+    changelog = "https://github.com/huggingface/peft/releases/tag/${src.tag}";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ bcdarwin ];
-   };
+There's a pull request that fixes it but it hasn't been merged since 2023: https://github.com/mp3splt/mp3splt/pull/368/
+
+This commit applies the patch.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396257
+base-commit: 55a4eba9e9d4a7351f6f06c8b1d47915ed9449c5

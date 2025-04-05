@@ -1,27 +1,18 @@
-From: "dolphinau" <dolphinau@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] beeref: init at 0.3.3
-Date: Wed, 02 Apr 2025 09:10:15 +0000
-Message-ID: <324581.rc2024419476@nixpkgs.nixlore.dev>
-In-Reply-To: <324581.rc1968002692@nixpkgs.nixlore.dev>
-References: <324581@nixpkgs.nixlore.dev> <324581.rc1968002692@nixpkgs.nixlore.dev>
+Date: Sat, 05 Apr 2025 11:18:51 +0000
+Message-ID: <324581.c2780669926@nixpkgs.nixlore.dev>
+In-Reply-To: <324581@nixpkgs.nixlore.dev>
+References: <324581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324581#discussion_r2024419476
-X-GitHub-Login: dolphinau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324581#issuecomment-2780669926
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/rectangle-packer/default.nix b/pkgs/development/python-modules/rectangle-packer/default.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "rectangle-packer";
-> +  version = "2.0.2";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-
-Version 2.0.4 released @wchresta !
+not sure how to make these work with finalAttrs for self referencing:
+```console
+error: expected a set but found a function: «lambda @ /home/annaaurora/development/nixpkgs/pkgs/development/python-modules/rectangle-packer/default.nix:8:21»
+```

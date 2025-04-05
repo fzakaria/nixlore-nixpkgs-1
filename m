@@ -1,15 +1,15 @@
-From: "YoshiRulz" <YoshiRulz@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Add Package project status attribute?
-Date: Sun, 24 Nov 2024 12:08:14 +0000
-Message-ID: <296646.c2495967278@nixpkgs.nixlore.dev>
-In-Reply-To: <296646@nixpkgs.nixlore.dev>
-References: <296646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tantivy-cli: init at 0.14.0
+Date: Sat, 05 Apr 2025 07:56:17 +0000
+Message-ID: <296655.c2780543097@nixpkgs.nixlore.dev>
+In-Reply-To: <296655@nixpkgs.nixlore.dev>
+References: <296655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/296646#issuecomment-2495967278
-X-GitHub-Login: YoshiRulz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296655#issuecomment-2780543097
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rather than try to assign an exact duration to 'unmaintained', it might be better to put the date (or just year) of the last non-bot revision/patch into `meta` and let the consumer decide.
+I lost interest in this and it's probably pretty bitrot by now

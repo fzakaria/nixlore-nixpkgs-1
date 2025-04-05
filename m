@@ -1,33 +1,15 @@
-From: "tebriel" <tebriel@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] navidrome: 0.55.1 -> 0.55.2
-Date: Sat, 05 Apr 2025 15:39:56 +0000
-Message-ID: <396367.c2780862546@nixpkgs.nixlore.dev>
-In-Reply-To: <396367@nixpkgs.nixlore.dev>
-References: <396367@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.15.30 -> 3.15.31
+Date: Sat, 05 Apr 2025 15:41:28 +0000
+Message-ID: <396205.merged.1743867688@nixpkgs.nixlore.dev>
+In-Reply-To: <396205@nixpkgs.nixlore.dev>
+References: <396205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396367#issuecomment-2780862546
-X-GitHub-Login: tebriel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396205
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396367`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- navidrome
-
-Link to currently reviewing PR:
-https://github.com/NixOS/nixpkgs/pull/396367
-
---------- Report for 'x86_64-linux' ---------
-2 packages built:
-navidrome navidrome.passthru.tests.navidrome
+Merged into master as af7ce95df90281417a174a2c79bdc1b399eec9e7.

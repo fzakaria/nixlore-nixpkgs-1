@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] pipe-viewer: 0.5.4 -> 0.5.5
-Date: Sat, 05 Apr 2025 08:29:41 +0000
-Message-ID: <396255.patch.7fe9ed47dba3@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] astal.io: 0-unstable-2025-03-17 -> 0-unstable-2025-03-21
+Date: Sat, 05 Apr 2025 08:29:42 +0000
+Message-ID: <396255.patch.4643643b2d4e@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/7fe9ed47dba39a6e35d04efaa491d3131620630b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/4643643b2d4e089b0ac0db61856c0c6062edecb0
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/video/pipe-viewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/astal/buildAstalModule.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/pipe-viewer/default.nix b/pkgs/applications/video/pipe-viewer/default.nix
-index ad0ee012cebf..2c9c1d9b47fd 100644
---- a/pkgs/applications/video/pipe-viewer/default.nix
-+++ b/pkgs/applications/video/pipe-viewer/default.nix
-@@ -43,13 +43,13 @@ let
- in
- buildPerlModule rec {
-   pname = "pipe-viewer";
--  version = "0.5.4";
-+  version = "0.5.5";
+diff --git a/pkgs/development/libraries/astal/buildAstalModule.nix b/pkgs/development/libraries/astal/buildAstalModule.nix
+index 4a3e148212d2..5ef28e83396b 100644
+--- a/pkgs/development/libraries/astal/buildAstalModule.nix
++++ b/pkgs/development/libraries/astal/buildAstalModule.nix
+@@ -39,7 +39,7 @@ let
+       cleanArgs args
+       // {
+         pname = "astal-${name}";
+-        version = "0-unstable-2025-03-17";
++        version = "0-unstable-2025-03-21";
  
-   src = fetchFromGitHub {
-     owner = "trizen";
-     repo = "pipe-viewer";
-     rev = version;
--    hash = "sha256-xChwX6lfwLH1Rv9rnd+ONKJFQTnoPv1aX9fIv7AUDBU=";
-+    hash = "sha256-NVUZn02rBhOQyIfBp/BArbL2YY19TuDTwfiQH2pEWzk=";
-   };
+         __structuredAttrs = true;
+         strictDeps = true;
+@@ -47,8 +47,8 @@ let
+         src = fetchFromGitHub {
+           owner = "Aylur";
+           repo = "astal";
+-          rev = "e5a8e3b60e41d06450284baf7008abe4ac27a53d";
+-          hash = "sha256-8gWNDDVS7TqLiS+eR1XhfMHBeknmTzLQ3ItB40OK3p0=";
++          rev = "dc0e5d37abe9424c53dcbd2506a4886ffee6296e";
++          hash = "sha256-5WgfJAeBpxiKbTR/gJvxrGYfqQRge5aUDcGKmU1YZ1Q=";
+         };
  
-   nativeBuildInputs = [ makeWrapper ] ++ lib.optionals withGtk3 [ wrapGAppsHook3 ];
+         sourceRoot = "${finalAttrs.src.name}/${sourceRoot}";

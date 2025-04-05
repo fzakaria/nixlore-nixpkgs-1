@@ -1,31 +1,19 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "scriptod911" <scriptod911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] sigil: update license
-Date: Sat, 05 Apr 2025 14:22:50 +0000
-Message-ID: <396355.patch.1d0a149c5c25@nixpkgs.nixlore.dev>
-In-Reply-To: <396355@nixpkgs.nixlore.dev>
-References: <396355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sat, 05 Apr 2025 14:23:03 +0000
+Message-ID: <396271.c2780749370@nixpkgs.nixlore.dev>
+In-Reply-To: <396271@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396355/commits/1d0a149c5c259b3e0f554248a03edd3876d84918
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2780749370
+X-GitHub-Login: scriptod911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sigil/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Thanks @dtomvan, that QML cleanup tip is solid, 168M to 46M is a huge win and definitely lines up with the goal of keeping things lean.
 
-diff --git a/pkgs/by-name/si/sigil/package.nix b/pkgs/by-name/si/sigil/package.nix
-index 0837c0e1aa25..9fdb16fe57a7 100644
---- a/pkgs/by-name/si/sigil/package.nix
-+++ b/pkgs/by-name/si/sigil/package.nix
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
-   meta = {
-     description = "Free, open source, multi-platform ebook (ePub) editor";
-     homepage = "https://github.com/Sigil-Ebook/Sigil/";
--    license = lib.licenses.gpl3;
-+    license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [ prince213 ];
-     platforms = with lib.platforms; linux ++ darwin;
-     mainProgram = "sigil";
+Since @emaryn was okay with the general approach you suggested (swapping out the bundled libs), does dropping the bundled QML in postFixup sound reasonable too? feels like a natural follow-up, especially since we're already pulling in nixpkgs Qt/QML stack, no?
+
+If that sounds okay, I can incorporate that extra rm command when I update the PR.

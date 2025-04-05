@@ -1,15 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pysmhi: 1.0.0 -> 1.0.1
-Date: Sat, 05 Apr 2025 10:57:21 +0000
-Message-ID: <396243.merged.1743850641@nixpkgs.nixlore.dev>
-In-Reply-To: <396243@nixpkgs.nixlore.dev>
-References: <396243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clouddrive2: 0.8.12 -> 0.8.15
+Date: Sat, 05 Apr 2025 10:57:25 +0000
+Message-ID: <396270.r2744863810@nixpkgs.nixlore.dev>
+In-Reply-To: <396270@nixpkgs.nixlore.dev>
+References: <396270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396270#pullrequestreview-2744863810
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57ce093a34feed6c33a0fbb6ad491fa418a7bbc6.
+Approved.
+
+Tested on linux-x86_64
+
+Reviewed-by: L-Trump <L-Trump@users.noreply.github.com>

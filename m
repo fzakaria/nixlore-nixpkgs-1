@@ -1,52 +1,20 @@
-From: "archer-65" <mario.liguori.056@gmail.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacs-macport: 29.1 -> 29.4
-Date: Sat, 05 Apr 2025 19:46:27 +0000
-Message-ID: <396416.patch.86733544de4f@nixpkgs.nixlore.dev>
-In-Reply-To: <396416@nixpkgs.nixlore.dev>
-References: <396416@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] velocity: 3.4.0-unstable-2025-03-27 -> 3.4.0-unstable-2025-04-03
+Date: Sat, 05 Apr 2025 19:47:17 +0000
+Message-ID: <396417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396416/commits/86733544de4fa500480bf5c7207da8b8a689c058
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396417
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Additional:
-* Do not mark as vulnerable as CVE patches are applied
----
- pkgs/applications/editors/emacs/sources.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #396401.
 
-diff --git a/pkgs/applications/editors/emacs/sources.nix b/pkgs/applications/editors/emacs/sources.nix
-index 6b5816604345..febe3288ff69 100644
---- a/pkgs/applications/editors/emacs/sources.nix
-+++ b/pkgs/applications/editors/emacs/sources.nix
-@@ -152,9 +152,24 @@ in
- 
-   emacs29-macport = import ./make-emacs.nix (mkArgs {
-     pname = "emacs-mac";
--    version = "29.1";
-+    version = "29.4";
-     variant = "macport";
--    rev = "emacs-29.1-mac-10.0";
--    hash = "sha256-TE829qJdPjeOQ+kD0SfyO8d5YpJjBge/g+nScwj+XVU=";
-+    rev = "emacs-29.4-mac-10.1";
-+    hash = "sha256-8OQ+fon9tclbh/eUJ09uqKfMaz9M77QnLIp2R8QB6Ic=";
-+    patches = fetchpatch: [
-+      # CVE-2024-53920
-+      (fetchpatch {
-+        url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/29.4/07_all_trusted-content.patch?id=f24370de4de0a37304958ec1569d5c50c1745b7f";
-+        hash = "sha256-zUWM2HDO5MHEB5fC5TCUxzmSafMvXO5usRzCyp9Q7P4=";
-+      })
-+
-+      # CVE-2025-1244
-+      (fetchpatch {
-+        url = "https://gitweb.gentoo.org/proj/emacs-patches.git/plain/emacs/29.4/06_all_man.patch?id=f24370de4de0a37304958ec1569d5c50c1745b7f";
-+        hash = "sha256-Vdf6GF5YmGoHTkxiD9mdYH0hgvfovZwrqYN1NQ++U1w=";
-+      })
-+    ];
-+
-+    meta.knownVulnerabilities = [ ];
-   });
- }
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396417
+base-commit: a318a6688e31d38dd7116513072b20e54d54cb5b

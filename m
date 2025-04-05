@@ -1,19 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soundsource: 5.7.5 -> 5.8.2
-Date: Sat, 05 Apr 2025 21:47:42 +0000
-Message-ID: <396069.r2744992836@nixpkgs.nixlore.dev>
-In-Reply-To: <396069@nixpkgs.nixlore.dev>
-References: <396069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Nix modular packaging cleanup
+Date: Sat, 05 Apr 2025 21:54:19 +0000
+Message-ID: <396394.merged.1743890059@nixpkgs.nixlore.dev>
+In-Reply-To: <396394@nixpkgs.nixlore.dev>
+References: <396394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396069#pullrequestreview-2744992836
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396394
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Release Notes: https://rogueamoeba.com/support/releasenotes/?product=SoundSource
-
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+Merged into master as 58a813438464b5295170efe38d8bd5f40fcc1d23.

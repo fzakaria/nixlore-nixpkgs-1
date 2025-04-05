@@ -1,47 +1,68 @@
-From: "pta2002" <pta2002@users.noreply.github.com>
+From: "Pedro Alves" <pta2002@pta2002.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jellyseerr: 2.3.0 -> 2.5.2
-Date: Sat, 05 Apr 2025 15:15:34 +0000
-Message-ID: <396365@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jellyseerr: 2.3.0 -> 2.5.2
+Date: Sat, 05 Apr 2025 15:15:35 +0000
+Message-ID: <396365.patch.b3736fc42c32@nixpkgs.nixlore.dev>
+In-Reply-To: <396365@nixpkgs.nixlore.dev>
+References: <396365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396365/commits/b3736fc42c32879419ea15e1021032d5cd4e6d7c
 X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bumped jellyseerr 2.3.0 to 2.5.2. Had to add distutils to native build inputs, since it's now required to build the sqlite3 node package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/je/jellyseerr/package.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396365
-base-commit: e5247b3aeb531471d1df50934a79a40108c2f50b
+diff --git a/pkgs/by-name/je/jellyseerr/package.nix b/pkgs/by-name/je/jellyseerr/package.nix
+index ec60dee5694d..608d73029486 100644
+--- a/pkgs/by-name/je/jellyseerr/package.nix
++++ b/pkgs/by-name/je/jellyseerr/package.nix
+@@ -6,6 +6,7 @@
+   makeWrapper,
+   nodejs_22,
+   python3,
++  python3Packages,
+   sqlite,
+   nix-update-script,
+ }:
+@@ -16,24 +17,25 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "jellyseerr";
+-  version = "2.3.0";
++  version = "2.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Fallenbagel";
+     repo = "jellyseerr";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-vAMuiHcf13CDyOB0k36DXUk+i6K6h/R7dmBLJsMkzNA=";
++    hash = "sha256-EbBvgaTTMA4B7uBwiftIy54oo0K5hCvIAWhBHjeM5WU=";
+   };
+ 
+   pnpmDeps = pnpm.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-iSzs+lMQzcFjUz4K3rYP0I6g/wVz6u49FSQuPHXbVRM=";
++    hash = "sha256-4odVuAhjc9lUxorWOqPd2ODgexk5PDSS2HtFyq0csU0=";
+   };
+ 
+   buildInputs = [ sqlite ];
+ 
+   nativeBuildInputs = [
+     python3
++    python3Packages.distutils
+     nodejs
+     makeWrapper
+     pnpm.configHook
+@@ -63,7 +65,7 @@ stdenv.mkDerivation (finalAttrs: {
+   installPhase = ''
+     runHook preInstall
+     mkdir -p $out/share
+-    cp -r -t $out/share .next node_modules dist public package.json overseerr-api.yml
++    cp -r -t $out/share .next node_modules dist public package.json jellyseerr-api.yml
+     runHook postInstall
+   '';
+ 

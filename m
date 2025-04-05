@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.overpy: 0.6 -> 0.7
-Date: Sat, 05 Apr 2025 14:12:37 +0000
-Message-ID: <396329.merged.1743862357@nixpkgs.nixlore.dev>
-In-Reply-To: <396329@nixpkgs.nixlore.dev>
-References: <396329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.gnome: migrate to runTest
+Date: Sat, 05 Apr 2025 14:12:45 +0000
+Message-ID: <396098.merged.1743862365@nixpkgs.nixlore.dev>
+In-Reply-To: <396098@nixpkgs.nixlore.dev>
+References: <396098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396329
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396098
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec4f51fa50e248f497c56ee2ff214e0c62df1a96.
+Merged into master as 44385c96be0d97876388828cbd68d7e6f2d7ea21.

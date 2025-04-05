@@ -1,41 +1,62 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] home-assistant.frontend: 20250401.0 -> 2025.0404.0
-Date: Sat, 05 Apr 2025 22:38:35 +0000
-Message-ID: <396441.patch.8057069a5b6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant: 2025.4.0 -> 2025.4.1
+Date: Sat, 05 Apr 2025 22:38:36 +0000
+Message-ID: <396441.patch.49991c11f86b@nixpkgs.nixlore.dev>
 In-Reply-To: <396441@nixpkgs.nixlore.dev>
 References: <396441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396441/commits/8057069a5b6c7799060f04fdd17734a927cb89e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396441/commits/49991c11f86b5286d6fc39b7149d6e7bb04822bc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/frontend/releases/tag/20250404.0
+https://github.com/home-assistant/core/releases/tag/2025.4.1
 ---
- pkgs/servers/home-assistant/frontend.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/home-assistant/component-packages.nix | 2 +-
+ pkgs/servers/home-assistant/default.nix            | 6 +++---
+ 2 files changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/frontend.nix b/pkgs/servers/home-assistant/frontend.nix
-index a40480769441..573159b84a94 100644
---- a/pkgs/servers/home-assistant/frontend.nix
-+++ b/pkgs/servers/home-assistant/frontend.nix
-@@ -8,7 +8,7 @@ buildPythonPackage rec {
-   # the frontend version corresponding to a specific home-assistant version can be found here
-   # https://github.com/home-assistant/home-assistant/blob/master/homeassistant/components/frontend/manifest.json
-   pname = "home-assistant-frontend";
--  version = "20250401.0";
-+  version = "20250404.0";
-   format = "wheel";
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 385d2e332192..c423042fcf92 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2,7 +2,7 @@
+ # Do not edit!
  
-   src = fetchPypi {
-@@ -16,7 +16,7 @@ buildPythonPackage rec {
-     pname = "home_assistant_frontend";
-     dist = "py3";
-     python = "py3";
--    hash = "sha256-EgNXMXVjGnNB4Q1U1HDXMNhJcMaVC9W1w2g4W83INOY=";
-+    hash = "sha256-og/8P3wh5ztjpQJhI+pF/YHKeNjz/AOoCzxGQRl0Aac=";
+ {
+-  version = "2025.4.0";
++  version = "2025.4.1";
+   components = {
+     "3_day_blinds" =
+       ps: with ps; [
+diff --git a/pkgs/servers/home-assistant/default.nix b/pkgs/servers/home-assistant/default.nix
+index 2fbe3c41c182..710893e81d71 100644
+--- a/pkgs/servers/home-assistant/default.nix
++++ b/pkgs/servers/home-assistant/default.nix
+@@ -393,7 +393,7 @@ let
+   extraBuildInputs = extraPackages python.pkgs;
+ 
+   # Don't forget to run update-component-packages.py after updating
+-  hassVersion = "2025.4.0";
++  hassVersion = "2025.4.1";
+ 
+ in
+ python.pkgs.buildPythonApplication rec {
+@@ -414,13 +414,13 @@ python.pkgs.buildPythonApplication rec {
+     owner = "home-assistant";
+     repo = "core";
+     tag = version;
+-    hash = "sha256-AEJQueoHLp6xRFYVQ9cwSMFvlgwrMGJ1JUMnosk2qHg=";
++    hash = "sha256-h+PqVBEWBZu56opMxtAhQyIwLafyQP6uilqojuDJ/k0=";
    };
  
-   # there is nothing to strip in this package
+   # Secondary source is pypi sdist for translations
+   sdist = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-wflwLkqTXaBh1flSVNJcA5KChipRCzZD7nb7VaK2EPM=";
++    hash = "sha256-7HHL2fkAOw7cgJT6oy7ICjltiBop37dyMCTA+WNypQ8=";
+   };
+ 
+   build-system = with python.pkgs; [

@@ -1,46 +1,30 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigil: wrap qt app properly and move to by-name
-Date: Sat, 05 Apr 2025 18:55:22 +0000
-Message-ID: <396355.c2781042535@nixpkgs.nixlore.dev>
-In-Reply-To: <396355@nixpkgs.nixlore.dev>
-References: <396355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Colcon
+Date: Sat, 05 Apr 2025 18:56:17 +0000
+Message-ID: <396406.rc2029946219@nixpkgs.nixlore.dev>
+In-Reply-To: <396406.patch.e4652a2e4730@nixpkgs.nixlore.dev>
+References: <396406@nixpkgs.nixlore.dev> <396406.patch.e4652a2e4730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396355#issuecomment-2781042535
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396406#discussion_r2029946219
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you please enable on darwin, with this patch it works for me:
+> diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +    distlib
+> +    packaging
+> +  ];
+> +
+> +  checkInputs = [
+> +    pytest
+> +    pytest-cov
+> +    pytest-repeat
+
 ```diff
---- i/pkgs/by-name/si/sigil/package.nix
-+++ w/pkgs/by-name/si/sigil/package.nix
-@@ -43,10 +43,15 @@ stdenv.mkDerivation rec {
-     sed -i '/^QTLIB_DIR=/ d' src/Resource_Files/bash/sigil-sh_install
-   '';
-
--  dontWrapQtApps = true;
-+  installPhase = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+    mkdir -p $out/Applications
-+    mv bin/Sigil.app $out/Applications
-+    # Prevent wrapping
-+    chmod -x $out/Applications/Sigil.app/Contents/lib/*.dylib
-+  '';
-
-   preFixup = ''
--    wrapQtApp "$out/bin/sigil" --prefix PYTHONPATH : $PYTHONPATH
-+    qtWrapperArgs+=(--prefix PYTHONPATH : "$PYTHONPATH")
-   '';
-
-   meta = {
-@@ -54,7 +59,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://github.com/Sigil-Ebook/Sigil/";
-     license = lib.licenses.gpl3;
-     maintainers = with lib.maintainers; [ prince213 ];
--    platforms = lib.platforms.linux;
-+    platforms = lib.platforms.unix;
-     mainProgram = "sigil";
-   };
- }
+- pytest-repeat
 ```
+I don't think we need this either?

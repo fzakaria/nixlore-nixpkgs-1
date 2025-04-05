@@ -1,38 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postgresql: add outputCheck for llvmPackages.llvm.lib
-Date: Sat, 05 Apr 2025 20:17:56 +0000
-Message-ID: <396419@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] postgresql: add outputCheck for llvmPackages.llvm.lib
+Date: Sat, 05 Apr 2025 20:17:57 +0000
+Message-ID: <396419.patch.fee40ecec28f@nixpkgs.nixlore.dev>
+In-Reply-To: <396419@nixpkgs.nixlore.dev>
+References: <396419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396419
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396419/commits/fee40ecec28fa451a1552bbcd6f522781ddbb266
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should not leak into the out/lib outputs to keep the closure size small.
-
-As discussed in https://github.com/NixOS/nixpkgs/pull/391950#discussion_r2029923376, @ma27.
-
-I'm curious how many rebuilds we now get. I still have a few haskell-related postgresql->libpq changes open... but we should be a lot closer to ~500 now.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This should not leak into the out/lib outputs to keep the closure size
+small.
 ---
+ pkgs/servers/sql/postgresql/generic.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396419
-base-commit: b2bead9d60c84e818f1b46e63d65e041a2fdc09e
+diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+index 6130db6abb40..4e27f9ea3c70 100644
+--- a/pkgs/servers/sql/postgresql/generic.nix
++++ b/pkgs/servers/sql/postgresql/generic.nix
+@@ -188,6 +188,7 @@ let
+             disallowedRequisites = [
+               stdenv'.cc
+               llvmPackages.llvm.out
++              llvmPackages.llvm.lib
+             ] ++ (map lib.getDev (builtins.filter (drv: drv ? "dev") finalAttrs.buildInputs));
+           };
+ 
+@@ -201,6 +202,7 @@ let
+             disallowedRequisites = [
+               stdenv'.cc
+               llvmPackages.llvm.out
++              llvmPackages.llvm.lib
+             ] ++ (map lib.getDev (builtins.filter (drv: drv ? "dev") finalAttrs.buildInputs));
+           };
+ 

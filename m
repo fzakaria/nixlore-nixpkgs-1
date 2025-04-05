@@ -1,27 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pkgs/top-level: make package sets composable (platform override approach)
-Date: Thu, 03 Apr 2025 21:46:39 +0000
-Message-ID: <380342.rc2027784552@nixpkgs.nixlore.dev>
-In-Reply-To: <380342.rc2027767768@nixpkgs.nixlore.dev>
-References: <380342@nixpkgs.nixlore.dev> <380342.rc2027767768@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emulationstation-de
+Date: Sat, 05 Apr 2025 13:25:20 +0000
+Message-ID: <380330.c2780723244@nixpkgs.nixlore.dev>
+In-Reply-To: <380330@nixpkgs.nixlore.dev>
+References: <380330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380342#discussion_r2027784552
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380330#issuecomment-2780723244
+X-GitHub-Login: tengkuizdihar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -534,6 +534,9 @@ let
->                "-uefi"
->              ];
->            };
-> +        }
-> +        // {
-> +          override = allArgs.override or (newArgs: elaborate (allArgs // newArgs));
+Hello, i still don't get it, why does libgit2 input matters? Does it mean currently libgit2 in unstable are currently broken? @bath6 
 
-> EDIT: actually, I think I oversimplified this in my head. Since `override` usually isn't part of `allArgs`, I believe it should chain correctly. At lease, up until the point when an elaborated system is supplied to `override`.
-> I think I'll need to experiment in the repl to verify my thought process here.
+I also did this to make sure libgit2 doesn't get applied globally for unstable
 
-I'd think so, too - because I have quite a few tests chaining things (which is the whole point of this PR!), so I assume it does work correctly.
+```nix
+(pkgs.unstable.emulationstation-de.overrideAttrs (oldAttrs: {
+  buildInputs = pkgs.lib.lists.remove pkgs.unstable.libgit2 oldAttrs.buildInputs ++ [
+    pkgs.libgit2
+  ];
+}))
+```
+
+After installing, search it by typing es-de on terminal or on desktop.

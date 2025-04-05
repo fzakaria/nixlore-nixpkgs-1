@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.datadog: 3.58.0 -> 3.59.1
+Subject: Re: [PATCH 0/1] goarista: init at 0-unstable-2025-03-24
 Date: Sat, 05 Apr 2025 22:40:11 +0000
-Message-ID: <396289.r2744998788@nixpkgs.nixlore.dev>
-In-Reply-To: <396289@nixpkgs.nixlore.dev>
-References: <396289@nixpkgs.nixlore.dev>
+Message-ID: <396427.c2781119883@nixpkgs.nixlore.dev>
+In-Reply-To: <396427@nixpkgs.nixlore.dev>
+References: <396427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396289#pullrequestreview-2744998788
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396427#issuecomment-2781119883
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+The binaries when tested still work on Darwin, so I am going to just disable the test on Darwin

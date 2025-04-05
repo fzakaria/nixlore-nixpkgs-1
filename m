@@ -1,22 +1,17 @@
-From: "mildsunrise" <mildsunrise@users.noreply.github.com>
+From: "lopter" <lopter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustc: fix building with llvm
-Date: Mon, 31 Mar 2025 02:11:56 +0000
-Message-ID: <320432.rc2020338028@nixpkgs.nixlore.dev>
-In-Reply-To: <320432.rc2020312946@nixpkgs.nixlore.dev>
-References: <320432@nixpkgs.nixlore.dev> <320432.rc2020312946@nixpkgs.nixlore.dev>
+Subject: Re: syncthing does not start automatically; issue with preset enabled
+Date: Sat, 05 Apr 2025 02:42:57 +0000
+Message-ID: <320501.c2780154285@nixpkgs.nixlore.dev>
+In-Reply-To: <320501@nixpkgs.nixlore.dev>
+References: <320501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320432#discussion_r2020338028
-X-GitHub-Login: mildsunrise
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320501#issuecomment-2780154285
+X-GitHub-Login: lopter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/rust/rustc.nix b/pkgs/development/compilers/rust/rustc.nix
-> @@ -24,6 +24,7 @@
->  let
->    inherit (lib) optionals optional optionalString concatStringsSep;
->    inherit (darwin.apple_sdk.frameworks) Security;
-> +  useLLVM = stdenv.targetPlatform.useLLVM or false;
+I don't understand how you can get `systemctl status syncthing@frank` to even display anything.
 
-yes, that's what I'm saying. in the setup above, because `pkgsLLVM.buildPackages.stdenv.targetPlatform.useLLVM` evaluates to true, the tweaks are enabled when it looks like they shouldn't (because you are building binaries for a gcc-based platform so you should be using libgcc rather than libunwind, even if the target is LLVM). is my reasoning correct?
+`services.syncthing` does not setup `syncthing@.service` even when `user` is set.

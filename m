@@ -1,27 +1,15 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] added bevy skein package declaration file
-Date: Sat, 05 Apr 2025 10:56:31 +0000
-Message-ID: <396259.rc2029840251@nixpkgs.nixlore.dev>
-In-Reply-To: <396259.rc2029822376@nixpkgs.nixlore.dev>
-References: <396259@nixpkgs.nixlore.dev> <396259.rc2029822376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pynina: 0.3.4 -> 0.3.5
+Date: Sat, 05 Apr 2025 10:56:39 +0000
+Message-ID: <396252.merged.1743850599@nixpkgs.nixlore.dev>
+In-Reply-To: <396252@nixpkgs.nixlore.dev>
+References: <396252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396259#discussion_r2029840251
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396252
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bevy_skein/package.nix b/pkgs/by-name/be/bevy_skein/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +      darwin.apple_sdk.frameworks.Security
-> +      darwin.apple_sdk.frameworks.SystemConfiguration
-> +    ];
-> +
-> +  meta = with lib; {
-> +    description = "Convert glTF extras to Bevy Components using reflection";
-> +    homepage = "https://github.com/rust-adventure/skein";
-> +    license = licenses.mit;
-
-I've done it.
+Merged into master as 4dbf8c16629cc0ea30c5887a0449953b4e9728c5.

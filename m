@@ -1,15 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distribution: 3.0.0-rc.4 -> 3.0.0
-Date: Sat, 05 Apr 2025 08:10:50 +0000
-Message-ID: <395747.c2780552826@nixpkgs.nixlore.dev>
-In-Reply-To: <395747@nixpkgs.nixlore.dev>
-References: <395747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tiny-cuda-nn: mark as broken when !cudaSupport
+Date: Sat, 05 Apr 2025 10:28:34 +0000
+Message-ID: <395593.c2780649151@nixpkgs.nixlore.dev>
+In-Reply-To: <395593@nixpkgs.nixlore.dev>
+References: <395593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395747#issuecomment-2780552826
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395593#issuecomment-2780649151
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@momeemt any insights why the build failed in your case? Seems to pass in CI on aarch64-darwin.
+Although I already knew this, thank you very @ConnorBaker for taking the time to explain this subtle behavior so precisely and clearly.
+
+On my end, I only run `nixpkgs-review` once (without overriding `cudaSupport`). This means that I would still build `torchWithCuda`, but without the deep override.
+The reason is that I simply lack the time and hardware to build such a high number of packages twice.
+Packages like `magma` and `torch` are extremely heavy to build with `cudaSupport`.

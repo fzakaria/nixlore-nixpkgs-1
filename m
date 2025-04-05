@@ -1,67 +1,47 @@
-From: "WeetHet" <stas.ale66@gmail.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] zed-editor: 0.180.2 -> 0.181.5
+Subject: [PATCH 0/1] otb: 10.0-unstable-2025-02-13 -> 10.0-unstable-2025-04-03
 Date: Sat, 05 Apr 2025 11:30:53 +0000
-Message-ID: <396301.patch.60d76e35f840@nixpkgs.nixlore.dev>
-In-Reply-To: <396301@nixpkgs.nixlore.dev>
-References: <396301@nixpkgs.nixlore.dev>
+Message-ID: <396302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396301/commits/60d76e35f8404e8ec63e3db05d86bf3911ae3682
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396302
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/package.nix | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index c25876740f15..b3f75176f55f 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -98,7 +98,7 @@ let
- in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "zed-editor";
--  version = "0.180.2";
-+  version = "0.181.5";
- 
-   outputs =
-     [ "out" ]
-@@ -110,7 +110,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "zed-industries";
-     repo = "zed";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-4FwQxg3UUE0vFLsy+88Naal+YTCGfNMOtNhnG+W2HiU=";
-+    hash = "sha256-wp8CoWEOSScQP2Q+lQJgstzTNNwiy0ONHOy6PjIlFBo=";
-   };
- 
-   patches = [
-@@ -118,9 +118,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     # but builds fine with our standard linker.
-     # This patch removes their linker override from the cargo config.
-     ./0001-linux-linker.patch
--
--    # See https://github.com/zed-industries/zed/pull/21661#issuecomment-2524161840
--    "script/patches/use-cross-platform-livekit.patch"
-   ];
- 
-   postPatch =
-@@ -128,15 +125,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     ''
-       substituteInPlace $cargoDepsCopy/webrtc-sys-*/build.rs \
-         --replace-fail "cargo:rustc-link-lib=static=webrtc" "cargo:rustc-link-lib=dylib=webrtc"
--    ''
--    # nixpkgs ships cargo-about 0.7, which is a seamless upgrade from 0.6
--    + ''
--      substituteInPlace script/generate-licenses \
--        --replace-fail 'CARGO_ABOUT_VERSION="0.6"' 'CARGO_ABOUT_VERSION="0.7"'
-     '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-5Y4GH4AP4Ry73w2cUllVTLP3RulJ0cE8B+S//QpjdFc=";
-+  cargoHash = "sha256-FATdeVwbSUA/zfWV9TdoS4/fT9KWsekKGjQ34HJW4rk=";
- 
-   nativeBuildInputs =
-     [
+Removed `fftw` from the OTB default build [c.f](https://gitlab.orfeo-toolbox.org/orfeotoolbox/otb/-/issues/2454).
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396302
+base-commit: ae62c94256fa00eefa52db16b73eb2e0b983b111

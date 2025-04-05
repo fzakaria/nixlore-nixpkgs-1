@@ -1,27 +1,27 @@
-From: "soopyc" <soopyc@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/anubis: init module
-Date: Sat, 05 Apr 2025 13:50:54 +0000
-Message-ID: <392018.rc2029876513@nixpkgs.nixlore.dev>
-In-Reply-To: <392018.rc2029873388@nixpkgs.nixlore.dev>
-References: <392018@nixpkgs.nixlore.dev> <392018.rc2029873388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] postgresql: always build with JIT enabled
+Date: Sat, 05 Apr 2025 16:55:57 +0000
+Message-ID: <391950.rc2029923376@nixpkgs.nixlore.dev>
+In-Reply-To: <391950.patch.9f3bea8dca5d@nixpkgs.nixlore.dev>
+References: <391950@nixpkgs.nixlore.dev> <391950.patch.9f3bea8dca5d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392018#discussion_r2029876513
-X-GitHub-Login: soopyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391950#discussion_r2029923376
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/anubis.md b/nixos/modules/services/networking/anubis.md
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+> @@ -172,51 +172,67 @@ let
 > [...]
-> +```
-> +
-> +If Unix domain sockets are not needed or desired, this module supports operating with only TCP sockets.
-> +
-> +```nix
-> +{
-> +  services.anubis = {
-> +    createDefaultUser = false;
+> +              "out"
+> +              "dev"
+> +              "doc"
+> +              "man"
+> +            ] ++ lib.optionals jitSupport [ "jit" ];
+> +            disallowedRequisites = [
+> +              stdenv'.cc
+> +              llvmPackages.llvm.out
 
-thanks, fixed.
+We also want to make sure then that `llvmPackages.llvm.lib` isn't leaked into this output, right?

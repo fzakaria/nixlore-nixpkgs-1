@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.cyclopts: 3.11.2 -> 3.12.0
-Date: Sat, 05 Apr 2025 08:26:49 +0000
-Message-ID: <396237.merged.1743841609@nixpkgs.nixlore.dev>
-In-Reply-To: <396237@nixpkgs.nixlore.dev>
-References: <396237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.playwrightcapture: 1.28.4 -> 1.28.5, python313Packages.lacuscore: 1.13.8 -> 1.13.9
+Date: Sat, 05 Apr 2025 08:26:58 +0000
+Message-ID: <396236.merged.1743841618@nixpkgs.nixlore.dev>
+In-Reply-To: <396236@nixpkgs.nixlore.dev>
+References: <396236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396237
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396236
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 38c5a19fe4d3184e989e2c81d90794908be11a11.
+Merged into master as 35d35f84327d46263746d6ab9138bc68a976e9e3.

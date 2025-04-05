@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.speechrecognition: 3.14.1 -> 3.14.2
-Date: Sat, 05 Apr 2025 14:14:15 +0000
-Message-ID: <396342.merged.1743862455@nixpkgs.nixlore.dev>
-In-Reply-To: <396342@nixpkgs.nixlore.dev>
-References: <396342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abcl: 1.9.3 -> 1.9.2
+Date: Sat, 05 Apr 2025 14:15:32 +0000
+Message-ID: <396291.c2780744037@nixpkgs.nixlore.dev>
+In-Reply-To: <396291@nixpkgs.nixlore.dev>
+References: <396291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396342
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396291#issuecomment-2780744037
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06f3516b0397bd241bde2daefc8538fc886c5467.
+Closing, as this is a downgrade for strange reasons.

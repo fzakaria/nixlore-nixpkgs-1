@@ -1,27 +1,27 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/29] yaziPlugins.starship: init at 25.2.7-unstable-2025-02-23
-Date: Sat, 05 Apr 2025 04:18:30 +0000
-Message-ID: <396196.patch.bab4c74cbffb@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/29] yaziPlugins.bypass: init at 0-unstable-2025-02-16
+Date: Sat, 05 Apr 2025 04:18:31 +0000
+Message-ID: <396196.patch.a4bc0854b3fc@nixpkgs.nixlore.dev>
 In-Reply-To: <396196@nixpkgs.nixlore.dev>
 References: <396196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/bab4c74cbffb645f0721a0f99c63d7dec0f22ec9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/a4bc0854b3fc56626f3549fe889fb27d969c5e92
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ya/yazi/plugins/starship/default.nix      | 31 +++++++++++++++++++
+ .../ya/yazi/plugins/bypass/default.nix        | 31 +++++++++++++++++++
  1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/starship/default.nix
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/bypass/default.nix
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/starship/default.nix b/pkgs/by-name/ya/yazi/plugins/starship/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/bypass/default.nix b/pkgs/by-name/ya/yazi/plugins/bypass/default.nix
 new file mode 100644
-index 000000000000..b24020a6ed1c
+index 000000000000..66f1a52e0d93
 --- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/starship/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/bypass/default.nix
 @@ -0,0 +1,31 @@
 +{
 +  lib,
@@ -29,14 +29,14 @@ index 000000000000..b24020a6ed1c
 +  fetchFromGitHub,
 +}:
 +stdenvNoCC.mkDerivation {
-+  pname = "starship.yazi";
-+  version = "25.2.7-unstable-2025-02-23";
++  pname = "bypass.yazi";
++  version = "0-unstable-2025-02-16";
 +
 +  src = fetchFromGitHub {
 +    owner = "Rolv-Apneseth";
-+    repo = "starship.yazi";
-+    rev = "6c639b474aabb17f5fecce18a4c97bf90b016512";
-+    hash = "sha256-bhLUziCDnF4QDCyysRn7Az35RAy8ibZIVUzoPgyEO1A=";
++    repo = "bypass.yazi";
++    rev = "ecb1f7f6fd305ff4ffff548fa955595af6b26e60";
++    hash = "sha256-XXp4XflrVrs8FrUCRUbSxWZTSGPrIGrpqvB1pARerKQ=";
 +  };
 +
 +  installPhase = ''
@@ -48,8 +48,8 @@ index 000000000000..b24020a6ed1c
 +  '';
 +
 +  meta = {
-+    description = "Starship prompt plugin for yazi.";
-+    homepage = "https://github.com/Rolv-Apneseth/starship.yazi";
++    description = "Yazi plugin for skipping directories with only a single sub-directory.";
++    homepage = "https://github.com/Rolv-Apneseth/bypass.yazi";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ khaneliman ];
 +  };

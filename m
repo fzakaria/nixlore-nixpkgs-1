@@ -1,53 +1,91 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] waveterm: 0.11.1 -> 0.11.2
-Date: Sat, 05 Apr 2025 00:57:26 +0000
-Message-ID: <396167.patch.d368b82aa70b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] waveterm: refactor
+Date: Sat, 05 Apr 2025 00:57:27 +0000
+Message-ID: <396167.patch.da701568d287@nixpkgs.nixlore.dev>
 In-Reply-To: <396167@nixpkgs.nixlore.dev>
 References: <396167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396167/commits/d368b82aa70b2ea28991f695b3a08a0d3747f6ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396167/commits/da701568d287ecf5723f3eb4d109a803de4fbe3b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waveterm/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/wa/waveterm/package.nix | 24 ++++++++----------------
+ 1 file changed, 8 insertions(+), 16 deletions(-)
 
 diff --git a/pkgs/by-name/wa/waveterm/package.nix b/pkgs/by-name/wa/waveterm/package.nix
-index e750a8f29ca6..ace5cf69ff8f 100644
+index ace5cf69ff8f..6a6a851d765a 100644
 --- a/pkgs/by-name/wa/waveterm/package.nix
 +++ b/pkgs/by-name/wa/waveterm/package.nix
-@@ -33,7 +33,7 @@
+@@ -24,11 +24,9 @@
+   nss,
+   nspr,
+   vips,
+-  wrapGAppsHook3,
+   udev,
+   libGL,
+   unzip,
+-  makeWrapper,
+ }:
  let
    selectSystem = attrs: attrs.${stdenv.hostPlatform.system};
-   pname = "waveterm";
--  version = "0.11.1";
-+  version = "0.11.2";
+@@ -72,8 +70,6 @@ let
+     nativeBuildInputs = [
+       dpkg
+       autoPatchelfHook
+-      wrapGAppsHook3
+-      makeWrapper
+     ];
  
-   passthru.updateScript = ./update.sh;
+     buildInputs = [
+@@ -99,29 +95,27 @@ let
+       vips
+     ];
  
-@@ -64,8 +64,8 @@ let
-       fetchurl {
-         url = "https://github.com/wavetermdev/waveterm/releases/download/v${version}/waveterm-linux-${arch}-${version}.deb";
-         hash = selectSystem {
--          x86_64-linux = "sha256-At6mNL1M0/zcDb+IbQi0+eUAGMcCmgLYk6XAlU1+8cw=";
--          aarch64-linux = "sha256-N6tTCfB9MqDX+OnFmuYbWs0XKEmQH7PSGuCadjM8Rmg=";
-+          x86_64-linux = "sha256-KsE7/L5fRnpAdvcHkZGk3s0qKRDfyO00UtNH0uaCs78=";
-+          aarch64-linux = "sha256-l2Uz2y4GQhU0UNtPMumWPPdpMqmZH1i79gg53V3wfA8=";
+-    runtimeDependencies = map lib.getLib [
+-      udev
+-    ];
+-
+     installPhase = ''
+       runHook preInstall
+ 
+-      cp -r opt $out
++      mkdir -p $out/bin $out/app
++      cp -r opt/Wave $out/app/waveterm
+       cp -r usr/share $out/share
+       substituteInPlace $out/share/applications/waveterm.desktop \
+         --replace-fail "/opt/Wave/" ""
++      ln -s $out/app/waveterm/waveterm $out/bin/waveterm
+ 
+       runHook postInstall
+     '';
+ 
+     preFixup = ''
+-      mkdir $out/bin
+-      makeWrapper $out/Wave/waveterm $out/bin/waveterm \
+-        --prefix LD_LIBRARY_PATH : "${
++      patchelf --add-needed libGL.so.1 \
++        --add-rpath ${
+           lib.makeLibraryPath [
+             libGL
++            udev
+           ]
+-        }"
++        } $out/app/waveterm/waveterm
+     '';
+ 
+     meta = metaCommon // {
+@@ -147,9 +141,7 @@ let
          };
        };
  
-@@ -142,8 +142,8 @@ let
-       fetchurl {
-         url = "https://github.com/wavetermdev/waveterm/releases/download/v${version}/Wave-darwin-${arch}-${version}.zip";
-         hash = selectSystem {
--          x86_64-darwin = "sha256-QkSsoMW0Ry4aLF9XtRpC7pIY84WAhtCbZGBZ1RCeMN8=";
--          aarch64-darwin = "sha256-mVVThER1h0EB0ONNTxaBrSvAU9PP35MSPc0eW4mfJXo=";
-+          x86_64-darwin = "sha256-SWISlOG/NIrp7leCCSI4yH8k30Ky280yMY+yirLNGfA=";
-+          aarch64-darwin = "sha256-9zNYpUP2KizYWUr3+o6lBgGP9S9VwIrfcY9E3L+o3KU=";
-         };
-       };
+-    nativeBuildInputs = [
+-      unzip
+-    ];
++    nativeBuildInputs = [ unzip ];
  
+     installPhase = ''
+       runHook preInstall

@@ -1,35 +1,35 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/29] yaziPlugins.lsar: init at 25.2.26-unstable-2025-03-02
-Date: Sat, 05 Apr 2025 04:18:14 +0000
-Message-ID: <396196.patch.5726f00e0ef3@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/29] yaziPlugins.mactag: init at 25.2.26-unstable-2025-03-02
+Date: Sat, 05 Apr 2025 04:18:15 +0000
+Message-ID: <396196.patch.74f0b273e8fd@nixpkgs.nixlore.dev>
 In-Reply-To: <396196@nixpkgs.nixlore.dev>
 References: <396196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/5726f00e0ef390fd6db242fce0effc2fb748ca25
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/74f0b273e8fd1f749b596b0506965dd7e6b46e8f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ya/yazi/plugins/lsar/default.nix | 35 +++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/lsar/default.nix
+ .../ya/yazi/plugins/mactag/default.nix        | 36 +++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/mactag/default.nix
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/lsar/default.nix b/pkgs/by-name/ya/yazi/plugins/lsar/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/mactag/default.nix b/pkgs/by-name/ya/yazi/plugins/mactag/default.nix
 new file mode 100644
-index 000000000000..39485e605314
+index 000000000000..47c34d646ae0
 --- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/lsar/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/ya/yazi/plugins/mactag/default.nix
+@@ -0,0 +1,36 @@
 +{
 +  lib,
 +  stdenvNoCC,
 +  fetchFromGitHub,
 +}:
 +stdenvNoCC.mkDerivation {
-+  pname = "lsar.yazi";
++  pname = "mactag.yazi";
 +  version = "25.2.26-unstable-2025-03-02";
 +
 +  src = fetchFromGitHub {
@@ -44,7 +44,7 @@ index 000000000000..39485e605314
 +  installPhase = ''
 +    runHook preInstall
 +
-+    cp -r lsar.yazi $out
++    cp -r mactag.yazi $out
 +    rm $out/LICENSE
 +    cp LICENSE $out
 +
@@ -52,9 +52,10 @@ index 000000000000..39485e605314
 +  '';
 +
 +  meta = {
-+    description = "Previewing archive contents with lsar";
++    description = "Previewing archive contents with mactag";
 +    homepage = "https://yazi-rs.github.io";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ khaneliman ];
++    platforms = lib.platforms.darwin;
 +  };
 +}

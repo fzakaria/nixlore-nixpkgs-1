@@ -1,52 +1,95 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sivizius" <sivizius@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.76.81 -> 1.77.95
-Date: Sat, 05 Apr 2025 21:54:31 +0000
-Message-ID: <396433.patch.d031302957b6@nixpkgs.nixlore.dev>
-In-Reply-To: <396433@nixpkgs.nixlore.dev>
-References: <396433@nixpkgs.nixlore.dev>
+Subject: Build failure: hopper
+Date: Sat, 05 Apr 2025 21:54:59 +0000
+Message-ID: <396434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396433/commits/d031302957b6538ce11a7fbbd6aa600b7bc1c90e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396434
+X-GitHub-Login: sivizius
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brave/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/br/brave/package.nix b/pkgs/by-name/br/brave/package.nix
-index 8785f5c0f034..634d7acf32bd 100644
---- a/pkgs/by-name/br/brave/package.nix
-+++ b/pkgs/by-name/br/brave/package.nix
-@@ -3,24 +3,24 @@
- 
- let
-   pname = "brave";
--  version = "1.76.81";
-+  version = "1.77.95";
- 
-   allArchives = {
-     aarch64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--      hash = "sha256-Q9BCoSIgP0asYACkHgashQ5h4BITl5My4dxuy50ID8g=";
-+      hash = "sha256-jK9narldfjxgtRjOR2P/0r2hVwFF+D60iCHOIrVTBdM=";
-     };
-     x86_64-linux = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--      hash = "sha256-Mzd1qxPUmlZkl7kmuO+rEVT8EE2EF8fQwdF2398gjoI=";
-+      hash = "sha256-k4x2TdTIlYPCJ/u30JrwPt0AOSvt16qrxisHjqkDNY8=";
-     };
-     aarch64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-arm64.zip";
--      hash = "sha256-5GrlXZW2uIHNpTXFHStWWfGpz4hINR9z6442n2g9258=";
-+      hash = "sha256-apJFnG80joh7RMJndJI7jU6tgS2QwHZpnackVp4rCek=";
-     };
-     x86_64-darwin = {
-       url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-v${version}-darwin-x64.zip";
--      hash = "sha256-gOZagyA0oM8KvM+FTsYV/vknG6fG/49rfNInQmN/8K4=";
-+      hash = "sha256-wdKIFUwGKJdI7EiMFIrOJuLnMaeBSGgDOk2QUwhNlLE=";
-     };
-   };
- 
+- master
+
+### Steps to reproduce
+
+```console
+$ NIXPKGS_ALLOW_UNFREE=1 nix shell github:NixOS/nixpkgs/master#hopper --impure -L
+```
+
+### Can Hydra reproduce this build failure?
+
+Unfree package not build by hydra.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+Hopper-v4> trying https://d2ap6ypl1xbe4k.cloudfront.net/Hopper-v4-5.5.3-Linux-demo.pkg.tar.xz
+Hopper-v4>   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+Hopper-v4>                                  Dload  Upload   Total   Spent    Left  Speed
+Hopper-v4>   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: d2ap6ypl1xbe4k.cloudfront.net
+Hopper-v4> Warning: Problem : timeout. Will retry in 1 seconds. 3 retries left.
+Hopper-v4>   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: d2ap6ypl1xbe4k.cloudfront.net
+Hopper-v4> Warning: Problem : timeout. Will retry in 2 seconds. 2 retries left.
+Hopper-v4>   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: d2ap6ypl1xbe4k.cloudfront.net
+Hopper-v4> Warning: Problem : timeout. Will retry in 4 seconds. 1 retries left.
+Hopper-v4>   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: d2ap6ypl1xbe4k.cloudfront.net
+Hopper-v4> error: cannot download Hopper-v4-5.5.3-Linux-demo.pkg.tar.xz from any mirror
+error: builder for '/nix/store/rv6ip2j96szlrcd15xyvq7rcy8frkrk7-Hopper-v4-5.5.3-Linux-demo.pkg.tar.xz.drv' failed with exit code 1;
+       last 12 log lines:
+       >
+       > trying https://d2ap6ypl1xbe4k.cloudfront.net/Hopper-v4-5.5.3-Linux-demo.pkg.tar.xz
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: d2ap6ypl1xbe4k.cloudfront.net
+       > Warning: Problem : timeout. Will retry in 1 seconds. 3 retries left.
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: d2ap6ypl1xbe4k.cloudfront.net
+       > Warning: Problem : timeout. Will retry in 2 seconds. 2 retries left.
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: d2ap6ypl1xbe4k.cloudfront.net
+       > Warning: Problem : timeout. Will retry in 4 seconds. 1 retries left.
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0curl: (6) Could not resolve host: d2ap6ypl1xbe4k.cloudfront.net
+       > error: cannot download Hopper-v4-5.5.3-Linux-demo.pkg.tar.xz from any mirror
+       For full logs, run 'nix log /nix/store/rv6ip2j96szlrcd15xyvq7rcy8frkrk7-Hopper-v4-5.5.3-Linux-demo.pkg.tar.xz.drv'.
+error: 1 dependencies of derivation '/nix/store/82k34y222z3s0xb0ij85l035cfhiq6p6-hopper-5.5.3.drv' failed to build
+[Failed with 1]
+```
+
+### Additional context
+
+The server https://d2ap6ypl1xbe4k.cloudfront.net/ seems dead.
+
+### System metadata
+
+–
+
+### Notify maintainers
+
+@Enteee 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/396434

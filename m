@@ -1,15 +1,17 @@
-From: "poperigby" <poperigby@users.noreply.github.com>
+From: "lopter" <lopter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/lact: init module
-Date: Fri, 04 Apr 2025 03:31:17 +0000
-Message-ID: <338059.c2777477191@nixpkgs.nixlore.dev>
-In-Reply-To: <338059@nixpkgs.nixlore.dev>
-References: <338059@nixpkgs.nixlore.dev>
+Subject: Re: syncthing user service doesn't inherit system options
+Date: Sat, 05 Apr 2025 02:51:51 +0000
+Message-ID: <338480.c2780158215@nixpkgs.nixlore.dev>
+In-Reply-To: <338480@nixpkgs.nixlore.dev>
+References: <338480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338059#issuecomment-2777477191
-X-GitHub-Login: poperigby
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338480#issuecomment-2780158215
+X-GitHub-Login: lopter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@darkylein feel free to make a new PR, as I probably won't be getting to this for a while and yours sounds better :)
+@kr-nn, if you want to provision multiple system instances of Syncthing for multiple users, then you can use containers for that (here is an [example] from my config files).
+
+[example]: https://github.com/lopter/clan-destiny/blob/6e7d33644f0410183c9c1f44539520cf9646fc25/library/nix/nixosModules/syncthing.nix#L119-L213

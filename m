@@ -1,30 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.langgraph*: fix `updateScript`, upgrade to latest
-Date: Sat, 05 Apr 2025 23:09:22 +0000
-Message-ID: <396103.rc2029990054@nixpkgs.nixlore.dev>
-In-Reply-To: <396103.patch.d27ed9aaeaa1@nixpkgs.nixlore.dev>
-References: <396103@nixpkgs.nixlore.dev> <396103.patch.d27ed9aaeaa1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goarista: init at 0-unstable-2025-03-24
+Date: Sat, 05 Apr 2025 23:12:21 +0000
+Message-ID: <396427.c2781127434@nixpkgs.nixlore.dev>
+In-Reply-To: <396427@nixpkgs.nixlore.dev>
+References: <396427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396103#discussion_r2029990054
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396427#issuecomment-2781127434
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langgraph-prebuilt/default.nix b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  pytest-mock,
-> +  pytestCheckHook,
-> +
-> +  # passthru
-> +  nix-update-script,
-> +}:
-> +# langgraph-prebuilt isn't meant to be a standalone package but is bundled into langgraph at build time.
-> +# It exists so the langgraph team can iterate on it without having to rebuild langgraph.
+> Have you tried `__darwinAllowLocalNetworking = true;`？
 
-I'm not too sure about this approach... If the package is not meant to be used as is, then it shouldn't be exposed as a `python3Packages` attribute...
-Also, in what situation would someone change this package without rebuilding the only thing (`langgraph`) justifying its existence?
-
-Wdyt @NickCao ?
+I was not aware of that option, but upon trying with that it still errors.

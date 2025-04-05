@@ -1,30 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.pysmartthings: 3.0.1 -> 3.0.2
-Date: Sat, 05 Apr 2025 10:56:01 +0000
-Message-ID: <396250.c2780659323@nixpkgs.nixlore.dev>
-In-Reply-To: <396250@nixpkgs.nixlore.dev>
-References: <396250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] added bevy skein package declaration file
+Date: Sat, 05 Apr 2025 10:56:31 +0000
+Message-ID: <396259.rc2029840251@nixpkgs.nixlore.dev>
+In-Reply-To: <396259.rc2029822376@nixpkgs.nixlore.dev>
+References: <396259@nixpkgs.nixlore.dev> <396259.rc2029822376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396250#issuecomment-2780659323
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396259#discussion_r2029840251
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/be/bevy_skein/package.nix b/pkgs/by-name/be/bevy_skein/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      darwin.apple_sdk.frameworks.Security
+> +      darwin.apple_sdk.frameworks.SystemConfiguration
+> +    ];
+> +
+> +  meta = with lib; {
+> +    description = "Convert glTF extras to Bevy Components using reflection";
+> +    homepage = "https://github.com/rust-adventure/skein";
+> +    license = licenses.mit;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396250`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 5 packages built:
-
-- home-assistant-component-tests.smartthings
-- python312Packages.pysmartthings
-- python312Packages.pysmartthings.dist
-- python313Packages.pysmartthings
-- python313Packages.pysmartthings.dist
+I've done it.

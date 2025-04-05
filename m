@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] gemmi: 0.7.0 -> 0.7.1
-Date: Sat, 05 Apr 2025 08:29:32 +0000
-Message-ID: <396255.patch.bca90baae261@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] janet: 1.37.1 -> 1.38.0
+Date: Sat, 05 Apr 2025 08:29:33 +0000
+Message-ID: <396255.patch.f33e02b27ba0@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/bca90baae261180cad47b9a57b5bf2b78ee74f28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/f33e02b27ba08b1d12ab327e286cda195aabea7a
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ge/gemmi/package.nix | 4 ++--
+ pkgs/development/interpreters/janet/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ge/gemmi/package.nix b/pkgs/by-name/ge/gemmi/package.nix
-index e9cd35bda6d7..7225704adbb1 100644
---- a/pkgs/by-name/ge/gemmi/package.nix
-+++ b/pkgs/by-name/ge/gemmi/package.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/development/interpreters/janet/default.nix b/pkgs/development/interpreters/janet/default.nix
+index bdc332731296..3c193dbe7d03 100644
+--- a/pkgs/development/interpreters/janet/default.nix
++++ b/pkgs/development/interpreters/janet/default.nix
+@@ -10,13 +10,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "gemmi";
--  version = "0.7.0";
-+  version = "0.7.1";
+   pname = "janet";
+-  version = "1.37.1";
++  version = "1.38.0";
  
    src = fetchFromGitHub {
-     owner = "project-gemmi";
-     repo = "gemmi";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-XOu//yY5CnnzjvGu7IIC5GvecYsnZQV3Y2wvGVTwWzU=";
-+    hash = "sha256-1msV/gW6BH90rHm6t7xm0hYqbG/yGBt65GVTbKuwdtg=";
+     owner = "janet-lang";
+     repo = "janet";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-KwuBJY3SG5Ao/sFgjrp0pzEasdI7AAWrG49uHjVA1Rs=";
++    hash = "sha256-PLfBFsZqwSpE+3cduDXyRZZDpiL8+zHyIjVopK0oqPo=";
    };
  
-   nativeBuildInputs =
+   postPatch =

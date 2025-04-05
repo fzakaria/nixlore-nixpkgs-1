@@ -1,36 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] magic-vlsi: 8.3.522 -> 8.3.524
-Date: Sat, 05 Apr 2025 08:30:26 +0000
-Message-ID: <396255.patch.c0156c412f6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] signal-cli: 0.13.13 -> 0.13.14
+Date: Sat, 05 Apr 2025 08:30:27 +0000
+Message-ID: <396255.patch.6f08a78c144f@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/c0156c412f6c09277bcbc829d5be0be5036ffea7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/6f08a78c144f8c5827bf3df9eb884e4c03e7a4b7
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/magic-vlsi/package.nix | 4 ++--
+ pkgs/by-name/si/signal-cli/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ma/magic-vlsi/package.nix b/pkgs/by-name/ma/magic-vlsi/package.nix
-index 7cb7a5bbcbba..6f82114d2cb5 100644
---- a/pkgs/by-name/ma/magic-vlsi/package.nix
-+++ b/pkgs/by-name/ma/magic-vlsi/package.nix
-@@ -15,11 +15,11 @@
+diff --git a/pkgs/by-name/si/signal-cli/package.nix b/pkgs/by-name/si/signal-cli/package.nix
+index 0448ecb7bd32..79079d066912 100644
+--- a/pkgs/by-name/si/signal-cli/package.nix
++++ b/pkgs/by-name/si/signal-cli/package.nix
+@@ -11,12 +11,12 @@
  
  stdenv.mkDerivation rec {
-   pname = "magic-vlsi";
--  version = "8.3.522";
-+  version = "8.3.524";
+   pname = "signal-cli";
+-  version = "0.13.13";
++  version = "0.13.14";
  
+   # Building from source would be preferred, but is much more involved.
    src = fetchurl {
-     url = "http://opencircuitdesign.com/magic/archive/magic-${version}.tgz";
--    sha256 = "sha256-haXmCVnPPAry4n9EpVWS5UclK6PCA8J9OFlw4jPMGw4=";
-+    sha256 = "sha256-PmnxTICQlcrdA+Xd0VP9pC66hsOBhxxKRlQUk1NFHcI=";
+     url = "https://github.com/AsamK/signal-cli/releases/download/v${version}/signal-cli-${version}.tar.gz";
+-    hash = "sha256-nSaf8VkHxuAvedUhFAIeagOxKYNxp3hi0zH6BbomtMQ=";
++    hash = "sha256-TKAUSVIBF9FVbwZYc5R3ZsVecF/RsII1nl7GuITxAoc=";
    };
  
-   nativeBuildInputs = [ python3 ];
+   buildInputs = lib.optionals stdenv.hostPlatform.isLinux [

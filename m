@@ -1,27 +1,27 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/29] yaziPlugins.smart-enter: init at 25.2.26-unstable-2025-03-02
-Date: Sat, 05 Apr 2025 04:18:19 +0000
-Message-ID: <396196.patch.26301740909a@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/29] yaziPlugins.smart-filter: init at 25.2.26-unstable-2025-03-02
+Date: Sat, 05 Apr 2025 04:18:20 +0000
+Message-ID: <396196.patch.3cbedad39ae7@nixpkgs.nixlore.dev>
 In-Reply-To: <396196@nixpkgs.nixlore.dev>
 References: <396196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/26301740909a4e1d5aea46b82c6bc02f9dba2e0c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/3cbedad39ae7bdd57de8c2fd372021e69bf5794d
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ya/yazi/plugins/smart-enter/default.nix   | 35 +++++++++++++++++++
+ .../ya/yazi/plugins/smart-filter/default.nix  | 35 +++++++++++++++++++
  1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/smart-filter/default.nix
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix b/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/smart-filter/default.nix b/pkgs/by-name/ya/yazi/plugins/smart-filter/default.nix
 new file mode 100644
-index 000000000000..3018b701ad42
+index 000000000000..21a19ff0d69d
 --- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/smart-enter/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/smart-filter/default.nix
 @@ -0,0 +1,35 @@
 +{
 +  lib,
@@ -29,7 +29,7 @@ index 000000000000..3018b701ad42
 +  fetchFromGitHub,
 +}:
 +stdenvNoCC.mkDerivation {
-+  pname = "smart-enter.yazi";
++  pname = "smart-filter.yazi";
 +  version = "25.2.26-unstable-2025-03-02";
 +
 +  src = fetchFromGitHub {
@@ -44,7 +44,7 @@ index 000000000000..3018b701ad42
 +  installPhase = ''
 +    runHook preInstall
 +
-+    cp -r smart-enter.yazi $out
++    cp -r smart-filter.yazi $out
 +    rm $out/LICENSE
 +    cp LICENSE $out
 +
@@ -52,7 +52,7 @@ index 000000000000..3018b701ad42
 +  '';
 +
 +  meta = {
-+    description = "Previewing archive contents with smart-enter";
++    description = "Previewing archive contents with smart-filter";
 +    homepage = "https://yazi-rs.github.io";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ khaneliman ];

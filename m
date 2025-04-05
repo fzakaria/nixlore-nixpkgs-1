@@ -1,26 +1,15 @@
-From: "PaleNeutron" <PaleNeutron@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Dataframe_image init
-Date: Sat, 05 Apr 2025 15:21:02 +0000
-Message-ID: <388352.rc2029896207@nixpkgs.nixlore.dev>
-In-Reply-To: <388352.patch.f8f3422e6bd1@nixpkgs.nixlore.dev>
-References: <388352@nixpkgs.nixlore.dev> <388352.patch.f8f3422e6bd1@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_PDF4QT_1.4.0_=E2=86=92_1.5.0?=
+Date: Sat, 05 Apr 2025 21:59:40 +0000
+Message-ID: <388499.c2781108978@nixpkgs.nixlore.dev>
+In-Reply-To: <388499@nixpkgs.nixlore.dev>
+References: <388499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388352#discussion_r2029896207
-X-GitHub-Login: PaleNeutron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388499#issuecomment-2781108978
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dataframe_image/default.nix b/pkgs/development/python-modules/dataframe_image/default.nix
-> @@ -0,0 +1,126 @@
-> +{
-> +  stdenv,
-> +  pkgs,
-> +  lib,
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  python3Packages,
-> +  texlive,
-
-I'm not familiar with nixpkgs, if it could, texlive could be marked as optional. It is only used during export notebook contains dataframe to pdf.
+[pdf4qt](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=pdf4qt) is at 1.5.0.0 by now.

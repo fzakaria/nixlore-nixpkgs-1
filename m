@@ -1,151 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-04-04
-Date: Sat, 05 Apr 2025 10:07:09 +0000
-Message-ID: <396080.c2780642289@nixpkgs.nixlore.dev>
-In-Reply-To: <396080@nixpkgs.nixlore.dev>
-References: <396080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sat, 05 Apr 2025 10:07:21 +0000
+Message-ID: <396271.rc2029830732@nixpkgs.nixlore.dev>
+In-Reply-To: <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev> <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396080#issuecomment-2780642289
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#discussion_r2029830732
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fr/freedownloadmanager/package.nix b/pkgs/by-name/fr/freedownloadmanager/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +    description = "Download manager supporting many protocols";
+> +    homepage = "https://www.freedownloadmanager.org";
+> +    license = licenses.unfree;
+> +    platforms = [ "x86_64-linux" ];
+> +    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+> +    maintainers = with maintainers; [ maintainers.scriptod ];
+> +    mainProgram = "fdm";
+> +  };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396080`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.enforce
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.fortran
-- vimPlugins.nvim-treesitter-parsers.glimmer_javascript
-- vimPlugins.nvim-treesitter-parsers.glimmer_typescript
-- vimPlugins.nvim-treesitter-parsers.http
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.nu
-- vimPlugins.nvim-treesitter-parsers.ocamllex
-- vimPlugins.nvim-treesitter-parsers.php
-- vimPlugins.nvim-treesitter-parsers.php_only
-- vimPlugins.nvim-treesitter-parsers.qmljs
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.tcl
-- vimPlugins.nvim-treesitter-parsers.tera
-- vimPlugins.syntax-tree-surfer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 27 packages built:
-
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.enforce
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.fortran
-- vimPlugins.nvim-treesitter-parsers.glimmer_javascript
-- vimPlugins.nvim-treesitter-parsers.glimmer_typescript
-- vimPlugins.nvim-treesitter-parsers.http
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.nu
-- vimPlugins.nvim-treesitter-parsers.ocamllex
-- vimPlugins.nvim-treesitter-parsers.php
-- vimPlugins.nvim-treesitter-parsers.php_only
-- vimPlugins.nvim-treesitter-parsers.qmljs
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.tcl
-- vimPlugins.nvim-treesitter-parsers.tera
-- vimPlugins.syntax-tree-surfer
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 27 packages built:
-
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.enforce
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.fortran
-- vimPlugins.nvim-treesitter-parsers.glimmer_javascript
-- vimPlugins.nvim-treesitter-parsers.glimmer_typescript
-- vimPlugins.nvim-treesitter-parsers.http
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.nu
-- vimPlugins.nvim-treesitter-parsers.ocamllex
-- vimPlugins.nvim-treesitter-parsers.php
-- vimPlugins.nvim-treesitter-parsers.php_only
-- vimPlugins.nvim-treesitter-parsers.qmljs
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.tcl
-- vimPlugins.nvim-treesitter-parsers.tera
-- vimPlugins.syntax-tree-surfer
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 27 packages built:
-
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.editorconfig
-- vimPlugins.nvim-treesitter-parsers.enforce
-- vimPlugins.nvim-treesitter-parsers.erlang
-- vimPlugins.nvim-treesitter-parsers.fortran
-- vimPlugins.nvim-treesitter-parsers.glimmer_javascript
-- vimPlugins.nvim-treesitter-parsers.glimmer_typescript
-- vimPlugins.nvim-treesitter-parsers.http
-- vimPlugins.nvim-treesitter-parsers.javadoc
-- vimPlugins.nvim-treesitter-parsers.nu
-- vimPlugins.nvim-treesitter-parsers.ocamllex
-- vimPlugins.nvim-treesitter-parsers.php
-- vimPlugins.nvim-treesitter-parsers.php_only
-- vimPlugins.nvim-treesitter-parsers.qmljs
-- vimPlugins.nvim-treesitter-parsers.scala
-- vimPlugins.nvim-treesitter-parsers.superhtml
-- vimPlugins.nvim-treesitter-parsers.tcl
-- vimPlugins.nvim-treesitter-parsers.tera
-- vimPlugins.syntax-tree-surfer
+Quick formatting nitpick:
+```suggestion
+  meta = {
+    description = "Download manager supporting many protocols";
+    homepage = "https://www.freedownloadmanager.org";
+    license = lib.licenses.unfree;
+    platforms = [ "x86_64-linux" ];
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+    maintainers = with lib.maintainers; [ scriptod911 ];
+    mainProgram = "freedownloadmanager";
+  };
+```

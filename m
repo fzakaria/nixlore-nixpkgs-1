@@ -1,32 +1,31 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrct2: 0.4.20 -> 0.4.21
-Date: Sat, 05 Apr 2025 23:16:20 +0000
-Message-ID: <396437.r2745002444@nixpkgs.nixlore.dev>
-In-Reply-To: <396437@nixpkgs.nixlore.dev>
-References: <396437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.langgraph*: fix `updateScript`, upgrade to latest
+Date: Sat, 05 Apr 2025 23:16:38 +0000
+Message-ID: <396103.rc2029991113@nixpkgs.nixlore.dev>
+In-Reply-To: <396103.rc2029990054@nixpkgs.nixlore.dev>
+References: <396103@nixpkgs.nixlore.dev> <396103.rc2029990054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396437#pullrequestreview-2745002444
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396103#discussion_r2029991113
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/langgraph-prebuilt/default.nix b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +  pytest-mock,
+> +  pytestCheckHook,
+> +
+> +  # passthru
+> +  nix-update-script,
+> +}:
+> +# langgraph-prebuilt isn't meant to be a standalone package but is bundled into langgraph at build time.
+> +# It exists so the langgraph team can iterate on it without having to rebuild langgraph.
 
-Thanks! Building & playing as expected.
+I could go back to having this be a subpackage inside the langgraph derivation. I pulled it out for two reasons:
+1. -prebuilt's lifecycle is independent from langgraph, and
+2. I ran into a blocker in trying to get auto-update working (the update tools aren't handing subpackages properly)
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396437`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- openrct2
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+I don't have a strong bias for one approach over the other.

@@ -1,155 +1,71 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/selinux: init
-Date: Sat, 05 Apr 2025 01:35:30 +0000
-Message-ID: <396177.patch.394ec3e8b8a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/tests/selinux: init
+Date: Sat, 05 Apr 2025 01:35:31 +0000
+Message-ID: <396177.patch.9fca8ff71604@nixpkgs.nixlore.dev>
 In-Reply-To: <396177@nixpkgs.nixlore.dev>
 References: <396177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177/commits/394ec3e8b8a6415f28190d3a4fca717ab77a4ce5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177/commits/9fca8ff71604aeec7eaf5d776c480cf90aa631f6
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix      |   1 +
- nixos/modules/security/selinux.nix | 117 +++++++++++++++++++++++++++++
- 2 files changed, 118 insertions(+)
- create mode 100644 nixos/modules/security/selinux.nix
+ nixos/tests/all-tests.nix |  1 +
+ nixos/tests/selinux.nix   | 33 +++++++++++++++++++++++++++++++++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 nixos/tests/selinux.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index 18ea2359c5bc..9c9c23336677 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -391,6 +391,7 @@
-   ./security/polkit.nix
-   ./security/rngd.nix
-   ./security/rtkit.nix
-+  ./security/selinux.nix
-   ./security/soteria.nix
-   ./security/sudo-rs.nix
-   ./security/sudo.nix
-diff --git a/nixos/modules/security/selinux.nix b/nixos/modules/security/selinux.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index c6926aaeb901..644eb27a85f4 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1237,6 +1237,7 @@ in
+   seafile = runTest ./seafile.nix;
+   searx = runTest ./searx.nix;
+   seatd = runTest ./seatd.nix;
++  selinux = runTest ./selinux.nix;
+   send = runTest ./send.nix;
+   service-runner = runTest ./service-runner.nix;
+   servo = runTest ./servo.nix;
+diff --git a/nixos/tests/selinux.nix b/nixos/tests/selinux.nix
 new file mode 100644
-index 000000000000..515914b045aa
+index 000000000000..225e1f882e7b
 --- /dev/null
-+++ b/nixos/modules/security/selinux.nix
-@@ -0,0 +1,117 @@
++++ b/nixos/tests/selinux.nix
+@@ -0,0 +1,33 @@
++{ lib, ... }:
 +{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = config.security.selinux;
-+in
-+{
++  name = "selinux";
 +  meta.maintainers = with lib.maintainers; [
 +    RossComputerGuy
++    numinit
 +  ];
 +
-+  options.security.selinux = {
-+    enable = lib.mkEnableOption "SELinux";
-+    policy = lib.mkOption {
-+      type = lib.types.path;
-+      description = "The path to the SELinux policy";
-+      defaultText = lib.literalExpression ''"''${pkgs.selinux-refpolicy.override { inherit (config.security.selinux) policyVersion; }}/share/selinux/refpolicy"'';
-+      default = "${
-+        pkgs.selinux-refpolicy.override {
-+          inherit (config.security.selinux) policyVersion;
-+        }
-+      }/share/selinux/refpolicy";
-+    };
-+    policyVersion = lib.mkOption {
-+      type = lib.types.nullOr lib.types.int;
-+      description = "The version of the SELinux policy";
-+      default = null;
-+    };
-+    type = lib.mkOption {
-+      type = lib.types.str;
-+      description = "The SELinux policy type to load";
-+      default = "refpolicy";
-+    };
-+    mode = lib.mkOption {
-+      type = lib.types.enum [
-+        "enforcing"
-+        "permissive"
-+        "disabled"
-+      ];
-+      description = "The enforcement mode";
-+      default = "permissive";
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    boot.kernelPatches = [
-+      {
-+        name = "selinux";
-+        extraStructuredConfig = with lib.kernel; {
-+          SECURITY_SELINUX = yes;
-+        };
-+        patch = null;
-+      }
-+    ];
-+
-+    security.lsm = [ "selinux" ];
-+
-+    system.activationScripts.selinux = {
-+      deps = [ "etc" ];
-+      text = ''
-+        install -d -m0755 /var/lib/selinux
-+        cmd="${lib.getExe' pkgs.policycoreutils "semodule"} -s ${lib.escapeShellArg cfg.type} -i ${lib.escapeShellArg cfg.policy}/*.pp"
-+        skipSELinuxActivation=0
-+
-+        if [ -f /var/lib/selinux/activate-check ]; then
-+          if [ "$(cat /var/lib/selinux/activate-check)" == "$cmd" ]; then
-+            skipSELinuxActivation=1
-+          fi
-+        fi
-+
-+        if [ $skipSELinuxActivation -eq 0 ]; then
-+          eval "$cmd"
-+          echo "$cmd" >/var/lib/selinux/activate-check
-+        fi
-+      '';
++  nodes.machine =
++    { ... }:
++    {
++      security.selinux = {
++        enable = true;
++        policyVersion = 33;
++      };
 +    };
 +
-+    systemd.package = pkgs.systemd.override {
-+      withSelinux = true;
-+    };
++  testScript =
++    { nodes, ... }:
++    ''
++      start_all()
++      machine.wait_for_unit("default.target")
 +
-+    environment = {
-+      etc."selinux/config".text = ''
-+        SELINUX=${cfg.mode}
-+        SELINUXTYPE=${cfg.type}
-+      '';
-+      etc."selinux/semanage.conf".text =
-+        lib.optionalString (cfg.policyVersion != null) ''
-+          policy-version = ${toString cfg.policyVersion}
-+        ''
-+        + ''
-+          compiler-directory = ${pkgs.policycoreutils}/libexec/selinux/hll
++      # Checks if SELinux is actually enabled
++      machine.succeed("selinuxenabled")
 +
-+          [load_policy]
-+          path = ${lib.getExe' pkgs.policycoreutils "load_policy"}
-+          [end]
++      # Checks if we're in the right mode
++      machine.succeed("getenforce | tr '[:upper:]' '[:lower:]' | grep ${nodes.machine.security.selinux.mode}")
 +
-+          [setfiles]
-+          path = ${lib.getExe' pkgs.policycoreutils "setfiles"}
-+          args = -q -c $@ $<
-+          [end]
-+
-+          [sefcontext_compile]
-+          path = ${lib.getExe' pkgs.libselinux "sefcontext_compile"}
-+          args = -r $@
-+          [end]
-+        '';
-+      systemPackages = with pkgs; [
-+        libselinux
-+        policycoreutils
-+      ];
-+    };
-+  };
++      # Ensure the policy versions match
++      machine.succeed("policyvers | grep ${toString nodes.machine.security.selinux.policyVersion}")
++    '';
 +}

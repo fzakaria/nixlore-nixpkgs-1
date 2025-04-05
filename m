@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport_17: 17.4.1 -> 17.4.2
-Date: Sat, 05 Apr 2025 12:38:39 +0000
-Message-ID: <395594.merged.1743856719@nixpkgs.nixlore.dev>
-In-Reply-To: <395594@nixpkgs.nixlore.dev>
-References: <395594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs/wrapper.nix: link included executables by their resolved paths
+Date: Sat, 05 Apr 2025 13:24:48 +0000
+Message-ID: <395705.r2744897933@nixpkgs.nixlore.dev>
+In-Reply-To: <395705@nixpkgs.nixlore.dev>
+References: <395705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395594
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395705#pullrequestreview-2744897933
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6a39403c5a82a45cc18d829cfb6923af837aefc4.
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

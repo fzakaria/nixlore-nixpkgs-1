@@ -1,15 +1,27 @@
-From: "gavinDunlap" <gavinDunlap@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pros-cli: init at 3.5.5
-Date: Sat, 05 Apr 2025 15:59:25 +0000
-Message-ID: <396371.c2780871744@nixpkgs.nixlore.dev>
-In-Reply-To: <396371@nixpkgs.nixlore.dev>
-References: <396371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libmp3splt: fix buffer overflow
+Date: Sat, 05 Apr 2025 15:59:26 +0000
+Message-ID: <396257.rc2029904276@nixpkgs.nixlore.dev>
+In-Reply-To: <396257.rc2029892591@nixpkgs.nixlore.dev>
+References: <396257@nixpkgs.nixlore.dev> <396257.rc2029892591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396371#issuecomment-2780871744
-X-GitHub-Login: gavinDunlap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396257#discussion_r2029904276
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this is my first contribution so thank you for helping :)
+> diff --git a/pkgs/by-name/li/libmp3splt/package.nix b/pkgs/by-name/li/libmp3splt/package.nix
+> @@ -16,6 +17,15 @@ stdenv.mkDerivation rec {
+> [...]
+> +  patches = [
+> +    # Fix buffer overflow in string formatting: https://github.com/mp3splt/mp3splt/pull/368
+> +    (fetchpatch {
+> +      url = "https://github.com/mp3splt/mp3splt/commit/2c0bb6891349ed880634352e4551ed48002e53eb.patch";
+> +      hash = "sha256-F/OU6FW8FlXoyCGzg5qhMjrXaizxgt2T2MAxoTlz82g=";
+> +      stripLen = 1;
+> +    })
+> +  ];
+
+Done.

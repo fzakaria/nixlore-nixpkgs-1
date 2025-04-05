@@ -1,29 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nats-py: 2.9.0 -> 2.10.0
-Date: Sat, 05 Apr 2025 14:05:45 +0000
-Message-ID: <396331.c2780740132@nixpkgs.nixlore.dev>
-In-Reply-To: <396331@nixpkgs.nixlore.dev>
-References: <396331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nmap-formatter: 3.0.4 -> 3.0.5
+Date: Sat, 05 Apr 2025 14:06:29 +0000
+Message-ID: <396344.r2744906137@nixpkgs.nixlore.dev>
+In-Reply-To: <396344@nixpkgs.nixlore.dev>
+References: <396344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396331#issuecomment-2780740132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396344#pullrequestreview-2744906137
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Change looks good to me.
 
-Command: `nixpkgs-review pr 396331`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.nats-py
-- python312Packages.nats-py.dist
-- python313Packages.nats-py
-- python313Packages.nats-py.dist
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

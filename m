@@ -1,338 +1,235 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] nixos/kafka: Moved existing test to subdirectory
-Date: Sat, 05 Apr 2025 08:30:09 +0000
-Message-ID: <396255.patch.92840dbee799@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nixos/kafka: Added cluster testcase
+Date: Sat, 05 Apr 2025 08:30:10 +0000
+Message-ID: <396255.patch.fcaf5c3cac80@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/92840dbee7996134ed0c47d94a7efba2ed556f34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/fcaf5c3cac80a618641c4697295053cdc303ff31
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix     |   2 +-
- nixos/tests/kafka.nix         | 138 ----------------------------------
- nixos/tests/kafka/base.nix    | 136 +++++++++++++++++++++++++++++++++
- nixos/tests/kafka/default.nix |   9 +++
- 4 files changed, 146 insertions(+), 139 deletions(-)
- delete mode 100644 nixos/tests/kafka.nix
- create mode 100644 nixos/tests/kafka/base.nix
- create mode 100644 nixos/tests/kafka/default.nix
+ nixos/tests/kafka/cluster.nix | 199 ++++++++++++++++++++++++++++++++++
+ nixos/tests/kafka/default.nix |   1 +
+ 2 files changed, 200 insertions(+)
+ create mode 100644 nixos/tests/kafka/cluster.nix
 
-diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index c9de7c0c0249..417514b811ec 100644
---- a/nixos/tests/all-tests.nix
-+++ b/nixos/tests/all-tests.nix
-@@ -655,7 +655,7 @@ in
-   jool = import ./jool.nix { inherit pkgs runTest; };
-   jotta-cli = handleTest ./jotta-cli.nix { };
-   k3s = handleTest ./k3s { };
--  kafka = handleTest ./kafka.nix { };
-+  kafka = handleTest ./kafka { };
-   kanboard = runTest ./web-apps/kanboard.nix;
-   kanidm = handleTest ./kanidm.nix { };
-   kanidm-provisioning = handleTest ./kanidm-provisioning.nix { };
-diff --git a/nixos/tests/kafka.nix b/nixos/tests/kafka.nix
-deleted file mode 100644
-index 6bcc03dca95e..000000000000
---- a/nixos/tests/kafka.nix
-+++ /dev/null
-@@ -1,138 +0,0 @@
--{
--  system ? builtins.currentSystem,
--  config ? { },
--  pkgs ? import ../.. { inherit system config; },
--}:
--
--with pkgs.lib;
--
--let
--  makeKafkaTest =
--    name:
--    {
--      kafkaPackage,
--      mode ? "kraft",
--    }:
--    (import ./make-test-python.nix ({
--      inherit name;
--      meta = with pkgs.lib.maintainers; {
--        maintainers = [ nequissimus ];
--      };
--
--      nodes =
--        {
--          kafka =
--            { ... }:
--            {
--              services.apache-kafka = mkMerge [
--                ({
--                  enable = true;
--                  package = kafkaPackage;
--                  settings = {
--                    "offsets.topic.replication.factor" = 1;
--                    "log.dirs" = [
--                      "/var/lib/kafka/logdir1"
--                      "/var/lib/kafka/logdir2"
--                    ];
--                  };
--                })
--                (mkIf (mode == "zookeeper") {
--                  settings = {
--                    "zookeeper.session.timeout.ms" = 600000;
--                    "zookeeper.connect" = [ "zookeeper1:2181" ];
--                  };
--                })
--                (mkIf (mode == "kraft") {
--                  clusterId = "ak2fIHr4S8WWarOF_ODD0g";
--                  formatLogDirs = true;
--                  settings = {
--                    "node.id" = 1;
--                    "process.roles" = [
--                      "broker"
--                      "controller"
--                    ];
--                    "listeners" = [
--                      "PLAINTEXT://:9092"
--                      "CONTROLLER://:9093"
--                    ];
--                    "listener.security.protocol.map" = [
--                      "PLAINTEXT:PLAINTEXT"
--                      "CONTROLLER:PLAINTEXT"
--                    ];
--                    "controller.quorum.voters" = [
--                      "1@kafka:9093"
--                    ];
--                    "controller.listener.names" = [ "CONTROLLER" ];
--                  };
--                })
--              ];
--
--              networking.firewall.allowedTCPPorts = [
--                9092
--                9093
--              ];
--              # i686 tests: qemu-system-i386 can simulate max 2047MB RAM (not 2048)
--              virtualisation.memorySize = 2047;
--            };
--        }
--        // optionalAttrs (mode == "zookeeper") {
--          zookeeper1 =
--            { ... }:
--            {
--              services.zookeeper = {
--                enable = true;
--              };
--
--              networking.firewall.allowedTCPPorts = [ 2181 ];
--            };
--        };
--
--      testScript = ''
--        start_all()
--
--        ${optionalString (mode == "zookeeper") ''
--          zookeeper1.wait_for_unit("default.target")
--          zookeeper1.wait_for_unit("zookeeper.service")
--          zookeeper1.wait_for_open_port(2181)
--        ''}
--
--        kafka.wait_for_unit("default.target")
--        kafka.wait_for_unit("apache-kafka.service")
--        kafka.wait_for_open_port(9092)
--
--        kafka.wait_until_succeeds(
--            "${kafkaPackage}/bin/kafka-topics.sh --create "
--            + "--bootstrap-server localhost:9092 --partitions 1 "
--            + "--replication-factor 1 --topic testtopic"
--        )
--        kafka.succeed(
--            "echo 'test 1' | "
--            + "${kafkaPackage}/bin/kafka-console-producer.sh "
--            + "--bootstrap-server localhost:9092 --topic testtopic"
--        )
--        assert "test 1" in kafka.succeed(
--            "${kafkaPackage}/bin/kafka-console-consumer.sh "
--            + "--bootstrap-server localhost:9092 --topic testtopic "
--            + "--from-beginning --max-messages 1"
--        )
--      '';
--    }) { inherit system; });
--
--in
--with pkgs;
--{
--  kafka_3_7 = makeKafkaTest "kafka_3_7" {
--    kafkaPackage = apacheKafka_3_7;
--    mode = "zookeeper";
--  };
--  kafka_3_8 = makeKafkaTest "kafka_3_8" {
--    kafkaPackage = apacheKafka_3_8;
--    mode = "zookeeper";
--  };
--  kafka_3_9 = makeKafkaTest "kafka_3_9" {
--    kafkaPackage = apacheKafka_3_9;
--    mode = "zookeeper";
--  };
--  kafka_4_0 = makeKafkaTest "kafka_4_0" { kafkaPackage = apacheKafka_4_0; };
--  kafka = makeKafkaTest "kafka" { kafkaPackage = apacheKafka; };
--}
-diff --git a/nixos/tests/kafka/base.nix b/nixos/tests/kafka/base.nix
+diff --git a/nixos/tests/kafka/cluster.nix b/nixos/tests/kafka/cluster.nix
 new file mode 100644
-index 000000000000..80121a722465
+index 000000000000..ace64a3d3da2
 --- /dev/null
-+++ b/nixos/tests/kafka/base.nix
-@@ -0,0 +1,136 @@
-+{ pkgs, ... }:
++++ b/nixos/tests/kafka/cluster.nix
+@@ -0,0 +1,199 @@
++import ../make-test-python.nix (
++  { lib, pkgs, ... }:
 +
-+with pkgs.lib;
++  let
++    inherit (lib) mkMerge;
 +
-+let
-+  makeKafkaTest =
-+    name:
-+    {
-+      kafkaPackage,
-+      mode ? "kraft",
-+    }:
-+    (import ../make-test-python.nix ({
-+      inherit name;
-+      meta = with pkgs.lib.maintainers; {
-+        maintainers = [ nequissimus ];
++    # Generate with `kafka-storage.sh random-uuid`
++    clusterId = "ii5pZE5LRkSeWrnyBhMOYQ";
++
++    kafkaConfig = {
++      networking.firewall.allowedTCPPorts = [
++        9092
++        9093
++      ];
++
++      virtualisation.diskSize = 1024;
++      virtualisation.memorySize = 1024 * 2;
++
++      environment.systemPackages = [ pkgs.apacheKafka ];
++
++      services.apache-kafka = {
++        enable = true;
++
++        clusterId = "${clusterId}";
++
++        formatLogDirs = true;
++
++        settings = {
++          listeners = [
++            "PLAINTEXT://:9092"
++            "CONTROLLER://:9093"
++          ];
++          "listener.security.protocol.map" = [
++            "PLAINTEXT:PLAINTEXT"
++            "CONTROLLER:PLAINTEXT"
++          ];
++          "controller.quorum.voters" = lib.imap1 (i: name: "${toString i}@${name}:9093") (
++            builtins.attrNames kafkaNodes
++          );
++          "controller.listener.names" = [ "CONTROLLER" ];
++
++          "process.roles" = [
++            "broker"
++            "controller"
++          ];
++
++          "log.dirs" = [ "/var/lib/apache-kafka" ];
++          "num.partitions" = 6;
++          "offsets.topic.replication.factor" = 2;
++          "transaction.state.log.replication.factor" = 2;
++          "transaction.state.log.min.isr" = 2;
++        };
 +      };
 +
-+      nodes =
-+        {
-+          kafka =
-+            { ... }:
-+            {
-+              services.apache-kafka = mkMerge [
-+                ({
-+                  enable = true;
-+                  package = kafkaPackage;
-+                  settings = {
-+                    "offsets.topic.replication.factor" = 1;
-+                    "log.dirs" = [
-+                      "/var/lib/kafka/logdir1"
-+                      "/var/lib/kafka/logdir2"
-+                    ];
-+                  };
-+                })
-+                (mkIf (mode == "zookeeper") {
-+                  settings = {
-+                    "zookeeper.session.timeout.ms" = 600000;
-+                    "zookeeper.connect" = [ "zookeeper1:2181" ];
-+                  };
-+                })
-+                (mkIf (mode == "kraft") {
-+                  clusterId = "ak2fIHr4S8WWarOF_ODD0g";
-+                  formatLogDirs = true;
-+                  settings = {
-+                    "node.id" = 1;
-+                    "process.roles" = [
-+                      "broker"
-+                      "controller"
-+                    ];
-+                    "listeners" = [
-+                      "PLAINTEXT://:9092"
-+                      "CONTROLLER://:9093"
-+                    ];
-+                    "listener.security.protocol.map" = [
-+                      "PLAINTEXT:PLAINTEXT"
-+                      "CONTROLLER:PLAINTEXT"
-+                    ];
-+                    "controller.quorum.voters" = [
-+                      "1@kafka:9093"
-+                    ];
-+                    "controller.listener.names" = [ "CONTROLLER" ];
-+                  };
-+                })
-+              ];
++      systemd.services.apache-kafka = {
++        after = [ "network-online.target" ];
++        requires = [ "network-online.target" ];
++        serviceConfig.StateDirectory = "apache-kafka";
++      };
++    };
 +
-+              networking.firewall.allowedTCPPorts = [
-+                9092
-+                9093
-+              ];
-+              virtualisation.diskSize = 1024;
-+              # i686 tests: qemu-system-i386 can simulate max 2047MB RAM (not 2048)
-+              virtualisation.memorySize = 2047;
-+            };
-+        }
-+        // optionalAttrs (mode == "zookeeper") {
-+          zookeeper1 =
-+            { ... }:
-+            {
-+              services.zookeeper = {
-+                enable = true;
-+              };
-+
-+              networking.firewall.allowedTCPPorts = [ 2181 ];
-+              virtualisation.diskSize = 1024;
-+            };
++    extraKafkaConfig = {
++      kafka1 = {
++        services.apache-kafka.settings = {
++          "node.id" = 1;
++          "broker.rack" = 1;
 +        };
++      };
 +
-+      testScript = ''
-+        start_all()
++      kafka2 = {
++        services.apache-kafka.settings = {
++          "node.id" = 2;
++          "broker.rack" = 2;
++        };
++      };
 +
-+        ${optionalString (mode == "zookeeper") ''
-+          zookeeper1.wait_for_unit("default.target")
-+          zookeeper1.wait_for_unit("zookeeper.service")
-+          zookeeper1.wait_for_open_port(2181)
-+        ''}
++      kafka3 = {
++        services.apache-kafka.settings = {
++          "node.id" = 3;
++          "broker.rack" = 3;
++        };
++      };
 +
-+        kafka.wait_for_unit("default.target")
-+        kafka.wait_for_unit("apache-kafka.service")
-+        kafka.wait_for_open_port(9092)
++      kafka4 = {
++        services.apache-kafka.settings = {
++          "node.id" = 4;
++          "broker.rack" = 3;
++        };
++      };
++    };
 +
-+        kafka.wait_until_succeeds(
-+            "${kafkaPackage}/bin/kafka-topics.sh --create "
-+            + "--bootstrap-server localhost:9092 --partitions 1 "
-+            + "--replication-factor 1 --topic testtopic"
++    kafkaNodes = builtins.mapAttrs (
++      _: val:
++      mkMerge [
++        val
++        kafkaConfig
++      ]
++    ) extraKafkaConfig;
++  in
++  {
++    name = "kafka-cluster";
++    meta = with pkgs.lib.maintainers; {
++      maintainers = [ jpds ];
++    };
++
++    nodes = {
++      inherit (kafkaNodes)
++        kafka1
++        kafka2
++        kafka3
++        kafka4
++        ;
++
++      client =
++        { config, ... }:
++        {
++          environment.systemPackages = [ pkgs.apacheKafka ];
++          virtualisation.diskSize = 1024;
++        };
++    };
++
++    testScript = ''
++      import json
++
++      for machine in kafka1, kafka2, kafka3, kafka4:
++        machine.wait_for_unit("apache-kafka")
++
++      for machine in kafka1, kafka2, kafka3, kafka4:
++        machine.wait_for_open_port(9092)
++        machine.wait_for_open_port(9093)
++
++        machine.wait_until_succeeds(
++          "journalctl -o cat -u apache-kafka.service | grep 'Transition from STARTING to STARTED'"
 +        )
-+        kafka.succeed(
-+            "echo 'test 1' | "
-+            + "${kafkaPackage}/bin/kafka-console-producer.sh "
-+            + "--bootstrap-server localhost:9092 --topic testtopic"
-+        )
-+        assert "test 1" in kafka.succeed(
-+            "${kafkaPackage}/bin/kafka-console-consumer.sh "
-+            + "--bootstrap-server localhost:9092 --topic testtopic "
-+            + "--from-beginning --max-messages 1"
-+        )
-+      '';
-+    }));
 +
-+in
-+with pkgs;
-+{
-+  kafka_3_7 = makeKafkaTest "kafka_3_7" {
-+    kafkaPackage = apacheKafka_3_7;
-+    mode = "zookeeper";
-+  };
-+  kafka_3_8 = makeKafkaTest "kafka_3_8" {
-+    kafkaPackage = apacheKafka_3_8;
-+    mode = "zookeeper";
-+  };
-+  kafka_3_9 = makeKafkaTest "kafka_3_9" {
-+    kafkaPackage = apacheKafka_3_9;
-+    mode = "zookeeper";
-+  };
-+  kafka_4_0 = makeKafkaTest "kafka_4_0" { kafkaPackage = apacheKafka_4_0; };
-+  kafka = makeKafkaTest "kafka" { kafkaPackage = apacheKafka; };
-+}
++        machine.wait_until_succeeds(
++          "journalctl -o cat -u apache-kafka.service | grep 'Kafka Server started'"
++        )
++
++        machine.wait_until_succeeds(
++          "journalctl -o cat -u apache-kafka.service | grep 'BrokerLifecycleManager' | grep 'Incarnation [[:graph:]]\+ of broker [[:digit:]] in cluster ${clusterId}'"
++        )
++
++      current_voters_json = kafka1.wait_until_succeeds(
++        "kafka-metadata-quorum.sh --bootstrap-server kafka1:9092,kafka2:9092,kafka3:9092 describe --status | grep CurrentVoters"
++      ).replace("CurrentVoters:", "")
++
++      voters = json.loads(current_voters_json)
++
++      assert len(voters) == 4
++
++      kafka1.wait_until_succeeds(
++        "kafka-topics.sh --bootstrap-server kafka1:9092 --create --topic test-123 --replication-factor 2"
++      )
++
++      for machine in kafka1, kafka2, kafka3, kafka4:
++        machine.wait_until_succeeds(
++          "journalctl -o cat -u apache-kafka.service | grep -E 'Created log for partition test-123-[[:digit:]] in /var/lib/apache-kafka/test-123-[[:digit:]] with properties'"
++        )
++
++      kafka1.wait_until_succeeds(
++        "kafka-topics.sh --bootstrap-server=kafka1:9092 --describe --topic test-123 | "
++        + "grep 'PartitionCount: 6'"
++      )
++
++      # Should never see a replica on both 3 and 4 as they're in the same rack
++      kafka1.fail(
++        "kafka-topics.sh --bootstrap-server=kafka1:9092 --describe --topic test-123 | "
++        + "grep -E 'Replicas: (3,4|4,3)'"
++      )
++
++      client.succeed(
++          "echo 'test 2' | "
++          + "kafka-console-producer.sh "
++          + "--bootstrap-server kafka1:9092 "
++          + "--topic test-123"
++      )
++      assert "test 2" in client.succeed(
++          "kafka-console-consumer.sh "
++          + "--bootstrap-server kafka2:9092 --topic test-123 "
++          + "--group readtest "
++          + "--from-beginning --max-messages 1"
++      )
++
++      client.succeed(
++          "echo 'test 3' | "
++          + "kafka-console-producer.sh "
++          + "--bootstrap-server kafka2:9092 "
++          + "--topic test-123"
++      )
++      assert "test 3" in client.succeed(
++          "kafka-console-consumer.sh "
++          + "--bootstrap-server kafka3:9092 --topic test-123 "
++          + "--group readtest "
++          + "--max-messages 1"
++      )
++    '';
++  }
++)
 diff --git a/nixos/tests/kafka/default.nix b/nixos/tests/kafka/default.nix
-new file mode 100644
-index 000000000000..931d58d1fa11
---- /dev/null
+index 931d58d1fa11..9881216ad0b9 100644
+--- a/nixos/tests/kafka/default.nix
 +++ b/nixos/tests/kafka/default.nix
-@@ -0,0 +1,9 @@
-+{
-+  system ? builtins.currentSystem,
-+  config ? { },
-+  pkgs ? import ../../.. { inherit system config; },
-+}:
-+
-+{
-+  base = import ./base.nix { inherit system pkgs; };
-+}
+@@ -6,4 +6,5 @@
+ 
+ {
+   base = import ./base.nix { inherit system pkgs; };
++  cluster = import ./cluster.nix { inherit system pkgs; };
+ }

@@ -1,27 +1,26 @@
 From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] animeko: init at 4.8.2
-Date: Sat, 05 Apr 2025 21:30:02 +0000
-Message-ID: <395941.rc2029974596@nixpkgs.nixlore.dev>
-In-Reply-To: <395941.patch.bfc5245bf06f@nixpkgs.nixlore.dev>
-References: <395941@nixpkgs.nixlore.dev> <395941.patch.bfc5245bf06f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luau-lsp: init at 1.45.0
+Date: Sat, 05 Apr 2025 21:50:22 +0000
+Message-ID: <395892.c2781106616@nixpkgs.nixlore.dev>
+In-Reply-To: <395892@nixpkgs.nixlore.dev>
+References: <395892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395941#discussion_r2029974596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395892#issuecomment-2781106616
 X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/an/animeko/package.nix b/pkgs/by-name/an/animeko/package.nix
-> @@ -0,0 +1,258 @@
-> [...]
-> +  doCheck = false;
-> +
-> +  desktopItems = [
-> +    (makeDesktopItem {
-> +      name = "animeko";
-> +      exec = "Ani";
-> +      icon = "animeko";
-> +      comment = "集找番、追番、看番的一站式弹幕追番平台";
+## `nixpkgs-review` result
 
-What about english comment? This one should be `Comment[zh_Hant]` I guess.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395892`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- luau-lsp

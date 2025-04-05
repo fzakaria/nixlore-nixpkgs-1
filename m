@@ -1,17 +1,15 @@
-From: "tembleking" <tembleking@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: 1.21.0 -> 1.22.0
-Date: Fri, 04 Apr 2025 23:19:08 +0000
-Message-ID: <393895.r2744262983@nixpkgs.nixlore.dev>
-In-Reply-To: <393895@nixpkgs.nixlore.dev>
-References: <393895@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.msmart-ng: 2025.3.1 -> 2025.3.3, home-assistant-custom-components.midea_ac: 2025.3.0 -> 2025.3.1
+Date: Sat, 05 Apr 2025 02:33:31 +0000
+Message-ID: <394007.merged.1743820411@nixpkgs.nixlore.dev>
+In-Reply-To: <394007@nixpkgs.nixlore.dev>
+References: <394007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393895#pullrequestreview-2744262983
-X-GitHub-Login: tembleking
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394007
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: tembleking <tembleking@users.noreply.github.com>
+Merged into master as 617494ca0d7bc60a98bb5bf89b44347e0ca23759.

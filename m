@@ -1,29 +1,39 @@
 From: "Jonathan Davies" <jpds@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nixos/kafka: Added cluster testcase
-Date: Sat, 05 Apr 2025 08:30:10 +0000
-Message-ID: <396255.patch.fcaf5c3cac80@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] nixos/kafka: Added mirrormaker testcase
+Date: Sat, 05 Apr 2025 08:30:11 +0000
+Message-ID: <396255.patch.4fd8bff9d87b@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/fcaf5c3cac80a618641c4697295053cdc303ff31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/4fd8bff9d87b9d2afe7a0de77e6b2b6debfbf165
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/kafka/cluster.nix | 199 ++++++++++++++++++++++++++++++++++
- nixos/tests/kafka/default.nix |   1 +
- 2 files changed, 200 insertions(+)
- create mode 100644 nixos/tests/kafka/cluster.nix
+ nixos/tests/kafka/default.nix     |   1 +
+ nixos/tests/kafka/mirrormaker.nix | 240 ++++++++++++++++++++++++++++++
+ 2 files changed, 241 insertions(+)
+ create mode 100644 nixos/tests/kafka/mirrormaker.nix
 
-diff --git a/nixos/tests/kafka/cluster.nix b/nixos/tests/kafka/cluster.nix
+diff --git a/nixos/tests/kafka/default.nix b/nixos/tests/kafka/default.nix
+index 9881216ad0b9..1056117a9a10 100644
+--- a/nixos/tests/kafka/default.nix
++++ b/nixos/tests/kafka/default.nix
+@@ -7,4 +7,5 @@
+ {
+   base = import ./base.nix { inherit system pkgs; };
+   cluster = import ./cluster.nix { inherit system pkgs; };
++  mirrormaker = import ./mirrormaker.nix { inherit system pkgs; };
+ }
+diff --git a/nixos/tests/kafka/mirrormaker.nix b/nixos/tests/kafka/mirrormaker.nix
 new file mode 100644
-index 000000000000..ace64a3d3da2
+index 000000000000..623f729d9fab
 --- /dev/null
-+++ b/nixos/tests/kafka/cluster.nix
-@@ -0,0 +1,199 @@
++++ b/nixos/tests/kafka/mirrormaker.nix
+@@ -0,0 +1,240 @@
 +import ../make-test-python.nix (
 +  { lib, pkgs, ... }:
 +
@@ -31,7 +41,9 @@ index 000000000000..ace64a3d3da2
 +    inherit (lib) mkMerge;
 +
 +    # Generate with `kafka-storage.sh random-uuid`
-+    clusterId = "ii5pZE5LRkSeWrnyBhMOYQ";
++    clusterAId = "ihzlrasUQ9O3Yy0ZWYkd6w";
++
++    clusterBId = "Bnu_zrzKRH6-7KcK7t3I5Q";
 +
 +    kafkaConfig = {
 +      networking.firewall.allowedTCPPorts = [
@@ -47,8 +59,6 @@ index 000000000000..ace64a3d3da2
 +      services.apache-kafka = {
 +        enable = true;
 +
-+        clusterId = "${clusterId}";
-+
 +        formatLogDirs = true;
 +
 +        settings = {
@@ -60,9 +70,6 @@ index 000000000000..ace64a3d3da2
 +            "PLAINTEXT:PLAINTEXT"
 +            "CONTROLLER:PLAINTEXT"
 +          ];
-+          "controller.quorum.voters" = lib.imap1 (i: name: "${toString i}@${name}:9093") (
-+            builtins.attrNames kafkaNodes
-+          );
 +          "controller.listener.names" = [ "CONTROLLER" ];
 +
 +          "process.roles" = [
@@ -71,10 +78,10 @@ index 000000000000..ace64a3d3da2
 +          ];
 +
 +          "log.dirs" = [ "/var/lib/apache-kafka" ];
-+          "num.partitions" = 6;
-+          "offsets.topic.replication.factor" = 2;
-+          "transaction.state.log.replication.factor" = 2;
-+          "transaction.state.log.min.isr" = 2;
++          "num.partitions" = 1;
++          "offsets.topic.replication.factor" = 1;
++          "transaction.state.log.replication.factor" = 1;
++          "transaction.state.log.min.isr" = 1;
 +        };
 +      };
 +
@@ -86,31 +93,25 @@ index 000000000000..ace64a3d3da2
 +    };
 +
 +    extraKafkaConfig = {
-+      kafka1 = {
-+        services.apache-kafka.settings = {
-+          "node.id" = 1;
-+          "broker.rack" = 1;
++      kafkaa1 = {
++        services.apache-kafka = {
++          clusterId = "${clusterAId}";
++
++          settings = {
++            "node.id" = 1;
++            "controller.quorum.voters" = [ "1@kafkaa1:9093" ];
++          };
 +        };
 +      };
 +
-+      kafka2 = {
-+        services.apache-kafka.settings = {
-+          "node.id" = 2;
-+          "broker.rack" = 2;
-+        };
-+      };
++      kafkab1 = {
++        services.apache-kafka = {
++          clusterId = "${clusterBId}";
 +
-+      kafka3 = {
-+        services.apache-kafka.settings = {
-+          "node.id" = 3;
-+          "broker.rack" = 3;
-+        };
-+      };
-+
-+      kafka4 = {
-+        services.apache-kafka.settings = {
-+          "node.id" = 4;
-+          "broker.rack" = 3;
++          settings = {
++            "node.id" = 1;
++            "controller.quorum.voters" = [ "1@kafkab1:9093" ];
++          };
 +        };
 +      };
 +    };
@@ -122,36 +123,80 @@ index 000000000000..ace64a3d3da2
 +        kafkaConfig
 +      ]
 +    ) extraKafkaConfig;
++
++    mirrorMakerProperties = pkgs.writeText "mm2.properties" ''
++      name = A->B
++
++      clusters = A, B
++
++      A.bootstrap.servers = kafkaa1:9092
++      B.bootstrap.servers = kafkab1:9092
++
++      A->B.enabled = true
++      A->B.topics = .*
++
++      B->A.enabled = false
++      B->A.topics = .*
++
++      replication.factor=1
++      replication.policy.class=org.apache.kafka.connect.mirror.IdentityReplicationPolicy
++
++      tasks.max = 2
++      refresh.topics.enabled = true
++      refresh.topics.interval.seconds = 5
++      sync.topic.configs.enabled = true
++
++      checkpoints.topic.replication.factor=1
++      heartbeats.topic.replication.factor=1
++      offset-syncs.topic.replication.factor=1
++
++      offset.storage.replication.factor=1
++      status.storage.replication.factor=1
++      config.storage.replication.factor=1
++
++      emit.checkpoints.enabled = true
++      emit.checkpoints.interval.seconds = 5
++    '';
 +  in
 +  {
-+    name = "kafka-cluster";
++    name = "kafka-mirrormaker";
 +    meta = with pkgs.lib.maintainers; {
 +      maintainers = [ jpds ];
 +    };
 +
 +    nodes = {
-+      inherit (kafkaNodes)
-+        kafka1
-+        kafka2
-+        kafka3
-+        kafka4
-+        ;
++      inherit (kafkaNodes) kafkaa1 kafkab1;
 +
-+      client =
++      mirrormaker =
 +        { config, ... }:
 +        {
-+          environment.systemPackages = [ pkgs.apacheKafka ];
 +          virtualisation.diskSize = 1024;
++          virtualisation.memorySize = 1024 * 2;
++
++          # Define a mirrormaker systemd service
++          systemd.services.kafka-connect-mirror-maker = {
++            after = [ "network-online.target" ];
++            requires = [ "network-online.target" ];
++            wantedBy = [ "multi-user.target" ];
++
++            serviceConfig = {
++              ExecStart = ''
++                ${pkgs.apacheKafka}/bin/connect-mirror-maker.sh ${mirrorMakerProperties}
++              '';
++              Restart = "on-failure";
++              RestartSec = "5s";
++            };
++          };
 +        };
 +    };
 +
 +    testScript = ''
 +      import json
 +
-+      for machine in kafka1, kafka2, kafka3, kafka4:
++      for machine in kafkaa1, kafkab1:
 +        machine.wait_for_unit("apache-kafka")
 +
-+      for machine in kafka1, kafka2, kafka3, kafka4:
++      for machine in kafkaa1, kafkab1:
 +        machine.wait_for_open_port(9092)
 +        machine.wait_for_open_port(9093)
 +
@@ -163,73 +208,69 @@ index 000000000000..ace64a3d3da2
 +          "journalctl -o cat -u apache-kafka.service | grep 'Kafka Server started'"
 +        )
 +
-+        machine.wait_until_succeeds(
-+          "journalctl -o cat -u apache-kafka.service | grep 'BrokerLifecycleManager' | grep 'Incarnation [[:graph:]]\+ of broker [[:digit:]] in cluster ${clusterId}'"
++      for machine in kafkaa1, kafkab1:
++        current_voters_json = machine.wait_until_succeeds(
++          f"kafka-metadata-quorum.sh --bootstrap-server {machine.name}:9092 describe --status | grep CurrentVoters"
++        ).replace("CurrentVoters:", "")
++
++        voters = json.loads(current_voters_json)
++
++        assert len(voters) == 1
++
++      mirrormaker.wait_for_unit("kafka-connect-mirror-maker")
++
++      mirrormaker.wait_until_succeeds(
++        "journalctl -o cat -u kafka-connect-mirror-maker.service | grep 'Kafka MirrorMaker initializing'"
++      )
++      mirrormaker.wait_until_succeeds(
++        "journalctl -o cat -u kafka-connect-mirror-maker.service | grep 'Targeting clusters \[A, B\]'"
++      )
++      mirrormaker.wait_until_succeeds(
++        "journalctl -o cat -u kafka-connect-mirror-maker.service | grep 'INFO \[Worker clientId=A->B, groupId=A-mm2\] Finished starting connectors and tasks'"
++      )
++
++      mirrormaker.wait_until_succeeds(
++        """
++          journalctl -o cat -u kafka-connect-mirror-maker.service | grep 'INFO \[MirrorSourceConnector\|task-0\] \[Producer clientId=A->B\|A->B-0\|offset-syncs-source-producer\] Cluster ID: ${clusterAId}'
++        """
++      )
++
++      kafkaa1.wait_until_succeeds(
++        "journalctl -o cat -u apache-kafka.service | grep 'Stabilized group B-mm2'"
++      )
++
++      kafkab1.wait_until_succeeds(
++        "journalctl -o cat -u apache-kafka.service | grep 'Stabilized group A-mm2'"
++      )
++
++      kafkaa1.wait_until_succeeds(
++        "kafka-topics.sh --bootstrap-server localhost:9092 --create --topic test-mm-1 --partitions 1 --replication-factor 1"
++      )
++
++      for machine in kafkaa1, kafkab1:
++        machine.succeed(
++          "kafka-topics.sh --bootstrap-server localhost:9092 --list | grep 'test-mm-1'"
 +        )
 +
-+      current_voters_json = kafka1.wait_until_succeeds(
-+        "kafka-metadata-quorum.sh --bootstrap-server kafka1:9092,kafka2:9092,kafka3:9092 describe --status | grep CurrentVoters"
-+      ).replace("CurrentVoters:", "")
-+
-+      voters = json.loads(current_voters_json)
-+
-+      assert len(voters) == 4
-+
-+      kafka1.wait_until_succeeds(
-+        "kafka-topics.sh --bootstrap-server kafka1:9092 --create --topic test-123 --replication-factor 2"
++      mirrormaker.wait_until_succeeds(
++        "journalctl -o cat -u kafka-connect-mirror-maker.service | grep 'replicating [[:digit:]]\+ topic-partitions A->B: \[test-mm-1-0\]'"
 +      )
 +
-+      for machine in kafka1, kafka2, kafka3, kafka4:
-+        machine.wait_until_succeeds(
-+          "journalctl -o cat -u apache-kafka.service | grep -E 'Created log for partition test-123-[[:digit:]] in /var/lib/apache-kafka/test-123-[[:digit:]] with properties'"
-+        )
-+
-+      kafka1.wait_until_succeeds(
-+        "kafka-topics.sh --bootstrap-server=kafka1:9092 --describe --topic test-123 | "
-+        + "grep 'PartitionCount: 6'"
++      mirrormaker.wait_until_succeeds(
++        "journalctl -o cat -u kafka-connect-mirror-maker.service | grep 'Found [[:digit:]]\+ new topic-partitions on A'"
 +      )
 +
-+      # Should never see a replica on both 3 and 4 as they're in the same rack
-+      kafka1.fail(
-+        "kafka-topics.sh --bootstrap-server=kafka1:9092 --describe --topic test-123 | "
-+        + "grep -E 'Replicas: (3,4|4,3)'"
++      kafkaa1.wait_until_succeeds(
++        "kafka-verifiable-producer.sh --bootstrap-server kafkaa1:9092 --throughput 10 --max-messages 100 --topic test-mm-1"
 +      )
 +
-+      client.succeed(
-+          "echo 'test 2' | "
-+          + "kafka-console-producer.sh "
-+          + "--bootstrap-server kafka1:9092 "
-+          + "--topic test-123"
-+      )
-+      assert "test 2" in client.succeed(
-+          "kafka-console-consumer.sh "
-+          + "--bootstrap-server kafka2:9092 --topic test-123 "
-+          + "--group readtest "
-+          + "--from-beginning --max-messages 1"
++      mirrormaker.wait_until_succeeds(
++        "journalctl -o cat -u kafka-connect-mirror-maker.service | grep 'Committing offsets for [[:digit:]]\+ acknowledged messages'"
 +      )
 +
-+      client.succeed(
-+          "echo 'test 3' | "
-+          + "kafka-console-producer.sh "
-+          + "--bootstrap-server kafka2:9092 "
-+          + "--topic test-123"
-+      )
-+      assert "test 3" in client.succeed(
-+          "kafka-console-consumer.sh "
-+          + "--bootstrap-server kafka3:9092 --topic test-123 "
-+          + "--group readtest "
-+          + "--max-messages 1"
++      kafkab1.wait_until_succeeds(
++        "kafka-verifiable-consumer.sh --bootstrap-server kafkab1:9092 --topic test-mm-1 --group-id testreplication --max-messages 100"
 +      )
 +    '';
 +  }
 +)
-diff --git a/nixos/tests/kafka/default.nix b/nixos/tests/kafka/default.nix
-index 931d58d1fa11..9881216ad0b9 100644
---- a/nixos/tests/kafka/default.nix
-+++ b/nixos/tests/kafka/default.nix
-@@ -6,4 +6,5 @@
- 
- {
-   base = import ./base.nix { inherit system pkgs; };
-+  cluster = import ./cluster.nix { inherit system pkgs; };
- }

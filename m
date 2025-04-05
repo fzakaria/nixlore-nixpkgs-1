@@ -1,39 +1,17 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] windsend: init at 1.5.1
-Date: Sat, 05 Apr 2025 22:45:23 +0000
-Message-ID: <396431.c2781121168@nixpkgs.nixlore.dev>
-In-Reply-To: <396431@nixpkgs.nixlore.dev>
-References: <396431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rqlite: 8.36.14 -> 8.36.16
+Date: Sat, 05 Apr 2025 22:45:54 +0000
+Message-ID: <396403.r2744999486@nixpkgs.nixlore.dev>
+In-Reply-To: <396403@nixpkgs.nixlore.dev>
+References: <396403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396431#issuecomment-2781121168
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396403#pullrequestreview-2744999486
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 396431`
-
-Logs: https://github.com/haylinmoore/nixpkgs-review-gha/actions/runs/14286472969
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- windsend
-- windsend.debug
-- windsend.pubcache
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- windsend
-- windsend.debug
-- windsend.pubcache
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

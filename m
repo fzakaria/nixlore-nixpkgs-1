@@ -1,35 +1,35 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.pyproject-parser: fix hatch to be in build-system
-Date: Sat, 05 Apr 2025 11:32:33 +0000
-Message-ID: <396303.patch.b75fef4ccead@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.shippinglabel: fix hatch to be in build-system
+Date: Sat, 05 Apr 2025 11:32:34 +0000
+Message-ID: <396303.patch.b85bec4e00b0@nixpkgs.nixlore.dev>
 In-Reply-To: <396303@nixpkgs.nixlore.dev>
 References: <396303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396303/commits/b75fef4cceadefe937c60e2284b09b77e3a77b4f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396303/commits/b85bec4e00b0c6d14bd6584e95959405179798c4
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyproject-parser/default.nix           | 8 ++++----
+ pkgs/development/python-modules/shippinglabel/default.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyproject-parser/default.nix b/pkgs/development/python-modules/pyproject-parser/default.nix
-index a8449da00a12..ffef09f55613 100644
---- a/pkgs/development/python-modules/pyproject-parser/default.nix
-+++ b/pkgs/development/python-modules/pyproject-parser/default.nix
+diff --git a/pkgs/development/python-modules/shippinglabel/default.nix b/pkgs/development/python-modules/shippinglabel/default.nix
+index fa4633ad5371..a6f732e19775 100644
+--- a/pkgs/development/python-modules/shippinglabel/default.nix
++++ b/pkgs/development/python-modules/shippinglabel/default.nix
 @@ -2,7 +2,6 @@
    buildPythonPackage,
    fetchPypi,
    lib,
 -  setuptools,
-   apeye-core,
-   attrs,
-   click,
-@@ -30,15 +29,16 @@ buildPythonPackage rec {
-     hash = "sha256-/x3bXUJsbYs4rXPNotXK8/VohSy04M+Gk0XInoyg+3Y=";
+   dist-meta,
+   dom-toml,
+   domdf-python-tools,
+@@ -21,7 +20,10 @@ buildPythonPackage rec {
+     hash = "sha256-uvQ6MjHp1X63PlEDQKaiYMLoB7/gqs4KfFyZoCeNNXQ=";
    };
  
 -  build-system = [ setuptools ];
@@ -39,12 +39,13 @@ index a8449da00a12..ffef09f55613 100644
 +  ];
  
    dependencies = [
-     apeye-core
-     attrs
-     dom-toml
+     dist-meta
+@@ -29,8 +31,6 @@ buildPythonPackage rec {
      domdf-python-tools
+     packaging
+     typing-extensions
 -    hatchling
 -    hatch-requirements-txt
-     natsort
-     packaging
-     shippinglabel
+   ];
+ 
+   meta = {

@@ -1,17 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] unofficial-homestuck-collection: init at 2.7.2
-Date: Sat, 05 Apr 2025 20:11:40 +0000
-Message-ID: <395534.r2744979056@nixpkgs.nixlore.dev>
-In-Reply-To: <395534@nixpkgs.nixlore.dev>
-References: <395534@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] amberol: 2024.2 -> 2025.1
+Date: Sat, 05 Apr 2025 20:52:42 +0000
+Message-ID: <395440.merged.1743886362@nixpkgs.nixlore.dev>
+In-Reply-To: <395440@nixpkgs.nixlore.dev>
+References: <395440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395534#pullrequestreview-2744979056
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395440
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+Merged into release-24.11 as d312779313925721ef53aff62040eb8a032c4429.

@@ -1,15 +1,42 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-comp: remove useXWayland option
-Date: Sat, 05 Apr 2025 05:43:38 +0000
-Message-ID: <395817.c2780243773@nixpkgs.nixlore.dev>
-In-Reply-To: <395817@nixpkgs.nixlore.dev>
-References: <395817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _010editor: 15.0.1 -> 15.0.2
+Date: Sat, 05 Apr 2025 07:10:48 +0000
+Message-ID: <395857.c2780369121@nixpkgs.nixlore.dev>
+In-Reply-To: <395857@nixpkgs.nixlore.dev>
+References: <395857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395817#issuecomment-2780243773
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395857#issuecomment-2780369121
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @GetPsyched on the xwayland path pollution being a nit and a bigger priority being fixing the cache miss. Let's get this merged before #396131 or it would become pointless.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 395857`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14279261025
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- _010editor
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _010editor
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- _010editor

@@ -1,27 +1,27 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/29] yaziPlugins.jump-to-char: init at 25.2.26-unstable-2025-03-02
-Date: Sat, 05 Apr 2025 04:18:13 +0000
-Message-ID: <396196.patch.bced223161be@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/29] yaziPlugins.lsar: init at 25.2.26-unstable-2025-03-02
+Date: Sat, 05 Apr 2025 04:18:14 +0000
+Message-ID: <396196.patch.5726f00e0ef3@nixpkgs.nixlore.dev>
 In-Reply-To: <396196@nixpkgs.nixlore.dev>
 References: <396196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/bced223161be6c1a3f3096623d35b3a770c59b39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/5726f00e0ef390fd6db242fce0effc2fb748ca25
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ya/yazi/plugins/jump-to-char/default.nix  | 35 +++++++++++++++++++
+ pkgs/by-name/ya/yazi/plugins/lsar/default.nix | 35 +++++++++++++++++++
  1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/lsar/default.nix
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix b/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/lsar/default.nix b/pkgs/by-name/ya/yazi/plugins/lsar/default.nix
 new file mode 100644
-index 000000000000..fa7ce86bad4e
+index 000000000000..39485e605314
 --- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/jump-to-char/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/lsar/default.nix
 @@ -0,0 +1,35 @@
 +{
 +  lib,
@@ -29,7 +29,7 @@ index 000000000000..fa7ce86bad4e
 +  fetchFromGitHub,
 +}:
 +stdenvNoCC.mkDerivation {
-+  pname = "jump-to-char.yazi";
++  pname = "lsar.yazi";
 +  version = "25.2.26-unstable-2025-03-02";
 +
 +  src = fetchFromGitHub {
@@ -44,7 +44,7 @@ index 000000000000..fa7ce86bad4e
 +  installPhase = ''
 +    runHook preInstall
 +
-+    cp -r jump-to-char.yazi $out
++    cp -r lsar.yazi $out
 +    rm $out/LICENSE
 +    cp LICENSE $out
 +
@@ -52,7 +52,7 @@ index 000000000000..fa7ce86bad4e
 +  '';
 +
 +  meta = {
-+    description = "Switch the preview pane between hidden and shown";
++    description = "Previewing archive contents with lsar";
 +    homepage = "https://yazi-rs.github.io";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ khaneliman ];

@@ -1,15 +1,38 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.10.6 -> 10.10.7
-Date: Sat, 05 Apr 2025 20:08:37 +0000
-Message-ID: <396414.merged.1743883717@nixpkgs.nixlore.dev>
-In-Reply-To: <396414@nixpkgs.nixlore.dev>
-References: <396414@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] postgresql: add outputCheck for llvmPackages.llvm.lib
+Date: Sat, 05 Apr 2025 20:17:56 +0000
+Message-ID: <396419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396414
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396419
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d92d0f6c16037c58c4ed37625cb42f196cfaad4.
+This should not leak into the out/lib outputs to keep the closure size small.
+
+As discussed in https://github.com/NixOS/nixpkgs/pull/391950#discussion_r2029923376, @ma27.
+
+I'm curious how many rebuilds we now get. I still have a few haskell-related postgresql->libpq changes open... but we should be a lot closer to ~500 now.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396419
+base-commit: b2bead9d60c84e818f1b46e63d65e041a2fdc09e

@@ -1,40 +1,41 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] ansible-navigator: 25.1.0 -> 25.4.0
-Date: Sat, 05 Apr 2025 08:30:12 +0000
-Message-ID: <396255.patch.bb6d879c8693@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] rust-analyzer-unwrapped: 2025-03-24 -> 2025-03-31
+Date: Sat, 05 Apr 2025 08:30:13 +0000
+Message-ID: <396255.patch.486607c09ec1@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/bb6d879c86935ec99a225d8f967259b92bf5441e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/486607c09ec1f4ef0cc45b8a79e6dd08caae8064
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/ansible-navigator/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/an/ansible-navigator/package.nix b/pkgs/by-name/an/ansible-navigator/package.nix
-index 92583af36043..b51705f30e3d 100644
---- a/pkgs/by-name/an/ansible-navigator/package.nix
-+++ b/pkgs/by-name/an/ansible-navigator/package.nix
-@@ -7,7 +7,7 @@
- }:
- python3Packages.buildPythonApplication rec {
-   pname = "ansible-navigator";
--  version = "25.1.0";
-+  version = "25.4.0";
-   pyproject = true;
+diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+index 8391703774f4..4271b93eb79b 100644
+--- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
++++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
+@@ -12,15 +12,15 @@
  
-   disabled = python3Packages.pythonOlder "3.10";
-@@ -15,7 +15,7 @@ python3Packages.buildPythonApplication rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "ansible_navigator";
--    hash = "sha256-WcA14CiUUNXa+yR1IzoyQ7LWBXFI8yzV+xpRj2W8lzQ=";
-+    hash = "sha256-nZmL7AExd7lkg6U3XNZxF5lbP2GMxNhbKf3zuU3kkgc=";
+ rustPlatform.buildRustPackage rec {
+   pname = "rust-analyzer-unwrapped";
+-  version = "2025-03-24";
++  version = "2025-03-31";
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-cLSUCdc0q1P1z8STZ9GhNzT752ruFqyhnnhDzA6nb+o=";
++  cargoHash = "sha256-sOuswCnF5y/L8x586PpcrLQj19+5x8COi9xBE2SRLYY=";
+ 
+   src = fetchFromGitHub {
+     owner = "rust-lang";
+     repo = "rust-analyzer";
+     rev = version;
+-    hash = "sha256-Hs+FeeFB+YTKIW39/b2OKr1/Q+vgDnfMYM1g+sRgFCU=";
++    hash = "sha256-GLefofvDqIcyZ/S8rcF6cuKoSPJOVkm7TSK23MGT3Kk=";
    };
  
-   build-system = with python3Packages; [
+   cargoBuildFlags = [

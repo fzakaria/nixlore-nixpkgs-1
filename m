@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Lurkki14" <Lurkki14@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.11] mcpelauncher-{client,ui-qt}: init at 1.1.2
-Date: Sat, 05 Apr 2025 19:42:16 +0000
-Message-ID: <395582.merged.1743882136@nixpkgs.nixlore.dev>
-In-Reply-To: <395582@nixpkgs.nixlore.dev>
-References: <395582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi.packages.bluetooth-manager: init at 1.0.4
+Date: Sat, 05 Apr 2025 19:55:29 +0000
+Message-ID: <395876.rc2029957493@nixpkgs.nixlore.dev>
+In-Reply-To: <395876.patch.73094d81b991@nixpkgs.nixlore.dev>
+References: <395876@nixpkgs.nixlore.dev> <395876.patch.73094d81b991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395582
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395876#discussion_r2029957493
+X-GitHub-Login: Lurkki14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 2088910ec67d03d9ce9942fc385b2f408724f6e4.
+> diff --git a/pkgs/applications/video/kodi/addons/bluetooth-manager/default.nix b/pkgs/applications/video/kodi/addons/bluetooth-manager/default.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    pulseaudioFull
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "Addon that allows to manage bluetooth devices from within a Linux based Kodi.";
+> +    platforms = platforms.all;
+> +    maintainers = teams.kodi.members;
+> +  };
+
+Needs `meta.license`

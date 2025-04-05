@@ -1,23 +1,23 @@
 From: "amadaluzia" <amadaluzia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] treewide: use a string for versionCheckProgramArg where possible
-Date: Sat, 05 Apr 2025 12:14:43 +0000
-Message-ID: <396306.rc2029854637@nixpkgs.nixlore.dev>
+Date: Sat, 05 Apr 2025 12:15:16 +0000
+Message-ID: <396306.rc2029854820@nixpkgs.nixlore.dev>
 In-Reply-To: <396306.r2744875196@nixpkgs.nixlore.dev>
 References: <396306@nixpkgs.nixlore.dev> <396306.r2744875196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396306#discussion_r2029854637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396306#discussion_r2029854820
 X-GitHub-Login: amadaluzia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyvirtualdisplay/default.nix b/pkgs/development/python-modules/pyvirtualdisplay/default.nix
-> @@ -55,7 +55,7 @@ buildPythonPackage rec {
->      xorg.xvfb
->    ];
+> diff --git a/pkgs/development/python-modules/mrjob/default.nix b/pkgs/development/python-modules/mrjob/default.nix
+> @@ -73,7 +73,7 @@ buildPythonPackage rec {
+>      warcio
+>    ] ++ lib.flatten (builtins.attrValues optional-dependencies);
 >  
-> -  pytestFlagsArray = [ "-v" ];
-> +  pytestFlagsArray = "-v";
+> -  unittestFlagsArray = [ "-v" ];
+> +  unittestFlagsArray = "-v";
 
 Might have been unintentional.

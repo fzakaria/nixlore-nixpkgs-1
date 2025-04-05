@@ -1,15 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] petsc: 3.22.4 -> 3.23.0
-Date: Sat, 05 Apr 2025 00:52:46 +0000
-Message-ID: <394761.closed.1743814366@nixpkgs.nixlore.dev>
-In-Reply-To: <394761@nixpkgs.nixlore.dev>
-References: <394761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixVersions.nix_2_27: init (and refactor _2_26)
+Date: Sat, 05 Apr 2025 07:03:39 +0000
+Message-ID: <394957.c2780364045@nixpkgs.nixlore.dev>
+In-Reply-To: <394957@nixpkgs.nixlore.dev>
+References: <394957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394761
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394957#issuecomment-2780364045
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I personally think it’s fine to have a separate commit containing all the formatting changes as long as you add it to `.git-blame-ignore-revs` and you could make the commit title a bit more specific like `nixVersions: format`

@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts: 2025.03.01 -> 2025.04.01
-Date: Sat, 05 Apr 2025 16:20:13 +0000
-Message-ID: <396290.r2744934067@nixpkgs.nixlore.dev>
-In-Reply-To: <396290@nixpkgs.nixlore.dev>
-References: <396290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sat, 05 Apr 2025 16:21:15 +0000
+Message-ID: <396271.c2780903650@nixpkgs.nixlore.dev>
+In-Reply-To: <396271@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396290#pullrequestreview-2744934067
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2780903650
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+In the above nix file you called `patchelf --remove-needed libmysqlclient.so.21` which makes the app not depend on mysql anymore. Hence it could be removed.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+If you use mysql, you'd have to remove that `patchelf` call or it'd just be redundant.

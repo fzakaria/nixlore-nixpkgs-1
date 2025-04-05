@@ -1,23 +1,23 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "lopter" <lopter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Closure of ldc-built programs is too large
-Date: Sun, 30 Mar 2025 22:17:12 +0000
-Message-ID: <324306.c2764771462@nixpkgs.nixlore.dev>
-In-Reply-To: <324306@nixpkgs.nixlore.dev>
-References: <324306@nixpkgs.nixlore.dev>
+Subject: Re: When syncthing data dir is set to home dir and `key` or `cert` are set then `.config` is owned by root
+Date: Sat, 05 Apr 2025 02:36:36 +0000
+Message-ID: <324255.c2780151715@nixpkgs.nixlore.dev>
+In-Reply-To: <324255@nixpkgs.nixlore.dev>
+References: <324255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324306#issuecomment-2764771462
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324255#issuecomment-2780151715
+X-GitHub-Login: lopter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [@CyberShadow](https://github.com/CyberShadow) are there any more cases where `ldc` is bloating the closure size?
+This is because `install -d` only sets the owner and group on the last component of the path.
 
-Yes, I don't remember all of the details, but that fixed only one of the specific cases.
+This is a little tricky to fix because `configDir` can be set to an arbitrary value.
 
-> Also: should we actually patch the compiler so that any `/nix/store` prefixes embedded into the file via `assert` or `__FILE__` get replaced with something else?
+If you need Syncthing to run a system service, do you really care if its config files are in your home directory? Otherwise you could just let `dataDir` default to `/var/lib/syncthing`, and workaround the issue.
 
-IMHO, this is fine as long as it is not completely useless (e.g. it aids debugging) and it does not cause the closure to be unjustifiably big. #324400 put the referenced standard library source code in its own derivation output, so the paths are still valid, but don't pull in the rest of the compiler.
+Another option is to run Syncthing as an user service, it is [well supported] in home-manager now.
 
-I opened https://github.com/ldc-developers/ldc/issues/4695 upstream for the shared library counterpart, in case someone experienced with CMake wants to have a look.
+[well supported]: https://home-manager-options.extranix.com/?query=syncthing&release=master

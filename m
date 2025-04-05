@@ -1,15 +1,19 @@
-From: "Lurkki14" <Lurkki14@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kodi.packages.bluetooth-manager: init at 1.0.4
-Date: Sat, 05 Apr 2025 19:55:46 +0000
-Message-ID: <395876.r2744976066@nixpkgs.nixlore.dev>
-In-Reply-To: <395876@nixpkgs.nixlore.dev>
-References: <395876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update beeper 4.0.623 and add zh4ngx as maintainer
+Date: Sat, 05 Apr 2025 20:21:30 +0000
+Message-ID: <395624.r2744980515@nixpkgs.nixlore.dev>
+In-Reply-To: <395624@nixpkgs.nixlore.dev>
+References: <395624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395876#pullrequestreview-2744976066
-X-GitHub-Login: Lurkki14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395624#pullrequestreview-2744980515
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+LGTM
+
+Reviewed-by: jiriks74 <jiriks74@users.noreply.github.com>

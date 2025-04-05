@@ -1,27 +1,15 @@
-From: "leiserfg" <leiserfg@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitty: fix unreproducible build (manpage dates, fish completions)
-Date: Sat, 05 Apr 2025 14:50:37 +0000
-Message-ID: <396150.rc2029890278@nixpkgs.nixlore.dev>
-In-Reply-To: <396150.rc2029809887@nixpkgs.nixlore.dev>
-References: <396150@nixpkgs.nixlore.dev> <396150.rc2029809887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gnutls: drop lzip and lzo dependencies
+Date: Sat, 05 Apr 2025 14:51:53 +0000
+Message-ID: <396356.c2780790045@nixpkgs.nixlore.dev>
+In-Reply-To: <396356@nixpkgs.nixlore.dev>
+References: <396356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396150#discussion_r2029890278
-X-GitHub-Login: leiserfg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396356#issuecomment-2780790045
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kitty/fix-fish-completion-ordering.patch b/pkgs/by-name/ki/kitty/fix-fish-completion-ordering.patch
-> @@ -0,0 +1,18 @@
-> [...]
-> + 	"strings"
-> + 
-> + 	"kitty/tools/cli/markup"
-> +@@ -22,6 +23,7 @@
-> + 	}
-> + 	if len(commands) == 0 {
-> + 		commands = append(commands, utils.Keys(all_commands)...)
-> ++		sort.Strings(commands)
-
-@3pleX-dev I updated it already a couple of days ago, just in the Hydra queue.
+`lzo` was added in https://github.com/NixOS/nixpkgs/commit/3ee5c50cdaf55a81436695643c1cd39b61452c93 and had a flag `--with-lzo`. The lzo flag was dropped in https://github.com/NixOS/nixpkgs/commit/775c412e573fa405da130b93363c8f8bc1d9e0b3.

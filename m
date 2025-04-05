@@ -1,15 +1,20 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] slint-viewer: init at 1.10.0
-Date: Sat, 05 Apr 2025 08:21:01 +0000
-Message-ID: <394944.c2780571532@nixpkgs.nixlore.dev>
-In-Reply-To: <394944@nixpkgs.nixlore.dev>
-References: <394944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tiledb: 2.18.2 -> 2.27.2
+Date: Sat, 05 Apr 2025 08:22:47 +0000
+Message-ID: <394875.c2780575573@nixpkgs.nixlore.dev>
+In-Reply-To: <394875@nixpkgs.nixlore.dev>
+References: <394875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394944#issuecomment-2780571532
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394875#issuecomment-2780575573
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll rebase (and reformat) when I get to my PC. Thank you both for reviewing.
+I just ran successful build on `aarch64-darwin`
+```
+nix-build --argstr system aarch64-darwin -A tiledb
+file ./result/lib/libtiledb.dylib
+./result/lib/libtiledb.dylib: Mach-O 64-bit arm64 dynamically linked shared library, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|BINDS_TO_WEAK|NO_REEXPORTED_DYLIBS>
+```

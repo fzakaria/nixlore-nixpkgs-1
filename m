@@ -1,17 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastfetch: 2.40.1 -> 2.40.3
-Date: Sat, 05 Apr 2025 14:27:50 +0000
-Message-ID: <396352.c2780758686@nixpkgs.nixlore.dev>
-In-Reply-To: <396352@nixpkgs.nixlore.dev>
-References: <396352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pkgs/top-level/config.nix: add selinux support
+Date: Sat, 05 Apr 2025 14:28:13 +0000
+Message-ID: <396168.c2780758858@nixpkgs.nixlore.dev>
+In-Reply-To: <396168@nixpkgs.nixlore.dev>
+References: <396168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396352#issuecomment-2780758686
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396168#issuecomment-2780758858
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @NixOS/nixpkgs-merge-bot merge
+This allows for toggling support for packages being able to use SELinux and have policies which change the behavior. So for example, systemd, it would allow for you to write services which changes the context inside of the service.
 
-I love that this works without ryantm now :P
+> I'm pretty sure nix daemon discards all selinux stuff when adding paths to nix store?
+
+I'm not sure but that's why I'm working on this. The hope is to figure out how to make it work.

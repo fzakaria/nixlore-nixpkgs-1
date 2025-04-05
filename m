@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] OWNERS: add owners for D build-support files
-Date: Sat, 05 Apr 2025 22:56:45 +0000
-Message-ID: <396438.merged.1743893805@nixpkgs.nixlore.dev>
-In-Reply-To: <396438@nixpkgs.nixlore.dev>
-References: <396438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.5.6 -> 1.6.2
+Date: Sat, 05 Apr 2025 23:00:21 +0000
+Message-ID: <396067.r2745001031@nixpkgs.nixlore.dev>
+In-Reply-To: <396067@nixpkgs.nixlore.dev>
+References: <396067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396438
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396067#pullrequestreview-2745001031
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fa6eed057d3c40a0f064dbb5c96f1c287f945394.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

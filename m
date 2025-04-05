@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clouddrive2: 0.8.12 -> 0.8.15
-Date: Sat, 05 Apr 2025 10:57:51 +0000
-Message-ID: <396270.c2780659917@nixpkgs.nixlore.dev>
-In-Reply-To: <396270@nixpkgs.nixlore.dev>
-References: <396270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyswitchbot: 0.58.0 -> 0.59.0
+Date: Sat, 05 Apr 2025 10:58:00 +0000
+Message-ID: <396233.merged.1743850680@nixpkgs.nixlore.dev>
+In-Reply-To: <396233@nixpkgs.nixlore.dev>
+References: <396233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396270#issuecomment-2780659917
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396233
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as fed6a8f696452adcf9c703061addb3776983f0a2.

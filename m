@@ -1,42 +1,23 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.flowmc: 0.4.1 -> 0.4.2
-Date: Sat, 05 Apr 2025 11:24:53 +0000
-Message-ID: <396298.patch.dab3a4067d83@nixpkgs.nixlore.dev>
-In-Reply-To: <396298@nixpkgs.nixlore.dev>
-References: <396298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tinymist: remove unused deps
+Date: Sat, 05 Apr 2025 11:25:16 +0000
+Message-ID: <396283.c2780672148@nixpkgs.nixlore.dev>
+In-Reply-To: <396283@nixpkgs.nixlore.dev>
+References: <396283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396298/commits/dab3a4067d83009edae0b5d3b3498792232f6d7e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396283#issuecomment-2780672148
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kazewong/flowMC/compare/refs/tags/flowMC-0.4.1...flowMC-0.4.2
+> Thanks!
+> 
+> I wonder though, can this tool tell if we include a dependency so that the one eventually vendored in the package itself is not used? In this case, would the dependency be tagged as "unused"?
+> 
+> cc @LordGrimmauld
 
-Changelog: https://github.com/kazewong/flowMC/releases/tag/flowMC-0.4.2
----
- pkgs/development/python-modules/flowmc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+My tool **does yield false-positives**! Not all flagged dependencies are actually unused. Vendored blobs (copied instead of symlinked), runtime deps that are expected to be in the $PATH (e.g. capnp for pycapnp), or  some edge cases in statical linking.
 
-diff --git a/pkgs/development/python-modules/flowmc/default.nix b/pkgs/development/python-modules/flowmc/default.nix
-index 078106da6140..553f482162af 100644
---- a/pkgs/development/python-modules/flowmc/default.nix
-+++ b/pkgs/development/python-modules/flowmc/default.nix
-@@ -22,14 +22,14 @@
- 
- buildPythonPackage rec {
-   pname = "flowmc";
--  version = "0.4.1";
-+  version = "0.4.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kazewong";
-     repo = "flowMC";
-     tag = "flowMC-${version}";
--    hash = "sha256-ehmKXR01tT3H564ndjSwUoUuu2KmQCC6RwkB2nsk42E=";
-+    hash = "sha256-Qsh5nvLdJeIx3EHACdhRE4GDdI31MHYvUDHephMs+2Y=";
-   };
- 
-   build-system = [ hatchling ];
+Please **ALWAYS** check against upstream code, and ideally check why the dependency was first included in nix. The packages probably build when removing the flagged deps, but it is not entirely guaranteed, care needs to be taken.

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopware-cli: 0.5.12 -> 0.5.14
-Date: Sat, 05 Apr 2025 22:39:44 +0000
-Message-ID: <396309.merged.1743892784@nixpkgs.nixlore.dev>
-In-Reply-To: <396309@nixpkgs.nixlore.dev>
-References: <396309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.datadog: 3.58.0 -> 3.59.1
+Date: Sat, 05 Apr 2025 22:40:11 +0000
+Message-ID: <396289.r2744998788@nixpkgs.nixlore.dev>
+In-Reply-To: <396289@nixpkgs.nixlore.dev>
+References: <396289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396289#pullrequestreview-2744998788
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 716f0da2e5d911215ef13ea2452c89073fcd8e87.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,16 +1,15 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_apache-airflow_2.7.3_=E2=86=92_2.10.5?=
-Date: Fri, 04 Apr 2025 17:31:33 +0000
-Message-ID: <387022.c2779357359@nixpkgs.nixlore.dev>
-In-Reply-To: <387022@nixpkgs.nixlore.dev>
-References: <387022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-embassy: init at 0.3.4
+Date: Sat, 05 Apr 2025 16:47:06 +0000
+Message-ID: <386666.c2780929387@nixpkgs.nixlore.dev>
+In-Reply-To: <386666@nixpkgs.nixlore.dev>
+References: <386666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/387022#issuecomment-2779357359
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386666#issuecomment-2780929387
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now the package in my repo seems to work (requires AIRFLOW_HOME env var to be set). Needs cleaning though.
-UPD: I was able to enable tests where in some dependencies
+Good to merge @FliegendeWurst ?

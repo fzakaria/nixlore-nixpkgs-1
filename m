@@ -1,57 +1,49 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readest: 0.9.29 -> 0.9.30
-Date: Sat, 05 Apr 2025 12:18:47 +0000
-Message-ID: <396313.patch.379e4e481c17@nixpkgs.nixlore.dev>
-In-Reply-To: <396313@nixpkgs.nixlore.dev>
-References: <396313@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.karton-classifier: 2.0.0 -> 2.1.0
+Date: Sat, 05 Apr 2025 12:18:48 +0000
+Message-ID: <396314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396313/commits/379e4e481c17b81ff06ccc0503ba16e29b6a33b4
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396314
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/readest/readest/releases/tag/v0.9.30
-Diff: https://github.com/readest/readest/compare/v0.9.29...v0.9.30
----
- pkgs/by-name/re/readest/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/CERT-Polska/karton-classifier/compare/refs/tags/v2.0.0...v2.1.0
 
-diff --git a/pkgs/by-name/re/readest/package.nix b/pkgs/by-name/re/readest/package.nix
-index 839bd03f2fcd..c9dda7c14427 100644
---- a/pkgs/by-name/re/readest/package.nix
-+++ b/pkgs/by-name/re/readest/package.nix
-@@ -19,13 +19,13 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "readest";
--  version = "0.9.29";
-+  version = "0.9.30";
- 
-   src = fetchFromGitHub {
-     owner = "readest";
-     repo = "readest";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-2L5Wyl3xWjiJCjwUq9mcKe/hnDeHjNnhHgFPISNqfk0=";
-+    hash = "sha256-Kratl77JJzrwzc3hi+BCjT/E2qmmbeJeXxiGH0AcM9I=";
-     fetchSubmodules = true;
-   };
- 
-@@ -38,14 +38,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit (finalAttrs) pname version src;
--    hash = "sha256-VcPxhCpDrKaqKtGMsvPwXwniPy0rbJ/i03gbZ3i87aE=";
-+    hash = "sha256-6JFBw/jktEQBXum7Cb4TrntbrnVQM36jE6sby2bmIlw=";
-   };
- 
-   pnpmRoot = "../..";
- 
-   useFetchCargoVendor = true;
- 
--  cargoHash = "sha256-bRIZcR8UNE78k5cbOt6GQM+PlFVHR2qV7eB82Y+abZw=";
-+  cargoHash = "sha256-2XYfcYjrg7RUXuI0B4i9DVNr0i0bYNYHj1peAi77QaE=";
- 
-   cargoRoot = "../..";
- 
+Changelog: https://github.com/CERT-Polska/karton-classifier/releases/tag/v2.1.0
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396314
+base-commit: 6c601a5874dcb7d2654a935c447d11f9d8b28809

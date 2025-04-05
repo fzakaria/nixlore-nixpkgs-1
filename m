@@ -1,15 +1,29 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] emacs-macport: 29.4 -> 30.1
-Date: Sat, 05 Apr 2025 12:36:45 +0000
-Message-ID: <393512.c2780700322@nixpkgs.nixlore.dev>
-In-Reply-To: <393512@nixpkgs.nixlore.dev>
-References: <393512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add Xen multiboot kernel to bootspec and package, refactor boot options, add xen bootspec support to Limine
+Date: Sat, 05 Apr 2025 18:18:21 +0000
+Message-ID: <393287.rc2029939128@nixpkgs.nixlore.dev>
+In-Reply-To: <393287.patch.c0dcc49d242d@nixpkgs.nixlore.dev>
+References: <393287@nixpkgs.nixlore.dev> <393287.patch.c0dcc49d242d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393512#issuecomment-2780700322
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393287#discussion_r2029939128
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For what it's worth, Mitsuharu Yamamoto did a release of 29.4 earlier this week (https://bitbucket.org/mituharu/emacs-mac/commits/55768fe4781855e8cd4af721c8bf0610ed952e97), so the project isn't dead yet. I don't know what that means for when 30.1 might come along though, as he hasn't merged that into his `work` branch yet.
+> diff --git a/nixos/modules/virtualisation/xen-dom0.nix b/nixos/modules/virtualisation/xen-dom0.nix
+> @@ -692,17 +748,19 @@ in
+> [...]
+>        # Xen Bootspec extension. This extension allows NixOS bootloaders to
+> -      # fetch the `xen.efi` path and access the `cfg.bootParams` option.
+> +      # fetch the dom0 kernel paths and access the `cfg.boot.params` option.
+>        bootspec.extensions = {
+>          "org.xenproject.bootspec.v1" = {
+> -          xen = cfg.efi.path;
+> -          xenParams = cfg.bootParams;
+> +          efiPath = cfg.boot.efi.path;
+
+This breaks lanzaboote, as it relies on the old ("xen") name.
+
+This is an out of tree package, and I'll update it to support new name, but might be annoying...

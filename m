@@ -1,31 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tiny-cuda-nn: mark as broken when !cudaSupport
-Date: Sat, 05 Apr 2025 10:30:39 +0000
-Message-ID: <395593.rc2029835018@nixpkgs.nixlore.dev>
-In-Reply-To: <395593.patch.a6fff1179ee6@nixpkgs.nixlore.dev>
-References: <395593@nixpkgs.nixlore.dev> <395593.patch.a6fff1179ee6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keymapp: 1.3.4 -> 1.3.5
+Date: Sat, 05 Apr 2025 10:44:15 +0000
+Message-ID: <395897.c2780654315@nixpkgs.nixlore.dev>
+In-Reply-To: <395897@nixpkgs.nixlore.dev>
+References: <395897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395593#discussion_r2029835018
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395897#issuecomment-2780654315
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tiny-cuda-nn/package.nix b/pkgs/by-name/ti/tiny-cuda-nn/package.nix
-> @@ -177,6 +178,6 @@ stdenv.mkDerivation (finalAttrs: {
->      maintainers = with maintainers; [ connorbaker ];
->      platforms = platforms.linux;
->      # g++: error: unrecognized command-line option '-mf16c'
-> -    broken = stdenv.hostPlatform.isAarch64;
-> +    broken = stdenv.hostPlatform.isAarch64 || (!config.cudaSupport);
+## `nixpkgs-review` result
 
-```suggestion
-    badPlatforms = [
-      # g++: error: unrecognized command-line option '-mf16c'
-      lib.systems.inspect.patterns.isAarch64
-    ];
-    # <INSERT EXPLANATION>
-    broken = !config.cudaSupport;
-```
-to make things clearer.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395897`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keymapp

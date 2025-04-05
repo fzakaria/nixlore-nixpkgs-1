@@ -1,24 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Florian Brandes" <florian.brandes@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kargo: 1.3.2 -> 1.4.0
+Subject: [PATCH 1/3] pgadmin4: 8.12 -> 9.0
 Date: Sat, 05 Apr 2025 16:43:40 +0000
-Message-ID: <396351.c2780921063@nixpkgs.nixlore.dev>
-In-Reply-To: <396351@nixpkgs.nixlore.dev>
-References: <396351@nixpkgs.nixlore.dev>
+Message-ID: <396379.patch.12748212594b@nixpkgs.nixlore.dev>
+In-Reply-To: <396379@nixpkgs.nixlore.dev>
+References: <396379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396351#issuecomment-2780921063
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396379/commits/12748212594bd9f494e53ed5ec19ad15d7c7c439
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The reported error is:
-```
-Version string '1.4.0' not found!
-The output was:
-Client Version: devel+unknown.dirty
-```
+Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
+(cherry picked from commit cb8f1fa80b7e5aa9da8554e61e8a5c30d5bfd195)
+---
+ pkgs/tools/admin/pgadmin/default.nix |    9 +-
+ pkgs/tools/admin/pgadmin/yarn.lock   | 5864 +++++++++++++-------------
+ 2 files changed, 2907 insertions(+), 2966 deletions(-)
 
-[package_url](https://github.com/NixOS/nixpkgs/blob/5f60733afa9be61f6656f2de5a3f9656d211407b/pkgs/by-name/ka/kargo/package.nix#L29), according to [this breaking change](https://github.com/akuity/kargo/commit/a3c6f8848cae8c42d384d335a9198c803ac2a0f1#diff-76ed074a9305c04054cdebb9e9aad2d818052b07091de1f20cad0bbac34ffb52), should now be `"github.com/akuity/kargo/pkg/x/version"`.
+[nixlore: this patch is 455454 bytes, so its hunks are left out. The file headers below are complete.]
 
-In theory this could be automated by evaluating the output of `make -qp | grep -oE 'VERSION_PACKAGE := [A-Za-z0-9./]+' | awk '{print $3}'` or equivalent, but I don't know if that's a good idea...
+diff --git a/pkgs/tools/admin/pgadmin/default.nix b/pkgs/tools/admin/pgadmin/default.nix
+diff --git a/pkgs/tools/admin/pgadmin/yarn.lock b/pkgs/tools/admin/pgadmin/yarn.lock
+
+The whole patch: https://github.com/NixOS/nixpkgs/commit/12748212594bd9f494e53ed5ec19ad15d7c7c439.patch

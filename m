@@ -1,19 +1,16 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "jeb0921" <jeb0921@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.calibre-{web,server}: migrate to runTest
-Date: Sat, 05 Apr 2025 16:58:40 +0000
-Message-ID: <396377.r2744946855@nixpkgs.nixlore.dev>
-In-Reply-To: <396377@nixpkgs.nixlore.dev>
-References: <396377@nixpkgs.nixlore.dev>
+Subject: Betterbird
+Date: Sat, 05 Apr 2025 17:03:04 +0000
+Message-ID: <396383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396377#pullrequestreview-2744946855
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396383
+X-GitHub-Login: jeb0921
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+would love to see betterbird added to the available apps
 
-Ran the tests.
-
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/396383

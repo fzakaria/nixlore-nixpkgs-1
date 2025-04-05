@@ -1,49 +1,44 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.emms-player-spotify: 20250322.838 -> 20250405.915
-Date: Sat, 05 Apr 2025 12:12:27 +0000
-Message-ID: <396310@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.emms-player-spotify: 20250322.838 -> 20250405.915
+Date: Sat, 05 Apr 2025 12:12:28 +0000
+Message-ID: <396310.patch.31a1365d96aa@nixpkgs.nixlore.dev>
+In-Reply-To: <396310@nixpkgs.nixlore.dev>
+References: <396310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396310
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396310/commits/31a1365d96aae10b0e10ab6a6bb49781831778a7
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix build failure https://hydra.nix-community.org/build/4641080.
-
-follow-up of: #https://github.com/NixOS/nixpkgs/pull/395728
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emacs/elisp-packages/recipes-archive-melpa.json       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396310
-base-commit: 6c601a5874dcb7d2654a935c447d11f9d8b28809
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+index 32a85169d3e3..6e40bc10a938 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
++++ b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+@@ -33213,16 +33213,16 @@
+   "repo": "sarg/emms-spotify",
+   "unstable": {
+    "version": [
+-    20250322,
+-    838
++    20250405,
++    915
+    ],
+    "deps": [
+     "compat",
+     "emms",
+     "s"
+    ],
+-   "commit": "e553a2157fb2ebf4e0b00594067eea4c680a1940",
+-   "sha256": "0avl3qz8l81mn6wnrvhlky7v50lbrb8s8ip9fsf6cdnf82l172n0"
++   "commit": "dec0d34736da7ff538117033b3758edde3b8e546",
++   "sha256": "1fhffnspnlw75523y5xma5i3wsyjd3h10p0z2h207cdlz1d1bwvv"
+   },
+   "stable": {
+    "version": [

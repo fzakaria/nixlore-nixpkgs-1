@@ -1,69 +1,49 @@
-From: "misilelab" <misileminecord@gmail.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deno: 2.2.6 -> 2.2.8
-Date: Sat, 05 Apr 2025 04:28:10 +0000
-Message-ID: <396199.patch.09577240c216@nixpkgs.nixlore.dev>
-In-Reply-To: <396199@nixpkgs.nixlore.dev>
-References: <396199@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] curl: 8.12.1 -> 8.13.0
+Date: Sat, 05 Apr 2025 04:36:53 +0000
+Message-ID: <396200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396199/commits/09577240c216f3c385ddb01293cf56571a3b8665
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396200
 X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/denoland/deno/releases/tag/v2.2.7
-https://github.com/denoland/deno/releases/tag/v2.2.8
+https://curl.se/ch/8.13.0.html
+https://daniel.haxx.se/blog/2025/04/02/curl-8-13-0
+https://github.com/curl/curl/releases/tag/curl-8_13_0
 
-Signed-off-by: misilelab <misileminecord@gmail.com>
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/de/deno/librusty_v8.nix | 10 +++++-----
- pkgs/by-name/de/deno/package.nix     |  6 +++---
- 2 files changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/de/deno/librusty_v8.nix b/pkgs/by-name/de/deno/librusty_v8.nix
-index 68c42657c851..fbd9f29aac67 100644
---- a/pkgs/by-name/de/deno/librusty_v8.nix
-+++ b/pkgs/by-name/de/deno/librusty_v8.nix
-@@ -2,11 +2,11 @@
- { fetchLibrustyV8 }:
- 
- fetchLibrustyV8 {
--  version = "135.0.0";
-+  version = "135.1.0";
-   shas = {
--    x86_64-linux = "sha256-jA/cUjzT3KhpBGFyxZSp61X05PhD6XKAGtZyKdnts7U=";
--    aarch64-linux = "sha256-+jqLUIv96994e1fFJcYCQNJJ8smF18sU76lq0sirszo=";
--    x86_64-darwin = "sha256-atemob6PgxMncD4F+b5mfleTHSTMdKvJAwFD9ul/eJ4=";
--    aarch64-darwin = "sha256-0fDaHgvUTDFKEhQp7WaNe+54e3+GScGO5+8+Qa89nLQ=";
-+    x86_64-linux = "sha256-QGpFNkVHO9j4uagYNC5X3JVif80RVazp63oqrdWYUoU=";
-+    aarch64-linux = "sha256-J4E32qZNyqmJyFKBuU+6doRYL3ZSaEMSBlML+hSkj+o=";
-+    x86_64-darwin = "sha256-UnulsDS1LlrVR2+cz+4zgWxKqbkB5ch3T9UofGCZduQ=";
-+    aarch64-darwin = "sha256-mU7N/1vXzCP+mwjzLTsDkT+8YOJifwNju3Rv9Cq5Loo=";
-   };
- }
-diff --git a/pkgs/by-name/de/deno/package.nix b/pkgs/by-name/de/deno/package.nix
-index a63f31cb5090..cf4b6c66bc0e 100644
---- a/pkgs/by-name/de/deno/package.nix
-+++ b/pkgs/by-name/de/deno/package.nix
-@@ -20,17 +20,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "deno";
--  version = "2.2.6";
-+  version = "2.2.8";
- 
-   src = fetchFromGitHub {
-     owner = "denoland";
-     repo = "deno";
-     tag = "v${version}";
--    hash = "sha256-Ner3178YukKKqMVQAGpU3bE+fxo9UXrRPp7iqCFSUjs=";
-+    hash = "sha256-pGhqfQR+42XUY0v99fvSyLQPlvzCWntq4qS9vyuJEpY=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-dakHDPGv7trd2Kib9Hk5jHZHR3pzk1YIyJW/0uY6WSg=";
-+  cargoHash = "sha256-FJ3wPkL1Pgw6S66n5hyQfUZWTVXs4oZ0bJJaN22OxoY=";
- 
-   postPatch = ''
-     # Use patched nixpkgs libffi in order to fix https://github.com/libffi/libffi/pull/857
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396200
+base-commit: 5d534b6d7d35106f2cc2467cba16f062b5274bd0

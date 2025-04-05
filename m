@@ -1,27 +1,27 @@
 From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/29] yaziPlugins.mime-ext: init at 25.2.26-unstable-2025-03-02
-Date: Sat, 05 Apr 2025 04:18:16 +0000
-Message-ID: <396196.patch.2f795537382b@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/29] yaziPlugins.mount: init at 25.2.26-unstable-2025-03-02
+Date: Sat, 05 Apr 2025 04:18:17 +0000
+Message-ID: <396196.patch.1f4d7934ef2e@nixpkgs.nixlore.dev>
 In-Reply-To: <396196@nixpkgs.nixlore.dev>
 References: <396196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/2f795537382bd2e81699d6cdb877673718946b52
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196/commits/1f4d7934ef2ec6e88a82535608c159b35f505e1f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ya/yazi/plugins/mime-ext/default.nix      | 35 +++++++++++++++++++
+ .../by-name/ya/yazi/plugins/mount/default.nix | 35 +++++++++++++++++++
  1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/ya/yazi/plugins/mime-ext/default.nix
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/mount/default.nix
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/mime-ext/default.nix b/pkgs/by-name/ya/yazi/plugins/mime-ext/default.nix
+diff --git a/pkgs/by-name/ya/yazi/plugins/mount/default.nix b/pkgs/by-name/ya/yazi/plugins/mount/default.nix
 new file mode 100644
-index 000000000000..44fd81b9a273
+index 000000000000..84b548f611b0
 --- /dev/null
-+++ b/pkgs/by-name/ya/yazi/plugins/mime-ext/default.nix
++++ b/pkgs/by-name/ya/yazi/plugins/mount/default.nix
 @@ -0,0 +1,35 @@
 +{
 +  lib,
@@ -29,7 +29,7 @@ index 000000000000..44fd81b9a273
 +  fetchFromGitHub,
 +}:
 +stdenvNoCC.mkDerivation {
-+  pname = "mime-ext.yazi";
++  pname = "mount.yazi";
 +  version = "25.2.26-unstable-2025-03-02";
 +
 +  src = fetchFromGitHub {
@@ -44,7 +44,7 @@ index 000000000000..44fd81b9a273
 +  installPhase = ''
 +    runHook preInstall
 +
-+    cp -r mime-ext.yazi $out
++    cp -r mount.yazi $out
 +    rm $out/LICENSE
 +    cp LICENSE $out
 +
@@ -52,7 +52,7 @@ index 000000000000..44fd81b9a273
 +  '';
 +
 +  meta = {
-+    description = "Previewing archive contents with mime-ext";
++    description = "Previewing archive contents with mount";
 +    homepage = "https://yazi-rs.github.io";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ khaneliman ];

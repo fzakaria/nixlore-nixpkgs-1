@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gh-skyline: 0.1.3 -> 0.1.4
-Date: Sat, 05 Apr 2025 22:38:49 +0000
-Message-ID: <396315.r2744998639@nixpkgs.nixlore.dev>
+Date: Sat, 05 Apr 2025 22:38:54 +0000
+Message-ID: <396315.merged.1743892734@nixpkgs.nixlore.dev>
 In-Reply-To: <396315@nixpkgs.nixlore.dev>
 References: <396315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396315#pullrequestreview-2744998639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396315
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 1ea2b5c3305a594f5f52210a95e4145b0d01e0d0.

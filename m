@@ -1,52 +1,24 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [backport release-24.11] pgadmin: 8.12 -> 9.2
-Date: Sat, 05 Apr 2025 16:43:39 +0000
-Message-ID: <396379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kargo: 1.3.2 -> 1.4.0
+Date: Sat, 05 Apr 2025 16:43:40 +0000
+Message-ID: <396351.c2780921063@nixpkgs.nixlore.dev>
+In-Reply-To: <396351@nixpkgs.nixlore.dev>
+References: <396351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396379
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396351#issuecomment-2780921063
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-backport to 24.11 due to CVE
+The reported error is:
+```
+Version string '1.4.0' not found!
+The output was:
+Client Version: devel+unknown.dirty
+```
 
-fixes CVE-2025-2946
-fixes CVE-2025-2945
+[package_url](https://github.com/NixOS/nixpkgs/blob/5f60733afa9be61f6656f2de5a3f9656d211407b/pkgs/by-name/ka/kargo/package.nix#L29), according to [this breaking change](https://github.com/akuity/kargo/commit/a3c6f8848cae8c42d384d335a9198c803ac2a0f1#diff-76ed074a9305c04054cdebb9e9aad2d818052b07091de1f20cad0bbac34ffb52), should now be `"github.com/akuity/kargo/pkg/x/version"`.
 
-based on #396227
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396379
-base-commit: e31f39b4435ffee608404e56c19b486ff6351efd
+In theory this could be automated by evaluating the output of `make -qp | grep -oE 'VERSION_PACKAGE := [A-Za-z0-9./]+' | awk '{print $3}'` or equivalent, but I don't know if that's a good idea...

@@ -1,26 +1,27 @@
-From: "paepckehh" <paepckehh@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-modbus-exporter: init at 0.4.1
-Date: Sat, 05 Apr 2025 19:35:50 +0000
-Message-ID: <396412.c2781056804@nixpkgs.nixlore.dev>
-In-Reply-To: <396412@nixpkgs.nixlore.dev>
-References: <396412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Colcon
+Date: Sat, 05 Apr 2025 19:38:33 +0000
+Message-ID: <396406.rc2029954201@nixpkgs.nixlore.dev>
+In-Reply-To: <396406.patch.e4652a2e4730@nixpkgs.nixlore.dev>
+References: <396406@nixpkgs.nixlore.dev> <396406.patch.e4652a2e4730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396412#issuecomment-2781056804
-X-GitHub-Login: paepckehh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396406#discussion_r2029954201
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    empy
+> +    distlib
+> +    packaging
+> +  ];
+> +
+> +  checkInputs = [
+> +
+> +    pytest-rerunfailures
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396412`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- prometheus-modbus-exporter
+You can get rid of this one too, as it's simply not used from what I can see.

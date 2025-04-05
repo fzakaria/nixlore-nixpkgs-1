@@ -1,27 +1,54 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "archer-65" <archer-65@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnutls: drop lzip and lzo dependencies
-Date: Sat, 05 Apr 2025 19:46:15 +0000
-Message-ID: <396356.c2781059989@nixpkgs.nixlore.dev>
-In-Reply-To: <396356@nixpkgs.nixlore.dev>
-References: <396356@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] emacs-macport: 29.1 -> 29.4
+Date: Sat, 05 Apr 2025 19:46:25 +0000
+Message-ID: <396416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396356#issuecomment-2781059989
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396416
+X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah turns out both `nix why-depends` and (until recently) my `nix-check-deps` really did not appreciate overrides.
+Changes:
+* Use the latest "stable" source by Mitsuharu Yamamoto
+* Apply CVE-2024-53920 and CVE-2025-1244 patches
 
-Since https://github.com/LordGrimmauld/nix-check-deps/commit/7259ce9ba45d8a6f40e3e8ab9d0adfa110a09a0a (and later patches) it now reports without any false positives on gnutls:
-```bash
-cargo run --release -- nixpkgs#gnutls --check-headers
-   Compiling nix-check-deps v0.1.0 (/home/grimmauld/coding/nix-check-deps)
-    Finished `release` profile [optimized] target(s) in 4.14s
-     Running `target/release/nix-check-deps 'nixpkgs#gnutls' --check-headers`
-/nix/store/qsb20k8l2nlldadxzvc8h18s8g1c44dv-gnutls-3.8.9.drv has unused dependency: /nix/store/i6q71gil1gmdjrdklif65crg4mjz1kp3-lzo-2.10.drv
-/nix/store/qsb20k8l2nlldadxzvc8h18s8g1c44dv-gnutls-3.8.9.drv has unused dependency: /nix/store/rv0qibsx7byi9hk2ql2p6c62jwk8lhaf-lzip-1.25.drv
-```
+Additional:
+* Do not mark as vulnerable, as CVE patches are applied
 
-So yeah, both `gettext` and `libidn2` is used *somewhere*. Which means the `lzip` and `lzo` drops are all one can do here, and both of those commits are pushed already.
+Note that although https://github.com/NixOS/nixpkgs/pull/393512 is in progress https://github.com/jdtsmith/emacs-mac is considered experimental, and will probably be integrated in the original emacs-mac project by Mitsuharu in a while.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396416
+base-commit: db9996e1fc00775db4860761ae6f72f360fa4f25

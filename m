@@ -1,64 +1,50 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "John Ericson" <John.Ericson@Obsidian.Systems>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] nixd,nixt: Pin nix_2_24
-Date: Sat, 05 Apr 2025 22:41:29 +0000
-Message-ID: <396442.patch.1be27f982dbf@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] attic-client: Use Nix 2.24 for now
+Date: Sat, 05 Apr 2025 22:41:30 +0000
+Message-ID: <396442.patch.a5ff1199c767@nixpkgs.nixlore.dev>
 In-Reply-To: <396442@nixpkgs.nixlore.dev>
 References: <396442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396442/commits/1be27f982dbfab3b0ce63071559750de9f3c6558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396442/commits/a5ff1199c767ba1c2c3845d94799d84d0b4f96ab
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+FYI https://github.com/zhaofengli/attic/pull/234 Gets on 2.28
 ---
- .../tools/language-servers/nixd/default.nix            | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/at/attic-client/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index a56c47b59b31..6dc9ff0fb969 100644
---- a/pkgs/development/tools/language-servers/nixd/default.nix
-+++ b/pkgs/development/tools/language-servers/nixd/default.nix
-@@ -8,7 +8,7 @@
-   llvmPackages,
-   meson,
-   ninja,
+diff --git a/pkgs/by-name/at/attic-client/package.nix b/pkgs/by-name/at/attic-client/package.nix
+index f0ddc302125c..5e8c267dbf2d 100644
+--- a/pkgs/by-name/at/attic-client/package.nix
++++ b/pkgs/by-name/at/attic-client/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
 -  nixForLinking,
 +  nixVersions,
-   nix-update-script,
-   nixd,
-   nixf,
-@@ -101,12 +101,12 @@ in
-       ];
+   nixosTests,
+   boost,
+   pkg-config,
+@@ -29,7 +29,7 @@ rustPlatform.buildRustPackage {
  
-       buildInputs = [
--        nixForLinking
-+        nixVersions.nix_2_24
-         gtest
-         boost
-       ];
+   buildInputs =
+     [
+-      nixForLinking
++      nixVersions.nix_2_24
+       boost
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin (
+@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage {
+   useFetchCargoVendor = true;
  
--      env.CXXFLAGS = "-include ${nixForLinking.dev}/include/nix/config.h";
-+      env.CXXFLAGS = "-include ${nixVersions.nix_2_24.dev}/include/nix/config.h";
+   ATTIC_DISTRIBUTOR = "nixpkgs";
+-  NIX_INCLUDE_PATH = "${lib.getDev nixForLinking}/include";
++  NIX_INCLUDE_PATH = "${lib.getDev nixVersions.nix_2_24}/include";
  
-       passthru.tests.pkg-config = testers.hasPkgConfigModules {
-         package = nixt;
-@@ -127,7 +127,7 @@ in
-       sourceRoot = "${common.src.name}/nixd";
- 
-       buildInputs = [
--        nixForLinking
-+        nixVersions.nix_2_24
-         nixf
-         nixt
-         llvmPackages.llvm
-@@ -137,7 +137,7 @@ in
- 
-       nativeBuildInputs = common.nativeBuildInputs ++ [ cmake ];
- 
--      env.CXXFLAGS = "-include ${nixForLinking.dev}/include/nix/config.h";
-+      env.CXXFLAGS = "-include ${nixVersions.nix_2_24.dev}/include/nix/config.h";
- 
-       # See https://github.com/nix-community/nixd/issues/519
-       doCheck = false;
+   # Attic interacts with Nix directly and its tests require trusted-user access
+   # to nix-daemon to import NARs, which is not possible in the build sandbox.

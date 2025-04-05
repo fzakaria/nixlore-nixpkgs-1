@@ -1,61 +1,44 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rubyPackages.ovirt-engine-sdk: fix build
-Date: Sat, 05 Apr 2025 10:20:20 +0000
-Message-ID: <396120.c2780646719@nixpkgs.nixlore.dev>
-In-Reply-To: <396120@nixpkgs.nixlore.dev>
-References: <396120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sat, 05 Apr 2025 10:21:28 +0000
+Message-ID: <396271.rc2029833221@nixpkgs.nixlore.dev>
+In-Reply-To: <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev> <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396120#issuecomment-2780646719
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#discussion_r2029833221
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/fr/freedownloadmanager/package.nix b/pkgs/by-name/fr/freedownloadmanager/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +    ln -s $out/opt/${pname}/icon.png $out/share/pixmaps/${pname}.png
+> +
+> +    substituteInPlace $out/share/applications/freedownloadmanager.desktop \
+> +      --replace "Exec=/opt/freedownloadmanager/fdm" "Exec=${pname}" \
+> +      --replace "Icon=/opt/freedownloadmanager/icon.png" "Icon=${pname}"
+> +
+> +    echo "Attempting to manually remove optional SQL dependencies..."
+> +    local sql_plugin_dir="$out/opt/${pname}/plugins/sqldrivers"
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+It is clearer to explicitly refer to `freedownloadmanager` or `fdm` when writing a phase, instead of recursively depending on `${pname}`. This also fixes the difference between `meta.mainProgram` and `$out/bin/freedownloadmanager`.
+```suggestion
+    mkdir -p $out/bin $out/opt/ $out/share/pixmaps
 
-Command: `nixpkgs-review pr 396120`
+    cp -r opt/freedownloadmanager/ $out/opt/
+    cp -r usr/share/* $out/share/
 
----
-### `x86_64-linux`
+    ln -s $out/opt/freedownloadmanager/fdm $out/bin/fdm
 
-  :white_check_mark: 4 packages built:
+    ln -s $out/opt/freedownloadmanager/icon.png $out/share/pixmaps/freedownloadmanager.png
 
-- rubyPackages.ovirt-engine-sdk (rubyPackages_3_3.ovirt-engine-sdk)
-- rubyPackages_3_1.ovirt-engine-sdk
-- rubyPackages_3_2.ovirt-engine-sdk
-- rubyPackages_3_4.ovirt-engine-sdk
+    substituteInPlace $out/share/applications/freedownloadmanager.desktop \
+      --replace "Exec=/opt/freedownloadmanager/fdm" "Exec=fdm" \
+      --replace "Icon=/opt/freedownloadmanager/icon.png" "Icon=freedownloadmanager"
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- rubyPackages.ovirt-engine-sdk (rubyPackages_3_3.ovirt-engine-sdk)
-- rubyPackages_3_1.ovirt-engine-sdk
-- rubyPackages_3_2.ovirt-engine-sdk
-- rubyPackages_3_4.ovirt-engine-sdk
-
----
-### `x86_64-darwin`
-
-  :fast_forward: 5 packages marked as broken and skipped:
-
-- rubyPackages.ovirt-engine-sdk
-- rubyPackages_3_1.ovirt-engine-sdk
-- rubyPackages_3_2.ovirt-engine-sdk
-- rubyPackages_3_3.ovirt-engine-sdk
-- rubyPackages_3_4.ovirt-engine-sdk
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 5 packages marked as broken and skipped:
-
-- rubyPackages.ovirt-engine-sdk
-- rubyPackages_3_1.ovirt-engine-sdk
-- rubyPackages_3_2.ovirt-engine-sdk
-- rubyPackages_3_3.ovirt-engine-sdk
-- rubyPackages_3_4.ovirt-engine-sdk
+    echo "Attempting to manually remove optional SQL dependencies..."
+    local sql_plugin_dir="$out/opt/freedownloadmanager/plugins/sqldrivers"
+```

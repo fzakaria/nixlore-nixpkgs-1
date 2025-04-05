@@ -1,17 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
-Date: Sat, 05 Apr 2025 16:21:15 +0000
-Message-ID: <396271.c2780903650@nixpkgs.nixlore.dev>
-In-Reply-To: <396271@nixpkgs.nixlore.dev>
-References: <396271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests: init cosmic modules
+Date: Sat, 05 Apr 2025 16:23:17 +0000
+Message-ID: <396131.c2780912041@nixpkgs.nixlore.dev>
+In-Reply-To: <396131@nixpkgs.nixlore.dev>
+References: <396131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2780903650
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396131#issuecomment-2780912041
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the above nix file you called `patchelf --remove-needed libmysqlclient.so.21` which makes the app not depend on mysql anymore. Hence it could be removed.
-
-If you use mysql, you'd have to remove that `patchelf` call or it'd just be redundant.
+Pushed wrong commits, please wait.

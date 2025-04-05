@@ -1,47 +1,65 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] itk: 5.4.2 -> 5.4.3
-Date: Sat, 05 Apr 2025 16:27:58 +0000
-Message-ID: <396375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] itk: 5.4.2 -> 5.4.3
+Date: Sat, 05 Apr 2025 16:27:59 +0000
+Message-ID: <396375.patch.6182f558c8a3@nixpkgs.nixlore.dev>
+In-Reply-To: <396375@nixpkgs.nixlore.dev>
+References: <396375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396375/commits/6182f558c8a392cc8049742dbdae516aa5c44d28
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Routine update. [changelog](https://github.com/InsightSoftwareConsortium/ITK/releases/tag/v5.4.3)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/itk/5.2.x.nix   | 2 +-
+ pkgs/development/libraries/itk/5.x.nix     | 6 +++---
+ pkgs/development/libraries/itk/generic.nix | 4 ++--
+ 3 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396375
-base-commit: ceb8b4a5f971e23daa64c05e7070561620ba0f04
+diff --git a/pkgs/development/libraries/itk/5.2.x.nix b/pkgs/development/libraries/itk/5.2.x.nix
+index e50f2bbca494..1ce394e0e018 100644
+--- a/pkgs/development/libraries/itk/5.2.x.nix
++++ b/pkgs/development/libraries/itk/5.2.x.nix
+@@ -1,5 +1,5 @@
+ import ./generic.nix rec {
+   version = "5.2.1";
+-  rev = "v${version}";
++  tag = "v${version}";
+   sourceSha256 = "sha256-KaVe9FMGm4ZVMpwAT12fA67T0qZS3ZueiI8z85+xSwE=";
+ }
+diff --git a/pkgs/development/libraries/itk/5.x.nix b/pkgs/development/libraries/itk/5.x.nix
+index 2398715a6ba3..c9a42bb9bf32 100644
+--- a/pkgs/development/libraries/itk/5.x.nix
++++ b/pkgs/development/libraries/itk/5.x.nix
+@@ -1,5 +1,5 @@
+ import ./generic.nix rec {
+-  version = "5.4.2";
+-  rev = "refs/tags/v${version}";
+-  sourceSha256 = "sha256-aQAqh0Z01JqKm78cmxkpC/+gbdx6wTJQh34c1lN+DR0=";
++  version = "5.4.3";
++  tag = "v${version}";
++  sourceSha256 = "sha256-Ve9AzgzePYb6mJ6OZ6C4YeiggCd4WBxB4Xu3ju5HhAg=";
+ }
+diff --git a/pkgs/development/libraries/itk/generic.nix b/pkgs/development/libraries/itk/generic.nix
+index e7662019f5e6..52cc554fd044 100644
+--- a/pkgs/development/libraries/itk/generic.nix
++++ b/pkgs/development/libraries/itk/generic.nix
+@@ -1,6 +1,6 @@
+ {
+   version,
+-  rev,
++  tag,
+   sourceSha256,
+ }:
+ 
+@@ -75,7 +75,7 @@ stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "InsightSoftwareConsortium";
+     repo = "ITK";
+-    inherit rev;
++    inherit tag;
+     sha256 = sourceSha256;
+   };
+ 

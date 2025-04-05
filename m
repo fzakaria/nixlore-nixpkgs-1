@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform-providers.ns1: 2.5.3 -> 2.6.2
-Date: Sat, 05 Apr 2025 22:32:14 +0000
-Message-ID: <396194.merged.1743892334@nixpkgs.nixlore.dev>
-In-Reply-To: <396194@nixpkgs.nixlore.dev>
-References: <396194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dns-over-https: 2.3.8 -> 2.3.10
+Date: Sat, 05 Apr 2025 22:32:34 +0000
+Message-ID: <396191.r2744997914@nixpkgs.nixlore.dev>
+In-Reply-To: <396191@nixpkgs.nixlore.dev>
+References: <396191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396191#pullrequestreview-2744997914
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8172e8d103182d0d096c9ef682c17d6219bd0b6f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

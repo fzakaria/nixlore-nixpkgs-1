@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.meilisearch: 0.34.0 -> 0.34.1
-Date: Sat, 05 Apr 2025 15:38:29 +0000
-Message-ID: <396279.merged.1743867509@nixpkgs.nixlore.dev>
-In-Reply-To: <396279@nixpkgs.nixlore.dev>
-References: <396279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sat, 05 Apr 2025 15:38:38 +0000
+Message-ID: <396271.c2780862061@nixpkgs.nixlore.dev>
+In-Reply-To: <396271@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396279
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#issuecomment-2780862061
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 388f83026aa06492d157c00545ba6cc5b7d429d1.
+In that drv you wrote there you'd not need mysql I think, which takes at least half the space here 😅

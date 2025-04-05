@@ -1,44 +1,78 @@
-From: "Charlie Root" <charlie@charlieroot.dev>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] sunshine: fix /bin/sleep in systemd service
-Date: Sat, 05 Apr 2025 08:29:54 +0000
-Message-ID: <396255.patch.119116544170@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] guvcview: cleanup superfluous code
+Date: Sat, 05 Apr 2025 08:29:55 +0000
+Message-ID: <396255.patch.8c6769c73c34@nixpkgs.nixlore.dev>
 In-Reply-To: <396255@nixpkgs.nixlore.dev>
 References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/119116544170381bd214f4c138bd649b809b6f37
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255/commits/8c6769c73c34d65c651bff2e1104f98f1d9a3138
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sunshine's systemd service has hardcoded '/bin/sleep'. This fixes it by
-replacing '/bin/sleep' with the full nix path to sleep from coretuils.
-
-Resolves Issue #395748.
 ---
- pkgs/by-name/su/sunshine/package.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/os-specific/linux/guvcview/default.nix | 21 ++++++++++-----------
+ 1 file changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/su/sunshine/package.nix b/pkgs/by-name/su/sunshine/package.nix
-index 9a79973dfe2f..6a0de7ef3ef2 100644
---- a/pkgs/by-name/su/sunshine/package.nix
-+++ b/pkgs/by-name/su/sunshine/package.nix
-@@ -47,6 +47,7 @@
-   miniupnpc,
-   nlohmann_json,
-   config,
-+  coreutils,
-   cudaSupport ? config.cudaSupport,
-   cudaPackages ? { },
+diff --git a/pkgs/os-specific/linux/guvcview/default.nix b/pkgs/os-specific/linux/guvcview/default.nix
+index 48282fee1183..0bf66462f9d6 100644
+--- a/pkgs/os-specific/linux/guvcview/default.nix
++++ b/pkgs/os-specific/linux/guvcview/default.nix
+@@ -16,18 +16,16 @@
+   libpng,
+   sfml_2,
+   pulseaudioSupport ? config.pulseaudio or stdenv.hostPlatform.isLinux,
+-  libpulseaudio ? null,
++  libpulseaudio,
+   useQt ? false,
+   qtbase ? null,
+   wrapQtAppsHook ? null,
+   # can be turned off if used as a library
+   useGtk ? true,
+-  gtk3 ? null,
++  gtk3,
+   wrapGAppsHook3 ? null,
  }:
-@@ -200,7 +201,8 @@ stdenv'.mkDerivation rec {
  
-     substituteInPlace packaging/linux/sunshine.service.in \
-       --subst-var-by PROJECT_DESCRIPTION 'Self-hosted game stream host for Moonlight' \
--      --subst-var-by SUNSHINE_EXECUTABLE_PATH $out/bin/sunshine
-+      --subst-var-by SUNSHINE_EXECUTABLE_PATH $out/bin/sunshine \
-+      --replace-fail '/bin/sleep' '${lib.getExe' coreutils "sleep"}'
-   '';
+-assert pulseaudioSupport -> libpulseaudio != null;
+-
+ stdenv.mkDerivation (finalAttrs: {
+   version = "2.1.0";
+   pname = "guvcview";
+@@ -42,8 +40,8 @@ stdenv.mkDerivation (finalAttrs: {
+       intltool
+       pkg-config
+     ]
+-    ++ lib.optionals (useGtk) [ wrapGAppsHook3 ]
+-    ++ lib.optionals (useQt) [ wrapQtAppsHook ];
++    ++ lib.optionals useGtk [ wrapGAppsHook3 ]
++    ++ lib.optionals useQt [ wrapQtAppsHook ];
  
-   preBuild = ''
+   buildInputs =
+     [
+@@ -58,17 +56,18 @@ stdenv.mkDerivation (finalAttrs: {
+       libpng
+       sfml_2
+     ]
+-    ++ lib.optionals (pulseaudioSupport) [ libpulseaudio ]
+-    ++ lib.optionals (useGtk) [ gtk3 ]
+-    ++ lib.optionals (useQt) [
++    ++ lib.optionals pulseaudioSupport [ libpulseaudio ]
++    ++ lib.optionals useGtk [ gtk3 ]
++    ++ lib.optionals useQt [
+       qtbase
+     ];
++
+   configureFlags =
+     [
+       "--enable-sfml"
+     ]
+-    ++ lib.optionals (useGtk) [ "--enable-gtk3" ]
+-    ++ lib.optionals (useQt) [ "--enable-qt5" ];
++    ++ lib.optionals useGtk [ "--enable-gtk3" ]
++    ++ lib.optionals useQt [ "--enable-qt5" ];
+ 
+   meta = {
+     description = "Simple interface for devices supported by the linux UVC driver";

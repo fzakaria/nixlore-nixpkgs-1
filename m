@@ -1,21 +1,29 @@
 From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
-Date: Sun, 06 Apr 2025 00:13:56 +0000
-Message-ID: <374694.c2781143719@nixpkgs.nixlore.dev>
-In-Reply-To: <374694@nixpkgs.nixlore.dev>
-References: <374694@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 00:47:04 +0000
+Message-ID: <374694.rc2030003506@nixpkgs.nixlore.dev>
+In-Reply-To: <374694.patch.0ce1f02b4077@nixpkgs.nixlore.dev>
+References: <374694@nixpkgs.nixlore.dev> <374694.patch.0ce1f02b4077@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#issuecomment-2781143719
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#discussion_r2030003506
 X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Made an update PR for the new 2504 version: #396450
+> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
+> @@ -38,23 +65,42 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: rec {
+> [...]
+>      (lib.cmakeBool "BUILD_TESTS" finalAttrs.finalPackage.doCheck)
+>    ];
+>  
+>    strictDeps = true;
+> -  doCheck = false; # broken on Apple silicon computers
+> +
+> +  # Unsupported on non-4K page size kernels (e.g. Apple Silicon)
+> +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
-It also includes the missing version fix from this PR which I noticed while testing so I put you as co-author. :)
+Also can you clarify what this line is meant to do? `doCheck` is false by default, this sets it to true if the `buildPlatform` can execute the `hostPlatform`, which is only the case for native builds (as from my understanding [check-phase never runs in cross-compilation anyway][1]). So wouldn't it be simpler to just put `doCheck = true;` ? Or leave it out for the default behavior of no check (to speed up compiling), and only run tests on package updates? Then can remove the `stdenv` from the arguments as well.
 
-If/when you rebase I'll try to get the PR reviewed by some people on Matrix again. I know it's been like almost 3 months but honestly I still have hope in this getting merged
-
-Also, it should probably be squashed into one commit.
+[1]: https://nixos.org/manual/nixpkgs/stable/#var-stdenv-doCheck

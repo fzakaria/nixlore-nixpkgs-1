@@ -1,29 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "L-as" <L-as@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zint: 2.13.0 -> 2.15.0
-Date: Sun, 06 Apr 2025 11:36:02 +0000
-Message-ID: <395614.rc2030124709@nixpkgs.nixlore.dev>
-In-Reply-To: <395614.patch.767cfab0859b@nixpkgs.nixlore.dev>
-References: <395614@nixpkgs.nixlore.dev> <395614.patch.767cfab0859b@nixpkgs.nixlore.dev>
+Subject: Re: Various ALSA configuration files are baked into packages, making them hard to extend
+Date: Sun, 06 Apr 2025 11:49:16 +0000
+Message-ID: <395660.c2781382733@nixpkgs.nixlore.dev>
+In-Reply-To: <395660@nixpkgs.nixlore.dev>
+References: <395660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395614#discussion_r2030124709
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395660#issuecomment-2781382733
+X-GitHub-Login: L-as
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zint/package.nix b/pkgs/by-name/zi/zint/package.nix
-> @@ -2,56 +2,45 @@
-> [...]
-> +    hash = "sha256-+dXIU66HIS2mE0pa99UemMMFBGCYjupUX8P7q3G7Nis=";
->    };
->  
-> -  outputs = [
-> -    "out"
-> -    "dev"
-> -  ];
-> -
-
-What was the rationale behind removing this?
-
-Did you remove it because of unnecessary complexity?
+I think I’m most for the environment variable solution since it won’t break any existing users.

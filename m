@@ -1,13 +1,13 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "l1npengfih" <l1npengfih@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mapnik: 4.0.5 -> 4.0.6
-Date: Sat, 05 Apr 2025 20:39:37 +0000
-Message-ID: <389789.closed.1743885577@nixpkgs.nixlore.dev>
-In-Reply-To: <389789@nixpkgs.nixlore.dev>
-References: <389789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] bitwig-studio: 5.3.1 -> 5.3.2
+Date: Sun, 06 Apr 2025 16:18:02 +0000
+Message-ID: <390031.closed.1743956282@nixpkgs.nixlore.dev>
+In-Reply-To: <390031@nixpkgs.nixlore.dev>
+References: <390031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389789
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390031
+X-GitHub-Login: l1npengfih
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

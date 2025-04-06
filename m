@@ -1,51 +1,104 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cc-wrapper: add `nostrictaliasing` hardening flag support
-Date: Sun, 06 Apr 2025 12:03:04 +0000
-Message-ID: <396541@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cc-wrapper: add nostrictaliasing hardening flag support
+Date: Sun, 06 Apr 2025 12:03:05 +0000
+Message-ID: <396541.patch.781b42b87dfb@nixpkgs.nixlore.dev>
+In-Reply-To: <396541@nixpkgs.nixlore.dev>
+References: <396541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396541
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396541/commits/781b42b87dfb3c970583b9107364f91789e97b0b
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn't a very exciting hardening flag, but it is included in 2025's https://best.openssf.org/Compiler-Hardening-Guides/Compiler-Options-Hardening-Guide-for-C-and-C++.html#do-not-assume-strict-aliasing, so we should probably add it.
+this equates to -fno-strict-aliasing
 
-As with all hardening flags, only added to `pkgsExtraHardening` initially.
+this is not a particularly new flag and is supported by all our
+gcc and clang versions.
 
-Tested numerous platforms/packagesets including `pkgsMusl`, `pkgsStatic`, `pkgsLLVM`, successfully bootstrapping and building quite a few packages on each.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+add to pkgsExtraHardening's defaultHardeningFlags.
 ---
+ doc/stdenv/stdenv.chapter.md                      | 4 ++++
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ pkgs/build-support/cc-wrapper/add-hardening.sh    | 6 +++++-
+ pkgs/stdenv/generic/make-derivation.nix           | 1 +
+ pkgs/top-level/stage.nix                          | 1 +
+ 5 files changed, 13 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396541
-base-commit: aa769daf678679454968c7961b68e816137101ec
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 80059a78733c..bf8048a3a789 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -1568,6 +1568,10 @@ This flag adds the `-fstack-clash-protection` compiler option, which causes grow
+ 
+ The following flags are disabled by default and should be enabled with `hardeningEnable` for packages that take untrusted input like network services.
+ 
++#### `nostrictaliasing` {#nostrictaliasing}
++
++This flag adds the `-fno-strict-aliasing` compiler option, which prevents the compiler from assuming code has been written strictly following the standard in regards to pointer aliasing and therefore performing optimizations that may be unsafe for code that has not followed these rules.
++
+ #### `pie` {#pie}
+ 
+ This flag is disabled by default for normal `glibc` based NixOS package builds, but enabled by default for
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 16b9677ce907..2bdb63c2c76f 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -462,6 +462,8 @@
+ 
+ - `services.avahi.ipv6` now defaults to true.
+ 
++- A new hardening flag, `nostrictaliasing` was made available, corresponding to the gcc/clang option `-fno-strict-aliasing`.
++
+ - In the `services.xserver.displayManager.startx` module, two new options [generateScript](#opt-services.xserver.displayManager.startx.generateScript) and [extraCommands](#opt-services.xserver.displayManager.startx.extraCommands) have been added to to declaratively configure the .xinitrc script.
+ 
+ - All services that require a root certificate bundle now use the value of a new read-only option, `security.pki.caBundle`.
+diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
+index 4440d99ccaba..9fed30303ab8 100644
+--- a/pkgs/build-support/cc-wrapper/add-hardening.sh
++++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
+@@ -32,7 +32,7 @@ if [[ -n "${hardeningEnableMap[fortify3]-}" ]]; then
+ fi
+ 
+ if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-  declare -a allHardeningFlags=(fortify fortify3 shadowstack stackprotector stackclashprotection pacret pie pic strictoverflow format trivialautovarinit zerocallusedregs)
++  declare -a allHardeningFlags=(fortify fortify3 shadowstack stackprotector stackclashprotection nostrictaliasing pacret pie pic strictoverflow format trivialautovarinit zerocallusedregs)
+   declare -A hardeningDisableMap=()
+ 
+   # Determine which flags were effectively disabled so we can report below.
+@@ -91,6 +91,10 @@ for flag in "${!hardeningEnableMap[@]}"; do
+       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling stack-clash-protection >&2; fi
+       hardeningCFlagsBefore+=('-fstack-clash-protection')
+       ;;
++    nostrictaliasing)
++      if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling nostrictaliasing >&2; fi
++      hardeningCFlagsBefore+=('-fno-strict-aliasing')
++      ;;
+     pie)
+       # NB: we do not use `+=` here, because PIE flags must occur before any PIC flags
+       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling CFlags -fPIE >&2; fi
+diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
+index 22338e9983ff..8ecdb6879740 100644
+--- a/pkgs/stdenv/generic/make-derivation.nix
++++ b/pkgs/stdenv/generic/make-derivation.nix
+@@ -119,6 +119,7 @@ let
+     "fortify"
+     "fortify3"
+     "shadowstack"
++    "nostrictaliasing"
+     "pacret"
+     "pic"
+     "pie"
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index bd0dcf9e0473..d953741b4579 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -420,6 +420,7 @@ let
+               super'.stdenv.cc.defaultHardeningFlags
+               ++ [
+                 "shadowstack"
++                "nostrictaliasing"
+                 "pacret"
+                 "trivialautovarinit"
+               ]

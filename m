@@ -1,27 +1,17 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
-Date: Sun, 06 Apr 2025 19:33:16 +0000
-Message-ID: <396271.rc2030240457@nixpkgs.nixlore.dev>
-In-Reply-To: <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
-References: <396271@nixpkgs.nixlore.dev> <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: drop unused expat dependency
+Date: Sun, 06 Apr 2025 19:33:22 +0000
+Message-ID: <396538.r2745226614@nixpkgs.nixlore.dev>
+In-Reply-To: <396538@nixpkgs.nixlore.dev>
+References: <396538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#discussion_r2030240457
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396538#pullrequestreview-2745226614
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freedownloadmanager/package.nix b/pkgs/by-name/fr/freedownloadmanager/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +    openssl
-> +    icu
-> +    mysql80 # Provides libmysqlclient.so for the bundled Qt SQL plugin
-> +
-> +    libdrm
-> +  ];
-> +
-> +  preFixup = ''
+Approved.
 
-Nit: you could move preFixup below installPhase as it happens after installPhase is done.
+Reviewed-by: drupol <drupol@users.noreply.github.com>

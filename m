@@ -1,46 +1,77 @@
-From: "DavHau" <DavHau@users.noreply.github.com>
+From: "DavHau" <hsngrmpf+github@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] x265: fix build for armv7l & add neon support
-Date: Sun, 06 Apr 2025 04:01:37 +0000
-Message-ID: <396472@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x265: fix build for armv7l & add neon support
+Date: Sun, 06 Apr 2025 04:01:38 +0000
+Message-ID: <396472.patch.5d3dc6dbf015@nixpkgs.nixlore.dev>
+In-Reply-To: <396472@nixpkgs.nixlore.dev>
+References: <396472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396472
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396472/commits/5d3dc6dbf01553c25c51f3227e37b28f4496cd1c
 X-GitHub-Login: DavHau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/x2/x265/package.nix | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396472
-base-commit: be22fffe8b0dddcab9624180f6316f64b45c5039
+diff --git a/pkgs/by-name/x2/x265/package.nix b/pkgs/by-name/x2/x265/package.nix
+index eec407eeaf1b..1f7f8cdff97c 100644
+--- a/pkgs/by-name/x2/x265/package.nix
++++ b/pkgs/by-name/x2/x265/package.nix
+@@ -5,6 +5,7 @@
+   fetchurl,
+   cmake,
+   nasm,
++  fetchpatch2,
+ 
+   # NUMA support enabled by default on NUMA platforms:
+   numaSupport ? (
+@@ -25,6 +26,9 @@
+   unittestsSupport ? stdenv.hostPlatform.isx86_64, # Unit tests - only testing x64 assembly
+   vtuneSupport ? false, # Vtune profiling instrumentation
+   werrorSupport ? false, # Warnings as errors
++  # NEON support is always enabled for aarch64
++  # this flag is only needed for armv7.
++  neonSupport ? false, # force enable the NEON fpu support for arm v7 CPUs
+ }:
+ 
+ let
+@@ -49,9 +53,18 @@ stdenv.mkDerivation rec {
+     hash = "sha256-oxaZxqiYBrdLAVHl5qffZd5LSQUEgv5ev4pDedevjyk=";
+   };
+ 
+-  patches = [
+-    ./darwin-__rdtsc.patch
+-  ];
++  patches =
++    [
++      ./darwin-__rdtsc.patch
++    ]
++    # TODO: remove after update to version 4.2
++    ++ lib.optionals (stdenv.hostPlatform.isAarch32 && stdenv.hostPlatform.isLinux) [
++      (fetchpatch2 {
++        url = "https://bitbucket.org/multicoreware/x265_git/commits/ddb1933598736394b646cb0f78da4a4201ffc656/raw";
++        hash = "sha256-ZH+jbVtfNJ+CwRUEgsnzyPVzajR/+4nDnUDz5RONO6c=";
++        stripLen = 1;
++      })
++    ];
+ 
+   sourceRoot = "x265_${version}/source";
+ 
+@@ -88,7 +101,13 @@ stdenv.mkDerivation rec {
+     # Clang does not support the endfunc directive so use GCC.
+     ++ lib.optional (
+       stdenv.cc.isClang && !stdenv.targetPlatform.isDarwin && !stdenv.targetPlatform.isFreeBSD
+-    ) "-DCMAKE_ASM_COMPILER=${gccStdenv.cc}/bin/${gccStdenv.cc.targetPrefix}gcc";
++    ) "-DCMAKE_ASM_COMPILER=${gccStdenv.cc}/bin/${gccStdenv.cc.targetPrefix}gcc"
++    # Neon support
++    ++ lib.optionals (neonSupport && stdenv.hostPlatform.isAarch32) [
++      "-DENABLE_NEON=ON"
++      "-DCPU_HAS_NEON=ON"
++      "-DENABLE_ASSEMBLY=ON"
++    ];
+ 
+   cmakeStaticLibFlags =
+     [

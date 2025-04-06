@@ -1,27 +1,33 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigil: wrap qt app properly and move to by-name
-Date: Sun, 06 Apr 2025 09:49:46 +0000
-Message-ID: <396355.rc2030099358@nixpkgs.nixlore.dev>
-In-Reply-To: <396355.rc2030095384@nixpkgs.nixlore.dev>
-References: <396355@nixpkgs.nixlore.dev> <396355.rc2030095384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] velocity: 3.4.0-unstable-2025-03-27 -> 3.4.0-unstable-2025-04-03
+Date: Sun, 06 Apr 2025 09:50:07 +0000
+Message-ID: <396417.c2781336838@nixpkgs.nixlore.dev>
+In-Reply-To: <396417@nixpkgs.nixlore.dev>
+References: <396417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396355#discussion_r2030099358
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396417#issuecomment-2781336838
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sigil/package.nix b/pkgs/by-name/si/sigil/package.nix
-> @@ -30,37 +26,47 @@ stdenv.mkDerivation rec {
-> [...]
-> -       ''${qtWrapperArgs[@]}
-> +    qtWrapperArgs+=(--prefix PYTHONPATH : "$PYTHONPATH")
->    '';
->  
->    meta = {
->      description = "Free, open source, multi-platform ebook (ePub) editor";
->      homepage = "https://github.com/Sigil-Ebook/Sigil/";
->      license = lib.licenses.gpl3;
+## `nixpkgs-review` result
 
-Could you give some references?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396417`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- velocity
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- velocity

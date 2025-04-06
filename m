@@ -1,15 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: build in hydra
-Date: Sun, 06 Apr 2025 00:25:36 +0000
-Message-ID: <396026.closed.1743899136@nixpkgs.nixlore.dev>
-In-Reply-To: <396026@nixpkgs.nixlore.dev>
-References: <396026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] octodns-ddns: init at 0.2.1
+Date: Sun, 06 Apr 2025 00:31:06 +0000
+Message-ID: <396006.r2745010638@nixpkgs.nixlore.dev>
+In-Reply-To: <396006@nixpkgs.nixlore.dev>
+References: <396006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396026
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396006#pullrequestreview-2745010638
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>

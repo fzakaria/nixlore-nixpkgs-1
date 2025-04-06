@@ -1,19 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] whistle: 2.9.94 -> 2.9.95
-Date: Sun, 06 Apr 2025 13:31:49 +0000
-Message-ID: <395900.r2745145776@nixpkgs.nixlore.dev>
-In-Reply-To: <395900@nixpkgs.nixlore.dev>
-References: <395900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] firefox: don't include xdg-open and other linux-specific dependencies in wrapped closure on darwin
+Date: Sun, 06 Apr 2025 13:37:41 +0000
+Message-ID: <395917.merged.1743946661@nixpkgs.nixlore.dev>
+In-Reply-To: <395917@nixpkgs.nixlore.dev>
+References: <395917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395900#pullrequestreview-2745145776
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395917
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested `w2 -V`.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Merged into master as c7d38f9f4fcf91d52135f23142f8d0c05d4abd3e.

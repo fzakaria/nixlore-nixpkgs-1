@@ -1,21 +1,23 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alacritty-theme: don't litter /
-Date: Sat, 05 Apr 2025 23:18:42 +0000
-Message-ID: <373314.c2781129067@nixpkgs.nixlore.dev>
-In-Reply-To: <373314@nixpkgs.nixlore.dev>
-References: <373314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] python312Packages.zarr: 2.18.7 -> 3.1.0
+Date: Sun, 06 Apr 2025 06:06:23 +0000
+Message-ID: <373248.c2781241011@nixpkgs.nixlore.dev>
+In-Reply-To: <373248@nixpkgs.nixlore.dev>
+References: <373248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373314#issuecomment-2781129067
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373248#issuecomment-2781241011
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Moves the output files from `$out/` to `$out/share/alacritty-theme/`
-> Without this, `~/.nix-profile/` is filled with alacritty-theme files when using alacritty-theme from home-manager.
+Due to:
 
-I'm not sure what you were doing, as this wasn't occuring in my setup; I suppose you were adding the drv to `home.packages`?
-If so, that's not the intended way to use it (see https://github.com/nix-community/home-manager/pull/5238)
+- https://github.com/NixOS/nixpkgs/pull/396376
 
-In any case, that's fine given the HM maintainers updated the path before merging my PR, and this is a sensible change anyhow.  Thanks!
+And due to the fact non of the upstream issues in dependent projects have had any progress, I decided to decouple the `numcodecs` update done here, to a separate PR:
+
+- https://github.com/NixOS/nixpkgs/pull/396492
+
+I also rebased this PR to fix the natural merge conflict due to #396376 .

@@ -1,17 +1,26 @@
-From: "j-pap" <j-pap@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] framework-plymouth: init at 0-unstable-2021-12-20
-Date: Sun, 06 Apr 2025 14:23:54 +0000
-Message-ID: <396483.c2781449287@nixpkgs.nixlore.dev>
-In-Reply-To: <396483@nixpkgs.nixlore.dev>
-References: <396483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hours: init at 0.5.0
+Date: Sun, 06 Apr 2025 14:27:02 +0000
+Message-ID: <396527.rc2030167797@nixpkgs.nixlore.dev>
+In-Reply-To: <396527.rc2030162950@nixpkgs.nixlore.dev>
+References: <396527@nixpkgs.nixlore.dev> <396527.rc2030162950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396483#issuecomment-2781449287
-X-GitHub-Login: j-pap
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396527#discussion_r2030167797
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please adjust the PR title?
+> diff --git a/pkgs/by-name/ho/hours/package.nix b/pkgs/by-name/ho/hours/package.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +}:
+> +
+> +buildGoModule rec {
 
-I'm not sure how it changed, but I reverted it back. Thank you!
+As far as I know, no.

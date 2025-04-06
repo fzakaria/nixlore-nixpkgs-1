@@ -1,40 +1,64 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] haskellPackages.cabal2nix-unstable: 2025-03-03 -> 2025-04-01
-Date: Sun, 06 Apr 2025 09:41:41 +0000
-Message-ID: <396521@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers/scripts/haskell/regenerate-hackage-packages.sh: run nixfmt without --fast as well
+Date: Sun, 06 Apr 2025 09:41:42 +0000
+Message-ID: <396521.patch.c1e7bdadb041@nixpkgs.nixlore.dev>
+In-Reply-To: <396521@nixpkgs.nixlore.dev>
+References: <396521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396521
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396521/commits/c1e7bdadb04110ace5edc86be53e825b08cf4f15
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Motivation: to get https://github.com/NixOS/cabal2nix/pull/652 in here.
-
-Had to fix the position of `nixfmt` in the `regnerate-hackage-packages.sh` script as well - I only ran `--fast` the first time and didn't notice `hackage2nix` would run a second time later.
-
-The last commit fixing `postgresql-libpq-pkgconfig` in `pkgsStatic` can currently not be tested on this branch, because it relies on a commit on staging, so things will start to work once we merge haskell-updates. Putting this here, because it's related to `libpq` as well.
-
-Most of the packages switched from postgresql to libpq appear to be marked broken anyway, so to a certain degree this is only cosmetic...
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/scripts/haskell/regenerate-hackage-packages.sh      | 2 +-
+ .../configuration-hackage2nix/transitive-broken.yaml            | 1 -
+ pkgs/development/haskell-modules/hackage-packages.nix           | 1 -
+ 3 files changed, 1 insertion(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396521
-base-commit: 542eabea2b601375c88cb41f50c943b6f52c1d3f
+diff --git a/maintainers/scripts/haskell/regenerate-hackage-packages.sh b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+index 2f8d7ec3cbcf..e7652540ab8b 100755
+--- a/maintainers/scripts/haskell/regenerate-hackage-packages.sh
++++ b/maintainers/scripts/haskell/regenerate-hackage-packages.sh
+@@ -89,7 +89,6 @@ compiler_config="$(nix-build -A haskellPackages.cabal2nix-unstable.compilerConfi
+ 
+ echo "Running hackage2nix to regenerate pkgs/development/haskell-modules/hackage-packages.nix …"
+ run_hackage2nix
+-nixfmt pkgs/development/haskell-modules/hackage-packages.nix
+ 
+ if [[ "$REGENERATE_TRANSITIVE" -eq 1 ]]; then
+ 
+@@ -103,6 +102,7 @@ run_hackage2nix
+ 
+ fi
+ 
++nixfmt pkgs/development/haskell-modules/hackage-packages.nix
+ 
+ if [[ "$DO_COMMIT" -eq 1 ]]; then
+ git add pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index 43edcf60d6f4..35ed7cc9536d 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -1578,7 +1578,6 @@ dont-distribute-packages:
+  - haskell-docs
+  - haskell-eigen-util
+  - haskell-ftp
+- - haskell-language-server
+  - haskell-lsp
+  - haskell-lsp-client
+  - haskell-pdf-presenter
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index cf386b296546..694bff171344 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -304443,7 +304443,6 @@ self: {
+       doHaddock = false;
+       description = "LSP server for GHC";
+       license = lib.licenses.asl20;
+-      hydraPlatforms = lib.platforms.none;
+       maintainers = [ lib.maintainers.maralorn ];
+     }
+   ) { };

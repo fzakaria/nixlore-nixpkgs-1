@@ -1,43 +1,27 @@
-From: "Defelo" <mail@defelo.de>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] uutils-findutils: 0.7.0 -> 0.8.0
-Date: Sun, 06 Apr 2025 21:09:42 +0000
-Message-ID: <396650.patch.04752edeeb74@nixpkgs.nixlore.dev>
-In-Reply-To: <396650@nixpkgs.nixlore.dev>
-References: <396650@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/14]_u-config:_0.33.1_=E2=86=92_0.34.0?=
+Date: Sun, 06 Apr 2025 21:14:10 +0000
+Message-ID: <396618.rc2030273236@nixpkgs.nixlore.dev>
+In-Reply-To: <396618.patch.94e16086add9@nixpkgs.nixlore.dev>
+References: <396618@nixpkgs.nixlore.dev> <396618.patch.94e16086add9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396650/commits/04752edeeb74eabdc94b31d155b77fe9cbfc8111
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618#discussion_r2030273236
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/uu/uutils-findutils/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/u-/u-config/package.nix b/pkgs/by-name/u-/u-config/package.nix
+> @@ -1,43 +1,8 @@
+> [...]
+> -    license = lib.licenses.unlicense;
+> -    maintainers = with lib.maintainers; [ sigmanificient ];
+> -    platforms = lib.platforms.all;
+> -  };
+> -})
+> +pkg-config-wrapper {
+> +  pkg-config = u-config-unwrapped;
+> +}
 
-diff --git a/pkgs/by-name/uu/uutils-findutils/package.nix b/pkgs/by-name/uu/uutils-findutils/package.nix
-index d7af8dafed54..37d5c90713a7 100644
---- a/pkgs/by-name/uu/uutils-findutils/package.nix
-+++ b/pkgs/by-name/uu/uutils-findutils/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "uutils-findutils";
--  version = "0.7.0";
-+  version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "uutils";
-     repo = "findutils";
-     tag = finalAttrs.version;
--    hash = "sha256-EEyrXG9jybtYoBvjiXTCNg6/1WPchEGJcldB6Gqgmdc=";
-+    hash = "sha256-i+ryTF2hlZFbyFft/769c800FkzL26E4snUsxU79sKY=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-nZOa7O0S9ykFM9sH6aqlAPtv3hWKF/vAXZYNRnjcOj4=";
-+  cargoHash = "sha256-gtaD2jqnGhoJGw9FAJefnU9BSGIODi/RrhTeB3MC69U=";
- 
-   postInstall = ''
-     rm $out/bin/testing-commandline
+I know it's copied from my PR but over time I came to dislike this approach. I think this should be done directly in `pkgs/top-level/all-packages.nix` similarly to `pkgconf` and `pkg-config`. Vet nixpkgs will fail but I think we should ignore that.

@@ -1,49 +1,98 @@
-From: "LordMZTE" <LordMZTE@users.noreply.github.com>
+From: "LordMZTE" <lord@mzte.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
-Date: Sun, 06 Apr 2025 13:00:26 +0000
-Message-ID: <396553@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ponyc: 0.58.6 -> 0.59.0
+Date: Sun, 06 Apr 2025 13:00:27 +0000
+Message-ID: <396553.patch.f4286686cbc5@nixpkgs.nixlore.dev>
+In-Reply-To: <396553@nixpkgs.nixlore.dev>
+References: <396553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553/commits/f4286686cbc570a6ea405911b065d3e183eba737
 X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This also fixes a build issue that broke the package before, further described in #392168
+This also fixes a build issue that broke the package before, further
+described in #392168
 
 Resolves #392168
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/ponyc/default.nix | 17 +++++++++--------
+ pkgs/top-level/all-packages.nix              |  5 +----
+ 2 files changed, 10 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396553
-base-commit: b65b81d6400d1ad1f1146dae85829752331537c9
+diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+index a78cd863dabd..04383fe65153 100644
+--- a/pkgs/development/compilers/ponyc/default.nix
++++ b/pkgs/development/compilers/ponyc/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   cmake,
+   coreutils,
++  gcc,
+   libxml2,
+   lto ? true,
+   makeWrapper,
+@@ -22,30 +23,30 @@
+ 
+ stdenv.mkDerivation (rec {
+   pname = "ponyc";
+-  version = "0.58.6";
++  version = "0.59.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ponylang";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-cCZo/lOvSvF19SGQ9BU2J3EBKHF9PgRBhuUVBkggF9I=";
++    hash = "sha256-4gDv8UWTk0RWVNC4PU70YKSK9fIMbWBsQbHboVls2BA=";
+     fetchSubmodules = true;
+   };
+ 
+-  benchmarkRev = "1.7.1";
++  benchmarkRev = "1.9.1";
+   benchmark = fetchFromGitHub {
+     owner = "google";
+     repo = "benchmark";
+     rev = "v${benchmarkRev}";
+-    hash = "sha256-gg3g/0Ki29FnGqKv9lDTs5oA9NjH23qQ+hTdVtSU+zo=";
++    hash = "sha256-5xDg1duixLoWIuy59WT0r5ZBAvTR6RPP7YrhBYkMxc8=";
+   };
+ 
+-  googletestRev = "1.12.1";
++  googletestRev = "1.15.2";
+   googletest = fetchFromGitHub {
+     owner = "google";
+     repo = "googletest";
+-    rev = "release-${googletestRev}";
+-    hash = "sha256-W+OxRTVtemt2esw4P7IyGWXOonUN5ZuscjvzqkYvZbM=";
++    rev = "v${googletestRev}";
++    hash = "sha256-1OJ2SeSscRBNr7zZ/a8bJGIqAnhkg45re0j3DtPfcXM=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -91,7 +92,7 @@ stdenv.mkDerivation (rec {
+     # Replace downloads with local copies.
+     substituteInPlace lib/CMakeLists.txt \
+         --replace-fail "https://github.com/google/benchmark/archive/v$benchmarkRev.tar.gz" "$NIX_BUILD_TOP/deps/benchmark-$benchmarkRev.tar" \
+-        --replace-fail "https://github.com/google/googletest/archive/release-$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
++        --replace-fail "https://github.com/google/googletest/archive/refs/tags/v$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
+   '';
+ 
+   preBuild = ''
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 038c4fa1352b..ee6f685889c2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6799,10 +6799,7 @@ with pkgs;
+   open-watcom-bin-unwrapped = callPackage ../development/compilers/open-watcom/bin.nix { };
+   open-watcom-bin = wrapWatcom open-watcom-bin-unwrapped { };
+ 
+-  ponyc = callPackage ../development/compilers/ponyc {
+-    # Upstream pony no longer supports GCC
+-    stdenv = llvmPackages.stdenv;
+-  };
++  ponyc = callPackage ../development/compilers/ponyc { };
+ 
+   pony-corral = callPackage ../development/compilers/ponyc/pony-corral.nix { };
+ 

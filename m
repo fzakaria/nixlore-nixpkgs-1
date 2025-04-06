@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker: 27.5.1 -> 28.0.4
-Date: Fri, 04 Apr 2025 10:26:09 +0000
-Message-ID: <383653.closed.1743762369@nixpkgs.nixlore.dev>
-In-Reply-To: <383653@nixpkgs.nixlore.dev>
-References: <383653@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rocmPackages_5.clr
+Date: Sun, 06 Apr 2025 04:08:34 +0000
+Message-ID: <383730.closed.1743912514@nixpkgs.nixlore.dev>
+In-Reply-To: <383730@nixpkgs.nixlore.dev>
+References: <383730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383653
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383730
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

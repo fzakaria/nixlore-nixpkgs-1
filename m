@@ -1,15 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2024.3.2.9 -> 2024.3.2.10
-Date: Sun, 06 Apr 2025 17:38:07 +0000
-Message-ID: <396578.merged.1743961087@nixpkgs.nixlore.dev>
-In-Reply-To: <396578@nixpkgs.nixlore.dev>
-References: <396578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] androidStudioPackages.canary: 2025.1.1.2 -> 2025.1.1.4
+Date: Sun, 06 Apr 2025 17:38:17 +0000
+Message-ID: <396576.merged.1743961097@nixpkgs.nixlore.dev>
+In-Reply-To: <396576@nixpkgs.nixlore.dev>
+References: <396576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396578
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396576
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bb30abc46c01aae233f4e123612f108f6ada846.
+Merged into master as 232e3f6966d9375df3131fed69af10497e9a6a91.

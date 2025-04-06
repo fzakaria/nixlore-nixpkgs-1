@@ -1,36 +1,22 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "fsnkty" <fsnkty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Sat, 05 Apr 2025 22:49:00 +0000
-Message-ID: <287923.c2781122089@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 06:38:55 +0000
+Message-ID: <287923.c2781258871@nixpkgs.nixlore.dev>
 In-Reply-To: <287923@nixpkgs.nixlore.dev>
 References: <287923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2781122089
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2781258871
+X-GitHub-Login: fsnkty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@MOZGIII try defining settings in multiple modules. with `unspecified` half your settings will silently disappear.
+> `gendeepINI` doesn't need type annotations, as `mkKeyValue` is a standard attribute and should be documented elsewhere, similarly with `toINI`, especially given that the `gendeepINI` function has no public API.
 
-```
-nix-repl> :p (lib.evalModules { modules = [ { options.a = lib.mkOption { type = lib.types.unspecified; }; config.a = { x.e = 1; }; } { config.a.x.d = 2; } ]; }).config 
-{
-  a = {
-    x = { e = 1; };
-  };
-}
+I cant figure out how to reply under the msg you posted below this, but to clarify
+I have seen your requested changes, locally I have made and tested these changes, I intend to push that change along with the fix posted by gerg.
+only reason I didnt sooner is that i wasnt confident on how to fix the issue gerg suggested a fix for, I asked about it else where then got caught up in other stuff.
 
-nix-repl> :p (lib.evalModules { modules = [ { options.a = lib.mkOption { type = lib.types.anything; }; config.a = { x.e = 1; }; } { config.a.x.d = 2; } ]; }).config    
-{
-  a = {
-    x = {
-      d = 2;
-      e = 1;
-    };
-  };
-}
-```
-
-even `anything` would be more acceptable here, but `unspecified` is definitely incorrect.
+once that change is made I'm very unlikely to make big changes to the module anymore, fixes etc of course but at this point this is the state of the module that I want to be in nixpkgs already, any more changes can be new PR's
+declaritive config is working, the service is reliable and consistent with applied settings and I havent encounted any major issues while using it for months now.

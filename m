@@ -1,17 +1,15 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remove CUDA 11?
-Date: Sun, 06 Apr 2025 20:01:12 +0000
-Message-ID: <396522.c2781618898@nixpkgs.nixlore.dev>
-In-Reply-To: <396522@nixpkgs.nixlore.dev>
-References: <396522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python312Packages.mkdocs-simple-blog: init at 0.2.0
+Date: Sun, 06 Apr 2025 20:03:07 +0000
+Message-ID: <396255.c2781620563@nixpkgs.nixlore.dev>
+In-Reply-To: <396255@nixpkgs.nixlore.dev>
+References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396522#issuecomment-2781618898
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255#issuecomment-2781620563
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The warning was added in #342112 with the understanding that the required GCC releases would be unavailable.
-
-@emilazy is it still the plan to drop GCC releases prior to 12? My understanding was that decision was based on GCC 15 being available — does it look like GCC 11 lives a bit longer?
+FYI: `Mkdocs-simple-blog init at 0.1.0` is still wrong. Please read the contributing guide and have a look at pretty much 99% of all the pull requests in this project to give you some inspiration on how to properly write it.

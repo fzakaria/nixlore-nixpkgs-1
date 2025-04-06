@@ -1,25 +1,26 @@
-From: "kachick" <kachick@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] .devcontainer: apply nixfmt-rfc-style on save
-Date: Sun, 06 Apr 2025 16:10:16 +0000
-Message-ID: <396583.c2781493710@nixpkgs.nixlore.dev>
-In-Reply-To: <396583@nixpkgs.nixlore.dev>
-References: <396583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pocket-casts: 0.9.0 -> 0.10.2
+Date: Sun, 06 Apr 2025 16:11:11 +0000
+Message-ID: <396575.c2781494053@nixpkgs.nixlore.dev>
+In-Reply-To: <396575@nixpkgs.nixlore.dev>
+References: <396575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396583#issuecomment-2781493710
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396575#issuecomment-2781494053
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
->You could also change the nixd,nixfmt-unstable above that to nixd,nixfmt-rfc-style, I think. Trying your fix now.
+## `nixpkgs-review` result
 
-Initially I though the same thing, however simple replacement didn't work on my env.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-My worked patch for that
+Command: `nixpkgs-review pr 396575`
 
-```diff
--      "packages": "nixd,nixfmt-unstable",
-+      "packages": "nixpkgs.nixd,nixpkgs.nixfmt-rfc-style",
-+      "useAttributePath": true,
-```
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- pocket-casts

@@ -1,47 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python313Packages.sqlalchemy-utc: init at 0.14.0, python313Packages.python-obfuscator: init at 0.0.2
-Date: Sun, 06 Apr 2025 08:43:46 +0000
-Message-ID: <396514@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python313Packages.sqlalchemy-utc: init at 0.14.0
+Date: Sun, 06 Apr 2025 08:43:47 +0000
+Message-ID: <396514.patch.e432bbec1e69@nixpkgs.nixlore.dev>
+In-Reply-To: <396514@nixpkgs.nixlore.dev>
+References: <396514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396514
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396514/commits/e432bbec1e693b56e76b8cb218fe1ff79022414f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requirements for `empire`.
+SQLAlchemy type to store aware datetime values
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/spoqa/sqlalchemy-utc
 ---
+ .../python-modules/sqlalchemy-utc/default.nix | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sqlalchemy-utc/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396514
-base-commit: 6c3eb3bc7b65d1a4a01fe7eeac593e4799d29ecb
+diff --git a/pkgs/development/python-modules/sqlalchemy-utc/default.nix b/pkgs/development/python-modules/sqlalchemy-utc/default.nix
+new file mode 100644
+index 000000000000..041bf1104336
+--- /dev/null
++++ b/pkgs/development/python-modules/sqlalchemy-utc/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  setuptools,
++  sqlalchemy,
++}:
++
++buildPythonPackage rec {
++  pname = "sqlalchemy-utc";
++  version = "0.14.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "spoqa";
++    repo = "sqlalchemy-utc";
++    tag = version;
++    hash = "sha256-ZtUuwUDgd/ngOQoWu8IgOldTbTGoFbv5Y0Hyha1KTrE=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ sqlalchemy ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "sqlalchemy_utc" ];
++
++  disabledTests = [
++    # ArgumentError
++    "test_utcnow_timezone"
++  ];
++
++  meta = {
++    description = "SQLAlchemy type to store aware datetime values";
++    homepage = "https://github.com/spoqa/sqlalchemy-utc";
++    changelog = "https://github.com/spoqa/sqlalchemy-utc/blob/${src.tag}/CHANGES.rst";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0b82934d8f7d..f90da81df219 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -16337,6 +16337,8 @@ self: super: with self; {
+ 
+   sqlalchemy-mixins = callPackage ../development/python-modules/sqlalchemy-mixins { };
+ 
++  sqlalchemy-utc = callPackage ../development/python-modules/sqlalchemy-utc { };
++
+   sqlalchemy-utils = callPackage ../development/python-modules/sqlalchemy-utils { };
+ 
+   sqlalchemy-views = callPackage ../development/python-modules/sqlalchemy-views { };

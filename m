@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oh-my-zsh: 2025-03-11 -> 2025-04-03
-Date: Sun, 06 Apr 2025 15:11:45 +0000
-Message-ID: <392753.merged.1743952305@nixpkgs.nixlore.dev>
-In-Reply-To: <392753@nixpkgs.nixlore.dev>
-References: <392753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yabasic: 2.91.1 -> 2.91.2
+Date: Sun, 06 Apr 2025 15:12:19 +0000
+Message-ID: <392931.merged.1743952339@nixpkgs.nixlore.dev>
+In-Reply-To: <392931@nixpkgs.nixlore.dev>
+References: <392931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392753
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392931
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cef834ab033b99d3dbdc4297157cc83cb6ba1833.
+Merged into master as b75af83b1f229e587030f9e3a1f6a3dce059c81f.

@@ -1,17 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "rennsax" <rennsax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hours: init at 0.5.0
-Date: Sun, 06 Apr 2025 12:58:36 +0000
-Message-ID: <396527.r2745137418@nixpkgs.nixlore.dev>
-In-Reply-To: <396527@nixpkgs.nixlore.dev>
-References: <396527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "double-entry-generator: 2.7.1 -> 2.8.0"
+Date: Sun, 06 Apr 2025 12:59:23 +0000
+Message-ID: <396550.c2781411706@nixpkgs.nixlore.dev>
+In-Reply-To: <396550@nixpkgs.nixlore.dev>
+References: <396550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396527#pullrequestreview-2745137418
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396550#issuecomment-2781411706
+X-GitHub-Login: rennsax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+I believe that the upstream should not delete a release that has been published for two days, though we still have to bear the consequences :(

@@ -1,30 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] mailman: pin to django 4.2
-Date: Sun, 06 Apr 2025 16:07:36 +0000
-Message-ID: <396590.patch.1b3d5b91c260@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] python3Packages.django-rest-registration: fix build
+Date: Sun, 06 Apr 2025 16:07:37 +0000
+Message-ID: <396590.patch.ce41ef26fa6b@nixpkgs.nixlore.dev>
 In-Reply-To: <396590@nixpkgs.nixlore.dev>
 References: <396590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396590/commits/1b3d5b91c2608da9272679bb9223ebaa2f2fe30a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396590/commits/ce41ef26fa6b4dfb7590dc7cb41cbd80ab2a0be2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Wrong jwt dependency broke a test. Accelerate the otherwise slow tests
+with xdist and clean up and reannotate failing tests.
 ---
- pkgs/servers/mail/mailman/python.nix | 1 +
- 1 file changed, 1 insertion(+)
+ .../django-rest-registration/default.nix               | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/servers/mail/mailman/python.nix b/pkgs/servers/mail/mailman/python.nix
-index f99f5a9bc825..c8fd7159f717 100644
---- a/pkgs/servers/mail/mailman/python.nix
-+++ b/pkgs/servers/mail/mailman/python.nix
-@@ -26,6 +26,7 @@ lib.fix (
-             [1] 72a14ea563a3f5bf85db659349a533fe75a8b0ce
-             [2] f931bc81d63f5cfda55ac73d754c87b3fd63b291
-           */
-+          # https://gitlab.com/mailman/hyperkitty/-/merge_requests/681
-           django = super.django_4;
+diff --git a/pkgs/development/python-modules/django-rest-registration/default.nix b/pkgs/development/python-modules/django-rest-registration/default.nix
+index 695da5c5470c..bd3f7ff6e52c 100644
+--- a/pkgs/development/python-modules/django-rest-registration/default.nix
++++ b/pkgs/development/python-modules/django-rest-registration/default.nix
+@@ -5,9 +5,10 @@
+   djangorestframework,
+   fetchFromGitHub,
+   pytest-django,
++  pytest-xdist,
+   pytestCheckHook,
+   pythonOlder,
+-  jwt,
++  pyjwt,
+   setuptools,
+ }:
  
-           django-allauth = super.django-allauth.overrideAttrs (
+@@ -35,16 +36,15 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     pytestCheckHook
+     pytest-django
+-    jwt
++    pytest-xdist
++    pyjwt
+   ];
+ 
+   pythonImportsCheck = [ "rest_registration" ];
+ 
+   disabledTests = [
+-    # This test fails on Python 3.10
++    # Failed: DID NOT RAISE <class 'rest_registration.utils.html.MLStripperParseFailed'>
+     "test_convert_html_to_text_fails"
+-    # This test is broken and was removed after 0.7.3. Remove this line once version > 0.7.3
+-    "test_coreapi_autoschema_success"
+   ];
+ 
+   meta = {

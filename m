@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prometheus-solaredge-exporter: init at 0.1.5
-Date: Sun, 06 Apr 2025 07:45:09 +0000
-Message-ID: <395123.merged.1743925509@nixpkgs.nixlore.dev>
-In-Reply-To: <395123@nixpkgs.nixlore.dev>
-References: <395123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.docx2txt: 0.8 -> 0.9
+Date: Sun, 06 Apr 2025 08:17:08 +0000
+Message-ID: <395208.merged.1743927428@nixpkgs.nixlore.dev>
+In-Reply-To: <395208@nixpkgs.nixlore.dev>
+References: <395208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395208
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59e663d00c2ab3cac67182eb24a1e9a6e2ab3e3a.
+Merged into master as ef83478bf51ca45735cd16bfcbb57eedfd5a1090.

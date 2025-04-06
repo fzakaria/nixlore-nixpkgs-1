@@ -1,84 +1,32 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioesphomeapi: 29.4.0 -> 29.9.0
+Subject: [PATCH 2/2] .devcontainer: clarify the formatter is nixfmt-rfc-style
 Date: Sun, 06 Apr 2025 15:13:06 +0000
-Message-ID: <396579.c2781470940@nixpkgs.nixlore.dev>
-In-Reply-To: <396579@nixpkgs.nixlore.dev>
-References: <396579@nixpkgs.nixlore.dev>
+Message-ID: <396583.patch.1a7bf6808cfc@nixpkgs.nixlore.dev>
+In-Reply-To: <396583@nixpkgs.nixlore.dev>
+References: <396583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396579#issuecomment-2781470940
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396583/commits/1a7bf6808cfcfc99b0253a387f11b7b5be80b539
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396579`
-
 ---
-### `x86_64-linux`
+ .devcontainer/devcontainer.json | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.esphome
-
-  :white_check_mark: 55 packages built:
-
-- esphome
-- esphome.dist
-- home-assistant-component-tests.acaia
-- home-assistant-component-tests.airthings_ble
-- home-assistant-component-tests.aranet
-- home-assistant-component-tests.bluemaestro
-- home-assistant-component-tests.bluetooth_adapters
-- home-assistant-component-tests.bluetooth_le_tracker
-- home-assistant-component-tests.bthome
-- home-assistant-component-tests.dormakaba_dkey
-- home-assistant-component-tests.eq3btsmart
-- home-assistant-component-tests.eufylife_ble
-- home-assistant-component-tests.fjaraskupan
-- home-assistant-component-tests.gardena_bluetooth
-- home-assistant-component-tests.govee_ble
-- home-assistant-component-tests.homekit_controller
-- home-assistant-component-tests.husqvarna_automower_ble
-- home-assistant-component-tests.ibeacon
-- home-assistant-component-tests.idasen_desk
-- home-assistant-component-tests.improv_ble
-- home-assistant-component-tests.inkbird
-- home-assistant-component-tests.iron_os
-- home-assistant-component-tests.kegtron
-- home-assistant-component-tests.keymitt_ble
-- home-assistant-component-tests.lamarzocco
-- home-assistant-component-tests.ld2410_ble
-- home-assistant-component-tests.leaone
-- home-assistant-component-tests.led_ble
-- home-assistant-component-tests.melnor
-- home-assistant-component-tests.moat
-- home-assistant-component-tests.mopeka
-- home-assistant-component-tests.motionblinds_ble
-- home-assistant-component-tests.oralb
-- home-assistant-component-tests.private_ble_device
-- home-assistant-component-tests.qingping
-- home-assistant-component-tests.rapt_ble
-- home-assistant-component-tests.ruuvitag_ble
-- home-assistant-component-tests.sensirion_ble
-- home-assistant-component-tests.sensorpro
-- home-assistant-component-tests.sensorpush
-- home-assistant-component-tests.snooz
-- home-assistant-component-tests.switchbot
-- home-assistant-component-tests.thermobeacon
-- home-assistant-component-tests.thermopro
-- home-assistant-component-tests.tilt_ble
-- home-assistant-component-tests.xiaomi_ble
-- home-assistant-component-tests.yalexs_ble
-- python312Packages.aioesphomeapi
-- python312Packages.aioesphomeapi.dist
-- python312Packages.bleak-esphome
-- python312Packages.bleak-esphome.dist
-- python313Packages.aioesphomeapi
-- python313Packages.aioesphomeapi.dist
-- python313Packages.bleak-esphome
-- python313Packages.bleak-esphome.dist
+diff --git a/.devcontainer/devcontainer.json b/.devcontainer/devcontainer.json
+index 7bf32902a87a..e9c1c3ed60c3 100644
+--- a/.devcontainer/devcontainer.json
++++ b/.devcontainer/devcontainer.json
+@@ -5,7 +5,8 @@
+     "ghcr.io/devcontainers/features/nix:1": {
+       // fails in the devcontainer sandbox, enable sandbox via config instead
+       "multiUser": false,
+-      "packages": "nixd,nixfmt-unstable",
++      "packages": "nixpkgs.nixd,nixpkgs.nixfmt-rfc-style",
++      "useAttributePath": true,
+       "extraNixConfig": "experimental-features = nix-command flakes,sandbox = true"
+     }
+   },

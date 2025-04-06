@@ -1,17 +1,40 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "eyJhb" <eyJhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] dwarf-fortress: purge minor versions, add autoupdate, and fix audio
-Date: Sun, 06 Apr 2025 10:04:55 +0000
-Message-ID: <356659.c2781342365@nixpkgs.nixlore.dev>
-In-Reply-To: <356659@nixpkgs.nixlore.dev>
-References: <356659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minecraft-server: add ops option
+Date: Sun, 06 Apr 2025 10:25:59 +0000
+Message-ID: <356797.c2781351229@nixpkgs.nixlore.dev>
+In-Reply-To: <356797@nixpkgs.nixlore.dev>
+References: <356797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356659#issuecomment-2781342365
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356797#issuecomment-2781351229
+X-GitHub-Login: eyJhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Autoupdate actually works now for this package set. I've tried a new strategy for this one that marks certain attributes as "expensive" (notably, output hashes and GH API queries) and recomputes them only if there's not a value for them in the previous lockfile.
+It doesn't make sense to not add the ability to change the level of the op as well. E.g. this is what I have in a local module I use.
 
-I'm hoping to eventually adopt this strategy for other multi-version package sets like androidenv, since Google's repositories provide conflicting metadata that we may be able to resolve with some one-time expensive operations on the auto updater.
+```nix
+  opOpts = { name, config, ... }: {
+    options = {
+      name = mkOption {
+        type = types.str;
+        default = name;
+        description = "name of the use to give op, defaults to the attribute name.";
+      };
+      level = mkOption {
+        type = types.enum [ 1 2 3 4 ];
+        description = "op-level to give the user";
+      };
+      uuid = mkOption {
+        type = types.str;
+        description = "the uuid4 of the user added";
+      };
+      bypassesPlayerLimit = mkOption {
+        type = types.bool;
+        default = false;
+        description = "sets the bypassesplayerlimit";
+      };
+    };
+  };
+```

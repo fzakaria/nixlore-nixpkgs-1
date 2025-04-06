@@ -1,30 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python312Packages.mkdocs-simple-blog: init at 0.2.0
-Date: Sun, 06 Apr 2025 20:42:59 +0000
-Message-ID: <396255.rc2030265503@nixpkgs.nixlore.dev>
-In-Reply-To: <396255.patch.f1fc556927e7@nixpkgs.nixlore.dev>
-References: <396255@nixpkgs.nixlore.dev> <396255.patch.f1fc556927e7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs-macport: 29.1 -> 29.4
+Date: Sun, 06 Apr 2025 20:43:09 +0000
+Message-ID: <396416.r2745268669@nixpkgs.nixlore.dev>
+In-Reply-To: <396416@nixpkgs.nixlore.dev>
+References: <396416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255#discussion_r2030265503
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396416#pullrequestreview-2745268669
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +  # Since there are no tests in the repository, we can disable the test phase
-> +  # but still check that the module can be imported
-> +  doCheck = false;
-> +
-> +  pythonImportsCheck = [ "mkdocs_simple_blog" ];
-> +
-> +  meta = {
-> +    description = "A simple blog generator plugin for MkDocs";
+The overall diff looks good!
 
-```suggestion
-    description = "Simple blog generator plugin for MkDocs";
-```
-https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
+However, I think how to organize these two commits can be improved.  Currently, there are changes and indent errors done in the first commit and reverted in the second commit.  This should be fixed.
+
+I also think it is much better to put the `emacs: allow specifying meta in sources` as the first commit.

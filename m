@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: picolibc
-Date: Tue, 01 Apr 2025 19:38:08 +0000
-Message-ID: <368022.c2770502152@nixpkgs.nixlore.dev>
-In-Reply-To: <368022@nixpkgs.nixlore.dev>
-References: <368022@nixpkgs.nixlore.dev>
+Subject: Re: [Tracking] OneAPI Packages
+Date: Sun, 06 Apr 2025 21:58:08 +0000
+Message-ID: <367722.c2781691794@nixpkgs.nixlore.dev>
+In-Reply-To: <367722@nixpkgs.nixlore.dev>
+References: <367722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/368022#issuecomment-2770502152
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367722#issuecomment-2781691794
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have a working derivation. I'll have a PR up soon for it.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/whisper-cpp-intel-igpu-working-container-2-nix-transition/62748/2

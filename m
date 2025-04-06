@@ -1,42 +1,86 @@
 From: "JuliusFreudenberger" <julius+git@jfreudenberger.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] teleport_16: 16.4.17 -> 16.4.18
-Date: Sun, 06 Apr 2025 15:57:11 +0000
-Message-ID: <396588.patch.f8203ae0298c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] teleport_17: 17.3.3 -> 17.4.0
+Date: Sun, 06 Apr 2025 15:57:12 +0000
+Message-ID: <396588.patch.fe5f529c0290@nixpkgs.nixlore.dev>
 In-Reply-To: <396588@nixpkgs.nixlore.dev>
 References: <396588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396588/commits/f8203ae0298c5f7c5a13241e5f7f5ea06849b75f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396588/commits/fe5f529c0290a6a737059baadfff90295ef40171
 X-GitHub-Login: JuliusFreudenberger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/gravitational/teleport/releases/tag/v16.4.18
-Diff: https://github.com/gravitational/teleport/compare/v16.4.17...v16.4.18
-(cherry picked from commit 85530321076743c2fb8b194c4fb3492788322c68)
+Changelog: https://github.com/gravitational/teleport/releases/tag/v17.3.4 https://github.com/gravitational/teleport/releases/tag/v17.4.0
+Diff: https://github.com/gravitational/teleport/compare/v17.3.3...v17.4.0
+(cherry picked from commit 277cac41256020ba79775909d9150918ab696d63)
 ---
- pkgs/servers/teleport/16/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/servers/teleport/17/default.nix | 10 +++++-----
+ pkgs/servers/teleport/generic.nix    | 19 ++++++++++++++-----
+ 2 files changed, 19 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/servers/teleport/16/default.nix b/pkgs/servers/teleport/16/default.nix
-index 1709afb68821..68ba3fe9de1f 100644
---- a/pkgs/servers/teleport/16/default.nix
-+++ b/pkgs/servers/teleport/16/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/servers/teleport/17/default.nix b/pkgs/servers/teleport/17/default.nix
+index 20c78bf0dead..b9ddbff587bd 100644
+--- a/pkgs/servers/teleport/17/default.nix
++++ b/pkgs/servers/teleport/17/default.nix
+@@ -2,10 +2,10 @@
  import ../generic.nix (
    args
    // {
--    version = "16.4.17";
--    hash = "sha256-NLWISsh0zoTn849VK5YL2zxp7zuu7xFqLdbP/cPeNFc=";
--    vendorHash = "sha256-OoGx3ae69NCY6OFs/Ez4Lc8NVcgxl4bRoicFAVHicdQ=";
--    pnpmHash = "sha256-OpCUYn69UNs6cplM74oNO4hQ5wiYBbjqGN3bJfbrsqk=";
--    cargoHash = "sha256-oavJSszi6uWfUIzD+wRZL3wAFgmPvFwGeNHZexOlup4=";
-+    version = "16.4.18";
-+    hash = "sha256-DpbRfWVsfGpIANs6LMtIPtgsCEt5UMoNBpqelMQF+7s=";
-+    vendorHash = "sha256-H7EIt9HImdjSQMCv0Jr4mx3woMA6ZSR7KMpQbKvggZU=";
-+    pnpmHash = "sha256-LHdX7Vo4neaN+SNrh/De3n/0mR6ZgGvJzNKcxOOHpZA=";
-+    cargoHash = "sha256-NASNBk4QVoqe2cz4l94aXo6pUtF8Qxwb61XRI/ErjTs=";
+-    version = "17.3.3";
+-    hash = "sha256-COvVkZN0ekuFEeCmFChHRiGS6ILtYAG4VM98DOKnnFc=";
+-    vendorHash = "sha256-JO7wDDQLK9NE8OZla0VT/EKMV6YvdImoJWZPten42Z8=";
+-    pnpmHash = "sha256-74hX508HQDEx6iWe1LHALBL8xwwgeDXGHog5RHFBud8=";
+-    cargoHash = "sha256-FiPfeDnb/FTemE1ZO2Ydg2KUjNmw7U3SCNu6cOqalOM=";
++    version = "17.4.0";
++    hash = "sha256-O/JMv757DcO7x8Lh5cMeoa1GPvtQETxUlW2meMSSoM0=";
++    vendorHash = "sha256-C2YpZr9baUUE3pPHXNCIppujYQkioC9DWzSqeigmzmE=";
++    pnpmHash = "sha256-Hh4R+mkJJp9CR4NHw+VFzLPxb7e9T1BQkey0in2t934=";
++    cargoHash = "sha256-0PT9y56V/WHo3M5TcpVWBuHcQMZ0w2L4rEuXuTvVNFU=";
+   }
+ )
+diff --git a/pkgs/servers/teleport/generic.nix b/pkgs/servers/teleport/generic.nix
+index 1e177ba2c856..45d4e519cf33 100644
+--- a/pkgs/servers/teleport/generic.nix
++++ b/pkgs/servers/teleport/generic.nix
+@@ -15,6 +15,7 @@
+   openssl,
+   pkg-config,
+   pnpm_9,
++  pnpm_10,
+   rustc,
+   Security,
+   stdenv,
+@@ -91,10 +92,16 @@ let
  
-     # wasm-bindgen-cli version must match the version of wasm-bindgen in Cargo.lock
-     wasm-bindgen-cli = wasm-bindgen-cli.override {
+     pnpmDeps =
+       if pnpmHash != null then
+-        pnpm_9.fetchDeps {
+-          inherit src pname version;
+-          hash = pnpmHash;
+-        }
++        if lib.versionAtLeast version "17" then
++          pnpm_10.fetchDeps {
++            inherit src pname version;
++            hash = pnpmHash;
++          }
++        else
++          pnpm_9.fetchDeps {
++            inherit src pname version;
++            hash = pnpmHash;
++          }
+       else
+         null;
+ 
+@@ -111,7 +118,9 @@ let
+         wasm-pack
+       ]
+       ++ (
+-        if lib.versionAtLeast version "16" then
++        if lib.versionAtLeast version "17" then
++          [ pnpm_10.configHook ]
++        else if lib.versionAtLeast version "16" then
+           [ pnpm_9.configHook ]
+         else
+           [

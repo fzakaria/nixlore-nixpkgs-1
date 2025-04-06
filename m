@@ -1,17 +1,15 @@
-From: "wlcx" <wlcx@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openterface-qt: 0.2.0 -> 0.3.1, generate language files via lrelease
-Date: Sat, 05 Apr 2025 21:37:55 +0000
-Message-ID: <396022.r2744990769@nixpkgs.nixlore.dev>
-In-Reply-To: <396022@nixpkgs.nixlore.dev>
-References: <396022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firefox: build in hydra
+Date: Sun, 06 Apr 2025 00:25:36 +0000
+Message-ID: <396026.c2781147924@nixpkgs.nixlore.dev>
+In-Reply-To: <396026@nixpkgs.nixlore.dev>
+References: <396026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396022#pullrequestreview-2744990769
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396026#issuecomment-2781147924
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wlcx <wlcx@users.noreply.github.com>
+Looks like `nixpkgs-review` already builds it anyway, so I misread the intent here. Then no need for hydra.

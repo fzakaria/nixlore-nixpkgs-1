@@ -1,43 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] typos: 1.30.3 -> 1.31.1
-Date: Sun, 06 Apr 2025 10:23:22 +0000
-Message-ID: <396526.patch.82a82febaa8a@nixpkgs.nixlore.dev>
-In-Reply-To: <396526@nixpkgs.nixlore.dev>
-References: <396526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] sigil: wrap qt app properly and move to by-name
+Date: Sun, 06 Apr 2025 10:23:30 +0000
+Message-ID: <396355.c2781350293@nixpkgs.nixlore.dev>
+In-Reply-To: <396355@nixpkgs.nixlore.dev>
+References: <396355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396526/commits/82a82febaa8aa4c633daf762ddcd0457d41d7f6a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396355#issuecomment-2781350293
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ty/typos/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ty/typos/package.nix b/pkgs/by-name/ty/typos/package.nix
-index f485e6f20147..36d5d600d48b 100644
---- a/pkgs/by-name/ty/typos/package.nix
-+++ b/pkgs/by-name/ty/typos/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "typos";
--  version = "1.30.3";
-+  version = "1.31.1";
- 
-   src = fetchFromGitHub {
-     owner = "crate-ci";
-     repo = "typos";
-     tag = "v${version}";
--    hash = "sha256-Yzt5O24+Nkxvoim6BlaPzVQ3gSKrmPO/725dxzQ9XXk=";
-+    hash = "sha256-Q/nanx+R7JJpDiSkHM0eYHRFiXFR+VZG7mKoUMglcT4=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-9+LFyrKy8Hv13Tu8Ko5PpdcSPh3sgGHWvixYT0km1Rs=";
-+  cargoHash = "sha256-nKsn7Odce2/ftkPxYT/bAcMTS6DowSjKepBBGrCvkPY=";
- 
-   passthru.updateScript = nix-update-script { };
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396355`
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- sigil

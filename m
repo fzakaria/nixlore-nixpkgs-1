@@ -1,22 +1,24 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pkgs/gale: can't use it
-Date: Sun, 06 Apr 2025 16:59:22 +0000
-Message-ID: <396148.c2781512190@nixpkgs.nixlore.dev>
-In-Reply-To: <396148@nixpkgs.nixlore.dev>
-References: <396148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [backport release-24.11] pgadmin: 8.12 -> 9.2
+Date: Sun, 06 Apr 2025 17:03:05 +0000
+Message-ID: <396379.c2781513627@nixpkgs.nixlore.dev>
+In-Reply-To: <396379@nixpkgs.nixlore.dev>
+References: <396379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396148#issuecomment-2781512190
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396379#issuecomment-2781513627
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's say someone uses a normal debian system and has Steam installed on it via the non-nix method.
+> Please do the following when manually backporting changes:
+> 
+>     * cherry-pick with `-x`, which will put the commit reference in the new commit message and allow the "check cherry-picks" job to work.
+> 
+> 
+> This is also documented: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#manually-backporting-changes
 
-They want to check out `gale`, but the debian package doesn't exist or is outdated: so they use nixpkgs instead.
-Not sure why using or not using flakes is relevant...
+Thanks for the pointer. This does not cleanly apply here IMHO, since for pgadmin 9.2 to work, other commits would have to be cherry-picked, too and contaminate the backport (dec961382c44dce1aa70d15431ce468cf681fb76 and cb8f1fa80b7e5aa9da8554e61e8a5c30d5bfd195) 
 
-In any case: I personally would not like `steam` to be part of the default closure of `gale`, because it is unfree, so it wouldn't get built by hydra.
-
-Sadly, if we add a `defaultSteamExePath ? null` argument to the `.override` interface, if you override the path you would need to rebuild `gale`, which pretty slow.
+If you still think I should use  `cherry-pick -x` strategy for all those commits for this pr, let me know

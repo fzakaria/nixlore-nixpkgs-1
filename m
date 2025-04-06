@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qsynth: 1.0.2 -> 1.0.3
-Date: Sun, 06 Apr 2025 16:50:43 +0000
-Message-ID: <393875.merged.1743958243@nixpkgs.nixlore.dev>
-In-Reply-To: <393875@nixpkgs.nixlore.dev>
-References: <393875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] waydroid: 1.4.3 -> 1.5.1
+Date: Sun, 06 Apr 2025 16:50:56 +0000
+Message-ID: <393886.merged.1743958256@nixpkgs.nixlore.dev>
+In-Reply-To: <393886@nixpkgs.nixlore.dev>
+References: <393886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393886
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5182f3905e7cb31c04d2fa33f7ad2afc6e9ef0e.
+Merged into master as 155a0b02d87269d04a5aaa3053e7c5654fa85c71.

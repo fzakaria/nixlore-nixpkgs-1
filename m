@@ -1,17 +1,29 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dozenal: drop
-Date: Sun, 06 Apr 2025 21:12:06 +0000
-Message-ID: <394478.r2745277684@nixpkgs.nixlore.dev>
-In-Reply-To: <394478@nixpkgs.nixlore.dev>
-References: <394478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipe-viewer: 0.5.4 -> 0.5.5
+Date: Sun, 06 Apr 2025 21:21:23 +0000
+Message-ID: <394418.c2781674528@nixpkgs.nixlore.dev>
+In-Reply-To: <394418@nixpkgs.nixlore.dev>
+References: <394418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394478#pullrequestreview-2745277684
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394418#issuecomment-2781674528
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394418`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- pipe-viewer
+- pipe-viewer.devdoc

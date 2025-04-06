@@ -1,8 +1,8 @@
 From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mastodon: 4.3.6 -> 4.3.7
-Date: Sun, 06 Apr 2025 22:22:45 +0000
-Message-ID: <396557.closed.1743978165@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 22:22:49 +0000
+Message-ID: <396557.reopened.1743978169@nixpkgs.nixlore.dev>
 In-Reply-To: <396557@nixpkgs.nixlore.dev>
 References: <396557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

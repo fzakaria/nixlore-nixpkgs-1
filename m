@@ -1,24 +1,19 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] wafHook: run waf without explicit python interpreter
-Date: Sun, 06 Apr 2025 21:37:31 +0000
-Message-ID: <396641.c2781684970@nixpkgs.nixlore.dev>
-In-Reply-To: <396641@nixpkgs.nixlore.dev>
-References: <396641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] flexoptix-app: update hash for udev rules
+Date: Sun, 06 Apr 2025 21:38:24 +0000
+Message-ID: <396656.r2745283160@nixpkgs.nixlore.dev>
+In-Reply-To: <396656@nixpkgs.nixlore.dev>
+References: <396656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396641#issuecomment-2781684970
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396656#pullrequestreview-2745283160
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 396641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
+LGTM. Without this the package is currently not usable because builds aren't successful.
 
-- ldb
-- ldb.dev (ldb.dev.dev)
-- pflask
-- talloc
-- tdb
-- tevent
+Reviewed-by: herbetom <herbetom@users.noreply.github.com>

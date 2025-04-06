@@ -1,17 +1,35 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hours: init at 0.5.0
-Date: Sun, 06 Apr 2025 21:20:16 +0000
-Message-ID: <396527.r2745279842@nixpkgs.nixlore.dev>
-In-Reply-To: <396527@nixpkgs.nixlore.dev>
-References: <396527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lgogdownloader: disable GUI by default and enable build on darwin
+Date: Sun, 06 Apr 2025 21:23:39 +0000
+Message-ID: <396299.c2781675402@nixpkgs.nixlore.dev>
+In-Reply-To: <396299@nixpkgs.nixlore.dev>
+References: <396299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396527#pullrequestreview-2745279842
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396299#issuecomment-2781675402
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 396299`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14296719280
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- lgogdownloader
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- lgogdownloader

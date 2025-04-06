@@ -1,49 +1,34 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpfr: disable `trivialautovarinit` hardening flag
-Date: Sun, 06 Apr 2025 11:14:19 +0000
-Message-ID: <396533@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpfr: disable trivialautovarinit hardening flag
+Date: Sun, 06 Apr 2025 11:14:20 +0000
+Message-ID: <396533.patch.9a2cd0e2882c@nixpkgs.nixlore.dev>
+In-Reply-To: <396533@nixpkgs.nixlore.dev>
+References: <396533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396533/commits/9a2cd0e2882ccc4c0e1f282c405509b13b0c6ded
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without this, `mpfr` in the `pkgsExtraHardening` packageset fails some tests on clang stdenvs - in a way that suggests that something somewhere (I *hope* just the test code itself) is using an uninitialized stack variable.
-
-I've observed this on macos 12 x86_64 & linux x86_64 (`pkgsLLVM.pkgsExtraHardening.mpfr`). Didn't observe it on aarch64-linux, but I'm not convinced there isn't a similar problem beneath the surface there.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mp/mpfr/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396533
-base-commit: bafe87f1f8cb981bc0cb80c416ff1995ddcf00fa
+diff --git a/pkgs/by-name/mp/mpfr/package.nix b/pkgs/by-name/mp/mpfr/package.nix
+index 79de1ab9de90..a1049dc40947 100644
+--- a/pkgs/by-name/mp/mpfr/package.nix
++++ b/pkgs/by-name/mp/mpfr/package.nix
+@@ -38,6 +38,11 @@ stdenv.mkDerivation rec {
+   # mpfr.h requires gmp.h
+   propagatedBuildInputs = [ gmp ];
+ 
++  hardeningDisable = [
++    # causes tests tset_ld & tsprintf to fail
++    "trivialautovarinit"
++  ];
++
+   configureFlags =
+     lib.optional stdenv.hostPlatform.isSunOS "--disable-thread-safe"
+     ++ lib.optional stdenv.hostPlatform.is64bit "--with-pic"

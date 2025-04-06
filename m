@@ -1,53 +1,31 @@
-From: "Tanya" <tanyaarora1866@gmail.com>
+From: "Yaya" <github@uwu.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] pocket-casts: 0.9.0 -> 0.10.2
-Date: Sun, 06 Apr 2025 15:01:19 +0000
-Message-ID: <396575.patch.5d42ece5d628@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] pocket-casts: Bump Electron from 33 to 34
+Date: Sun, 06 Apr 2025 15:01:20 +0000
+Message-ID: <396575.patch.c67999ea45fa@nixpkgs.nixlore.dev>
 In-Reply-To: <396575@nixpkgs.nixlore.dev>
 References: <396575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396575/commits/5d42ece5d628069ddf7bfe85cce5f4ccc626856d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396575/commits/c67999ea45fa474d2772442f791dfda39b7018e1
 X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/pocket-casts/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/po/pocket-casts/package.nix b/pkgs/by-name/po/pocket-casts/package.nix
-index 7ff8546875e5..d467f95e8efd 100644
---- a/pkgs/by-name/po/pocket-casts/package.nix
-+++ b/pkgs/by-name/po/pocket-casts/package.nix
-@@ -10,16 +10,16 @@
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ab5698e8162..c854a52e71d4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2690,7 +2690,7 @@ with pkgs;
+   patool = with python3Packages; toPythonApplication patool;
  
- buildNpmPackage rec {
-   pname = "pocket-casts";
--  version = "0.9.0";
-+  version = "0.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "felicianotech";
-     repo = "pocket-casts-desktop-app";
-     rev = "v${version}";
--    hash = "sha256-5xn2uAjqIyWKQAruHLyho72HCYpbxyWlcTQ3LXXZy6M=";
-+    hash = "sha256-qXwLnAp8GxOBnPy5uM/Y4dKlALRLo9Hs2p8/WSJcAyE=";
+   pocket-casts = callPackage ../by-name/po/pocket-casts/package.nix {
+-    electron = electron_33;
++    electron = electron_34;
    };
  
--  npmDepsHash = "sha256-nfTn2rs0XGraebI0rKlTECccc7KpRXf/+qOjj/5GPAw=";
-+  npmDepsHash = "sha256-HU+jfp+Rmw78wTSA0m9Q6EW6+bw84+MEnnSaPnKqqIo=";
- 
-   env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
-@@ -44,8 +44,8 @@ buildNpmPackage rec {
-   ];
- 
-   postInstall = ''
--    install -Dm644 $out/lib/node_modules/pocket-casts/icon.png $out/share/pixmaps/pocket-casts.png
--    install -Dm644 $out/lib/node_modules/pocket-casts/icon-x360.png $out/share/pixmaps/pocket-casts-x360.png
-+    install -Dm444 $out/lib/node_modules/pocket-casts/img/icon-x512.png $out/share/icons/hicolor/512x512/apps/pocket-casts.png
-+    install -Dm444 $out/lib/node_modules/pocket-casts/img/icon-x360.png $out/share/icons/hicolor/360x360/apps/pocket-casts.png
- 
-     makeWrapper ${electron}/bin/electron $out/bin/pocket-casts \
-       --add-flags $out/lib/node_modules/pocket-casts/main.js
+   pueue = darwin.apple_sdk_11_0.callPackage ../applications/misc/pueue {

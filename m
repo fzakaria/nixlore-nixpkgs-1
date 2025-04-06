@@ -1,27 +1,23 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Nvtop 3.2.0
-Date: Sun, 06 Apr 2025 20:57:42 +0000
-Message-ID: <395432.c2781664577@nixpkgs.nixlore.dev>
-In-Reply-To: <395432@nixpkgs.nixlore.dev>
-References: <395432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] picolibc: init at 1.8.9
+Date: Sun, 06 Apr 2025 21:02:41 +0000
+Message-ID: <395318.c2781666805@nixpkgs.nixlore.dev>
+In-Reply-To: <395318@nixpkgs.nixlore.dev>
+References: <395318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395432#issuecomment-2781664577
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395318#issuecomment-2781666805
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I like the idea, would be cool if picolibc could be used just like any other libc in nixpkgs (with `isNone` platforms)
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> Get this hooked up so it can be used as a libc
 
-Command: `nixpkgs-review pr 395432`
+FYI you will probably run into libc++ (or probably libstdc++ too, I only tried llvm) expecting features that picolibc cannot provide (e.g. a clock).
 
----
-### `aarch64-darwin`
+You might find it useful to look at my PR attempting to address this, and the discussions there: https://github.com/NixOS/nixpkgs/pull/352629
 
-  :white_check_mark: 2 packages built:
-
-- gclient2nix
-- nvtopPackages.full (nvtopPackages.apple)
+(Unfortunately I don't have the time to work on it right now, feel free to cannibalize parts of it if they are useful and you are working on a more comprehensive solution.)

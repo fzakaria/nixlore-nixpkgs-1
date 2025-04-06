@@ -1,38 +1,34 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: =?utf-8?q?Vladim=C3=ADr_=C4=8Cun=C3=A1t?= <v@cunat.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libcbor: fix cmake build on case-insensitive FS (on darwin)
-Date: Sun, 06 Apr 2025 21:54:28 +0000
-Message-ID: <396662.patch.380c21f03569@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libcbor: avoid rebuilding on linux for now
+Date: Sun, 06 Apr 2025 21:54:29 +0000
+Message-ID: <396662.patch.bf0caab6202b@nixpkgs.nixlore.dev>
 In-Reply-To: <396662@nixpkgs.nixlore.dev>
 References: <396662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396662/commits/380c21f03569fcea36ab2864b02d60cce8b7470d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396662/commits/bf0caab6202b8095eb1717e360487f1a3305a8b9
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The tarball already contains a `BUILD` file (not directory), which makes
-the cmake configure implementation to fail when creating the `build`
-directory. This is happening because for some file systems (e.g. on
-darwin), file names that differ only in case are considered duplicate.
-
-Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
+CI says
+> Rebuild: linux 15669, darwin 415
 ---
- pkgs/by-name/li/libcbor/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/li/libcbor/package.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/li/libcbor/package.nix b/pkgs/by-name/li/libcbor/package.nix
-index a5e1585e8489..6ac40aa1f480 100644
+index 6ac40aa1f480..a38b9cafac55 100644
 --- a/pkgs/by-name/li/libcbor/package.nix
 +++ b/pkgs/by-name/li/libcbor/package.nix
-@@ -35,6 +35,9 @@ stdenv.mkDerivation (finalAttrs: {
-     cmocka # cmake expects cmocka module
+@@ -36,7 +36,8 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-+  # BUILD file already exists in the source
-+  cmakeBuildDir = "build.dir";
-+
+   # BUILD file already exists in the source
+-  cmakeBuildDir = "build.dir";
++  # TODO: make unconditional on staging.
++  cmakeBuildDir = if stdenv.isDarwin then "build.dir" else null;
+ 
    cmakeFlags =
      lib.optional finalAttrs.finalPackage.doCheck "-DWITH_TESTS=ON"
-     ++ lib.optional (!stdenv.hostPlatform.isStatic) "-DBUILD_SHARED_LIBS=ON";

@@ -1,13 +1,13 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] check-meta: add a teams attribute
-Date: Sun, 06 Apr 2025 05:01:16 +0000
-Message-ID: <394797.rc2030038830@nixpkgs.nixlore.dev>
-In-Reply-To: <394797.patch.e2b2bc4033e3@nixpkgs.nixlore.dev>
-References: <394797@nixpkgs.nixlore.dev> <394797.patch.e2b2bc4033e3@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 05:04:04 +0000
+Message-ID: <394797.rc2030039160@nixpkgs.nixlore.dev>
+In-Reply-To: <394797.rc2030038830@nixpkgs.nixlore.dev>
+References: <394797@nixpkgs.nixlore.dev> <394797.rc2030038830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394797#discussion_r2030038830
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394797#discussion_r2030039160
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,7 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +A list of the teams of this Nix expression. Teams are defined in [`nixpkgs/maintainers/team-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix).
 
-```suggestion
-A list of the teams of this Nix expression. Teams are defined in [`nixpkgs/maintainers/team-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix), and can be defined in a package with `meta.teams = with lib.teams; [ team1 team2 ]`.
-```
-Similar example to `maintainers` above.
+Done, CI should also be fixed too.

@@ -1,27 +1,33 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] selinux-refpolicy: init 2.20250213
-Date: Sun, 06 Apr 2025 13:33:08 +0000
-Message-ID: <396155.rc2030153975@nixpkgs.nixlore.dev>
-In-Reply-To: <396155.rc2030102221@nixpkgs.nixlore.dev>
-References: <396155@nixpkgs.nixlore.dev> <396155.rc2030102221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wakapi: 2.13.1 -> 2.13.2
+Date: Sun, 06 Apr 2025 13:40:37 +0000
+Message-ID: <396554.r2745147923@nixpkgs.nixlore.dev>
+In-Reply-To: <396554@nixpkgs.nixlore.dev>
+References: <396554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396155#discussion_r2030153975
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396554#pullrequestreview-2745147923
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/selinux-refpolicy/package.nix b/pkgs/by-name/se/selinux-refpolicy/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "selinux-refpolicy";
-> +  version = "2.20250213";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "SELinuxProject";
-> +    repo = "refpolicy";
-> +    tag = "RELEASE_${lib.versions.major finalAttrs.version}_${lib.versions.minor finalAttrs.version}";
+Approved.
 
-I'm aware but I think it's not necessary for this, this is simpler. If it had 3 components, I think it'd make sense but it'll always be 2 (`[major].[yyyymodd]`).
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396554`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- wakapi
+
+---
+Tests pass too :D
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

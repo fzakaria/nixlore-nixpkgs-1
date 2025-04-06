@@ -1,34 +1,30 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_09/14]_u-config:_add_mvs_as_co=E2=80=90maintainer?=
-Date: Sun, 06 Apr 2025 18:23:12 +0000
-Message-ID: <396618.patch.6ea7980112a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] u-config: add marcin-serwin as a maintainer
+Date: Sun, 06 Apr 2025 18:23:13 +0000
+Message-ID: <396618.patch.55b47dd1c34f@nixpkgs.nixlore.dev>
 In-Reply-To: <396618@nixpkgs.nixlore.dev>
 References: <396618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618/commits/6ea7980112a9a57ca56f55b617d6129a9ea6d562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618/commits/55b47dd1c34f82c561129218773fa12c8a506ec5
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/u-/u-config/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/u-/u-config/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/by-name/u-/u-config/package.nix b/pkgs/by-name/u-/u-config/package.nix
-index 1e10abf3a4a8..710480e34185 100644
+index 710480e34185..7efd4c79fb60 100644
 --- a/pkgs/by-name/u-/u-config/package.nix
 +++ b/pkgs/by-name/u-/u-config/package.nix
-@@ -133,7 +133,10 @@ stdenv.mkDerivation (
-       description = "Smaller, simpler, portable pkg-config clone";
-       homepage = "https://github.com/skeeto/u-config";
+@@ -135,6 +135,7 @@ stdenv.mkDerivation (
        license = lib.licenses.unlicense;
--      maintainers = with lib.maintainers; [ sigmanificient ];
-+      maintainers = with lib.maintainers; [
-+        sigmanificient
-+        mvs
-+      ];
+       maintainers = with lib.maintainers; [
+         sigmanificient
++        marcin-serwin
+         mvs
+       ];
        platforms = lib.platforms.all;
-       mainProgram = "pkg-config";
-     };

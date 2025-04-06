@@ -1,83 +1,49 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/14] u-config-unwrapped: 0.33.3 -> 0.34.0
-Date: Sun, 06 Apr 2025 18:23:17 +0000
-Message-ID: <396618.patch.2eb1e8a66d78@nixpkgs.nixlore.dev>
-In-Reply-To: <396618@nixpkgs.nixlore.dev>
-References: <396618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zelbar: init at 1.2.0
+Date: Sun, 06 Apr 2025 18:23:36 +0000
+Message-ID: <396619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618/commits/2eb1e8a66d7883703f33ab0e4f357154143ccda8
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396619
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/u-/u-config-unwrapped/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+Closes #390312.
 
-diff --git a/pkgs/by-name/u-/u-config-unwrapped/package.nix b/pkgs/by-name/u-/u-config-unwrapped/package.nix
-index 580e7e0b9adf..f2e2e80c9975 100644
---- a/pkgs/by-name/u-/u-config-unwrapped/package.nix
-+++ b/pkgs/by-name/u-/u-config-unwrapped/package.nix
-@@ -26,12 +26,12 @@ stdenv.mkDerivation (
-           else if isLinux && isx86_64 then
-             "linux_amd64"
-           else if isMinGW then
--            "win32"
-+            "windows"
-           else
--            lib.warn "unsupported system ${system} for libc‐free version, falling back to generic" "generic"
-+            lib.warn "unsupported system ${system} for libc‐free version, falling back to posix" "posix"
-         )
-       else
--        "generic";
-+        "posix";
- 
-     cppflags = lib.mapAttrsToList (name: value: "-D${name}=\"${value}\"") {
-       # set these to empty strings as there are no central directories for
-@@ -74,7 +74,7 @@ stdenv.mkDerivation (
-   in
-   {
-     pname = "u-config";
--    version = "0.33.3";
-+    version = "0.34.0";
- 
-     outputs = [
-       "out"
-@@ -84,7 +84,7 @@ stdenv.mkDerivation (
-     # fetch using fetchurl to permit use during bootstrap
-     src = fetchurl {
-       url = "https://github.com/skeeto/u-config/releases/download/v${finalAttrs.version}/u-config-${finalAttrs.version}.tar.gz";
--      hash = "sha256-wtSGgU99/UJ06Ww5+tmorhBx70It+cvfp2EO8fCH9ew=";
-+      hash = "sha256-xt+8G5SI5f3UpJmjxfe5aMfYkTUvm+dUyQq56qgFrj4=";
-     };
- 
-     # provides memset and memcpy for libc‐free versions
-@@ -116,7 +116,7 @@ stdenv.mkDerivation (
-     buildPhase = ''
-       runHook preBuild
- 
--      $CC -o ${binary} ${escapeShellArgs cppflags} ${escapeShellArgs cflags} ${platform}_main.c ${escapeShellArgs libs}
-+      $CC -o ${binary} ${escapeShellArgs cppflags} ${escapeShellArgs cflags} main_${platform}.c ${escapeShellArgs libs}
- 
-       runHook postBuild
-     '';
-@@ -124,7 +124,7 @@ stdenv.mkDerivation (
-     checkPhase = ''
-       runHook preCheck
- 
--      $CC -o tests${exe} ${escapeShellArgs cppflags} test_main.c
-+      $CC -o tests${exe} ${escapeShellArgs cppflags} main_test.c
-       ./tests${exe}
- 
-       runHook postCheck
-@@ -159,7 +159,7 @@ stdenv.mkDerivation (
-         mvs
-       ];
- 
--      platforms = lib.platforms.all;
-+      platforms = with lib.platforms; unix ++ windows;
-       mainProgram = "pkg-config";
-     };
-   }
+Draft currently - I've submitted my changes to update zelbar to zig 0.14 upstream, so waiting for a response. The derivation currently uses my fork, so can still be tested.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396619
+base-commit: ada53860e6a13d1e27f15d78b01da6e3f382ee96

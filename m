@@ -1,29 +1,19 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/26] nixos/auto-upgrade: introduce the concept of desync, for often-failing packages
-Date: Fri, 04 Apr 2025 20:01:29 +0000
-Message-ID: <385143.rc2029366283@nixpkgs.nixlore.dev>
-In-Reply-To: <385143.rc2027534674@nixpkgs.nixlore.dev>
-References: <385143@nixpkgs.nixlore.dev> <385143.rc2027534674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] navidrome: create music folder with systemd.tmpfiles
+Date: Sun, 06 Apr 2025 04:39:16 +0000
+Message-ID: <385295.r2745036214@nixpkgs.nixlore.dev>
+In-Reply-To: <385295@nixpkgs.nixlore.dev>
+References: <385295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385143#discussion_r2029366283
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385295#pullrequestreview-2745036214
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/tasks/auto-upgrade.nix b/nixos/modules/tasks/auto-upgrade.nix
-> @@ -174,6 +253,251 @@ in
-> [...]
-> +                  pkgs = config.pkgsFor desync.path;
-> +
-> +                  desyncUpgradeScript = pkgs.runCommand "nixos-desync-${name}" { } ''
-> +                    #!/bin/sh
-> +                    set -euo pipefail
-> +
-> +                    # Force dependencies on `requireBuilds`
-> +                    # ${lib.concatStringsSep " " (config.requireBuilds (config.pkgsFor (config.defaultPath)))}
+Approved.
 
-> One day... one day we'll have [a $ operator](https://github.com/NixOS/nix/issues/1845).
+Seems good to me! Simple enough change that won't break existing setups and ensures all tests pass.
 
-We are at least [getting](https://github.com/NixOS/rfcs/pull/148) a `|>` pipe operator :tada:
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

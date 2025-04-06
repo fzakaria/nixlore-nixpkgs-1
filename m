@@ -1,27 +1,27 @@
 From: "iamanaws" <78835633+Iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] kuyen-icons: init at 2.0
-Date: Sun, 06 Apr 2025 19:29:55 +0000
-Message-ID: <396633.patch.8b5ee78f1940@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] antu-icons: init at 2.0
+Date: Sun, 06 Apr 2025 19:29:56 +0000
+Message-ID: <396633.patch.f2a46eaf24a4@nixpkgs.nixlore.dev>
 In-Reply-To: <396633@nixpkgs.nixlore.dev>
 References: <396633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396633/commits/8b5ee78f19401c975fa110362596e0564dfd61a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396633/commits/f2a46eaf24a41c9abfa2acdfe98c846ef3c38e36
 X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ku/kuyen-icons/package.nix | 40 +++++++++++++++++++++++++
+ pkgs/by-name/an/antu-icons/package.nix | 40 ++++++++++++++++++++++++++
  1 file changed, 40 insertions(+)
- create mode 100644 pkgs/by-name/ku/kuyen-icons/package.nix
+ create mode 100644 pkgs/by-name/an/antu-icons/package.nix
 
-diff --git a/pkgs/by-name/ku/kuyen-icons/package.nix b/pkgs/by-name/ku/kuyen-icons/package.nix
+diff --git a/pkgs/by-name/an/antu-icons/package.nix b/pkgs/by-name/an/antu-icons/package.nix
 new file mode 100644
-index 000000000000..9b753777d182
+index 000000000000..acf835f6c84e
 --- /dev/null
-+++ b/pkgs/by-name/ku/kuyen-icons/package.nix
++++ b/pkgs/by-name/an/antu-icons/package.nix
 @@ -0,0 +1,40 @@
 +{
 +  lib,
@@ -31,14 +31,14 @@ index 000000000000..9b753777d182
 +}:
 +
 +stdenvNoCC.mkDerivation {
-+  pname = "kuyen-icons";
-+  version = "2.0"; # https://www.opendesktop.org/p/1290492/
++  pname = "antu-icons";
++  version = "2.0"; # https://www.opendesktop.org/p/1188266/
 +
 +  src = fetchFromGitLab {
 +    owner = "froodo_alexis";
-+    repo = "kuyen-icons";
-+    rev = "7d4fdecf7121ae6077e5d22501a13ba5eb54a9f6";
-+    hash = "sha256-28AAcjg8f0FWwbYeYOMX5OJX2eYL6/a3dgu1HlkW2ZU=";
++    repo = "Antu-icons";
++    rev = "a12a9e559b59c8ded47531e299a5516718ef9a28";
++    hash = "sha256-CLcr+X/b0moVEBV0O/dzCDq4w5G2+KRLUBdqKm0eAKA=";
 +  };
 +
 +  propagatedBuildInputs = [ hicolor-icon-theme ];
@@ -47,17 +47,17 @@ index 000000000000..9b753777d182
 +
 +  installPhase = ''
 +    runHook preInstall
-+    mkdir -p $out/share/icons/kuyen-icons
-+    cp -r * $out/share/icons/kuyen-icons
++    mkdir -p $out/share/icons/antu-icons
++    cp -r * $out/share/icons/antu-icons
 +
 +    # Remove broken symlinks
-+    find $out/share/icons/kuyen-icons -xtype l -delete
++    find $out/share/icons/antu-icons -xtype l -delete
 +    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "Colourful flat theme designed for Plasma desktop";
-+    homepage = "https://gitlab.com/froodo_alexis/kuyen-icons";
++    description = "Smooth icon theme designed for Plasma Desktop";
++    homepage = "https://gitlab.com/froodo_alexis/Antu-icons";
 +    license = lib.licenses.cc-by-nc-sa-30;
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ iamanaws ];

@@ -1,15 +1,29 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixops_unstablePlugins: put removed packages behind allowAliases
-Date: Sun, 06 Apr 2025 22:15:15 +0000
-Message-ID: <395786.c2781698200@nixpkgs.nixlore.dev>
-In-Reply-To: <395786@nixpkgs.nixlore.dev>
-References: <395786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-runner: Add main program, version check hook, and Nix update script. Fix Darwin builds.
+Date: Sun, 06 Apr 2025 22:23:00 +0000
+Message-ID: <395906.rc2030287834@nixpkgs.nixlore.dev>
+In-Reply-To: <395906.rc2030283632@nixpkgs.nixlore.dev>
+References: <395906@nixpkgs.nixlore.dev> <395906.rc2030283632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395786#issuecomment-2781698200
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395906#discussion_r2030287834
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+> diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+> @@ -57,24 +49,45 @@ buildGoModule rec {
+> [...]
+> +      "-X ${ldflagsPackageVariablePrefix}.VERSION=${version}"
+> +      "-X ${ldflagsPackageVariablePrefix}.REVISION=${src.tag}"
+> +    ];
+>  
+>    preCheck = ''
+>      # Make the tests pass outside of GitLab CI
+>      export CI=0
+>    '';
+
+Oh it might be `__darwinAllowLocalNetworking` instead.
+
+https://github.com/NixOS/nix/pull/11270

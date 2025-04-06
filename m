@@ -1,25 +1,20 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] pkgs/top-level/config.nix: add selinux support
-Date: Sun, 06 Apr 2025 07:24:59 +0000
-Message-ID: <396168.c2781282362@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 07:30:12 +0000
+Message-ID: <396168.c2781284044@nixpkgs.nixlore.dev>
 In-Reply-To: <396168@nixpkgs.nixlore.dev>
 References: <396168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396168#issuecomment-2781282362
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396168#issuecomment-2781284044
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > I'd prefer if this would sit in a downstream branch until at least we have something working.
-> 
-> Yeah, that's sort of what's going on until things hit upstream.
-> 
-> > All these global options in there are enabling support for something that's tested somehow, and this is not.
-> 
-> At least for systemd, it is tested. I can test these more once I have more progress on this.
+There will be a NixOS test once these two land:
 
-There's neither a NixOS test, not documentation on how to test it manually. It's even unclear if this simply bricks existing NixOS machines if they enable the option and switch to a new configuration. Hence the request to do some more development before reconsidering merging this.
+- #396177 
+- #396155 
 
-I'm not saying this shouldn't land at some point, but there's no pressure to land it *now* (it won't be too hard to rebase things in the meantime if there are changes in nixpkgs, and you don't need unconditional changes in basic packages causing a lot of rebuilds yet either).
+I don't want to rush pushing this out either which is why things are split out into multiple PR's. So far, from my own VM testing, I haven't ran into any issues. Once there's declarative policy generation then I think we can answer the question of how does SELinux affect people's machines.

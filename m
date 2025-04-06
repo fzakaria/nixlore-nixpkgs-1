@@ -1,27 +1,34 @@
-From: "qvalentin" <qvalentin@users.noreply.github.com>
+From: "andresilva" <andresilva@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
-Date: Sun, 06 Apr 2025 11:34:46 +0000
-Message-ID: <394621.rc2030124438@nixpkgs.nixlore.dev>
-In-Reply-To: <394621.patch.a97b339de864@nixpkgs.nixlore.dev>
-References: <394621@nixpkgs.nixlore.dev> <394621.patch.a97b339de864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/plymouth: plymouth-switch-root-initramfs run on stage2 systemd
+Date: Sun, 06 Apr 2025 11:38:19 +0000
+Message-ID: <395008.c2781378692@nixpkgs.nixlore.dev>
+In-Reply-To: <395008@nixpkgs.nixlore.dev>
+References: <395008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#discussion_r2030124438
-X-GitHub-Login: qvalentin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395008#issuecomment-2781378692
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/spliit.nix b/nixos/modules/services/web-apps/spliit.nix
-> @@ -0,0 +1,177 @@
-> [...]
-> +  pkgs,
-> +  ...
-> +}:
-> +let
-> +  cfg = config.services.spliit;
-> +in
-> +{
-> +  options.services.spliit = with lib; {
+Are you using flakes in your config? If you are then you can add another input to your flake.nix:
 
-TODO: Docs
+```
+nixpkgs-plymouth.url = "github:andresilva/nixpkgs/andre/fix-plymouth-shutdown-initramfs";
+```
+
+Then you need to add this to your configuration:
+
+```
+{ nixpkgs-plymouth, .. }:
+
+{
+  disabledModules = [ "system/boot/plymouth.nix" ];
+  imports = [
+    "${nixpkgs-plymouth}/nixos/modules/system/boot/plymouth.nix"
+  ];
+}
+```
+
+This should use the updated module from my branch. I haven't tested this though, you might need to fix some things.

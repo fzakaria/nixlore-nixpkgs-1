@@ -1,26 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hours: init at 0.5.0
-Date: Sun, 06 Apr 2025 14:27:02 +0000
-Message-ID: <396527.rc2030167797@nixpkgs.nixlore.dev>
-In-Reply-To: <396527.rc2030162950@nixpkgs.nixlore.dev>
-References: <396527@nixpkgs.nixlore.dev> <396527.rc2030162950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: add `nostrictaliasing` hardening flag support
+Date: Sun, 06 Apr 2025 14:38:37 +0000
+Message-ID: <396541.r2745162134@nixpkgs.nixlore.dev>
+In-Reply-To: <396541@nixpkgs.nixlore.dev>
+References: <396541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396527#discussion_r2030167797
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396541#pullrequestreview-2745162134
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/hours/package.nix b/pkgs/by-name/ho/hours/package.nix
-> @@ -0,0 +1,31 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +}:
-> +
-> +buildGoModule rec {
+Approved.
 
-As far as I know, no.
+I read the docs, this sounds like a fantastic thing to enable by default for real C/C++ codebases
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

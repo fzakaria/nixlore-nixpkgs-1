@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "luna-spirito" <luna-spirito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kismet: 2023-07-R1 -> 2023-07-R2
-Date: Sun, 06 Apr 2025 10:47:13 +0000
-Message-ID: <395367.c2781358909@nixpkgs.nixlore.dev>
-In-Reply-To: <395367@nixpkgs.nixlore.dev>
-References: <395367@nixpkgs.nixlore.dev>
+Subject: Re: Audio no longer working after update
+Date: Sun, 06 Apr 2025 10:58:14 +0000
+Message-ID: <395383.c2781363117@nixpkgs.nixlore.dev>
+In-Reply-To: <395383@nixpkgs.nixlore.dev>
+References: <395383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395367#issuecomment-2781358909
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395383#issuecomment-2781363117
+X-GitHub-Login: luna-spirito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #396529
+I also started having problems with audio (cracking) at some point, but I can't track down why. Maybe that's because of an update, can't be sure.
+
+EDIT: Isn't this a kernel issue by any chance?

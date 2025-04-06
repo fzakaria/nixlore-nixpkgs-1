@@ -1,25 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: add zizmor check and configuration
-Date: Sun, 06 Apr 2025 10:43:19 +0000
-Message-ID: <396451.rc2030111682@nixpkgs.nixlore.dev>
-In-Reply-To: <396451.rc2030111266@nixpkgs.nixlore.dev>
-References: <396451@nixpkgs.nixlore.dev> <396451.rc2030111266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] build haskell-language-server for ghc912
+Date: Sun, 06 Apr 2025 10:44:43 +0000
+Message-ID: <396423.c2781357889@nixpkgs.nixlore.dev>
+In-Reply-To: <396423@nixpkgs.nixlore.dev>
+References: <396423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2030111682
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396423#issuecomment-2781357889
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/zizmor.yml b/.github/workflows/zizmor.yml
-> @@ -0,0 +1,33 @@
-> +name: GitHub Actions Security Analysis with zizmor 🌈
-> +
-> +on:
-> +  push:
-> +    branches: ["master", "release-**", "staging-**"]
-> +  pull_request:
-> +    branches: ["master", "release-**", "staging-**"]
+Important thing is some kind of prefix: e.g.
 
-Because it's not really actionable if it fails in an unrelated pull request that doesn't touch the CI configuration and also saves us some compute resources.
+haskell.packages.ghc912.haskell-language-server: Fix various dependencies.

@@ -1,13 +1,13 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: add back missing libGL and libX11 for packages depending on SDL2
-Date: Sun, 06 Apr 2025 19:09:33 +0000
-Message-ID: <396612.c2781576530@nixpkgs.nixlore.dev>
-In-Reply-To: <396612@nixpkgs.nixlore.dev>
-References: <396612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jujutsu: remove unused `zstd` dependency
+Date: Sun, 06 Apr 2025 19:10:00 +0000
+Message-ID: <396615.c2781576736@nixpkgs.nixlore.dev>
+In-Reply-To: <396615@nixpkgs.nixlore.dev>
+References: <396615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396612#issuecomment-2781576530
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396615#issuecomment-2781576736
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,31 +16,44 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 396612`
+Command: `nixpkgs-review pr 396615`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- ctags-lsp
+- jj-fzf
+- jujutsu
+- lazyjj
 
 ---
 ### `aarch64-linux`
 
-  :fast_forward: 3 packages marked as broken and skipped:
+  :white_check_mark: 4 packages built:
 
-- syncterm
-- warsow
-- warsow-engine
+- ctags-lsp
+- jj-fzf
+- jujutsu
+- lazyjj
 
-  :white_check_mark: 15 packages built:
+---
+### `x86_64-darwin`
 
-- bugdom
-- cataclysm-dda
-- cataclysm-dda-git
-- cro-mag-rally
-- endless-sky
-- inochi-creator
-- inochi-session
-- jazz2
-- nanosaur2
-- neverball
-- q2pro
-- vdrift-bin
-- vivictpp
-- vkquake
-- vpv
+  :white_check_mark: 4 packages built:
+
+- ctags-lsp
+- jj-fzf
+- jujutsu
+- lazyjj
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- ctags-lsp
+- jj-fzf
+- jujutsu
+- lazyjj

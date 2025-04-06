@@ -1,27 +1,27 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.langgraph*: fix `updateScript`, upgrade to latest
-Date: Sun, 06 Apr 2025 19:22:49 +0000
-Message-ID: <396103.rc2030237835@nixpkgs.nixlore.dev>
-In-Reply-To: <396103.rc2029990054@nixpkgs.nixlore.dev>
-References: <396103@nixpkgs.nixlore.dev> <396103.rc2029990054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sun, 06 Apr 2025 19:25:01 +0000
+Message-ID: <396271.rc2030238406@nixpkgs.nixlore.dev>
+In-Reply-To: <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev> <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396103#discussion_r2030237835
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#discussion_r2030238406
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langgraph-prebuilt/default.nix b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
-> @@ -0,0 +1,104 @@
+> diff --git a/pkgs/by-name/fr/freedownloadmanager/package.nix b/pkgs/by-name/fr/freedownloadmanager/package.nix
+> @@ -0,0 +1,116 @@
 > [...]
-> +  pytest-mock,
-> +  pytestCheckHook,
+> +  installPhase = ''
+> +    runHook preInstall
 > +
-> +  # passthru
-> +  nix-update-script,
-> +}:
-> +# langgraph-prebuilt isn't meant to be a standalone package but is bundled into langgraph at build time.
-> +# It exists so the langgraph team can iterate on it without having to rebuild langgraph.
+> +    mkdir -p $out/bin $out/opt $out/share/applications $out/share/pixmaps
+> +
+> +    cp -r opt/freedownloadmanager $out/opt/
+> +
+> +    if [ -d usr/share/applications ]; then
 
-@NickCao have you had a chance to look at this?
+I don't think it's nessecary to use an if here as cp errors out if it doesn't exist.

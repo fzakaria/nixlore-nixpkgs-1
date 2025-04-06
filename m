@@ -1,27 +1,19 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "benbot" <benbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] lib.packagesFromDirectoryRecursive: use explicit recursion, support nested scopes
-Date: Thu, 03 Apr 2025 13:53:44 +0000
-Message-ID: <359984.rc2027053411@nixpkgs.nixlore.dev>
-In-Reply-To: <359984.rc2001178033@nixpkgs.nixlore.dev>
-References: <359984@nixpkgs.nixlore.dev> <359984.rc2001178033@nixpkgs.nixlore.dev>
+Subject: Re: ALVR: Steam crash or pitch black view in headset (nixpkgs stable branch)
+Date: Sun, 06 Apr 2025 22:26:42 +0000
+Message-ID: <359680.c2781702240@nixpkgs.nixlore.dev>
+In-Reply-To: <359680@nixpkgs.nixlore.dev>
+References: <359680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/359984#discussion_r2027053411
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/359680#issuecomment-2781702240
+X-GitHub-Login: benbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/filesystem.nix b/lib/filesystem.nix
-> @@ -372,46 +369,59 @@ in
-> [...]
-> +          } else throw ''
-> +            lib.filesystem.packagesFromDirectoryRecursive: Unsupported file type ${type} at path ${toString path}
-> +          ''
-> +        ) (builtins.readDir directory);
-> +    in
->      {
->        callPackage,
-> +      newScope ? throw "lib.packagesFromDirectoryRecursive: newScope wasn't passed in args",
+if it helps at all, on unstable, it looks like 20.11.1 works, ~but 20.13 doesn't~
 
-@nbraud looking at the code now, I think my suggestion doesn't make any sense as this throw is never triggered? The way I understand it, if now newScope is passed we will not use nested scopes, so there is no point of providing a default for newScope.
+~I notice that if i try launching 20.11.1 it fails because it can't find libva (unless i add it to LD_LIBRARY_PATH, in which case it works perfect)~
+
+~but 20.13 does not complain. Maybe something changed with regards to libva on newer alvr versions~

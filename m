@@ -1,15 +1,17 @@
-From: "mou" <mou@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: jetbrains.plugins.addPlugins
-Date: Sun, 06 Apr 2025 17:30:37 +0000
-Message-ID: <394070.c2781523870@nixpkgs.nixlore.dev>
-In-Reply-To: <394070@nixpkgs.nixlore.dev>
-References: <394070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.kubernetes-validate: 0.31.0 -> 0.32.0
+Date: Sun, 06 Apr 2025 18:08:01 +0000
+Message-ID: <394163.r2745207331@nixpkgs.nixlore.dev>
+In-Reply-To: <394163@nixpkgs.nixlore.dev>
+References: <394163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394070#issuecomment-2781523870
-X-GitHub-Login: mou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394163#pullrequestreview-2745207331
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@JuliusFreudenberger thank you for your dedication, and wish you all the best in this bug hunt ;)
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

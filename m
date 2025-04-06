@@ -1,48 +1,80 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] python3Packages.pylint-django: 2.6.1 -> 2.6.1-unstable-2025-11-09
-Date: Sun, 06 Apr 2025 16:07:39 +0000
-Message-ID: <396590.patch.794e77e0966f@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] python3Packages.pyscaffoldext-django: relax django, modernize, cleanup
+Date: Sun, 06 Apr 2025 16:07:40 +0000
+Message-ID: <396590.patch.3793aae7bd3f@nixpkgs.nixlore.dev>
 In-Reply-To: <396590@nixpkgs.nixlore.dev>
 References: <396590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396590/commits/794e77e0966fa9b8addc4612472e68898e43373f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396590/commits/3793aae7bd3f8cfbe2bf40dfb3fcb8eeba197040
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fast-forward for Django 5.2 support.
 ---
- .../development/python-modules/pylint-django/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../pyscaffoldext-django/default.nix          | 32 ++++++-------------
+ 1 file changed, 9 insertions(+), 23 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylint-django/default.nix b/pkgs/development/python-modules/pylint-django/default.nix
-index 01aa04f0817a..f18ca729a808 100644
---- a/pkgs/development/python-modules/pylint-django/default.nix
-+++ b/pkgs/development/python-modules/pylint-django/default.nix
-@@ -9,21 +9,18 @@
-   poetry-core,
-   pylint-plugin-utils,
-   pytestCheckHook,
--  pythonOlder,
+diff --git a/pkgs/development/python-modules/pyscaffoldext-django/default.nix b/pkgs/development/python-modules/pyscaffoldext-django/default.nix
+index e0e9ca4cf69f..b86594b4e8f1 100644
+--- a/pkgs/development/python-modules/pyscaffoldext-django/default.nix
++++ b/pkgs/development/python-modules/pyscaffoldext-django/default.nix
+@@ -2,18 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
++
++  # build-system
+   setuptools,
+   setuptools-scm,
+-  wheel,
++
++  # dependencies
+   django,
+   pyscaffold,
+-  configupdater,
+-  pre-commit,
+-  pytest,
+-  pytest-cov,
+-  pytest-xdist,
+-  tox,
+-  virtualenv,
  }:
  
  buildPythonPackage rec {
-   pname = "pylint-django";
--  version = "2.6.1";
-+  version = "2.6.1-unstable-2025-11-09";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
--
-   src = fetchFromGitHub {
-     owner = "PyCQA";
-     repo = "pylint-django";
--    tag = "v${version}";
--    hash = "sha256-9b0Sbo6E036UmUmP/CVPrS9cxxKtkMMZtqJsI53g4sU=";
-+    rev = "e40d785abbf26af0738c14247fb4ac0aa7265b24";
-+    hash = "sha256-INQSQjubcwQwspaxevXQOF92L2K9WRLMLYsP18Ffhos=";
+@@ -26,29 +22,19 @@ buildPythonPackage rec {
+     hash = "sha256-5yzF3VK/9VlCSrRsRJWX4arr9n34G2R6O5A51jTpLhg=";
    };
  
-   build-system = [ poetry-core ];
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     setuptools-scm
+-    wheel
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     django
+     pyscaffold
+   ];
+ 
+-  optional-dependencies = {
+-    testing = [
+-      configupdater
+-      pre-commit
+-      pytest
+-      pytest-cov
+-      pytest-xdist
+-      setuptools-scm
+-      tox
+-      virtualenv
+-    ];
+-  };
++  pythonRelaxDeps = [ "django" ];
++
++  doCheck = false; # tests require git checkout
+ 
+   pythonImportsCheck = [ "pyscaffoldext.django" ];
+ 

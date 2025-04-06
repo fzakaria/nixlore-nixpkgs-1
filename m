@@ -1,32 +1,17 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "TessyJames28" <TessyJames28@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discordchatexporter-cli: 2.43.3 -> 2.44.2
-Date: Sun, 06 Apr 2025 04:30:42 +0000
-Message-ID: <393566.r2745035387@nixpkgs.nixlore.dev>
-In-Reply-To: <393566@nixpkgs.nixlore.dev>
-References: <393566@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: libvlc (plugins.dat)
+Date: Sun, 06 Apr 2025 07:36:25 +0000
+Message-ID: <393651.c2781286378@nixpkgs.nixlore.dev>
+In-Reply-To: <393651@nixpkgs.nixlore.dev>
+References: <393651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393566#pullrequestreview-2745035387
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393651#issuecomment-2781286378
+X-GitHub-Login: TessyJames28
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hello @alois31, have you tried to sort the plugins generated during the build. That is instead of sorting it directly on the source code, leave the code to run and generate the plugin during build. Then sort the generated plugins (the *.so file) and pass the sorted file to the plugin.dat to ensure a consistent file ordering. That way, we can avoid the segmentation fault error. I don't know if that makes sense.
 
-Basic functionality works for me
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 393566`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- discordchatexporter-cli
-
-Reviewed-by: Coca162 <Coca162@users.noreply.github.com>
+I will try and implement that on by end and see the result. However, for some reason, my modification doesn't reflect on my build. Even when I work on arandr. I didn't see any changes. @raboof implemented the patch on his end and confirmed that it worked whereas nothing was showing on mine. But will see what I can get though.

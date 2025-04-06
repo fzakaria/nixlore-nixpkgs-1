@@ -1,24 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "usertam" <usertam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] check-meta: add a teams attribute
-Date: Sun, 06 Apr 2025 05:04:04 +0000
-Message-ID: <394797.rc2030039160@nixpkgs.nixlore.dev>
-In-Reply-To: <394797.rc2030038830@nixpkgs.nixlore.dev>
-References: <394797@nixpkgs.nixlore.dev> <394797.rc2030038830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapnik: 4.0.5 -> 4.0.7
+Date: Sun, 06 Apr 2025 05:48:24 +0000
+Message-ID: <394681.r2745044642@nixpkgs.nixlore.dev>
+In-Reply-To: <394681@nixpkgs.nixlore.dev>
+References: <394681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394797#discussion_r2030039160
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394681#pullrequestreview-2745044642
+X-GitHub-Login: usertam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/stdenv/meta.chapter.md b/doc/stdenv/meta.chapter.md
-> @@ -91,6 +91,10 @@ For details, see [Source provenance](#sec-meta-sourceProvenance).
->  
->  A list of the maintainers of this Nix expression. Maintainers are defined in [`nixpkgs/maintainers/maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix). There is no restriction to becoming a maintainer, just add yourself to that list in a separate commit titled “maintainers: add alice” in the same pull request, and reference maintainers with `maintainers = with lib.maintainers; [ alice bob ]`.
->  
-> +### `teams` {#var-meta-teams}
-> +
-> +A list of the teams of this Nix expression. Teams are defined in [`nixpkgs/maintainers/team-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/team-list.nix).
+Approved.
 
-Done, CI should also be fixed too.
+LGTM! Thanks.
+
+Reviewed-by: usertam <usertam@users.noreply.github.com>

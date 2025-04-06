@@ -1,26 +1,47 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hours: init at 0.5.0
-Date: Sun, 06 Apr 2025 15:02:49 +0000
-Message-ID: <396527.rc2030176984@nixpkgs.nixlore.dev>
-In-Reply-To: <396527.rc2030162950@nixpkgs.nixlore.dev>
-References: <396527@nixpkgs.nixlore.dev> <396527.rc2030162950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] bird-lg: 1.3.5 -> 1.3.8
+Date: Sun, 06 Apr 2025 15:17:43 +0000
+Message-ID: <396505.c2781472838@nixpkgs.nixlore.dev>
+In-Reply-To: <396505@nixpkgs.nixlore.dev>
+References: <396505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396527#discussion_r2030176984
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396505#issuecomment-2781472838
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ho/hours/package.nix b/pkgs/by-name/ho/hours/package.nix
-> @@ -0,0 +1,31 @@
-> +{
-> +  lib,
-> +  buildGoModule,
-> +  fetchFromGitHub,
-> +  nix-update-script,
-> +}:
-> +
-> +buildGoModule rec {
+## `nixpkgs-review` result
 
-Okay then.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396505`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bird-lg
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bird-lg
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- bird-lg
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- bird-lg

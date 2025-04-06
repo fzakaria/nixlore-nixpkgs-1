@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "qvalentin" <qvalentin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imgproxy: 3.27.2 -> 3.28.0
-Date: Sun, 06 Apr 2025 16:15:32 +0000
-Message-ID: <395054.merged.1743956132@nixpkgs.nixlore.dev>
-In-Reply-To: <395054@nixpkgs.nixlore.dev>
-References: <395054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
+Date: Sun, 06 Apr 2025 16:25:18 +0000
+Message-ID: <394621.rc2030197684@nixpkgs.nixlore.dev>
+In-Reply-To: <394621.rc2030124438@nixpkgs.nixlore.dev>
+References: <394621@nixpkgs.nixlore.dev> <394621.rc2030124438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395054
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#discussion_r2030197684
+X-GitHub-Login: qvalentin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 97ebcf6602a0a3e331b6755e57836db46a2f76ac.
+> diff --git a/nixos/modules/services/web-apps/spliit.nix b/nixos/modules/services/web-apps/spliit.nix
+> @@ -0,0 +1,177 @@
+> [...]
+> +  pkgs,
+> +  ...
+> +}:
+> +let
+> +  cfg = config.services.spliit;
+> +in
+> +{
+> +  options.services.spliit = with lib; {
+
+Mostly done

@@ -1,27 +1,17 @@
-From: "hucancode" <hucancode@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] c3c: 0.6.6 -> 0.7.0
-Date: Sun, 06 Apr 2025 02:54:26 +0000
-Message-ID: <394608.rc2030020775@nixpkgs.nixlore.dev>
-In-Reply-To: <394608.rc2029812937@nixpkgs.nixlore.dev>
-References: <394608@nixpkgs.nixlore.dev> <394608.rc2029812937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] check-meta: add a teams attribute
+Date: Sun, 06 Apr 2025 04:45:35 +0000
+Message-ID: <394797.c2781217956@nixpkgs.nixlore.dev>
+In-Reply-To: <394797@nixpkgs.nixlore.dev>
+References: <394797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394608#discussion_r2030020775
-X-GitHub-Login: hucancode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394797#issuecomment-2781217956
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/c3/c3c/package.nix b/pkgs/by-name/c3/c3c/package.nix
-> @@ -1,61 +1,75 @@
-> [...]
->    curl,
->    libxml2,
->    libffi,
->    xar,
-> -  versionCheckHook,
-> +  rev ? "unknown",
-> +  debug ? false,
-> +  checks ? false,
+Forgive me if I'm missing something obvious, but I thought teams were just a fancy way to make a list of maintainers. Every package seems to use `lib.teams.team.members`, which is a list of attrs, and is thus accepted by the `check-meta` in HEAD.
 
-I'm running the checks on x64, aarch on both linux and darwin to see which one passes. Seems like those tests are not expensive as I thought.
+If we started adding the top-level team attribute instead of `team.members`, (no package currently does this, to my knowledge) we'd probably break every consumer of `meta.maintainers`, which includes the package search, `nix-owners`, and probably some more software.

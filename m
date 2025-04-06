@@ -1,45 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cosmic-comp: remove useXWayland option
-Date: Sun, 06 Apr 2025 10:34:49 +0000
-Message-ID: <395817.c2781354450@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 11:00:38 +0000
+Message-ID: <395817.c2781364035@nixpkgs.nixlore.dev>
 In-Reply-To: <395817@nixpkgs.nixlore.dev>
 References: <395817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395817#issuecomment-2781354450
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395817#issuecomment-2781364035
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> to avoid PATH pollution of system action keybinds
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I am not sure what that means? Could you explain? 
 
-Command: `nixpkgs-review pr 395817`
+If the only worry is about path pollution, then it's not too important and we can remove the override.
 
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- cosmic-comp
-- cosmic-comp.debug
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- cosmic-comp
-- cosmic-comp.debug
+Another solution I would mention is to have a `cosmic-comp-unwrapped` then wrap with xwayland to create a `cosmic-comp` package (seems to be the standard method in Nixpkgs). We can use the unwrapped package in the module, if it's needed.

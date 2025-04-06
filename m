@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iamanaws" <iamanaws@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pwsafe: 1.20.0 -> 1.21.0fp
-Date: Sun, 06 Apr 2025 03:53:10 +0000
-Message-ID: <396470.patch.a7bbd53332c5@nixpkgs.nixlore.dev>
-In-Reply-To: <396470@nixpkgs.nixlore.dev>
-References: <396470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-cli: init at 2.0.3
+Date: Sun, 06 Apr 2025 03:57:49 +0000
+Message-ID: <396467.rc2030029525@nixpkgs.nixlore.dev>
+In-Reply-To: <396467.rc2030023966@nixpkgs.nixlore.dev>
+References: <396467@nixpkgs.nixlore.dev> <396467.rc2030023966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396470/commits/a7bbd53332c556fd47a7a9f9f78264c2e4d2ad2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396467#discussion_r2030029525
+X-GitHub-Login: iamanaws
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pw/pwsafe/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/mo/mongodb-cli/package.nix b/pkgs/by-name/mo/mongodb-cli/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +      --bash <($out/bin/mongocli completion bash) \
+> +      --fish <($out/bin/mongocli completion fish) \
+> +      --zsh <($out/bin/mongocli completion zsh)
+> +  '';
+> +
+> +  meta = {
+> +    description = "MongoDB CLI enable you to manage your MongoDB via ops manager and cloud manager";
+> +    homepage = "https://github.com/mongodb/mongodb-cli";
 
-diff --git a/pkgs/by-name/pw/pwsafe/package.nix b/pkgs/by-name/pw/pwsafe/package.nix
-index 0ef4f94a3df1..cafec2153e6d 100644
---- a/pkgs/by-name/pw/pwsafe/package.nix
-+++ b/pkgs/by-name/pw/pwsafe/package.nix
-@@ -29,13 +29,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "pwsafe";
--  version = "1.20.0"; # do NOT update to 3.x Windows releases
-+  version = "1.21.0fp"; # do NOT update to 3.x Windows releases
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = version;
--    hash = "sha256-GmM7AXnTjw6kme2mZqmKrirsorosSygJ38H5fnIqTZ4=";
-+    hash = "sha256-pPKUFX6NNGtGGjHL3g0Y6xzj+bHU2KDNMhYCnpP9wgM=";
-   };
- 
-   strictDeps = true;
+great, done!

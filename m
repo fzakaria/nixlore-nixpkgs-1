@@ -1,27 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests: init cosmic modules
-Date: Sun, 06 Apr 2025 17:51:53 +0000
-Message-ID: <396506.rc2030216828@nixpkgs.nixlore.dev>
-In-Reply-To: <396506.patch.ac6a19ffbb2c@nixpkgs.nixlore.dev>
-References: <396506@nixpkgs.nixlore.dev> <396506.patch.ac6a19ffbb2c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.decora-wifi: 1.4 -> 1.5
+Date: Sun, 06 Apr 2025 17:52:16 +0000
+Message-ID: <396547.r2745204287@nixpkgs.nixlore.dev>
+In-Reply-To: <396547@nixpkgs.nixlore.dev>
+References: <396547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506#discussion_r2030216828
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396547#pullrequestreview-2745204287
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -338,6 +338,30 @@ in
-> [...]
-> +    _module.args.enableXWayland = false;
-> +  };
-> +  cosmic-autologin-noxwayland = runTest {
-> +    imports = [ ./cosmic.nix ];
-> +    _module.args.testName = "cosmic-autologin-noxwayland";
-> +    _module.args.enableAutologin = true;
-> +    _module.args.enableXWayland = false;
-> +  };
+Approved.
 
-We need to inherit these in package passthru.tests, otherwise fine.
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

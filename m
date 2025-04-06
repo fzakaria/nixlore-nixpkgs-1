@@ -1,99 +1,79 @@
-From: "James Ward" <james@jamesward.com>
+From: "regkhalil" <regkhalil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] amazon-q-cli: init at 1.7.2
-Date: Sun, 06 Apr 2025 22:57:28 +0000
-Message-ID: <396678.patch.7a492900a393@nixpkgs.nixlore.dev>
-In-Reply-To: <396678@nixpkgs.nixlore.dev>
-References: <396678@nixpkgs.nixlore.dev>
+Subject: kcc: kcc fails to launch
+Date: Sun, 06 Apr 2025 22:59:22 +0000
+Message-ID: <396679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396678/commits/7a492900a3935275afe22c0f801caee07c8e446d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396679
+X-GitHub-Login: regkhalil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 68c9040dbbb59feda2b51d8acc9ae4db5312bde1)
----
- pkgs/by-name/am/amazon-q-cli/package.nix | 73 ++++++++++++++++++++++++
- 1 file changed, 73 insertions(+)
- create mode 100644 pkgs/by-name/am/amazon-q-cli/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/am/amazon-q-cli/package.nix b/pkgs/by-name/am/amazon-q-cli/package.nix
-new file mode 100644
-index 000000000000..0d7082f3f787
---- /dev/null
-+++ b/pkgs/by-name/am/amazon-q-cli/package.nix
-@@ -0,0 +1,73 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  protobuf_26,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "amazon-q-cli";
-+  version = "1.7.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "aws";
-+    repo = "amazon-q-developer-cli";
-+    tag = "v${version}";
-+    hash = "sha256-uKsj7QBKomkO1xP5VgOGI5W8CHIgPQx4QsS2voghrVc=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+
-+  cargoHash = "sha256-G99vb+7eomxDy9xFJjKA+KpCH2NUzitAKHZE5b62Db8=";
-+
-+  cargoBuildFlags = [
-+    "-p"
-+    "q_cli"
-+  ];
-+  cargoTestFlags = [
-+    "-p"
-+    "q_cli"
-+  ];
-+
-+  # skip integration tests that have external dependencies
-+  checkFlags = [
-+    "--skip=cli::chat::tests::test_flow"
-+    "--skip=cli::init::tests::test_prompts"
-+    "--skip=debug_get_index"
-+    "--skip=debug_list_intellij_variants"
-+    "--skip=debug_refresh_auth_token"
-+    "--skip=local_state_all"
-+    "--skip=local_state_get"
-+    "--skip=settings_all"
-+    "--skip=settings_get"
-+    "--skip=user_whoami"
-+    "--skip=init_lint_bash_post_bash_profile"
-+    "--skip=init_lint_bash_post_bashrc"
-+    "--skip=init_lint_bash_pre_bash_profile"
-+    "--skip=init_lint_bash_pre_bashrc"
-+    "--skip=init_lint_fish_pre_00_fig_pre"
-+    "--skip=init_lint_zsh_post_zprofile"
-+    "--skip=init_lint_zsh_post_zshrc"
-+    "--skip=init_lint_zsh_pre_zprofile"
-+    "--skip=init_lint_zsh_pre_zshrc"
-+  ];
-+
-+  nativeBuildInputs = [
-+    protobuf_26
-+  ];
-+
-+  postInstall = ''
-+    mv $out/bin/q_cli $out/bin/amazon-q
-+  '';
-+
-+  meta = {
-+    description = "Amazon Q Developer AI coding agent CLI";
-+    homepage = "https://github.com/aws/amazon-q-developer-cli";
-+    license = with lib.licenses; [
-+      mit
-+      asl20
-+    ];
-+    maintainers = [ lib.maintainers.jamesward ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+- Unstable (25.05)
+
+### Describe the bug
+
+Launching kcc installed using the nix package manager on debian fails.
+
+### Steps to reproduce
+
+When running kcc, the app crashes on startup. Run the following command:
+`nix run nixpkgs#kcc`
+
+### Expected behaviour
+
+The app should launch properly
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/295c001c-cb8d-4628-bda3-c5e35957e66f)
+
+### Relevant log output
+```console
+user@system:~$ nix run nixpkgs#kcc
+[41.7 MiB DL] unpacking 'github:NixOS/nixpkgs/250b695f41e0e2f5afbf15c6b12480de1fe0001b'[41.7 MiB DL] unpac[41.7 MiB DL] unpacking 'github:NixOS/nixpkgs/250b695f41e0e2f5afbf15Traceback (most recent call last):
+  File "/nix/store/5kzl31yvagrbljvqxbqy1ywbqcs8a9f5-kcc-5.5.1/bin/.kcc-wrapped", line 6, in <module>
+    from kindlecomicconverter.startup import start
+  File "/nix/store/5kzl31yvagrbljvqxbqy1ywbqcs8a9f5-kcc-5.5.1/lib/python3.12/site-packages/kindlecomicconverter/startup.py", line 24, in <module>
+    from .shared import dependencyCheck
+  File "/nix/store/5kzl31yvagrbljvqxbqy1ywbqcs8a9f5-kcc-5.5.1/lib/python3.12/site-packages/kindlecomicconverter/shared.py", line 24, in <module>
+    from distutils.version import StrictVersion
+ModuleNotFoundError: No module named 'distutils'
+```
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.1.0-32-amd64, Debian GNU/Linux, 12 (bookworm), nobuild`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.0`
+ - nixpkgs: `/nix/store/xzxxg0sgar2af5nh2waj1yjhnp0mjgzj-nixpkgs/nixpkgs`
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/396679

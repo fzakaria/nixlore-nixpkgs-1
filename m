@@ -1,30 +1,42 @@
-From: "Marcin Serwin" <marcin@serwin.dev>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/14] u-config: add marcin-serwin as a maintainer
-Date: Sun, 06 Apr 2025 18:23:13 +0000
-Message-ID: <396618.patch.55b47dd1c34f@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/14] u-config: install man page
+Date: Sun, 06 Apr 2025 18:23:14 +0000
+Message-ID: <396618.patch.361371648606@nixpkgs.nixlore.dev>
 In-Reply-To: <396618@nixpkgs.nixlore.dev>
 References: <396618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618/commits/55b47dd1c34f82c561129218773fa12c8a506ec5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618/commits/36137164860690e14755ddcd4e3079578b60e5ef
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/u-/u-config/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/u-/u-config/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/u-/u-config/package.nix b/pkgs/by-name/u-/u-config/package.nix
-index 710480e34185..7efd4c79fb60 100644
+index 7efd4c79fb60..504ee171ca2a 100644
 --- a/pkgs/by-name/u-/u-config/package.nix
 +++ b/pkgs/by-name/u-/u-config/package.nix
-@@ -135,6 +135,7 @@ stdenv.mkDerivation (
-       license = lib.licenses.unlicense;
-       maintainers = with lib.maintainers; [
-         sigmanificient
-+        marcin-serwin
-         mvs
-       ];
-       platforms = lib.platforms.all;
+@@ -76,6 +76,11 @@ stdenv.mkDerivation (
+     pname = "u-config";
+     version = "0.33.3";
+ 
++    outputs = [
++      "out"
++      "man"
++    ];
++
+     # fetch using fetchurl to permit use during bootstrap
+     src = fetchurl {
+       url = "https://github.com/skeeto/u-config/releases/download/v${finalAttrs.version}/u-config-${finalAttrs.version}.tar.gz";
+@@ -123,6 +128,7 @@ stdenv.mkDerivation (
+       runHook preInstall
+ 
+       installBin ${binary}
++      installManPage u-config.1
+ 
+       runHook postInstall
+     '';

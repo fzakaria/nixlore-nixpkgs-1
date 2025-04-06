@@ -1,57 +1,78 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tunefish: unstable-2020-08-13 -> 0-unstable-2021-12-19
-Date: Sun, 06 Apr 2025 11:07:32 +0000
-Message-ID: <396532@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tunefish: unstable-2020-08-13 -> 0-unstable-2021-12-19
+Date: Sun, 06 Apr 2025 11:07:33 +0000
+Message-ID: <396532.patch.a0f69133a688@nixpkgs.nixlore.dev>
+In-Reply-To: <396532@nixpkgs.nixlore.dev>
+References: <396532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396532
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396532/commits/a0f69133a68824dd10fc98ba47feecc7fcf74aba
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-
-- **tunefish: unstable-2020-08-13 -> 0-unstable-2021-12-19**
-  - fix build
-  - add vst and vst3 plugins
-- **tunefish: small improvements**
-  - use finalAttrs
-  - remove `with lib;` from `meta`
-  - add install phase hooks
-
-Fixes: https://github.com/NixOS/nixpkgs/issues/358671
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- fix build
+- add vst and vst3 plugins
 ---
+ pkgs/applications/audio/tunefish/default.nix | 19 ++++++++++++++-----
+ pkgs/top-level/all-packages.nix              |  4 +---
+ 2 files changed, 15 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396532
-base-commit: e5a00b679294774277cb411a20e1cc0f4ef868cc
+diff --git a/pkgs/applications/audio/tunefish/default.nix b/pkgs/applications/audio/tunefish/default.nix
+index a953f5960122..55a675c2f16d 100644
+--- a/pkgs/applications/audio/tunefish/default.nix
++++ b/pkgs/applications/audio/tunefish/default.nix
+@@ -17,14 +17,14 @@
+ 
+ stdenv.mkDerivation {
+   pname = "tunefish";
+-  version = "unstable-2020-08-13";
++  version = "0-unstable-2021-12-19";
+ 
+   src = fetchFromGitHub {
+     owner = "jpcima";
+     repo = "tunefish";
+-    rev = "b3d83cc66201619f6399500f6897fbeb1786d9ed";
++    rev = "c801c6cab63bb9e78e38ed69bd92024f2c667f00";
++    hash = "sha256-ZH2VD0IydEFdbB3Ht5D6/lbcWLQHBuu9GyasVP7VefI=";
+     fetchSubmodules = true;
+-    sha256 = "0rjpq3s609fblzkvnc9729glcnfinmxljh0z8ldpzr245h367zxh";
+   };
+ 
+   nativeBuildInputs = [
+@@ -54,8 +54,17 @@ stdenv.mkDerivation {
+   ];
+ 
+   installPhase = ''
+-    mkdir -p $out/lib/lv2
+-    cp -r src/tunefish4/Builds/LinuxMakefile/build/Tunefish4.lv2 $out/lib/lv2
++    runHook preInstall
++
++    mkdir -p $out/lib/{lv2,vst,vst3/Tunefish4.vst3}
++
++    pushd src/tunefish4/Builds/LinuxMakefile/build
++    cp -r "Tunefish4.lv2" $out/lib/lv2
++    cp -r "Tunefish4.vst3/Contents/x86_64-linux"/* $out/lib/vst3/Tunefish4.vst3
++    cp "Tunefish4.so" $out/lib/vst
++    popd
++
++    runHook postInstall
+   '';
+ 
+   enableParallelBuilding = true;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3ab5698e8162..561dde944cb2 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16476,9 +16476,7 @@ with pkgs;
+ 
+   trojita = libsForQt5.callPackage ../applications/networking/mailreaders/trojita { };
+ 
+-  tunefish = callPackage ../applications/audio/tunefish {
+-    stdenv = clangStdenv; # https://github.com/jpcima/tunefish/issues/4
+-  };
++  tunefish = callPackage ../applications/audio/tunefish { };
+ 
+   tuxclocker = libsForQt5.callPackage ../applications/misc/tuxclocker {
+     tuxclocker-plugins = tuxclocker-plugins-with-unfree;

@@ -1,27 +1,15 @@
-From: "Kranzes" <Kranzes@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/openbao: init, 2.2.0 -> 2.2.1
-Date: Sun, 06 Apr 2025 18:24:41 +0000
-Message-ID: <394995.rc2030224046@nixpkgs.nixlore.dev>
-In-Reply-To: <394995.rc2027793005@nixpkgs.nixlore.dev>
-References: <394995@nixpkgs.nixlore.dev> <394995.rc2027793005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsasl: 2.2.1 -> 2.2.2
+Date: Sun, 06 Apr 2025 19:15:27 +0000
+Message-ID: <394763.merged.1743966927@nixpkgs.nixlore.dev>
+In-Reply-To: <394763@nixpkgs.nixlore.dev>
+References: <394763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394995#discussion_r2030224046
-X-GitHub-Login: Kranzes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394763
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/openbao.nix b/nixos/modules/services/security/openbao.nix
-> @@ -0,0 +1,140 @@
-> [...]
-> +                description = ''
-> +                  Specifies the address to bind to for listening.
-> +                '';
-> +              };
-> +
-> +              cluster_address = lib.mkOption {
-> +                type = lib.types.str;
-> +                default = "127.0.0.1:8201";
-
-I got rid of this option for now.
+Merged into master as c8aa6d4bef0daec5cf660f065cf0debfcea734f6.

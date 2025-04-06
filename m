@@ -1,43 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.12.2 -> 1.12.3
-Date: Sun, 06 Apr 2025 06:54:24 +0000
-Message-ID: <396498.patch.953e8763a900@nixpkgs.nixlore.dev>
-In-Reply-To: <396498@nixpkgs.nixlore.dev>
-References: <396498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pkgs/top-level/config.nix: add selinux support
+Date: Sun, 06 Apr 2025 06:55:27 +0000
+Message-ID: <396168.rc2030058880@nixpkgs.nixlore.dev>
+In-Reply-To: <396168.patch.7a54a8ecfb9e@nixpkgs.nixlore.dev>
+References: <396168@nixpkgs.nixlore.dev> <396168.patch.7a54a8ecfb9e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396498/commits/953e8763a9000c2d97cebea90585d116e92b612b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396168#discussion_r2030058880
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-binstall/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ce/celeste64/package.nix b/pkgs/by-name/ce/celeste64/package.nix
+> @@ -15,7 +16,7 @@
+>    xorg,
+>    libxkbcommon,
+>    libdrm,
+> -  withSELinux ? false,
+> +  withSELinux ? config.selinuxSupport,
 
-diff --git a/pkgs/by-name/ca/cargo-binstall/package.nix b/pkgs/by-name/ca/cargo-binstall/package.nix
-index e82557f33b24..f14a0081cd40 100644
---- a/pkgs/by-name/ca/cargo-binstall/package.nix
-+++ b/pkgs/by-name/ca/cargo-binstall/package.nix
-@@ -12,17 +12,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.12.2";
-+  version = "1.12.3";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-mGb6ZHi6XGYiVe0NHcBx7MWtcSDK2/wXpM4j0GiczEk=";
-+    hash = "sha256-c/8cqHl+Z7+0SDSb6PhrVueKyWZFA1FGQaFwT3G9vFM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-rtDV1wAoUfZOTBSvCjqhGlyDVXJiZ+Wopgu21zJWDfw=";
-+  cargoHash = "sha256-JXsLvo/G2GCdQuseu6TdXKdKbJ0B4yPYRNlZdjG65AU=";
- 
-   nativeBuildInputs = [
-     pkg-config
+I was quite surprised to see that Celeste 64 has SELinux support, but after looking at its source tree, [I don't think it actually does](https://github.com/search?q=repo%3AEXOK%2FCeleste64%20selinux&type=code)? I imagine what could have happened is that this was copied this from another derivation without realizing that SELinux doesn't actually do anything without support on the application side.
+
+Or, maybe .NET has support for it? Or maybe there's a setup hook I'm missing?

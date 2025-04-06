@@ -1,78 +1,82 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tunefish: unstable-2020-08-13 -> 0-unstable-2021-12-19
-Date: Sun, 06 Apr 2025 11:07:33 +0000
-Message-ID: <396532.patch.a0f69133a688@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tunefish: small improvements
+Date: Sun, 06 Apr 2025 11:07:34 +0000
+Message-ID: <396532.patch.8ea3d596a70f@nixpkgs.nixlore.dev>
 In-Reply-To: <396532@nixpkgs.nixlore.dev>
 References: <396532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396532/commits/a0f69133a68824dd10fc98ba47feecc7fcf74aba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396532/commits/8ea3d596a70f8e92352bd92bf0a24ba30addbf64
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix build
-- add vst and vst3 plugins
+- use finalAttrs
+- remove `with lib;` from `meta`
+- add install phase hooks
 ---
- pkgs/applications/audio/tunefish/default.nix | 19 ++++++++++++++-----
- pkgs/top-level/all-packages.nix              |  4 +---
- 2 files changed, 15 insertions(+), 8 deletions(-)
+ pkgs/applications/audio/tunefish/default.nix | 22 ++++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/audio/tunefish/default.nix b/pkgs/applications/audio/tunefish/default.nix
-index a953f5960122..55a675c2f16d 100644
+index 55a675c2f16d..9f5772e5d8e1 100644
 --- a/pkgs/applications/audio/tunefish/default.nix
 +++ b/pkgs/applications/audio/tunefish/default.nix
-@@ -17,14 +17,14 @@
+@@ -15,7 +15,7 @@
+   webkitgtk_4_0,
+ }:
  
- stdenv.mkDerivation {
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
    pname = "tunefish";
--  version = "unstable-2020-08-13";
-+  version = "0-unstable-2021-12-19";
+   version = "0-unstable-2021-12-19";
  
-   src = fetchFromGitHub {
-     owner = "jpcima";
-     repo = "tunefish";
--    rev = "b3d83cc66201619f6399500f6897fbeb1786d9ed";
-+    rev = "c801c6cab63bb9e78e38ed69bd92024f2c667f00";
-+    hash = "sha256-ZH2VD0IydEFdbB3Ht5D6/lbcWLQHBuu9GyasVP7VefI=";
-     fetchSubmodules = true;
--    sha256 = "0rjpq3s609fblzkvnc9729glcnfinmxljh0z8ldpzr245h367zxh";
-   };
- 
-   nativeBuildInputs = [
-@@ -54,8 +54,17 @@ stdenv.mkDerivation {
+@@ -31,6 +31,7 @@ stdenv.mkDerivation {
+     pkg-config
+     python3
+   ];
++
+   buildInputs = [
+     alsa-lib
+     curl
+@@ -43,16 +44,19 @@ stdenv.mkDerivation {
+     webkitgtk_4_0
    ];
  
+-  postPatch = ''
+-    patchShebangs src/tunefish4/generate-lv2-ttl.py
+-  '';
+-
+   makeFlags = [
+     "-C"
+     "src/tunefish4/Builds/LinuxMakefile"
+     "CONFIG=Release"
+   ];
+ 
++  # silences build warnings
++  HOME = "/build";
++
++  postPatch = ''
++    patchShebangs src/tunefish4/generate-lv2-ttl.py
++  '';
++
    installPhase = ''
--    mkdir -p $out/lib/lv2
--    cp -r src/tunefish4/Builds/LinuxMakefile/build/Tunefish4.lv2 $out/lib/lv2
-+    runHook preInstall
-+
-+    mkdir -p $out/lib/{lv2,vst,vst3/Tunefish4.vst3}
-+
-+    pushd src/tunefish4/Builds/LinuxMakefile/build
-+    cp -r "Tunefish4.lv2" $out/lib/lv2
-+    cp -r "Tunefish4.vst3/Contents/x86_64-linux"/* $out/lib/vst3/Tunefish4.vst3
-+    cp "Tunefish4.so" $out/lib/vst
-+    popd
-+
-+    runHook postInstall
-   '';
+     runHook preInstall
+ 
+@@ -69,11 +73,11 @@ stdenv.mkDerivation {
  
    enableParallelBuilding = true;
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 3ab5698e8162..561dde944cb2 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16476,9 +16476,7 @@ with pkgs;
  
-   trojita = libsForQt5.callPackage ../applications/networking/mailreaders/trojita { };
- 
--  tunefish = callPackage ../applications/audio/tunefish {
--    stdenv = clangStdenv; # https://github.com/jpcima/tunefish/issues/4
--  };
-+  tunefish = callPackage ../applications/audio/tunefish { };
- 
-   tuxclocker = libsForQt5.callPackage ../applications/misc/tuxclocker {
-     tuxclocker-plugins = tuxclocker-plugins-with-unfree;
+-  meta = with lib; {
++  meta = {
+     homepage = "https://tunefish-synth.com/";
+     description = "Virtual analog synthesizer LV2 plugin";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ orivej ];
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ orivej ];
+     platforms = [ "x86_64-linux" ];
+   };
+-}
++})

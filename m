@@ -1,17 +1,17 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastly: 11.0.0 -> 11.1.0
-Date: Sun, 06 Apr 2025 12:29:37 +0000
-Message-ID: <396495.r2745130597@nixpkgs.nixlore.dev>
-In-Reply-To: <396495@nixpkgs.nixlore.dev>
-References: <396495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.42crunch.vscode-openapi: 4.27.0 -> 4.33.1 and fix license
+Date: Sun, 06 Apr 2025 12:30:49 +0000
+Message-ID: <396424.r2745130880@nixpkgs.nixlore.dev>
+In-Reply-To: <396424@nixpkgs.nixlore.dev>
+References: <396424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396495#pullrequestreview-2745130597
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396424#pullrequestreview-2745130880
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+Reviewed-by: drupol <drupol@users.noreply.github.com>

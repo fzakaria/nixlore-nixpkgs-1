@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pymodbus: 3.8.3 -> 3.8.6
-Date: Sun, 06 Apr 2025 17:47:50 +0000
-Message-ID: <383310.merged.1743961670@nixpkgs.nixlore.dev>
-In-Reply-To: <383310@nixpkgs.nixlore.dev>
-References: <383310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages: when building with js backend, output jsexe directory alongside executable
+Date: Sun, 06 Apr 2025 20:54:12 +0000
+Message-ID: <383528.c2781660109@nixpkgs.nixlore.dev>
+In-Reply-To: <383528@nixpkgs.nixlore.dev>
+References: <383528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383310
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383528#issuecomment-2781660109
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5abe83ce6cd22ae325b7f09ca1a186918ac803a9.
+Damnit. I wanted to merge this just now because the stackage bump probably means a larger rebuild. Alas there is a merge conflict here.

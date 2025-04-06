@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonmail-bridge-gui: 3.18.0 -> 3.19.0
-Date: Sun, 06 Apr 2025 19:51:01 +0000
-Message-ID: <395993.merged.1743969061@nixpkgs.nixlore.dev>
-In-Reply-To: <395993@nixpkgs.nixlore.dev>
-References: <395993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lxde.lxtask: 0.1.11 -> 0.1.12
+Date: Sun, 06 Apr 2025 21:54:53 +0000
+Message-ID: <396053.c2781690779@nixpkgs.nixlore.dev>
+In-Reply-To: <396053@nixpkgs.nixlore.dev>
+References: <396053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395993
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396053#issuecomment-2781690779
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d1eb30d0f5f3f5d8a9d409db82ca5b256b30bd3.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396053`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- lxtask (lxde.lxtask)

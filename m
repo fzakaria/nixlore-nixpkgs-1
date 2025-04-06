@@ -1,15 +1,47 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adidnsdump: 1.3.1-unstable-2023-12-13 -> 1.4.0
-Date: Sun, 06 Apr 2025 10:04:17 +0000
-Message-ID: <396068.merged.1743933857@nixpkgs.nixlore.dev>
-In-Reply-To: <396068@nixpkgs.nixlore.dev>
-References: <396068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: cannot get `cord-server` executable path
+Date: Sun, 06 Apr 2025 10:04:58 +0000
+Message-ID: <396513.c2781342387@nixpkgs.nixlore.dev>
+In-Reply-To: <396513@nixpkgs.nixlore.dev>
+References: <396513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396068
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396513#issuecomment-2781342387
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6c98ba25ec4e850ccd5de124b0e045552df001b.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396513 --package vimPlugins.cord-nvim`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cord-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cord-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cord-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.cord-nvim

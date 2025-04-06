@@ -1,13 +1,13 @@
-From: "alexandrutocar" <alexandrutocar@users.noreply.github.com>
+From: "wrvsrx" <wrvsrx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] baikal: init at 0.10.1
-Date: Sun, 06 Apr 2025 12:08:00 +0000
-Message-ID: <370473.rc2030132877@nixpkgs.nixlore.dev>
-In-Reply-To: <370473.patch.30fe7315db90@nixpkgs.nixlore.dev>
-References: <370473@nixpkgs.nixlore.dev> <370473.patch.30fe7315db90@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 17:19:45 +0000
+Message-ID: <370473.rc2030209831@nixpkgs.nixlore.dev>
+In-Reply-To: <370473.rc2030132877@nixpkgs.nixlore.dev>
+References: <370473@nixpkgs.nixlore.dev> <370473.rc2030132877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370473#discussion_r2030132877
-X-GitHub-Login: alexandrutocar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370473#discussion_r2030209831
+X-GitHub-Login: wrvsrx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    services.baikal = {
 > +      enable = lib.mkEnableOption "tt-rss";
 
-```suggestion
-      enable = lib.mkEnableOption "baikal";
-```
+Done.

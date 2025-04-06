@@ -1,19 +1,25 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: allow duplicated dependencies
-Date: Sun, 06 Apr 2025 14:57:33 +0000
-Message-ID: <387337.r2744954404@nixpkgs.nixlore.dev>
-In-Reply-To: <387337@nixpkgs.nixlore.dev>
-References: <387337@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 17:02:12 +0000
+Message-ID: <387337.rc2030206171@nixpkgs.nixlore.dev>
+In-Reply-To: <387337.rc2029932151@nixpkgs.nixlore.dev>
+References: <387337@nixpkgs.nixlore.dev> <387337.rc2029932151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337#pullrequestreview-2744954404
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337#discussion_r2030206171
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
+> @@ -50,7 +50,7 @@ rustPlatform.buildRustPackage rec {
+>  
+>    # from https://github.com/NixOS/nixpkgs/blob/04e40bca2a68d7ca85f1c47f00598abb062a8b12/pkgs/by-name/ca/cargo-tauri/test-app.nix#L23-L26
+>    postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
+> -    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+> +    substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
+>        --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+>    '';
 
-`rquickshare` builds on aarch64-linux (without the patch), so LGTM
-
-Reviewed-by: PerchunPak <PerchunPak@users.noreply.github.com>
+Thanks, removed the patch.

@@ -1,26 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigil: wrap qt app properly and move to by-name
-Date: Sun, 06 Apr 2025 10:25:40 +0000
-Message-ID: <396355.c2781351096@nixpkgs.nixlore.dev>
-In-Reply-To: <396355@nixpkgs.nixlore.dev>
-References: <396355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intelephense: 1.14.1 -> 1.14.4
+Date: Sun, 06 Apr 2025 10:26:09 +0000
+Message-ID: <396326.merged.1743935169@nixpkgs.nixlore.dev>
+In-Reply-To: <396326@nixpkgs.nixlore.dev>
+References: <396326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396355#issuecomment-2781351096
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396326
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396355`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sigil
+Merged into master as f53f5f75b269e9e01fac4d1497673914383380a5.

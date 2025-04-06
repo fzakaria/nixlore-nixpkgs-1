@@ -1,27 +1,41 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Colcon
-Date: Sun, 06 Apr 2025 09:17:49 +0000
-Message-ID: <396406.rc2030091707@nixpkgs.nixlore.dev>
-In-Reply-To: <396406.rc2029954201@nixpkgs.nixlore.dev>
-References: <396406@nixpkgs.nixlore.dev> <396406.rc2029954201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.sqlalchemy-utc: init at 0.14.0, python313Packages.python-obfuscator: init at 0.0.2
+Date: Sun, 06 Apr 2025 09:19:06 +0000
+Message-ID: <396514.c2781325237@nixpkgs.nixlore.dev>
+In-Reply-To: <396514@nixpkgs.nixlore.dev>
+References: <396514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396406#discussion_r2030091707
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396514#issuecomment-2781325237
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    empy
-> +    distlib
-> +    packaging
-> +  ];
-> +
-> +  checkInputs = [
-> +
-> +    pytest-rerunfailures
+## `nixpkgs-review` result
 
-done
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396514`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.donut-shellcode
+- python312Packages.donut-shellcode.dist
+- python312Packages.pysecretsocks
+- python312Packages.pysecretsocks.dist
+- python312Packages.python-obfuscator
+- python312Packages.python-obfuscator.dist
+- python312Packages.sqlalchemy-utc
+- python312Packages.sqlalchemy-utc.dist
+- python313Packages.donut-shellcode
+- python313Packages.donut-shellcode.dist
+- python313Packages.pysecretsocks
+- python313Packages.pysecretsocks.dist
+- python313Packages.python-obfuscator
+- python313Packages.python-obfuscator.dist
+- python313Packages.sqlalchemy-utc
+- python313Packages.sqlalchemy-utc.dist

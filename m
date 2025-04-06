@@ -1,35 +1,30 @@
 From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mymake: init at 2.3.6
-Date: Sun, 06 Apr 2025 15:27:26 +0000
-Message-ID: <396582.c2781476807@nixpkgs.nixlore.dev>
-In-Reply-To: <396582@nixpkgs.nixlore.dev>
-References: <396582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goshs: init at 1.0.2
+Date: Sun, 06 Apr 2025 15:29:04 +0000
+Message-ID: <396568.rc2030183603@nixpkgs.nixlore.dev>
+In-Reply-To: <396568.patch.bca73ae4285b@nixpkgs.nixlore.dev>
+References: <396568@nixpkgs.nixlore.dev> <396568.patch.bca73ae4285b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396582#issuecomment-2781476807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396568#discussion_r2030183603
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/go/goshs/package.nix b/pkgs/by-name/go/goshs/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+> +  doInstallCheck = true;
+> +
+> +  meta = {
+> +    description = "HTTP Server";
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 396582`
-
-Logs: https://github.com/haylinmoore/nixpkgs-review-gha/actions/runs/14293933791
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mymake
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mymake
+```suggestion
+    description = "Simple yet feature-rich web server";
+```
+I feel like the description should be something more than just "HTTP Server"? I grabbed this line from their website

@@ -1,39 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quark-engine: 25.3.1 -> 25.4.1
-Date: Sun, 06 Apr 2025 07:39:00 +0000
-Message-ID: <396502.patch.8017ba2c93c8@nixpkgs.nixlore.dev>
-In-Reply-To: <396502@nixpkgs.nixlore.dev>
-References: <396502@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pkgs/top-level/config.nix: add selinux support
+Date: Sun, 06 Apr 2025 07:39:26 +0000
+Message-ID: <396168.c2781287417@nixpkgs.nixlore.dev>
+In-Reply-To: <396168@nixpkgs.nixlore.dev>
+References: <396168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396502/commits/8017ba2c93c85af16572d6f9902d380150abdcb4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396168#issuecomment-2781287417
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/qu/quark-engine/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> I disagree, we should do that before any of this lands; there's no point in doing all this prep work only for the best path forward to be a revert, because it wasn't properly tested.
+> 
+> And there's still no evidence that a Nix store operation (e.g. `--repair`) won't land users with a broken system if they have a policy enabled (assuming the option we go with is to add SELinux xattrs post-store add, which I'm not a fan of to begin with).
 
-diff --git a/pkgs/by-name/qu/quark-engine/package.nix b/pkgs/by-name/qu/quark-engine/package.nix
-index 397eb26584ff..992664831b19 100644
---- a/pkgs/by-name/qu/quark-engine/package.nix
-+++ b/pkgs/by-name/qu/quark-engine/package.nix
-@@ -7,14 +7,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "quark-engine";
--  version = "25.3.1";
-+  version = "25.4.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "quark-engine";
-     repo = "quark-engine";
-     tag = "v${version}";
--    hash = "sha256-k4jWmLoTT92ikyiVXv7iXyNoVfyGGo12ekmfthO9M3U=";
-+    hash = "sha256-Z005rFKdwuS2t5mTZKv+HSO5GvEe2YqsRVaN556cM/Y=";
-   };
- 
-   build-system = with python3.pkgs; [ setuptools ];
+That's fair though the plan may be changing and labels won't be applied to the store but to the current system.
+
+See: https://discourse.nixos.org/t/selinux-on-nixos/62729/5

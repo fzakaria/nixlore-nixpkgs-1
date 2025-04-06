@@ -1,22 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "scriptod911" <scriptod911@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python312Packages.mkdocs-simple-blog: init at 0.2.0
-Date: Sun, 06 Apr 2025 20:39:36 +0000
-Message-ID: <396255.c2781645968@nixpkgs.nixlore.dev>
-In-Reply-To: <396255@nixpkgs.nixlore.dev>
-References: <396255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
+Date: Sun, 06 Apr 2025 20:40:21 +0000
+Message-ID: <396271.rc2030264751@nixpkgs.nixlore.dev>
+In-Reply-To: <396271.rc2030238890@nixpkgs.nixlore.dev>
+References: <396271@nixpkgs.nixlore.dev> <396271.rc2030238890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255#issuecomment-2781645968
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#discussion_r2030264751
+X-GitHub-Login: scriptod911
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The commit message AND PR title are still incorrect.
-> 
-> You're crying about a forgotten punctuation mark? Are you serious?
+> diff --git a/pkgs/by-name/fr/freedownloadmanager/package.nix b/pkgs/by-name/fr/freedownloadmanager/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +      echo "ERROR: usr/share/applications directory not found after unpack!"
+> +      exit 1
+> +    fi
+> +
+> +    ln -s $out/opt/freedownloadmanager/fdm $out/bin/fdm
+> +    ln -s $out/opt/freedownloadmanager/icon.png $out/share/pixmaps/freedownloadmanager.png
+> +
+> +    local desktopFile="$out/share/applications/freedownloadmanager.desktop"
 
-@Guelakais please, do not bring unnecessary negativity to PR reviews. @drupol, like many other volunteers, spends dozens of hours each week contributing (voluntarily) to nixpkgs and making it as reliable and efficient as possible.
-This project is absolutely massive, and having high standards is actually a positive thing.
-He is not "crying about a punctuation mark." He is kindly reminding you, for the second time, that your commit message needs to be fixed according to the guidelines.
-This is useful not only for maintaining consistency in the `git` history but also for letting Ofborg automatically compute the packages to build.
+That makes sense, `desktop-file-edit` will fail anyway when it can't find the file. I'll remove that explicit `if [ ! -f ... ]` check before the `desktop-file-edit` calls as well. Thanks!

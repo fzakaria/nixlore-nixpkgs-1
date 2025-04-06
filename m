@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.pvr-hts: 21.2.5 -> 21.2.6
-Date: Sun, 06 Apr 2025 05:29:02 +0000
-Message-ID: <396489.patch.d14f8b2c77a4@nixpkgs.nixlore.dev>
-In-Reply-To: <396489@nixpkgs.nixlore.dev>
-References: <396489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] framework-plymouth: init at 0-unstable-2021-12-20
+Date: Sun, 06 Apr 2025 05:29:39 +0000
+Message-ID: <396483.c2781229450@nixpkgs.nixlore.dev>
+In-Reply-To: <396483@nixpkgs.nixlore.dev>
+References: <396483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396489/commits/d14f8b2c77a4fc08838b2cb10345382e6ce6ecf0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396483#issuecomment-2781229450
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/video/kodi/addons/pvr-hts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> [...] If you think this isn't a valid package for the repo [...]
 
-diff --git a/pkgs/applications/video/kodi/addons/pvr-hts/default.nix b/pkgs/applications/video/kodi/addons/pvr-hts/default.nix
-index 1fa72a866df6..42a1962653c5 100644
---- a/pkgs/applications/video/kodi/addons/pvr-hts/default.nix
-+++ b/pkgs/applications/video/kodi/addons/pvr-hts/default.nix
-@@ -7,13 +7,13 @@
- buildKodiBinaryAddon rec {
-   pname = "pvr-hts";
-   namespace = "pvr.hts";
--  version = "21.2.5";
-+  version = "21.2.6";
- 
-   src = fetchFromGitHub {
-     owner = "kodi-pvr";
-     repo = "pvr.hts";
-     rev = "${version}-${rel}";
--    sha256 = "sha256-BG5mGD674gvjUSdydu4g3F/4GH53gkJoKMDuvaFNi6k=";
-+    sha256 = "sha256-opxNgin+Sz/Nb9IGZ+OFrCzbDc4FXl2LaNKUu5LAgFM=";
-   };
- 
-   meta = with lib; {
+Well, Nixpkgs has no guidelines for included packages. I'm also guilty of maintaining a theme that hasn't been updated in years that probably nobody but me uses. I'd say we go ahead and roll the dice for what kind of committer you get.

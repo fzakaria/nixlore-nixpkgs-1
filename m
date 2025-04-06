@@ -1,27 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigil: wrap qt app properly and move to by-name
-Date: Sun, 06 Apr 2025 08:52:03 +0000
-Message-ID: <396355.rc2030085716@nixpkgs.nixlore.dev>
-In-Reply-To: <396355.rc2030077870@nixpkgs.nixlore.dev>
-References: <396355@nixpkgs.nixlore.dev> <396355.rc2030077870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Colcon
+Date: Sun, 06 Apr 2025 08:55:10 +0000
+Message-ID: <396406.rc2030086472@nixpkgs.nixlore.dev>
+In-Reply-To: <396406.rc2029954340@nixpkgs.nixlore.dev>
+References: <396406@nixpkgs.nixlore.dev> <396406.rc2029954340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396355#discussion_r2030085716
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396406#discussion_r2030086472
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sigil/package.nix b/pkgs/by-name/si/sigil/package.nix
-> @@ -30,37 +26,50 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +    mv bin/Sigil.app $out/Applications
-> +    # https://github.com/NixOS/nixpkgs/issues/186653
-> +    chmod -x $out/Applications/Sigil.app/Contents/lib/*.dylib
+> +    python-dateutil
+> +    pyyaml
+> +    empy
+> +    distlib
+> +    packaging
+> +  ];
 > +
-> +    runHook postInstall
->    '';
->  
-> +  dontWrapQtApps = stdenv.hostPlatform.isLinux;
+> +  checkInputs = [
 
-Maybe documentation is outdated, but it properly wrapped for me automatically.
+done

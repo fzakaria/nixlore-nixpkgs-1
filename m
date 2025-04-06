@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.opower: 0.10.0 -> 0.10.1
-Date: Sun, 06 Apr 2025 17:44:49 +0000
-Message-ID: <396581.c2781529437@nixpkgs.nixlore.dev>
-In-Reply-To: <396581@nixpkgs.nixlore.dev>
-References: <396581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.flux-led: 1.1.4 -> 1.2.0
+Date: Sun, 06 Apr 2025 17:44:57 +0000
+Message-ID: <396580.c2781529480@nixpkgs.nixlore.dev>
+In-Reply-To: <396580@nixpkgs.nixlore.dev>
+References: <396580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396581#issuecomment-2781529437
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396580#issuecomment-2781529480
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,15 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 396581`
+Command: `nixpkgs-review pr 396580`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 5 packages built:
+  :white_check_mark: 12 packages built:
 
-- home-assistant-component-tests.opower
-- python312Packages.opower
-- python312Packages.opower.dist
-- python313Packages.opower
-- python313Packages.opower.dist
+- home-assistant-component-tests.flux_led
+- home-assistant-component-tests.led_ble
+- ledfx
+- ledfx.dist
+- python312Packages.flux-led
+- python312Packages.flux-led.dist
+- python312Packages.led-ble
+- python312Packages.led-ble.dist
+- python313Packages.flux-led
+- python313Packages.flux-led.dist
+- python313Packages.led-ble
+- python313Packages.led-ble.dist

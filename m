@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "yshui" <yshui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook: 0.4.47 -> 0.4.48
-Date: Sun, 06 Apr 2025 18:23:49 +0000
-Message-ID: <395379.merged.1743963829@nixpkgs.nixlore.dev>
-In-Reply-To: <395379@nixpkgs.nixlore.dev>
-References: <395379@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: yabridge build fails with unknown compiler error
+Date: Sun, 06 Apr 2025 18:38:14 +0000
+Message-ID: <395533.c2781553131@nixpkgs.nixlore.dev>
+In-Reply-To: <395533@nixpkgs.nixlore.dev>
+References: <395533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395379
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395533#issuecomment-2781553131
+X-GitHub-Login: yshui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ada53860e6a13d1e27f15d78b01da6e3f382ee96.
+wine 10.5 might fix it.
+
+also, why is yabridge built with wine staging? it seems to build just fine with wine stable.

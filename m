@@ -1,24 +1,27 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] equi{cord,bop}: build from git revisions again
-Date: Sun, 06 Apr 2025 16:49:47 +0000
-Message-ID: <396597.rc2030203180@nixpkgs.nixlore.dev>
-In-Reply-To: <396597.patch.3d59b10a8599@nixpkgs.nixlore.dev>
-References: <396597@nixpkgs.nixlore.dev> <396597.patch.3d59b10a8599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [24.11] openvpn: 2.6.12 -> 2.6.14
+Date: Sun, 06 Apr 2025 16:51:08 +0000
+Message-ID: <396591.c2781509215@nixpkgs.nixlore.dev>
+In-Reply-To: <396591@nixpkgs.nixlore.dev>
+References: <396591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396597#discussion_r2030203180
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396591#issuecomment-2781509215
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/eq/equibop/package.nix b/pkgs/by-name/eq/equibop/package.nix
-> @@ -28,8 +28,8 @@ stdenv.mkDerivation (finalAttrs: {
->    src = fetchFromGitHub {
->      owner = "Equicord";
->      repo = "Equibop";
-> -    tag = "v${finalAttrs.version}";
-> -    hash = "sha256-lDDGZUpW9LU5S/gzNJFIuVIk08pQlQLK07RwuzcYyjg=";
-> +    rev = "5bc3d25827207703a094dfc4ab8d5b0e038d72e0";
+## `nixpkgs-review` result
 
-Should the comment from Equicord also be present here?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396591 --package nixosTests.initrd-network-openvpn --package nixosTests.systemd-initrd-networkd-openvpn`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 tests built:
+
+- nixosTests.initrd-network-openvpn
+- nixosTests.systemd-initrd-networkd-openvpn

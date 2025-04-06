@@ -1,48 +1,30 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "archer-65" <mario.liguori.056@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] doc/rl-2505: mention Emacs 29 Macport patches and Emacs 28 Macport removal
-Date: Sun, 06 Apr 2025 19:23:16 +0000
-Message-ID: <396631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] doc/rl-2505: mention Emacs 29 Macport patches and Emacs 28 Macport removal
+Date: Sun, 06 Apr 2025 19:23:17 +0000
+Message-ID: <396631.patch.04b62175ae12@nixpkgs.nixlore.dev>
+In-Reply-To: <396631@nixpkgs.nixlore.dev>
+References: <396631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396631/commits/04b62175ae123ab6be2cc2602c072e0b7e35f04a
 X-GitHub-Login: archer-65
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/396416
-https://github.com/NixOS/nixpkgs/pull/396629
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396631
-base-commit: c8aa6d4bef0daec5cf660f065cf0debfcea734f6
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 13e77a36970b..d3e81edc6180 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -468,6 +468,7 @@
+ - `docker_24` has been removed, as it was EOL with vulnerabilities since June 08, 2024.
+ 
+ - Emacs 28 and 29 have been removed.
++- Emacs 28 Macport has been removed, while patches for CVE-2024-53920 and CVE-2025-1244 have been backported to Emacs 29 Macport.
+ 
+ - `containerd` has been updated to v2, which contains breaking changes. See the [containerd
+   2.0](https://github.com/containerd/containerd/blob/main/docs/containerd-2.0.md) documentation for more

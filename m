@@ -1,27 +1,26 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
-Date: Sun, 06 Apr 2025 19:27:52 +0000
-Message-ID: <396271.rc2030239132@nixpkgs.nixlore.dev>
-In-Reply-To: <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
-References: <396271@nixpkgs.nixlore.dev> <396271.patch.2304860b302a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] super-productivity: 12.0.1 -> 12.0.3
+Date: Sun, 06 Apr 2025 19:29:35 +0000
+Message-ID: <396468.c2781595658@nixpkgs.nixlore.dev>
+In-Reply-To: <396468@nixpkgs.nixlore.dev>
+References: <396468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#discussion_r2030239132
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396468#issuecomment-2781595658
+X-GitHub-Login: pineapplehunter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freedownloadmanager/package.nix b/pkgs/by-name/fr/freedownloadmanager/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +    ln -s $out/opt/freedownloadmanager/icon.png $out/share/pixmaps/freedownloadmanager.png
-> +
-> +    local desktopFile="$out/share/applications/freedownloadmanager.desktop"
-> +    if [ ! -f "$desktopFile" ]; then
-> +        echo "ERROR: Desktop file not found at $desktopFile after copy!"
-> +        exit 1
-> +    fi
-> +    desktop-file-edit --set-key=Exec --set-value=fdm "$desktopFile"
+## `nixpkgs-review` result
 
-Nit: this could still be merged into one
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396468`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- super-productivity

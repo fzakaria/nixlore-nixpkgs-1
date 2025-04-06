@@ -1,28 +1,29 @@
-From: "mainrs" <mainrs@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: just: enable completions for other shell types
-Date: Sun, 06 Apr 2025 19:34:07 +0000
-Message-ID: <396359.c2781599145@nixpkgs.nixlore.dev>
-In-Reply-To: <396359@nixpkgs.nixlore.dev>
-References: <396359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.langgraph*: fix `updateScript`, upgrade to latest
+Date: Sun, 06 Apr 2025 19:35:10 +0000
+Message-ID: <396103.rc2030241098@nixpkgs.nixlore.dev>
+In-Reply-To: <396103.rc2029990054@nixpkgs.nixlore.dev>
+References: <396103@nixpkgs.nixlore.dev> <396103.rc2029990054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396359#issuecomment-2781599145
-X-GitHub-Login: mainrs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396103#discussion_r2030241098
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-__Edit:__ On my system there actually are two folders added by default:
+> diff --git a/pkgs/development/python-modules/langgraph-prebuilt/default.nix b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
+> @@ -0,0 +1,104 @@
+> [...]
+> +  pytest-mock,
+> +  pytestCheckHook,
+> +
+> +  # passthru
+> +  nix-update-script,
+> +}:
+> +# langgraph-prebuilt isn't meant to be a standalone package but is bundled into langgraph at build time.
+> +# It exists so the langgraph team can iterate on it without having to rebuild langgraph.
 
-```
-❯ echo $env.NU_LIB_DIRS
-╭───┬───────────────────────────────────────────╮
-│ 0 │ /home/me/.config/nushell/scripts          │
-│ 1 │ /home/me/.local/share/nushell/completions │
-╰───┴───────────────────────────────────────────╯
-```
-You'd still have to include them in the `config.nu` file. Which seems to fall more into home-manager's responsibilities...
-
-~~No, there doesn't seem to be a static folder that nu checks for completion scripts. I was thinking about extending the `NU_LIB_DIRS` value with a folder that includes nixpkgs nushell completions.~~ A more detailed example can be found here:
-
-https://github.com/nushell/nushell/discussions/10907#discussioncomment-7444862
+Even if their lifecycles are not shared, I'm not sure that we should expose this (basically _internal_) dependency as a standalone package.
+Having it included in the `langgraph` derivation does not prevent from updating it separately if really needed.
+Also, you could add it to `langgraph.passthru`.

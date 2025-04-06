@@ -1,21 +1,69 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-comp: remove useXWayland option
-Date: Sun, 06 Apr 2025 11:00:38 +0000
-Message-ID: <395817.c2781364035@nixpkgs.nixlore.dev>
-In-Reply-To: <395817@nixpkgs.nixlore.dev>
-References: <395817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gsl-lite: 0.41.0 -> 0.42.0
+Date: Sun, 06 Apr 2025 11:02:51 +0000
+Message-ID: <395566.c2781364914@nixpkgs.nixlore.dev>
+In-Reply-To: <395566@nixpkgs.nixlore.dev>
+References: <395566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395817#issuecomment-2781364035
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395566#issuecomment-2781364914
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> to avoid PATH pollution of system action keybinds
+## `nixpkgs-review` result
 
-I am not sure what that means? Could you explain? 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-If the only worry is about path pollution, then it's not too important and we can remove the override.
+Command: `nixpkgs-review pr 395566`
 
-Another solution I would mention is to have a `cosmic-comp-unwrapped` then wrap with xwayland to create a `cosmic-comp` package (seems to be the standard method in Nixpkgs). We can use the unwrapped package in the module, if it's needed.
+Logs: https://github.com/TomaSajt/nixpkgs-review-gha/actions/runs/14291738155
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- torrenttools
+
+  :white_check_mark: 2 packages built:
+
+- bencode
+- gsl-lite
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- bencode
+- torrenttools
+
+  :white_check_mark: 1 package built:
+
+- gsl-lite
+
+---
+### `x86_64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- bencode
+- torrenttools
+
+  :white_check_mark: 1 package built:
+
+- gsl-lite
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- bencode
+- torrenttools
+
+  :white_check_mark: 1 package built:
+
+- gsl-lite

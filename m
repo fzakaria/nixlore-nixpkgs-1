@@ -1,15 +1,38 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: when building with js backend, output jsexe directory alongside executable
-Date: Sat, 05 Apr 2025 18:21:33 +0000
-Message-ID: <383528.c2781029080@nixpkgs.nixlore.dev>
-In-Reply-To: <383528@nixpkgs.nixlore.dev>
-References: <383528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.pymodbus: 3.8.3 -> 3.8.6
+Date: Sun, 06 Apr 2025 17:47:27 +0000
+Message-ID: <383310.c2781530464@nixpkgs.nixlore.dev>
+In-Reply-To: <383310@nixpkgs.nixlore.dev>
+References: <383310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383528#issuecomment-2781029080
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383310#issuecomment-2781530464
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure how often this bit is updated. If it will mass rebuild, maybe we can at least make it so it's the last such one from `installPhase` with some `Text.unlines . filter (not . Text.null . Text.strip) . Text.lines` util helper ?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 383310`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- expliot
+- expliot.dist
+- home-assistant-component-tests.iskra
+- home-assistant-component-tests.modbus
+- home-assistant-custom-components.solax_modbus
+- python312Packages.pyiskra
+- python312Packages.pyiskra.dist
+- python312Packages.pymodbus
+- python312Packages.pymodbus.dist
+- python313Packages.pyiskra
+- python313Packages.pyiskra.dist
+- python313Packages.pymodbus
+- python313Packages.pymodbus.dist

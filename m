@@ -1,19 +1,20 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [staging-next] wafHook: run waf without explicit python interpreter
-Date: Sun, 06 Apr 2025 21:35:17 +0000
-Message-ID: <396641.c2781684079@nixpkgs.nixlore.dev>
-In-Reply-To: <396641@nixpkgs.nixlore.dev>
-References: <396641@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] flexoptix-app: update hash for udev rules
+Date: Sun, 06 Apr 2025 21:37:27 +0000
+Message-ID: <396656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396641#issuecomment-2781684079
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396656
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > That is an idea, but let's see how well this works first. I would rather patchShebangs in the downstream expressions as needed.
-> 
-> Why? What is gained from not doing so in the hook?
+Bot-based backport to `release-24.11`, triggered by a label in #381529.
 
-Usually there are issues with hooks hardcoding logic that becomes inflexible. It's harder to refactor hooks that are rich in extra logic later down the line due to issues with downstream breakage.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396656
+base-commit: b5d30732802711dfcef82724e3fd6f397a4b2095

@@ -1,29 +1,15 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-runner: Add main program, version check hook, and Nix update script. Fix Darwin builds.
-Date: Sun, 06 Apr 2025 22:13:24 +0000
-Message-ID: <395906.rc2030285869@nixpkgs.nixlore.dev>
-In-Reply-To: <395906.rc2030283632@nixpkgs.nixlore.dev>
-References: <395906@nixpkgs.nixlore.dev> <395906.rc2030283632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixops_unstablePlugins: put removed packages behind allowAliases
+Date: Sun, 06 Apr 2025 22:14:13 +0000
+Message-ID: <395786.merged.1743977653@nixpkgs.nixlore.dev>
+In-Reply-To: <395786@nixpkgs.nixlore.dev>
+References: <395786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395906#discussion_r2030285869
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395786
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
-> @@ -57,24 +49,45 @@ buildGoModule rec {
-> [...]
-> +      "-X ${ldflagsPackageVariablePrefix}.VERSION=${version}"
-> +      "-X ${ldflagsPackageVariablePrefix}.REVISION=${src.tag}"
-> +    ];
->  
->    preCheck = ''
->      # Make the tests pass outside of GitLab CI
->      export CI=0
->    '';
-
-https://gitlab.com/search?search=httptest.NewServer&nav_source=navbar&project_id=250833&group_id=9970&search_code=true&repository_ref=v17.2.0
-
-Hmm that's a lot of tests trying to create local servers.
+Merged into master as 2623b6c7cf845630b535a76287d40eb3b5135abb.

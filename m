@@ -1,52 +1,49 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mamba-cpp: 2.0.5 -> 2.1.0
-Date: Sun, 06 Apr 2025 14:31:44 +0000
-Message-ID: <396567.patch.59b3409db3aa@nixpkgs.nixlore.dev>
-In-Reply-To: <396567@nixpkgs.nixlore.dev>
-References: <396567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] goshs: init at 1.0.2
+Date: Sun, 06 Apr 2025 14:32:25 +0000
+Message-ID: <396568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396567/commits/59b3409db3aad1f00cbfbf23117746621cbc924e
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396568
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mamba-cpp/package.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+HTTP Server
 
-diff --git a/pkgs/by-name/ma/mamba-cpp/package.nix b/pkgs/by-name/ma/mamba-cpp/package.nix
-index 3d501df085ed..f541eb67dd4b 100644
---- a/pkgs/by-name/ma/mamba-cpp/package.nix
-+++ b/pkgs/by-name/ma/mamba-cpp/package.nix
-@@ -13,16 +13,17 @@
-   tl-expected,
-   libmamba,
-   python3,
-+  versionCheckHook,
- }:
- stdenv.mkDerivation rec {
-   pname = "mamba-cpp";
--  version = "2.0.5";
-+  version = "2.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "mamba-org";
-     repo = "mamba";
--    rev = "micromamba-${version}";
--    hash = "sha256-o5shAmsplJS2WZ4HhAt1U27KqUheVxZTkjlyxR7EYxI=";
-+    tag = version;
-+    hash = "sha256-7YR3ToPz80I9d1pRNiEaoIacVyaz2mqzdm0h5WGSb2g=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
-@@ -46,6 +47,8 @@ stdenv.mkDerivation rec {
-     (lib.cmakeBool "BUILD_LIBMAMBA" false)
-   ];
- 
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-   meta = with lib; {
-     description = "Reimplementation of the conda package manager";
-     homepage = "https://github.com/mamba-org/mamba";
+https://github.com/patrickhener/goshs
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396568
+base-commit: da98c5d529f118c82e80a3f9b4fb01fdeba3cf7a

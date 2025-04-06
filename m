@@ -1,42 +1,33 @@
-From: "ian-h-chamberlain" <ian-h-chamberlain@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: refactor
-Date: Sun, 06 Apr 2025 20:29:49 +0000
-Message-ID: <392398.rc2030261595@nixpkgs.nixlore.dev>
-In-Reply-To: <392398.patch.5a396598ed9e@nixpkgs.nixlore.dev>
-References: <392398@nixpkgs.nixlore.dev> <392398.patch.5a396598ed9e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/config/sysctl: set options from nested set, as they become available
+Date: Sun, 06 Apr 2025 20:39:02 +0000
+Message-ID: <392127.rc2030264447@nixpkgs.nixlore.dev>
+In-Reply-To: <392127.rc2027520405@nixpkgs.nixlore.dev>
+References: <392127@nixpkgs.nixlore.dev> <392127.rc2027520405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392398#discussion_r2030261595
-X-GitHub-Login: ian-h-chamberlain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392127#discussion_r2030264447
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
-> @@ -143,42 +141,24 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+> @@ -1,85 +1,634 @@
 > [...]
-> -      (cmakeBool "USE_SYSTEM_LIBS" true)
-> -      (cmakeBool "DISABLE_SYSTEM_DYNARMIC" true)
-> -      (cmakeBool "DISABLE_SYSTEM_GLSLANG" true)
-> -      (cmakeBool "DISABLE_SYSTEM_LODEPNG" true)
-> -      (cmakeBool "DISABLE_SYSTEM_VMA" true)
-> -      (cmakeBool "DISABLE_SYSTEM_XBYAK" true)
-> -      (cmakeBool "ENABLE_QT" enableQt)
-> -      (cmakeBool "ENABLE_SDL2_FRONTEND" enableSdl2Frontend)
+> +    };
+>    };
+> 
+>    config = {
+> +    systemd = {
+> +      paths =
+> +        {
+> +          "nixos-sysctl@" = {
 
-@arthsmn I think this change made it so that the SDL2 frontend can no longer be enabled without `overrideAttrs`; attempting to run the package with `-n` or `--no-gui` arg results in the message
-```
-Cannot use SDL frontend as it was disabled at compile time. Exiting.
-```
+> When I proposed https://github.com/NixOS/nixpkgs/pull/391329 for dealing with sysfs, I initially used a unified configuration to be applied once with systemd-tmpfiles during system startup (or after configuration change), but people specifically complained about the inability of that approach to apply values for options not available immediately, noting that boot.kernel.sysctl has the same problem.
 
-Looking at the [CMake options](https://github.com/azahar-emu/azahar/blob/master/CMakeLists.txt#L72-L73), I think both flags are needed to actually end up with a usable SDL2 frontend? Do you think it would make sense to have something like this?
+Yeah, not a fan of the systemd-tmpfiles approach either.
 
-```nix
-cmakeFlags = [
-  # ...
-  (cmakeBool "ENABLE_SDL2" enableSDL2)
-  (cmakeBool "ENABLE_SDL2_FRONTEND" enableSDL2)
-];
-```
+> Using udev rules allows for great flexibility, but udev rules are difficult to describe declaratively. Relying on path units allows us to just set the configured value when the path becomes available, without needing to reason about module or device node availability.
 
-I'm happen to open a PR if it makes sense to change like this (or perhaps add a different flag for the frontend?)
+We don't have to magically do everything - I'm proposing to keep things simple. Keep using `systemd-sysctl`, and refer to the udev rule example in the upstream documentation where people really need to make sure things get applied as they appear. It doesn't have to magically just work out of the box, the additional complexity isn't worth it IMHO.

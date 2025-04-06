@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_PDF4QT_1.4.0_=E2=86=92_1.5.0?=
-Date: Sat, 05 Apr 2025 21:59:40 +0000
-Message-ID: <388499.closed.1743890380@nixpkgs.nixlore.dev>
-In-Reply-To: <388499@nixpkgs.nixlore.dev>
-References: <388499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/modules: fix part-db package
+Date: Sun, 06 Apr 2025 18:52:01 +0000
+Message-ID: <388313.merged.1743965521@nixpkgs.nixlore.dev>
+In-Reply-To: <388313@nixpkgs.nixlore.dev>
+References: <388313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388499
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388313
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as cf46302e9aa50c2dd2844d06eae86a400b2ff4e6.

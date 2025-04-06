@@ -1,17 +1,47 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typst: remove xz dep
-Date: Sun, 06 Apr 2025 17:17:05 +0000
-Message-ID: <396273.c2781518892@nixpkgs.nixlore.dev>
-In-Reply-To: <396273@nixpkgs.nixlore.dev>
-References: <396273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xk6: 0.15.0 -> 0.16.1
+Date: Sun, 06 Apr 2025 17:18:17 +0000
+Message-ID: <396335.c2781519336@nixpkgs.nixlore.dev>
+In-Reply-To: <396335@nixpkgs.nixlore.dev>
+References: <396335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396273#issuecomment-2781518892
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396335#issuecomment-2781519336
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-xz is used for self-update:  https://github.com/typst/typst/blob/48261df87334bef2c58c5f55b0b2988a4fd3f1fc/crates/typst-cli/src/update.rs?plain=1#L212
+## `nixpkgs-review` result
 
-Therefore, it can safely be disabled in Nix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396335`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xk6
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- xk6
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- xk6
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- xk6

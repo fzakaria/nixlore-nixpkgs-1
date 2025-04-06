@@ -1,17 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovide: 0.14.1 -> 0.15.0
-Date: Sun, 06 Apr 2025 04:10:35 +0000
-Message-ID: <395930.r2745033370@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 04:13:54 +0000
+Message-ID: <395930.c2781210172@nixpkgs.nixlore.dev>
 In-Reply-To: <395930@nixpkgs.nixlore.dev>
 References: <395930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395930#pullrequestreview-2745033370
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395930#issuecomment-2781210172
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Neovide has [updated](https://github.com/neovide/neovide/blob/0.15.0/Cargo.toml#L105) its skia-safe dependency to 0.84.0, so skia should be updated to m135-0.83.1 as per https://github.com/rust-skia/rust-skia/blob/0.84.0/skia-bindings/Cargo.toml#L34.
 
-skia should be updated.
+sure, ill make the changes

@@ -1,49 +1,110 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Petr Zahradnik" <junior@zahradnik.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ploticus: fix zlib file handle type
-Date: Sun, 06 Apr 2025 21:17:33 +0000
-Message-ID: <396651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ploticus: fix zlib file handle type
+Date: Sun, 06 Apr 2025 21:17:34 +0000
+Message-ID: <396651.patch.9337e7e10a4e@nixpkgs.nixlore.dev>
+In-Reply-To: <396651@nixpkgs.nixlore.dev>
+References: <396651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396651/commits/9337e7e10a4e17dc2c8c63a430f48b3abb15520d
 X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Patch zlib file handle type which is incorrectly cast to `FILE *`.
-
-- https://github.com/NixOS/nixpkgs/issues/388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pl/ploticus/fix-zlib-file-type.patch      | 28 +++++++++++++++++++
+ pkgs/by-name/pl/ploticus/package.nix          | 17 +++++++----
+ 2 files changed, 40 insertions(+), 5 deletions(-)
+ create mode 100644 pkgs/by-name/pl/ploticus/fix-zlib-file-type.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396651
-base-commit: de7bcea74ad0f59ba21f73dce41342e5768aec5b
+diff --git a/pkgs/by-name/pl/ploticus/fix-zlib-file-type.patch b/pkgs/by-name/pl/ploticus/fix-zlib-file-type.patch
+new file mode 100644
+index 000000000000..15a4d3e83c29
+--- /dev/null
++++ b/pkgs/by-name/pl/ploticus/fix-zlib-file-type.patch
+@@ -0,0 +1,28 @@
++Index: src/svg.c
++===================================================================
++--- a/src/svg.c
+++++ b/src/svg.c
++@@ -676,9 +676,9 @@
++ double x1, y1, x2, y2;
++ {
++ char *buf;
++ #ifdef WZ
++-  FILE *outfp;
+++  gzFile outfp;
++ #endif
++ 
++ if (svg_style_in_prog) fprintf( svg_fp, "</g>");
++ fprintf( svg_fp, "</g>\n" );   /* close default style */
++@@ -731,10 +731,10 @@
++ 	svg_fp = fopen( svg_tmpfilename, "r" );
++ 	if( svg_fp == NULL ) return( Eerr( 2487, "cannot reopen temp file", svg_tmpfilename ) );
++ #ifdef WZ
++ 	if( svg_compress ) {
++-		if( svg_stdout ) outfp = (FILE *) gzdopen( 1, svg_compressmode );  /* stdout = 1 */
++-		else outfp = (FILE *) gzopen( svg_filename, svg_compressmode );
+++		if( svg_stdout ) outfp = gzdopen( 1, svg_compressmode );  /* stdout = 1 */
+++		else outfp = gzopen( svg_filename, svg_compressmode );
++ 		if( outfp == NULL ) return( Eerr( 2488, "cannot open output file", svg_filename ) );
++ 		} 
++ #endif
++ 	buf = svg_style; /* reuse */
+diff --git a/pkgs/by-name/pl/ploticus/package.nix b/pkgs/by-name/pl/ploticus/package.nix
+index 63f2409da4b8..ecb3e6861fa2 100644
+--- a/pkgs/by-name/pl/ploticus/package.nix
++++ b/pkgs/by-name/pl/ploticus/package.nix
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+     url = "mirror://sourceforge/ploticus/ploticus/${finalAttrs.version}/ploticus${
+       lib.replaceStrings [ "." ] [ "" ] finalAttrs.version
+     }_src.tar.gz";
+-    sha256 = "PynkufQFIDqT7+yQDlgW2eG0OBghiB4kHAjKt91m4LA=";
++    hash = "sha256-PynkufQFIDqT7+yQDlgW2eG0OBghiB4kHAjKt91m4LA=";
+   };
+ 
+   patches = [
+@@ -33,6 +33,11 @@ stdenv.mkDerivation (finalAttrs: {
+     # This is required for non-ASCII fonts to work:
+     # https://ploticus.sourceforge.net/doc/fonts.html
+     ./use-gd-package.patch
++
++    # svg.c:752:26: error: passing argument 1 of 'gzclose' from incompatible pointer type []
++    #  752 |                 gzclose( outfp );
++    # note: expected 'gzFile' {aka 'struct gzFile_s *'} but argument is of type 'FILE *'
++    ./fix-zlib-file-type.patch
+   ];
+ 
+   buildInputs = [
+@@ -56,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   makeFlags = [ "CC:=$(CC)" ];
+ 
++  enableParallelBuilding = true;
++
+   preInstall = ''
+     mkdir -p "$out/bin"
+   '';
+@@ -84,7 +91,7 @@ stdenv.mkDerivation (finalAttrs: {
+         '';
+   };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Non-interactive software package for producing plots and charts";
+     longDescription = ''
+       Ploticus is a free, GPL'd, non-interactive
+@@ -94,9 +101,9 @@ stdenv.mkDerivation (finalAttrs: {
+       statistical capabilities.  It allows significant user control
+       over colors, styles, options and details.
+     '';
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ pSub ];
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ pSub ];
+     homepage = "https://ploticus.sourceforge.net/";
+-    platforms = with platforms; linux ++ darwin;
++    platforms = with lib.platforms; linux ++ darwin;
+   };
+ })

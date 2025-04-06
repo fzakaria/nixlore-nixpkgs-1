@@ -1,22 +1,31 @@
-From: "fsnkty" <fsnkty@users.noreply.github.com>
+From: "undefined-landmark" <undefined-landmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/qbittorrent: init
-Date: Sun, 06 Apr 2025 06:38:55 +0000
-Message-ID: <287923.c2781258871@nixpkgs.nixlore.dev>
-In-Reply-To: <287923@nixpkgs.nixlore.dev>
-References: <287923@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 07:34:38 +0000
+Message-ID: <287923.rc2030067342@nixpkgs.nixlore.dev>
+In-Reply-To: <287923.rc1934113472@nixpkgs.nixlore.dev>
+References: <287923@nixpkgs.nixlore.dev> <287923.rc1934113472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#issuecomment-2781258871
-X-GitHub-Login: fsnkty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287923#discussion_r2030067342
+X-GitHub-Login: undefined-landmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `gendeepINI` doesn't need type annotations, as `mkKeyValue` is a standard attribute and should be documented elsewhere, similarly with `toINI`, especially given that the `gendeepINI` function has no public API.
+> diff --git a/nixos/modules/services/torrent/qbittorrent.nix b/nixos/modules/services/torrent/qbittorrent.nix
+> @@ -0,0 +1,219 @@
+> [...]
+> +      default = null;
+> +      type = nullOr port;
+> +      description = "the port passed to qbittorrent via `--torrenting-port`";
+> +    };
+> +
+> +    serverConfig = mkOption {
+> +      default = null;
+> +      type = unspecified;
 
-I cant figure out how to reply under the msg you posted below this, but to clarify
-I have seen your requested changes, locally I have made and tested these changes, I intend to push that change along with the fix posted by gerg.
-only reason I didnt sooner is that i wasnt confident on how to fix the issue gerg suggested a fix for, I asked about it else where then got caught up in other stuff.
+Good point. Maybe my message was not worded so well. Your suggestion is good. I agree with the merging at the module level. This should work. Just the 
 
-once that change is made I'm very unlikely to make big changes to the module anymore, fixes etc of course but at this point this is the state of the module that I want to be in nixpkgs already, any more changes can be new PR's
-declaritive config is working, the service is reliable and consistent with applied settings and I havent encounted any major issues while using it for months now.
+> Also, I'd like to set Preferences.WebUI.UseUPnP = false; as a default
+
+part is not really feasible at the moment. Because it would force people to declare everything via the declarative way.

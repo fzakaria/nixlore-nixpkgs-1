@@ -1,32 +1,45 @@
-From: "Anninzy" <Anninzy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luau-lsp: init at 1.45.0
-Date: Sun, 06 Apr 2025 10:20:28 +0000
-Message-ID: <395892.rc2030106084@nixpkgs.nixlore.dev>
-In-Reply-To: <395892.rc2030079453@nixpkgs.nixlore.dev>
-References: <395892@nixpkgs.nixlore.dev> <395892.rc2030079453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-comp: remove useXWayland option
+Date: Sun, 06 Apr 2025 10:34:49 +0000
+Message-ID: <395817.c2781354450@nixpkgs.nixlore.dev>
+In-Reply-To: <395817@nixpkgs.nixlore.dev>
+References: <395817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395892#discussion_r2030106084
-X-GitHub-Login: Anninzy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395817#issuecomment-2781354450
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/luau-lsp/package.nix b/pkgs/by-name/lu/luau-lsp/package.nix
-> @@ -0,0 +1,54 @@
-> [...]
-> +    repo = "luau-lsp";
-> +    tag = finalAttrs.version;
-> +    hash = "sha256-MX5jXkSxfN7IqY3kvlAKiimFecsuvCnCQ0QegISvAxE=";
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  # https://github.com/JohnnyMorganz/luau-lsp/issues/743#issuecomment-2293315812
-> +  patches = [ ./cmakelists.patch ];
+## `nixpkgs-review` result
 
-That didn't seem to work
-```
-cmake flags: ... -DCMAKE_CXX_FLAGS_RELEASE:STRING=-Wno-error
-...
-cc1plus: all warnings being treated as errors
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395817`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- cosmic-comp
+- cosmic-comp.debug
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- cosmic-comp
+- cosmic-comp.debug

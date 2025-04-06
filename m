@@ -1,19 +1,27 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] nixosTests: init cosmic modules
-Date: Sun, 06 Apr 2025 17:49:34 +0000
-Message-ID: <396506.c2781531370@nixpkgs.nixlore.dev>
-In-Reply-To: <396506@nixpkgs.nixlore.dev>
-References: <396506@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 17:51:53 +0000
+Message-ID: <396506.rc2030216828@nixpkgs.nixlore.dev>
+In-Reply-To: <396506.patch.ac6a19ffbb2c@nixpkgs.nixlore.dev>
+References: <396506@nixpkgs.nixlore.dev> <396506.patch.ac6a19ffbb2c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506#issuecomment-2781531370
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506#discussion_r2030216828
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [#396131 (comment)](https://github.com/NixOS/nixpkgs/pull/396131#issuecomment-2781494544)
-> 
-> Lemme know if this is ready to merge @nyabinary
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -338,6 +338,30 @@ in
+> [...]
+> +    _module.args.enableXWayland = false;
+> +  };
+> +  cosmic-autologin-noxwayland = runTest {
+> +    imports = [ ./cosmic.nix ];
+> +    _module.args.testName = "cosmic-autologin-noxwayland";
+> +    _module.args.enableAutologin = true;
+> +    _module.args.enableXWayland = false;
+> +  };
 
-Yeah this is fine :3
+We need to inherit these in package passthru.tests, otherwise fine.

@@ -1,29 +1,35 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ci: add zizmor check and configuration
-Date: Sun, 06 Apr 2025 00:41:36 +0000
-Message-ID: <396451.rc2030002639@nixpkgs.nixlore.dev>
-In-Reply-To: <396451.rc2030002222@nixpkgs.nixlore.dev>
-References: <396451@nixpkgs.nixlore.dev> <396451.rc2030002222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.2.6 -> 2.2.8
+Date: Sun, 06 Apr 2025 00:45:11 +0000
+Message-ID: <396199.c2781154618@nixpkgs.nixlore.dev>
+In-Reply-To: <396199@nixpkgs.nixlore.dev>
+References: <396199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2030002639
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396199#issuecomment-2781154618
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/zizmor.yml b/.github/workflows/zizmor.yml
-> @@ -0,0 +1,33 @@
-> [...]
-> +    steps:
-> +      - name: Checkout repository
-> +        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-> +        with:
-> +          persist-credentials: false
-> +
-> +      - name: Install the latest version of uv
-> +        uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
+## `nixpkgs-review` result
 
-I forgot to run it after adding this workflow... damnit. You wouldn't expect that given it came from [the tool's documentation](https://woodruffw.github.io/zizmor/usage/#use-in-github-actions)!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Will fix before merge.
+Command: `nixpkgs-review pr 396199`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- deno
+- era
+- gleam
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- silverbullet

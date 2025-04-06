@@ -1,15 +1,15 @@
-From: "HannahMR" <HannahMR@users.noreply.github.com>
+From: "dddictionary" <dddictionary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lightning-terminal: init at 0.12.4-alpha
-Date: Wed, 05 Mar 2025 18:22:48 +0000
-Message-ID: <302886.closed.1741198968@nixpkgs.nixlore.dev>
-In-Reply-To: <302886@nixpkgs.nixlore.dev>
-References: <302886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Supabase py
+Date: Sun, 06 Apr 2025 02:54:44 +0000
+Message-ID: <302714.c2781189875@nixpkgs.nixlore.dev>
+In-Reply-To: <302714@nixpkgs.nixlore.dev>
+References: <302714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302886
-X-GitHub-Login: HannahMR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302714#issuecomment-2781189875
+X-GitHub-Login: dddictionary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Hi, I am in need of this package to be added into nixpkgs. Is there anything I can do to help push this?

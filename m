@@ -1,27 +1,22 @@
-From: "scriptod911" <scriptod911@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freedownloadmanager: init at 6.26.1.6177
-Date: Sun, 06 Apr 2025 20:37:28 +0000
-Message-ID: <396271.rc2030264080@nixpkgs.nixlore.dev>
-In-Reply-To: <396271.rc2030238406@nixpkgs.nixlore.dev>
-References: <396271@nixpkgs.nixlore.dev> <396271.rc2030238406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python312Packages.mkdocs-simple-blog: init at 0.2.0
+Date: Sun, 06 Apr 2025 20:39:36 +0000
+Message-ID: <396255.c2781645968@nixpkgs.nixlore.dev>
+In-Reply-To: <396255@nixpkgs.nixlore.dev>
+References: <396255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396271#discussion_r2030264080
-X-GitHub-Login: scriptod911
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255#issuecomment-2781645968
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freedownloadmanager/package.nix b/pkgs/by-name/fr/freedownloadmanager/package.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p $out/bin $out/opt $out/share/applications $out/share/pixmaps
-> +
-> +    cp -r opt/freedownloadmanager $out/opt/
-> +
-> +    if [ -d usr/share/applications ]; then
+> > The commit message AND PR title are still incorrect.
+> 
+> You're crying about a forgotten punctuation mark? Are you serious?
 
-Thanks, I'll remove the if/else block and just leave the cp command directly.
+@Guelakais please, do not bring unnecessary negativity to PR reviews. @drupol, like many other volunteers, spends dozens of hours each week contributing (voluntarily) to nixpkgs and making it as reliable and efficient as possible.
+This project is absolutely massive, and having high standards is actually a positive thing.
+He is not "crying about a punctuation mark." He is kindly reminding you, for the second time, that your commit message needs to be fixed according to the guidelines.
+This is useful not only for maintaining consistency in the `git` history but also for letting Ofborg automatically compute the packages to build.

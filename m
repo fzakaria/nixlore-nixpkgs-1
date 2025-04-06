@@ -1,13 +1,13 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "kuruczgy" <kuruczgy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] fex: fix tests + minimize set of cloned submodules
-Date: Sun, 06 Apr 2025 00:47:04 +0000
-Message-ID: <374694.rc2030003506@nixpkgs.nixlore.dev>
-In-Reply-To: <374694.patch.0ce1f02b4077@nixpkgs.nixlore.dev>
-References: <374694@nixpkgs.nixlore.dev> <374694.patch.0ce1f02b4077@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 08:28:49 +0000
+Message-ID: <374694.rc2030080037@nixpkgs.nixlore.dev>
+In-Reply-To: <374694.rc2030003506@nixpkgs.nixlore.dev>
+References: <374694@nixpkgs.nixlore.dev> <374694.rc2030003506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#discussion_r2030003506
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374694#discussion_r2030080037
+X-GitHub-Login: kuruczgy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,19 @@ Content-Transfer-Encoding: 8bit
 > +  # Unsupported on non-4K page size kernels (e.g. Apple Silicon)
 > +  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
 
-Also can you clarify what this line is meant to do? `doCheck` is false by default, this sets it to true if the `buildPlatform` can execute the `hostPlatform`, which is only the case for native builds (as from my understanding [check-phase never runs in cross-compilation anyway][1]). So wouldn't it be simpler to just put `doCheck = true;` ? Or leave it out for the default behavior of no check (to speed up compiling), and only run tests on package updates? Then can remove the `stdenv` from the arguments as well.
+> buildPlatform can execute the hostPlatform, which is only the case for native builds
 
-[1]: https://nixos.org/manual/nixpkgs/stable/#var-stdenv-doCheck
+`x86_64-linux` can execute `i686-linux` AFAIK.
+
+> as from my understanding [check-phase never runs in cross-compilation anyway](https://nixos.org/manual/nixpkgs/stable/#var-stdenv-doCheck)
+
+The manual is being a bit imprecise here, the exact behavior is this:
+https://github.com/NixOS/nixpkgs/blob/59e663d00c2ab3cac67182eb24a1e9a6e2ab3e3a/pkgs/stdenv/generic/make-derivation.nix#L298
+
+So right now, `doCheck = true` and `doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform` are exactly equivalent.
+
+Asked about this on matrix in `#dev:nixos.org`, the answer I got for which one to use is to "just do whatever you feel like :)" (I also pinged you if you want to read the whole discussion there.)
+
+Anyway I am also leaning towards `doCheck = true` because "Then can remove the `stdenv` from the arguments as well."
+
+If I do an update of this PR (e.g. a rebase if https://github.com/NixOS/nixpkgs/pull/396450 gets merged first), I can change this.

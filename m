@@ -1,17 +1,19 @@
-From: "ConnorBaker" <ConnorBaker@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tiny-cuda-nn: mark as broken when !cudaSupport
-Date: Sun, 06 Apr 2025 04:42:47 +0000
-Message-ID: <395593.c2781217315@nixpkgs.nixlore.dev>
-In-Reply-To: <395593@nixpkgs.nixlore.dev>
-References: <395593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] Merge "master-with-treewide-nixfmt" into haskell-updates
+Date: Sun, 06 Apr 2025 06:17:15 +0000
+Message-ID: <395864.r2745048770@nixpkgs.nixlore.dev>
+In-Reply-To: <395864@nixpkgs.nixlore.dev>
+References: <395864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395593#issuecomment-2781217315
-X-GitHub-Login: ConnorBaker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395864#pullrequestreview-2745048770
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I feel like this is ready to be merged, so ping me when CI finishes if no one has it merged it.
+Approved.
 
-thank you for your patience :)
+I'm able to create the exact same tree object (f749a0cb63afebb64b9057b4b0b39ba9b89723d3) using the approach outlined in this PR.
+
+Reviewed-by: sternenseemann <sternenseemann@users.noreply.github.com>

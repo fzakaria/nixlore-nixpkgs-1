@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioautomower: 2025.1.1 -> 2025.3.2
-Date: Sun, 06 Apr 2025 02:14:43 +0000
-Message-ID: <392781.closed.1743905683@nixpkgs.nixlore.dev>
-In-Reply-To: <392781@nixpkgs.nixlore.dev>
-References: <392781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyspread: 2.3.1 -> 2.4
+Date: Sun, 06 Apr 2025 15:11:01 +0000
+Message-ID: <392799.merged.1743952261@nixpkgs.nixlore.dev>
+In-Reply-To: <392799@nixpkgs.nixlore.dev>
+References: <392799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392781
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392799
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as ab7cdaf2c26c28b5fecec3c34b8dafd96061fa7c.

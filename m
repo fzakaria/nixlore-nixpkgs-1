@@ -1,54 +1,87 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: =?utf-8?q?=E2=80=AErekc=C3=A4H_nitraM=E2=80=AE?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/misc/nixpkgs add setting nixpkgs.config.allowUnfreePackages = ["list" "of" "packages"]
-Date: Sun, 06 Apr 2025 16:39:47 +0000
-Message-ID: <396595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/misc/nixpkgs: add setting nixpkgs.config.allowUnfreePackages = ["list" "of "packages"]
+Date: Sun, 06 Apr 2025 16:39:48 +0000
+Message-ID: <396595.patch.a3c9221d642d@nixpkgs.nixlore.dev>
+In-Reply-To: <396595@nixpkgs.nixlore.dev>
+References: <396595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396595/commits/a3c9221d642da4c0b22b9c9576bd2af8dcbb8263
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Inspired by https://github.com/NixOS/nixpkgs/issues/197325 this adds a new option nixpkgs.allowUnfreePackages, which merges additively and can thus be defined in multiple modules close to where the unfree package is installed.
+Inspired by https://github.com/NixOS/nixpkgs/issues/197325 this adds a
+new option nixpkgs.allowUnfreePackages, which merges additively and can
+thus be defined in multiple modules close to where the unfree package is
+installed.
 
 I would have liked ot name this option
-`nixpkgs.config.allowUnfreePackages`, to define it closer to where the `allowUnfree` and `allowUnfreePredicate` options are defined, but I didn't see how this could be achived, given that `nixpkgs.config` is an attribute set or function instead of a module. I would welcome some guidance on how to do this.
-
-I would also have liked to have an assertion that this setting should not be defined when `nixpkgs.config.allowUnfreePredicate or `nixpkgs.config.allowUnfree` is set, but I don't yet know how to do that. (And I would like to learn).
-
-Closes #197325
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+nixpkgs.config.allowUnfreePackages, to define it closer to where the
+allowUnfree and allowUnfreePredicate are defined, but I didn't see how
+this could be achived. I would welcome some guidance on how to do this.
 ---
+ nixos/modules/misc/nixpkgs.nix     |  3 +++
+ pkgs/stdenv/generic/check-meta.nix |  5 ++++-
+ pkgs/top-level/config.nix          | 17 +++++++++++++++++
+ 3 files changed, 24 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396595
-base-commit: 48f2514de8ef3ef59648056d91abff128d7d626a
+diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+index 449a08a97b61..e832cfd2ebdd 100644
+--- a/nixos/modules/misc/nixpkgs.nix
++++ b/nixos/modules/misc/nixpkgs.nix
+@@ -20,6 +20,9 @@ let
+       rhs = optCall rhs_ { inherit pkgs; };
+     in
+     lib.recursiveUpdate lhs rhs
++    // lib.optionalAttrs (lhs ? allowUnfreePackages) {
++      allowUnfreePackages = lhs.allowUnfreePackages ++ (lib.attrByPath [ "allowUnfreePackages" ] [ ] rhs);
++    }
+     // lib.optionalAttrs (lhs ? packageOverrides) {
+       packageOverrides =
+         pkgs:
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index 28de9c68110e..688429685863 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -158,7 +158,10 @@ let
+   #   allowUnfree = false;
+   #   allowUnfreePredicate = (x: pkgs.lib.hasPrefix "vscode" x.name);
+   # }
+-  allowUnfreePredicate = config.allowUnfreePredicate or (x: false);
++  # Defaults to allow all names defined in config.allowUnfreePackages
++  allowUnfreePredicate =
++    config.allowUnfreePredicate
++      or (pkg: builtins.elem (lib.getName pkg) config.allowUnfreePackages or [ ]);
+ 
+   # Check whether unfree packages are allowed and if not, whether the
+   # package has an unfree license and is not explicitly allowed by the
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index c8e8a3f58590..9d8f1e442c5a 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -226,6 +226,23 @@ let
+       '';
+     };
+ 
++    allowUnfreePackages = mkOption {
++      type = with lib.types; listOf str;
++      default = [ ];
++      example = [ "ut1999" ];
++      description = ''
++        Allows specific unfree packages to be used.
++
++        This option composes with `nixpkgs.config.allowUnfreePredicate` by also allowing the listed package names.
++
++        Unlike `nixpkgs.config.allowUnfreePredicate`, this option merges additively, similar to `environment.systemPackages`.
++        This enables defining allowed unfree packages in multiple modules, close to where they are used.
++
++        This avoids the need to centralize all unfree package declarations or globally enable unfree packages via
++        `nixpkgs.config.allowUnfree = true`.
++      '';
++    };
++
+     allowBroken = mkOption {
+       type = types.bool;
+       default = false;

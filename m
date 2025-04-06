@@ -1,21 +1,38 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] pkgs/top-level/config.nix: add selinux support
-Date: Sun, 06 Apr 2025 20:05:27 +0000
-Message-ID: <396168.r2745249120@nixpkgs.nixlore.dev>
-In-Reply-To: <396168@nixpkgs.nixlore.dev>
-References: <396168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emacs-macport: 29.1 -> 29.4
+Date: Sun, 06 Apr 2025 20:07:23 +0000
+Message-ID: <396416.rc2030253214@nixpkgs.nixlore.dev>
+In-Reply-To: <396416.patch.994274e7a567@nixpkgs.nixlore.dev>
+References: <396416@nixpkgs.nixlore.dev> <396416.patch.994274e7a567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396168#pullrequestreview-2745249120
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396416#discussion_r2030253214
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/emacs/make-emacs.nix b/pkgs/applications/editors/emacs/make-emacs.nix
+> @@ -540,8 +540,12 @@ mkDerivation (finalAttrs: {
+> [...]
+> -    ];
+> +    knownVulnerabilities =
+> +      if (lib.hasAttr "knownVulnerabilities" meta) then
+> +        meta.knownVulnerabilities
+> +      else
+> +        lib.optionals (lib.versionOlder version "30") [
+> +          "CVE-2024-53920 CVE-2025-1244, please use newer versions such as emacs30"
+> +        ];
 
-The `mozart2` build failure appears to be unrelated to this change. All other packages build fine.
+I think this is better.
 
-I am very fond of the idea to have an option to control SELinux support globally.
-
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+```nix
+{
+  meta = {
+    broken = withNativeCompilation && !(stdenv.buildPlatform.canExecute stdenv.hostPlatform);
+    knownVulnerabilities = lib.optionals (lib.versionOlder version "30") [
+      "CVE-2024-53920 CVE-2025-1244, please use newer versions such as emacs30"
+    ];
+  } // meta;
+}
+```

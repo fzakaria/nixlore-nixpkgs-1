@@ -1,17 +1,16 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] umpire: 2024.07.0 -> 2025.03.0
-Date: Sun, 06 Apr 2025 03:49:00 +0000
-Message-ID: <391117.r2745031427@nixpkgs.nixlore.dev>
-In-Reply-To: <391117@nixpkgs.nixlore.dev>
-References: <391117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rabbitmq-java-client: drop
+Date: Sun, 06 Apr 2025 08:15:13 +0000
+Message-ID: <391100.c2781300493@nixpkgs.nixlore.dev>
+In-Reply-To: <391100@nixpkgs.nixlore.dev>
+References: <391100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391117#pullrequestreview-2745031427
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391100#issuecomment-2781300493
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Could someone with a Linux machine see if the nixos test passes?
+I'm currently away from my raspberry pi, otherwise I'd do it. If not, then I can check in a few days.

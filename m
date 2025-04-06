@@ -1,15 +1,21 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jellyfin{,-web}: 10.10.6 -> 10.10.7
-Date: Sun, 06 Apr 2025 11:41:09 +0000
-Message-ID: <396414.c2781379747@nixpkgs.nixlore.dev>
-In-Reply-To: <396414@nixpkgs.nixlore.dev>
-References: <396414@nixpkgs.nixlore.dev>
+Subject: Re: pkgs/gale: can't use it
+Date: Sun, 06 Apr 2025 11:43:46 +0000
+Message-ID: <396148.c2781380685@nixpkgs.nixlore.dev>
+In-Reply-To: <396148@nixpkgs.nixlore.dev>
+References: <396148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396414#issuecomment-2781379747
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396148#issuecomment-2781380685
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm running jellyfin behind nginx and it works fine, both before and after the update, with no config changes.
+So, @hustlerone, did the methods above resolve your launching issues?
+
+*(I myself still can't load mods, but maybe that's just an issue of skill on my part)*
+
+---
+
+Or should we have a `.override` option where you can supply your steam binary?

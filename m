@@ -1,15 +1,15 @@
-From: "cccslater" <cccslater@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/plymouth: plymouth-switch-root-initramfs run on stage2 systemd
-Date: Sun, 06 Apr 2025 12:38:15 +0000
-Message-ID: <395008.c2781402814@nixpkgs.nixlore.dev>
-In-Reply-To: <395008@nixpkgs.nixlore.dev>
-References: <395008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mapnik: 4.0.5 -> 4.0.7
+Date: Sun, 06 Apr 2025 13:15:18 +0000
+Message-ID: <394681.c2781418853@nixpkgs.nixlore.dev>
+In-Reply-To: <394681@nixpkgs.nixlore.dev>
+References: <394681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395008#issuecomment-2781402814
-X-GitHub-Login: cccslater
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394681#issuecomment-2781418853
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks! I'll give that a go but it'll have to be on Tuesday; I'm currently away from my Nix laptop.
+@usertam could you provide a `nixpkgs-review` for linux systems (or all, if you are inclined 😄)? I doubt they broke, but I can't check them due to OOMs.

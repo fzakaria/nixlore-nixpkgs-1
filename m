@@ -1,15 +1,16 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] onnxruntime: add autoAddCudaCompatRunpath on Jetson
-Date: Fri, 21 Mar 2025 14:18:53 +0000
-Message-ID: <357738.merged.1742566733@nixpkgs.nixlore.dev>
-In-Reply-To: <357738@nixpkgs.nixlore.dev>
-References: <357738@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] u-config: wrap with pkg-config-wrapper and update to 0.33.3
+Date: Sun, 06 Apr 2025 19:57:49 +0000
+Message-ID: <357648.c2781617487@nixpkgs.nixlore.dev>
+In-Reply-To: <357648@nixpkgs.nixlore.dev>
+References: <357648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357738
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/357648#issuecomment-2781617487
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f9ffac5a3e8db6fa1b9f06e1f70b002c2ba963fb.
+There was another pr opened about u-config, so I opened an issue to discuss, as both PRs have unique changes
+- #396636

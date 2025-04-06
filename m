@@ -1,45 +1,71 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <cnx@loang.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/maddy: add package option
-Date: Sun, 06 Apr 2025 11:19:51 +0000
-Message-ID: <396535@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/maddy: add package option
+Date: Sun, 06 Apr 2025 11:19:52 +0000
+Message-ID: <396535.patch.baf2d3e27f4f@nixpkgs.nixlore.dev>
+In-Reply-To: <396535@nixpkgs.nixlore.dev>
+References: <396535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396535
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396535/commits/baf2d3e27f4f12b997d53579f17f6d8b885dd892
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/mail/maddy.nix | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396535
-base-commit: e5a00b679294774277cb411a20e1cc0f4ef868cc
+diff --git a/nixos/modules/services/mail/maddy.nix b/nixos/modules/services/mail/maddy.nix
+index 41d25eaf7885..b086f319c136 100644
+--- a/nixos/modules/services/mail/maddy.nix
++++ b/nixos/modules/services/mail/maddy.nix
+@@ -143,6 +143,8 @@ in
+ 
+       enable = lib.mkEnableOption "Maddy, a free an open source mail server";
+ 
++      package = lib.mkPackageOption pkgs "maddy" { };
++
+       user = lib.mkOption {
+         default = "maddy";
+         type = with lib.types; uniq str;
+@@ -386,7 +388,7 @@ in
+ 
+     systemd = {
+ 
+-      packages = [ pkgs.maddy ];
++      packages = [ cfg.package ];
+       services = {
+         maddy = {
+           serviceConfig = {
+@@ -402,16 +404,16 @@ in
+           script = ''
+             ${lib.optionalString (cfg.ensureAccounts != [ ]) ''
+               ${lib.concatMapStrings (account: ''
+-                if ! ${pkgs.maddy}/bin/maddyctl imap-acct list | grep "${account}"; then
+-                  ${pkgs.maddy}/bin/maddyctl imap-acct create ${account}
++                if ! ${cfg.package}/bin/maddyctl imap-acct list | grep "${account}"; then
++                  ${cfg.package}/bin/maddyctl imap-acct create ${account}
+                 fi
+               '') cfg.ensureAccounts}
+             ''}
+             ${lib.optionalString (cfg.ensureCredentials != { }) ''
+               ${lib.concatStringsSep "\n" (
+-                lib.mapAttrsToList (name: cfg: ''
+-                  if ! ${pkgs.maddy}/bin/maddyctl creds list | grep "${name}"; then
+-                    ${pkgs.maddy}/bin/maddyctl creds create --password $(cat ${lib.escapeShellArg cfg.passwordFile}) ${name}
++                lib.mapAttrsToList (name: credentials: ''
++                  if ! ${cfg.package}/bin/maddyctl creds list | grep "${name}"; then
++                    ${cfg.package}/bin/maddyctl creds create --password $(cat ${lib.escapeShellArg credentials.passwordFile}) ${name}
+                   fi
+                 '') cfg.ensureCredentials
+               )}
+@@ -486,7 +488,7 @@ in
+     };
+ 
+     environment.systemPackages = [
+-      pkgs.maddy
++      cfg.package
+     ];
+   };
+ }

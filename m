@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kikit: 1.7.1 -> 1.7.2, python3.pkgs.pcbnewtransition: 0.5.0 -> 0.5.2: Fix kikit build
-Date: Sun, 06 Apr 2025 20:03:00 +0000
-Message-ID: <395213.c2781620120@nixpkgs.nixlore.dev>
-In-Reply-To: <395213@nixpkgs.nixlore.dev>
-References: <395213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gclient2nix: init
+Date: Sun, 06 Apr 2025 20:16:34 +0000
+Message-ID: <395290.merged.1743970594@nixpkgs.nixlore.dev>
+In-Reply-To: <395290@nixpkgs.nixlore.dev>
+References: <395290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395213#issuecomment-2781620120
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395290
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cross-ref the original culprit: https://github.com/python-versioneer/python-versioneer/issues/217
+Merged into master as e19384eeed6a6dde994621f852dec9af472c0d01.

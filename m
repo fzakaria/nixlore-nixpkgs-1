@@ -1,19 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picolibc: init at 1.8.9
-Date: Sun, 06 Apr 2025 19:00:50 +0000
-Message-ID: <395318.r2745218027@nixpkgs.nixlore.dev>
-In-Reply-To: <395318@nixpkgs.nixlore.dev>
-References: <395318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kikit: 1.7.1 -> 1.7.2, python3.pkgs.pcbnewtransition: 0.5.0 -> 0.5.2: Fix kikit build
+Date: Sun, 06 Apr 2025 19:29:54 +0000
+Message-ID: <395213.c2781595856@nixpkgs.nixlore.dev>
+In-Reply-To: <395213@nixpkgs.nixlore.dev>
+References: <395213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395318#pullrequestreview-2745218027
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395213#issuecomment-2781595856
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Something more in `passthru.tests` would be nice. Maybe build GNU hello against picolibc and show that it works. Otherwise looks fine to me.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+`HEAD -> master` in archive export is ugly as hell.

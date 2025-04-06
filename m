@@ -1,31 +1,51 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "dqkqd" <dqkqd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] sigil: wrap qt app properly and move to by-name
-Date: Sun, 06 Apr 2025 08:28:50 +0000
-Message-ID: <396355.rc2030080041@nixpkgs.nixlore.dev>
-In-Reply-To: <396355.rc2030077870@nixpkgs.nixlore.dev>
-References: <396355@nixpkgs.nixlore.dev> <396355.rc2030077870@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vimPlugins.cord-nvim: cannot get `cord-server` executable path
+Date: Sun, 06 Apr 2025 08:39:55 +0000
+Message-ID: <396513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396355#discussion_r2030080041
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396513
+X-GitHub-Login: dqkqd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/sigil/package.nix b/pkgs/by-name/si/sigil/package.nix
-> @@ -30,37 +26,50 @@ stdenv.mkDerivation rec {
-> [...]
-> +    mv bin/Sigil.app $out/Applications
-> +    # https://github.com/NixOS/nixpkgs/issues/186653
-> +    chmod -x $out/Applications/Sigil.app/Contents/lib/*.dylib
-> +
-> +    runHook postInstall
->    '';
->  
-> +  dontWrapQtApps = stdenv.hostPlatform.isLinux;
+Fixing typo which makes [cord-nvim](https://github.com/vyfor/cord.nvim/) unable to find the sever executable path.
 
-$out/bin/sigil is a shell script, so it will not be wrapped automatically. [^1]
+The string we are trying to replace is [here](https://github.com/vyfor/cord.nvim/blob/v2.2.3/lua/cord/server/fs/init.lua#L12)
+```lua
+return (config and config.advanced.server.executable_path or M.get_data_path())
+```
+## Things done
 
-But this line just prevents a no-op, maybe it should be removed.  What do you think?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-[^1]: https://nixos.org/manual/nixpkgs/unstable/#qt-runtime-dependencies
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396513
+base-commit: b49ceb963bf623f1d779b782dbf3289ddb313c47

@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prefect: 3.2.14 -> 3.3.3
-Date: Sun, 06 Apr 2025 09:02:41 +0000
-Message-ID: <396343.merged.1743930161@nixpkgs.nixlore.dev>
-In-Reply-To: <396343@nixpkgs.nixlore.dev>
-References: <396343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] altus: 5.6.0 -> 5.6.1
+Date: Sun, 06 Apr 2025 09:06:02 +0000
+Message-ID: <396515.merged.1743930362@nixpkgs.nixlore.dev>
+In-Reply-To: <396515@nixpkgs.nixlore.dev>
+References: <396515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396343
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396515
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0432a04b19116a8f840950739bd85520aaf4130b.
+Merged into master as 16cbb2868b69448229a74ea16b9c76a154babe3a.

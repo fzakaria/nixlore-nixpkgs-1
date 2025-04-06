@@ -1,30 +1,31 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zint: 2.13.0 -> 2.15.0
-Date: Sun, 06 Apr 2025 11:55:10 +0000
-Message-ID: <395614.rc2030129438@nixpkgs.nixlore.dev>
-In-Reply-To: <395614.rc2030124709@nixpkgs.nixlore.dev>
-References: <395614@nixpkgs.nixlore.dev> <395614.rc2030124709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.hassil: 2.2.3 -> 3.0.1
+Date: Sun, 06 Apr 2025 13:06:58 +0000
+Message-ID: <395928.rc2030147393@nixpkgs.nixlore.dev>
+In-Reply-To: <395928.patch.9e0881cb51cc@nixpkgs.nixlore.dev>
+References: <395928@nixpkgs.nixlore.dev> <395928.patch.9e0881cb51cc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395614#discussion_r2030129438
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395928#discussion_r2030147393
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/zi/zint/package.nix b/pkgs/by-name/zi/zint/package.nix
-> @@ -2,56 +2,45 @@
+> diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
+> @@ -37,10 +34,12 @@ buildPythonPackage {
 > [...]
-> +    hash = "sha256-+dXIU66HIS2mE0pa99UemMMFBGCYjupUX8P7q3G7Nis=";
->    };
 >  
-> -  outputs = [
-> -    "out"
-> -    "dev"
-> -  ];
-> -
+> +  pythonImportsCheck = [ "hassil" ];
+> +
+>    nativeCheckInputs = [ pytestCheckHook ];
+>  
+>    meta = with lib; {
+> -    changelog = "https://github.com/home-assistant/hassil/blob/${version}/CHANGELOG.md";
+> +    changelog = "https://github.com/home-assistant/hassil/blob/${src.tag}/CHANGELOG.md";
 
-I guess this problem is in here somewhere:
-https://github.com/NixOS/nixpkgs/blob/74a40410369a1c35ee09b8a1abee6f4acbedc059/pkgs/development/libraries/qt-6/hooks/qtbase-setup-hook.sh#L72
+Probably simpler to just say
 
-Although, I'm not sure if that issue is worth the hassle to debug.
+```suggestion
+    changelog = "https://github.com/home-assistant/hassil/blob/v${version}/CHANGELOG.md";
+```

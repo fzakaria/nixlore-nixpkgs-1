@@ -1,17 +1,40 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "cccslater" <cccslater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.11] authentik,authentik.outposts.{ldap,radius}: 2024.12.1 -> 2024.12.4
-Date: Sun, 06 Apr 2025 10:16:33 +0000
-Message-ID: <394899.c2781347524@nixpkgs.nixlore.dev>
-In-Reply-To: <394899@nixpkgs.nixlore.dev>
-References: <394899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/plymouth: plymouth-switch-root-initramfs run on stage2 systemd
+Date: Sun, 06 Apr 2025 10:18:02 +0000
+Message-ID: <395008.c2781348134@nixpkgs.nixlore.dev>
+In-Reply-To: <395008@nixpkgs.nixlore.dev>
+References: <395008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394899#issuecomment-2781347524
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395008#issuecomment-2781348134
+X-GitHub-Login: cccslater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I mark the package as broken on arm?
+I tried applying the patch as below (which might not be correct):
+```
+#overlays/default.nix
+{ ... }:
 
-Probably the best course of action right now, yes.
+let
+  addPatches =
+    pkg: patches:
+    pkg.overrideAttrs (oldAttrs: {
+      patches = (oldAttrs.patches or [ ]) ++ patches;
+    });
+in
+{
+  # This one brings our custom packages from the 'pkgs' directory
+  additions = final: _prev: import ../packages final.pkgs;
+
+  # This one contains whatever you want to overlay
+  # You can change versions, add patches, set compilation flags, anything really.
+  # https://nixos.wiki/wiki/Overlays
+  modifications = final: prev: {
+    foot = addPatches prev.foot [ ./foot-ctrl-c.patch ];
+    boot.plymouth = addPatches prev.boot.plymouth [ ./plymouth-test.patch ];
+  };
+}
+```
+`systemctl poweroff`/`reboot` both still have the same result -- no Plymouth.

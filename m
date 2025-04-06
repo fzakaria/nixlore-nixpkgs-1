@@ -1,35 +1,46 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] abseil-cpp: 20240722.1 -> 20250121.1
-Date: Sun, 06 Apr 2025 19:06:27 +0000
-Message-ID: <396628.patch.fed41e532fad@nixpkgs.nixlore.dev>
-In-Reply-To: <396628@nixpkgs.nixlore.dev>
-References: <396628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] treewide: add back missing libGL and libX11 for packages depending on SDL2
+Date: Sun, 06 Apr 2025 19:09:33 +0000
+Message-ID: <396612.c2781576530@nixpkgs.nixlore.dev>
+In-Reply-To: <396612@nixpkgs.nixlore.dev>
+References: <396612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396628/commits/fed41e532fad2bc2ed71dda5f6f7c2cccab47c03
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396612#issuecomment-2781576530
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/abseil/abseil-cpp/compare/20240722.1...20250127.1
+## `nixpkgs-review` result
 
-Changelog: https://github.com/abseil/abseil-cpp/releases/tag/20250127.1
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396612`
+
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### `aarch64-linux`
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee09bc56187f..4e1655d4fde1 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -8978,7 +8978,7 @@ with pkgs;
-       else
-         stdenv;
-   };
--  abseil-cpp = abseil-cpp_202407;
-+  abseil-cpp = abseil-cpp_202501;
- 
-   acl = callPackage ../development/libraries/acl { };
- 
+  :fast_forward: 3 packages marked as broken and skipped:
+
+- syncterm
+- warsow
+- warsow-engine
+
+  :white_check_mark: 15 packages built:
+
+- bugdom
+- cataclysm-dda
+- cataclysm-dda-git
+- cro-mag-rally
+- endless-sky
+- inochi-creator
+- inochi-session
+- jazz2
+- nanosaur2
+- neverball
+- q2pro
+- vdrift-bin
+- vivictpp
+- vkquake
+- vpv

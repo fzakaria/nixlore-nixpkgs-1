@@ -1,49 +1,19 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "tomodachi94" <tomodachi94@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinfoil-cli: init at 0.0.11
-Date: Sat, 05 Apr 2025 22:03:43 +0000
-Message-ID: <391189.c2781110259@nixpkgs.nixlore.dev>
-In-Reply-To: <391189@nixpkgs.nixlore.dev>
-References: <391189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rabbitmq-java-client: drop
+Date: Sun, 06 Apr 2025 01:12:34 +0000
+Message-ID: <391100.c2781161261@nixpkgs.nixlore.dev>
+In-Reply-To: <391100@nixpkgs.nixlore.dev>
+References: <391100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391189#issuecomment-2781110259
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391100#issuecomment-2781161261
+X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> I think we can probably skip the changelog entry for something that has been `knownVulnerabilities` for many years. The `throw` seems like enough to me.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+That's fair. I asked for it in this case specifically because it has some out-of-tree usages according to a GitHub search, and was also included in stable NixOS releases for almost a decade.
 
-Command: `nixpkgs-review pr 391189`
-
-Logs: https://github.com/haylinmoore/nixpkgs-review-gha/actions/runs/14286140748
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tinfoil-cli
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tinfoil-cli
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tinfoil-cli
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tinfoil-cli
+Ultimately it's up to the PR author if they want to add the entry (the changelog entry is a **non-blocking nitpick**).

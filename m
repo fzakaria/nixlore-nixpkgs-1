@@ -1,21 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "seanybaggins" <seanybaggins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Incorrect linker flags passed to Rust riscv32imc-unknown-none-elf cross-compiler
-Date: Thu, 27 Mar 2025 08:18:37 +0000
-Message-ID: <281527.c2757131938@nixpkgs.nixlore.dev>
-In-Reply-To: <281527@nixpkgs.nixlore.dev>
-References: <281527@nixpkgs.nixlore.dev>
+Subject: Re: Package request: XR Linux Driver
+Date: Sun, 06 Apr 2025 19:29:49 +0000
+Message-ID: <281362.c2781595809@nixpkgs.nixlore.dev>
+In-Reply-To: <281362@nixpkgs.nixlore.dev>
+References: <281362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281527#issuecomment-2757131938
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/281362#issuecomment-2781595809
+X-GitHub-Login: seanybaggins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * Is it a good idea to default  `linkerFor*` to `ccFor*` [here](https://github.com/NixOS/nixpkgs/blob/ba66cae43ec4af7c4a6387772daf7851eb56f9fa/pkgs/build-support/rust/lib/default.nix#L29) ?
+I have started work on this. I have a build.
+```
+nix build "github:seanybaggins/nix-home#pkgs.xr-linux-driver"
+```
 
-To default, yes, because that's how it works for common platforms, but it sounds like rustc might expect the linker to be set to an actual linker on some platforms. If so, we should set linkerFor differently on those platforms.
+```
+./result/bin/xrDriver
+zsh: segmentation fault (core dumped)  ./result/bin/xrDriver
+```
 
-> * Is it a good idea to ignore the project's `.cargo/config.toml` file ?
+Message the developer here.
+https://discord.com/channels/1156440932846141493/1168293730801942548/1358217498977108078
 
-Unfortunately yes, because the vast majority of those files contain configuration that is specific to the project developer's setup, like hardcoding the name of a compiler, or setting flags we wouldn't want in Nixpkgs.
+Currently not sure if the driver segfaulting by passing no arguments is normal behavior.
+
+Does anyone have a system that is not nixos that is able to use the installers from the original repo? What behavior are you able to see?

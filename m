@@ -1,39 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] moonraker: 0.9.3-unstable-2025-03-26 -> 0.9.3-unstable-2025-04-03
-Date: Sun, 06 Apr 2025 23:15:31 +0000
-Message-ID: <396683.patch.ec37d701e602@nixpkgs.nixlore.dev>
-In-Reply-To: <396683@nixpkgs.nixlore.dev>
-References: <396683@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/14]_u-config:_0.33.1_=E2=86=92_0.34.0?=
+Date: Sun, 06 Apr 2025 23:17:02 +0000
+Message-ID: <396618.c2781720730@nixpkgs.nixlore.dev>
+In-Reply-To: <396618@nixpkgs.nixlore.dev>
+References: <396618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396683/commits/ec37d701e602c16caaaa014020448b2224f8bfb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618#issuecomment-2781720730
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/moonraker/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mo/moonraker/package.nix b/pkgs/by-name/mo/moonraker/package.nix
-index 750640084665..91d874092568 100644
---- a/pkgs/by-name/mo/moonraker/package.nix
-+++ b/pkgs/by-name/mo/moonraker/package.nix
-@@ -35,13 +35,13 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "moonraker";
--  version = "0.9.3-unstable-2025-03-26";
-+  version = "0.9.3-unstable-2025-04-03";
- 
-   src = fetchFromGitHub {
-     owner = "Arksine";
-     repo = "moonraker";
--    rev = "b90c96524cd4aa5579ebc9899fd7812c1e756d86";
--    sha256 = "sha256-oXdZdSoxfDNGR2n1L41zAG1aRzxeLTHtTmIUe2nWu/I=";
-+    rev = "7cdcca3cb4b7caf27d511d1c4e32fa3297391709";
-+    sha256 = "sha256-fjmbmv+0y/NsgvrscaA2gv9Tv8esWiMpbA35LuzFfFg=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396618`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- gclient2nix
+- u-config
+- u-config-unwrapped
+- u-config-unwrapped.man
+- u-config.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- gclient2nix
+- u-config
+- u-config-unwrapped
+- u-config-unwrapped.man
+- u-config.man

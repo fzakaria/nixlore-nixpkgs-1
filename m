@@ -1,22 +1,79 @@
-From: "kuruczgy" <kuruczgy@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fex: 2503 -> 2504
+Subject: [PATCH 2/5] python313Packages.python-obfuscator: init at 0.0.2
 Date: Sun, 06 Apr 2025 08:43:48 +0000
-Message-ID: <396450.rc2030083816@nixpkgs.nixlore.dev>
-In-Reply-To: <396450.patch.33ff0f4bec53@nixpkgs.nixlore.dev>
-References: <396450@nixpkgs.nixlore.dev> <396450.patch.33ff0f4bec53@nixpkgs.nixlore.dev>
+Message-ID: <396514.patch.fb82e8a2a1db@nixpkgs.nixlore.dev>
+In-Reply-To: <396514@nixpkgs.nixlore.dev>
+References: <396514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396450#discussion_r2030083816
-X-GitHub-Login: kuruczgy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396514/commits/fb82e8a2a1db714110f01c8dc6b6dbd9390d4d92
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/fex/package.nix b/pkgs/by-name/fe/fex/package.nix
-> @@ -50,6 +50,7 @@ llvmPackages.stdenv.mkDerivation (finalAttrs: rec {
->      "-DUSE_LINKER=lld"
->      "-DENABLE_LTO=True"
->      "-DENABLE_ASSERTIONS=False"
-> +    (lib.cmakeFeature "OVERRIDE_VERSION" finalAttrs.version)
+Module to obfuscate code
 
-You should also remove the `gitMinimal` dependency, as my original commit did: https://github.com/NixOS/nixpkgs/pull/374694/commits/011e3cfea9c900c4074de79b9ea0cfed626c6352
+https://github.com/davidteather/python-obfuscator
+---
+ .../python-obfuscator/default.nix             | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-obfuscator/default.nix
+
+diff --git a/pkgs/development/python-modules/python-obfuscator/default.nix b/pkgs/development/python-modules/python-obfuscator/default.nix
+new file mode 100644
+index 000000000000..4f1a8cba456e
+--- /dev/null
++++ b/pkgs/development/python-modules/python-obfuscator/default.nix
+@@ -0,0 +1,37 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  regex,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "python-obfuscator";
++  version = "0.0.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "davidteather";
++    repo = "python-obfuscator";
++    tag = "V${version}";
++    hash = "sha256-LUD+9vNd1sdigbKG2tm5hE3zLtmor/2LqsIarUWS2Ek=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ regex ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "python_obfuscator" ];
++
++  meta = {
++    description = "Module to obfuscate code";
++    homepage = "https://github.com/davidteather/python-obfuscator";
++    changelog = "https://github.com/davidteather/python-obfuscator/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f90da81df219..01783229d96c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13999,6 +13999,8 @@ self: super: with self; {
+ 
+   python-oauth2 = callPackage ../development/python-modules/python-oauth2 { };
+ 
++  python-obfuscator = callPackage ../development/python-modules/python-obfuscator { };
++
+   python-octaviaclient = callPackage ../development/python-modules/python-octaviaclient { };
+ 
+   python-olm = callPackage ../development/python-modules/python-olm { };

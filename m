@@ -1,41 +1,17 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dolibarr: 21.0.0 -> 21.0.1
-Date: Sun, 06 Apr 2025 19:28:20 +0000
-Message-ID: <396632.patch.bac7f2836320@nixpkgs.nixlore.dev>
-In-Reply-To: <396632@nixpkgs.nixlore.dev>
-References: <396632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins.neovim-trunk: init at 2024-06-19
+Date: Sun, 06 Apr 2025 19:29:50 +0000
+Message-ID: <396621.c2781595831@nixpkgs.nixlore.dev>
+In-Reply-To: <396621@nixpkgs.nixlore.dev>
+References: <396621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396632/commits/bac7f2836320d3b527987382aa99903cc4368f7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396621#issuecomment-2781595831
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Dolibarr/dolibarr/compare/refs/tags/21.0.0...refs/tags/21.0.1
+> Then we should add it to `runtimeDeps`, no?
 
-Changelog: https://github.com/Dolibarr/dolibarr/releases/tag/21.0.1
----
- pkgs/by-name/do/dolibarr/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/do/dolibarr/package.nix b/pkgs/by-name/do/dolibarr/package.nix
-index ba87da6065cb..8c0ac47b5ff1 100644
---- a/pkgs/by-name/do/dolibarr/package.nix
-+++ b/pkgs/by-name/do/dolibarr/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "dolibarr";
--  version = "21.0.0";
-+  version = "21.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "Dolibarr";
-     repo = "dolibarr";
-     tag = finalAttrs.version;
--    hash = "sha256-OTYX9CZ1gQlAOsrWIMJwhH8QPDM2J3MM183/Tj18jHg=";
-+    hash = "sha256-aOFqfXsT1kmQwIB8clLMQaMeZtsyIYCxCGqaGCjlBRY=";
-   };
- 
-   dontBuild = true;
+Ideally yes, but it seems proprietary, so I'm not sure we will be able to package it in nixpkgs.

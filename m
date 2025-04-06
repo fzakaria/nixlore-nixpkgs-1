@@ -1,19 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: cannot get `cord-server` executable path
-Date: Sun, 06 Apr 2025 09:42:21 +0000
-Message-ID: <396513.r2745091458@nixpkgs.nixlore.dev>
-In-Reply-To: <396513@nixpkgs.nixlore.dev>
-References: <396513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixosTests: init cosmic modules
+Date: Sun, 06 Apr 2025 09:43:23 +0000
+Message-ID: <396131.c2781334449@nixpkgs.nixlore.dev>
+In-Reply-To: <396131@nixpkgs.nixlore.dev>
+References: <396131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396513#pullrequestreview-2745091458
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396131#issuecomment-2781334449
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks!
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+Should this be closed if https://github.com/NixOS/nixpkgs/pull/396506 is supposed to supersede it?

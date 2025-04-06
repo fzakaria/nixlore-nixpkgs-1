@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "DanNixon" <DanNixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: cannot get `cord-server` executable path
-Date: Sun, 06 Apr 2025 09:33:31 +0000
-Message-ID: <396513.r2745089416@nixpkgs.nixlore.dev>
-In-Reply-To: <396513@nixpkgs.nixlore.dev>
-References: <396513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-plz: 0.3.128 -> 0.3.130
+Date: Sun, 06 Apr 2025 09:33:44 +0000
+Message-ID: <396504.r2745089483@nixpkgs.nixlore.dev>
+In-Reply-To: <396504@nixpkgs.nixlore.dev>
+References: <396504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396513#pullrequestreview-2745089416
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396504#pullrequestreview-2745089483
+X-GitHub-Login: DanNixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Reviewed-by: DanNixon <DanNixon@users.noreply.github.com>

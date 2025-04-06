@@ -1,15 +1,35 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio: 5.3.1 -> 5.3.2
-Date: Sun, 06 Apr 2025 19:32:05 +0000
-Message-ID: <396593.merged.1743967925@nixpkgs.nixlore.dev>
-In-Reply-To: <396593@nixpkgs.nixlore.dev>
-References: <396593@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/14]_u-config:_0.33.1_=E2=86=92_0.34.0?=
+Date: Sun, 06 Apr 2025 19:34:43 +0000
+Message-ID: <396618.c2781600867@nixpkgs.nixlore.dev>
+In-Reply-To: <396618@nixpkgs.nixlore.dev>
+References: <396618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396593
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618#issuecomment-2781600867
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95073a8ab4c3c4f60239a293bef62c9ef0aa6612.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396618`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- u-config
+- u-config.man
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- u-config
+- u-config.man

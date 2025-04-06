@@ -1,17 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs-macport: 29.1 -> 29.4
-Date: Sun, 06 Apr 2025 20:10:23 +0000
-Message-ID: <396416.c2781628779@nixpkgs.nixlore.dev>
-In-Reply-To: <396416@nixpkgs.nixlore.dev>
-References: <396416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] python312Packages.mkdocs-simple-blog: init at 0.2.0
+Date: Sun, 06 Apr 2025 20:18:48 +0000
+Message-ID: <396255.rc2030257292@nixpkgs.nixlore.dev>
+In-Reply-To: <396255.rc2030243855@nixpkgs.nixlore.dev>
+References: <396255@nixpkgs.nixlore.dev> <396255.rc2030243855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396416#issuecomment-2781628779
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255#discussion_r2030257292
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please do a git rebase to remove "fixup" commits:
-- style: comply to nix fmt
-- emacs: fix condition for knownVulnerabilities
+> diff --git a/pkgs/development/python-modules/mkdocs-simple-blog/default.nix b/pkgs/development/python-modules/mkdocs-simple-blog/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  format = "setuptools";
+> +
+> +  disabled = pythonOlder "3.10";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "FernandoCelmer";
+> +    repo = pname;
+> +    rev = "6a9971496ca8b7f53d0c78fe7859ca266583f866";
+
+done

@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Anhsirkz" <Anhsirkz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ieda: 0-unstable-2024-10-11 -> 0-unstable-2025-03-12
-Date: Sun, 06 Apr 2025 13:39:18 +0000
-Message-ID: <389235.merged.1743946758@nixpkgs.nixlore.dev>
-In-Reply-To: <389235@nixpkgs.nixlore.dev>
-References: <389235@nixpkgs.nixlore.dev>
+Subject: Re: Bug Report: Freetube Not Available on aarch64-apple-darwin
+Date: Sun, 06 Apr 2025 19:43:03 +0000
+Message-ID: <389434.c2781607198@nixpkgs.nixlore.dev>
+In-Reply-To: <389434@nixpkgs.nixlore.dev>
+References: <389434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389235
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389434#issuecomment-2781607198
+X-GitHub-Login: Anhsirkz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f09c7542ea6ed66c34d361fe9a1bcd3275062c2.
+The "Temporary Override" does not work out for me.
+Are there any solutions to this?
+
+```zsh
+export NIXPKGS_ALLOW_UNSUPPORTED_SYSTEM=1
+nix build nixpkgs#freetube --impure
+error: builder for '/nix/store/...-freetube-0.23.3.drv' failed with exit code 1;
+...
+```

@@ -1,20 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests: init cosmic modules
-Date: Sun, 06 Apr 2025 18:37:30 +0000
-Message-ID: <396506.r2745212892@nixpkgs.nixlore.dev>
-In-Reply-To: <396506@nixpkgs.nixlore.dev>
-References: <396506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixosTests.calibre-{web,server}: migrate to runTest
+Date: Sun, 06 Apr 2025 18:53:06 +0000
+Message-ID: <396377.merged.1743965586@nixpkgs.nixlore.dev>
+In-Reply-To: <396377@nixpkgs.nixlore.dev>
+References: <396377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506#pullrequestreview-2745212892
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396377
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Not a fan of essentially having the test configuration in `all-tests`.
-Edit: Ah, nvm it actually seems recommended by the documentation.
-
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+Merged into master as bd0b4a43f7c5f8b17b608e3800c64e9fec79010b.

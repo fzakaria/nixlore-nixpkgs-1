@@ -1,30 +1,28 @@
-From: "Sergey Volkov" <taranarmo@gmail.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] apache-airflow: add meta.changelog
-Date: Sun, 06 Apr 2025 12:10:14 +0000
-Message-ID: <396544.patch.87d364eccfdb@nixpkgs.nixlore.dev>
-In-Reply-To: <396544@nixpkgs.nixlore.dev>
-References: <396544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hours: init at 0.5.0
+Date: Sun, 06 Apr 2025 12:16:17 +0000
+Message-ID: <396527.c2781393828@nixpkgs.nixlore.dev>
+In-Reply-To: <396527@nixpkgs.nixlore.dev>
+References: <396527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396544/commits/87d364eccfdbfd549126b87d67236d3444997e85
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396527#issuecomment-2781393828
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ap/apache-airflow/python-package.nix | 1 +
- 1 file changed, 1 insertion(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ap/apache-airflow/python-package.nix b/pkgs/by-name/ap/apache-airflow/python-package.nix
-index 5d156ca96f60..f9800b0700ec 100644
---- a/pkgs/by-name/ap/apache-airflow/python-package.nix
-+++ b/pkgs/by-name/ap/apache-airflow/python-package.nix
-@@ -343,6 +343,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Programmatically author, schedule and monitor data pipelines";
-     homepage = "https://airflow.apache.org/";
-+    changelog = "https://airflow.apache.org/docs/apache-airflow/${version}/release_notes.html";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [
-       gbpdt
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 396527`
+
+Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/14292399100
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hours

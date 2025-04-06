@@ -1,57 +1,51 @@
-From: "Nurali Aslanbekov" <ilarvne@proton.me>
+From: "andre4ik3" <andre4ik3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] better-commits: init at 1.16.1
-Date: Sun, 06 Apr 2025 00:07:33 +0000
-Message-ID: <396449.patch.c68bb83cf7d2@nixpkgs.nixlore.dev>
-In-Reply-To: <396449@nixpkgs.nixlore.dev>
-References: <396449@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fex: 2503 -> 2504
+Date: Sun, 06 Apr 2025 00:08:47 +0000
+Message-ID: <396450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396449/commits/c68bb83cf7d2482fbe61193a1477305ec54d3dc2
-X-GitHub-Login: ilarvne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396450
+X-GitHub-Login: andre4ik3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/better-commits/package.nix | 32 ++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/be/better-commits/package.nix
+Updates FEX to version 2504. View the changelog [here][1].
 
-diff --git a/pkgs/by-name/be/better-commits/package.nix b/pkgs/by-name/be/better-commits/package.nix
-new file mode 100644
-index 000000000000..b29e209e3d64
---- /dev/null
-+++ b/pkgs/by-name/be/better-commits/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  nodejs,
-+  nix-update-script,
-+}:
-+
-+buildNpmPackage rec {
-+  pname = "better-commits";
-+  version = "1.16.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "Everduin94";
-+    repo = "better-commits";
-+    tag = "v${version}";
-+    hash = "sha256-70PEcktGGck7egDmaIteFEMCNpo6ZuWyIVPiOywr2tc=";
-+  };
-+
-+  npmDepsHash = "sha256-g34UutgT5315BpsQSuGGLIU6Ga+hpEz74HNLKKOB+ec=";
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = with lib; {
-+    description = "CLI for creating better commits following the conventional commits specification";
-+    homepage = "https://github.com/Everduin94/better-commits";
-+    license = licenses.mit;
-+    maintainers = [ maintainers.ilarvne ];
-+    platforms = platforms.unix;
-+    mainProgram = "better-commits";
-+  };
-+}
+Also fixes empty/missing version string, and removes unnecessary `gitMinimal` dependency.
+
+[1]: https://fex-emu.com/FEX-2504/
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396450
+base-commit: 40aa55cd1e1dbf686e914305316a6bf2248f57f9

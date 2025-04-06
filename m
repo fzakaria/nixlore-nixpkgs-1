@@ -1,27 +1,22 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_00/14]_u-config:_0.33.1_=E2=86=92_0.34.0?=
-Date: Sun, 06 Apr 2025 20:47:10 +0000
-Message-ID: <396618.rc2030266797@nixpkgs.nixlore.dev>
-In-Reply-To: <396618.rc2030262212@nixpkgs.nixlore.dev>
-References: <396618@nixpkgs.nixlore.dev> <396618.rc2030262212@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 20:50:38 +0000
+Message-ID: <396618.c2781653221@nixpkgs.nixlore.dev>
+In-Reply-To: <396618@nixpkgs.nixlore.dev>
+References: <396618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618#discussion_r2030266797
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618#issuecomment-2781653221
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/u-/u-config-unwrapped/package.nix b/pkgs/by-name/u-/u-config-unwrapped/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +  version = "0.33.3";
-> +
-> +  outputs = [
-> +    "out"
-> +    "man"
-> +  ];
-> +
-> +  src = fetchurl {
+> I noticed that @marcin-serwin has this in the `preCheck`, but I am not sure on how relevant it would be here:
+> 
+> ```
+>     foundMakefile=1
+>     checkFlagsArray+=(CC=$CC)
+> ```
 
-Will do.
+This was done because I was using the `check` target from the Makefile – since this version is writing the `checkPhase` manually it's not needed.

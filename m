@@ -1,19 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "purepani" <purepani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qcp: init at 0.9.2
-Date: Fri, 04 Apr 2025 20:31:39 +0000
-Message-ID: <361923.r2744052451@nixpkgs.nixlore.dev>
-In-Reply-To: <361923@nixpkgs.nixlore.dev>
-References: <361923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] pihole: init at various
+Date: Sun, 06 Apr 2025 19:23:28 +0000
+Message-ID: <361571.c2781589129@nixpkgs.nixlore.dev>
+In-Reply-To: <361571@nixpkgs.nixlore.dev>
+References: <361571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361923#pullrequestreview-2744052451
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361571#issuecomment-2781589129
+X-GitHub-Login: purepani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Could you fix the merge conflicts?
 
-lgtm
-
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+I'll review it once that's done

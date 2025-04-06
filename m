@@ -1,17 +1,27 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] memento: 1.5.0 -> 1.6.0
-Date: Sun, 06 Apr 2025 03:42:40 +0000
-Message-ID: <396454.r2745030836@nixpkgs.nixlore.dev>
-In-Reply-To: <396454@nixpkgs.nixlore.dev>
-References: <396454@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-cli: init at 2.0.3
+Date: Sun, 06 Apr 2025 03:51:22 +0000
+Message-ID: <396467.rc2030028546@nixpkgs.nixlore.dev>
+In-Reply-To: <396467.rc2030023966@nixpkgs.nixlore.dev>
+References: <396467@nixpkgs.nixlore.dev> <396467.rc2030023966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396454#pullrequestreview-2745030836
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396467#discussion_r2030028546
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/mo/mongodb-cli/package.nix b/pkgs/by-name/mo/mongodb-cli/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +      --bash <($out/bin/mongocli completion bash) \
+> +      --fish <($out/bin/mongocli completion fish) \
+> +      --zsh <($out/bin/mongocli completion zsh)
+> +  '';
+> +
+> +  meta = {
+> +    description = "MongoDB CLI enable you to manage your MongoDB via ops manager and cloud manager";
+> +    homepage = "https://github.com/mongodb/mongodb-cli";
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Yeah that works for me

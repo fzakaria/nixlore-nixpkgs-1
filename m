@@ -1,12 +1,12 @@
 From: "qvalentin" <qvalentin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
-Date: Sun, 06 Apr 2025 11:34:13 +0000
-Message-ID: <394621.rc2030124322@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 11:34:28 +0000
+Message-ID: <394621.rc2030124378@nixpkgs.nixlore.dev>
 In-Reply-To: <394621.patch.a97b339de864@nixpkgs.nixlore.dev>
 References: <394621@nixpkgs.nixlore.dev> <394621.patch.a97b339de864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#discussion_r2030124322
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#discussion_r2030124378
 X-GitHub-Login: qvalentin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/modules/services/web-apps/spliit.nix b/nixos/modules/services/web-apps/spliit.nix
 > @@ -0,0 +1,177 @@
 > [...]
+> +        StateDirectory = "spliit";
+> +        ExecStart = lib.getExe cfg.package;
+> +        Restart = "always";
+> +        RestartSec = "10";
+> +        User = cfg.user;
+> +        Group = cfg.group;
 > +
-> +      preStart = lib.mkIf (cfg.database.passwordFile != null) ''
-> +        DATABASE_PASSWORD="$(cat ${cfg.database.passwordFile})"
-> +
-> +        POSTGRES_PRISMA_URL="postgresql://${cfg.database.user}:$DATABASE_PASSWORD@${cfg.database.name}?host=${cfg.database.hostname}:${toString cfg.database.port}";
-> +
-> +        echo -n "POSTGRES_PRISMA_URL=\"$POSTGRES_PRISMA_URL\"" > /run/spliit/.env
-> +        echo -n "POSTGRES_URL_NON_POOLING=\"$POSTGRES_PRISMA_URL\"" > /run/spliit/.env
+> +        # Hardening
 
-Do you have an idea, how the POSTGRES_PRISMA_URL variables can be given to the service when using cfg.database.passwordFile.
-
-I'm out of ideas.
+Please check if this is reasonable.

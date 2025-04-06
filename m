@@ -1,15 +1,23 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] jellyfin{,-web}: 10.10.6 -> 10.10.7
-Date: Sun, 06 Apr 2025 07:11:36 +0000
-Message-ID: <396500.merged.1743923496@nixpkgs.nixlore.dev>
-In-Reply-To: <396500@nixpkgs.nixlore.dev>
-References: <396500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] pkgs/top-level/config.nix: add selinux support
+Date: Sun, 06 Apr 2025 07:16:13 +0000
+Message-ID: <396168.rc2030063278@nixpkgs.nixlore.dev>
+In-Reply-To: <396168.rc2030058880@nixpkgs.nixlore.dev>
+References: <396168@nixpkgs.nixlore.dev> <396168.rc2030058880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396500
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396168#discussion_r2030063278
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 785306ca6d78689fb32ab67843ac93ebd53be15e.
+> diff --git a/pkgs/by-name/ce/celeste64/package.nix b/pkgs/by-name/ce/celeste64/package.nix
+> @@ -15,7 +16,7 @@
+>    xorg,
+>    libxkbcommon,
+>    libdrm,
+> -  withSELinux ? false,
+> +  withSELinux ? config.selinuxSupport,
+
+Yeah, that comes from #285232 by @itslychee

@@ -1,13 +1,13 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdl2-compat: 2.32.52 -> 2.32.54
-Date: Sun, 06 Apr 2025 15:42:18 +0000
-Message-ID: <395227.c2781482932@nixpkgs.nixlore.dev>
-In-Reply-To: <395227@nixpkgs.nixlore.dev>
-References: <395227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] nodejs_23: 23.10.0 -> 23.11.0
+Date: Sun, 06 Apr 2025 15:42:29 +0000
+Message-ID: <395425.c2781482985@nixpkgs.nixlore.dev>
+In-Reply-To: <395425@nixpkgs.nixlore.dev>
+References: <395425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395227#issuecomment-2781482932
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395425#issuecomment-2781482985
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,268 +16,28 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 395227`
+Command: `nixpkgs-review pr 395425`
 
 ---
 ### `x86_64-linux`
 
-  :x: 35 packages failed to build:
+  :white_check_mark: 6 packages built:
 
-- brogue
-- directvnc
-- freewheeling
-- frozen-bubble
-- frozen-bubble.devdoc
-- gnss-sdr
-- gnu-smalltalk
-- guile-sdl
-- haskellPackages.bindings-directfb
-- haskellPackages.bindings-directfb.doc
-- hheretic
-- ibniz
-- libtcod
-- np2kai
-- odamex
-- perl538Packages.SDL
-- perl538Packages.SDL.devdoc
-- perl540Packages.SDL
-- perl540Packages.SDL.devdoc
-- pokerth
-- pokerth-server
-- scorched3d
-- soundtracker
-- t4kcommon
-- titanion
-- torus-trooper
-- trunk-recorder
-- tumiki-fighters
-- tuxtype
-- uae
-- uhexen2
-- vessel
-- vice
-- xwax
-- zsnes2
+- corepack_23 (corepack_latest)
+- devmode
+- nodejs-slim_23 (nodejs-slim_latest)
+- nodejs-slim_23.libv8 (nodejs-slim_latest.libv8)
+- nodejs_23 (nodejs_latest)
+- nodejs_23.libv8 (nodejs_latest.libv8)
 
-  :white_check_mark: 220 packages built:
+---
+### `aarch64-linux`
 
-- SDL (SDL_compat)
-- SDL_Pango
-- SDL_gfx
-- SDL_image
-- SDL_image.dev
-- SDL_mixer
-- SDL_mixer.dev
-- SDL_net
-- SDL_sound
-- SDL_stretch
-- SDL_ttf
-- _1oom
-- _1oom.doc
-- agg
-- airstrike
-- andyetitmoves
-- armagetronad
-- asap
-- asap.dev
-- asc
-- atari800
-- ataripp
-- azimuth
-- ballerburg
-- barrage
-- blackvoxel
-- bloodspilot-client
-- bottles
-- btanks
-- caprice32
-- cgterm
-- cheesecutter
-- chickenPackages_5.chickenEggs.sdl-base
-- crossfire-client
-- crrcsim
-- curseofwar-sdl
-- cuyo
-- desmume
-- dgen-sdl
-- directfb
-- dosbox
-- dwarf-fortress-packages.dwarf-fortress_0_43_05
-- dwarf-fortress-packages.dwarf-fortress_0_44_05
-- dwarf-fortress-packages.dwarf-fortress_0_44_09
-- dwarf-fortress-packages.dwarf-fortress_0_44_10
-- dwarf-fortress-packages.dwarf-fortress_0_44_11
-- dwarf-fortress-packages.dwarf-fortress_0_44_12
-- dwarf-fortress-packages.dwarf-fortress_0_47_01
-- dwarf-fortress-packages.dwarf-fortress_0_47_02
-- dwarf-fortress-packages.dwarf-fortress_0_47_04
-- dwarf-fortress-packages.dwarf-fortress_0_47_05
-- edgetx
-- egoboo
-- fim
-- fish-fillets-ng
-- flowblade
-- freedink
-- freedroid
-- freedroidrpg
-- fuse-emulator
-- gargoyle
-- gav
-- gl117
-- globulation2
-- gltron
-- gmu
-- gnujump
-- gnuradio
-- gnuradioMinimal
-- gnuradioPackages.bladeRF
-- gnuradioPackages.fosphor
-- gnuradioPackages.lora_sdr
-- gnuradioPackages.lora_sdr.dev
-- gnuradioPackages.osmosdr
-- gnuradioPackages.osmosdr.dev
-- goattracker
-- goattracker-stereo
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- grafx2
-- grafx2.man
-- gravit
-- hase
-- haskellPackages.SDL
-- haskellPackages.SDL-gfx
-- haskellPackages.SDL-gfx.data
-- haskellPackages.SDL-gfx.doc
-- haskellPackages.SDL-image
-- haskellPackages.SDL-image.data
-- haskellPackages.SDL-image.doc
-- haskellPackages.SDL-mixer
-- haskellPackages.SDL-mixer.data
-- haskellPackages.SDL-mixer.doc
-- haskellPackages.SDL-mpeg
-- haskellPackages.SDL-mpeg.data
-- haskellPackages.SDL-mpeg.doc
-- haskellPackages.SDL-ttf
-- haskellPackages.SDL-ttf.data
-- haskellPackages.SDL-ttf.doc
-- haskellPackages.SDL.data
-- haskellPackages.SDL.doc
-- haskellPackages.elerea-sdl
-- haskellPackages.elerea-sdl.doc
-- hatari
-- hex-a-hop
-- hhexen
-- hikounomizu
-- hivelytracker
-- hyperrogue
-- inspectrum
-- jack_oscrolloscope
-- jimtcl
-- katawa-shoujo
-- kdePackages.kdenlive
-- kdePackages.kdenlive.debug
-- kdePackages.kdenlive.dev
-- kdePackages.kdenlive.devtools
-- kdePackages.mlt (qt6Packages.mlt)
-- kdePackages.mlt.dev (qt6Packages.mlt.dev)
-- keen4
-- kobodeluxe
-- krita
-- krita-plugin-gmic
-- lbreakout2
-- libagar
-- libagar.devdoc
-- libagar_test
-- libsForQt5.kdenlive (plasma5Packages.kdenlive)
-- libsForQt5.mlt (plasma5Packages.mlt)
-- libsForQt5.mlt.dev (plasma5Packages.mlt.dev)
-- linuxConsoleTools
-- liquidwar
-- lmms
-- ltris
-- lutris
-- lutris-free
-- matrix-brandy
-- meritous
-- meterbridge
-- mjpegtoolsFull
-- mjpegtoolsFull.lib
-- mlt
-- mlt.dev
-- nexuiz
-- njam
-- onscripter-en
-- open-watcom-v2
-- open-watcom-v2-unwrapped
-- openboard
-- openlierox
-- openocd
-- openocd-rp2040
-- opentx
-- openxcom
-- oversteer
-- perl538Packages.AlienSDL
-- perl538Packages.AlienSDL.devdoc
-- perl540Packages.AlienSDL
-- perl540Packages.AlienSDL.devdoc
-- plib
-- powermanga
-- pterm
-- python312Packages.mlt
-- python312Packages.mlt.dev
-- python313Packages.mlt
-- python313Packages.mlt.dev
-- qodem
-- qradiolink
-- quakespasm
-- quantumminigolf
-- rili
-- rott
-- rott-shareware
-- rrootage
-- sdl-jstest
-- sdl2-compat
-- sdl2-compat.dev
-- sfxr
-- sfxr-qt
-- shotcut
-- simgear
-- simutrans_binaries
-- smpeg
-- smpeg.dev
-- snis-unwrapped
-- soi
-- sparrow3d
-- sparrow3d.dev
-- stardust
-- synaesthesia
-- synfigstudio
-- tecnoballz
-- teetertorture
-- tennix
-- tiny8086
-- tinyemu
-- tinygo
-- toppler
-- ultimatestunts
-- unscii
-- unscii.extra
-- urbanterror
-- vectoroids
-- vix
-- vp
-- vp.man
-- vpWithSixel
-- vpWithSixel.man
-- warmux
-- xpilot-ng
-- xsw
-- zandronum
-- zandronum-alpha
-- zandronum-alpha-server
-- zandronum-server
-- zaz
-- zgv
-- zod
-- zsnes
+  :white_check_mark: 6 packages built:
+
+- corepack_23 (corepack_latest)
+- devmode
+- nodejs-slim_23 (nodejs-slim_latest)
+- nodejs-slim_23.libv8 (nodejs-slim_latest.libv8)
+- nodejs_23 (nodejs_latest)
+- nodejs_23.libv8 (nodejs_latest.libv8)

@@ -1,50 +1,156 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixosTests: init cosmic modules
-Date: Sun, 06 Apr 2025 08:00:27 +0000
-Message-ID: <396506@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixosTests: add base configuration for the COSMIC modules' tests
+Date: Sun, 06 Apr 2025 08:00:28 +0000
+Message-ID: <396506.patch.085942412c45@nixpkgs.nixlore.dev>
+In-Reply-To: <396506@nixpkgs.nixlore.dev>
+References: <396506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506/commits/085942412c4503c4e6f908f01be2327136332bf7
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Supersedes #396131.
-Given we want to test autologin and xwayland support (once #395817 gets merged), that brings us to 4 unique tests. So, instead of more than one out-of-sync test file, handle all logic in a single file. I hope I didn't go overboard with this.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/cosmic.nix | 131 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 131 insertions(+)
+ create mode 100644 nixos/tests/cosmic.nix
 
-cc: @nyabinary @a-kenji @HeitorAugustoLN @GaetanLepage @ahoneybun
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396506
-base-commit: 0b107fc7c08d01f280f74469ed7579df62aa7909
+diff --git a/nixos/tests/cosmic.nix b/nixos/tests/cosmic.nix
+new file mode 100644
+index 000000000000..44df8fb1da49
+--- /dev/null
++++ b/nixos/tests/cosmic.nix
+@@ -0,0 +1,131 @@
++{
++  config,
++  lib,
++  testName,
++  enableAutologin,
++  enableXWayland,
++  ...
++}:
++
++{
++  name = testName;
++
++  meta = {
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [
++      thefossguy
++    ];
++  };
++
++  nodes.machine = {
++    imports = [ ./common/user-account.nix ];
++
++    services = {
++      # For `cosmic-store` to be added to `environment.systemPackages`
++      # and for it to work correctly because Flatpak is a runtime
++      # dependency of `cosmic-store`.
++      flatpak.enable = true;
++
++      displayManager.cosmic-greeter.enable = true;
++      desktopManager.cosmic = {
++        enable = true;
++        xwayland.enable = enableXWayland;
++      };
++    };
++
++    services.displayManager.autoLogin = lib.mkIf enableAutologin {
++      enable = true;
++      user = "alice";
++    };
++
++    environment.systemPackages = with config.node.pkgs; [
++      # These two packages are used to check if a window was opened
++      # under the COSMIC session or not. Kinda important.
++      # TODO: Move the check from the test module to
++      # `nixos/lib/test-driver/src/test_driver/machine.py` so more
++      # Wayland-only testing can be done using the existing testing
++      # infrastructure.
++      jq
++      lswt
++    ];
++
++    # So far, all COSMIC tests launch a few GUI applications. In doing
++    # so, the default allocated memory to the guest of 1024M quickly
++    # poses a very high risk of an OOM-shutdown which is worse than an
++    # OOM-kill. Because now, the test failed, but not for a genuine
++    # reason, but an OOM-shutdown. That's an inconclusive failure
++    # which might possibly mask an actual failure. Not enabling
++    # systemd-oomd because we need said applications running for a
++    # few seconds. So instead, bump the allocated memory to the guest
++    # from 1024M to 4x; 4096M.
++    virtualisation.memorySize = 4096;
++  };
++
++  testScript =
++    { nodes, ... }:
++    let
++      cfg = nodes.machine;
++      user = cfg.users.users.alice;
++      DISPLAY = lib.strings.optionalString enableXWayland (
++        if enableAutologin then "DISPLAY=:0" else "DISPLAY=:1"
++      );
++    in
++    ''
++      #testName: ${testName}
++    ''
++    + (
++      if (enableAutologin) then
++        ''
++          with subtest("cosmic-greeter initialisation"):
++              machine.wait_for_unit("graphical.target")
++        ''
++      else
++        ''
++          from time import sleep
++
++          machine.wait_for_unit("graphical.target")
++          machine.wait_until_succeeds("pgrep --uid ${toString cfg.users.users.cosmic-greeter.name} --full cosmic-greeter")
++          # Sleep for 10 seconds for ensuring that `greetd` loads the
++          # password prompt for the login screen properly.
++          sleep(10)
++
++          with subtest("cosmic-session login"):
++              machine.send_chars("${user.password}\n", delay=0.2)
++        ''
++    )
++    + ''
++          # _One_ of the final processes to start as part of the
++          # `cosmic-session` target is the Workspaces applet. So, wait
++          # for it to start. The process existing means that COSMIC
++          # now handles any opened windows from now on.
++          machine.wait_until_succeeds("pgrep --uid ${toString user.uid} --full 'cosmic-panel-button com.system76.CosmicWorkspaces'")
++
++      # The best way to test for Wayland and XWayland is to launch
++      # the GUI applications and see the results yourself.
++      with subtest("Launch applications"):
++          # key: binary_name
++          # value: "app-id" as reported by `lswt`
++          gui_apps_to_launch = {}
++
++          # We want to ensure that the first-party applications
++          # start/launch properly.
++          gui_apps_to_launch['cosmic-edit'] = 'com.system76.CosmicEdit'
++          gui_apps_to_launch['cosmic-files'] = 'com.system76.CosmicFiles'
++          gui_apps_to_launch['cosmic-player'] = 'com.system76.CosmicPlayer'
++          gui_apps_to_launch['cosmic-settings'] = 'com.system76.CosmicSettings'
++          gui_apps_to_launch['cosmic-store'] = 'com.system76.CosmicStore'
++          gui_apps_to_launch['cosmic-term'] = 'com.system76.CosmicTerm'
++
++          for gui_app, app_id in gui_apps_to_launch.items():
++              machine.succeed(f"su - ${user.name} -c 'WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/${toString user.uid} ${DISPLAY} {gui_app} >&2 &'", timeout=5)
++              # Nix builds the following non-commented expression to the following:
++              #                              `su - alice -c 'WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/1000 lswt --json | jq ".toplevels" | grep "^    \\"app-id\\": \\"{app_id}\\"$"' `
++              machine.wait_until_succeeds(f''''su - ${user.name} -c 'WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/${toString user.uid} lswt --json | jq ".toplevels" | grep "^    \\"app-id\\": \\"{app_id}\\"$"' '''', timeout=30)
++              machine.succeed(f"pkill {gui_app}", timeout=5)
++
++      machine.succeed("echo 'test completed succeessfully' > /${testName}")
++      machine.copy_from_vm('/${testName}')
++
++      machine.shutdown()
++    '';
++}

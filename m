@@ -1,15 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monolith: 2.9.0 -> 2.10.0
-Date: Sun, 06 Apr 2025 16:44:14 +0000
-Message-ID: <393641.merged.1743957854@nixpkgs.nixlore.dev>
-In-Reply-To: <393641@nixpkgs.nixlore.dev>
-References: <393641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] swaylock-plugin: unstable-2025-01-28 -> 1.8.2
+Date: Sun, 06 Apr 2025 16:47:11 +0000
+Message-ID: <393581.merged.1743958031@nixpkgs.nixlore.dev>
+In-Reply-To: <393581@nixpkgs.nixlore.dev>
+References: <393581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393641
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393581
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f447fa61dbddd5a9146d60a6ad3e6b8047012565.
+Merged into master as 3bc921131257f8af54a7ef0e899ff0048dd8f47f.

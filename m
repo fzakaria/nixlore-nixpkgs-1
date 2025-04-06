@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bird-lg: 1.3.5 -> 1.3.8
-Date: Sun, 06 Apr 2025 07:58:00 +0000
-Message-ID: <394016.c2781293532@nixpkgs.nixlore.dev>
-In-Reply-To: <394016@nixpkgs.nixlore.dev>
-References: <394016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bird-lg: Remove deprecation warnings
+Date: Sun, 06 Apr 2025 07:59:23 +0000
+Message-ID: <394010.r2745068255@nixpkgs.nixlore.dev>
+In-Reply-To: <394010@nixpkgs.nixlore.dev>
+References: <394010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394016#issuecomment-2781293532
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394010#pullrequestreview-2745068255
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #396505
+Approved.
+
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

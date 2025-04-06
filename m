@@ -1,38 +1,80 @@
 From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] u-config: 0.33.1 -> 0.33.3
-Date: Sun, 06 Apr 2025 18:23:06 +0000
-Message-ID: <396618.patch.e65430efc567@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] u-config: build without using Makefile
+Date: Sun, 06 Apr 2025 18:23:07 +0000
+Message-ID: <396618.patch.2c643e7f718d@nixpkgs.nixlore.dev>
 In-Reply-To: <396618@nixpkgs.nixlore.dev>
 References: <396618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618/commits/e65430efc5675d7fb4d66d0744eaff3a83b3c96e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618/commits/2c643e7f718d34919cbc41ce79c547f8c838da98
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Upstream recommends to build binaries directly without using the
+makefile.
 ---
- pkgs/by-name/u-/u-config/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/u-/u-config/package.nix | 33 ++++++++++++++++++++--------
+ 1 file changed, 24 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/u-/u-config/package.nix b/pkgs/by-name/u-/u-config/package.nix
-index 8ff6944160b7..1865cba8464f 100644
+index 1865cba8464f..999b9fb9885e 100644
 --- a/pkgs/by-name/u-/u-config/package.nix
 +++ b/pkgs/by-name/u-/u-config/package.nix
-@@ -8,13 +8,13 @@
+@@ -2,11 +2,22 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  pkg-config,
++  installShellFiles,
+   nix-update-script,
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
+-stdenv.mkDerivation (finalAttrs: {
++stdenv.mkDerivation (finalAttrs:
++let
++  binary = finalAttrs.meta.mainProgram + stdenv.hostPlatform.extensions.executable;
++  cppflags = lib.mapAttrsToList (name: value: "-D${name}=\"${value}\"") {
++    # set these to empty strings as there are no central directories for
++    # pkg-config modules, header files or libraries
++    PKG_CONFIG_PREFIX = "";
++    PKG_CONFIG_LIBDIR = "";
++    PKG_CONFIG_SYSTEM_INCLUDE_PATH = "";
++    PKG_CONFIG_SYSTEM_LIBRARY_PATH = "";
++  };
++in {
    pname = "u-config";
--  version = "0.33.1";
-+  version = "0.33.3";
+   version = "0.33.3";
  
-   src = fetchFromGitHub {
-     owner = "skeeto";
-     repo = "u-config";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-r1zcXKLqw/gK+9k3SX7OCBaZhvV2ya5VC9O3h+WdkyY=";
-+    hash = "sha256-2chZwS8aC7mbPJwsf5tju2ZNZNda650qT+ARjNJ2k2g=";
+@@ -17,19 +28,23 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-2chZwS8aC7mbPJwsf5tju2ZNZNda650qT+ARjNJ2k2g=";
    };
  
-   makeFlags = [
+-  makeFlags = [
+-    "CROSS=${stdenv.cc.targetPrefix}"
+-    "CC=${lib.getExe stdenv.cc}"
+-  ];
++  nativeBuildInputs = [ installShellFiles ];
++
++  dontConfigure = true;
+ 
+-  nativeBuildInputs = [ pkg-config ];
++  # build without using Makefile as recommended by upstream
++  buildPhase = ''
++    runHook preBuild
+ 
+-  buildFlags = [ "pkg-config" ];
++    $CC -o ${binary} ${lib.escapeShellArgs cppflags} generic_main.c
++
++    runHook postBuild
++  '';
+ 
+   installPhase = ''
+     runHook preInstall
+ 
+-    install -Dm755 pkg-config -t $out/bin
++    installBin ${binary}
+ 
+     runHook postInstall
+   '';

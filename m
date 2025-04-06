@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_movim:_0.29.2_=E2=86=92_0.30?=
-Date: Sun, 06 Apr 2025 09:28:36 +0000
-Message-ID: <396020.merged.1743931716@nixpkgs.nixlore.dev>
-In-Reply-To: <396020@nixpkgs.nixlore.dev>
-References: <396020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qvge: 0.6.3 -> 0.6.3-unstable-2024-04-08
+Date: Sun, 06 Apr 2025 12:14:26 +0000
+Message-ID: <396000.c2781393049@nixpkgs.nixlore.dev>
+In-Reply-To: <396000@nixpkgs.nixlore.dev>
+References: <396000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396020
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396000#issuecomment-2781393049
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b49ceb963bf623f1d779b782dbf3289ddb313c47.
+Right, accepting a content suggestion without bringing the commit message in sync was a mistake

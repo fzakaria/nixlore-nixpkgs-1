@@ -1,47 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.cord-nvim: cannot get `cord-server` executable path
-Date: Sun, 06 Apr 2025 10:04:58 +0000
-Message-ID: <396513.c2781342387@nixpkgs.nixlore.dev>
+Date: Sun, 06 Apr 2025 10:05:13 +0000
+Message-ID: <396513.merged.1743933913@nixpkgs.nixlore.dev>
 In-Reply-To: <396513@nixpkgs.nixlore.dev>
 References: <396513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396513#issuecomment-2781342387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396513
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396513 --package vimPlugins.cord-nvim`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.cord-nvim
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.cord-nvim
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.cord-nvim
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.cord-nvim
+Merged into master as 242ed9335c2396797d909795768a74b3e27310f3.

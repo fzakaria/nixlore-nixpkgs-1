@@ -1,22 +1,15 @@
-From: "archer-65" <archer-65@users.noreply.github.com>
+From: "artemist" <artemist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs28-macport: remove
-Date: Sun, 06 Apr 2025 21:26:19 +0000
-Message-ID: <396629.c2781680884@nixpkgs.nixlore.dev>
-In-Reply-To: <396629@nixpkgs.nixlore.dev>
-References: <396629@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_freebsd:_14.1_=E2=86=92_14.2?=
+Date: Sun, 06 Apr 2025 21:28:28 +0000
+Message-ID: <396624.merged.1743974908@nixpkgs.nixlore.dev>
+In-Reply-To: <396624@nixpkgs.nixlore.dev>
+References: <396624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396629#issuecomment-2781680884
-X-GitHub-Login: archer-65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396624
+X-GitHub-Login: artemist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> They got moved to another release note files:
-> 
-> https://github.com/NixOS/nixpkgs/blob/074936e0383d902bbc6bc1fa7966488daa299982/doc/release-notes/rl-2505.section.md?plain=1#L275
-> .
-> 
-> That new release note file is introduced recently. (Maybe this Emacs macport release notes should also moved there.)
-
-Done!
+Merged into master as 7245ffdbc292a9e13d7ca4e06d87e0d7bf4c3d45.

@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_u-config_0.33.1_=E2=86=92_0.33.3?=
-Date: Sun, 06 Apr 2025 20:15:56 +0000
-Message-ID: <396636.c2781631428@nixpkgs.nixlore.dev>
-In-Reply-To: <396636@nixpkgs.nixlore.dev>
-References: <396636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wine: keep argv0 of the wrapper
+Date: Sun, 06 Apr 2025 20:16:09 +0000
+Message-ID: <396603.merged.1743970569@nixpkgs.nixlore.dev>
+In-Reply-To: <396603@nixpkgs.nixlore.dev>
+References: <396603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396636#issuecomment-2781631428
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396603
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fine with you cherry-picking into your PR and making it canonical.
-
-I was also experimenting with using it to bootstrap NixOS, but even when using `master` it will fail without #394607.
+Merged into master as c8538325dec9b5393df000a06c31900c4b2dd551.

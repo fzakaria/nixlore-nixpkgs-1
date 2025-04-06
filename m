@@ -1,73 +1,35 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "kuflierl" <41301536+kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] shh: init at 2025.4.12
-Date: Sun, 06 Apr 2025 05:51:51 +0000
-Message-ID: <396491@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add kuflierl
+Date: Sun, 06 Apr 2025 05:51:52 +0000
+Message-ID: <396491.patch.257843149a25@nixpkgs.nixlore.dev>
+In-Reply-To: <396491@nixpkgs.nixlore.dev>
+References: <396491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396491/commits/257843149a25c78bde5ecdca6c7dd8e18bbbdb9e
 X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Changes
-- Init shh at 2025.3.13
-- added kuflierl (Myself) as a maintainer
-## Description
-SHH (https://github.com/desbma/shh) is automatic systemd service hardening.
-It uses strace on the target process what the process used during profiling.
-
-Blog post explaining a bit more: https://www.synacktiv.com/publications/systemd-hardening-made-easy-with-shh
-
-## ToDo
-
-- [x] Profiling systemd services results in `Error: Unable to get profiling result snippet`.
-     I suspect strace needs to be added to the Env PATH of the new service.
-- [ ] Man page generation
-- [x] Update to 2025.4.12
-
-## Credits
-
-@erdnaxe for writing the old version of this addition in https://github.com/NixOS/nixpkgs/pull/289715
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
 ---
-### `x86_64-linux`
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-  :white_check_mark: 1 package built:
-
-- shh
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396491
-base-commit: a8ab892cb5c0d4348a65b3cae0274478c9fab7e8
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 9f36d3b38f8a..79c717949a9c 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13160,6 +13160,12 @@
+     githubId = 70764075;
+     name = "kud";
+   };
++  kuflierl = {
++    email = "kuflierl@gmail.com";
++    github = "kuflierl";
++    name = "Kennet Flierl";
++    githubId = 41301536;
++  };
+   kugland = {
+     email = "kugland@gmail.com";
+     github = "kugland";

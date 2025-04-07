@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: allow setting repository/password via `environmentFile`
-Date: Sun, 06 Apr 2025 16:58:36 +0000
-Message-ID: <379474.r2745193741@nixpkgs.nixlore.dev>
-In-Reply-To: <379474@nixpkgs.nixlore.dev>
-References: <379474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] foundationdb: make operational on nixos
+Date: Mon, 07 Apr 2025 11:44:46 +0000
+Message-ID: <379091.c2783044139@nixpkgs.nixlore.dev>
+In-Reply-To: <379091@nixpkgs.nixlore.dev>
+References: <379091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379474#pullrequestreview-2745193741
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379091#issuecomment-2783044139
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+here's my cleanup by moving foundationdb to pkgs/by-name https://github.com/NixOS/nixpkgs/pull/396805

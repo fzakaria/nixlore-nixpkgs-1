@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: refactor
-Date: Sun, 06 Apr 2025 22:12:45 +0000
-Message-ID: <392398.rc2030285704@nixpkgs.nixlore.dev>
-In-Reply-To: <392398.rc2030261595@nixpkgs.nixlore.dev>
-References: <392398@nixpkgs.nixlore.dev> <392398.rc2030261595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] exiftool: 13.00 -> 13.25
+Date: Mon, 07 Apr 2025 01:57:16 +0000
+Message-ID: <392540.c2781838211@nixpkgs.nixlore.dev>
+In-Reply-To: <392540@nixpkgs.nixlore.dev>
+References: <392540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392398#discussion_r2030285704
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392540#issuecomment-2781838211
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
-> @@ -143,42 +141,24 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -      (cmakeBool "USE_SYSTEM_LIBS" true)
-> -      (cmakeBool "DISABLE_SYSTEM_DYNARMIC" true)
-> -      (cmakeBool "DISABLE_SYSTEM_GLSLANG" true)
-> -      (cmakeBool "DISABLE_SYSTEM_LODEPNG" true)
-> -      (cmakeBool "DISABLE_SYSTEM_VMA" true)
-> -      (cmakeBool "DISABLE_SYSTEM_XBYAK" true)
-> -      (cmakeBool "ENABLE_QT" enableQt)
-> -      (cmakeBool "ENABLE_SDL2_FRONTEND" enableSdl2Frontend)
-
-I opened https://github.com/NixOS/nixpkgs/pull/396667.
+I opened https://gitlab.mister-muffin.de/josch/img2pdf/issues/208 to track the img2pdf test failure. Feel free to disable that test, linking to the issue in a comment.

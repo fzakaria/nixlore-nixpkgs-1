@@ -1,63 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] buildstream: init at 2.4.1
-Date: Mon, 07 Apr 2025 08:21:45 +0000
-Message-ID: <383451.c2782423819@nixpkgs.nixlore.dev>
-In-Reply-To: <383451@nixpkgs.nixlore.dev>
-References: <383451@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 08:50:06 +0000
+Message-ID: <383451.rc2030762063@nixpkgs.nixlore.dev>
+In-Reply-To: <383451.rc2019429303@nixpkgs.nixlore.dev>
+References: <383451@nixpkgs.nixlore.dev> <383451.rc2019429303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383451#issuecomment-2782423819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383451#discussion_r2030762063
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/bu/buildstream/package.nix b/pkgs/by-name/bu/buildstream/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +    lzip
+> +    patch
+> +  ];
+> +
+> +  nativeBuildInputs = with python3Packages; [
+> +    bubblewrap
+> +  ];
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 383451`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- buildstream
-- buildstream.dist
-- python312Packages.pyroaring
-- python312Packages.pyroaring.dist
-- python313Packages.pyroaring
-- python313Packages.pyroaring.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- buildstream
-- buildstream.dist
-- python312Packages.pyroaring
-- python312Packages.pyroaring.dist
-- python313Packages.pyroaring
-- python313Packages.pyroaring.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pyroaring
-- python312Packages.pyroaring.dist
-- python313Packages.pyroaring
-- python313Packages.pyroaring.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.pyroaring
-- python312Packages.pyroaring.dist
-- python313Packages.pyroaring
-- python313Packages.pyroaring.dist
+I fixed and skipped the necessary tests. Everything seems to be working now.

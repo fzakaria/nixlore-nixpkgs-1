@@ -1,17 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "EwuUwe" <EwuUwe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux/common-config: SCHED_DEBUG is removed in 6.15
-Date: Mon, 07 Apr 2025 12:50:04 +0000
-Message-ID: <395557.c2783230368@nixpkgs.nixlore.dev>
-In-Reply-To: <395557@nixpkgs.nixlore.dev>
-References: <395557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resources: 1.7.1 -> 1.8.0
+Date: Mon, 07 Apr 2025 13:23:13 +0000
+Message-ID: <395835.r2746810462@nixpkgs.nixlore.dev>
+In-Reply-To: <395835@nixpkgs.nixlore.dev>
+References: <395835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395557#issuecomment-2783230368
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395835#pullrequestreview-2746810462
+X-GitHub-Login: EwuUwe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nit 1: can you please reword the commit message to explain what it actually does? Maybe something like `linux/common-config: SCHED_DEBUG is removed in 6.15`
+Approved.
 
-Nit 2: do we know why the option was removed? What happens to the files it used to protect?
+Reviewed-by: EwuUwe <EwuUwe@users.noreply.github.com>

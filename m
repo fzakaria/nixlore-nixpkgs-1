@@ -1,13 +1,13 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nlopt: fix build, python3Packages.nlopt: init, nlopt: 2.7.1 -> 2.10.0
-Date: Mon, 07 Apr 2025 20:25:59 +0000
-Message-ID: <392544.rc2031959224@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 20:43:12 +0000
+Message-ID: <392544.rc2031980411@nixpkgs.nixlore.dev>
 In-Reply-To: <392544.rc2031948958@nixpkgs.nixlore.dev>
 References: <392544@nixpkgs.nixlore.dev> <392544.rc2031948958@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392544#discussion_r2031959224
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392544#discussion_r2031980411
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    # 26-03-2025: See https://github.com/stevengj/nlopt/pull/605
 > +    (fetchpatch {
 
-What if it's not luksan code being patched, but a CMakeLists for testing?
+not sure, sorry - probably depends on how upstream defines their split licensing?

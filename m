@@ -1,17 +1,30 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update WasabiWallet v2.0.8.1 -> v2.5.1
-Date: Mon, 07 Apr 2025 01:44:12 +0000
-Message-ID: <395909.r2745374849@nixpkgs.nixlore.dev>
-In-Reply-To: <395909@nixpkgs.nixlore.dev>
-References: <395909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sunshine: fix /bin/sleep in systemd service
+Date: Mon, 07 Apr 2025 03:09:22 +0000
+Message-ID: <395760.c2781911371@nixpkgs.nixlore.dev>
+In-Reply-To: <395760@nixpkgs.nixlore.dev>
+References: <395760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395909#pullrequestreview-2745374849
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395760#issuecomment-2781911371
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Please reformat commit messages so they conform to https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395760 --package nixosTests.sunshine --package sunshine`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.sunshine
+
+  :white_check_mark: 1 package built:
+
+- sunshine

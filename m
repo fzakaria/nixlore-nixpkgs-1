@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "sandydoo" <sandydoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] amazon-q-cli: init at 1.7.2
-Date: Sun, 06 Apr 2025 22:57:26 +0000
-Message-ID: <390746.c2781713073@nixpkgs.nixlore.dev>
-In-Reply-To: <390746@nixpkgs.nixlore.dev>
-References: <390746@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskell.compiler.ghc96{3,4}: fix builds on aarch64-linux
+Date: Mon, 07 Apr 2025 01:52:13 +0000
+Message-ID: <390688.c2781833509@nixpkgs.nixlore.dev>
+In-Reply-To: <390688@nixpkgs.nixlore.dev>
+References: <390688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390746#issuecomment-2781713073
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390688#issuecomment-2781833509
+X-GitHub-Login: sandydoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #396678
+@sternenseemann, done!

@@ -1,52 +1,30 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] ci: add `check` workflow for ISSUE_FORMATTING
-Date: Mon, 07 Apr 2025 20:45:25 +0000
-Message-ID: <396914.patch.4c7d0223342a@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] chore: fix missing field type
+Date: Mon, 07 Apr 2025 20:45:26 +0000
+Message-ID: <396914.patch.3b83c962a691@nixpkgs.nixlore.dev>
 In-Reply-To: <396914@nixpkgs.nixlore.dev>
 References: <396914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396914/commits/4c7d0223342abb03352531d379591cec3b91934f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396914/commits/3b83c962a6911c5d266d1c8a591fdb8f10172477
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../workflows/check-issue-template-format.yml | 27 +++++++++++++++++++
- 1 file changed, 27 insertions(+)
- create mode 100644 .github/workflows/check-issue-template-format.yml
+ .github/ISSUE_TEMPLATE/09_unreproducible_package.yml | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/.github/workflows/check-issue-template-format.yml b/.github/workflows/check-issue-template-format.yml
-new file mode 100644
-index 000000000000..180c7915b148
---- /dev/null
-+++ b/.github/workflows/check-issue-template-format.yml
-@@ -0,0 +1,27 @@
-+name: "Check ISSUE_TEMPLATE formatting"
-+
-+on:
-+  pull_request_target:
-+    paths:
-+      - ".github/ISSUE_TEMPLATE/"
-+
-+permissions: {}
-+
-+jobs:
-+  nixos:
-+    name: prettier-check
-+    runs-on: ubuntu-24.04
-+    steps:
-+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-+        with:
-+          ref: refs/pull/${{ github.event.pull_request.number }}/merge
-+          # Only these directories to perform the check
-+          sparse-checkout: |
-+            .github
-+
-+      - uses: cachix/install-nix-action@d1ca217b388ee87b2507a9a93bf01368bde7cec2 # v31
-+        with:
-+          extra_nix_config: sandbox = true
-+
-+      - name: Check that the documentation is properly formatted
-+        run: nix run nixpkgs#nodePackages.prettier -- --check .github/ISSUE_TEMPLATE/
+diff --git a/.github/ISSUE_TEMPLATE/09_unreproducible_package.yml b/.github/ISSUE_TEMPLATE/09_unreproducible_package.yml
+index b554f6f48ef9..deffa3ced154 100644
+--- a/.github/ISSUE_TEMPLATE/09_unreproducible_package.yml
++++ b/.github/ISSUE_TEMPLATE/09_unreproducible_package.yml
+@@ -114,6 +114,7 @@ body:
+       description: "Add any other context about the problem here."
+     validations:
+       required: false
++  - type: "textarea"
+     id: "maintainers"
+     attributes:
+       label: "Notify maintainers"

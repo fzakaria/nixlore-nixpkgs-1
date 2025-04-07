@@ -1,69 +1,48 @@
-From: "Mikael Voss" <mvs@nyantec.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] sydbox: use finalAttrs pattern
-Date: Mon, 07 Apr 2025 23:38:12 +0000
-Message-ID: <396943.patch.d92ed67ce20e@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] shortwave: 4.0.1 -> 5.0.0
+Date: Mon, 07 Apr 2025 23:38:13 +0000
+Message-ID: <396943.patch.5a992d0c0bc1@nixpkgs.nixlore.dev>
 In-Reply-To: <396943@nixpkgs.nixlore.dev>
 References: <396943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/d92ed67ce20e994f2dcda9f0fd0d5227c2fde01c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/5a992d0c0bc17ed12c62a2140cb3b752f601c732
 X-GitHub-Login: b0lle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10f063f0c801aba8f17637dfec2f66087359a8b9)
+(cherry picked from commit c42dcff29920de2355fb5bce58a14cd4935fba08)
 ---
- pkgs/by-name/sy/sydbox/package.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/by-name/sh/shortwave/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sy/sydbox/package.nix b/pkgs/by-name/sy/sydbox/package.nix
-index e644a9eb40a4..69a2c5721c11 100644
---- a/pkgs/by-name/sy/sydbox/package.nix
-+++ b/pkgs/by-name/sy/sydbox/package.nix
-@@ -7,11 +7,10 @@
-   pkg-config,
-   rustPlatform,
-   scdoc,
--  sydbox,
-   testers,
- }:
+diff --git a/pkgs/by-name/sh/shortwave/package.nix b/pkgs/by-name/sh/shortwave/package.nix
+index 36eab9d392de..88bbb370eb9f 100644
+--- a/pkgs/by-name/sh/shortwave/package.nix
++++ b/pkgs/by-name/sh/shortwave/package.nix
+@@ -27,20 +27,20 @@
  
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sydbox";
-   version = "3.32.6";
+ stdenv.mkDerivation rec {
+   pname = "shortwave";
+-  version = "4.0.1";
++  version = "5.0.0";
  
-@@ -24,7 +23,7 @@ rustPlatform.buildRustPackage rec {
-     domain = "gitlab.exherbo.org";
-     owner = "Sydbox";
-     repo = "sydbox";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-7tU1H8Du2O4Ay+isZwSUcx+Ws9gr0Djq5uQeRPCuQEo=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "Shortwave";
+     rev = version;
+-    sha256 = "sha256-W1eOMyiooDesI13lOze/JcxzhSSxYOW6FOY85NkVyps=";
++    sha256 = "sha256-MbkfbpX2av/o+wC1pORHfaLXnchEIFmhQ5mqPuMElak=";
    };
  
-@@ -70,7 +69,7 @@ rustPlatform.buildRustPackage rec {
- 
-   passthru = {
-     tests.version = testers.testVersion {
--      package = sydbox;
-+      package = finalAttrs.finalPackage;
-       command = "syd -V";
-     };
- 
-@@ -80,7 +79,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "seccomp-based application sandbox";
-     homepage = "https://gitlab.exherbo.org/sydbox/sydbox";
--    changelog = "https://gitlab.exherbo.org/sydbox/sydbox/-/blob/${src.tag}/ChangeLog.md";
-+    changelog = "https://gitlab.exherbo.org/sydbox/sydbox/-/blob/${finalAttrs.src.tag}/ChangeLog.md";
-     license = lib.licenses.gpl3Plus;
-     maintainers = with lib.maintainers; [
-       mvs
-@@ -89,4 +88,4 @@ rustPlatform.buildRustPackage rec {
-     mainProgram = "syd";
-     platforms = lib.platforms.linux;
+-  cargoDeps = rustPlatform.fetchCargoTarball {
++  cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-O5K5aNcWwUYkaJbGzTzS3FdNbEsQsdliyi0YShw+6PU=";
++    hash = "sha256-DBWg9Xss1ChbPyI3MiN7eTXhSUG37ZaYS/HFxou9d/w=";
    };
--}
-+})
+ 
+   nativeBuildInputs = [

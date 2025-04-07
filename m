@@ -1,27 +1,17 @@
-From: "Retropex" <Retropex@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] update knots to `28.1.knots20250305`
-Date: Mon, 07 Apr 2025 11:03:34 +0000
-Message-ID: <396795.rc2031004185@nixpkgs.nixlore.dev>
-In-Reply-To: <396795.patch.2e7da0ba6f3a@nixpkgs.nixlore.dev>
-References: <396795@nixpkgs.nixlore.dev> <396795.patch.2e7da0ba6f3a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: cosmic: init
+Date: Mon, 07 Apr 2025 11:04:09 +0000
+Message-ID: <396719.c2782939135@nixpkgs.nixlore.dev>
+In-Reply-To: <396719@nixpkgs.nixlore.dev>
+References: <396719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396795#discussion_r2031004185
-X-GitHub-Login: Retropex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396719#issuecomment-2782939135
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/blockchains/bitcoin-knots/default.nix b/pkgs/applications/blockchains/bitcoin-knots/default.nix
-> @@ -26,11 +26,11 @@
-> [...]
-> -  version = "26.1.knots20240325";
-> +  version = "28.1.knots20250305";
->  
->    src = fetchurl {
-> -    url = "https://bitcoinknots.org/files/26.x/${version}/bitcoin-${version}.tar.gz";
-> -    hash = "sha256-PqpePDna2gpCzF2K43N4h6cV5Y9w/e5ZcUvaNEaFaIk=";
-> +    url = "https://bitcoinknots.org/files/28.x/${version}/bitcoin-${version}.tar.gz";
-> +    hash = "0gifczqd5mhsa6dlq88cpliarz01yxc4jhjk8mp16cfy3mzwg0jh";
+> Anyone else that isn't currently a maintainer of any existing cosmic-* package but wants to step up, feel free to do so.
 
-Hey, I'm absolutely not familiar with NixOS, I have used this command to generate the hash `nix-hash --type sha256 --base32` but I don't get the same type of hash.
+I'm not a maintainer within Nixpkgs, but I've contributed a bit to the original COSMIC Flake and would be interested in joining the Nixpkgs COSMIC team.

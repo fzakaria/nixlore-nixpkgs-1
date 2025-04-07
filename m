@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.rapidfuzz: 3.12.2 -> 3.13.0
-Date: Mon, 07 Apr 2025 04:50:44 +0000
-Message-ID: <396729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.rapidfuzz: 3.12.2 -> 3.13.0
+Date: Mon, 07 Apr 2025 04:50:45 +0000
+Message-ID: <396729.patch.3936e1e6301f@nixpkgs.nixlore.dev>
+In-Reply-To: <396729@nixpkgs.nixlore.dev>
+References: <396729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396729/commits/3936e1e6301f50b63a81b1e6bfccf9d99abe0287
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,72 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/maxbachmann/RapidFuzz/compare/refs/tags/v3.12.2...v3.13.0
 
 Changelog: https://github.com/maxbachmann/RapidFuzz/blob/v3.13.0/CHANGELOG.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/rapidfuzz/default.nix      | 25 ++++++++-----------
+ 1 file changed, 10 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396729
-base-commit: 9285354bc2be06c5cea3f855cace608a34403aa4
+diff --git a/pkgs/development/python-modules/rapidfuzz/default.nix b/pkgs/development/python-modules/rapidfuzz/default.nix
+index e3551b0373ad..8ae3726a2c3f 100644
+--- a/pkgs/development/python-modules/rapidfuzz/default.nix
++++ b/pkgs/development/python-modules/rapidfuzz/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
+-  pythonOlder,
+   fetchFromGitHub,
+   cmake,
+   cython,
+@@ -18,16 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "rapidfuzz";
+-  version = "3.12.2";
++  version = "3.13.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.9";
+-
+   src = fetchFromGitHub {
+     owner = "maxbachmann";
+     repo = "RapidFuzz";
+     tag = "v${version}";
+-    hash = "sha256-keV+IBBHkdDpKuT1o6xNA5UAHlG1I9vkt13W8dafiDw=";
++    hash = "sha256-vwAqlTq4HIbmCL1HsHcgfVWETImxdqTsnenmX2RGXw8=";
+   };
+ 
+   build-system = [
+@@ -44,13 +41,11 @@ buildPythonPackage rec {
+     taskflow
+   ];
+ 
+-  preBuild =
+-    ''
+-      export RAPIDFUZZ_BUILD_EXTENSION=1
+-    ''
+-    + lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
+-      export CMAKE_ARGS="-DCMAKE_CXX_COMPILER_AR=$AR -DCMAKE_CXX_COMPILER_RANLIB=$RANLIB"
+-    '';
++  env.RAPIDFUZZ_BUILD_EXTENSION = 1;
++
++  preBuild = lib.optionalString (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) ''
++    export CMAKE_ARGS="-DCMAKE_CXX_COMPILER_AR=$AR -DCMAKE_CXX_COMPILER_RANLIB=$RANLIB"
++  '';
+ 
+   optional-dependencies = {
+     all = [ numpy ];
+@@ -78,11 +73,11 @@ buildPythonPackage rec {
+     "rapidfuzz.utils"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Rapid fuzzy string matching";
+     homepage = "https://github.com/maxbachmann/RapidFuzz";
+     changelog = "https://github.com/maxbachmann/RapidFuzz/blob/${src.tag}/CHANGELOG.rst";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ dotlambda ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+ }

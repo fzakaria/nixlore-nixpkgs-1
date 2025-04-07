@@ -1,49 +1,48 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cnsprcy: fix updateScript
-Date: Mon, 07 Apr 2025 23:11:53 +0000
-Message-ID: <396938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cnsprcy: fix updateScript
+Date: Mon, 07 Apr 2025 23:11:54 +0000
+Message-ID: <396938.patch.04e44c5dc233@nixpkgs.nixlore.dev>
+In-Reply-To: <396938@nixpkgs.nixlore.dev>
+References: <396938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396938/commits/04e44c5dc23338994c64a508e32fd7dda9f8cbcc
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#395109 added a `passthru.updateScript`, however `lib.mkUpdateScript` does not exist and thus fails to evaluate. This unfortunately also causes the `maintainers/scripts/update.nix` script to fail when used with `--argstr maintainer`.
-
-Simply using `nix-update-script { }` does not seem to work here because for some reason https://git.sr.ht/~xaos/cnsprcy/refs/rss.xml (which is used by nix-update to fetch the latest versions) only contains the commit hashes, not the tag names.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cn/cnsprcy/package.nix | 4 +---
+ pkgs/by-name/cn/cnsprcy/update.sh   | 7 +++++++
+ 2 files changed, 8 insertions(+), 3 deletions(-)
+ create mode 100755 pkgs/by-name/cn/cnsprcy/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396938
-base-commit: 10288e3815028f9357acee3bdede845adb0a3585
+diff --git a/pkgs/by-name/cn/cnsprcy/package.nix b/pkgs/by-name/cn/cnsprcy/package.nix
+index 2c3ac68857c0..f764b4b162df 100644
+--- a/pkgs/by-name/cn/cnsprcy/package.nix
++++ b/pkgs/by-name/cn/cnsprcy/package.nix
+@@ -22,9 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   cargoHash = "sha256-8hNuF5tD1PwdIJB0q3wxDOGDcppo0ac+zol3AHWGv0s=";
+ 
+-  passthru.updateScript = lib.mkUpdateScript {
+-    extraFetchers = [ fetchFromSourcehut ];
+-  };
++  passthru.updateScript = ./update.sh;
+ 
+   RUSTC_BOOTSTRAP = true;
+   buildInputs = [ sqlite ];
+diff --git a/pkgs/by-name/cn/cnsprcy/update.sh b/pkgs/by-name/cn/cnsprcy/update.sh
+new file mode 100755
+index 000000000000..c6ab5fe5ba46
+--- /dev/null
++++ b/pkgs/by-name/cn/cnsprcy/update.sh
+@@ -0,0 +1,7 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p nix-update common-updater-scripts gnused
++
++set -euo pipefail
++
++version=$(list-git-tags --url="https://git.sr.ht/~xaos/cnsprcy" | sed -En 's/^cnspr\/v(.*)/\1/p' | tail -1)
++nix-update cnsprcy --version="$version"

@@ -1,15 +1,19 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdftk: use minimal jre
-Date: Mon, 07 Apr 2025 17:12:52 +0000
-Message-ID: <396689.merged.1744045972@nixpkgs.nixlore.dev>
-In-Reply-To: <396689@nixpkgs.nixlore.dev>
-References: <396689@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uiua: 0.15.0 -> 0.15.1
+Date: Mon, 07 Apr 2025 17:15:10 +0000
+Message-ID: <396835.r2747543406@nixpkgs.nixlore.dev>
+In-Reply-To: <396835@nixpkgs.nixlore.dev>
+References: <396835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396689
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396835#pullrequestreview-2747543406
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1437b860628c5d011c3ce938751afb4d5c328fe0.
+Approved.
+
+LGTM
+
+Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>

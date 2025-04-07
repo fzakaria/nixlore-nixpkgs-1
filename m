@@ -1,15 +1,17 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "shajra" <shajra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] picolibc: init at 1.8.9
-Date: Mon, 07 Apr 2025 01:28:17 +0000
-Message-ID: <395318.c2781810741@nixpkgs.nixlore.dev>
-In-Reply-To: <395318@nixpkgs.nixlore.dev>
-References: <395318@nixpkgs.nixlore.dev>
+Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
+Date: Mon, 07 Apr 2025 03:05:29 +0000
+Message-ID: <395169.c2781907607@nixpkgs.nixlore.dev>
+In-Reply-To: <395169@nixpkgs.nixlore.dev>
+References: <395169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395318#issuecomment-2781810741
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2781907607
+X-GitHub-Login: shajra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is there an equivalent to `hello` for embedded environments? Because it doesn't build with `pkgsCross.arm-embedded.hello`. I tried to do it for just the x86 linux and haven't been able to figure out how to wire it up yet.
+To be clear, is it generally accepted that native compilation was a significant performance improvement?  I know some accounts were mixed early on, but I assumed that in the end, it was a net benefit.  If so, turning off native compilation does not seem like a fix, but rather a workaround to get Emacs working at all.
+
+Thankful for the work @jimeh is putting in to get a proper fix and following closely.

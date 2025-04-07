@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.langgraph*: fix `updateScript`, upgrade to latest
-Date: Mon, 07 Apr 2025 21:49:42 +0000
-Message-ID: <396103.rc2032053928@nixpkgs.nixlore.dev>
-In-Reply-To: <396103.rc2029990054@nixpkgs.nixlore.dev>
-References: <396103@nixpkgs.nixlore.dev> <396103.rc2029990054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gqlgen: 0.17.68 -> 0.17.70
+Date: Mon, 07 Apr 2025 21:53:06 +0000
+Message-ID: <396534.r2748192590@nixpkgs.nixlore.dev>
+In-Reply-To: <396534@nixpkgs.nixlore.dev>
+References: <396534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396103#discussion_r2032053928
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396534#pullrequestreview-2748192590
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langgraph-prebuilt/default.nix b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +  pytest-mock,
-> +  pytestCheckHook,
-> +
-> +  # passthru
-> +  nix-update-script,
-> +}:
-> +# langgraph-prebuilt isn't meant to be a standalone package but is bundled into langgraph at build time.
-> +# It exists so the langgraph team can iterate on it without having to rebuild langgraph.
+Approved.
 
-Sure! Done.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ell: 0.71 -> 0.72, iwd: 3.3 -> 3.4
-Date: Mon, 07 Apr 2025 21:20:58 +0000
-Message-ID: <382128.c2784655517@nixpkgs.nixlore.dev>
-In-Reply-To: <382128@nixpkgs.nixlore.dev>
-References: <382128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diffutils: 3.10 -> 3.11
+Date: Mon, 07 Apr 2025 21:20:59 +0000
+Message-ID: <382241.c2784655528@nixpkgs.nixlore.dev>
+In-Reply-To: <382241@nixpkgs.nixlore.dev>
+References: <382241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382128#issuecomment-2784655517
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382241#issuecomment-2784655528
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

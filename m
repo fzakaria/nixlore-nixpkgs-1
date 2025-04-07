@@ -1,30 +1,17 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "gautaz" <gautaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] refine: fix eval
-Date: Mon, 07 Apr 2025 19:59:52 +0000
-Message-ID: <396904.patch.758551e4587d@nixpkgs.nixlore.dev>
-In-Reply-To: <396904@nixpkgs.nixlore.dev>
-References: <396904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.youtube-search-python: patch for httpx >= 0.28
+Date: Mon, 07 Apr 2025 20:01:23 +0000
+Message-ID: <396845.c2784491303@nixpkgs.nixlore.dev>
+In-Reply-To: <396845@nixpkgs.nixlore.dev>
+References: <396845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396904/commits/758551e4587d75882aebc21a04bee960418f8ce9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396845#issuecomment-2784491303
+X-GitHub-Login: gautaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/refine/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> @gautaz Next time, please don't make the committer fix your commit message.
 
-diff --git a/pkgs/by-name/re/refine/package.nix b/pkgs/by-name/re/refine/package.nix
-index c5bee1e438de..6445c28e9359 100644
---- a/pkgs/by-name/re/refine/package.nix
-+++ b/pkgs/by-name/re/refine/package.nix
-@@ -23,6 +23,7 @@ let
-   libadwaita' = libadwaita.overrideAttrs (oldAttrs: {
-     version = "1.6.2-unstable-2025-01-02";
-     src = oldAttrs.src.override {
-+      tag = null;
-       rev = "f5f0e7ce69405846a8f8bdad11cef2e2a7e99010";
-       hash = "sha256-n5RbGHtt2g627T/Tg8m3PjYIl9wfYTIcrplq1pdKAXk=";
-     };
+@dotlambda How am I supposed to know that the commiter would fix my commit message if I did not know that it has to be fixed in the first place?

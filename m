@@ -1,27 +1,31 @@
-From: "ian-h-chamberlain" <ian-h-chamberlain@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: refactor
-Date: Mon, 07 Apr 2025 18:15:55 +0000
-Message-ID: <392398.rc2031764926@nixpkgs.nixlore.dev>
-In-Reply-To: <392398.rc2030261595@nixpkgs.nixlore.dev>
-References: <392398@nixpkgs.nixlore.dev> <392398.rc2030261595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nlopt: fix build, python3Packages.nlopt: init, nlopt: 2.7.1 -> 2.10.0
+Date: Mon, 07 Apr 2025 20:09:38 +0000
+Message-ID: <392544.rc2031938689@nixpkgs.nixlore.dev>
+In-Reply-To: <392544.patch.43a09052f125@nixpkgs.nixlore.dev>
+References: <392544@nixpkgs.nixlore.dev> <392544.patch.43a09052f125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392398#discussion_r2031764926
-X-GitHub-Login: ian-h-chamberlain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392544#discussion_r2031938689
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
-> @@ -143,42 +141,24 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/development/libraries/nlopt/default.nix b/pkgs/development/libraries/nlopt/default.nix
+> @@ -2,50 +2,148 @@
 > [...]
-> -      (cmakeBool "USE_SYSTEM_LIBS" true)
-> -      (cmakeBool "DISABLE_SYSTEM_DYNARMIC" true)
-> -      (cmakeBool "DISABLE_SYSTEM_GLSLANG" true)
-> -      (cmakeBool "DISABLE_SYSTEM_LODEPNG" true)
-> -      (cmakeBool "DISABLE_SYSTEM_VMA" true)
-> -      (cmakeBool "DISABLE_SYSTEM_XBYAK" true)
-> -      (cmakeBool "ENABLE_QT" enableQt)
-> -      (cmakeBool "ENABLE_SDL2_FRONTEND" enableSdl2Frontend)
+> +  cmakeFlags = [
+> +    "-DCMAKE_BUILD_TYPE=RelWithDebInfo"
+> +    "-DBUILD_SHARED_LIBS=${if !withStatic then "ON" else "OFF"}"
+> +    "-DNLOPT_CXX=ON"
+> +    "-DNLOPT_PYTHON=${if withPython then "ON" else "OFF"}"
+> +    "-DNLOPT_OCTAVE=${if withOctave then "ON" else "OFF"}"
+> +    "-DNLOPT_JAVA=${if withJava then "ON" else "OFF"}"
+> +    "-DNLOPT_SWIG=${if withPython || withJava then "ON" else "OFF"}"
 
-Thanks for the quick fix!
+nit:
+```suggestion
+     (lib.cmakeBool "NLOPT_SWIG" (withPython || withJava))
+```
+for the other bools too

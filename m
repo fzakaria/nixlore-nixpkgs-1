@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] navidrome: create music folder with systemd.tmpfiles
-Date: Sun, 06 Apr 2025 08:56:20 +0000
-Message-ID: <385295.merged.1743929780@nixpkgs.nixlore.dev>
-In-Reply-To: <385295@nixpkgs.nixlore.dev>
-References: <385295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron: simplify usage of headers
+Date: Mon, 07 Apr 2025 19:54:43 +0000
+Message-ID: <385341.c2784477486@nixpkgs.nixlore.dev>
+In-Reply-To: <385341@nixpkgs.nixlore.dev>
+References: <385341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385295
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385341#issuecomment-2784477486
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d433b18c1f1630c06bef6354f03de752fe477a72.
+Thanks for also updating the update script, was just about to mention it.

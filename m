@@ -1,17 +1,27 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nobbele" <nobbele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nexusmods-app: 0.8.3 -> 0.9.2
-Date: Mon, 07 Apr 2025 15:56:09 +0000
-Message-ID: <396821.r2747346218@nixpkgs.nixlore.dev>
-In-Reply-To: <396821@nixpkgs.nixlore.dev>
-References: <396821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mymake: init at 2.3.6
+Date: Mon, 07 Apr 2025 15:56:14 +0000
+Message-ID: <396582.rc2031553722@nixpkgs.nixlore.dev>
+In-Reply-To: <396582.rc2031531166@nixpkgs.nixlore.dev>
+References: <396582@nixpkgs.nixlore.dev> <396582.rc2031531166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396821#pullrequestreview-2747346218
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396582#discussion_r2031553722
+X-GitHub-Login: nobbele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/my/mymake/package.nix b/pkgs/by-name/my/mymake/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Tool for compiling and running programs with minimal configuration.";
+> +    homepage = "https://github.com/fstromback/mymake";
+> +    maintainers = with maintainers; [ nobbele ];
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
 
-Reviewed-by: l0b0 <l0b0@users.noreply.github.com>
+hm okay I'll change it soon, I used it cause I saw mysql84 used it

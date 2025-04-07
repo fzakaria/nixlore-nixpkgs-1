@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] rundeck: 5.9.0 -> 5.10.0
-Date: Mon, 07 Apr 2025 08:36:00 +0000
-Message-ID: <396762.merged.1744014960@nixpkgs.nixlore.dev>
-In-Reply-To: <396762@nixpkgs.nixlore.dev>
-References: <396762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
+Date: Mon, 07 Apr 2025 08:36:26 +0000
+Message-ID: <396754.rc2030736566@nixpkgs.nixlore.dev>
+In-Reply-To: <396754.rc2030710450@nixpkgs.nixlore.dev>
+References: <396754@nixpkgs.nixlore.dev> <396754.rc2030710450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396762
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#discussion_r2030736566
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 5ab30477b63c34d2c1e909e464a96b13fa73da0b.
+> diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  pyyaml,
+> +  empy,
+> +  distlib,
+> +  packaging,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "colcon-core";
+> +  version = "0.19.0";
+
+done

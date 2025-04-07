@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openresolv: 3.13.2 -> 3.14.1
-Date: Mon, 07 Apr 2025 21:32:24 +0000
-Message-ID: <393438.closed.1744061544@nixpkgs.nixlore.dev>
-In-Reply-To: <393438@nixpkgs.nixlore.dev>
-References: <393438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cen64: unstable-2022-10-02 -> 0-unstable-2023-05-29, fix build with gcc14
+Date: Mon, 07 Apr 2025 22:03:57 +0000
+Message-ID: <393091.merged.1744063437@nixpkgs.nixlore.dev>
+In-Reply-To: <393091@nixpkgs.nixlore.dev>
+References: <393091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393438
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393091
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 06bf096ac3e33a0923cff69acf9bb044b55de154.

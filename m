@@ -1,35 +1,107 @@
 From: "Deathraymind" <deathraymind@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] maintainers: add deathraymind
-Date: Mon, 07 Apr 2025 09:44:58 +0000
-Message-ID: <396783.patch.f6ec6e8263ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] adbforwarder: init at 1.4.0
+Date: Mon, 07 Apr 2025 09:44:59 +0000
+Message-ID: <396783.patch.758de9d967c9@nixpkgs.nixlore.dev>
 In-Reply-To: <396783@nixpkgs.nixlore.dev>
 References: <396783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396783/commits/f6ec6e8263efed7476d1a88494d6105da2d8e606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396783/commits/758de9d967c9195aa9232e4f05103895912a4d5d
 X-GitHub-Login: Deathraymind
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/ad/adbforwarder/package.nix | 82 ++++++++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/ad/adbforwarder/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fe8b6b20dd04..6bf9ac4b601e 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -5704,6 +5704,12 @@
-     githubId = 30749142;
-     keys = [ { fingerprint = "4E35 F2E5 2132 D654 E815  A672 DB2C BC24 2868 6000"; } ];
-   };
-+  deathraymind = {
-+    name = "Bowyn Rosch";
-+    email = "deathraymind@gmail.com";
-+    github = "deathraymind";
-+    githubId = 116578035;
+diff --git a/pkgs/by-name/ad/adbforwarder/package.nix b/pkgs/by-name/ad/adbforwarder/package.nix
+new file mode 100644
+index 000000000000..799a1a11dc33
+--- /dev/null
++++ b/pkgs/by-name/ad/adbforwarder/package.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  makeWrapper,
++  dotnet-runtime,
++  autoPatchelfHook,
++  zlib,
++  gcc-unwrapped,
++  lttng-ust,
++  icu,
++  openssl,
++  android-tools,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "adbforwarder";
++  version = "1.4";
++
++  src = fetchzip {
++    url = "https://github.com/alvr-org/ADBForwarder/releases/download/v${version}/ADBForwarder-linux-x64.zip";
++    sha256 = "sha256-ECyaeFJbFceTDvKJLvdHC+ZJpugUN5k4p5IQbiNeZrk=";
 +  };
-   declan = {
-     name = "Declan Rixon";
-     email = "declan.fraser.rixon@gmail.com";
++
++  nativeBuildInputs = [
++    makeWrapper
++    autoPatchelfHook
++  ];
++
++  buildInputs = [
++    dotnet-runtime
++    zlib
++    gcc-unwrapped
++    lttng-ust
++    icu
++    openssl
++    android-tools
++  ];
++
++  propagatedBuildInputs = [
++    icu
++    android-tools
++  ];
++
++  # Instruct autoPatchelfHook to ignore missing liblttng-ust.so.0.
++  autoPatchelfIgnoreMissingDeps = [ "liblttng-ust.so.0" ];
++
++  sourceRoot = ".";
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/bin $out/share/${pname}
++    cp -r source/* $out/share/${pname}/
++    chmod +x $out/share/${pname}/ADBForwarder
++
++    # Create the platform-tools directory that the app expects
++    mkdir -p $out/share/${pname}/adb/platform-tools
++
++    # Link the system adb into the expected location
++    ln -sf ${android-tools}/bin/adb $out/share/${pname}/adb/platform-tools/adb
++
++    # Create a wrapper script in $out/bin which will be in PATH
++    makeWrapper $out/share/${pname}/ADBForwarder $out/bin/adbforwarder \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath buildInputs} \
++      --prefix PATH : ${lib.makeBinPath [ android-tools ]}
++
++    runHook postInstall
++  '';
++
++  meta = with lib; {
++    description = "ADB Forwarder for ALVR (Air Light VR)";
++    longDescription = ''
++      ADB Forwarder is a tool for ALVR that handles ADB connections to Android
++      VR headsets.
++    '';
++    homepage = "https://github.com/alvr-org/ADBForwarder";
++    license = licenses.mit;
++    platforms = platforms.linux;
++    maintainers = with maintainers; [ deathraymind ];
++  };
++}

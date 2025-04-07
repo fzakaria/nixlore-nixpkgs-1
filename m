@@ -1,17 +1,33 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] treewide: adopt android packages as NixOS/android
-Date: Mon, 07 Apr 2025 18:57:22 +0000
-Message-ID: <396869.c2784275374@nixpkgs.nixlore.dev>
-In-Reply-To: <396869@nixpkgs.nixlore.dev>
-References: <396869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psfeditor: init at 0-unstable-2025-04-07
+Date: Mon, 07 Apr 2025 18:59:23 +0000
+Message-ID: <396886.c2784280023@nixpkgs.nixlore.dev>
+In-Reply-To: <396886@nixpkgs.nixlore.dev>
+References: <396886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396869#issuecomment-2784275374
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396886#issuecomment-2784280023
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this may be missing android-tools and maybe some of the NDK stuff under development, though I think the latter pulls from androidenv.
+## `nixpkgs-review` result
 
-That being said, definitely a good idea to bring androidenv itself into the team too.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396886`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psfeditor
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- psfeditor

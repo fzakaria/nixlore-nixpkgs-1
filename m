@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] smartsynchronize: init at 4.6.0
-Date: Mon, 07 Apr 2025 17:49:44 +0000
-Message-ID: <390039.rc2031721863@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 17:50:13 +0000
+Message-ID: <390039.rc2031722430@nixpkgs.nixlore.dev>
 In-Reply-To: <390039.patch.3ac049fabe8e@nixpkgs.nixlore.dev>
 References: <390039@nixpkgs.nixlore.dev> <390039.patch.3ac049fabe8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#discussion_r2031721863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#discussion_r2031722430
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sm/smartsynchronize/package.nix b/pkgs/by-name/sm/smartsynchronize/package.nix
 > @@ -0,0 +1,107 @@
 > [...]
-> +    description = "File Manager, File/Directory Compare";
-> +    longDescription = ''
-> +      SmartSynchronize is a dual-pane, keyboard-centric, multi-platform file manager.
-> +      It also is known for its file compare, directory compare and file merge.
-> +      SmartSynchronize is free to use for active Open Source developers and users from academic institutions.
-> +    '';
-> +    homepage = "https://www.syntevo.com/smartsynchronize/";
-> +    changelog = "https://www.syntevo.com/smartsynchronize/changelog.txt";
+> +    sed -i $out/bin/smartsynchronize \
+> +      -e '1i#!/bin/bash'
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    sed -i '/ --login/d' bin/smartsynchronize.sh
 
-I get a 404 here.
+This looks like it could take an explanatory comment.

@@ -1,49 +1,54 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] giflib: patch CVE-2025-3144
-Date: Mon, 07 Apr 2025 21:07:21 +0000
-Message-ID: <396919@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] giflib: patch CVE-2025-31344
+Date: Mon, 07 Apr 2025 21:07:22 +0000
+Message-ID: <396919.patch.ca159cd3b80f@nixpkgs.nixlore.dev>
+In-Reply-To: <396919@nixpkgs.nixlore.dev>
+References: <396919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396919/commits/ca159cd3b80fd87e7a5d49c8f981b6b776ce8d57
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2025/04/07/4
-
 Pulled from https://github.com/OpenMandrivaAssociation/giflib/blob/master/giflib-5.2.2-cve-2025-31344.patch
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/giflib/CVE-2025-31344.patch | 15 +++++++++++++++
+ pkgs/by-name/gi/giflib/package.nix          |  1 +
+ 2 files changed, 16 insertions(+)
+ create mode 100644 pkgs/by-name/gi/giflib/CVE-2025-31344.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396919
-base-commit: 27e86f95404efaffc1ba859052bbb78bcaee94bd
+diff --git a/pkgs/by-name/gi/giflib/CVE-2025-31344.patch b/pkgs/by-name/gi/giflib/CVE-2025-31344.patch
+new file mode 100644
+index 000000000000..04ef6c3ba755
+--- /dev/null
++++ b/pkgs/by-name/gi/giflib/CVE-2025-31344.patch
+@@ -0,0 +1,15 @@
++diff -up giflib-5.2.2/gif2rgb.c.omv~ giflib-5.2.2/gif2rgb.c
++--- giflib-5.2.2/gif2rgb.c.omv~	2025-04-07 21:44:54.956355983 +0200
+++++ giflib-5.2.2/gif2rgb.c	2025-04-07 21:45:29.630769589 +0200
++@@ -329,6 +329,11 @@ static void DumpScreen2RGB(char *FileNam
++ 			GifRow = ScreenBuffer[i];
++ 			GifQprintf("\b\b\b\b%-4d", ScreenHeight - i);
++ 			for (j = 0; j < ScreenWidth; j++) {
+++				/* Check if color is within color palete */
+++				if (GifRow[j] >= ColorMap->ColorCount) {
+++					GIF_EXIT(GifErrorString(
+++					    D_GIF_ERR_IMAGE_DEFECT));
+++				}
++ 				ColorMapEntry = &ColorMap->Colors[GifRow[j]];
++ 				Buffers[0][j] = ColorMapEntry->Red;
++ 				Buffers[1][j] = ColorMapEntry->Green;
+diff --git a/pkgs/by-name/gi/giflib/package.nix b/pkgs/by-name/gi/giflib/package.nix
+index 534ff1a7ca81..b1c4a62a2ee4 100644
+--- a/pkgs/by-name/gi/giflib/package.nix
++++ b/pkgs/by-name/gi/giflib/package.nix
+@@ -18,6 +18,7 @@ stdenv.mkDerivation rec {
+   patches =
+     [
+       ./CVE-2021-40633.patch
++      ./CVE-2025-31344.patch
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isMinGW [
+       # Build dll libraries.

@@ -1,49 +1,45 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "Cryolitia PukNgae" <Cryolitia@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xone: enable xpad-noone by default
-Date: Mon, 07 Apr 2025 10:46:17 +0000
-Message-ID: <396794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xone: enable xpad-noone by default
+Date: Mon, 07 Apr 2025 10:46:18 +0000
+Message-ID: <396794.patch.ef059726f1c2@nixpkgs.nixlore.dev>
+In-Reply-To: <396794@nixpkgs.nixlore.dev>
+References: <396794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396794/commits/ef059726f1c28c5b37accfa1795b99f6e6befb42
 X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-While enabling `hardware.xone`, the default driver `xpad` will be disabled to prevent conflict, but `xone` only provides the driver of Xbox One controller but not Xbox 360 controller. The `xpad-noone` drives only Xbox 360 controller, so can be used safety with `xone`.
-
-The idea is previously mentioned in https://github.com/NixOS/nixpkgs/pull/161008#issuecomment-1046311934 by @hpfr
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: misuzu <neironyan@gmail.com>
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ nixos/modules/hardware/xone.nix                   | 1 +
+ 2 files changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396794
-base-commit: fbc071e5c11e23fba50037de37268e3d8a1858eb
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 22b7d79d5022..58bef8539acf 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -477,6 +477,8 @@
+ 
+ - [`system.stateVersion`](#opt-system.stateVersion) is now validated and must be in the `"YY.MM"` format, ideally corresponding to a prior NixOS release.
+ 
++- [`hardware.xone`](options.html#opt-hardware.xone.enable) will also enable [`hardware.xpad-noone`](options.html#opt-hardware.xpad-noone.enable) to provide Xbox 360 driver by default.
++
+ - `services.mysql` now supports easy cluster setup via [`services.mysql.galeraCluster`](#opt-services.mysql.galeraCluster.enable) option.
+ 
+   Example:
+diff --git a/nixos/modules/hardware/xone.nix b/nixos/modules/hardware/xone.nix
+index 04216e8260a7..f2b2bf668d1d 100644
+--- a/nixos/modules/hardware/xone.nix
++++ b/nixos/modules/hardware/xone.nix
+@@ -21,6 +21,7 @@ in
+       extraModulePackages = with config.boot.kernelPackages; [ xone ];
+     };
+     hardware.firmware = [ pkgs.xow_dongle-firmware ];
++    hardware.xpad-noone.enable = lib.mkDefault true;
+   };
+ 
+   meta = {

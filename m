@@ -1,33 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests: init cosmic modules
-Date: Mon, 07 Apr 2025 13:09:30 +0000
-Message-ID: <396506.rc2031209378@nixpkgs.nixlore.dev>
-In-Reply-To: <396506.rc2030216828@nixpkgs.nixlore.dev>
-References: <396506@nixpkgs.nixlore.dev> <396506.rc2030216828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnetCorePackages.combinePackages: add "metadata" to linked paths
+Date: Mon, 07 Apr 2025 13:14:09 +0000
+Message-ID: <396181.c2783299787@nixpkgs.nixlore.dev>
+In-Reply-To: <396181@nixpkgs.nixlore.dev>
+References: <396181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506#discussion_r2031209378
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396181#issuecomment-2783299787
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -338,6 +338,30 @@ in
-> [...]
-> +    _module.args.enableXWayland = false;
-> +  };
-> +  cosmic-autologin-noxwayland = runTest {
-> +    imports = [ ./cosmic.nix ];
-> +    _module.args.testName = "cosmic-autologin-noxwayland";
-> +    _module.args.enableAutologin = true;
-> +    _module.args.enableXWayland = false;
-> +  };
+This is a known intermittent failure:
 
-> everytime it is updated, the tests mentioned inside it will be triggered by Ofborg in GitHub PR actions
 
-yes
+❌ 1 package failed to build:
 
-> we need to add these tests to all packages consumed by the tests
-
-also yes, but only cosmic packages of course.
+    github-runner

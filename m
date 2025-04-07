@@ -1,44 +1,27 @@
-From: "Evy Garden" <evysgarden@protonmail.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] sdl3-image: add updateScript
-Date: Mon, 07 Apr 2025 21:54:00 +0000
-Message-ID: <396924.patch.c457d4fcad23@nixpkgs.nixlore.dev>
-In-Reply-To: <396924@nixpkgs.nixlore.dev>
-References: <396924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
+Date: Mon, 07 Apr 2025 21:54:03 +0000
+Message-ID: <396754.rc2032058198@nixpkgs.nixlore.dev>
+In-Reply-To: <396754.rc2030715503@nixpkgs.nixlore.dev>
+References: <396754@nixpkgs.nixlore.dev> <396754.rc2030715503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396924/commits/c457d4fcad2337ebb3a1dc89097f70e92bf5b6cf
-X-GitHub-Login: evysgarden
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#discussion_r2032058198
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sd/sdl3-image/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  pythonImportsCheck = [ "colcon_core" ];
+> +
+> +  meta = with lib; {
+> +    description = "Command line tool to build sets of software packages";
+> +    homepage = "https://github.com/colcon/colcon-core";
+> +    license = licenses.asl20;
+> +    maintainers = with maintainers; [ guelakais ];
+> +  };
 
-diff --git a/pkgs/by-name/sd/sdl3-image/package.nix b/pkgs/by-name/sd/sdl3-image/package.nix
-index eb50102c9641..70754f72b4d0 100644
---- a/pkgs/by-name/sd/sdl3-image/package.nix
-+++ b/pkgs/by-name/sd/sdl3-image/package.nix
-@@ -10,6 +10,7 @@
-   validatePkgConfig,
-   libpng,
-   libjpeg,
-+  nix-update-script,
-   # Boolean flags
-   enableTests ? true,
-   enableSTB ? true,
-@@ -66,6 +67,13 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "SDLIMAGE_TESTS" enableTests)
-   ];
- 
-+  passthru.updateScript = nix-update-script {
-+    extraArgs = [
-+      "--version-regex"
-+      "release-(3\\..*)"
-+    ];
-+  };
-+
-   meta = {
-     description = "SDL image library";
-     homepage = "https://github.com/libsdl-org/SDL_image";
+yup

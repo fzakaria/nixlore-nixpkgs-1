@@ -1,17 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: cosmic: init
-Date: Mon, 07 Apr 2025 09:46:17 +0000
-Message-ID: <396719.c2782735463@nixpkgs.nixlore.dev>
-In-Reply-To: <396719@nixpkgs.nixlore.dev>
-References: <396719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmqadmin-ng: 0.29.0 -> 2.0.0
+Date: Mon, 07 Apr 2025 09:48:19 +0000
+Message-ID: <396693.r2746218184@nixpkgs.nixlore.dev>
+In-Reply-To: <396693@nixpkgs.nixlore.dev>
+References: <396693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396719#issuecomment-2782735463
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396693#pullrequestreview-2746218184
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please confirm your inclusion in the team with a clear yes or a no. Thank you!
+Approved.
 
-Yes
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

@@ -1,49 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alive2: fix and enable strictDeps for cross
-Date: Mon, 07 Apr 2025 10:34:20 +0000
-Message-ID: <396784.c2782864661@nixpkgs.nixlore.dev>
-In-Reply-To: <396784@nixpkgs.nixlore.dev>
-References: <396784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.11] Kernel updates for 2025-04-07
+Date: Mon, 07 Apr 2025 10:34:21 +0000
+Message-ID: <396790.merged.1744022061@nixpkgs.nixlore.dev>
+In-Reply-To: <396790@nixpkgs.nixlore.dev>
+References: <396790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396784#issuecomment-2782864661
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396790
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 396784`
-
-Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14306567423
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alive2
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- alive2
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- alive2
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- alive2
+Merged into release-24.11 as 58e573e6f27d50fa50467c0e1b86e9043f7daeaa.

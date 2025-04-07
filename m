@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubelogin-oidc: 1.32.2 -> 1.32.3
-Date: Mon, 07 Apr 2025 15:31:13 +0000
-Message-ID: <394363.c2783741044@nixpkgs.nixlore.dev>
-In-Reply-To: <394363@nixpkgs.nixlore.dev>
-References: <394363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kavita: 0.8.4.2 -> 0.8.5.11
+Date: Mon, 07 Apr 2025 15:31:14 +0000
+Message-ID: <394359.c2783741096@nixpkgs.nixlore.dev>
+In-Reply-To: <394359@nixpkgs.nixlore.dev>
+References: <394359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394363#issuecomment-2783741044
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394359#issuecomment-2783741096
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

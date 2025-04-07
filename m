@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python312Packages.mkdocs-simple-blog: init at 0.2.0
-Date: Mon, 07 Apr 2025 07:32:36 +0000
-Message-ID: <396255.closed.1744011156@nixpkgs.nixlore.dev>
-In-Reply-To: <396255@nixpkgs.nixlore.dev>
-References: <396255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Colcon
+Date: Mon, 07 Apr 2025 07:42:53 +0000
+Message-ID: <396406.c2782320378@nixpkgs.nixlore.dev>
+In-Reply-To: <396406@nixpkgs.nixlore.dev>
+References: <396406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396406#issuecomment-2782320378
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+PR reopened by the author at https://github.com/NixOS/nixpkgs/pull/396754

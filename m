@@ -1,15 +1,49 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hubble: 1.17.1 -> 1.17.2
-Date: Mon, 07 Apr 2025 10:43:15 +0000
-Message-ID: <396565.merged.1744022595@nixpkgs.nixlore.dev>
-In-Reply-To: <396565@nixpkgs.nixlore.dev>
-References: <396565@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libeufin: 0.13.0 -> 0.14.8
+Date: Mon, 07 Apr 2025 10:44:39 +0000
+Message-ID: <396776.c2782890579@nixpkgs.nixlore.dev>
+In-Reply-To: <396776@nixpkgs.nixlore.dev>
+References: <396776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396565
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396776#issuecomment-2782890579
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1277f9533511906ac62bf4255256496868e26148.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 396776`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14306745136
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libeufin
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- libeufin
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- libeufin
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- libeufin

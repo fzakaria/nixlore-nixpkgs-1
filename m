@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaml-language-server: 1.15.0 -> 1.17.0 , use writableTmpDirAsHomeHook
-Date: Mon, 07 Apr 2025 19:40:11 +0000
-Message-ID: <393115.merged.1744054811@nixpkgs.nixlore.dev>
-In-Reply-To: <393115@nixpkgs.nixlore.dev>
-References: <393115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.githubkit: 0.12.8 -> 0.12.9
+Date: Mon, 07 Apr 2025 20:43:43 +0000
+Message-ID: <393161.merged.1744058623@nixpkgs.nixlore.dev>
+In-Reply-To: <393161@nixpkgs.nixlore.dev>
+References: <393161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393115
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393161
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f5bf91cb8606cf0a55c370711ed69a57b54a904.
+Merged into master as fb1273ac5aa1e0f492d62e06527009e1688891a7.

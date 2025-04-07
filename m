@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alive2: 0-unstable-2024-09-23 -> 20.0, Add update script
-Date: Mon, 07 Apr 2025 09:40:44 +0000
-Message-ID: <393980.merged.1744018844@nixpkgs.nixlore.dev>
-In-Reply-To: <393980@nixpkgs.nixlore.dev>
-References: <393980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextcloudPackages: Add twofactor_admin package
+Date: Mon, 07 Apr 2025 10:03:01 +0000
+Message-ID: <393751.merged.1744020181@nixpkgs.nixlore.dev>
+In-Reply-To: <393751@nixpkgs.nixlore.dev>
+References: <393751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393980
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393751
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aac1c750b9abce012b00aaadf5ab7780b7d6e391.
+Merged into master as 130d5cc8a12daa67b8eae67c0dd807d305ef4fd2.

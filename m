@@ -1,33 +1,30 @@
-From: "lbsekr" <lbsekr@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] NixOS/OCI-Containers: New option to initialise volumes
-Date: Mon, 07 Apr 2025 09:51:34 +0000
-Message-ID: <396677.rc2030889226@nixpkgs.nixlore.dev>
-In-Reply-To: <396677.rc2030450221@nixpkgs.nixlore.dev>
-References: <396677@nixpkgs.nixlore.dev> <396677.rc2030450221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pocket-casts: 0.9.0 -> 0.10.2
+Date: Mon, 07 Apr 2025 09:53:32 +0000
+Message-ID: <396575.rc2030893360@nixpkgs.nixlore.dev>
+In-Reply-To: <396575.patch.5d42ece5d628@nixpkgs.nixlore.dev>
+References: <396575@nixpkgs.nixlore.dev> <396575.patch.5d42ece5d628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396677#discussion_r2030889226
-X-GitHub-Login: lbsekr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396575#discussion_r2030893360
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-> @@ -211,24 +214,66 @@ let
-> [...]
->          volumes = mkOption {
-> -          type = with types; listOf str;
-> +          type = with types; oneOf [ (listOf str) (attrsOf (nullOr (submodule {
-> +            options = {
-> +              tarballStream = mkOption {
-> +                type = with types; str;
-> +                description = "Command that writes the initialization tarball (.tar) for the volume to stdout.";
-> +                example = "${pkgs.wget}/bin/wget -q0- http://my.backup.server/service/backup-latest.tar";
+> diff --git a/pkgs/by-name/po/pocket-casts/package.nix b/pkgs/by-name/po/pocket-casts/package.nix
+> @@ -44,11 +44,12 @@ buildNpmPackage rec {
+>    ];
+>  
+>    postInstall = ''
+> -    install -Dm644 $out/lib/node_modules/pocket-casts/icon.png $out/share/pixmaps/pocket-casts.png
+> -    install -Dm644 $out/lib/node_modules/pocket-casts/icon-x360.png $out/share/pixmaps/pocket-casts-x360.png
+> +    install -Dm644 $out/lib/node_modules/pocket-casts/img/icon-x512.png $out/share/pixmaps/pocket-casts-x512.png
+> +    install -Dm644 $out/lib/node_modules/pocket-casts/img/icon-x360.png $out/share/pixmaps/pocket-casts-x360.png
 
-Hm. We need to specify either a tarball stream on stdout or a path to a file. So that we can initialise the volume. Personally, I would not prefer the path-to-file option. If I wanted to initialize from an tarball, I would have to write the tarball somewhere first, and then clean it up afterwards and on script failures, which would introduce complexity. 
+I'm not sure whether desktop environments will pick up `pocket-casts-x512.png` when the desktop file specifies `icon = "pocket-casts"`. I think the more correct approach given there are multiple icon sizes here is to put both sizes in share/icons/hicolor instead, but I'd want to check on a nixos desktop machine.
 
-If you have a better idea how to provide the tarball, I am open to suggestions. 
-
-I would still only accept tarballs, because podman already has really great integration over importing/exporting volumes as tarballs. And I hope docker will adapt to the new cli options in the future.
-
-Thank you so far for your review and input 👍🏻
+```suggestion
+    install -Dm444 $out/lib/node_modules/pocket-casts/img/icon-x512.png $out/share/icons/hicolor/512x512/apps/pocket-casts.png
+    install -Dm444 $out/lib/node_modules/pocket-casts/img/icon-x360.png $out/share/icons/hicolor/360x360/apps/pocket-casts.png
+```

@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lomiri.lomiri-ui-extras: 0.6.3 -> 0.7.0
-Date: Mon, 07 Apr 2025 21:26:00 +0000
-Message-ID: <396921.patch.27c8c5c5350c@nixpkgs.nixlore.dev>
-In-Reply-To: <396921@nixpkgs.nixlore.dev>
-References: <396921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace `rev` with `tag`
+Date: Mon, 07 Apr 2025 21:27:28 +0000
+Message-ID: <396749.c2784666795@nixpkgs.nixlore.dev>
+In-Reply-To: <396749@nixpkgs.nixlore.dev>
+References: <396749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396921/commits/27c8c5c5350c630010b4553629e26d57024716c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396749#issuecomment-2784666795
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/desktops/lomiri/qml/lomiri-ui-extras/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@drupol Thanks for this! I have a few questions, though:
 
-diff --git a/pkgs/desktops/lomiri/qml/lomiri-ui-extras/default.nix b/pkgs/desktops/lomiri/qml/lomiri-ui-extras/default.nix
-index 800163372b0a..b3c4dc12a75e 100644
---- a/pkgs/desktops/lomiri/qml/lomiri-ui-extras/default.nix
-+++ b/pkgs/desktops/lomiri/qml/lomiri-ui-extras/default.nix
-@@ -18,13 +18,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-ui-extras";
--  version = "0.6.3";
-+  version = "0.7.0";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/core/lomiri-ui-extras";
-     rev = finalAttrs.version;
--    hash = "sha256-SF/UF84K9kNtLHO9FDuIFdQId0NfbmRiRZiPrOKvE9o=";
-+    hash = "sha256-fN9rZC8J8xyAStvBNTpLqAcssaiQQpu6INwMLlnkvfw=";
-   };
- 
-   postPatch = ''
+1. How did you generate these changes? It would be useful if you provided the commands/scripts you used to do it, so that anyone can verify the changes based on the parent.
+2. What heuristic did you use to ensure that `rev = "<commit hash>"` instances weren't changed? It looks like you did a pretty good job (I can't find any wrong changes), but it would be appreciated if you could clarify. My current guess is you just `s/rev = ("v${version}"|version)/tag = ...`.
+
+Also: I don't think it was the best idea to self-merge this massive change after mere hours (where these sorts of questions could be asked), without any other committer reviewing it, nor even a heads up on Matrix. *Please* try to do better next time. :(

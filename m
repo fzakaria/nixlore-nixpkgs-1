@@ -1,27 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loadwatch: fix build
-Date: Mon, 07 Apr 2025 13:14:22 +0000
-Message-ID: <396704.rc2031218493@nixpkgs.nixlore.dev>
-In-Reply-To: <396704.rc2030447428@nixpkgs.nixlore.dev>
-References: <396704@nixpkgs.nixlore.dev> <396704.rc2030447428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.latest: 2.26 -> 2.28
+Date: Mon, 07 Apr 2025 13:16:18 +0000
+Message-ID: <396773.rc2031222224@nixpkgs.nixlore.dev>
+In-Reply-To: <396773.rc2031158509@nixpkgs.nixlore.dev>
+References: <396773@nixpkgs.nixlore.dev> <396773.rc2031158509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396704#discussion_r2031218493
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396773#discussion_r2031222224
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lo/loadwatch/package.nix b/pkgs/by-name/lo/loadwatch/package.nix
-> @@ -2,27 +2,40 @@
-> [...]
->      rev = "6d2544c0caaa8a64bbafc3f851e06b8056c30e6e";
->    };
-> 
-> +  patches = [
-> +    # autoheader fails when template is not defined
-> +    ./missing-kstat-template-autoheader.patch
-> +    # implicit <string.h> not allowed in c99 mode
-> +    ./fix-c99-failure.patch
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
 
-I don't know how to do this. The project git repo doesn't seem to explain. But AFAIU the maintainer of the git fork of the tool is the nix maintainer and is in CC here; @woffs. Perhaps he could pick these patches up, or clarify where to send them to.)
+Must have been happen while splitting commits. I had the second and third commit in one first.

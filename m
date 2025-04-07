@@ -1,12 +1,12 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
-Date: Mon, 07 Apr 2025 17:10:58 +0000
-Message-ID: <396553.rc2031667705@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 17:13:42 +0000
+Message-ID: <396553.rc2031671781@nixpkgs.nixlore.dev>
 In-Reply-To: <396553.rc2030502950@nixpkgs.nixlore.dev>
 References: <396553@nixpkgs.nixlore.dev> <396553.rc2030502950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#discussion_r2031667705
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#discussion_r2031671781
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/libponyc/CMakeLists.txt \
 > +        --replace-fail "\''${CMAKE_CXX_COMPILER}" "${gcc}/bin/gcc"
 
-Not quite, we have variants of LLVM stdenvs. Clang isn't ultimately dependent on libstdc++ nor libc++. The wrapper handles it.
+I don't really know what's causing things to not work correctly without looking at this but I know the previous way wasn't correct.

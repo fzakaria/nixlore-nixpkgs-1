@@ -1,83 +1,70 @@
 From: "Bruno BELANYI" <bruno@belanyi.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nixos/homebox: add 'database.createLocally'
-Date: Mon, 07 Apr 2025 20:49:49 +0000
-Message-ID: <396915.patch.9c0996213764@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixosTest.homebox: test postgres provisioning
+Date: Mon, 07 Apr 2025 20:49:50 +0000
+Message-ID: <396915.patch.52cb257ea6b3@nixpkgs.nixlore.dev>
 In-Reply-To: <396915@nixpkgs.nixlore.dev>
 References: <396915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396915/commits/9c09962137644dec3fe0969910accc643196b612
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396915/commits/52cb257ea6b3da911b134143117d9c7480c4a312
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/homebox.nix | 45 +++++++++++++++++----
- 1 file changed, 38 insertions(+), 7 deletions(-)
+ nixos/tests/homebox.nix | 39 ++++++++++++++++++++++++++++-----------
+ 1 file changed, 28 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/homebox.nix b/nixos/modules/services/web-apps/homebox.nix
-index e8724dcdd301..132cc874d5c1 100644
---- a/nixos/modules/services/web-apps/homebox.nix
-+++ b/nixos/modules/services/web-apps/homebox.nix
-@@ -35,6 +35,15 @@ in
-         [documentation](https://homebox.software/en/configure-homebox.html).
-       '';
+diff --git a/nixos/tests/homebox.nix b/nixos/tests/homebox.nix
+index 2d14a153c976..aadcd4269774 100644
+--- a/nixos/tests/homebox.nix
++++ b/nixos/tests/homebox.nix
+@@ -8,19 +8,36 @@ import ./make-test-python.nix (
+     meta = with pkgs.lib.maintainers; {
+       maintainers = [ patrickdag ];
      };
-+    database = {
-+      createLocally = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = ''
-+          Configure local PostgreSQL database server for Homebox.
-+        '';
-+      };
-+    };
-   };
- 
-   config = mkIf cfg.enable {
-@@ -43,15 +52,37 @@ in
-       group = "homebox";
-     };
-     users.groups.homebox = { };
--    services.homebox.settings = {
--      HBOX_STORAGE_DATA = mkDefault "/var/lib/homebox/data";
--      HBOX_DATABASE_DRIVER = mkDefault "sqlite3";
--      HBOX_DATABASE_SQLITE_PATH = mkDefault "/var/lib/homebox/data/homebox.db?_pragma=busy_timeout=999&_pragma=journal_mode=WAL&_fk=1";
--      HBOX_OPTIONS_ALLOW_REGISTRATION = mkDefault "false";
--      HBOX_OPTIONS_CHECK_GITHUB_RELEASE = mkDefault "false";
--      HBOX_MODE = mkDefault "production";
-+    services.homebox.settings = lib.mkMerge [
-+      (lib.mapAttrs (_: mkDefault) {
-+        HBOX_STORAGE_DATA = "/var/lib/homebox/data";
-+        HBOX_DATABASE_DRIVER = "sqlite3";
-+        HBOX_DATABASE_SQLITE_PATH = "/var/lib/homebox/data/homebox.db?_pragma=busy_timeout=999&_pragma=journal_mode=WAL&_fk=1";
-+        HBOX_OPTIONS_ALLOW_REGISTRATION = "false";
-+        HBOX_OPTIONS_CHECK_GITHUB_RELEASE = "false";
-+        HBOX_MODE = "production";
-+      })
+-    nodes.machine = {
+-      services.homebox = {
+-        enable = true;
+-        settings.HBOX_WEB_PORT = port;
+-      };
+-    };
++    nodes =
++      let
++        self = {
++          simple = {
++            services.homebox = {
++              enable = true;
++              settings.HBOX_WEB_PORT = port;
++            };
++          };
 +
-+      (lib.mkIf cfg.database.createLocally {
-+        HBOX_DATABASE_DRIVER = "postgres";
-+        HBOX_DATABASE_HOST = "/run/postgresql";
-+        HBOX_DATABASE_USERNAME = "homebox";
-+        HBOX_DATABASE_DATABASE = "homebox";
-+        HBOX_DATABASE_PORT = toString config.services.postgresql.settings.port;
-+      })
-+    ];
-+    services.postgresql = lib.mkIf cfg.database.createLocally {
-+      enable = true;
-+      ensureDatabases = [ "homebox" ];
-+      ensureUsers = [
-+        {
-+          name = "homebox";
-+          ensureDBOwnership = true;
-+        }
-+      ];
-     };
-     systemd.services.homebox = {
-+      requires = lib.optional cfg.database.createLocally "postgresql.service";
-+      after = lib.optional cfg.database.createLocally "postgresql.service";
-       environment = cfg.settings;
-       serviceConfig = {
-         User = "homebox";
++          postgres = {
++            imports = [ self.simple ];
++            services.homebox.database.createLocally = true;
++          };
++        };
++      in
++      self;
+     testScript = ''
+-      machine.wait_for_unit("homebox.service")
+-      machine.wait_for_open_port(${port})
++      def test_homebox(node):
++        node.wait_for_unit("homebox.service")
++        node.wait_for_open_port(${port})
++
++        node.succeed("curl --fail -X GET 'http://localhost:${port}/'")
++        out = node.succeed("curl --fail 'http://localhost:${port}/api/v1/status'")
++        assert '"health":true' in out
+ 
+-      machine.succeed("curl --fail -X GET 'http://localhost:${port}/'")
+-      out = machine.succeed("curl --fail 'http://localhost:${port}/api/v1/status'")
+-      assert '"health":true' in out
++      test_homebox(simple)
++      simple.send_monitor_command("quit")
++      simple.wait_for_shutdown()
++      test_homebox(postgres)
+     '';
+   }
+ )

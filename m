@@ -1,45 +1,60 @@
-From: "spacekitteh" <spacekitteh@users.noreply.github.com>
+From: "Sophie Taylor" <sophie@spacekitteh.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/suricata: update default rule sources; add rule updater timer
-Date: Mon, 07 Apr 2025 22:58:50 +0000
-Message-ID: <396934@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/suricata: update rule source names; add update timer
+Date: Mon, 07 Apr 2025 22:58:51 +0000
+Message-ID: <396934.patch.ff4aab81d36e@nixpkgs.nixlore.dev>
+In-Reply-To: <396934@nixpkgs.nixlore.dev>
+References: <396934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396934
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396934/commits/ff4aab81d36e21a918bd1ee040adc381490b6c14
 X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/networking/suricata/default.nix   | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396934
-base-commit: fc3f9f34695898e7df31cb9b2317c1c0aba99ea4
+diff --git a/nixos/modules/services/networking/suricata/default.nix b/nixos/modules/services/networking/suricata/default.nix
+index 5473fc913ebc..0289e25048cc 100644
+--- a/nixos/modules/services/networking/suricata/default.nix
++++ b/nixos/modules/services/networking/suricata/default.nix
+@@ -117,15 +117,16 @@ in
+       type = types.listOf types.str;
+       # see: nix-shell -p suricata python3Packages.pyyaml --command 'suricata-update list-sources'
+       default = [
++        "abuse.ch/sslbl-blacklist"
++        "abuse.ch/sslbl-c2"
++        "abuse.ch/sslbl-ja3"
+         "et/open"
+         "etnetera/aggressive"
+         "stamus/lateral"
+         "oisf/trafficid"
+         "tgreen/hunting"
+-        "sslbl/ja3-fingerprints"
+-        "sslbl/ssl-fp-blacklist"
+-        "malsilo/win-malware"
+         "pawpatrules"
++        "ptrules/open"
+       ];
+       description = ''
+         List of sources that should be enabled.
+@@ -197,6 +198,17 @@ in
+         "d ${cfg.settings."default-rule-path"} 755 ${cfg.settings.run-as.user} ${cfg.settings.run-as.group}"
+       ];
+ 
++      systemd.timers = {
++        suricata-update = {
++          timerConfig = {
++            OnBootSec = lib.mkDefault "30s";
++            OnUnitActiveSec = lib.mkDefault "24h";
++            Persistent = true;
++            Unit = config.systemd.services.suricata-update.name;
++          };
++        };
++      };
++
+       systemd.services = {
+         suricata-update = {
+           description = "Update Suricata Rules";

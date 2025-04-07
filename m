@@ -1,37 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cables: 0.5.10 -> 0.5.11
-Date: Mon, 07 Apr 2025 14:30:51 +0000
-Message-ID: <396834.patch.0a93df322d8a@nixpkgs.nixlore.dev>
-In-Reply-To: <396834@nixpkgs.nixlore.dev>
-References: <396834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: cosmic: init
+Date: Mon, 07 Apr 2025 14:32:31 +0000
+Message-ID: <396719.c2783550569@nixpkgs.nixlore.dev>
+In-Reply-To: <396719@nixpkgs.nixlore.dev>
+References: <396719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396834/commits/0a93df322d8a8e035527c17201f2d18690881623
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396719#issuecomment-2783550569
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cables/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> You would need to be a `nixpkgs-maintainer` first, maintaining at least a few packages with an entry in maintainers-list.nix. See [how to become a maintainer guide](https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md#how-to-become-a-maintainer).
 
-diff --git a/pkgs/by-name/ca/cables/package.nix b/pkgs/by-name/ca/cables/package.nix
-index 1bb6049bc849..051a2be17e1a 100644
---- a/pkgs/by-name/ca/cables/package.nix
-+++ b/pkgs/by-name/ca/cables/package.nix
-@@ -7,12 +7,12 @@
- 
- let
-   pname = "cables";
--  version = "0.5.10";
-+  version = "0.5.11";
-   name = "${pname}-${version}";
- 
-   src = fetchurl {
-     url = "https://github.com/cables-gl/cables_electron/releases/download/v${version}/cables-${version}-linux-x64.AppImage";
--    sha256 = "sha256-FwjmqCIoo1RG+57Y1fnAAWRtOAj4ILQb0pJMESxkiwo=";
-+    sha256 = "sha256-d6IKORuySXrVk5ifevtPlposSuxk7n9b/dxD8CRfdMQ=";
-   };
- 
-   appimageContents = appimageTools.extract {
+Just so I'm clear, the requirements are that I already be registered as a Nixpkgs maintainer (of course, since you can't add me otherwise) and that I already have maintainer responsibility of other packages?
+
+If I'm correct about the second point, I don't see why being a maintainer of other packages is necessary especially when I've already been contributing to the out-of-tree COSMIC Flake long before it was merged here.
+
+If I'm wrong, I apologise.
+
+With regards to the first point, I have an open PR anyway that adds me as a maintainer of a module that the PR adds.

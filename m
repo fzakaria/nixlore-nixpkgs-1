@@ -1,57 +1,34 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] selinux: fix various issues
-Date: Mon, 07 Apr 2025 04:39:36 +0000
-Message-ID: <396725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libselinux: fix python output
+Date: Mon, 07 Apr 2025 04:39:37 +0000
+Message-ID: <396725.patch.b87775e24d33@nixpkgs.nixlore.dev>
+In-Reply-To: <396725@nixpkgs.nixlore.dev>
+References: <396725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396725/commits/b87775e24d3382bfd55ec8784c96b47c0bafa62a
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resurrect an old branch to correct a handful of issues with the selinux utils in nixpkgs:
-
-- Python output of libselinux was not in the correct split output
-- libsemanage Python native library name was wrong
-- selinux-python was woefully out of date and also broken in multiple exciting ways
-- libsemanage wasn't in by-name, and had python2 overridden to python3 (no one could have been using it in general before now, but especially with python2)
-- Add install checks for all selinux-python utils
-
-To test, recommend building the attribute `selinux-python`.
-
-cc (and paired with) @RossComputerGuy - we figured that these changes are fairly unambiguously fixing things so fastlined them into staging
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libselinux/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396725
-base-commit: bcf07bec86e79c71bba40058f3cb8c0e3a7d38d2
+diff --git a/pkgs/by-name/li/libselinux/package.nix b/pkgs/by-name/li/libselinux/package.nix
+index e252773cf5a4..45eb612e203e 100644
+--- a/pkgs/by-name/li/libselinux/package.nix
++++ b/pkgs/by-name/li/libselinux/package.nix
+@@ -121,6 +121,11 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   installTargets = [ "install" ] ++ lib.optional enablePython "install-pywrap";
+ 
++  preFixup = lib.optionalString enablePython ''
++    mv $out/${python3.sitePackages}/selinux/* $py/${python3.sitePackages}/selinux/
++    rm -rf $out/lib/python*
++  '';
++
+   meta = removeAttrs libsepol.meta [ "outputsToInstall" ] // {
+     description = "SELinux core library";
+   };

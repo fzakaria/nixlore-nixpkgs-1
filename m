@@ -1,45 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] prowlarr: 1.31.2.4975 -> 1.32.2.4987
-Date: Mon, 07 Apr 2025 23:38:49 +0000
-Message-ID: <396943.patch.0f7d4c22a9e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] repart: Enable custom --empty flags in initrd
+Date: Mon, 07 Apr 2025 23:38:50 +0000
+Message-ID: <396943.patch.18003272f1a1@nixpkgs.nixlore.dev>
 In-Reply-To: <396943@nixpkgs.nixlore.dev>
 References: <396943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/0f7d4c22a9e5fee7db2f87d4574376f094bf3f20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/18003272f1a1f63292d131a31e833c15b794cdc3
 X-GitHub-Login: b0lle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c850d1c436fd584b91093b6c4be1897192a2d2b4)
----
- pkgs/by-name/pr/prowlarr/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+By default, systemd-repart refuses to act on empty disk devices, i.e.
+those without any existing partition table for safety reasons.
 
-diff --git a/pkgs/by-name/pr/prowlarr/package.nix b/pkgs/by-name/pr/prowlarr/package.nix
-index 8a7f8d37f87d..5b28881b05f0 100644
---- a/pkgs/by-name/pr/prowlarr/package.nix
-+++ b/pkgs/by-name/pr/prowlarr/package.nix
-@@ -37,16 +37,16 @@ let
+This behaviour can be customized via the `--empty` flag, which we now
+expose via the module system. This makes to partition empty disks
+on first boot.
+
+(cherry picked from commit d2cadf484c319f19272d4f11a07c4d192069f1d9)
+---
+ nixos/modules/system/boot/systemd/repart.nix | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/nixos/modules/system/boot/systemd/repart.nix b/nixos/modules/system/boot/systemd/repart.nix
+index 0e1c1b4e2785..283d3ca05245 100644
+--- a/nixos/modules/system/boot/systemd/repart.nix
++++ b/nixos/modules/system/boot/systemd/repart.nix
+@@ -56,6 +56,22 @@ in
+         default = null;
+         example = "/dev/vda";
+       };
++
++      empty = lib.mkOption {
++        type = lib.types.enum [
++          "refuse"
++          "allow"
++          "require"
++          "force"
++          "create"
++        ];
++        description = ''
++          Controls how to operate on empty devices that contain no partition table yet.
++          See {manpage}`systemd-repart(8)` for details.
++        '';
++        example = "require";
++        default = "refuse";
++      };
+     };
  
-   hash =
-     {
--      aarch64-darwin = "sha256-ZKs6zHcwRrzwRqJWs6pAAnfn7oiu2D6HclIj2/ADEm4=";
--      aarch64-linux = "sha256-QJHJQEP5OBgMpCdOxURP98+e6mMBcNTAYSCORKnFXpw=";
--      x86_64-darwin = "sha256-k3DchyolwqszS6m0N1t1tdqFCUvBrDrhKIQ56E74bUQ=";
--      x86_64-linux = "sha256-7HKf5Pn0PUo3NPMdEcrw9dZl4EJkrchi2k9jtfqiXlg=";
-+      aarch64-darwin = "sha256-5wuBChkTOljCPPRsQw6KRKbpqjW5GwJWWw8EBDVsIw0=";
-+      aarch64-linux = "sha256-4bqK+fEkYk9LK3suWgqoSzf9vKtPpbYGuEL62M/KHR4=";
-+      x86_64-darwin = "sha256-azG6bG7zwzZ/VU5TfjS7w3OecRb4ovgAbjlAcIyGBCM=";
-+      x86_64-linux = "sha256-bHdI+eVBQAPQAceP2zDnxj9uh/z5aA84W1leFO5Fw0w=";
-     }
-     .${stdenv.hostPlatform.system} or unsupported;
- in
- stdenv.mkDerivation rec {
-   inherit pname;
--  version = "1.31.2.4975";
-+  version = "1.32.2.4987";
- 
-   src = fetchurl {
-     url = "https://github.com/Prowlarr/Prowlarr/releases/download/v${version}/Prowlarr.master.${version}.${os}-core-${arch}.tar.gz";
+     systemd.repart = {
+@@ -145,7 +161,9 @@ in
+               ''
+                 ${config.boot.initrd.systemd.package}/bin/systemd-repart \
+                                   --definitions=/etc/repart.d \
+-                                  --dry-run=no ${lib.optionalString (initrdCfg.device != null) initrdCfg.device}
++                                  --dry-run=no \
++                                  --empty=${initrdCfg.empty} \
++                                  ${lib.optionalString (initrdCfg.device != null) initrdCfg.device}
+               ''
+             ];
+           };

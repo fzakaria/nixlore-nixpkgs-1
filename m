@@ -1,19 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tinfoil-cli: init at 0.0.11
-Date: Mon, 07 Apr 2025 20:37:45 +0000
-Message-ID: <391189.r2748054883@nixpkgs.nixlore.dev>
-In-Reply-To: <391189@nixpkgs.nixlore.dev>
-References: <391189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail: 0.11.6-unstable-2025-02-04 -> 0.11.7
+Date: Mon, 07 Apr 2025 21:03:24 +0000
+Message-ID: <391404.c2784622475@nixpkgs.nixlore.dev>
+In-Reply-To: <391404@nixpkgs.nixlore.dev>
+References: <391404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391189#pullrequestreview-2748054883
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391404#issuecomment-2784622475
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+Continuation https://github.com/NixOS/nixpkgs/pull/396912

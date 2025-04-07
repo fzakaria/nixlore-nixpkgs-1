@@ -1,32 +1,27 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/alist: init
-Date: Thu, 03 Apr 2025 09:49:32 +0000
-Message-ID: <355716.rc2026621050@nixpkgs.nixlore.dev>
-In-Reply-To: <355716.rc2023842989@nixpkgs.nixlore.dev>
-References: <355716@nixpkgs.nixlore.dev> <355716.rc2023842989@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 07:36:16 +0000
+Message-ID: <355716.rc2030629479@nixpkgs.nixlore.dev>
+In-Reply-To: <355716.patch.662685a42111@nixpkgs.nixlore.dev>
+References: <355716@nixpkgs.nixlore.dev> <355716.patch.662685a42111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#discussion_r2026621050
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#discussion_r2030629479
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/modules/services/web-apps/alist.nix b/nixos/modules/services/web-apps/alist.nix
-> @@ -0,0 +1,260 @@
+> @@ -0,0 +1,262 @@
 > [...]
-> +          Group = if cfg.group == null then "alist" else cfg.group;
-> +          Restart = "on-failure";
-> +          RestartSec = "10s";
-> +          StateDirectory = "alist";
-> +          RuntimeDirectory = "alist";
-> +          WorkingDirectory = cfg.stateDir;
-> +          LoadCredential =
-> +            lib.optional (cfg.settings.scheme.cert_file != null) "tls-cert:${cfg.settings.scheme.cert_file}"
+> +
+> +    systemd.services.alist = {
+> +      after = [ "network.target" ];
+> +      wantedBy = [ "multi-user.target" ];
+> +      # If mutableConfig is true, overwrite the contents of cfg.settings to the existing configuration
+> +      preStart =
+> +        utils.genJqSecretsReplacementSnippet cfg.settings "/run/alist/new"
+> +        + lib.optionalString cfg.mutableConfig ''
 
-Fixed by setting a default value for each.
-
-```nix
-     settings.scheme.cert_file = lib.mkDefault null;
-     settings.scheme.key_file = lib.mkDefault null;
-```
+cfg.settings -> builtins.removeAttrs cfg.settings  ["jwt_secret"]    if  jwt_secret == null

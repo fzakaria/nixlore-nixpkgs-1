@@ -1,25 +1,63 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: allow duplicated dependencies
-Date: Sun, 06 Apr 2025 17:02:12 +0000
-Message-ID: <387337.rc2030206171@nixpkgs.nixlore.dev>
-In-Reply-To: <387337.rc2029932151@nixpkgs.nixlore.dev>
-References: <387337@nixpkgs.nixlore.dev> <387337.rc2029932151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protobuf: 29.3 -> 30.1
+Date: Mon, 07 Apr 2025 05:49:00 +0000
+Message-ID: <387201.c2782086963@nixpkgs.nixlore.dev>
+In-Reply-To: <387201@nixpkgs.nixlore.dev>
+References: <387201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337#discussion_r2030206171
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387201#issuecomment-2782086963
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
-> @@ -50,7 +50,7 @@ rustPlatform.buildRustPackage rec {
->  
->    # from https://github.com/NixOS/nixpkgs/blob/04e40bca2a68d7ca85f1c47f00598abb062a8b12/pkgs/by-name/ca/cargo-tauri/test-app.nix#L23-L26
->    postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
-> -    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
-> +    substituteInPlace $cargoDepsCopy/*/libappindicator-sys-*/src/lib.rs \
->        --replace-fail "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
->    '';
+## `nixpkgs-review` result
 
-Thanks, removed the patch.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 387201 --package protobuf.tests --package protobuf`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- protobuf
+- protobuf.tests.grpc
+- protobuf.tests.pythonProtobuf
+- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
+- protobuf.tests.version
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- protobuf
+- protobuf.tests.grpc
+- protobuf.tests.pythonProtobuf
+- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
+- protobuf.tests.version
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- protobuf
+- protobuf.tests.grpc
+- protobuf.tests.pythonProtobuf
+- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
+- protobuf.tests.version
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- protobuf
+- protobuf.tests.grpc
+- protobuf.tests.pythonProtobuf
+- protobuf.tests.pythonProtobuf.dist (protobuf.tests.pythonProtobuf.dist.dist)
+- protobuf.tests.version

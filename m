@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] harper: 0.27.0 -> 0.28.0
-Date: Mon, 07 Apr 2025 14:08:43 +0000
-Message-ID: <396106.merged.1744034923@nixpkgs.nixlore.dev>
-In-Reply-To: <396106@nixpkgs.nixlore.dev>
-References: <396106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixosTests: init cosmic modules
+Date: Mon, 07 Apr 2025 14:11:17 +0000
+Message-ID: <396506.rc2031338726@nixpkgs.nixlore.dev>
+In-Reply-To: <396506.rc2030216828@nixpkgs.nixlore.dev>
+References: <396506@nixpkgs.nixlore.dev> <396506.rc2030216828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396106
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506#discussion_r2031338726
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5449da7acd2919cf03e71f447b47bd702c727dad.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -338,6 +338,30 @@ in
+> [...]
+> +    _module.args.enableXWayland = false;
+> +  };
+> +  cosmic-autologin-noxwayland = runTest {
+> +    imports = [ ./cosmic.nix ];
+> +    _module.args.testName = "cosmic-autologin-noxwayland";
+> +    _module.args.enableAutologin = true;
+> +    _module.args.enableXWayland = false;
+> +  };
+
+Not all cosmic packages, for example, we are not testing cosmic-files functionality.

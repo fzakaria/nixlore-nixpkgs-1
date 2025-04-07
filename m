@@ -1,22 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions: drop 2.27 in favour of 2.28
-Date: Mon, 07 Apr 2025 13:06:37 +0000
-Message-ID: <396819.r2746756733@nixpkgs.nixlore.dev>
-In-Reply-To: <396819@nixpkgs.nixlore.dev>
-References: <396819@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace `rev` with `tag`
+Date: Mon, 07 Apr 2025 13:07:26 +0000
+Message-ID: <396749.c2783279848@nixpkgs.nixlore.dev>
+In-Reply-To: <396749@nixpkgs.nixlore.dev>
+References: <396749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396819#pullrequestreview-2746756733
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396749#issuecomment-2783279848
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+You can also append `.patch` at the end of the commit URL: https://github.com/NixOS/nixpkgs/commit/64bd63ab68ec9c4ae3325375ebfef3f5d1da780e.patch
 
-+1.
-
-2.27 is basically a set of patch releases below 2.28.0, and we don't keep those around either.
-If someone needs the old style headers (they shouldn't) they can use the flake or a pinned nixpkgs.
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Not very convenient, but at least you can see it all.

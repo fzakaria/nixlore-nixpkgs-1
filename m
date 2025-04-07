@@ -1,17 +1,17 @@
-From: "autra" <autra@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openexr: change default version from 2 to 3
-Date: Mon, 07 Apr 2025 10:02:51 +0000
-Message-ID: <367406.c2782781758@nixpkgs.nixlore.dev>
-In-Reply-To: <367406@nixpkgs.nixlore.dev>
-References: <367406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk-setup-hook: add nuget.org as a package source when there is no <clear/>
+Date: Mon, 07 Apr 2025 12:49:22 +0000
+Message-ID: <367544.r2746703046@nixpkgs.nixlore.dev>
+In-Reply-To: <367544@nixpkgs.nixlore.dev>
+References: <367544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367406#issuecomment-2782781758
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367544#pullrequestreview-2746703046
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging maintainers of affected packages (without those already mentioned by ofborg):  @nh2 @juliendehos @0x4A6F @MarcWeber @KoviRobi @anthonyroussel @dotlambda @rhendric @bloxx12 @pluiedev @ilya-fedin @LunNova @mjm 
+Approved.
 
-FYI this PR changes the default version of openexr from 2 to 3. Thanks!
+Reviewed-by: corngood <corngood@users.noreply.github.com>

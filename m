@@ -1,33 +1,27 @@
-From: "K900" <me@0upti.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] linux_6_1: 6.1.132 -> 6.1.133
-Date: Mon, 07 Apr 2025 09:19:21 +0000
-Message-ID: <396778.patch.00e5cc514664@nixpkgs.nixlore.dev>
-In-Reply-To: <396778@nixpkgs.nixlore.dev>
-References: <396778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS/OCI-Containers: New option to initialise volumes
+Date: Mon, 07 Apr 2025 09:21:57 +0000
+Message-ID: <396677.rc2030836264@nixpkgs.nixlore.dev>
+In-Reply-To: <396677.rc2030450221@nixpkgs.nixlore.dev>
+References: <396677@nixpkgs.nixlore.dev> <396677.rc2030450221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396778/commits/00e5cc5146642061fdd16823b74d8e8df3f3bf06
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396677#discussion_r2030836264
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+> @@ -211,24 +214,66 @@ let
+> [...]
+>          volumes = mkOption {
+> -          type = with types; listOf str;
+> +          type = with types; oneOf [ (listOf str) (attrsOf (nullOr (submodule {
+> +            options = {
+> +              tarballStream = mkOption {
+> +                type = with types; str;
+> +                description = "Command that writes the initialization tarball (.tar) for the volume to stdout.";
+> +                example = "${pkgs.wget}/bin/wget -q0- http://my.backup.server/service/backup-latest.tar";
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index f56fa9a2677a..a42b6ba6e4ba 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -4,8 +4,8 @@
-         "hash": "sha256:0kp35q86jihknj5y6f1zspfkhqx0c0npkk3is8p0gf2r3y302cp9"
-     },
-     "6.1": {
--        "version": "6.1.132",
--        "hash": "sha256:1l5vrc8an6h0fcnfmqb6pmal686imxbllcvlkqah19fg7wnv3dyx"
-+        "version": "6.1.133",
-+        "hash": "sha256:0w5yb9y0jxrqh1wyajs33mpkcix4752acwra8jbg498r7yprzdcp"
-     },
-     "5.15": {
-         "version": "5.15.179",
+Yes, something like that, even if I don't really like passing a command. Isn't there a better way to do that?

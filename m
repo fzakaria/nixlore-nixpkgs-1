@@ -1,27 +1,26 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] oncall: init at 2.1.7; nixos/oncall: init
-Date: Mon, 07 Apr 2025 19:33:27 +0000
-Message-ID: <388723.rc2031892141@nixpkgs.nixlore.dev>
-In-Reply-To: <388723.patch.82631e0e4c98@nixpkgs.nixlore.dev>
-References: <388723@nixpkgs.nixlore.dev> <388723.patch.82631e0e4c98@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 19:35:07 +0000
+Message-ID: <388723.rc2031894195@nixpkgs.nixlore.dev>
+In-Reply-To: <388723.patch.4a57097af6e1@nixpkgs.nixlore.dev>
+References: <388723@nixpkgs.nixlore.dev> <388723.patch.4a57097af6e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388723#discussion_r2031892141
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388723#discussion_r2031894195
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-apps/oncall.nix b/nixos/tests/web-apps/oncall.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +          "test -e /var/lib/oncall/static/bundles/libs.js"
-> +        )
-> +
-> +    with subtest("Authenticate"):
-> +        machine.succeed(
-> +          "curl 'http://[::1]:80/login' -X POST --data-raw 'username=${testUser}&password=${testPassword}'"
-> +        )
-> +  '';
+> diff --git a/pkgs/by-name/on/oncall/package.nix b/pkgs/by-name/on/oncall/package.nix
+> @@ -0,0 +1,153 @@
+> +{
+> +  lib,
+> +  python311,
+> +  fetchFromGitHub,
+> +  fetchPypi,
+> +  oncall,
+> +  nixosTests,
+> +  stateDir ? "/var/lib/oncall",
 
-Perhaps try to use some domain-specific API the service provides
+Unused arg

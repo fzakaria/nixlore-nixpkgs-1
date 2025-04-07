@@ -1,45 +1,114 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiledb: fix and enable strictDeps
-Date: Mon, 07 Apr 2025 15:11:49 +0000
-Message-ID: <396838@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiledb: enable strictDeps, re-enable tests, enable webp support
+Date: Mon, 07 Apr 2025 15:11:50 +0000
+Message-ID: <396838.patch.134b01ff8d66@nixpkgs.nixlore.dev>
+In-Reply-To: <396838@nixpkgs.nixlore.dev>
+References: <396838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396838/commits/134b01ff8d66ae5a169a7dfb534cd31644533e04
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes regular strictDeps build, ref. #178468
-The build log is equivalent and the build result depends on the same libraries.
-
-Cross-compile is broken, see comment above meta.broken
-
-Draft because I need to fix aarch64-darwin tests
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/396838
-base-commit: 3f45f40ef64f63e491bd31b26d49ace301802fa8
+ pkgs/by-name/ti/tiledb/package.nix | 35 ++++++++++++++++++++----------
+ 1 file changed, 24 insertions(+), 11 deletions(-)
+
+diff --git a/pkgs/by-name/ti/tiledb/package.nix b/pkgs/by-name/ti/tiledb/package.nix
+index 9de861f6204c..8ffc6efd54ea 100644
+--- a/pkgs/by-name/ti/tiledb/package.nix
++++ b/pkgs/by-name/ti/tiledb/package.nix
+@@ -20,9 +20,9 @@
+   gtest,
+   rapidcheck,
+   libpng,
++  libwebp,
+   file,
+   runCommand,
+-  catch2,
+   useAVX2 ? stdenv.hostPlatform.avx2Support,
+ }:
+ 
+@@ -50,24 +50,30 @@ stdenv.mkDerivation rec {
+   # without the -fexperimental-library flag. Tiledb adds its own
+   # implementations in the std namespace which conflict with libcxx. This
+   # test can be re-enabled once libcxx supports stop_token and jthread.
+-  postPatch = lib.optionalString (stdenv.cc.libcxx != null) ''
+-    truncate -s0 tiledb/stdx/test/CMakeLists.txt
+-  '';
++  postPatch =
++    lib.optionalString (stdenv.cc.libcxx != null) ''
++      truncate -s0 tiledb/stdx/test/CMakeLists.txt
++    ''
++    + ''
++      substituteInPlace tiledb/sm/misc/test/unit_parse_argument.cc \
++        --replace-fail '"catch.hpp"' '<catch2/catch_all.hpp>'
++    '';
+ 
+   env.TILEDB_DISABLE_AUTO_VCPKG = "1";
+ 
+   # (bundled) blosc headers have a warning on some archs that it will be using
+   # unaccelerated routines.
+   cmakeFlags = [
+-    "-DTILEDB_WEBP=OFF"
++    "-DTILEDB_WEBP=ON"
+     "-DTILEDB_WERROR=OFF"
++    (lib.cmakeBool "TILEDB_TESTS" doCheck)
++    (lib.cmakeBool "TILEDB_ARROW_TESTS" false)
+     # https://github.com/NixOS/nixpkgs/issues/144170
+     "-DCMAKE_INSTALL_INCLUDEDIR=include"
+     "-DCMAKE_INSTALL_LIBDIR=lib"
+   ] ++ lib.optional (!useAVX2) "-DCOMPILER_SUPPORTS_AVX2=FALSE";
+ 
+   nativeBuildInputs = [
+-    catch2_3
+     clang-tools
+     cmake
+     python3
+@@ -85,19 +91,21 @@ stdenv.mkDerivation rec {
+     boost
+     libpqxx
+     libpng
++    libwebp
+     file
+     rapidcheck'
+-    catch2
+   ];
+ 
+-  # fatal error: catch.hpp: No such file or directory
+-  doCheck = false;
+-
+   nativeCheckInputs = [
+     gtest
+-    catch2
+   ];
+ 
++  checkInputs = [
++    catch2_3
++  ];
++
++  strictDeps = true;
++
+   # test commands taken from
+   # https://github.com/TileDB-Inc/TileDB/blob/dev/.github/workflows/unit-test-runs.yml
+   checkPhase = ''
+@@ -112,6 +120,8 @@ stdenv.mkDerivation rec {
+     runHook postCheck
+   '';
+ 
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
+   installTargets = [
+     "install-tiledb"
+     "doc"
+@@ -127,5 +137,8 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.mit;
+     platforms = lib.platforms.unix;
+     maintainers = with lib.maintainers; [ rakesh4g ];
++    # Tries to compile magic file using tool built for host.
++    # https://github.com/TileDB-Inc/TileDB/blob/main/ports/libmagic/CMakeLists.txt
++    broken = !stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+   };
+ }

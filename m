@@ -1,27 +1,33 @@
-From: "LordMZTE" <LordMZTE@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
-Date: Mon, 07 Apr 2025 17:51:22 +0000
-Message-ID: <396553.rc2031723972@nixpkgs.nixlore.dev>
-In-Reply-To: <396553.rc2030502950@nixpkgs.nixlore.dev>
-References: <396553@nixpkgs.nixlore.dev> <396553.rc2030502950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci: add zizmor check and configuration
+Date: Mon, 07 Apr 2025 18:15:10 +0000
+Message-ID: <396451.rc2031763901@nixpkgs.nixlore.dev>
+In-Reply-To: <396451.patch.1a9867167dd7@nixpkgs.nixlore.dev>
+References: <396451@nixpkgs.nixlore.dev> <396451.patch.1a9867167dd7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#discussion_r2031723972
-X-GitHub-Login: LordMZTE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2031763901
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-> @@ -91,7 +92,12 @@ stdenv.mkDerivation (rec {
+> diff --git a/.github/zizmor.yml b/.github/zizmor.yml
+> @@ -0,0 +1,46 @@
 > [...]
->          --replace-fail "https://github.com/google/benchmark/archive/v$benchmarkRev.tar.gz" "$NIX_BUILD_TOP/deps/benchmark-$benchmarkRev.tar" \
-> -        --replace-fail "https://github.com/google/googletest/archive/release-$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
-> +        --replace-fail "https://github.com/google/googletest/archive/refs/tags/v$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
+> +# tracking this is at https://github.com/woodruffw/zizmor/issues/648.
+> +#
+> +# For more info, see the documentation: https://woodruffw.github.io/zizmor/usage/#ignoring-results
 > +
-> +    # The build system will run $CMAKE_CXX_COMPILER --print-file-name=libstdc++.a here, which used
-> +    # to work due to GCC parts leaking into Clang. This has been fixed, so we must now use gcc here.
-> +    substituteInPlace src/libponyc/CMakeLists.txt \
-> +        --replace-fail "\''${CMAKE_CXX_COMPILER}" "${gcc}/bin/gcc"
+> +rules:
+> +  # These are all of our uses of "dangerous triggers," which in our case is basically
+> +  # always `pull_request_trigger`. We've taken care to use this sparingly and with
+> +  # care, but please think twice before adding a new usage here!
 
-I've tried just about every veriant of clang in `pkgs.llvmPackages` and all of them seem to exhibit the behavior clang does in my comment above. What should I use then in the check for `stdenv.cc.isClang`?
+(not blocking)
+
+I don't really agree with the sentiment in that comment.. but I also don't agree with the tool labeling all uses of `pull_request_target` as "dangerous" in the first place.
+
+The list below is far from "using this sparingly". It's almost everywhere. And for good reason.
+
+Can we disable this rule entirely instead of having to maintain such an odd exclusion list?

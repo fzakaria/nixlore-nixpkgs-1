@@ -1,31 +1,27 @@
-From: "twoolie" <twoolie@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/selinux: init
-Date: Mon, 07 Apr 2025 06:10:07 +0000
-Message-ID: <396177.rc2030513160@nixpkgs.nixlore.dev>
-In-Reply-To: <396177.patch.394ec3e8b8a6@nixpkgs.nixlore.dev>
-References: <396177@nixpkgs.nixlore.dev> <396177.patch.394ec3e8b8a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ci: add zizmor check and configuration
+Date: Mon, 07 Apr 2025 06:12:19 +0000
+Message-ID: <396451.rc2030515353@nixpkgs.nixlore.dev>
+In-Reply-To: <396451.rc2030002222@nixpkgs.nixlore.dev>
+References: <396451@nixpkgs.nixlore.dev> <396451.rc2030002222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#discussion_r2030513160
-X-GitHub-Login: twoolie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2030515353
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/selinux.nix b/nixos/modules/security/selinux.nix
-> @@ -0,0 +1,106 @@
+> diff --git a/.github/workflows/zizmor.yml b/.github/workflows/zizmor.yml
+> @@ -0,0 +1,33 @@
 > [...]
-> +{
-> +  meta.maintainers = with lib.maintainers; [
-> +    RossComputerGuy
-> +  ];
+> +    steps:
+> +      - name: Checkout repository
+> +        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+> +        with:
+> +          persist-credentials: false
 > +
-> +  options.security.selinux = {
-> +    enable = lib.mkEnableOption "SELinux";
-> +    policy = lib.mkOption {
+> +      - name: Install the latest version of uv
+> +        uses: astral-sh/setup-uv@0c5e2b8115b80b4c7c5ddf6ffdd634974642d182 # v5.4.1
 
-Should this be `policies`? I imagine people will want to load multiple policies, e.g. refpolicy + mdatp's hardening policies.
-
-Should the type be a list of paths, or an attrset of paths to more easily name the policies being loaded?
-
-Ideally the `refpolicy` options (type, policyVersion) would be sugar over a more general policy loading system
+Yeah, good idea. Done!

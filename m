@@ -1,24 +1,33 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sou: init at 0.2.0
-Date: Mon, 07 Apr 2025 14:44:50 +0000
-Message-ID: <395190.c2783594522@nixpkgs.nixlore.dev>
-In-Reply-To: <395190@nixpkgs.nixlore.dev>
-References: <395190@nixpkgs.nixlore.dev>
+Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
+Date: Mon, 07 Apr 2025 14:50:16 +0000
+Message-ID: <395169.c2783612130@nixpkgs.nixlore.dev>
+In-Reply-To: <395169@nixpkgs.nixlore.dev>
+References: <395169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395190#issuecomment-2783594522
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2783612130
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+@Velnbur You are just overriding the wrong thing. It needs to be like this:
 ```
-error: builder for '/nix/store/v9ywq6y97yi4ppf3iml76ynyrd5rl62j-sou-0.2.0.drv' failed with exit code 1;
-       last 25 log lines:
-       >      panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
-       >
+emacs29MacPort = (pkgs.emacs29-macport.overrideAttrs (o: {
+  version = "29.4";
+  src = pkgs.fetchgit {
+    url = "https://bitbucket.org/mituharu/emacs-mac.git";
+    rev = "7cc5e67629363d9e98f65e4e652f83bb4e0ee674";
+    sha256 = "sha256-Uv0AX0d5JLgxHlBD70OIDOO/ImMA6hH1fs5hCuMxw7c=";
+  };
+  configureFlags = o.configureFlags ++ [
+    "CFLAGS=-DMAC_OS_X_VERSION_MAX_ALLOWED=101201"
+    "CFLAGS=-DMAC_OS_X_VERSION_MIN_REQUIRED=101201"
+  ];
+})).override {
+    # jww (2025-04-02): https://github.com/NixOS/nixpkgs/issues/395169
+    withNativeCompilation = false;
+};
 ```
-Ah the checks fail on Darwin, probably due to the sandbox blocking local networking. There's a [barely documented flag](https://github.com/NixOS/nix/pull/11488)  to enable this, that might fix the test.
-```
-__darwinAllowLocalNetworking = true;
-```
+You see here how I have both `overrideAttrs` _and_ `override`. One is for overriding parameters in the definition of the derivation, the other is for overriding arguments passed to the expression.

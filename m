@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.syrupy: 4.9.0 -> 4.9.1
-Date: Mon, 07 Apr 2025 01:45:57 +0000
-Message-ID: <394149.merged.1743990357@nixpkgs.nixlore.dev>
-In-Reply-To: <394149@nixpkgs.nixlore.dev>
-References: <394149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pico-sdk: 2.1.0 -> 2.1.1
+Date: Mon, 07 Apr 2025 04:59:47 +0000
+Message-ID: <394142.c2782020430@nixpkgs.nixlore.dev>
+In-Reply-To: <394142@nixpkgs.nixlore.dev>
+References: <394142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394149
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394142#issuecomment-2782020430
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cee957549db78e17e905f6697511f81443c59a5.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5360

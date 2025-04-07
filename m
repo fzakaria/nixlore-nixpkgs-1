@@ -1,15 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "lschuermann" <lschuermann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python27Packages: drop some
-Date: Tue, 01 Apr 2025 07:55:37 +0000
-Message-ID: <344257.c2768504804@nixpkgs.nixlore.dev>
-In-Reply-To: <344257@nixpkgs.nixlore.dev>
-References: <344257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/syncoid: allow interval to be list of strings
+Date: Mon, 07 Apr 2025 20:12:07 +0000
+Message-ID: <344355.rc2031941600@nixpkgs.nixlore.dev>
+In-Reply-To: <344355.rc1988131483@nixpkgs.nixlore.dev>
+References: <344355@nixpkgs.nixlore.dev> <344355.rc1988131483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344257#issuecomment-2768504804
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344355#discussion_r2031941600
+X-GitHub-Login: lschuermann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[gimp 3 ](https://www.gimp.org/news/2025/03/16/gimp-3-0-released/)
+> diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
+> @@ -87,7 +87,7 @@ in
+>      package = lib.mkPackageOption pkgs "sanoid" {};
+>  
+>      interval = lib.mkOption {
+> -      type = lib.types.str;
+> +      type = with lib.types; either str (listOf str);
+>        default = "hourly";
+>        example = "*-*-* *:15:00";
+>        description = ''
+
+@SuperSandro2000 Done! Sorry for the delay.

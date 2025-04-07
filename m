@@ -1,17 +1,27 @@
-From: "6543" <6543@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/services.mysql: add galera cluster options
-Date: Mon, 07 Apr 2025 19:08:22 +0000
-Message-ID: <388978.c2784300053@nixpkgs.nixlore.dev>
-In-Reply-To: <388978@nixpkgs.nixlore.dev>
-References: <388978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] oncall: init at 2.1.7; nixos/oncall: init
+Date: Mon, 07 Apr 2025 19:22:20 +0000
+Message-ID: <388723.rc2031876498@nixpkgs.nixlore.dev>
+In-Reply-To: <388723.patch.ce6e5f037a83@nixpkgs.nixlore.dev>
+References: <388723@nixpkgs.nixlore.dev> <388723.patch.ce6e5f037a83@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388978#issuecomment-2784300053
-X-GitHub-Login: 6543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388723#discussion_r2031876498
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-catched one issue:  #396893
+> diff --git a/nixos/modules/services/web-apps/oncall.nix b/nixos/modules/services/web-apps/oncall.nix
+> @@ -0,0 +1,186 @@
+> [...]
+> +
+> +    package = lib.mkPackageOption pkgs "oncall" { };
+> +
+> +    database.createLocally = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = true;
+> +      description = "Create the database and database user locally.";
+> +    };
 
-(my internal implementation did not had assertions so the evaluation time was unimportant ...)
+nit: mkEnableOption

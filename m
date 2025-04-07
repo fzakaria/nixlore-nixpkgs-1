@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] envfs: 1.0.6 -> 1.1.0
-Date: Mon, 07 Apr 2025 17:02:27 +0000
-Message-ID: <393419.rc2031655969@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 17:09:19 +0000
+Message-ID: <393419.rc2031665348@nixpkgs.nixlore.dev>
 In-Reply-To: <393419.rc2031610960@nixpkgs.nixlore.dev>
 References: <393419@nixpkgs.nixlore.dev> <393419.rc2031610960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393419#discussion_r2031655969
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393419#discussion_r2031665348
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    updateScript = nix-update-script { };
 
-Ryantm doesn't use nix-update usually except if someone forces it by defining an updateScript.
+> Isn't that the same as `nix-update --build --commit envfs`?
+
+For this particular package, yes.
+
+I usually run `nix-shell maintainers/scripts/update.nix --argstr package envfs --argstr commit true` as it picks up whatever is defined in the passthru.updateScript.

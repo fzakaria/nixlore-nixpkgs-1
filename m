@@ -1,90 +1,101 @@
-From: "Chris Moultrie" <821688+tebriel@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@tweag.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] immich: 1.130.3 -> 1.131.2
-Date: Mon, 07 Apr 2025 23:39:16 +0000
-Message-ID: <396943.patch.29c23a860318@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] shell: Introduce treefmt
+Date: Mon, 07 Apr 2025 23:39:17 +0000
+Message-ID: <396943.patch.b01d9f50e300@nixpkgs.nixlore.dev>
 In-Reply-To: <396943@nixpkgs.nixlore.dev>
 References: <396943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/29c23a860318513426400097136f8a8dbd6fdc53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/b01d9f50e3009dddaf3fb1cf1cc0a0a6ee324a4e
 X-GitHub-Login: b0lle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-changelog:
-- https://github.com/immich-app/immich/releases/tag/v1.131.0
-- https://github.com/immich-app/immich/releases/tag/v1.131.1
-- https://github.com/immich-app/immich/releases/tag/v1.131.2
+Introduces treefmt with a simple nixfmt-rfc-style configuration to
+format all Nix files.
 
-(cherry picked from commit 324fe50de501579fd80e1d629c67ca6bbcd75ee4)
+This is only practically usable with the following commit that formats
+all files accordingly.
+
+(cherry picked from commit 398e74f70b6ef824c3891cb8889dddb851d8bab3)
 ---
- .../im/immich-machine-learning/package.nix    |  4 ++--
- pkgs/by-name/im/immich/sources.json           | 24 +++++++++----------
- 2 files changed, 14 insertions(+), 14 deletions(-)
+ ci/default.nix | 35 ++++++++++++++++++++++++++++++++++-
+ shell.nix      |  8 ++++----
+ 2 files changed, 38 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/im/immich-machine-learning/package.nix b/pkgs/by-name/im/immich-machine-learning/package.nix
-index dd9e0670a2b9..05c2c25b93f2 100644
---- a/pkgs/by-name/im/immich-machine-learning/package.nix
-+++ b/pkgs/by-name/im/immich-machine-learning/package.nix
-@@ -61,7 +61,7 @@ python.pkgs.buildPythonApplication rec {
- 
-   postInstall = ''
-     mkdir -p $out/share/immich
--    cp log_conf.json $out/share/immich
-+    cp immich_ml/log_conf.json $out/share/immich
- 
-     cp -r ann $out/${python.sitePackages}/
- 
-@@ -72,7 +72,7 @@ python.pkgs.buildPythonApplication rec {
-       --set-default MACHINE_LEARNING_CACHE_FOLDER /var/cache/immich \
-       --set-default IMMICH_HOST "[::]" \
-       --set-default IMMICH_PORT 3003 \
--      --add-flags "app.main:app -k app.config.CustomUvicornWorker \
-+      --add-flags "immich_ml.main:app -k immich_ml.config.CustomUvicornWorker \
-         -w \"\$MACHINE_LEARNING_WORKERS\" \
-         -b \"\$IMMICH_HOST:\$IMMICH_PORT\" \
-         -t \"\$MACHINE_LEARNING_WORKER_TIMEOUT\"
-diff --git a/pkgs/by-name/im/immich/sources.json b/pkgs/by-name/im/immich/sources.json
-index e84018224f45..51337c7fcf45 100644
---- a/pkgs/by-name/im/immich/sources.json
-+++ b/pkgs/by-name/im/immich/sources.json
-@@ -1,26 +1,26 @@
+diff --git a/ci/default.nix b/ci/default.nix
+index f5a6cf7d3dd0..64b89f0217d9 100644
+--- a/ci/default.nix
++++ b/ci/default.nix
+@@ -21,9 +21,42 @@ let
+     config = { };
+     overlays = [ ];
+   };
++
++  fmt =
++    let
++      treefmtNixSrc = fetchTarball {
++        # Master at 2025-02-12
++        url = "https://github.com/numtide/treefmt-nix/archive/4f09b473c936d41582dd744e19f34ec27592c5fd.tar.gz";
++        sha256 = "051vh6raskrxw5k6jncm8zbk9fhbzgm1gxpq9gm5xw1b6wgbgcna";
++      };
++      treefmtEval = (import treefmtNixSrc).evalModule pkgs {
++        # Important: The auto-rebase script uses `git filter-branch --tree-filter`,
++        # which creates trees within the Git repository under `.git-rewrite/t`,
++        # notably without having a `.git` themselves.
++        # So if this projectRootFile were the default `.git/config`,
++        # having the auto-rebase script use treefmt on such a tree would make it
++        # format all files in the _parent_ Git tree as well.
++        projectRootFile = ".git-blame-ignore-revs";
++
++        # Be a bit more verbose by default, so we can see progress happening
++        settings.verbose = 1;
++
++        # By default it's info, which is too noisy since we have many unmatched files
++        settings.on-unmatched = "debug";
++
++        # This uses nixfmt-rfc-style underneath,
++        # the default formatter for Nix code.
++        # See https://github.com/NixOS/nixfmt
++        programs.nixfmt.enable = true;
++      };
++    in
++    {
++      shell = treefmtEval.config.build.devShell;
++    };
++
+ in
  {
--  "version": "1.130.3",
--  "hash": "sha256-qMRX8gwoagZJwhMg/1X+ZItFyC73qxLR8pHujWu1rog=",
-+  "version": "1.131.2",
-+  "hash": "sha256-E7D6tTA2XJLfKg1qTGG/v5vJsHh2dY5ihhiA0xcf0sA=",
-   "components": {
-     "cli": {
--      "npmDepsHash": "sha256-l8Aw9V6bwj/kauBmmKGiqytzjGwyXL1qlEg54eQcddQ=",
--      "version": "2.2.57"
-+      "npmDepsHash": "sha256-bubJQlsumazercr5W4oUwjEjLrC/odU8r4kcT0BZhcw=",
-+      "version": "2.2.60"
-     },
-     "server": {
--      "npmDepsHash": "sha256-4FiD1+lVqth3MNzityx3oAo/LLXkfTaA57vG4KUhUcM=",
--      "version": "1.130.3"
-+      "npmDepsHash": "sha256-nYicKhgbsDyLiWfUGelJ6ZbH1oGeWIPCG/UBmTv5H7A=",
-+      "version": "1.131.2"
-     },
-     "web": {
--      "npmDepsHash": "sha256-nUMXNdEK8Dyai0/NKcXD8bB+aH/ZeiDcQmRKVzo9cqc=",
--      "version": "1.130.3"
-+      "npmDepsHash": "sha256-3Dc7U6kq9hUDNfK41hCpUu/al8WJ7p4oaLwyGqu2m2I=",
-+      "version": "1.131.2"
-     },
-     "open-api/typescript-sdk": {
--      "npmDepsHash": "sha256-B8NqGLgmT126Cf0uPx4Eka60i3mNPskvHnfVTEqf0BY=",
--      "version": "1.130.3"
-+      "npmDepsHash": "sha256-fsFWhRnwzTwMTrC5WPR2yJ2t8plWb98GO2P5Sm/NwaQ=",
-+      "version": "1.131.2"
-     },
-     "geonames": {
--      "timestamp": "20250325151913",
--      "hash": "sha256-bg+KON+ydWlRJ8MsIL7Ue0c97aqiiItuK8+kFngd6W0="
-+      "timestamp": "20250331194635",
-+      "hash": "sha256-1YAHhoIH0xJvs9qYNekQF02NQROKlDZTa5bAQlUdE3s="
-     }
-   }
- }
+-  inherit pkgs;
++  inherit pkgs fmt;
+   requestReviews = pkgs.callPackage ./request-reviews { };
+   codeownersValidator = pkgs.callPackage ./codeowners-validator { };
+   eval = pkgs.callPackage ./eval { };
+diff --git a/shell.nix b/shell.nix
+index ecb444e75ec0..0f296cdab1f7 100644
+--- a/shell.nix
++++ b/shell.nix
+@@ -16,7 +16,7 @@
+   nixpkgs ? null,
+ }:
+ let
+-  inherit (import ./ci { inherit nixpkgs system; }) pkgs;
++  inherit (import ./ci { inherit nixpkgs system; }) pkgs fmt;
+ 
+   # For `nix-shell -A hello`
+   curPkgs = builtins.removeAttrs (import ./. { inherit system; }) [
+@@ -28,10 +28,10 @@ let
+ in
+ curPkgs
+ // pkgs.mkShellNoCC {
++  inputsFrom = [
++    fmt.shell
++  ];
+   packages = with pkgs; [
+-    # The default formatter for Nix code
+-    # See https://github.com/NixOS/nixfmt
+-    nixfmt-rfc-style
+     # Helper to review Nixpkgs PRs
+     # See CONTRIBUTING.md
+     nixpkgs-review

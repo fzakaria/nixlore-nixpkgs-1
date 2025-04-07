@@ -1,59 +1,20 @@
 From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
-Date: Mon, 07 Apr 2025 08:15:31 +0000
-Message-ID: <396754.c2782405766@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 08:15:50 +0000
+Message-ID: <396754.r2745909835@nixpkgs.nixlore.dev>
 In-Reply-To: <396754@nixpkgs.nixlore.dev>
 References: <396754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#issuecomment-2782405766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#pullrequestreview-2745909835
 X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+The contribution looks much better now than in the previous PR.
+The next reviewer may nitpick some things such as sorting dependencies alphabetically and separating entries in the input attribute set, but this is good enough for me.
 
-Command: `nixpkgs-review pr 396754`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.colcon
-- python312Packages.colcon.dist
-- python313Packages.colcon
-- python313Packages.colcon.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.colcon
-- python312Packages.colcon.dist
-- python313Packages.colcon
-- python313Packages.colcon.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.colcon
-- python312Packages.colcon.dist
-- python313Packages.colcon
-- python313Packages.colcon.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.colcon
-- python312Packages.colcon.dist
-- python313Packages.colcon
-- python313Packages.colcon.dist
+Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>

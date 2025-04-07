@@ -1,48 +1,57 @@
-From: "Defelo" <mail@defelo.de>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cnsprcy: fix updateScript
-Date: Mon, 07 Apr 2025 23:11:54 +0000
-Message-ID: <396938.patch.04e44c5dc233@nixpkgs.nixlore.dev>
-In-Reply-To: <396938@nixpkgs.nixlore.dev>
-References: <396938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitlab-runner: 17.2.0 -> 17.10.1
+Date: Mon, 07 Apr 2025 23:17:58 +0000
+Message-ID: <396939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396938/commits/04e44c5dc23338994c64a508e32fd7dda9f8cbcc
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396939
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cn/cnsprcy/package.nix | 4 +---
- pkgs/by-name/cn/cnsprcy/update.sh   | 7 +++++++
- 2 files changed, 8 insertions(+), 3 deletions(-)
- create mode 100755 pkgs/by-name/cn/cnsprcy/update.sh
+## Things done
 
-diff --git a/pkgs/by-name/cn/cnsprcy/package.nix b/pkgs/by-name/cn/cnsprcy/package.nix
-index 2c3ac68857c0..f764b4b162df 100644
---- a/pkgs/by-name/cn/cnsprcy/package.nix
-+++ b/pkgs/by-name/cn/cnsprcy/package.nix
-@@ -22,9 +22,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   cargoHash = "sha256-8hNuF5tD1PwdIJB0q3wxDOGDcppo0ac+zol3AHWGv0s=";
- 
--  passthru.updateScript = lib.mkUpdateScript {
--    extraFetchers = [ fetchFromSourcehut ];
--  };
-+  passthru.updateScript = ./update.sh;
- 
-   RUSTC_BOOTSTRAP = true;
-   buildInputs = [ sqlite ];
-diff --git a/pkgs/by-name/cn/cnsprcy/update.sh b/pkgs/by-name/cn/cnsprcy/update.sh
-new file mode 100755
-index 000000000000..c6ab5fe5ba46
---- /dev/null
-+++ b/pkgs/by-name/cn/cnsprcy/update.sh
-@@ -0,0 +1,7 @@
-+#!/usr/bin/env nix-shell
-+#!nix-shell -i bash -p nix-update common-updater-scripts gnused
-+
-+set -euo pipefail
-+
-+version=$(list-git-tags --url="https://git.sr.ht/~xaos/cnsprcy" | sed -En 's/^cnspr\/v(.*)/\1/p' | tail -1)
-+nix-update cnsprcy --version="$version"
+Update GitLab Runner from 17.2.0 to 17.10.1.
+
+I'm not sure what the rationale is for the ongoing switch attempt from the `buildGoModules` default phases to upstream Make targets (https://github.com/NixOS/nixpkgs/pull/392089), but I assume there was some upstream change that appeared to make `buildGoModule` harder to use. The upstream Make files have a lot of questionable assumptions and impurities, so opting to stay with `buildGoModules` default phases here.
+
+Note that this also removes all of the upstream helper binaries that are only intended to be used in their Make targets (e.g. `check-test-directives`, `pull-images-for-tests`, `update-feature-flags-docs`).
+```text
+/nix/store/hcp299vrzf484psknyz5l07j42wqrfv8-gitlab-runner-17.10.1
+└── bin
+    ├── clear-docker-cache
+    ├── gitlab-runner
+    └── gitlab-runner-helper
+```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396939
+base-commit: 10288e3815028f9357acee3bdede845adb0a3585

@@ -1,18 +1,35 @@
-From: "Velnbur" <Velnbur@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
-Date: Mon, 07 Apr 2025 18:20:17 +0000
-Message-ID: <395169.c2784192902@nixpkgs.nixlore.dev>
-In-Reply-To: <395169@nixpkgs.nixlore.dev>
-References: <395169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sou: init at 0.2.0
+Date: Mon, 07 Apr 2025 19:09:20 +0000
+Message-ID: <395190.c2784302154@nixpkgs.nixlore.dev>
+In-Reply-To: <395190@nixpkgs.nixlore.dev>
+References: <395190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2784192902
-X-GitHub-Login: Velnbur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395190#issuecomment-2784302154
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jwiegley thank you it worked!
+> There's a [barely documented flag](https://github.com/NixOS/nix/pull/11488) to enable this, that might fix the test.
+>
+> ```
+> __darwinAllowLocalNetworking = true;
+> ```
+I pushed the addition of this flag. Let’s hope it fixes the issue ([I’m pretty confident that it will](https://github.com/NixOS/nixpkgs/pull/374824#issuecomment-2661183907)).
 
-EDIT: Also wanted to aware others, that emacs with "system-appearance" patch isn't compiling, so I turned it off as well
-EDIT2: missspel
+At the very least, it didn’t break the Linux build.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- sou

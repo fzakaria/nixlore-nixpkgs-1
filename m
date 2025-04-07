@@ -1,37 +1,20 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] element-desktop: 1.11.95 -> 1.11.96
+Subject: [PATCH 0/1] [Backport release-24.11] commit: 4.2 -> 4.3
 Date: Mon, 07 Apr 2025 23:38:06 +0000
-Message-ID: <396943.patch.47d6fd35d221@nixpkgs.nixlore.dev>
-In-Reply-To: <396943@nixpkgs.nixlore.dev>
-References: <396943@nixpkgs.nixlore.dev>
+Message-ID: <396944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/47d6fd35d221f4a8fe8d45cbaec844d59c7dd6c2
-X-GitHub-Login: b0lle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396944
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.11.96
-Changelog: https://github.com/element-hq/element-desktop/compare/v1.11.95...v1.11.96
+Bot-based backport to `release-24.11`, triggered by a label in #395822.
 
-(cherry picked from commit 4561691cb454f0f17a3301c52b25b04e72a944c2)
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-index 9429044d7fdb..6c2c1af2e9c1 100644
---- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-+++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
-@@ -1,7 +1,7 @@
- {
--  "version" = "1.11.95";
-+  "version" = "1.11.96";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-0OCL1m+/FOdmp7npavnAygpuEryBypie+yR1eQK1eLM=";
--    "desktopYarnHash" = "sha256-h5ZjpInF/qh/Cm46uzi1tTEUIbmHC/muV6X/FxGyFms=";
-+    "desktopSrcHash" = "sha256-oTU/Pvl4gBp69OrUrXEYXupl0WphsEWt32sB4v6T+gA=";
-+    "desktopYarnHash" = "sha256-zMdSA/CkMDXirWZ2uCPTgZ5iErV7rGyR+xcLh9sPDA8=";
-   };
- }
+GitHub: https://github.com/NixOS/nixpkgs/pull/396944
+base-commit: db32b9594703438a554c5ddf845cd440cb91ef4f

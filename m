@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "schrobingus" <schrobingus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] decibels: 46.0 -> 48.0
-Date: Mon, 07 Apr 2025 23:28:16 +0000
-Message-ID: <394187.c2784853906@nixpkgs.nixlore.dev>
-In-Reply-To: <394187@nixpkgs.nixlore.dev>
-References: <394187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] macmon: 0.5.1 -> 0.6.0
+Date: Mon, 07 Apr 2025 23:32:50 +0000
+Message-ID: <394428.reopened.1744068770@nixpkgs.nixlore.dev>
+In-Reply-To: <394428@nixpkgs.nixlore.dev>
+References: <394428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394187#issuecomment-2784853906
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394428
+X-GitHub-Login: schrobingus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #396942
+Reopened.

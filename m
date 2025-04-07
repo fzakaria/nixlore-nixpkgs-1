@@ -1,17 +1,21 @@
-From: "tanya1866" <tanya1866@users.noreply.github.com>
+From: "headblockhead" <headblockhead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: 7.9.0 -> 8.0.0
-Date: Mon, 07 Apr 2025 17:26:06 +0000
-Message-ID: <396827.c2784071990@nixpkgs.nixlore.dev>
-In-Reply-To: <396827@nixpkgs.nixlore.dev>
-References: <396827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librespot: add withMDNS + withDNS-SD arguments
+Date: Mon, 07 Apr 2025 17:29:25 +0000
+Message-ID: <396637.r2747575052@nixpkgs.nixlore.dev>
+In-Reply-To: <396637@nixpkgs.nixlore.dev>
+References: <396637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396827#issuecomment-2784071990
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396637#pullrequestreview-2747575052
+X-GitHub-Login: headblockhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah pysdl3 is not an optional dependency, we're just going to have to wait until that is packaged.
+Changes requested.
 
-perhaps i can try adding pysdl3
+A few logic and style issues here, simple to resolve.
+- In my opinion, `withLibMdns` would be better named as `withMDNS`, as mDNS is typically capitalized, [as seen elsewhere in nixpkgs](https://github.com/NixOS/nixpkgs/blob/87d61f14a63c84002296c715c229df79ab8b0272/pkgs/servers/samba/4.x.nix#L48), and the inclusion of `Lib` does not make particular sense, at least to me personally.
+- Line 55 has an error, using the variable `withRodio` instead of the correct `withLibMdns`, or better `withMDNS`.
+
+Also, perhaps adding [withDNS-SD](https://github.com/librespot-org/librespot/blob/cb958a07f22494294ee856be57d5e248f9c4383c/discovery/src/lib.rs#L84C1-L87C22) (with-dns-sd) as an option as well would be a good idea for completeness, although that could be left to a different PR if we have to.

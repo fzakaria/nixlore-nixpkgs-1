@@ -1,17 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-sonar: init at 1.3.0
-Date: Mon, 07 Apr 2025 16:36:53 +0000
-Message-ID: <396265.r2747452606@nixpkgs.nixlore.dev>
-In-Reply-To: <396265@nixpkgs.nixlore.dev>
-References: <396265@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ygot: init at 0.30.0
+Date: Mon, 07 Apr 2025 17:00:46 +0000
+Message-ID: <396432.rc2031653575@nixpkgs.nixlore.dev>
+In-Reply-To: <396432.rc2031554062@nixpkgs.nixlore.dev>
+References: <396432@nixpkgs.nixlore.dev> <396432.rc2031554062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396265#pullrequestreview-2747452606
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396432#discussion_r2031653575
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/yg/ygot/package.nix b/pkgs/by-name/yg/ygot/package.nix
+> @@ -0,0 +1,40 @@
+> +{
+> +  lib,
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +}:
+> +
+> +buildGoModule rec {
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+What's the big advantage for finalAtrrs, I've seen a mix of both.
+
+EDIT: https://github.com/NixOS/nixpkgs/issues/315337 Ah cool will do

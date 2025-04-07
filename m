@@ -1,21 +1,17 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nondeterministic ordering in Python 'dist-info/RECORD' files
-Date: Mon, 07 Apr 2025 15:54:43 +0000
-Message-ID: <384708.c2783845881@nixpkgs.nixlore.dev>
-In-Reply-To: <384708@nixpkgs.nixlore.dev>
-References: <384708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openrazer-daemon: 3.9.0 -> 3.10.1
+Date: Mon, 07 Apr 2025 17:33:12 +0000
+Message-ID: <384992.c2784087028@nixpkgs.nixlore.dev>
+In-Reply-To: <384992@nixpkgs.nixlore.dev>
+References: <384992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384708#issuecomment-2783845881
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384992#issuecomment-2784087028
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, this is a bit of an 'it depends' situation: if those 157 things were triggered by your change to `wheel`, perhaps one of those 157 things _also_ has the `dist-info/RECORD` issue and it might be more lightweight to test with that instead of with pyqt5.
-> 
-> In this case you can `nix-store -q --tree $(nix-instantiate . -A python3Packages.pyqt5) | grep wheel` which shows the exact wheel derivation path used is /nix/store/vbhc0yldbn26pbg4lz9yb69r3yqaz0hh-python3.12-wheel-0.45.1.drv, and then `nix why-depends --all $(nix-instantiate . -A python3Packages.pyqt5) /nix/store/vbhc0yldbn26pbg4lz9yb69r3yqaz0hh-python3.12-wheel-0.45.1.drv` shows all paths from pyqt5 and wheel.
-> 
-> Then it's still matter trial and error to find one that might be more lightweight to test - for example I tried `python3Packages.calver`, `greenlet`, `pluggy`, `sip` and `trove-classifiers`, but these don't appear to have the problem... sometimes it's hard to avoid a bunch of rebuilds.
+> Any update on getting this merged? #393664 is preventing me from updating my system.
 
-Nice, I'll try this approach. Thank you
+Workaround in the meantime would be to switch to an LTS Kernel (`pkgs.linuxPackages` or `pkgs.linuxPackages_6_12`). Alternatively there's also the [CachyOS LTS Kernel](https://github.com/drakon64/nixos-cachyos-kernel)

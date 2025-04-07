@@ -1,31 +1,27 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mymake: init at 2.3.6
-Date: Mon, 07 Apr 2025 15:52:14 +0000
-Message-ID: <396582.rc2031546545@nixpkgs.nixlore.dev>
-In-Reply-To: <396582.rc2031531166@nixpkgs.nixlore.dev>
-References: <396582@nixpkgs.nixlore.dev> <396582.rc2031531166@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bevy_skein: init at 0.1.4
+Date: Mon, 07 Apr 2025 15:53:19 +0000
+Message-ID: <396769.rc2031548474@nixpkgs.nixlore.dev>
+In-Reply-To: <396769.rc2031520928@nixpkgs.nixlore.dev>
+References: <396769@nixpkgs.nixlore.dev> <396769.rc2031520928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396582#discussion_r2031546545
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396769#discussion_r2031548474
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/my/mymake/package.nix b/pkgs/by-name/my/mymake/package.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/by-name/be/bevy_skein/package.nix b/pkgs/by-name/be/bevy_skein/package.nix
+> @@ -0,0 +1,48 @@
 > [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    description = "Tool for compiling and running programs with minimal configuration.";
-> +    homepage = "https://github.com/fstromback/mymake";
-> +    maintainers = with maintainers; [ nobbele ];
-> +    license = licenses.mit;
-> +    platforms = platforms.linux;
+> +  stdenv,
+> +  darwin,
+> +  alsa-lib,
+> +  udev,
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "bevy_skein";
+> +  version = "0.2.0-rc.1";
 
-if we are here removing `with`s I'm also a big fan of moving to
-```
-maintainers = [ lib.maintainers.nobbele ];
-```
-</very_minor_nit>
+This is in the toml file. https://github.com/rust-adventure/skein/blob/main/Cargo.toml

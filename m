@@ -1,54 +1,60 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] androidenv: fix weird package naming and add versions
-Date: Mon, 07 Apr 2025 08:28:25 +0000
-Message-ID: <396768@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] androidenv: fix weird package naming and add versions
+Date: Mon, 07 Apr 2025 08:28:26 +0000
+Message-ID: <396768.patch.cbaa4f4b0aed@nixpkgs.nixlore.dev>
+In-Reply-To: <396768@nixpkgs.nixlore.dev>
+References: <396768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396768
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396768/commits/cbaa4f4b0aeddac7649225140ca0c603230b789d
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some of the system images and NDK packages looked like: `androidenv.androidPkgs.all.system_images.v35.google_apis_playstore.x_86___64`. `androidenv.androidPkgs.all.packages.ndk.v21_0_6011959_rc_2`
+Some of the system images and NDK packages looked like:
+`androidenv.androidPkgs.all.system_images.v35.google_apis_playstore.x_86___64`.
+`androidenv.androidPkgs.all.packages.ndk.v21_0_6011959_rc_2`
 
 Now they look like:
-`androidenv.androidPkgs.all.system-images.v35.google_apis_playstore.x86_64`. `androidenv.androidPkgs.all.packages.ndk.v21_0_6011959-rc2`
+`androidenv.androidPkgs.all.system-images.v35.google_apis_playstore.x86_64`.
+`androidenv.androidPkgs.all.packages.ndk.v21_0_6011959-rc2`
 
 They should also have the versions correctly attached now for s.n.o.
-
-Closes #397610.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../androidenv/compose-android-packages.nix       | 15 ++++++++++++---
+ 1 file changed, 12 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396768
-base-commit: 10189aca67b6595de22c3b48f4fba3517694a353
+diff --git a/pkgs/development/mobile/androidenv/compose-android-packages.nix b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+index e7552862c2b7..c63e20d43733 100644
+--- a/pkgs/development/mobile/androidenv/compose-android-packages.nix
++++ b/pkgs/development/mobile/androidenv/compose-android-packages.nix
+@@ -175,7 +175,13 @@ let
+                 passthru = {
+                   info = packageInfo;
+                 };
+-              })
++              }).overrideAttrs
++                (prev: {
++                  # fetchurl won't generate the correct filename if we specify pname and version,
++                  # and we still want the version attribute to show up in search, so specify these in an override
++                  pname = packageInfo.name;
++                  version = packageInfo.revision;
++                })
+             ) validArchives
+           )
+         )
+@@ -207,8 +213,11 @@ let
+       # Converts things like 'extras;google;auto' to 'extras-google-auto'
+       toVersionKey =
+         name:
+-        lib.optionalString (lib.match "^[0-9].*" name != null) "v"
+-        + lib.concatStringsSep "_" (lib.splitVersion (lib.replaceStrings [ ";" ] [ "-" ] name));
++        let
++          normalizedName = lib.replaceStrings [ ";" "." ] [ "-" "_" ] name;
++          versionParts = lib.match "^([0-9][0-9\\.]*)(.*)$" normalizedName;
++        in
++        if versionParts == null then normalizedName else "v" + lib.concatStrings versionParts;
+ 
+       recurse = lib.mapAttrs' (
+         name: value:

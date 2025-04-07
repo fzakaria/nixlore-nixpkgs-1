@@ -1,32 +1,38 @@
-From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] git-blame-ignore-revs: Add previous commit
-Date: Mon, 07 Apr 2025 23:39:22 +0000
-Message-ID: <396943.patch.a215622da4f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] libdigidocpp: 4.0.0 -> 4.1.0
+Date: Mon, 07 Apr 2025 23:39:23 +0000
+Message-ID: <396943.patch.bcb4ba7cbe3d@nixpkgs.nixlore.dev>
 In-Reply-To: <396943@nixpkgs.nixlore.dev>
 References: <396943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/a215622da4f0d47c3e6c50ace8927f1141345a0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/bcb4ba7cbe3d9a18020946338882a564fbd3326c
 X-GitHub-Login: b0lle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And enable use of the auto-rebase script: https://github.com/NixOS/nixpkgs/tree/master/maintainers/scripts/auto-rebase
-
-(branch-equivalent to commit 49cf547427c17515d4b2c7a669ffdbe123d7eac8)
+(cherry picked from commit 329bbc7aeece310d893549efb2ad525f574c8240)
 ---
- .git-blame-ignore-revs | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/li/libdigidocpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-index 626fa4b73299..09b64a40b218 100644
---- a/.git-blame-ignore-revs
-+++ b/.git-blame-ignore-revs
-@@ -209,3 +209,6 @@ ce21e97a1f20dee15da85c084f9d1148d84f853b
+diff --git a/pkgs/by-name/li/libdigidocpp/package.nix b/pkgs/by-name/li/libdigidocpp/package.nix
+index 3fc8389bc35d..2a1c015910a4 100644
+--- a/pkgs/by-name/li/libdigidocpp/package.nix
++++ b/pkgs/by-name/li/libdigidocpp/package.nix
+@@ -18,12 +18,12 @@
+ }:
  
- # treewide nixfmt reformat pass 1, master, staging and staging-next
- d9d87c51960050e89c79e4025082ed965e770d68
-+
-+# treewide format of all Nix files
-+14182c19701221692b84e7428e5b7281b099967a # !autorebase nix-shell --run treefmt
+ stdenv.mkDerivation rec {
+-  version = "4.0.0";
++  version = "4.1.0";
+   pname = "libdigidocpp";
+ 
+   src = fetchurl {
+     url = "https://github.com/open-eid/libdigidocpp/releases/download/v${version}/libdigidocpp-${version}.tar.gz";
+-    hash = "sha256-0G7cjJEgLJ24SwHRznKJ18cRY0m50lr6HXstfbYq9f8=";
++    hash = "sha256-lY7UVAhdWadLUKR21ezUfWc1Xdv/MWhfI/by4btcvr8=";
+   };
+ 
+   nativeBuildInputs = [

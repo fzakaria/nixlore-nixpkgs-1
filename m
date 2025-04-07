@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] qq: 3.2.16-2025.3.7 -> 3.2.16-2025.3.18
-Date: Mon, 07 Apr 2025 21:03:16 +0000
-Message-ID: <396803.merged.1744059796@nixpkgs.nixlore.dev>
-In-Reply-To: <396803@nixpkgs.nixlore.dev>
-References: <396803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: adopt android packages as NixOS/android
+Date: Mon, 07 Apr 2025 21:04:39 +0000
+Message-ID: <396869.c2784624885@nixpkgs.nixlore.dev>
+In-Reply-To: <396869@nixpkgs.nixlore.dev>
+References: <396869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396803
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396869#issuecomment-2784624885
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as b6776fe38f7fb784cd7a4a64fb88a4af660b6749.
+Yes, this is the 2nd time I've typed in a PR and GitHub selects completely the wrong one

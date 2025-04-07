@@ -1,15 +1,26 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.clickhouse-connect: 0.8.14 -> 0.8.16
-Date: Mon, 07 Apr 2025 22:08:18 +0000
-Message-ID: <396717.merged.1744063698@nixpkgs.nixlore.dev>
-In-Reply-To: <396717@nixpkgs.nixlore.dev>
-References: <396717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [24.11] gclient2nix: init, do not depend on nixpkgs path
+Date: Mon, 07 Apr 2025 22:08:20 +0000
+Message-ID: <396801.c2784740014@nixpkgs.nixlore.dev>
+In-Reply-To: <396801@nixpkgs.nixlore.dev>
+References: <396801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396717
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396801#issuecomment-2784740014
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6e64954b03c590001b9e29c614ab3539e3cc5cb.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396801`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- electron_35

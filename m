@@ -1,20 +1,47 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
-Date: Mon, 07 Apr 2025 08:15:50 +0000
-Message-ID: <396754.r2745909835@nixpkgs.nixlore.dev>
-In-Reply-To: <396754@nixpkgs.nixlore.dev>
-References: <396754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] rundeck: 5.9.0 -> 5.10.0
+Date: Mon, 07 Apr 2025 08:16:33 +0000
+Message-ID: <396762.c2782408674@nixpkgs.nixlore.dev>
+In-Reply-To: <396762@nixpkgs.nixlore.dev>
+References: <396762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#pullrequestreview-2745909835
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396762#issuecomment-2782408674
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-The contribution looks much better now than in the previous PR.
-The next reviewer may nitpick some things such as sorting dependencies alphabetically and separating entries in the input attribute set, but this is good enough for me.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: bengsparks <bengsparks@users.noreply.github.com>
+Command: `nixpkgs-review pr 396762`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rundeck
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rundeck

@@ -1,58 +1,29 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "lbsekr" <lbsekr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.orbax-checkpoint: 0.11.10 -> 0.11.11
-Date: Mon, 07 Apr 2025 18:21:40 +0000
-Message-ID: <396878.patch.f9760f523b3b@nixpkgs.nixlore.dev>
-In-Reply-To: <396878@nixpkgs.nixlore.dev>
-References: <396878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] NixOS/OCI-Containers: New option to initialise volumes
+Date: Mon, 07 Apr 2025 18:25:37 +0000
+Message-ID: <396677.rc2031778323@nixpkgs.nixlore.dev>
+In-Reply-To: <396677.rc2030450221@nixpkgs.nixlore.dev>
+References: <396677@nixpkgs.nixlore.dev> <396677.rc2030450221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396878/commits/f9760f523b3b718d445c3ca0f136b0ccbe2f4b61
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396677#discussion_r2031778323
+X-GitHub-Login: lbsekr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/orbax/compare/refs/tags/v0.11.10...refs/tags/v0.11.11
+> diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
+> @@ -211,24 +214,66 @@ let
+> [...]
+>          volumes = mkOption {
+> -          type = with types; listOf str;
+> +          type = with types; oneOf [ (listOf str) (attrsOf (nullOr (submodule {
+> +            options = {
+> +              tarballStream = mkOption {
+> +                type = with types; str;
+> +                description = "Command that writes the initialization tarball (.tar) for the volume to stdout.";
+> +                example = "${pkgs.wget}/bin/wget -q0- http://my.backup.server/service/backup-latest.tar";
 
-Changelog: https://github.com/google/orbax/blob/v0.11.11/checkpoint/CHANGELOG.md
----
- .../development/python-modules/orbax-checkpoint/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+I have thought about it again. And I understand your concern, the current way is not reproducible at all as the 'command' could be streaming a different file without noticing.
 
-diff --git a/pkgs/development/python-modules/orbax-checkpoint/default.nix b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-index ba221650503f..f6b516d4c2c6 100644
---- a/pkgs/development/python-modules/orbax-checkpoint/default.nix
-+++ b/pkgs/development/python-modules/orbax-checkpoint/default.nix
-@@ -23,6 +23,7 @@
-   typing-extensions,
- 
-   # tests
-+  aiofiles,
-   chex,
-   google-cloud-logging,
-   mock,
-@@ -34,14 +35,14 @@
- 
- buildPythonPackage rec {
-   pname = "orbax-checkpoint";
--  version = "0.11.10";
-+  version = "0.11.11";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "orbax";
-     tag = "v${version}";
--    hash = "sha256-bS4JmS8NkYkf6YUN9JLcIjMco94QuAw/7H0SguCWH+Y=";
-+    hash = "sha256-KEh1w2lVQKch5QMwqLoAFnnaMOPqWX6WA7QM9sfunUU=";
-   };
- 
-   sourceRoot = "${src.name}/checkpoint";
-@@ -69,6 +70,7 @@ buildPythonPackage rec {
-   ];
- 
-   nativeCheckInputs = [
-+    aiofiles
-     chex
-     google-cloud-logging
-     mock
+I think a better way would be to accept a path to the file to be read and then read it. However, we have to make sure that the given value is inside the nixstore.

@@ -1,15 +1,47 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nezha: 1.10.4 -> 1.10.8
-Date: Mon, 07 Apr 2025 06:17:55 +0000
-Message-ID: <396671.c2782139023@nixpkgs.nixlore.dev>
-In-Reply-To: <396671@nixpkgs.nixlore.dev>
-References: <396671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unneeded string interpolation
+Date: Mon, 07 Apr 2025 06:18:13 +0000
+Message-ID: <396740.c2782139574@nixpkgs.nixlore.dev>
+In-Reply-To: <396740@nixpkgs.nixlore.dev>
+References: <396740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396671#issuecomment-2782139023
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396740#issuecomment-2782139574
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396740`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gclient2nix
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gclient2nix
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gclient2nix
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- gclient2nix

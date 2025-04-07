@@ -1,27 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "klchen0112" <klchen0112@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowler: override py-ocsf-models
-Date: Mon, 07 Apr 2025 14:49:31 +0000
-Message-ID: <396830.c2783609766@nixpkgs.nixlore.dev>
-In-Reply-To: <396830@nixpkgs.nixlore.dev>
-References: <396830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {libmamba,mamba-cpp}: 2.0.5 -> 2.1.0
+Date: Mon, 07 Apr 2025 14:49:33 +0000
+Message-ID: <396567.r2747124850@nixpkgs.nixlore.dev>
+In-Reply-To: <396567@nixpkgs.nixlore.dev>
+References: <396567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396830#issuecomment-2783609766
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396567#pullrequestreview-2747124850
+X-GitHub-Login: klchen0112
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Works fine on my m1 mac book pro.
 
-Command: `nixpkgs-review pr 396830`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- prowler
-- prowler.dist
+Reviewed-by: klchen0112 <klchen0112@users.noreply.github.com>

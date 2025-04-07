@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "yellowhat" <yellowhat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Tracking] OneAPI Packages
-Date: Sun, 06 Apr 2025 21:58:08 +0000
-Message-ID: <367722.c2781691794@nixpkgs.nixlore.dev>
-In-Reply-To: <367722@nixpkgs.nixlore.dev>
-References: <367722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvidia-container-toolkit: 1.15.0-rc.3 -> 1.17.5
+Date: Mon, 07 Apr 2025 10:54:51 +0000
+Message-ID: <367769.c2782916282@nixpkgs.nixlore.dev>
+In-Reply-To: <367769@nixpkgs.nixlore.dev>
+References: <367769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367722#issuecomment-2781691794
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367769#issuecomment-2782916282
+X-GitHub-Login: yellowhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Currently `hardware.nvidia-container-toolkit.enable = true` does not allow podman to use a GPU.
 
-https://discourse.nixos.org/t/whisper-cpp-intel-igpu-working-container-2-nix-transition/62748/2
+Any reason for this not to continue?

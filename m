@@ -1,15 +1,15 @@
-From: "harvidsen" <harvidsen@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deltalake: 0.20.1 -> 0.25.5
-Date: Mon, 07 Apr 2025 08:08:59 +0000
-Message-ID: <395174.c2782388518@nixpkgs.nixlore.dev>
-In-Reply-To: <395174@nixpkgs.nixlore.dev>
-References: <395174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos-rebuild{-ng,}: Don't eval nixos closure before validating image variants.
+Date: Mon, 07 Apr 2025 08:12:11 +0000
+Message-ID: <395148.merged.1744013531@nixpkgs.nixlore.dev>
+In-Reply-To: <395148@nixpkgs.nixlore.dev>
+References: <395148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395174#issuecomment-2782388518
-X-GitHub-Login: harvidsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395148
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But even better, I see https://github.com/delta-io/delta-rs/commit/a3c5299b3434e3442e5f22bbbed5257b02486d58 in 0.25.5. So if you bump it we should be fine :smile:
+Merged into master as b569b62759ce5d0c07e6c2938f66c16fd835597c.

@@ -1,49 +1,45 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs.pkgs.hyperdrive: 20250331.427 -> 20250406.2225
-Date: Mon, 07 Apr 2025 06:07:49 +0000
-Message-ID: <396739@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs.pkgs.hyperdrive: 20250331.427 -> 20250406.2225
+Date: Mon, 07 Apr 2025 06:07:50 +0000
+Message-ID: <396739.patch.d8f19542dcf1@nixpkgs.nixlore.dev>
+In-Reply-To: <396739@nixpkgs.nixlore.dev>
+References: <396739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396739/commits/d8f19542dcf121ab7ea3816632184c96f8b0f3dc
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fix https://hydra.nix-community.org/build/4641165
-
-follow-up of: #395728
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../emacs/elisp-packages/recipes-archive-melpa.json       | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396739
-base-commit: f8cb657b9a1bd428e6ff3a23d97e744c5e29c01d
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+index 6e40bc10a938..9e9ff594aa3e 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
++++ b/pkgs/applications/editors/emacs/elisp-packages/recipes-archive-melpa.json
+@@ -61884,8 +61884,8 @@
+   "repo": "ushin/hyperdrive.el",
+   "unstable": {
+    "version": [
+-    20250331,
+-    427
++    20250406,
++    2225
+    ],
+    "deps": [
+     "compat",
+@@ -61896,8 +61896,8 @@
+     "taxy-magit-section",
+     "transient"
+    ],
+-   "commit": "1784ae20556990d205360463f069aba319c25909",
+-   "sha256": "05p9avasp7nx1wx5mvc5rj85j1n28hw1ibwag0gbxrnpxvrbqvzr"
++   "commit": "42048ef8bc7e568f9f1e1fa82c9f70b06a4d574d",
++   "sha256": "07fvdzd93836msaxpw9rk0sdrxpm29fn2zk22ln91v7s9aazjd3w"
+   },
+   "stable": {
+    "version": [

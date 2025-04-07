@@ -1,22 +1,21 @@
-From: "transcaffeine" <transcaffeine@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] victoriametrics: 1.113.0 -> 1.115.0
-Date: Mon, 07 Apr 2025 17:38:49 +0000
-Message-ID: <396856.rc2031707078@nixpkgs.nixlore.dev>
-In-Reply-To: <396856.rc2031645573@nixpkgs.nixlore.dev>
-References: <396856@nixpkgs.nixlore.dev> <396856.rc2031645573@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] treewide: adopt android packages as NixOS/android
+Date: Mon, 07 Apr 2025 17:40:37 +0000
+Message-ID: <396869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396856#discussion_r2031707078
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396869
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/victoriametrics/package.nix b/pkgs/by-name/vi/victoriametrics/package.nix
-> @@ -1,6 +1,6 @@
->  {
->    lib,
-> -  buildGoModule,
-> +  buildGo124Module,
+Just a cosmetic change, this brings android studio and other packages under the wing of @NixOS/android .
 
-yes it is, misremembered and corrected it
+It makes sense that we take ownership of all "official" android things on Nixpkgs. This ensures we get bug reports, and they remain up to date.
+
+Not sure if I should have included `git-repo`, thoughts?
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396869
+base-commit: 0d5dc32b97c4530d45bca3e51c612cecb1ec828b

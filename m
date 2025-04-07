@@ -1,29 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bevy_skein: init at 0.1.4
-Date: Mon, 07 Apr 2025 20:26:29 +0000
-Message-ID: <396769.rc2031959822@nixpkgs.nixlore.dev>
-In-Reply-To: <396769.patch.5ae916e2045d@nixpkgs.nixlore.dev>
-References: <396769@nixpkgs.nixlore.dev> <396769.patch.5ae916e2045d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yafc-ce: 2.11.0 -> 2.11.1
+Date: Mon, 07 Apr 2025 20:27:10 +0000
+Message-ID: <396910.c2784546231@nixpkgs.nixlore.dev>
+In-Reply-To: <396910@nixpkgs.nixlore.dev>
+References: <396910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396769#discussion_r2031959822
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396910#issuecomment-2784546231
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bevy_skein/package.nix b/pkgs/by-name/be/bevy_skein/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    license = with licenses; [
-> +      mit
-> +      asl20
-> +    ];
-> +    maintainers = with maintainers; [ guelakais ];
-> +    platforms = platforms.all;
-> +  };
-> +}
-
-```suggestion
-})
-```
+Does the bot not checkout master for every update run? Or only at the start of a batch?

@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rkdeveloptool: unstable-2021-04-04 -> unstable-2025-03-07
-Date: Mon, 07 Apr 2025 23:06:28 +0000
-Message-ID: <392225.merged.1744067188@nixpkgs.nixlore.dev>
-In-Reply-To: <392225@nixpkgs.nixlore.dev>
-References: <392225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nmh: 1.7.1 -> 1.8
+Date: Mon, 07 Apr 2025 23:08:17 +0000
+Message-ID: <392408.merged.1744067297@nixpkgs.nixlore.dev>
+In-Reply-To: <392408@nixpkgs.nixlore.dev>
+References: <392408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392408
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eddaa22212b75ccae95e6e6f12b0f3736f72f231.
+Merged into master as 4ea508a1beeb4808d402fd4a787c822621834da9.

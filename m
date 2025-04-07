@@ -1,48 +1,39 @@
 From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] authenticator: 4.5.0 -> 4.6.0
+Subject: [PATCH 1/1] commit: 4.2 -> 4.3
 Date: Mon, 07 Apr 2025 23:38:07 +0000
-Message-ID: <396943.patch.e39b5d7914ee@nixpkgs.nixlore.dev>
-In-Reply-To: <396943@nixpkgs.nixlore.dev>
-References: <396943@nixpkgs.nixlore.dev>
+Message-ID: <396944.patch.195f0d437179@nixpkgs.nixlore.dev>
+In-Reply-To: <396944@nixpkgs.nixlore.dev>
+References: <396944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/e39b5d7914eee9819bf9c15f1d696ebb0c848b63
-X-GitHub-Login: b0lle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396944/commits/195f0d4371799d756aa0805ee81cf864869db15d
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a0ab65c18073e309c51cb8bc3faefe5946350b4b)
+(cherry picked from commit 26d986dddfe0cdb2cf5976c6514176cb5e9343d1)
 ---
- pkgs/by-name/au/authenticator/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/co/commit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/authenticator/package.nix b/pkgs/by-name/au/authenticator/package.nix
-index 8a4779d649a0..f8a6075545b5 100644
---- a/pkgs/by-name/au/authenticator/package.nix
-+++ b/pkgs/by-name/au/authenticator/package.nix
-@@ -25,20 +25,20 @@
+diff --git a/pkgs/by-name/co/commit/package.nix b/pkgs/by-name/co/commit/package.nix
+index ad4319156629..37503b4ccac4 100644
+--- a/pkgs/by-name/co/commit/package.nix
++++ b/pkgs/by-name/co/commit/package.nix
+@@ -20,13 +20,13 @@
  
- stdenv.mkDerivation rec {
-   pname = "authenticator";
--  version = "4.5.0";
-+  version = "4.6.0";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "commit";
+-  version = "4.2";
++  version = "4.3";
  
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "Authenticator";
-     rev = version;
--    hash = "sha256-g4+ntBuAEH9sj61CiS5t95nMfCgaWJTgiwRXtwrUTs0=";
-+    hash = "sha256-Kq/J/1+ROibR6NjfH/g760/CT4DZg1hIcsXQ4MHzrDc=";
+   src = fetchFromGitHub {
+     owner = "sonnyp";
+     repo = "Commit";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-L8CI8SAGWhhJyTc8aMPV0s+UevEJGE7n1l7fFnTjdPw=";
++    hash = "sha256-yNzMFOd0IN5EUKG7ztCEbQzQ9RHc+D4iC1OiBauMSwE=";
+     fetchSubmodules = true;
    };
  
--  cargoDeps = rustPlatform.fetchCargoTarball {
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-XNAC1eA+11gAvMRu95huRM+YHdsrg5Sqpzb6F3Rgu5U=";
-+    hash = "sha256-SQDr4jdCZzuizYWwJ5crrunqN8O2bCUv5gIslBduAZY=";
-   };
- 
-   preFixup = ''

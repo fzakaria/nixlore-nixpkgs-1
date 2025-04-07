@@ -1,17 +1,59 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: cosmic: init
-Date: Mon, 07 Apr 2025 11:04:09 +0000
-Message-ID: <396719.c2782939135@nixpkgs.nixlore.dev>
-In-Reply-To: <396719@nixpkgs.nixlore.dev>
-References: <396719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.latest: 2.26 -> 2.28
+Date: Mon, 07 Apr 2025 11:05:13 +0000
+Message-ID: <396773.c2782942108@nixpkgs.nixlore.dev>
+In-Reply-To: <396773@nixpkgs.nixlore.dev>
+References: <396773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396719#issuecomment-2782939135
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396773#issuecomment-2782942108
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Anyone else that isn't currently a maintainer of any existing cosmic-* package but wants to step up, feel free to do so.
+## `nixpkgs-review` result
 
-I'm not a maintainer within Nixpkgs, but I've contributed a bit to the original COSMIC Flake and would be interested in joining the Nixpkgs COSMIC team.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396773`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.latest (nixVersions.nix_2_28)
+- nixVersions.latest.dev (nixVersions.nix_2_28.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_28.doc)
+- nixVersions.latest.man (nixVersions.nix_2_28.man)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.latest (nixVersions.nix_2_28)
+- nixVersions.latest.dev (nixVersions.nix_2_28.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_28.doc)
+- nixVersions.latest.man (nixVersions.nix_2_28.man)
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.latest (nixVersions.nix_2_28)
+- nixVersions.latest.dev (nixVersions.nix_2_28.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_28.doc)
+- nixVersions.latest.man (nixVersions.nix_2_28.man)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- nixVersions.latest (nixVersions.nix_2_28)
+- nixVersions.latest.dev (nixVersions.nix_2_28.dev)
+- nixVersions.latest.doc (nixVersions.nix_2_28.doc)
+- nixVersions.latest.man (nixVersions.nix_2_28.man)

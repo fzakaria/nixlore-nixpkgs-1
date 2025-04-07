@@ -1,58 +1,35 @@
-From: "gautaz" <gautaz@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Yewtube needs httpx less than 0.28
-Date: Mon, 07 Apr 2025 15:42:10 +0000
-Message-ID: <396811.c2783807661@nixpkgs.nixlore.dev>
-In-Reply-To: <396811@nixpkgs.nixlore.dev>
-References: <396811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mymake: init at 2.3.6
+Date: Mon, 07 Apr 2025 15:43:24 +0000
+Message-ID: <396582.rc2031531166@nixpkgs.nixlore.dev>
+In-Reply-To: <396582.patch.e8f196e4f04e@nixpkgs.nixlore.dev>
+References: <396582@nixpkgs.nixlore.dev> <396582.patch.e8f196e4f04e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396811#issuecomment-2783807661
-X-GitHub-Login: gautaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396582#discussion_r2031531166
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And I took the time to read the `httpx` docs, so the right patch is finally:
+> diff --git a/pkgs/by-name/my/mymake/package.nix b/pkgs/by-name/my/mymake/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Tool for compiling and running programs with minimal configuration.";
+> +    homepage = "https://github.com/fstromback/mymake";
+> +    maintainers = with maintainers; [ nobbele ];
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
 
-```diff
---- a/youtubesearchpython/core/requests.py
-+++ b/youtubesearchpython/core/requests.py
-@@ -11,29 +11,28 @@ class RequestCore:
-         self.proxy = {}
-         http_proxy = os.environ.get("HTTP_PROXY")
-         if http_proxy:
--            self.proxy["http://"] = http_proxy
-+            self.proxy["http://"] = httpx.HTTPTransport(proxy=http_proxy)
-         https_proxy = os.environ.get("HTTPS_PROXY")
-         if https_proxy:
--            self.proxy["https://"] = https_proxy
-+            self.proxy["https://"] = httpx.HTTPTransport(proxy=https_proxy)
-
-     def syncPostRequest(self) -> httpx.Response:
--        return httpx.post(
-+        return httpx.Client(mounts=self.proxy).post(
-             self.url,
-             headers={"User-Agent": userAgent},
-             json=self.data,
--            timeout=self.timeout,
--            proxies=self.proxy
-+            timeout=self.timeout
-         )
-
-     async def asyncPostRequest(self) -> httpx.Response:
--        async with httpx.AsyncClient(proxies=self.proxy) as client:
-+        async with httpx.AsyncClient(mounts=self.proxy) as client:
-             r = await client.post(self.url, headers={"User-Agent": userAgent}, json=self.data, timeout=self.timeout)
-             return r
-
-     def syncGetRequest(self) -> httpx.Response:
--        return httpx.get(self.url, headers={"User-Agent": userAgent}, timeout=self.timeout, cookies={'CONSENT': 'YES+1'}, proxies=self.proxy)
-+        return httpx.Client(mounts=self.proxy).get(self.url, headers={"User-Agent": userAgent}, timeout=self.timeout, cookies={'CONSENT': 'YES+1'})
-
-     async def asyncGetRequest(self) -> httpx.Response:
--        async with httpx.AsyncClient(proxies=self.proxy) as client:
-+        async with httpx.AsyncClient(mounts=self.proxy) as client:
-             r = await client.get(self.url, headers={"User-Agent": userAgent}, timeout=self.timeout, cookies={'CONSENT': 'YES+1'})
-             return r
+minor nit but `with lib` increase eval time and is generally discouraged 
+```suggestion
+  meta = {
+    description = "Tool for compiling and running programs with minimal configuration.";
+    homepage = "https://github.com/fstromback/mymake";
+    maintainers = with lib.maintainers; [ nobbele ];
+    license = lib.licenses.mit;
+    platforms = lib.platforms.linux;
 ```
-I should have started with this in the first place :rofl:.

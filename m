@@ -1,15 +1,31 @@
-From: "gautaz" <gautaz@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Yewtube needs httpx less than 0.28
-Date: Mon, 07 Apr 2025 15:51:26 +0000
-Message-ID: <396811.closed.1744041086@nixpkgs.nixlore.dev>
-In-Reply-To: <396811@nixpkgs.nixlore.dev>
-References: <396811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mymake: init at 2.3.6
+Date: Mon, 07 Apr 2025 15:52:14 +0000
+Message-ID: <396582.rc2031546545@nixpkgs.nixlore.dev>
+In-Reply-To: <396582.rc2031531166@nixpkgs.nixlore.dev>
+References: <396582@nixpkgs.nixlore.dev> <396582.rc2031531166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396811
-X-GitHub-Login: gautaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396582#discussion_r2031546545
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/my/mymake/package.nix b/pkgs/by-name/my/mymake/package.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Tool for compiling and running programs with minimal configuration.";
+> +    homepage = "https://github.com/fstromback/mymake";
+> +    maintainers = with maintainers; [ nobbele ];
+> +    license = licenses.mit;
+> +    platforms = platforms.linux;
+
+if we are here removing `with`s I'm also a big fan of moving to
+```
+maintainers = [ lib.maintainers.nobbele ];
+```
+</very_minor_nit>

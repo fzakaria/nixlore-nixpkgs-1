@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mago: 0.22.1 -> 0.22.2
-Date: Mon, 07 Apr 2025 21:51:50 +0000
-Message-ID: <396556.merged.1744062710@nixpkgs.nixlore.dev>
-In-Reply-To: <396556@nixpkgs.nixlore.dev>
-References: <396556@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
+Date: Mon, 07 Apr 2025 21:52:10 +0000
+Message-ID: <396754.rc2032056377@nixpkgs.nixlore.dev>
+In-Reply-To: <396754.rc2030712374@nixpkgs.nixlore.dev>
+References: <396754@nixpkgs.nixlore.dev> <396754.rc2030712374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396556
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#discussion_r2032056377
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 877b14624159c028bae7cf7a6f8f81d3726711a7.
+> diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    pytestCheckHook
+> +  ];
+> +
+> +  # Skip the linter and spell check tests that require additional dependencies
+> +  pytestFlagsArray = [
+> +    "--ignore=test/test_flake8.py"
+> +    "--ignore=test/test_spell_check.py"
+> +  ];
+
+yup

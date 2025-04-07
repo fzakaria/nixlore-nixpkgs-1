@@ -1,55 +1,43 @@
-From: "Defelo" <mail@defelo.de>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] linuxPackages.rtl8821ce: 0-unstable-2025-03-12 -> 0-unstable-2025-03-31
-Date: Mon, 07 Apr 2025 23:38:45 +0000
-Message-ID: <396943.patch.0c64ccbbaca8@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python312Packages.aws-sam-translator: 1.91.0 -> 1.95.0
+Date: Mon, 07 Apr 2025 23:38:46 +0000
+Message-ID: <396943.patch.be5f4f88eed8@nixpkgs.nixlore.dev>
 In-Reply-To: <396943@nixpkgs.nixlore.dev>
 References: <396943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/0c64ccbbaca82f6840882b060c488a01e6e30b70
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/be5f4f88eed89cba758afb0d7c389b41cd81e49a
 X-GitHub-Login: b0lle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit fa97e9e3e8f99a7dc15c1cc404b3efad8c65d2da)
----
- pkgs/os-specific/linux/rtl8821ce/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+Diff: https://github.com/aws/serverless-application-model/compare/refs/tags/v1.91.0...v1.95.0
 
-diff --git a/pkgs/os-specific/linux/rtl8821ce/default.nix b/pkgs/os-specific/linux/rtl8821ce/default.nix
-index a5d77decb523..fa8bdee2faf5 100644
---- a/pkgs/os-specific/linux/rtl8821ce/default.nix
-+++ b/pkgs/os-specific/linux/rtl8821ce/default.nix
-@@ -6,28 +6,19 @@
-   kernelModuleMakeFlags,
-   bc,
-   nix-update-script,
--  fetchpatch,
- }:
+Changelog: https://github.com/aws/serverless-application-model/releases/tag/v1.95.0
+---
+ .../development/python-modules/aws-sam-translator/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aws-sam-translator/default.nix b/pkgs/development/python-modules/aws-sam-translator/default.nix
+index 039ee2539680..87a7c2a24db5 100644
+--- a/pkgs/development/python-modules/aws-sam-translator/default.nix
++++ b/pkgs/development/python-modules/aws-sam-translator/default.nix
+@@ -18,7 +18,7 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "rtl8821ce";
--  version = "0-unstable-2025-03-12";
-+  version = "0-unstable-2025-03-31";
+ buildPythonPackage rec {
+   pname = "aws-sam-translator";
+-  version = "1.91.0";
++  version = "1.95.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "tomaspinho";
-     repo = "rtl8821ce";
--    rev = "1bbfc35ece57cbdfb8473c49d3c6464eede54191";
--    hash = "sha256-n9g98qORHdFVTU6jlMnCFvqW/xz6SDKqIBjT+IFEiHU=";
-+    rev = "98cff1d7dcbf17b36a98bac342df75dfe0b79017";
-+    hash = "sha256-23UJE3EzWufjuAU+iBOk5Ia2xUWxQQGI6/eCp1UmRUA=";
+   disabled = pythonOlder "3.7";
+@@ -27,7 +27,7 @@ buildPythonPackage rec {
+     owner = "aws";
+     repo = "serverless-application-model";
+     tag = "v${version}";
+-    hash = "sha256-jcRpn9STkfg1xTwYzkpoYyuG0Hrv0XnbW1h6+SxzEjA=";
++    hash = "sha256-Gz2lU/8QtcU02JYWsz3l9EqJajusr3h2LiTtFdwNc1k=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "fix-build-on-6.14.patch";
--      url = "https://github.com/tomaspinho/rtl8821ce/commit/1f1809775e686a524c8eb8ebcf5957ed8e697f74.patch";
--      hash = "sha256-p8lQS98i7lGMiNtmsWMKCLtwbFRJkLImUYCOLCfARTI=";
--    })
--  ];
--
-   hardeningDisable = [ "pic" ];
- 
-   nativeBuildInputs = [ bc ] ++ kernel.moduleBuildDependencies;
+   postPatch = ''

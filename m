@@ -1,26 +1,17 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] [24.11] gclient2nix: init, do not depend on nixpkgs path
-Date: Mon, 07 Apr 2025 22:08:20 +0000
-Message-ID: <396801.c2784740014@nixpkgs.nixlore.dev>
-In-Reply-To: <396801@nixpkgs.nixlore.dev>
-References: <396801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycardano: fix build
+Date: Mon, 07 Apr 2025 22:08:44 +0000
+Message-ID: <396715.r2748224386@nixpkgs.nixlore.dev>
+In-Reply-To: <396715@nixpkgs.nixlore.dev>
+References: <396715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396801#issuecomment-2784740014
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396715#pullrequestreview-2748224386
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396801`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- electron_35
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 1.0.58 -> 1.0.61
-Date: Mon, 07 Apr 2025 22:25:09 +0000
-Message-ID: <394188.c2784766925@nixpkgs.nixlore.dev>
-In-Reply-To: <394188@nixpkgs.nixlore.dev>
-References: <394188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] saber: 0.25.3 -> 0.25.4
+Date: Mon, 07 Apr 2025 22:26:14 +0000
+Message-ID: <394278.merged.1744064774@nixpkgs.nixlore.dev>
+In-Reply-To: <394278@nixpkgs.nixlore.dev>
+References: <394278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394188#issuecomment-2784766925
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394278
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #396932
+Merged into master as 9ca173b4cddbfd2a39948205ad7a3da8cb934bff.

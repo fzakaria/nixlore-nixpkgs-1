@@ -1,241 +1,43 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.pysigma: 0.11.19 -> 0.11.23
-Date: Mon, 07 Apr 2025 20:59:47 +0000
-Message-ID: <396771.c2784615676@nixpkgs.nixlore.dev>
-In-Reply-To: <396771@nixpkgs.nixlore.dev>
-References: <396771@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] trilium-next-{desktop,server}: 0.92.4 -> 0.92.6
+Date: Mon, 07 Apr 2025 21:01:45 +0000
+Message-ID: <396918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396771#issuecomment-2784615676
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396918
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+New stable release
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+https://github.com/TriliumNext/Notes/releases/tag/v0.92.6
+https://github.com/TriliumNext/Notes/releases/tag/v0.92.5-beta
 
-Command: `nixpkgs-review pr 396771`
+## Things done
 
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14319270511
-
----
-### `x86_64-linux`
-
-  :x: 10 packages failed to build:
-
-- python312Packages.pysigma-backend-loki
-- python312Packages.pysigma-backend-loki.dist
-- python312Packages.pysigma-backend-sqlite
-- python312Packages.pysigma-backend-sqlite.dist
-- python313Packages.pysigma-backend-loki
-- python313Packages.pysigma-backend-loki.dist
-- python313Packages.pysigma-backend-sqlite
-- python313Packages.pysigma-backend-sqlite.dist
-- sigma-cli
-- sigma-cli.dist
-
-  :white_check_mark: 36 packages built:
-
-- python312Packages.pysigma
-- python312Packages.pysigma-backend-elasticsearch
-- python312Packages.pysigma-backend-elasticsearch.dist
-- python312Packages.pysigma-backend-insightidr
-- python312Packages.pysigma-backend-insightidr.dist
-- python312Packages.pysigma-backend-opensearch
-- python312Packages.pysigma-backend-opensearch.dist
-- python312Packages.pysigma-backend-qradar
-- python312Packages.pysigma-backend-qradar.dist
-- python312Packages.pysigma-backend-splunk
-- python312Packages.pysigma-backend-splunk.dist
-- python312Packages.pysigma-pipeline-crowdstrike
-- python312Packages.pysigma-pipeline-crowdstrike.dist
-- python312Packages.pysigma-pipeline-sysmon
-- python312Packages.pysigma-pipeline-sysmon.dist
-- python312Packages.pysigma-pipeline-windows
-- python312Packages.pysigma-pipeline-windows.dist
-- python312Packages.pysigma.dist
-- python313Packages.pysigma
-- python313Packages.pysigma-backend-elasticsearch
-- python313Packages.pysigma-backend-elasticsearch.dist
-- python313Packages.pysigma-backend-insightidr
-- python313Packages.pysigma-backend-insightidr.dist
-- python313Packages.pysigma-backend-opensearch
-- python313Packages.pysigma-backend-opensearch.dist
-- python313Packages.pysigma-backend-qradar
-- python313Packages.pysigma-backend-qradar.dist
-- python313Packages.pysigma-backend-splunk
-- python313Packages.pysigma-backend-splunk.dist
-- python313Packages.pysigma-pipeline-crowdstrike
-- python313Packages.pysigma-pipeline-crowdstrike.dist
-- python313Packages.pysigma-pipeline-sysmon
-- python313Packages.pysigma-pipeline-sysmon.dist
-- python313Packages.pysigma-pipeline-windows
-- python313Packages.pysigma-pipeline-windows.dist
-- python313Packages.pysigma.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
-
-  :x: 10 packages failed to build:
-
-- python312Packages.pysigma-backend-loki
-- python312Packages.pysigma-backend-loki.dist
-- python312Packages.pysigma-backend-sqlite
-- python312Packages.pysigma-backend-sqlite.dist
-- python313Packages.pysigma-backend-loki
-- python313Packages.pysigma-backend-loki.dist
-- python313Packages.pysigma-backend-sqlite
-- python313Packages.pysigma-backend-sqlite.dist
-- sigma-cli
-- sigma-cli.dist
-
-  :white_check_mark: 36 packages built:
-
-- python312Packages.pysigma
-- python312Packages.pysigma-backend-elasticsearch
-- python312Packages.pysigma-backend-elasticsearch.dist
-- python312Packages.pysigma-backend-insightidr
-- python312Packages.pysigma-backend-insightidr.dist
-- python312Packages.pysigma-backend-opensearch
-- python312Packages.pysigma-backend-opensearch.dist
-- python312Packages.pysigma-backend-qradar
-- python312Packages.pysigma-backend-qradar.dist
-- python312Packages.pysigma-backend-splunk
-- python312Packages.pysigma-backend-splunk.dist
-- python312Packages.pysigma-pipeline-crowdstrike
-- python312Packages.pysigma-pipeline-crowdstrike.dist
-- python312Packages.pysigma-pipeline-sysmon
-- python312Packages.pysigma-pipeline-sysmon.dist
-- python312Packages.pysigma-pipeline-windows
-- python312Packages.pysigma-pipeline-windows.dist
-- python312Packages.pysigma.dist
-- python313Packages.pysigma
-- python313Packages.pysigma-backend-elasticsearch
-- python313Packages.pysigma-backend-elasticsearch.dist
-- python313Packages.pysigma-backend-insightidr
-- python313Packages.pysigma-backend-insightidr.dist
-- python313Packages.pysigma-backend-opensearch
-- python313Packages.pysigma-backend-opensearch.dist
-- python313Packages.pysigma-backend-qradar
-- python313Packages.pysigma-backend-qradar.dist
-- python313Packages.pysigma-backend-splunk
-- python313Packages.pysigma-backend-splunk.dist
-- python313Packages.pysigma-pipeline-crowdstrike
-- python313Packages.pysigma-pipeline-crowdstrike.dist
-- python313Packages.pysigma-pipeline-sysmon
-- python313Packages.pysigma-pipeline-sysmon.dist
-- python313Packages.pysigma-pipeline-windows
-- python313Packages.pysigma-pipeline-windows.dist
-- python313Packages.pysigma.dist
-
----
-### `x86_64-darwin`
-
-  :x: 10 packages failed to build:
-
-- python312Packages.pysigma-backend-loki
-- python312Packages.pysigma-backend-loki.dist
-- python312Packages.pysigma-backend-sqlite
-- python312Packages.pysigma-backend-sqlite.dist
-- python313Packages.pysigma-backend-loki
-- python313Packages.pysigma-backend-loki.dist
-- python313Packages.pysigma-backend-sqlite
-- python313Packages.pysigma-backend-sqlite.dist
-- sigma-cli
-- sigma-cli.dist
-
-  :white_check_mark: 36 packages built:
-
-- python312Packages.pysigma
-- python312Packages.pysigma-backend-elasticsearch
-- python312Packages.pysigma-backend-elasticsearch.dist
-- python312Packages.pysigma-backend-insightidr
-- python312Packages.pysigma-backend-insightidr.dist
-- python312Packages.pysigma-backend-opensearch
-- python312Packages.pysigma-backend-opensearch.dist
-- python312Packages.pysigma-backend-qradar
-- python312Packages.pysigma-backend-qradar.dist
-- python312Packages.pysigma-backend-splunk
-- python312Packages.pysigma-backend-splunk.dist
-- python312Packages.pysigma-pipeline-crowdstrike
-- python312Packages.pysigma-pipeline-crowdstrike.dist
-- python312Packages.pysigma-pipeline-sysmon
-- python312Packages.pysigma-pipeline-sysmon.dist
-- python312Packages.pysigma-pipeline-windows
-- python312Packages.pysigma-pipeline-windows.dist
-- python312Packages.pysigma.dist
-- python313Packages.pysigma
-- python313Packages.pysigma-backend-elasticsearch
-- python313Packages.pysigma-backend-elasticsearch.dist
-- python313Packages.pysigma-backend-insightidr
-- python313Packages.pysigma-backend-insightidr.dist
-- python313Packages.pysigma-backend-opensearch
-- python313Packages.pysigma-backend-opensearch.dist
-- python313Packages.pysigma-backend-qradar
-- python313Packages.pysigma-backend-qradar.dist
-- python313Packages.pysigma-backend-splunk
-- python313Packages.pysigma-backend-splunk.dist
-- python313Packages.pysigma-pipeline-crowdstrike
-- python313Packages.pysigma-pipeline-crowdstrike.dist
-- python313Packages.pysigma-pipeline-sysmon
-- python313Packages.pysigma-pipeline-sysmon.dist
-- python313Packages.pysigma-pipeline-windows
-- python313Packages.pysigma-pipeline-windows.dist
-- python313Packages.pysigma.dist
-
----
-### `aarch64-darwin`
-
-  :x: 10 packages failed to build:
-
-- python312Packages.pysigma-backend-loki
-- python312Packages.pysigma-backend-loki.dist
-- python312Packages.pysigma-backend-sqlite
-- python312Packages.pysigma-backend-sqlite.dist
-- python313Packages.pysigma-backend-loki
-- python313Packages.pysigma-backend-loki.dist
-- python313Packages.pysigma-backend-sqlite
-- python313Packages.pysigma-backend-sqlite.dist
-- sigma-cli
-- sigma-cli.dist
-
-  :white_check_mark: 36 packages built:
-
-- python312Packages.pysigma
-- python312Packages.pysigma-backend-elasticsearch
-- python312Packages.pysigma-backend-elasticsearch.dist
-- python312Packages.pysigma-backend-insightidr
-- python312Packages.pysigma-backend-insightidr.dist
-- python312Packages.pysigma-backend-opensearch
-- python312Packages.pysigma-backend-opensearch.dist
-- python312Packages.pysigma-backend-qradar
-- python312Packages.pysigma-backend-qradar.dist
-- python312Packages.pysigma-backend-splunk
-- python312Packages.pysigma-backend-splunk.dist
-- python312Packages.pysigma-pipeline-crowdstrike
-- python312Packages.pysigma-pipeline-crowdstrike.dist
-- python312Packages.pysigma-pipeline-sysmon
-- python312Packages.pysigma-pipeline-sysmon.dist
-- python312Packages.pysigma-pipeline-windows
-- python312Packages.pysigma-pipeline-windows.dist
-- python312Packages.pysigma.dist
-- python313Packages.pysigma
-- python313Packages.pysigma-backend-elasticsearch
-- python313Packages.pysigma-backend-elasticsearch.dist
-- python313Packages.pysigma-backend-insightidr
-- python313Packages.pysigma-backend-insightidr.dist
-- python313Packages.pysigma-backend-opensearch
-- python313Packages.pysigma-backend-opensearch.dist
-- python313Packages.pysigma-backend-qradar
-- python313Packages.pysigma-backend-qradar.dist
-- python313Packages.pysigma-backend-splunk
-- python313Packages.pysigma-backend-splunk.dist
-- python313Packages.pysigma-pipeline-crowdstrike
-- python313Packages.pysigma-pipeline-crowdstrike.dist
-- python313Packages.pysigma-pipeline-sysmon
-- python313Packages.pysigma-pipeline-sysmon.dist
-- python313Packages.pysigma-pipeline-windows
-- python313Packages.pysigma-pipeline-windows.dist
-- python313Packages.pysigma.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/396918
+base-commit: ce3f3016189a36f6a16da7a0956e2dd0a53c469a

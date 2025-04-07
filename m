@@ -1,45 +1,75 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "Haylin Moore" <me@haylinmoore.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lifelines: unstable-2019-05-07 -> 0-unstable-2025-01-05, unbreak
-Date: Mon, 07 Apr 2025 18:39:42 +0000
-Message-ID: <396882@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lifelines: unstable-2019-05-07 -> 0-unstable-2025-01-05
+Date: Mon, 07 Apr 2025 18:39:43 +0000
+Message-ID: <396882.patch.b8d1fe7fa3d0@nixpkgs.nixlore.dev>
+In-Reply-To: <396882@nixpkgs.nixlore.dev>
+References: <396882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396882/commits/b8d1fe7fa3d0d9222fa04aeeb2166c9e871e3d08
 X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-lifelines is currently a broken build, this fixes it by moving it to a much more recent version. 
-Tracked in: #388196
-## Things done
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 ---
+ pkgs/by-name/li/lifelines/package.nix | 25 +++++++------------------
+ 1 file changed, 7 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396882
-base-commit: 9ff03ab0bab78de86778075707d7d3d27ad47101
+diff --git a/pkgs/by-name/li/lifelines/package.nix b/pkgs/by-name/li/lifelines/package.nix
+index a1014564ef0f..4f45e30442c3 100644
+--- a/pkgs/by-name/li/lifelines/package.nix
++++ b/pkgs/by-name/li/lifelines/package.nix
+@@ -2,7 +2,6 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  fetchpatch,
+   gettext,
+   libiconv,
+   bison,
+@@ -13,25 +12,15 @@
+ 
+ stdenv.mkDerivation {
+   pname = "lifelines";
+-  version = "unstable-2019-05-07";
++  version = "0-unstable-2025-01-05";
+ 
+   src = fetchFromGitHub {
+     owner = "lifelines";
+     repo = "lifelines";
+-    rev = "43f29285ed46fba322b6a14322771626e6b02c59";
+-    sha256 = "1agszzlmkxmznpc1xj0vzxkskrcfagfjvqsdyw1yp5yg6bsq272y";
++    rev = "fbc92b6585e5f642c59a5317a0f4d4573f51b2d6";
++    sha256 = "sha256-G/Sj3E8K4QDR4fJcipCKTXpQU19LOfOeLBp5k7uPwk4=";
+   };
+ 
+-  patches = [
+-    # Fix pending upstream inclusion for ncurses-6.3 support:
+-    #  https://github.com/lifelines/lifelines/pull/437
+-    (fetchpatch {
+-      name = "ncurses-6.3.patch";
+-      url = "https://github.com/lifelines/lifelines/commit/e04ce2794d458c440787c191877fbbc0784447bd.patch";
+-      sha256 = "1smnz4z5hfjas79bfvlnpw9x8199a5g0p9cvhf17zpcnz1432kg7";
+-    })
+-  ];
+-
+   buildInputs = [
+     gettext
+     libiconv
+@@ -43,11 +32,11 @@ stdenv.mkDerivation {
+     bison
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Genealogy tool with ncurses interface";
+     homepage = "https://lifelines.github.io/lifelines/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ disassembler ];
+-    platforms = platforms.linux;
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.disassembler ];
++    platforms = lib.platforms.linux;
+   };
+ }

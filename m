@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-03-30 -> 2025-04-07
-Date: Mon, 07 Apr 2025 16:08:21 +0000
-Message-ID: <396772.merged.1744042101@nixpkgs.nixlore.dev>
-In-Reply-To: <396772@nixpkgs.nixlore.dev>
-References: <396772@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.model-checker: 0.8.20 -> 0.8.25
+Date: Mon, 07 Apr 2025 16:08:37 +0000
+Message-ID: <396767.merged.1744042117@nixpkgs.nixlore.dev>
+In-Reply-To: <396767@nixpkgs.nixlore.dev>
+References: <396767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396767
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de4849f530d1fce65cbbbd1b6522b4586ed01cea.
+Merged into master as 3dcfa56fd41f750bf495b43ddc37a89359504492.

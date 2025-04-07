@@ -1,15 +1,51 @@
-From: "b0lle" <b0lle@users.noreply.github.com>
+From: =?utf-8?q?Felix_Schr=C3=B6ter?= <dev@felschr.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_098/100]_[release-24.11]_Firefox:_136.0.3_->_137.0;_128.?= =?utf-8?q?8.0esr_->_128.9.0esr_(=E2=80=A6?=
-Date: Mon, 07 Apr 2025 23:39:38 +0000
-Message-ID: <396943.patch.815093ce8e93@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] tor-browser: 14.0.7 -> 14.0.9
+Date: Mon, 07 Apr 2025 23:39:39 +0000
+Message-ID: <396943.patch.9a277aa0b27b@nixpkgs.nixlore.dev>
 In-Reply-To: <396943@nixpkgs.nixlore.dev>
 References: <396943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/815093ce8e930c28e801dea5dc570ff1de64bab7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/9a277aa0b27b7b73a74a5a25cc672329ca887454
 X-GitHub-Login: b0lle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 815093ce8e930c28e801dea5dc570ff1de64bab7 is a merge and has no patch of its own.]
+https://blog.torproject.org/new-release-tor-browser-1409/
+(cherry picked from commit 7d7ba194bf834a5194dadfa8f9debcfabaa718bb)
+---
+ pkgs/by-name/to/tor-browser/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/to/tor-browser/package.nix b/pkgs/by-name/to/tor-browser/package.nix
+index e2f99056154a..27dcd9e2ab2d 100644
+--- a/pkgs/by-name/to/tor-browser/package.nix
++++ b/pkgs/by-name/to/tor-browser/package.nix
+@@ -109,7 +109,7 @@ lib.warnIf (useHardenedMalloc != null)
+         ++ lib.optionals mediaSupport [ ffmpeg ]
+       );
+ 
+-      version = "14.0.7";
++      version = "14.0.9";
+ 
+       sources = {
+         x86_64-linux = fetchurl {
+@@ -119,7 +119,7 @@ lib.warnIf (useHardenedMalloc != null)
+             "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+             "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-x86_64-${version}.tar.xz"
+           ];
+-          hash = "sha256-CRpW+1BqNeLlBycqMzWp4cWXqah85jf4PLhEbo0UsDo=";
++          hash = "sha256-oTOTTB5tuAhzaQY3nlSUD4lZNHAGmURIf5XCzFB2xeg=";
+         };
+ 
+         i686-linux = fetchurl {
+@@ -129,7 +129,7 @@ lib.warnIf (useHardenedMalloc != null)
+             "https://tor.eff.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+             "https://tor.calyxinstitute.org/dist/torbrowser/${version}/tor-browser-linux-i686-${version}.tar.xz"
+           ];
+-          hash = "sha256-+tGZzKPbFcvbjfgZGSp25/26cCySWT0IxpIYvxsjKl4=";
++          hash = "sha256-Z/CDaO5eEPVwBnm3SJxBYvInyB7Oy6Ve8hNJunTJET0=";
+         };
+       };
+ 

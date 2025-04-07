@@ -1,47 +1,124 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.types.submodule: Disable check during docs generation
-Date: Mon, 07 Apr 2025 20:10:14 +0000
-Message-ID: <396907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.types.submodule: Disable check during docs generation
+Date: Mon, 07 Apr 2025 20:10:15 +0000
+Message-ID: <396907.patch.e09cf9f066d2@nixpkgs.nixlore.dev>
+In-Reply-To: <396907@nixpkgs.nixlore.dev>
+References: <396907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396907/commits/e09cf9f066d2b4065918aadab8291b0a16938385
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Fixes #396849
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Put simply docs generation is a weird eval, and we should avoid
+generating any unnecessary errors.
 ---
+ lib/tests/misc.nix | 36 ++++++++++++++++++++++++++++++++++++
+ lib/types.nix      | 31 +++++++++++++++++++++++++++++--
+ 2 files changed, 65 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396907
-base-commit: aaec6763f479befa04b25035fee395e2ada9d88b
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index f5f1fb5e7c2d..d17231061d69 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -2830,6 +2830,42 @@ runTests {
+     expected = "unknown";
+   };
+ 
++  # https://github.com/NixOS/nixpkgs/issues/396849
++  "test: submodule definitions aren't unchecked when evaluating submodule documentation" = {
++    expr =
++      let
++        module =
++          { lib, ... }:
++          {
++            options.foo = lib.mkOption { type = lib.types.submodule submodule; };
++          };
++
++        submodule = {
++          options.bar = lib.mkOption { type = lib.types.int; };
++          config.submoduleWrong = throw "yikes";
++        };
++
++        options = (evalModules { modules = [ module ]; }).options;
++
++        renderableOpts = filter (o: !o.internal) (optionAttrSetToDocList options);
++        # Evaluate the whole docs
++      in
++      builtins.deepSeq renderableOpts
++        # Return the locations
++        (map (o: o.loc) renderableOpts);
++    expected = [
++      [
++        "_module"
++        "args"
++      ]
++      [ "foo" ]
++      [
++        "foo"
++        "bar"
++      ]
++    ];
++  };
++
+   testFreeformOptions = {
+     expr =
+       let
+diff --git a/lib/types.nix b/lib/types.nix
+index 11b1b5463bc7..92cdb1491c7c 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -290,6 +290,15 @@ let
+       unparenthesize: t:
+       if unparenthesize (t.descriptionClass or null) then t.description else "(${t.description})";
+ 
++    noCheckForDocsModule = {
++      # When generating documentation, our goal isn't to check anything.
++      # Quite the opposite in fact. Generating docs is somewhat of a
++      # challenge, evaluating modules in a *lacking* context. Anything
++      # that makes the docs avoid an error is a win.
++      config._module.check = lib.mkForce false;
++      _file = "<built-in module that disables checks for the purpose of documentation generation>";
++    };
++
+     # When adding new types don't forget to document them in
+     # nixos/doc/manual/development/option-types.section.md!
+     types = rec {
+@@ -1209,7 +1218,14 @@ let
+         in
+         mkOptionType {
+           inherit name;
+-          description = if description != null then description else freeformType.description or name;
++          description =
++            if description != null then
++              description
++            else
++              let
++                docsEval = base.extendModules { modules = [ noCheckForDocsModule ]; };
++              in
++              docsEval._module.freeformType.description or name;
+           check = x: isAttrs x || isFunction x || path.check x;
+           merge =
+             loc: defs:
+@@ -1222,7 +1238,18 @@ let
+           };
+           getSubOptions =
+             prefix:
+-            (base.extendModules { inherit prefix; }).options
++            let
++              docsEval = (
++                base.extendModules {
++                  inherit prefix;
++                  modules = [ noCheckForDocsModule ];
++                }
++              );
++              # Intentionally shadow the freeformType from the possibly *checked*
++              # configuration. See `noCheckForDocsModule` comment.
++              inherit (docsEval._module) freeformType;
++            in
++            docsEval.options
+             // optionalAttrs (freeformType != null) {
+               # Expose the sub options of the freeform type. Note that the option
+               # discovery doesn't care about the attribute name used here, so this

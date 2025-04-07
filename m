@@ -1,26 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bstone: 1.2.13 -> 1.2.15
-Date: Mon, 07 Apr 2025 23:08:37 +0000
-Message-ID: <391970.c2784828899@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 23:08:47 +0000
+Message-ID: <391970.merged.1744067327@nixpkgs.nixlore.dev>
 In-Reply-To: <391970@nixpkgs.nixlore.dev>
 References: <391970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391970#issuecomment-2784828899
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391970
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 391970`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bstone
+Merged into master as 6d9c156b512cb2441d188c8430ee36ecf750a657.

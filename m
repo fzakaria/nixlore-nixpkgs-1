@@ -1,21 +1,44 @@
-From: "gautaz" <gautaz@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Yewtube needs httpx less than 0.28
-Date: Mon, 07 Apr 2025 14:10:11 +0000
-Message-ID: <396811.c2783478872@nixpkgs.nixlore.dev>
-In-Reply-To: <396811@nixpkgs.nixlore.dev>
-References: <396811@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python3Packages.hypothesis: fix downstream flaky test failures
+Date: Mon, 07 Apr 2025 14:10:24 +0000
+Message-ID: <396831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396811#issuecomment-2783478872
-X-GitHub-Login: gautaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396831
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note: the patch above cannot be upstreamed, since the corresponding repository is archived.
+Fixes #393637
 
-Ok, that explains why the current fix proposed on `yewtube` side is downgrading `httpx`.
-In order to push the patch upstream, it would probably mean for the `yewtube` maintainers to take over the project `youtube-search-python`, I'll see how this goes on their side.
+See upstream https://github.com/HypothesisWorks/hypothesis/pull/4152
 
-In the meantime (and it will probably take long on `yewtube` side), what is the best course of actions on `nixpkgs` side?
-@FliegendeWurst Are you actually meaning to apply this patch on `nixpkgs` side in the `youtube-search-python` package?
+## Things done
+
+yet to do: remove env.CI = 1 in downstream packages (e.g. cramjam)
+
+- Built on platform(s)
+  - [x] x86_64-linux: `python31{0,1,2,3}Packages.hypothesis`, `pypy31{0,1}Packages.hypothesis`
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396831
+base-commit: 371a9fa6ebb510d5bf6006ea19b4b74cef14450e

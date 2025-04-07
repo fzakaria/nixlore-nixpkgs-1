@@ -1,16 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "friedow" <friedow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mongodb-compass: add darwin support
-Date: Mon, 07 Apr 2025 10:07:21 +0000
-Message-ID: <383835.c2782794528@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 10:09:11 +0000
+Message-ID: <383835.c2782799474@nixpkgs.nixlore.dev>
 In-Reply-To: <383835@nixpkgs.nixlore.dev>
 References: <383835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383835#issuecomment-2782794528
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383835#issuecomment-2782799474
+X-GitHub-Login: friedow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@friedow merge not permitted (#305350): 
-maintainers/maintainer-list.nix is not in pkgs/by-name/
+Yeah, I thought so. @Iamanaws I think I can only merge automatically created PRs with `@NixOS/nixpkgs-merge-bot merge`. Since this PR was created manually by you it needs to be merged by someone with a commit bit.

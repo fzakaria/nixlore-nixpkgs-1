@@ -1,27 +1,15 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsd: set rundir deterministically for reproducible builds
-Date: Mon, 07 Apr 2025 17:19:06 +0000
-Message-ID: <394335.rc2031680044@nixpkgs.nixlore.dev>
-In-Reply-To: <394335.rc2026548298@nixpkgs.nixlore.dev>
-References: <394335@nixpkgs.nixlore.dev> <394335.rc2026548298@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: scilab-bin
+Date: Mon, 07 Apr 2025 17:44:27 +0000
+Message-ID: <394158.closed.1744047867@nixpkgs.nixlore.dev>
+In-Reply-To: <394158@nixpkgs.nixlore.dev>
+References: <394158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394335#discussion_r2031680044
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394158
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gp/gpsd/sconstrict-rundir-fixes.patch b/pkgs/by-name/gp/gpsd/sconstrict-rundir-fixes.patch
-> @@ -0,0 +1,13 @@
-> [...]
-> +--- gpsd-3.25.orig/SConscript	2025-03-29 13:33:34
-> ++++ gpsd-3.25/SConscript	2025-03-29 13:34:24
-> +@@ -398,11 +398,7 @@
-> + else:
-> +     def_group = "dialout"
-> +
-> +-# darwin and BSDs do not have /run, maybe others.
-> +-if os.path.exists("/run"):
-
-Ah! I see, let me try that
+Closed.

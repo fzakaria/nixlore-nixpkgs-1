@@ -1,13 +1,13 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/virtualisation: add contents setting to googleComputeImage
-Date: Mon, 07 Apr 2025 18:17:08 +0000
-Message-ID: <393749.rc2031766387@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 18:19:46 +0000
+Message-ID: <393749.rc2031770297@nixpkgs.nixlore.dev>
 In-Reply-To: <393749.rc2031682842@nixpkgs.nixlore.dev>
 References: <393749@nixpkgs.nixlore.dev> <393749.rc2031682842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393749#discussion_r2031766387
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393749#discussion_r2031770297
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    virtualisation.googleComputeImage.contents = mkOption {
 > +      default = [ ];
 
-FWIW `contents` is simply defined as a `listOf attrs` in `azure-image.nix`. I'm not sure if strictly defining the schema is better than leaving it unstructured enough to account for any future changes in `make-disk-image.nix`.
+Think I've got this worked out, I just want to get it tested before I push (didn't see the prior comment, apologies)

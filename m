@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] resources: 1.7.1 -> 1.8.0
-Date: Mon, 07 Apr 2025 23:38:38 +0000
-Message-ID: <395835.c2784865948@nixpkgs.nixlore.dev>
-In-Reply-To: <395835@nixpkgs.nixlore.dev>
-References: <395835@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.36.22 -> 0.36.23
+Date: Mon, 07 Apr 2025 23:45:22 +0000
+Message-ID: <395631.merged.1744069522@nixpkgs.nixlore.dev>
+In-Reply-To: <395631@nixpkgs.nixlore.dev>
+References: <395631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395835#issuecomment-2784865948
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395631
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-395835-to-release-24.11 origin/release-24.11
-cd .worktree/backport-395835-to-release-24.11
-git switch --create backport-395835-to-release-24.11
-git cherry-pick -x 8458d55fe5b81010d2d05ba168b89967ca9ce75d
-```
+Merged into master as 7620237d37235cc3faebd57d2e70223f295a0c81.

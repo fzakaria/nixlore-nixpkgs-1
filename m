@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvi: 7.6.30 -> 7.6.31
-Date: Mon, 07 Apr 2025 11:28:06 +0000
-Message-ID: <396695.merged.1744025286@nixpkgs.nixlore.dev>
-In-Reply-To: <396695@nixpkgs.nixlore.dev>
-References: <396695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mastodon: 4.3.6 -> 4.3.7
+Date: Mon, 07 Apr 2025 11:29:23 +0000
+Message-ID: <396557.r2746486828@nixpkgs.nixlore.dev>
+In-Reply-To: <396557@nixpkgs.nixlore.dev>
+References: <396557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396695
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396557#pullrequestreview-2746486828
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b55fff55802e96d8b027d78436f8e42d8072601c.
+Approved.
+
+Thanks!
+
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>

@@ -1,15 +1,23 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: scilab-bin
-Date: Mon, 07 Apr 2025 17:45:10 +0000
-Message-ID: <394158.c2784112629@nixpkgs.nixlore.dev>
-In-Reply-To: <394158@nixpkgs.nixlore.dev>
-References: <394158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: set rundir deterministically for reproducible builds
+Date: Mon, 07 Apr 2025 17:53:01 +0000
+Message-ID: <394335.rc2031726081@nixpkgs.nixlore.dev>
+In-Reply-To: <394335.rc2026545602@nixpkgs.nixlore.dev>
+References: <394335@nixpkgs.nixlore.dev> <394335.rc2026545602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394158#issuecomment-2784112629
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394335#discussion_r2031726081
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed in https://github.com/NixOS/nixpkgs/pull/395127, however we need to update the package, and that is paused due to a bug. (https://github.com/NixOS/nixpkgs/pull/394823#issuecomment-2765410406)
+> diff --git a/pkgs/by-name/gp/gpsd/package.nix b/pkgs/by-name/gp/gpsd/package.nix
+> @@ -90,7 +90,7 @@ stdenv.mkDerivation rec {
+>        url = "https://gitlab.com/gpsd/gpsd/-/commit/9157b1282d392b2cc220bafa44b656d6dac311df.patch";
+>        hash = "sha256-kFMn4HgidQvHwHfcSNH/0g6i1mgvEnZfvAUDPU4gljg=";
+>      })
+> -  ];
+> +  ] ++ (if stdenv.hostPlatform.isLinux then [ ./sconstrict-rundir-fixes.patch ] else [ ]);
+
+@raboof @SuperSandro2000 this is good now

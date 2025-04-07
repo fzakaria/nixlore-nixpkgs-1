@@ -1,47 +1,67 @@
-From: "TessyJames28" <TessyJames28@users.noreply.github.com>
+From: "TessyJames28" <tessyjames28@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libvlc: fixed nonderterministic issue with plugins.dat
-Date: Mon, 07 Apr 2025 11:12:07 +0000
-Message-ID: <396799@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libvlc: fixed nonderterministic issue with plugins.dat
+Date: Mon, 07 Apr 2025 11:12:08 +0000
+Message-ID: <396799.patch.ac4ae0d839ac@nixpkgs.nixlore.dev>
+In-Reply-To: <396799@nixpkgs.nixlore.dev>
+References: <396799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396799
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396799/commits/ac4ae0d839acf4f462a2487f4b682e82b799d976
 X-GitHub-Login: TessyJames28
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorted the plugin paths in the plugin directory in a temp file and used symlink to keep track of original file system ordering. Then replace the original plugins.dat with the temporary sorted file. Fixes #393651
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/vl/vlc/package.nix | 38 +++++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396799
-base-commit: f47e42772496e72b4cd3c2743f8e27e686c8ff39
+diff --git a/pkgs/by-name/vl/vlc/package.nix b/pkgs/by-name/vl/vlc/package.nix
+index 38bb14b8b89c..f0b2c197e572 100644
+--- a/pkgs/by-name/vl/vlc/package.nix
++++ b/pkgs/by-name/vl/vlc/package.nix
+@@ -296,6 +296,44 @@ stdenv.mkDerivation (finalAttrs: {
+   # Given in EXTRA_DIST, but not in install-data target
+   postInstall = ''
+     cp -R share/hrtfs $out/share/vlc
++
++    # function to create a deterministic plugin.dat file by sorting content
++    generate_deterministic_plugin_dat() {
++      PLUGINS_DIR="$out/lib/vlc/plugins"
++      TEMP_DIR=$(mktemp -d)
++
++      # sort plugin by creating mirrored directory structure
++      for dir in "$PLUGINS_DIR"/*; do
++        if [ -d "$dir" ]; then
++          subdir_name=$(basename "$dir")
++          mkdir -p "$TEMP_DIR/$subdir_name"
++
++          # Create sorted symlinks for plugins to preserve filesystem traveral
++          # control and any internal dependecies
++          find "$dir" -maxdepth 1 -name "*.so" | sort | while read plugin; do
++            ln -sf "$plugin" "$TEMP_DIR/$subdir_name/$(basename "$plugin")"
++          done
++        fi
++      done
++
++      # Generate plugins.dat with the sorted plugin struture
++      VLC_CACHE_GEN=${
++        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then "$out" else pkgsBuildBuild.libvlc
++      }/lib/vlc/vlc-cache-gen
++
++      # created plugins.dat.new in /tmp/ to avoid nix permission error stopping it from creating the file
++      tmp_output=$(mktemp /tmp/plugins.dat.XXXX)
++      $VLC_CACHE_GEN $TEMP_DIR $tmp_output
++
++      # Replace the original Plugins.dat
++      cp $tmp_output $PLUGINS_DIR/plugins.dat
++
++      # clean up
++      rm -rd "$TEMP_DIR"
++    }
++
++    # call the function
++    generate_deterministic_plugin_dat "$out"
+   '';
+ 
+   preFixup = ''

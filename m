@@ -1,13 +1,13 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: replace `rev` with `tag`
-Date: Mon, 07 Apr 2025 08:13:33 +0000
-Message-ID: <396749.c2782400644@nixpkgs.nixlore.dev>
-In-Reply-To: <396749@nixpkgs.nixlore.dev>
-References: <396749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
+Date: Mon, 07 Apr 2025 08:15:31 +0000
+Message-ID: <396754.c2782405766@nixpkgs.nixlore.dev>
+In-Reply-To: <396754@nixpkgs.nixlore.dev>
+References: <396754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396749#issuecomment-2782400644
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#issuecomment-2782405766
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,13 +16,44 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 396749`
+Command: `nixpkgs-review pr 396754`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.colcon
+- python312Packages.colcon.dist
+- python313Packages.colcon
+- python313Packages.colcon.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 3 packages built:
+  :white_check_mark: 4 packages built:
 
-- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
-- tests.haskell.cabalSdist.localHasNoDirectReference
-- tests.testers.runCommand.bork
+- python312Packages.colcon
+- python312Packages.colcon.dist
+- python313Packages.colcon
+- python313Packages.colcon.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.colcon
+- python312Packages.colcon.dist
+- python313Packages.colcon
+- python313Packages.colcon.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.colcon
+- python312Packages.colcon.dist
+- python313Packages.colcon
+- python313Packages.colcon.dist

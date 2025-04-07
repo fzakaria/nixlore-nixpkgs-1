@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ian-h-chamberlain" <ian-h-chamberlain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xcbuild: replace use of system touch binary
-Date: Mon, 07 Apr 2025 13:41:18 +0000
-Message-ID: <392266.merged.1744033278@nixpkgs.nixlore.dev>
-In-Reply-To: <392266@nixpkgs.nixlore.dev>
-References: <392266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] azahar: refactor
+Date: Mon, 07 Apr 2025 18:15:55 +0000
+Message-ID: <392398.rc2031764926@nixpkgs.nixlore.dev>
+In-Reply-To: <392398.rc2030261595@nixpkgs.nixlore.dev>
+References: <392398@nixpkgs.nixlore.dev> <392398.rc2030261595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392266
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392398#discussion_r2031764926
+X-GitHub-Login: ian-h-chamberlain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d6f4c241d6133e8ece8ee662ecc68d3fe7de5634.
+> diff --git a/pkgs/by-name/az/azahar/package.nix b/pkgs/by-name/az/azahar/package.nix
+> @@ -143,42 +141,24 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -      (cmakeBool "USE_SYSTEM_LIBS" true)
+> -      (cmakeBool "DISABLE_SYSTEM_DYNARMIC" true)
+> -      (cmakeBool "DISABLE_SYSTEM_GLSLANG" true)
+> -      (cmakeBool "DISABLE_SYSTEM_LODEPNG" true)
+> -      (cmakeBool "DISABLE_SYSTEM_VMA" true)
+> -      (cmakeBool "DISABLE_SYSTEM_XBYAK" true)
+> -      (cmakeBool "ENABLE_QT" enableQt)
+> -      (cmakeBool "ENABLE_SDL2_FRONTEND" enableSdl2Frontend)
+
+Thanks for the quick fix!

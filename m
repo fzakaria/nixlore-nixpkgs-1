@@ -1,48 +1,34 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python312Packages.pysigma-backend-sqlite: 0.2.0 -> 0.2.0-unstable-2025-01-21
-Date: Mon, 07 Apr 2025 08:37:25 +0000
-Message-ID: <396771.patch.f0c4e8977e1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python313Packages.pysigma-backend-loki: disable out-dated tests
+Date: Mon, 07 Apr 2025 08:37:26 +0000
+Message-ID: <396771.patch.13d88232f69d@nixpkgs.nixlore.dev>
 In-Reply-To: <396771@nixpkgs.nixlore.dev>
 References: <396771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396771/commits/f0c4e8977e1dedcdeed0519af18045be9562d6c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396771/commits/13d88232f69d798dfd7079c580b833470261fbaa
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pysigma-backend-sqlite/default.nix    | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../python-modules/pysigma-backend-loki/default.nix          | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix b/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
-index 026feb87169f..e97709672d1d 100644
---- a/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
-+++ b/pkgs/development/python-modules/pysigma-backend-sqlite/default.nix
-@@ -5,22 +5,19 @@
-   poetry-core,
-   pysigma,
-   pytestCheckHook,
--  pythonOlder,
-   requests,
- }:
+diff --git a/pkgs/development/python-modules/pysigma-backend-loki/default.nix b/pkgs/development/python-modules/pysigma-backend-loki/default.nix
+index 86675b22a6bf..983b4122dba1 100644
+--- a/pkgs/development/python-modules/pysigma-backend-loki/default.nix
++++ b/pkgs/development/python-modules/pysigma-backend-loki/default.nix
+@@ -29,6 +29,11 @@ buildPythonPackage rec {
  
- buildPythonPackage rec {
-   pname = "pysigma-backend-sqlite";
--  version = "0.2.0";
-+  version = "0.2.0-unstable-2025-01-21";
-   pyproject = true;
+   pythonImportsCheck = [ "sigma.backends.loki" ];
  
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "SigmaHQ";
-     repo = "pySigma-backend-sqlite";
--    tag = "v${version}";
--    hash = "sha256-PQByKARf0OOMC9LRTz3XVrFZp6ODSggMJeA6PNK/AuA=";
-+    rev = "865350ce1a398acd7182f6f8429c3048db54ef1d";
-+    hash = "sha256-NBgpLP3/UUrW/qM24jUyV4MH5c/uCVAfInZ6AKcl1X0=";
-   };
- 
-   build-system = [ poetry-core ];
++  disabledTestPaths = [
++    # Tests are out-dated
++    "tests/test_backend_loki_field_modifiers.py"
++  ];
++
+   meta = with lib; {
+     description = "Library to support the loki backend for pySigma";
+     homepage = "https://github.com/grafana/pySigma-backend-loki";

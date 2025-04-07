@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] envfs: 1.0.6 -> 1.1.0
-Date: Mon, 07 Apr 2025 16:31:40 +0000
-Message-ID: <393419.rc2031610960@nixpkgs.nixlore.dev>
-In-Reply-To: <393419.patch.e951e9f9d536@nixpkgs.nixlore.dev>
-References: <393419@nixpkgs.nixlore.dev> <393419.patch.e951e9f9d536@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 16:39:38 +0000
+Message-ID: <393419.rc2031622424@nixpkgs.nixlore.dev>
+In-Reply-To: <393419.rc2031610960@nixpkgs.nixlore.dev>
+References: <393419@nixpkgs.nixlore.dev> <393419.rc2031610960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393419#discussion_r2031610960
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393419#discussion_r2031622424
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    updateScript = nix-update-script { };
 
-Given that this PR was opened by r-ryantm, I am curious: Which additional value does adding an updateScript bring?
+I guess ryantm runs nix-update manually, when I try to update packages with the maintainers.nix script, if it doesn't have a passthru.updateScript attribute it fails.
+
+```
+nix-shell maintainers/scripts/update.nix --argstr package envfs --argstr commit true
+```

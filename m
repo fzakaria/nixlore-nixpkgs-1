@@ -1,33 +1,27 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ci/OWNERS: add lua team for lua-modules
-Date: Mon, 07 Apr 2025 14:47:21 +0000
-Message-ID: <396837.patch.0d6ce2cb8b4d@nixpkgs.nixlore.dev>
-In-Reply-To: <396837@nixpkgs.nixlore.dev>
-References: <396837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowler: override py-ocsf-models
+Date: Mon, 07 Apr 2025 14:49:31 +0000
+Message-ID: <396830.c2783609766@nixpkgs.nixlore.dev>
+In-Reply-To: <396830@nixpkgs.nixlore.dev>
+References: <396830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396837/commits/0d6ce2cb8b4d442f440cdac50ed42ec1e9c25bae
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396830#issuecomment-2783609766
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Automatically notify lua team on lua module updates.
----
- ci/OWNERS | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/ci/OWNERS b/ci/OWNERS
-index 97a2a4220afb..74309937538a 100644
---- a/ci/OWNERS
-+++ b/ci/OWNERS
-@@ -329,6 +329,9 @@ pkgs/development/python-modules/buildcatrust/ @ajs124 @lukegb @mweinelt
- # Kakoune
- /pkgs/applications/editors/kakoune     @philiptaron
- 
-+# LuaPackages
-+/pkgs/development/lua-modules         @NixOS/lua
-+
- # Neovim
- /pkgs/applications/editors/neovim      @NixOS/neovim
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396830`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- prowler
+- prowler.dist

@@ -1,47 +1,83 @@
-From: "Jdogzz" <Jdogzz@users.noreply.github.com>
+From: "flakeuser" <2792697+Jdogzz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/services.paperless: add extra files OCR
-Date: Mon, 07 Apr 2025 23:40:51 +0000
-Message-ID: <396946@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/services.paperless: add extra files OCR
+Date: Mon, 07 Apr 2025 23:40:52 +0000
+Message-ID: <396946.patch.88e40e42ef19@nixpkgs.nixlore.dev>
+In-Reply-To: <396946@nixpkgs.nixlore.dev>
+References: <396946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396946
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396946/commits/88e40e42ef193e3fd76dc62b624ee8863627a53e
 X-GitHub-Login: Jdogzz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds a setting for processing extra files with OCR through tika and gotenberg for the paperless-ngx service.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This adds a setting for processing extra files with OCR through tika and
+gotenberg
 ---
+ nixos/modules/services/misc/paperless.nix | 38 +++++++++++++++++++----
+ 1 file changed, 32 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396946
-base-commit: 79a8f6199a093704aa53eea8ea22a70f1ae15c88
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index c1f35526bd9b..a9cb6f436872 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -357,6 +357,14 @@ in
+         description = "Settings to pass to the document exporter as CLI arguments.";
+       };
+     };
++
++    configureTika = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Whether to configure Tika and Gotenberg to process Office and e-mail files with OCR.
++      '';
++    };
+   };
+ 
+   config = lib.mkIf cfg.enable (
+@@ -377,12 +385,18 @@ in
+           ];
+         };
+ 
+-        services.paperless.settings = lib.mkIf cfg.database.createLocally {
+-          PAPERLESS_DBENGINE = "postgresql";
+-          PAPERLESS_DBHOST = "/run/postgresql";
+-          PAPERLESS_DBNAME = "paperless";
+-          PAPERLESS_DBUSER = "paperless";
+-        };
++        services.paperless.settings = lib.mkMerge [
++          (lib.mkIf cfg.database.createLocally {
++            PAPERLESS_DBENGINE = "postgresql";
++            PAPERLESS_DBHOST = "/run/postgresql";
++            PAPERLESS_DBNAME = "paperless";
++            PAPERLESS_DBUSER = "paperless";
++          })
++          (lib.mkIf cfg.configureTika {
++            PAPERLESS_GOTENBERG_ENABLED = true;
++            PAPERLESS_TIKA_ENABLED = true;
++          })
++        ];
+ 
+         systemd.slices.system-paperless = {
+           description = "Paperless Document Management System Slice";
+@@ -571,6 +585,18 @@ in
+             gid = config.ids.gids.paperless;
+           };
+         };
++
++        services.gotenberg = lib.mkIf cfg.configureTika {
++          enable = true;
++          # https://github.com/paperless-ngx/paperless-ngx/blob/v2.15.3/docker/compose/docker-compose.sqlite-tika.yml#L64-L69
++          chromium.disableJavascript = true;
++          extraArgs = [ "--chromium-allow-list=file:///tmp/.*" ];
++        };
++
++        services.tika = lib.mkIf cfg.configureTika {
++          enable = true;
++          enableOcr = true;
++        };
+       }
+ 
+       (lib.mkIf cfg.exporter.enable {

@@ -1,49 +1,113 @@
-From: "returntoreality" <returntoreality@users.noreply.github.com>
+From: "Linus Karl" <linus@lotz.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] indilib, indi-3rdparty: 2.1.2.1 -> 2.1.3
-Date: Mon, 07 Apr 2025 18:55:57 +0000
-Message-ID: <396890@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] indilib, indi-3rdparty: 2.1.2.1 -> 2.1.3
+Date: Mon, 07 Apr 2025 18:55:58 +0000
+Message-ID: <396890.patch.511d79aec4dd@nixpkgs.nixlore.dev>
+In-Reply-To: <396890@nixpkgs.nixlore.dev>
+References: <396890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396890/commits/511d79aec4dd658d4d78bf799b621713ee17b9f6
 X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to latest upstream
+Changelogs:
 https://github.com/indilib/indi/releases/tag/v2.1.3
 https://github.com/indilib/indi-3rdparty/releases/tag/v2.1.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/astronomy/indilib/default.nix     |  4 +--
+ .../astronomy/indilib/indi-3rdparty.nix       | 32 ++-----------------
+ 2 files changed, 5 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396890
-base-commit: 48382072d09ce1c72f2a6f716afaecd643226542
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/default.nix b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+index 405f12dc34b0..8a4ca2f65cde 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/default.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/default.nix
+@@ -21,13 +21,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "indilib";
+-  version = "2.1.2.1";
++  version = "2.1.3";
+ 
+   src = fetchFromGitHub {
+     owner = "indilib";
+     repo = "indi";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-EaLmwPyoQfdTUURKb6bBhg9kz7wSEzRdH3QQkayJDjA=";
++    hash = "sha256-Y2JmlboNU7e2Whvv6snd8Qgotr+AAkUkAd9qCORZoI0=";
+   };
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
+index fa7196b09f9f..eb1673875ddb 100644
+--- a/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
++++ b/pkgs/development/libraries/science/astronomy/indilib/indi-3rdparty.nix
+@@ -45,7 +45,7 @@ let
+     owner = "indilib";
+     repo = "indi-3rdparty";
+     rev = "v${indilib.version}";
+-    hash = "sha256-WYvinfAbMxgF5Q9iB/itQTMsVmG83lY45JriUo3kzFg=";
++    hash = "sha256-REmeIP0Cl5FfwUnL40u0dqZaJugBlLGT/Bts5j1bvgw=";
+   };
+ 
+   buildIndi3rdParty =
+@@ -121,29 +121,6 @@ let
+       }
+     );
+ 
+-  libahp-gt = buildIndi3rdParty {
+-    pname = "libahp-gt";
+-    meta = with lib; {
+-      license = licenses.unfreeRedistributable;
+-      platforms = with platforms; x86_64 ++ aarch64 ++ i686 ++ arm;
+-    };
+-  };
+-
+-  # broken: needs libdfu
+-  libahp-xc = buildIndi3rdParty {
+-    pname = "libahp-xc";
+-    buildInputs = [
+-      libusb-compat-0_1
+-      urjtag
+-      libftdi1
+-    ];
+-    meta = with lib; {
+-      license = licenses.unfreeRedistributable;
+-      broken = true;
+-      platforms = [ ];
+-    };
+-  };
+-
+   libaltaircam = buildIndi3rdParty {
+     pname = "libaltaircam";
+     meta = with lib; {
+@@ -505,13 +482,12 @@ in
+     buildInputs = [
+       cfitsio
+       indilib
+-      libahp-xc
+       libnova
+       zlib
+     ];
+     meta = {
+-      platforms = libahp-xc.meta.platforms;
+-      # libahc-xc needs libdfu, which is not packaged
++      platforms = [ ];
++      # libahc-xc not packaged
+       broken = true;
+     };
+   };
+@@ -677,11 +653,9 @@ in
+       indilib
+       gsl
+       gtest
+-      libahp-gt
+       libnova
+       zlib
+     ];
+-    meta.platforms = libahp-gt.meta.platforms;
+   };
+ 
+   indi-ffmv = buildIndi3rdParty {

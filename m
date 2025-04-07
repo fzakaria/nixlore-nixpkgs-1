@@ -1,17 +1,15 @@
-From: "haylinmoore" <haylinmoore@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sou: init at 0.2.0
-Date: Mon, 07 Apr 2025 19:13:33 +0000
-Message-ID: <395190.r2747849723@nixpkgs.nixlore.dev>
-In-Reply-To: <395190@nixpkgs.nixlore.dev>
-References: <395190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bento: 1.5.2 -> 1.6.0
+Date: Mon, 07 Apr 2025 19:21:48 +0000
+Message-ID: <395448.c2784407597@nixpkgs.nixlore.dev>
+In-Reply-To: <395448@nixpkgs.nixlore.dev>
+References: <395448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395190#pullrequestreview-2747849723
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395448#issuecomment-2784407597
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: haylinmoore <haylinmoore@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

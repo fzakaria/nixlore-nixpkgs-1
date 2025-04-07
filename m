@@ -1,19 +1,26 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/services.mysql: fix galeraCluster.clusterAddress is evaluated before assertions are checked
-Date: Mon, 07 Apr 2025 20:36:44 +0000
-Message-ID: <396893.r2748053204@nixpkgs.nixlore.dev>
-In-Reply-To: <396893@nixpkgs.nixlore.dev>
-References: <396893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [24.11] gclient2nix: init, do not depend on nixpkgs path
+Date: Mon, 07 Apr 2025 20:36:53 +0000
+Message-ID: <396801.c2784568895@nixpkgs.nixlore.dev>
+In-Reply-To: <396801@nixpkgs.nixlore.dev>
+References: <396801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396893#pullrequestreview-2748053204
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396801#issuecomment-2784568895
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Seems sensible
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>
+Command: `nixpkgs-review pr 396801`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- electron_34

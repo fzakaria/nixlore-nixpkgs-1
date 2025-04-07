@@ -1,45 +1,116 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
-Date: Mon, 07 Apr 2025 07:39:33 +0000
-Message-ID: <396754@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] [python312Packages.]colcon: init at 0.19.0
+Date: Mon, 07 Apr 2025 07:39:34 +0000
+Message-ID: <396754.patch.a0ee269bc072@nixpkgs.nixlore.dev>
+In-Reply-To: <396754@nixpkgs.nixlore.dev>
+References: <396754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754/commits/a0ee269bc072f4fda6f874a62571d53915f66f54
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/colcon/package.nix            |  1 +
+ .../python-modules/colcon/default.nix         | 68 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 71 insertions(+)
+ create mode 100644 pkgs/by-name/co/colcon/package.nix
+ create mode 100644 pkgs/development/python-modules/colcon/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396754
-base-commit: f4b789e2098a7d33545907c91af69afe0684211b
+diff --git a/pkgs/by-name/co/colcon/package.nix b/pkgs/by-name/co/colcon/package.nix
+new file mode 100644
+index 000000000000..c88b051d468a
+--- /dev/null
++++ b/pkgs/by-name/co/colcon/package.nix
+@@ -0,0 +1 @@
++{ python3Packages }: with python3Packages; toPythonApplication colcon
+diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
+new file mode 100644
+index 000000000000..1c6c0cc37be0
+--- /dev/null
++++ b/pkgs/development/python-modules/colcon/default.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  # build-system
++  setuptools,
++  # dependencies
++  distlib,
++  empy,
++  packaging,
++  python-dateutil,
++  pyyaml,
++  # tests
++  pytestCheckHook,
++  pytest-cov-stub,
++  pytest-repeat,
++  pytest-rerunfailures,
++}:
++buildPythonPackage rec {
++  pname = "colcon-core";
++  version = "0.19.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "colcon";
++    repo = "colcon-core";
++    tag = version;
++    hash = "sha256-R/TVHPT305PwaVSisP0TtbgjCFBwCZkXOAgkYhCKpyY=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    empy
++    distlib
++    packaging
++    python-dateutil
++    pyyaml
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++    pytest-repeat
++    pytest-rerunfailures
++  ];
++
++  disabledTestPaths = [
++    # Skip the linter and spell check tests that require additional dependencies
++    "test/test_flake8.py"
++    "test/test_spell_check.py"
++  ];
++
++  pythonImportsCheck = [ "colcon_core" ];
++
++  pythonRemoveDeps = [
++    # We use pytest-cov-stub instead (and it is not a runtime dependency anyways)
++    "pytest-cov"
++  ];
++
++  meta = {
++    description = "Command line tool to build sets of software packages";
++    homepage = "https://github.com/colcon/colcon-core";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ guelakais ];
++    mainProgram = "colcon";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 442976c40a3b..7f725c55c9c1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2649,6 +2649,8 @@ self: super: with self; {
+ 
+   colbert-ai = callPackage ../development/python-modules/colbert-ai { };
+ 
++  colcon = callPackage ../development/python-modules/colcon { };
++
+   collections-extended = callPackage ../development/python-modules/collections-extended { };
+ 
+   collidoscope = callPackage ../development/python-modules/collidoscope { };

@@ -1,21 +1,56 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/misc/nixpkgs add setting nixpkgs.config.allowUnfreePackages = ["list" "of" "packages"]
-Date: Mon, 07 Apr 2025 18:37:12 +0000
-Message-ID: <396595.c2784229713@nixpkgs.nixlore.dev>
-In-Reply-To: <396595@nixpkgs.nixlore.dev>
-References: <396595@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tpnote_1.25.6_=E2=86=92_1.25.7?=
+Date: Mon, 07 Apr 2025 18:39:09 +0000
+Message-ID: <396881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396595#issuecomment-2784229713
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396881
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I would appreciate some guidance on how to reproduce / avoid this.
+### Nixpkgs version
 
-Looking at [generic/check-meta.nix#126](https://github.com/NixOS/nixpkgs/blob/33873b2392e066bea63a2fcf0c882fc487553868/pkgs/stdenv/generic/check-meta.nix#L126) it looks like the safest way to solve this would be to enhance that code to change the fallback function to look into `nixpkgs.config.allowUnfreePackages` by default, and not have a type for that thing at all, but just some configuration.
+- Unstable (25.05)
 
-The whole thing is constructed in this strange way, which makes me think that there may be a rationale behind this? Perhaps something like that one can share the `nixpkgs.config` variable safely with a new instance of nixpkgs when importing it?
+### Package name
 
-I have to admit that I don't really understand why this is built like this. :/
+tpnote
+
+### Upstream version
+
+1.25.7
+
+### Nixpkgs version
+
+1.25.6
+
+### Changelog
+
+https://github.com/getreu/tp-note/releases
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/396881

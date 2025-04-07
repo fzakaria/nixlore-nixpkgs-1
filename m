@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "beviu" <beviu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pico-sdk: 2.1.0 -> 2.1.1
-Date: Mon, 07 Apr 2025 04:59:47 +0000
-Message-ID: <394142.c2782020430@nixpkgs.nixlore.dev>
-In-Reply-To: <394142@nixpkgs.nixlore.dev>
-References: <394142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ssh: add /etc/ssh/ssh_known_hosts2 to GlobalKnownHostsFile
+Date: Mon, 07 Apr 2025 10:13:48 +0000
+Message-ID: <394191.c2782811599@nixpkgs.nixlore.dev>
+In-Reply-To: <394191@nixpkgs.nixlore.dev>
+References: <394191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394142#issuecomment-2782020430
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394191#issuecomment-2782811599
+X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5360
+Oh no, there was already discussion there that I missed: https://github.com/NixOS/nixpkgs/pull/146939#issuecomment-975541354 and there was commit 98c3d190b2bc732a211fb417a73b3cad7a33c83a that explicitely removed this path. Sorry! I still think it would be helpful to add an option to add a `known_hosts` file outside of the store though, but maybe not with this path.

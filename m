@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "azmeuk" <azmeuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmitry: fix build on gcc 14
-Date: Mon, 07 Apr 2025 11:03:35 +0000
-Message-ID: <395854.merged.1744023815@nixpkgs.nixlore.dev>
-In-Reply-To: <395854@nixpkgs.nixlore.dev>
-References: <395854@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.authlib: 1.5.1 -> 1.5.2
+Date: Mon, 07 Apr 2025 11:13:50 +0000
+Message-ID: <395671.c2782963459@nixpkgs.nixlore.dev>
+In-Reply-To: <395671@nixpkgs.nixlore.dev>
+References: <395671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395854
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395671#issuecomment-2782963459
+X-GitHub-Login: azmeuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e50dd97a7f0e76aa2399bf99efd7ba274cecd8d2.
+This should be fixed with Canaille 0.0.72

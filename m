@@ -1,15 +1,27 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tauon: 7.9.0 -> 8.0.0
-Date: Mon, 07 Apr 2025 14:00:02 +0000
-Message-ID: <396827.c2783445697@nixpkgs.nixlore.dev>
-In-Reply-To: <396827@nixpkgs.nixlore.dev>
-References: <396827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xivlauncher: init module, add gamemode support
+Date: Mon, 07 Apr 2025 14:09:02 +0000
+Message-ID: <396815.rc2031334410@nixpkgs.nixlore.dev>
+In-Reply-To: <396815.patch.b5b1c6d6c93f@nixpkgs.nixlore.dev>
+References: <396815@nixpkgs.nixlore.dev> <396815.patch.b5b1c6d6c93f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396827#issuecomment-2783445697
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396815#discussion_r2031334410
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah pysdl3 is not an optional dependency, we're just going to have to wait until that is packaged.
+> diff --git a/nixos/modules/programs/xivlauncher.nix b/nixos/modules/programs/xivlauncher.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    environment.systemPackages = [ (pkgs.xivlauncher.override { useGameMode = cfg.enableGameMode; }) ];
+> +  };
+> +
+> +  meta.maintainers = with lib.maintainers; [ drakon64 ];
+
+@sersorrel @witchof0x20 If this module is of interest to you as the package maintainers, would you also want to be added as module maintainers?

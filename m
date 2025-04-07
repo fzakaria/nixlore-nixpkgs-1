@@ -1,45 +1,115 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] treewide: remove unneeded string interpolation
-Date: Mon, 07 Apr 2025 06:09:39 +0000
-Message-ID: <396740@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] treewide: remove unneeded string interpolation
+Date: Mon, 07 Apr 2025 06:09:40 +0000
+Message-ID: <396740.patch.f92efd3183e7@nixpkgs.nixlore.dev>
+In-Reply-To: <396740@nixpkgs.nixlore.dev>
+References: <396740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396740
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396740/commits/f92efd3183e71e94296ec88ed79c5389511c1370
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cp/cppad/package.nix                         | 2 +-
+ pkgs/by-name/go/go-ecoflow-exporter/package.nix           | 2 +-
+ pkgs/by-name/ow/owntone/package.nix                       | 2 +-
+ pkgs/by-name/ru/rustdesk/package.nix                      | 2 +-
+ pkgs/by-name/si/siril/package.nix                         | 2 +-
+ pkgs/development/php-packages/php-codesniffer/default.nix | 2 +-
+ pkgs/servers/sql/postgresql/ext/postgis.nix               | 2 +-
+ 7 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396740
-base-commit: 54424123fee1b5aeb881b779116ecda24f8db5f6
+diff --git a/pkgs/by-name/cp/cppad/package.nix b/pkgs/by-name/cp/cppad/package.nix
+index 5d6a9830c9b3..ed8b57071380 100644
+--- a/pkgs/by-name/cp/cppad/package.nix
++++ b/pkgs/by-name/cp/cppad/package.nix
+@@ -13,7 +13,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "coin-or";
+     repo = "CppAD";
+-    tag = "${finalAttrs.version}";
++    tag = finalAttrs.version;
+     hash = "sha256-rAKD/PAjepDchvrJp7iLYw5doNq8Af1oVh61gfMcNYI=";
+   };
+ 
+diff --git a/pkgs/by-name/go/go-ecoflow-exporter/package.nix b/pkgs/by-name/go/go-ecoflow-exporter/package.nix
+index 79a36efa67b1..6ba9adfd6de1 100644
+--- a/pkgs/by-name/go/go-ecoflow-exporter/package.nix
++++ b/pkgs/by-name/go/go-ecoflow-exporter/package.nix
+@@ -12,7 +12,7 @@ buildGoModule (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "tess1o";
+     repo = "go-ecoflow-exporter";
+-    tag = "${finalAttrs.version}";
++    tag = finalAttrs.version;
+     hash = "sha256-VCzMItYgnuDXDYdrk/ojzqUE2Fjr7KWGNnLhoQ+ZPYs=";
+   };
+ 
+diff --git a/pkgs/by-name/ow/owntone/package.nix b/pkgs/by-name/ow/owntone/package.nix
+index 4fcfb8cd2616..e6460bdcb471 100644
+--- a/pkgs/by-name/ow/owntone/package.nix
++++ b/pkgs/by-name/ow/owntone/package.nix
+@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "owntone";
+     repo = "owntone-server";
+-    tag = "${finalAttrs.version}";
++    tag = finalAttrs.version;
+     hash = "sha256-Mj3G1+Hwa/zl0AM4SO6TcB4W3WJkpIDzrSPEFx0vaEk=";
+   };
+ 
+diff --git a/pkgs/by-name/ru/rustdesk/package.nix b/pkgs/by-name/ru/rustdesk/package.nix
+index fcb851e8748b..67e4eaf6a680 100644
+--- a/pkgs/by-name/ru/rustdesk/package.nix
++++ b/pkgs/by-name/ru/rustdesk/package.nix
+@@ -42,7 +42,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "rustdesk";
+     repo = "rustdesk";
+-    tag = "${finalAttrs.version}";
++    tag = finalAttrs.version;
+     fetchSubmodules = true;
+     hash = "sha256-m1bFljZL8vNaugepVs8u1EWNpDLtxgSSZqKGQmgrmsA=";
+   };
+diff --git a/pkgs/by-name/si/siril/package.nix b/pkgs/by-name/si/siril/package.nix
+index 4bb192410135..551ae7542570 100644
+--- a/pkgs/by-name/si/siril/package.nix
++++ b/pkgs/by-name/si/siril/package.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitLab {
+     owner = "free-astro";
+     repo = "siril";
+-    tag = "${finalAttrs.version}";
++    tag = finalAttrs.version;
+     hash = "sha256-pSJp4Oj8x4pKuwPSaSyGbyGfpnanoWBxAdXtzGTP7uA=";
+   };
+ 
+diff --git a/pkgs/development/php-packages/php-codesniffer/default.nix b/pkgs/development/php-packages/php-codesniffer/default.nix
+index 3da3c55795e7..fe010ef8d790 100644
+--- a/pkgs/development/php-packages/php-codesniffer/default.nix
++++ b/pkgs/development/php-packages/php-codesniffer/default.nix
+@@ -11,7 +11,7 @@ php.buildComposerProject2 (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "PHPCSStandards";
+     repo = "PHP_CodeSniffer";
+-    tag = "${finalAttrs.version}";
++    tag = finalAttrs.version;
+     hash = "sha256-wlI/ylBeSkeg96sDwvDV9EedSLILFqsl96yWIOFtDQo=";
+   };
+ 
+diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+index ceeebabe76d7..baae90bfa48a 100644
+--- a/pkgs/servers/sql/postgresql/ext/postgis.nix
++++ b/pkgs/servers/sql/postgresql/ext/postgis.nix
+@@ -46,7 +46,7 @@ postgresqlBuildExtension (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "postgis";
+     repo = "postgis";
+-    tag = "${finalAttrs.version}";
++    tag = finalAttrs.version;
+     hash = "sha256-1kOLtG6AMavbWQ1lHG2ABuvIcyTYhgcbjuVmqMR4X+g=";
+   };
+ 

@@ -1,15 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Green-Sky" <Green-Sky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] turbovnc: 3.1.3 -> 3.1.4
-Date: Sun, 06 Apr 2025 20:25:37 +0000
-Message-ID: <384371.merged.1743971137@nixpkgs.nixlore.dev>
-In-Reply-To: <384371@nixpkgs.nixlore.dev>
-References: <384371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sdl3-image: init at 3.2.4
+Date: Mon, 07 Apr 2025 21:00:34 +0000
+Message-ID: <384531.c2784617128@nixpkgs.nixlore.dev>
+In-Reply-To: <384531@nixpkgs.nixlore.dev>
+References: <384531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384371
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384531#issuecomment-2784617128
+X-GitHub-Login: Green-Sky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9be63664606ae5328c65cb5958d135653e1812a8.
+Is this going to get backported?
+
+BTW, sdl image falls back to using STB image for png and jpeg, when the lib are not provided, which is a security nightmare. So I suggest providing those and explicitly disabling stb `-DSDLIMAGE_BACKEND_STB=OFF` .
+
+Also jxl would be nice. :)

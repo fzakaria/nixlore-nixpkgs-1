@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jljox" <jljox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests: init cosmic modules
-Date: Mon, 07 Apr 2025 04:56:33 +0000
-Message-ID: <396506.c2782016888@nixpkgs.nixlore.dev>
-In-Reply-To: <396506@nixpkgs.nixlore.dev>
-References: <396506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upbound-main: 0.39.0-0.rc.0.249.g7b07f31c -> 0.39.0-0.rc.0.301.gaa3d1f39
+Date: Mon, 07 Apr 2025 04:58:06 +0000
+Message-ID: <396552.c2782018593@nixpkgs.nixlore.dev>
+In-Reply-To: <396552@nixpkgs.nixlore.dev>
+References: <396552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506#issuecomment-2782016888
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396552#issuecomment-2782018593
+X-GitHub-Login: jljox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://logs.ofborg.org/?key=nixos/nixpkgs.396506&attempt_id=ffb5dfd1-0f5a-41aa-b80c-efcebdf17310
-
-Test on aarch64-linux fails.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,96 +1,47 @@
-From: "commiterate" <111539270+commiterate@users.noreply.github.com>
+From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-runner: 17.2.0 -> 17.10.1
-Date: Mon, 07 Apr 2025 23:17:59 +0000
-Message-ID: <396939.patch.9267af0cc66f@nixpkgs.nixlore.dev>
-In-Reply-To: <396939@nixpkgs.nixlore.dev>
-References: <396939@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/openvpn3: fix netcfg.systemd_resolved option
+Date: Mon, 07 Apr 2025 23:21:02 +0000
+Message-ID: <396940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396939/commits/9267af0cc66f296cb5b7a52d93150d2923eb1050
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396940
+X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab-runner/package.nix | 37 +++++++++++++++--------
- 1 file changed, 24 insertions(+), 13 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
-index bbf6b3592832..30f90db82be6 100644
---- a/pkgs/by-name/gi/gitlab-runner/package.nix
-+++ b/pkgs/by-name/gi/gitlab-runner/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "gitlab-runner";
--  version = "17.2.0";
-+  version = "17.10.1";
- 
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-runner";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-a2Igy4DS3fYTvPW1vvDrH/DjMQ4lG9cm/P3mFr+y9s4=";
-+    hash = "sha256-pLmDWZHxd9dNhmbcHJRBxPuY0IpcJoXz/fOJeP1lVlA=";
-   };
- 
--  vendorHash = "sha256-1MwHss76apA9KoFhEU6lYiUACrPMGYzjhds6nTyNuJI=";
-+  vendorHash = "sha256-1NteDxcGjsC0kT/9u7BT065EN/rBhaNznegdPHZUKxo=";
- 
-   # For patchShebangs
-   nativeBuildInputs = [ bash ];
-@@ -33,32 +33,43 @@ buildGoModule (finalAttrs: {
-     ''
-       # Remove some tests that can't work during a nix build
- 
--      # Requires to run in a git repo
-+      # Needs the build directory to be a git repo
-       sed -i "s/func TestCacheArchiverAddingUntrackedFiles/func OFF_TestCacheArchiverAddingUntrackedFiles/" commands/helpers/file_archiver_test.go
-       sed -i "s/func TestCacheArchiverAddingUntrackedUnicodeFiles/func OFF_TestCacheArchiverAddingUntrackedUnicodeFiles/" commands/helpers/file_archiver_test.go
-+      rm shells/abstract_test.go
- 
-       # No writable developer environment
--      rm common/build_test.go
-       rm common/build_settings_test.go
-+      rm common/build_test.go
-       rm executors/custom/custom_test.go
- 
--      # No docker during build
--      rm executors/docker/terminal_test.go
-+      # No Docker during build
-       rm executors/docker/docker_test.go
--      rm helpers/docker/auth/auth_test.go
-       rm executors/docker/services_test.go
-+      rm executors/docker/terminal_test.go
-+      rm helpers/docker/auth/auth_test.go
-+
-+      # No Kubernetes during build
-+      rm executors/kubernetes/feature_test.go
-+      rm executors/kubernetes/kubernetes_test.go
-+      rm executors/kubernetes/overwrites_test.go
-     ''
-     + lib.optionalString stdenv.buildPlatform.isDarwin ''
-+      # Invalid bind arguments break Unix socket tests
-+      sed -i "s/func TestRunnerWrapperCommand_createListener/func OFF_TestRunnerWrapperCommand_createListener/" commands/wrapper_test.go
-+
-       # No keychain access during build breaks X.509 certificate tests
--      rm helpers/certificate/x509_test.go
--      rm network/client_test.go
-+      sed -i "s/func TestCertificate/func OFF_TestCertificate/" helpers/certificate/x509_test.go
-+      sed -i "s/func TestClientInvalidSSL/func OFF_TestClientInvalidSSL/" network/client_test.go
-     '';
- 
-   excludedPackages = [
--    # CI helper script for pushing images to Docker and ECR registries
-+    # Nested dependency Go module, used with go.mod replace directive
-     #
--    # https://gitlab.com/gitlab-org/gitlab-runner/-/merge_requests/4139
--    "./scripts/sync-docker-images"
-+    # https://gitlab.com/gitlab-org/gitlab-runner/-/commit/57ea9df5d8a8deb78c8d1972930bbeaa80d05e78
-+    "./helpers/runner_wrapper/api"
-+    # Helper scripts for upstream Make targets, not intended for downstream consumers
-+    "./scripts"
-   ];
- 
-   ldflags =
+This should fix #385620
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396940
+base-commit: 80e231dbf3fa2a7b846fa8484f3d8668ffacf57b

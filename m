@@ -1,15 +1,29 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versatiles: 0.15.3 -> 0.15.4
-Date: Mon, 07 Apr 2025 20:24:52 +0000
-Message-ID: <396774.c2784541447@nixpkgs.nixlore.dev>
-In-Reply-To: <396774@nixpkgs.nixlore.dev>
-References: <396774@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bevy_skein: init at 0.1.4
+Date: Mon, 07 Apr 2025 20:25:31 +0000
+Message-ID: <396769.rc2031958551@nixpkgs.nixlore.dev>
+In-Reply-To: <396769.patch.5ae916e2045d@nixpkgs.nixlore.dev>
+References: <396769@nixpkgs.nixlore.dev> <396769.patch.5ae916e2045d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396774#issuecomment-2784541447
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396769#discussion_r2031958551
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+> diff --git a/pkgs/by-name/be/bevy_skein/package.nix b/pkgs/by-name/be/bevy_skein/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  pkg-config,
+> +  openssl,
+> +  stdenv,
+> +  darwin,
+> +  alsa-lib,
+> +  udev,
+> +}:
+> +rustPlatform.buildRustPackage rec {
+
+```suggestion
+rustPlatform.buildRustPackage (finalAttrs: {
+```

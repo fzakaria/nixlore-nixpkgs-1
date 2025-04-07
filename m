@@ -1,21 +1,33 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixosTests: init cosmic modules
-Date: Mon, 07 Apr 2025 06:20:25 +0000
-Message-ID: <396506.c2782143567@nixpkgs.nixlore.dev>
-In-Reply-To: <396506@nixpkgs.nixlore.dev>
-References: <396506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/selinux: init
+Date: Mon, 07 Apr 2025 06:22:56 +0000
+Message-ID: <396177.rc2030526307@nixpkgs.nixlore.dev>
+In-Reply-To: <396177.rc2030513160@nixpkgs.nixlore.dev>
+References: <396177@nixpkgs.nixlore.dev> <396177.rc2030513160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506#issuecomment-2782143567
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#discussion_r2030526307
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests built fine on `x86_64-linux` but are either hanging or failing on `aarch64-linux`.
+> diff --git a/nixos/modules/security/selinux.nix b/nixos/modules/security/selinux.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +{
+> +  meta.maintainers = with lib.maintainers; [
+> +    RossComputerGuy
+> +  ];
+> +
+> +  options.security.selinux = {
+> +    enable = lib.mkEnableOption "SELinux";
+> +    policy = lib.mkOption {
 
-Here is a first failure log (`autologin-noxwayland`): https://paste.glepage.com/raw/sloth-wolf-pig
+> Should this be `policies`? I imagine people will want to load multiple policies, e.g. refpolicy + mdatp's hardening policies.
 
-cc @RossComputerGuy for your knowledge about Cosmic+NixOS+`aarch64-linux`
+Afaik, no. `SELINUXTYPE` can only load 1 policy which gets pulled in via this option.
 
-EDIT: I have just realized that they are actually marked as broken on this platform.
+> Should the type be a list of paths, or an attrset of paths to more easily name the policies being loaded?
+
+If we were to somehow get SELinux to get multiple policies loaded in at once, it would have to be a list.

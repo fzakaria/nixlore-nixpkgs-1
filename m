@@ -1,34 +1,34 @@
 From: "Adam Chance" <6444703+drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add drakon64
-Date: Mon, 07 Apr 2025 16:44:35 +0000
-Message-ID: <396859.patch.d8a3108b2298@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cosmic-settings-daemon: add drakon64 to maintainers
+Date: Mon, 07 Apr 2025 16:44:36 +0000
+Message-ID: <396859.patch.dba44cb86fbb@nixpkgs.nixlore.dev>
 In-Reply-To: <396859@nixpkgs.nixlore.dev>
 References: <396859@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396859/commits/d8a3108b22988142eb1eeeafeb39bb1beb833272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396859/commits/dba44cb86fbb5f45ff91a36575817037943cc9ca
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/co/cosmic-settings-daemon/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 88c7136059d3..d5ac699d5aab 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -6444,6 +6444,11 @@
-     github = "DrakeTDL";
-     githubId = 22124013;
+diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
+index 48345bac9841..e63ca30c9c2c 100644
+--- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
++++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
+@@ -43,7 +43,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Settings Daemon for the COSMIC Desktop Environment";
+     mainProgram = "cosmic-settings-daemon";
+     license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ nyabinary ];
++    maintainers = with maintainers; [
++      nyabinary
++      drakon64
++    ];
+     platforms = platforms.linux;
    };
-+  drakon64 = {
-+    name = "Adam Chance";
-+    email = "nixpkgs@drakon.cloud";
-+    githubId = 6444703;
-+  };
-   dramaturg = {
-     email = "seb@ds.ag";
-     github = "dramaturg";
+ })

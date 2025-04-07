@@ -1,37 +1,53 @@
-From: "Stefan Frijters" <sfrijters@gmail.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.desktop-notifier: remove 'with lib'
-Date: Mon, 07 Apr 2025 08:00:42 +0000
-Message-ID: <396758.patch.d237ce6d0ca8@nixpkgs.nixlore.dev>
-In-Reply-To: <396758@nixpkgs.nixlore.dev>
-References: <396758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rabbitmqadmin-ng: 0.29.0 -> 2.0.0
+Date: Mon, 07 Apr 2025 08:01:06 +0000
+Message-ID: <396693.c2782367006@nixpkgs.nixlore.dev>
+In-Reply-To: <396693@nixpkgs.nixlore.dev>
+References: <396693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396758/commits/d237ce6d0ca8f6bc0906b32c3b715a488f52ea65
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396693#issuecomment-2782367006
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/desktop-notifier/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/desktop-notifier/default.nix b/pkgs/development/python-modules/desktop-notifier/default.nix
-index b820afbbd28d..b67c6d621376 100644
---- a/pkgs/development/python-modules/desktop-notifier/default.nix
-+++ b/pkgs/development/python-modules/desktop-notifier/default.nix
-@@ -42,11 +42,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "desktop_notifier" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python library for cross-platform desktop notifications";
-     homepage = "https://github.com/samschott/desktop-notifier";
-     changelog = "https://github.com/samschott/desktop-notifier/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ sfrijters ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sfrijters ];
-   };
- }
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 396693`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14303694041
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gclient2nix
+- rabbitmqadmin-ng
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gclient2nix
+- rabbitmqadmin-ng
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gclient2nix
+- rabbitmqadmin-ng
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- gclient2nix
+- rabbitmqadmin-ng

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "b0lle" <b0lle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] libdigidocpp: 4.0.0 -> 4.1.0
-Date: Mon, 07 Apr 2025 23:39:23 +0000
-Message-ID: <396943.patch.bcb4ba7cbe3d@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_084/100]_[release-24.11]_Full_treewide_Nix_format_and_en?= =?utf-8?q?forcement_[skip_treewi=E2=80=A6?=
+Date: Mon, 07 Apr 2025 23:39:24 +0000
+Message-ID: <396943.patch.8e03b4396b59@nixpkgs.nixlore.dev>
 In-Reply-To: <396943@nixpkgs.nixlore.dev>
 References: <396943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/bcb4ba7cbe3d9a18020946338882a564fbd3326c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/8e03b4396b595802564f8ea362dc5f30652a27c9
 X-GitHub-Login: b0lle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 329bbc7aeece310d893549efb2ad525f574c8240)
----
- pkgs/by-name/li/libdigidocpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/li/libdigidocpp/package.nix b/pkgs/by-name/li/libdigidocpp/package.nix
-index 3fc8389bc35d..2a1c015910a4 100644
---- a/pkgs/by-name/li/libdigidocpp/package.nix
-+++ b/pkgs/by-name/li/libdigidocpp/package.nix
-@@ -18,12 +18,12 @@
- }:
- 
- stdenv.mkDerivation rec {
--  version = "4.0.0";
-+  version = "4.1.0";
-   pname = "libdigidocpp";
- 
-   src = fetchurl {
-     url = "https://github.com/open-eid/libdigidocpp/releases/download/v${version}/libdigidocpp-${version}.tar.gz";
--    hash = "sha256-0G7cjJEgLJ24SwHRznKJ18cRY0m50lr6HXstfbYq9f8=";
-+    hash = "sha256-lY7UVAhdWadLUKR21ezUfWc1Xdv/MWhfI/by4btcvr8=";
-   };
- 
-   nativeBuildInputs = [
+[nixlore: commit 8e03b4396b595802564f8ea362dc5f30652a27c9 is a merge and has no patch of its own.]

@@ -1,53 +1,15 @@
-From: "petrzjunior" <petrzjunior@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscap: 1.4.1 -> 1.4.2
-Date: Mon, 07 Apr 2025 08:17:15 +0000
-Message-ID: <396699.c2782410517@nixpkgs.nixlore.dev>
-In-Reply-To: <396699@nixpkgs.nixlore.dev>
-References: <396699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
+Date: Mon, 07 Apr 2025 08:20:41 +0000
+Message-ID: <396754.c2782421087@nixpkgs.nixlore.dev>
+In-Reply-To: <396754@nixpkgs.nixlore.dev>
+References: <396754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396699#issuecomment-2782410517
-X-GitHub-Login: petrzjunior
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#issuecomment-2782421087
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 396699`
-
-Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14303688407
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gclient2nix
-- openscap
-- scap-security-guide
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- gclient2nix
-- openscap
-- scap-security-guide
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gclient2nix
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- gclient2nix
+To be honest, I'm not sure. Colcon isn't just a Python library I built against Python 312. It's a command line tool. Since I've only tested the command-line tool part, I don't know if you can import it.

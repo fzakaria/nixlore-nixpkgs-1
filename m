@@ -1,38 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "edgar-vincent" <edgar-vincent@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mpls: 0.13.2 -> 0.13.3
-Date: Mon, 07 Apr 2025 12:10:49 +0000
-Message-ID: <396813.patch.4a5fb133e3a4@nixpkgs.nixlore.dev>
-In-Reply-To: <396813@nixpkgs.nixlore.dev>
-References: <396813@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_tauon_7.9.0_=E2=86=92_8.0.0?=
+Date: Mon, 07 Apr 2025 12:13:43 +0000
+Message-ID: <396814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396813/commits/4a5fb133e3a4b3f4c827160bf4fd39129dda5a83
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396814
+X-GitHub-Login: edgar-vincent
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mp/mpls/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/mp/mpls/package.nix b/pkgs/by-name/mp/mpls/package.nix
-index 1dbc8f69ab0b..ff9a67cc6be2 100644
---- a/pkgs/by-name/mp/mpls/package.nix
-+++ b/pkgs/by-name/mp/mpls/package.nix
-@@ -7,13 +7,13 @@
- }:
- buildGoModule rec {
-   pname = "mpls";
--  version = "0.13.2";
-+  version = "0.13.3";
- 
-   src = fetchFromGitHub {
-     owner = "mhersson";
-     repo = "mpls";
-     tag = "v${version}";
--    hash = "sha256-jcSi/ZdHP9kJRUaMkQdS6BuScp2GM4+iNGIoclYMljI=";
-+    hash = "sha256-sr0NZGQoaJw8LYJy13iNNos06KDHXNPbYSw3UAHi6eg=";
-   };
- 
-   vendorHash = "sha256-xILlYrwcnMWAPACeELwVKGUBIK9QbrUSR03xVmNXsnE=";
+- Unstable (25.05)
+
+### Package name
+
+tauon
+
+### Upstream version
+
+8.0.0
+
+### Nixpkgs version
+
+7.9.0
+
+### Changelog
+
+https://github.com/Taiko2k/Tauon/releases/tag/v8.0.0
+
+### Notify maintainers
+
+@jansol Thanks!
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/396814

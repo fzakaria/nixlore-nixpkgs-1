@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] versatiles: 0.15.3 -> 0.15.4
-Date: Mon, 07 Apr 2025 22:13:22 +0000
-Message-ID: <396774.r2748232845@nixpkgs.nixlore.dev>
+Date: Mon, 07 Apr 2025 22:13:26 +0000
+Message-ID: <396774.merged.1744064006@nixpkgs.nixlore.dev>
 In-Reply-To: <396774@nixpkgs.nixlore.dev>
 References: <396774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396774#pullrequestreview-2748232845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396774
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as d6c911d84c0cdc6e1a2a35073da995957c2b90f0.

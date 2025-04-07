@@ -1,18 +1,17 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] headphones-toolbox: 0.0.5 -> 0.0.7
-Date: Mon, 07 Apr 2025 02:03:32 +0000
-Message-ID: <393404.c2781844237@nixpkgs.nixlore.dev>
-In-Reply-To: <393404@nixpkgs.nixlore.dev>
-References: <393404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] envfs: 1.0.6 -> 1.1.0
+Date: Mon, 07 Apr 2025 07:54:04 +0000
+Message-ID: <393419.c2782347560@nixpkgs.nixlore.dev>
+In-Reply-To: <393419@nixpkgs.nixlore.dev>
+References: <393419@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393404#issuecomment-2781844237
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393419#issuecomment-2782347560
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you point to nixpkgs guidelines where it instructs against `rec` or `let`?
+It's not a regression. This is the new behavior we want: https://github.com/Mic92/envfs/commit/b77d57f966a42c6eaa09cb70e161f5fea4686c99
 
-The let in is fine but the rec is useless since your already using `finalAttrs`
-https://github.com/NixOS/nixpkgs/issues/315337
+The tests need to be updated to reflect that.

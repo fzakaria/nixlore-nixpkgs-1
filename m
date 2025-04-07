@@ -1,15 +1,21 @@
-From: "twoolie" <twoolie@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/selinux: init
-Date: Mon, 07 Apr 2025 06:17:35 +0000
-Message-ID: <396177.r2745612400@nixpkgs.nixlore.dev>
-In-Reply-To: <396177@nixpkgs.nixlore.dev>
-References: <396177@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixosTests: init cosmic modules
+Date: Mon, 07 Apr 2025 06:20:25 +0000
+Message-ID: <396506.c2782143567@nixpkgs.nixlore.dev>
+In-Reply-To: <396506@nixpkgs.nixlore.dev>
+References: <396506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#pullrequestreview-2745612400
-X-GitHub-Login: twoolie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396506#issuecomment-2782143567
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I love that you're giving selinux some TLC. I hope you leave enough knobs exposed to enable extending this module in a backward-compatible way.
+Tests built fine on `x86_64-linux` but are either hanging or failing on `aarch64-linux`.
+
+Here is a first failure log (`autologin-noxwayland`): https://paste.glepage.com/raw/sloth-wolf-pig
+
+cc @RossComputerGuy for your knowledge about Cosmic+NixOS+`aarch64-linux`
+
+EDIT: I have just realized that they are actually marked as broken on this platform.

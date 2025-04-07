@@ -1,19 +1,29 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yaml-language-server: 1.15.0 -> 1.17.0 , use writableTmpDirAsHomeHook
-Date: Mon, 07 Apr 2025 18:00:08 +0000
-Message-ID: <393115.r2747649854@nixpkgs.nixlore.dev>
-In-Reply-To: <393115@nixpkgs.nixlore.dev>
-References: <393115@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] argocd: use finalAttrs pattern and testers.testVersion
+Date: Mon, 07 Apr 2025 18:01:46 +0000
+Message-ID: <393116.rc2031745157@nixpkgs.nixlore.dev>
+In-Reply-To: <393116.patch.ae452f88b586@nixpkgs.nixlore.dev>
+References: <393116@nixpkgs.nixlore.dev> <393116.patch.ae452f88b586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393115#pullrequestreview-2747649854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393116#discussion_r2031745157
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ar/argocd/package.nix b/pkgs/by-name/ar/argocd/package.nix
+> @@ -31,10 +31,10 @@ buildGoModule rec {
+> [...]
+>        "-w"
+> -      "-X ${package_url}.version=${version}"
+> +      "-X ${package_url}.version=${finalAttrs.version}"
+>        "-X ${package_url}.buildDate=unknown"
+> -      "-X ${package_url}.gitCommit=${src.rev}"
+> -      "-X ${package_url}.gitTag=${src.rev}"
+> +      "-X ${package_url}.gitCommit=v${finalAttrs.version}"
+> +      "-X ${package_url}.gitTag=v${finalAttrs.version}"
 
-Needs a rebase due to merge conflict.
+I think `src.rev` was better before. Can we do `finalAttrs.src.rev` instead?
 
-Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>
+This is less error-prone if somebody changes `rev` to an unstable commit at some point, for example.

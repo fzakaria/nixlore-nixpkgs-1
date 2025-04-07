@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `lightburn`: incompatible Qt library
-Date: Mon, 07 Apr 2025 03:53:34 +0000
-Message-ID: <373062.closed.1743998014@nixpkgs.nixlore.dev>
-In-Reply-To: <373062@nixpkgs.nixlore.dev>
-References: <373062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beatprints: init at 1.1.4
+Date: Mon, 07 Apr 2025 07:03:57 +0000
+Message-ID: <373546.c2782228093@nixpkgs.nixlore.dev>
+In-Reply-To: <373546@nixpkgs.nixlore.dev>
+References: <373546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373062
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373546#issuecomment-2782228093
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Hey! Any news for the merge ?

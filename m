@@ -1,26 +1,27 @@
-From: "rseichter" <rseichter@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stown: add nix-update-script
-Date: Mon, 07 Apr 2025 17:54:23 +0000
-Message-ID: <396866.rc2031727976@nixpkgs.nixlore.dev>
-In-Reply-To: <396866.rc2031720883@nixpkgs.nixlore.dev>
-References: <396866@nixpkgs.nixlore.dev> <396866.rc2031720883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/misc/nixpkgs add setting nixpkgs.config.allowUnfreePackages = ["list" "of" "packages"]
+Date: Mon, 07 Apr 2025 17:54:49 +0000
+Message-ID: <396595.rc2031728824@nixpkgs.nixlore.dev>
+In-Reply-To: <396595.rc2030206227@nixpkgs.nixlore.dev>
+References: <396595@nixpkgs.nixlore.dev> <396595.rc2030206227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396866#discussion_r2031727976
-X-GitHub-Login: rseichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396595#discussion_r2031728824
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stown/package.nix b/pkgs/by-name/st/stown/package.nix
-> @@ -30,8 +31,10 @@ python3Packages.buildPythonApplication {
->      versionCheckHook
->    ];
->  
-> +  passthru.updateScript = nix-update-script { };
+> diff --git a/nixos/modules/misc/nixpkgs.nix b/nixos/modules/misc/nixpkgs.nix
+> @@ -417,6 +434,11 @@ in
+>            '';
+>          }
+>        ];
 > +
->    meta = {
-> -    description = "Manage file system object mapping via symlinks. Lightweight alternative to GNU Stow";
-> +    description = "Manage file system object mapping via symlinks. Lightweight alternative to GNU Stow.";
+> +    nixpkgs.config.allowUnfreePredicate = lib.mkIf (
+> +      builtins.length config.nixpkgs.allowUnfreePackages > 0
+> +    ) (pkg: builtins.elem (lib.getName pkg) config.nixpkgs.allowUnfreePackages);
 
-Reverted to previous text.
+Is there a way to get a feel for the performance tradeoffs of these kind of changes? In procedural languages, it is quite often faster to use lists for these kind of tests - for small lists of around 8 or less items, than produce a hash and add everything to it.
+
+This of course hinges on the assumption that this is only called for the actual unfree packages that are in my closure, which should be usually be exactly as many as are in this list.

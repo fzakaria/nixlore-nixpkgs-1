@@ -1,45 +1,75 @@
-From: "dvcorreia" <dvcorreia@users.noreply.github.com>
+From: "Diogo Correia" <dv_correia@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go-xmlstruct: init at 1.10.0
-Date: Mon, 07 Apr 2025 22:10:41 +0000
-Message-ID: <396928@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go-xmlstruct: init at 1.10.0
+Date: Mon, 07 Apr 2025 22:10:42 +0000
+Message-ID: <396928.patch.6d392ea172f6@nixpkgs.nixlore.dev>
+In-Reply-To: <396928@nixpkgs.nixlore.dev>
+References: <396928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396928/commits/6d392ea172f661e109bc54ee35882c26b971b3ba
 X-GitHub-Login: dvcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/go/go-xmlstruct/package.nix | 50 ++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/go/go-xmlstruct/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396928
-base-commit: fbcf6fdd65e81780eb7fbb56ff3c2d6fc5e248cf
+diff --git a/pkgs/by-name/go/go-xmlstruct/package.nix b/pkgs/by-name/go/go-xmlstruct/package.nix
+new file mode 100644
+index 000000000000..e93841f889ec
+--- /dev/null
++++ b/pkgs/by-name/go/go-xmlstruct/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "go-xmlstruct";
++  version = "1.10.0";
++
++  src = fetchFromGitHub {
++    owner = "twpayne";
++    repo = "go-xmlstruct";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7nDxLvTu/l3bbkG/MYFWqO0KGNfVVwW9/WqvKvj0wOc=";
++  };
++
++  vendorHash = "sha256-dxnMWxcWu67FI833bFoxy+5s2ELp3gXisLiTACZRzGU=";
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    # The --help flag doesn't actually exist in goxmlstruct, causing it to return exit code 2,
++    # but this error condition is the only way to get the usage information.
++    output=$($out/bin/goxmlstruct --help 2>&1 || true)
++
++    if ! echo "$output" | grep -q "Usage of $out/bin/goxmlstruct:"; then
++      echo "Expected usage information not found in output"
++      echo "Got: $output"
++      exit 1
++    fi
++
++    runHook postInstallCheck
++  '';
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Generate Go structs from multiple XML documents";
++    mainProgram = "goxmlstruct";
++    homepage = "https://github.com/twpayne/go-xmlstruct";
++    changelog = "https://github.com/twpayne/go-xmlstruct/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dvcorreia ];
++  };
++})

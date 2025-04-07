@@ -1,38 +1,251 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] valijson: 1.0.4 -> 1.0.5
-Date: Mon, 07 Apr 2025 12:52:49 +0000
-Message-ID: <396820.patch.ce1d69715863@nixpkgs.nixlore.dev>
-In-Reply-To: <396820@nixpkgs.nixlore.dev>
-References: <396820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace `rev` with `tag`
+Date: Mon, 07 Apr 2025 13:01:29 +0000
+Message-ID: <396749.c2783262857@nixpkgs.nixlore.dev>
+In-Reply-To: <396749@nixpkgs.nixlore.dev>
+References: <396749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396820/commits/ce1d697158636642c982f244cc827c0ee8033740
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396749#issuecomment-2783262857
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/va/valijson/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/va/valijson/package.nix b/pkgs/by-name/va/valijson/package.nix
-index a558e5c410f6..56080eb000f2 100644
---- a/pkgs/by-name/va/valijson/package.nix
-+++ b/pkgs/by-name/va/valijson/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "valijson";
--  version = "1.0.4";
-+  version = "1.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "tristanpenman";
-     repo = "valijson";
-     rev = "v${version}";
--    hash = "sha256-nIXcS8PMKoo8D616uUZ+GdIbkGb3VGSlCvg7QqZtz20=";
-+    hash = "sha256-f/pYJTvtSXtAmVbKWQfcz/jGSdj7Yt2HNvlCFHx871Q=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396749`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 1 package marked as broken and skipped:
+
+- archiver
+
+  :white_check_mark: 222 packages built:
+
+- activitywatch
+- ain
+- ani-cli
+- ani-skip
+- ansible-navigator
+- ansible-navigator.dist
+- apx
+- apx-gui
+- argocd
+- argocd-autopilot
+- arsenal
+- arsenal.dist
+- aw-server-rust
+- awsls
+- awsrm
+- awsweeper
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- buildozer (buildifier, unused_deps)
+- bitrise
+- brev-cli
+- brig
+- buildah
+- buildah.man
+- buildkit
+- catcli
+- catcli.dist
+- cayley
+- chart-testing
+- circleci-cli
+- civo
+- clerk
+- cloudlens
+- cmctl
+- cntb
+- cod
+- containerlab
+- crd2pulumi
+- cri-o
+- cri-o.man
+- crun
+- dapr-cli
+- datadog-agent
+- datadog-process-agent
+- dex-oidc
+- docker-machine-kvm2
+- docker-slim
+- double-entry-generator
+- dra-cla
+- eksctl
+- erg
+- exoscale-cli
+- felix-fm
+- figurine
+- fioctl
+- fishPlugins.fzf-fish
+- fontpreview
+- fzf
+- fzf-git-sh
+- fzf-zsh
+- fzf.man
+- gambit-chess
+- gh-f
+- gh-notify
+- git-credential-gopass
+- git-smash
+- git-toolbelt
+- gnmic
+- go-passbolt-cli
+- goat-cli
+- goatcounter
+- goimports-reviser
+- gomarkdoc
+- gopass
+- gopass-hibp
+- gopass-jsonapi
+- gopass-summon-provider
+- gosec
+- gpython
+- grafana-dash-n-grab
+- granted
+- gtree
+- hci
+- hercules-ci-agent
+- holos
+- hyperledger-fabric
+- immich
+- infrastructure-agent
+- input-leap
+- input-remapper
+- input-remapper.dist
+- integresql
+- jellyfin
+- jellyfin-media-player
+- jellyfin-web
+- jj-fzf
+- jq-zsh-plugin
+- jx
+- k8sgpt
+- k9s
+- kakounePlugins.fzf-kak
+- kbst
+- kfilt
+- kns
+- krunvm
+- kube-score
+- kubectl-ktop
+- kubedog
+- kubeshark
+- license-cli
+- lightwalletd
+- lua51Packages.fzf-lua
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- lua53Packages.fzf-lua
+- lua54Packages.fzf-lua
+- luajitPackages.fzf-lua
+- lunarvim
+- mdr
+- minikube
+- minio-warp
+- mmv-go
+- mov-cli
+- mov-cli.dist
+- mtail
+- mycli
+- mycli.dist
+- navi
+- navidrome
+- nerdctl
+- netassert
+- nixpkgs-manual
+- nuv
+- opensoundmeter
+- out-of-tree
+- paretosecurity
+- patch2pr
+- pathvector
+- payme
+- pgcenter
+- pipet
+- piv-agent
+- podman
+- podman.man
+- prometheus-frr-exporter
+- prometheus-mongodb-exporter
+- prometheus-mysqld-exporter
+- prometheus-nvidia-gpu-exporter
+- prometheus-sql-exporter
+- promscale
+- protolint
+- protonmail-bridge
+- protonmail-bridge-gui
+- pulsarctl
+- pulumi-esc
+- pulumictl
+- python312Packages.iterfzf
+- python312Packages.iterfzf.dist
+- python312Packages.pyfzf
+- python312Packages.pyfzf.dist
+- spyder (python312Packages.spyder)
+- spyder.dist (python312Packages.spyder.dist)
+- python312Packages.typer-shell
+- python312Packages.typer-shell.dist
+- python313Packages.iterfzf
+- python313Packages.iterfzf.dist
+- python313Packages.pyfzf
+- python313Packages.pyfzf.dist
+- python313Packages.spyder
+- python313Packages.spyder.dist
+- python313Packages.typer-shell
+- python313Packages.typer-shell.dist
+- qbec
+- rare-regex
+- relic
+- renderizer
+- ripgrep-all
+- rqlite
+- runme
+- screego
+- shiori
+- skaffold
+- spacevim
+- spicedb
+- spicedb-zed
+- sqls
+- sway-launcher-desktop
+- symbolicator
+- sysz
+- telegraf
+- telepresence2
+- tendermint
+- termsvg
+- terraform-lsp
+- tests.haskell.cabalSdist.assumptionLocalHasDirectReference
+- tests.haskell.cabalSdist.localHasNoDirectReference
+- tests.testers.runCommand.bork
+- tf2pulumi
+- tmuxPlugins.extrakto
+- tmuxPlugins.fuzzback
+- tmuxPlugins.pass
+- tmuxPlugins.session-wizard
+- tmuxPlugins.t-smart-tmux-session-manager
+- tmuxPlugins.tmux-fzf
+- tmuxPlugins.tmux-sessionx
+- trdl-client
+- ugit
+- unipicker
+- unpoller
+- vault
+- vimPlugins.fzf-lua
+- vimPlugins.fzfWrapper
+- wal-g
+- wikiman
+- xmloscopy
+- xq-xml
+- yazi
+- ytarchive
+- ytfzf
+- zarf
+- zoxide
+- zs
+- zsh-forgit

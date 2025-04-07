@@ -1,15 +1,15 @@
-From: "tanya1866" <tanya1866@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frescobaldi: 3.3.0 -> 4.0.0
-Date: Mon, 07 Apr 2025 16:00:53 +0000
-Message-ID: <395139.c2783863609@nixpkgs.nixlore.dev>
-In-Reply-To: <395139@nixpkgs.nixlore.dev>
-References: <395139@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
+Date: Mon, 07 Apr 2025 16:23:54 +0000
+Message-ID: <395063.c2783924789@nixpkgs.nixlore.dev>
+In-Reply-To: <395063@nixpkgs.nixlore.dev>
+References: <395063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395139#issuecomment-2783863609
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2783924789
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wlcx it should work now :)
+@jtojnar Any next steps we can take?

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Phossi" <Phossi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x2t: init at 8.3.2
-Date: Fri, 04 Apr 2025 09:39:15 +0000
-Message-ID: <338794.c2778098257@nixpkgs.nixlore.dev>
-In-Reply-To: <338794@nixpkgs.nixlore.dev>
-References: <338794@nixpkgs.nixlore.dev>
+Subject: Re: autopsy : problem with sleuth kit JNI. Test Call failed, missing library being looked up in /tmp
+Date: Mon, 07 Apr 2025 14:17:23 +0000
+Message-ID: <338870.c2783501756@nixpkgs.nixlore.dev>
+In-Reply-To: <338870@nixpkgs.nixlore.dev>
+References: <338870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/338794#issuecomment-2778098257
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/338870#issuecomment-2783501756
+X-GitHub-Login: Phossi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did a minor cleanup in #395972 to fix some things I noticed while browing over the changes.
+Running `nix shell nixpkgs#autopsy nixpkgs#sleuthkit` resolved the issue for me.

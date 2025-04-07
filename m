@@ -1,41 +1,19 @@
-From: "Ethan Carter Edwards" <ethan@ethancedwards.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wavelog: 2.0.2 -> 2.0.3
-Date: Mon, 07 Apr 2025 13:40:52 +0000
-Message-ID: <396825.patch.2164a9e07e7b@nixpkgs.nixlore.dev>
-In-Reply-To: <396825@nixpkgs.nixlore.dev>
-References: <396825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: cosmic: init
+Date: Mon, 07 Apr 2025 13:41:01 +0000
+Message-ID: <396719.c2783386238@nixpkgs.nixlore.dev>
+In-Reply-To: <396719@nixpkgs.nixlore.dev>
+References: <396719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396825/commits/2164a9e07e7bed4a6302d4d31f700b200ac30c4b
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396719#issuecomment-2783386238
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wavelog/wavelog/releases/tag/2.0.3
+> Please also add @lilyinstarlight as she is the author of the original flake, with her permission of course.
+> 
+> After this PR is merged, I or some commiter will create the cosmic team.
 
-Signed-off-by: Ethan Carter Edwards <ethan@ethancedwards.com>
----
- pkgs/by-name/wa/wavelog/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/wa/wavelog/package.nix b/pkgs/by-name/wa/wavelog/package.nix
-index c58471bed6d1..b98ce582c35c 100644
---- a/pkgs/by-name/wa/wavelog/package.nix
-+++ b/pkgs/by-name/wa/wavelog/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "wavelog";
--  version = "2.0.2";
-+  version = "2.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "wavelog";
-     repo = "wavelog";
-     tag = finalAttrs.version;
--    hash = "sha256-2cIUWrDOfKiTubS8l904dd5lJsNY9+MGtV2KBTa6fFM=";
-+    hash = "sha256-eRig8W3H30qZUZEbE6pXaDX0fswNgnhi5nn+dwP+xSw=";
-   };
- 
-   installPhase = ''
+She removed herself from the nixpkgs maintainers list after one of the previous controversy in the nix ecosystem. That's the primary reason why she's maintaining the packages and modules in an out-of-tree fashion with her flake.

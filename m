@@ -1,29 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1354 -> 3.0.1355
-Date: Mon, 07 Apr 2025 16:08:53 +0000
-Message-ID: <396764.c2783885882@nixpkgs.nixlore.dev>
-In-Reply-To: <396764@nixpkgs.nixlore.dev>
-References: <396764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: 3.2.397 -> 3.2.399
+Date: Mon, 07 Apr 2025 16:09:11 +0000
+Message-ID: <396763.merged.1744042151@nixpkgs.nixlore.dev>
+In-Reply-To: <396763@nixpkgs.nixlore.dev>
+References: <396763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396764#issuecomment-2783885882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396763
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396764`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+Merged into master as b794fa3eb978971fe26e07b9e7f9c3eebea91c9a.

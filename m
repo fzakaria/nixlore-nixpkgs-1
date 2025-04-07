@@ -1,41 +1,36 @@
-From: "Emily" <vcs@emily.moe>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 055/100] vectorscan: unpin Boost
-Date: Mon, 07 Apr 2025 23:38:55 +0000
-Message-ID: <396943.patch.dc39e9f74329@nixpkgs.nixlore.dev>
+Subject: [PATCH 056/100] vectorscan: fix cross-compile
+Date: Mon, 07 Apr 2025 23:38:56 +0000
+Message-ID: <396943.patch.52f8ed7d1f1c@nixpkgs.nixlore.dev>
 In-Reply-To: <396943@nixpkgs.nixlore.dev>
 References: <396943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/dc39e9f743292b7e4c60ae1b460b1b1d00354c4d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396943/commits/52f8ed7d1f1c3226e42126c6135c5f5ea4d712e8
 X-GitHub-Login: b0lle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3462b97dbc093916db657081a69ea281a48eff75)
+(cherry picked from commit 7f338aad226d63423d512a3e79035f0837c7a07f)
 ---
- pkgs/by-name/ve/vectorscan/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ve/vectorscan/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
 diff --git a/pkgs/by-name/ve/vectorscan/package.nix b/pkgs/by-name/ve/vectorscan/package.nix
-index 8525a66e4092..860ea03f7a2d 100644
+index 860ea03f7a2d..7ac93806d006 100644
 --- a/pkgs/by-name/ve/vectorscan/package.nix
 +++ b/pkgs/by-name/ve/vectorscan/package.nix
-@@ -6,7 +6,7 @@
- , ragel
- , util-linux
- , python3
--, boost184
-+, boost
- , sqlite
- , pcre
- , enableShared ? !stdenv.hostPlatform.isStatic
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-   ] ++ lib.optional stdenv.hostPlatform.isLinux util-linux;
+@@ -23,6 +23,12 @@ stdenv.mkDerivation rec {
+     hash = "sha256-wz2oIhau/vjnri3LOyPZSCFAWg694FTLVt7+SZYEsL4=";
+   };
  
-   buildInputs = [
--    boost184
-+    boost
-     sqlite
-     pcre
-   ];
++  postPatch = ''
++    substituteInPlace cmake/build_wrapper.sh \
++      --replace-fail 'nm' '${stdenv.cc.targetPrefix}nm' \
++      --replace-fail 'objcopy' '${stdenv.cc.targetPrefix}objcopy'
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config

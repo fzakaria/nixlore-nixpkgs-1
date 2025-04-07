@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.pyghmi: init at 1.5.77
-Date: Mon, 07 Apr 2025 12:36:53 +0000
-Message-ID: <383866.merged.1744029413@nixpkgs.nixlore.dev>
-In-Reply-To: <383866@nixpkgs.nixlore.dev>
-References: <383866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksndiamonds: 4.4.03 -> 4.4.0.4
+Date: Mon, 07 Apr 2025 21:21:01 +0000
+Message-ID: <383851.c2784655589@nixpkgs.nixlore.dev>
+In-Reply-To: <383851@nixpkgs.nixlore.dev>
+References: <383851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383866
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383851#issuecomment-2784655589
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2025f72a16ec69daf221a5553e75fdcf2dacb35d.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5365

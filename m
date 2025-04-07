@@ -1,15 +1,15 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "nyanloutre" <nyanloutre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nondeterministic ordering in Python 'dist-info/RECORD' files
-Date: Mon, 07 Apr 2025 08:56:00 +0000
-Message-ID: <384708.c2782517041@nixpkgs.nixlore.dev>
-In-Reply-To: <384708@nixpkgs.nixlore.dev>
-References: <384708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] radarr: build from source
+Date: Mon, 07 Apr 2025 12:09:53 +0000
+Message-ID: <384974.c2783118719@nixpkgs.nixlore.dev>
+In-Reply-To: <384974@nixpkgs.nixlore.dev>
+References: <384974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384708#issuecomment-2782517041
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384974#issuecomment-2783118719
+X-GitHub-Login: nyanloutre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PyQt5 is taking an awfully long time to build—I started around 11 PM last night, and it's still going. I first tried building pydantic-core and gave up after 4 hours, but PyQt5 is taking even longer 😅 @raboof, is this normal?
+@tie (building from source) and @niklaskorz (apply dotnet 8 patch) as you wrote the Sonarr counterparts of this PR, what are your thoughts about this ?

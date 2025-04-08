@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkg: 2.0.6 -> 2.1.0
-Date: Tue, 08 Apr 2025 16:05:32 +0000
-Message-ID: <397035.c2786952047@nixpkgs.nixlore.dev>
-In-Reply-To: <397035@nixpkgs.nixlore.dev>
-References: <397035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] clpeak: 1.1.0 -> 1.1.4, unbreak
+Date: Tue, 08 Apr 2025 17:00:28 +0000
+Message-ID: <396985.c2787110730@nixpkgs.nixlore.dev>
+In-Reply-To: <396985@nixpkgs.nixlore.dev>
+References: <396985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397035#issuecomment-2786952047
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396985#issuecomment-2787110730
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg build pkgsCross.x86_64-freebsd.evdev-proto
+> also you have an unrelated commit in here you should remove
+
+That second commit is a prior version of #396981 that version bump is required to build, I'll rebase once it's committed

@@ -1,17 +1,17 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "commiterate" <commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/alist: init
-Date: Mon, 07 Apr 2025 08:45:20 +0000
-Message-ID: <355716.r2746005912@nixpkgs.nixlore.dev>
-In-Reply-To: <355716@nixpkgs.nixlore.dev>
-References: <355716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab-runner: 17.2.0 -> 17.6.0
+Date: Tue, 08 Apr 2025 02:30:19 +0000
+Message-ID: <356040.c2785071061@nixpkgs.nixlore.dev>
+In-Reply-To: <356040@nixpkgs.nixlore.dev>
+References: <356040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355716#pullrequestreview-2746005912
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356040#issuecomment-2785071061
+X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixed Darwin builds in https://github.com/NixOS/nixpkgs/pull/395906.
 
-Reviewed-by: qbisi <qbisi@users.noreply.github.com>
+Bumping to 17.10.1 in https://github.com/NixOS/nixpkgs/pull/396939.

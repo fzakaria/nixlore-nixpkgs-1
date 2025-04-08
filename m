@@ -1,47 +1,51 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nano: fix cross compilation, enable strictDeps
-Date: Tue, 08 Apr 2025 04:09:37 +0000
-Message-ID: <396996@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nano: fix cross compilation, enable strictDeps
+Date: Tue, 08 Apr 2025 04:09:38 +0000
+Message-ID: <396996.patch.6afc61c61288@nixpkgs.nixlore.dev>
+In-Reply-To: <396996@nixpkgs.nixlore.dev>
+References: <396996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396996
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396996/commits/6afc61c612885b9dfdf594f34b0558471f3afbca
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fixes `nix-build -A pkgsCross.aarch64-multiplatform.nano`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/na/nano/package.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396996
-base-commit: a8a99d386cc61f808b0fe2cd160ce9cfb11881e2
+diff --git a/pkgs/by-name/na/nano/package.nix b/pkgs/by-name/na/nano/package.nix
+index a421c33c44d7..d0b543fa0a37 100644
+--- a/pkgs/by-name/na/nano/package.nix
++++ b/pkgs/by-name/na/nano/package.nix
+@@ -46,11 +46,15 @@ stdenv.mkDerivation rec {
+     "info"
+   ];
+ 
+-  configureFlags = [
+-    "--sysconfdir=/etc"
+-    (lib.enableFeature enableNls "nls")
+-    (lib.enableFeature enableTiny "tiny")
+-  ];
++  configureFlags =
++    [
++      "--sysconfdir=/etc"
++      (lib.enableFeature enableNls "nls")
++      (lib.enableFeature enableTiny "tiny")
++    ]
++    ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++      "gl_cv_func_strcasecmp_works=yes"
++    ];
+ 
+   postInstall =
+     if enableTiny then
+@@ -61,6 +65,7 @@ stdenv.mkDerivation rec {
+       '';
+ 
+   enableParallelBuilding = true;
++  strictDeps = true;
+ 
+   passthru = {
+     tests = {

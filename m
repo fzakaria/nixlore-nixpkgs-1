@@ -1,29 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "mpickering" <mpickering@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.filecheck: 0.0.24 -> 1.0.1
-Date: Tue, 08 Apr 2025 16:30:23 +0000
-Message-ID: <391568.rc2033589284@nixpkgs.nixlore.dev>
-In-Reply-To: <391568.rc2005943439@nixpkgs.nixlore.dev>
-References: <391568@nixpkgs.nixlore.dev> <391568.rc2005943439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghc: Use --hash-unit-ids when supported
+Date: Tue, 08 Apr 2025 16:51:47 +0000
+Message-ID: <391889.c2787089324@nixpkgs.nixlore.dev>
+In-Reply-To: <391889@nixpkgs.nixlore.dev>
+References: <391889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391568#discussion_r2033589284
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391889#issuecomment-2787089324
+X-GitHub-Login: mpickering
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/filecheck/default.nix b/pkgs/development/python-modules/filecheck/default.nix
-> @@ -2,33 +2,33 @@
-> [...]
->    src = fetchFromGitHub {
-> -    owner = "mull-project";
-> -    repo = "FileCheck.py";
-> +    owner = "AntonLydike";
-> +    repo = "filecheck";
->      tag = "v${version}";
-> -    hash = "sha256-VbMlCqGd3MVpj0jEKjSGC2L0s/3e/d53b+2eZcXZneo=";
-> +    hash = "sha256-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
+@sternenseemann Now that https://gitlab.haskell.org/ghc/ghc/-/merge_requests/13444 has landed, hash-unit-ids will be the default when you use the `release` flavour in 9.14.
 
-In my local branch of nixpkgs I would generally try to build the package of which I want to get the hash of, and then it would throw an error message with the correct hash.
-
-I generally use nix build for that, e.g. for this package it would be `nix build .#python3Packages.filecheck` which returns an error message with the correct hash in this case `sha256-orOfrXqIT/qgwPtEcuuJSK3fwmdRPjx4LmzTshxNN0I=`.
+I updated the patch to always enable it for supported versions. Can you take it from here?

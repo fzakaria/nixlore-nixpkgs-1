@@ -1,17 +1,17 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qucs-s: 25.1.1 -> 25.1.2
-Date: Tue, 08 Apr 2025 21:40:00 +0000
-Message-ID: <397028.r2751475468@nixpkgs.nixlore.dev>
-In-Reply-To: <397028@nixpkgs.nixlore.dev>
-References: <397028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elasticsearch-curator: 8.0.20 -> 8.0.21
+Date: Tue, 08 Apr 2025 21:47:23 +0000
+Message-ID: <396990.r2751486498@nixpkgs.nixlore.dev>
+In-Reply-To: <396990@nixpkgs.nixlore.dev>
+References: <396990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397028#pullrequestreview-2751475468
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396990#pullrequestreview-2751486498
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

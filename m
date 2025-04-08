@@ -1,47 +1,49 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: =?utf-8?q?Jan_van_Br=C3=BCgge?= <supermanitu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] authentik: Unbreak on aarch64-linux
-Date: Tue, 08 Apr 2025 13:27:09 +0000
-Message-ID: <397088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] authentik: Unbreak on aarch64-linux
+Date: Tue, 08 Apr 2025 13:27:10 +0000
+Message-ID: <397088.patch.544753ae2fed@nixpkgs.nixlore.dev>
+In-Reply-To: <397088@nixpkgs.nixlore.dev>
+References: <397088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397088/commits/544753ae2fedbcc6041e8d2ca529c7b5b1281b85
 X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There were some unused dependencies that were platform specific
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/au/authentik/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397088
-base-commit: cbf6732eb859396d9ddccbfe466f8f99311003ca
+diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+index 86c096f829ed..ea5f865ad081 100644
+--- a/pkgs/by-name/au/authentik/package.nix
++++ b/pkgs/by-name/au/authentik/package.nix
+@@ -30,7 +30,7 @@ let
+     homepage = "https://goauthentik.io/";
+     license = licenses.mit;
+     platforms = platforms.linux;
+-    broken = stdenvNoCC.hostPlatform.isAarch64;
++    broken = stdenvNoCC.buildPlatform != stdenvNoCC.hostPlatform;
+     maintainers = with maintainers; [
+       jvanbruegge
+       risson
+@@ -44,7 +44,7 @@ let
+ 
+     sourceRoot = "source/website";
+ 
+-    outputHash = "sha256-GIFz1ku0bS/GaWehOp2z9Te9qpWt61DQrw0LA+z/XCk=";
++    outputHash = "sha256-lPpphGi8l2X/fR9YoJv37piAe82oqSLAKHze8oTrGNc=";
+     outputHashMode = "recursive";
+ 
+     nativeBuildInputs = [
+@@ -54,7 +54,7 @@ let
+ 
+     buildPhase = ''
+       npm ci --cache ./cache
+-      rm -r ./cache
++      rm -r ./cache node_modules/@parcel/watcher-linux-* node_modules/.package-lock.json
+     '';
+ 
+     installPhase = ''

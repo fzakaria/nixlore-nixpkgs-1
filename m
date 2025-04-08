@@ -1,45 +1,44 @@
-From: "jneem" <jneem@users.noreply.github.com>
+From: "Joe Neeman" <joeneeman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nickel: fix nickel on aarch64-linux
-Date: Tue, 08 Apr 2025 06:38:03 +0000
-Message-ID: <397009@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Fix nickel on aarch64-linux
+Date: Tue, 08 Apr 2025 06:38:04 +0000
+Message-ID: <397009.patch.ea91d6db642c@nixpkgs.nixlore.dev>
+In-Reply-To: <397009@nixpkgs.nixlore.dev>
+References: <397009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397009
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397009/commits/ea91d6db642c13faf4754ef86f0175aa58696b88
 X-GitHub-Login: jneem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nickel was failing on aarch64-linux because of a linking error during the tests (for the nickel python bindings, which we aren't even packaging). This PR disables the problematic tests instead of marking the package as broken on aarch64-linux
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nickel/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397009
-base-commit: 6405fe1886cd119c5901e16fc1aa798c13cef764
+diff --git a/pkgs/by-name/ni/nickel/package.nix b/pkgs/by-name/ni/nickel/package.nix
+index 6be15bb7d196..54382d12c1e3 100644
+--- a/pkgs/by-name/ni/nickel/package.nix
++++ b/pkgs/by-name/ni/nickel/package.nix
+@@ -62,6 +62,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   checkFlags = [
++    # Skip the py-nickel tests because linking them fails on aarch64, and we
++    # aren't packaging py-nickel anyway
++    "--workspace"
++    "--exclude=py-nickel"
+     # https://github.com/tweag/nickel/blob/1.10.0/git/tests/main.rs#L60
+     # fails because src is not a git repo
+     # `cmd.current_dir(repo.path()).output()` errors with `NotFound`
+@@ -99,10 +103,5 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       matthiasbeyer
+     ];
+     mainProgram = "nickel";
+-    badPlatforms = [
+-      # collect2: error: ld returned 1 exit status
+-      # undefined reference to `PyExc_TypeError'
+-      "aarch64-linux"
+-    ];
+   };
+ })

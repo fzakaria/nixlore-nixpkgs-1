@@ -1,15 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: google-fonts: breaks use of Noto Color Emoji in multiple applications
-Date: Tue, 08 Apr 2025 00:46:27 +0000
-Message-ID: <395019.c2784956825@nixpkgs.nixlore.dev>
-In-Reply-To: <395019@nixpkgs.nixlore.dev>
-References: <395019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hal-hardware-analyzer: fix darwin build
+Date: Tue, 08 Apr 2025 06:18:56 +0000
+Message-ID: <394802.c2785347894@nixpkgs.nixlore.dev>
+In-Reply-To: <394802@nixpkgs.nixlore.dev>
+References: <394802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395019#issuecomment-2784956825
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394802#issuecomment-2785347894
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-duplicate of #327846
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5367

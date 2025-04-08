@@ -1,15 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: package failing with GCC 14
-Date: Tue, 08 Apr 2025 01:15:38 +0000
-Message-ID: <388196.c2784988496@nixpkgs.nixlore.dev>
-In-Reply-To: <388196@nixpkgs.nixlore.dev>
-References: <388196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fanctrl: init at 1.0.3; add nixos module
+Date: Tue, 08 Apr 2025 06:58:12 +0000
+Message-ID: <388514.c2785429975@nixpkgs.nixlore.dev>
+In-Reply-To: <388514@nixpkgs.nixlore.dev>
+References: <388514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388196#issuecomment-2784988496
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388514#issuecomment-2785429975
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-pretty sure rdrview was unbroken by #368800, builds for me and on hydra https://hydra.nixos.org/build/293322720
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5368

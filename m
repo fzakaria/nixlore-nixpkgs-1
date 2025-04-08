@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vendir: 0.43.1 -> 0.43.2
-Date: Tue, 08 Apr 2025 22:23:22 +0000
-Message-ID: <397178.merged.1744151002@nixpkgs.nixlore.dev>
-In-Reply-To: <397178@nixpkgs.nixlore.dev>
-References: <397178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] gitlab-runner: Add main program, version check hook, and Nix update script. Fix Darwin builds.
+Date: Tue, 08 Apr 2025 22:23:28 +0000
+Message-ID: <397226.rc2034114196@nixpkgs.nixlore.dev>
+In-Reply-To: <397226.patch.3d787f5bee8b@nixpkgs.nixlore.dev>
+References: <397226@nixpkgs.nixlore.dev> <397226.patch.3d787f5bee8b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397178
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397226#discussion_r2034114196
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4499f67d9851fba398529f9cea51b92f3df08dee.
+> diff --git a/pkgs/by-name/gi/gitlab-runner/package.nix b/pkgs/by-name/gi/gitlab-runner/package.nix
+> @@ -1,80 +1,103 @@
+> [...]
+>  }:
+>  
+> -let
+> -  version = "17.2.0";
+> -in
+> -buildGoModule rec {
+> -  inherit version;
+> +buildGoModule (finalAttrs: {
+
+I think that the `finalAttrs` pattern has not (yet?) been backported for `buildGoModule`.
+
+I know that it has been successfully backported for `buildRustPackage` though, so it might be feasible to do it for Go too.

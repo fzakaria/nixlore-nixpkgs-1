@@ -1,62 +1,96 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "Tom van Dijk" <18gatenmaker6@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] openjdk24: init at 24+36
-Date: Tue, 08 Apr 2025 15:12:16 +0000
-Message-ID: <397129@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] zulu24: init at 24.0.0
+Date: Tue, 08 Apr 2025 15:12:17 +0000
+Message-ID: <397129.patch.cd2ccdd6aa37@nixpkgs.nixlore.dev>
+In-Reply-To: <397129@nixpkgs.nixlore.dev>
+References: <397129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397129
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397129/commits/cd2ccdd6aa3789f3ed0a3298a117f1254850378b
 X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds openjdk24, openjfx24, zulu24.
-
-Source: https://github.com/openjdk/jdk24u/tree/jdk-24%2B36
-
-Homepage: https://jdk.java.net/24/ and https://wiki.openjdk.org/display/JDKUpdates/JDK+24u
-
-Changelog: https://jdk.java.net/24/release-notes
-
-I tried my best to change the patch files. The build at least passes this way,
-and I think they are correct, but they are always finicky (at least to me).
-
-Also `$out/lib/openjdk/man` isn't present, so I just disabled the link to that to make the build pass. That's obviously a big hack.
-
-Still kind of awesome how simple it is to "just package the latest JDK". :tada:
-
-Fixes #402478
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/zulu/24.nix | 58 ++++++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix        |  1 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/compilers/zulu/24.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397129
-base-commit: eadb306fc6354be8b06a65c0eac94103e4af62f8
+diff --git a/pkgs/development/compilers/zulu/24.nix b/pkgs/development/compilers/zulu/24.nix
+new file mode 100644
+index 000000000000..28e876e4ca0b
+--- /dev/null
++++ b/pkgs/development/compilers/zulu/24.nix
+@@ -0,0 +1,58 @@
++{
++  callPackage,
++  enableJavaFX ? false,
++  ...
++}@args:
++
++let
++  # For 24 JDK FX is newer than regular JDK?
++  zuluVersion = if enableJavaFX then "24.28.85" else "24.28.83";
++in
++callPackage ./common.nix (
++  {
++    # Details from https://www.azul.com/downloads/?version=java-24&package=jdk
++    # Note that the latest build may differ by platform
++    dists = {
++      x86_64-linux = {
++        inherit zuluVersion;
++        jdkVersion = "24.0.0";
++        hash =
++          if enableJavaFX then
++            "sha256-y8jiE5yECh96pHYZFM0Q/JTiVcm5a0PONYJDLYydCT0="
++          else
++            "sha256-Kf6gF8A8ZFIhujEgjlENeuSPVzW6QWnVZcRst35/ZvI=";
++      };
++
++      aarch64-linux = {
++        inherit zuluVersion;
++        jdkVersion = "24.0.0";
++        hash =
++          if enableJavaFX then
++            "sha256-H6YD8uhk9rTpd+3/S1+7QVzpCi6jykWKyu7RPxMx/sI="
++          else
++            "sha256-6J7szd/ax9xCMNA9efw9Bhgv/VwQFXz5glWIoj+UYIc=";
++      };
++
++      x86_64-darwin = {
++        inherit zuluVersion;
++        jdkVersion = "24.0.0";
++        hash =
++          if enableJavaFX then
++            "sha256-lMdbPkUdXyNcye8uMxGIhZTErrTI0P0SnqMS+8+Rjqg="
++          else
++            "sha256-e7KJtJ9+mFFSdKCj68thfTXguWH5zXaSSb9phzXf/lQ=";
++      };
++
++      aarch64-darwin = {
++        inherit zuluVersion;
++        jdkVersion = "24.0.0";
++        hash =
++          if enableJavaFX then
++            "sha256-oR2x0vphBGgh3KkEkLAcmtIMNONny9/b32z9jLR98X0="
++          else
++            "sha256-7yXLOJCK0RZ8V1vsexOGxGR9NAwi/pCl95BlO8E8nGU=";
++      };
++    };
++  }
++  // builtins.removeAttrs args [ "callPackage" ]
++)
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8d35d3f0b7e8..f1fc48cfecc9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6597,6 +6597,7 @@ with pkgs;
+   zulu17 = callPackage ../development/compilers/zulu/17.nix { };
+   zulu21 = callPackage ../development/compilers/zulu/21.nix { };
+   zulu23 = callPackage ../development/compilers/zulu/23.nix { };
++  zulu24 = callPackage ../development/compilers/zulu/24.nix { };
+   zulu = zulu21;
+ 
+   ### DEVELOPMENT / INTERPRETERS

@@ -1,42 +1,79 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] osv-scanner: 2.0.0 -> 2.0.1
-Date: Tue, 08 Apr 2025 08:03:44 +0000
-Message-ID: <397030.patch.c343a6d6b69c@nixpkgs.nixlore.dev>
-In-Reply-To: <397030@nixpkgs.nixlore.dev>
-References: <397030@nixpkgs.nixlore.dev>
+Subject: Build failure: perlPackages.BSDResource, if run with nice level 19
+Date: Tue, 08 Apr 2025 08:05:50 +0000
+Message-ID: <397031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397030/commits/c343a6d6b69c6c9b7a951d3f3a96a9e4f4b495e6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397031
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/os/osv-scanner/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/os/osv-scanner/package.nix b/pkgs/by-name/os/osv-scanner/package.nix
-index 717b0871ea86..df28d244f0fc 100644
---- a/pkgs/by-name/os/osv-scanner/package.nix
-+++ b/pkgs/by-name/os/osv-scanner/package.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "osv-scanner";
--  version = "2.0.0";
-+  version = "2.0.1";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "osv-scanner";
-     tag = "v${version}";
--    hash = "sha256-iYbCCGZDTUbyW1XvQIpLZEtuzwUhTBAf3EfAwRX9qYU=";
-+    hash = "sha256-jE1nzpUpt2WbaG6MQfji8k5qML7bi9mGSVFzQM3+DKQ=";
-   };
- 
--  vendorHash = "sha256-saD4RehZrKSC5V3A5r5prlq+080BFbhEp1Jo1rCbSHI=";
-+  vendorHash = "sha256-E5u4BmsB/jSsGehtNFJEMja9T5YYKDqgwT7askcaAjA=";
- 
-   subPackages = [
-     "cmd/osv-scanner"
+- Unstable (25.05)
+
+### Steps to reproduce
+
+This package's test suite tries to increase its nice level, and observe a change. https://metacpan.org/release/JHI/BSD-Resource-1.2911/source/t/setpriority.t
+
+So building the package with a nice level of 19 (the maximum) always fails.
+Granted this is a somewhat unusual setup, but it can be reproduced using `nix.daemonNiceLevel` or other means.
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+t/setpriority.t ... t/setpriority.t ... 1/3                          t/setpriority.t ... Failed 1/3 subtests 
+t/setrlimit.t ..... t/setrlimit.t ..... 1/19                            t/setrlimit.t ..... ok
+t/times.t ......... t/times.t ......... 1/?                          t/times.t ......... ok
+Test Summary Report
+-------------------
+t/setpriority.t (Wstat: 0 Tests: 3 Failed: 1)
+  Failed test:  1
+Files=9, Tests=68, 26 wallclock secs ( 0.04 usr  0.02 sys +  3.08 cusr  2.81 csys =  5.95 CPU)
+Result: FAIL
+Failed 1/9 test programs. 1/68 subtests failed.
+make: *** [Makefile:1030: test_dynamic] Error 255
+```
+
+### Additional context
+
+Full log https://paste.fliegendewurst.eu/bXmPJc.log
+
+### System metadata
+
+x64 Linux
+
+### Notify maintainers
+
+@de11n @invokes-su
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/397031

@@ -1,43 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] unclutter: unbreak on gcc 14, modernize
-Date: Tue, 08 Apr 2025 11:28:20 +0000
-Message-ID: <396975.c2786124560@nixpkgs.nixlore.dev>
-In-Reply-To: <396975@nixpkgs.nixlore.dev>
-References: <396975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pocket-casts: 0.9.0 -> 0.10.2
+Date: Tue, 08 Apr 2025 11:31:43 +0000
+Message-ID: <396575.rc2032992799@nixpkgs.nixlore.dev>
+In-Reply-To: <396575.patch.5d42ece5d628@nixpkgs.nixlore.dev>
+References: <396575@nixpkgs.nixlore.dev> <396575.patch.5d42ece5d628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396975#issuecomment-2786124560
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396575#discussion_r2032992799
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could modernize some more while we are here.
-```diff
-diff --git a/pkgs/by-name/un/unclutter/package.nix b/pkgs/by-name/un/unclutter/package.nix
-index 6d2193e42d7e..a69a1bff8c4e 100644
---- a/pkgs/by-name/un/unclutter/package.nix
-+++ b/pkgs/by-name/un/unclutter/package.nix
-@@ -17,11 +17,17 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/po/pocket-casts/package.nix b/pkgs/by-name/po/pocket-casts/package.nix
+> @@ -44,11 +44,12 @@ buildNpmPackage rec {
+> [...]
+> -    install -Dm644 $out/lib/node_modules/pocket-casts/icon-x360.png $out/share/pixmaps/pocket-casts-x360.png
+> +    install -Dm644 $out/lib/node_modules/pocket-casts/img/icon-x512.png $out/share/pixmaps/pocket-casts-x512.png
+> +    install -Dm644 $out/lib/node_modules/pocket-casts/img/icon-x360.png $out/share/pixmaps/pocket-casts-x360.png
+>  
+>      makeWrapper ${electron}/bin/electron $out/bin/pocket-casts \
+> -      --add-flags $out/lib/node_modules/pocket-casts/main.js
+> +      --add-flags $out/lib/node_modules/pocket-casts/main.js \
+> +      --set ELECTRON_FORGE_DISABLE_CONSOLE_LOGGING true
 
-   buildFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
-
--  installPhase = ''
-+  installFlags = [
-+    "DESTDIR=${placeholder "out"}"
-+    "BINDIR=${placeholder "out"}/bin"
-+    "MANPATH=${placeholder "out"}/share/man"
-+    "PREFIX="
-+  ];
-+  installTargets = [ "install" "install.man" ];
-+
-+  preInstall = ''
-     mkdir -pv "$out/bin"
-     mkdir -pv "$out/share/man/man1"
--    make DESTDIR="$out" BINDIR="$out/bin" PREFIX="" install
--    make DESTDIR="$out" MANPATH="$out/share/man" PREFIX="" install.man
-   '';
-
-   meta = with lib; {
-```
-`preInstall` could perhaps be removed too, did not test.
+Why `ELECTRON_FORGE_DISABLE_CONSOLE_LOGGING` out of interest?

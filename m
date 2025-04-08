@@ -1,97 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restate: 1.1.6 -> 1.3.0
-Date: Tue, 08 Apr 2025 13:32:08 +0000
-Message-ID: <397091.patch.3bad74b27f4d@nixpkgs.nixlore.dev>
-In-Reply-To: <397091@nixpkgs.nixlore.dev>
-References: <397091@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yazi: 25.3.2 -> 25.4.8
+Date: Tue, 08 Apr 2025 13:37:03 +0000
+Message-ID: <397092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397091/commits/3bad74b27f4d689054795b7425102a14b8c08dd3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397092
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/restatedev/restate/compare/refs/tags/v1.1.6...refs/tags/v1.3.0
+Changelog: https://github.com/sxyazi/yazi/releases/tag/v25.4.8
+Diff: https://github.com/sxyazi/yazi/compare/v25.3.2...v25.4.8
 
-Changelog: https://github.com/restatedev/restate/releases/tag/v1.3.0
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/re/restate/package.nix | 22 ++++++++++++++++------
- 1 file changed, 16 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
-index 1b170c93ee76..aa13875f26f8 100644
---- a/pkgs/by-name/re/restate/package.nix
-+++ b/pkgs/by-name/re/restate/package.nix
-@@ -3,13 +3,13 @@
-   stdenv,
-   rustPlatform,
-   fetchFromGitHub,
-+  protobuf,
- 
-   # nativeBuildInputs
-   cmake,
-   openssl,
-   perl,
-   pkg-config,
--  protobuf,
- 
-   # buildInputs
-   rdkafka,
-@@ -25,17 +25,17 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "restate";
--  version = "1.1.6";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "restatedev";
-     repo = "restate";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-uDNPIL9Ox5rwWVzqWe74elHPGy6lSvWR1S7HsY6ATjc=";
-+    hash = "sha256-i/It8VWfkEO3MBQvBF9jDhL8s3BdJyg4+grdxO+GoQs=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-z7VAKU4bi6pX2z4jCKWDfQt8FFLN7ugnW2LOy6IHz/w=";
-+  cargoHash = "sha256-TNjxRFEAFY/6ZYCzPD5NcqMEwyM6HZnkfrt/hZkIHMY=";
- 
-   env = {
-     PROTOC = lib.getExe protobuf;
-@@ -50,7 +50,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         targetFlags = lib.fix (self: {
-           build = [
-             "-C force-unwind-tables"
--            "-C debug-assertions"
-             "--cfg uuid_unstable"
-             "--cfg tokio_unstable"
-           ];
-@@ -97,6 +96,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   # Feature resolution seems to be failing due to this https://github.com/rust-lang/cargo/issues/7754
-   auditable = false;
- 
-+  checkFlags = [
-+    # Error: deadline has elapsed
-+    "--skip replicated_loglet"
-+
-+    # TIMEOUT [ 180.006s]
-+    "--skip fast_forward_over_trim_gap"
-+
-+    # TIMEOUT (could be related to https://github.com/restatedev/restate/issues/3043)
-+    "--skip restatectl_smoke_test"
-+  ];
-+
-   __darwinAllowLocalNetworking = true;
- 
-   nativeInstallCheckInputs = [
-@@ -122,7 +132,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   };
- 
-   meta = {
--    description = "Restate is a platform for developing distributed fault-tolerant applications.";
-+    description = "Platform for developing distributed fault-tolerant applications.";
-     homepage = "https://restate.dev";
-     changelog = "https://github.com/restatedev/restate/releases/tag/v${finalAttrs.version}";
-     mainProgram = "restate";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397092
+base-commit: 32a40c2a6bc36c3d6ebd914da27c39e0dba66c67

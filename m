@@ -1,17 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotnet-sdk-setup-hook: shutdown build server in postPhases
-Date: Tue, 08 Apr 2025 18:06:05 +0000
-Message-ID: <397133.c2787271440@nixpkgs.nixlore.dev>
-In-Reply-To: <397133@nixpkgs.nixlore.dev>
-References: <397133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.gambatte: 0-unstable-2025-03-07 -> 0-unstable-2025-04-04
+Date: Tue, 08 Apr 2025 18:06:13 +0000
+Message-ID: <397138.r2750955228@nixpkgs.nixlore.dev>
+In-Reply-To: <397138@nixpkgs.nixlore.dev>
+References: <397138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397133#issuecomment-2787271440
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397138#pullrequestreview-2750955228
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> would just prefer we default to not starting up the server
+Approved.
 
-I'll switch it to this if I can't measure a performance difference.  I prefer the simplicity.
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

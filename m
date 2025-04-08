@@ -1,27 +1,15 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/networkd-dispatcher: use writeShellScript to ease use
-Date: Tue, 08 Apr 2025 08:05:31 +0000
-Message-ID: <370347.rc2032634958@nixpkgs.nixlore.dev>
-In-Reply-To: <370347.rc2031057680@nixpkgs.nixlore.dev>
-References: <370347@nixpkgs.nixlore.dev> <370347.rc2031057680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libphidget22: 1.21.20241122 -> 1.22.20250324
+Date: Tue, 08 Apr 2025 15:21:07 +0000
+Message-ID: <370227.merged.1744125667@nixpkgs.nixlore.dev>
+In-Reply-To: <370227@nixpkgs.nixlore.dev>
+References: <370227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370347#discussion_r2032634958
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370227
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/networkd-dispatcher.nix b/nixos/modules/services/networking/networkd-dispatcher.nix
-> @@ -102,21 +102,23 @@ in
-> [...]
-> +                    pkgs.writeShellApplication {
-> +                      inherit name;
-> +                      text = cfg.script;
-> +                    }
-> +                  }/bin/${name} $out/${state}.d/${name}'') cfg.onState
-> +              ))
-> +            ) cfg.rules
-> +          )}'';
-
-Good Points. Thx.
+Merged into master as 60273edc8622ca2e767a89b836a50374c3dcc695.

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/opentelemetry-collector: validate config
-Date: Tue, 08 Apr 2025 05:45:29 +0000
-Message-ID: <392701.c2785288655@nixpkgs.nixlore.dev>
-In-Reply-To: <392701@nixpkgs.nixlore.dev>
-References: <392701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [Backport release-24.11] orca-slicer: v2.3.0-rc -> v2.3.0
+Date: Tue, 08 Apr 2025 08:07:18 +0000
+Message-ID: <392957.r2749067563@nixpkgs.nixlore.dev>
+In-Reply-To: <392957@nixpkgs.nixlore.dev>
+References: <392957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392701#issuecomment-2785288655
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392957#pullrequestreview-2749067563
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5366
+All good, well done!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

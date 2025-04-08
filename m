@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gruvbox-gtk-theme: 0-unstable-2024-11-06 -> 0-unstable-2025-04-24
-Date: Tue, 08 Apr 2025 00:42:44 +0000
-Message-ID: <396954.patch.63b4c7ce843e@nixpkgs.nixlore.dev>
-In-Reply-To: <396954@nixpkgs.nixlore.dev>
-References: <396954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] music-assistant: yank broken airplay support
+Date: Tue, 08 Apr 2025 00:46:46 +0000
+Message-ID: <396953.merged.1744073206@nixpkgs.nixlore.dev>
+In-Reply-To: <396953@nixpkgs.nixlore.dev>
+References: <396953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396954/commits/63b4c7ce843e9ca5f6d5c4ccaa9c4686e40df880
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396953
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/gruvbox-gtk-theme/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix b/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
-index 72a3e999840b..be9c5eb58abe 100644
---- a/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
-+++ b/pkgs/by-name/gr/gruvbox-gtk-theme/package.nix
-@@ -68,13 +68,13 @@ lib.checkListOfEnum "${pname}: colorVariants" colorVariantList colorVariants lib
-   stdenvNoCC.mkDerivation
-   {
-     inherit pname;
--    version = "0-unstable-2024-11-06";
-+    version = "0-unstable-2025-04-24";
- 
-     src = fetchFromGitHub {
-       owner = "Fausto-Korpsvart";
-       repo = "Gruvbox-GTK-Theme";
--      rev = "d064cd480a1e4802851b35bf051e48c808802c2a";
--      hash = "sha256-LOizbRbPj3X0B0bED6fRcwxYeRFY8vtLk0i64pqyIyY=";
-+      rev = "fbced4ba03975dadd1d74d6b73cccdcbbd5e8b90";
-+      hash = "sha256-zhY3uwvtHNKNrdWiD5Le/AMz1lgV39K/RNhFGnIMpzg=";
-     };
- 
-     propagatedUserEnvPkgs = [ gtk-engine-murrine ];
+Merged into master as 9ff03ab0bab78de86778075707d7d3d27ad47101.

@@ -1,23 +1,26 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "youwen5" <youwen5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestudio: 0-unstable-2024-11-18 -> 0.12-unstable-2025-03-08
-Date: Tue, 08 Apr 2025 20:15:15 +0000
-Message-ID: <396950.rc2033954194@nixpkgs.nixlore.dev>
-In-Reply-To: <396950.rc2033952596@nixpkgs.nixlore.dev>
-References: <396950@nixpkgs.nixlore.dev> <396950.rc2033952596@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] manga-tui: 0.6.0 -> 0.7.0
+Date: Tue, 08 Apr 2025 20:27:11 +0000
+Message-ID: <396864.c2787583215@nixpkgs.nixlore.dev>
+In-Reply-To: <396864@nixpkgs.nixlore.dev>
+References: <396864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396950#discussion_r2033954194
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396864#issuecomment-2787583215
+X-GitHub-Login: youwen5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icestudio/package.nix b/pkgs/by-name/ic/icestudio/package.nix
-> @@ -118,7 +119,7 @@ buildNpmPackage rec {
->          rcoeurjoly
->          amerino
->        ]
-> -      ++ [ lib.teams.ngi ];
-> +      ++ lib.teams.ngi.members;
+## `nixpkgs-review` result
 
-Although, to be able to better test the other changes, it would be best to split the fix for the maintainers into a separate PR which **only** does that, so that we can merge this ahead of time.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396864`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- manga-tui

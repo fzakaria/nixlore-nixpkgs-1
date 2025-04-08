@@ -1,85 +1,65 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/20] nixVersions.nix_2_28: init at 2.28.1pre
-Date: Tue, 08 Apr 2025 19:29:33 +0000
-Message-ID: <397199.patch.46776beb88d2@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/20] nixVersions: use tags instead of commits
+Date: Tue, 08 Apr 2025 19:29:34 +0000
+Message-ID: <397199.patch.41b9dd61ee76@nixpkgs.nixlore.dev>
 In-Reply-To: <397199@nixpkgs.nixlore.dev>
 References: <397199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397199/commits/46776beb88d2ca55dd26147f46c1496e50308fd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397199/commits/41b9dd61ee76599506e37412c4c1e38ac7610ecf
 X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This includes an important fix that's not in a release yet, hence the
-"pre" version.
-
-Addendum from Ericson2314: We've discussed for 25.05 going with the
-"monolithic build" for the main `nix_2_28`, but we want to land this
-right away to unblock preparing PRs to bump versions downstream.
-
-(cherry picked from commit e6b6920aa1635b7429948f9a2c1d58ab4ea4f09e)
+(cherry picked from commit 2ddb083f2eea920323f42da8493221640210db37)
 ---
- pkgs/tools/package-management/nix/default.nix     | 14 ++++++++++++++
- .../nix/modular/src/libmain/package.nix           | 15 ++++++++++-----
- 2 files changed, 24 insertions(+), 5 deletions(-)
+ pkgs/tools/package-management/nix/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 96d166b4add3..6e05ef2fe20b 100644
+index 6e05ef2fe20b..822c97358d0c 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -244,6 +244,20 @@ lib.makeExtensible (
+@@ -214,14 +214,14 @@ lib.makeExtensible (
+         self_attribute_name = "nix_2_25";
+       };
  
-       nix_2_27 = addTests "nix_2_27" self.nixComponents_2_27.nix-everything;
+-      nixComponents_2_26 = nixDependencies.callPackage ./modular/packages.nix {
++      nixComponents_2_26 = nixDependencies.callPackage ./modular/packages.nix rec {
+         version = "2.26.3";
+         inherit (self.nix_2_24.meta) maintainers;
+         otherSplices = generateSplicesForNixComponents "nixComponents_2_26";
+         src = fetchFromGitHub {
+           owner = "NixOS";
+           repo = "nix";
+-          rev = "42fc03dd1f12df2d9152303f3fb8bf22b746462c";
++          tag = version;
+           hash = "sha256-5ZV8YqU8mfFmoAMiUEuBqNwk0T3vUR//x1D12BiYCeY=";
+         };
+       };
+@@ -230,14 +230,14 @@ lib.makeExtensible (
+       # depend on the components they need in `nixComponents_2_26`.
+       nix_2_26 = addTests "nix_2_26" self.nixComponents_2_26.nix-everything;
  
-+      nixComponents_2_28 = nixDependencies.callPackage ./modular/packages.nix {
-+        version = "2.28.1pre";
-+        inherit (self.nix_2_24.meta) maintainers;
-+        otherSplices = generateSplicesForNixComponents "nixComponents_2_28";
-+        src = fetchFromGitHub {
-+          owner = "NixOS";
-+          repo = "nix";
-+          rev = "9cdf72beaa77f1e6c0faed44872b83783051f20d";
-+          hash = "sha256-0sk7cGOdfUA6/AamSsuURHdILxSyw+s2zl7CDaSsawo=";
-+        };
-+      };
-+
-+      nix_2_28 = addTests "nix_2_28" self.nixComponents_2_28.nix-everything;
-+
-       git = common rec {
-         version = "2.25.0";
-         suffix = "pre20241101_${lib.substring 0 8 src.rev}";
-diff --git a/pkgs/tools/package-management/nix/modular/src/libmain/package.nix b/pkgs/tools/package-management/nix/modular/src/libmain/package.nix
-index 6cf7e87f51d0..08b6d4e1e400 100644
---- a/pkgs/tools/package-management/nix/modular/src/libmain/package.nix
-+++ b/pkgs/tools/package-management/nix/modular/src/libmain/package.nix
-@@ -6,6 +6,7 @@
+-      nixComponents_2_27 = nixDependencies.callPackage ./modular/packages.nix {
++      nixComponents_2_27 = nixDependencies.callPackage ./modular/packages.nix rec {
+         version = "2.27.1";
+         inherit (self.nix_2_24.meta) maintainers;
+         otherSplices = generateSplicesForNixComponents "nixComponents_2_27";
+         src = fetchFromGitHub {
+           owner = "NixOS";
+           repo = "nix";
+-          rev = "9cb662df7442a1e2c4600fb8ecb2ad613ebc5a95";
++          tag = version;
+           hash = "sha256-rBPulEBpn4IiqkPsetuh7BRzT2iGCzZYnogTAsbrvhU=";
+         };
+       };
+@@ -246,6 +246,7 @@ lib.makeExtensible (
  
-   nix-util,
-   nix-store,
-+  nix-expr,
- 
-   # Configuration Options
- 
-@@ -18,11 +19,15 @@ mkMesonLibrary (finalAttrs: {
- 
-   workDir = ./.;
- 
--  propagatedBuildInputs = [
--    nix-util
--    nix-store
--    openssl
--  ];
-+  propagatedBuildInputs =
-+    lib.optionals (lib.versionAtLeast version "2.28") [
-+      nix-expr
-+    ]
-+    ++ [
-+      nix-util
-+      nix-store
-+      openssl
-+    ];
- 
-   meta = {
-     platforms = lib.platforms.unix ++ lib.platforms.windows;
+       nixComponents_2_28 = nixDependencies.callPackage ./modular/packages.nix {
+         version = "2.28.1pre";
++      nixComponents_2_28 = nixDependencies.callPackage ./modular/packages.nix rec {
+         inherit (self.nix_2_24.meta) maintainers;
+         otherSplices = generateSplicesForNixComponents "nixComponents_2_28";
+         src = fetchFromGitHub {

@@ -1,15 +1,27 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kargo: 1.3.2 -> 1.4.0
-Date: Tue, 08 Apr 2025 18:55:50 +0000
-Message-ID: <396351.c2787396076@nixpkgs.nixlore.dev>
-In-Reply-To: <396351@nixpkgs.nixlore.dev>
-References: <396351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
+Date: Tue, 08 Apr 2025 19:00:16 +0000
+Message-ID: <396553.rc2033859241@nixpkgs.nixlore.dev>
+In-Reply-To: <396553.rc2030502950@nixpkgs.nixlore.dev>
+References: <396553@nixpkgs.nixlore.dev> <396553.rc2030502950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396351#issuecomment-2787396076
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#discussion_r2033859241
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bbigras No problem, go right ahead :+1:
+> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
+> @@ -91,7 +92,12 @@ stdenv.mkDerivation (rec {
+> [...]
+>          --replace-fail "https://github.com/google/benchmark/archive/v$benchmarkRev.tar.gz" "$NIX_BUILD_TOP/deps/benchmark-$benchmarkRev.tar" \
+> -        --replace-fail "https://github.com/google/googletest/archive/release-$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
+> +        --replace-fail "https://github.com/google/googletest/archive/refs/tags/v$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
+> +
+> +    # The build system will run $CMAKE_CXX_COMPILER --print-file-name=libstdc++.a here, which used
+> +    # to work due to GCC parts leaking into Clang. This has been fixed, so we must now use gcc here.
+> +    substituteInPlace src/libponyc/CMakeLists.txt \
+> +        --replace-fail "\''${CMAKE_CXX_COMPILER}" "${gcc}/bin/gcc"
+
+@numinit It would be awesome to get your feedback on this. Do you know of some way to get this working with clang, or should we stick to GCC?

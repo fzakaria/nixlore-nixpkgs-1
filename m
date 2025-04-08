@@ -1,10 +1,12 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] grafana-alloy: remove emilylange from maintainers
-Date: Tue, 08 Apr 2025 15:42:47 +0000
-Message-ID: <397149@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] grafana-alloy: remove emilylange from maintainers
+Date: Tue, 08 Apr 2025 15:42:48 +0000
+Message-ID: <397149.patch.4d12ab650aeb@nixpkgs.nixlore.dev>
+In-Reply-To: <397149@nixpkgs.nixlore.dev>
+References: <397149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397149/commits/4d12ab650aeb9f10ac27beaec447ffeac6abc54f
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,33 +14,24 @@ Content-Transfer-Encoding: 8bit
 
 I was added based on my maintainership in grafana-agent.
 
-And now that grafana-agent was dropped from nixpkgs, I had a deeper look at grafana-alloy once again and I am still not happy with it.
+And now that grafana-agent was dropped from nixpkgs, I had a deeper look
+at grafana-alloy once again and I am still not happy with it.
 
-So I decided to migrate to something else than grafana-alloy and am dropping my maintainership accordingly.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+So I decided to migrate to something else than grafana-alloy and am
+dropping my maintainership accordingly.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/397149
-base-commit: 5fa3863abaa7ace474e059db94fa435f4c96f062
+ pkgs/by-name/gr/grafana-alloy/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/gr/grafana-alloy/package.nix b/pkgs/by-name/gr/grafana-alloy/package.nix
+index 84383c352580..4e9b416979d9 100644
+--- a/pkgs/by-name/gr/grafana-alloy/package.nix
++++ b/pkgs/by-name/gr/grafana-alloy/package.nix
+@@ -146,7 +146,6 @@ buildGoModule rec {
+     maintainers = with maintainers; [
+       azahi
+       flokli
+-      emilylange
+       hbjydev
+     ];
+     platforms = lib.platforms.unix;

@@ -1,37 +1,56 @@
-From: "Tom Herbers" <mail@tomherbers.de>
+From: "hoh" <hoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bird2: 2.16.1 -> 2.17
-Date: Tue, 08 Apr 2025 15:37:37 +0000
-Message-ID: <397143.patch.2adb5dc5a425@nixpkgs.nixlore.dev>
-In-Reply-To: <397143@nixpkgs.nixlore.dev>
-References: <397143@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_pythonPackages.uv-dynamic-versioning_0.6.0_?= =?utf-8?q?=E2=86=92_0.8.0?=
+Date: Tue, 08 Apr 2025 15:38:35 +0000
+Message-ID: <397144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397143/commits/2adb5dc5a42597abd31617a961433a50075e3ec3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397144
+X-GitHub-Login: hoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b2aa25b270bbf220fcbd954a3ef134c660892f35)
----
- pkgs/by-name/bi/bird2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/bi/bird2/package.nix b/pkgs/by-name/bi/bird2/package.nix
-index 5d28f0add04c..c7e50d9e75a5 100644
---- a/pkgs/by-name/bi/bird2/package.nix
-+++ b/pkgs/by-name/bi/bird2/package.nix
-@@ -11,11 +11,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "bird";
--  version = "2.16.1";
-+  version = "2.17";
- 
-   src = fetchurl {
-     url = "https://bird.network.cz/download/bird-${version}.tar.gz";
--    hash = "sha256-9uWcvMrKYmaK6gIGhyS9QnuexEnH4PD8VoFQOYjHNbQ=";
-+    hash = "sha256-ebvMd8Y+nht6EKSDichvT3WwU/097Ejjxsvg3xuoHrM=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.05)
+
+### Package name
+
+pythonPackages.uv-dynamic-versioning
+
+### Upstream version
+
+0.8.0
+
+### Nixpkgs version
+
+0.6.0
+
+### Changelog
+
+Add support for format-jinja and format-jinja-imports, support commit length, ...
+
+### Notify maintainers
+
+@GaetanLepage 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/397144

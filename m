@@ -1,17 +1,51 @@
-From: "l1npengfih" <l1npengfih@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] airwindows: 0-unstable-2025-03-23 -> 0-unstable-2025-04-06
-Date: Tue, 08 Apr 2025 06:58:55 +0000
-Message-ID: <397012.r2748874535@nixpkgs.nixlore.dev>
-In-Reply-To: <397012@nixpkgs.nixlore.dev>
-References: <397012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cpplint: 2.0.1 -> 2.0.2
+Date: Tue, 08 Apr 2025 07:00:16 +0000
+Message-ID: <397014.c2785434523@nixpkgs.nixlore.dev>
+In-Reply-To: <397014@nixpkgs.nixlore.dev>
+References: <397014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397012#pullrequestreview-2748874535
-X-GitHub-Login: l1npengfih
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397014#issuecomment-2785434523
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: l1npengfih <l1npengfih@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397014`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cpplint
+- cpplint.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- cpplint
+- cpplint.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- cpplint
+- cpplint.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- cpplint
+- cpplint.dist

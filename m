@@ -1,38 +1,27 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "LazyStability" <LazyStability@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gopeed: 1.6.11 -> 1.7.0
-Date: Tue, 08 Apr 2025 17:30:37 +0000
-Message-ID: <397182.patch.fa82b643da69@nixpkgs.nixlore.dev>
-In-Reply-To: <397182@nixpkgs.nixlore.dev>
-References: <397182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reddit-tui: init at 0.3.4
+Date: Tue, 08 Apr 2025 17:31:53 +0000
+Message-ID: <397162.rc2033715185@nixpkgs.nixlore.dev>
+In-Reply-To: <397162.rc2033695535@nixpkgs.nixlore.dev>
+References: <397162@nixpkgs.nixlore.dev> <397162.rc2033695535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397182/commits/fa82b643da696a08f0fa58eac9524f897f272cb9
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397162#discussion_r2033715185
+X-GitHub-Login: LazyStability
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/gopeed/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/re/reddit-tui/package.nix b/pkgs/by-name/re/reddit-tui/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  vendorHash = "sha256-H2ukIIi30b8kGOjESXJGv/VW5pPgfxG2c3H6S4jRAA4=";
+> +  doCheck = false;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +  passthru.tests = callPackage ./test.nix { };
+> +
+> +  meta = {
+> +    changelog = "https://github.com/tonymajestro/reddit-tui/releases/tag/v${version}";
 
-diff --git a/pkgs/by-name/go/gopeed/package.nix b/pkgs/by-name/go/gopeed/package.nix
-index 35feec1bf524..0555e1bbaa2c 100644
---- a/pkgs/by-name/go/gopeed/package.nix
-+++ b/pkgs/by-name/go/gopeed/package.nix
-@@ -8,13 +8,13 @@
- }:
- 
- let
--  version = "1.6.11";
-+  version = "1.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "GopeedLab";
-     repo = "gopeed";
-     tag = "v${version}";
--    hash = "sha256-ayPqLRWYSa0rSHqGFS4xp3wUVAl4tfsSPs/SQcUQD60=";
-+    hash = "sha256-9xAArQhf1lAWL6mbx6wuGY3xhKAMigpWFrX8P6/olMY=";
-   };
- 
-   metaCommon = {
+I did use `finalAttrs.src.tag` here.

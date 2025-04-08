@@ -1,48 +1,42 @@
-From: "Mauricio Collares" <mauricio@collares.org>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] planarity: 3.0.2.0 -> 4.0.0.0
-Date: Tue, 08 Apr 2025 13:47:49 +0000
-Message-ID: <397098.patch.771c552508d2@nixpkgs.nixlore.dev>
-In-Reply-To: <397098@nixpkgs.nixlore.dev>
-References: <397098@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sile:_0.15.9_=E2=86=92_0.15.10?=
+Date: Tue, 08 Apr 2025 13:55:01 +0000
+Message-ID: <397099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397098/commits/771c552508d250cb54f385c39c6e721dfc76693c
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397099
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pl/planarity/package.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Upstream release has lots of changes, but nothing relevant to building the package.
 
-diff --git a/pkgs/by-name/pl/planarity/package.nix b/pkgs/by-name/pl/planarity/package.nix
-index c7e11394511b..32c19c891b0d 100644
---- a/pkgs/by-name/pl/planarity/package.nix
-+++ b/pkgs/by-name/pl/planarity/package.nix
-@@ -3,21 +3,23 @@
-   stdenv,
-   fetchFromGitHub,
-   autoreconfHook,
-+  pkg-config,
- }:
- 
- stdenv.mkDerivation rec {
-   pname = "planarity";
--  version = "3.0.2.0";
-+  version = "4.0.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "graph-algorithms";
-     repo = "edge-addition-planarity-suite";
-     rev = "Version_${version}";
--    sha256 = "sha256-cUAh2MXCSmtxFtV6iTHgSRgsq/26DjWwxhWJH1+367A=";
-+    sha256 = "sha256-A7huHvMgUyvw2zM9qA7Ax/1Ai5VZ6A1PZIo3eiCpu44=";
-   };
- 
-   nativeBuildInputs = [
-     autoreconfHook
-+    pkg-config
-   ];
- 
-   doCheck = true;
+See upstream release notes for [v0.15.10](https://github.com/sile-typesetter/sile/releases/tag/v0.15.10).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397099
+base-commit: 32a40c2a6bc36c3d6ebd914da27c39e0dba66c67

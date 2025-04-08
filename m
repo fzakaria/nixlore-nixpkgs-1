@@ -1,42 +1,24 @@
-From: "Defelo" <mail@defelo.de>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] kanidm-provision: link nixos test
-Date: Tue, 08 Apr 2025 15:15:22 +0000
-Message-ID: <397130.patch.ee84ec39e94c@nixpkgs.nixlore.dev>
-In-Reply-To: <397130@nixpkgs.nixlore.dev>
-References: <397130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi: 25.3.2 -> 25.4.8
+Date: Tue, 08 Apr 2025 15:15:51 +0000
+Message-ID: <397092.c2786796919@nixpkgs.nixlore.dev>
+In-Reply-To: <397092@nixpkgs.nixlore.dev>
+References: <397092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397130/commits/ee84ec39e94cfcc8fa28ca914772d77c014172a5
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397092#issuecomment-2786796919
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ka/kanidm-provision/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Shouldn't we add `resvg` as an optional dep (for the updated SVG previewer) in the wrapped Yazi package here?
 
-diff --git a/pkgs/by-name/ka/kanidm-provision/package.nix b/pkgs/by-name/ka/kanidm-provision/package.nix
-index 6f15690c1c48..6cc34970e683 100644
---- a/pkgs/by-name/ka/kanidm-provision/package.nix
-+++ b/pkgs/by-name/ka/kanidm-provision/package.nix
-@@ -5,6 +5,7 @@
-   yq,
-   versionCheckHook,
-   nix-update-script,
-+  nixosTests,
- }:
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-@@ -33,7 +34,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgramArg = "--version";
-   doInstallCheck = true;
- 
--  passthru.updateScript = nix-update-script { };
-+  passthru = {
-+    tests = { inherit (nixosTests) kanidm-provisioning; };
-+    updateScript = nix-update-script { };
-+  };
- 
-   meta = {
-     description = "A small utility to help with kanidm provisioning";
+https://github.com/NixOS/nixpkgs/blob/c4b98bfe1384f18dbc5660e71218b99c636c00b1/pkgs/by-name/ya/yazi/package.nix#L8-L19
+
+Listed under "Packaging" in Yazi's release notes.
+> SVG preview backend switched from ImageMagick to [resvg](https://github.com/linebender/resvg) and implemented as a new svg previewer. https://github.com/sxyazi/yazi/pull/2533, https://github.com/sxyazi/yazi/pull/2581
+
+The [related pull request](https://github.com/sxyazi/yazi/pull/2581) states:
+
+> After this PR, Yazi will use resvg instead of ImageMagick as the SVG previewer, which is a new optional dependency.

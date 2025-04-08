@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "felbinger" <felbinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildstream: init at 2.4.1
-Date: Mon, 07 Apr 2025 11:09:19 +0000
-Message-ID: <383451.c2782952223@nixpkgs.nixlore.dev>
-In-Reply-To: <383451@nixpkgs.nixlore.dev>
-References: <383451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] profiles/hardened: deprecate profile
+Date: Tue, 08 Apr 2025 20:59:38 +0000
+Message-ID: <383438.c2787650058@nixpkgs.nixlore.dev>
+In-Reply-To: <383438@nixpkgs.nixlore.dev>
+References: <383438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383451#issuecomment-2782952223
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383438#issuecomment-2787650058
+X-GitHub-Login: felbinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #396798
+@K900 @emilazy what do you think? Can we merge it like this? It would be cool, if wie can complete this before 25.05

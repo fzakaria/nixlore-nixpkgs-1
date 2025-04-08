@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_pythonPackages.uv-dynamic-versioning_0.6.0_?= =?utf-8?q?=E2=86=92_0.8.0?=
-Date: Tue, 08 Apr 2025 20:37:00 +0000
-Message-ID: <397144.closed.1744144620@nixpkgs.nixlore.dev>
-In-Reply-To: <397144@nixpkgs.nixlore.dev>
-References: <397144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.langgraph-prebuilt: fix by adding missing xxhash test input
+Date: Tue, 08 Apr 2025 20:37:19 +0000
+Message-ID: <397132.merged.1744144639@nixpkgs.nixlore.dev>
+In-Reply-To: <397132@nixpkgs.nixlore.dev>
+References: <397132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397144
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397132
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 516c1028947d03574f09166c4ff165d51f0af993.

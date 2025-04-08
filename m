@@ -1,13 +1,13 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/virtualisation: add contents setting to googleComputeImage
-Date: Tue, 08 Apr 2025 10:12:57 +0000
-Message-ID: <393749.rc2032864437@nixpkgs.nixlore.dev>
-In-Reply-To: <393749.patch.38f2ca6b8044@nixpkgs.nixlore.dev>
-References: <393749@nixpkgs.nixlore.dev> <393749.patch.38f2ca6b8044@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 10:25:39 +0000
+Message-ID: <393749.rc2032886900@nixpkgs.nixlore.dev>
+In-Reply-To: <393749.rc2032864437@nixpkgs.nixlore.dev>
+References: <393749@nixpkgs.nixlore.dev> <393749.rc2032864437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393749#discussion_r2032864437
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393749#discussion_r2032886900
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,12 @@ Content-Transfer-Encoding: 8bit
 > +          {
 > +            source = "${./default.nix}";
 
-```suggestion
-            source = ./default.nix;
+Causes this error:
 ```
-
-Is there a reason I am missing that we stringify here or can we keep it simpler?
-
-(these are all nits, not blocking, feel free to ignore)
+rsync: [sender] link_stat "/build/default.nix" failed: No such file or directory (2)
+rsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1338) [sender=3.4.1]
+error: builder for '/nix/store/bqf80x1hx6rc4wxvqgqw497yq1yg8fl8-google-compute-image.drv' failed with exit code 23;
+       last 2 log lines:
+       > rsync: [sender] link_stat "/build/default.nix" failed: No such file or directory (2)
+       > rsync error: some files/attrs were not transferred (see previous errors) (code 23) at main.c(1338) [sender=3.4.1]
+```

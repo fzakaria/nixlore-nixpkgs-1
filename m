@@ -1,12 +1,12 @@
 From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitlab-runner: 17.2.0 -> 17.10.1
-Date: Tue, 08 Apr 2025 21:51:48 +0000
-Message-ID: <396939.c2787743232@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 21:51:49 +0000
+Message-ID: <396939.c2787743237@nixpkgs.nixlore.dev>
 In-Reply-To: <396939@nixpkgs.nixlore.dev>
 References: <396939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396939#issuecomment-2787743232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396939#issuecomment-2787743237
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

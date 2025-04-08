@@ -1,27 +1,25 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "PerchunPak" <PerchunPak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/selinux: init
-Date: Tue, 08 Apr 2025 05:21:23 +0000
-Message-ID: <396177.rc2032400740@nixpkgs.nixlore.dev>
-In-Reply-To: <396177.patch.394ec3e8b8a6@nixpkgs.nixlore.dev>
-References: <396177@nixpkgs.nixlore.dev> <396177.patch.394ec3e8b8a6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-04-04
+Date: Tue, 08 Apr 2025 05:36:51 +0000
+Message-ID: <396080.c2785274624@nixpkgs.nixlore.dev>
+In-Reply-To: <396080@nixpkgs.nixlore.dev>
+References: <396080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#discussion_r2032400740
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396080#issuecomment-2785274624
+X-GitHub-Login: PerchunPak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/selinux.nix b/nixos/modules/security/selinux.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +      text = ''
-> +        install -d -m0755 /var/lib/selinux
-> +        cmd="${lib.getExe' pkgs.policycoreutils "semodule"} -s ${cfg.type} -i ${cfg.policy}/*.pp"
-> +        skipSELinuxActivation=0
-> +
-> +        if [ -e /var/lib/selinux/activate-check ]; then
-> +          if [ "$(cat /var/lib/selinux/activate-check)" == "$cmd" ]; then
-> +            skipSELinuxActivation=1
+```
+Only in /nix/store/linux-source/bindings/swift/TreeSitterOCamllexTests: TreeSitterOCamllexTests.swift
+Only in /nix/store/macos-source/bindings/swift/TreeSitterOCamllexTests: TreeSitterOcamllexTests.swift
+Only in /nix/store/linux-source/bindings/swift: TreeSitterOcamllexTests~nix~case~hack~1
+Only in /nix/store/linux-source/bindings/swift: TreeSitterOcamllex~nix~case~hack~1
+```
 
-Do we want to run this every boot or just at the first boot and changes to the activation script?
+Found the issue, unsure how to fix it
+https://github.com/NixOS/nixpkgs/issues/295363#issuecomment-2611051415
+
+EDIT: oh wait https://github.com/314eter/tree-sitter-ocamllex/issues/10

@@ -1,13 +1,13 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/selinux: init
-Date: Tue, 08 Apr 2025 18:26:04 +0000
-Message-ID: <396177.rc2033809765@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 18:42:06 +0000
+Message-ID: <396177.rc2033833926@nixpkgs.nixlore.dev>
 In-Reply-To: <396177.rc2032400740@nixpkgs.nixlore.dev>
 References: <396177@nixpkgs.nixlore.dev> <396177.rc2032400740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#discussion_r2033809765
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#discussion_r2033833926
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          if [ "$(cat /var/lib/selinux/activate-check)" == "$cmd" ]; then
 > +            skipSELinuxActivation=1
 
-I also wonder if we could compile the policy (all those bb files) into a derivation instead of at activation... might make things faster since we have a whole build step to take advantage of over Red Hat.
+Yeah, "baking" it as a derivation is the preferred way imo. However, I think the implementation I have is a decent enough to get it working. This won't be the last iteration of this module. I think we can focus on the store stuff rather than activation right now.

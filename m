@@ -1,27 +1,26 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
-Date: Tue, 08 Apr 2025 19:47:09 +0000
-Message-ID: <396553.rc2033919335@nixpkgs.nixlore.dev>
-In-Reply-To: <396553.rc2030502950@nixpkgs.nixlore.dev>
-References: <396553@nixpkgs.nixlore.dev> <396553.rc2030502950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foodfetch: init at 0.1.1
+Date: Tue, 08 Apr 2025 20:15:00 +0000
+Message-ID: <396172.c2787558011@nixpkgs.nixlore.dev>
+In-Reply-To: <396172@nixpkgs.nixlore.dev>
+References: <396172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#discussion_r2033919335
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396172#issuecomment-2787558011
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-> @@ -91,7 +92,12 @@ stdenv.mkDerivation (rec {
-> [...]
->          --replace-fail "https://github.com/google/benchmark/archive/v$benchmarkRev.tar.gz" "$NIX_BUILD_TOP/deps/benchmark-$benchmarkRev.tar" \
-> -        --replace-fail "https://github.com/google/googletest/archive/release-$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
-> +        --replace-fail "https://github.com/google/googletest/archive/refs/tags/v$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
-> +
-> +    # The build system will run $CMAKE_CXX_COMPILER --print-file-name=libstdc++.a here, which used
-> +    # to work due to GCC parts leaking into Clang. This has been fixed, so we must now use gcc here.
-> +    substituteInPlace src/libponyc/CMakeLists.txt \
-> +        --replace-fail "\''${CMAKE_CXX_COMPILER}" "${gcc}/bin/gcc"
+## `nixpkgs-review` result
 
-Yeah, the stdenv weirdness is more Tristan's wheelhouse, though the rest of the PR looks good and has my approval. Thanks for the fix.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396172`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- foodfetch

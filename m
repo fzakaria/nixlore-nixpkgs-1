@@ -1,19 +1,22 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bat-extras: heavily refactor
-Date: Tue, 08 Apr 2025 13:44:45 +0000
-Message-ID: <379380.r2750044484@nixpkgs.nixlore.dev>
-In-Reply-To: <379380@nixpkgs.nixlore.dev>
-References: <379380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] foundationdb: make operational on nixos
+Date: Tue, 08 Apr 2025 20:34:02 +0000
+Message-ID: <379091.rc2033979294@nixpkgs.nixlore.dev>
+In-Reply-To: <379091.rc2020098005@nixpkgs.nixlore.dev>
+References: <379091@nixpkgs.nixlore.dev> <379091.rc2020098005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379380#pullrequestreview-2750044484
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/379091#discussion_r2033979294
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+> @@ -439,6 +439,7 @@ in {
+>    fontconfig-default-fonts = handleTest ./fontconfig-default-fonts.nix {};
+>    forgejo = handleTest ./forgejo.nix { forgejoPackage = pkgs.forgejo; };
+>    forgejo-lts = handleTest ./forgejo.nix { forgejoPackage = pkgs.forgejo-lts; };
+> +  foundationdb = handleTest ./foundationdb.nix {};
 
-Could add nits about adding newlines around the `runHook` calls, but really this could be merged as-is.
-
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+Done. Unable to run and verify at the moment, but anyways until we fix the underlying foundationdb coredump issue it's a moot point.

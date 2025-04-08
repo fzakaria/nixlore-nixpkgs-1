@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anyrun: 0-unstable-2024-12-27 -> 0-unstable-2025-04-04
-Date: Tue, 08 Apr 2025 14:59:31 +0000
-Message-ID: <397057.merged.1744124371@nixpkgs.nixlore.dev>
-In-Reply-To: <397057@nixpkgs.nixlore.dev>
-References: <397057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pyqt6: build QtPdf module, remove unused feature flags
+Date: Tue, 08 Apr 2025 15:00:11 +0000
+Message-ID: <397111.c2786746548@nixpkgs.nixlore.dev>
+In-Reply-To: <397111@nixpkgs.nixlore.dev>
+References: <397111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397057
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397111#issuecomment-2786746548
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fb010ff5e901903f23c6f7cf9f77e0b4ac08d20c.
+I'd be open to dropping all of the conditionals really. And PyQt is kind of not used by much anymore, so I don't know if we need all of those modules.

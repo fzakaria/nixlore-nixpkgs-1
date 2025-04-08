@@ -1,34 +1,27 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.104 -> 1.0.106
-Date: Tue, 08 Apr 2025 19:55:18 +0000
-Message-ID: <396781.c2787518321@nixpkgs.nixlore.dev>
-In-Reply-To: <396781@nixpkgs.nixlore.dev>
-References: <396781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icestudio: 0-unstable-2024-11-18 -> 0.12-unstable-2025-03-08
+Date: Tue, 08 Apr 2025 19:58:04 +0000
+Message-ID: <396950.rc2033933002@nixpkgs.nixlore.dev>
+In-Reply-To: <396950.patch.420f521ddea2@nixpkgs.nixlore.dev>
+References: <396950@nixpkgs.nixlore.dev> <396950.patch.420f521ddea2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396781#issuecomment-2787518321
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396950#discussion_r2033933002
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ic/icestudio/package.nix b/pkgs/by-name/ic/icestudio/package.nix
+> @@ -29,14 +30,14 @@ let
+> [...]
+>      sourceRoot = "${src.name}/app";
+>      dontNpmBuild = true;
+>      installPhase = ''
+>        cp -r . $out
+>      '';
+>    };
+> -
+> +  passthru.updateScript = unstableGitUpdater { };
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 396781`
-
----
-### `x86_64-linux`
-
-  :x: 3 packages failed to build:
-
-- rustdesk-flutter
-- rustdesk-flutter.debug
-- rustdesk-flutter.pubcache
-
-  :white_check_mark: 3 packages built:
-
-- cargo-expand
-- flutter_rust_bridge_codegen
-- irust
+This should be defined inside the `buildNpmPackage` block

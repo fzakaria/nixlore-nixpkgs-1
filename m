@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Revert "cosmic-*: use mold linker"
-Date: Tue, 08 Apr 2025 15:58:51 +0000
-Message-ID: <397041.merged.1744127931@nixpkgs.nixlore.dev>
-In-Reply-To: <397041@nixpkgs.nixlore.dev>
-References: <397041@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkg: 2.0.6 -> 2.1.0
+Date: Tue, 08 Apr 2025 16:05:32 +0000
+Message-ID: <397035.c2786952047@nixpkgs.nixlore.dev>
+In-Reply-To: <397035@nixpkgs.nixlore.dev>
+References: <397035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397035#issuecomment-2786952047
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 960d63ec1d495551332c41433f65f777157d141e.
+@OfBorg build pkgsCross.x86_64-freebsd.evdev-proto

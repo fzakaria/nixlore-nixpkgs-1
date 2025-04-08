@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.scikit-base: 0.12.1 -> 0.12.2
-Date: Tue, 08 Apr 2025 20:30:38 +0000
-Message-ID: <397207.patch.804b658ac546@nixpkgs.nixlore.dev>
-In-Reply-To: <397207@nixpkgs.nixlore.dev>
-References: <397207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.langgraph-prebuilt: fix by adding missing xxhash test input
+Date: Tue, 08 Apr 2025 20:31:47 +0000
+Message-ID: <397132.r2751316768@nixpkgs.nixlore.dev>
+In-Reply-To: <397132@nixpkgs.nixlore.dev>
+References: <397132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397207/commits/804b658ac546564768feed9f061905d19472bdd0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397132#pullrequestreview-2751316768
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/scikit-base/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/scikit-base/default.nix b/pkgs/development/python-modules/scikit-base/default.nix
-index acf4b9332b95..4dd13a0edaef 100644
---- a/pkgs/development/python-modules/scikit-base/default.nix
-+++ b/pkgs/development/python-modules/scikit-base/default.nix
-@@ -8,14 +8,14 @@
- 
- buildPythonPackage rec {
-   pname = "scikit-base";
--  version = "0.12.1";
-+  version = "0.12.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sktime";
-     repo = "skbase";
-     tag = "v${version}";
--    hash = "sha256-UGYkYhgo6LzlZTg6YDehJXd4D5p8FfUgWPdlW4PPOdI=";
-+    hash = "sha256-Bkvk3x76DuLr7Q3NkD7z0ycXK6+K+24hawWeBrX6t1w=";
-   };
- 
-   build-system = [ setuptools ];
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

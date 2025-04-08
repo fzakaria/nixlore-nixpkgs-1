@@ -1,47 +1,100 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] openct: unbreak, modernize
-Date: Tue, 08 Apr 2025 01:29:23 +0000
-Message-ID: <396964@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] openct: unbreak, modernize
+Date: Tue, 08 Apr 2025 01:29:24 +0000
+Message-ID: <396964.patch.0f9261e03d21@nixpkgs.nixlore.dev>
+In-Reply-To: <396964@nixpkgs.nixlore.dev>
+References: <396964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396964/commits/0f9261e03d217dd874eac8e9c0ad4cc5fbd408e3
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/openct/package.nix | 37 +++++++++++++++++++-----------
+ 1 file changed, 24 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396964
-base-commit: c4b98bfe1384f18dbc5660e71218b99c636c00b1
+diff --git a/pkgs/by-name/op/openct/package.nix b/pkgs/by-name/op/openct/package.nix
+index 2b25bf2614c5..62c2f5ed9e40 100644
+--- a/pkgs/by-name/op/openct/package.nix
++++ b/pkgs/by-name/op/openct/package.nix
+@@ -3,28 +3,34 @@
+   stdenv,
+   fetchFromGitHub,
+   autoreconfHook,
++  doxygen,
++  libxslt,
+   pkg-config,
+   pcsclite,
++  libtool,
+   libusb-compat-0_1,
+-  doxygen,
+-  libxslt,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "openct";
+   version = "0.6.20";
+ 
+   src = fetchFromGitHub {
+     owner = "OpenSC";
+     repo = "openct";
+-    rev = "${pname}-${version}";
+-    sha256 = "09wxq0jxdxhci3zr7jd3zcxjkl3j0r1v00k3q8gqrg9gighh8nk2";
++    rev = "openct-${finalAttrs.version}";
++    hash = "sha256-YloE4YsvvYwfwmMCsEMGctApO/ujyZP/iAz21iXAnSc=";
+   };
+ 
+   postPatch = ''
+-    sed -i 's,$(DESTDIR),$(out),g' etc/Makefile.am
++    substituteInPlace etc/Makefile.am \
++      --replace-fail "DESTDIR" "out"
+   '';
+ 
++  # unbreak build on GCC 14, remove when https://github.com/OpenSC/openct/pull/12
++  # (or equivalent) is merged and released
++  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
++
+   configureFlags = [
+     "--enable-api-doc"
+     "--enable-usb"
+@@ -35,24 +41,29 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [
+     autoreconfHook
++    doxygen
++    libxslt # xsltproc
+     pkg-config
+   ];
++
+   buildInputs = [
+     pcsclite
++    libtool # libltdl
+     libusb-compat-0_1
+-    doxygen
+-    libxslt
+   ];
+ 
++  strictDeps = true;
++
+   preInstall = ''
+     mkdir -p $out/etc
+   '';
+ 
+-  meta = with lib; {
+-    broken = stdenv.hostPlatform.isDarwin;
++  meta = {
+     homepage = "https://github.com/OpenSC/openct/";
+-    license = licenses.lgpl21;
+     description = "Drivers for several smart card readers";
+-    platforms = platforms.all;
++    license = lib.licenses.lgpl21;
++    maintainers = [ ];
++    platforms = lib.platforms.all;
++    broken = stdenv.hostPlatform.isDarwin;
+   };
+-}
++})

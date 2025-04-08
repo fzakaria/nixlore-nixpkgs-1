@@ -1,51 +1,104 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] synapse-admin-etkecc: init at 0.10.3-etke39
-Date: Tue, 08 Apr 2025 10:17:00 +0000
-Message-ID: <397055@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] synapse-admin-etkecc: init at 0.10.3-etke39
+Date: Tue, 08 Apr 2025 10:17:01 +0000
+Message-ID: <397055.patch.2e4e1472df72@nixpkgs.nixlore.dev>
+In-Reply-To: <397055@nixpkgs.nixlore.dev>
+References: <397055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397055
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397055/commits/2e4e1472df72e5a02c8927359e554bd0425dd562
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/etkecc/synapse-admin
-
-> With [Awesome-Technologies/synapse-admin](https://github.com/Awesome-Technologies/synapse-admin) as the upstream,
-this fork introduces numerous enhancements to improve usability and extend functionality,
-including support for authenticated media, advanced user management options, and visual customization.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sy/synapse-admin-etkecc/package.nix       | 79 +++++++++++++++++++
+ 1 file changed, 79 insertions(+)
+ create mode 100644 pkgs/by-name/sy/synapse-admin-etkecc/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397055
-base-commit: 6e4ad33281b279a5222d6b5f730399f9c62a00b9
+diff --git a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
+new file mode 100644
+index 000000000000..8f445e0000f0
+--- /dev/null
++++ b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
+@@ -0,0 +1,79 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  yarnConfigHook,
++  yarnBuildHook,
++  nodejs,
++  nix-update-script,
++  writers,
++  baseUrl ? null,
++}:
++
++assert lib.asserts.assertMsg (
++  baseUrl == null
++) "The baseUrl parameter is deprecated, please use .withConfig instead";
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "synapse-admin-etkecc";
++  version = "0.10.3-etke39";
++
++  src = fetchFromGitHub {
++    owner = "etkecc";
++    repo = "synapse-admin";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-1jE4QrHAnH27FrfpgM8rKd4I2AAJArtL0jgcWVc8TrU=";
++  };
++
++  yarnOfflineCache = fetchYarnDeps {
++    yarnLock = finalAttrs.src + "/yarn.lock";
++    hash = "sha256-60rS/OfPEQmmZ5j7mUjMPyK9prgNOX7MkYpu9djdjxQ=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    yarnConfigHook
++    yarnBuildHook
++  ];
++
++  env = {
++    NODE_ENV = "production";
++    SYNAPSE_ADMIN_VERSION = finalAttrs.version;
++  };
++
++  installPhase = ''
++    runHook preInstall
++    cp -r dist $out
++    runHook postInstall
++  '';
++
++  passthru = {
++    # https://github.com/etkecc/synapse-admin/blob/main/docs/config.md
++    withConfig =
++      config:
++      stdenv.mkDerivation {
++        inherit (finalAttrs) version meta;
++        pname = "synapse-admin-etkecc-with-config";
++        dontUnpack = true;
++        configFile = writers.writeJSON "synapse-admin-config" config;
++        installPhase = ''
++          runHook preInstall
++          cp -r ${finalAttrs.finalPackage} $out
++          chmod -R +w $out
++          cp $configFile $out/config.json
++          runHook postInstall
++        '';
++      };
++
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
++    description = "Maintained fork of the admin console for (Matrix) Synapse homeservers, including additional features";
++    homepage = "https://github.com/etkecc/synapse-admin";
++    changelog = "https://github.com/etkecc/synapse-admin/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ defelo ];
++  };
++})

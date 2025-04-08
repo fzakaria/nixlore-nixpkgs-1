@@ -1,15 +1,15 @@
-From: "no-mood" <no-mood@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [DRAFT] vscode-extensions.github.copilot-chat: updated for compatibility with vscode >=1.99
-Date: Tue, 08 Apr 2025 22:17:00 +0000
-Message-ID: <397053.reopened.1744150620@nixpkgs.nixlore.dev>
-In-Reply-To: <397053@nixpkgs.nixlore.dev>
-References: <397053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qucs-s: 25.1.1 -> 25.1.2
+Date: Tue, 08 Apr 2025 22:19:56 +0000
+Message-ID: <397028.merged.1744150796@nixpkgs.nixlore.dev>
+In-Reply-To: <397028@nixpkgs.nixlore.dev>
+References: <397028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397053
-X-GitHub-Login: no-mood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397028
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Merged into master as 022be3198ef1c517a96f0375bd6dc91f7dd05169.

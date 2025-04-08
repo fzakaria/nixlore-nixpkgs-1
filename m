@@ -1,27 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "chris-martin" <chris-martin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
-Date: Tue, 08 Apr 2025 19:16:16 +0000
-Message-ID: <396553.rc2033879848@nixpkgs.nixlore.dev>
-In-Reply-To: <396553.rc2030502950@nixpkgs.nixlore.dev>
-References: <396553@nixpkgs.nixlore.dev> <396553.rc2030502950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html-minifier: remove dangling symlinks
+Date: Tue, 08 Apr 2025 19:21:34 +0000
+Message-ID: <396447.r2751165512@nixpkgs.nixlore.dev>
+In-Reply-To: <396447@nixpkgs.nixlore.dev>
+References: <396447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#discussion_r2033879848
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396447#pullrequestreview-2751165512
+X-GitHub-Login: chris-martin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ponyc/default.nix b/pkgs/development/compilers/ponyc/default.nix
-> @@ -91,7 +92,12 @@ stdenv.mkDerivation (rec {
-> [...]
->          --replace-fail "https://github.com/google/benchmark/archive/v$benchmarkRev.tar.gz" "$NIX_BUILD_TOP/deps/benchmark-$benchmarkRev.tar" \
-> -        --replace-fail "https://github.com/google/googletest/archive/release-$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
-> +        --replace-fail "https://github.com/google/googletest/archive/refs/tags/v$googletestRev.tar.gz" "$NIX_BUILD_TOP/deps/googletest-$googletestRev.tar"
-> +
-> +    # The build system will run $CMAKE_CXX_COMPILER --print-file-name=libstdc++.a here, which used
-> +    # to work due to GCC parts leaking into Clang. This has been fixed, so we must now use gcc here.
-> +    substituteInPlace src/libponyc/CMakeLists.txt \
-> +        --replace-fail "\''${CMAKE_CXX_COMPILER}" "${gcc}/bin/gcc"
+Approved.
 
-I can take a look at this in a couple days. I'll assign myself so I know to come back.
+Looks cool to me.
+
+Reviewed-by: chris-martin <chris-martin@users.noreply.github.com>

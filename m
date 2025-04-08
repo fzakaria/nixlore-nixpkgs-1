@@ -1,17 +1,19 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-04-07 -> 2025-04-08
-Date: Tue, 08 Apr 2025 08:32:03 +0000
-Message-ID: <397025.r2749138016@nixpkgs.nixlore.dev>
-In-Reply-To: <397025@nixpkgs.nixlore.dev>
-References: <397025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-parsers.ocamllex: fix build on darwin
+Date: Tue, 08 Apr 2025 08:38:52 +0000
+Message-ID: <397010.r2749157459@nixpkgs.nixlore.dev>
+In-Reply-To: <397010@nixpkgs.nixlore.dev>
+References: <397010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397025#pullrequestreview-2749138016
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397010#pullrequestreview-2749157459
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>
+Thanks @PerchunPak !
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,29 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Revert "cosmic-*: use mold linker"
-Date: Tue, 08 Apr 2025 09:19:47 +0000
-Message-ID: <397041.rc2032769959@nixpkgs.nixlore.dev>
-In-Reply-To: <397041.rc2032736479@nixpkgs.nixlore.dev>
-References: <397041@nixpkgs.nixlore.dev> <397041.rc2032736479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "cosmic-comp: remove useXWayland option"
+Date: Tue, 08 Apr 2025 09:22:30 +0000
+Message-ID: <397040.c2785797446@nixpkgs.nixlore.dev>
+In-Reply-To: <397040@nixpkgs.nixlore.dev>
+References: <397040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397041#discussion_r2032769959
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397040#issuecomment-2785797446
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-launcher/package.nix b/pkgs/by-name/co/cosmic-launcher/package.nix
-> @@ -1,70 +1,62 @@
-> [...]
-> +    "prefix"
-> +    (placeholder "out")
-> +    "--set"
-> +    "bin-src"
-> +    "target/${stdenv.hostPlatform.rust.cargoShortTarget}/release/cosmic-launcher"
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script {
-
-> Oh yes sorry! Although do we need it when it builds without it?
-
-I don't think so, I think `.cargo/config.toml` automatically adds this build flag. Maybe can be removed in a separate commit
+Maybe "official" is the wrong word. What I meant was, up until the module, there was no "default way" (provided by nixpkgs) to use the cosmic packages. One can still override the cosmic-greeter module by using any other wayland login manager to start cosmic, but that's not the _default_ or the _intented method_. We had no way of telling users what defaults nixpkgs had chosen. That's what I meant by "official."

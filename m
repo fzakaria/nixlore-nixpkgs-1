@@ -1,41 +1,41 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] satellite: add updateScript
-Date: Tue, 08 Apr 2025 12:03:29 +0000
-Message-ID: <397071.patch.7ba4dd3fc9da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] satellite: 0.9.0 -> 0.9.1
+Date: Tue, 08 Apr 2025 12:03:30 +0000
+Message-ID: <397071.patch.64d533399cac@nixpkgs.nixlore.dev>
 In-Reply-To: <397071@nixpkgs.nixlore.dev>
 References: <397071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397071/commits/7ba4dd3fc9da82e59f4fbb1f775c8e8365db1914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397071/commits/64d533399cacaf37ffa02deb19b0673f443a089f
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://codeberg.org/tpikonen/satellite/releases/tag/0.9.1
 ---
- pkgs/by-name/sa/satellite/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/sa/satellite/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/sa/satellite/package.nix b/pkgs/by-name/sa/satellite/package.nix
-index 6411512c8a69..178e11aa8af4 100644
+index 178e11aa8af4..ace84e0a9681 100644
 --- a/pkgs/by-name/sa/satellite/package.nix
 +++ b/pkgs/by-name/sa/satellite/package.nix
-@@ -6,6 +6,7 @@
-   libadwaita,
-   modemmanager,
-   wrapGAppsHook4,
-+  nix-update-script,
- }:
+@@ -11,7 +11,7 @@
  
  python3.pkgs.buildPythonApplication rec {
-@@ -42,6 +43,10 @@ python3.pkgs.buildPythonApplication rec {
+   pname = "satellite";
+-  version = "0.9.0";
++  version = "0.9.1";
  
-   strictDeps = true;
+   pyproject = true;
  
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = {
-     description = "Program for showing navigation satellite data";
-     longDescription = ''
+@@ -20,7 +20,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "tpikonen";
+     repo = "satellite";
+     tag = version;
+-    hash = "sha256-w0ZpH1joFoV7W7PH74//LGLUJQLCpAGcC6GlyTbdsTE=";
++    hash = "sha256-E/OKdVB+JDP/01ydEgA/B6+GMiVYB4jlPI70TW8HBDU=";
+   };
+ 
+   nativeBuildInputs = [

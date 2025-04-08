@@ -1,15 +1,15 @@
-From: "boltzmannrain" <boltzmannrain@users.noreply.github.com>
+From: "spacekitteh" <spacekitteh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bazel_8: init at 8.1.1
-Date: Tue, 01 Apr 2025 22:01:58 +0000
-Message-ID: <362414.c2770785008@nixpkgs.nixlore.dev>
-In-Reply-To: <362414@nixpkgs.nixlore.dev>
-References: <362414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] strongswan: 5.9.14 -> 6.0.2
+Date: Tue, 08 Apr 2025 23:01:13 +0000
+Message-ID: <362302.c2787831429@nixpkgs.nixlore.dev>
+In-Reply-To: <362302@nixpkgs.nixlore.dev>
+References: <362302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362414#issuecomment-2770785008
-X-GitHub-Login: boltzmannrain
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/362302#issuecomment-2787831429
+X-GitHub-Login: spacekitteh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Marking as draft for now, will probably create a new one after refactoring and making tests work
+What's the build failure?

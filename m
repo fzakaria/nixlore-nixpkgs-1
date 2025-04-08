@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distrobox: 1.8.1 -> 1.8.1.2
-Date: Sun, 06 Apr 2025 17:58:21 +0000
-Message-ID: <378634.merged.1743962301@nixpkgs.nixlore.dev>
-In-Reply-To: <378634@nixpkgs.nixlore.dev>
-References: <378634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pairdrop: init module
+Date: Tue, 08 Apr 2025 11:04:27 +0000
+Message-ID: <378907.c2786064025@nixpkgs.nixlore.dev>
+In-Reply-To: <378907@nixpkgs.nixlore.dev>
+References: <378907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378634
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378907#issuecomment-2786064025
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f886019bca6894c5b6de49f6403a261cd2b4221.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5369

@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] squashfuse: Use fuse3 instead of fuse
-Date: Mon, 07 Apr 2025 20:15:33 +0000
-Message-ID: <340410.r2748010059@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 21:59:20 +0000
+Message-ID: <340410.c2787754057@nixpkgs.nixlore.dev>
 In-Reply-To: <340410@nixpkgs.nixlore.dev>
 References: <340410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340410#pullrequestreview-2748010059
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340410#issuecomment-2787754057
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Merging as `appimageupdate` is also broken on master.

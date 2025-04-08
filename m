@@ -1,59 +1,51 @@
-From: "Felix Kimmel" <felix.kimmel@web.de>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.almenon.arepl: init at 3.0.0
-Date: Tue, 08 Apr 2025 19:17:49 +0000
-Message-ID: <397196.patch.a9f5a3422600@nixpkgs.nixlore.dev>
-In-Reply-To: <397196@nixpkgs.nixlore.dev>
-References: <397196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] element-{web,desktop}: 1.11.96 -> 1.11.97
+Date: Tue, 08 Apr 2025 19:20:38 +0000
+Message-ID: <397197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397196/commits/a9f5a342260034ed2c9c640e31a186a512764774
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397197
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../extensions/almenon.arepl/default.nix      | 20 +++++++++++++++++++
- .../editors/vscode/extensions/default.nix     |  2 ++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/almenon.arepl/default.nix
+Release notes: https://github.com/element-hq/element-web/releases/tag/v1.11.97
+Full changelog: https://github.com/element-hq/element-web/compare/v1.11.96...v1.11.97
 
-diff --git a/pkgs/applications/editors/vscode/extensions/almenon.arepl/default.nix b/pkgs/applications/editors/vscode/extensions/almenon.arepl/default.nix
-new file mode 100644
-index 000000000000..3164d8dda54a
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/almenon.arepl/default.nix
-@@ -0,0 +1,20 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "arepl";
-+    publisher = "almenon";
-+    version = "3.0.0";
-+    hash = "sha256-NadsB/6kUQ7/d9o3rUc7889jO+4MdvBhtyI4UUGpzqk=";
-+  };
-+
-+  meta = {
-+    description = "Preferred dark/light themes by John Papa";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=almenon.arepl";
-+    homepage = "https://github.com/Almenon/AREPL-vscode";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.therobot2105 ];
-+  };
-+}
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 71250f495667..e01c1bd7d952 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -241,6 +241,8 @@ let
-         };
-       };
- 
-+      almenon.arepl = callPackage ./almenon.arepl { };
-+
-       alygin.vscode-tlaplus = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-tlaplus";
+Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.11.97
+Full changelog: https://github.com/element-hq/element-desktop/compare/v1.11.96...v1.11.97
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397197
+base-commit: 2349f9de17183971db12ae9e0123dab132023bd7

@@ -1,15 +1,35 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/23] cosmic-packages: add passthru.tests
-Date: Tue, 08 Apr 2025 18:44:51 +0000
-Message-ID: <397188.c2787370906@nixpkgs.nixlore.dev>
-In-Reply-To: <397188@nixpkgs.nixlore.dev>
-References: <397188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readest: 0.9.30 -> 0.9.32
+Date: Tue, 08 Apr 2025 18:45:41 +0000
+Message-ID: <397109.c2787372945@nixpkgs.nixlore.dev>
+In-Reply-To: <397109@nixpkgs.nixlore.dev>
+References: <397109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188#issuecomment-2787370906
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397109#issuecomment-2787372945
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cosmic-bd: add passthru.tests` -> `cosmic-bg: add passthru.tests`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 397109`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14339504431
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- readest

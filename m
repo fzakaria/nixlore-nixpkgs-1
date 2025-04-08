@@ -1,22 +1,59 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation doesn't evaluate with custom module adding `config` & `options` to a submodule
-Date: Tue, 08 Apr 2025 08:35:06 +0000
-Message-ID: <396849.c2785667655@nixpkgs.nixlore.dev>
-In-Reply-To: <396849@nixpkgs.nixlore.dev>
-References: <396849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
+Date: Tue, 08 Apr 2025 08:44:05 +0000
+Message-ID: <396754.c2785691486@nixpkgs.nixlore.dev>
+In-Reply-To: <396754@nixpkgs.nixlore.dev>
+References: <396754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396849#issuecomment-2785667655
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#issuecomment-2785691486
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This adds it to the side of the split where you need it.
-> I assume the conflict is handled correctly - at least it builds.
+## `nixpkgs-review` result
 
-My band-aid fix was a little uglier: I declared an empty `locations.<name>.alias` option. The types were merged correctly with the declarations from `location-options.nix` and the `config` part was "checked" correctly.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-> #396907 disables _module.check during docs generation in submodules.
+Command: `nixpkgs-review pr 396754`
 
-That was quick. I'll try to look into it today. Thanks!
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- colcon (python312Packages.colcon)
+- colcon.dist (python312Packages.colcon.dist)
+- python313Packages.colcon
+- python313Packages.colcon.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- colcon (python312Packages.colcon)
+- colcon.dist (python312Packages.colcon.dist)
+- python313Packages.colcon
+- python313Packages.colcon.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- colcon (python312Packages.colcon)
+- colcon.dist (python312Packages.colcon.dist)
+- python313Packages.colcon
+- python313Packages.colcon.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- colcon (python312Packages.colcon)
+- colcon.dist (python312Packages.colcon.dist)
+- python313Packages.colcon
+- python313Packages.colcon.dist

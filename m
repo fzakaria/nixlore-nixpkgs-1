@@ -1,51 +1,32 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "purcell" <purcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frescobaldi: 3.3.0 -> 4.0.0
-Date: Tue, 08 Apr 2025 10:48:33 +0000
-Message-ID: <395139.r2749533999@nixpkgs.nixlore.dev>
-In-Reply-To: <395139@nixpkgs.nixlore.dev>
-References: <395139@nixpkgs.nixlore.dev>
+Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
+Date: Tue, 08 Apr 2025 11:06:39 +0000
+Message-ID: <395169.c2786069337@nixpkgs.nixlore.dev>
+In-Reply-To: <395169@nixpkgs.nixlore.dev>
+References: <395169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395139#pullrequestreview-2749533999
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2786069337
+X-GitHub-Login: purcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Did a little bit of digging here. There's no such issue with `libgccjit` in Homebrew, so I think that rules out a problem with gcc's own makefiles.
 
-When trying to engrave a file, I get an error which looks like a packaging problem to me:
-Python error message
+I guess the fault lies either with the stdenv on darwin or with how gcc is built, and this was not easy to make sense of when I looked, so perhaps we can take the liberty of pinging the three @NixOS/darwin-core members for an opinion on which it might be? 🙏
+
+Summarising the issue for their convenience, our `libgccjit` dylib ends up with two duplicate RPATH entries, which was previously deprecated and now is blocked from loading on MacOS 15.4:
+
 ```
-Traceback (most recent call last):
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/job/__init__.py", line 341, in _finished
-    self._bye(success)
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/job/__init__.py", line 358, in _bye
-    self.done(success)
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/signals.py", line 191, in emit
-    l.call(args, kwargs)
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/signals.py", line 308, in call
-    return self.func(obj, *args[self.argslice], **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/job/manager.py", line 67, in _finished
-    app.jobFinished(self.document(), self._job, success)
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/signals.py", line 191, in emit
-    l.call(args, kwargs)
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/signals.py", line 317, in call
-    return self.func(*args[self.argslice], **kwargs)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/musicview/documents.py", line 41, in _on_job_finished
-    if group(document).update():
-       ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/musicview/documents.py", line 96, in update
-    doc = pagedview.loadPdf(filename)
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/pagedview.py", line 259, in loadPdf
-    return qpageview.loadPdf(filename, getRenderer("pdf"))
-                                       ^^^^^^^^^^^^^^^^^^
-  File "/nix/store/cbjwn1qwav6pbpy9jvscfpcvcdqjrmcw-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/pagedview.py", line 240, in getRenderer
-    import qpageview.pdf
-  File "/nix/store/mq36i64rj3yaqksbak7hyljws544y6p6-python3.12-qpageview-1.0.0/lib/python3.12/site-packages/qpageview/pdf.py", line 34, in <module>
-    from PyQt6.QtPdf import QPdfDocument, QPdfDocumentRenderOptions, QPdfLinkModel
-ModuleNotFoundError: No module named 'PyQt6.QtPdf'
+$ dyld_info /nix/store/lzxyfrbxm4vjxya4fxvibnw3pj4fqsfn-libgccjit-14-20241116/lib/libgccjit.0.dylib
+/nix/store/lzxyfrbxm4vjxya4fxvibnw3pj4fqsfn-libgccjit-14-20241116/lib/libgccjit.0.dylib [arm64]:
+   duplicate LC_RPATH '@loader_path'
+```
+
+```
+# Two duplicated entries
+$ otool -l /nix/store/lzxyfrbxm4vjxya4fxvibnw3pj4fqsfn-libgccjit-14-20241116/lib/libgccjit.0.dylib | awk '/ path (.*?) / { print $2 }'|sort|uniq -d
+@loader_path
+/nix/store/j2slpwgyy4w7zjjfyhhpsc7fkg1s19z3-libSystem-B/lib
 ```

@@ -1,40 +1,38 @@
 From: "Defelo" <mail@defelo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] kanidm-provision: add versionCheckHook
-Date: Tue, 08 Apr 2025 15:15:19 +0000
-Message-ID: <397130.patch.59121355bcb0@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] kanidm-provision: add updateScript
+Date: Tue, 08 Apr 2025 15:15:20 +0000
+Message-ID: <397130.patch.f72f009114ea@nixpkgs.nixlore.dev>
 In-Reply-To: <397130@nixpkgs.nixlore.dev>
 References: <397130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397130/commits/59121355bcb03752bb547aa19d92f62ec6049bb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397130/commits/f72f009114eaffa0c84bccdf14b50991cc6ffc28
 X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ka/kanidm-provision/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/ka/kanidm-provision/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/by-name/ka/kanidm-provision/package.nix b/pkgs/by-name/ka/kanidm-provision/package.nix
-index 60addee033b4..811c1cd52513 100644
+index 811c1cd52513..80ad584553f1 100644
 --- a/pkgs/by-name/ka/kanidm-provision/package.nix
 +++ b/pkgs/by-name/ka/kanidm-provision/package.nix
-@@ -2,6 +2,7 @@
-   lib,
+@@ -3,6 +3,7 @@
    rustPlatform,
    fetchFromGitHub,
-+  versionCheckHook,
+   versionCheckHook,
++  nix-update-script,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -18,6 +19,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-kbctfPhEF1PdVLjE62GyLDzjOnZxH/kOWUS4x2vd/+8=";
+@@ -23,6 +24,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   versionCheckProgramArg = "--version";
+   doInstallCheck = true;
  
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
++  passthru.updateScript = nix-update-script { };
 +
    meta = {
      description = "A small utility to help with kanidm provisioning";

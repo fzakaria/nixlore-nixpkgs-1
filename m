@@ -1,17 +1,27 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kargo: 1.3.2 -> 1.4.0
-Date: Tue, 08 Apr 2025 17:51:03 +0000
-Message-ID: <396351.r2750918388@nixpkgs.nixlore.dev>
-In-Reply-To: <396351@nixpkgs.nixlore.dev>
-References: <396351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/selinux: init
+Date: Tue, 08 Apr 2025 18:13:23 +0000
+Message-ID: <396177.rc2033787223@nixpkgs.nixlore.dev>
+In-Reply-To: <396177.rc2032400740@nixpkgs.nixlore.dev>
+References: <396177@nixpkgs.nixlore.dev> <396177.rc2032400740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396351#pullrequestreview-2750918388
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#discussion_r2033787223
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/security/selinux.nix b/nixos/modules/security/selinux.nix
+> @@ -0,0 +1,119 @@
+> [...]
+> +      text = ''
+> +        install -d -m0755 /var/lib/selinux
+> +        cmd="${lib.getExe' pkgs.policycoreutils "semodule"} -s ${cfg.type} -i ${cfg.policy}/*.pp"
+> +        skipSELinuxActivation=0
+> +
+> +        if [ -e /var/lib/selinux/activate-check ]; then
+> +          if [ "$(cat /var/lib/selinux/activate-check)" == "$cmd" ]; then
+> +            skipSELinuxActivation=1
 
-Reviewed-by: bbigras <bbigras@users.noreply.github.com>
+I think we'll have to `rm -rf /etc/selinux/$policy`.

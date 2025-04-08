@@ -1,13 +1,13 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] openct: unbreak, modernize
-Date: Tue, 08 Apr 2025 02:09:41 +0000
-Message-ID: <396964.rc2032265328@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 02:11:34 +0000
+Message-ID: <396964.rc2032266596@nixpkgs.nixlore.dev>
 In-Reply-To: <396964.rc2032264315@nixpkgs.nixlore.dev>
 References: <396964@nixpkgs.nixlore.dev> <396964.rc2032264315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396964#discussion_r2032265328
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396964#discussion_r2032266596
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
 
-that patch doesn't full fix the error
+Ah fantastic, needs changed retracted then :) running through nixpkgs-review now

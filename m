@@ -1,61 +1,46 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/23] cosmic-comp: add passthru.tests
-Date: Tue, 08 Apr 2025 18:31:19 +0000
-Message-ID: <397188.patch.a9376d22ac9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/23] cosmic-edit: add passthru.tests
+Date: Tue, 08 Apr 2025 18:31:20 +0000
+Message-ID: <397188.patch.815cb12dcc5d@nixpkgs.nixlore.dev>
 In-Reply-To: <397188@nixpkgs.nixlore.dev>
 References: <397188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188/commits/a9376d22ac9f8754acd2af74b7c7a30dce21b3a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188/commits/815cb12dcc5df87e691a74496032b6498fca1eec
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-comp/package.nix | 25 ++++++++++++++++++-------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/by-name/co/cosmic-edit/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/co/cosmic-comp/package.nix b/pkgs/by-name/co/cosmic-comp/package.nix
-index 2f3ae72a11c6..815b6d2deb87 100644
---- a/pkgs/by-name/co/cosmic-comp/package.nix
-+++ b/pkgs/by-name/co/cosmic-comp/package.nix
-@@ -13,6 +13,7 @@
-   udev,
-   systemd,
-   nix-update-script,
+diff --git a/pkgs/by-name/co/cosmic-edit/package.nix b/pkgs/by-name/co/cosmic-edit/package.nix
+index f9077e2c283c..d30051be8245 100644
+--- a/pkgs/by-name/co/cosmic-edit/package.nix
++++ b/pkgs/by-name/co/cosmic-edit/package.nix
+@@ -16,6 +16,7 @@
+   wayland,
+   xorg,
+   vulkan-loader,
 +  nixosTests,
- 
-   useSystemd ? lib.meta.availableOn stdenv.hostPlatform systemd,
  }:
-@@ -57,13 +58,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
-   dontCargoInstall = true;
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -84,6 +85,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --suffix XDG_DATA_DIRS : "${cosmic-icons}/share"
+   '';
  
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version"
--      "unstable"
--      "--version-regex"
--      "epoch-(.*)"
--    ];
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests)
-+        cosmic
-+        cosmic-autologin
-+        cosmic-noxwayland
-+        cosmic-autologin-noxwayland
-+        ;
-+    };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version"
-+        "unstable"
-+        "--version-regex"
-+        "epoch-(.*)"
-+      ];
-+    };
-   };
- 
-   meta = {
++  passthru.tests = {
++    inherit (nixosTests)
++      cosmic
++      cosmic-autologin
++      cosmic-noxwayland
++      cosmic-autologin-noxwayland
++      ;
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/pop-os/cosmic-edit";
+     description = "Text Editor for the COSMIC Desktop Environment";

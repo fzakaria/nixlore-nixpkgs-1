@@ -1,54 +1,91 @@
-From: "tanya1866" <tanya1866@users.noreply.github.com>
+From: "Tanya" <tanyaarora1866@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libhydrogen: init at 0-unstable-2025-04-06 (bbca575b)
-Date: Tue, 08 Apr 2025 17:52:36 +0000
-Message-ID: <397183@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libhydrogen: init at 2024-04-06 (bbca575b)
+Date: Tue, 08 Apr 2025 17:52:37 +0000
+Message-ID: <397183.patch.14552c1b7f9b@nixpkgs.nixlore.dev>
+In-Reply-To: <397183@nixpkgs.nixlore.dev>
+References: <397183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397183
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397183/commits/14552c1b7f9b61982be7c4afed342404128b257e
 X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libhydrogen: init at 2024-04-06 (bbca575b)
-
-This adds [libhydrogen](https://github.com/jedisct1/libhydrogen), a lightweight cryptographic library focused on simplicity and security.
-The package uses git commit `bbca575b62510bfdc6dd927a4bfa7df4a51cb846` from 2024-04-06 since upstream doesn't make versioned releases.
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-**Meta**
-- License: ISC
-- Homepage: https://github.com/jedisct1/libhydrogen
-- Maintainer: @tanya1866
-- Platforms: linux (tested), darwin (untested but should work)
 ---
+ pkgs/by-name/li/libhydrogen/package.nix | 66 +++++++++++++++++++++++++
+ 1 file changed, 66 insertions(+)
+ create mode 100644 pkgs/by-name/li/libhydrogen/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397183
-base-commit: aadbacdf42cc094e5cfc91421dbe0debc8388bb5
+diff --git a/pkgs/by-name/li/libhydrogen/package.nix b/pkgs/by-name/li/libhydrogen/package.nix
+new file mode 100644
+index 000000000000..822e682dac9a
+--- /dev/null
++++ b/pkgs/by-name/li/libhydrogen/package.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  testers,
++  pkg-config,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libhydrogen";
++  version = "0-unstable-2025-04-06";
++
++  src = fetchFromGitHub {
++    owner = "jedisct1";
++    repo = "libhydrogen";
++    rev = "bbca575b62510bfdc6dd927a4bfa7df4a51cb846";
++    hash = "sha256-sLOE3oR53hmvRqIPD5PU9Q04TFqw2KuWT1OQBA/KdRc=";
++  };
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  nativeBuildInputs = [ pkg-config ];
++  enableParallelBuilding = true;
++
++  makeFlags = [
++    "PREFIX=${placeholder "out"}"
++    "INCLUDE_INSTALL_DIR=${placeholder "dev"}/include"
++    "LIBRARY_INSTALL_DIR=${placeholder "out"}/lib"
++    "PKGCONFIG_INSTALL_DIR=${placeholder "dev"}/lib/pkgconfig"
++  ];
++
++  postInstall = ''
++    mkdir -p "$dev/lib/pkgconfig"
++    cat > "$dev/lib/pkgconfig/libhydrogen.pc" <<EOF
++    Name: libhydrogen
++    Description: Lightweight cryptographic library
++    Version: ${finalAttrs.version}
++    Libs: -L$out/lib -lhydrogen
++    Cflags: -I$dev/include
++    EOF
++  '';
++
++  doCheck = true;
++
++  preCheck = ''
++    export LD_LIBRARY_PATH=$PWD:$LD_LIBRARY_PATH
++  '';
++
++  checkPhase = ''
++    tests/tests
++  '';
++
++  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
++
++  meta = {
++    description = "Lightweight, secure, easy-to-use crypto library suitable for constrained environments";
++    homepage = "https://github.com/jedisct1/libhydrogen";
++    license = lib.licenses.isc;
++    maintainers = [ lib.maintainers.tanya1866 ];
++    pkgConfigModules = [ "libhydrogen" ];
++    platforms = lib.platforms.all;
++  };
++})

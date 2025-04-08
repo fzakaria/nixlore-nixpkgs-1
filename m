@@ -1,17 +1,18 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi: 25.3.2 -> 25.4.8
-Date: Tue, 08 Apr 2025 16:55:24 +0000
-Message-ID: <397092.c2787098157@nixpkgs.nixlore.dev>
-In-Reply-To: <397092@nixpkgs.nixlore.dev>
-References: <397092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-sdk-setup-hook: shutdown build server in postPhases
+Date: Tue, 08 Apr 2025 16:58:11 +0000
+Message-ID: <397133.c2787105100@nixpkgs.nixlore.dev>
+In-Reply-To: <397133@nixpkgs.nixlore.dev>
+References: <397133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397092#issuecomment-2787098157
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397133#issuecomment-2787105100
+X-GitHub-Login: GGG-KILLER
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks @ddogfoodd for the quick fix! @khaneliman I would have preferred to address it in this pull request nevertheless - could we give pull requests updating more complex packages such as Yazi (especially because Yazi frequently ships major and/or breaking changes) a bit more time for reviewing? :D
+@corngood Instead of shutting the build servers down after the build, couldn't we just simply prevent them from starting up in the first place by passing [`--disable-build-servers` to `dotnet build`](https://learn.microsoft.com/en-us/dotnet/core/tools/dotnet-build#:~:text=in%20your%20project.-,%2D%2Ddisable%2Dbuild%2Dservers,-Forces%20the%20command) or setting [`DOTNET_CLI_USE_MSBUILD_SERVER=false`](https://learn.microsoft.com/en-us/visualstudio/msbuild/msbuild-server?view=vs-2022#shut-down-or-disable-msbuild-server)?
 
-I agree
+This would avoid the side effect you've mentioned:
+> In a development shell, this may shut down the build server running for the user

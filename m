@@ -1,27 +1,27 @@
 From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arrayUtilities: init
-Date: Tue, 08 Apr 2025 15:58:11 +0000
-Message-ID: <385960.rc2033525325@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 16:01:09 +0000
+Message-ID: <385960.rc2033532128@nixpkgs.nixlore.dev>
 In-Reply-To: <385960.r2750516595@nixpkgs.nixlore.dev>
 References: <385960@nixpkgs.nixlore.dev> <385960.r2750516595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2033525325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385960#discussion_r2033532128
 X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/arrayUtilities/getElfFiles/getElfFiles.bash b/pkgs/build-support/setup-hooks/arrayUtilities/getElfFiles/getElfFiles.bash
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/build-support/setup-hooks/arrayUtilities/mapIsSubmap/mapIsSubmap.bash b/pkgs/build-support/setup-hooks/arrayUtilities/mapIsSubmap/mapIsSubmap.bash
+> @@ -0,0 +1,37 @@
 > [...]
-> +  while IFS= read -r -d $'\0' file; do
-> +    if ! isELF "$file"; then
-> +      nixDebugLog "excluding $file because it's not an ELF file"
-> +      continue
-> +    fi
+> +  if ! isDeclaredMap "${!supermapRef}"; then
+> +    nixErrorLog "second arugment supermapRef must be an associative array reference"
+> +    exit 1
+> +  fi
 > +
-> +    # NOTE: Since the input is sorted, the output is sorted by virtue of us iterating over it in order.
-> +    nixInfoLog "including $file"
+> +  local subMapKey
+> +  for subMapKey in "${!submapRef[@]}"; do
+> +    [[ ${submapRef["$subMapKey"]} != "${supermapRef["$subMapKey"]}" ]] && return 1
 
-Nit: this info log doesn't have the context of what inclusion this  is. It also seems to be a pretty low value log IMO.
+I'm rusty on my `[[` semantics: does quoting the right-hand side differentiate between `subMapKey` being in the map and its value being the empty string, from it not being in the map?

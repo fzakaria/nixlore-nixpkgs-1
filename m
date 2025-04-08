@@ -1,64 +1,49 @@
-From: "Haylin Moore" <me@haylinmoore.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opencl-clhpp: 2024.05.08 -> 2024.10.24, modernize
-Date: Tue, 08 Apr 2025 02:25:54 +0000
-Message-ID: <396981.patch.f3f281a2e0b1@nixpkgs.nixlore.dev>
-In-Reply-To: <396981@nixpkgs.nixlore.dev>
-References: <396981@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] winePackages: add pinned wine variant for yabridge
+Date: Tue, 08 Apr 2025 02:26:51 +0000
+Message-ID: <396982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396981/commits/f3f281a2e0b173f60e225565626549434d05f683
-X-GitHub-Login: haylinmoore
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396982
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/opencl-clhpp/package.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+Fixes #375460
 
-diff --git a/pkgs/by-name/op/opencl-clhpp/package.nix b/pkgs/by-name/op/opencl-clhpp/package.nix
-index d9dbcd047b11..601480fa30ef 100644
---- a/pkgs/by-name/op/opencl-clhpp/package.nix
-+++ b/pkgs/by-name/op/opencl-clhpp/package.nix
-@@ -5,17 +5,18 @@
-   cmake,
-   python3,
-   opencl-headers,
-+  nix-update-script,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "opencl-clhpp";
--  version = "2024.05.08";
-+  version = "2024.10.24";
- 
-   src = fetchFromGitHub {
-     owner = "KhronosGroup";
-     repo = "OpenCL-CLHPP";
--    tag = "v${version}";
--    sha256 = "sha256-bIm4tGqwWX0IPKH3BwLgkf0T7YFrkN6vemYvdPrqUpw=";
-+    tag = "v${finalAttrs.version}";
-+    sha256 = "sha256-b5f2qFJqLdGEMGnaUY8JmWj2vjZscwLua4FhgC4YP+k=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,10 +33,14 @@ stdenv.mkDerivation rec {
-     "-DBUILD_TESTS=OFF"
-   ];
- 
--  meta = with lib; {
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-     description = "OpenCL Host API C++ bindings";
-     homepage = "http://github.khronos.org/OpenCL-CLHPP/";
--    license = licenses.mit;
--    platforms = platforms.unix;
-+    changelog = "https://github.com/KhronosGroup/OpenCL-CLHPP/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    platforms = lib.platforms.unix;
-+    maintainers = [ lib.maintainers.haylin ];
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+@avnik @7c6f434c @bendlas @jmc-figueira @reckenrode for [testing](https://github.com/ryantm/nixpkgs-update/blob/main/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/396982
+base-commit: ce91852d0a79e86b4866cda3484d0871b3a58cf2

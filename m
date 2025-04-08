@@ -1,30 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
-Date: Tue, 08 Apr 2025 08:05:14 +0000
-Message-ID: <396754.rc2032634473@nixpkgs.nixlore.dev>
-In-Reply-To: <396754.patch.a0ee269bc072@nixpkgs.nixlore.dev>
-References: <396754@nixpkgs.nixlore.dev> <396754.patch.a0ee269bc072@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 08:09:48 +0000
+Message-ID: <396754.rc2032642114@nixpkgs.nixlore.dev>
+In-Reply-To: <396754.rc2032621486@nixpkgs.nixlore.dev>
+References: <396754@nixpkgs.nixlore.dev> <396754.rc2032621486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#discussion_r2032634473
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#discussion_r2032642114
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
-> @@ -0,0 +1,63 @@
+> @@ -0,0 +1,75 @@
 > [...]
-> +    hash = "sha256-R/TVHPT305PwaVSisP0TtbgjCFBwCZkXOAgkYhCKpyY=";
-> +  };
+> +    packaging
+> +    python-dateutil
+> +    pyyaml
+> +  ];
 > +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    empy
-> +    distlib
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-cov
 
-```suggestion
-    distlib
-    empy
-```
+yup

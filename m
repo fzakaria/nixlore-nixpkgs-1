@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "baloo" <baloo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutter324: 3.24.4 -> 3.24.5
-Date: Tue, 08 Apr 2025 02:51:15 +0000
-Message-ID: <396951.merged.1744080675@nixpkgs.nixlore.dev>
-In-Reply-To: <396951@nixpkgs.nixlore.dev>
-References: <396951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rpm-sequoia: 1.7.0 -> 1.8.0
+Date: Tue, 08 Apr 2025 02:53:10 +0000
+Message-ID: <396909.merged.1744080790@nixpkgs.nixlore.dev>
+In-Reply-To: <396909@nixpkgs.nixlore.dev>
+References: <396909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396951
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396909
+X-GitHub-Login: baloo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9d14780ac0be1317d0003087531daf35e791a6d3.
+Merged into master as a8a99d386cc61f808b0fe2cd160ce9cfb11881e2.

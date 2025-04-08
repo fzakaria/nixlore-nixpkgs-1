@@ -1,51 +1,87 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: =?utf-8?q?=F0=90=91=91=F0=90=91=B4=F0=90=91=95=F0=90=91=91=F0=90=91=A9?= =?utf-8?q?=F0=90=91=A4?= <toastal@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] carpalx: init at 0.12
-Date: Tue, 08 Apr 2025 16:14:15 +0000
-Message-ID: <397165@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] carpalx: init at 0.12
+Date: Tue, 08 Apr 2025 16:14:16 +0000
+Message-ID: <397165.patch.3a832ca64bd6@nixpkgs.nixlore.dev>
+In-Reply-To: <397165@nixpkgs.nixlore.dev>
+References: <397165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397165
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397165/commits/3a832ca64bd6cf6593e897b686e7535512098a1c
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking for legitimate feedback on how to do multiple outputs. I think the massive English-in-Latin-script corpus should be entirely optional, but not sure the best way to go about this.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/carpalx/package.nix | 62 +++++++++++++++++++++++++++++
+ 1 file changed, 62 insertions(+)
+ create mode 100644 pkgs/by-name/ca/carpalx/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-[^1]
-
-[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397165
-base-commit: 7ca3334c460c50ad93502930a6aed6c5b1eca4e0
+diff --git a/pkgs/by-name/ca/carpalx/package.nix b/pkgs/by-name/ca/carpalx/package.nix
+new file mode 100644
+index 000000000000..bdd73dd51e95
+--- /dev/null
++++ b/pkgs/by-name/ca/carpalx/package.nix
+@@ -0,0 +1,62 @@
++{
++  lib,
++  fetchzip,
++  stdenvNoCC,
++  perl,
++}:
++
++let
++  perlWithPkgs = perl.withPackages (
++    ps: with ps; [
++      ConfigGeneral
++      GD
++      MathVecStat
++      SetIntSpan
++    ]
++  );
++in
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "carpalx";
++  version = "0.12";
++
++  src = fetchzip {
++    url = "https://mk.bcgsc.ca/carpalx/distribution/carpalx-${finalAttrs.version}.tgz";
++    hash = "sha256-7OQUWr+kEqwNYtltut/KQvq8n4gH0hB2XpY6ZUg4icQ=";
++  };
++
++  buildInputs = [ perlWithPkgs ];
++
++  outputs = [
++    "bin"
++    "corpus" # corpus of English-in-Latin-script documents
++    "etc" # includes tutorials
++    "out"
++  ];
++
++  postInstall = ''
++    cp -Tr "$src" "$out"
++    cp -Tr "$src/bin" "$bin"
++    cp -Tr "$src/corpus" "$corpus"
++    cp -Tr "$src/etc" "$etc"
++  '';
++
++  meta = {
++    homepage = "https://mk.bcgsc.ca/carpalx/";
++    mainProgram = "carpalx";
++    license = lib.licenses.gpl2Plus;
++    description = "Keyboard layout optimizer — save your carpals";
++    longDescription = ''
++      The carpalx project introduces a quantitative model for typing effort and
++      applies it to (a) evaluate QWERTY and popular alternatives, such as
++      Dvorak and Colemak and (b) find the keyboard layouts that minimize typing
++      effort for a given set of input documents. In the work presented here,
++      these documents are English text, but they can be anything, such as
++      corpora in French, Spanish and even programming languages, like C or
++      Python.
++
++      While there are many alternate layouts, the Carpalx project proposes new
++      layouts and a fully-baked parametric model of typing effort. Way!
++    '';
++    maintainers = with lib.maintainers; [ toastal ];
++  };
++})

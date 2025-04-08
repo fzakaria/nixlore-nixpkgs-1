@@ -1,17 +1,31 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.104 -> 1.0.106
-Date: Tue, 08 Apr 2025 18:37:18 +0000
-Message-ID: <396781.r2751068979@nixpkgs.nixlore.dev>
-In-Reply-To: <396781@nixpkgs.nixlore.dev>
-References: <396781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] winePackages: add pinned wine variant for yabridge
+Date: Tue, 08 Apr 2025 19:08:02 +0000
+Message-ID: <396982.c2787423095@nixpkgs.nixlore.dev>
+In-Reply-To: <396982@nixpkgs.nixlore.dev>
+References: <396982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396781#pullrequestreview-2751068979
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396982#issuecomment-2787423095
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: uncenter <uncenter@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396982`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- wine64Packages.yabridge
+- winePackages.yabridge
+- wineWow64Packages.yabridge
+- wineWowPackages.yabridge
+- yabridge
+- yabridgectl

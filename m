@@ -1,35 +1,58 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] element-web: 1.11.96 -> 1.11.97
-Date: Tue, 08 Apr 2025 19:20:39 +0000
-Message-ID: <397197.patch.8bca1d49ce35@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] element-desktop: 1.11.96 -> 1.11.97
+Date: Tue, 08 Apr 2025 19:20:40 +0000
+Message-ID: <397197.patch.952b8e985491@nixpkgs.nixlore.dev>
 In-Reply-To: <397197@nixpkgs.nixlore.dev>
 References: <397197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397197/commits/8bca1d49ce35a4f005be4d3eae33cd49f75154f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397197/commits/952b8e985491f84219931bfb94b75f43899506c5
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/element-hq/element-web/releases/tag/v1.11.97
-Full changelog: https://github.com/element-hq/element-web/compare/v1.11.96...v1.11.97
+Release notes: https://github.com/element-hq/element-desktop/releases/tag/v1.11.97
+Full changelog: https://github.com/element-hq/element-desktop/compare/v1.11.96...v1.11.97
 ---
- pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/el/element-desktop/element-desktop-pin.nix | 6 +++---
+ pkgs/by-name/el/element-desktop/package.nix             | 4 ++--
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-index e6e132a09f70..efbc4f9e8d79 100644
---- a/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
-+++ b/pkgs/by-name/el/element-web-unwrapped/element-web-pin.nix
+diff --git a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
+index 6c2c1af2e9c1..732b2cc0676d 100644
+--- a/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
++++ b/pkgs/by-name/el/element-desktop/element-desktop-pin.nix
 @@ -1,7 +1,7 @@
  {
 -  "version" = "1.11.96";
 +  "version" = "1.11.97";
    "hashes" = {
--    "webSrcHash" = "sha256-EfSQEyMG9v5Boev98FyfzLA3hZLzxSGxAnZFfbc2aVA=";
--    "webYarnHash" = "sha256-Dp7WXEjWSDQjpmnJUrloIQau6is8YxTYzJmnQBIk+Ys=";
-+    "webSrcHash" = "sha256-x7VS4l2uwXq2wjZeGwnaENHlhwnVz5Gt3f55kiH2Zhk=";
-+    "webYarnHash" = "sha256-uwuBwAZYjt3WsbUCM8q9PaiV5WxKSpyJyVzM8gJOhPo=";
+-    "desktopSrcHash" = "sha256-oTU/Pvl4gBp69OrUrXEYXupl0WphsEWt32sB4v6T+gA=";
+-    "desktopYarnHash" = "sha256-zMdSA/CkMDXirWZ2uCPTgZ5iErV7rGyR+xcLh9sPDA8=";
++    "desktopSrcHash" = "sha256-4ea5C1I/bdGsy4CxsNB1GWL8RQnJpHr/MbIOB5Z+gFA=";
++    "desktopYarnHash" = "sha256-HI/aRf9pGao8m8z3oA0wdbjDQth3zijJeskV2D+KsgM=";
    };
  }
+diff --git a/pkgs/by-name/el/element-desktop/package.nix b/pkgs/by-name/el/element-desktop/package.nix
+index 8efe960d6b4f..c3da8dc800a3 100644
+--- a/pkgs/by-name/el/element-desktop/package.nix
++++ b/pkgs/by-name/el/element-desktop/package.nix
+@@ -8,7 +8,7 @@
+   nodejs,
+   fetchYarnDeps,
+   jq,
+-  electron_34,
++  electron_35,
+   element-web,
+   sqlcipher,
+   callPackage,
+@@ -22,7 +22,7 @@ let
+   pinData = import ./element-desktop-pin.nix;
+   inherit (pinData.hashes) desktopSrcHash desktopYarnHash;
+   executableName = "element-desktop";
+-  electron = electron_34;
++  electron = electron_35;
+   keytar = callPackage ./keytar {
+     inherit electron;
+   };

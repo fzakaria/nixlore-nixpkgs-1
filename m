@@ -1,27 +1,29 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ci: add zizmor check and configuration
-Date: Tue, 08 Apr 2025 07:12:06 +0000
-Message-ID: <396451.rc2032538047@nixpkgs.nixlore.dev>
-In-Reply-To: <396451.rc2031793058@nixpkgs.nixlore.dev>
-References: <396451@nixpkgs.nixlore.dev> <396451.rc2031793058@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 07:14:18 +0000
+Message-ID: <396451.rc2032541833@nixpkgs.nixlore.dev>
+In-Reply-To: <396451.rc2031770918@nixpkgs.nixlore.dev>
+References: <396451@nixpkgs.nixlore.dev> <396451.rc2031770918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2032538047
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396451#discussion_r2032541833
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/zizmor.yml b/.github/workflows/zizmor.yml
-> @@ -0,0 +1,35 @@
-> +name: Check GitHub Actions with zizmor
-> +
-> +on:
-> +  push:
-> +    branches: ["master", "release-**", "staging-**"]
+> diff --git a/.github/zizmor.yml b/.github/zizmor.yml
+> @@ -0,0 +1,46 @@
+> [...]
+> +  # https://woodruffw.github.io/zizmor/audits/#github-env
+> +  github-env:
+> +    ignore:
+> +      - check-nixf-tidy.yml:23
+> +      - check-nixf-tidy.yml:31
+> +      - keep-sorted.yml:25
+> +      - nix-parse-v2.yml:21
+> +      - nixpkgs-vet.yml:42
 
-Hm, I thought about this again, and what I said doesn't make much sense. But.. I also don't quite understand why we do `push` here in the first place?
+We are using step outputs in some places. Example:
 
-The reason why we do it in `eval.yml` is because we need the eval result for the target branch for the comparison.
-
-Which additional benefit do you see to run this check not only on the changes of a PR, but also again after merging it? I don't see any, yet.
+https://github.com/NixOS/nixpkgs/blob/b2b0718004cc9a5bca610326de0a82e6ea75920b/.github/workflows/eval.yml#L205

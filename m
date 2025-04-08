@@ -1,47 +1,80 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "commiterate" <111539270+commiterate@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fleeting-plugin-aws: Switch from `rec` to `finalAttrs`. Run tests.
-Date: Tue, 08 Apr 2025 02:08:28 +0000
-Message-ID: <396977@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fleeting-plugin-aws: Switch from rec to finalAttrs. Run tests.
+Date: Tue, 08 Apr 2025 02:08:29 +0000
+Message-ID: <396977.patch.4ed78954826d@nixpkgs.nixlore.dev>
+In-Reply-To: <396977@nixpkgs.nixlore.dev>
+References: <396977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396977
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396977/commits/4ed78954826dbf6957bb58b7055b965883271d8a
 X-GitHub-Login: commiterate
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Switch from `rec` to `finalAttrs`. Run tests.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../fl/fleeting-plugin-aws/package.nix        | 23 +++++++------------
+ 1 file changed, 8 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396977
-base-commit: 5babb318ba4ad43135d88f17247c6122ebaeeb8e
+diff --git a/pkgs/by-name/fl/fleeting-plugin-aws/package.nix b/pkgs/by-name/fl/fleeting-plugin-aws/package.nix
+index 455488c62c7c..9ae805bcdbc0 100644
+--- a/pkgs/by-name/fl/fleeting-plugin-aws/package.nix
++++ b/pkgs/by-name/fl/fleeting-plugin-aws/package.nix
+@@ -6,44 +6,37 @@
+   versionCheckHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "fleeting-plugin-aws";
+   version = "1.0.1";
+ 
+   src = fetchFromGitLab {
+     owner = "gitlab-org/fleeting/plugins";
+     repo = "aws";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-3m7t2uGO7Rlfckb8mdYVutW0/ng0OiUAH5XTBoB//ZU=";
+   };
+ 
+   vendorHash = "sha256-hfuszGVWfMreGz22+dkx0/cxznjq2XZf7pAn4TWOQ5M=";
+ 
+-  subPackages = [ "cmd/fleeting-plugin-aws" ];
+-
+-  # See https://gitlab.com/gitlab-org/fleeting/plugins/aws/-/blob/v1.0.0/Makefile?ref_type=tags#L20-22.
++  # Needed for "fleeting-plugin-aws -version" to not show "dev".
+   #
+-  # Needed for "fleeting-plugin-aws version" to not show "dev".
++  # https://gitlab.com/gitlab-org/fleeting/plugins/aws/-/blob/v1.0.0/Makefile?ref_type=tags#L20-22
+   ldflags =
+     let
+-      # See https://gitlab.com/gitlab-org/fleeting/plugins/aws/-/blob/v1.0.0/Makefile?ref_type=tags#L14.
+-      #
+-      # Couldn't find a way to substitute "go list ." into "ldflags".
+       ldflagsPackageVariablePrefix = "gitlab.com/gitlab-org/fleeting/plugins/aws";
+     in
+     [
+       "-X ${ldflagsPackageVariablePrefix}.NAME=fleeting-plugin-aws"
+-      "-X ${ldflagsPackageVariablePrefix}.VERSION=v${version}"
+-      "-X ${ldflagsPackageVariablePrefix}.REVISION=${src.rev}"
++      "-X ${ldflagsPackageVariablePrefix}.VERSION=${finalAttrs.version}"
++      "-X ${ldflagsPackageVariablePrefix}.REFERENCE=v${finalAttrs.version}"
+     ];
+ 
+   doInstallCheck = true;
+ 
+   nativeInstallCheckInputs = [ versionCheckHook ];
+ 
+-  versionCheckProgram = "${builtins.placeholder "out"}/bin/fleeting-plugin-aws";
+-
+-  versionCheckProgramArg = "version";
++  versionCheckProgramArg = "-version";
+ 
+   passthru = {
+     updateScript = nix-update-script { };
+@@ -56,4 +49,4 @@ buildGoModule rec {
+     mainProgram = "fleeting-plugin-aws";
+     maintainers = with lib.maintainers; [ commiterate ];
+   };
+-}
++})

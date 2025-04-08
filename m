@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cnsprcy: fix updateScript
-Date: Tue, 08 Apr 2025 06:31:39 +0000
-Message-ID: <396938.merged.1744093899@nixpkgs.nixlore.dev>
-In-Reply-To: <396938@nixpkgs.nixlore.dev>
-References: <396938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
+Date: Tue, 08 Apr 2025 06:44:15 +0000
+Message-ID: <396754.rc2032497280@nixpkgs.nixlore.dev>
+In-Reply-To: <396754.rc2030710450@nixpkgs.nixlore.dev>
+References: <396754@nixpkgs.nixlore.dev> <396754.rc2030710450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396938
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#discussion_r2032497280
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e72bf8a616ce69a090190c16f4648d8a144361fd.
+> diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  pyyaml,
+> +  empy,
+> +  distlib,
+> +  packaging,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "colcon-core";
+> +  version = "0.19.0";
+
+now it works

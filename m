@@ -1,27 +1,17 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] signal-desktop-source: build ringrtc & webrtc from source
-Date: Tue, 08 Apr 2025 16:27:24 +0000
-Message-ID: <397112.rc2033583828@nixpkgs.nixlore.dev>
-In-Reply-To: <397112.patch.b7a194413f76@nixpkgs.nixlore.dev>
-References: <397112@nixpkgs.nixlore.dev> <397112.patch.b7a194413f76@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.langgraph-prebuilt: fix by adding missing xxhash test input
+Date: Tue, 08 Apr 2025 16:28:49 +0000
+Message-ID: <397132.r2750645426@nixpkgs.nixlore.dev>
+In-Reply-To: <397132@nixpkgs.nixlore.dev>
+References: <397132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397112#discussion_r2033583828
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397132#pullrequestreview-2750645426
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/si/signal-desktop-source/webrtc.nix b/pkgs/by-name/si/signal-desktop-source/webrtc.nix
-> @@ -0,0 +1,79 @@
-> [...]
-> +  buildInputs = [
-> +    glib
-> +    alsa-lib
-> +    pulseaudio
-> +  ];
-> +
-> +  gnFlags = [
-> +    ''target_os="linux"''
+Approved.
 
-What about darwin?
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>

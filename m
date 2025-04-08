@@ -1,27 +1,48 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs*: fix test failure on darwin on latest MacOS 15.4
-Date: Tue, 08 Apr 2025 11:06:41 +0000
-Message-ID: <396958.rc2032952288@nixpkgs.nixlore.dev>
-In-Reply-To: <396958.rc2032826970@nixpkgs.nixlore.dev>
-References: <396958@nixpkgs.nixlore.dev> <396958.rc2032826970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openct: unbreak, modernize
+Date: Tue, 08 Apr 2025 11:22:45 +0000
+Message-ID: <396964.c2786111559@nixpkgs.nixlore.dev>
+In-Reply-To: <396964@nixpkgs.nixlore.dev>
+References: <396964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396958#discussion_r2032952288
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396964#issuecomment-2786111559
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-> @@ -23,59 +24,68 @@ buildNodejs {
-> [...]
-> +      })
-> +    ]
-> +    ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
-> +      # fix test failure on macos 15.4
-> +      (fetchpatch2 {
-> +        url = "https://github.com/nodejs/node/commit/33f6e1ea296cd20366ab94e666b03899a081af94.patch?full_index=1";
-> +        hash = "sha256-aVBMcQlhQeviUQpMIfC988jjDB2BgYzlMYsq+w16mzU=";
-> +      })
+Might as well fix the build inputs while we are here:
+```diff
+diff --git a/pkgs/by-name/op/openct/package.nix b/pkgs/by-name/op/openct/package.nix
+index 2b25bf2614c5..1f222be31c3e 100644
+--- a/pkgs/by-name/op/openct/package.nix
++++ b/pkgs/by-name/op/openct/package.nix
+@@ -5,6 +5,7 @@
+   autoreconfHook,
+   pkg-config,
+   pcsclite,
++  libtool,
+   libusb-compat-0_1,
+   doxygen,
+   libxslt,
+@@ -35,14 +36,16 @@ stdenv.mkDerivation rec {
 
-Will do. I thought we try to avoid unnecessary rebuilds at this point.
+   nativeBuildInputs = [
+     autoreconfHook
++    doxygen
++    libxslt # xsltproc
+     pkg-config
+   ];
+   buildInputs = [
+     pcsclite
++    libtool # libltdl
+     libusb-compat-0_1
+-    doxygen
+-    libxslt
+   ];
++  strictDeps = true;
+
+   preInstall = ''
+     mkdir -p $out/etc
+```

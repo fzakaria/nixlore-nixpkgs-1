@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] laravel: 5.14.1 -> 5.14.2
-Date: Tue, 08 Apr 2025 12:04:13 +0000
-Message-ID: <396670.c2786212457@nixpkgs.nixlore.dev>
-In-Reply-To: <396670@nixpkgs.nixlore.dev>
-References: <396670@nixpkgs.nixlore.dev>
+Subject: Re: Documentation doesn't evaluate with custom module adding `config` & `options` to a submodule
+Date: Tue, 08 Apr 2025 12:18:16 +0000
+Message-ID: <396849.c2786250251@nixpkgs.nixlore.dev>
+In-Reply-To: <396849@nixpkgs.nixlore.dev>
+References: <396849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396670#issuecomment-2786212457
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396849#issuecomment-2786250251
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I was nerd sniped :)

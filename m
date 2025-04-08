@@ -1,46 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "petrzjunior" <petrzjunior@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alioth: 0.6.0 -> 0.7.0
-Date: Tue, 08 Apr 2025 00:48:05 +0000
-Message-ID: <396955.patch.b1643d661a9a@nixpkgs.nixlore.dev>
-In-Reply-To: <396955@nixpkgs.nixlore.dev>
-References: <396955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] foundationdb: move to pkgs/by-name
+Date: Tue, 08 Apr 2025 00:50:06 +0000
+Message-ID: <396805.c2784960932@nixpkgs.nixlore.dev>
+In-Reply-To: <396805@nixpkgs.nixlore.dev>
+References: <396805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396955/commits/b1643d661a9a2d70168d6d7b722d1fe74dd3e283
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396805#issuecomment-2784960932
+X-GitHub-Login: petrzjunior
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alioth/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/alioth/package.nix b/pkgs/by-name/al/alioth/package.nix
-index 72c325b8297f..8ddb7c933f52 100644
---- a/pkgs/by-name/al/alioth/package.nix
-+++ b/pkgs/by-name/al/alioth/package.nix
-@@ -6,20 +6,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "alioth";
--  version = "0.6.0";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "alioth";
-     tag = "v${version}";
--    hash = "sha256-CQYh/F7eGk94dsXP7j3udhhBReYBvV6D8nzK/3VicwU=";
-+    hash = "sha256-xFNX2cxmaw2H8D21qs6mnTMuSidmJ0xJ/b4pxdLTvow=";
-   };
- 
-   # Checks use `debug_assert_eq!`
-   checkType = "debug";
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-kW76EBlpzeSmIhW5UsYjPYp5KeH2mPuf3aAiTSM06g4=";
-+  cargoHash = "sha256-x2Abw/RVKpPx0EWyF3w0kywtd23A+NSNaHRVZ4oB1jI=";
- 
-   separateDebugInfo = true;
- 
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 396805`
+
+Logs: https://github.com/petrzjunior/nixpkgs-review-gha/actions/runs/14319247230
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- foundationdb
+- foundationdb.debug
+- foundationdb.dev
+- foundationdb.lib
+- foundationdb.pythonsrc
+- python312Packages.foundationdb
+- python312Packages.foundationdb.dist
+- python313Packages.foundationdb
+- python313Packages.foundationdb.dist
+- stalwart-mail
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- foundationdb
+- foundationdb.debug
+- foundationdb.dev
+- foundationdb.lib
+- foundationdb.pythonsrc
+- python312Packages.foundationdb
+- python312Packages.foundationdb.dist
+- python313Packages.foundationdb
+- python313Packages.foundationdb.dist
+- stalwart-mail

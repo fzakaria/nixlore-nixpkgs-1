@@ -1,13 +1,13 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/selinux: init
-Date: Tue, 08 Apr 2025 18:13:23 +0000
-Message-ID: <396177.rc2033787223@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 18:26:04 +0000
+Message-ID: <396177.rc2033809765@nixpkgs.nixlore.dev>
 In-Reply-To: <396177.rc2032400740@nixpkgs.nixlore.dev>
 References: <396177@nixpkgs.nixlore.dev> <396177.rc2032400740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#discussion_r2033787223
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#discussion_r2033809765
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          if [ "$(cat /var/lib/selinux/activate-check)" == "$cmd" ]; then
 > +            skipSELinuxActivation=1
 
-I think we'll have to `rm -rf /etc/selinux/$policy`.
+I also wonder if we could compile the policy (all those bb files) into a derivation instead of at activation... might make things faster since we have a whole build step to take advantage of over Red Hat.

@@ -1,39 +1,27 @@
-From: "collares" <collares@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nauty: 2.8.8 -> 2.8.9
-Date: Tue, 08 Apr 2025 17:08:44 +0000
-Message-ID: <397120.c2787129434@nixpkgs.nixlore.dev>
-In-Reply-To: <397120@nixpkgs.nixlore.dev>
-References: <397120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop-source: build ringrtc & webrtc from source
+Date: Tue, 08 Apr 2025 17:09:40 +0000
+Message-ID: <397112.rc2033677027@nixpkgs.nixlore.dev>
+In-Reply-To: <397112.rc2033580052@nixpkgs.nixlore.dev>
+References: <397112@nixpkgs.nixlore.dev> <397112.rc2033580052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397120#issuecomment-2787129434
-X-GitHub-Login: collares
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397112#discussion_r2033677027
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/si/signal-desktop-source/ringrtc.nix b/pkgs/by-name/si/signal-desktop-source/ringrtc.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  rustPlatform,
+> +  lib,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  protobuf,
+> +  webrtc,
+> +}:
+> +rustPlatform.buildRustPackage rec {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397120`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 14 packages built:
-
-- cantor (libsForQt5.cantor, plasma5Packages.cantor)
-- giac
-- giac-with-xcas
-- giac.doc
-- labplot
-- nauty
-- nauty.dev
-- normaliz
-- normaliz.dev
-- normaliz.lib
-- polymake
-- sage
-- sageWithDoc
-- scipopt-gcg
+Done

@@ -1,27 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-parsers.ocamllex: fix build on darwin
-Date: Tue, 08 Apr 2025 14:57:36 +0000
-Message-ID: <397010.rc2033393129@nixpkgs.nixlore.dev>
-In-Reply-To: <397010.patch.99a517284208@nixpkgs.nixlore.dev>
-References: <397010@nixpkgs.nixlore.dev> <397010.patch.99a517284208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] temurin-{,jre-}bin-24: init at 24.0.0
+Date: Tue, 08 Apr 2025 15:23:38 +0000
+Message-ID: <397042.c2786822828@nixpkgs.nixlore.dev>
+In-Reply-To: <397042@nixpkgs.nixlore.dev>
+References: <397042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397010#discussion_r2033393129
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397042#issuecomment-2786822828
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix b/pkgs/applications/editors/vim/plugins/nvim-treesitter/overrides.nix
-> @@ -13,10 +14,27 @@ self: super:
-> [...]
-> +        (prev.ocamllex.overrideAttrs {
-> +          src = prev.ocamllex.src.override {
-> +            hash = "sha256-UBGVc98lrtTCp/kYDEFM/8iG9n7Tekx+xbE7Wdyp2uQ=";
-> +          };
-> +        })
-> +      else
-> +        prev.ocamllex;
->    };
-
-Feels like a maintenance nightmare.. Can we add a TODO: to remove after https://github.com/314eter/tree-sitter-ocamllex/issues/10 is resolved. Is this observable on hydra ? Or is it just when users try to build natively before it's cached from hydra?
+As you can see, while I was at it I built openjdk on top of your PR. Hope that helps.

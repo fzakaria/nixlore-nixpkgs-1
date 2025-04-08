@@ -1,21 +1,37 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.twitch-chat: 0-unstable-2024-06-23 -> 0-unstable-2025-03-30
-Date: Tue, 08 Apr 2025 12:14:19 +0000
-Message-ID: <397011.r2749759192@nixpkgs.nixlore.dev>
-In-Reply-To: <397011@nixpkgs.nixlore.dev>
-References: <397011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cloudflare-warp: 2025.1.861 -> 2025.2.600
+Date: Tue, 08 Apr 2025 12:26:14 +0000
+Message-ID: <397049.r2749794482@nixpkgs.nixlore.dev>
+In-Reply-To: <397049@nixpkgs.nixlore.dev>
+References: <397049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397011#pullrequestreview-2749759192
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397049#pullrequestreview-2749794482
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-> Update is formatting changes only
+## `nixpkgs-review` result
 
-LGTM. I also tested this PR in my setup for good measure.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: trueNAHO <trueNAHO@users.noreply.github.com>
+Command: `nixpkgs-review pr 397049`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-warp
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cloudflare-warp
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

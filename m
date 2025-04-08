@@ -1,15 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "jwiegley" <jwiegley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cnsprcy : 0.2.0 -> 0.3.2
-Date: Tue, 08 Apr 2025 06:21:38 +0000
-Message-ID: <395109.c2785352531@nixpkgs.nixlore.dev>
-In-Reply-To: <395109@nixpkgs.nixlore.dev>
-References: <395109@nixpkgs.nixlore.dev>
+Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
+Date: Tue, 08 Apr 2025 07:17:16 +0000
+Message-ID: <395169.c2785472991@nixpkgs.nixlore.dev>
+In-Reply-To: <395169@nixpkgs.nixlore.dev>
+References: <395169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395109#issuecomment-2785352531
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2785472991
+X-GitHub-Login: jwiegley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the heads up @trofi and for the fix @Defelo. I totally forgot about the update script when I reviewed this 😓
+Funny enough, I haven't noticed yet (and I heavily use Gnus, Org-mode with Org-roam, calc, eshell, gptel, etc.)

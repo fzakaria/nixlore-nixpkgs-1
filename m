@@ -1,15 +1,17 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] poco: add checkPhase
-Date: Tue, 08 Apr 2025 17:36:39 +0000
-Message-ID: <390150.c2787196998@nixpkgs.nixlore.dev>
-In-Reply-To: <390150@nixpkgs.nixlore.dev>
-References: <390150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] necesse-server: init at 0.31.1-17664948
+Date: Tue, 08 Apr 2025 22:52:31 +0000
+Message-ID: <390428.r2751569511@nixpkgs.nixlore.dev>
+In-Reply-To: <390428@nixpkgs.nixlore.dev>
+References: <390428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390150#issuecomment-2787196998
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390428#pullrequestreview-2751569511
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Friendly Ping @tomodachi94 What do you think of these changes? Would you need anything else to merge them?
+Approved.
+
+Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>

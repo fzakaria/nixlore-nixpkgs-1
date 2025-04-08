@@ -1,60 +1,44 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.langgraph-prebuilt: fix by adding missing xxhash test input
-Date: Tue, 08 Apr 2025 15:17:08 +0000
-Message-ID: <397132.patch.f9f8890ea403@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.langgraph: disable failing tests
+Date: Tue, 08 Apr 2025 15:17:09 +0000
+Message-ID: <397132.patch.4041ea763aa9@nixpkgs.nixlore.dev>
 In-Reply-To: <397132@nixpkgs.nixlore.dev>
 References: <397132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397132/commits/f9f8890ea403bf1d36f6d9282f3dd77901ce0edd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397132/commits/4041ea763aa93dfef2740dcc1b405948546aed6e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/langgraph-prebuilt/default.nix   | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/langgraph/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-prebuilt/default.nix b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
-index 73a1d6ade3ad..995c7f552494 100644
---- a/pkgs/development/python-modules/langgraph-prebuilt/default.nix
-+++ b/pkgs/development/python-modules/langgraph-prebuilt/default.nix
-@@ -16,11 +16,12 @@
+diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
+index 2716824e6d71..708da84981d8 100644
+--- a/pkgs/development/python-modules/langgraph/default.nix
++++ b/pkgs/development/python-modules/langgraph/default.nix
+@@ -23,7 +23,6 @@
    langgraph-checkpoint-sqlite,
-   postgresql,
-   postgresqlTestHook,
--  psycopg-pool,
+   langsmith,
    psycopg,
-+  psycopg-pool,
+-  psycopg-pool,
+   pydantic,
    pytest-asyncio,
    pytest-mock,
-   pytestCheckHook,
-+  xxhash,
+@@ -115,10 +114,11 @@ buildPythonPackage rec {
  
-   # passthru
-   nix-update-script,
-@@ -55,19 +56,17 @@ buildPythonPackage rec {
-   doCheck = !stdenv.hostPlatform.isDarwin;
- 
-   nativeCheckInputs = [
--    pytestCheckHook
--    postgresql
--    postgresqlTestHook
--  ];
--
--  checkInputs = [
-     langgraph-checkpoint
-     langgraph-checkpoint-postgres
-     langgraph-checkpoint-sqlite
-+    postgresql
-+    postgresqlTestHook
-     psycopg
-     psycopg-pool
-     pytest-asyncio
-     pytest-mock
-+    pytestCheckHook
-+    xxhash
+   disabledTestPaths = [
+     # psycopg.errors.InsufficientPrivilege: permission denied to create database
+-    "tests/test_pregel_async.py"
+-    "tests/test_pregel.py"
++    "tests/test_checkpoint_migration.py"
+     "tests/test_large_cases.py"
+     "tests/test_large_cases_async.py"
++    "tests/test_pregel.py"
++    "tests/test_pregel_async.py"
    ];
  
-   preCheck = ''
+   passthru = {

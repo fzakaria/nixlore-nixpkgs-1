@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Valodim" <Valodim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [python312Packages.]colcon: init at 0.19.0
-Date: Tue, 08 Apr 2025 08:13:43 +0000
-Message-ID: <396754.rc2032649282@nixpkgs.nixlore.dev>
-In-Reply-To: <396754.rc2032634473@nixpkgs.nixlore.dev>
-References: <396754@nixpkgs.nixlore.dev> <396754.rc2032634473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] centrifugo: 5.4.9 -> 6.1.0
+Date: Tue, 08 Apr 2025 08:15:33 +0000
+Message-ID: <396824.rc2032652812@nixpkgs.nixlore.dev>
+In-Reply-To: <396824.rc2032596652@nixpkgs.nixlore.dev>
+References: <396824@nixpkgs.nixlore.dev> <396824.rc2032596652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396754#discussion_r2032649282
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396824#discussion_r2032652812
+X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/colcon/default.nix b/pkgs/development/python-modules/colcon/default.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/by-name/ce/centrifugo/package.nix b/pkgs/by-name/ce/centrifugo/package.nix
+> @@ -16,23 +16,23 @@ let
 > [...]
-> +    hash = "sha256-R/TVHPT305PwaVSisP0TtbgjCFBwCZkXOAgkYhCKpyY=";
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    empy
-> +    distlib
+>      "-s"
+>      "-w"
+> -    "-X=github.com/centrifugal/centrifugo/v5/internal/build.Version=${version}"
+> -    "-X=github.com/centrifugal/centrifugo/v5/internal/build.UsageStatsEndpoint=${statsEndpoint}"
+> -    "-X=github.com/centrifugal/centrifugo/v5/internal/build.UsageStatsToken=${statsToken}"
+> +    "-X github.com/centrifugal/centrifugo/v6/internal/build.Version=${version}"
+> +    "-X github.com/centrifugal/centrifugo/v6/internal/build.UsageStatsEndpoint=${statsEndpoint}"
+> +    "-X github.com/centrifugal/centrifugo/v6/internal/build.UsageStatsToken=${statsToken}"
 
-Please, fix the order (`distlib` before `empy`) both here and in the input list. Then we should be good to merge.
+will do, thanks for the hint. I had noticed that upstream did it differently and adapted from there :+1:

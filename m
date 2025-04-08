@@ -1,13 +1,13 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xtl: 0.7.7 -> 0.8.0
-Date: Tue, 08 Apr 2025 14:14:21 +0000
-Message-ID: <393871.c2786599665@nixpkgs.nixlore.dev>
-In-Reply-To: <393871@nixpkgs.nixlore.dev>
-References: <393871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freerdp: build against sdl3
+Date: Tue, 08 Apr 2025 14:18:23 +0000
+Message-ID: <393673.c2786613180@nixpkgs.nixlore.dev>
+In-Reply-To: <393673@nixpkgs.nixlore.dev>
+References: <393673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393871#issuecomment-2786599665
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393673#issuecomment-2786613180
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,19 +16,40 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 393871`
+Command: `nixpkgs-review pr 393673`
 
 ---
 ### `x86_64-linux`
 
-  :x: 3 packages failed to build:
+  :white_check_mark: 30 packages built:
 
-- python312Packages.xtensor-python
-- python313Packages.xtensor-python
-- xtensor
-
-  :white_check_mark: 3 packages built:
-
-- xeus-cling
-- xeus-zmq
-- xtl
+- brutespray
+- budgie-control-center
+- budgie-control-center.debug
+- crowbar
+- crowbar.dist
+- freerdp
+- gnome-connections
+- gnome-control-center
+- gnome-control-center.debug
+- gnome-remote-desktop
+- gtk-frdp
+- guacamole-server
+- kdePackages.krdc
+- kdePackages.krdc.debug
+- kdePackages.krdc.dev
+- kdePackages.krdc.devtools
+- kdePackages.krdp
+- kdePackages.krdp.debug
+- kdePackages.krdp.dev
+- kdePackages.krdp.devtools
+- libsForQt5.krdc (plasma5Packages.krdc)
+- medusa
+- medusa.man
+- phosh
+- phosh-mobile-settings
+- remmina
+- virt-manager-qt
+- weston
+- xwayland-run
+- xwayland-run.man

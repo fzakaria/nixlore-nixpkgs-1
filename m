@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: reformat nix code blocks using `nixfmt-rfc-style`
-Date: Tue, 08 Apr 2025 19:57:35 +0000
-Message-ID: <397142.c2787522684@nixpkgs.nixlore.dev>
-In-Reply-To: <397142@nixpkgs.nixlore.dev>
-References: <397142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.7.0 -> 1.7.1
+Date: Tue, 08 Apr 2025 19:58:11 +0000
+Message-ID: <397086.r2751243307@nixpkgs.nixlore.dev>
+In-Reply-To: <397086@nixpkgs.nixlore.dev>
+References: <397086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142#issuecomment-2787522684
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397086#pullrequestreview-2751243307
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Btw there's also https://github.com/NixOS/nixpkgs/pull/299694 / https://github.com/NixOS/nixpkgs/pull/300430 (ping @dasJ)
+Approved.
+
+Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>

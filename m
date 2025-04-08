@@ -1,19 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pyqt6: build QtPdf module, remove unused feature flags
-Date: Tue, 08 Apr 2025 17:01:13 +0000
-Message-ID: <397111.c2787112529@nixpkgs.nixlore.dev>
-In-Reply-To: <397111@nixpkgs.nixlore.dev>
-References: <397111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crackxls: drop
+Date: Tue, 08 Apr 2025 17:01:18 +0000
+Message-ID: <397164.r2750773181@nixpkgs.nixlore.dev>
+In-Reply-To: <397164@nixpkgs.nixlore.dev>
+References: <397164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397111#issuecomment-2787112529
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397164#pullrequestreview-2750773181
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Please fix the commit message: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
-> 
-> In which way? A more detailed commit message, or `pythonPackages.pyqt6` ?
+Approved.
 
-The latter. See the PR title.
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

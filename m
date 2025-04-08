@@ -1,34 +1,34 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/23] cosmic-workspaces-epoch: add passthru.tests
-Date: Tue, 08 Apr 2025 18:31:37 +0000
-Message-ID: <397188.patch.95a350a632ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/23] xdg-desktop-portal-cosmic: add passthru.tests
+Date: Tue, 08 Apr 2025 18:31:38 +0000
+Message-ID: <397188.patch.3277d39ebc2f@nixpkgs.nixlore.dev>
 In-Reply-To: <397188@nixpkgs.nixlore.dev>
 References: <397188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188/commits/95a350a632baa47b89e29375250879b4bbd9259c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188/commits/3277d39ebc2f2f8b648d177ecb3b9aeccfd386f5
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../co/cosmic-workspaces-epoch/package.nix    | 25 +++++++++++++------
+ .../xd/xdg-desktop-portal-cosmic/package.nix  | 25 +++++++++++++------
  1 file changed, 18 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-index 598ad84c8a36..824f3f960f85 100644
---- a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-+++ b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-@@ -9,6 +9,7 @@
-   libgbm,
-   udev,
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+index abe32972b3b6..d9ce146f6a07 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-cosmic/package.nix
+@@ -12,6 +12,7 @@
+   gst_all_1,
+   coreutils,
    nix-update-script,
 +  nixosTests,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -45,13 +46,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -71,13 +72,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
      "CARGO_TARGET_DIR=target/${stdenv.hostPlatform.rust.cargoShortTarget}"
    ];
  

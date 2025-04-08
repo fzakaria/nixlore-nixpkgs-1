@@ -1,67 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.uv-dynamic-versioning: 0.6.0 -> 0.8.0
-Date: Tue, 08 Apr 2025 16:32:16 +0000
-Message-ID: <397167.c2787031334@nixpkgs.nixlore.dev>
-In-Reply-To: <397167@nixpkgs.nixlore.dev>
-References: <397167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signal-desktop-source: build ringrtc & webrtc from source
+Date: Tue, 08 Apr 2025 16:32:58 +0000
+Message-ID: <397112.rc2033593927@nixpkgs.nixlore.dev>
+In-Reply-To: <397112.patch.b7a194413f76@nixpkgs.nixlore.dev>
+References: <397112@nixpkgs.nixlore.dev> <397112.patch.b7a194413f76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397167#issuecomment-2787031334
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397112#discussion_r2033593927
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/si/signal-desktop-source/ringrtc.nix b/pkgs/by-name/si/signal-desktop-source/ringrtc.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    webrtc
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://github.com/signalapp/ringrtc";
+> +    description = "RingRTC library used by Signal";
+> +    license = lib.licenses.agpl3Only;
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397167`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.uv-dynamic-versioning
-- python312Packages.uv-dynamic-versioning.dist
-- python313Packages.uv-dynamic-versioning
-- python313Packages.uv-dynamic-versioning.dist
-- uv-sort
-- uv-sort.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.uv-dynamic-versioning
-- python312Packages.uv-dynamic-versioning.dist
-- python313Packages.uv-dynamic-versioning
-- python313Packages.uv-dynamic-versioning.dist
-- uv-sort
-- uv-sort.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.uv-dynamic-versioning
-- python312Packages.uv-dynamic-versioning.dist
-- python313Packages.uv-dynamic-versioning
-- python313Packages.uv-dynamic-versioning.dist
-- uv-sort
-- uv-sort.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- python312Packages.uv-dynamic-versioning
-- python312Packages.uv-dynamic-versioning.dist
-- python313Packages.uv-dynamic-versioning
-- python313Packages.uv-dynamic-versioning.dist
-- uv-sort
-- uv-sort.dist
+```suggestion
+    sourceProvenance = with lib.sourceTypes; [ fromSource ];
+```

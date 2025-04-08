@@ -1,17 +1,15 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "6543" <6543@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/homepage-dashboard: harden service
-Date: Thu, 03 Apr 2025 15:09:00 +0000
-Message-ID: <377886.r2740259598@nixpkgs.nixlore.dev>
-In-Reply-To: <377886@nixpkgs.nixlore.dev>
-References: <377886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] services.libvirtd.autoSnapshot: init
+Date: Tue, 08 Apr 2025 22:18:39 +0000
+Message-ID: <377840.c2787780723@nixpkgs.nixlore.dev>
+In-Reply-To: <377840@nixpkgs.nixlore.dev>
+References: <377840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377886#pullrequestreview-2740259598
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377840#issuecomment-2787780723
+X-GitHub-Login: 6543
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MinerSebas <MinerSebas@users.noreply.github.com>
+renamed as it looks like nobody cared with the old name ...

@@ -1,71 +1,97 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] markdown-code-runner: init at 0-unstable-2025-04-13
-Date: Tue, 08 Apr 2025 15:37:28 +0000
-Message-ID: <397142.patch.15015c291f43@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] {nixpkgs-manual, nixos-manual}: add new test `check-nix-code-blocks`
+Date: Tue, 08 Apr 2025 15:37:29 +0000
+Message-ID: <397142.patch.71cf4bb1c9e9@nixpkgs.nixlore.dev>
 In-Reply-To: <397142@nixpkgs.nixlore.dev>
 References: <397142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142/commits/15015c291f43d40e20333613694d9d9e2fc2d76c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142/commits/71cf4bb1c9e953bfa9c4828dbcb715f82ad7505c
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ma/markdown-code-runner/package.nix       | 46 +++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ma/markdown-code-runner/package.nix
+ doc/doc-support/package.nix         |  7 ++++++-
+ doc/tests/check-nix-code-blocks.nix | 32 +++++++++++++++++++++++++++++
+ doc/tests/mdcr-config.toml          |  3 +++
+ 3 files changed, 41 insertions(+), 1 deletion(-)
+ create mode 100644 doc/tests/check-nix-code-blocks.nix
+ create mode 100644 doc/tests/mdcr-config.toml
 
-diff --git a/pkgs/by-name/ma/markdown-code-runner/package.nix b/pkgs/by-name/ma/markdown-code-runner/package.nix
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index f316656a585c..dfe7a3c4cc9b 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -12,6 +12,7 @@
+   nixos-render-docs-redirects,
+   writeShellScriptBin,
+   nixpkgs ? { },
++  markdown-code-runner,
+ }:
+ 
+ stdenvNoCC.mkDerivation (
+@@ -119,10 +120,14 @@ stdenvNoCC.mkDerivation (
+           packages = [
+             devmode'
+             nixos-render-docs-redirects'
++            markdown-code-runner
+           ];
+         };
+ 
+-      tests.manpage-urls = callPackage ../tests/manpage-urls.nix { };
++      tests = {
++        manpage-urls = callPackage ../tests/manpage-urls.nix { };
++        check-nix-code-blocks = callPackage ../tests/check-nix-code-blocks.nix { };
++      };
+     };
+   }
+ )
+diff --git a/doc/tests/check-nix-code-blocks.nix b/doc/tests/check-nix-code-blocks.nix
 new file mode 100644
-index 000000000000..8bae1623ec9b
+index 000000000000..5ec934f6bba8
 --- /dev/null
-+++ b/pkgs/by-name/ma/markdown-code-runner/package.nix
-@@ -0,0 +1,46 @@
++++ b/doc/tests/check-nix-code-blocks.nix
+@@ -0,0 +1,32 @@
 +{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
++  runCommand,
++  markdown-code-runner,
++  nixfmt-rfc-style,
 +}:
 +
-+rustPlatform.buildRustPackage {
-+  pname = "markdown-code-runner";
-+  version = "0-unstable-2025-04-13";
++runCommand "manual_check-nix-code-blocks"
++  {
++    nativeBuildInputs = [
++      markdown-code-runner
++      nixfmt-rfc-style
++    ];
++  }
++  ''
++    set +e
 +
-+  src = fetchFromGitHub {
-+    owner = "drupol";
-+    repo = "markdown-code-runner";
-+    rev = "b39cdf8990e1a25adc958f58e87a12544724ca9d";
-+    hash = "sha256-JvsxS+qRrYzWzPlrCAccaPYPROGULCh1Gs5RAlL7dBo=";
-+  };
++    mdcr --check --config ${./mdcr-config.toml} ${./..}
 +
-+  cargoHash = "sha256-JVbBigWKramdtQR9VPRY777vODOw7Fkz+kyNPSnSCJg=";
-+  dontUseCargoParallelTests = true;
++    if [ $? -ne 0 ]; then
++      cat <<EOF
++    Error: `mdcr` command failed. Please make sure the Nix code snippets in Markdown files are correctly formatted.
 +
-+  checkFlags = [
-+    # Flaky tests
-+    "--skip=test_check_mode_detects_differences"
-+    "--skip=test_check_mode_no_changes_returns_zero"
-+    "--skip=test_dry_run_allows_command_failure"
-+    "--skip=test_dry_run_does_not_fail_on_error"
-+    "--skip=test_dry_run_outputs_warning_but_does_not_write"
-+  ];
++    Run this command from the Nixpkgs repository root for automatic formatting:
 +
-+  meta = {
-+    description = "A configurable Markdown code runner that executes and optionally replaces code blocks using external commands";
-+    longDescription = ''
-+      markdown-code-runner is a command-line tool that scans Markdown files for fenced code blocks,
-+      executes them using per-language configuration, and optionally replaces the block content
-+      with the command output.
++        mdcr --log debug --config ${toString ./..}/tests/mdcr-config.toml ${toString ./..}
 +
-+      It is useful for documentation that stays in sync with linters, formatters, or scripts.
-+      The tool supports placeholder substitution, configurable replace/check modes, and CI-friendly validation.
-+    '';
-+    homepage = "https://github.com/drupol/markdown-code-runner";
-+    license = lib.licenses.eupl12;
-+    mainProgram = "mdcr";
-+    maintainers = with lib.maintainers; [ drupol ];
-+    platforms = lib.platforms.all;
-+  };
-+}
++    EOF
++      exit 1
++    fi
++
++    touch "$out"
++  ''
+diff --git a/doc/tests/mdcr-config.toml b/doc/tests/mdcr-config.toml
+new file mode 100644
+index 000000000000..489049f648f0
+--- /dev/null
++++ b/doc/tests/mdcr-config.toml
+@@ -0,0 +1,3 @@
++[presets.nixfmt]
++language = "nix"
++command = ["nixfmt"]

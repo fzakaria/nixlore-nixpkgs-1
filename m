@@ -1,27 +1,17 @@
-From: "mrupnikm" <mrupnikm@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] helm-sops: init at 20250205-1
-Date: Tue, 08 Apr 2025 05:35:03 +0000
-Message-ID: <392643.rc2032412839@nixpkgs.nixlore.dev>
-In-Reply-To: <392643.rc2030003981@nixpkgs.nixlore.dev>
-References: <392643@nixpkgs.nixlore.dev> <392643.rc2030003981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/opentelemetry-collector: validate config
+Date: Tue, 08 Apr 2025 05:45:29 +0000
+Message-ID: <392701.c2785288655@nixpkgs.nixlore.dev>
+In-Reply-To: <392701@nixpkgs.nixlore.dev>
+References: <392701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392643#discussion_r2032412839
-X-GitHub-Login: mrupnikm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392701#issuecomment-2785288655
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/he/helm-sops/package.nix b/pkgs/by-name/he/helm-sops/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  nativeBuildInputs = [
-> +    helm
-> +    sops
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "A Helm plugin to encrypt secrets with SOPS";
-> +    homepage = "https://github.com/camptocamp/helm-sops";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Changed.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5366

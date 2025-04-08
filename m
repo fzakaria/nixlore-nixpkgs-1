@@ -1,29 +1,27 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "nobbele" <nobbele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.vl-convert-python: init at 1.7.0
-Date: Tue, 08 Apr 2025 23:22:33 +0000
-Message-ID: <397233.c2787854564@nixpkgs.nixlore.dev>
-In-Reply-To: <397233@nixpkgs.nixlore.dev>
-References: <397233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libhydrogen: init at 0-unstable-2025-04-06 (bbca575b)
+Date: Tue, 08 Apr 2025 23:24:10 +0000
+Message-ID: <397183.rc2034160422@nixpkgs.nixlore.dev>
+In-Reply-To: <397183.patch.a17269996591@nixpkgs.nixlore.dev>
+References: <397183@nixpkgs.nixlore.dev> <397183.patch.a17269996591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397233#issuecomment-2787854564
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397183#discussion_r2034160422
+X-GitHub-Login: nobbele
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/li/libhydrogen/package.nix b/pkgs/by-name/li/libhydrogen/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +  checkPhase = ''
+> +    tests/tests
+> +  '';
+> +
+> +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+> +
+> +  meta = with lib; {
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397233`
-
----
-### `aarch64-darwin`
-
-  :x: 4 packages failed to build:
-
-- python312Packages.vl-convert-python
-- python312Packages.vl-convert-python.dist
-- python313Packages.vl-convert-python
-- python313Packages.vl-convert-python.dist
+I was told by another commenter to not use `with lib;` due to evaluation performance.

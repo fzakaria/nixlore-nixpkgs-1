@@ -1,42 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.mcpadapt: 0.0.19 -> 0.1.0
-Date: Tue, 08 Apr 2025 15:25:12 +0000
-Message-ID: <397137.patch.a1aeaf413206@nixpkgs.nixlore.dev>
-In-Reply-To: <397137@nixpkgs.nixlore.dev>
-References: <397137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.langgraph-prebuilt: fix by adding missing xxhash test input
+Date: Tue, 08 Apr 2025 15:27:03 +0000
+Message-ID: <397132.c2786832656@nixpkgs.nixlore.dev>
+In-Reply-To: <397132@nixpkgs.nixlore.dev>
+References: <397132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397137/commits/a1aeaf4132062303aa6d4b17eb4239cb7b5f8626
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397132#issuecomment-2786832656
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/grll/mcpadapt/compare/refs/tags/v0.0.19...v0.1.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/grll/mcpadapt/releases/tag/v0.1.0
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397132`
+
 ---
- pkgs/development/python-modules/mcpadapt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/mcpadapt/default.nix b/pkgs/development/python-modules/mcpadapt/default.nix
-index 76a433c60782..81cd5385ed8d 100644
---- a/pkgs/development/python-modules/mcpadapt/default.nix
-+++ b/pkgs/development/python-modules/mcpadapt/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "mcpadapt";
--  version = "0.0.19";
-+  version = "0.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "grll";
-     repo = "mcpadapt";
-     tag = "v${version}";
--    hash = "sha256-CQK9Nv12E3jBcHI/RwJOaD2E6DbTWwVvTZ31kpsNGXg=";
-+    hash = "sha256-hSmE53LfpLAZosVWHqy3795UPqqLdknMVfWrIxAxWBM=";
-   };
- 
-   build-system = [ hatchling ];
+  :x: 2 packages failed to build:
+
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.langgraph-prebuilt
+- python312Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist
+
+---
+### `aarch64-linux`
+
+  :x: 2 packages failed to build:
+
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.langgraph-prebuilt
+- python312Packages.langgraph-prebuilt.dist
+- python313Packages.langgraph-prebuilt
+- python313Packages.langgraph-prebuilt.dist

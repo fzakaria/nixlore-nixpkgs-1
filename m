@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-run0: PAM failure after successful auth
-Date: Mon, 07 Apr 2025 14:36:26 +0000
-Message-ID: <361592.c2783563285@nixpkgs.nixlore.dev>
-In-Reply-To: <361592@nixpkgs.nixlore.dev>
-References: <361592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/immich: restrict media filesystem permissions
+Date: Tue, 08 Apr 2025 15:32:04 +0000
+Message-ID: <361627.c2786847282@nixpkgs.nixlore.dev>
+In-Reply-To: <361627@nixpkgs.nixlore.dev>
+References: <361627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361592#issuecomment-2783563285
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361627#issuecomment-2786847282
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/run0-not-working-right/62772/2
+Git push to origin failed for release-24.11 with exitcode 1

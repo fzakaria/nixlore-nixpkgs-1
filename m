@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kor: 0.6.0 -> 0.6.1
-Date: Tue, 08 Apr 2025 21:48:46 +0000
-Message-ID: <396983.merged.1744148926@nixpkgs.nixlore.dev>
-In-Reply-To: <396983@nixpkgs.nixlore.dev>
-References: <396983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] badger: 4.6.0 -> 4.7.0
+Date: Tue, 08 Apr 2025 21:49:15 +0000
+Message-ID: <396978.r2751490101@nixpkgs.nixlore.dev>
+In-Reply-To: <396978@nixpkgs.nixlore.dev>
+References: <396978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396983
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396978#pullrequestreview-2751490101
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a97ab2c69db73fbb011c0a93284ccf700f32060f.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-toml: 2.2.3 -> 2.2.4
-Date: Tue, 08 Apr 2025 20:49:03 +0000
-Message-ID: <396961.c2787627874@nixpkgs.nixlore.dev>
-In-Reply-To: <396961@nixpkgs.nixlore.dev>
-References: <396961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] centrifugo: 5.4.9 -> 6.1.0
+Date: Tue, 08 Apr 2025 21:03:46 +0000
+Message-ID: <396824.merged.1744146226@nixpkgs.nixlore.dev>
+In-Reply-To: <396824@nixpkgs.nixlore.dev>
+References: <396824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396961#issuecomment-2787627874
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396824
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as bcd6066a34f6e3e17ed603f117cc7b7fe26d06b3.

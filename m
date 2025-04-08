@@ -1,17 +1,17 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: 0-unstable-2024-11-06 -> 0-unstable-2025-04-24
-Date: Tue, 08 Apr 2025 05:43:25 +0000
-Message-ID: <396954.r2748724501@nixpkgs.nixlore.dev>
-In-Reply-To: <396954@nixpkgs.nixlore.dev>
-References: <396954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tpm2-pkcs11: fix fapi configure option; init tpm2-pkcs11-{fapi,esapi}
+Date: Tue, 08 Apr 2025 05:46:21 +0000
+Message-ID: <396751.c2785293153@nixpkgs.nixlore.dev>
+In-Reply-To: <396751@nixpkgs.nixlore.dev>
+References: <396751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396954#pullrequestreview-2748724501
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396751#issuecomment-2785293153
+X-GitHub-Login: JeremiahSecrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Then, we could expose a tpm2-pkcs11-esapi attribute that aliases to it
 
-Reviewed-by: D3vil0p3r <D3vil0p3r@users.noreply.github.com>
+I really like this route.

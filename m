@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/44] vscode-extensions.sonarsource.sonarlint-vscode: 4.18.0 -> 4.19.0
-Date: Tue, 08 Apr 2025 02:46:06 +0000
-Message-ID: <396986.patch.78040638c65f@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/44] vscode-extensions.streetsidesoftware.code-spell-checker: 4.0.41 -> 4.0.45
+Date: Tue, 08 Apr 2025 02:46:07 +0000
+Message-ID: <396986.patch.40c1cf735dab@nixpkgs.nixlore.dev>
 In-Reply-To: <396986@nixpkgs.nixlore.dev>
 References: <396986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396986/commits/78040638c65fc3afeb9a2a4e2456c727df560824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396986/commits/40c1cf735dab512fcab4ff913f15aec2bca95d8f
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 5630bb5221d1..08cdda19ed35 100644
+index 08cdda19ed35..3ee181d6c8fa 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4550,8 +4550,8 @@ let
+@@ -4641,8 +4641,8 @@ let
          mktplcRef = {
-           publisher = "sonarsource";
-           name = "sonarlint-vscode";
--          version = "4.18.0";
--          hash = "sha256-+2aeJhIwH6oiRQcPK714u8IiU3QKwhQOB0xgmsf4DXw=";
-+          version = "4.19.0";
-+          hash = "sha256-IjukIQIs4RoCZyzJiRDgFIPBvIK5Wn8o7NdvbfqlMBI=";
+           publisher = "streetsidesoftware";
+           name = "code-spell-checker";
+-          version = "4.0.41";
+-          hash = "sha256-M/uqzU64nqSdRtxxQ1H+pg0YdkqYXEHlxmXrVcn/UqA=";
++          version = "4.0.45";
++          hash = "sha256-2goKjykQMLTRPP9Y0aBXLu3qDlhEKO00x82C18nKlIY=";
          };
-         meta.license = lib.licenses.lgpl3Only;
-       };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/streetsidesoftware.code-spell-checker/changelog";

@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stac-validator: 3.5.0 -> 3.6.0
-Date: Tue, 08 Apr 2025 13:32:41 +0000
-Message-ID: <397004.merged.1744119161@nixpkgs.nixlore.dev>
-In-Reply-To: <397004@nixpkgs.nixlore.dev>
-References: <397004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] github-runner: 2.322.0 -> 2.323.0
+Date: Tue, 08 Apr 2025 13:36:03 +0000
+Message-ID: <397046.merged.1744119363@nixpkgs.nixlore.dev>
+In-Reply-To: <397046@nixpkgs.nixlore.dev>
+References: <397046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397004
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397046
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 32a40c2a6bc36c3d6ebd914da27c39e0dba66c67.
+Merged into release-24.11 as 1256c192c4e5a91ae442d51745260283766db33c.

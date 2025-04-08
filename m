@@ -1,38 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ilarvne" <ilarvne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vendir: 0.43.1 -> 0.43.2
-Date: Tue, 08 Apr 2025 17:18:51 +0000
-Message-ID: <397178.patch.8f2eee63aa99@nixpkgs.nixlore.dev>
-In-Reply-To: <397178@nixpkgs.nixlore.dev>
-References: <397178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] reddit-tui: init at 0.3.4
+Date: Tue, 08 Apr 2025 17:19:56 +0000
+Message-ID: <397162.rc2033695215@nixpkgs.nixlore.dev>
+In-Reply-To: <397162.patch.28b8f26febb8@nixpkgs.nixlore.dev>
+References: <397162@nixpkgs.nixlore.dev> <397162.patch.28b8f26febb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397178/commits/8f2eee63aa995fcd010472785cc29d6fb37b4772
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397162#discussion_r2033695215
+X-GitHub-Login: ilarvne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vendir/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/re/reddit-tui/package.nix b/pkgs/by-name/re/reddit-tui/package.nix
+> @@ -0,0 +1,31 @@
+> +{
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  lib,
+> +  nix-update-script,
+> +  callPackage,
+> +}:
+> +buildGoModule rec {
 
-diff --git a/pkgs/by-name/ve/vendir/package.nix b/pkgs/by-name/ve/vendir/package.nix
-index 5ee4df9747da..1d6608c77ad1 100644
---- a/pkgs/by-name/ve/vendir/package.nix
-+++ b/pkgs/by-name/ve/vendir/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "vendir";
--  version = "0.43.1";
-+  version = "0.43.2";
- 
-   src = fetchFromGitHub {
-     owner = "vmware-tanzu";
-     repo = "carvel-vendir";
-     rev = "v${version}";
--    sha256 = "sha256-VIP1NkSZMoTZfvl6xAAbs0sL9rBc6FDaZHgOmRViStY=";
-+    sha256 = "sha256-OCFXgVMFEKh3ImKQy4m2HVycyvt9IWJKd5Ng6rjNuzA=";
-   };
- 
-   vendorHash = null;
+```suggestion
+buildGoModule (finalAttrs: {
+```

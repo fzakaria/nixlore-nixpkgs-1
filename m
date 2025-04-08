@@ -1,51 +1,52 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.huggingface-hub: 0.29.3 -> 0.30.2
-Date: Tue, 08 Apr 2025 13:28:24 +0000
-Message-ID: <397089.patch.33a6a3451b26@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.transformers: 4.50.3 -> 4.51.1
+Date: Tue, 08 Apr 2025 13:28:25 +0000
+Message-ID: <397089.patch.fbfd554f1273@nixpkgs.nixlore.dev>
 In-Reply-To: <397089@nixpkgs.nixlore.dev>
 References: <397089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397089/commits/33a6a3451b268378b3fd3cff4a5d276c6afae7e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397089/commits/fbfd554f12736815180be8de73668909ae59b49e
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/huggingface_hub/compare/refs/tags/v0.29.3...refs/tags/v0.30.2
+Diff: https://github.com/huggingface/transformers/compare/refs/tags/v4.50.3...refs/tags/v4.51.1
 
-Changelog: https://github.com/huggingface/huggingface_hub/releases/tag/v0.30.2
+Changelog: https://github.com/huggingface/transformers/releases/tag/v4.51.1
 ---
- pkgs/development/python-modules/huggingface-hub/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/transformers/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index 33d2245a9806..923405a61efc 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -39,14 +39,14 @@
+diff --git a/pkgs/development/python-modules/transformers/default.nix b/pkgs/development/python-modules/transformers/default.nix
+index c1f45a688f4b..ec0b502b711c 100644
+--- a/pkgs/development/python-modules/transformers/default.nix
++++ b/pkgs/development/python-modules/transformers/default.nix
+@@ -58,14 +58,14 @@
  
  buildPythonPackage rec {
-   pname = "huggingface-hub";
--  version = "0.29.3";
-+  version = "0.30.2";
+   pname = "transformers";
+-  version = "4.50.3";
++  version = "4.51.1";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "huggingface";
-     repo = "huggingface_hub";
+     repo = "transformers";
      tag = "v${version}";
--    hash = "sha256-zUI5awSEKJ4PuSdtRRe0XJCpr3KLLfI7R+dafUuzfRU=";
-+    hash = "sha256-6nE6iKIC6ymI+NMOw/xQT4l5nshDyPdGI0YhqK7tQRE=";
+-    hash = "sha256-Qou5q7FZJJXO87lgMC5Qttfi5KJWCwuzG5icCEfgs0M=";
++    hash = "sha256-02HT0GAfEyGgqPvly7EPZX0loSeS2mJQNI87E8WbEGY=";
    };
  
    build-system = [ setuptools ];
-@@ -93,7 +93,7 @@ buildPythonPackage rec {
-       keras
-     ];
-     hf_xet = [
--      # hf-xet
-+      # hf-xet (unpackaged)
-     ];
-   };
- 
+@@ -134,6 +134,9 @@ buildPythonPackage rec {
+         flax
+         optax
+       ];
++      hf_xet = [
++        # hf-xet (unpackaged)
++      ];
+       tokenizers = [ tokenizers ];
+       ftfy = [ ftfy ];
+       onnxruntime = [

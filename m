@@ -1,42 +1,148 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phrase-cli: 2.39.0 -> 2.40.0
-Date: Tue, 08 Apr 2025 13:45:49 +0000
-Message-ID: <397096.patch.5d77aa4b3233@nixpkgs.nixlore.dev>
-In-Reply-To: <397096@nixpkgs.nixlore.dev>
-References: <397096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.torchmetrics: 1.7.0 -> 1.7.1
+Date: Tue, 08 Apr 2025 13:46:09 +0000
+Message-ID: <397086.c2786497516@nixpkgs.nixlore.dev>
+In-Reply-To: <397086@nixpkgs.nixlore.dev>
+References: <397086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397096/commits/5d77aa4b323394d3242f7ad2f3407a251217c2df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397086#issuecomment-2786497516
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ph/phrase-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ph/phrase-cli/package.nix b/pkgs/by-name/ph/phrase-cli/package.nix
-index 01c005fb9ced..64a81fb07e3c 100644
---- a/pkgs/by-name/ph/phrase-cli/package.nix
-+++ b/pkgs/by-name/ph/phrase-cli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "phrase-cli";
--  version = "2.39.0";
-+  version = "2.40.0";
- 
-   src = fetchFromGitHub {
-     owner = "phrase";
-     repo = "phrase-cli";
-     rev = version;
--    sha256 = "sha256-85XgRml1D6J4HkxiUk0zLlC+q0ylmN68hL0z73HG/Lk=";
-+    sha256 = "sha256-d/B5XzEAM1GlpQxshy0kEJexF01FlF99hnoctKDXhp0=";
-   };
- 
--  vendorHash = "sha256-k7y0sJTulCf234oMCccw+bk0pzsebqD82kkVX7xZluE=";
-+  vendorHash = "sha256-VV4ctHj9fPosAgqBOfkqOKETSeGJXFPPP+kBMgqV2nk=";
- 
-   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${version}" ];
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397086`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 22 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 6 packages marked as broken and skipped:
+
+- piper-train
+- piper-train.dist
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 20 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 4 packages marked as broken and skipped:
+
+- python312Packages.elegy
+- python312Packages.elegy.dist
+- python312Packages.treex
+- python312Packages.treex.dist
+
+  :white_check_mark: 22 packages built:
+
+- python312Packages.fastmri
+- python312Packages.fastmri.dist
+- python312Packages.finetuning-scheduler
+- python312Packages.finetuning-scheduler.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- python312Packages.pytorch-lightning
+- python312Packages.pytorch-lightning.dist
+- python312Packages.torchmetrics
+- python312Packages.torchmetrics.dist
+- python313Packages.fastmri
+- python313Packages.fastmri.dist
+- python313Packages.finetuning-scheduler
+- python313Packages.finetuning-scheduler.dist
+- python313Packages.pyannote-audio
+- python313Packages.pyannote-audio.dist
+- python313Packages.pytorch-lightning
+- python313Packages.pytorch-lightning.dist
+- python313Packages.torchmetrics
+- python313Packages.torchmetrics.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist

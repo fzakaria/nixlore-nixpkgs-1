@@ -1,19 +1,67 @@
-From: "marijanp" <marijanp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] carpalx: init at 0.12
-Date: Tue, 08 Apr 2025 16:29:26 +0000
-Message-ID: <397165.r2750647742@nixpkgs.nixlore.dev>
-In-Reply-To: <397165@nixpkgs.nixlore.dev>
-References: <397165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.uv-dynamic-versioning: 0.6.0 -> 0.8.0
+Date: Tue, 08 Apr 2025 16:32:16 +0000
+Message-ID: <397167.c2787031334@nixpkgs.nixlore.dev>
+In-Reply-To: <397167@nixpkgs.nixlore.dev>
+References: <397167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397165#pullrequestreview-2750647742
-X-GitHub-Login: marijanp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397167#issuecomment-2787031334
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-LGTM, can't give much feedback about structuring the outputs but it seems fine
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: marijanp <marijanp@users.noreply.github.com>
+Command: `nixpkgs-review pr 397167`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.uv-dynamic-versioning
+- python312Packages.uv-dynamic-versioning.dist
+- python313Packages.uv-dynamic-versioning
+- python313Packages.uv-dynamic-versioning.dist
+- uv-sort
+- uv-sort.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.uv-dynamic-versioning
+- python312Packages.uv-dynamic-versioning.dist
+- python313Packages.uv-dynamic-versioning
+- python313Packages.uv-dynamic-versioning.dist
+- uv-sort
+- uv-sort.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.uv-dynamic-versioning
+- python312Packages.uv-dynamic-versioning.dist
+- python313Packages.uv-dynamic-versioning
+- python313Packages.uv-dynamic-versioning.dist
+- uv-sort
+- uv-sort.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.uv-dynamic-versioning
+- python312Packages.uv-dynamic-versioning.dist
+- python313Packages.uv-dynamic-versioning
+- python313Packages.uv-dynamic-versioning.dist
+- uv-sort
+- uv-sort.dist

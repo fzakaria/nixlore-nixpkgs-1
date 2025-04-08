@@ -1,47 +1,278 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chafa: Migrate to by-name and use new darwin sdk pattern
-Date: Tue, 08 Apr 2025 14:37:03 +0000
-Message-ID: <397117@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chafa: Migrate to by-name and use new darwin sdk pattern
+Date: Tue, 08 Apr 2025 14:37:04 +0000
+Message-ID: <397117.patch.ccc36a941ccf@nixpkgs.nixlore.dev>
+In-Reply-To: <397117@nixpkgs.nixlore.dev>
+References: <397117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397117/commits/ccc36a941ccf33243ce6725723c83224f475d3c9
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate to by-name and use new darwin sdk pattern
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/chafa/package.nix            | 83 +++++++++++++++++++
+ pkgs/by-name/ch/chafa/xmlcatalog_patch.patch | 23 ++++++
+ pkgs/tools/misc/chafa/default.nix            | 84 --------------------
+ pkgs/tools/misc/chafa/xmlcatalog_patch.patch | 23 ------
+ pkgs/top-level/all-packages.nix              |  4 -
+ 5 files changed, 106 insertions(+), 111 deletions(-)
+ create mode 100644 pkgs/by-name/ch/chafa/package.nix
+ create mode 100644 pkgs/by-name/ch/chafa/xmlcatalog_patch.patch
+ delete mode 100644 pkgs/tools/misc/chafa/default.nix
+ delete mode 100644 pkgs/tools/misc/chafa/xmlcatalog_patch.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397117
-base-commit: 5cd4569970486a911cc7b3ed81773a7362f6cbc8
+diff --git a/pkgs/by-name/ch/chafa/package.nix b/pkgs/by-name/ch/chafa/package.nix
+new file mode 100644
+index 000000000000..ef46ea903727
+--- /dev/null
++++ b/pkgs/by-name/ch/chafa/package.nix
+@@ -0,0 +1,83 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  installShellFiles,
++  autoconf,
++  automake,
++  libtool,
++  pkg-config,
++  which,
++  libavif,
++  libjxl,
++  librsvg,
++  libxslt,
++  libxml2,
++  docbook_xml_dtd_412,
++  docbook_xsl,
++  glib,
++}:
++
++stdenv.mkDerivation rec {
++  version = "1.14.5";
++  pname = "chafa";
++
++  src = fetchFromGitHub {
++    owner = "hpjansson";
++    repo = "chafa";
++    rev = version;
++    sha256 = "sha256-9RkN0yZnHf5cx6tsp3P6jsi0/xtplWxMm3hYCPjWj0M=";
++  };
++
++  outputs = [
++    "bin"
++    "dev"
++    "man"
++    "out"
++  ];
++
++  nativeBuildInputs = [
++    autoconf
++    automake
++    libtool
++    pkg-config
++    which
++    libxslt
++    libxml2
++    docbook_xml_dtd_412
++    docbook_xsl
++    installShellFiles
++  ];
++
++  buildInputs = [
++    glib
++    libavif
++    libjxl
++    librsvg
++  ];
++
++  patches = [ ./xmlcatalog_patch.patch ];
++
++  preConfigure = ''
++    substituteInPlace ./autogen.sh --replace pkg-config '$PKG_CONFIG'
++    NOCONFIGURE=1 ./autogen.sh
++  '';
++
++  configureFlags = [
++    "--enable-man"
++    "--with-xml-catalog=${docbook_xml_dtd_412}/xml/dtd/docbook/catalog.xml"
++  ];
++
++  postInstall = ''
++    installShellCompletion --cmd chafa tools/completions/zsh-completion.zsh
++  '';
++
++  meta = with lib; {
++    description = "Terminal graphics for the 21st century";
++    homepage = "https://hpjansson.org/chafa/";
++    license = licenses.lgpl3Plus;
++    platforms = platforms.all;
++    maintainers = [ maintainers.mog ];
++    mainProgram = "chafa";
++  };
++}
+diff --git a/pkgs/by-name/ch/chafa/xmlcatalog_patch.patch b/pkgs/by-name/ch/chafa/xmlcatalog_patch.patch
+new file mode 100644
+index 000000000000..6bf988d6117f
+--- /dev/null
++++ b/pkgs/by-name/ch/chafa/xmlcatalog_patch.patch
+@@ -0,0 +1,23 @@
++diff --git a/configure.ac b/configure.ac
++index 0055a70..fd4a905 100644
++--- a/configure.ac
+++++ b/configure.ac
++@@ -111,18 +111,6 @@ AS_IF([ test "$enable_man" != no ], [
++   ])
++ ])
++ 
++-AS_IF([test "$enable_man" != no], [
++-  dnl check for DocBook XSL stylesheets in the local catalog
++-  JH_CHECK_XML_CATALOG([http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl],
++-     [DocBook XSL Stylesheets], [have_docbook_style=yes],[have_docbook_style=no])
++-  AS_IF([ test "$have_docbook_style" != yes ], [
++-    AS_IF([ test "$enable_man" = yes ], [
++-      AC_MSG_ERROR([DocBook XSL Stylesheets are required for --enable-man])
++-    ])
++-    enable_man=no
++-  ])
++-])
++-
++ AM_CONDITIONAL(ENABLE_MAN, test "$enable_man" != no)
++ 
++ AC_MSG_CHECKING([whether to generate man pages])
+diff --git a/pkgs/tools/misc/chafa/default.nix b/pkgs/tools/misc/chafa/default.nix
+deleted file mode 100644
+index 490d1a7049d9..000000000000
+--- a/pkgs/tools/misc/chafa/default.nix
++++ /dev/null
+@@ -1,84 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  installShellFiles,
+-  autoconf,
+-  automake,
+-  libtool,
+-  pkg-config,
+-  which,
+-  libavif,
+-  libjxl,
+-  librsvg,
+-  libxslt,
+-  libxml2,
+-  docbook_xml_dtd_412,
+-  docbook_xsl,
+-  glib,
+-  Foundation,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  version = "1.14.5";
+-  pname = "chafa";
+-
+-  src = fetchFromGitHub {
+-    owner = "hpjansson";
+-    repo = "chafa";
+-    rev = version;
+-    sha256 = "sha256-9RkN0yZnHf5cx6tsp3P6jsi0/xtplWxMm3hYCPjWj0M=";
+-  };
+-
+-  outputs = [
+-    "bin"
+-    "dev"
+-    "man"
+-    "out"
+-  ];
+-
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-    libtool
+-    pkg-config
+-    which
+-    libxslt
+-    libxml2
+-    docbook_xml_dtd_412
+-    docbook_xsl
+-    installShellFiles
+-  ];
+-
+-  buildInputs = [
+-    glib
+-    libavif
+-    libjxl
+-    librsvg
+-  ];
+-
+-  patches = [ ./xmlcatalog_patch.patch ];
+-
+-  preConfigure = ''
+-    substituteInPlace ./autogen.sh --replace pkg-config '$PKG_CONFIG'
+-    NOCONFIGURE=1 ./autogen.sh
+-  '';
+-
+-  configureFlags = [
+-    "--enable-man"
+-    "--with-xml-catalog=${docbook_xml_dtd_412}/xml/dtd/docbook/catalog.xml"
+-  ];
+-
+-  postInstall = ''
+-    installShellCompletion --cmd chafa tools/completions/zsh-completion.zsh
+-  '';
+-
+-  meta = with lib; {
+-    description = "Terminal graphics for the 21st century";
+-    homepage = "https://hpjansson.org/chafa/";
+-    license = licenses.lgpl3Plus;
+-    platforms = platforms.all;
+-    maintainers = [ maintainers.mog ];
+-    mainProgram = "chafa";
+-  };
+-}
+diff --git a/pkgs/tools/misc/chafa/xmlcatalog_patch.patch b/pkgs/tools/misc/chafa/xmlcatalog_patch.patch
+deleted file mode 100644
+index 6bf988d6117f..000000000000
+--- a/pkgs/tools/misc/chafa/xmlcatalog_patch.patch
++++ /dev/null
+@@ -1,23 +0,0 @@
+-diff --git a/configure.ac b/configure.ac
+-index 0055a70..fd4a905 100644
+---- a/configure.ac
+-+++ b/configure.ac
+-@@ -111,18 +111,6 @@ AS_IF([ test "$enable_man" != no ], [
+-   ])
+- ])
+- 
+--AS_IF([test "$enable_man" != no], [
+--  dnl check for DocBook XSL stylesheets in the local catalog
+--  JH_CHECK_XML_CATALOG([http://docbook.sourceforge.net/release/xsl/current/manpages/docbook.xsl],
+--     [DocBook XSL Stylesheets], [have_docbook_style=yes],[have_docbook_style=no])
+--  AS_IF([ test "$have_docbook_style" != yes ], [
+--    AS_IF([ test "$enable_man" = yes ], [
+--      AC_MSG_ERROR([DocBook XSL Stylesheets are required for --enable-man])
+--    ])
+--    enable_man=no
+--  ])
+--])
+--
+- AM_CONDITIONAL(ENABLE_MAN, test "$enable_man" != no)
+- 
+- AC_MSG_CHECKING([whether to generate man pages])
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f113b9da842e..5f4800846b36 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3070,10 +3070,6 @@ with pkgs;
+ 
+   cffconvert = python3Packages.toPythonApplication python3Packages.cffconvert;
+ 
+-  chafa = callPackage ../tools/misc/chafa {
+-    inherit (darwin.apple_sdk.frameworks) Foundation;
+-  };
+-
+   ckb-next = libsForQt5.callPackage ../tools/misc/ckb-next { };
+ 
+   clamav = callPackage ../tools/security/clamav {

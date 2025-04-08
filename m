@@ -1,61 +1,46 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] cosmic-launcher: add passthru.tests
-Date: Tue, 08 Apr 2025 18:31:24 +0000
-Message-ID: <397188.patch.4ef66fa2c2a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] cosmic-notifications: add passthru.tests
+Date: Tue, 08 Apr 2025 18:31:25 +0000
+Message-ID: <397188.patch.387f0075ca6f@nixpkgs.nixlore.dev>
 In-Reply-To: <397188@nixpkgs.nixlore.dev>
 References: <397188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188/commits/4ef66fa2c2a02e4b87096b2047cc44a57ef7001b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188/commits/387f0075ca6f28b09963c46b11799359c39070b2
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-launcher/package.nix | 25 +++++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/by-name/co/cosmic-notifications/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/co/cosmic-launcher/package.nix b/pkgs/by-name/co/cosmic-launcher/package.nix
-index ac55e2b38390..d852fefb31e3 100644
---- a/pkgs/by-name/co/cosmic-launcher/package.nix
-+++ b/pkgs/by-name/co/cosmic-launcher/package.nix
-@@ -6,6 +6,7 @@
-   just,
-   libcosmicAppHook,
-   nix-update-script,
+diff --git a/pkgs/by-name/co/cosmic-notifications/package.nix b/pkgs/by-name/co/cosmic-notifications/package.nix
+index 99a85f7ee6a7..5fa93c6b17c5 100644
+--- a/pkgs/by-name/co/cosmic-notifications/package.nix
++++ b/pkgs/by-name/co/cosmic-notifications/package.nix
+@@ -12,6 +12,7 @@
+   appstream-glib,
+   desktop-file-utils,
+   intltool,
 +  nixosTests,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -41,13 +42,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -62,6 +63,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
+       --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ wayland ]}"
+   '';
  
-   env."CARGO_TARGET_${stdenv.hostPlatform.rust.cargoEnvVarTarget}_RUSTFLAGS" = "--cfg tokio_unstable";
- 
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version"
--      "unstable"
--      "--version-regex"
--      "epoch-(.*)"
--    ];
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests)
-+        cosmic
-+        cosmic-autologin
-+        cosmic-noxwayland
-+        cosmic-autologin-noxwayland
-+        ;
-+    };
-+    passthru.updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version"
-+        "unstable"
-+        "--version-regex"
-+        "epoch-(.*)"
-+      ];
-+    };
-   };
- 
-   meta = {
++  passthru.tests = {
++    inherit (nixosTests)
++      cosmic
++      cosmic-autologin
++      cosmic-noxwayland
++      cosmic-autologin-noxwayland
++      ;
++  };
++
+   meta = with lib; {
+     homepage = "https://github.com/pop-os/cosmic-notifications";
+     description = "Notifications for the COSMIC Desktop Environment";

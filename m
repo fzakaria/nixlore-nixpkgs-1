@@ -1,142 +1,45 @@
-From: "Sam Willcocks" <sam@wlcx.cc>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python3Packages.pyqt6: remove unused feature flags
-Date: Tue, 08 Apr 2025 14:26:40 +0000
-Message-ID: <397111.patch.50e6bf72844a@nixpkgs.nixlore.dev>
-In-Reply-To: <397111@nixpkgs.nixlore.dev>
-References: <397111@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] signal-desktop-source: build ringrtc & webrtc from source
+Date: Tue, 08 Apr 2025 14:27:21 +0000
+Message-ID: <397112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397111/commits/50e6bf72844a21d9353533f6270eaadd3a0c0723
-X-GitHub-Login: wlcx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397112
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyqt/6.x.nix | 94 ++++++++------------
- 1 file changed, 39 insertions(+), 55 deletions(-)
+## Things done
 
-diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
-index 925f1eb2bc18..d39c942c1963 100644
---- a/pkgs/development/python-modules/pyqt/6.x.nix
-+++ b/pkgs/development/python-modules/pyqt/6.x.nix
-@@ -13,12 +13,6 @@
-   qt6Packages,
-   pythonOlder,
-   mesa,
--  withMultimedia ? true,
--  withWebSockets ? true,
--  withLocation ? true,
--  # Not currently part of PyQt6
--  #, withConnectivity ? true
--  withPrintSupport ? true,
-   cups,
- }:
- 
-@@ -87,67 +81,57 @@ buildPythonPackage rec {
- 
-   dontWrapQtApps = true;
- 
--  nativeBuildInputs =
--    with qt6Packages;
--    [
--      pkg-config
--      lndir
--      qtbase
--      qtsvg
--      qtdeclarative
--      qtwebchannel
--      qmake
--      qtquick3d
--      qtquicktimeline
--      qtwebengine
--    ]
--    # ++ lib.optional withConnectivity qtconnectivity
--    ++ lib.optional withMultimedia qtmultimedia
--    ++ lib.optional withWebSockets qtwebsockets
--    ++ lib.optional withLocation qtlocation;
--
--  buildInputs =
--    with qt6Packages;
--    [
--      dbus
--      qtbase
--      qtsvg
--      qtdeclarative
--      qtquick3d
--      qtquicktimeline
--    ]
--    # ++ lib.optional withConnectivity qtconnectivity
--    ++ lib.optional withWebSockets qtwebsockets
--    ++ lib.optional withLocation qtlocation;
-+  nativeBuildInputs = with qt6Packages; [
-+    pkg-config
-+    lndir
-+    qmake
-+    qtbase
-+    qtdeclarative
-+    qtlocation
-+    qtmultimedia
-+    qtquick3d
-+    qtquicktimeline
-+    qtsvg
-+    qtwebchannel
-+    qtwebengine
-+    qtwebsockets
-+  ];
-+
-+  buildInputs = with qt6Packages; [
-+    dbus
-+    qtbase
-+    qtsvg
-+    qtdeclarative
-+    qtquick3d
-+    qtquicktimeline
-+    qtwebsockets
-+    qtlocation
-+  ];
- 
-   propagatedBuildInputs =
-     # ld: library not found for -lcups
--    lib.optionals (withPrintSupport && stdenv.hostPlatform.isDarwin) [ cups ];
-+    lib.optionals stdenv.hostPlatform.isDarwin [ cups ];
- 
-   passthru = {
-     inherit sip pyqt6-sip;
--    multimediaEnabled = withMultimedia;
--    WebSocketsEnabled = withWebSockets;
-   };
- 
-   dontConfigure = true;
- 
-   # Checked using pythonImportsCheck, has no tests
- 
--  pythonImportsCheck =
--    [
--      "PyQt6"
--      "PyQt6.QtCore"
--      "PyQt6.QtQml"
--      "PyQt6.QtWidgets"
--      "PyQt6.QtGui"
--      "PyQt6.QtQuick"
--      "PyQt6.QtPdf"
--    ]
--    ++ lib.optional withWebSockets "PyQt6.QtWebSockets"
--    ++ lib.optional withMultimedia "PyQt6.QtMultimedia"
--    # ++ lib.optional withConnectivity "PyQt6.QtConnectivity"
--    ++ lib.optional withLocation "PyQt6.QtPositioning";
-+  pythonImportsCheck = [
-+    "PyQt6"
-+    "PyQt6.QtCore"
-+    "PyQt6.QtQml"
-+    "PyQt6.QtWidgets"
-+    "PyQt6.QtGui"
-+    "PyQt6.QtQuick"
-+    "PyQt6.QtPdf"
-+    "PyQt6.QtWebSockets"
-+    "PyQt6.QtMultimedia"
-+    "PyQt6.QtPositioning"
-+  ];
- 
-   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-address-of-temporary";
- 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397112
+base-commit: 8b59e9040f1072044e3068aebb4b07c36823b0e6

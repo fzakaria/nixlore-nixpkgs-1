@@ -1,47 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sudoforge" <sudoforge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bcachefs-tools: 1.20.0 -> 1.25.1
-Date: Tue, 08 Apr 2025 05:12:17 +0000
-Message-ID: <397000.patch.0de611d5e392@nixpkgs.nixlore.dev>
-In-Reply-To: <397000@nixpkgs.nixlore.dev>
-References: <397000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/iwd: move General.UseDefaultInterface to DriverQuirks.DefaultInterface
+Date: Tue, 08 Apr 2025 05:19:11 +0000
+Message-ID: <397001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397000/commits/0de611d5e39236c204edf669e02e054b6dc3f22c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397001
+X-GitHub-Login: sudoforge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`General.UseDefaultInterface` was deprecated last year, with a
+recommendation to move to `DriverQuirks.DefaultInterface` [0] [1] [2].
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index da5562d1769a..2c1ac93181b4 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -28,13 +28,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.20.0";
-+  version = "1.25.1";
- 
-   src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-WZmT8qYLQBp0lftm4T6BU92xffGmhniQNP7TI5pl4Y8=";
-+    hash = "sha256-P6h0n90akgGoFL292UpYTspq1QjcnBDjwvSGyO91xQg=";
-   };
- 
-   nativeBuildInputs = [
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     src = finalAttrs.src;
--    hash = "sha256-xP3V3Cqb+F33I1fVhp7ru/qBl22ww4oZDUCb1OHBiag=";
-+    hash = "sha256-juXRmI3tz2BXQsRaRRGyBaGqeLk2QHfJb2sKPmWur8s=";
-   };
- 
-   makeFlags = [
+[0]: https://git.kernel.org/pub/scm/network/wireless/iwd.git/commit/?id=5c7777ff0fbcdee3c5d3a3cf6b1f375f2e820644
+[1]: https://git.kernel.org/pub/scm/network/wireless/iwd.git/commit/?id=d223f49fbc622e5b2f270711619ecbd542bed12e
+[2]: https://git.kernel.org/pub/scm/network/wireless/iwd.git/commit/?id=a27b7823df12c5d185b39aa7777c546843c1c96f
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397001
+base-commit: 8a05ea506120078c7b738c920f0a08c0292f29a8

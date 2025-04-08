@@ -1,45 +1,79 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.pytest-retry: init at 1.7.0
-Date: Tue, 08 Apr 2025 19:22:09 +0000
-Message-ID: <397198@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.pytest-retry: init at 1.7.0
+Date: Tue, 08 Apr 2025 19:22:10 +0000
+Message-ID: <397198.patch.6322dd1c858b@nixpkgs.nixlore.dev>
+In-Reply-To: <397198@nixpkgs.nixlore.dev>
+References: <397198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397198
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397198/commits/6322dd1c858b1b0184b90596f921c9056b7515be
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, debugpy complained:
-
-```
-/build/source/tests/debugpy/test_run.py:253: PytestUnknownMarkWarning: Unknown pytest.mark.flaky - is this a typo?  You can register custom marks to avoid this warning - for details, see https://docs.pytest.org/en/stable/how-to/mark.html
-  @pytest.mark.flaky(retries=2, delay=1)
-```
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/397198
-base-commit: 3f007172c94b977583b56f72518536319c3fde34
+ .../python-modules/pytest-retry/default.nix   | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-retry/default.nix
+
+diff --git a/pkgs/development/python-modules/pytest-retry/default.nix b/pkgs/development/python-modules/pytest-retry/default.nix
+new file mode 100644
+index 000000000000..599e06e1fc99
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-retry/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytest,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-retry";
++  version = "1.7.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "str0zzapreti";
++    repo = "pytest-retry";
++    tag = version;
++    hash = "sha256-Gf+L7zvC1FGAm0Wd6E6fV3KynassoGyHSD0CPgEJ02k=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ pytest ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "pytest_retry" ];
++
++  meta = {
++    description = "Plugin for retrying flaky tests in CI environments";
++    longDescription = ''
++      This plugin adds a decorator to mark tests as flaky: `@pytest.mark.flaky(retries=3, delay=1)`.
++    '';
++    homepage = "https://github.com/str0zzapreti/pytest-retry";
++    changelog = "https://github.com/str0zzapreti/pytest-retry/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ fliegendewurst ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 442976c40a3b..fda2924fdedb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13649,6 +13649,8 @@ self: super: with self; {
+ 
+   pytest-responses = callPackage ../development/python-modules/pytest-responses { };
+ 
++  pytest-retry = callPackage ../development/python-modules/pytest-retry { };
++
+   pytest-reverse = callPackage ../development/python-modules/pytest-reverse { };
+ 
+   pytest-ruff = callPackage ../development/python-modules/pytest-ruff { };

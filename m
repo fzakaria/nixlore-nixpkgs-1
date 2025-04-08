@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quesoglc: unbreak, modernize
-Date: Tue, 08 Apr 2025 17:51:40 +0000
-Message-ID: <396967.merged.1744134700@nixpkgs.nixlore.dev>
-In-Reply-To: <396967@nixpkgs.nixlore.dev>
-References: <396967@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] osm2pgsql: 2.0.1 -> 2.1.0
+Date: Tue, 08 Apr 2025 18:00:02 +0000
+Message-ID: <396960.c2787257752@nixpkgs.nixlore.dev>
+In-Reply-To: <396960@nixpkgs.nixlore.dev>
+References: <396960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396967
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396960#issuecomment-2787257752
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e4b43e2f5ca9b6e372feb399b51a71639e22db00.
+@NixOS/nixpkgs-merge-bot merge

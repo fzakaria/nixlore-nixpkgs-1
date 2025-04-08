@@ -1,17 +1,16 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpm2-pkcs11: fix fapi configure option; init tpm2-pkcs11-{fapi,esapi}
-Date: Tue, 08 Apr 2025 05:39:49 +0000
-Message-ID: <396751.c2785280271@nixpkgs.nixlore.dev>
-In-Reply-To: <396751@nixpkgs.nixlore.dev>
-References: <396751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: replace `rev` with `tag`
+Date: Tue, 08 Apr 2025 05:41:13 +0000
+Message-ID: <396749.c2785282725@nixpkgs.nixlore.dev>
+In-Reply-To: <396749@nixpkgs.nixlore.dev>
+References: <396749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396751#issuecomment-2785280271
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396749#issuecomment-2785282725
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One meet in the middle sort of change: we could have both an `esapi` and `fapi` passthru, and the package would default to `fapi` as it does now. (Then, we could expose a tpm2-pkcs11-esapi attribute that aliases to it).
-
-https://github.com/tpm2-software/tpm2-pkcs11/blob/master/docs/FAPI.md is a good read. Basically, these are two fundamentally different packages depending on that config option.
+Did you verify all of these tags exist, and that they give the same hash?
+(The first part is easy using the GH API, the second part is rather network-heavy.)

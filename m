@@ -1,42 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] myks: 4.6.1 -> 4.8.0
-Date: Tue, 08 Apr 2025 20:56:19 +0000
-Message-ID: <397216.patch.5c695204e167@nixpkgs.nixlore.dev>
-In-Reply-To: <397216@nixpkgs.nixlore.dev>
-References: <397216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mcp-server-fetch: init at 2025.3.28
+Date: Tue, 08 Apr 2025 20:57:18 +0000
+Message-ID: <397217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397216/commits/5c695204e167b3b2445e637404cf4833f73faacf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397217
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/my/myks/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is one of a number of MCP servers that are part of the core [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) monorepo. I'd love to get some of the others upstreamed to nixpkgs as well. I am curious if there's any nixpkg pior art for how to best handle monorepos, if it makes sense for there to be centralized `fetchFromGitHub` pin or individually for each package. This package is published on [PyPI as mcp-server-fetch](https://pypi.org/project/mcp-server-fetch/) which is how I settled on the name.
 
-diff --git a/pkgs/by-name/my/myks/package.nix b/pkgs/by-name/my/myks/package.nix
-index 5eb57965676d..439e618e584a 100644
---- a/pkgs/by-name/my/myks/package.nix
-+++ b/pkgs/by-name/my/myks/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "myks";
--  version = "4.6.1";
-+  version = "4.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "mykso";
-     repo = "myks";
-     tag = "v${version}";
--    hash = "sha256-xHWiE0SCv5LbObAa4Ha/U1uTFe9z11nhpB/eMj5qYoA=";
-+    hash = "sha256-B2arJ7m7q/vf1YcaYquhkBU3anekZAwRd1ZIvwvYnmM=";
-   };
- 
--  vendorHash = "sha256-tgshaSrh5o28uiSMF7sv4AP57xYkaHq6B8sQTrnteqQ=";
-+  vendorHash = "sha256-/LpBb0wbK7OP8HmL2/uMVeilIs4P51Pf+sg23zbPqtI=";
- 
-   subPackages = ".";
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397217
+base-commit: dfef6b0bb2df864b02b01634cbf2c69a471040d8

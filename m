@@ -1,15 +1,24 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.pyqt6: build QtPdf module, remove unused feature flags
-Date: Tue, 08 Apr 2025 16:38:31 +0000
-Message-ID: <397111.r2750681378@nixpkgs.nixlore.dev>
-In-Reply-To: <397111@nixpkgs.nixlore.dev>
-References: <397111@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 16:39:15 +0000
+Message-ID: <397111.rc2033610052@nixpkgs.nixlore.dev>
+In-Reply-To: <397111.rc2033605614@nixpkgs.nixlore.dev>
+References: <397111@nixpkgs.nixlore.dev> <397111.rc2033605614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397111#pullrequestreview-2750681378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397111#discussion_r2033610052
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please fix the commit message: https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+> diff --git a/pkgs/development/python-modules/pyqt/6.x.nix b/pkgs/development/python-modules/pyqt/6.x.nix
+> @@ -103,7 +104,8 @@ buildPythonPackage rec {
+>      # ++ lib.optional withConnectivity qtconnectivity
+>      ++ lib.optional withMultimedia qtmultimedia
+>      ++ lib.optional withWebSockets qtwebsockets
+> -    ++ lib.optional withLocation qtlocation;
+> +    ++ lib.optional withLocation qtlocation
+> +    ++ lib.optional withPdf qtwebengine;
+
+Never mind, I just learned qtpdf != qpdf.

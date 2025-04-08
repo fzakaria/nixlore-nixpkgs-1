@@ -1,30 +1,46 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [python312Packages.]private-gpt: fix by relaxing docx2txt dependency
-Date: Tue, 08 Apr 2025 20:43:20 +0000
-Message-ID: <397212.patch.3bc50ee7c74a@nixpkgs.nixlore.dev>
-In-Reply-To: <397212@nixpkgs.nixlore.dev>
-References: <397212@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] asitop -> macpm: fix python application build (Darwin-only) and migrate to maintained fork 'macpm'
+Date: Tue, 08 Apr 2025 20:44:22 +0000
+Message-ID: <397213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397212/commits/3bc50ee7c74ac045f94c8667514d66e6b37fa246
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397213
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/private-gpt/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Fix `asitop` after python packaging changes.
 
-diff --git a/pkgs/development/python-modules/private-gpt/default.nix b/pkgs/development/python-modules/private-gpt/default.nix
-index d814ad05ab5e..815964658c8c 100644
---- a/pkgs/development/python-modules/private-gpt/default.nix
-+++ b/pkgs/development/python-modules/private-gpt/default.nix
-@@ -44,6 +44,7 @@ buildPythonPackage rec {
- 
-   pythonRelaxDeps = [
-     "cryptography"
-+    "docx2txt"
-     "fastapi"
-     "llama-index-core"
-     "llama-index-readers-file"
+Migrate to `macpm` which is a maintained fork that fixes issues with tempfiles created and owned as root.
+
+Alias `asitop` to `macpm` for backwards compatibility.
+
+cc @NixOS/darwin-maintainers 
+
+## Things done
+
+- Built on platform(s)
+  - [/] x86_64-linux
+  - [/] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397213
+base-commit: fb777966eb979e6798888d740f8e856dd5c2b312

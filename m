@@ -1,67 +1,245 @@
-From: "beviu" <beviu@users.noreply.github.com>
+From: "beviu" <contact@beviu.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] buildNpmPackage: add gitDepsLockfiles parameter
-Date: Tue, 08 Apr 2025 14:34:42 +0000
-Message-ID: <397116@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] buildNpmPackage: add gitDepsLockfiles parameter
+Date: Tue, 08 Apr 2025 14:34:43 +0000
+Message-ID: <397116.patch.50059ef364b7@nixpkgs.nixlore.dev>
+In-Reply-To: <397116@nixpkgs.nixlore.dev>
+References: <397116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397116
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397116/commits/50059ef364b71ed972a139c9236152a2ddfc3689
 X-GitHub-Login: beviu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Background
+fetch-npm-deps does not support Git dependencies with install scripts
+but no package-lock.json file because they are not reproducible: while
+their transitive dependencies _are_ included in the root package's
+package-lock.json file, their devDependencies are not and the install
+scripts can (and often do) use devDependencies.
 
-Me and a friend are trying to package Overleaf and we're not sure how to proceed.
-
-Overleaf has Git dependencies in its `package.json` file that have build scripts but do not have a `package-lock.json` file, and fetch-npm-deps doesn't support that because it would not be reproducible.
-
-There is existing work in https://github.com/NixOS/nixpkgs/pull/216889 that adds a Python script that finds the Git dependencies in `package.json`, clones them, modifies the root `package.json` to point to the clones, then runs `npm install` to update the root `package-lock.json` with the Git dependencies' transitive (development) dependencies. Then that patched `package-lock.json` is committed to Nixpkgs.
-
-While trying to reuse the work on this PR, I wondered if another approach would be to have each Git dependency have its own `package-lock.json` committed to Nixpkgs and inject them just before NPM runs `npm ci` for them. I think this approach could be cleaner cleaner because:
-* There is already a patch for NPM to patch the shebangs just before `npm ci` is ran for Git dependencies.
-* In theory, Git dependencies could have transitive devDependencies for the same package but different versions which would fail with a single `package-lock.json`.
-
-## Implementation
-
-This adds an option to `buildNpmPackage` to inject `package-json.lock` files for Git dependencies to allow for building NPM packages with Git dependencies that have install scripts but no `package-lock.json`.
-
-While we're at it, we noticed that Overleaf has dependencies with install scripts with shebangs that don't work on NixOS. For example, see https://github.com/overleaf/codemirror-emacs/blob/7b2b409ed2ed081224bfe3c1726bdc9a43ab9205/bin/build.js#L1, so I added a commit that modifies the NPM patch to also run patchShebang at the root of the Git clone of the dependency before running "npm ci".
-
-## Question
-
-I'm making this PR to kindly ask for guidance on how to proceed for Overleaf. What do you think of this change? Or should we try to patch upstream? There are at least 5 Git dependencies to patch and the Overleaf developers don't always seem to respond quickly (sometimes they haven't responded to PRs in years unfortunately :cry:) so it could take time.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add an option to buildNpmPackage to inject package-json.lock files for
+Git dependencies to allow for building NPM packages with Git
+dependencies that have install scripts but no package-lock.json without
+complicated patching.
 ---
+ .../node/build-npm-package/default.nix        |  9 ++++
+ .../node/fetch-npm-deps/default.nix           |  7 +++-
+ .../node/fetch-npm-deps/src/parse/mod.rs      | 42 ++++++++++++-------
+ .../node-npm-build-npm-package-logic.patch    | 27 ++++++++----
+ 4 files changed, 62 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397116
-base-commit: 64a7b297e65230d683e7af6af22ca5ccca3a5c41
+diff --git a/pkgs/build-support/node/build-npm-package/default.nix b/pkgs/build-support/node/build-npm-package/default.nix
+index 747043e3d12a..8a70578d9216 100644
+--- a/pkgs/build-support/node/build-npm-package/default.nix
++++ b/pkgs/build-support/node/build-npm-package/default.nix
+@@ -10,6 +10,8 @@
+ lib.extendMkDerivation {
+   constructDrv = stdenv.mkDerivation;
+ 
++  excludeDrvArgNames = [ "gitDepsLockfiles" ];
++
+   extendDrvArgs =
+     finalAttrs:
+     {
+@@ -32,6 +34,12 @@ lib.extendMkDerivation {
+       # Whether to force allow an empty dependency cache.
+       # This can be enabled if there are truly no remote dependencies, but generally an empty cache indicates something is wrong.
+       forceEmptyCache ? false,
++      # Lock files to be added to Git dependencies.
++      # Git dependencies that have install scripts but no `package-lock.json` file are not reproducible. This attribute set is
++      # used to inject a `package-lock.json` file into a Git dependency. Keys are the `resolved` strings of the dependencies
++      # (they can be found in the `package-lock.json` file of the main package) and values are paths to the `package-lock.json`
++      # files to inject.
++      gitDepsLockfiles ? { },
+       # Whether to make the cache writable prior to installing dependencies.
+       # Don't set this unless npm tries to write to the cache directory, as it can slow down the build.
+       makeCacheWritable ? false,
+@@ -56,6 +64,7 @@ lib.extendMkDerivation {
+         inherit
+           forceGitDeps
+           forceEmptyCache
++          gitDepsLockfiles
+           src
+           srcs
+           sourceRoot
+diff --git a/pkgs/build-support/node/fetch-npm-deps/default.nix b/pkgs/build-support/node/fetch-npm-deps/default.nix
+index c8c4a9030163..dbe7dc19a72e 100644
+--- a/pkgs/build-support/node/fetch-npm-deps/default.nix
++++ b/pkgs/build-support/node/fetch-npm-deps/default.nix
+@@ -191,6 +191,7 @@
+       hash ? "",
+       forceGitDeps ? false,
+       forceEmptyCache ? false,
++      gitDepsLockfiles ? { },
+       nativeBuildInputs ? [ ],
+       ...
+     }@args:
+@@ -208,9 +209,12 @@
+ 
+       forceGitDeps_ = lib.optionalAttrs forceGitDeps { FORCE_GIT_DEPS = true; };
+       forceEmptyCache_ = lib.optionalAttrs forceEmptyCache { FORCE_EMPTY_CACHE = true; };
++      gitDepsLockfiles_ = lib.mapAttrs' (
++        name: value: lib.nameValuePair ("NIX_NODEJS_BUILDNPMPACKAGE_LOCKFILE_" + name) value
++      ) gitDepsLockfiles;
+     in
+     stdenvNoCC.mkDerivation (
+-      args
++      (lib.removeAttrs args [ "gitDepsLockfiles" ])
+       // {
+         inherit name;
+ 
+@@ -261,5 +265,6 @@
+       // hash_
+       // forceGitDeps_
+       // forceEmptyCache_
++      // gitDepsLockfiles_
+     );
+ }
+diff --git a/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs b/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
+index 0bca33f03915..fe5e0478a640 100644
+--- a/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
++++ b/pkgs/build-support/node/fetch-npm-deps/src/parse/mod.rs
+@@ -4,8 +4,9 @@ use log::{debug, info};
+ use rayon::prelude::*;
+ use serde_json::{Map, Value};
+ use std::{
+-    fs,
++    env, fs,
+     io::Write,
++    path::PathBuf,
+     process::{Command, Stdio},
+ };
+ use tempfile::{tempdir, TempDir};
+@@ -38,20 +39,20 @@ pub fn lockfile(
+ 
+     let mut new = Vec::new();
+ 
+-    for pkg in packages
+-        .iter()
+-        .filter(|p| matches!(p.specifics, Specifics::Git { .. }))
+-    {
+-        let dir = match &pkg.specifics {
+-            Specifics::Git { workdir } => workdir,
+-            Specifics::Registry { .. } => unimplemented!(),
++    for pkg in &packages {
++        let Specifics::Git {
++            workdir,
++            lockfile_path,
++        } = &pkg.specifics
++        else {
++            continue;
+         };
+ 
+-        let path = dir.path().join("package");
++        let path = workdir.path().join("package");
+ 
+         info!("recursively parsing lockfile for {} at {path:?}", pkg.name);
+ 
+-        let lockfile_contents = fs::read_to_string(path.join("package-lock.json"));
++        let lockfile_contents = fs::read_to_string(lockfile_path);
+ 
+         let package_json_path = path.join("package.json");
+         let mut package_json: Map<String, Value> =
+@@ -109,8 +110,13 @@ pub struct Package {
+ 
+ #[derive(Debug)]
+ enum Specifics {
+-    Registry { integrity: lock::Hash },
+-    Git { workdir: TempDir },
++    Registry {
++        integrity: lock::Hash,
++    },
++    Git {
++        workdir: TempDir,
++        lockfile_path: PathBuf,
++    },
+ }
+ 
+ impl Package {
+@@ -151,9 +157,17 @@ impl Package {
+                     );
+                 }
+ 
++                let lockfile_var = format!("NIX_NODEJS_BUILDNPMPACKAGE_LOCKFILE_{resolved}");
++                let lockfile_path = env::var_os(lockfile_var)
++                    .map(PathBuf::from)
++                    .unwrap_or_else(|| tar_path.join("package-lock.json").to_path_buf());
++
+                 resolved = hosted;
+ 
+-                Specifics::Git { workdir }
++                Specifics::Git {
++                    workdir,
++                    lockfile_path,
++                }
+             }
+             None => Specifics::Registry {
+                 integrity: pkg
+@@ -174,7 +188,7 @@ impl Package {
+     pub fn tarball(&self) -> anyhow::Result<Vec<u8>> {
+         match &self.specifics {
+             Specifics::Registry { .. } => Ok(util::get_url_body_with_retry(&self.url)?),
+-            Specifics::Git { workdir } => Ok(Command::new("tar")
++            Specifics::Git { workdir, .. } => Ok(Command::new("tar")
+                 .args([
+                     "--sort=name",
+                     "--mtime=@0",
+diff --git a/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch b/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
+index a24ab07a3d80..704704bce6e7 100644
+--- a/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
++++ b/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
+@@ -4,8 +4,9 @@ This introduces fixes for 4 issues:
+ 
+ 1. When node-gyp is included as a dependency in a project, any scripts that run it will not use the copy included in Node. This is problematic because we patch node-gyp to work without xcbuild on Darwin, leading to these packages failing to build with a sandbox on Darwin.
+ 2. When a Git dependency contains install scripts, it has to be built just like any other package. Thus, we need to patch shebangs appropriately, just like in npmConfigHook.
+-3. We get useless warnings that clog up logs when using a v1 lockfile, so we silence them.
+-4. npm looks at a hidden lockfile to determine if files have binaries to link into `node_modules/.bin`. When using a v1 lockfile offline, this lockfile does not contain enough info, leading to binaries for packages such as Webpack not being available to scripts. We used to work around this by making npm ignore the hidden lockfile by creating a file, but now we just disable the code path entirely.
++3. A Git dependency with install scripts but no lockfile cannot be installed reproducibly, so we add a way to inject a lockfile from fetchNpmDeps.
++4. We get useless warnings that clog up logs when using a v1 lockfile, so we silence them.
++5. npm looks at a hidden lockfile to determine if files have binaries to link into `node_modules/.bin`. When using a v1 lockfile offline, this lockfile does not contain enough info, leading to binaries for packages such as Webpack not being available to scripts. We used to work around this by making npm ignore the hidden lockfile by creating a file, but now we just disable the code path entirely.
+ 
+ To update:
+ 1. Run `git diff` from an npm checkout
+@@ -42,13 +43,22 @@ diff --git a/deps/npm/node_modules/pacote/lib/git.js b/deps/npm/node_modules/pac
+ index 1fa8b1f96..a026bb50d 100644
+ --- a/deps/npm/node_modules/pacote/lib/git.js
+ +++ b/deps/npm/node_modules/pacote/lib/git.js
+-@@ -188,6 +188,24 @@ class GitFetcher extends Fetcher {
++@@ -188,6 +188,34 @@ class GitFetcher extends Fetcher {
+        }
+        noPrepare.push(this.resolved)
+  
+ +      if (process.env['NIX_NODEJS_BUILDNPMPACKAGE']) {
+++        const fs = require('node:fs/promises')
+++        const path = require('node:path')
+ +        const spawn = require('@npmcli/promise-spawn')
+ +
+++        // allow injecting a package-lock.json file at this point for
+++        // reproducibility.
+++        const lockfile = process.env['NIX_NODEJS_BUILDNPMPACKAGE_LOCKFILE_' + this.resolved]
+++        const copy = lockfile ?
+++          fs.copyFile(lockfile, path.join(dir, 'package-lock.json')) :
+++          Promise.resolve()
+++
+ +        const npmWithNixFlags = (args, cmd) => spawn('bash', ['-c', 'npm ' + args + ` $npm${cmd}Flags "$\{npm${cmd}FlagsArray[@]}" $npmFlags "$\{npmFlagsArray[@]}" || [ -n "$forceGitDeps" ]`], { cwd: dir, env: { ...process.env, _PACOTE_NO_PREPARE_: noPrepare.join('\n') } }, { message: `\`npm ${args}\` failed` })
+ +        const patchShebangs = () => spawn('bash', ['-c', 'source $stdenv/setup; patchShebangs node_modules'], { cwd: dir })
+ +
+@@ -57,11 +67,12 @@ index 1fa8b1f96..a026bb50d 100644
+ +        //
+ +        // We ignore this.npmConfig to maintain an environment that's as close
+ +        // to the rest of the build as possible.
+-+        return spawn('bash', ['-c', '$prefetchNpmDeps --fixup-lockfile package-lock.json || [ -n "$forceGitDeps" ]'], { cwd: dir })
+-+        .then(() => npmWithNixFlags('ci --ignore-scripts', 'Install'))
+-+        .then(patchShebangs)
+-+        .then(() => npmWithNixFlags('rebuild', 'Rebuild'))
+-+        .then(patchShebangs)
+++        return copy
+++          .then(() => spawn('bash', ['-c', '$prefetchNpmDeps --fixup-lockfile package-lock.json || [ -n "$forceGitDeps" ]'], { cwd: dir }))
+++          .then(() => npmWithNixFlags('ci --ignore-scripts', 'Install'))
+++          .then(patchShebangs)
+++          .then(() => npmWithNixFlags('rebuild', 'Rebuild'))
+++          .then(patchShebangs)
+ +      }
+ +
+        // the DirFetcher will do its own preparation to run the prepare scripts

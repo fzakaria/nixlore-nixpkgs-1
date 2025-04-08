@@ -1,27 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "bbigras" <bbigras@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/selinux: init
-Date: Tue, 08 Apr 2025 17:30:31 +0000
-Message-ID: <396177.rc2033713391@nixpkgs.nixlore.dev>
-In-Reply-To: <396177.rc2032400740@nixpkgs.nixlore.dev>
-References: <396177@nixpkgs.nixlore.dev> <396177.rc2032400740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kargo: 1.3.2 -> 1.4.0
+Date: Tue, 08 Apr 2025 17:39:49 +0000
+Message-ID: <396351.c2787203772@nixpkgs.nixlore.dev>
+In-Reply-To: <396351@nixpkgs.nixlore.dev>
+References: <396351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396177#discussion_r2033713391
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396351#issuecomment-2787203772
+X-GitHub-Login: bbigras
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/security/selinux.nix b/nixos/modules/security/selinux.nix
-> @@ -0,0 +1,119 @@
-> [...]
-> +      text = ''
-> +        install -d -m0755 /var/lib/selinux
-> +        cmd="${lib.getExe' pkgs.policycoreutils "semodule"} -s ${cfg.type} -i ${cfg.policy}/*.pp"
-> +        skipSELinuxActivation=0
-> +
-> +        if [ -e /var/lib/selinux/activate-check ]; then
-> +          if [ "$(cat /var/lib/selinux/activate-check)" == "$cmd" ]; then
-> +            skipSELinuxActivation=1
-
-Is there a way to completely clear out the old policy, then? My point is that if there's a SELinux policy module loaded in the old policy but not in the new one, it will still be loaded after reactivation. I believe this is a valid concern and not a hypothetical, so was offering some ways around it. We should also make sure that the same policy modules are replaced after reactivation and not duplicated with the old ones.
+@dtomvan I just force-pushed the commit to include your patch. Are you okay with the `Co-authored-by` mention using your email address from your github profile?

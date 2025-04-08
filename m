@@ -1,40 +1,51 @@
-From: "lucasbergman" <lucasbergman@users.noreply.github.com>
+From: "Lucas Bergman" <lucas@bergmans.us>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] moneydance: 2024.1_5118 -> 2024.4_5253
-Date: Tue, 08 Apr 2025 13:55:16 +0000
-Message-ID: <397100@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] moneydance: 2024.1_5118 -> 2024.4_5253
+Date: Tue, 08 Apr 2025 13:55:17 +0000
+Message-ID: <397100.patch.e02b0507c55d@nixpkgs.nixlore.dev>
+In-Reply-To: <397100@nixpkgs.nixlore.dev>
+References: <397100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397100
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397100/commits/e02b0507c55d554e84c556be55017221a29072d3
 X-GitHub-Login: lucasbergman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bug fix release: https://infinitekind.com/stabledl/2024.4.5253/changelog-stable.txt
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://infinitekind.com/stabledl/2024.4.5253/changelog-stable.txt
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/397100
-base-commit: 3c16ed02daaa8778fa9041b98bcc693eb437ef26
+ pkgs/by-name/mo/moneydance/package.nix | 12 ++++++++----
+ 1 file changed, 8 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/mo/moneydance/package.nix b/pkgs/by-name/mo/moneydance/package.nix
+index f487e1306f07..f08eda658829 100644
+--- a/pkgs/by-name/mo/moneydance/package.nix
++++ b/pkgs/by-name/mo/moneydance/package.nix
+@@ -15,11 +15,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "moneydance";
+-  version = "2024.1_5118";
++  version = "2024.4_5253";
+ 
+   src = fetchzip {
+-    url = "https://infinitekind.com/stabledl/2024_5118/moneydance-linux.tar.gz";
+-    hash = "sha256-wwSb3CuhuXB4I9jq+TpLPbd1k9UzqQbAaZkGKgi+nns=";
++    url = "https://infinitekind.com/stabledl/${
++      lib.replaceStrings [ "_" ] [ "." ] finalAttrs.version
++    }/moneydance-linux.tar.gz";
++    hash = "sha256-xOdkuaN17ss9tTSXgU//s6cBm2jGEgP9eTtvW0k3VWQ=";
+   };
+ 
+   # We must use wrapGAppsHook (since Java GUIs on Linux use GTK), but by
+@@ -76,7 +78,9 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   meta = {
+     homepage = "https://infinitekind.com/moneydance";
+-    changelog = "https://infinitekind.com/stabledl/2024_5118/changelog.txt";
++    changelog = "https://infinitekind.com/stabledl/${
++      lib.replaceStrings [ "_" ] [ "." ] finalAttrs.version
++    }/changelog-stable.txt";
+     description = "Easy to use and full-featured personal finance app that doesn't compromise your privacy";
+     sourceProvenance = [ lib.sourceTypes.binaryBytecode ];
+     license = lib.licenses.unfree;

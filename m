@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "tmssngr" <tmssngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] smartsynchronize: init at 4.6.0
-Date: Tue, 08 Apr 2025 08:50:52 +0000
-Message-ID: <390039.rc2032717057@nixpkgs.nixlore.dev>
-In-Reply-To: <390039.patch.3ac049fabe8e@nixpkgs.nixlore.dev>
-References: <390039@nixpkgs.nixlore.dev> <390039.patch.3ac049fabe8e@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 08:56:12 +0000
+Message-ID: <390039.rc2032727037@nixpkgs.nixlore.dev>
+In-Reply-To: <390039.rc2031721863@nixpkgs.nixlore.dev>
+References: <390039@nixpkgs.nixlore.dev> <390039.rc2031721863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#discussion_r2032717057
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#discussion_r2032727037
+X-GitHub-Login: tmssngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,6 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +      SmartSynchronize is free to use for active Open Source developers and users from academic institutions.
 > +    '';
 > +    homepage = "https://www.syntevo.com/smartsynchronize/";
-> +    changelog = "https://www.syntevo.com/smartsynchronize/changelog-4.6.txt";
+> +    changelog = "https://www.syntevo.com/smartsynchronize/changelog.txt";
 
-Hm, this will already be outdated on the first update PR that r-ryantm creates. Can we create the URL automatically from the version?
+Ah, was already outdated because of a new release.

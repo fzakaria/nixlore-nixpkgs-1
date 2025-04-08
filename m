@@ -1,49 +1,46 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/23] cosmic-session: add passthru.tests
-Date: Tue, 08 Apr 2025 18:31:32 +0000
-Message-ID: <397188.patch.3c1f354e6c18@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/23] cosmic-settings-daemon: add passthru.tests
+Date: Tue, 08 Apr 2025 18:31:33 +0000
+Message-ID: <397188.patch.e23aac954366@nixpkgs.nixlore.dev>
 In-Reply-To: <397188@nixpkgs.nixlore.dev>
 References: <397188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188/commits/3c1f354e6c18a160b35e2662ff12d1d1fcd69ff3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188/commits/e23aac954366f126ec03dfb2e1370a37dd71b6e3
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-session/package.nix | 13 ++++++++++++-
- 1 file changed, 12 insertions(+), 1 deletion(-)
+ pkgs/by-name/co/cosmic-settings-daemon/package.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/pkgs/by-name/co/cosmic-session/package.nix b/pkgs/by-name/co/cosmic-session/package.nix
-index 3f3bf681c7b1..d92ff5c15e0c 100644
---- a/pkgs/by-name/co/cosmic-session/package.nix
-+++ b/pkgs/by-name/co/cosmic-session/package.nix
+diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
+index e63ca30c9c2c..1fea2c041514 100644
+--- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
++++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
 @@ -7,6 +7,7 @@
-   dbus,
-   stdenv,
-   xdg-desktop-portal-cosmic,
+   geoclue2-with-demo-agent,
+   libinput,
+   udev,
 +  nixosTests,
  }:
  
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -62,7 +63,17 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     fi
-   '';
+@@ -38,6 +39,15 @@ rustPlatform.buildRustPackage (finalAttrs: {
  
--  passthru.providedSessions = [ "cosmic" ];
-+  passthru = {
-+    providedSessions = [ "cosmic" ];
-+    tests = {
-+      inherit (nixosTests)
-+        cosmic
-+        cosmic-autologin
-+        cosmic-noxwayland
-+        cosmic-autologin-noxwayland
-+        ;
-+    };
+   dontCargoInstall = true;
+ 
++  passthru.tests = {
++    inherit (nixosTests)
++      cosmic
++      cosmic-autologin
++      cosmic-noxwayland
++      cosmic-autologin-noxwayland
++      ;
 +  };
- 
-   meta = {
-     homepage = "https://github.com/pop-os/cosmic-session";
++
+   meta = with lib; {
+     homepage = "https://github.com/pop-os/cosmic-settings-daemon";
+     description = "Settings Daemon for the COSMIC Desktop Environment";

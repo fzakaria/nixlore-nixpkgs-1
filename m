@@ -1,54 +1,45 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Eval check not catching certain eval errors
-Date: Tue, 08 Apr 2025 18:09:05 +0000
-Message-ID: <397184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium,chromedriver: 135.0.7049.52 -> 135.0.7049.84
+Date: Tue, 08 Apr 2025 18:13:36 +0000
+Message-ID: <397185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397184
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397185
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/396749#issuecomment-2785472448.
+https://chromereleases.googleblog.com/2025/04/stable-channel-update-for-desktop_8.html
 
-To reproduce on master:
-```diff
-diff --git a/pkgs/by-name/re/refine/package.nix b/pkgs/by-name/re/refine/package.nix
-index 6445c28e9359..163d52b93b3e 100644
---- a/pkgs/by-name/re/refine/package.nix
-+++ b/pkgs/by-name/re/refine/package.nix
-@@ -23,7 +23,7 @@ let
-   libadwaita' = libadwaita.overrideAttrs (oldAttrs: {
-     version = "1.6.2-unstable-2025-01-02";
-     src = oldAttrs.src.override {
--      tag = null;
-+      tag = "11";
-       rev = "f5f0e7ce69405846a8f8bdad11cef2e2a7e99010";
-       hash = "sha256-n5RbGHtt2g627T/Tg8m3PjYIl9wfYTIcrplq1pdKAXk=";
-     };
-diff --git a/pkgs/top-level/release-attrpaths-parallel.nix b/pkgs/top-level/release-attrpaths-parallel.nix
-index 46d10c6a9504..06bfc226a6a6 100644
---- a/pkgs/top-level/release-attrpaths-parallel.nix
-+++ b/pkgs/top-level/release-attrpaths-parallel.nix
-@@ -14,7 +14,7 @@
- 
- let
-   attrpaths = lib.importJSON attrpathFile;
--  myAttrpaths = lib.sublist (chunkSize * myChunk) chunkSize attrpaths;
-+  myAttrpaths = [["refine"]];
- 
-   unfiltered = import ./release-outpaths.nix {
-     inherit path;
-```
+This update includes 2 security fixes.
 
-```console
-$ nix-env -f pkgs/top-level/release-attrpaths-parallel.nix --eval-system aarch64-linux --option restrict-eval true --option allow-import-from-derivation false --query --available --no-name --attr-path --out-path --show-trace --arg chunkSize "1" --arg myChunk 0 --arg attrpathFile ./doesntmatter.json --arg systems "[\"aarch64-linux\"]" --arg checkMeta true --arg includeBroken true -I . -I ./doesntmatter.json
-```
+CVEs:
+CVE-2025-3066
 
-If you `nix-instantiate --eval` `release-attrpaths-parallel.nix`, this issue does get caught, which I guess begs the question: is this intentional? What kinds of eval errors is this supposed to catch, then? Should we fix it?
+## Things done
 
-cc @infinisil @philiptaron @wolfgangwalther
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/397184
+GitHub: https://github.com/NixOS/nixpkgs/pull/397185
+base-commit: 95bf21ec38100c3dcb992a062d345b6b9e16fbc8

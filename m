@@ -1,42 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hmemcpy" <hmemcpy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steampipePackages.steampipe-plugin-github: 1.0.0 -> 1.3.0
-Date: Tue, 08 Apr 2025 10:27:00 +0000
-Message-ID: <397058.patch.719d2f46f69f@nixpkgs.nixlore.dev>
-In-Reply-To: <397058@nixpkgs.nixlore.dev>
-References: <397058@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] jetbrains: Add libGL as a LD library for JetBrains IDEs
+Date: Tue, 08 Apr 2025 10:33:34 +0000
+Message-ID: <397059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397058/commits/719d2f46f69f6d8aec076296231f1cd2a9633ada
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397059
+X-GitHub-Login: hmemcpy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../steampipe-packages/steampipe-plugin-github/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Things done
 
-diff --git a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix
-index a5d37bab6dcd..61eec29a263a 100644
---- a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix
-+++ b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-github/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "steampipe-plugin-github";
--  version = "1.0.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe-plugin-github";
-     tag = "v${version}";
--    hash = "sha256-FEoDpiLlHwIRtrugaiVUrQzURFIB58iRQlQ6fuJatAg=";
-+    hash = "sha256-5VFy1cmuadNcay1cqB5K9lPGrO++shkSSaaAGAOzt5w=";
-   };
- 
--  vendorHash = "sha256-EVcPpFzRd9EmyuPqZBQjSNEB4BEbU8Km6Y/f+ulfK5s=";
-+  vendorHash = "sha256-zOIZRAbB6Hace1F0juxTlh2uApeW8r0A4XAe3SeeKoc=";
- 
-   ldflags = [
-     "-s"
+There are [several](https://github.com/NixOS/nixpkgs/issues/278507) [other](https://github.com/NixOS/nixpkgs/issues/316116) issues reported with the missing `libGL.so.1` affecting products that are using the UI library from JetBrains (skiko). They all were fixed in the same manner: adding `libGL` explicitly to the `LD_LIBRARY_PATH`.
+
+The JetBrains package already supports appending `extraLdPath` for Linux, so after adding `libGL` and building locally, I was able to fix #386974 as well, and now the Junie extension (JetBrains AI Agent) loads successfully:
+
+![image](https://github.com/user-attachments/assets/90505238-f482-4aa2-8501-6aeb13c1a0c0)
+
+Dear maintainers, please look at this fix (my first PR, be gentle ;)) and let me know if there's a better way of solving this. Thank you!
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397059
+base-commit: 44aa0e9d6423efda2e72fec3f90221764e1ec213

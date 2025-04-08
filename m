@@ -1,15 +1,27 @@
-From: "evanrichter" <evanrichter@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] agnos: init at 0.1.0, nixos/agnos: init
-Date: Mon, 07 Apr 2025 19:18:23 +0000
-Message-ID: <351678.c2784384099@nixpkgs.nixlore.dev>
-In-Reply-To: <351678@nixpkgs.nixlore.dev>
-References: <351678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/repart-image: init interactive
+Date: Tue, 08 Apr 2025 18:42:50 +0000
+Message-ID: <351699.rc2033834904@nixpkgs.nixlore.dev>
+In-Reply-To: <351699.rc1822500675@nixpkgs.nixlore.dev>
+References: <351699@nixpkgs.nixlore.dev> <351699.rc1822500675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351678#issuecomment-2784384099
-X-GitHub-Login: evanrichter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/351699#discussion_r2033834904
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so glad to see this merged! that'll be one less ~~flake~~ npins input I need to track
+> diff --git a/nixos/modules/image/interactive.nix b/nixos/modules/image/interactive.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  };
+> +
+> +  # Build the nix state at /nix/var/nix for the image
+> +  #
+> +  # This does two things:
+> +  # (1) Setup the initial profile
+> +  # (2) Create an initial Nix DB so that the nix tools work
+> +  nixState = pkgs.runCommand "nix-state" { nativeBuildInputs = [ pkgs.buildPackages.nix ]; } ''
+
+The splicing is done by callPackage. That's why we have to do it ourselves here.

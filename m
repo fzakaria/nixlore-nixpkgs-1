@@ -1,45 +1,61 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.typing-extensions: 4.12.2 -> 4.13.1
-Date: Tue, 08 Apr 2025 09:54:04 +0000
-Message-ID: <397051@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.typing-extensions: 4.12.2 -> 4.13.1
+Date: Tue, 08 Apr 2025 09:54:05 +0000
+Message-ID: <397051.patch.6bc03f01b646@nixpkgs.nixlore.dev>
+In-Reply-To: <397051@nixpkgs.nixlore.dev>
+References: <397051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397051/commits/6bc03f01b6465f802bc09725f5e392a5714a7610
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../typing-extensions/default.nix               | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397051
-base-commit: e73f48d6bd74459fdf23e78d38d06662ac845f4e
+diff --git a/pkgs/development/python-modules/typing-extensions/default.nix b/pkgs/development/python-modules/typing-extensions/default.nix
+index 198326fe35c2..72573dd5e5bd 100644
+--- a/pkgs/development/python-modules/typing-extensions/default.nix
++++ b/pkgs/development/python-modules/typing-extensions/default.nix
+@@ -1,7 +1,7 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   flit-core,
+   pythonOlder,
+ 
+@@ -12,23 +12,20 @@
+ 
+ buildPythonPackage rec {
+   pname = "typing-extensions";
+-  version = "4.12.2";
++  version = "4.13.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+-  src = fetchPypi {
+-    pname = "typing_extensions";
+-    inherit version;
+-    hash = "sha256-Gn6tVcflWd1N7ohW46iLQSJav+HOjfV7fBORX+Eh/7g=";
++  src = fetchFromGitHub {
++    owner = "python";
++    repo = "typing_extensions";
++    rev = version;
++    hash = "sha256-L9sHwr2rCkw1jrfA1M0kifXl2jUlTZKdmwQx275/Ndk=";
+   };
+ 
+   nativeBuildInputs = [ flit-core ];
+ 
+-  # Tests are not part of PyPI releases. GitHub source can't be used
+-  # as it ends with an infinite recursion
+-  doCheck = false;
+-
+   pythonImportsCheck = [ "typing_extensions" ];
+ 
+   passthru.tests = {

@@ -1,15 +1,15 @@
-From: "AntonLydike" <AntonLydike@users.noreply.github.com>
+From: "cassandracomar" <cassandracomar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python3Packages.filecheck: 0.0.24 -> 1.0.1
-Date: Tue, 08 Apr 2025 15:19:22 +0000
-Message-ID: <391568.c2786809989@nixpkgs.nixlore.dev>
-In-Reply-To: <391568@nixpkgs.nixlore.dev>
-References: <391568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix(ghc): address cc-wrapper warning on darwin
+Date: Tue, 08 Apr 2025 16:28:53 +0000
+Message-ID: <391975.c2787021710@nixpkgs.nixlore.dev>
+In-Reply-To: <391975@nixpkgs.nixlore.dev>
+References: <391975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391568#issuecomment-2786809989
-X-GitHub-Login: AntonLydike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391975#issuecomment-2787021710
+X-GitHub-Login: cassandracomar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1 Can you point me at how I can get the right hash for the build script? I was under the assumption that the build would fail with a wrong hash (and then print the expected value), but CI appears to succeed, even with a blank hash. What is the expected way of obtaining such a hash?
+haven't been able to test linux due to the massive recompilation required on my laptop but I will handle the merge conflict this week.

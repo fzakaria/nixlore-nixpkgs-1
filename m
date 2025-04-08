@@ -1,47 +1,120 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] drawpile: switch to qt6
-Date: Tue, 08 Apr 2025 15:56:39 +0000
-Message-ID: <397158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] drawpile: switch to qt6
+Date: Tue, 08 Apr 2025 15:56:40 +0000
+Message-ID: <397158.patch.7a0958241a84@nixpkgs.nixlore.dev>
+In-Reply-To: <397158@nixpkgs.nixlore.dev>
+References: <397158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397158/commits/7a0958241a846a3c928aa67bbc5f3171b17175fc
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Fixes #396876
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/drawpile/default.nix             | 28 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 15 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397158
-base-commit: cc3d7962bb668abcaaeebc4919002c7957a9cba7
+diff --git a/pkgs/applications/graphics/drawpile/default.nix b/pkgs/applications/graphics/drawpile/default.nix
+index 82362ee6d90c..14674d048d71 100644
+--- a/pkgs/applications/graphics/drawpile/default.nix
++++ b/pkgs/applications/graphics/drawpile/default.nix
+@@ -1,7 +1,6 @@
+ {
+   stdenv,
+   lib,
+-  mkDerivation,
+   fetchFromGitHub,
+   cargo,
+   extra-cmake-modules,
+@@ -9,21 +8,16 @@
+   rustPlatform,
+ 
+   # common deps
+-  karchive,
+-  qtwebsockets,
++  libzip,
++  qt6Packages,
+ 
+   # client deps
+-  qtbase,
+-  qtkeychain,
+-  qtmultimedia,
+-  qtsvg,
+-  qttools,
++  ffmpeg,
+   libsecret,
+   libwebp,
+ 
+   # optional client deps
+   giflib,
+-  kdnssd,
+   libvpx,
+   miniupnpc,
+ 
+@@ -45,17 +39,17 @@ assert lib.assertMsg (
+ ) "You must specify at least one of buildClient, buildServer, or buildExtraTools.";
+ 
+ let
+-  clientDeps = [
++  clientDeps = with qt6Packages; [
+     qtbase
+     qtkeychain
+     qtmultimedia
+     qtsvg
+     qttools
++    ffmpeg
+     libsecret
+     libwebp
+     # optional:
+     giflib # gif animation export support
+-    kdnssd # local server discovery with Zeroconf
+     libvpx # WebM video export
+     miniupnpc # automatic port forwarding
+   ];
+@@ -67,7 +61,7 @@ let
+   ] ++ lib.optional withSystemd systemd;
+ 
+ in
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "drawpile";
+   version = "2.2.2";
+ 
+@@ -88,12 +82,18 @@ mkDerivation rec {
+     extra-cmake-modules
+     rustc
+     rustPlatform.cargoSetupHook
++    (
++      if buildClient || buildServerGui then
++        qt6Packages.wrapQtAppsHook
++      else
++        qt6Packages.wrapQtAppsNoGuiHook
++    )
+   ];
+ 
+   buildInputs =
+     [
+-      karchive
+-      qtwebsockets
++      libzip
++      qt6Packages.qtwebsockets
+     ]
+     ++ lib.optionals buildClient clientDeps
+     ++ lib.optionals buildServer serverDeps;
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f113b9da842e..ce794ef78a7a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14131,7 +14131,7 @@ with pkgs;
+   };
+   drawio-headless = callPackage ../applications/graphics/drawio/headless.nix { };
+ 
+-  drawpile = libsForQt5.callPackage ../applications/graphics/drawpile { };
++  drawpile = callPackage ../applications/graphics/drawpile { };
+   drawpile-server-headless = libsForQt5.callPackage ../applications/graphics/drawpile {
+     buildClient = false;
+     buildServerGui = false;

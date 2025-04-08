@@ -1,26 +1,30 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lifelines: unstable-2019-05-07 -> 0-unstable-2025-01-05, unbreak
-Date: Tue, 08 Apr 2025 00:53:15 +0000
-Message-ID: <396882.rc2032213298@nixpkgs.nixlore.dev>
-In-Reply-To: <396882.patch.b8d1fe7fa3d0@nixpkgs.nixlore.dev>
-References: <396882@nixpkgs.nixlore.dev> <396882.patch.b8d1fe7fa3d0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gftp: modernize
+Date: Tue, 08 Apr 2025 00:54:07 +0000
+Message-ID: <396891.rc2032213876@nixpkgs.nixlore.dev>
+In-Reply-To: <396891.patch.0b2d1c35b187@nixpkgs.nixlore.dev>
+References: <396891@nixpkgs.nixlore.dev> <396891.patch.0b2d1c35b187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396882#discussion_r2032213298
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396891#discussion_r2032213876
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lifelines/package.nix b/pkgs/by-name/li/lifelines/package.nix
-> @@ -13,25 +12,15 @@
+> diff --git a/pkgs/by-name/gf/gftp/package.nix b/pkgs/by-name/gf/gftp/package.nix
+> @@ -14,14 +14,14 @@
+> [...]
+>    pname = "gftp";
+>    version = "2.9.1b";
 >  
->  stdenv.mkDerivation {
->    pname = "lifelines";
-> -  version = "unstable-2019-05-07";
-> +  version = "unstable-2025-01-05";
+>    src = fetchFromGitHub {
+>      owner = "masneyb";
+> -    repo = pname;
+> -    tag = version;
+> +    repo = finalAttrs.pname;
 
 ```suggestion
-  version = "0-unstable-2025-01-05";
+    repo = "gftp";
 ```
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
+#277994

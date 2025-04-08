@@ -1,12 +1,12 @@
 From: "tmssngr" <tmssngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] smartsynchronize: init at 4.6.0
-Date: Tue, 08 Apr 2025 08:56:12 +0000
-Message-ID: <390039.rc2032727037@nixpkgs.nixlore.dev>
-In-Reply-To: <390039.rc2031721863@nixpkgs.nixlore.dev>
-References: <390039@nixpkgs.nixlore.dev> <390039.rc2031721863@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 08:57:13 +0000
+Message-ID: <390039.rc2032728930@nixpkgs.nixlore.dev>
+In-Reply-To: <390039.rc2031722430@nixpkgs.nixlore.dev>
+References: <390039@nixpkgs.nixlore.dev> <390039.rc2031722430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#discussion_r2032727037
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#discussion_r2032728930
 X-GitHub-Login: tmssngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/sm/smartsynchronize/package.nix b/pkgs/by-name/sm/smartsynchronize/package.nix
 > @@ -0,0 +1,107 @@
 > [...]
-> +    description = "File Manager, File/Directory Compare";
-> +    longDescription = ''
-> +      SmartSynchronize is a dual-pane, keyboard-centric, multi-platform file manager.
-> +      It also is known for its file compare, directory compare and file merge.
-> +      SmartSynchronize is free to use for active Open Source developers and users from academic institutions.
-> +    '';
-> +    homepage = "https://www.syntevo.com/smartsynchronize/";
-> +    changelog = "https://www.syntevo.com/smartsynchronize/changelog.txt";
+> +    sed -i $out/bin/smartsynchronize \
+> +      -e '1i#!/bin/bash'
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    sed -i '/ --login/d' bin/smartsynchronize.sh
 
-Ah, was already outdated because of a new release.
+Unfortunately, I can't, because I'm not yet experienced enough with nix packages. I just copied the major part of the file from the `smartgit` package.

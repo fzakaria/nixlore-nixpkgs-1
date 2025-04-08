@@ -1,17 +1,27 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.langgraph-prebuilt: fix by adding missing xxhash test input
-Date: Tue, 08 Apr 2025 20:31:47 +0000
-Message-ID: <397132.r2751316768@nixpkgs.nixlore.dev>
-In-Reply-To: <397132@nixpkgs.nixlore.dev>
-References: <397132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: unbreak on aarch64-linux
+Date: Tue, 08 Apr 2025 20:32:55 +0000
+Message-ID: <397205.c2787594733@nixpkgs.nixlore.dev>
+In-Reply-To: <397205@nixpkgs.nixlore.dev>
+References: <397205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397132#pullrequestreview-2751316768
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397205#issuecomment-2787594733
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397205`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calibre
+- unbook

@@ -1,15 +1,15 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_00/14]_u-config:_0.33.1_=E2=86=92_0.34.0?=
-Date: Tue, 08 Apr 2025 14:21:59 +0000
-Message-ID: <396618.c2786624380@nixpkgs.nixlore.dev>
-In-Reply-To: <396618@nixpkgs.nixlore.dev>
-References: <396618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.desktop-notifier: 6.0.0 -> 6.1.0
+Date: Tue, 08 Apr 2025 14:28:24 +0000
+Message-ID: <396758.c2786646295@nixpkgs.nixlore.dev>
+In-Reply-To: <396758@nixpkgs.nixlore.dev>
+References: <396758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396618#issuecomment-2786624380
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396758#issuecomment-2786646295
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could try to build the libc-free versions of `u-config` in a `stdenvNoLibc` environment, but perhaps we should save that for another PR.
+Retargeted to python-updates because it needs https://github.com/NixOS/nixpkgs/pull/393554 to handle the change to the license format in pyproject.toml .

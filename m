@@ -1,81 +1,219 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] apacheKafka.tests: fix the eval
-Date: Tue, 08 Apr 2025 05:27:19 +0000
-Message-ID: <397002.patch.ce4b0e657ec5@nixpkgs.nixlore.dev>
-In-Reply-To: <397002@nixpkgs.nixlore.dev>
-References: <397002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/44] vscode-extensions: update
+Date: Tue, 08 Apr 2025 05:32:20 +0000
+Message-ID: <396986.c2785268121@nixpkgs.nixlore.dev>
+In-Reply-To: <396986@nixpkgs.nixlore.dev>
+References: <396986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397002/commits/ce4b0e657ec589f8fdb42c5e7219da8cd31197be
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396986#issuecomment-2785268121
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the eval fails as:
+## `nixpkgs-review` result
 
-    $ nix build --no-link -f. apacheKafka.tests
-    error:
-       … while evaluating the attribute 'nixos'
-         at pkgs/servers/apache-kafka/default.nix:94:9:
-           93|         inherit (versionInfo) jre; # Used by the NixOS module to select the supported JRE
-           94|         tests.nixos = versionInfo.nixosTest;
-             |         ^
-           95|       };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-       … while evaluating the attribute 'nixosTest'
-         at pkgs/servers/apache-kafka/default.nix:22:7:
-           21|       jre = jdk17_headless;
-           22|       nixosTest = nixosTests.kafka.kafka_4_0;
-             |       ^
-           23|     };
+Command: `nixpkgs-review pr 396986`
 
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14325705684
 
-       error: attribute 'kafka_4_0' missing
-       at pkgs/servers/apache-kafka/default.nix:22:19:
-           21|       jre = jdk17_headless;
-           22|       nixosTest = nixosTests.kafka.kafka_4_0;
-             |                   ^
-           23|     };
 ---
- pkgs/servers/apache-kafka/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/servers/apache-kafka/default.nix b/pkgs/servers/apache-kafka/default.nix
-index a6d3d72c9f3f..71e3e6c97e1e 100644
---- a/pkgs/servers/apache-kafka/default.nix
-+++ b/pkgs/servers/apache-kafka/default.nix
-@@ -19,28 +19,28 @@ let
-       scalaVersion = "2.13";
-       sha256 = "sha256-e4Uuk4vAneEM2W7KN1UljH0l+4nb3XYwVxdgfhg14qo=";
-       jre = jdk17_headless;
--      nixosTest = nixosTests.kafka.kafka_4_0;
-+      nixosTest = nixosTests.kafka.base.kafka_4_0;
-     };
-     "3_9" = {
-       kafkaVersion = "3.9.0";
-       scalaVersion = "2.13";
-       sha256 = "sha256-q8REAt3xA+OPGbDktE5l2pqDG6nlj9dyUEGxqhaO6NE=";
-       jre = jdk17_headless;
--      nixosTest = nixosTests.kafka.kafka_3_9;
-+      nixosTest = nixosTests.kafka.base.kafka_3_9;
-     };
-     "3_8" = {
-       kafkaVersion = "3.8.1";
-       scalaVersion = "2.13";
-       sha256 = "sha256-IhdChtYMqmKyVQbEhpRLxuBNjLLS8VCD0v60gjl3i2I=";
-       jre = jdk17_headless;
--      nixosTest = nixosTests.kafka.kafka_3_8;
-+      nixosTest = nixosTests.kafka.base.kafka_3_8;
-     };
-     "3_7" = {
-       kafkaVersion = "3.7.1";
-       scalaVersion = "2.13";
-       sha256 = "sha256-YqyuShQ92YPcfrSATVdEugxQsZm1CPWZ7wAQIOJVj8k=";
-       jre = jdk17_headless;
--      nixosTest = nixosTests.kafka.kafka_3_7;
-+      nixosTest = nixosTests.kafka.base.kafka_3_7;
-     };
-   };
- 
+  :white_check_mark: 44 packages built:
+
+- vscode-extensions.angular.ng-template
+- vscode-extensions.banacorn.agda-mode
+- vscode-extensions.betterthantomorrow.calva
+- vscode-extensions.bradlc.vscode-tailwindcss
+- vscode-extensions.castwide.solargraph
+- vscode-extensions.coder.coder-remote
+- vscode-extensions.cweijan.dbclient-jdbc
+- vscode-extensions.cweijan.vscode-database-client2
+- vscode-extensions.danielsanmedium.dscodegpt
+- vscode-extensions.daohong-emilio.yash
+- vscode-extensions.dart-code.dart-code
+- vscode-extensions.dart-code.flutter
+- vscode-extensions.discloud.discloud
+- vscode-extensions.divyanshuagrawal.competitive-programming-helper
+- vscode-extensions.eamodio.gitlens
+- vscode-extensions.firsttris.vscode-jest-runner
+- vscode-extensions.github.copilot
+- vscode-extensions.github.vscode-pull-request-github
+- vscode-extensions.gitlab.gitlab-workflow
+- vscode-extensions.ionic.ionic
+- vscode-extensions.ionide.ionide-fsharp
+- vscode-extensions.jroesch.lean
+- vscode-extensions.ltex-plus.vscode-ltex-plus
+- vscode-extensions.marp-team.marp-vscode
+- vscode-extensions.mechatroner.rainbow-csv
+- vscode-extensions.ms-dotnettools.vscode-dotnet-runtime
+- vscode-extensions.ms-dotnettools.vscodeintellicode-csharp
+- vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
+- vscode-extensions.ms-python.debugpy
+- vscode-extensions.ms-toolsai.jupyter
+- vscode-extensions.ms-vscode-remote.remote-containers
+- vscode-extensions.ms-vscode-remote.remote-ssh
+- vscode-extensions.ms-vscode.cpptools
+- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
+- vscode-extensions.pkief.material-icon-theme
+- vscode-extensions.rooveterinaryinc.roo-cline
+- vscode-extensions.saoudrizwan.claude-dev
+- vscode-extensions.sonarsource.sonarlint-vscode
+- vscode-extensions.streetsidesoftware.code-spell-checker
+- vscode-extensions.tabnine.tabnine-vscode
+- vscode-extensions.usernamehw.errorlens
+- vscode-extensions.visualjj.visualjj
+- vscode-extensions.vscjava.vscode-java-test
+- vscode-extensions.ziglang.vscode-zig
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 44 packages built:
+
+- vscode-extensions.angular.ng-template
+- vscode-extensions.banacorn.agda-mode
+- vscode-extensions.betterthantomorrow.calva
+- vscode-extensions.bradlc.vscode-tailwindcss
+- vscode-extensions.castwide.solargraph
+- vscode-extensions.coder.coder-remote
+- vscode-extensions.cweijan.dbclient-jdbc
+- vscode-extensions.cweijan.vscode-database-client2
+- vscode-extensions.danielsanmedium.dscodegpt
+- vscode-extensions.daohong-emilio.yash
+- vscode-extensions.dart-code.dart-code
+- vscode-extensions.dart-code.flutter
+- vscode-extensions.discloud.discloud
+- vscode-extensions.divyanshuagrawal.competitive-programming-helper
+- vscode-extensions.eamodio.gitlens
+- vscode-extensions.firsttris.vscode-jest-runner
+- vscode-extensions.github.copilot
+- vscode-extensions.github.vscode-pull-request-github
+- vscode-extensions.gitlab.gitlab-workflow
+- vscode-extensions.ionic.ionic
+- vscode-extensions.ionide.ionide-fsharp
+- vscode-extensions.jroesch.lean
+- vscode-extensions.ltex-plus.vscode-ltex-plus
+- vscode-extensions.marp-team.marp-vscode
+- vscode-extensions.mechatroner.rainbow-csv
+- vscode-extensions.ms-dotnettools.vscode-dotnet-runtime
+- vscode-extensions.ms-dotnettools.vscodeintellicode-csharp
+- vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
+- vscode-extensions.ms-python.debugpy
+- vscode-extensions.ms-toolsai.jupyter
+- vscode-extensions.ms-vscode-remote.remote-containers
+- vscode-extensions.ms-vscode-remote.remote-ssh
+- vscode-extensions.ms-vscode.cpptools
+- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
+- vscode-extensions.pkief.material-icon-theme
+- vscode-extensions.rooveterinaryinc.roo-cline
+- vscode-extensions.saoudrizwan.claude-dev
+- vscode-extensions.sonarsource.sonarlint-vscode
+- vscode-extensions.streetsidesoftware.code-spell-checker
+- vscode-extensions.tabnine.tabnine-vscode
+- vscode-extensions.usernamehw.errorlens
+- vscode-extensions.visualjj.visualjj
+- vscode-extensions.vscjava.vscode-java-test
+- vscode-extensions.ziglang.vscode-zig
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 43 packages built:
+
+- vscode-extensions.angular.ng-template
+- vscode-extensions.banacorn.agda-mode
+- vscode-extensions.betterthantomorrow.calva
+- vscode-extensions.bradlc.vscode-tailwindcss
+- vscode-extensions.castwide.solargraph
+- vscode-extensions.coder.coder-remote
+- vscode-extensions.cweijan.dbclient-jdbc
+- vscode-extensions.cweijan.vscode-database-client2
+- vscode-extensions.danielsanmedium.dscodegpt
+- vscode-extensions.daohong-emilio.yash
+- vscode-extensions.dart-code.dart-code
+- vscode-extensions.dart-code.flutter
+- vscode-extensions.discloud.discloud
+- vscode-extensions.divyanshuagrawal.competitive-programming-helper
+- vscode-extensions.eamodio.gitlens
+- vscode-extensions.firsttris.vscode-jest-runner
+- vscode-extensions.github.copilot
+- vscode-extensions.github.vscode-pull-request-github
+- vscode-extensions.gitlab.gitlab-workflow
+- vscode-extensions.ionic.ionic
+- vscode-extensions.ionide.ionide-fsharp
+- vscode-extensions.jroesch.lean
+- vscode-extensions.ltex-plus.vscode-ltex-plus
+- vscode-extensions.marp-team.marp-vscode
+- vscode-extensions.mechatroner.rainbow-csv
+- vscode-extensions.ms-dotnettools.vscode-dotnet-runtime
+- vscode-extensions.ms-dotnettools.vscodeintellicode-csharp
+- vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
+- vscode-extensions.ms-python.debugpy
+- vscode-extensions.ms-toolsai.jupyter
+- vscode-extensions.ms-vscode-remote.remote-containers
+- vscode-extensions.ms-vscode-remote.remote-ssh
+- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
+- vscode-extensions.pkief.material-icon-theme
+- vscode-extensions.rooveterinaryinc.roo-cline
+- vscode-extensions.saoudrizwan.claude-dev
+- vscode-extensions.sonarsource.sonarlint-vscode
+- vscode-extensions.streetsidesoftware.code-spell-checker
+- vscode-extensions.tabnine.tabnine-vscode
+- vscode-extensions.usernamehw.errorlens
+- vscode-extensions.visualjj.visualjj
+- vscode-extensions.vscjava.vscode-java-test
+- vscode-extensions.ziglang.vscode-zig
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 43 packages built:
+
+- vscode-extensions.angular.ng-template
+- vscode-extensions.banacorn.agda-mode
+- vscode-extensions.betterthantomorrow.calva
+- vscode-extensions.bradlc.vscode-tailwindcss
+- vscode-extensions.castwide.solargraph
+- vscode-extensions.coder.coder-remote
+- vscode-extensions.cweijan.dbclient-jdbc
+- vscode-extensions.cweijan.vscode-database-client2
+- vscode-extensions.danielsanmedium.dscodegpt
+- vscode-extensions.daohong-emilio.yash
+- vscode-extensions.dart-code.dart-code
+- vscode-extensions.dart-code.flutter
+- vscode-extensions.discloud.discloud
+- vscode-extensions.divyanshuagrawal.competitive-programming-helper
+- vscode-extensions.eamodio.gitlens
+- vscode-extensions.firsttris.vscode-jest-runner
+- vscode-extensions.github.copilot
+- vscode-extensions.github.vscode-pull-request-github
+- vscode-extensions.gitlab.gitlab-workflow
+- vscode-extensions.ionic.ionic
+- vscode-extensions.ionide.ionide-fsharp
+- vscode-extensions.jroesch.lean
+- vscode-extensions.ltex-plus.vscode-ltex-plus
+- vscode-extensions.marp-team.marp-vscode
+- vscode-extensions.mechatroner.rainbow-csv
+- vscode-extensions.ms-dotnettools.vscode-dotnet-runtime
+- vscode-extensions.ms-dotnettools.vscodeintellicode-csharp
+- vscode-extensions.ms-kubernetes-tools.vscode-kubernetes-tools
+- vscode-extensions.ms-python.debugpy
+- vscode-extensions.ms-toolsai.jupyter
+- vscode-extensions.ms-vscode-remote.remote-containers
+- vscode-extensions.ms-vscode-remote.remote-ssh
+- vscode-extensions.ms-windows-ai-studio.windows-ai-studio
+- vscode-extensions.pkief.material-icon-theme
+- vscode-extensions.rooveterinaryinc.roo-cline
+- vscode-extensions.saoudrizwan.claude-dev
+- vscode-extensions.sonarsource.sonarlint-vscode
+- vscode-extensions.streetsidesoftware.code-spell-checker
+- vscode-extensions.tabnine.tabnine-vscode
+- vscode-extensions.usernamehw.errorlens
+- vscode-extensions.visualjj.visualjj
+- vscode-extensions.vscjava.vscode-java-test
+- vscode-extensions.ziglang.vscode-zig

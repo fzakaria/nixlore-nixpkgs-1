@@ -1,15 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Jappie3" <Jappie3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking: package failing with GCC 14
-Date: Tue, 08 Apr 2025 08:42:06 +0000
-Message-ID: <388196.c2785686375@nixpkgs.nixlore.dev>
-In-Reply-To: <388196@nixpkgs.nixlore.dev>
-References: <388196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
+Date: Tue, 08 Apr 2025 19:36:17 +0000
+Message-ID: <388463.c2787480770@nixpkgs.nixlore.dev>
+In-Reply-To: <388463@nixpkgs.nixlore.dev>
+References: <388463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/388196#issuecomment-2785686375
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2787480770
+X-GitHub-Login: Jappie3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seriously. Drop the check-mark-incentivised development and consider dropping some of these packages. Quite a lot of these do not have active maintainers, or no maintainer at all. Most are small leaf packages with trivial functionality, available in more modern and presumably easier to maintain packages. There is no point in fixing these for the sake of having funny check-mark. This is a waste of time both for the authors, any potential reviewers and any poor soul having to fix the next break in half a year.
+`53cccf2bc3135a475eed915bea4eb6fb7b125af8` contains the module changes for 2.4 (without the generator and everything else)
+
+Note: I didn't test this commit with an actual running dovecot instance, just validated the config format with `doveconf`.
+
+also we'll probably be aiming for 25.11 with this, so I'll update that when adding the generator back one of the next days :p

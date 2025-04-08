@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.nexia: 2.6.0 -> 2.7.0
-Date: Tue, 08 Apr 2025 07:53:17 +0000
-Message-ID: <396899.merged.1744098797@nixpkgs.nixlore.dev>
-In-Reply-To: <396899@nixpkgs.nixlore.dev>
-References: <396899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] centrifugo: 5.4.9 -> 6.1.0
+Date: Tue, 08 Apr 2025 07:53:37 +0000
+Message-ID: <396824.c2785560474@nixpkgs.nixlore.dev>
+In-Reply-To: <396824@nixpkgs.nixlore.dev>
+References: <396824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396899
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396824#issuecomment-2785560474
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70d3f979c5bc5baee9ff663bd730f975d81f7606.
+@Valodim, since it’s a major version bump, can you please add a release note to `doc/release-notes/rl-2505.section.md`?

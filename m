@@ -1,89 +1,47 @@
-From: "Mathias Zhang" <me@zzzsy.top>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flaca: 3.2.3 -> 3.3.2
-Date: Tue, 08 Apr 2025 16:51:20 +0000
-Message-ID: <397171.patch.4d3ac9fe9d25@nixpkgs.nixlore.dev>
-In-Reply-To: <397171@nixpkgs.nixlore.dev>
-References: <397171@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodejs: skip tests that are failing on macOS 15.4
+Date: Tue, 08 Apr 2025 16:51:21 +0000
+Message-ID: <397172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397171/commits/4d3ac9fe9d25f6cdfb632a0b3b21ac135b17d411
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397172
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flaca/package.nix | 45 ++++++++++++++-----------------
- 1 file changed, 20 insertions(+), 25 deletions(-)
+The following tests are failing for me since the 15.4 macOS update.
 
-diff --git a/pkgs/by-name/fl/flaca/package.nix b/pkgs/by-name/fl/flaca/package.nix
-index 9fa928f5d300..c1fd5efe544d 100644
---- a/pkgs/by-name/fl/flaca/package.nix
-+++ b/pkgs/by-name/fl/flaca/package.nix
-@@ -3,46 +3,41 @@
-   fetchFromGitHub,
-   rustPlatform,
-   fetchurl,
--  runCommand,
--  lndir,
- }:
- 
--rustPlatform.buildRustPackage rec {
-+rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "flaca";
--  version = "3.2.3";
-+  version = "3.3.2";
- 
--  src =
--    let
--      source = fetchFromGitHub {
--        owner = "Blobfolio";
--        repo = "flaca";
--        rev = "v${version}";
--        hash = "sha256-GpxOTu7yjJ9IFMKVkgjLeKGNEUiKw0ZeWQorfhaOTsg=";
--      };
--      lockFile = fetchurl {
--        url = "https://github.com/Blobfolio/flaca/releases/download/v${version}/Cargo.lock";
--        hash = "sha256-SaqQ4U8JXTFlp1EqkNZ6VV8KyPXHYtEycfZn/68SeHY=";
--      };
--    in
--    runCommand "source-with-lock" { nativeBuildInputs = [ lndir ]; } ''
--      mkdir -p $out
--      ln -s ${lockFile} $out/Cargo.lock
--      lndir -silent ${source} $out
--    '';
-+  lockFile = fetchurl {
-+    url = "https://github.com/Blobfolio/flaca/releases/download/v${finalAttrs.version}/Cargo.lock";
-+    hash = "sha256-AFEuJQAz+cXUuyLefqsV2VyytJ+sfLrJQSArITqQZZU=";
-+  };
-+
-+  src = fetchFromGitHub {
-+    owner = "Blobfolio";
-+    repo = "flaca";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-sxBP3L9Abk3/NYkE1UeFFulGEhDe4wKqS71wrX6mA9c=";
-+  };
-+
-+  postUnpack = ''
-+    ln -s ${finalAttrs.lockFile} ${finalAttrs.src.name}/Cargo.lock
-+  '';
- 
-   nativeBuildInputs = [ rustPlatform.bindgenHook ];
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-MdPPLv0836rVxVrl8PXMDufHdTtmBBhJ/EuG4qcK3Kk=";
-+  cargoHash = "sha256-i4eYyS3s7q/1PaqwawpWeDbUHUGEvIfN65xfvpLkOpY=";
- 
-   meta = with lib; {
-     description = "CLI tool to losslessly compress JPEG and PNG images";
-     longDescription = "A CLI tool for x86-64 Linux machines that simplifies the task of maximally, losslessly compressing JPEG and PNG images for use in production web environments";
-     homepage = "https://github.com/Blobfolio/flaca";
--    changelog = "https://github.com/Blobfolio/flaca/releases/tag/v${version}";
-+    changelog = "https://github.com/Blobfolio/flaca/releases/tag/v${finalAttrs.version}";
-     maintainers = with maintainers; [ zzzsy ];
-     platforms = platforms.linux;
-     license = licenses.wtfpl;
-     mainProgram = "flaca";
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397172
+base-commit: 7a14f3c857ac979132b782e82b0f5979a833dcc3

@@ -1,47 +1,77 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] staging: change 'rev' to 'tag' in a few places
-Date: Tue, 08 Apr 2025 08:07:42 +0000
-Message-ID: <397032@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] staging: change 'rev' to 'tag' in a few places
+Date: Tue, 08 Apr 2025 08:07:43 +0000
+Message-ID: <397032.patch.efb8ed512ebb@nixpkgs.nixlore.dev>
+In-Reply-To: <397032@nixpkgs.nixlore.dev>
+References: <397032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397032/commits/efb8ed512ebbd6419615402fa7533dddacb13996
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-so `nix-instantiate --eval --strict --json --show-trace pkgs/top-level/release-attrpaths-superset.nix -A paths -I . --option restrict-eval true --option allow-import-from-derivation false --arg enableWarnings false` succeeds again
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+so `nix-instantiate --eval --strict --json --show-trace
+pkgs/top-level/release-attrpaths-superset.nix -A paths -I . --option
+restrict-eval true --option allow-import-from-derivation false --arg
+enableWarnings false` succeeds again
 ---
+ pkgs/development/python-modules/calver/default.nix   | 2 +-
+ pkgs/development/python-modules/hpack/default.nix    | 2 +-
+ pkgs/development/python-modules/pyflakes/default.nix | 2 +-
+ pkgs/development/python-modules/tomli-w/default.nix  | 2 +-
+ 4 files changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397032
-base-commit: e77b30a15c4dff3507fec9dc493cc25ffca9ffe8
+diff --git a/pkgs/development/python-modules/calver/default.nix b/pkgs/development/python-modules/calver/default.nix
+index 1a9a5491163c..b7d86becbf10 100644
+--- a/pkgs/development/python-modules/calver/default.nix
++++ b/pkgs/development/python-modules/calver/default.nix
+@@ -16,7 +16,7 @@ let
+     src = fetchFromGitHub {
+       owner = "di";
+       repo = "calver";
+-      rev = version;
++      tag = version;
+       hash = "sha256-F7OnhwlwCw6cZeigmzyyIkttQMfxFoC2ynpxw0FGYMo=";
+     };
+ 
+diff --git a/pkgs/development/python-modules/hpack/default.nix b/pkgs/development/python-modules/hpack/default.nix
+index fcf5b96757f6..e4af4b807463 100644
+--- a/pkgs/development/python-modules/hpack/default.nix
++++ b/pkgs/development/python-modules/hpack/default.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "python-hyper";
+     repo = "hpack";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-vbxfDlRDwMXuzkPO0oceCpSz1ekLNxLSj4iocdHo680=";
+   };
+ 
+diff --git a/pkgs/development/python-modules/pyflakes/default.nix b/pkgs/development/python-modules/pyflakes/default.nix
+index fe1e08190fc6..88b8887519f9 100644
+--- a/pkgs/development/python-modules/pyflakes/default.nix
++++ b/pkgs/development/python-modules/pyflakes/default.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "PyCQA";
+     repo = "pyflakes";
+-    rev = version;
++    tag = version;
+     hash = "sha256-nNug9EZ0coI095/QJu/eK1Ozlt01INT+mLlYdqrJuzE=";
+   };
+ 
+diff --git a/pkgs/development/python-modules/tomli-w/default.nix b/pkgs/development/python-modules/tomli-w/default.nix
+index 6618d25848ab..618d0bb8c174 100644
+--- a/pkgs/development/python-modules/tomli-w/default.nix
++++ b/pkgs/development/python-modules/tomli-w/default.nix
+@@ -15,7 +15,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "hukkin";
+     repo = "tomli-w";
+-    rev = version;
++    tag = version;
+     hash = "sha256-Du37ySvAL9iwGec5wbWxwLTYm+kcDSOs5OJ5Sw7R87g=";
+   };
+ 

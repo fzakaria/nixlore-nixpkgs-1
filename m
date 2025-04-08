@@ -1,38 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.obs-color-monitor: 0.9.0 -> 0.9.1
+Subject: [PATCH 1/1] phrase-cli: 2.39.0 -> 2.40.0
 Date: Tue, 08 Apr 2025 13:45:49 +0000
-Message-ID: <397095.patch.5bf4f2a7d26b@nixpkgs.nixlore.dev>
-In-Reply-To: <397095@nixpkgs.nixlore.dev>
-References: <397095@nixpkgs.nixlore.dev>
+Message-ID: <397096.patch.5d77aa4b3233@nixpkgs.nixlore.dev>
+In-Reply-To: <397096@nixpkgs.nixlore.dev>
+References: <397096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397095/commits/5bf4f2a7d26bfc4cc784af64007c35b5224330f7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397096/commits/5d77aa4b323394d3242f7ad2f3407a251217c2df
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/obs-studio/plugins/obs-color-monitor.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ph/phrase-cli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix b/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
-index 313fb67ecc5f..2f31975697ca 100644
---- a/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/obs-color-monitor.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/by-name/ph/phrase-cli/package.nix b/pkgs/by-name/ph/phrase-cli/package.nix
+index 01c005fb9ced..64a81fb07e3c 100644
+--- a/pkgs/by-name/ph/phrase-cli/package.nix
++++ b/pkgs/by-name/ph/phrase-cli/package.nix
+@@ -6,16 +6,16 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "obs-color-monitor";
--  version = "0.9.0";
-+  version = "0.9.1";
+ buildGoModule rec {
+   pname = "phrase-cli";
+-  version = "2.39.0";
++  version = "2.40.0";
  
    src = fetchFromGitHub {
-     owner = "norihiro";
-     repo = "obs-color-monitor";
-     tag = finalAttrs.version;
--    hash = "sha256-EIp1GQ5dKN43D7xodX/ucYcJm994eKsnidFlbLKWHuI=";
-+    hash = "sha256-4Dagga9BgW1Fiaxqs9QlyTax+SgFyTiNiU3yP2GjIDs=";
+     owner = "phrase";
+     repo = "phrase-cli";
+     rev = version;
+-    sha256 = "sha256-85XgRml1D6J4HkxiUk0zLlC+q0ylmN68hL0z73HG/Lk=";
++    sha256 = "sha256-d/B5XzEAM1GlpQxshy0kEJexF01FlF99hnoctKDXhp0=";
    };
  
-   nativeBuildInputs = [ cmake ];
+-  vendorHash = "sha256-k7y0sJTulCf234oMCccw+bk0pzsebqD82kkVX7xZluE=";
++  vendorHash = "sha256-VV4ctHj9fPosAgqBOfkqOKETSeGJXFPPP+kBMgqV2nk=";
+ 
+   ldflags = [ "-X=github.com/phrase/phrase-cli/cmd.PHRASE_CLIENT_VERSION=${version}" ];
+ 

@@ -1,15 +1,15 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Add xdg-desktop-portal-termfilechooser and associated module
-Date: Sat, 22 Feb 2025 17:17:07 +0000
-Message-ID: <277531.closed.1740244627@nixpkgs.nixlore.dev>
-In-Reply-To: <277531@nixpkgs.nixlore.dev>
-References: <277531@nixpkgs.nixlore.dev>
+Subject: Re: Package request: heynote
+Date: Tue, 08 Apr 2025 01:48:03 +0000
+Message-ID: <277545.c2785022958@nixpkgs.nixlore.dev>
+In-Reply-To: <277545@nixpkgs.nixlore.dev>
+References: <277545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277531
-X-GitHub-Login: soispha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/277545#issuecomment-2785022958
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged in #391457 at 2.1.3.

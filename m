@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/44] vscode-extensions.tabnine.tabnine-vscode: 3.249.0 -> 3.253.0
-Date: Tue, 08 Apr 2025 02:46:08 +0000
-Message-ID: <396986.patch.ea85b41ea7f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/44] vscode-extensions.usernamehw.errorlens: 3.24.0 -> 3.25.0
+Date: Tue, 08 Apr 2025 02:46:09 +0000
+Message-ID: <396986.patch.18b2f47917ec@nixpkgs.nixlore.dev>
 In-Reply-To: <396986@nixpkgs.nixlore.dev>
 References: <396986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396986/commits/ea85b41ea7f664b5314f2de5bb51139f5a26e555
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396986/commits/18b2f47917ecb48a094357a75fe9e16d1a70324c
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 3ee181d6c8fa..5a5c6ab2c312 100644
+index 5a5c6ab2c312..9f3af0aa3100 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4751,8 +4751,8 @@ let
+@@ -5092,8 +5092,8 @@ let
          mktplcRef = {
-           name = "tabnine-vscode";
-           publisher = "tabnine";
--          version = "3.249.0";
--          hash = "sha256-Pp1LlVAkozh2kIEvmPxg4LuuT08MeGbMN77M5Mx81qI=";
-+          version = "3.253.0";
-+          hash = "sha256-4FDYIDLqb66XylX1WRGqbwqBUc0XgNG6XENEVXC/7Sk=";
+           name = "errorlens";
+           publisher = "usernamehw";
+-          version = "3.24.0";
+-          hash = "sha256-r5xXR4rDbP+2bk66yqPoLod8IZXFrntcKHuWbAiFWwE=";
++          version = "3.25.0";
++          hash = "sha256-Gszz6sGJt6DBgVCH7tgTGTX73TbKBwityJn7cY39WmU=";
          };
          meta = {
-           license = lib.licenses.mit;
+           changelog = "https://marketplace.visualstudio.com/items/usernamehw.errorlens/changelog";

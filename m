@@ -1,45 +1,37 @@
 From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/23] cosmic-settings: add passthru.tests
-Date: Tue, 08 Apr 2025 18:31:34 +0000
-Message-ID: <397188.patch.35bd3e87a9e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/23] cosmic-store: add passthru.tests
+Date: Tue, 08 Apr 2025 18:31:35 +0000
+Message-ID: <397188.patch.d4d5d35517f2@nixpkgs.nixlore.dev>
 In-Reply-To: <397188@nixpkgs.nixlore.dev>
 References: <397188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188/commits/35bd3e87a9e206999af7190a5276da592cde7698
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397188/commits/d4d5d35517f23e74f41bdac6cf15b41b9437a98f
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-settings/package.nix | 25 +++++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/by-name/co/cosmic-store/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
-index 7305976a50ee..76a97c61c3e8 100644
---- a/pkgs/by-name/co/cosmic-settings/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings/package.nix
-@@ -18,6 +18,7 @@
-   cosmic-randr,
-   xkeyboard_config,
+diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
+index e096b9cc2d03..9387581d4aa8 100644
+--- a/pkgs/by-name/co/cosmic-store/package.nix
++++ b/pkgs/by-name/co/cosmic-store/package.nix
+@@ -10,6 +10,7 @@
+   flatpak,
+   openssl,
    nix-update-script,
 +  nixosTests,
  }:
- let
-   libcosmicAppHook' = (libcosmicAppHook.__spliced.buildHost or libcosmicAppHook).override {
-@@ -77,13 +78,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     )
-   '';
  
--  passthru.updateScript = nix-update-script {
--    extraArgs = [
--      "--version"
--      "unstable"
--      "--version-regex"
--      "epoch-(.*)"
--    ];
-+  passthru = {
+ rustPlatform.buildRustPackage (finalAttrs: {
+@@ -51,6 +52,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   ];
+ 
+   passthru = {
 +    tests = {
 +      inherit (nixosTests)
 +        cosmic
@@ -48,14 +40,6 @@ index 7305976a50ee..76a97c61c3e8 100644
 +        cosmic-autologin-noxwayland
 +        ;
 +    };
-+    updateScript = nix-update-script {
-+      extraArgs = [
-+        "--version"
-+        "unstable"
-+        "--version-regex"
-+        "epoch-(.*)"
-+      ];
-+    };
-   };
- 
-   meta = {
+     updateScript = nix-update-script {
+       extraArgs = [
+         "--version"

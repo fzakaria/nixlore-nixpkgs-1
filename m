@@ -1,27 +1,25 @@
 From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/image/amazon: introduce
-Date: Tue, 08 Apr 2025 07:39:51 +0000
-Message-ID: <346940.rc2032590304@nixpkgs.nixlore.dev>
-In-Reply-To: <346940.rc2030968983@nixpkgs.nixlore.dev>
-References: <346940@nixpkgs.nixlore.dev> <346940.rc2030968983@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 07:55:55 +0000
+Message-ID: <346940.rc2032618294@nixpkgs.nixlore.dev>
+In-Reply-To: <346940.patch.6c9a6b20b493@nixpkgs.nixlore.dev>
+References: <346940@nixpkgs.nixlore.dev> <346940.patch.6c9a6b20b493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346940#discussion_r2032590304
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346940#discussion_r2032618294
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/image/amazon.nix b/nixos/modules/image/amazon.nix
-> @@ -0,0 +1,125 @@
-> [...]
-> +        default = if pkgs.hostPlatform.isAarch64 then "uefi" else "uefi-preferred";
-> +      };
-> +    };
-> +
-> +  };
-> +
-> +  config = {
-> +    boot.loader.grub = {
+> diff --git a/nixos/modules/image/images.nix b/nixos/modules/image/images.nix
+> @@ -9,7 +9,7 @@ let
+>    inherit (lib) types;
+>  
+>    imageModules = {
+> -    amazon = ../../maintainers/scripts/ec2/amazon-image.nix;
+> +    amazon = ./amazon.nix;
 
-You did resolve without changing the default. Did you decide it's a bad idea after all?
+For this to work properly with `nixos-rebuild build-image`, we need to use or set the options in ./file-options.nix; at the very least `image.baseName`.
+
+Those are quite similar to `image.repart.imageFileBasename` and friends, and could maybe be unified. The reason for me introducing file-options.nix and friends was that i needed them to be writable for some images as well as having the option of setting just the extension iirc.

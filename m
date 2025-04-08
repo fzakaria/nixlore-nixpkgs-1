@@ -1,49 +1,70 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.matplotlib: remove unused dependencies
-Date: Tue, 08 Apr 2025 23:43:28 +0000
-Message-ID: <397240@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.matplotlib: remove unused dependencies
+Date: Tue, 08 Apr 2025 23:43:29 +0000
+Message-ID: <397240.patch.ad45021c4cf3@nixpkgs.nixlore.dev>
+In-Reply-To: <397240@nixpkgs.nixlore.dev>
+References: <397240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397240
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397240/commits/ad45021c4cf3a73fc5f9215494ea5e2c7a4f33fb
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Functionality requiring ghostscript can be enabled by adding ghostscript to the PATH.
-The Tk-based backends only rely on tkinter being on the PYTHONPATH.
-c.f. https://github.com/NixOS/nixpkgs/issues/396870
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Functionality requiring ghostscript can be enabled by adding ghostscript
+to the PATH.
+The Tk-based backends can be enabled by adding tkinter to PYTHONPATH.
 ---
+ .../python-modules/matplotlib/default.nix            | 12 ------------
+ pkgs/top-level/python-packages.nix                   |  1 -
+ 2 files changed, 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397240
-base-commit: fecf0a25073d91c59354cce2e581ab85e8882791
+diff --git a/pkgs/development/python-modules/matplotlib/default.nix b/pkgs/development/python-modules/matplotlib/default.nix
+index 735e13d74142..2f4a925a2117 100644
+--- a/pkgs/development/python-modules/matplotlib/default.nix
++++ b/pkgs/development/python-modules/matplotlib/default.nix
+@@ -53,14 +53,8 @@
+   # Tk
+   # Darwin has its own "MacOSX" backend, PyPy has tkagg backend and does not support tkinter
+   enableTk ? (!stdenv.hostPlatform.isDarwin && !isPyPy),
+-  tcl,
+-  tk,
+   tkinter,
+ 
+-  # Ghostscript
+-  enableGhostscript ? true,
+-  ghostscript,
+-
+   # Qt
+   enableQt ? false,
+   pyqt5,
+@@ -130,16 +124,10 @@ buildPythonPackage rec {
+       freetype
+       qhull
+     ]
+-    ++ lib.optionals enableGhostscript [ ghostscript ]
+     ++ lib.optionals enableGtk3 [
+       cairo
+       gtk3
+     ]
+-    ++ lib.optionals enableTk [
+-      libX11
+-      tcl
+-      tk
+-    ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [ Cocoa ];
+ 
+   # clang-11: error: argument unused during compilation: '-fno-strict-overflow' [-Werror,-Wunused-command-line-argument]
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7f725c55c9c1..bfd152060dd6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -8401,7 +8401,6 @@ self: super: with self; {
+   matplotlib = callPackage ../development/python-modules/matplotlib {
+     stdenv = if stdenv.hostPlatform.isDarwin then pkgs.clangStdenv else pkgs.stdenv;
+     inherit (pkgs.darwin.apple_sdk.frameworks) Cocoa;
+-    ghostscript = pkgs.ghostscript_headless;
+   };
+ 
+   matplotlib-inline = callPackage ../development/python-modules/matplotlib-inline { };

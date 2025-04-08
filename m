@@ -1,48 +1,100 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crackxls: drop
-Date: Tue, 08 Apr 2025 16:13:34 +0000
-Message-ID: <397164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crackxls: drop
+Date: Tue, 08 Apr 2025 16:13:35 +0000
+Message-ID: <397164.patch.00cd7b75713e@nixpkgs.nixlore.dev>
+In-Reply-To: <397164@nixpkgs.nixlore.dev>
+References: <397164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397164/commits/00cd7b75713eb8971935de583554353550d1c856
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fails to build on gcc 14 #388196
-- no updates in 3 years
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cr/crackxls/package.nix | 62 ----------------------------
+ pkgs/top-level/aliases.nix           |  1 +
+ 2 files changed, 1 insertion(+), 62 deletions(-)
+ delete mode 100644 pkgs/by-name/cr/crackxls/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397164
-base-commit: 4bb1c2f34ed3cad142719707d857d4c63098c938
+diff --git a/pkgs/by-name/cr/crackxls/package.nix b/pkgs/by-name/cr/crackxls/package.nix
+deleted file mode 100644
+index b14153eb44bc..000000000000
+--- a/pkgs/by-name/cr/crackxls/package.nix
++++ /dev/null
+@@ -1,62 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  fetchpatch,
+-  pkg-config,
+-  autoconf,
+-  automake,
+-  openssl,
+-  libgsf,
+-  gmp,
+-}:
+-
+-stdenv.mkDerivation rec {
+-
+-  pname = "crackxls";
+-  version = "0.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "GavinSmith0123";
+-    repo = "crackxls2003";
+-    rev = "v${version}";
+-    sha256 = "0q5jl7hcds3f0rhly3iy4fhhbyh9cdrfaw7zdrazzf1wswwhyssz";
+-  };
+-
+-  patches = [
+-    # Pull patch pending upstream inclusion for -fno-common support:
+-    #   https://github.com/GavinSmith0123/crackxls2003/pull/3
+-    (fetchpatch {
+-      name = "fno-common.patch";
+-      url = "https://github.com/GavinSmith0123/crackxls2003/commit/613d6c1844f76c7b67671aaa265375fed56c2a56.patch";
+-      sha256 = "1pk67x67d9wji576mc57z5bzqlf9ygvn9m1z47w12mad7qmj9h1n";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-    autoconf
+-    automake
+-  ];
+-  buildInputs = [
+-    openssl
+-    libgsf
+-    gmp
+-  ];
+-
+-  # Avoid "-O5 -march=native"
+-  makeFlags = [ "OPTIM_FLAGS=" ];
+-
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    cp crackxls2003 $out/bin/
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/GavinSmith0123/crackxls2003/";
+-    description = "Used to break the encryption on old Microsoft Excel and Microsoft Word files";
+-    mainProgram = "crackxls2003";
+-    platforms = platforms.linux;
+-    license = licenses.gpl3;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 042b02d713a4..fb20c4f07375 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -445,6 +445,7 @@ mapAliases {
+   containerpilot = throw "'containerpilot' has been removed from nixpkgs, as it was broken and unmaintained"; # Added 2024-06-09
+   crack_attack = throw "'crack_attack' has been removed due to lack of maintenance upstream."; # Added 2024-12-04
+   crackmapexec = throw "'crackmapexec' has been removed as it was unmaintained. Use 'netexec' instead"; # 2024-08-11
++  crackxls = throw "crackxls has been removed due to failing to build and being unmaintained"; # Added 2025-04-08
+   critcl = tclPackages.critcl; # Added 2024-10-02
+   crunchy-cli = throw "'crunchy-cli' was sunset, see <https://github.com/crunchy-labs/crunchy-cli/issues/362>"; # Added 2025-03-26
+   cudaPackages_10_0 = throw "CUDA 10.0 has been removed from Nixpkgs, as it is unmaintained upstream and depends on unsupported compilers"; # Added 2024-11-20

@@ -1,27 +1,17 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] wireguard-go: 0.0.20230223 -> 0-unstable-2023-12-11; unbreak
-Date: Tue, 08 Apr 2025 19:19:56 +0000
-Message-ID: <396987.rc2033884111@nixpkgs.nixlore.dev>
-In-Reply-To: <396987.rc2033875157@nixpkgs.nixlore.dev>
-References: <396987@nixpkgs.nixlore.dev> <396987.rc2033875157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qucs-s: 25.1.1 -> 25.1.2
+Date: Tue, 08 Apr 2025 21:40:00 +0000
+Message-ID: <397028.r2751475468@nixpkgs.nixlore.dev>
+In-Reply-To: <397028@nixpkgs.nixlore.dev>
+References: <397028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396987#discussion_r2033884111
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397028#pullrequestreview-2751475468
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
-> @@ -2,25 +2,25 @@
-> [...]
-> +  # testers,
->    wireguard-go,
->  }:
->  
->  buildGoModule rec {
->    pname = "wireguard-go";
-> -  version = "0.0.20230223";
-> +  version = "0-unstable-2023-11-10";
+Approved.
 
-Yeah, could be worth some clarification. I'll switch it to commit date though (I was personally going back and forth), thanks for the insight!
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "LordMZTE" <LordMZTE@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ponyc: 0.58.6 -> 0.59.0
-Date: Tue, 08 Apr 2025 19:00:16 +0000
-Message-ID: <396553.rc2033859241@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 19:16:16 +0000
+Message-ID: <396553.rc2033879848@nixpkgs.nixlore.dev>
 In-Reply-To: <396553.rc2030502950@nixpkgs.nixlore.dev>
 References: <396553@nixpkgs.nixlore.dev> <396553.rc2030502950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#discussion_r2033859241
-X-GitHub-Login: LordMZTE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396553#discussion_r2033879848
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/libponyc/CMakeLists.txt \
 > +        --replace-fail "\''${CMAKE_CXX_COMPILER}" "${gcc}/bin/gcc"
 
-@numinit It would be awesome to get your feedback on this. Do you know of some way to get this working with clang, or should we stick to GCC?
+I can take a look at this in a couple days. I'll assign myself so I know to come back.

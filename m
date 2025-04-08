@@ -1,15 +1,17 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gitlab-runner: 17.2.0 -> 17.6.0
-Date: Tue, 08 Apr 2025 02:30:19 +0000
-Message-ID: <356040.closed.1744079419@nixpkgs.nixlore.dev>
-In-Reply-To: <356040@nixpkgs.nixlore.dev>
-References: <356040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.nsd.vscode-epics: init at 1.1.0
+Date: Tue, 08 Apr 2025 18:53:15 +0000
+Message-ID: <355941.r2751105876@nixpkgs.nixlore.dev>
+In-Reply-To: <355941@nixpkgs.nixlore.dev>
+References: <355941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356040
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/355941#pullrequestreview-2751105876
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: TheRobot2105 <TheRobot2105@users.noreply.github.com>

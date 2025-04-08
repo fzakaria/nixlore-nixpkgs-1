@@ -1,39 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sioyek: 2.0.0-unstable-2025-03-11 -> 2.0.0-unstable-2025-04-08
-Date: Tue, 08 Apr 2025 21:52:19 +0000
-Message-ID: <397225.patch.e86c3fe1deed@nixpkgs.nixlore.dev>
-In-Reply-To: <397225@nixpkgs.nixlore.dev>
-References: <397225@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] gitlab-runner: Add main program, version check hook, and Nix update script. Fix Darwin builds.
+Date: Tue, 08 Apr 2025 21:52:41 +0000
+Message-ID: <397226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397225/commits/e86c3fe1deed71a90f9124f82a7b550f45315dc9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397226
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/sioyek/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #395906.
 
-diff --git a/pkgs/by-name/si/sioyek/package.nix b/pkgs/by-name/si/sioyek/package.nix
-index 1e387991d622..ad3846db56ca 100644
---- a/pkgs/by-name/si/sioyek/package.nix
-+++ b/pkgs/by-name/si/sioyek/package.nix
-@@ -15,13 +15,13 @@
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sioyek";
--  version = "2.0.0-unstable-2025-03-11";
-+  version = "2.0.0-unstable-2025-04-08";
- 
-   src = fetchFromGitHub {
-     owner = "ahrm";
-     repo = "sioyek";
--    rev = "b3575d9634d6c305cdf555a383e019a1e9013f2a";
--    hash = "sha256-a6zIgFe8bHrqXAtCC4/LC5jl3hy2Cs1xZBI91sKQgqw=";
-+    rev = "e84f4052b384c1c8d84db84d4294874e19a24f38";
-+    hash = "sha256-by8/LloGMi6w97nWnO8VLlJjE1ztIymP4mwvL1PWqPo=";
-   };
- 
-   buildInputs =
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397226
+base-commit: 1134694e7e9a3909397ddcd924753a877d81a6ee

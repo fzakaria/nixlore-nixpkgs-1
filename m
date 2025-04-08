@@ -1,49 +1,129 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] wireguard-go: 0.0.20230223 -> 0-unstable-2023-12-11; unbreak
-Date: Tue, 08 Apr 2025 02:49:03 +0000
-Message-ID: <396987@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] wireguard-go: 0.0.20230223 -> 0-unstable-2023-12-11; unbreak
+Date: Tue, 08 Apr 2025 02:49:04 +0000
+Message-ID: <396987.patch.899f54447412@nixpkgs.nixlore.dev>
+In-Reply-To: <396987@nixpkgs.nixlore.dev>
+References: <396987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396987
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396987/commits/899f54447412cecf59a85c7b4c7b44416baedaa3
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-9e2f3860220280a5630971478b53c8ad9a991ca8 [0] fixed the compilation on Go >1.22, but there are a bunch of fixes after the latest tag that I think make sense to pull in at this point.
+9e2f3860220280a5630971478b53c8ad9a991ca8 [0] fixed the compilation on
+Go >1.22, but there are a bunch of fixes after the latest tag that
+I think make sense to pull in at this point.
 
 [0]: https://git.zx2c4.com/wireguard-go/commit/?id=9e2f3860220280a5630971478b53c8ad9a991ca8
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/networking/wireguard-go/default.nix | 97 ++++++++++---------
+ 1 file changed, 52 insertions(+), 45 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/396987
-base-commit: 302049d9d385caccd1c74452a8bd5a4d1fe7e7e3
+diff --git a/pkgs/tools/networking/wireguard-go/default.nix b/pkgs/tools/networking/wireguard-go/default.nix
+index 8e4908c20a7f..fbc5ad5ee595 100644
+--- a/pkgs/tools/networking/wireguard-go/default.nix
++++ b/pkgs/tools/networking/wireguard-go/default.nix
+@@ -6,49 +6,56 @@
+   wireguard-go,
+ }:
+ 
+-buildGoModule rec {
+-  pname = "wireguard-go";
+-  version = "0.0.20230223";
+-
+-  src = fetchzip {
+-    url = "https://git.zx2c4.com/wireguard-go/snapshot/wireguard-go-${version}.tar.xz";
+-    sha256 = "sha256-ZVWbZwSpxQvxwySS3cfzdRReFtHWk6LT2AuIe10hyz0=";
+-  };
+-
+-  postPatch = ''
+-    # Skip formatting tests
+-    rm -f format_test.go
+-  '';
+-
+-  vendorHash = "sha256-i6ncA71R0hi1SzqCLphhtF3yRAHDmOdYJQ6pf3UDBg8=";
+-
+-  subPackages = [ "." ];
+-
+-  ldflags = [
+-    "-s"
+-    "-w"
+-  ];
+-
+-  postInstall = ''
+-    mv $out/bin/wireguard $out/bin/wireguard-go
+-  '';
+-
+-  passthru.tests.version = testers.testVersion {
+-    package = wireguard-go;
+-    version = "v${version}";
+-  };
+-
+-  meta = with lib; {
+-    description = "Userspace Go implementation of WireGuard";
+-    homepage = "https://git.zx2c4.com/wireguard-go/about/";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
+-      kirelagin
+-      zx2c4
++buildGoModule (
++  finalAttrs:
++  let
++    rev = "12269c2761734b15625017d8565745096325392f";
++    shortVer = "${finalAttrs.version} (${lib.substring 0 7 rev})";
++  in
++  {
++    pname = "wireguard-go";
++    version = "0-unstable-2023-12-11";
++
++    src = fetchzip {
++      url = "https://git.zx2c4.com/wireguard-go/snapshot/wireguard-go-${rev}.tar.xz";
++      hash = "sha256-br7/dwr/e4HvBGJXh+6lWqxBUezt5iZNy9BFqEA1bLk=";
++    };
++
++    postPatch = ''
++      # Skip formatting tests
++      rm -f format_test.go
++
++      # Inject version
++      printf 'package main\n\nconst Version = "${shortVer}"' > version.go
++    '';
++
++    vendorHash = "sha256-RqZ/3+Xus5N1raiUTUpiKVBs/lrJQcSwr1dJib2ytwc=";
++
++    subPackages = [ "." ];
++
++    ldflags = [
++      "-s"
++      "-w"
+     ];
+-    mainProgram = "wireguard-go";
+-    # Doesn't build with Go toolchain >1.22, build error:
+-    # 'link: golang.org/x/net/internal/socket: invalid reference to syscall.recvmsg'.
+-    broken = true;
+-  };
+-}
++
++    postInstall = ''
++      mv $out/bin/wireguard $out/bin/wireguard-go
++    '';
++
++    passthru.tests.version = testers.testVersion {
++      package = wireguard-go;
++      version = "v${shortVer}";
++    };
++
++    meta = with lib; {
++      description = "Userspace Go implementation of WireGuard";
++      homepage = "https://git.zx2c4.com/wireguard-go/about/";
++      license = licenses.mit;
++      maintainers = with maintainers; [
++        kirelagin
++        zx2c4
++      ];
++      mainProgram = "wireguard-go";
++    };
++  }
++)

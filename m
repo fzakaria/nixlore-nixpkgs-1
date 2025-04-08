@@ -1,15 +1,15 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "amerinor01" <amerinor01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nvidia-container-toolkit: does not work with datacenter driver
-Date: Tue, 08 Apr 2025 14:09:36 +0000
-Message-ID: <397065.c2786584776@nixpkgs.nixlore.dev>
-In-Reply-To: <397065@nixpkgs.nixlore.dev>
-References: <397065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] source-meta-json-schema: 7.0.3 -> 8.0.0
+Date: Tue, 08 Apr 2025 14:10:12 +0000
+Message-ID: <397087.c2786586583@nixpkgs.nixlore.dev>
+In-Reply-To: <397087@nixpkgs.nixlore.dev>
+References: <397087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397065#issuecomment-2786584776
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397087#issuecomment-2786586583
+X-GitHub-Login: amerinor01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, it might be worth checking after rebooting the machine if it didn't get a reboot since the drivers were installed.
+@NixOS/nixpkgs-merge-bot merge

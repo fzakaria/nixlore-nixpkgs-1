@@ -1,15 +1,15 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yazi: replace optional svg dependency
-Date: Tue, 08 Apr 2025 16:14:44 +0000
-Message-ID: <397148.closed.1744128884@nixpkgs.nixlore.dev>
-In-Reply-To: <397148@nixpkgs.nixlore.dev>
-References: <397148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-alloy: remove emilylange from maintainers
+Date: Tue, 08 Apr 2025 16:14:52 +0000
+Message-ID: <397149.merged.1744128892@nixpkgs.nixlore.dev>
+In-Reply-To: <397149@nixpkgs.nixlore.dev>
+References: <397149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397148
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397149
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as a6082f5a6d52bb86b437ff9c671a3c8da93bd0b2.

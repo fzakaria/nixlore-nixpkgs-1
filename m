@@ -1,55 +1,133 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "hustlerone" <nine-ball@tutanota.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnomeExtensions/hanabi: add into NixOS
-Date: Tue, 08 Apr 2025 23:34:10 +0000
-Message-ID: <397236@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnomeExtensions/hanabi: init
+Date: Tue, 08 Apr 2025 23:34:11 +0000
+Message-ID: <397236.patch.45c3831a9d69@nixpkgs.nixlore.dev>
+In-Reply-To: <397236@nixpkgs.nixlore.dev>
+References: <397236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397236/commits/45c3831a9d6992917818aab9bb20d15adf03660a
 X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds [Hanabi](https://github.com/jeffshee/gnome-ext-hanabi), a GNOME shell extension that allows you to have animated wallpapers.
-
-This is based off of (well, almost identical to I would say) https://discourse.nixos.org/t/gnome-extention-hanabi-on-nixos/36750/15.
-
-I find my changes to be a bit messy. Feedback welcome. I don't know which inputs are redundant and which aren't.
-
-The software has some rough edges but is otherwise functional (I can't get audio to be muted, for example.)
-
-Package will most likely have to be bumped once https://github.com/NixOS/nixpkgs/pull/386514 is merged.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../gnome/extensions/hanabi/default.nix       | 97 +++++++++++++++++++
+ .../gnome/extensions/manuallyPackaged.nix     |  1 +
+ 2 files changed, 98 insertions(+)
+ create mode 100644 pkgs/desktops/gnome/extensions/hanabi/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397236
-base-commit: 78863b295ae8f041bd1777af18de1d0e43840ec0
+diff --git a/pkgs/desktops/gnome/extensions/hanabi/default.nix b/pkgs/desktops/gnome/extensions/hanabi/default.nix
+new file mode 100644
+index 000000000000..53a16ec65230
+--- /dev/null
++++ b/pkgs/desktops/gnome/extensions/hanabi/default.nix
+@@ -0,0 +1,97 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++
++  glib,
++  appstream,
++  gobject-introspection,
++  shared-mime-info,
++  gst_all_1,
++  gjs,
++  wrapGAppsHook4,
++  gtk4,
++
++  meson,
++  ninja,
++
++  clapper,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gnome-ext-hanabi";
++  version = "1-unstable-2025-04-06";
++  dontWrapGApps = true;
++
++  src = fetchFromGitHub {
++    owner = "jeffshee";
++    repo = "gnome-ext-hanabi";
++    rev = "cb0d46d67146a9824893047d83852897aae582fc";
++    hash = "sha256-9hlIXRCj3kwHP5xn1kJ4Wb6yUoFz6G73yhUh3M4xvaU=";
++  };
++
++  /*
++    This extension is NOT uploaded to extensions.gnome.org
++
++    This means it has to be manually packaged
++  */
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    glib
++    wrapGAppsHook4
++    gobject-introspection # Do I need this? I don't know
++    shared-mime-info # Do I need this? I don't know
++  ];
++
++  buildInputs = [
++    # Video/Audio data composition framework tools like "gst-inspect", "gst-launch" ...
++    gst_all_1.gstreamer
++    # Common plugins like "filesrc" to combine within e.g. gst-launch
++    gst_all_1.gst-plugins-base
++    # Specialized plugins separated by quality
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-ugly
++    # Plugins to reuse ffmpeg to play almost every video format
++    gst_all_1.gst-libav
++    # Support the Video Audio (Hardware) Acceleration API
++    gst_all_1.gst-vaapi
++
++    gtk4
++    clapper
++    gjs
++  ];
++
++  /*
++    From the repo:
++
++    ##Optimization
++
++    Hanabi extension can utilize clappersink from Clapper for the best performance if installed.
++
++    For this to work, Clapper must be installed from the package manager and not from Flatpak/Snap.
++  */
++
++  postPatch = ''
++    patchShebangs build-aux/meson-postinstall.sh
++  '';
++
++  postFixup = ''
++    wrapGApp "$out/share/gnome-shell/extensions/hanabi-extension@jeffshee.github.io/renderer/renderer.js"
++    ln -s "$out/share/gsettings-schemas/${finalAttrs.pname}-${finalAttrs.version}/glib-2.0/schemas" "$out/share/gnome-shell/extensions/hanabi-extension@jeffshee.github.io/schemas"
++  '';
++
++  passthru = {
++    extensionUuid = "hanabi-extension@jeffshee.github.io";
++    extensionPortalSlug = "hanabi";
++  };
++
++  meta = {
++    description = "Live Wallpaper for GNOME";
++    homepage = "https://github.com/jeffshee/gnome-ext-hanabi";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ hustlerone ];
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
+index b1b6e0695b2f..813bc100f19d 100644
+--- a/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
++++ b/pkgs/desktops/gnome/extensions/manuallyPackaged.nix
+@@ -20,4 +20,5 @@
+   "unite@hardpixel.eu" = callPackage ./unite { };
+   "valent@andyholmes.ca" = callPackage ./valent { };
+   "window-corner-preview@fabiomereu.it" = callPackage ./window-corner-preview { };
++  "hanabi-extension@jeffshee.github.io" = callPackage ./hanabi { };
+ }

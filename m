@@ -1,15 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] centrifugo: 5.4.9 -> 6.1.0
-Date: Tue, 08 Apr 2025 07:53:37 +0000
-Message-ID: <396824.c2785560474@nixpkgs.nixlore.dev>
-In-Reply-To: <396824@nixpkgs.nixlore.dev>
-References: <396824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] homer: 25.02.1 -> 25.04.1
+Date: Tue, 08 Apr 2025 07:54:01 +0000
+Message-ID: <396586.c2785561538@nixpkgs.nixlore.dev>
+In-Reply-To: <396586@nixpkgs.nixlore.dev>
+References: <396586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396824#issuecomment-2785560474
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396586#issuecomment-2785561538
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Valodim, since it’s a major version bump, can you please add a release note to `doc/release-notes/rl-2505.section.md`?
+Merge conflicted again, the treewide was reverted.

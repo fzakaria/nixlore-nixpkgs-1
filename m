@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "dmadisetti" <dmadisetti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] defaultPkgConfigPackages: fix eval
-Date: Tue, 08 Apr 2025 18:11:27 +0000
-Message-ID: <395782.merged.1744135887@nixpkgs.nixlore.dev>
-In-Reply-To: <395782@nixpkgs.nixlore.dev>
-References: <395782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.marimo: 0.11.20 -> 0.12.2
+Date: Tue, 08 Apr 2025 19:02:14 +0000
+Message-ID: <395648.r2751125862@nixpkgs.nixlore.dev>
+In-Reply-To: <395648@nixpkgs.nixlore.dev>
+References: <395648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395782
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395648#pullrequestreview-2751125862
+X-GitHub-Login: dmadisetti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95bf21ec38100c3dcb992a062d345b6b9e16fbc8.
+Approved.
+
+Reviewed-by: dmadisetti <dmadisetti@users.noreply.github.com>

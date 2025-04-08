@@ -1,47 +1,115 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cocom: Migrate to by-name
-Date: Tue, 08 Apr 2025 14:47:14 +0000
-Message-ID: <397118@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cocom: Migrate to by-name
+Date: Tue, 08 Apr 2025 14:47:15 +0000
+Message-ID: <397118.patch.40d4e3f4cb9e@nixpkgs.nixlore.dev>
+In-Reply-To: <397118@nixpkgs.nixlore.dev>
+References: <397118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397118
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397118/commits/40d4e3f4cb9e2c254045f16a4f6887d43a95a854
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate cocom to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/cocom/package.nix       | 31 ++++++++++++++++++++++
+ pkgs/tools/networking/cocom/default.nix | 35 -------------------------
+ pkgs/top-level/all-packages.nix         |  4 ---
+ 3 files changed, 31 insertions(+), 39 deletions(-)
+ create mode 100644 pkgs/by-name/co/cocom/package.nix
+ delete mode 100644 pkgs/tools/networking/cocom/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397118
-base-commit: 5cd4569970486a911cc7b3ed81773a7362f6cbc8
+diff --git a/pkgs/by-name/co/cocom/package.nix b/pkgs/by-name/co/cocom/package.nix
+new file mode 100644
+index 000000000000..0e3d79ec2d32
+--- /dev/null
++++ b/pkgs/by-name/co/cocom/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cocom";
++  version = "1.1.3";
++
++  src = fetchFromGitHub {
++    owner = "LamdaLamdaLamda";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "0sl4ivn95sr5pgw2z877gmhyfc4mk9xr457i5g2i4wqnf2jmy14j";
++  };
++
++  useFetchCargoVendor = true;
++  cargoHash = "sha256-kfseD0dYNC1IFAamLJee7LozGppE2mZgBMCUHJC0dP4=";
++
++  # Tests require network access
++  doCheck = false;
++
++  meta = with lib; {
++    description = "NTP client";
++    homepage = "https://github.com/LamdaLamdaLamda/cocom";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ fab ];
++    mainProgram = "cocom";
++  };
++}
+diff --git a/pkgs/tools/networking/cocom/default.nix b/pkgs/tools/networking/cocom/default.nix
+deleted file mode 100644
+index 98f837cf0bba..000000000000
+--- a/pkgs/tools/networking/cocom/default.nix
++++ /dev/null
+@@ -1,35 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  rustPlatform,
+-  Security,
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cocom";
+-  version = "1.1.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "LamdaLamdaLamda";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "0sl4ivn95sr5pgw2z877gmhyfc4mk9xr457i5g2i4wqnf2jmy14j";
+-  };
+-
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-kfseD0dYNC1IFAamLJee7LozGppE2mZgBMCUHJC0dP4=";
+-
+-  buildInputs = lib.optional stdenv.hostPlatform.isDarwin Security;
+-
+-  # Tests require network access
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "NTP client";
+-    homepage = "https://github.com/LamdaLamdaLamda/cocom";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ fab ];
+-    mainProgram = "cocom";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f113b9da842e..7cc208fd9497 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3087,10 +3087,6 @@ with pkgs;
+ 
+   cocoapods-beta = lowPrio (callPackage ../development/tools/cocoapods { beta = true; });
+ 
+-  cocom = callPackage ../tools/networking/cocom {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
+-
+   compass = callPackage ../development/tools/compass { };
+ 
+   cone = callPackage ../development/compilers/cone {

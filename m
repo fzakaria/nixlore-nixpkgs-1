@@ -1,15 +1,15 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecryptfs-helper: remove package
-Date: Tue, 08 Apr 2025 05:35:56 +0000
-Message-ID: <389968.c2785273283@nixpkgs.nixlore.dev>
-In-Reply-To: <389968@nixpkgs.nixlore.dev>
-References: <389968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jdk: combine meta.platforms of both packages to fix hydra builds for dependent packages
+Date: Tue, 08 Apr 2025 06:32:16 +0000
+Message-ID: <389625.merged.1744093936@nixpkgs.nixlore.dev>
+In-Reply-To: <389625@nixpkgs.nixlore.dev>
+References: <389625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389968#issuecomment-2785273283
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389625
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the author of `ecryptfs-helper`, I suggest deleting it from unstable, and in fact removing ecryptfs support altogether as fscrypt is now the way to go for non-block level encryption.
+Merged into master as 9ad194b5cd7e220f2e61cc074ffe9c09d7b0a46f.

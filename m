@@ -1,15 +1,17 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "raylas" <raylas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] yazi: replace optional svg dependency
-Date: Tue, 08 Apr 2025 16:09:46 +0000
-Message-ID: <397148.c2786966691@nixpkgs.nixlore.dev>
-In-Reply-To: <397148@nixpkgs.nixlore.dev>
-References: <397148@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] omnictl: 0.47.1 -> 0.48.0
+Date: Tue, 08 Apr 2025 16:11:00 +0000
+Message-ID: <397124.r2750588369@nixpkgs.nixlore.dev>
+In-Reply-To: <397124@nixpkgs.nixlore.dev>
+References: <397124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397148#issuecomment-2786966691
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397124#pullrequestreview-2750588369
+X-GitHub-Login: raylas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-um that's not what I wanted git to do (thanks, random stackoverflow answer)
+Approved.
+
+Reviewed-by: raylas <raylas@users.noreply.github.com>

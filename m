@@ -1,132 +1,49 @@
 From: "Dridus" <Dridus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vscode-extensions.ms-vscode-remote.remote-ssh: `Resolver error: TypeError: Cannot read properties of undefined (reading 'ServerTransferFailed')`
-Date: Tue, 08 Apr 2025 03:26:53 +0000
-Message-ID: <396993@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Fix #396993 by tracking the new minified name of the `ServerTransferFailed` status code
+Date: Tue, 08 Apr 2025 03:33:02 +0000
+Message-ID: <396994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396993
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396994
 X-GitHub-Login: Dridus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+This fixes #396993. The `ms-vscode-remote.remote-ssh` package patches in a chunk of shell script which refers to an exit status code `o.InstallExitCode.ServerTransferFailed`, which has apparently been moved to a new `UnifiedStatusCode` object under the minified variable name `f`.
 
-- Unstable (25.05)
+## Things done
 
-### Describe the bug
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Since the VSCode 1.99 (March) update, the extension fails to connect to a remote. The log has an error during the attempt to obtain code-server: `Resolver error: TypeError: Cannot read properties of undefined (reading 'ServerTransferFailed')`
-
-### Steps to reproduce
-
-Install the `vscode-extensions.ms-vscode-remote.remote-ssh` extension and attempt to connect to an SSH remote.
-
-### Expected behaviour
-
-Successful connection to remote after downloading code-server etc.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-[23:13:42.736] Log Level: 1
-[23:13:42.739] SSH Resolver called for "ssh-remote+lightbreaker.local", attempt 1
-[23:13:42.742] remote.SSH.useLocalServer = true
-[23:13:42.742] remote.SSH.useExecServer = true
-[23:13:42.742] remote.SSH.bindHost = {}
-[23:13:42.743] remote.SSH.path = 
-[23:13:42.743] remote.SSH.configFile = 
-[23:13:42.743] remote.SSH.useFlock = true
-[23:13:42.743] remote.SSH.lockfilesInTmp = false
-[23:13:42.744] remote.SSH.localServerDownload = auto
-[23:13:42.744] remote.SSH.remoteServerListenOnSocket = false
-[23:13:42.744] remote.SSH.defaultExtensions = []
-[23:13:42.744] remote.SSH.defaultExtensionsIfInstalledLocally = []
-[23:13:42.744] remote.SSH.loglevel = 1
-[23:13:42.744] remote.SSH.enableDynamicForwarding = true
-[23:13:42.744] remote.SSH.enableRemoteCommand = false
-[23:13:42.744] remote.SSH.serverPickPortsFromRange = {}
-[23:13:42.744] remote.SSH.serverInstallPath = {}
-[23:13:42.744] remote.SSH.permitPtyAllocation = false
-[23:13:42.744] remote.SSH.preferredLocalPortRange = undefined
-[23:13:42.744] remote.SSH.useCurlAndWgetConfigurationFiles = false
-[23:13:42.744] remote.SSH.experimental.chat = false
-[23:13:42.744] remote.SSH.experimental.enhancedSessionLogs = true
-[23:13:42.744] remote.SSH.httpProxy = {"*":""}
-[23:13:42.744] remote.SSH.httpsProxy = {"*":""}
-[23:13:42.748] VS Code version: 1.99.0
-[23:13:42.748] Remote-SSH version: remote-ssh@0.119.0
-[23:13:42.748] darwin arm64
-[23:13:42.749] Found relevant configuration for host lightbreaker.local in JSON data
-[23:13:42.749] SSH Resolver called for host: lightbreaker.local
-[23:13:42.749] Setting up SSH remote "lightbreaker.local"
-[23:13:42.752] Acquiring local install lock: /var/folders/2p/c09mr75s0n795lv2hr3417f40000gn/T/vscode-remote-ssh-c21787d4-install.lock
-[23:13:42.753] Looking for existing server data file at /Users/ross/Library/Application Support/Code/User/globalStorage/ms-vscode-remote.remote-ssh/vscode-ssh-host-c21787d4-4437686ffebaf200fa4a6e6e67f735f3edf24ada-0.119.0-es/data.json
-[23:13:42.753] No existing data file
-[23:13:42.753] Using commit id "4437686ffebaf200fa4a6e6e67f735f3edf24ada" and quality "stable" for server
-[23:13:42.753] Extensions to install: 
-[23:13:42.755] Resolver error: TypeError: Cannot read properties of undefined (reading 'ServerTransferFailed')
-	at t.serverInstallScript (/nix/store/fypy621bmbnqzcq3srkyydab3qsq1w8i-vscode-extension-ms-vscode-remote-remote-ssh-0.119.0/share/vscode/extensions/ms-vscode-remote.remote-ssh/out/extension.js:50:42)
-	at /nix/store/fypy621bmbnqzcq3srkyydab3qsq1w8i-vscode-extension-ms-vscode-remote-remote-ssh-0.119.0/share/vscode/extensions/ms-vscode-remote.remote-ssh/out/extension.js:57:38214
-	at async A (/nix/store/fypy621bmbnqzcq3srkyydab3qsq1w8i-vscode-extension-ms-vscode-remote-remote-ssh-0.119.0/share/vscode/extensions/ms-vscode-remote.remote-ssh/out/extension.js:57:37245)
-	at async /nix/store/fypy621bmbnqzcq3srkyydab3qsq1w8i-vscode-extension-ms-vscode-remote-remote-ssh-0.119.0/share/vscode/extensions/ms-vscode-remote.remote-ssh/out/extension.js:57:13305
-	at async P (/nix/store/fypy621bmbnqzcq3srkyydab3qsq1w8i-vscode-extension-ms-vscode-remote-remote-ssh-0.119.0/share/vscode/extensions/ms-vscode-remote.remote-ssh/out/extension.js:57:11360)
-	at async t.resolveWithLocalServer (/nix/store/fypy621bmbnqzcq3srkyydab3qsq1w8i-vscode-extension-ms-vscode-remote-remote-ssh-0.119.0/share/vscode/extensions/ms-vscode-remote.remote-ssh/out/extension.js:57:12857)
-	at async x (/nix/store/fypy621bmbnqzcq3srkyydab3qsq1w8i-vscode-extension-ms-vscode-remote-remote-ssh-0.119.0/share/vscode/extensions/ms-vscode-remote.remote-ssh/out/extension.js:57:36177)
-	at async t.resolve (/nix/store/fypy621bmbnqzcq3srkyydab3qsq1w8i-vscode-extension-ms-vscode-remote-remote-ssh-0.119.0/share/vscode/extensions/ms-vscode-remote.remote-ssh/out/extension.js:57:40416)
-	at async /nix/store/fypy621bmbnqzcq3srkyydab3qsq1w8i-vscode-extension-ms-vscode-remote-remote-ssh-0.119.0/share/vscode/extensions/ms-vscode-remote.remote-ssh/out/extension.js:57:328003
-[23:13:42.757] TELEMETRY: {"eventName":"resolver","properties":{"osReleaseId":"","arch":"","askedPw":"0","askedPassphrase":"0","asked2fa":"0","askedHostKey":"0","remoteInConfigFile":"1","gotUnrecognizedPrompt":"0","dynamicForwarding":"1","localServer":"1","didLocalDownload":"0","installUnpackCode":"0","outcome":"failure","reason":"UnclassifiedError","exitCodeLabel":""},"measures":{"resolveAttempts":1,"isExecServer":0,"timing.totalResolveTime":15}}
-[23:13:42.757] ------
-```
-
-### Additional context
-
-```nix-repl> homeConfigurations.ross.pkgs.lib.version
-"25.05.20250406.063dece"
-
-nix-repl> homeConfigurations.ross.pkgs.vscode-extensions.ms-vscode-remote.remote-ssh.version
-"0.118.0"
-
-nix-repl> homeConfigurations.ross.pkgs.vscode-extensions.ms-vscode-remote.remote-ssh.src.url
-"https://ms-vscode-remote.gallery.vsassets.io/_apis/public/gallery/publisher/ms-vscode-remote/extension/remote-ssh/0.118.0/assetbyname/Microsoft.VisualStudio.Services.VSIXPackage"
-```
-
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.4.0, macOS 15.4`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.27.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/gjwd36xkjnqpkh24d0g8x83wyzrvk37j-nixpkgs/nixpkgs`
-
-### Notify maintainers
-
-@tbenst 
+I tested this by locally copying the package into my dotfiles. Note that I updated to remote-ssh 0.119.0 but I think this works on 0.118.0 as well: https://github.com/Dridus/dotfiles/commit/21d0cac53ac693cfc08fb5661f1a1b0ee0c6f451#diff-577528337f6e4888e9a63d89f154429666383ada280df31e5eea2460265c6a49
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/396993
+GitHub: https://github.com/NixOS/nixpkgs/pull/396994
+base-commit: a8a99d386cc61f808b0fe2cd160ce9cfb11881e2

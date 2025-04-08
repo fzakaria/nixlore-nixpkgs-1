@@ -1,30 +1,43 @@
 From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openct: unbreak, modernize
-Date: Tue, 08 Apr 2025 11:23:41 +0000
-Message-ID: <396964.rc2032979395@nixpkgs.nixlore.dev>
-In-Reply-To: <396964.patch.0f9261e03d21@nixpkgs.nixlore.dev>
-References: <396964@nixpkgs.nixlore.dev> <396964.patch.0f9261e03d21@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unclutter: unbreak on gcc 14, modernize
+Date: Tue, 08 Apr 2025 11:28:20 +0000
+Message-ID: <396975.c2786124560@nixpkgs.nixlore.dev>
+In-Reply-To: <396975@nixpkgs.nixlore.dev>
+References: <396975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396964#discussion_r2032979395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396975#issuecomment-2786124560
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openct/package.nix b/pkgs/by-name/op/openct/package.nix
-> @@ -10,21 +10,24 @@
-> [...]
->  
->    postPatch = ''
-> -    sed -i 's,$(DESTDIR),$(out),g' etc/Makefile.am
-> +    substituteInPlace etc/Makefile.am \
-> +      --replace-fail "DESTDIR" "out"
->    '';
->  
-> +  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+Could modernize some more while we are here.
+```diff
+diff --git a/pkgs/by-name/un/unclutter/package.nix b/pkgs/by-name/un/unclutter/package.nix
+index 6d2193e42d7e..a69a1bff8c4e 100644
+--- a/pkgs/by-name/un/unclutter/package.nix
++++ b/pkgs/by-name/un/unclutter/package.nix
+@@ -17,11 +17,17 @@ stdenv.mkDerivation rec {
 
-```suggestion
-  # unbreak build on GCC 14, remove when https://github.com/OpenSC/openct/pull/12 (or equivalent) is merged and released
-  env.NIX_CFLAGS_COMPILE = "-Wno-error=incompatible-pointer-types";
+   buildFlags = [ "CC=${stdenv.cc.targetPrefix}cc" ];
+
+-  installPhase = ''
++  installFlags = [
++    "DESTDIR=${placeholder "out"}"
++    "BINDIR=${placeholder "out"}/bin"
++    "MANPATH=${placeholder "out"}/share/man"
++    "PREFIX="
++  ];
++  installTargets = [ "install" "install.man" ];
++
++  preInstall = ''
+     mkdir -pv "$out/bin"
+     mkdir -pv "$out/share/man/man1"
+-    make DESTDIR="$out" BINDIR="$out/bin" PREFIX="" install
+-    make DESTDIR="$out" MANPATH="$out/share/man" PREFIX="" install.man
+   '';
+
+   meta = with lib; {
 ```
+`preInstall` could perhaps be removed too, did not test.

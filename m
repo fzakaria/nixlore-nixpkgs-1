@@ -1,41 +1,50 @@
-From: "nobbele" <nobbele@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcp-server-fetch: init at 2025.3.28
-Date: Tue, 08 Apr 2025 22:48:27 +0000
-Message-ID: <397217.c2787817363@nixpkgs.nixlore.dev>
-In-Reply-To: <397217@nixpkgs.nixlore.dev>
-References: <397217@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.vl-convert-python: init at 1.7.0
+Date: Tue, 08 Apr 2025 22:53:39 +0000
+Message-ID: <397233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397217#issuecomment-2787817363
-X-GitHub-Login: nobbele
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397233
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running the binary gives me
-```
-Traceback (most recent call last):
-  File "/nix/store/6fr6qp1cadp5jsllnprcjcn37sfjjc5i-python3.12-mcp-server-fetch-2025.3.28/bin/.mcp-server-fetch-wrapped", line 6, in <module>
-    from mcp_server_fetch import main
-  File "/nix/store/sq7a6i68hbzl7304qai50asw19wfdgif-python3.13-mcp-server-fetch-2025.3.28/lib/python3.13/site-packages/mcp_server_fetch/__init__.py", line 1, in <module>
-    from .server import serve
-  File "/nix/store/sq7a6i68hbzl7304qai50asw19wfdgif-python3.13-mcp-server-fetch-2025.3.28/lib/python3.13/site-packages/mcp_server_fetch/server.py", line 5, in <module>
-    import readabilipy.simple_json
-  File "/nix/store/dnvnmdw8vm1hhk0yrbgz19mmfpfna2w8-python3.13-readabilipy-0.3.0/lib/python3.13/site-packages/readabilipy/__init__.py", line 1, in <module>
-    from .simple_json import simple_json_from_html_string
-  File "/nix/store/dnvnmdw8vm1hhk0yrbgz19mmfpfna2w8-python3.13-readabilipy-0.3.0/lib/python3.13/site-packages/readabilipy/simple_json.py", line 10, in <module>
-    from .simple_tree import simple_tree_from_html_string
-  File "/nix/store/dnvnmdw8vm1hhk0yrbgz19mmfpfna2w8-python3.13-readabilipy-0.3.0/lib/python3.13/site-packages/readabilipy/simple_tree.py", line 3, in <module>
-    from .simplifiers.html import consolidate_text, insert_paragraph_breaks, normalise_strings, process_special_elements, process_unknown_elements, recursively_prune_elements, remove_blacklist, remove_empty_strings_and_elements, remove_metadata, strip_attributes, structural_elements, unnest_paragraphs, unwrap_elements, wrap_bare_text
-  File "/nix/store/dnvnmdw8vm1hhk0yrbgz19mmfpfna2w8-python3.13-readabilipy-0.3.0/lib/python3.13/site-packages/readabilipy/simplifiers/__init__.py", line 1, in <module>
-    from .text import normalise_text, normalise_unicode, normalise_whitespace, strip_control_characters, strip_html_whitespace
-  File "/nix/store/dnvnmdw8vm1hhk0yrbgz19mmfpfna2w8-python3.13-readabilipy-0.3.0/lib/python3.13/site-packages/readabilipy/simplifiers/text.py", line 3, in <module>
-    import regex
-  File "/nix/store/z9hc0d9s7arhmml6ilnz0zg67j3wynk0-python3.13-regex-2024.11.6/lib/python3.13/site-packages/regex/__init__.py", line 1, in <module>
-    from .regex import *
-  File "/nix/store/z9hc0d9s7arhmml6ilnz0zg67j3wynk0-python3.13-regex-2024.11.6/lib/python3.13/site-packages/regex/regex.py", line 417, in <module>
-    import regex._regex_core as _regex_core
-  File "/nix/store/z9hc0d9s7arhmml6ilnz0zg67j3wynk0-python3.13-regex-2024.11.6/lib/python3.13/site-packages/regex/_regex_core.py", line 21, in <module>
-    import regex._regex as _regex
-ModuleNotFoundError: No module named 'regex._regex'
-```
+As I don't really see #277386 moving to a mergable state any time soon, I have opened this for just one of the packages included in that PR. There has been a [packaging requests](https://github.com/NixOS/nixpkgs/issues/376322) on which 3 people interacted.
+Closes #376322
+
+cc @Dietr1ch, @n8henrie, I would appreciate you testing this, as you wished for it, and I only have packaged this for `geo-activity-playground`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397233
+base-commit: 9ead5b1cc783b7a3de5cb62aa923657c0a94f1f9

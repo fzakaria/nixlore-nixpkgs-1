@@ -1,13 +1,13 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vimPlugins.oil-nvim: rebuild via lua51Packages
-Date: Tue, 08 Apr 2025 13:48:26 +0000
-Message-ID: <382652.rc2033237087@nixpkgs.nixlore.dev>
+Date: Tue, 08 Apr 2025 15:36:37 +0000
+Message-ID: <382652.rc2033476508@nixpkgs.nixlore.dev>
 In-Reply-To: <382652.rc1999381799@nixpkgs.nixlore.dev>
 References: <382652@nixpkgs.nixlore.dev> <382652.rc1999381799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382652#discussion_r2033237087
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382652#discussion_r2033476508
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  disabled = luaOlder "5.1";
 > +  propagatedBuildInputs = [ nvim-web-devicons ];
 
-This is something that should be handled in NURR, not nixpkgs. Please open an issue there
+Yeah, I agree, I was expecting it to _be_ handled given your original comment :-).

@@ -1,17 +1,15 @@
-From: "ilarvne" <ilarvne@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] reddit-tui: init at 0.3.4
-Date: Tue, 08 Apr 2025 17:35:33 +0000
-Message-ID: <397162.r2750881816@nixpkgs.nixlore.dev>
-In-Reply-To: <397162@nixpkgs.nixlore.dev>
-References: <397162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dar: Migrate to by-name
+Date: Tue, 08 Apr 2025 17:40:10 +0000
+Message-ID: <397125.c2787204499@nixpkgs.nixlore.dev>
+In-Reply-To: <397125@nixpkgs.nixlore.dev>
+References: <397125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397162#pullrequestreview-2750881816
-X-GitHub-Login: ilarvne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397125#issuecomment-2787204499
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ilarvne <ilarvne@users.noreply.github.com>
+Same as with starship: separate Darwin changes and the move.

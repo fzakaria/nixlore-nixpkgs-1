@@ -1,43 +1,23 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] rockcraft: 1.9.0 -> 1.10.0
-Date: Wed, 09 Apr 2025 11:07:30 +0000
-Message-ID: <397326.c2789315574@nixpkgs.nixlore.dev>
-In-Reply-To: <397326@nixpkgs.nixlore.dev>
-References: <397326@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 11:07:45 +0000
+Message-ID: <397326.rc2035136532@nixpkgs.nixlore.dev>
+In-Reply-To: <397326.patch.b64bbcf19dfc@nixpkgs.nixlore.dev>
+References: <397326@nixpkgs.nixlore.dev> <397326.patch.b64bbcf19dfc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397326#issuecomment-2789315574
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397326#discussion_r2035136532
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
+> @@ -53,6 +53,14 @@ python3Packages.buildPythonApplication rec {
+>      "test_run_init_django"
+>    ];
+>  
+> +  disabledTestPaths = [
+> +    # Relies upon info in the .git directory which is stripped by fetchFromGitHub,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397326`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 18 packages built:
-
-- charmcraft
-- charmcraft.dist
-- python312Packages.craft-application
-- python312Packages.craft-application.dist
-- python312Packages.craft-cli
-- python312Packages.craft-cli.dist
-- python312Packages.craft-platforms
-- python312Packages.craft-platforms.dist
-- python313Packages.craft-application
-- python313Packages.craft-application.dist
-- python313Packages.craft-cli
-- python313Packages.craft-cli.dist
-- python313Packages.craft-platforms
-- python313Packages.craft-platforms.dist
-- rockcraft
-- rockcraft.dist
-- snapcraft
-- snapcraft.dist
+Just in case, you can keep the .git directory if needed.

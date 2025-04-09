@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discourse: 3.3.2 -> 3.4.2
-Date: Tue, 08 Apr 2025 20:58:37 +0000
-Message-ID: <394129.c2787648072@nixpkgs.nixlore.dev>
-In-Reply-To: <394129@nixpkgs.nixlore.dev>
-References: <394129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.11] mattermostLatest: 10.4.2 -> 10.4.4
+Date: Wed, 09 Apr 2025 01:00:15 +0000
+Message-ID: <394366.c2787986759@nixpkgs.nixlore.dev>
+In-Reply-To: <394366@nixpkgs.nixlore.dev>
+References: <394366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394129#issuecomment-2787648072
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394366#issuecomment-2787986759
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- Then we flag the package on 24.11 with known vulnerabilites and link the changelogs.
+In the future I think we can just mark every autoupdate to latest for backport. I believe latest is on 10.6 now. (However, stable is now 10.5, since the ESR version just got bumped, so those will need to be done against 24.11 this way for 9.11.x). 
+
+Thanks for the backport, btw, just even less manual work is necessary :-)

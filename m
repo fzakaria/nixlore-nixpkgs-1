@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 135.0.7049.52 -> 135.0.7049.84
-Date: Wed, 09 Apr 2025 10:38:31 +0000
-Message-ID: <397325.merged.1744195111@nixpkgs.nixlore.dev>
-In-Reply-To: <397325@nixpkgs.nixlore.dev>
-References: <397325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] readest: 0.9.30 -> 0.9.32
+Date: Wed, 09 Apr 2025 10:39:04 +0000
+Message-ID: <397109.c2789224316@nixpkgs.nixlore.dev>
+In-Reply-To: <397109@nixpkgs.nixlore.dev>
+References: <397109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397325
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397109#issuecomment-2789224316
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1d0c1c88709b0a2ded4b946222b68f915706a38d.
+@eljamm thanks, will do!

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-export: 3.4.1 -> 3.5.1
-Date: Wed, 09 Apr 2025 10:34:11 +0000
-Message-ID: <397321.c2789212604@nixpkgs.nixlore.dev>
-In-Reply-To: <397321@nixpkgs.nixlore.dev>
-References: <397321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 135.0.7049.52 -> 135.0.7049.84
+Date: Wed, 09 Apr 2025 10:35:38 +0000
+Message-ID: <397223.merged.1744194938@nixpkgs.nixlore.dev>
+In-Reply-To: <397223@nixpkgs.nixlore.dev>
+References: <397223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397321#issuecomment-2789212604
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397223
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into release-24.11 as 869bdb961d760c5e3143dfcc5a0c897ed3579550.

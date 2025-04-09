@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zmitchell" <zmitchell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wallabag: 2.6.10 -> 2.6.12
-Date: Wed, 09 Apr 2025 02:36:53 +0000
-Message-ID: <397267.patch.c7f322bcd5a0@nixpkgs.nixlore.dev>
-In-Reply-To: <397267@nixpkgs.nixlore.dev>
-References: <397267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] release-cuda: add sunshine
+Date: Wed, 09 Apr 2025 02:37:45 +0000
+Message-ID: <397266.r2751895254@nixpkgs.nixlore.dev>
+In-Reply-To: <397266@nixpkgs.nixlore.dev>
+References: <397266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397267/commits/c7f322bcd5a0ff8f42af6b872af92a96125136cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397266#pullrequestreview-2751895254
+X-GitHub-Login: zmitchell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wallabag/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/wa/wallabag/package.nix b/pkgs/by-name/wa/wallabag/package.nix
-index 796fe689798b..8507debfb3f9 100644
---- a/pkgs/by-name/wa/wallabag/package.nix
-+++ b/pkgs/by-name/wa/wallabag/package.nix
-@@ -16,7 +16,7 @@
- 
- let
-   pname = "wallabag";
--  version = "2.6.10";
-+  version = "2.6.12";
- in
- stdenv.mkDerivation {
-   inherit pname version;
-@@ -24,7 +24,7 @@ stdenv.mkDerivation {
-   # Release tarball includes vendored files
-   src = fetchurl {
-     url = "https://github.com/wallabag/wallabag/releases/download/${version}/wallabag-${version}.tar.gz";
--    hash = "sha256-a0j3tFQD7JcUV4kDcHWifodeu8KvoHn5gvVbxo86MP4=";
-+    hash = "sha256-o6IbFhDac6BUNjYqhRQXWoNVwkqkRLSYyhYoOz+IG80=";
-   };
- 
-   patches = [
+Reviewed-by: zmitchell <zmitchell@users.noreply.github.com>

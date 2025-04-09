@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpm2-pkcs11: fix fapi configure option; init tpm2-pkcs11-{fapi,esapi}
-Date: Wed, 09 Apr 2025 07:44:39 +0000
-Message-ID: <396751.c2788666202@nixpkgs.nixlore.dev>
-In-Reply-To: <396751@nixpkgs.nixlore.dev>
-References: <396751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] winePackages: add pinned wine variant for yabridge
+Date: Wed, 09 Apr 2025 07:50:19 +0000
+Message-ID: <396982.merged.1744185019@nixpkgs.nixlore.dev>
+In-Reply-To: <396982@nixpkgs.nixlore.dev>
+References: <396982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396751#issuecomment-2788666202
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396982
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was really annoying, but:
+Merged into master as 893c611d9ca0581cda04ddd7ff34d4973e35cca0.

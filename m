@@ -1,27 +1,22 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bevy_skein: init at 0.1.4
-Date: Wed, 09 Apr 2025 16:35:29 +0000
-Message-ID: <396769.rc2035743392@nixpkgs.nixlore.dev>
-In-Reply-To: <396769.patch.5ae916e2045d@nixpkgs.nixlore.dev>
-References: <396769@nixpkgs.nixlore.dev> <396769.patch.5ae916e2045d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/misc/nixpkgs add setting nixpkgs.config.allowUnfreePackages = ["list" "of" "packages"]
+Date: Wed, 09 Apr 2025 17:03:06 +0000
+Message-ID: <396595.c2790403621@nixpkgs.nixlore.dev>
+In-Reply-To: <396595@nixpkgs.nixlore.dev>
+References: <396595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396769#discussion_r2035743392
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396595#issuecomment-2790403621
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bevy_skein/package.nix b/pkgs/by-name/be/bevy_skein/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  pname = "bevy_skein";
-> +  version = "0.1.3";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "rust-adventure";
-> +    repo = "skein";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-HdSG2ch2qJ3Ve6tGFOUa4UKo91SRmtf1AIQBIXfVc0w=";
+> ```
+> Failed assertions:
+>        - Your system configures nixpkgs with an externally created instance.
+>        `nixpkgs.config` options should be passed when creating the instance instead.
+> ```
 
-this hash is wrong, please build the package before pushing changes
+There's 2 ways to use Nixpkgs: standalone, where NixOS configures Nixpkgs, or you can use NixOS with an already configured Nixpkgs. Yours seems to be of the latter kind, based on the error message. You could either change it to ignore the `pkgs` you already have, or you could change the config where that `pkgs` is constructed.
+To say anything with more certainty, I'd have to know more about how you NixOS config is created.

@@ -1,32 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] papermc: 1.21.4-222 -> 1.21.4-224
-Date: Wed, 09 Apr 2025 04:28:53 +0000
-Message-ID: <397279.patch.064cbb73bde0@nixpkgs.nixlore.dev>
-In-Reply-To: <397279@nixpkgs.nixlore.dev>
-References: <397279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.firecrawl-py: 1.6.0 -> 1.7.0
+Date: Wed, 09 Apr 2025 04:33:17 +0000
+Message-ID: <397269.merged.1744173197@nixpkgs.nixlore.dev>
+In-Reply-To: <397269@nixpkgs.nixlore.dev>
+References: <397269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397279/commits/064cbb73bde0942c960e0f40575339893788d45e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397269
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/papermc/versions.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/games/papermc/versions.json b/pkgs/games/papermc/versions.json
-index 359df3cd57f4..6ba9ff046c99 100644
---- a/pkgs/games/papermc/versions.json
-+++ b/pkgs/games/papermc/versions.json
-@@ -68,7 +68,7 @@
-         "version": "1.21.3-83"
-     },
-     "1.21.4": {
--        "hash": "sha256-QKoV1nMHsf2zvy7fTnxC6XqGvG0MaE3YfieLXeOfOvE=",
--        "version": "1.21.4-222"
-+        "hash": "sha256-DN5RmWlReUorNF95au0FBuWuDeslqwhDGWf2NkTihxc=",
-+        "version": "1.21.4-224"
-     }
- }
+Merged into master as b5d863ceb305e26422ee3a4b65ae47e304c38aac.

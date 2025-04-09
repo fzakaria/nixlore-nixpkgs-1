@@ -1,27 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-chrome: 135.0.7049.52 -> 135.0.7049.84
-Date: Wed, 09 Apr 2025 10:31:49 +0000
-Message-ID: <397325.c2789206733@nixpkgs.nixlore.dev>
-In-Reply-To: <397325@nixpkgs.nixlore.dev>
-References: <397325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-export: 3.4.1 -> 3.5.1
+Date: Wed, 09 Apr 2025 10:34:03 +0000
+Message-ID: <397321.c2789212209@nixpkgs.nixlore.dev>
+In-Reply-To: <397321@nixpkgs.nixlore.dev>
+References: <397321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397325#issuecomment-2789206733
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397321#issuecomment-2789212209
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397325`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- google-chrome
-- netflix
+@NixOS/nixpkgs-merge-bot merge

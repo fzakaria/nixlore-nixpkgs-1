@@ -1,51 +1,32 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] virtualisation/linode-config: drop "with; lib"
-Date: Wed, 09 Apr 2025 10:42:06 +0000
-Message-ID: <397330.patch.a80eca86d57f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] virtualisation/linode-config: use mkImageMediaOverride...
+Date: Wed, 09 Apr 2025 10:42:07 +0000
+Message-ID: <397330.patch.9e704d72636f@nixpkgs.nixlore.dev>
 In-Reply-To: <397330@nixpkgs.nixlore.dev>
 References: <397330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397330/commits/a80eca86d57f92f1925a368d9951e8931f6c29b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397330/commits/9e704d72636f87c111f5abbc5813f45bc2ac5628
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+...for filesystem options. Before this change, users would typically encounter conflicting option definitions when trying to build an image for a generic nixos closure, i.e. `nixos-rebuild build-image --image-variant linode --flake .#my-host`
 ---
- nixos/modules/virtualisation/linode-config.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ nixos/modules/virtualisation/linode-config.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/nixos/modules/virtualisation/linode-config.nix b/nixos/modules/virtualisation/linode-config.nix
-index a6dbe4cbb8f0..08a76437c882 100644
+index 08a76437c882..721a6f8bdc69 100644
 --- a/nixos/modules/virtualisation/linode-config.nix
 +++ b/nixos/modules/virtualisation/linode-config.nix
-@@ -1,10 +1,8 @@
- {
--  config,
-   lib,
-   pkgs,
-   ...
- }:
--with lib;
- {
-   imports = [ ../profiles/qemu-guest.nix ];
+@@ -32,7 +32,7 @@
+     sysstat
+   ];
  
-@@ -12,7 +10,7 @@ with lib;
-     enable = true;
- 
-     settings.PermitRootLogin = "prohibit-password";
--    settings.PasswordAuthentication = mkDefault false;
-+    settings.PasswordAuthentication = lib.mkDefault false;
-   };
- 
-   networking = {
-@@ -40,7 +38,7 @@ with lib;
+-  fileSystems."/" = {
++  fileSystems."/" = lib.mkImageMediaOverride {
+     fsType = "ext4";
+     device = "/dev/sda";
      autoResize = true;
-   };
- 
--  swapDevices = mkDefault [ { device = "/dev/sdb"; } ];
-+  swapDevices = lib.mkDefault [ { device = "/dev/sdb"; } ];
- 
-   # Enable LISH and Linode Booting w/ GRUB
-   boot = {

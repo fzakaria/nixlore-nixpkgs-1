@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "priegger" <priegger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] factorio: allow the use of a token file
-Date: Wed, 09 Apr 2025 12:14:04 +0000
-Message-ID: <392769.c2789498659@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 15:47:02 +0000
+Message-ID: <392769.c2790171310@nixpkgs.nixlore.dev>
 In-Reply-To: <392769@nixpkgs.nixlore.dev>
 References: <392769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769#issuecomment-2789498659
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769#issuecomment-2790171310
+X-GitHub-Login: priegger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Hi, thanks a lot for your contribution!
 
-https://discourse.nixos.org/t/prs-in-distress/3604/102
+Just a thought: I'm a little undecided if that functionality belongs to nixpkgs. Wouldn't it be simpler for you to just set the `token` input to the result of `lib.readFile` in your flake?
+
+Might be that I'm missing the point here and that this could simplify mi life. I'm usually downloading the files from the factorio website and injecting them into the store.

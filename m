@@ -1,39 +1,74 @@
 From: "Gerg-L" <GregLeyda@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] Revert "espup: Set passthru.updateScript"
-Date: Wed, 09 Apr 2025 23:08:00 +0000
-Message-ID: <397517.patch.1f066ccc53c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] espup: cleanup
+Date: Wed, 09 Apr 2025 23:08:01 +0000
+Message-ID: <397517.patch.85a3655ba712@nixpkgs.nixlore.dev>
 In-Reply-To: <397517@nixpkgs.nixlore.dev>
 References: <397517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397517/commits/1f066ccc53c0d24abb6e5ae67c1453df3ade319d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397517/commits/85a3655ba712fac21bed51fe7b0347545df3cb2a
 X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 4f0aca8b23fa21a3faac08b211faf7fa6ba5e388.
 ---
- pkgs/by-name/es/espup/package.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/by-name/es/espup/package.nix | 21 ++++++++++++---------
+ 1 file changed, 12 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/by-name/es/espup/package.nix b/pkgs/by-name/es/espup/package.nix
-index 7955b09a50a9..69b280ab5fe0 100644
+index 69b280ab5fe0..94a47fd236b0 100644
 --- a/pkgs/by-name/es/espup/package.nix
 +++ b/pkgs/by-name/es/espup/package.nix
-@@ -12,7 +12,6 @@
+@@ -11,17 +11,17 @@
+   stdenv,
    darwin,
    testers,
-   espup,
--  gitUpdater,
+-  espup,
++  nix-update-script,
  }:
  
- rustPlatform.buildRustPackage rec {
-@@ -68,7 +67,6 @@ rustPlatform.buildRustPackage rec {
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "espup";
+   version = "0.15.0";
+ 
+   src = fetchFromGitHub {
+     owner = "esp-rs";
+     repo = "espup";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-1muyZd7jhhDkif/8mX7QZEMnV105jNMHT0RaZPinD/4=";
+   };
+ 
+@@ -67,21 +67,24 @@ rustPlatform.buildRustPackage rec {
        --zsh <($out/bin/espup completions zsh)
    '';
  
--  passthru.updateScript = gitUpdater { };
-   passthru.tests.version = testers.testVersion {
-     package = espup;
+-  passthru.tests.version = testers.testVersion {
+-    package = espup;
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      package = finalAttrs.finalPackage;
++    };
    };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tool for installing and maintaining Espressif Rust ecosystem";
+     homepage = "https://github.com/esp-rs/espup/";
+-    license = with licenses; [
++    license = with lib.licenses; [
+       mit
+       asl20
+     ];
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       knightpp
+       beeb
+     ];
+     mainProgram = "espup";
+   };
+-}
++})

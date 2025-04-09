@@ -1,40 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] ocamlPackages.xenstore_transport: 1.3.0 -> 1.4.0
-Date: Wed, 09 Apr 2025 19:20:16 +0000
-Message-ID: <397450.patch.077afa36fbb4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ocamlPackages.xenstore-tool: drop postPatch
+Date: Wed, 09 Apr 2025 19:20:17 +0000
+Message-ID: <397450.patch.4dce82f7fd66@nixpkgs.nixlore.dev>
 In-Reply-To: <397450@nixpkgs.nixlore.dev>
 References: <397450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397450/commits/077afa36fbb41c2d21cc70e32bacd91ced8dff19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397450/commits/4dce82f7fd665ab95264fdb9c986caa58601f8f8
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: SigmaSquadron <alpha@sigmasquadron.net>
 ---
- pkgs/development/ocaml-modules/xenstore_transport/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/ocaml-modules/xenstore-tool/default.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/xenstore_transport/default.nix b/pkgs/development/ocaml-modules/xenstore_transport/default.nix
-index e5f0df52f9eb..19dbaf30a080 100644
---- a/pkgs/development/ocaml-modules/xenstore_transport/default.nix
-+++ b/pkgs/development/ocaml-modules/xenstore_transport/default.nix
-@@ -8,7 +8,7 @@
+diff --git a/pkgs/development/ocaml-modules/xenstore-tool/default.nix b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
+index df61ab0eb491..d7c85b729c80 100644
+--- a/pkgs/development/ocaml-modules/xenstore-tool/default.nix
++++ b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
+@@ -11,10 +11,6 @@ buildDunePackage {
  
- buildDunePackage rec {
-   pname = "xenstore_transport";
--  version = "1.3.0";
-+  version = "1.4.0";
+   inherit (xenstore_transport) src version;
  
-   minimalOCamlVersion = "4.08";
-   duneVersion = "3";
-@@ -17,7 +17,7 @@ buildDunePackage rec {
-     owner = "xapi-project";
-     repo = "ocaml-xenstore-clients";
-     rev = "v${version}";
--    sha256 = "1kxxd9i4qiq98r7sgvl59iq2ni7y6drnv48qj580q5cyiyyc85q3";
-+    sha256 = "sha256-8dN8dgwhVrBgjmPHxFfPvmDlhz7eUaG0R0M8ACNhhFk=";
-   };
- 
-   propagatedBuildInputs = [
+-  postPatch = ''
+-    substituteInPlace cli/dune --replace 'libraries ' 'libraries camlp-streams '
+-  '';
+-
+   buildInputs = [
+     camlp-streams
+     xenstore_transport

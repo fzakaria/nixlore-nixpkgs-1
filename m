@@ -1,21 +1,31 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MPV: does not check for userscripts from `/etc/mpv/scripts/`
-Date: Wed, 09 Apr 2025 20:39:05 +0000
-Message-ID: <397333.c2790946639@nixpkgs.nixlore.dev>
-In-Reply-To: <397333@nixpkgs.nixlore.dev>
-References: <397333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.diagflow-nvim: init at 2025-03-04
+Date: Wed, 09 Apr 2025 20:39:09 +0000
+Message-ID: <397399.rc2036110258@nixpkgs.nixlore.dev>
+In-Reply-To: <397399.rc2035616453@nixpkgs.nixlore.dev>
+References: <397399@nixpkgs.nixlore.dev> <397399.rc2035616453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397333#issuecomment-2790946639
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397399#discussion_r2036110258
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> EDIT: even with adding in the `join_paths`, [it seems the `prefix` gets dropped](https://mesonbuild.com/Reference-manual_functions.html#join_paths):
-> 
-> > If any one of the individual segments is an absolute path, all segments before it are dropped. That means that `join_paths('foo', '/bar')` returns `/bar`.
-> 
-> So it seems we should use `etc` not `/etc`.
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -1,12 +1,8 @@
+> [...]
+> -  buildNeovimPlugin,
+> -  fetchFromGitHub,
+> -}:
+> +{ lib, buildVimPlugin, buildNeovimPlugin, fetchFromGitHub }:
+>  
+> -final: prev: {
+> +final: prev:
+> +{
 
-That's what happens now and that's the problem, ["etc" is the default value for sysconfdir](https://mesonbuild.com/Builtin-options.html#directories). Currently the absolute sysconfdir is $out/etc, and this causes mpv to not read files from /etc.
+> > Does `vim-plugins-updater` auto format files?
+> 
+> Maybe you use an older version yes.
+
+It needs to be updated to use nixfmt-rfc-style i think in generating the file.

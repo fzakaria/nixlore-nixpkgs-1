@@ -1,50 +1,62 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpv-unwrapped: permit system-level config
-Date: Wed, 09 Apr 2025 16:49:56 +0000
-Message-ID: <397410@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpv-unwrapped: permit system-level config
+Date: Wed, 09 Apr 2025 16:49:57 +0000
+Message-ID: <397410.patch.9a1faf89389b@nixpkgs.nixlore.dev>
+In-Reply-To: <397410@nixpkgs.nixlore.dev>
+References: <397410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397410/commits/9a1faf89389bb1fe9bbd662255da7678695403a2
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #329258
-fixes #397333
-
-CC @oomfiee @0n-s @AndersonTorres @SchweGELBin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/video/mpv/default.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397410
-base-commit: 539ced93dcfc18bafadc2eb7fa1d4c7cf89fc715
+diff --git a/pkgs/applications/video/mpv/default.nix b/pkgs/applications/video/mpv/default.nix
+index 4edc2c35c49e..9474e2afb1bc 100644
+--- a/pkgs/applications/video/mpv/default.nix
++++ b/pkgs/applications/video/mpv/default.nix
+@@ -136,7 +136,10 @@ stdenv.mkDerivation (finalAttrs: {
+     export SWIFT_LIB_DYNAMIC="${lib.getLib swift.swift}/lib/swift/macosx"
+   '';
+ 
++  dontAddPrefix = true;
+   mesonFlags = [
++    (lib.mesonOption "prefix" "/")
++    (lib.mesonOption "sysconfdir" "etc")
+     (lib.mesonOption "default_library" "shared")
+     (lib.mesonBool "libmpv" true)
+     (lib.mesonEnable "manpage-build" true)
+@@ -240,6 +243,14 @@ stdenv.mkDerivation (finalAttrs: {
+     popd
+   '';
+ 
++  mesonInstallFlags = [
++    "--destdir=${placeholder "out"}"
++  ];
++
++  preInstall = ''
++    mkdir -p $out/bin
++  '';
++
+   postInstall =
+     ''
+       # Use a standard font
+@@ -257,6 +268,13 @@ stdenv.mkDerivation (finalAttrs: {
+         mpv.desktop > umpv.desktop
+       printf "NoDisplay=true\n" >> umpv.desktop
+       popd
++
++      # Scuffed solution to the problem that everything is installed relative to destdir, while we need to provide multiple outputs.
++      # Since we must set destdir and prefix to ensure that mpv reads from /etc,
++      # the alternative would be to specific libdir, mandir, etc. and use moveToOutput later, which is less reliable, or
++      # patch the source, which would be even less reliable.
++      cp -r $out/nix/* -t /nix
++      rm -rf $out/nix
+     ''
+     + lib.optionalString stdenv.hostPlatform.isDarwin ''
+       mkdir -p $out/Applications

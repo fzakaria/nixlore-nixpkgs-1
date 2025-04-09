@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lock: 1.5.1 -> 1.5.2
-Date: Wed, 09 Apr 2025 07:13:18 +0000
-Message-ID: <397297.patch.c61b18d674c5@nixpkgs.nixlore.dev>
-In-Reply-To: <397297@nixpkgs.nixlore.dev>
-References: <397297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vivaldi: 7.3.3635.4 -> 7.3.3635.7
+Date: Wed, 09 Apr 2025 07:16:42 +0000
+Message-ID: <397238.r2752351608@nixpkgs.nixlore.dev>
+In-Reply-To: <397238@nixpkgs.nixlore.dev>
+References: <397238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397297/commits/c61b18d674c5bf4a650a84eb9a370495144cf1b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397238#pullrequestreview-2752351608
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lo/lock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/lo/lock/package.nix b/pkgs/by-name/lo/lock/package.nix
-index 5c9ea9e206be..fb80d95c30de 100644
---- a/pkgs/by-name/lo/lock/package.nix
-+++ b/pkgs/by-name/lo/lock/package.nix
-@@ -19,13 +19,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lock";
--  version = "1.5.1";
-+  version = "1.5.2";
- 
-   src = fetchFromGitHub {
-     owner = "konstantintutsch";
-     repo = "Lock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HXyU+b4CtTeQJrX0vVKV94twCXJRWZn/dGsjyC8fpc8=";
-+    hash = "sha256-FcL1BH2ypzBNXBNBR6oZ95dP6Kt50uOoYj8+2U7iYNg=";
-   };
- 
-   strictDeps = true;
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

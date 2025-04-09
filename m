@@ -1,45 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfly" <jfly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.granian: 2.2.0 -> 2.2.2
-Date: Wed, 09 Apr 2025 09:34:44 +0000
-Message-ID: <397317.patch.9291be5a7e85@nixpkgs.nixlore.dev>
-In-Reply-To: <397317@nixpkgs.nixlore.dev>
-References: <397317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postsrsd: 1.12 -> 2.0.10 + corresponding service changes
+Date: Wed, 09 Apr 2025 09:42:06 +0000
+Message-ID: <397316.rc2034962932@nixpkgs.nixlore.dev>
+In-Reply-To: <397316.patch.d1e920fc3778@nixpkgs.nixlore.dev>
+References: <397316@nixpkgs.nixlore.dev> <397316.patch.d1e920fc3778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397317/commits/9291be5a7e85345ebb690c87c09ef3acb3ab7fd1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397316#discussion_r2034962932
+X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/granian/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/mail/postsrsd.nix b/nixos/modules/services/mail/postsrsd.nix
+> @@ -7,6 +7,19 @@
+>  let
+> 
+>    cfg = config.services.postsrsd;
+> +  runtimeDirectoryName = "postsrsd";
+> +  runtimeDirectory = "/run/postsrsd";
+> +  # <<< TODO: follow RFC 42, need a libconfuse format first >>>
 
-diff --git a/pkgs/development/python-modules/granian/default.nix b/pkgs/development/python-modules/granian/default.nix
-index 5a2953607dde..617ebed8a2d3 100644
---- a/pkgs/development/python-modules/granian/default.nix
-+++ b/pkgs/development/python-modules/granian/default.nix
-@@ -19,19 +19,19 @@
- 
- buildPythonPackage rec {
-   pname = "granian";
--  version = "2.2.0";
-+  version = "2.2.2";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "emmett-framework";
-     repo = "granian";
-     tag = "v${version}";
--    hash = "sha256-YQ9+PcKXtSc+wdvhgDfSAfcv/y53oqcrPCEI9dDKFa0=";
-+    hash = "sha256-LIJhhekulLQje6/8g9BIraH8aToPVWoTnWnmgtwLnHA=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
-     inherit pname version src;
--    hash = "sha256-XJ61+u5aGQis6YkfASD+WJHEKDBL+2ImqCAuQmm3A/g=";
-+    hash = "sha256-GSPGDVn4WlTJY9CiToI6myuiLcV1j2+LYD9IusDtgUg=";
-   };
- 
-   nativeBuildInputs = with rustPlatform; [
+I'm not sure if we already have `pkg.formats` support for `libconfuse`. I've asked about that here: https://discourse.nixos.org/t/is-there-a-way-to-use-pkgs-formats-with-libconfuse/62836.
+
+I'm happy to try to add libconfuse support for `pkgs.formats`, but I'd like to get feedback on this PR before spending time doing that.

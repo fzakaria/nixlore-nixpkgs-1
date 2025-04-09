@@ -1,45 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] carapace-bridge: 1.2.5 -> 1.2.7
-Date: Wed, 09 Apr 2025 18:21:33 +0000
-Message-ID: <397433.patch.18725dd6173f@nixpkgs.nixlore.dev>
-In-Reply-To: <397433@nixpkgs.nixlore.dev>
-References: <397433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] kanidm-provision: 1.1.2 -> 1.2.0, modernize
+Date: Wed, 09 Apr 2025 18:21:41 +0000
+Message-ID: <397130.r2754350359@nixpkgs.nixlore.dev>
+In-Reply-To: <397130@nixpkgs.nixlore.dev>
+References: <397130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397433/commits/18725dd6173fb748fea3a3a6a65f1d1d8592c970
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397130#pullrequestreview-2754350359
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/carapace-bridge/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/by-name/ca/carapace-bridge/package.nix b/pkgs/by-name/ca/carapace-bridge/package.nix
-index 3c69aa37c77e..f85cf9bf13ef 100644
---- a/pkgs/by-name/ca/carapace-bridge/package.nix
-+++ b/pkgs/by-name/ca/carapace-bridge/package.nix
-@@ -8,19 +8,19 @@
- 
- buildGoModule rec {
-   pname = "carapace-bridge";
--  version = "1.2.5";
-+  version = "1.2.7";
- 
-   src = fetchFromGitHub {
-     owner = "carapace-sh";
-     repo = "carapace-bridge";
-     tag = "v${version}";
--    hash = "sha256-NdEGQp3fd/dIZqGYut6tz9oze48ym/+05X8CMQhFKzk=";
-+    hash = "sha256-8i516GwXJFEB4VdvsV1KS0q2U9ZbpRBmZxqzTrzYlPk=";
-   };
- 
-   # buildGoModule try to run `go mod vendor` instead of `go work vendor` on the
-   # workspace if proxyVendor is off
-   proxyVendor = true;
--  vendorHash = "sha256-zfV5IcpwtK3n76jWs4ldMlpEqbyNmmXZWDj+fh66luw=";
-+  vendorHash = "sha256-TVqQrqdMmzv1w4Y37pB2t/apdMPm6QO/0VVS3x86GpE=";
- 
-   postPatch = ''
-     substituteInPlace cmd/carapace-bridge/main.go \
+Thanks for updating this, LGTM!
+Tests are passing, too.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397130`
+
+Tests run fine, too.
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- kanidm-provision
+
+Reviewed-by: oddlama <oddlama@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "wlcx" <wlcx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.emojis: init at 0.7.0
-Date: Wed, 09 Apr 2025 10:51:21 +0000
-Message-ID: <395523.merged.1744195881@nixpkgs.nixlore.dev>
-In-Reply-To: <395523@nixpkgs.nixlore.dev>
-References: <395523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] frescobaldi: 3.3.0 -> 4.0.0
+Date: Wed, 09 Apr 2025 11:07:14 +0000
+Message-ID: <395139.c2789314097@nixpkgs.nixlore.dev>
+In-Reply-To: <395139@nixpkgs.nixlore.dev>
+References: <395139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395523
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395139#issuecomment-2789314097
+X-GitHub-Login: wlcx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 054dbe73b028a0c253a812725479c2ee501b8270.
+@tanya1866 once #397111 is merged this should be good to go using `python3Packages.pyqt6` :)

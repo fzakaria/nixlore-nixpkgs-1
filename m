@@ -1,17 +1,15 @@
 From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fwupd: 2.0.7 -> 2.0.8
-Date: Wed, 09 Apr 2025 17:52:15 +0000
-Message-ID: <397402.r2754280137@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 17:52:25 +0000
+Message-ID: <397402.merged.1744221145@nixpkgs.nixlore.dev>
 In-Reply-To: <397402@nixpkgs.nixlore.dev>
 References: <397402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397402#pullrequestreview-2754280137
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397402
 X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Merged into master as b1dd7557c35fc758a00fd27524c105d0f6c4f1d0.

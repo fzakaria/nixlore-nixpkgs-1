@@ -1,27 +1,26 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixVersions.{nix_2_28,nix_2_26}: switch simplified meson build
-Date: Wed, 09 Apr 2025 12:28:59 +0000
-Message-ID: <393509.rc2035264085@nixpkgs.nixlore.dev>
-In-Reply-To: <393509.rc2035214594@nixpkgs.nixlore.dev>
-References: <393509@nixpkgs.nixlore.dev> <393509.rc2035214594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.brax: init at 0.12.1, python3Packages.mujoco-mjx: init at 3.3.0, python3Packages.pytinyrenderer: init at 0.0.14
+Date: Wed, 09 Apr 2025 12:45:37 +0000
+Message-ID: <393394.rc2035293097@nixpkgs.nixlore.dev>
+In-Reply-To: <393394.patch.555d7ca7db05@nixpkgs.nixlore.dev>
+References: <393394@nixpkgs.nixlore.dev> <393394.patch.555d7ca7db05@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393509#discussion_r2035264085
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393394#discussion_r2035293097
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/nix/common-meson.nix b/pkgs/tools/package-management/nix/common-meson.nix
-> @@ -0,0 +1,287 @@
-> [...]
-> +      (lib.mesonBool "libstore:embedded-sandbox-shell" (
-> +        stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isStatic
-> +      ))
-> +      (lib.mesonBool "doc-gen" enableDocumentation)
-> +    ]
-> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
-> +      (lib.mesonOption "libstore:sandbox-shell" "${busybox-sandbox-shell}/bin/busybox")
-> +      # RISC-V support in progress https://github.com/seccomp/libseccomp/pull/50
+> diff --git a/pkgs/development/python-modules/brax/default.nix b/pkgs/development/python-modules/brax/default.nix
+> @@ -0,0 +1,103 @@
+> +{
+> +  lib,
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
 
-There is nothing to be done except for dropping the comment as far as I can tell.
+```suggestion
+  fetchFromGitHub,
+  
+  # build-system
+```

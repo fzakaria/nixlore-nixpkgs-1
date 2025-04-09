@@ -1,22 +1,27 @@
-From: "harvidsen" <harvidsen@users.noreply.github.com>
+From: "genga898" <genga898@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.deltalake: 0.20.1 -> 0.25.5
-Date: Wed, 09 Apr 2025 06:38:28 +0000
-Message-ID: <395174.rc2034563062@nixpkgs.nixlore.dev>
-In-Reply-To: <395174.rc2034231406@nixpkgs.nixlore.dev>
-References: <395174@nixpkgs.nixlore.dev> <395174.rc2034231406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emcee: init at 0.4.5
+Date: Wed, 09 Apr 2025 06:59:42 +0000
+Message-ID: <395075.rc2034611652@nixpkgs.nixlore.dev>
+In-Reply-To: <395075.rc2023686481@nixpkgs.nixlore.dev>
+References: <395075@nixpkgs.nixlore.dev> <395075.rc2023686481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395174#discussion_r2034563062
-X-GitHub-Login: harvidsen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395075#discussion_r2034611652
+X-GitHub-Login: genga898
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/deltalake/default.nix b/pkgs/development/python-modules/deltalake/default.nix
-> @@ -64,6 +65,7 @@ buildPythonPackage rec {
->    nativeCheckInputs = [
->      pytestCheckHook
->      pandas
-> +    polars
+> diff --git a/pkgs/by-name/em/emcee/package.nix b/pkgs/by-name/em/emcee/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    owner = "loopwork-ai";
+> +    repo = "emcee";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-qiH9Om1ChuMpU3CFQkOdJj1uITSI7hojRtXkRF9GSC0=";
+> +  };
+> +
+> +  vendorHash = "sha256-TU6Z06b+ZkiaK2ArNKIhHMwBludThpSo4RLZO/sirK4=";
+> +
 
-Are optional-dependencies available in the check phase? Because polars is needed for pytest to succeed.
+Having a bit of trouble overriding the version variable using the compiler flags

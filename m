@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python39: drop
-Date: Wed, 09 Apr 2025 23:04:06 +0000
-Message-ID: <397258.c2791161863@nixpkgs.nixlore.dev>
-In-Reply-To: <397258@nixpkgs.nixlore.dev>
-References: <397258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jumppad: 0.18.0 -> 0.18.1
+Date: Wed, 09 Apr 2025 23:04:33 +0000
+Message-ID: <397254.r2754971304@nixpkgs.nixlore.dev>
+In-Reply-To: <397254@nixpkgs.nixlore.dev>
+References: <397254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397258#issuecomment-2791161863
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397254#pullrequestreview-2754971304
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`gcc-arm-embedded` is no longer necessary per discussion in https://github.com/NixOS/nixpkgs/pull/385908
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

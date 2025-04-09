@@ -1,38 +1,70 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vcluster: 0.24.0 -> 0.24.1
-Date: Wed, 09 Apr 2025 00:17:54 +0000
-Message-ID: <397247.patch.bed09317a2aa@nixpkgs.nixlore.dev>
-In-Reply-To: <397247@nixpkgs.nixlore.dev>
-References: <397247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ctranslate2: 4.5.0 -> 4.6.0
+Date: Wed, 09 Apr 2025 00:26:43 +0000
+Message-ID: <397246.c2787931177@nixpkgs.nixlore.dev>
+In-Reply-To: <397246@nixpkgs.nixlore.dev>
+References: <397246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397247/commits/bed09317a2aae49225606641b9959282b22045dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397246#issuecomment-2787931177
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/vc/vcluster/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/vc/vcluster/package.nix b/pkgs/by-name/vc/vcluster/package.nix
-index 719c3194906f..c120eaf0b4d3 100644
---- a/pkgs/by-name/vc/vcluster/package.nix
-+++ b/pkgs/by-name/vc/vcluster/package.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "vcluster";
--  version = "0.24.0";
-+  version = "0.24.1";
- 
-   src = fetchFromGitHub {
-     owner = "loft-sh";
-     repo = "vcluster";
-     tag = "v${version}";
--    hash = "sha256-m9pXPn18H4HPK7m47uKpNc0BgXV2u5TU5CFgw31AnTw=";
-+    hash = "sha256-6aEdNfskeN4pdeg7lDprTZ5ZbjZzDLo5JyLcIHnVpmY=";
-   };
- 
-   vendorHash = null;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397246`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 45 packages built:
+
+- ctranslate2
+- lacus
+- lacus.dist
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- open-webui
+- open-webui.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.markitdown
+- python312Packages.markitdown.dist
+- python312Packages.speechrecognition
+- python312Packages.speechrecognition.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- python313Packages.argos-translate-files
+- python313Packages.argos-translate-files.dist
+- python313Packages.argostranslate
+- python313Packages.argostranslate.dist
+- python313Packages.ctranslate2
+- python313Packages.ctranslate2.dist
+- python313Packages.faster-whisper
+- python313Packages.faster-whisper.dist
+- python313Packages.lacuscore
+- python313Packages.lacuscore.dist
+- python313Packages.libretranslate
+- python313Packages.libretranslate.dist
+- python313Packages.markitdown
+- python313Packages.markitdown.dist
+- python313Packages.speechrecognition
+- python313Packages.speechrecognition.dist
+- python313Packages.translatehtml
+- python313Packages.translatehtml.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

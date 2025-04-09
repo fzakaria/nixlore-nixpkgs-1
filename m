@@ -1,15 +1,17 @@
-From: "ImSapphire" <ImSapphire@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlx-overlay-s: 25.3.0 -> 25.4.2
-Date: Wed, 09 Apr 2025 21:47:54 +0000
-Message-ID: <396275.c2791065363@nixpkgs.nixlore.dev>
-In-Reply-To: <396275@nixpkgs.nixlore.dev>
-References: <396275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: add `nostrictaliasing` hardening flag support
+Date: Wed, 09 Apr 2025 22:25:50 +0000
+Message-ID: <396541.c2791116906@nixpkgs.nixlore.dev>
+In-Reply-To: <396541@nixpkgs.nixlore.dev>
+References: <396541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396275#issuecomment-2791065363
-X-GitHub-Login: ImSapphire
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396541#issuecomment-2791116906
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-wlx-overlay-s has a new release: https://github.com/galister/wlx-overlay-s/releases/tag/v25.4.1
+> Randy, are you opposed to merging this?
+
+No opposition. It’s not enabled by default, and I don’t want to block because of a disagreement.

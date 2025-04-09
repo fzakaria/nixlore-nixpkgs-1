@@ -1,31 +1,15 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bevy_skein: init at 0.1.4
-Date: Wed, 09 Apr 2025 16:08:42 +0000
-Message-ID: <396769.rc2035695386@nixpkgs.nixlore.dev>
-In-Reply-To: <396769.patch.5ae916e2045d@nixpkgs.nixlore.dev>
-References: <396769@nixpkgs.nixlore.dev> <396769.patch.5ae916e2045d@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 16:08:45 +0000
+Message-ID: <396769.r2754018309@nixpkgs.nixlore.dev>
+In-Reply-To: <396769@nixpkgs.nixlore.dev>
+References: <396769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396769#discussion_r2035695386
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396769#pullrequestreview-2754018309
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/bevy_skein/package.nix b/pkgs/by-name/be/bevy_skein/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +      alsa-lib
-> +      udev
-> +    ]
-> +    ++ lib.optionals stdenv.isDarwin [
-> +      darwin.apple_sdk.frameworks.Security
-> +      darwin.apple_sdk.frameworks.SystemConfiguration
-> +    ];
-> +
-
-```suggestion
-
-  passthru.updateScript = nix-update-script { };
-
-```
+Changes requested.

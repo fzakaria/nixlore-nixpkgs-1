@@ -1,45 +1,72 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.fullmoon: init at 1.0.2 && doge: 3.8.0 -> 3.9.0
-Date: Wed, 09 Apr 2025 21:19:55 +0000
-Message-ID: <397494@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.fullmoon: init at 1.0.2
+Date: Wed, 09 Apr 2025 21:19:56 +0000
+Message-ID: <397494.patch.d5218e5eb2b0@nixpkgs.nixlore.dev>
+In-Reply-To: <397494@nixpkgs.nixlore.dev>
+References: <397494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397494/commits/d5218e5eb2b0727c750353d94ac9270c943eae6a
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/fullmoon/default.nix       | 33 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 35 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fullmoon/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397494
-base-commit: 5a3cff76fa41a099c2c9cdf1053ed4dc61da971e
+diff --git a/pkgs/development/python-modules/fullmoon/default.nix b/pkgs/development/python-modules/fullmoon/default.nix
+new file mode 100644
+index 000000000000..f474b226ff07
+--- /dev/null
++++ b/pkgs/development/python-modules/fullmoon/default.nix
+@@ -0,0 +1,33 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++}:
++buildPythonPackage {
++  pname = "fullmoon";
++  version = "1.0.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jr-k";
++    repo = "python-fullmoon";
++    rev = "702b94d9924cce8c156a3d7951bea65b19022358";
++    hash = "sha256-d0OL5z2DCOp0xSYBAdaMHZV9wmZJ6jiQTl7NZjMYJRA=";
++  };
++
++  build-system = [ setuptools ];
++
++  checkPhase = ''
++    runHook preCheck
++    python example.py
++    runHook postCheck
++  '';
++
++  meta = {
++    description = "Determine the occurrence of the next full moon or to determine if a given date is/was/will be a full moon";
++    homepage = "https://github.com/jr-k/python-fullmoon";
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [ quantenzitrone ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 323b48f55023..9d9afe789e4a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5528,6 +5528,8 @@ self: super: with self; {
+ 
+   fugashi = callPackage ../development/python-modules/fugashi { };
+ 
++  fullmoon = callPackage ../development/python-modules/fullmoon { };
++
+   func-timeout = callPackage ../development/python-modules/func-timeout { };
+ 
+   funcparserlib = callPackage ../development/python-modules/funcparserlib { };

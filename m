@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] termshot: 0.4.1 -> 0.5.0
-Date: Wed, 09 Apr 2025 17:27:47 +0000
-Message-ID: <397222.merged.1744219667@nixpkgs.nixlore.dev>
-In-Reply-To: <397222@nixpkgs.nixlore.dev>
-References: <397222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.stm-hamt: remove patch
+Date: Wed, 09 Apr 2025 17:28:54 +0000
+Message-ID: <397407.merged.1744219734@nixpkgs.nixlore.dev>
+In-Reply-To: <397407@nixpkgs.nixlore.dev>
+References: <397407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397222
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397407
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67d2b8200c828903b36a6dd0fb952fe424aa0606.
+Merged into haskell-updates as f99dd9e2b6a961b7076c33e1231e7d8dba7f6cbe.

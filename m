@@ -1,47 +1,70 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "3pleX-dev" <afuadajoe@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sip: Fixed non-deterministic timestamps in wheel files
-Date: Wed, 09 Apr 2025 11:09:42 +0000
-Message-ID: <397335@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sip: Fixed non-deterministic timestamps in wheel files
+Date: Wed, 09 Apr 2025 11:09:43 +0000
+Message-ID: <397335.patch.654bdbffb39a@nixpkgs.nixlore.dev>
+In-Reply-To: <397335@nixpkgs.nixlore.dev>
+References: <397335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397335
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397335/commits/654bdbffb39aac48985e5ec75326a1e4d59154f3
 X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Should resolve #383885
-@raboof please help review
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/sip/default.nix            |  5 ++++
+ .../python-modules/sip/sip-builder.patch      | 28 +++++++++++++++++++
+ 2 files changed, 33 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sip/sip-builder.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397335
-base-commit: ccb73a4cad2be5fc9b905fd7630337b93bce4034
+diff --git a/pkgs/development/python-modules/sip/default.nix b/pkgs/development/python-modules/sip/default.nix
+index 7f544f6c1531..58c80823fac7 100644
+--- a/pkgs/development/python-modules/sip/default.nix
++++ b/pkgs/development/python-modules/sip/default.nix
+@@ -24,6 +24,11 @@ buildPythonPackage rec {
+     hash = "sha256-eQS+UZDXh5lSVjt4o68OWPon2VJa9/U/k+rHqDtDPns=";
+   };
+ 
++  patches = [
++    # Make wheel file generation deterministic https://github.com/NixOS/nixpkgs/issues/383885
++    ./sip-builder.patch
++  ];
++
+   build-system = [
+     setuptools
+     setuptools-scm
+diff --git a/pkgs/development/python-modules/sip/sip-builder.patch b/pkgs/development/python-modules/sip/sip-builder.patch
+new file mode 100644
+index 000000000000..2a7e1a5753d7
+--- /dev/null
++++ b/pkgs/development/python-modules/sip/sip-builder.patch
+@@ -0,0 +1,28 @@
++--- a/sipbuild/builder.py	2025-04-21 12:19:34
+++++ b/sipbuild/builder.py	2025-04-21 12:27:09
++@@ -177,16 +177,23 @@
++         saved_cwd = os.getcwd()
++         os.chdir(wheel_build_dir)
++ 
++-        from zipfile import ZipFile, ZIP_DEFLATED
+++        from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+++        import time
++ 
+++        epoch = int(os.environ.get('SOURCE_DATE_EPOCH', '946684800'))
+++        zip_timestamp = time.gmtime(epoch)[:6]
+++
++         with ZipFile(wheel_path, 'w', compression=ZIP_DEFLATED) as zf:
++             for dirpath, _, filenames in os.walk('.'):
++                 for filename in filenames:
++                     # This will result in a name with no leading '.'.
++                     name = os.path.relpath(os.path.join(dirpath, filename))
++ 
++-                    zf.write(name)
+++                    zi = ZipInfo(name, zip_timestamp)
++ 
+++                    with open(name, 'rb') as f:
+++                        zf.writestr(zi, f.read())
+++
++         os.chdir(saved_cwd)
++ 
++         return wheel_file

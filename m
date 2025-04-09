@@ -1,34 +1,30 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ocamlPackages.xenstore-tool: drop postPatch
-Date: Wed, 09 Apr 2025 19:20:17 +0000
-Message-ID: <397450.patch.4dce82f7fd66@nixpkgs.nixlore.dev>
-In-Reply-To: <397450@nixpkgs.nixlore.dev>
-References: <397450@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/21] haskellPackages: fix some builds
+Date: Wed, 09 Apr 2025 19:22:37 +0000
+Message-ID: <397451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397450/commits/4dce82f7fd665ab95264fdb9c986caa58601f8f8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397451
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: SigmaSquadron <alpha@sigmasquadron.net>
----
- pkgs/development/ocaml-modules/xenstore-tool/default.nix | 4 ----
- 1 file changed, 4 deletions(-)
+Fixes some failing haskell packages and a few as broken, where it doesn't make sense to look into again.
 
-diff --git a/pkgs/development/ocaml-modules/xenstore-tool/default.nix b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-index df61ab0eb491..d7c85b729c80 100644
---- a/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-+++ b/pkgs/development/ocaml-modules/xenstore-tool/default.nix
-@@ -11,10 +11,6 @@ buildDunePackage {
- 
-   inherit (xenstore_transport) src version;
- 
--  postPatch = ''
--    substituteInPlace cli/dune --replace 'libraries ' 'libraries camlp-streams '
--  '';
--
-   buildInputs = [
-     camlp-streams
-     xenstore_transport
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397451
+base-commit: 5df4dc598413bb45e891756331f76e9535dfb7ef

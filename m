@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] rockcraft: 1.9.0 -> 1.10.0
-Date: Wed, 09 Apr 2025 12:04:39 +0000
-Message-ID: <397326.rc2035223640@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 12:09:19 +0000
+Message-ID: <397326.rc2035230827@nixpkgs.nixlore.dev>
 In-Reply-To: <397326.rc2035167839@nixpkgs.nixlore.dev>
 References: <397326@nixpkgs.nixlore.dev> <397326.rc2035167839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397326#discussion_r2035223640
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397326#discussion_r2035230827
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > +  preCheck = ''
 > +    mkdir -p check-phase
 
-Looks like you forgot to update this file too :)
+🤦🏻‍♂️ fixed: https://github.com/NixOS/nixpkgs/pull/397326/commits/9efe0c425a0721e54d62fd970c9977cc2213dbfc

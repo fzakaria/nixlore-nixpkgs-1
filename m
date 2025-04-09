@@ -1,21 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] aws-workspaces: 4.7.0.4312 -> 2024.8.5191 FHS
-Date: Wed, 09 Apr 2025 14:40:03 +0000
-Message-ID: <396863.c2789973384@nixpkgs.nixlore.dev>
-In-Reply-To: <396863@nixpkgs.nixlore.dev>
-References: <396863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxKernel.kernels.linux_zen: 6.14.0-zen1 -> 6.14.1-zen1, linuxKernel.kernels.linux_lqx: 6.14.0-lqx1 -> 6.14.1-lqx1
+Date: Wed, 09 Apr 2025 14:57:01 +0000
+Message-ID: <396937.r2753801159@nixpkgs.nixlore.dev>
+In-Reply-To: <396937@nixpkgs.nixlore.dev>
+References: <396937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396863#issuecomment-2789973384
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396937#pullrequestreview-2753801159
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested this:
+Approved.
 
-```
-NIXPKGS_ALLOW_UNFREE=1 nix run github:RohanHart/nixpkgs/aws-workspace-2024.8.5191#aws-workspaces --impure
-```
-
-I see the window, but if I try to connect, it is complaining about not PCoIP not enabled on my workspace. Do you have any idea on how to enable it?
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

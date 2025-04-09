@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rockcraft: 1.9.0 -> 1.10.0
-Date: Wed, 09 Apr 2025 11:28:51 +0000
-Message-ID: <397326.rc2035167839@nixpkgs.nixlore.dev>
-In-Reply-To: <397326.patch.9efe0c425a07@nixpkgs.nixlore.dev>
-References: <397326@nixpkgs.nixlore.dev> <397326.patch.9efe0c425a07@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitmoji-cli: 9.0.0 -> 9.6.0, modernize
+Date: Wed, 09 Apr 2025 11:29:13 +0000
+Message-ID: <397340.c2789368835@nixpkgs.nixlore.dev>
+In-Reply-To: <397340@nixpkgs.nixlore.dev>
+References: <397340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397326#discussion_r2035167839
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397340#issuecomment-2789368835
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/craft-cli/default.nix b/pkgs/development/python-modules/craft-cli/default.nix
-> @@ -48,6 +48,11 @@ buildPythonPackage rec {
->      pytestCheckHook
->    ];
->  
-> +  preCheck = ''
-> +    mkdir -p check-phase
-
-How about using writableaTmpDirAsHomeHook?
+Kindly requesting a review from @dotlambda, since you’re the most recent maintainer 🙂

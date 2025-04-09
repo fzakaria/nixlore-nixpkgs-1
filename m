@@ -1,16 +1,27 @@
-From: "TheRedstoneDEV-DE" <TheRedstoneDEV-DE@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] drumkv1: 1.3.0 -> 1.3.1
-Date: Wed, 09 Apr 2025 15:36:47 +0000
-Message-ID: <396324.c2790143548@nixpkgs.nixlore.dev>
-In-Reply-To: <396324@nixpkgs.nixlore.dev>
-References: <396324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: 0.180.2 -> 0.181.5
+Date: Wed, 09 Apr 2025 15:49:49 +0000
+Message-ID: <396301.rc2035663786@nixpkgs.nixlore.dev>
+In-Reply-To: <396301.rc2035610008@nixpkgs.nixlore.dev>
+References: <396301@nixpkgs.nixlore.dev> <396301.rc2035610008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396324#issuecomment-2790143548
-X-GitHub-Login: TheRedstoneDEV-DE
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396301#discussion_r2035663786
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm done testing and it seems to work fine. LGTM.
-(just got hung up a bit testing, because I didn't realize the LV2 GUI doesn't support Wayland)
+> diff --git a/pkgs/by-name/li/livekit-libwebrtc/package.nix b/pkgs/by-name/li/livekit-libwebrtc/package.nix
+> @@ -95,20 +95,34 @@ stdenv.mkDerivation {
+> [...]
+>        # Required for dynamically linking to ffmpeg libraries and exposing symbols
+>        ./0001-shared-libraries.patch
+>      ]
+>      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+>        ./0002-disable-narrowing-const-reference.patch
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isLinux [
+> +      (fetchpatch {
+
+Done

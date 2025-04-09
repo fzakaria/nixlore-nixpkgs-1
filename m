@@ -1,28 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.dnspython: modernize
-Date: Wed, 09 Apr 2025 06:20:37 +0000
-Message-ID: <397242.rc2034526816@nixpkgs.nixlore.dev>
-In-Reply-To: <397242.patch.ee09db7e0dd7@nixpkgs.nixlore.dev>
-References: <397242@nixpkgs.nixlore.dev> <397242.patch.ee09db7e0dd7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ckzg: 2.1.0 -> 2.1.1
+Date: Wed, 09 Apr 2025 06:31:47 +0000
+Message-ID: <397283.r2752197943@nixpkgs.nixlore.dev>
+In-Reply-To: <397283@nixpkgs.nixlore.dev>
+References: <397283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397242#discussion_r2034526816
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397283#pullrequestreview-2752197943
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dnspython/default.nix b/pkgs/development/python-modules/dnspython/default.nix
-> @@ -13,48 +13,36 @@
-> [...]
->  }:
->  
->  buildPythonPackage rec {
->    pname = "dnspython";
->    version = "2.7.0";
-> -  format = "pyproject";
-> -
-> -  disabled = pythonOlder "3.9";
+Approved.
 
-why delete `disabled = pythonOlder "3.9";`? 
-see https://github.com/rthalley/dnspython/blob/35107f8f1d5981e67827f025d28e9330496f33ed/pyproject.toml#L20-L25
+echidna package will be fixed in once #371032  is merged
+
+Reviewed-by: hellwolf <hellwolf@users.noreply.github.com>

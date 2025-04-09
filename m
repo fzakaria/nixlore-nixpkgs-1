@@ -1,12 +1,12 @@
 From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.bezier: init at 2024.6.20
-Date: Wed, 09 Apr 2025 20:41:32 +0000
-Message-ID: <396039.c2790951430@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 20:41:40 +0000
+Message-ID: <396039.c2790951755@nixpkgs.nixlore.dev>
 In-Reply-To: <396039@nixpkgs.nixlore.dev>
 References: <396039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396039#issuecomment-2790951430
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396039#issuecomment-2790951755
 X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 396039`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :x: 4 packages failed to build:
 

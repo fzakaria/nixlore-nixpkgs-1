@@ -1,30 +1,28 @@
-From: "secufoe" <135814375+secufoe@users.noreply.github.com>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frr: fix cross compilation
-Date: Wed, 09 Apr 2025 08:33:49 +0000
-Message-ID: <397307.patch.676d47f9fc41@nixpkgs.nixlore.dev>
-In-Reply-To: <397307@nixpkgs.nixlore.dev>
-References: <397307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libhydrogen: init at 0-unstable-2025-04-06 (bbca575b)
+Date: Wed, 09 Apr 2025 08:39:23 +0000
+Message-ID: <397183.rc2034801206@nixpkgs.nixlore.dev>
+In-Reply-To: <397183.rc2034159202@nixpkgs.nixlore.dev>
+References: <397183@nixpkgs.nixlore.dev> <397183.rc2034159202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397307/commits/676d47f9fc41f23b8be94f6d768db1b81823a66e
-X-GitHub-Login: secufoe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397183#discussion_r2034801206
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frr/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/li/libhydrogen/package.nix b/pkgs/by-name/li/libhydrogen/package.nix
+> @@ -0,0 +1,66 @@
+> [...]
+> +
+> +  passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+> +
+> +  meta = with lib; {
+> +    description = "A lightweight, secure, easy-to-use crypto library suitable for constrained environments.";
+> +    homepage = "https://github.com/jedisct1/libhydrogen";
+> +    license = licenses.isc;
+> +    # maintainers = with maintainers; [ tanya1866 ];
 
-diff --git a/pkgs/by-name/fr/frr/package.nix b/pkgs/by-name/fr/frr/package.nix
-index 8b7376d06b9f..757b8d270877 100644
---- a/pkgs/by-name/fr/frr/package.nix
-+++ b/pkgs/by-name/fr/frr/package.nix
-@@ -119,6 +119,7 @@ stdenv.mkDerivation (finalAttrs: {
-       openssl
-       pam
-       pcre2
-+      protobufc
-       python3
-       readline
-       rtrlib
+yep, but im not in the maintainers list so i was getting eval / outpaths error so i had to comment it out
+do i need to add myself to the maintainers list? or keep that empty for this package?

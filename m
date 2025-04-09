@@ -1,18 +1,26 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: electron-bin is chronically outdated
-Date: Wed, 09 Apr 2025 19:22:16 +0000
-Message-ID: <295770.c2790772475@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 20:22:24 +0000
+Message-ID: <295770.c2790916892@nixpkgs.nixlore.dev>
 In-Reply-To: <295770@nixpkgs.nixlore.dev>
 References: <295770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295770#issuecomment-2790772475
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295770#issuecomment-2790916892
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: Release wise electron must be treated as rolling release (like chromium/firefox) anyways, because even electron_36 will not be supported for the whole NixOS 25.05 support cycle.
-However in the case of electron this is a bit more complicated, since it implies that the updates of all packages that use electron must also be backported throughout the support cycle to keep using a supported electron version.
 
-So there is really no point in interlocking the electron releases in any way with the NixOS Release, and attempting to do so would create the wrong impression that the electron releases at the time of branchoff will be supported for the entirety of the support cycle, which none of them are.
+> Similarly, consumers in nixpkgs that use the unversioned and ever-moving `electron` top-level attribute are making major bumps painful in my experience. [#376770 (review)](https://github.com/NixOS/nixpkgs/pull/376770#pullrequestreview-2585160628) found two obvious "loud" breakages, but a bunch of silent regressions became more obvious in the time that followed after the merge.
+
+Could you link an example of a silent regression that happened? I would like to learn the usual causes.
+
+> Note that some of those regressions that went unnoticed were not due to the major version bump, but rather the fact that we decided to make `electron_35` (and by proxy `electron`) bin-only instead of source+bin back then. However, this does imply that switching from source builds to bin for EOL versions must have caused similar issues in the past. Those just went unnoticed as well.
+
+BTW, for those wondering, this type of error should no longer happen since https://github.com/NixOS/nixpkgs/pull/386808 was merged.
+
+---
+
+I'll try getting rid of the electron_33 (and electron_32) usages.

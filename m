@@ -1,15 +1,17 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mlxbf-bootimages: 4.8.0-13249 -> 4.10.0-13520
-Date: Wed, 09 Apr 2025 11:33:45 +0000
-Message-ID: <397311.merged.1744198425@nixpkgs.nixlore.dev>
-In-Reply-To: <397311@nixpkgs.nixlore.dev>
-References: <397311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clorinde: 0.14.2 -> 0.14.3
+Date: Wed, 09 Apr 2025 11:34:19 +0000
+Message-ID: <397273.r2753157321@nixpkgs.nixlore.dev>
+In-Reply-To: <397273@nixpkgs.nixlore.dev>
+References: <397273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397311
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397273#pullrequestreview-2753157321
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41e8385a4da5e4b034884a323d7284d790cdf4c3.
+Approved.
+
+Reviewed-by: Defelo <Defelo@users.noreply.github.com>

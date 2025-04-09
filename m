@@ -1,38 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixf: 2.6.2 -> 2.6.3
-Date: Wed, 09 Apr 2025 19:29:28 +0000
-Message-ID: <397455.patch.4022410fc3c9@nixpkgs.nixlore.dev>
-In-Reply-To: <397455@nixpkgs.nixlore.dev>
-References: <397455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpm: 1.15.1 -> 1.16.0
+Date: Wed, 09 Apr 2025 19:29:49 +0000
+Message-ID: <397449.c2790788263@nixpkgs.nixlore.dev>
+In-Reply-To: <397449@nixpkgs.nixlore.dev>
+References: <397449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397455/commits/4022410fc3c941df2497c5f72de5f959e25bacbe
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397449#issuecomment-2790788263
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/language-servers/nixd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index 6dc9ff0fb969..e5f03d10205e 100644
---- a/pkgs/development/tools/language-servers/nixd/default.nix
-+++ b/pkgs/development/tools/language-servers/nixd/default.nix
-@@ -21,13 +21,13 @@
- 
- let
-   common = rec {
--    version = "2.6.2";
-+    version = "2.6.3";
- 
-     src = fetchFromGitHub {
-       owner = "nix-community";
-       repo = "nixd";
-       tag = version;
--      hash = "sha256-kxCUBgdIulW68H0ATOXsWp5977HFIF7wTw3qYYfgCAQ=";
-+      hash = "sha256-Gd7VFyQ/ayw0NI72sdZ1wFuXaxlIPWyE31Kl53d3zB4=";
-     };
- 
-     nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397449`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fpm
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fpm
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fpm
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- fpm

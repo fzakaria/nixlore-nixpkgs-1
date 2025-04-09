@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perlPackages.NetFreeDB: fix build
-Date: Wed, 09 Apr 2025 23:00:23 +0000
-Message-ID: <397169.merged.1744239623@nixpkgs.nixlore.dev>
-In-Reply-To: <397169@nixpkgs.nixlore.dev>
-References: <397169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] papermc: 1.21.4-222 -> 1.21.4-224
+Date: Wed, 09 Apr 2025 23:00:25 +0000
+Message-ID: <397279.r2754966061@nixpkgs.nixlore.dev>
+In-Reply-To: <397279@nixpkgs.nixlore.dev>
+References: <397279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397169
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397279#pullrequestreview-2754966061
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fd1a4b440db468ed19ce79e2bd184d648a821d24.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

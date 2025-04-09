@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] i2pd-tools: init at 2.56.0
-Date: Wed, 09 Apr 2025 11:07:20 +0000
-Message-ID: <387286.merged.1744196840@nixpkgs.nixlore.dev>
-In-Reply-To: <387286@nixpkgs.nixlore.dev>
-References: <387286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] protobuf: 29.3 -> 30.1
+Date: Wed, 09 Apr 2025 11:52:50 +0000
+Message-ID: <387201.r2753203654@nixpkgs.nixlore.dev>
+In-Reply-To: <387201@nixpkgs.nixlore.dev>
+References: <387201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387286
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387201#pullrequestreview-2753203654
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 20a4d388ee962eed25e60e8ff2baf984674ba424.
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

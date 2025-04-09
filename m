@@ -1,23 +1,29 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: heed `NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING`
-Date: Wed, 09 Apr 2025 18:10:46 +0000
-Message-ID: <396373.rc2035882562@nixpkgs.nixlore.dev>
-In-Reply-To: <396373.rc2034305336@nixpkgs.nixlore.dev>
-References: <396373@nixpkgs.nixlore.dev> <396373.rc2034305336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: 0.180.2 -> 0.181.5
+Date: Wed, 09 Apr 2025 18:42:05 +0000
+Message-ID: <396301.c2790624873@nixpkgs.nixlore.dev>
+In-Reply-To: <396301@nixpkgs.nixlore.dev>
+References: <396301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396373#discussion_r2035882562
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396301#issuecomment-2790624873
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
-> @@ -26,7 +26,7 @@ while (("$n" < "$nParams")); do
->      esac
->  done
-> 
-> -if $targetPassed && [[ "$targetValue" != "@defaultTarget@" ]]; then
-> +if $targetPassed && [[ "$targetValue" != "@defaultTarget@" ]] && (( "${NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING:-0}" < 1 )); then
+## `nixpkgs-review` result
 
-Every other place in cc-wrapper we extract a bool from an environment variable we use this pattern.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396301`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- livekit-libwebrtc
+- livekit-libwebrtc.dev
+- zed-editor
+- zed-editor.remote_server

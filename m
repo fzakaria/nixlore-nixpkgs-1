@@ -1,47 +1,59 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nrfutil: 7.13.0 -> 8.0.0
-Date: Wed, 09 Apr 2025 05:45:03 +0000
-Message-ID: <397288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nrfutil: 7.13.0 -> 8.0.0
+Date: Wed, 09 Apr 2025 05:45:04 +0000
+Message-ID: <397288.patch.095860bbf4d0@nixpkgs.nixlore.dev>
+In-Reply-To: <397288@nixpkgs.nixlore.dev>
+References: <397288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397288/commits/095860bbf4d0caea03d9254b85ef1cb3dde95596
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-This update brings support for aarch64-linux
-
 ---
+ pkgs/by-name/nr/nrfutil/source.nix | 12 ++++++++----
+ pkgs/by-name/nr/nrfutil/update.sh  |  1 +
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397288
-base-commit: 133091c945f7ab933bd617e6e682d270f4d5e653
+diff --git a/pkgs/by-name/nr/nrfutil/source.nix b/pkgs/by-name/nr/nrfutil/source.nix
+index 6d48b7274120..fa0226a6d079 100644
+--- a/pkgs/by-name/nr/nrfutil/source.nix
++++ b/pkgs/by-name/nr/nrfutil/source.nix
+@@ -1,15 +1,19 @@
+ {
+-  version = "7.13.0";
++  version = "8.0.0";
++  aarch64-linux = {
++    name = "aarch64-unknown-linux-gnu";
++    hash = "sha256-53OGl8TbEw0RiocCQ5HtKmrETnRf3P8ePYC5hKyGyuM=";
++  };
+   x86_64-linux = {
+     name = "x86_64-unknown-linux-gnu";
+-    hash = "sha256-R3OF/340xEab+0zamfwvejY16fjy/3TrzMvQaBlVxHw=";
++    hash = "sha256-WlGxUln8S/hPDsTGVGa8qTiWcfEaw9bL3CuKqFnWCnA=";
+   };
+   x86_64-darwin = {
+     name = "x86_64-apple-darwin";
+-    hash = "sha256-cnZkVkTbQ/+ciITPEx2vxxZchCC54T0JOApB4HKp8e0=";
++    hash = "sha256-gfz4S/WKlRGiTQcbqfnDPLQx8dRqPgK2GKVmrwDRrJU=";
+   };
+   aarch64-darwin = {
+     name = "aarch64-apple-darwin";
+-    hash = "sha256-5VxDQ25tW+qTXHwkltpaAm4AnQvA18qGMaflYQzE2pQ=";
++    hash = "sha256-YI+qiiwLJ280ij1HTPS3B3fKRnn28Z+yN+PZxGjhf9s=";
+   };
+ }
+diff --git a/pkgs/by-name/nr/nrfutil/update.sh b/pkgs/by-name/nr/nrfutil/update.sh
+index a7efb9d49aae..b24297ee2e97 100755
+--- a/pkgs/by-name/nr/nrfutil/update.sh
++++ b/pkgs/by-name/nr/nrfutil/update.sh
+@@ -14,6 +14,7 @@ declare -A versions
+ declare -A hashes
+ 
+ architectures["x86_64-linux"]="x86_64-unknown-linux-gnu"
++architectures["aarch64-linux"]="aarch64-unknown-linux-gnu"
+ architectures["x86_64-darwin"]="x86_64-apple-darwin"
+ architectures["aarch64-darwin"]="aarch64-apple-darwin"
+ 

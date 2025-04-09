@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tremotesf: 2.7.5 -> 2.8.2
-Date: Wed, 09 Apr 2025 18:53:31 +0000
-Message-ID: <397440.patch.9fb95bb22291@nixpkgs.nixlore.dev>
-In-Reply-To: <397440@nixpkgs.nixlore.dev>
-References: <397440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.natqe.reload: init at 0.0.7
+Date: Wed, 09 Apr 2025 18:54:02 +0000
+Message-ID: <397366.rc2035946215@nixpkgs.nixlore.dev>
+In-Reply-To: <397366.rc2035899123@nixpkgs.nixlore.dev>
+References: <397366@nixpkgs.nixlore.dev> <397366.rc2035899123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397440/commits/9fb95bb222918723c78a964da17ca255eaa0bdbc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397366#discussion_r2035946215
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/tremotesf/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode/extensions/natqe.reload/default.nix b/pkgs/applications/editors/vscode/extensions/natqe.reload/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +    version = "0.0.7";
+> +    hash = "sha256-j0Dj7YiawhPAMHe8wk8Ph4vo26IneidoGJ4C9O7Z/64=";
+> +  };
+> +  meta = {
+> +    description = "This extension will add reload button to status bar in the right-bottom of your VSCode editor.";
+> +    downloadPage = "https://marketplace.visualstudio.com/items?itemName=natqe.reload";
+> +    homepage = "https://github.com/natqe/reload";
+> +    license = lib.licenses.unfree;
 
-diff --git a/pkgs/by-name/tr/tremotesf/package.nix b/pkgs/by-name/tr/tremotesf/package.nix
-index b901c75e7880..155e85c8ea34 100644
---- a/pkgs/by-name/tr/tremotesf/package.nix
-+++ b/pkgs/by-name/tr/tremotesf/package.nix
-@@ -12,13 +12,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "tremotesf";
--  version = "2.7.5";
-+  version = "2.8.2";
- 
-   src = fetchFromGitHub {
-     owner = "equeim";
-     repo = "tremotesf2";
-     tag = finalAttrs.version;
--    hash = "sha256-LJ73ZynofPOMS5rSohJSY94vSQvGfNiNFRyGu6LPfU0=";
-+    hash = "sha256-o6GSuRKO2LNpaFUuSu6VUeZN/blfpsz/piE7RZ47YfI=";
-     # We need this for src/libtremotesf
-     fetchSubmodules = true;
-   };
+> i thought if no License was provided it automatically is unfree.
+
+I'm not aware of that, but thanks for opening the issue. I'll wait a bit before merging this, if this is OK for you.

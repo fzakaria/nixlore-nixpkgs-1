@@ -1,46 +1,59 @@
-From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
+From: "Felix Kimmel" <felix.kimmel@web.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode-extensions.huacnlee.autocorrect: init at 2.6.4
-Date: Wed, 09 Apr 2025 18:45:08 +0000
-Message-ID: <397438@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode-extensions.huacnlee.autocorrect: init at 2.6.4
+Date: Wed, 09 Apr 2025 18:45:09 +0000
+Message-ID: <397438.patch.35949250088e@nixpkgs.nixlore.dev>
+In-Reply-To: <397438@nixpkgs.nixlore.dev>
+References: <397438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397438
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397438/commits/35949250088ef24fc4b707136744a1e46bbfd215
 X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Solves #272611
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/vscode/extensions/default.nix     |  2 ++
+ .../huacnlee.autocorrect/default.nix          | 20 +++++++++++++++++++
+ 2 files changed, 22 insertions(+)
+ create mode 100644 pkgs/applications/editors/vscode/extensions/huacnlee.autocorrect/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397438
-base-commit: 8e81c6d24ed2eadd16bd18d35e5aad274a07c512
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index c69f748211bb..56963fea4a46 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -2429,6 +2429,8 @@ let
+         };
+       };
+ 
++      huacnlee.autocorrect = callPackage ./huacnlee.autocorrect { };
++
+       humao.rest-client = buildVscodeMarketplaceExtension {
+         mktplcRef = {
+           publisher = "humao";
+diff --git a/pkgs/applications/editors/vscode/extensions/huacnlee.autocorrect/default.nix b/pkgs/applications/editors/vscode/extensions/huacnlee.autocorrect/default.nix
+new file mode 100644
+index 000000000000..30f347892bf8
+--- /dev/null
++++ b/pkgs/applications/editors/vscode/extensions/huacnlee.autocorrect/default.nix
+@@ -0,0 +1,20 @@
++{
++  lib,
++  vscode-utils,
++}:
++vscode-utils.buildVscodeMarketplaceExtension {
++  mktplcRef = {
++    name = "autocorrect";
++    publisher = "huacnlee";
++    version = "2.6.4";
++    hash = "sha256-1cN36FnslttmH66J4Xah1KohM2nEQckNUXHZD+ps2uY=";
++  };
++
++  meta = {
++    description = "AutoCorrect is a linter and formatter to help you to improve copywriting, correct spaces, words, and punctuations between CJK (Chinese, Japanese, Korean).";
++    downloadPage = "https://marketplace.visualstudio.com/items?itemName=huacnlee.autocorrect";
++    homepage = "https://github.com/huacnlee/autocorrect";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.therobot2105 ];
++  };
++}

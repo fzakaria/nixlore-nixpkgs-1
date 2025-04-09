@@ -1,51 +1,48 @@
-From: "L-Trump" <L-Trump@users.noreply.github.com>
+From: "L-Trump" <ltrump@163.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xdg-desktop-portal-termfilechooser: 0.4.0 -> 1.0.5; add updateScript
-Date: Wed, 09 Apr 2025 01:36:13 +0000
-Message-ID: <397257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xdg-desktop-portal-termfilechooser: 0.4.0 -> 1.0.5
+Date: Wed, 09 Apr 2025 01:36:14 +0000
+Message-ID: <397257.patch.02b9b44e895a@nixpkgs.nixlore.dev>
+In-Reply-To: <397257@nixpkgs.nixlore.dev>
+References: <397257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397257/commits/02b9b44e895a9484e3df92ed12d08f98c4a11ff0
 X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hunkyburrito/xdg-desktop-portal-termfilechooser/compare/c35af27e323a492cbb3b19bdd135657ae523caef...v1.0.5
-
-Add update script. Add myself as maintainer :D.
-
-@body20002
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../xd/xdg-desktop-portal-termfilechooser/package.nix  | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397257
-base-commit: ef3a956f697525883b77192cbe208233ea0f8f79
+diff --git a/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix b/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
+index c68627a2cf37..007e93ff39a7 100644
+--- a/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
++++ b/pkgs/by-name/xd/xdg-desktop-portal-termfilechooser/package.nix
+@@ -10,15 +10,15 @@
+   systemd,
+   scdoc,
+ }:
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "xdg-desktop-portal-termfilechooser";
+-  version = "0.4.0";
++  version = "1.0.5";
+ 
+   src = fetchFromGitHub {
+     owner = "hunkyburrito";
+     repo = "xdg-desktop-portal-termfilechooser";
+-    rev = "c35af27e323a492cbb3b19bdd135657ae523caef";
+-    hash = "sha256-9bxhKkk5YFBhR2ylcDzlvt4ltYuF174w00EJK5r3aY0=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-uwUND1K0UCztDS68APZf578zhvVm0BhL3f7dLrdKTHE=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -44,4 +44,4 @@ stdenv.mkDerivation {
+     maintainers = with lib.maintainers; [ body20002 ];
+     mainProgram = "xdg-desktop-portal-termfilechooser";
+   };
+-}
++})

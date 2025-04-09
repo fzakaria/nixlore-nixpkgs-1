@@ -1,59 +1,53 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] cuda-modules: drop python39 support
-Date: Wed, 09 Apr 2025 01:38:40 +0000
-Message-ID: <397258.patch.24a979ee8c2d@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] cjdns: unpin python39 and mark broken
+Date: Wed, 09 Apr 2025 01:38:41 +0000
+Message-ID: <397258.patch.46a6dcc36583@nixpkgs.nixlore.dev>
 In-Reply-To: <397258@nixpkgs.nixlore.dev>
 References: <397258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397258/commits/24a979ee8c2d9ff9f420e01411b6efc09985d8e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397258/commits/46a6dcc36583e5ca101da2d8d8513ca2f7aa8147
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/cuda-modules/cuda/overrides.nix      | 2 --
- pkgs/development/cuda-modules/cudatoolkit/default.nix | 2 --
- 2 files changed, 4 deletions(-)
+ pkgs/by-name/cj/cjdns/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/cuda/overrides.nix b/pkgs/development/cuda-modules/cuda/overrides.nix
-index ece0788fb46f..a8ccbff06aa9 100644
---- a/pkgs/development/cuda-modules/cuda/overrides.nix
-+++ b/pkgs/development/cuda-modules/cuda/overrides.nix
-@@ -159,7 +159,6 @@ filterAndCreateOverrides {
-       expat,
-       libxcrypt-legacy,
-       ncurses6,
--      python39,
-       python310,
-       python311,
-       python312,
-@@ -176,7 +175,6 @@ filterAndCreateOverrides {
-         ++ lib.lists.optionals (cudaAtLeast "12.5") [
-           libxcrypt-legacy
-           ncurses6
--          python39
-           python310
-           python311
-           python312
-diff --git a/pkgs/development/cuda-modules/cudatoolkit/default.nix b/pkgs/development/cuda-modules/cudatoolkit/default.nix
-index 234bbf6c76b2..15681c2b31c3 100644
---- a/pkgs/development/cuda-modules/cudatoolkit/default.nix
-+++ b/pkgs/development/cuda-modules/cudatoolkit/default.nix
-@@ -29,7 +29,6 @@
-   patchelf,
-   perl,
-   python3, # FIXME: CUDAToolkit 10 may still need python27
+diff --git a/pkgs/by-name/cj/cjdns/package.nix b/pkgs/by-name/cj/cjdns/package.nix
+index 9b6979ba9a20..45616081a481 100644
+--- a/pkgs/by-name/cj/cjdns/package.nix
++++ b/pkgs/by-name/cj/cjdns/package.nix
+@@ -5,7 +5,7 @@
+   rustPlatform,
+   nodejs,
+   which,
 -  python39,
-   python310,
-   python311,
-   pulseaudio,
-@@ -155,7 +154,6 @@ backendStdenv.mkDerivation rec {
-       # libcrypt.so.1
-       libxcrypt-legacy
-       ncurses6
++  python3,
+   libuv,
+   util-linux,
+   nixosTests,
+@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage rec {
+   nativeBuildInputs =
+     [
+       which
 -      python39
-       python310
-       python311
-     ];
++      python3
+       nodejs
+       pkg-config
+     ]
+@@ -66,11 +66,11 @@ rustPlatform.buildRustPackage rec {
+   passthru.tests.basic = nixosTests.cjdns;
+ 
+   meta = with lib; {
++    broken = true; # outdated, incompatible with supported python versions
+     homepage = "https://github.com/cjdelisle/cjdns";
+     description = "Encrypted networking for regular people";
+     license = licenses.gpl3Plus;
+     maintainers = with maintainers; [ ehmry ];
+     platforms = platforms.linux;
+-    broken = stdenv.hostPlatform.isAarch64;
+   };
+ }

@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sofa: init at 24.12.00
-Date: Wed, 09 Apr 2025 09:44:46 +0000
-Message-ID: <389547.c2789048462@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 11:20:29 +0000
+Message-ID: <389547.c2789348567@nixpkgs.nixlore.dev>
 In-Reply-To: <389547@nixpkgs.nixlore.dev>
 References: <389547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389547#issuecomment-2789048462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389547#issuecomment-2789348567
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

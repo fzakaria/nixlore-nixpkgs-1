@@ -1,15 +1,21 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icinga2: 2.14.3 -> 2.14.5
-Date: Wed, 09 Apr 2025 03:31:17 +0000
-Message-ID: <395718.merged.1744169477@nixpkgs.nixlore.dev>
-In-Reply-To: <395718@nixpkgs.nixlore.dev>
-References: <395718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beetsPackages.extrafiles: move deprecation behind allowAliases
+Date: Wed, 09 Apr 2025 06:19:58 +0000
+Message-ID: <395778.c2788394486@nixpkgs.nixlore.dev>
+In-Reply-To: <395778@nixpkgs.nixlore.dev>
+References: <395778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395718
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395778#issuecomment-2788394486
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3c130ca66f05c42ca1781f9faf274a01015fa600.
+> Because I don't want to get a huge list of warnings when i eval nixpkgs with `allowAliases = false`
+
+I totally understand and sympathize, but I think that this should be solved in a more general manner. See:
+
+- https://github.com/NixOS/nix/issues/10882
+
+And links within.

@@ -1,17 +1,15 @@
-From: "mikroskeem" <mikroskeem@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] capnproto-rust: 0.20.1 -> 0.21.0
-Date: Wed, 09 Apr 2025 11:38:23 +0000
-Message-ID: <397272.r2753166585@nixpkgs.nixlore.dev>
-In-Reply-To: <397272@nixpkgs.nixlore.dev>
-References: <397272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixVersions.nix_2_26: fix self_attribute_name and src hash
+Date: Wed, 09 Apr 2025 11:40:29 +0000
+Message-ID: <397341.merged.1744198829@nixpkgs.nixlore.dev>
+In-Reply-To: <397341@nixpkgs.nixlore.dev>
+References: <397341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397272#pullrequestreview-2753166585
-X-GitHub-Login: mikroskeem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397341
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: mikroskeem <mikroskeem@users.noreply.github.com>
+Merged into master as 32e932d18bd7adeb3ede3966f421864c04dafea7.

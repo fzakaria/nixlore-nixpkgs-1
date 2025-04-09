@@ -1,15 +1,29 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.bezier: init at 2024.6.20
-Date: Wed, 09 Apr 2025 20:39:43 +0000
-Message-ID: <396039.r2754747789@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 20:41:32 +0000
+Message-ID: <396039.c2790951430@nixpkgs.nixlore.dev>
 In-Reply-To: <396039@nixpkgs.nixlore.dev>
 References: <396039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396039#pullrequestreview-2754747789
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396039#issuecomment-2790951430
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There are a couple improvements that can be made (meta, style and testing, some of them nits), but looking generally fine in terms of raw functionality.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396039`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- python312Packages.bezier
+- python312Packages.bezier.dist
+- python313Packages.bezier
+- python313Packages.bezier.dist

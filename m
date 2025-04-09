@@ -1,23 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MPV: does not check for userscripts from `/etc/mpv/scripts/`
-Date: Wed, 09 Apr 2025 23:23:40 +0000
-Message-ID: <397333.c2791182756@nixpkgs.nixlore.dev>
-In-Reply-To: <397333@nixpkgs.nixlore.dev>
-References: <397333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] raycast: 1.94.3 -> 1.95.0
+Date: Wed, 09 Apr 2025 23:24:02 +0000
+Message-ID: <397367.r2754992809@nixpkgs.nixlore.dev>
+In-Reply-To: <397367@nixpkgs.nixlore.dev>
+References: <397367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397333#issuecomment-2791182756
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397367#pullrequestreview-2754992809
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> strace mpv, search for encoding-profiles.conf
+Approved.
 
-In that case, I believe my PR works - but it requires some hacky bits due to how the meson setup-hook works.
-
-```
-newfstatat(AT_FDCWD, "/home/user/.config/mpv/encoding-profiles.conf", 0x7ffe09e148b0, 0) = -1 ENOENT (No such file or directory)
-newfstatat(AT_FDCWD, "/home/user/.mpv/encoding-profiles.conf", 0x7ffe09e148b0, 0) = -1 ENOENT (No such file or directory)
-newfstatat(AT_FDCWD, "/etc/mpv/encoding-profiles.conf", 0x7ffe09e148b0, 0) = -1 ENOENT (No such file or directory)
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

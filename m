@@ -1,54 +1,31 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python39: drop
-Date: Wed, 09 Apr 2025 01:38:36 +0000
-Message-ID: <397258@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python312Packages.cx-freeze: fix build-system substition
+Date: Wed, 09 Apr 2025 01:38:37 +0000
+Message-ID: <397258.patch.c8cfe3d57bb4@nixpkgs.nixlore.dev>
+In-Reply-To: <397258@nixpkgs.nixlore.dev>
+References: <397258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397258
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397258/commits/c8cfe3d57bb40bd3914436e638547620dc237aae
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the end of the road for Python 3.9 in nixpkgs. End of security suport after 2025-10-31, and therefore not suitable for NixOS 25.05.
-
-This breaks
-- cjdns (needs an update, but that wasn't straightforward) @ehmry
-- crossfire-server (still not migrated away from that one parser) @ToxicFrog
-
-Still broken from Python 3.8
-- gcc-arm-embedded (they will never migrate away from 3.8, will they?) @prusnak @prtzl
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/cx-freeze/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397258
-base-commit: 5a98c14dc32c4fa78f1ad83a96cbbc846b4dbcc0
+diff --git a/pkgs/development/python-modules/cx-freeze/default.nix b/pkgs/development/python-modules/cx-freeze/default.nix
+index cf81c2f5a2b5..6dfb7998bc2c 100644
+--- a/pkgs/development/python-modules/cx-freeze/default.nix
++++ b/pkgs/development/python-modules/cx-freeze/default.nix
+@@ -33,7 +33,7 @@ buildPythonPackage rec {
+     sed -i /patchelf/d pyproject.toml
+     # Build system requirements
+     substituteInPlace pyproject.toml \
+-      --replace-fail "setuptools>=70.1,<75" "setuptools"
++      --replace-fail "setuptools>=70.1,<76" "setuptools"
+   '';
+ 
+   build-system = [

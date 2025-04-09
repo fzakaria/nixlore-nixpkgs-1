@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "theobori" <theobori@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird-ui: 0.39.2 -> 0.40.0
-Date: Wed, 09 Apr 2025 15:46:02 +0000
-Message-ID: <397126.merged.1744213562@nixpkgs.nixlore.dev>
-In-Reply-To: <397126@nixpkgs.nixlore.dev>
-References: <397126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supermariowar: 2024-unstable-2025-01-30 -> 2024-unstable-2025-04-03
+Date: Wed, 09 Apr 2025 15:54:35 +0000
+Message-ID: <397190.c2790190795@nixpkgs.nixlore.dev>
+In-Reply-To: <397190@nixpkgs.nixlore.dev>
+References: <397190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397126
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397190#issuecomment-2790190795
+X-GitHub-Login: theobori
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3291b8d488a70d7b57612171c557a64cdac081be.
+@NixOS/nixpkgs-merge-bot merge

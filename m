@@ -1,17 +1,17 @@
-From: "SEIAROTg" <SEIAROTg@users.noreply.github.com>
+From: "haylinmoore" <haylinmoore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] goshs: init at 1.0.2
-Date: Tue, 08 Apr 2025 23:38:11 +0000
-Message-ID: <366872.c2787870967@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 00:02:55 +0000
+Message-ID: <366872.c2787903567@nixpkgs.nixlore.dev>
 In-Reply-To: <366872@nixpkgs.nixlore.dev>
 References: <366872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366872#issuecomment-2787870967
-X-GitHub-Login: SEIAROTg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366872#issuecomment-2787903567
+X-GitHub-Login: haylinmoore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry didn't make much progress as I ended up running most stuff in container. Will finalize in the coming days.
+There is another open PR #396568 for it, so if you don't want to finish it you could probably just close the PR and have the other one continue. 
 
-@haylinmoore @matthiasbeyer do you want to be included in maintainers?
+@ilarvne would make more sense as a maintainer than me, as they are the author of the other PR

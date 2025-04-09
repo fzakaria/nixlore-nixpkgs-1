@@ -1,17 +1,21 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mdformat: 0.7.19 -> 0.7.22 and mdformat-admon: 2.0.6 -> 2.1.1
-Date: Wed, 09 Apr 2025 17:55:01 +0000
-Message-ID: <397406.r2754290562@nixpkgs.nixlore.dev>
-In-Reply-To: <397406@nixpkgs.nixlore.dev>
-References: <397406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openjdk24: init at 24+36
+Date: Wed, 09 Apr 2025 17:55:44 +0000
+Message-ID: <397129.c2790518579@nixpkgs.nixlore.dev>
+In-Reply-To: <397129@nixpkgs.nixlore.dev>
+References: <397129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397406#pullrequestreview-2754290562
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397129#issuecomment-2790518579
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Found the reason the manpages aren't created: (from `openjdk24` logs)
+> checking for pandoc... no, cannot generate full docs
 
-Reviewed-by: r-vdp <r-vdp@users.noreply.github.com>
+Then some 400-odd lines later:
+> Warning: pandoc not found. Not generating man pages
+
+Makes sense. Adding `pandoc` to `nativeBuildInputs` for `openjdk/generic.nix` I suppose.

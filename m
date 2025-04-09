@@ -1,15 +1,29 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_latest: 23.11.0 -> 24.0.0-rc.2
-Date: Tue, 08 Apr 2025 23:46:22 +0000
-Message-ID: <395431.c2787886276@nixpkgs.nixlore.dev>
-In-Reply-To: <395431@nixpkgs.nixlore.dev>
-References: <395431@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.deltalake: 0.20.1 -> 0.25.5
+Date: Wed, 09 Apr 2025 00:45:48 +0000
+Message-ID: <395174.rc2034228168@nixpkgs.nixlore.dev>
+In-Reply-To: <395174.patch.89d00af6f745@nixpkgs.nixlore.dev>
+References: <395174@nixpkgs.nixlore.dev> <395174.patch.89d00af6f745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395431#issuecomment-2787886276
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395174#discussion_r2034228168
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd be fine with landing this with the proper release tag on the 22nd, if they keep their timeline.
+> diff --git a/pkgs/development/python-modules/deltalake/default.nix b/pkgs/development/python-modules/deltalake/default.nix
+> @@ -15,22 +15,23 @@
+> [...]
+>    azure-storage-blob,
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "deltalake";
+> -  version = "0.20.1";
+> +  version = "0.25.5";
+>    format = "pyproject";
+
+```suggestion
+  pyproject = true;
+```

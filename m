@@ -1,28 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: implement autoPatchcilHook
-Date: Tue, 08 Apr 2025 20:53:09 +0000
-Message-ID: <373107.c2787636099@nixpkgs.nixlore.dev>
-In-Reply-To: <373107@nixpkgs.nixlore.dev>
-References: <373107@nixpkgs.nixlore.dev>
+Subject: Re: dia no longer supports creating and opening gzipped .dia files
+Date: Wed, 09 Apr 2025 07:52:22 +0000
+Message-ID: <373513.closed.1744185142@nixpkgs.nixlore.dev>
+In-Reply-To: <373513@nixpkgs.nixlore.dev>
+References: <373513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#issuecomment-2787636099
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/373513
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 373107`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- autoPatchcilHook (dotnetCorePackages.autoPatchcilHook)
-- nixpkgs-manual
-- patchcil
+Closed.

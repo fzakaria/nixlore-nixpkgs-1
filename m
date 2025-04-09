@@ -1,38 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tbox: 1.7.6 -> 1.7.7
-Date: Wed, 09 Apr 2025 12:55:31 +0000
-Message-ID: <397368.patch.bee2c4a789c2@nixpkgs.nixlore.dev>
-In-Reply-To: <397368@nixpkgs.nixlore.dev>
-References: <397368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.natqe.reload: init at 0.0.7
+Date: Wed, 09 Apr 2025 12:56:53 +0000
+Message-ID: <397366.c2789616033@nixpkgs.nixlore.dev>
+In-Reply-To: <397366@nixpkgs.nixlore.dev>
+References: <397366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397368/commits/bee2c4a789c244d00f7d7bd71c15c2cb3afb44f3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397366#issuecomment-2789616033
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tb/tbox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tb/tbox/package.nix b/pkgs/by-name/tb/tbox/package.nix
-index 54ee57c0b5a0..992e8d95bc72 100644
---- a/pkgs/by-name/tb/tbox/package.nix
-+++ b/pkgs/by-name/tb/tbox/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "tbox";
--  version = "1.7.6";
-+  version = "1.7.7";
- 
-   src = fetchFromGitHub {
-     owner = "tboox";
-     repo = "tbox";
-     rev = "v${version}";
--    hash = "sha256-cwpZ7F8WzT/46HrckHe0Aug2mxirCkNA68aCxg/FcsE=";
-+    hash = "sha256-piPfPg3NAvP2zhWgtPlNvlAHoqIU77TE/kd1B/6GIuc=";
-   };
- 
-   configureFlags = [
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 397366`
+
+Logs: https://github.com/TheRobot2105/nixpkgs-review-gha/actions/runs/14357571902
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.natqe.reload
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.natqe.reload
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.natqe.reload
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vscode-extensions.natqe.reload

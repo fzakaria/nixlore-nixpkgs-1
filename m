@@ -1,27 +1,28 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] lib/types: add `record` (simplified submodule)
-Date: Wed, 09 Apr 2025 12:12:32 +0000
-Message-ID: <334680.rc2035235943@nixpkgs.nixlore.dev>
-In-Reply-To: <334680.patch.4432827b76e5@nixpkgs.nixlore.dev>
-References: <334680@nixpkgs.nixlore.dev> <334680.patch.4432827b76e5@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 12:17:12 +0000
+Message-ID: <334680.rc2035243371@nixpkgs.nixlore.dev>
+In-Reply-To: <334680.patch.598fdec54962@nixpkgs.nixlore.dev>
+References: <334680@nixpkgs.nixlore.dev> <334680.patch.598fdec54962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#discussion_r2035235943
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#discussion_r2035243371
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/types/record.nix b/lib/types/record.nix
-> @@ -0,0 +1,116 @@
-> [...]
-> +  inherit (lib.strings)
-> +    escapeNixIdentifier
-> +    ;
+> diff --git a/nixos/doc/manual/development/freeform-modules.section.md b/nixos/doc/manual/development/freeform-modules.section.md
+> @@ -12,6 +14,43 @@ into the resulting `config` set. Since this feature nullifies name
+>  checking for entire option trees, it is only recommended for use in
+>  submodules.
+> 
 > +
-> +  record =
-> +    {
-> +      fields ? { },
-> +      freeformType ? null,
+> +
+> +Freeform records can also be used to achieve the same thing, and may be
+> +preferred in many scenarios due to their improved performance when
+> +compared to submodules and also the ability to declare "optional" fields.
 
-The freeform type applies at the root of a submodule / configuration, whereas this one applies to individual field values; not the attribute set containing them. I think that's a significant difference that should be reflected in the name. I think it was `wildcardType`.
+```suggestion
+A similar result can be achieved with `types.record` with a `wildcardType`. Whereas `submodule` is designed to host logic inside of it, `record` is just a data container, and that lets it implement optional fields.
+```

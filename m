@@ -1,46 +1,32 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.moto: disable a flaky test
-Date: Wed, 09 Apr 2025 04:08:04 +0000
-Message-ID: <397274.patch.d3d2d10d1167@nixpkgs.nixlore.dev>
-In-Reply-To: <397274@nixpkgs.nixlore.dev>
-References: <397274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages: substitue /usr/share with /run/current-system/sw/share
+Date: Wed, 09 Apr 2025 04:09:45 +0000
+Message-ID: <397209.rc2034406029@nixpkgs.nixlore.dev>
+In-Reply-To: <397209.rc2034368521@nixpkgs.nixlore.dev>
+References: <397209@nixpkgs.nixlore.dev> <397209.rc2034368521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397274/commits/d3d2d10d1167e4708b8b2307c3eda73016fb151f
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397209#discussion_r2034406029
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The test_start_and_fire_timer_decision test case:
+> diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
+> @@ -20,6 +21,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-4b4laUXTnAbdngLVh8/dD144m9QrGReSEjRZoNR6Iks=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace config/src/lib.rs data/v1/all src/wallpaper.rs \
+> +      --replace-fail '/usr/share' '/run/current-system/sw/share'
 
-- creates a threading.Timer() to fire after 1 second and produce an event;
-- sleeps for 1.1 seconds;
-- checks that the event happened.
+The [`cosmic-wallpapers`](https://github.com/pop-os/cosmic-wallpapers/blob/master/original/orion_nebula_nasa_heic0601a.jpg) package provides it.
 
-Expecting that threading.Timer() will precisely honor the passed
-interval *and* that the machine will be able to complete the scheduled
-handler in just 0.1 seconds is not realistic. The test is flaky by
-design.
+> This will not work with non NixOS distros at all, I hope we will find a different solution.
 
-Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
----
- pkgs/development/python-modules/moto/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Good catch, I've been too involved in making it work on NixOS that I forgot `/run/current-system` doesn't exist for non-NixOS distributions. I'll see what I can do.
 
-diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
-index 366004b12cdb..ec8898371c8f 100644
---- a/pkgs/development/python-modules/moto/default.nix
-+++ b/pkgs/development/python-modules/moto/default.nix
-@@ -354,6 +354,11 @@ buildPythonPackage rec {
- 
-     # Requires newer botocore version
-     "test_dynamodb_with_account_id_routing"
-+
-+    # Assumes too much about threading.Timer() behavior (that it honors the
-+    # timeout precisely and that the thread handler will complete in just 0.1s
-+    # from the requested timeout)
-+    "test_start_and_fire_timer_decision"
-   ];
- 
-   disabledTestPaths = [
+For example, it's better to substitute `/usr` with `${pkgs.cosmic-wallpapers}` for the default wallpaper. But I'm not sure if there's really a solution for other paths that COSMIC performs a "lookup" for.
+
+Maybe those are better patched upstream? I'm not sure.

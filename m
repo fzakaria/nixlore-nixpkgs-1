@@ -1,59 +1,28 @@
-From: "Felix Kimmel" <felix.kimmel@web.de>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.huacnlee.autocorrect: init at 2.6.4
-Date: Wed, 09 Apr 2025 18:45:09 +0000
-Message-ID: <397438.patch.35949250088e@nixpkgs.nixlore.dev>
-In-Reply-To: <397438@nixpkgs.nixlore.dev>
-References: <397438@nixpkgs.nixlore.dev>
+Subject: Re: chromium/ungoogled-chromium: audio broken on 135.0.7049.52
+Date: Wed, 09 Apr 2025 18:46:26 +0000
+Message-ID: <397261.c2790636930@nixpkgs.nixlore.dev>
+In-Reply-To: <397261@nixpkgs.nixlore.dev>
+References: <397261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397438/commits/35949250088ef24fc4b707136744a1e46bbfd215
-X-GitHub-Login: TheRobot2105
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397261#issuecomment-2790636930
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/vscode/extensions/default.nix     |  2 ++
- .../huacnlee.autocorrect/default.nix          | 20 +++++++++++++++++++
- 2 files changed, 22 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/huacnlee.autocorrect/default.nix
+First of all, could you post the output of `nix-info --markdown`, that would make reproducing the bug much easier I think.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index c69f748211bb..56963fea4a46 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2429,6 +2429,8 @@ let
-         };
-       };
- 
-+      huacnlee.autocorrect = callPackage ./huacnlee.autocorrect { };
-+
-       humao.rest-client = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           publisher = "humao";
-diff --git a/pkgs/applications/editors/vscode/extensions/huacnlee.autocorrect/default.nix b/pkgs/applications/editors/vscode/extensions/huacnlee.autocorrect/default.nix
-new file mode 100644
-index 000000000000..30f347892bf8
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/huacnlee.autocorrect/default.nix
-@@ -0,0 +1,20 @@
-+{
-+  lib,
-+  vscode-utils,
-+}:
-+vscode-utils.buildVscodeMarketplaceExtension {
-+  mktplcRef = {
-+    name = "autocorrect";
-+    publisher = "huacnlee";
-+    version = "2.6.4";
-+    hash = "sha256-1cN36FnslttmH66J4Xah1KohM2nEQckNUXHZD+ps2uY=";
-+  };
-+
-+  meta = {
-+    description = "AutoCorrect is a linter and formatter to help you to improve copywriting, correct spaces, words, and punctuations between CJK (Chinese, Japanese, Korean).";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=huacnlee.autocorrect";
-+    homepage = "https://github.com/huacnlee/autocorrect";
-+    license = lib.licenses.mit;
-+    maintainers = [ lib.maintainers.therobot2105 ];
-+  };
-+}
+Are you on nixos? If so, then you are on a version of nixpkgs which isn't even in nixpkgs-unstable or stable yet:
+
+- Your nixpkgs revision corresponds to PR number 396199 (intentionally not pinging as it's irrelevant)
+- On the [nixpkgs pr tracker](https://nixpk.gs/pr-tracker.html?pr=396199) this revision isn't in NixOS yet
+
+If you are on NixOS, please downgrade to a channel/flake input which is on one of the release branches (`nixos-24.11`, `nixos-unstable`, etc.).
+
+If you are not on NixOS, it might be a hardware acceleration problem (I don't know what magic youtube is using to play back their videos nowadays but can't hurt to try). Try using [nixGL](https://github.com/nix-community/nixGL).
+
+This might be an upstream issue; there's already a new version merged in nixpkgs: #397185 and #397325 (google-chrome). You could try those.
+
+The revision which updated chromium to `135.0.7049.52` is #395276. Hence @emilylange I guess. But @eclairevoyant could you try finding the last known good version? You could for example run `nix run github:nixos/nixpkgs/62d611a22b0236ff198570e8959a102909321a27#chromium` (that revision is the parent of 395276, see [the history](https://github.com/NixOS/nixpkgs/commits/master/pkgs/applications/networking/browsers/chromium))

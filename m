@@ -1,20 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpm2-pkcs11: fix fapi configure option; init tpm2-pkcs11-{fapi,esapi}
-Date: Wed, 09 Apr 2025 07:55:13 +0000
-Message-ID: <396751.c2788690950@nixpkgs.nixlore.dev>
-In-Reply-To: <396751@nixpkgs.nixlore.dev>
-References: <396751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixVersions.latest: 2.26 -> 2.28
+Date: Wed, 09 Apr 2025 10:40:56 +0000
+Message-ID: <396773.c2789228840@nixpkgs.nixlore.dev>
+In-Reply-To: <396773@nixpkgs.nixlore.dev>
+References: <396773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396751#issuecomment-2788690950
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396773#issuecomment-2789228840
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing:
-
-- `nix-build -A tpm2-pkcs11`
-- `nix-build -A tpm2-pkcs11.tests`
-
-@ofborg build tpm2-pkcs11 tpm2-pkcs11.tests
+This seems to be a problem with the new monolithic packaging introduced in https://github.com/NixOS/nixpkgs/pull/393509.
+For contrast, `nix-build -A nixVersions.git --argstr crossSystem aarch64-linux` works.
+It seems that the test-related subprojects are attempted to be built, which they shouldn't.

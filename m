@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Sunshine won't work with Cuda
-Date: Tue, 08 Apr 2025 22:14:27 +0000
-Message-ID: <305891.c2787774919@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 02:36:48 +0000
+Message-ID: <305891.c2788136818@nixpkgs.nixlore.dev>
 In-Reply-To: <305891@nixpkgs.nixlore.dev>
 References: <305891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305891#issuecomment-2787774919
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305891#issuecomment-2788136818
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@zmitchell consider adding sunshine to `pkgs/top-level/release-cuda.nix`
+@zmitchell @SomeoneSerge opened #397266 for this

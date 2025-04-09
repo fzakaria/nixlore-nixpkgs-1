@@ -1,47 +1,129 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitmoji-cli: 9.0.0 -> 9.6.0, modernize
-Date: Wed, 09 Apr 2025 11:26:42 +0000
-Message-ID: <397340@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitmoji-cli: 9.0.0 -> 9.6.0, modernize
+Date: Wed, 09 Apr 2025 11:26:43 +0000
+Message-ID: <397340.patch.ac34ebbf149e@nixpkgs.nixlore.dev>
+In-Reply-To: <397340@nixpkgs.nixlore.dev>
+References: <397340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397340/commits/ac34ebbf149ec51387ea69eea6b9d8e2a1b29e7f
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve updated the package from `9.0.0` to `9.5.0` and modernized the expression to use Yarn hooks. Since the package hasn’t been actively maintained for over a year, I’ve added myself to the maintainers.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/gitmoji-cli/package.nix | 74 ++++++++-----------------
+ 1 file changed, 23 insertions(+), 51 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397340
-base-commit: 6511275622549510821d151c94ce1b863d6ff5d1
+diff --git a/pkgs/by-name/gi/gitmoji-cli/package.nix b/pkgs/by-name/gi/gitmoji-cli/package.nix
+index d46464012331..96291cf3d626 100644
+--- a/pkgs/by-name/gi/gitmoji-cli/package.nix
++++ b/pkgs/by-name/gi/gitmoji-cli/package.nix
+@@ -1,83 +1,55 @@
+ {
+   lib,
+-  stdenv,
++  stdenvNoCC,
+   fetchFromGitHub,
+   fetchYarnDeps,
+-  makeWrapper,
++  yarnConfigHook,
++  yarnBuildHook,
++  yarnInstallHook,
+   nodejs,
+-  fixup-yarn-lock,
+-  yarn,
+-  testers,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+-stdenv.mkDerivation (finalAttrs: {
++stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "gitmoji-cli";
+-  version = "9.0.0";
++  version = "9.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "carloscuesta";
+     repo = "gitmoji-cli";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-cIc0AaP1AwhoVJLnonC9qvDWNZW4L6/jsQ3Q6z5VXI0=";
++    hash = "sha256-LhqwC7F0745KFzGHw9WUkPYxhIkFEmCPTxS1fuZKVHQ=";
+   };
+ 
+   offlineCache = fetchYarnDeps {
+     yarnLock = "${finalAttrs.src}/yarn.lock";
+-    hash = "sha256-HXMRCTiUti/GZ1dzd+XbFOao3+QLC1t7H0TT9MS5lz4=";
++    hash = "sha256-/O+UMOYn3dBgy2uBBCeg4vHzC+fXA+7fj7Xk03miZSA=";
+   };
+ 
+   nativeBuildInputs = [
+-    makeWrapper
++    yarnConfigHook
++    yarnBuildHook
++    yarnInstallHook
++    # Needed for executing package.json scripts
+     nodejs
+-    fixup-yarn-lock
+-    yarn
+   ];
+ 
+-  configurePhase = ''
+-    runHook preConfigure
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/gitmoji";
+ 
+-    export HOME=$(mktemp -d)
+-    yarn config --offline set yarn-offline-mirror $offlineCache
+-    fixup-yarn-lock yarn.lock
+-    yarn --offline --frozen-lockfile --ignore-platform --ignore-scripts --no-progress --non-interactive install
+-    patchShebangs node_modules
+-
+-    runHook postConfigure
+-  '';
+-
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    yarn --offline build
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    yarn --offline --production install
+-
+-    mkdir -p "$out/lib/node_modules/gitmoji-cli"
+-    cp -r lib node_modules package.json "$out/lib/node_modules/gitmoji-cli"
+-
+-    makeWrapper "${nodejs}/bin/node" "$out/bin/gitmoji" \
+-      --add-flags "$out/lib/node_modules/gitmoji-cli/lib/cli.js"
+-
+-    runHook postInstall
+-  '';
+-
+-  passthru.tests = {
+-    version = testers.testVersion {
+-      package = finalAttrs.finalPackage;
+-    };
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Gitmoji client for using emojis on commit messages";
+     homepage = "https://github.com/carloscuesta/gitmoji-cli";
++    changelog = "https://github.com/carloscuesta/gitmoji-cli/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.mit;
+     mainProgram = "gitmoji";
+-    maintainers = with lib.maintainers; [ nequissimus ];
++    maintainers = with lib.maintainers; [
++      nequissimus
++      yzx9
++    ];
+   };
+ })

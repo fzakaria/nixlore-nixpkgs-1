@@ -1,49 +1,44 @@
-From: "chadac" <chadac@users.noreply.github.com>
+From: "Chad Crawford" <chad@cacrawford.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] omnicli: init at 2025.4.0
-Date: Wed, 09 Apr 2025 17:20:24 +0000
-Message-ID: <397421@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add chadac
+Date: Wed, 09 Apr 2025 17:20:25 +0000
+Message-ID: <397421.patch.f819e6067edd@nixpkgs.nixlore.dev>
+In-Reply-To: <397421@nixpkgs.nixlore.dev>
+References: <397421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397421/commits/f819e6067edd9aba8044611df2620bbe6c37318a
 X-GitHub-Login: chadac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-omnicli is a repository manager/tool manager to help make sharing commands across many projects consistent, as well as providing fast shims for setting up dev environments (including Nix!).
-
-https://omnicli.dev/
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397421
-base-commit: 5d4016b5029e6eb5960fc69a89ffb666093c47b1
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index b0bfbd6571ca..83737a8a5723 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -4152,6 +4152,21 @@
+     githubId = 40013212;
+     name = "Han Jeongjun";
+   };
++  chadac = {
++    email = "chad@cacrawford.org";
++    matrix = "@chadac:matrix.org";
++    github = "chadac";
++    githubId = 5606757;
++    name = "Chad Crawford";
++    keys = [
++      {
++        fingerprint = "8BEC 8219 4053 C4D4 D3C4  00BC 91C7 9F35 36BA AA53";
++      }
++      {
++        fingerprint = "A98C B10C F2C7 5DCE 3FF5  E19F 728D B65C 0159 25A8";
++      }
++    ];
++  };
+   chaduffy = {
+     email = "charles@dyfis.net";
+     github = "charles-dyfis-net";

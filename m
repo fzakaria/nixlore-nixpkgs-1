@@ -1,19 +1,27 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maturin: Sorts RECORD file in wheel archives to make them deterministic
-Date: Wed, 09 Apr 2025 10:28:30 +0000
-Message-ID: <397290.c2789198427@nixpkgs.nixlore.dev>
-In-Reply-To: <397290@nixpkgs.nixlore.dev>
-References: <397290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-chrome: 135.0.7049.52 -> 135.0.7049.84
+Date: Wed, 09 Apr 2025 10:31:49 +0000
+Message-ID: <397325.c2789206733@nixpkgs.nixlore.dev>
+In-Reply-To: <397325@nixpkgs.nixlore.dev>
+References: <397325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397290#issuecomment-2789198427
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397325#issuecomment-2789206733
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As you say in [#384708 (comment)](https://github.com/NixOS/nixpkgs/issues/384708#issuecomment-2788328726) it's a dilemma whether we should apply this fix 'surgically' to packages that are known to be affected, or to the 'global' `setuptools` package.
-> 
-> I think applying it 'surgically' in nixpkgs while discussing it for 'global' inclusion upstream might be a reasonable start.
+## `nixpkgs-review` result
 
-Thanks! That sounds like a good approach to me—Would you like me open an upstream issue or PR to start the conversation?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397325`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- google-chrome
+- netflix

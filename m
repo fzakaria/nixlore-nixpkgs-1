@@ -1,44 +1,41 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] apple-sdk: add hack for C++ issues on `x86_64-darwin`
-Date: Wed, 09 Apr 2025 15:05:26 +0000
-Message-ID: <397398.patch.04b49f4e8d44@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] opencv4: revert Darwin SDK workaround
+Date: Wed, 09 Apr 2025 15:05:27 +0000
+Message-ID: <397398.patch.9e75b2565365@nixpkgs.nixlore.dev>
 In-Reply-To: <397398@nixpkgs.nixlore.dev>
 References: <397398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397398/commits/04b49f4e8d44ccd9f13b58ac4c31f8af4c28d4a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397398/commits/9e75b2565365cccc93a1b5512ed2d16d1765ac19
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ap/apple-sdk/common/process-stubs.nix        | 16 ++++++++++++++++
- 1 file changed, 16 insertions(+)
+No longer necessary.
 
-diff --git a/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix b/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
-index 1720d9f27cd7..0f87f9c326bd 100644
---- a/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
-+++ b/pkgs/by-name/ap/apple-sdk/common/process-stubs.nix
-@@ -38,5 +38,21 @@ self: super: {
-         llvm-readtapi --filetype=tbd-v4 usr/lib/$libSystem~ -o usr/lib/$libSystem
-         rm usr/lib/$libSystem~
-       done
-+
-+      # Strip weak C++ symbols to work around `libc++` leakage in system
-+      # frameworks for now. These are only present on `x86_64-darwin`, so
-+      # it should hopefully be harmless.
-+      #
-+      # TODO FIXME: This is kind of horrible.
-+      while read -r -d "" stub; do
-+        printf 'Stripping weak C++ symbols from %s\n' "$stub"
-+        llvm-readtapi --filetype=tbd-v5 "$stub" \
-+        | jq '
-+          (.main_library, .libraries[]?).exported_symbols[]?.data.weak[]? |=
-+            select(startswith("__Z") | not)
-+        ' > $stub~
-+        llvm-readtapi --filetype=tbd-v4 $stub~ -o $stub
-+        rm $stub~
-+      done < <(find . -name '*.tbd' -print0)
-     '';
- }
+This partially reverts commit 12f58047cd1036b2fc4b94152de467810bd07f41.
+---
+ pkgs/development/libraries/opencv/4.x.nix | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
+index 0b57a0bbf336..04e49c7fdcd4 100644
+--- a/pkgs/development/libraries/opencv/4.x.nix
++++ b/pkgs/development/libraries/opencv/4.x.nix
+@@ -88,7 +88,6 @@
+   enabledModules ? [ ],
+ 
+   bzip2,
+-  apple-sdk_14, # earlier SDKs cause linking issues on x86_64
+   callPackage,
+ }@inputs:
+ 
+@@ -417,7 +416,6 @@ effectiveStdenv.mkDerivation {
+     ]
+     ++ optionals effectiveStdenv.hostPlatform.isDarwin [
+       bzip2
+-      apple-sdk_14
+     ]
+     ++ optionals enableDocs [
+       doxygen

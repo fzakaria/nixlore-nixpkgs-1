@@ -1,46 +1,45 @@
 From: "Jordan Williams" <jordan@jwillikers.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] calibre: add image optimization programs
-Date: Wed, 09 Apr 2025 23:33:45 +0000
-Message-ID: <397524.patch.ebf778ee41da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] calibre: format
+Date: Wed, 09 Apr 2025 23:33:46 +0000
+Message-ID: <397524.patch.034f65fd3f11@nixpkgs.nixlore.dev>
 In-Reply-To: <397524@nixpkgs.nixlore.dev>
 References: <397524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397524/commits/ebf778ee41da904187881175d682e14c79e579cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397524/commits/034f65fd3f1182f6a939ce99abaea2428a3a8c4e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6c19ad4943c241225876a15cf343af6d69f27fec)
+(cherry picked from commit a33355bee72d40afb90140fecf75ed6aff1939fe)
 ---
- pkgs/by-name/ca/calibre/package.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/ca/calibre/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-index 09ca09b319ca..3b6a79d86fdb 100644
+index 3b6a79d86fdb..4f473cafa838 100644
 --- a/pkgs/by-name/ca/calibre/package.nix
 +++ b/pkgs/by-name/ca/calibre/package.nix
-@@ -16,6 +16,8 @@
-   libstemmer,
-   libuchardet,
-   libusb1,
-+  libwebp,
-+  optipng,
-   piper-tts,
-   pkg-config,
-   podofo,
-@@ -190,6 +192,13 @@ stdenv.mkDerivation (finalAttrs: {
-         wrapProgram $program \
-           ''${qtWrapperArgs[@]} \
-           ''${gappsWrapperArgs[@]} \
-+          --prefix PATH : ${
-+            lib.makeBinPath [
-+              libjpeg
-+              libwebp
-+              optipng
-+            ]
-+          } \
-           ${if popplerSupport then popplerArgs else ""}
-       done
-     '';
+@@ -98,7 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
+       ps:
+       with ps;
+       [
+-        (apsw.overrideAttrs (oldAttrs: {
++        (apsw.overrideAttrs (_oldAttrs: {
+           setupPyBuildFlags = [ "--enable=load_extension" ];
+         }))
+         beautifulsoup4
+@@ -138,10 +138,10 @@ stdenv.mkDerivation (finalAttrs: {
+             # does not support by simply omitting qtwebengine.
+             pyqt6-webengine
+           ]
+-      ++ lib.optional (unrarSupport) unrardll
++      ++ lib.optional unrarSupport unrardll
+     ))
+     xdg-utils
+-  ] ++ lib.optional (speechSupport) speechd-minimal;
++  ] ++ lib.optional speechSupport speechd-minimal;
+ 
+   installPhase = ''
+     runHook preInstall

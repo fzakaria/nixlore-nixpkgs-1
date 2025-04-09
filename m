@@ -1,24 +1,27 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox-beta-unwrapped: 137.0b6 -> 138.0b4
-Date: Wed, 09 Apr 2025 15:41:58 +0000
-Message-ID: <397186.c2790157435@nixpkgs.nixlore.dev>
-In-Reply-To: <397186@nixpkgs.nixlore.dev>
-References: <397186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nixos/whoami: init module
+Date: Wed, 09 Apr 2025 15:45:56 +0000
+Message-ID: <397396.rc2035656908@nixpkgs.nixlore.dev>
+In-Reply-To: <397396.rc2035625207@nixpkgs.nixlore.dev>
+References: <397396@nixpkgs.nixlore.dev> <397396.rc2035625207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397186#issuecomment-2790157435
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397396#discussion_r2035656908
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/web-apps/whoami.nix b/nixos/modules/services/web-apps/whoami.nix
+> @@ -0,0 +1,90 @@
+> [...]
+> +    enable = lib.mkEnableOption "whoami";
+> +
+> +    package = lib.mkPackageOption pkgs "whoami" { };
+> +
+> +    port = lib.mkOption {
+> +      type = lib.types.port;
+> +      description = "The port whoami should listen on.";
+> +      default = 8000;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-397186-to-release-24.11 origin/release-24.11
-cd .worktree/backport-397186-to-release-24.11
-git switch --create backport-397186-to-release-24.11
-git cherry-pick -x 57ffc96875f6ec4fd6b3a4cf212b87ae9ece1800
-```
+Listening on port 80 would require more privileges and I guess in most cases a reverse proxy like nginx is already using that. Of course we could just remove this default and force the user to specify a port, but I think most services do have a default port, so I just picked 8000 here.

@@ -1,21 +1,26 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ansible-builder: Add missing dependency packaging
-Date: Wed, 09 Apr 2025 17:27:12 +0000
-Message-ID: <396745.rc2035818742@nixpkgs.nixlore.dev>
-In-Reply-To: <396745.patch.c7bba63404ba@nixpkgs.nixlore.dev>
-References: <396745@nixpkgs.nixlore.dev> <396745.patch.c7bba63404ba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.03.26.08.10.stable_02 -> 0.2025.04.02.08.11.stable_03
+Date: Wed, 09 Apr 2025 17:45:27 +0000
+Message-ID: <396577.c2790496262@nixpkgs.nixlore.dev>
+In-Reply-To: <396577@nixpkgs.nixlore.dev>
+References: <396577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396745#discussion_r2035818742
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396577#issuecomment-2790496262
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ansible-builder/default.nix b/pkgs/development/python-modules/ansible-builder/default.nix
-> @@ -40,6 +41,7 @@ buildPythonPackage rec {
->      jsonschema
+## `nixpkgs-review` result
 
-Is bindep missing, too?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-https://github.com/ansible/ansible-builder/blob/a1e99e80cd2dafc9b0475533d47f2e1456da2cb7/setup.cfg#L40
+Command: `nixpkgs-review pr 396577`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- warp-terminal

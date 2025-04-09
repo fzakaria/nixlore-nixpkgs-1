@@ -1,43 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "johnrust1234" <johnrust1234@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-modules: 0.22.1 -> 0.23.1
-Date: Wed, 09 Apr 2025 01:01:26 +0000
-Message-ID: <397251.patch.91d188b3b5ff@nixpkgs.nixlore.dev>
-In-Reply-To: <397251@nixpkgs.nixlore.dev>
-References: <397251@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_cake-wallet_0_=E2=86=92_1?=
+Date: Wed, 09 Apr 2025 01:16:30 +0000
+Message-ID: <397252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397251/commits/91d188b3b5ffb191002cf8a988af8cf4c80df8a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397252
+X-GitHub-Login: johnrust1234
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cargo-modules/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ca/cargo-modules/package.nix b/pkgs/by-name/ca/cargo-modules/package.nix
-index e8143842e547..5266d163df71 100644
---- a/pkgs/by-name/ca/cargo-modules/package.nix
-+++ b/pkgs/by-name/ca/cargo-modules/package.nix
-@@ -6,17 +6,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-modules";
--  version = "0.22.1";
-+  version = "0.23.1";
- 
-   src = fetchFromGitHub {
-     owner = "regexident";
-     repo = "cargo-modules";
-     tag = "v${version}";
--    hash = "sha256-TlnuEurPCcQb3CXr1ffmDv3WQxSZ27qG9erLyHgF7nk=";
-+    hash = "sha256-L5goyuYn7qRVCgbOGRlSJA0B01MuOzIw9Lx5G/TanXs=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-42nhyEAC9KKD3of0BBTYoVpFYx/+oXS7Ro1Hzxgvr+E=";
-+  cargoHash = "sha256-txuTNuW6dJNnnLk9o5z4Pa42bJaAa9jB/ms8au+3Muc=";
- 
-   checkFlags = [
-     "--skip=cfg_test::with_tests::smoke"
+Please select a version.
+
+### Package name
+
+cake-wallet
+
+### Upstream version
+
+1
+
+### Nixpkgs version
+
+0
+
+### Changelog
+
+😢😢😢
+
+### Notify maintainers
+
+https://github.com/NixOS/nixpkgs/issues/373488#issue-2784401129
+can we package this please 😢
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/397252

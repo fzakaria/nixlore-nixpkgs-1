@@ -1,101 +1,45 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos/whoami: init module
-Date: Wed, 09 Apr 2025 15:04:05 +0000
-Message-ID: <397396.c2790046609@nixpkgs.nixlore.dev>
-In-Reply-To: <397396@nixpkgs.nixlore.dev>
-References: <397396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] apple-sdk: add hack for C++ issues on `x86_64-darwin`
+Date: Wed, 09 Apr 2025 15:05:24 +0000
+Message-ID: <397398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397396#issuecomment-2790046609
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397398
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 397396`
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14360354004
-
-Download packages from cache:
-
-- `x86_64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-397396-x86_64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/i2psk938lsp426fsg9ha0dah82z21nch-whoami-1.11.0
-```
-- `aarch64-linux`
-```shell
-nix-store -r --add-root nixpkgs-pr-397396-aarch64-linux \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/bni149mhr1v0h5a1k5wmzs2qqdfixjgg-whoami-1.11.0
-```
-- `x86_64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-397396-x86_64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/fpzpsiaickq3fypiapynvfa6yw7gjx0k-whoami-1.11.0
-```
-- `aarch64-darwin`
-```shell
-nix-store -r --add-root nixpkgs-pr-397396-aarch64-darwin \
-  --option binary-caches 'https://cache.nixos.org/ https://attic.defelo.de/nixpkgs' \
-  --option trusted-public-keys '
-  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
-  nixpkgs:xeaAWa3crK09hMmFiygBeRmLq3hUjUShgaAwYVUEtw0=
-  ' \
-  /nix/store/vkqb030a4hf8xgk18pp49l01kk6z2cib-whoami-1.11.0
-```
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- whoami
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-linux`
 
-  :fast_forward: 2 packages blacklisted:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- whoami
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- whoami
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- whoami
+GitHub: https://github.com/NixOS/nixpkgs/pull/397398
+base-commit: dd36c9b0d78d93390cdaf155b85bb56ebd460fad

@@ -1,39 +1,37 @@
 From: "Merleur l'enchantin" <le.neko@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] bitwig-studio: fix ALSA driver model
-Date: Wed, 09 Apr 2025 20:57:21 +0000
-Message-ID: <397486.patch.7fdd2d0873e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] bitwig-studio: 5.3.2 -> 5.3.5
+Date: Wed, 09 Apr 2025 20:57:22 +0000
+Message-ID: <397486.patch.3dc06198d99e@nixpkgs.nixlore.dev>
 In-Reply-To: <397486@nixpkgs.nixlore.dev>
 References: <397486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397486/commits/7fdd2d0873e750e040ac8b04c0c8032b80b8a5a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397486/commits/3dc06198d99e1bfab336f59f2bebbe737554b677
 X-GitHub-Login: leNEKO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add a missing libudev dependency
 ---
- pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-index 502ddbf06b77..a66f916a9667 100644
+index a66f916a9667..38f8f1cac98c 100644
 --- a/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
 +++ b/pkgs/applications/audio/bitwig-studio/bitwig-studio5.nix
-@@ -16,6 +16,7 @@
-   libjack2,
-   libjpeg,
-   libnghttp2,
-+  libudev-zero,
-   libxkbcommon,
-   makeWrapper,
-   pango,
-@@ -66,6 +67,7 @@ stdenv.mkDerivation rec {
-     xorg.libX11
-     xorg.libXtst
-     libxkbcommon
-+    libudev-zero
-     pango
-     pipewire
-     (lib.getLib stdenv.cc.cc)
+@@ -31,12 +31,12 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "bitwig-studio-unwrapped";
+-  version = "5.3.2";
++  version = "5.3.5";
+ 
+   src = fetchurl {
+     name = "bitwig-studio-${version}.deb";
+     url = "https://www.bitwig.com/dl/Bitwig%20Studio/${version}/installer_linux/";
+-    hash = "sha256-QKt/myqmoVVffNwkfGcAoknAiZu3D+s7d2lJgtWpvk4=";
++    hash = "sha256-dfEWOQTZVMUb6v+u2wQlFgTXupokFTjWgKKA6W/Rrzc=";
+   };
+ 
+   nativeBuildInputs = [

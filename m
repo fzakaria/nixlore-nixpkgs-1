@@ -1,15 +1,15 @@
-From: "fangpenlin" <fangpenlin@users.noreply.github.com>
+From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloud-provider-aws: init at 1.28.11
-Date: Tue, 25 Feb 2025 04:35:10 +0000
-Message-ID: <273001.c2680459528@nixpkgs.nixlore.dev>
-In-Reply-To: <273001@nixpkgs.nixlore.dev>
-References: <273001@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vscode-extensions.huacnlee.autocorrect
+Date: Wed, 09 Apr 2025 18:37:40 +0000
+Message-ID: <272611.reopened.1744223860@nixpkgs.nixlore.dev>
+In-Reply-To: <272611@nixpkgs.nixlore.dev>
+References: <272611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273001#issuecomment-2680459528
-X-GitHub-Login: fangpenlin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272611
+X-GitHub-Login: TheRobot2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ethancedwards8 all feedbacks addressed. please have a look again
+Reopened.

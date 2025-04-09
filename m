@@ -1,17 +1,27 @@
-From: "obadz" <obadz@users.noreply.github.com>
+From: "tmssngr" <tmssngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ecryptfs-helper: remove package
-Date: Wed, 09 Apr 2025 03:19:25 +0000
-Message-ID: <389968.r2751934626@nixpkgs.nixlore.dev>
-In-Reply-To: <389968@nixpkgs.nixlore.dev>
-References: <389968@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartsynchronize: init at 4.6.0
+Date: Wed, 09 Apr 2025 07:40:38 +0000
+Message-ID: <390039.rc2034695101@nixpkgs.nixlore.dev>
+In-Reply-To: <390039.rc2032717057@nixpkgs.nixlore.dev>
+References: <390039@nixpkgs.nixlore.dev> <390039.rc2032717057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389968#pullrequestreview-2751934626
-X-GitHub-Login: obadz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#discussion_r2034695101
+X-GitHub-Login: tmssngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/sm/smartsynchronize/package.nix b/pkgs/by-name/sm/smartsynchronize/package.nix
+> @@ -0,0 +1,107 @@
+> [...]
+> +    description = "File Manager, File/Directory Compare";
+> +    longDescription = ''
+> +      SmartSynchronize is a dual-pane, keyboard-centric, multi-platform file manager.
+> +      It also is known for its file compare, directory compare and file merge.
+> +      SmartSynchronize is free to use for active Open Source developers and users from academic institutions.
+> +    '';
+> +    homepage = "https://www.syntevo.com/smartsynchronize/";
+> +    changelog = "https://www.syntevo.com/smartsynchronize/changelog-4.6.txt";
 
-Reviewed-by: obadz <obadz@users.noreply.github.com>
+All versions 4.6.x (4.6.0, 4.6.1, 4.6.2, ...) should use the same URL.

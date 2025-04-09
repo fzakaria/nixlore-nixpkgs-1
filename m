@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] terraform: 1.11.3 -> 1.11.4
-Date: Wed, 09 Apr 2025 21:14:22 +0000
-Message-ID: <397429.merged.1744233262@nixpkgs.nixlore.dev>
-In-Reply-To: <397429@nixpkgs.nixlore.dev>
-References: <397429@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi-bin: 3.160.0 -> 3.161.0
+Date: Wed, 09 Apr 2025 21:15:04 +0000
+Message-ID: <397426.closed.1744233304@nixpkgs.nixlore.dev>
+In-Reply-To: <397426@nixpkgs.nixlore.dev>
+References: <397426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397429
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397426
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9bd18013d7763b245c881015119d91390e46d70f.
+Closed without merging.

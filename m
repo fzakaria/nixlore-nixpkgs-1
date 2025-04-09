@@ -1,47 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rav1d: init at 1.0.0
-Date: Wed, 09 Apr 2025 13:59:46 +0000
-Message-ID: <374549.c2789839974@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 14:02:30 +0000
+Message-ID: <374549.merged.1744207350@nixpkgs.nixlore.dev>
 In-Reply-To: <374549@nixpkgs.nixlore.dev>
 References: <374549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374549#issuecomment-2789839974
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374549
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 374549`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rav1d
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- rav1d
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rav1d
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- rav1d
+Merged into master as 0577ecbafda598153c9ce79ba9dc551e1c12425f.

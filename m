@@ -1,26 +1,40 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sip: Fixed non-deterministic timestamps in wheel files
-Date: Wed, 09 Apr 2025 11:55:18 +0000
-Message-ID: <397335.rc2035208438@nixpkgs.nixlore.dev>
-In-Reply-To: <397335.r2753210280@nixpkgs.nixlore.dev>
-References: <397335@nixpkgs.nixlore.dev> <397335.r2753210280@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pillow: update homepage
+Date: Wed, 09 Apr 2025 11:56:41 +0000
+Message-ID: <397344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397335#discussion_r2035208438
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397344
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyqt/pyqt5-deterministic-record.patch b/pkgs/development/python-modules/pyqt/pyqt5-deterministic-record.patch
-> @@ -0,0 +1,12 @@
-> +--- a/mk_distinfo.py	2025-04-08 21:53:47
-> ++++ b/mk_distinfo.py	2025-04-08 21:54:13
-> +@@ -37,6 +37,9 @@
-> + installed = installed_f.read().strip().split('\n')
-> + installed_f.close()
-> + 
-> ++# Sort the list for deterministic ordering
-> ++installed.sort()
+The previous URL leads to a parking page. And it doesn't work properly in some browsers
 
-Nice - I was going to ask you to propose this upstream but looking at https://pypi.org/project/PyQt5 / https://www.riverbankcomputing.com/software/pyqt/ it doesn't seem this project is welcoming contributions.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397344
+base-commit: 70f67d28f704fb6e32d6d61b69aed885335c6ccd

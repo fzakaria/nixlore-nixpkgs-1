@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] console-setup: 1.235 -> 1.236
-Date: Wed, 09 Apr 2025 18:22:58 +0000
-Message-ID: <397434.patch.3f347ef116f9@nixpkgs.nixlore.dev>
-In-Reply-To: <397434@nixpkgs.nixlore.dev>
-References: <397434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.natqe.reload: init at 0.0.7
+Date: Wed, 09 Apr 2025 18:23:25 +0000
+Message-ID: <397366.rc2035899123@nixpkgs.nixlore.dev>
+In-Reply-To: <397366.patch.d54d73ca4bf2@nixpkgs.nixlore.dev>
+References: <397366@nixpkgs.nixlore.dev> <397366.patch.d54d73ca4bf2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397434/commits/3f347ef116f9879ffb8414404155231b86d97fac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397366#discussion_r2035899123
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/console-setup/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode/extensions/natqe.reload/default.nix b/pkgs/applications/editors/vscode/extensions/natqe.reload/default.nix
+> @@ -0,0 +1,19 @@
+> [...]
+> +    version = "0.0.7";
+> +    hash = "sha256-j0Dj7YiawhPAMHe8wk8Ph4vo26IneidoGJ4C9O7Z/64=";
+> +  };
+> +  meta = {
+> +    description = "This extension will add reload button to status bar in the right-bottom of your VSCode editor.";
+> +    downloadPage = "https://marketplace.visualstudio.com/items?itemName=natqe.reload";
+> +    homepage = "https://github.com/natqe/reload";
+> +    license = lib.licenses.unfree;
 
-diff --git a/pkgs/by-name/co/console-setup/package.nix b/pkgs/by-name/co/console-setup/package.nix
-index e5c1e3b231cc..93ac6b899a7c 100644
---- a/pkgs/by-name/co/console-setup/package.nix
-+++ b/pkgs/by-name/co/console-setup/package.nix
-@@ -12,14 +12,14 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "console-setup";
--  version = "1.235";
-+  version = "1.236";
- 
-   src = fetchFromGitLab {
-     domain = "salsa.debian.org";
-     owner = "installer-team";
-     repo = "console-setup";
-     tag = finalAttrs.version;
--    hash = "sha256-EGUPj5MesEhC+W6E+8Cute3HtpurwZk0TlcLBReepvI=";
-+    hash = "sha256-b7ck48wRPga/ugCVbPCKRSRrpawIJCsEV1kbNeXDIHk=";
-   };
- 
-   buildInputs = [
+I don't think unfree is the right license here, have you opened an issue upstream to get some clarification from the extension's author?

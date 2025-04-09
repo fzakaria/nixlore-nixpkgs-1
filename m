@@ -2,14 +2,14 @@ From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [Backport release-24.11] xmlrpc_c: 1.59.03 -> 1.60.5
 Date: Wed, 09 Apr 2025 22:38:59 +0000
-Message-ID: <397509.c2791133512@nixpkgs.nixlore.dev>
+Message-ID: <397509.closed.1744238339@nixpkgs.nixlore.dev>
 In-Reply-To: <397509@nixpkgs.nixlore.dev>
 References: <397509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397509#issuecomment-2791133512
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397509
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not compatible with the curl version we have on 24.11.
+Closed without merging.

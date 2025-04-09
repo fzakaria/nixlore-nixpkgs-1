@@ -1,34 +1,30 @@
-From: "SapuSeven" <SapuSeven@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kicad-unstable
-Date: Wed, 26 Mar 2025 21:38:29 +0000
-Message-ID: <335003.c2755803376@nixpkgs.nixlore.dev>
-In-Reply-To: <335003@nixpkgs.nixlore.dev>
-References: <335003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] lib/types: add `record` (simplified submodule)
+Date: Wed, 09 Apr 2025 12:06:05 +0000
+Message-ID: <334680.rc2035225781@nixpkgs.nixlore.dev>
+In-Reply-To: <334680.patch.694ea38b216c@nixpkgs.nixlore.dev>
+References: <334680@nixpkgs.nixlore.dev> <334680.patch.694ea38b216c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335003#issuecomment-2755803376
-X-GitHub-Login: SapuSeven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680#discussion_r2035225781
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a Nix expert, but I found a workaround for this error:
-```
-error: expected a Boolean but found a set: { _type = "pkgs"; AAAAAASomeThingsFailToEvaluate = «thunk»; AMB-plugins = «thunk»; ArchiSteamFarm = «thunk»; AusweisApp2 = «thunk»; BeatSaberModManager = «thunk»; CHOWTapeModel = «thunk»; ChowCentaur = «thunk»; ChowKick = «thunk»; ChowPhaser = «thunk»; «21563 attributes elided» }
+> diff --git a/lib/fields.nix b/lib/fields.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +      # String describing the field.
+> +      description ? null,
+> +      # Related packages used in the manual (see `genRelatedPackages` in ../nixos/lib/make-fields-doc/default.nix).
+> +      relatedPackages ? null,
+> +      # Option type, providing type-checking and value merging.
+> +      type ? null,
+> +      # Whether the field is for NixOS developers only.
+> +      internal ? null,
+
+```suggestion
 ```
 
-It seems that `stable` is getting assigned somewhere else to a set as seen in the error message.
-No idea why, but you can manually override it:
-```
-pkgs.kicad.override {
-  stable = true;
-};
-```
-
-Edit: After further testing, it seems that for this error, `kicad-unstable` already overrides `stable` and thus can be used as-is.
-I am now using a simple overlay for `kicad` stable:
-```
-kicad = (prev.kicad.override {
-  stable = true;
-});
-```
+I don't think we've ever made us of the difference between `internal` and `visible`, and `visible` is the more capable one, supporting `"shallow"`.

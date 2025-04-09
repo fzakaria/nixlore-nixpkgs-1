@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcluster: 0.24.0 -> 0.24.1
-Date: Wed, 09 Apr 2025 23:07:18 +0000
-Message-ID: <397247.merged.1744240038@nixpkgs.nixlore.dev>
-In-Reply-To: <397247@nixpkgs.nixlore.dev>
-References: <397247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micropython: add `meta.mainProgram`
+Date: Wed, 09 Apr 2025 23:09:38 +0000
+Message-ID: <397343.r2754975954@nixpkgs.nixlore.dev>
+In-Reply-To: <397343@nixpkgs.nixlore.dev>
+References: <397343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397247
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397343#pullrequestreview-2754975954
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6957211ead06c082bedd19fe894c5d4e5d845924.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

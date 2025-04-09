@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-tally: 1.0.61 -> 1.0.62
-Date: Wed, 09 Apr 2025 08:01:08 +0000
-Message-ID: <397295.c2788704837@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 08:01:18 +0000
+Message-ID: <397295.merged.1744185678@nixpkgs.nixlore.dev>
 In-Reply-To: <397295@nixpkgs.nixlore.dev>
 References: <397295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397295#issuecomment-2788704837
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397295
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as cbf6732eb859396d9ddccbfe466f8f99311003ca.

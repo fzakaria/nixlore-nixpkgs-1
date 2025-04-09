@@ -1,15 +1,15 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] haskellPackages: fix some builds
-Date: Wed, 09 Apr 2025 22:55:31 +0000
-Message-ID: <397451.c2791152085@nixpkgs.nixlore.dev>
-In-Reply-To: <397451@nixpkgs.nixlore.dev>
-References: <397451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/bluetooth: fix restartIfChanged
+Date: Wed, 09 Apr 2025 22:57:26 +0000
+Message-ID: <397210.c2791154257@nixpkgs.nixlore.dev>
+In-Reply-To: <397210@nixpkgs.nixlore.dev>
+References: <397210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397451#issuecomment-2791152085
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397210#issuecomment-2791154257
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. We can continue having the general discussion.
+Tested nixos-rebuild with the changes and inspecting the resulting unit.

@@ -1,43 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clorinde: 0.14.2 -> 0.14.3
-Date: Wed, 09 Apr 2025 04:03:07 +0000
-Message-ID: <397273.patch.18fa1a13b90d@nixpkgs.nixlore.dev>
-In-Reply-To: <397273@nixpkgs.nixlore.dev>
-References: <397273@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.moto: disable a flaky test
+Date: Wed, 09 Apr 2025 04:08:03 +0000
+Message-ID: <397274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397273/commits/18fa1a13b90de72d97a5eb8bd5ed13e87776ea1d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397274
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clorinde/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+The test_start_and_fire_timer_decision test case:
 
-diff --git a/pkgs/by-name/cl/clorinde/package.nix b/pkgs/by-name/cl/clorinde/package.nix
-index 1f623d9b9fac..089e3d9d4e4e 100644
---- a/pkgs/by-name/cl/clorinde/package.nix
-+++ b/pkgs/by-name/cl/clorinde/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "clorinde";
--  version = "0.14.2";
-+  version = "0.14.3";
- 
-   src = fetchFromGitHub {
-     owner = "halcyonnouveau";
-     repo = "clorinde";
-     tag = "clorinde-v${finalAttrs.version}";
--    hash = "sha256-zl4LSDxbvzmfigMCTvaoF1vGbWj/Obce4aHpM0rPqxM=";
-+    hash = "sha256-dMTYYvxqy3ev6TSOyOer23twmtT7g7ZOh2vFD67wy9c=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-05sN5MkwBhpdmVcz0OUwx7h2ZJBjZefj8B9dLvkPZLw=";
-+  cargoHash = "sha256-lJqg20NVZHTOsQplg6vsB4pa2ltsFBFBs//YkOkfBm4=";
- 
-   cargoBuildFlags = [ "--package=clorinde" ];
- 
+- creates a threading.Timer() to fire after 1 second and produce an event;
+- sleeps for 1.1 seconds;
+- checks that the event happened.
+
+Expecting that threading.Timer() will precisely honor the passed
+interval *and* that the machine will be able to complete the scheduled
+handler in just 0.1 seconds is not realistic. The test is flaky by
+design.
+
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397274
+base-commit: 081ea5a114e8aca5307c47e43853d6d08f0ebe7d

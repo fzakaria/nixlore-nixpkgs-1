@@ -1,33 +1,15 @@
-From: "Wolfgang Walther" <walther@technowledgy.de>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] haskell.packages.ghc9101.haddock-library: fix build
-Date: Wed, 09 Apr 2025 19:22:58 +0000
-Message-ID: <397451.patch.00c178b58bea@nixpkgs.nixlore.dev>
-In-Reply-To: <397451@nixpkgs.nixlore.dev>
-References: <397451@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ocamlPackages.xenstore_transport: 1.3.0 -> 1.4.0
+Date: Wed, 09 Apr 2025 19:23:22 +0000
+Message-ID: <397450.c2790774702@nixpkgs.nixlore.dev>
+In-Reply-To: <397450@nixpkgs.nixlore.dev>
+References: <397450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397451/commits/00c178b58beac278ce41c55f345c945a2bff22dd
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397450#issuecomment-2790774702
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-index b7c2124b7f3e..dd66bce5ba61 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.10.x.nix
-@@ -94,6 +94,10 @@ self: super: {
-     assert super.cabal-install-parsers == "0.6.1.1";
-     doJailbreak super.cabal-install-parsers;
-   floskell = doJailbreak super.floskell; # base <4.20
-+  # 2025-04-09: filepath <1.5
-+  haddock-library =
-+    assert super.haddock-library == "1.11.0";
-+    doJailbreak super.haddock-library;
-   spdx = doJailbreak super.spdx; # Cabal-syntax < 3.13
-   tasty-coverage = doJailbreak super.tasty-coverage; # base <4.20, filepath <1.5
-   tree-diff = doJailbreak super.tree-diff; # base <4.20
+xenstore-tool needs an update to 1.4.0 as well

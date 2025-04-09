@@ -1,45 +1,95 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.colcon-ros-domain-id-coordinator: init at 0.2.1
-Date: Wed, 09 Apr 2025 20:51:22 +0000
-Message-ID: <397484@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.colcon-ros-domain-id-coordinator: init at 0.2.1
+Date: Wed, 09 Apr 2025 20:51:23 +0000
+Message-ID: <397484.patch.db35a5cdaa02@nixpkgs.nixlore.dev>
+In-Reply-To: <397484@nixpkgs.nixlore.dev>
+References: <397484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397484/commits/db35a5cdaa024753eab204fd601c905804cc2bc9
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../default.nix                               | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colcon-ros-domain-id-coordinator/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397484
-base-commit: 6f5e6833efbb9c6903122ed10f6ea9945e6460e7
+diff --git a/pkgs/development/python-modules/colcon-ros-domain-id-coordinator/default.nix b/pkgs/development/python-modules/colcon-ros-domain-id-coordinator/default.nix
+new file mode 100644
+index 000000000000..cf3c58ee1142
+--- /dev/null
++++ b/pkgs/development/python-modules/colcon-ros-domain-id-coordinator/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  colcon,
++  fetchFromGitHub,
++  pytestCheckHook,
++  pytest-cov,
++  pytest-repeat,
++  pytest-rerunfailures,
++  scspell,
++  setuptools,
++  writableTmpDirAsHomeHook,
++}:
++buildPythonPackage {
++  pname = "colcon-ros-domain-id-coordinator";
++  version = "0.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "colcon";
++    repo = "colcon-ros-domain-id-coordinator";
++    tag = "0.2.1";
++    hash = "sha256-8DTpixa5ZGuSOpmwoeJgxLQI+17XheLxPWcJymE0GqM=";
++  };
++  build-system = [ setuptools ];
++
++  dependencies = [
++    colcon
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov
++    pytest-repeat
++    pytest-rerunfailures
++    scspell
++    writableTmpDirAsHomeHook
++  ];
++
++  disabledTestPaths = [
++    "test/test_flake8.py"
++  ];
++
++  pythonImportsCheck = [
++    "colcon_ros_domain_id_coordinator"
++  ];
++
++  meta = {
++    description = "An extension for colcon-core to coordinate ROS_DOMAIN_ID values across multiple terminals";
++    homepage = "https://github.com/colcon/colcon-ros-domain-id-coordinator";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ guelakais ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 52952d3da035..74d7ab6588b5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2693,6 +2693,10 @@ self: super: with self; {
+ 
+   colcon-parallel-executor = callPackage ../development/python-modules/colcon-parallel-executor { };
+ 
++  colcon-ros-domain-id-coordinator =
++    callPackage ../development/python-modules/colcon-ros-domain-id-coordinator
++      { };
++
+   collections-extended = callPackage ../development/python-modules/collections-extended { };
+ 
+   collidoscope = callPackage ../development/python-modules/collidoscope { };

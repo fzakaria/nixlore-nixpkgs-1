@@ -1,47 +1,25 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
-Date: Wed, 09 Apr 2025 14:01:35 +0000
-Message-ID: <397372.c2789846022@nixpkgs.nixlore.dev>
-In-Reply-To: <397372@nixpkgs.nixlore.dev>
-References: <397372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturin: Sorts RECORD file in wheel archives to make them deterministic
+Date: Wed, 09 Apr 2025 14:01:39 +0000
+Message-ID: <397290.c2789846280@nixpkgs.nixlore.dev>
+In-Reply-To: <397290@nixpkgs.nixlore.dev>
+References: <397290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397372#issuecomment-2789846022
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397290#issuecomment-2789846280
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Not sure what modifying the build system like that will do, but the build does in fact use maturin.
+> 
+> ```
+> error: derivation '1kz0sb3y7fm8sm0b1kbyad0r2w8gzl4b-python3.12-pydantic-core-2.27.2.drv' may not be deterministic: outputs differ
+>          output '/nix/store/7jj8r27i84c2fmkmmpy36dqq3hb2h9r8-python3.12-pydantic-core-2.27.2-dist' differs
+>          output '/nix/store/vl8yhs7qr9w4h0hqr4g35q303l7jvczn-python3.12-pydantic-core-2.27.2' differs
+> ```
+> 
+> No visible effect.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397372`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 22 packages built:
-
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.mypy-boto3-ce
-- python312Packages.mypy-boto3-ce.dist
-- python312Packages.mypy-boto3-iotfleetwise
-- python312Packages.mypy-boto3-iotfleetwise.dist
-- python312Packages.mypy-boto3-securityhub
-- python312Packages.mypy-boto3-securityhub.dist
-- python312Packages.mypy-boto3-storagegateway
-- python312Packages.mypy-boto3-storagegateway.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.mypy-boto3-ce
-- python313Packages.mypy-boto3-ce.dist
-- python313Packages.mypy-boto3-iotfleetwise
-- python313Packages.mypy-boto3-iotfleetwise.dist
-- python313Packages.mypy-boto3-securityhub
-- python313Packages.mypy-boto3-securityhub.dist
-- python313Packages.mypy-boto3-storagegateway
-- python313Packages.mypy-boto3-storagegateway.dist
+Thank you for the feedback @mweinelt, I'll look again into the source and maturin to see what actually causes the ordering differences.

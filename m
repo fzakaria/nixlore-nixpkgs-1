@@ -1,45 +1,19 @@
-From: "Jon Seager" <jon@sgrs.uk>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] python3Packages.craft-cli: use `writableTmpDirAsHomeHook` for checks
-Date: Wed, 09 Apr 2025 10:28:12 +0000
-Message-ID: <397326.patch.9efe0c425a07@nixpkgs.nixlore.dev>
-In-Reply-To: <397326@nixpkgs.nixlore.dev>
-References: <397326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maturin: Sorts RECORD file in wheel archives to make them deterministic
+Date: Wed, 09 Apr 2025 10:28:30 +0000
+Message-ID: <397290.c2789198427@nixpkgs.nixlore.dev>
+In-Reply-To: <397290@nixpkgs.nixlore.dev>
+References: <397290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397326/commits/9efe0c425a0721e54d62fd970c9977cc2213dbfc
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397290#issuecomment-2789198427
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/craft-cli/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+> As you say in [#384708 (comment)](https://github.com/NixOS/nixpkgs/issues/384708#issuecomment-2788328726) it's a dilemma whether we should apply this fix 'surgically' to packages that are known to be affected, or to the 'global' `setuptools` package.
+> 
+> I think applying it 'surgically' in nixpkgs while discussing it for 'global' inclusion upstream might be a reasonable start.
 
-diff --git a/pkgs/development/python-modules/craft-cli/default.nix b/pkgs/development/python-modules/craft-cli/default.nix
-index 32cce3bd82f2..99c6d6bfa0de 100644
---- a/pkgs/development/python-modules/craft-cli/default.nix
-+++ b/pkgs/development/python-modules/craft-cli/default.nix
-@@ -11,6 +11,7 @@
-   pytest-check,
-   pytest-mock,
-   pytestCheckHook,
-+  writableTmpDirAsHomeHook,
- }:
- 
- buildPythonPackage rec {
-@@ -46,13 +47,9 @@ buildPythonPackage rec {
-     pytest-check
-     pytest-mock
-     pytestCheckHook
-+    writableTmpDirAsHomeHook
-   ];
- 
--  preCheck = ''
--    mkdir -p check-phase
--    export HOME="$(pwd)/check-phase"
--  '';
--
-   pytestFlagsArray = [ "tests/unit" ];
- 
-   passthru.updateScript = nix-update-script { };
+Thanks! That sounds like a good approach to me—Would you like me open an upstream issue or PR to start the conversation?

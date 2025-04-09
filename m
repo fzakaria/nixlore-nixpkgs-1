@@ -1,29 +1,48 @@
-From: "ilarvne" <ilarvne@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nebula-sans: init at 1.010
-Date: Wed, 09 Apr 2025 20:31:38 +0000
-Message-ID: <397471.rc2036101136@nixpkgs.nixlore.dev>
-In-Reply-To: <397471.patch.c0ebaebf996e@nixpkgs.nixlore.dev>
-References: <397471@nixpkgs.nixlore.dev> <397471.patch.c0ebaebf996e@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rstudio: use electron_34
+Date: Wed, 09 Apr 2025 20:32:37 +0000
+Message-ID: <397477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397471#discussion_r2036101136
-X-GitHub-Login: ilarvne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397477
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/nebula-sans/package.nix b/pkgs/by-name/ne/nebula-sans/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  meta = with lib; {
-> +    description = "A versatile, modern, humanist sans-serif with a neutral aesthetic, designed for legibility in both digital and print applications.";
-> +    maintainers = with maintainers; [ collemickens ];
-> +    platforms = with platforms; all;
-> +    homepage = "https://nebulasans.com/";
-> +    license = licenses.ofl;
-> +  };
-> +}
+The usage of `electron_33` was pinned when `electron_34` was the latest electron.
+Now that we have `electron_35` we're guaranteed to not have any more abi changes in `electron_34` thus it should be fine to pin `electron_34`.
 
-```suggestion
-})
-```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397477
+base-commit: a2bbba3cd4be2f04e4aa72b4264c7a6fc3bf9d49

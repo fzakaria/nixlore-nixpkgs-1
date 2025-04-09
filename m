@@ -1,49 +1,63 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xmlrpc_c: 1.59.03 -> 1.60.5
-Date: Wed, 09 Apr 2025 22:10:48 +0000
-Message-ID: <397503@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] xmlrpc_c: 1.59.03 -> 1.60.05
+Date: Wed, 09 Apr 2025 22:10:49 +0000
+Message-ID: <397503.patch.0c74c56e9f95@nixpkgs.nixlore.dev>
+In-Reply-To: <397503@nixpkgs.nixlore.dev>
+References: <397503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397503
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397503/commits/0c74c56e9f953cffd4e799d2ce3caf152c0a8051
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.openwall.com/lists/oss-security/2025/04/09/4
-
-Update to a newer version that uses libxml2 by default and purge the old and vulnerable vendored expat code.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xm/xmlrpc_c/package.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397503
-base-commit: 231f9b27731b95f38302451781642b09912ff777
+diff --git a/pkgs/by-name/xm/xmlrpc_c/package.nix b/pkgs/by-name/xm/xmlrpc_c/package.nix
+index 4d554f251689..fa890a3b4c3b 100644
+--- a/pkgs/by-name/xm/xmlrpc_c/package.nix
++++ b/pkgs/by-name/xm/xmlrpc_c/package.nix
+@@ -2,19 +2,28 @@
+   lib,
+   stdenv,
+   fetchurl,
++  pkg-config,
+   curl,
+   libxml2,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "xmlrpc-c";
+-  version = "1.59.03";
++  version = "1.60.05";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/xmlrpc-c/${pname}-${version}.tgz";
+-    hash = "sha256-vbcdtCqwvlFZFVWIXRFoKwRMEDTUoylkAb+SHsCyM/4=";
++    hash = "sha256-Z9hgBiRZ6ieEwHtNeRMxnZU5+nKfU0N46OQciRjyrfY=";
+   };
+ 
++  postPatch = ''
++    rm -rf lib/expat
++  '';
++
++  nativeBuildInputs = [
++    pkg-config
++  ];
++
+   buildInputs = [
+     curl
+     libxml2
+@@ -37,8 +46,7 @@ stdenv.mkDerivation rec {
+   meta = with lib; {
+     description = "Lightweight RPC library based on XML and HTTP";
+     homepage = "https://xmlrpc-c.sourceforge.net/";
+-    # <xmlrpc-c>/doc/COPYING also lists "Expat license",
+-    # "ABYSS Web Server License" and "Python 1.5.2 License"
++    # <xmlrpc-c>/doc/COPYING also lists "ABYSS Web Server License" and "Python 1.5.2 License"
+     license = licenses.bsd3;
+     platforms = platforms.unix;
+     maintainers = [ maintainers.bjornfor ];

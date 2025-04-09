@@ -1,47 +1,68 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "Jeremy Fleischman" <jeremyfleischman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postsrsd: 1.12 -> 2.0.10 + corresponding service changes
-Date: Wed, 09 Apr 2025 09:31:04 +0000
-Message-ID: <397316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] postsrsd: 1.12 -> 2.0.10
+Date: Wed, 09 Apr 2025 09:31:05 +0000
+Message-ID: <397316.patch.a4710adc3102@nixpkgs.nixlore.dev>
+In-Reply-To: <397316@nixpkgs.nixlore.dev>
+References: <397316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397316/commits/a4710adc310214eaa969bbab256837d82772312c
 X-GitHub-Login: jfly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've updated postsrsd: 1.12 -> 2.0.10, and updated the NixOS module accordingly. Unfortunately, I don't think it's possible to preserve exact backwards compatibility here. Let me know if you'd prefer that I keep the old `postsrsd1` package + service around with deprecation warnings..
+https://github.com/roehling/postsrsd/blob/main/CHANGELOG.rst
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The [PostSRSd Packaging
+Notes](https://github.com/roehling/postsrsd/blob/main/doc/packaging.rst)
+were invaluable for putting this together.
 ---
+ pkgs/by-name/po/postsrsd/package.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397316
-base-commit: bec207e91656c2a311a44c13c0a4df38e19a5eb1
+diff --git a/pkgs/by-name/po/postsrsd/package.nix b/pkgs/by-name/po/postsrsd/package.nix
+index f100d56d94cf..b9a653fe35b3 100644
+--- a/pkgs/by-name/po/postsrsd/package.nix
++++ b/pkgs/by-name/po/postsrsd/package.nix
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  libconfuse,
+   stdenv,
+   fetchFromGitHub,
+   cmake,
+@@ -8,18 +9,20 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "postsrsd";
+-  version = "1.12";
++  version = "2.0.10";
+ 
+   src = fetchFromGitHub {
+     owner = "roehling";
+     repo = "postsrsd";
+     rev = version;
+-    sha256 = "sha256-aSI9TR1wSyMA0SKkbavk+IugRfW4ZEgpzrNiXn0F5ak=";
++    sha256 = "sha256-8uy7a3wUGuLE4+6ZPqbFMdPzm6IZqQSvpZzLYAkBxNg=";
+   };
+ 
+   cmakeFlags = [
+     "-DGENERATE_SRS_SECRET=OFF"
+     "-DINIT_FLAVOR=systemd"
++    "-DFETCHCONTENT_TRY_FIND_PACKAGE_MODE=ALWAYS"
++    "-DINSTALL_SYSTEMD_SERVICE=OFF"
+   ];
+ 
+   preConfigure = ''
+@@ -31,6 +34,10 @@ stdenv.mkDerivation rec {
+     help2man
+   ];
+ 
++  buildInputs = [
++    libconfuse
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/roehling/postsrsd";
+     description = "Postfix Sender Rewriting Scheme daemon";

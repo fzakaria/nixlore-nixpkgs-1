@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] incus-lts,lxc,lxcfs: 6.0.3 -> 6.0.4
-Date: Wed, 09 Apr 2025 15:56:56 +0000
-Message-ID: <396030.merged.1744214216@nixpkgs.nixlore.dev>
-In-Reply-To: <396030@nixpkgs.nixlore.dev>
-References: <396030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixfmt-rfc-style: 2025-03-03 -> 2025-04-04
+Date: Wed, 09 Apr 2025 19:27:40 +0000
+Message-ID: <396013.c2790783447@nixpkgs.nixlore.dev>
+In-Reply-To: <396013@nixpkgs.nixlore.dev>
+References: <396013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396030
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396013#issuecomment-2790783447
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c55bcd5e79809d440758923da80fb2bda7c261b6.
+CI update in https://github.com/NixOS/nixpkgs/pull/397453

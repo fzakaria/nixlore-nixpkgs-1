@@ -1,42 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emcee: init at 0.4.5
-Date: Wed, 09 Apr 2025 08:35:22 +0000
-Message-ID: <395075.r2752582126@nixpkgs.nixlore.dev>
-In-Reply-To: <395075@nixpkgs.nixlore.dev>
-References: <395075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_latest: 23.11.0 -> 24.0.0-rc.2
+Date: Wed, 09 Apr 2025 08:37:03 +0000
+Message-ID: <395431.c2788801326@nixpkgs.nixlore.dev>
+In-Reply-To: <395431@nixpkgs.nixlore.dev>
+References: <395431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395075#pullrequestreview-2752582126
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395431#issuecomment-2788801326
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thank you, this looks good!
-
-I would like to recommend you the following order/layout to enhance readability:
-```nix
-  vendorHash = "sha256-TU6Z06b+ZkiaK2ArNKIhHMwBludThpSo4RLZO/sirK4=";
-  
-  ldflags = [
-    "-X main.version=${finalAttrs.version}"
-  ];
-
-  __darwinAllowLocalNetworking = true;
-
-  nativeInstallCheckInputs = [
-    versionCheckHook
-  ];
-  versionCheckProgramArg = [ "--version" ];
-  doInstallCheck = true;
-
-  passthru.updateScript = nix-update-script { };
-```
-
-This makes more sense regarding the order in which phases run.
-
-Not a blocker though.
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+@winterqt can you clarify what you'd like to see on 25.05 wrt `nodejs_latest` and `nodejs_23` if this PR is not ready in time for the cutoff? I understand you present the best case scenario, but given how tight the timeline is, we should discuss what we want to happen if we leave the happy path (FWIW I think it'd be wiser not to wait and land this as is, it's easy enough to PR the `nodejs_24` version bump once the actual 24.0.0 is released, and since this is targeting `staging`, it should be plenty of time to make the update before even `unstable` is affected)

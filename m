@@ -1,17 +1,43 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openjdk24: init at 24+36
-Date: Wed, 09 Apr 2025 11:04:17 +0000
-Message-ID: <397129.c2789292724@nixpkgs.nixlore.dev>
-In-Reply-To: <397129@nixpkgs.nixlore.dev>
-References: <397129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rockcraft: 1.9.0 -> 1.10.0
+Date: Wed, 09 Apr 2025 11:07:30 +0000
+Message-ID: <397326.c2789315574@nixpkgs.nixlore.dev>
+In-Reply-To: <397326@nixpkgs.nixlore.dev>
+References: <397326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397129#issuecomment-2789292724
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397326#issuecomment-2789315574
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, didn't notice this was already being worked on in #391811... @raboof should I close this? Also, someone was adding just temurin in #397042. That's probably a dup of your PR, too.
+## `nixpkgs-review` result
 
-But `pkgs/development/compilers/zulu/24.nix` differ between my branch and your branch. I think the azul website mentions different versions for JDK FX builds compared to regular JDK. Could you look at that?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397326`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 18 packages built:
+
+- charmcraft
+- charmcraft.dist
+- python312Packages.craft-application
+- python312Packages.craft-application.dist
+- python312Packages.craft-cli
+- python312Packages.craft-cli.dist
+- python312Packages.craft-platforms
+- python312Packages.craft-platforms.dist
+- python313Packages.craft-application
+- python313Packages.craft-application.dist
+- python313Packages.craft-cli
+- python313Packages.craft-cli.dist
+- python313Packages.craft-platforms
+- python313Packages.craft-platforms.dist
+- rockcraft
+- rockcraft.dist
+- snapcraft
+- snapcraft.dist

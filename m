@@ -1,91 +1,50 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "ilarvne" <ilarvne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cemu: 2.5 -> 2.6
-Date: Wed, 09 Apr 2025 19:32:03 +0000
-Message-ID: <397456.patch.9edbaf79b3b0@nixpkgs.nixlore.dev>
-In-Reply-To: <397456@nixpkgs.nixlore.dev>
-References: <397456@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] regname: init at 0.1.0
+Date: Wed, 09 Apr 2025 19:36:35 +0000
+Message-ID: <397457@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397456/commits/9edbaf79b3b082cb0ceaba42ac39562ad94aff23
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397457
+X-GitHub-Login: ilarvne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/cemu-project/Cemu/releases/tag/v2.6
-Diff: https://github.com/cemu-project/Cemu/compare/v2.5...v2.6
----
- .../ce/cemu/0001-glslang-cmake-target.patch       | 13 -------------
- pkgs/by-name/ce/cemu/package.nix                  | 15 ++++-----------
- 2 files changed, 4 insertions(+), 24 deletions(-)
- delete mode 100644 pkgs/by-name/ce/cemu/0001-glslang-cmake-target.patch
+**New Package: `regname`**
 
-diff --git a/pkgs/by-name/ce/cemu/0001-glslang-cmake-target.patch b/pkgs/by-name/ce/cemu/0001-glslang-cmake-target.patch
-deleted file mode 100644
-index af0426bf7d60..000000000000
---- a/pkgs/by-name/ce/cemu/0001-glslang-cmake-target.patch
-+++ /dev/null
-@@ -1,13 +0,0 @@
--diff --git a/src/Cafe/CMakeLists.txt.orig b/src/Cafe/CMakeLists.txt
--index 91d257b..cff779a 100644
----- a/src/Cafe/CMakeLists.txt
--+++ b/src/Cafe/CMakeLists.txt
--@@ -545,7 +545,7 @@ target_link_libraries(CemuCafe PRIVATE
--	Boost::nowide
--	CURL::libcurl
--	fmt::fmt
---	glslang::SPIRV
--+	glslang::glslang
--	ih264d
--	OpenSSL::Crypto
--	OpenSSL::SSL
-diff --git a/pkgs/by-name/ce/cemu/package.nix b/pkgs/by-name/ce/cemu/package.nix
-index 28c90ea1d828..29a354635a6c 100644
---- a/pkgs/by-name/ce/cemu/package.nix
-+++ b/pkgs/by-name/ce/cemu/package.nix
-@@ -7,7 +7,6 @@
-   cubeb,
-   curl,
-   fetchFromGitHub,
--  fetchpatch,
-   fmt_9,
-   gamemode,
-   glm,
-@@ -45,20 +44,20 @@ let
-     src = fetchFromGitHub {
-       owner = "ocornut";
-       repo = "imgui";
--      rev = "v${version}";
-+      tag = "v${version}";
-       hash = "sha256-J4gz4rnydu8JlzqNC/OIoVoRcgeFd6B1Qboxu5drOKY=";
-     };
-   };
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cemu";
--  version = "2.5";
-+  version = "2.6";
- 
-   src = fetchFromGitHub {
-     owner = "cemu-project";
-     repo = "Cemu";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-JBd5ntU1fFDvQpNbfP63AQANzuQTdfd4dfB29/BN5LM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-YO3rMhlBZ5fGu0ceAFB0R3owFuSobx39faWL9EUFwAM=";
-   };
- 
-   patches = [
-@@ -66,12 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # > The following imported targets are referenced, but are missing:
-     # > SPIRV-Tools-opt
-     ./0000-spirv-tools-opt-cmakelists.patch
--    ./0001-glslang-cmake-target.patch
--    (fetchpatch {
--      name = "fix-building-against-boost-187.patch";
--      url = "https://github.com/cemu-project/Cemu/commit/2b0cbf7f6b6c34c748585d255ee7756ff592a502.patch";
--      hash = "sha256-jHB/9MWZ/oNfUgZtxtgkSN/OnRARSuGVfXFFB9ldDpI=";
--    })
-     ./0002-cemu-imgui.patch
-   ];
- 
+* **Homepage:** https://github.com/linkdd/regname
+* **Description:** Mass renamer TUI written in Rust
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397457
+base-commit: 1b62e27af66cfdc05619ddd790aa063eb787c840

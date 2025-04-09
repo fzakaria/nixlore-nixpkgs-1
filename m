@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubernetes-helm: 3.17.2 -> 3.17.3
-Date: Wed, 09 Apr 2025 23:33:40 +0000
-Message-ID: <397460.merged.1744241620@nixpkgs.nixlore.dev>
-In-Reply-To: <397460@nixpkgs.nixlore.dev>
-References: <397460@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] calibre: add image optimization programs
+Date: Wed, 09 Apr 2025 23:33:44 +0000
+Message-ID: <397524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397460
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397524
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5022a1dce2fd5a7b02f112579a336c9b09bb04be.
+Bot-based backport to `release-24.11`, triggered by a label in #362822.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397524
+base-commit: 300cf356fb3aca28d3d73bfd0276ddf6b21dd0c2

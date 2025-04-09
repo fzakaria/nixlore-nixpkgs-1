@@ -1,36 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] microsoft-edge: 134.0.3124.95 -> 135.0.3179.54
-Date: Wed, 09 Apr 2025 13:59:12 +0000
-Message-ID: <397385.patch.33125d154431@nixpkgs.nixlore.dev>
-In-Reply-To: <397385@nixpkgs.nixlore.dev>
-References: <397385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.mypy-boto3-*: updates
+Date: Wed, 09 Apr 2025 14:01:35 +0000
+Message-ID: <397372.c2789846022@nixpkgs.nixlore.dev>
+In-Reply-To: <397372@nixpkgs.nixlore.dev>
+References: <397372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397385/commits/33125d154431f9f718e0a1d34b8db4791783f838
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397372#issuecomment-2789846022
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/microsoft-edge/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/mi/microsoft-edge/package.nix b/pkgs/by-name/mi/microsoft-edge/package.nix
-index 3026e499b6d7..90f56e00408d 100644
---- a/pkgs/by-name/mi/microsoft-edge/package.nix
-+++ b/pkgs/by-name/mi/microsoft-edge/package.nix
-@@ -174,11 +174,11 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "microsoft-edge";
--  version = "134.0.3124.95";
-+  version = "135.0.3179.54";
- 
-   src = fetchurl {
-     url = "https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_${finalAttrs.version}-1_amd64.deb";
--    hash = "sha256-vgTJl9BmMdm4Aw1FCpIfqzfmgsLuY61G/RSkA66kPhI=";
-+    hash = "sha256-AppUIXOFouGRxMM6ioZq0cglKkNh811n+36z5yvVAuc=";
-   };
- 
-   # With strictDeps on, some shebangs were not being patched correctly
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397372`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 22 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.mypy-boto3-ce
+- python312Packages.mypy-boto3-ce.dist
+- python312Packages.mypy-boto3-iotfleetwise
+- python312Packages.mypy-boto3-iotfleetwise.dist
+- python312Packages.mypy-boto3-securityhub
+- python312Packages.mypy-boto3-securityhub.dist
+- python312Packages.mypy-boto3-storagegateway
+- python312Packages.mypy-boto3-storagegateway.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.mypy-boto3-ce
+- python313Packages.mypy-boto3-ce.dist
+- python313Packages.mypy-boto3-iotfleetwise
+- python313Packages.mypy-boto3-iotfleetwise.dist
+- python313Packages.mypy-boto3-securityhub
+- python313Packages.mypy-boto3-securityhub.dist
+- python313Packages.mypy-boto3-storagegateway
+- python313Packages.mypy-boto3-storagegateway.dist

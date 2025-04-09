@@ -1,49 +1,36 @@
-From: "croots" <croots@users.noreply.github.com>
+From: "croots" <38054423+croots@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] breseq: init at 0.39.0
-Date: Wed, 09 Apr 2025 23:58:09 +0000
-Message-ID: <397531@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] Add croots as a maintainer
+Date: Wed, 09 Apr 2025 23:58:10 +0000
+Message-ID: <397531.patch.2f95e54db9c3@nixpkgs.nixlore.dev>
+In-Reply-To: <397531@nixpkgs.nixlore.dev>
+References: <397531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397531
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397531/commits/2f95e54db9c3a362098aa30a263e718cd8cea651
 X-GitHub-Login: croots
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds _[breseq](https://github.com/barricklab/breseq)_ a popular (>9500 academic citations) pipeline for analyzing microbial sequencing data.
-
-I am experimenting with NixOS as I run multiple machines (see: easy distribution of configurations), some of which I use for bioinformatics data analysis (see: one of the few ways of R version control). A tool I use frequently (from my lab) is breseq. This tool is highly convenient for the analysis of microbial sequencing data. Adding this to nixpkgs would be a step forward in the adoption of Nix as a package manager for bioinformatics analysis.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397531
-base-commit: 219272b3ffcc4c3f22d20a4cae096bc4434d78d4
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6588d522f3b6..f1304b6a65f2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -5063,6 +5063,13 @@
+     githubId = 4162215;
+     keys = [ { fingerprint = "CE97 9DEE 904C 26AA 3716  78C2 96A4 38F9 EE72 572F"; } ];
+   };
++  croots = {
++    name = "Cameron Roots";
++    email = "38054423+croots@users.noreply.github.com";
++    github = "croots";
++    githubId = 38054423;
++    keys = [ { fingerprint = "8496 ECF3 0961 115C A6DE 919F A01D C430 0605 1618"; } ];
++  };
+   crschnick = {
+     email = "crschnick@xpipe.io";
+     name = "Christopher Schnick";

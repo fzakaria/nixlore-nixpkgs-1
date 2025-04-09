@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ckzg: 2.1.0 -> 2.1.1
-Date: Wed, 09 Apr 2025 23:00:05 +0000
-Message-ID: <397283.merged.1744239605@nixpkgs.nixlore.dev>
-In-Reply-To: <397283@nixpkgs.nixlore.dev>
-References: <397283@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] perlPackages.NetFreeDB: fix build
+Date: Wed, 09 Apr 2025 23:00:23 +0000
+Message-ID: <397169.merged.1744239623@nixpkgs.nixlore.dev>
+In-Reply-To: <397169@nixpkgs.nixlore.dev>
+References: <397169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397283
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397169
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d0965c279f9e39f6571619b627afd24454874915.
+Merged into master as fd1a4b440db468ed19ce79e2bd184d648a821d24.

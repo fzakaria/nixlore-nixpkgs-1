@@ -1,17 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pytado: 0.18.6 -> 0.19.2
-Date: Wed, 09 Apr 2025 00:30:32 +0000
-Message-ID: <396293.r2751679533@nixpkgs.nixlore.dev>
-In-Reply-To: <396293@nixpkgs.nixlore.dev>
-References: <396293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: heed `NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING`
+Date: Wed, 09 Apr 2025 01:39:59 +0000
+Message-ID: <396373.rc2034305336@nixpkgs.nixlore.dev>
+In-Reply-To: <396373.patch.2a23ed26a92c@nixpkgs.nixlore.dev>
+References: <396373@nixpkgs.nixlore.dev> <396373.patch.2a23ed26a92c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396293#pullrequestreview-2751679533
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396373#discussion_r2034305336
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+> @@ -26,7 +26,7 @@ while (("$n" < "$nParams")); do
+>      esac
+>  done
+> 
+> -if $targetPassed && [[ "$targetValue" != "@defaultTarget@" ]]; then
+> +if $targetPassed && [[ "$targetValue" != "@defaultTarget@" ]] && (( "${NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING:-0}" < 1 )); then
 
-The package is called python-tado, not pytado.
+iirc (()) has some weird command injection semantics where that particular quoting can execute shell commands. not a security concern here; it's just sus bash functionality in general. is there a particular reason we're using it here instead of just comparing not-equal to 0?
+
+https://yossarian.net/til/post/some-surprising-code-execution-sources-in-bash

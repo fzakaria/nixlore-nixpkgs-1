@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codesnap: 0.10.5 -> 0.10.7
-Date: Wed, 09 Apr 2025 13:52:06 +0000
-Message-ID: <397352.c2789814734@nixpkgs.nixlore.dev>
-In-Reply-To: <397352@nixpkgs.nixlore.dev>
-References: <397352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harbor-cli: 0.0.3 -> 0.0.4
+Date: Wed, 09 Apr 2025 13:53:51 +0000
+Message-ID: <397105.c2789821309@nixpkgs.nixlore.dev>
+In-Reply-To: <397105@nixpkgs.nixlore.dev>
+References: <397105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397352#issuecomment-2789814734
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397105#issuecomment-2789821309
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NickCao Please review https://github.com/NixOS/nixpkgs/pull/397381.

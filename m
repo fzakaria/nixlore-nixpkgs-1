@@ -1,38 +1,74 @@
 From: "Dee Anzorge" <d.anzorge@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.urllib3: add optional-dependencies.zstd
-Date: Wed, 09 Apr 2025 20:37:29 +0000
-Message-ID: <397479.patch.7b47ba69b36b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] streamlink: add the `decompress` extra
+Date: Wed, 09 Apr 2025 20:37:30 +0000
+Message-ID: <397479.patch.adb5e9697c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <397479@nixpkgs.nixlore.dev>
 References: <397479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397479/commits/7b47ba69b36b6de92953d52dbd25df684acebcc9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397479/commits/adb5e9697c0f5b0b03236d14529826c7658d1b60
 X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This extra was added in Streamlink 7.2.0 and may be required by some
+websites. See https://github.com/streamlink/streamlink/pull/6451
 ---
- pkgs/development/python-modules/urllib3/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/st/streamlink/package.nix | 36 ++++++++++++++++----------
+ 1 file changed, 23 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/urllib3/default.nix b/pkgs/development/python-modules/urllib3/default.nix
-index 8f2e69850e27..659ce03e2b85 100644
---- a/pkgs/development/python-modules/urllib3/default.nix
-+++ b/pkgs/development/python-modules/urllib3/default.nix
-@@ -12,6 +12,7 @@
-   brotli,
-   brotlicffi,
-   pysocks,
-+  zstandard,
+diff --git a/pkgs/by-name/st/streamlink/package.nix b/pkgs/by-name/st/streamlink/package.nix
+index 4762ab410a0c..7bcd013d9c96 100644
+--- a/pkgs/by-name/st/streamlink/package.nix
++++ b/pkgs/by-name/st/streamlink/package.nix
+@@ -4,6 +4,9 @@
+   fetchPypi,
+   replaceVars,
+   ffmpeg,
++  extras ? [
++    "decompress"
++  ],
+ }:
  
-   # tests
-   pytestCheckHook,
-@@ -39,6 +40,7 @@ let
-     optional-dependencies = {
-       brotli = if isPyPy then [ brotlicffi ] else [ brotli ];
-       socks = [ pysocks ];
-+      zstd = [ zstandard ];
-     };
+ python3Packages.buildPythonApplication rec {
+@@ -39,19 +42,26 @@ python3Packages.buildPythonApplication rec {
+     "test_no_cache"
+   ];
  
-     nativeCheckInputs = [
+-  propagatedBuildInputs = with python3Packages; [
+-    certifi
+-    isodate
+-    lxml
+-    pycountry
+-    pycryptodome
+-    pysocks
+-    requests
+-    trio
+-    trio-websocket
+-    urllib3
+-    websocket-client
+-  ];
++  propagatedBuildInputs =
++    with python3Packages;
++    [
++      certifi
++      isodate
++      lxml
++      pycountry
++      pycryptodome
++      pysocks
++      requests
++      trio
++      trio-websocket
++      urllib3
++      websocket-client
++    ]
++    ++ lib.attrVals extras optional-dependencies;
++
++  optional-dependencies = with python3Packages; {
++    decompress = urllib3.optional-dependencies.brotli ++ urllib3.optional-dependencies.zstd;
++  };
+ 
+   meta = {
+     changelog = "https://streamlink.github.io/changelog.html";

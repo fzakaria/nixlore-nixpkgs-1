@@ -1,17 +1,20 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rockcraft: 1.9.0 -> 1.10.0
-Date: Wed, 09 Apr 2025 12:31:26 +0000
-Message-ID: <397326.r2753309621@nixpkgs.nixlore.dev>
-In-Reply-To: <397326@nixpkgs.nixlore.dev>
-References: <397326@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] linuxPackages.vhba: 20240917 -> 20250329
+Date: Wed, 09 Apr 2025 12:31:33 +0000
+Message-ID: <397358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397326#pullrequestreview-2753309621
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397358
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.11`, triggered by a label in #394594.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397358
+base-commit: 73276ded7d352e81a171e4ee3fd0320c4b12cd59

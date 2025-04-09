@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hiksink: Migrate to by-name
-Date: Wed, 09 Apr 2025 07:06:21 +0000
-Message-ID: <396922.merged.1744182381@nixpkgs.nixlore.dev>
-In-Reply-To: <396922@nixpkgs.nixlore.dev>
-References: <396922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] winePackages: add pinned wine variant for yabridge
+Date: Wed, 09 Apr 2025 07:14:17 +0000
+Message-ID: <396982.c2788578222@nixpkgs.nixlore.dev>
+In-Reply-To: <396982@nixpkgs.nixlore.dev>
+References: <396982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396922
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396982#issuecomment-2788578222
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as daa552c011a5caeffc575c003544da3d71dea849.
+@ofborg eval

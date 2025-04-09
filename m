@@ -1,15 +1,15 @@
-From: "misuzu" <misuzu@users.noreply.github.com>
+From: "ilarvne" <ilarvne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lnav: fix cross
-Date: Wed, 09 Apr 2025 06:40:09 +0000
-Message-ID: <396101.merged.1744180809@nixpkgs.nixlore.dev>
-In-Reply-To: <396101@nixpkgs.nixlore.dev>
-References: <396101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mslicer: init at 0.2.1
+Date: Wed, 09 Apr 2025 06:41:04 +0000
+Message-ID: <396518.r2752193093@nixpkgs.nixlore.dev>
+In-Reply-To: <396518@nixpkgs.nixlore.dev>
+References: <396518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396101
-X-GitHub-Login: misuzu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396518#pullrequestreview-2752193093
+X-GitHub-Login: ilarvne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e7cc728eb122b728913ff497946bb3fb494c280.
+Changes requested.

@@ -1,15 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixVersions.latest: 2.26 -> 2.28
-Date: Wed, 09 Apr 2025 11:12:25 +0000
-Message-ID: <396773.c2789328404@nixpkgs.nixlore.dev>
-In-Reply-To: <396773@nixpkgs.nixlore.dev>
-References: <396773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail: 0.11.6-unstable-2025-02-04 -> 0.11.7
+Date: Wed, 09 Apr 2025 12:47:33 +0000
+Message-ID: <396912.r2753356765@nixpkgs.nixlore.dev>
+In-Reply-To: <396912@nixpkgs.nixlore.dev>
+References: <396912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396773#issuecomment-2789328404
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396912#pullrequestreview-2753356765
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- https://github.com/NixOS/nixpkgs/pull/397334
+Approved.
+
+Reviewed-by: provokateurin <provokateurin@users.noreply.github.com>

@@ -1,15 +1,23 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixVersions.git: 2025-04-07 -> 2025-04-09
-Date: Wed, 09 Apr 2025 21:06:14 +0000
-Message-ID: <397380.c2790997516@nixpkgs.nixlore.dev>
-In-Reply-To: <397380@nixpkgs.nixlore.dev>
-References: <397380@nixpkgs.nixlore.dev>
+Subject: Re: MPV: does not check for userscripts from `/etc/mpv/scripts/`
+Date: Wed, 09 Apr 2025 21:09:40 +0000
+Message-ID: <397333.c2791004909@nixpkgs.nixlore.dev>
+In-Reply-To: <397333@nixpkgs.nixlore.dev>
+References: <397333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397380#issuecomment-2790997516
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397333#issuecomment-2791004909
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Git push to origin failed for release-24.11 with exitcode 1
+Looking at how Arch does it, they don't set `prefix` in a a way that mentions `$pkgdir`,they just set it to `/usr`:
+
+https://gitlab.archlinux.org/archlinux/packaging/packages/meson/-/blob/main/arch-meson?ref_type=heads#L5
+
+In fact they put `$pkgdir` in `destdir` instead:
+
+https://gitlab.archlinux.org/archlinux/packaging/packages/mpv/-/blob/main/PKGBUILD?ref_type=heads#L72
+
+I'll look into that approach.

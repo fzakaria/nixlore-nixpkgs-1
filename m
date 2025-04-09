@@ -1,55 +1,52 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yazi-unwrapped: 25.3.2 -> 25.4.8
-Date: Wed, 09 Apr 2025 12:23:40 +0000
-Message-ID: <397355.patch.304a058f3083@nixpkgs.nixlore.dev>
-In-Reply-To: <397355@nixpkgs.nixlore.dev>
-References: <397355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] Python: 3.9.21 -> 3.9.22; 3.10.16 -> 3.10.17; 3.11.11 -> 3.11.12; 3.12.9 -> 3.12.10; 3.13.2 -> 3.13.3; 3.14.0a6 -> 3.14.0a7
+Date: Wed, 09 Apr 2025 12:25:43 +0000
+Message-ID: <397356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397355/commits/304a058f3083ab8e5920a7501de48fc86cdc341a
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397356
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/sxyazi/yazi/releases/tag/v25.4.8
-Diff: https://github.com/sxyazi/yazi/compare/v25.3.2...v25.4.8
----
- pkgs/by-name/ya/yazi-unwrapped/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+    https://docs.python.org/3.14/whatsnew/changelog.html#python-3-14-0-alpha-7
+    https://docs.python.org/release/3.13.2/whatsnew/changelog.html
+    https://docs.python.org/release/3.12.10/whatsnew/changelog.html
+    https://docs.python.org/release/3.11.11/whatsnew/changelog.html
+    https://docs.python.org/release/3.10.16/whatsnew/changelog.html
+    https://docs.python.org/release/3.9.22/whatsnew/changelog.html
 
-diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-index 1d6bca02300e..efd8965208dc 100644
---- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
-+++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-@@ -10,18 +10,18 @@
- }:
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "yazi";
--  version = "25.3.2";
-+  version = "25.4.8";
- 
-   srcs = builtins.attrValues finalAttrs.passthru.srcs;
- 
-   sourceRoot = finalAttrs.passthru.srcs.code_src.name;
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-3uQ+DDEzi4mo8yTv21ftoSjjFqjQfWMzjUczP6dasO4=";
-+  cargoHash = "sha256-RqAolwIQqJQo9cVZ1uA0D+6yAmQKN2a7Uk3f4b/FjHU=";
- 
-   env.YAZI_GEN_COMPLETIONS = true;
-   env.VERGEN_GIT_SHA = "Nixpkgs";
--  env.VERGEN_BUILD_DATE = "2025-03-02";
-+  env.VERGEN_BUILD_DATE = "2025-04-08";
- 
-   nativeBuildInputs = [ installShellFiles ];
-   buildInputs = [ rust-jemalloc-sys ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Foundation ];
-@@ -44,7 +44,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       owner = "sxyazi";
-       repo = "yazi";
-       tag = "v${finalAttrs.version}";
--      hash = "sha256-xx/SGINyvbXZh0J8LgG2/jjFT1l6krNOzM5JAsRtxGE=";
-+      hash = "sha256-oxO7nT4AZJilxA2DliYk57NETHu78xQ8nFdV+UwyKHE=";
-     };
- 
-     man_src = fetchFromGitHub {
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux (all packages, tests on 3.12/3.13)
+  - [x] aarch64-linux (all packages, tests on 3.12/3.13)
+  - [x] x86_64-darwin (all packages, tests on 3.12/3.13)
+  - [x] aarch64-darwin (all packages, tests on 3.12/3.13)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397356
+base-commit: 1c5a81805c567ef5e3c525b4b4baea0e0a3fe99f

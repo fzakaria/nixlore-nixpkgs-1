@@ -1,75 +1,94 @@
-From: "April Schleck" <april@exclusivelyducks.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dalphaball: init at 0-unstable-2023-06-15
-Date: Wed, 09 Apr 2025 22:55:44 +0000
-Message-ID: <397514.patch.1642cac9ec2d@nixpkgs.nixlore.dev>
-In-Reply-To: <397514@nixpkgs.nixlore.dev>
-References: <397514@nixpkgs.nixlore.dev>
+Subject: Build failure: terraform-1.11.4 after 9bd1801
+Date: Wed, 09 Apr 2025 23:03:43 +0000
+Message-ID: <397515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397514/commits/1642cac9ec2d541d7e3e8cbf9b3f229c1096c1df
-X-GitHub-Login: aschleck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397515
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-DAlphaBall computes the surface area of unions of many small balls,
-which is used by software for designing protein. For example
-https://github.com/martinpacesa/BindCraft and
-https://github.com/RosettaCommons/RFDesign both depend on it.
----
- pkgs/by-name/da/dalphaball/package.nix | 46 ++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/da/dalphaball/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/da/dalphaball/package.nix b/pkgs/by-name/da/dalphaball/package.nix
-new file mode 100644
-index 000000000000..5a1142f993e2
---- /dev/null
-+++ b/pkgs/by-name/da/dalphaball/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  gfortran,
-+  gmp,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "dalphaball";
-+  version = "0-unstable-2023-06-15";
-+
-+  src = fetchFromGitHub {
-+    owner = "outpace-bio";
-+    repo = "DAlphaBall";
-+    rev = "7b9dc05fa2a40f7ea36c6d89973d150eaed459d9";
-+    hash = "sha256-mUxEL9b67z/mG+0pcM5uQ/jPAfEUpJlXOXPmqDea+U4=";
-+  };
-+
-+  sourceRoot = "${src.name}/src";
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    gfortran
-+  ];
-+
-+  buildInputs = [
-+    gfortran.cc.lib
-+    gmp
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    install -Dm755 DAlphaBall.gcc $out/bin/DAlphaBall
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "Computes the surface area and volume of unions of many balls";
-+    mainProgram = "DAlphaBall";
-+    homepage = "https://github.com/outpace-bio/DAlphaBall";
-+    license = lib.licenses.lgpl21Only;
-+    maintainers = with lib.maintainers; [ aschleck ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+- Master
+
+### Steps to reproduce
+
+terraform build failed at nixpkgs/master
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+error: builder for '/nix/store/8inzpiabcll8y3pqfxs6y6g6hz0mkgwi-terraform-1.11.4-go-modules.drv' failed with exit code 1;
+       last 11 log lines:
+       > Running phase: unpackPhase
+       > unpacking source archive /nix/store/gdyav90ydawwh4bfwyfx0jwvv1fdqkbr-source
+       > source root is source
+       > Running phase: patchPhase
+       > applying patch /nix/store/8b4x2s2xw5palzq9nwqszsp08855s71a-provider-path-0_15.patch
+       > patching file internal/command/init.go
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > Running phase: buildPhase
+       > go: error loading go.mod:
+       > go.mod:9: unknown godebug "tlskyber"
+       For full logs, run:
+         nix log /nix/store/8inzpiabcll8y3pqfxs6y6g6hz0mkgwi-terraform-1.11.4-go-modules.drv
+error: 1 dependencies of derivation '/nix/store/j4m8sl19svkjpxi1012hk0n8w5jwddnk-terraform-1.11.4.drv' failed to build
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.13.10, NixOS, 25.05 (Warbler), 25.05.20250409.288383d`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/6c27f4fkrhhw82s62fkap57acsjsfhph-source`
+
+### Notify maintainers
+
+@Chili-Man
+@kalbasit
+@timstott
+@zimbatm
+@zowoq
+@techknowlogick
+@qjoly
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/397515

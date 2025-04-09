@@ -1,32 +1,18 @@
-From: "phaer" <hello@phaer.org>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/15] installer/sd-card: use mkImageMediaOverride...
-Date: Wed, 09 Apr 2025 10:42:20 +0000
-Message-ID: <397330.patch.5bd99195fab0@nixpkgs.nixlore.dev>
-In-Reply-To: <397330@nixpkgs.nixlore.dev>
-References: <397330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] openjdk24: init at 24+36
+Date: Wed, 09 Apr 2025 10:42:56 +0000
+Message-ID: <397129.c2789233423@nixpkgs.nixlore.dev>
+In-Reply-To: <397129@nixpkgs.nixlore.dev>
+References: <397129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397330/commits/5bd99195fab011e2b04c2ff7eed9ef5d44b2fe86
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397129#issuecomment-2789233423
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...for filesystem options. Before this change, users would typically encounter conflicting option definitions when trying to build an image for a generic nixos closure, i.e. `nixos-rebuild build-image --image-variant sd-card --flake .#my-host`
----
- nixos/modules/installer/sd-card/sd-image.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+nixpkgs-vet:
+>  - Attribute `pkgs.zulu24` is a new top-level package using `pkgs.callPackage ./pkgs/development/compilers/zulu/24.nix { /* ... */ }`.
 
-diff --git a/nixos/modules/installer/sd-card/sd-image.nix b/nixos/modules/installer/sd-card/sd-image.nix
-index d96216c4ae17..0fb725a035e3 100644
---- a/nixos/modules/installer/sd-card/sd-image.nix
-+++ b/nixos/modules/installer/sd-card/sd-image.nix
-@@ -185,7 +185,7 @@ in
-   config = {
-     hardware.enableAllHardware = true;
- 
--    fileSystems = {
-+    fileSystems = lib.mkImageMediaOverride {
-       "/boot/firmware" = {
-         device = "/dev/disk/by-label/${config.sdImage.firmwarePartitionName}";
-         fsType = "vfat";
+I just followed the existing pattern. Should I actually do as it says?

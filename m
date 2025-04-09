@@ -1,46 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] godns: 3.2.2 -> 3.2.3
-Date: Wed, 09 Apr 2025 09:48:19 +0000
-Message-ID: <397319.patch.365863c670a6@nixpkgs.nixlore.dev>
-In-Reply-To: <397319@nixpkgs.nixlore.dev>
-References: <397319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pymodbus: 3.8.6 -> 3.9.0
+Date: Wed, 09 Apr 2025 09:50:50 +0000
+Message-ID: <397146.c2789072457@nixpkgs.nixlore.dev>
+In-Reply-To: <397146@nixpkgs.nixlore.dev>
+References: <397146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397319/commits/365863c670a6c44ebfbd9ec564ef65da705f974b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397146#issuecomment-2789072457
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/godns/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/go/godns/package.nix b/pkgs/by-name/go/godns/package.nix
-index 7d27a7fca534..58ce85ef38d3 100644
---- a/pkgs/by-name/go/godns/package.nix
-+++ b/pkgs/by-name/go/godns/package.nix
-@@ -10,19 +10,19 @@
- 
- buildGoModule rec {
-   pname = "godns";
--  version = "3.2.2";
-+  version = "3.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "TimothyYe";
-     repo = "godns";
-     tag = "v${version}";
--    hash = "sha256-2VBgc+cp1IF3GprSt0oc5WOAepmV8dGhKjwodZ2JS6k=";
-+    hash = "sha256-gKfuyw3cayDNHW2RrPaq1+vETDWyu5yxoiQvmRquwDU=";
-   };
- 
--  vendorHash = "sha256-cR+hlIGRPffP21lqDZmqBF4unS6ZyEvEvRlTrswg+js=";
-+  vendorHash = "sha256-3HN67FUtLfIF/V/Ax/UsFD/hmm1g+MsAZkQsZ/DvEcI=";
-   npmDeps = fetchNpmDeps {
-     src = "${src}/web";
--    hash = "sha256-lchAfi97a97TPs22ML3sMrlSZdvWMMC+wBrGbvke5rg=";
-+    hash = "sha256-wumu3uTzZh4uXlxaDfS8rxWapjkKnzCQGk3izH242qc=";
-   };
- 
-   npmRoot = "web";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397146`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- expliot
+- expliot.dist
+- home-assistant-component-tests.iskra
+- home-assistant-component-tests.modbus
+- home-assistant-custom-components.solax_modbus
+- python312Packages.pyiskra
+- python312Packages.pyiskra.dist
+- python312Packages.pymodbus
+- python312Packages.pymodbus.dist
+- python313Packages.pyiskra
+- python313Packages.pyiskra.dist
+- python313Packages.pymodbus
+- python313Packages.pymodbus.dist

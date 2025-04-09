@@ -1,53 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] cjdns: unpin python39 and mark broken
-Date: Wed, 09 Apr 2025 01:38:41 +0000
-Message-ID: <397258.patch.46a6dcc36583@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] crossfire-server: unpin python39 and mark broken
+Date: Wed, 09 Apr 2025 01:38:42 +0000
+Message-ID: <397258.patch.1076d576f5e8@nixpkgs.nixlore.dev>
 In-Reply-To: <397258@nixpkgs.nixlore.dev>
 References: <397258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397258/commits/46a6dcc36583e5ca101da2d8d8513ca2f7aa8147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397258/commits/1076d576f5e8916f240d094a3c381d3e121800ba
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/cj/cjdns/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/games/crossfire/crossfire-server.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/cj/cjdns/package.nix b/pkgs/by-name/cj/cjdns/package.nix
-index 9b6979ba9a20..45616081a481 100644
---- a/pkgs/by-name/cj/cjdns/package.nix
-+++ b/pkgs/by-name/cj/cjdns/package.nix
-@@ -5,7 +5,7 @@
-   rustPlatform,
-   nodejs,
-   which,
--  python39,
+diff --git a/pkgs/games/crossfire/crossfire-server.nix b/pkgs/games/crossfire/crossfire-server.nix
+index 43d71aaede35..435d87beb547 100644
+--- a/pkgs/games/crossfire/crossfire-server.nix
++++ b/pkgs/games/crossfire/crossfire-server.nix
+@@ -9,7 +9,7 @@
+   perl,
+   check,
+   pkg-config,
+-  python39, # crossfire-server relies on a parser wich was removed in python >3.9
 +  python3,
-   libuv,
-   util-linux,
-   nixosTests,
-@@ -37,7 +37,7 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs =
-     [
-       which
--      python39
-+      python3
-       nodejs
-       pkg-config
-     ]
-@@ -66,11 +66,11 @@ rustPlatform.buildRustPackage rec {
-   passthru.tests.basic = nixosTests.cjdns;
+   version,
+   rev,
+   sha256,
+@@ -39,7 +39,7 @@ stdenv.mkDerivation {
+     perl
+     check
+     pkg-config
+-    python39
++    python3
+   ];
+   hardeningDisable = [ "format" ];
+ 
+@@ -49,13 +49,14 @@ stdenv.mkDerivation {
+     sh autogen.sh
+   '';
+ 
+-  configureFlags = [ "--with-python=${python39}" ];
++  configureFlags = [ "--with-python=${python3}" ];
+ 
+   postInstall = ''
+     ln -s ${maps} "$out/share/crossfire/maps"
+   '';
  
    meta = with lib; {
-+    broken = true; # outdated, incompatible with supported python versions
-     homepage = "https://github.com/cjdelisle/cjdns";
-     description = "Encrypted networking for regular people";
-     license = licenses.gpl3Plus;
-     maintainers = with maintainers; [ ehmry ];
-     platforms = platforms.linux;
--    broken = stdenv.hostPlatform.isAarch64;
-   };
- }
++    broken = true; # cfpython.c:63:10: fatal error: node.h: No such file or directory
+     description = "Server for the Crossfire free MMORPG";
+     homepage = "http://crossfire.real-time.com/";
+     license = licenses.gpl2Plus;

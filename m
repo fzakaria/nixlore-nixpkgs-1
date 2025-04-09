@@ -1,22 +1,26 @@
-From: "SolidEva" <SolidEva@users.noreply.github.com>
+From: "rafaelrc7" <rafaelrc7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] zoom-us: use `buildFHSEnv`, update, `xdg-desktop-portal`, minor improvements
-Date: Wed, 09 Apr 2025 02:14:26 +0000
-Message-ID: <397036.c2788113854@nixpkgs.nixlore.dev>
-In-Reply-To: <397036@nixpkgs.nixlore.dev>
-References: <397036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] irpf: 2025-1.1 -> 2025-1.2
+Date: Wed, 09 Apr 2025 02:17:22 +0000
+Message-ID: <397052.c2788116979@nixpkgs.nixlore.dev>
+In-Reply-To: <397052@nixpkgs.nixlore.dev>
+References: <397052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397036#issuecomment-2788113854
-X-GitHub-Login: SolidEva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397052#issuecomment-2788116979
+X-GitHub-Login: rafaelrc7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re
-> xdg-desktop-portal (cf. https://github.com/NixOS/nixpkgs/issues/359533 )
+## `nixpkgs-review` result
 
-and
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
->  Wayland
+Command: `nixpkgs-review pr 397052`
 
-i tested this package out and was able to screen share on sway out of the box
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- irpf

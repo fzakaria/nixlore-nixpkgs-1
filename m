@@ -1,21 +1,29 @@
-From: "mplanchard" <mplanchard@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: pnpn.fetchDeps: fetchDeps not rebuilding when packages updated for workspace package
-Date: Wed, 09 Apr 2025 19:38:00 +0000
-Message-ID: <397412.c2790810820@nixpkgs.nixlore.dev>
-In-Reply-To: <397412@nixpkgs.nixlore.dev>
-References: <397412@nixpkgs.nixlore.dev>
+Subject: Re: chromium/ungoogled-chromium: audio broken on 135.0.7049.52
+Date: Wed, 09 Apr 2025 19:39:03 +0000
+Message-ID: <397261.c2790812958@nixpkgs.nixlore.dev>
+In-Reply-To: <397261@nixpkgs.nixlore.dev>
+References: <397261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397412#issuecomment-2790810820
-X-GitHub-Login: mplanchard
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397261#issuecomment-2790812958
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I did not think of building the pnpm deps as their own target, thank you!
+> there's already a new version merged in nixpkgs: [#397185](https://github.com/NixOS/nixpkgs/pull/397185) and [#397325](https://github.com/NixOS/nixpkgs/pull/397325) (google-chrome). You could try those.
 
-A better error message would be very helpful: we mostly want to be able to effectively point people to the right solution when they encounter the error in local builds or in CI, so including the new hash is not necessary, since they'll be able to get it locally regardless.
+No dice on f5951da0620a8bf6f419b7dc65defd13b6feabb9.
 
-> Unfortunately the pnpm-lock.yaml file is not in pnpmDeps
+```
+$ NIXPKGS_ALLOW_UNFREE=1 nix shell --impure 'github:nixos/nixpkgs/f5951da0620a8bf6f419b7dc65defd13b6feabb9'#{google-chrome,chromium}
+$ chromium --version                                                                       
+Chromium 135.0.7049.84 
 
-Ah I did not know this, and it's a bit unexpected to me. I'd assume the lockfile to be a dependency of the deps derivation and for the latter to rebuild if the former changes. Is it not included in full since it might only be a subset of its values that actually are relevant for a given deps derivation?
+$ google-chrome-stable --version
+touch: cannot touch '/home/user/.local/share/applications/mimeapps.list': Read-only file system
+Google Chrome 135.0.7049.84
+```
+
+Tested with `chromium --user-data-dir=$(mktemp -d)` and `google-chrome-stable --user-data-dir=$(mktemp -d)`, to be clear. Chrome works, chromium has no audio.

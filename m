@@ -1,34 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "B4dM4n" <B4dM4n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.brax: init at 0.12.1, python3Packages.mujoco-mjx: init at 3.3.0, python3Packages.pytinyrenderer: init at 0.0.14
-Date: Wed, 09 Apr 2025 08:25:01 +0000
-Message-ID: <393394.rc2034774594@nixpkgs.nixlore.dev>
-In-Reply-To: <393394.patch.4d62c8546862@nixpkgs.nixlore.dev>
-References: <393394@nixpkgs.nixlore.dev> <393394.patch.4d62c8546862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.{nix_2_28,nix_2_26}: switch simplified meson build
+Date: Wed, 09 Apr 2025 11:34:34 +0000
+Message-ID: <393509.c2789382222@nixpkgs.nixlore.dev>
+In-Reply-To: <393509@nixpkgs.nixlore.dev>
+References: <393509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393394#discussion_r2034774594
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393509#issuecomment-2789382222
+X-GitHub-Login: B4dM4n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytinyrenderer/default.nix b/pkgs/development/python-modules/pytinyrenderer/default.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +  build-system = [
-> +    setuptools
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "pytinyrenderer"
-> +  ];
-> +
-
-```suggestion
-
-  # There are no tests in the pypi archive
-  doCheck = false;
-
-```
-
-It is preferred to explicitly disable the `checkPhase` in this case.
+ `nix_2_26` has the same `hash` (and `self_attribute_name`) as `nix_2_28`. I have opened a PR to fix it.

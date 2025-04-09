@@ -1,46 +1,94 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: remove patches that error on apply
-Date: Wed, 09 Apr 2025 01:33:49 +0000
-Message-ID: <397255@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: remove patches that error on apply
+Date: Wed, 09 Apr 2025 01:33:50 +0000
+Message-ID: <397255.patch.57e92b7215ed@nixpkgs.nixlore.dev>
+In-Reply-To: <397255@nixpkgs.nixlore.dev>
+References: <397255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397255
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397255/commits/57e92b7215edfdc3a8458572e6ba78c09f35e895
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-common.nix  | 37 +------------------
+ 1 file changed, 1 insertion(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397255
-base-commit: d2e4ebc842f3ab42c9ee15b5bd2dc1212f0d66e0
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 3b06612b3535..d3b38e617252 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -236,13 +236,6 @@ self: super:
+   # 2025-02-10: Too strict bounds on tasty < 1.5
+   tasty-hunit-compat = doJailbreak super.tasty-hunit-compat;
+ 
+-  # make gtk build with pango >= 1.56: https://github.com/gtk2hs/gtk2hs/issues/337
+-  pango = appendPatch (pkgs.fetchpatch {
+-    url = "https://github.com/gtk2hs/gtk2hs/pull/336/commits/ca7f98bd3e9462deac3661244dc76004a36fc8c3.patch";
+-    hash = "sha256-fsZIwh4MY3Jnr3Gv4vZKl/LwUsJ+H+7KJ8unARQBifE=";
+-    stripLen = 1;
+-  }) super.pango;
+-
+   # Out of date test data: https://github.com/ocharles/weeder/issues/176
+   weeder = appendPatch (pkgs.fetchpatch {
+     name = "weeder-2.9.0-test-fix-expected.patch";
+@@ -864,16 +857,7 @@ self: super:
+ 
+   # https://github.com/bos/snappy/issues/1
+   # https://github.com/bos/snappy/pull/10
+-  snappy = appendPatches [
+-    (pkgs.fetchpatch {
+-      url = "https://github.com/bos/snappy/commit/8687802c0b85ed7fbbb1b1945a75f14fb9a9c886.patch";
+-      sha256 = "sha256-p6rMzkjPAZVljsC1Ubj16/mNr4mq5JpxfP5xwT+Gt5M=";
+-    })
+-    (pkgs.fetchpatch {
+-      url = "https://github.com/bos/snappy/commit/21c3250c1f3d273cdcf597e2b7909a22aeaa710f.patch";
+-      sha256 = "sha256-qHEQ8FFagXGxvtblBvo7xivRARzXlaMLw8nt0068nt0=";
+-    })
+-  ] (dontCheck super.snappy);
++  snappy = dontCheck super.snappy;
+ 
+   # https://github.com/vincenthz/hs-crypto-pubkey/issues/20
+   crypto-pubkey = dontCheck super.crypto-pubkey;
+@@ -2592,12 +2576,6 @@ self: super:
+     sha256 = "sha256-9XuzIxEbepaw5bRoIOUka8fkiZBfturIybh/9nhGmWQ=";
+   }) super.mod;
+ 
+-  # Support tasty-quickcheck 0.11: https://github.com/nikita-volkov/primitive-extras/pull/9
+-  primitive-extras = appendPatch (fetchpatch {
+-    url = "https://github.com/nikita-volkov/primitive-extras/commit/ffc1304793c210a2624532c4f5c45ce7dea5cfbe.patch";
+-    sha256 = "sha256-AU+OeNjisquoXElZbydrgqElXc2Vwmb5qmG49fU+uj0=";
+-  }) super.primitive-extras;
+-
+   # Fixes build of test suite: not yet released
+   primitive-unlifted = appendPatch (fetchpatch {
+     url = "https://github.com/haskell-primitive/primitive-unlifted/commit/26922952ef20c4771d857f3e96c9e710cb3c2df9.patch";
+@@ -2611,12 +2589,6 @@ self: super:
+     sha256 = "sha256-y6/hK18YveyPhRtvrGvJ+Ho4fKoAeD7efXgkusyWfug=";
+   }) super.stm-hamt;
+ 
+-  # Support tasty-quickcheck 0.11: https://github.com/ku-fpg/natural-transformation/pull/16
+-  natural-transformation = appendPatch (fetchpatch {
+-    url = "https://github.com/ku-fpg/natural-transformation/commit/12dac8789c775a9cdbb36e702b36eb347a6f8b43.patch";
+-    sha256 = "sha256-7BLdVZ+2mCug0tvgftzolAwfwwrtGkWHF3gHuojQgvM=";
+-  }) super.natural-transformation;
+-
+   # composite-aeson <0.8, composite-base <0.8
+   compdoc = doJailbreak super.compdoc;
+ 
+@@ -2951,13 +2923,6 @@ self: super:
+   # 2025-01-23: jailbreak to allow base >= 4.17
+   warp-systemd = doJailbreak super.warp-systemd;
+ 
+-  yesod-core = appendPatch (fetchpatch {
+-    # Relax dependency constraints,
+-    url = "https://github.com/DamienCassou/yesod/commit/8e7d7de4920e47ab4d05b6a540b1a96ca4c2b053.patch";
+-    sha256 = "sha256-IxtyHFKygbrUK7JTAytWBZVHh+M1xQTv2IPCG3mjTGE=";
+-    stripLen = 1;
+-  }) super.yesod-core;
+-
+   bsb-http-chunked = lib.pipe super.bsb-http-chunked [
+     (lib.warnIf (lib.versionOlder "0.0.0.4" super.bsb-http-chunked.version) "override for haskellPackages.bsb-http-chunked may no longer be needed")
+     # Last released in 2018

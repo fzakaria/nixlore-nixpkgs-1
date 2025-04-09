@@ -1,12 +1,12 @@
 From: "ilarvne" <ilarvne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nebula-sans: init at 1.010
-Date: Wed, 09 Apr 2025 20:31:14 +0000
-Message-ID: <397471.rc2036100702@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 20:31:21 +0000
+Message-ID: <397471.rc2036100827@nixpkgs.nixlore.dev>
 In-Reply-To: <397471.patch.c0ebaebf996e@nixpkgs.nixlore.dev>
 References: <397471@nixpkgs.nixlore.dev> <397471.patch.c0ebaebf996e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397471#discussion_r2036100702
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397471#discussion_r2036100827
 X-GitHub-Login: ilarvne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,14 +14,16 @@ Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/ne/nebula-sans/package.nix b/pkgs/by-name/ne/nebula-sans/package.nix
 > @@ -0,0 +1,33 @@
-> +{
-> +  lib,
-> +  stdenvNoCC,
-> +  fetchzip,
+> [...]
 > +}:
 > +
 > +stdenvNoCC.mkDerivation rec {
+> +  pname = "nebula-sans";
+> +  version = "1.010";
+> +
+> +  src = fetchzip {
+> +    url = "https://nebulasans.com/download/NebulaSans-${version}.zip";
 
 ```suggestion
-stdenvNoCC.mkDerivation (finalAttrs: {
+    url = "https://nebulasans.com/download/NebulaSans-${finalAttrs.version}.zip";
 ```

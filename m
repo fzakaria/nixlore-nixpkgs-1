@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] riffdiff: 3.3.9 -> 3.3.10
-Date: Wed, 09 Apr 2025 22:51:19 +0000
-Message-ID: <397511.patch.196182389f8a@nixpkgs.nixlore.dev>
-In-Reply-To: <397511@nixpkgs.nixlore.dev>
-References: <397511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jsoncons: 1.3.0 -> 1.3.1
+Date: Wed, 09 Apr 2025 22:51:29 +0000
+Message-ID: <397461.c2791147741@nixpkgs.nixlore.dev>
+In-Reply-To: <397461@nixpkgs.nixlore.dev>
+References: <397461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397511/commits/196182389f8a6511f9149379b5299425faed364c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397461#issuecomment-2791147741
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ri/riffdiff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ri/riffdiff/package.nix b/pkgs/by-name/ri/riffdiff/package.nix
-index 6e357a00133e..d6af268c0c79 100644
---- a/pkgs/by-name/ri/riffdiff/package.nix
-+++ b/pkgs/by-name/ri/riffdiff/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "riffdiff";
--  version = "3.3.9";
-+  version = "3.3.10";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = "riff";
-     tag = version;
--    hash = "sha256-EhRruR5UzVP5OdPRX/k8Tasst9tlVteyfXD9BCXBhtI=";
-+    hash = "sha256-5HxQF8PVDonWpmxHEFT4zWZTWzzn50UzBU1z0ahuaGM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-a9XLP0ydG/lIXT6fa4QK5MiBN6NWp/IrchXLBm34F6g=";
-+  cargoHash = "sha256-8O4ZLKaQajrvNp7tH8iuVRPriuIIdesBmuv5MXyTafA=";
- 
-   passthru = {
-     tests.version = testers.testVersion { package = riffdiff; };
+@NixOS/nixpkgs-merge-bot merge

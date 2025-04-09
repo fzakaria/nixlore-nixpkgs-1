@@ -1,17 +1,17 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: chromium/ungoogled-chromium: audio broken on 135.0.7049.52
-Date: Wed, 09 Apr 2025 20:29:04 +0000
-Message-ID: <397261.c2790928583@nixpkgs.nixlore.dev>
-In-Reply-To: <397261@nixpkgs.nixlore.dev>
-References: <397261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.matplotlib: remove unused dependencies
+Date: Wed, 09 Apr 2025 20:29:19 +0000
+Message-ID: <397240.r2754740820@nixpkgs.nixlore.dev>
+In-Reply-To: <397240@nixpkgs.nixlore.dev>
+References: <397240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397261#issuecomment-2790928583
-X-GitHub-Login: networkException
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397240#pullrequestreview-2754740820
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hence @emilylange I guess
+Approved.
 
-Both emily and I are maintainers of the package fyi
+Reviewed-by: veprbl <veprbl@users.noreply.github.com>

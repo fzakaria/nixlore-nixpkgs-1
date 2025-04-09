@@ -1,51 +1,32 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/15] virtualisation/promxox-image: use mkImageMediaOverride...
-Date: Wed, 09 Apr 2025 10:42:09 +0000
-Message-ID: <397330.patch.3718f356c08b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/15] virtualisation/disk-image: use mkImageMediaOverride...
+Date: Wed, 09 Apr 2025 10:42:10 +0000
+Message-ID: <397330.patch.c5d383a797cd@nixpkgs.nixlore.dev>
 In-Reply-To: <397330@nixpkgs.nixlore.dev>
 References: <397330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397330/commits/3718f356c08bc6d4fbcce96d48d9f26f416fd5a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397330/commits/c5d383a797cd32a38bd810de253505afe101addd
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-...for filesystem options. Before this change,
-users would typically encounter conflicting option definitions
-when trying to build an image for a generic nixos closure, i.e.
-`nixos-rebuild build-image --image-variant proxmox --flake .#my-host`
+...for filesystem options. Before this change, users would typically encounter conflicting option definitions when trying to build an image for a generic nixos closure, i.e. `nixos-rebuild build-image --image-variant qemu --flake .#my-host`
 ---
- nixos/modules/virtualisation/proxmox-image.nix | 18 ++++++++++--------
- 1 file changed, 10 insertions(+), 8 deletions(-)
+ nixos/modules/virtualisation/disk-image.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/modules/virtualisation/proxmox-image.nix b/nixos/modules/virtualisation/proxmox-image.nix
-index 4e8d1e4c9174..25aa3aee93c7 100644
---- a/nixos/modules/virtualisation/proxmox-image.nix
-+++ b/nixos/modules/virtualisation/proxmox-image.nix
-@@ -352,14 +352,16 @@ with lib;
-         ];
-       };
+diff --git a/nixos/modules/virtualisation/disk-image.nix b/nixos/modules/virtualisation/disk-image.nix
+index c524b6627113..ef73e6d4f74a 100644
+--- a/nixos/modules/virtualisation/disk-image.nix
++++ b/nixos/modules/virtualisation/disk-image.nix
+@@ -37,7 +37,7 @@ in
+     boot.loader.systemd-boot.enable = lib.mkDefault cfg.efiSupport;
+     boot.growPartition = lib.mkDefault true;
  
--      fileSystems."/" = {
--        device = "/dev/disk/by-label/nixos";
--        autoResize = true;
--        fsType = "ext4";
--      };
--      fileSystems."/boot" = lib.mkIf hasBootPartition {
--        device = "/dev/disk/by-label/ESP";
--        fsType = "vfat";
-+      fileSystems = lib.mkImageMediaOverride {
-+        "/" = {
-+          device = "/dev/disk/by-label/nixos";
-+          autoResize = true;
-+          fsType = "ext4";
-+        };
-+        "/boot" = lib.mkIf hasBootPartition {
-+          device = "/dev/disk/by-label/ESP";
-+          fsType = "vfat";
-+        };
-       };
- 
-       networking = mkIf cfg.cloudInit.enable {
+-    fileSystems = {
++    fileSystems = lib.mkImageMediaOverride {
+       "/" = {
+         device = "/dev/disk/by-label/nixos";
+         autoResize = true;

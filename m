@@ -1,39 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] eigenmath: 338-unstable-2025-03-27 -> 338-unstable-2025-04-03
-Date: Wed, 09 Apr 2025 11:17:34 +0000
-Message-ID: <397336.patch.af417b98416d@nixpkgs.nixlore.dev>
-In-Reply-To: <397336@nixpkgs.nixlore.dev>
-References: <397336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] rockcraft: 1.9.0 -> 1.10.0
+Date: Wed, 09 Apr 2025 11:20:13 +0000
+Message-ID: <397326.rc2035155106@nixpkgs.nixlore.dev>
+In-Reply-To: <397326.rc2035136532@nixpkgs.nixlore.dev>
+References: <397326@nixpkgs.nixlore.dev> <397326.rc2035136532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397336/commits/af417b98416dd850bc67d3b7d049a2846fb11282
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397326#discussion_r2035155106
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ei/eigenmath/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ro/rockcraft/package.nix b/pkgs/by-name/ro/rockcraft/package.nix
+> @@ -53,6 +53,14 @@ python3Packages.buildPythonApplication rec {
+>      "test_run_init_django"
+>    ];
+>  
+> +  disabledTestPaths = [
+> +    # Relies upon info in the .git directory which is stripped by fetchFromGitHub,
 
-diff --git a/pkgs/by-name/ei/eigenmath/package.nix b/pkgs/by-name/ei/eigenmath/package.nix
-index 7ab596da4e6b..ac943176d96a 100644
---- a/pkgs/by-name/ei/eigenmath/package.nix
-+++ b/pkgs/by-name/ei/eigenmath/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "eigenmath";
--  version = "338-unstable-2025-03-27";
-+  version = "338-unstable-2025-04-03";
- 
-   src = fetchFromGitHub {
-     owner = "georgeweigt";
-     repo = pname;
--    rev = "2e4f6f099e7a9984e3d34430f63bc0606f364dd9";
--    hash = "sha256-Bp7+0ykgUqELF3KE678pkGneZCDcIfqlZo2g12Nb+Qc=";
-+    rev = "d12a72a9d6a01d0eaf84a8a9bfe255674b9ef1d3";
-+    hash = "sha256-rmIxgLTXWN0lrtmdMp4morAjHbmhKiHv2WW6yGg8C7Q=";
-   };
- 
-   checkPhase =
+Yeh I'd rather not - it's only this one case and the behaviour it tests is overridden anyway! Thanks though!

@@ -1,21 +1,17 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Wed, 09 Apr 2025 06:38:39 +0000
-Message-ID: <393359.c2788471130@nixpkgs.nixlore.dev>
-In-Reply-To: <393359@nixpkgs.nixlore.dev>
-References: <393359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] icewm: 3.7.1 -> 3.7.3
+Date: Wed, 09 Apr 2025 07:30:27 +0000
+Message-ID: <393398.c2788631432@nixpkgs.nixlore.dev>
+In-Reply-To: <393398@nixpkgs.nixlore.dev>
+References: <393398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2788471130
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393398#issuecomment-2788631432
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates from my end:
+Rebased onto [current `nixos-unstable`](https://github.com/NixOS/nixpkgs/tree/c8cd81426f45942bb2906d5ed2fe21d2f19d95b7) to fix the recent merge conflict caused by https://github.com/NixOS/nixpkgs/pull/396749 and https://github.com/NixOS/nixpkgs/pull/397016 .  Inspired by those pull requests, I also added a commit that converts `rev` to `tag` just for IceWM.
 
-- We should probably get #391562 in there since it's a release-important package (util-linux). I'm running a build on my system **tonight** to make sure it's stable for the next staging cycle.
-- androidenv and Mattermost changes merged. #396768 is pending for Android, it fixes package metadata in search.nixos.org.
-- #380819 would still be good to facilitate testing wifi things. :-)
-
-All done.
+All "Things done" from PR text are still valid, the tests in particluar still pass.  Also, I ensured that fetching via `tag` yields the same source hashes: I changed them and then compared the "got:" hash in the error message with the original one.

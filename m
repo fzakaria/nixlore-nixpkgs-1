@@ -1,17 +1,47 @@
-From: "myypo" <myypo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restate: 1.1.6 -> 1.2.2
-Date: Wed, 09 Apr 2025 20:34:23 +0000
-Message-ID: <397091.r2754748066@nixpkgs.nixlore.dev>
-In-Reply-To: <397091@nixpkgs.nixlore.dev>
-References: <397091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.diagflow-nvim: init at 2025-03-04
+Date: Wed, 09 Apr 2025 20:37:56 +0000
+Message-ID: <397399.c2790944616@nixpkgs.nixlore.dev>
+In-Reply-To: <397399@nixpkgs.nixlore.dev>
+References: <397399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397091#pullrequestreview-2754748066
-X-GitHub-Login: myypo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397399#issuecomment-2790944616
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-Thanks a lot for picking it up and refactoring. I think, there is still a problem with test skipping (unless I have accidentally ran a non-latest version).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397399 --package vimPlugins.diagflow-nvim`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diagflow-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diagflow-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diagflow-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diagflow-nvim

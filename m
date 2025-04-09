@@ -1,15 +1,27 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixfmt-rfc-style: 2025-03-03 -> 2025-04-04
-Date: Wed, 09 Apr 2025 19:27:40 +0000
-Message-ID: <396013.c2790783447@nixpkgs.nixlore.dev>
-In-Reply-To: <396013@nixpkgs.nixlore.dev>
-References: <396013@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.bezier: init at 2024.6.20
+Date: Wed, 09 Apr 2025 20:32:48 +0000
+Message-ID: <396039.rc2036102549@nixpkgs.nixlore.dev>
+In-Reply-To: <396039.patch.6dd4a9ff9eff@nixpkgs.nixlore.dev>
+References: <396039@nixpkgs.nixlore.dev> <396039.patch.6dd4a9ff9eff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396013#issuecomment-2790783447
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396039#discussion_r2036102549
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CI update in https://github.com/NixOS/nixpkgs/pull/397453
+> diff --git a/pkgs/development/python-modules/bezier/default.nix b/pkgs/development/python-modules/bezier/default.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +      gfortran
+> +    ];
+> +  };
+> +
+> +  passthru.updateScript = gitUpdater { };
+> +
+> +  meta = {
+> +    description = "Helper for Bézier Curves, Triangles, and Higher Order Objects";
+
+changelog url would be nice, they do have release messages that describe packaging things too. Seems kinda useful to have.

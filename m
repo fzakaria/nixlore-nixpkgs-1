@@ -1,15 +1,47 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openjdk24: init at 24+36
-Date: Wed, 09 Apr 2025 15:22:06 +0000
-Message-ID: <397129.c2790099794@nixpkgs.nixlore.dev>
-In-Reply-To: <397129@nixpkgs.nixlore.dev>
-References: <397129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.diagflow-nvim: init at 2025-03-04
+Date: Wed, 09 Apr 2025 15:24:20 +0000
+Message-ID: <397399.c2790106125@nixpkgs.nixlore.dev>
+In-Reply-To: <397399@nixpkgs.nixlore.dev>
+References: <397399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397129#issuecomment-2790099794
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397399#issuecomment-2790106125
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The rebuild count is huge. As it stands, I am running a `nixpkgs-review` on all *new* packages to verify the change is in a sane state. Then (I didn't realise a lot of the packages needed rebuilding because of this, as in theory nothing depends on a *new* package yet, right?) I suppose I'll move this over to `staging`?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397399 --package vimPlugins.diagflow-nvim`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diagflow-nvim
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diagflow-nvim
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diagflow-nvim
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- vimPlugins.diagflow-nvim

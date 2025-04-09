@@ -1,26 +1,30 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <silvan.mosberger@moduscreate.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ci: Update pinned Nixpkgs
-Date: Wed, 09 Apr 2025 19:27:23 +0000
-Message-ID: <397453@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ci: Update pinned Nixpkgs
+Date: Wed, 09 Apr 2025 19:27:24 +0000
+Message-ID: <397453.patch.0fe5843ab46e@nixpkgs.nixlore.dev>
+In-Reply-To: <397453@nixpkgs.nixlore.dev>
+References: <397453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397453/commits/0fe5843ab46e89de97f32b65722f373a8a40e536
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same as https://github.com/NixOS/nixpkgs/pull/389635, but now including the nixfmt update from https://github.com/NixOS/nixpkgs/pull/396013.
-
-Ran `ci/update-pinned-nixpkgs.sh`, which updated it to the version from this nixpkgs-unstable Hydra eval: https://hydra.nixos.org/eval/1814458#tabs-inputs
-
+From the nixpkgs-unstable channel: https://hydra.nixos.org/eval/1814458#tabs-inputs
 ---
+ ci/pinned-nixpkgs.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397453
-base-commit: 1b62e27af66cfdc05619ddd790aa063eb787c840
+diff --git a/ci/pinned-nixpkgs.json b/ci/pinned-nixpkgs.json
+index c5c558dc61bc..00cd71fab0ab 100644
+--- a/ci/pinned-nixpkgs.json
++++ b/ci/pinned-nixpkgs.json
+@@ -1,4 +1,4 @@
+ {
+-  "rev": "573c650e8a14b2faa0041645ab18aed7e60f0c9a",
+-  "sha256": "0qg99zj0gb0pc6sjlkmwhk1c1xz14qxmk6gamgfmcxpsfdp5vn72"
++  "rev": "b2b0718004cc9a5bca610326de0a82e6ea75920b",
++  "sha256": "0aqrxx1w40aqicjhg2057bpyrrbsx6mnii5dp5klpm4labfg2iwi"
+ }

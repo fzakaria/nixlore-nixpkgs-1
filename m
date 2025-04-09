@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aliyun-cli: 3.0.264 -> 3.0.266
-Date: Wed, 09 Apr 2025 22:58:45 +0000
-Message-ID: <397286.r2754964125@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 22:58:49 +0000
+Message-ID: <397286.merged.1744239529@nixpkgs.nixlore.dev>
 In-Reply-To: <397286@nixpkgs.nixlore.dev>
 References: <397286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397286#pullrequestreview-2754964125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397286
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 76e64f2d8cb194dabea48a325ac3d43f883e847f.

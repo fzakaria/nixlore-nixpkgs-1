@@ -1,19 +1,23 @@
-From: "Jappie3" <Jappie3@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/dovecot: 2.3.21.1 -> 2.4.0
-Date: Tue, 08 Apr 2025 19:36:17 +0000
-Message-ID: <388463.c2787480770@nixpkgs.nixlore.dev>
-In-Reply-To: <388463@nixpkgs.nixlore.dev>
-References: <388463@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_nixos/paperless:_Update_PrivateNetwork_in_case_?= =?utf-8?q?of_using_SQLite_for_pa=E2=80=A6?=
+Date: Wed, 09 Apr 2025 20:04:31 +0000
+Message-ID: <388414.rc2036066183@nixpkgs.nixlore.dev>
+In-Reply-To: <388414.patch.f587cc06edba@nixpkgs.nixlore.dev>
+References: <388414@nixpkgs.nixlore.dev> <388414.patch.f587cc06edba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388463#issuecomment-2787480770
-X-GitHub-Login: Jappie3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388414#discussion_r2036066183
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`53cccf2bc3135a475eed915bea4eb6fb7b125af8` contains the module changes for 2.4 (without the generator and everything else)
+> diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+> @@ -342,7 +342,7 @@ in
+>          ExecStart = "${cfg.package}/bin/celery --app paperless beat --loglevel INFO";
+>          Restart = "on-failure";
+>          LoadCredential = lib.optionalString (cfg.passwordFile != null) "PAPERLESS_ADMIN_PASSWORD:${cfg.passwordFile}";
+> -        PrivateNetwork = cfg.database.createLocally; # defaultServiceConfig enables this by default, needs to be disabled for remote DBs
+> +        PrivateNetwork = cfg.database.createLocally or (cfg.settings ? PAPERLESS_DBHOST == false); # defaultServiceConfig enables this by default, needs to be disabled for remote DBs
 
-Note: I didn't test this commit with an actual running dovecot instance, just validated the config format with `doveconf`.
-
-also we'll probably be aiming for 25.11 with this, so I'll update that when adding the generator back one of the next days :p
+Should we deduplicate this condition?

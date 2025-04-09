@@ -1,39 +1,42 @@
 From: "r-vdp" <ramses@well-founded.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] mdformat-mkdocs: fix build failure, upstream recommends no longer including mdformat-admon
-Date: Wed, 09 Apr 2025 16:04:59 +0000
-Message-ID: <397406.patch.58a9d9106dcb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] mdformat: 0.7.19 -> 0.7.22
+Date: Wed, 09 Apr 2025 16:05:00 +0000
+Message-ID: <397406.patch.1b98165bc0f8@nixpkgs.nixlore.dev>
 In-Reply-To: <397406@nixpkgs.nixlore.dev>
 References: <397406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397406/commits/58a9d9106dcba255e1aa2d8b894cdf904990145f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397406/commits/1b98165bc0f8b2562f8a4dbdb1d64e7fc05d87ae
 X-GitHub-Login: snpschaaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See the warning in the README: https://github.com/KyleKing/mdformat-admon
+In the last version bump the src hash was not updated, so really this is
+a bump from 0.7.18.
 ---
- pkgs/development/python-modules/mdformat-mkdocs/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/mdformat/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mdformat-mkdocs/default.nix b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-index a6f980d4f05c..b48f9abb3a37 100644
---- a/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-+++ b/pkgs/development/python-modules/mdformat-mkdocs/default.nix
-@@ -4,7 +4,6 @@
-   fetchFromGitHub,
-   flit-core,
-   mdformat,
--  mdformat-admon,
-   mdformat-gfm,
-   mdit-py-plugins,
-   more-itertools,
-@@ -31,7 +30,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/mdformat/default.nix b/pkgs/development/python-modules/mdformat/default.nix
+index 9d67bc59c6a9..393d877370c2 100644
+--- a/pkgs/development/python-modules/mdformat/default.nix
++++ b/pkgs/development/python-modules/mdformat/default.nix
+@@ -12,7 +12,7 @@
  
-   propagatedBuildInputs = [
-     mdformat
--    mdformat-admon
-     mdformat-gfm
-     mdit-py-plugins
-     more-itertools
+ buildPythonPackage rec {
+   pname = "mdformat";
+-  version = "0.7.19";
++  version = "0.7.22";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "executablebooks";
+     repo = "mdformat";
+     tag = version;
+-    hash = "sha256-t2yx8cIq8es3XOc2nbHPKjUUium5+RPZuD8oNWZxVV0=";
++    hash = "sha256-WvbGCqfzh7KlNXIGJq09goiyLzVgU7c1+qmsLrIW38k=";
+   };
+ 
+   build-system = [ setuptools ];

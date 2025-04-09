@@ -1,13 +1,13 @@
-From: "tmssngr" <tmssngr@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] smartsynchronize: init at 4.6.0
-Date: Wed, 09 Apr 2025 07:40:38 +0000
-Message-ID: <390039.rc2034695101@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 07:43:10 +0000
+Message-ID: <390039.rc2034699350@nixpkgs.nixlore.dev>
 In-Reply-To: <390039.rc2032717057@nixpkgs.nixlore.dev>
 References: <390039@nixpkgs.nixlore.dev> <390039.rc2032717057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#discussion_r2034695101
-X-GitHub-Login: tmssngr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#discussion_r2034699350
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://www.syntevo.com/smartsynchronize/";
 > +    changelog = "https://www.syntevo.com/smartsynchronize/changelog-4.6.txt";
 
-All versions 4.6.x (4.6.0, 4.6.1, 4.6.2, ...) should use the same URL.
+It will not work with an update to 4.7, though. It will just show the wrong changelog.

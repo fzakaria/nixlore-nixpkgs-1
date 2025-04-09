@@ -1,15 +1,27 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] parca: add update script
-Date: Wed, 09 Apr 2025 14:03:32 +0000
-Message-ID: <397377.merged.1744207412@nixpkgs.nixlore.dev>
-In-Reply-To: <397377@nixpkgs.nixlore.dev>
-References: <397377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] archipelago: 0.6.0 -> 0.6.1
+Date: Wed, 09 Apr 2025 14:05:41 +0000
+Message-ID: <397231.c2789858950@nixpkgs.nixlore.dev>
+In-Reply-To: <397231@nixpkgs.nixlore.dev>
+References: <397231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397377
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397231#issuecomment-2789858950
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7021ec02a56b14c2085465fa0e65fb93f69a9089.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397231`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- archipelago
+- archipelago-minecraft

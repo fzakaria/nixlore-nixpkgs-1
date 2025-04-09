@@ -1,17 +1,23 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.fiat: drop
-Date: Wed, 09 Apr 2025 17:46:53 +0000
-Message-ID: <396145.c2790499253@nixpkgs.nixlore.dev>
-In-Reply-To: <396145@nixpkgs.nixlore.dev>
-References: <396145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cc-wrapper: heed `NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING`
+Date: Wed, 09 Apr 2025 18:10:46 +0000
+Message-ID: <396373.rc2035882562@nixpkgs.nixlore.dev>
+In-Reply-To: <396373.rc2034305336@nixpkgs.nixlore.dev>
+References: <396373@nixpkgs.nixlore.dev> <396373.rc2034305336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396145#issuecomment-2790499253
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396373#discussion_r2035882562
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the delayed response @wolfgangwalther.
-Going over the matches on GitHub, most of these are metadata DBs of nixpkgs. 
-I could find 4 NixOS configs in that search, but only one been updated less than 7 years ago, i.e. before Python2 went EOL (and that [one](https://github.com/jwiegley/notes/blob/24fabca73c61c6945aedfd559de0d50f39c4c683/coq/default.nix#L6) has been pinned to use a specific tarball)
+> diff --git a/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh b/pkgs/build-support/cc-wrapper/add-clang-cc-cflags-before.sh
+> @@ -26,7 +26,7 @@ while (("$n" < "$nParams")); do
+>      esac
+>  done
+> 
+> -if $targetPassed && [[ "$targetValue" != "@defaultTarget@" ]]; then
+> +if $targetPassed && [[ "$targetValue" != "@defaultTarget@" ]] && (( "${NIX_CC_WRAPPER_SUPPRESS_TARGET_WARNING:-0}" < 1 )); then
+
+Every other place in cc-wrapper we extract a bool from an environment variable we use this pattern.

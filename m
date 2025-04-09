@@ -1,19 +1,21 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: fix cross, reduce closure size
-Date: Wed, 09 Apr 2025 14:15:22 +0000
-Message-ID: <396787.r2753657811@nixpkgs.nixlore.dev>
-In-Reply-To: <396787@nixpkgs.nixlore.dev>
-References: <396787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] aws-workspaces: 4.7.0.4312 -> 2024.8.5191 FHS
+Date: Wed, 09 Apr 2025 14:40:03 +0000
+Message-ID: <396863.c2789973384@nixpkgs.nixlore.dev>
+In-Reply-To: <396863@nixpkgs.nixlore.dev>
+References: <396863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396787#pullrequestreview-2753657811
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396863#issuecomment-2789973384
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tested this:
 
-This is very neat, thank you.
+```
+NIXPKGS_ALLOW_UNFREE=1 nix run github:RohanHart/nixpkgs/aws-workspace-2024.8.5191#aws-workspaces --impure
+```
 
-Reviewed-by: booxter <booxter@users.noreply.github.com>
+I see the window, but if I try to connect, it is complaining about not PCoIP not enabled on my workspace. Do you have any idea on how to enable it?

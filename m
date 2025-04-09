@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/bluetooth: fix restartIfChanged
-Date: Wed, 09 Apr 2025 22:57:26 +0000
-Message-ID: <397210.c2791154257@nixpkgs.nixlore.dev>
-In-Reply-To: <397210@nixpkgs.nixlore.dev>
-References: <397210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker-server: 3.4.0 -> 3.5.1
+Date: Wed, 09 Apr 2025 22:57:27 +0000
+Message-ID: <397411.merged.1744239447@nixpkgs.nixlore.dev>
+In-Reply-To: <397411@nixpkgs.nixlore.dev>
+References: <397411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397210#issuecomment-2791154257
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397411
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tested nixos-rebuild with the changes and inspecting the resulting unit.
+Merged into master as 55842309010c65518782e1e5d14f14f61bfcb194.

@@ -1,17 +1,27 @@
 From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] importCargoLock: Fix vendoring members when a manifest only inherits `lints` from the workspace
-Date: Wed, 09 Apr 2025 05:07:51 +0000
-Message-ID: <300532.r2752056046@nixpkgs.nixlore.dev>
-In-Reply-To: <300532@nixpkgs.nixlore.dev>
-References: <300532@nixpkgs.nixlore.dev>
+Date: Wed, 09 Apr 2025 05:15:25 +0000
+Message-ID: <300532.rc2034460338@nixpkgs.nixlore.dev>
+In-Reply-To: <300532.patch.5ae4eef56b03@nixpkgs.nixlore.dev>
+References: <300532@nixpkgs.nixlore.dev> <300532.patch.5ae4eef56b03@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300532#pullrequestreview-2752056046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300532#discussion_r2034460338
 X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @magistau, I'm sorry that this PR completely fell through the cracks. If you answer this last question, I can just fix the conflicts for you, do some final tests, and merge. :)
+> diff --git a/pkgs/build-support/rust/replace-workspace-values.py b/pkgs/build-support/rust/replace-workspace-values.py
+> @@ -19,53 +19,51 @@ def load_file(path: str) -> dict[str, Any]:
+> [...]
+> -            if isinstance(workspace_dep, str):
+> -                workspace_dep = {"version": workspace_dep}
+> +    if section == "package":
+> +        table[key] = workspace_dep
+> +        return True
+>  
+> -            final: dict[str, Any] = workspace_dep.copy()
+> +    _ = assert_type(section, Literal["dependencies"])
 
-Thank you so much for your work on this!
+This would probably be better with an explicit `assert` or `if section != "dependencies": raise ...`

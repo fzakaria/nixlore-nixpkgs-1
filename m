@@ -1,15 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "mplanchard" <mplanchard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-wallpaperengine: update cef
-Date: Wed, 09 Apr 2025 19:56:51 +0000
-Message-ID: <397423.closed.1744228611@nixpkgs.nixlore.dev>
-In-Reply-To: <397423@nixpkgs.nixlore.dev>
-References: <397423@nixpkgs.nixlore.dev>
+Subject: Re: pnpn.fetchDeps: fetchDeps not rebuilding when packages updated for workspace package
+Date: Wed, 09 Apr 2025 19:58:04 +0000
+Message-ID: <397412.c2790852856@nixpkgs.nixlore.dev>
+In-Reply-To: <397412@nixpkgs.nixlore.dev>
+References: <397412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397423
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397412#issuecomment-2790852856
+X-GitHub-Login: mplanchard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+That all makes sense, thanks very much for the reply!

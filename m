@@ -1,15 +1,15 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "DominicWrege" <DominicWrege@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xorg.xf86videovmware: fix 3d support with mesa
-Date: Thu, 10 Apr 2025 14:40:00 +0000
-Message-ID: <392492.c2793908364@nixpkgs.nixlore.dev>
-In-Reply-To: <392492@nixpkgs.nixlore.dev>
-References: <392492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.25.9 -> 0.26.2
+Date: Thu, 10 Apr 2025 20:07:25 +0000
+Message-ID: <392469.c2795045053@nixpkgs.nixlore.dev>
+In-Reply-To: <392469@nixpkgs.nixlore.dev>
+References: <392469@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392492#issuecomment-2793908364
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392469#issuecomment-2795045053
+X-GitHub-Login: DominicWrege
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@K900 Thank you for the heads up. Well then I totally agree that it makes sense to disable XA with Mesa 25.2.
+Will do another PR for 0.26.6

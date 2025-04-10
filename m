@@ -1,34 +1,39 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] audiothekar: disable parallel building
-Date: Thu, 10 Apr 2025 17:34:43 +0000
-Message-ID: <397756.patch.569b88b27143@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] dotnet/update.sh: set inherit_errexit
+Date: Thu, 10 Apr 2025 17:34:44 +0000
+Message-ID: <397756.patch.cbdad8704f12@nixpkgs.nixlore.dev>
 In-Reply-To: <397756@nixpkgs.nixlore.dev>
 References: <397756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397756/commits/569b88b27143ee162cb53cb4a2dd1091915bcc63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397756/commits/cbdad8704f12f459636f11a65aef880a9cb82563
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/audiothekar/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/compilers/dotnet/update.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/au/audiothekar/package.nix b/pkgs/by-name/au/audiothekar/package.nix
-index c39867f7a575..38fdbf9e1110 100644
---- a/pkgs/by-name/au/audiothekar/package.nix
-+++ b/pkgs/by-name/au/audiothekar/package.nix
-@@ -20,6 +20,11 @@ buildDotnetModule rec {
+diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
+index be3e5c6f9086..c28c7752b8ef 100755
+--- a/pkgs/development/compilers/dotnet/update.sh
++++ b/pkgs/development/compilers/dotnet/update.sh
+@@ -3,6 +3,7 @@
+ # shellcheck shell=bash
  
-   projectFile = "Audiothekar.sln";
+ set -Eeuo pipefail
++shopt -s inherit_errexit
  
-+  # > Unable to use package assets cache due to I/O error. This can occur when
-+  # > the same project is built more than once in parallel. Performance may be
-+  # > degraded, but the build result will not be impacted.
-+  enableParallelBuilding = false;
-+
-   doCheck = false;
+ rids=({linux-{,musl-}{arm,arm64,x64},osx-{arm64,x64},win-{arm64,x64,x86}})
  
-   nugetDeps = ./deps.json;
+@@ -25,7 +26,7 @@ release_platform_attr () {
+     local platform="$2"
+     local attr="$3"
+ 
+-    jq -er '.[] | select((.rid == "'"$platform"'") and (.name | contains("composite") | not)) | ."'"$attr"'"' <<< "$release_files"
++    jq -r '.[] | select((.rid == "'"$platform"'") and (.name | contains("composite") | not)) | ."'"$attr"'"' <<< "$release_files"
+ }
+ 
+ platform_sources () {

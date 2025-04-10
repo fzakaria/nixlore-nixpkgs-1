@@ -1,15 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestudio: 0-unstable-2024-11-18 -> 0.12-unstable-2025-03-08
-Date: Thu, 10 Apr 2025 17:50:36 +0000
-Message-ID: <396950.merged.1744307436@nixpkgs.nixlore.dev>
-In-Reply-To: <396950@nixpkgs.nixlore.dev>
-References: <396950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xivlauncher: init module, add gamemode support
+Date: Thu, 10 Apr 2025 17:57:46 +0000
+Message-ID: <396815.rc2037973465@nixpkgs.nixlore.dev>
+In-Reply-To: <396815.rc2037885965@nixpkgs.nixlore.dev>
+References: <396815@nixpkgs.nixlore.dev> <396815.rc2037885965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396950
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396815#discussion_r2037973465
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 886bf5ec5537ea1b31a47b1d9c1e37ce63d87530.
+> diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
+> @@ -72,7 +73,7 @@ buildDotnetModule rec {
+>        let
+>          steam-run =
+>            (steam.override {
+> -            extraPkgs = pkgs: [ pkgs.libunwind ];
+> +            extraPkgs = pkgs: [ pkgs.libunwind ] ++ lib.optional useGameMode pkgs.gamemode;
+
+ugh, that's frustrating. (I wonder if something like https://github.com/goatcorp/XIVLauncher.Core/pull/76 would improve the situation, but I guess it would presumably still prompt once, which is less than ideal.)

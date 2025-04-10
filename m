@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jp-zip-codes: 0-unstable-2025-03-01 -> 0-unstable-2025-04-01
-Date: Thu, 10 Apr 2025 21:39:53 +0000
-Message-ID: <397692.merged.1744321193@nixpkgs.nixlore.dev>
-In-Reply-To: <397692@nixpkgs.nixlore.dev>
-References: <397692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] re2: fix test timeouts
+Date: Thu, 10 Apr 2025 21:39:54 +0000
+Message-ID: <397734.rc2038379567@nixpkgs.nixlore.dev>
+In-Reply-To: <397734.rc2038375253@nixpkgs.nixlore.dev>
+References: <397734@nixpkgs.nixlore.dev> <397734.rc2038375253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397692
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397734#discussion_r2038379567
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74ef5f78da1c2eb203f7596c65978dd9f9585977.
+> diff --git a/pkgs/by-name/re/re2/package.nix b/pkgs/by-name/re/re2/package.nix
+> @@ -44,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
+>    propagatedBuildInputs = [ abseil-cpp ] ++ lib.optionals (!stdenv.hostPlatform.isStatic) [ icu ];
+>  
+>    cmakeFlags =
+> -    [ (lib.cmakeBool "RE2_BUILD_TESTING" true) ]
+> +    [
+> +      (lib.cmakeBool "RE2_BUILD_TESTING" true)
+> +      (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--timeout;999999")
+
+Up to 1200 seconds. I think the default timeout was 600?
+
+And it is not that unusual to set the timeout to 0 or a very large number in nixpkgs.

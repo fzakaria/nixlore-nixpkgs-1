@@ -1,51 +1,43 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] davmail: remove env-vars from output
-Date: Thu, 10 Apr 2025 17:44:08 +0000
-Message-ID: <397760.patch.76c48d819fdf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] geoserver: remove env-vars from output
+Date: Thu, 10 Apr 2025 17:44:09 +0000
+Message-ID: <397760.patch.10a6fe9487c5@nixpkgs.nixlore.dev>
 In-Reply-To: <397760@nixpkgs.nixlore.dev>
 References: <397760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397760/commits/76c48d819fdfd18c6705403b96c23fcd3b66a68d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397760/commits/10a6fe9487c55bcee896445991406c516f1c1e31
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/davmail/default.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/by-name/ge/geoserver/package.nix | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
-index 9a49603f61da..9f19363d74fd 100644
---- a/pkgs/applications/networking/davmail/default.nix
-+++ b/pkgs/applications/networking/davmail/default.nix
-@@ -1,6 +1,6 @@
- {
-   stdenv,
--  fetchurl,
-+  fetchzip,
-   lib,
-   makeWrapper,
-   unzip,
-@@ -25,17 +25,16 @@ stdenv.mkDerivation rec {
-   pname = "davmail";
-   version = "6.3.0";
- 
--  src = fetchurl {
-+  src = fetchzip {
-     url = "mirror://sourceforge/${pname}/${version}/${pname}-${version}-${toString rev}.zip";
--    hash = "sha256-Yh61ZHsEMF6SchLEyBV3rRI7pJ/bvR2K4G8U6jrPa3A=";
-+    hash = "sha256-zJMwCFX/uJnLeThj6/t2usBRM+LIuamZt0EFLG3N+8k=";
-+    stripRoot = false;
+diff --git a/pkgs/by-name/ge/geoserver/package.nix b/pkgs/by-name/ge/geoserver/package.nix
+index 0cac26e6a027..0cee73f25f50 100644
+--- a/pkgs/by-name/ge/geoserver/package.nix
++++ b/pkgs/by-name/ge/geoserver/package.nix
+@@ -17,12 +17,19 @@ stdenv.mkDerivation (finalAttrs: rec {
+     hash = "sha256-bhL+u+BoKgW2cwOXEzaq0h07dKFz9u9WB2jW8nAF0vI=";
    };
  
-   postPatch = ''
-     sed -i -e '/^JAVA_OPTS/d' davmail
-   '';
++  sourceRoot = "source";
++
++  unpackPhase = ''
++    runHook preUnpack
++    unzip $src -d "$sourceRoot"
++    runHook postUnpack
++  '';
++
+   patches = [
+     # set GEOSERVER_DATA_DIR to current working directory if not provided
+     ./data-dir.patch
+   ];
  
 -  sourceRoot = ".";
--
    nativeBuildInputs = [
-     makeWrapper
      unzip
+     makeWrapper

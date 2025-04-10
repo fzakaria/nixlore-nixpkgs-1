@@ -1,31 +1,30 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/30] cosmic-files: update maintainers to COSMIC team
-Date: Thu, 10 Apr 2025 19:40:15 +0000
-Message-ID: <397791.patch.cf14ddcc04b7@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/30] cosmic-greeter: update maintainers to COSMIC team
+Date: Thu, 10 Apr 2025 19:40:16 +0000
+Message-ID: <397791.patch.134d5dab4fb1@nixpkgs.nixlore.dev>
 In-Reply-To: <397791@nixpkgs.nixlore.dev>
 References: <397791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397791/commits/cf14ddcc04b78238d44c2eb47709172ba89831de
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397791/commits/134d5dab4fb1f6d3ffaacffe6cd0f33928010e8b
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-files/package.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/by-name/co/cosmic-greeter/package.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-files/package.nix b/pkgs/by-name/co/cosmic-files/package.nix
-index 2f94b8b9f533..a03abe1467f2 100644
---- a/pkgs/by-name/co/cosmic-files/package.nix
-+++ b/pkgs/by-name/co/cosmic-files/package.nix
-@@ -105,11 +105,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     description = "File Manager for the COSMIC Desktop Environment";
+diff --git a/pkgs/by-name/co/cosmic-greeter/package.nix b/pkgs/by-name/co/cosmic-greeter/package.nix
+index 68a5ee7aa5ea..fbc9027fdd59 100644
+--- a/pkgs/by-name/co/cosmic-greeter/package.nix
++++ b/pkgs/by-name/co/cosmic-greeter/package.nix
+@@ -94,10 +94,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     description = "Greeter for the COSMIC Desktop Environment";
+     mainProgram = "cosmic-greeter";
      license = lib.licenses.gpl3Only;
-     mainProgram = "cosmic-files";
 -    maintainers = with lib.maintainers; [
--      ahoneybun
 -      nyabinary
 -      HeitorAugustoLN
 -    ];

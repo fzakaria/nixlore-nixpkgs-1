@@ -1,49 +1,47 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cosmic-settings-daemon: substitute FHS paths
-Date: Thu, 10 Apr 2025 14:26:52 +0000
-Message-ID: <397690@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cosmic-settings-daemon: substitute generic "Pop theme" path
+Date: Thu, 10 Apr 2025 14:26:53 +0000
+Message-ID: <397690.patch.0044836aeb28@nixpkgs.nixlore.dev>
+In-Reply-To: <397690@nixpkgs.nixlore.dev>
+References: <397690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397690/commits/0044836aeb2880150376c14a30c3317406d0db4f
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The directory `/usr/share/sounds/Pop/` is not accessible on NixOS because the directory `/usr` does not exist on NixOS. The package `pop-gtk-theme` exists in nixpkgs that provides this exact "theme sound" which upstream uses. Substitute the FHS path with the path of the `pop-gtk-theme` package from the Nix store.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The directory `/usr/share/sounds/Pop/` is not accessible on NixOS
+because the directory `/usr` does not exist on NixOS. The package
+`pop-gtk-theme` exists in nixpkgs that provides this exact "theme
+sound" which upstream uses. Substitute the FHS path with the path of the
+`pop-gtk-theme` package from the Nix store.
 ---
+ pkgs/by-name/co/cosmic-settings-daemon/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-cc: @NixOS/cosmic
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397690
-base-commit: 8f9db59fd321693f7f4a545a56724c00177987f0
+diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
+index 1fea2c041514..3cdddb2bbc1b 100644
+--- a/pkgs/by-name/co/cosmic-settings-daemon/package.nix
++++ b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
+@@ -3,6 +3,7 @@
+   fetchFromGitHub,
+   stdenv,
+   rustPlatform,
++  pop-gtk-theme,
+   pkg-config,
+   geoclue2-with-demo-agent,
+   libinput,
+@@ -21,6 +22,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-DtwW6RxHnNh87Xu0NCULfUsHNzYU9tHtFKE9HO3rvME=";
+   };
+ 
++  postPatch = ''
++    substituteInPlace src/battery.rs \
++      --replace-fail '/usr/share/sounds/Pop/' '${pop-gtk-theme}/share/sounds/Pop/'
++  '';
++
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-lGzQBL9IXbPsaKeVHp34xkm5FnTxWvfw4wg3El4LZdA=";
+ 

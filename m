@@ -1,46 +1,86 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/10] openssh_gssapi: 9.9p2 -> 10.0p1
-Date: Thu, 10 Apr 2025 09:13:55 +0000
-Message-ID: <397626.patch.9f415e8b6a5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/10] openssh{,_hpn,_gssapi}: 10.0p1 -> 10.0p2
+Date: Thu, 10 Apr 2025 09:13:56 +0000
+Message-ID: <397626.patch.c722a577127d@nixpkgs.nixlore.dev>
 In-Reply-To: <397626@nixpkgs.nixlore.dev>
 References: <397626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626/commits/9f415e8b6a5ffef5831aea2558dc424099346eec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626/commits/c722a577127d5b474723c6c96be73b5d4173284c
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+See: https://www.openwall.com/lists/oss-security/2025/04/09/6
+10.0p1 was accidentally released as 10.0p2, with 10.0p1 in the URL.
+
+Add a `urlFor` function to sort this out. It can be removed at a
+later date.
 ---
- pkgs/tools/networking/openssh/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/openssh/default.nix | 26 +++++++++++++++++------
+ 1 file changed, 20 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 1288997ca595..cbb71f7af818 100644
+index cbb71f7af818..4215d99601d0 100644
 --- a/pkgs/tools/networking/openssh/default.nix
 +++ b/pkgs/tools/networking/openssh/default.nix
-@@ -67,12 +67,12 @@ in
+@@ -7,14 +7,28 @@
+ }:
+ let
+   common = opts: callPackage (import ./common.nix opts) { };
++
++  # Gets the correct OpenSSH URL for a given version.
++  urlFor =
++    version:
++    let
++      urlVersion =
++        {
++          # 10.0p1 was accidentally released as 10.0p2:
++          # https://www.openwall.com/lists/oss-security/2025/04/09/6
++          "10.0p2" = "10.0p1";
++        }
++        .${version} or version;
++    in
++    "mirror://openbsd/OpenSSH/portable/openssh-${urlVersion}.tar.gz";
+ in
+ {
+   openssh = common rec {
+     pname = "openssh";
+-    version = "10.0p1";
++    version = "10.0p2";
+ 
+     src = fetchurl {
+-      url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
++      url = urlFor version;
+       hash = "sha256-AhoucJoO30JQsSVr1anlAEEakN3avqgw7VnO+Q652Fw=";
+     };
+ 
+@@ -24,11 +38,11 @@ in
+ 
+   openssh_hpn = common rec {
+     pname = "openssh-with-hpn";
+-    version = "10.0p1";
++    version = "10.0p2";
+     extraDesc = " with high performance networking patches";
+ 
+     src = fetchurl {
+-      url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
++      url = urlFor version;
+       hash = "sha256-AhoucJoO30JQsSVr1anlAEEakN3avqgw7VnO+Q652Fw=";
+     };
+ 
+@@ -67,11 +81,11 @@ in
  
    openssh_gssapi = common rec {
      pname = "openssh-with-gssapi";
--    version = "9.9p2";
-+    version = "10.0p1";
+-    version = "10.0p1";
++    version = "10.0p2";
      extraDesc = " with GSSAPI support";
  
      src = fetchurl {
-       url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
--      hash = "sha256-karbYD4IzChe3fll4RmdAlhfqU2ZTWyuW0Hhch4hVnM=";
-+      hash = "sha256-AhoucJoO30JQsSVr1anlAEEakN3avqgw7VnO+Q652Fw=";
+-      url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
++      url = urlFor version;
+       hash = "sha256-AhoucJoO30JQsSVr1anlAEEakN3avqgw7VnO+Q652Fw=";
      };
- 
-     extraPatches = [
-@@ -81,7 +81,7 @@ in
-       (fetchpatch {
-         name = "openssh-gssapi.patch";
-         url = "https://salsa.debian.org/ssh-team/openssh/raw/debian/1%25${version}-1/debian/patches/gssapi.patch";
--        hash = "sha256-JyOXA8Al8IFLdndJQ1LO+r4hJqtXjz1NHwOPiSAQkE8=";
-+        hash = "sha256-7Q27tvtCY3b9evC3lbqEz4u7v5DcerjWZfhh8azIAQo=";
-       })
-     ];
  

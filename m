@@ -1,65 +1,31 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gnome-solanum: modernize
-Date: Thu, 10 Apr 2025 16:32:11 +0000
-Message-ID: <397729.patch.da9f701b1825@nixpkgs.nixlore.dev>
-In-Reply-To: <397729@nixpkgs.nixlore.dev>
-References: <397729@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] lib/tests: Fix eval for Nix >= 2.28
+Date: Thu, 10 Apr 2025 16:34:37 +0000
+Message-ID: <397730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397729/commits/da9f701b1825e03a53ca9af61bcdaa107468b3b8
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397730
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gn/gnome-solanum/package.nix | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+The componentised build is already in 2.28, not 2.29 as introduced in https://github.com/NixOS/nixpkgs/pull/393509. This was detected after updating the CI Nixpkgs in https://github.com/NixOS/nixpkgs/pull/397453.
 
-diff --git a/pkgs/by-name/gn/gnome-solanum/package.nix b/pkgs/by-name/gn/gnome-solanum/package.nix
-index dbc767e5166f..8225396d41fb 100644
---- a/pkgs/by-name/gn/gnome-solanum/package.nix
-+++ b/pkgs/by-name/gn/gnome-solanum/package.nix
-@@ -21,7 +21,7 @@
-   nix-update-script,
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "solanum";
-   version = "6.0.0";
- 
-@@ -29,13 +29,12 @@ stdenv.mkDerivation rec {
-     domain = "gitlab.gnome.org";
-     owner = "World";
-     repo = "Solanum";
--    rev = version;
-+    tag = finalAttrs.version;
-     hash = "sha256-Wh9/88Vc4mtjL0U1Vrw+GEEBPjEv+5NrWd/Kw1glp+w=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit src;
--    name = "${pname}-${version}";
-+    inherit (finalAttrs) pname version src;
-     hash = "sha256-krjbeutochFk5md+THlYBW4iEwfFDbK89DYHZyd3IKo=";
-   };
- 
-@@ -71,12 +70,12 @@ stdenv.mkDerivation rec {
-     updateScript = nix-update-script { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://gitlab.gnome.org/World/Solanum";
-     description = "Pomodoro timer for the GNOME desktop";
--    maintainers = with maintainers; [ linsui ] ++ lib.teams.gnome-circle.members;
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
-+    maintainers = with lib.maintainers; [ linsui ] ++ lib.teams.gnome-circle.members;
-+    license = lib.licenses.gpl3Plus;
-+    platforms = lib.platforms.linux;
-     mainProgram = "solanum";
-   };
--}
-+})
+Ping @Mic92
+
+Done:
+- `nix-instantiate --arg pkgs '(import ./ci/. {}).pkgs' lib/tests/release.nix`
+
+---
+
+This work is funded by [Antithesis](https://antithesis.com/) and [Tweag](https://tweag.io) :sparkles:
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397730
+base-commit: 16fa7bd021d8a411d2b671bfd0e3e86b755938f0

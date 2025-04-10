@@ -1,15 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.5.1 -> 4.6.2
-Date: Wed, 09 Apr 2025 21:16:55 +0000
-Message-ID: <393951.c2791017305@nixpkgs.nixlore.dev>
-In-Reply-To: <393951@nixpkgs.nixlore.dev>
-References: <393951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pulumi: 3.156.0 -> 3.162.0
+Date: Thu, 10 Apr 2025 12:10:18 +0000
+Message-ID: <393740.c2792532038@nixpkgs.nixlore.dev>
+In-Reply-To: <393740@nixpkgs.nixlore.dev>
+References: <393740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393951#issuecomment-2791017305
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393740#issuecomment-2792532038
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/weechat/weechat/releases/tag/v4.6.1 is out
+@tie any reaction to @wolfgangwalther 's comment ? I can't comment either but if there is a way to avoid/minimize dedicated updaters it's very worthwhile. Also would like to merge before the nixos release.

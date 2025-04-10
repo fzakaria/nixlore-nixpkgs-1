@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mathgl: 8.0.2 -> 8.0.3
-Date: Thu, 10 Apr 2025 07:50:29 +0000
-Message-ID: <395474.merged.1744271429@nixpkgs.nixlore.dev>
-In-Reply-To: <395474@nixpkgs.nixlore.dev>
-References: <395474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trojan-go: fix functionalities
+Date: Thu, 10 Apr 2025 09:02:55 +0000
+Message-ID: <395140.rc2036872800@nixpkgs.nixlore.dev>
+In-Reply-To: <395140.rc2023682933@nixpkgs.nixlore.dev>
+References: <395140@nixpkgs.nixlore.dev> <395140.rc2023682933@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395474
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395140#discussion_r2036872800
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ee28acec4c5f5cdd54a9bf86629412fefd3949f.
+> diff --git a/pkgs/by-name/tr/trojan-go/package.nix b/pkgs/by-name/tr/trojan-go/package.nix
+> @@ -14,11 +14,28 @@ buildGoModule rec {
+> [...]
+>  
+>    vendorHash = "sha256-c6H/8/dmCWasFKVR15U/kty4AzQAqmiL/VLKrPtH+s4=";
+>  
+> +  ldflags = [
+> +    "-X github.com/p4gefau1t/trojan-go/constant.Version=v${version}"
+> +    "-X github.com/p4gefau1t/trojan-go/constant.Commit=${
+> +      lib.commitIdFromGitRepo ((builtins.toString src) + "/.git")
+> +    }"
+
+This is input from derivation (evaluating a file in a derivation, that has to be built or fetched). Nixpkgs doesn't allow this because it adds extra complexity to eval process.

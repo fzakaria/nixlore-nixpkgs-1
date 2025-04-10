@@ -1,37 +1,42 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pscale: fix cross build
-Date: Thu, 10 Apr 2025 10:59:40 +0000
-Message-ID: <397640.patch.518f6ee7e7cd@nixpkgs.nixlore.dev>
-In-Reply-To: <397640@nixpkgs.nixlore.dev>
-References: <397640@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mrtrix: 3.0.4 -> 3.0.4-unstable-2025-04-09
+Date: Thu, 10 Apr 2025 11:04:07 +0000
+Message-ID: <397641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397640/commits/518f6ee7e7cd17dbdb8c3da73a4938b0954d8fa3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397641
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ps/pscale/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+mrtrix plans to release an official release shortly https://github.com/MRtrix3/mrtrix3/issues/1871
 
-diff --git a/pkgs/by-name/ps/pscale/package.nix b/pkgs/by-name/ps/pscale/package.nix
-index ffbd140a6627..8a6829654626 100644
---- a/pkgs/by-name/ps/pscale/package.nix
-+++ b/pkgs/by-name/ps/pscale/package.nix
-@@ -1,4 +1,5 @@
- {
-+  stdenv,
-   buildGoModule,
-   fetchFromGitHub,
-   installShellFiles,
-@@ -30,7 +31,7 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
--  postInstall = ''
-+  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     installShellCompletion --cmd pscale \
-       --bash <($out/bin/pscale completion bash) \
-       --fish <($out/bin/pscale completion fish) \
+In addition to the update do some general cleanup.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397641
+base-commit: f0827ee619b56fa1cc837c1ff67091d6a93c9776

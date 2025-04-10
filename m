@@ -1,15 +1,23 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] commit: 4.2 -> 4.3
-Date: Thu, 10 Apr 2025 17:37:14 +0000
-Message-ID: <396944.merged.1744306634@nixpkgs.nixlore.dev>
-In-Reply-To: <396944@nixpkgs.nixlore.dev>
-References: <396944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xivlauncher: init module, add gamemode support
+Date: Thu, 10 Apr 2025 17:38:04 +0000
+Message-ID: <396815.rc2037942035@nixpkgs.nixlore.dev>
+In-Reply-To: <396815.rc2037885965@nixpkgs.nixlore.dev>
+References: <396815@nixpkgs.nixlore.dev> <396815.rc2037885965@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396944
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396815#discussion_r2037942035
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as cd4d63bf9485ba66a1f5d036118b053289b153e4.
+> diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
+> @@ -72,7 +73,7 @@ buildDotnetModule rec {
+>        let
+>          steam-run =
+>            (steam.override {
+> -            extraPkgs = pkgs: [ pkgs.libunwind ];
+> +            extraPkgs = pkgs: [ pkgs.libunwind ] ++ lib.optional useGameMode pkgs.gamemode;
+
+hm. ok, specific question: are there negative side-effects to including the gamemode libraries with `xivlauncher` if you haven't enabled system-wide gamemode support?

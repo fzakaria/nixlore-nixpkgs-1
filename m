@@ -1,29 +1,20 @@
-From: "joshheinrichs-shopify" <joshheinrichs-shopify@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] code-cursor: fix passing arg to cli on darwin
-Date: Thu, 10 Apr 2025 20:28:02 +0000
-Message-ID: <397798.c2795086542@nixpkgs.nixlore.dev>
-In-Reply-To: <397798@nixpkgs.nixlore.dev>
-References: <397798@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] [Backport release-24.11] Kernels + linux-firmware updates for 2025-04-10
+Date: Thu, 10 Apr 2025 20:30:33 +0000
+Message-ID: <397801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397798#issuecomment-2795086542
-X-GitHub-Login: joshheinrichs-shopify
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397801
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you! Can you tell me how you tested this?
+Bot-based backport to `release-24.11`, triggered by a label in #397717.
 
-If I try to run `cursor -h` off nixpkgs-unstable, e.g.
-```
-$ NIXPKGS_ALLOW_UNFREE=1 nix-shell -p code-cursor
-$ cursor -h
-```
-it currently boots the app.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-If I try to run `cursor -h` off this change, e.g.
-```
-$ NIXPKGS_ALLOW_UNFREE=1 nix-build -A code-cursor .
-$ ./result/bin/cursor -h
-```
-it now prints the help text. Doing other stuff like running `./results/bin/cursor .` and then running `ps`, I can see it's booting the correct cursor, i.e. not the one I have installed into `/Applications/Cursor.app`.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397801
+base-commit: f9ebe33a928b5d529c895202263a5ce46bdf12f7

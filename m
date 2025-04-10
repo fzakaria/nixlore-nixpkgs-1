@@ -1,12 +1,12 @@
 From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] gpu-screen-recorder-ui: init at 1.12.2
-Date: Thu, 10 Apr 2025 13:55:50 +0000
-Message-ID: <369574.rc2037486343@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 13:56:05 +0000
+Message-ID: <369574.rc2037486993@nixpkgs.nixlore.dev>
 In-Reply-To: <369574.patch.253813e0bbb8@nixpkgs.nixlore.dev>
 References: <369574@nixpkgs.nixlore.dev> <369574.patch.253813e0bbb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369574#discussion_r2037486343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369574#discussion_r2037486993
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,17 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-ui/package.nix
 > @@ -0,0 +1,93 @@
 > [...]
-> +  libXrender,
-> +  libXrandr,
-> +  libXcomposite,
-> +  libXi,
-> +  libXcursor,
-> +  libglvnd,
 > +  libpulseaudio,
 > +  wrapperDir ? "/run/wrappers/bin",
+> +  gitUpdater,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "gpu-screen-recorder-ui";
+> +  version = "1.2.1";
 
 ```suggestion
-  wayland,
-  wayland-scanner,
-  wrapperDir ? "/run/wrappers/bin",
+  version = "1.3.3";
 ```

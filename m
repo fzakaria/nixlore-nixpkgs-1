@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: transcode
-Date: Sat, 29 Mar 2025 11:26:17 +0000
-Message-ID: <369573.closed.1743247577@nixpkgs.nixlore.dev>
-In-Reply-To: <369573@nixpkgs.nixlore.dev>
-References: <369573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gpu-screen-recorder-ui: init at 1.12.2
+Date: Thu, 10 Apr 2025 13:53:54 +0000
+Message-ID: <369574.rc2037480950@nixpkgs.nixlore.dev>
+In-Reply-To: <369574.patch.5af4b5e675d7@nixpkgs.nixlore.dev>
+References: <369574@nixpkgs.nixlore.dev> <369574.patch.5af4b5e675d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369573
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369574#discussion_r2037480950
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix b/pkgs/by-name/gp/gpu-screen-recorder-notification/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  libXext,
+> +  libglvnd,
+> +  gitUpdater,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+> +  pname = "gpu-screen-recorder-notification";
+> +  version = "1.0.4";
+
+```suggestion
+  version = "1.0.5";
+```

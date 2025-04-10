@@ -1,23 +1,15 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.plotly: 5.24.1 -> 6.0.1
-Date: Thu, 10 Apr 2025 22:17:39 +0000
-Message-ID: <397787.c2795286598@nixpkgs.nixlore.dev>
-In-Reply-To: <397787@nixpkgs.nixlore.dev>
-References: <397787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.jaxopt: 0.8.3 -> 0.8.4
+Date: Thu, 10 Apr 2025 22:19:06 +0000
+Message-ID: <397777.merged.1744323546@nixpkgs.nixlore.dev>
+In-Reply-To: <397777@nixpkgs.nixlore.dev>
+References: <397777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397787#issuecomment-2795286598
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397777
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This should probably target staging given the number of dependents?
-
-I'm rebasing onto it, yeah
-
------
-
-> Numpy is seemingly not a propagated input
-
-As it should be, see `optional-dependencies`
+Merged into master as aaec6763f479befa04b25035fee395e2ada9d88b.

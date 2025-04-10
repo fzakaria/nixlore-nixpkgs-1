@@ -1,92 +1,47 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "headblockhead" <headblockhead@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.mkdocs-drawio-file: init at 1.5.2
+Subject: [PATCH 0/1] nixos/ncps: wait for network-online.target
 Date: Thu, 10 Apr 2025 14:04:08 +0000
-Message-ID: <397684.patch.0f8763657980@nixpkgs.nixlore.dev>
-In-Reply-To: <397684@nixpkgs.nixlore.dev>
-References: <397684@nixpkgs.nixlore.dev>
+Message-ID: <397685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397684/commits/0f8763657980721d000f72631d3d91159d9da489
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397685
+X-GitHub-Login: headblockhead
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../mkdocs-drawio-file/default.nix            | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/mkdocs-drawio-file/default.nix
+The ncps service will fail to start if it cannot reach the upstream caches immediately, so waiting for the network to be online ensures it will start successfully when a machine is booting.
 
-diff --git a/pkgs/development/python-modules/mkdocs-drawio-file/default.nix b/pkgs/development/python-modules/mkdocs-drawio-file/default.nix
-new file mode 100644
-index 000000000000..5746e7601df3
---- /dev/null
-+++ b/pkgs/development/python-modules/mkdocs-drawio-file/default.nix
-@@ -0,0 +1,53 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  poetry-core,
-+  beautifulsoup4,
-+  jinja2,
-+  lxml,
-+  mkdocs,
-+  requests,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "mkdocs-drawio-file";
-+  version = "1.5.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    pname = "mkdocs_drawio_file";
-+    inherit version;
-+    hash = "sha256-5OPaG98m7ycxtEUyAYWunomHwq+r10VBnzza3kYtHhE=";
-+  };
-+
-+  build-system = [
-+    poetry-core
-+  ];
-+
-+  pythonRelaxDeps = [
-+    "lxml"
-+  ];
-+
-+  dependencies = [
-+    beautifulsoup4
-+    jinja2
-+    lxml
-+    mkdocs
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [
-+    "mkdocs_drawio_file"
-+  ];
-+
-+  # No tests available
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Embedding files of Diagrams.net (Draw.io) into MkDocs";
-+    homepage = "https://github.com/onixpro/mkdocs-drawio-file/";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ drupol ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fd9b64f66fbd..2b2af8277fcf 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -8789,6 +8789,8 @@ self: super: with self; {
- 
-   mkdocs-drawio-exporter = callPackage ../development/python-modules/mkdocs-drawio-exporter { };
- 
-+  mkdocs-drawio-file = callPackage ../development/python-modules/mkdocs-drawio-file { };
-+
-   mkdocs-exclude = callPackage ../development/python-modules/mkdocs-exclude { };
- 
-   mkdocs-get-deps = callPackage ../development/python-modules/mkdocs-get-deps { };
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397685
+base-commit: a18cc672cdd2a68de010fb435623c10cac346a12

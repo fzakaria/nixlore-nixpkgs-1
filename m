@@ -1,68 +1,86 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "liberodark" <liberodark@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] peertube: 7.0.1 -> 7.2.1
-Date: Thu, 10 Apr 2025 11:34:32 +0000
-Message-ID: <397648@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] peertube: 7.0.1 -> 7.1.1
+Date: Thu, 10 Apr 2025 11:34:33 +0000
+Message-ID: <397648.patch.086de34bbd31@nixpkgs.nixlore.dev>
+In-Reply-To: <397648@nixpkgs.nixlore.dev>
+References: <397648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397648
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397648/commits/086de34bbd3180ba72c2e4a8f1db1235f187fc98
 X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff : https://github.com/Chocobozzz/PeerTube/compare/v7.0.1...v7.2.1
-
-Changelog :
-- https://github.com/Chocobozzz/PeerTube/releases/tag/v7.2.1
-- https://github.com/Chocobozzz/PeerTube/releases/tag/v7.2.0
-- https://github.com/Chocobozzz/PeerTube/releases/tag/v7.1.1
-
-Fix :
-- https://github.com/NixOS/nixpkgs/issues/411519
-- https://github.com/NixOS/nixpkgs/issues/370027
-- https://github.com/NixOS/nixpkgs/issues/397475
-
-This PR is try to fix crash & update peertube for security issues :
-- CVE-2025-32948
-- CVE-2025-32947
-- CVE-2025-32946
-- CVE-2025-32945
-- CVE-2025-32949
-- CVE-2025-32944
-- CVE-2025-32943
-
-Thank to @natsukagami for fix about crash.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pe/peertube/package.nix | 30 +++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397648
-base-commit: 3d76db8a09f1b2c2b3839c383afe0e7882a540e7
+diff --git a/pkgs/by-name/pe/peertube/package.nix b/pkgs/by-name/pe/peertube/package.nix
+index c80bc03c2ef6..b02f3e746531 100644
+--- a/pkgs/by-name/pe/peertube/package.nix
++++ b/pkgs/by-name/pe/peertube/package.nix
+@@ -48,23 +48,23 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "peertube";
+-  version = "7.0.1";
++  version = "7.1.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Chocobozzz";
+     repo = "PeerTube";
+     tag = "v${version}";
+-    hash = "sha256-DoUSzqb8lrU+s5R95rxCN/5A8sgb11edAhv0T6YACRo=";
++    hash = "sha256-rRga8pR/gfEFyVOkh1xmreM/ZVjiMre316/beCkjJP4=";
+   };
+ 
+   yarnOfflineCacheServer = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-WLaIIyz6SEekLFeVO39Swpny5/x5Jc1zoxy/6bmOXTk=";
++    hash = "sha256-Z6ACAkgk0RbcqVIjwKlCEZbZH0CHQU9sixJW73VyYDE=";
+   };
+ 
+   yarnOfflineCacheClient = fetchYarnDeps {
+     yarnLock = "${src}/client/yarn.lock";
+-    hash = "sha256-/ZdORSnwk29ubsgKKB7RfHCetODNOH9DzkflQdDsMz0=";
++    hash = "sha256-fi1fSxL7EbsjQntnDj2S0WLVZWLcP6nLHXpsM0y5HRs=";
+   };
+ 
+   yarnOfflineCacheAppsCli = fetchYarnDeps {
+@@ -106,6 +106,26 @@ stdenv.mkDerivation rec {
+     cd ~/client
+     yarn config --offline set yarn-offline-mirror $yarnOfflineCacheClient
+     yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
++
++    substituteInPlace package.json \
++      --replace-fail '"sass-embedded":' '"sass":'
++
++    find node_modules/vite/dist -name "*.js" -type f -exec grep -l "sass-embedded" {} \; | while read file; do
++      echo "Patching $file"
++      sed -i 's/"sass-embedded"/"sass"/g; s/'"'"'sass-embedded'"'"'/'"'"'sass'"'"'/g' "$file"
++    done
++
++    rm -rf node_modules/sass-embedded*
++
++    if [ -L "node_modules/.bin/sass" ]; then
++      rm node_modules/.bin/sass
++      ln -s ../sass/sass.js node_modules/.bin/sass
++    fi
++    if [ -L "node_modules/vite/node_modules/.bin/sass" ]; then
++      rm node_modules/vite/node_modules/.bin/sass
++      ln -s ../../../sass/sass.js node_modules/vite/node_modules/.bin/sass
++    fi
++
+     cd ~/apps/peertube-cli
+     yarn config --offline set yarn-offline-mirror $yarnOfflineCacheAppsCli
+     yarn install --offline --frozen-lockfile --ignore-engines --ignore-scripts --no-progress
+@@ -174,7 +194,7 @@ stdenv.mkDerivation rec {
+     # be needed, either now or in the future. If they might be, then we probably want
+     # to move the package to $out above instead of removing the broken symlink.
+     rm $out/node_modules/@peertube/{peertube-server,peertube-transcription-devtools,peertube-types-generator,tests}
+-    rm $out/client/node_modules/@peertube/{peertube-transcription-devtools,peertube-types-generator,tests}
++    rm $out/client/node_modules/@peertube/{peertube-transcription-devtools,peertube-types-generator,tests,player}
+ 
+     mkdir -p $cli/bin
+     mv ~/apps/peertube-cli/{dist,node_modules,package.json,yarn.lock} $cli

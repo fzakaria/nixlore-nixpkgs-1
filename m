@@ -1,15 +1,15 @@
-From: "LazyStability" <LazyStability@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] yaziPlugins: init
-Date: Thu, 10 Apr 2025 09:36:43 +0000
-Message-ID: <396196.c2792154254@nixpkgs.nixlore.dev>
-In-Reply-To: <396196@nixpkgs.nixlore.dev>
-References: <396196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] html-minifier: remove dangling symlinks
+Date: Thu, 10 Apr 2025 09:38:43 +0000
+Message-ID: <396447.merged.1744277923@nixpkgs.nixlore.dev>
+In-Reply-To: <396447@nixpkgs.nixlore.dev>
+References: <396447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396196#issuecomment-2792154254
-X-GitHub-Login: LazyStability
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396447
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you tag the yazi-plugins issue in this pr? https://github.com/NixOS/nixpkgs/issues/360867
+Merged into master as b52ac269ddbb8196c6563375ef6947b648a19df9.

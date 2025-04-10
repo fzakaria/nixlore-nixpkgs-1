@@ -1,38 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.jupyter-collaboration-ui: 1.1.0 -> 2.0.1
-Date: Thu, 10 Apr 2025 20:38:36 +0000
-Message-ID: <397805.patch.c14d6c992b7e@nixpkgs.nixlore.dev>
-In-Reply-To: <397805@nixpkgs.nixlore.dev>
-References: <397805@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] cosmic-*: update maintainers to COSMIC team
+Date: Thu, 10 Apr 2025 20:43:29 +0000
+Message-ID: <397791.rc2038299052@nixpkgs.nixlore.dev>
+In-Reply-To: <397791.patch.f6f4d140a8d8@nixpkgs.nixlore.dev>
+References: <397791@nixpkgs.nixlore.dev> <397791.patch.f6f4d140a8d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397805/commits/c14d6c992b7e1709a62b93f10a242b04737b66f1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397791#discussion_r2038299052
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/jupyter-collaboration-ui/default.nix       | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/co/cosmic-applets/package.nix b/pkgs/by-name/co/cosmic-applets/package.nix
+> @@ -88,11 +88,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>      description = "Applets for the COSMIC Desktop Environment";
+>      license = lib.licenses.gpl3Only;
+> -    maintainers = with lib.maintainers; [
+> -      qyliss
+> -      nyabinary
+> -      HeitorAugustoLN
+> -    ];
+> +    maintainers = lib.teams.cosmic;
 
-diff --git a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-index ffa3cd0388f0..2674aa7a8a11 100644
---- a/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-+++ b/pkgs/development/python-modules/jupyter-collaboration-ui/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "jupyter-collaboration-ui";
--  version = "1.1.0";
-+  version = "2.0.1";
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "jupyter_collaboration_ui";
-     inherit version;
--    hash = "sha256-5TbKC6zhVVv6vaewUlL27ZP91R+ge/6wFBcKbGlVMHA=";
-+    hash = "sha256-9UONyyhvhpywCVNbGtZz9eL8EGUS4XBM1zEY1RWsomY=";
-   };
- 
-   postPatch = ''
+Actually 
+
+```suggestion
+    maintainers = lib.teams.cosmic.members;
+```
+
+You can verify with a Nix repl

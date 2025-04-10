@@ -1,15 +1,19 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] min-ed-launcher: init at 0.11.3
-Date: Wed, 09 Apr 2025 14:16:33 +0000
-Message-ID: <386645.c2789896641@nixpkgs.nixlore.dev>
-In-Reply-To: <386645@nixpkgs.nixlore.dev>
-References: <386645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kuzu, python3Packages.kuzu: init at 0.9.0
+Date: Thu, 10 Apr 2025 19:25:46 +0000
+Message-ID: <386879.r2758111922@nixpkgs.nixlore.dev>
+In-Reply-To: <386879@nixpkgs.nixlore.dev>
+References: <386879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386645#issuecomment-2789896641
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386879#pullrequestreview-2758111922
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope, no blockers, we just need a commiter to merge it, so unless you know one and can ask for a look on this, it's the waiting game sadly.
+Approved.
+
+You _could_ add a [`versionCheckHook`](https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook) here, to make at least some test that the binary is working as intended. Other than that it looks good to me, and everything compiled on my `x86_64-linux` machine.
+
+Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>

@@ -1,17 +1,24 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asitop -> macpm: fix python application build (Darwin-only) and migrate to maintained fork 'macpm'
-Date: Thu, 10 Apr 2025 17:41:02 +0000
-Message-ID: <397213.r2757725965@nixpkgs.nixlore.dev>
-In-Reply-To: <397213@nixpkgs.nixlore.dev>
-References: <397213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages: substitue /usr/share with /run/current-system/sw/share
+Date: Thu, 10 Apr 2025 17:59:18 +0000
+Message-ID: <397209.rc2037975934@nixpkgs.nixlore.dev>
+In-Reply-To: <397209.rc2034368521@nixpkgs.nixlore.dev>
+References: <397209@nixpkgs.nixlore.dev> <397209.rc2034368521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397213#pullrequestreview-2757725965
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397209#discussion_r2037975934
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The `by-name` change looks good to me, it builds. Though I am not sure what this PR is fixing exactly. Packages on Hydra build just fine?
-https://hydra.nixos.org/job/nixpkgs/trunk/asitop.x86_64-darwin
-https://hydra.nixos.org/job/nixpkgs/trunk/asitop.aarch64-darwin
+> diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
+> @@ -20,6 +21,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-4b4laUXTnAbdngLVh8/dD144m9QrGReSEjRZoNR6Iks=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace config/src/lib.rs data/v1/all src/wallpaper.rs \
+> +      --replace-fail '/usr/share' '/run/current-system/sw/share'
+
+Both PRs were merged upstream! 🎉

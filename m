@@ -1,43 +1,51 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] openssh: add numinit as maintainer
-Date: Thu, 10 Apr 2025 09:14:00 +0000
-Message-ID: <397626.patch.ef4ac4cc7bf8@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] pam_rssh: drop DSA key support in tests due to OpenSSH v10
+Date: Thu, 10 Apr 2025 09:14:01 +0000
+Message-ID: <397626.patch.962af49f16bf@nixpkgs.nixlore.dev>
 In-Reply-To: <397626@nixpkgs.nixlore.dev>
 References: <397626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626/commits/ef4ac4cc7bf8abf586a6d80efad9a4229f6dd998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626/commits/962af49f16bffcae383b8fef8dfd7505cb5d3225
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've found issues in other distros' deployments of SSH daemons before
-(e.g. CVE-2025-30095) -- happy to help make sure NixOS' is properly
-maintained. If there's something wrong with OpenSSH, I'd like to
-help triage and support whatever remediations I need to.
-
-Discussed with Philip already to confirm over Discourse, prior to making
-this commit the first time. :-)
 ---
- pkgs/tools/networking/openssh/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ pkgs/by-name/pa/pam_rssh/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index 4215d99601d0..80e7ccfb746b 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -33,7 +33,12 @@ in
-     };
+diff --git a/pkgs/by-name/pa/pam_rssh/package.nix b/pkgs/by-name/pa/pam_rssh/package.nix
+index a3168a587419..cc95d3acc04a 100644
+--- a/pkgs/by-name/pa/pam_rssh/package.nix
++++ b/pkgs/by-name/pa/pam_rssh/package.nix
+@@ -40,9 +40,11 @@ rustPlatform.buildRustPackage rec {
+   checkFlags = [
+     # Fails because it tries finding authorized_keys in /home/$USER.
+     "--skip=tests::parse_user_authorized_keys"
++    # Skip unsupported DSA keys since OpenSSH v10.
++    "--skip=sign_verify::test_dsa_sign_verify"
+   ];
  
-     extraPatches = [ ./ssh-keysign-8.5.patch ];
--    extraMeta.maintainers = lib.teams.helsinki-systems.members ++ [ lib.maintainers.philiptaron ];
-+    extraMeta.maintainers =
-+      lib.teams.helsinki-systems.members
-+      ++ (with lib.maintainers; [
-+        numinit
-+        philiptaron
-+      ]);
-   };
+-  nativeCheckInputs = [ (openssh.override { dsaKeysSupport = true; }) ];
++  nativeCheckInputs = [ openssh ];
  
-   openssh_hpn = common rec {
+   env.USER = "nixbld";
+ 
+@@ -55,7 +57,6 @@ rustPlatform.buildRustPackage rec {
+     ssh-keygen -q -N "" -t ecdsa -b 256 -f $HOME/.ssh/id_ecdsa256
+     ssh-keygen -q -N "" -t ed25519 -f $HOME/.ssh/id_ed25519
+     ssh-keygen -q -N "" -t rsa -f $HOME/.ssh/id_rsa
+-    ssh-keygen -q -N "" -t dsa -f $HOME/.ssh/id_dsa
+     export SSH_AUTH_SOCK=$HOME/ssh-agent.sock
+     eval $(ssh-agent -a $SSH_AUTH_SOCK)
+     ssh-add $HOME/.ssh/id_ecdsa521
+@@ -63,7 +64,6 @@ rustPlatform.buildRustPackage rec {
+     ssh-add $HOME/.ssh/id_ecdsa256
+     ssh-add $HOME/.ssh/id_ed25519
+     ssh-add $HOME/.ssh/id_rsa
+-    ssh-add $HOME/.ssh/id_dsa
+   '';
+ 
+   meta = with lib; {

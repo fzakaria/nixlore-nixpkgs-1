@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zircolite: 2.30.1 -> 2.40.0
-Date: Thu, 10 Apr 2025 12:07:31 +0000
-Message-ID: <397020.merged.1744286851@nixpkgs.nixlore.dev>
-In-Reply-To: <397020@nixpkgs.nixlore.dev>
-References: <397020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.nvim-treesitter-parsers.ocamllex: fix build on darwin
+Date: Thu, 10 Apr 2025 12:37:07 +0000
+Message-ID: <397010.c2792601922@nixpkgs.nixlore.dev>
+In-Reply-To: <397010@nixpkgs.nixlore.dev>
+References: <397010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397020
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397010#issuecomment-2792601922
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0220e6b33732322d660e31e93f1ba51ec351027d.
+This will probably break the build on case‐sensitive APFS. `postFetch` clean‐ups are a better solution (I’m not sure what you mean by “`postFetch` does not affect `hash`”).

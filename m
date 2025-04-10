@@ -1,35 +1,45 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "ilarvne" <ilarvne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] re2: fix test timeouts
-Date: Thu, 10 Apr 2025 16:48:09 +0000
-Message-ID: <397734.patch.a5154988dae9@nixpkgs.nixlore.dev>
-In-Reply-To: <397734@nixpkgs.nixlore.dev>
-References: <397734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update contact info for ilarvne
+Date: Thu, 10 Apr 2025 16:48:36 +0000
+Message-ID: <397735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397734/commits/a5154988dae95371b90575a7e8a791f106557bd9
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397735
+X-GitHub-Login: ilarvne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The default timeout value is too low for slow builders.
----
- pkgs/by-name/re/re2/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Things done
 
-diff --git a/pkgs/by-name/re/re2/package.nix b/pkgs/by-name/re/re2/package.nix
-index 278d63702ed2..8781413e48ba 100644
---- a/pkgs/by-name/re/re2/package.nix
-+++ b/pkgs/by-name/re/re2/package.nix
-@@ -44,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
-   propagatedBuildInputs = [ abseil-cpp ] ++ lib.optionals (!stdenv.hostPlatform.isStatic) [ icu ];
- 
-   cmakeFlags =
--    [ (lib.cmakeBool "RE2_BUILD_TESTING" true) ]
-+    [
-+      (lib.cmakeBool "RE2_BUILD_TESTING" true)
-+      (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--timeout;999999")
-+    ]
-     ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
-       (lib.cmakeBool "RE2_USE_ICU" true)
-       (lib.cmakeBool "BUILD_SHARED_LIBS" true)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397735
+base-commit: 45f5013a66a74d513900aebd684e1d9059e7ccec

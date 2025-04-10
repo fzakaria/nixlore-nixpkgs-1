@@ -1,75 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mkdocs-drawio-file: init at 1.5.2, python312Packages.mkdocs-markmap: init at 2.5.2
-Date: Thu, 10 Apr 2025 15:21:58 +0000
-Message-ID: <397684.c2794216992@nixpkgs.nixlore.dev>
-In-Reply-To: <397684@nixpkgs.nixlore.dev>
-References: <397684@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] diesel-cli: 2.2.8 -> 2.2.9
+Date: Thu, 10 Apr 2025 15:22:16 +0000
+Message-ID: <397706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397684#issuecomment-2794216992
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397706
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #397353.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397684`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.mkdocs-drawio-file
-- python312Packages.mkdocs-drawio-file.dist
-- python312Packages.mkdocs-markmap
-- python312Packages.mkdocs-markmap.dist
-- python313Packages.mkdocs-drawio-file
-- python313Packages.mkdocs-drawio-file.dist
-- python313Packages.mkdocs-markmap
-- python313Packages.mkdocs-markmap.dist
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `aarch64-linux`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.mkdocs-drawio-file
-- python312Packages.mkdocs-drawio-file.dist
-- python312Packages.mkdocs-markmap
-- python312Packages.mkdocs-markmap.dist
-- python313Packages.mkdocs-drawio-file
-- python313Packages.mkdocs-drawio-file.dist
-- python313Packages.mkdocs-markmap
-- python313Packages.mkdocs-markmap.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.mkdocs-drawio-file
-- python312Packages.mkdocs-drawio-file.dist
-- python312Packages.mkdocs-markmap
-- python312Packages.mkdocs-markmap.dist
-- python313Packages.mkdocs-drawio-file
-- python313Packages.mkdocs-drawio-file.dist
-- python313Packages.mkdocs-markmap
-- python313Packages.mkdocs-markmap.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.mkdocs-drawio-file
-- python312Packages.mkdocs-drawio-file.dist
-- python312Packages.mkdocs-markmap
-- python312Packages.mkdocs-markmap.dist
-- python313Packages.mkdocs-drawio-file
-- python313Packages.mkdocs-drawio-file.dist
-- python313Packages.mkdocs-markmap
-- python313Packages.mkdocs-markmap.dist
+GitHub: https://github.com/NixOS/nixpkgs/pull/397706
+base-commit: f85ea5437d842f847a9edb2363d4f30ed770ab6a

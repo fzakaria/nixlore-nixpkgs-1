@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mdarocha" <mdarocha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heptabase: 1.54.0 -> 1.55.1
-Date: Thu, 10 Apr 2025 20:54:19 +0000
-Message-ID: <397474.merged.1744318459@nixpkgs.nixlore.dev>
-In-Reply-To: <397474@nixpkgs.nixlore.dev>
-References: <397474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spicetify-cli: rework
+Date: Thu, 10 Apr 2025 20:57:20 +0000
+Message-ID: <397551.r2758394778@nixpkgs.nixlore.dev>
+In-Reply-To: <397551@nixpkgs.nixlore.dev>
+References: <397551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397474
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397551#pullrequestreview-2758394778
+X-GitHub-Login: mdarocha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8cff253b4bf61259f88a891271e16405a07a5e14.
+Approved.
+
+Reviewed-by: mdarocha <mdarocha@users.noreply.github.com>

@@ -1,37 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] linux-firmware: 20250311 -> 20250410
-Date: Thu, 10 Apr 2025 20:30:42 +0000
-Message-ID: <397801.patch.d9c292d734c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] [Backport release-24.11] Kernels + linux-firmware updates for 2025-04-10
+Date: Thu, 10 Apr 2025 20:31:28 +0000
+Message-ID: <397801.merged.1744317088@nixpkgs.nixlore.dev>
 In-Reply-To: <397801@nixpkgs.nixlore.dev>
 References: <397801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397801/commits/d9c292d734c34b29a7c5a2352852088d6534f3b9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397801
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5ed6b8e022f560b68f0d5503c42d48eb2f1469d7)
----
- pkgs/os-specific/linux/firmware/linux-firmware/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-index dcdad53cb207..31f2c712ed95 100644
---- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-@@ -22,11 +22,11 @@ let
- in
- stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20250311";
-+  version = "20250410";
- 
-   src = fetchzip {
-     url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-${version}.tar.xz ";
--    hash = "sha256-ZM7j+kUpmWJUQdAGbsfwOqsNV8oE0U2t6qnw0b7pT4g=";
-+    hash = "sha256-aQdEl9+7zbNqWSII9hjRuPePvSfWVql5u5TIrGsa+Ao=";
-   };
- 
-   postUnpack = ''
+Merged into release-24.11 as c3e9c01c09f67c0508d03abf03b83fea9e2afaa6.

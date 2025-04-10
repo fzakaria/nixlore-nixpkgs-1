@@ -1,12 +1,12 @@
 From: "Ludovico Piero" <lewdovico@gnuweeb.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] cagebreak: use finalAttrs pattern
-Date: Thu, 10 Apr 2025 19:24:56 +0000
-Message-ID: <397785.patch.c152fcfd6cc9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] cagebreak: remove `with lib;`
+Date: Thu, 10 Apr 2025 19:24:57 +0000
+Message-ID: <397785.patch.64368ef8ba87@nixpkgs.nixlore.dev>
 In-Reply-To: <397785@nixpkgs.nixlore.dev>
 References: <397785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397785/commits/c152fcfd6cc9f5bacc440473a0849692168df1b7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397785/commits/64368ef8ba87b7dfe0532219420233aa2aad8db7
 X-GitHub-Login: LudovicoPiero
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,49 +14,27 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Ludovico Piero <lewdovico@gnuweeb.org>
 ---
- pkgs/by-name/ca/cagebreak/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/ca/cagebreak/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/ca/cagebreak/package.nix b/pkgs/by-name/ca/cagebreak/package.nix
-index 0e0c87db4530..5dbc8e013376 100644
+index 5dbc8e013376..2276486d24eb 100644
 --- a/pkgs/by-name/ca/cagebreak/package.nix
 +++ b/pkgs/by-name/ca/cagebreak/package.nix
-@@ -26,14 +26,14 @@
-   wlroots_0_18,
- }:
+@@ -83,12 +83,12 @@ stdenv.mkDerivation (finalAttrs: {
+       --prefix PATH : "${lib.makeBinPath [ xwayland ]}"
+   '';
  
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "cagebreak";
-   version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "project-repo";
--    repo = pname;
--    rev = version;
-+    repo = "cagebreak";
-+    tag = finalAttrs.version;
-     hash = "sha256-eJLYv9CalBTOQEOMRg/5ctHByrkA44pfS7K3H4XTdSc=";
-   };
- 
-@@ -64,7 +64,7 @@ stdenv.mkDerivation rec {
- 
-   mesonFlags = [
-     "-Dman-pages=true"
--    "-Dversion_override=${version}"
-+    "-Dversion_override=${finalAttrs.version}"
-     "-Dxwayland=${lib.boolToString withXwayland}"
-   ];
- 
-@@ -89,9 +89,9 @@ stdenv.mkDerivation rec {
-     license = licenses.mit;
-     maintainers = with maintainers; [ berbiche ];
-     platforms = platforms.linux;
--    changelog = "https://github.com/project-repo/cagebreak/blob/${version}/Changelog.md";
-+    changelog = "https://github.com/project-repo/cagebreak/blob/${finalAttrs.version}/Changelog.md";
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/project-repo/cagebreak";
+     description = "Wayland tiling compositor inspired by ratpoison";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ berbiche ];
+-    platforms = platforms.linux;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ berbiche ];
++    platforms = lib.platforms.linux;
+     changelog = "https://github.com/project-repo/cagebreak/blob/${finalAttrs.version}/Changelog.md";
      mainProgram = "cagebreak";
    };
- 
-   passthru.tests.basic = nixosTests.cagebreak;
--}
-+})

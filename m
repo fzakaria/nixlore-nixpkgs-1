@@ -1,29 +1,26 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: stop depending on gnome-settings-daemon at runtime
-Date: Thu, 10 Apr 2025 18:49:33 +0000
-Message-ID: <347739.rc2038085651@nixpkgs.nixlore.dev>
-In-Reply-To: <347739.rc1795977363@nixpkgs.nixlore.dev>
-References: <347739@nixpkgs.nixlore.dev> <347739.rc1795977363@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 19:17:42 +0000
+Message-ID: <347739.c2794923294@nixpkgs.nixlore.dev>
+In-Reply-To: <347739@nixpkgs.nixlore.dev>
+References: <347739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347739#discussion_r2038085651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347739#issuecomment-2794923294
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
-> @@ -36,8 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (runCommand "gnome-settings-daemon-${gnome-settings-daemon.version}-gsettings-schemas" {} ''
-> +      mkdir -p $out/share
-> +      cp -r ${gnome-settings-daemon}/share/gsettings-schemas/ $out/share/
-> +    '')
-> +  ];
-> +
-> +  mesonFlags = [
-> +    # only useful on Gnome which uses xdg-desktop-portal-gnome
+For now I removed gnome-desktop again. Only removing runtime dependencies from gnome-settings-daemon already did a little improvement on my system and it is very cheap for us.
 
-> So removing gnome-desktop breaks at least wallpaper portal in Budgie.
-
-I am not so familiar with portals but what options do we have here? it looks like none to me 😅 unless we want to change the upstream default.
+```
+colord: 1.4.6 → ∅, -3742.9 KiB
+gcr: 4.3.1 → ∅, -2077.1 KiB
+geocode-glib: 3.26.4 → ∅, -218.7 KiB
+gnome-session-ctl: 47.0.1 → ∅, -37.6 KiB
+gnome-settings-daemon: 47.2 → 47.2-gsettings, -6814.5 KiB
+libgnomekbd: 3.28.1 → ∅, -689.5 KiB
+libgweather: 4.4.4 → ∅, -23408.9 KiB
+libxklavier: 5.4 → ∅, -158.8 KiB
+```

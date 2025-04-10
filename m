@@ -1,15 +1,33 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 0-unstable-2025-02-12 -> 0-unstable-2025-04-07
-Date: Tue, 08 Apr 2025 21:30:48 +0000
-Message-ID: <382171.merged.1744147848@nixpkgs.nixlore.dev>
-In-Reply-To: <382171@nixpkgs.nixlore.dev>
-References: <382171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openomf: init at 0.8.1
+Date: Thu, 10 Apr 2025 18:04:20 +0000
+Message-ID: <382398.c2794721443@nixpkgs.nixlore.dev>
+In-Reply-To: <382398@nixpkgs.nixlore.dev>
+References: <382398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382171
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382398#issuecomment-2794721443
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 471394356316095ba9a150136c3d759754141380.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 382398`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openomf
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- openomf

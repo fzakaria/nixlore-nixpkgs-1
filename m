@@ -1,17 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-packages: substitue /usr/share with /run/current-system/sw/share
-Date: Thu, 10 Apr 2025 18:54:05 +0000
-Message-ID: <397209.rc2038095538@nixpkgs.nixlore.dev>
-In-Reply-To: <397209.patch.9c2b8f98b7be@nixpkgs.nixlore.dev>
-References: <397209@nixpkgs.nixlore.dev> <397209.patch.9c2b8f98b7be@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: reformat nix code blocks using `nixfmt-rfc-style`
+Date: Thu, 10 Apr 2025 20:25:07 +0000
+Message-ID: <397142.c2795081272@nixpkgs.nixlore.dev>
+In-Reply-To: <397142@nixpkgs.nixlore.dev>
+References: <397142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397209#discussion_r2038095538
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142#issuecomment-2795081272
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-settings-daemon/package.nix b/pkgs/by-name/co/cosmic-settings-daemon/package.nix
-
-Done, merged.
+I think this is overall a good thing, but would prefer if the formatter ran at docs build time. Then it can throw an error if something is wrong and offer a devshell command to run impurely on the source. Only relying on CI will make for painful feedback cycles.

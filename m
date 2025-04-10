@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitbutler: fix build
-Date: Thu, 10 Apr 2025 10:43:07 +0000
-Message-ID: <397630.c2792324221@nixpkgs.nixlore.dev>
-In-Reply-To: <397630@nixpkgs.nixlore.dev>
-References: <397630@nixpkgs.nixlore.dev>
+Subject: Re: pcloud crashes Segmentation fault
+Date: Thu, 10 Apr 2025 10:51:27 +0000
+Message-ID: <397617.c2792344105@nixpkgs.nixlore.dev>
+In-Reply-To: <397617@nixpkgs.nixlore.dev>
+References: <397617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397630#issuecomment-2792324221
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397617#issuecomment-2792344105
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aarch64-linux got a SIGKILL, no idea why
+Okay, so I'll simply wait for Nix 25.05 to get released..

@@ -1,15 +1,17 @@
-From: "rycee" <rycee@users.noreply.github.com>
+From: "angaz" <angaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_jujutsu_0.23.0_=E2=86=92_0.27.0?=
-Date: Thu, 10 Apr 2025 08:58:00 +0000
-Message-ID: <394264.c2792051346@nixpkgs.nixlore.dev>
-In-Reply-To: <394264@nixpkgs.nixlore.dev>
-References: <394264@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stm32cubemx: fix broken package updates
+Date: Thu, 10 Apr 2025 10:56:41 +0000
+Message-ID: <394337.r2756258188@nixpkgs.nixlore.dev>
+In-Reply-To: <394337@nixpkgs.nixlore.dev>
+References: <394337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394264#issuecomment-2792051346
-X-GitHub-Login: rycee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394337#pullrequestreview-2756258188
+X-GitHub-Login: angaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think jujutsu now is eligible for backporting per the "Security fixes" criteria.
+Approved.
+
+Reviewed-by: angaz <angaz@users.noreply.github.com>

@@ -1,23 +1,15 @@
 From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] xivlauncher: init module, add gamemode support
-Date: Thu, 10 Apr 2025 20:01:34 +0000
-Message-ID: <396815.rc2038226594@nixpkgs.nixlore.dev>
-In-Reply-To: <396815.rc2037885965@nixpkgs.nixlore.dev>
-References: <396815@nixpkgs.nixlore.dev> <396815.rc2037885965@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 20:24:43 +0000
+Message-ID: <396815.c2795080505@nixpkgs.nixlore.dev>
+In-Reply-To: <396815@nixpkgs.nixlore.dev>
+References: <396815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396815#discussion_r2038226594
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396815#issuecomment-2795080505
 X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xi/xivlauncher/package.nix b/pkgs/by-name/xi/xivlauncher/package.nix
-> @@ -72,7 +73,7 @@ buildDotnetModule rec {
->        let
->          steam-run =
->            (steam.override {
-> -            extraPkgs = pkgs: [ pkgs.libunwind ];
-> +            extraPkgs = pkgs: [ pkgs.libunwind ] ++ lib.optional useGameMode pkgs.gamemode;
-
-Resolved by https://github.com/NixOS/nixpkgs/pull/396815#discussion_r2037881481
+Tested, working fine

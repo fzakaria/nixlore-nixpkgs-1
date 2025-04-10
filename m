@@ -1,15 +1,27 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: 0.11.6-unstable-2025-02-04 -> 0.11.7
-Date: Thu, 10 Apr 2025 06:17:58 +0000
-Message-ID: <396912.c2791670230@nixpkgs.nixlore.dev>
-In-Reply-To: <396912@nixpkgs.nixlore.dev>
-References: <396912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bevy_skein: init at 0.1.4
+Date: Thu, 10 Apr 2025 06:19:27 +0000
+Message-ID: <396769.rc2036586408@nixpkgs.nixlore.dev>
+In-Reply-To: <396769.rc2036130347@nixpkgs.nixlore.dev>
+References: <396769@nixpkgs.nixlore.dev> <396769.rc2036130347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396912#issuecomment-2791670230
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396769#discussion_r2036586408
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah nixos-24.11 never got 0.11.x, so I suppose no backport should be done?
+> diff --git a/pkgs/by-name/be/bevy_skein/package.nix b/pkgs/by-name/be/bevy_skein/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    owner = "rust-adventure";
+> +    repo = "skein";
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-pyO3/jMzlbjxv7XP9xtwR0KhXMmcQITzmBpDebP2d5Q=";
+> +  };
+> +  useFetchCargoVendor = true;
+> +  # Use cargoHash instead of cargoSha256 (which is deprecated in newer Nixpkgs)
+> +  cargoHash = "sha256-a9p3iR55izG0NBXKD9cAgzWkaBWQwiyZ/ifbbBIW1lw=";
+
+I find this accusation outrageous. I build the files every time I change something.

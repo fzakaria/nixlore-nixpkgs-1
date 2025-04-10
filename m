@@ -1,12 +1,12 @@
 From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nextcloud30: 30.0.8 -> 30.0.9
-Date: Thu, 10 Apr 2025 20:47:47 +0000
-Message-ID: <397806.patch.ee2ec74a1db9@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nextcloud31: 31.0.2 -> 31.0.3
+Date: Thu, 10 Apr 2025 20:47:48 +0000
+Message-ID: <397806.patch.73fc79b77e16@nixpkgs.nixlore.dev>
 In-Reply-To: <397806@nixpkgs.nixlore.dev>
 References: <397806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397806/commits/ee2ec74a1db9092fdca3af07575c49f3e9eaa978
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397806/commits/73fc79b77e167c8f1a327e5364700dbf1cba6e9a
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/servers/nextcloud/default.nix      |  4 +-
- pkgs/servers/nextcloud/packages/30.json | 60 ++++++++++++-------------
+ pkgs/servers/nextcloud/packages/31.json | 60 ++++++++++++-------------
  2 files changed, 32 insertions(+), 32 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index d0a5e1dc1baa..cc2a51948d40 100644
+index cc2a51948d40..e4f8cff0fcb8 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -60,8 +60,8 @@ in
+@@ -66,8 +66,8 @@ in
    };
  
-   nextcloud30 = generic {
--    version = "30.0.8";
--    hash = "sha256-uwhqES+zUW50SSHXrhSCzBvVN+39HxQFHBNI1LatWKI=";
-+    version = "30.0.9";
-+    hash = "sha256-gkWL1whsCCqHrR8UldkjuJ4jMRCajZXosA5jm70OHxY=";
-     packages = nextcloud30Packages;
+   nextcloud31 = generic {
+-    version = "31.0.2";
+-    hash = "sha256-ALVyERt8K5iELZXARt5570Y8z63IoEtUAGx4bh+UwxA=";
++    version = "31.0.3";
++    hash = "sha256-koOuvY/aWtc5zaVvfKuqg1zDv5j3lTbDbczXMJ4rMFo=";
+     packages = nextcloud31Packages;
    };
  
-diff --git a/pkgs/servers/nextcloud/packages/30.json b/pkgs/servers/nextcloud/packages/30.json
-index 5e0f07e9db67..98b5701a119c 100644
---- a/pkgs/servers/nextcloud/packages/30.json
-+++ b/pkgs/servers/nextcloud/packages/30.json
+diff --git a/pkgs/servers/nextcloud/packages/31.json b/pkgs/servers/nextcloud/packages/31.json
+index c80a7e710e3e..f006317c2fb7 100644
+--- a/pkgs/servers/nextcloud/packages/31.json
++++ b/pkgs/servers/nextcloud/packages/31.json
 @@ -20,9 +20,9 @@
      ]
    },
@@ -88,7 +88,7 @@ index 5e0f07e9db67..98b5701a119c 100644
      "description": "**💌 A mail app for Nextcloud**\n\n- **🚀 Integration with other Nextcloud apps!** Currently Contacts, Calendar & Files – more to come.\n- **📥 Multiple mail accounts!** Personal and company account? No problem, and a nice unified inbox. Connect any IMAP account.\n- **🔒 Send & receive encrypted mails!** Using the great [Mailvelope](https://mailvelope.com) browser extension.\n- **🙈 We’re not reinventing the wheel!** Based on the great [Horde](https://horde.org) libraries.\n- **📬 Want to host your own mail server?** We do not have to reimplement this as you could set up [Mail-in-a-Box](https://mailinabox.email)!\n\n## Ethical AI Rating\n\n### Priority Inbox\n\nPositive:\n* The software for training and inferencing of this model is open source.\n* The model is created and trained on-premises based on the user's own data.\n* The training data is accessible to the user, making it possible to check or correct for bias or optimise the performance and CO2 usage.\n\n### Thread Summaries (opt-in)\n\n**Rating:** 🟢/🟡/🟠/🔴\n\nThe rating depends on the installed text processing backend. See [the rating overview](https://docs.nextcloud.com/server/latest/admin_manual/ai/index.html) for details.\n\nLearn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).",
      "homepage": "https://github.com/nextcloud/mail#readme",
      "licenses": [
-@@ -220,9 +220,9 @@
+@@ -210,9 +210,9 @@
      ]
    },
    "music": {
@@ -101,7 +101,7 @@ index 5e0f07e9db67..98b5701a119c 100644
      "description": "A stand-alone music player app and a \"lite\" player for the Files app\n\n- On modern browsers, supports audio types .mp3, .ogg, .m4a, .m4b, .flac, .wav, and more\n- Playlist support with import from m3u, m3u8, and pls files\n- Browse by artists, albums, genres, or folders\n- Gapless play\n- Filter the shown content with the search function\n- Advanced search to freely use and combine dozens of search criteria\n- Play internet radio and podcast channels\n- Setup Last.fm connection to see background information on artists, albums, and songs\n- Control with media control keys on the keyboard or OS\n- The app can handle libraries consisting of thousands of albums and tens of thousands of songs\n- Includes a server backend compatible with the Subsonic and Ampache protocols, allowing playback and browsing of your library on dozens of external apps on Android, iOS, Windows, Linux, etc.\n- Widget for the Nextcloud Dashboard",
      "homepage": "https://github.com/owncloud/music",
      "licenses": [
-@@ -260,9 +260,9 @@
+@@ -250,9 +250,9 @@
      ]
    },
    "onlyoffice": {
@@ -114,7 +114,7 @@ index 5e0f07e9db67..98b5701a119c 100644
      "description": "ONLYOFFICE app allows you to view, edit and collaborate on text documents, spreadsheets and presentations within Nextcloud using ONLYOFFICE Docs. This will create a new Edit in ONLYOFFICE action within the document library for Office documents. This allows multiple users to co-author documents in real time from the familiar web interface and save the changes back to your file storage.",
      "homepage": "https://www.onlyoffice.com",
      "licenses": [
-@@ -280,9 +280,9 @@
+@@ -270,9 +270,9 @@
      ]
    },
    "polls": {
@@ -127,7 +127,7 @@ index 5e0f07e9db67..98b5701a119c 100644
      "description": "A polls app, similar to Doodle/Dudle with the possibility to restrict access (members, certain groups/users, hidden and public).",
      "homepage": "https://github.com/nextcloud/polls",
      "licenses": [
-@@ -320,9 +320,9 @@
+@@ -310,9 +310,9 @@
      ]
    },
    "registration": {
@@ -140,29 +140,29 @@ index 5e0f07e9db67..98b5701a119c 100644
      "description": "User registration\n\nThis app allows users to register a new account.\n\n# Features\n\n- Add users to a given group\n- Allow-list with email domains (including wildcard) to register with\n- Administrator will be notified via email for new user creation or require approval\n- Supports Nextcloud's Client Login Flow v1 and v2 - allowing registration in the mobile Apps and Desktop clients\n\n# Web form registration flow\n\n1. User enters their email address\n2. Verification link is sent to the email address\n3. User clicks on the verification link\n4. User is lead to a form where they can choose their username and password\n5. New account is created and is logged in automatically",
      "homepage": "https://github.com/nextcloud/registration",
      "licenses": [
-@@ -330,9 +330,9 @@
+@@ -320,9 +320,9 @@
      ]
    },
    "richdocuments": {
--    "hash": "sha256-A+d3fHOrna0DR4hbB6nn8NwLzZqxXErXkj2Npzvi+Ls=",
--    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.5.5/richdocuments-v8.5.5.tar.gz",
--    "version": "8.5.5",
-+    "hash": "sha256-4J4tEwwVjSUgJa6A1Luz8u0x8wjlkA6nukaqtt1VOZc=",
-+    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.5.6/richdocuments-v8.5.6.tar.gz",
-+    "version": "8.5.6",
+-    "hash": "sha256-/Qj9P9QZO2GLD/dZTsx++wgCT+8b13lJ67UGdkTnI2s=",
+-    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.6.3/richdocuments-v8.6.3.tar.gz",
+-    "version": "8.6.3",
++    "hash": "sha256-jwwp3nnHxxO31dNwfv4OG6sPmTO2VmnFzNxylMVNVYo=",
++    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.6.4/richdocuments-v8.6.4.tar.gz",
++    "version": "8.6.4",
      "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
      "homepage": "https://collaboraoffice.com/",
      "licenses": [
-@@ -350,9 +350,9 @@
+@@ -340,9 +340,9 @@
      ]
    },
    "spreed": {
--    "hash": "sha256-Ld/1UKhch7QYsfxGHpcjviGPna3moMsLCOMOGi937SI=",
--    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v20.1.5/spreed-v20.1.5.tar.gz",
--    "version": "20.1.5",
-+    "hash": "sha256-KldJD49vxL1cRxsS8eOXTc0uYfj8ctChEwYMKicfJgY=",
-+    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v20.1.6/spreed-v20.1.6.tar.gz",
-+    "version": "20.1.6",
+-    "hash": "sha256-ztc0u9lYd5rZmzFPt1J4fmSBP3ZINswTaqVr4QZtidQ=",
+-    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v21.0.1/spreed-v21.0.1.tar.gz",
+-    "version": "21.0.1",
++    "hash": "sha256-lNct7bAJ7uyucSUvBwcDf3lPJiKx3N2k7+fi5Y5xLqg=",
++    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v21.0.2/spreed-v21.0.2.tar.gz",
++    "version": "21.0.2",
      "description": "Chat, video & audio-conferencing using WebRTC\n\n* 💬 **Chat** Nextcloud Talk comes with a simple text chat, allowing you to share or upload files from your Nextcloud Files app or local device and mention other participants.\n* 👥 **Private, group, public and password protected calls!** Invite someone, a whole group or send a public link to invite to a call.\n* 🌐 **Federated chats** Chat with other Nextcloud users on their servers\n* 💻 **Screen sharing!** Share your screen with the participants of your call.\n* 🚀 **Integration with other Nextcloud apps** like Files, Calendar, User status, Dashboard, Flow, Maps, Smart picker, Contacts, Deck, and many more.\n* 🌉 **Sync with other chat solutions** With [Matterbridge](https://github.com/42wim/matterbridge/) being integrated in Talk, you can easily sync a lot of other chat solutions to Nextcloud Talk and vice-versa.",
      "homepage": "https://github.com/nextcloud/spreed",
      "licenses": [

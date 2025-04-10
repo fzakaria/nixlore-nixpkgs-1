@@ -1,31 +1,34 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] dotent/update.sh: ignore new apphost-pack and targeting-pack releases
-Date: Thu, 10 Apr 2025 17:34:45 +0000
-Message-ID: <397756.patch.be9c47e30185@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] dotnetCorePackages.dotnet_{8,9,10}.aspnetcore: copy App package only
+Date: Thu, 10 Apr 2025 17:34:46 +0000
+Message-ID: <397756.patch.a38bbfceadde@nixpkgs.nixlore.dev>
 In-Reply-To: <397756@nixpkgs.nixlore.dev>
 References: <397756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397756/commits/be9c47e30185b5c9c9ba40f873c6c23b34f7ba31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397756/commits/a38bbfceaddee946b043d6e1cbc899aabe6a5772
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+In dotnet 10, aspnetcore-runtime now includes dotnet-runtime as well.
+Previously it only included the App package.  This allows the builder to
+work with all versions.
 ---
- pkgs/development/compilers/dotnet/update.sh | 2 +-
+ pkgs/development/compilers/dotnet/packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-index c28c7752b8ef..971ae38879f0 100755
---- a/pkgs/development/compilers/dotnet/update.sh
-+++ b/pkgs/development/compilers/dotnet/update.sh
-@@ -26,7 +26,7 @@ release_platform_attr () {
-     local platform="$2"
-     local attr="$3"
+diff --git a/pkgs/development/compilers/dotnet/packages.nix b/pkgs/development/compilers/dotnet/packages.nix
+index f2af52622a13..0ad73f45a886 100644
+--- a/pkgs/development/compilers/dotnet/packages.nix
++++ b/pkgs/development/compilers/dotnet/packages.nix
+@@ -227,7 +227,7 @@ let
+       mkdir "$out"/bin
+       ln -s "$out"/share/dotnet/dotnet "$out"/bin/dotnet
  
--    jq -r '.[] | select((.rid == "'"$platform"'") and (.name | contains("composite") | not)) | ."'"$attr"'"' <<< "$release_files"
-+    jq -r '.[] | select((.rid == "'"$platform"'") and (.name | contains("-composite-") or contains("-pack-") | not)) | ."'"$attr"'"' <<< "$release_files"
- }
+-      cp -Tr "$src/aspnetcore-runtime-${version}-${targetRid}" "$out"/share/dotnet
++      cp -Tr "$src/aspnetcore-runtime-${version}-${targetRid}"/shared/Microsoft.AspNetCore.App "$out"/share/dotnet/shared/Microsoft.AspNetCore.App
+       chmod +w "$out"/share/dotnet/shared
  
- platform_sources () {
+       runHook postInstall

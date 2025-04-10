@@ -1,27 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fmpy: init at 0.3.23
-Date: Thu, 10 Apr 2025 12:15:20 +0000
-Message-ID: <397658.rc2037206665@nixpkgs.nixlore.dev>
-In-Reply-To: <397658.patch.795f25b77353@nixpkgs.nixlore.dev>
-References: <397658@nixpkgs.nixlore.dev> <397658.patch.795f25b77353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-osd: substitue path for `audio-volume-change.oga` file
+Date: Thu, 10 Apr 2025 12:21:14 +0000
+Message-ID: <397651.r2756477681@nixpkgs.nixlore.dev>
+In-Reply-To: <397651@nixpkgs.nixlore.dev>
+References: <397651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397658#discussion_r2037206665
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397651#pullrequestreview-2756477681
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/fmpy/default.nix b/pkgs/development/python-modules/fmpy/default.nix
-> @@ -0,0 +1,138 @@
-> [...]
-> +
-> +  meta = with lib; {
-> +    description = "Simulate Functional Mockup Units (FMUs) in Python";
-> +    homepage = "https://github.com/CATIA-Systems/FMPy";
-> +    license = with licenses; [ bsd2 ];
-> +    maintainers = with maintainers; [ balodja tmplt ];
-> +    platforms = [ "x86_64-linux" "x86_64-darwin" ];
-> +  };
+Approved.
 
-Same comment here regarding `with lib;`.
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

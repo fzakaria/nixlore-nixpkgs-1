@@ -1,16 +1,24 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wine: not an ELF binary
-Date: Thu, 10 Apr 2025 11:18:30 +0000
-Message-ID: <397271.c2792409620@nixpkgs.nixlore.dev>
-In-Reply-To: <397271@nixpkgs.nixlore.dev>
-References: <397271@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages: substitue /usr/share with /run/current-system/sw/share
+Date: Thu, 10 Apr 2025 11:23:04 +0000
+Message-ID: <397209.rc2037125630@nixpkgs.nixlore.dev>
+In-Reply-To: <397209.rc2034368521@nixpkgs.nixlore.dev>
+References: <397209@nixpkgs.nixlore.dev> <397209.rc2034368521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397271#issuecomment-2792409620
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397209#discussion_r2037125630
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1. What exact commit and branch of nixpkgs are you on (note that `nixpkgs-*` and `nixos-*` are different kind of branches)?
-2. Check the last line of the `wine` wrapper, does it start with `exec -a "$0"`? I added that flag in #396603 to fix staging versions of Wine, and I hope it won't break anything else.
+> diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
+> @@ -20,6 +21,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-4b4laUXTnAbdngLVh8/dD144m9QrGReSEjRZoNR6Iks=";
+>    };
+>  
+> +  postPatch = ''
+> +    substituteInPlace config/src/lib.rs data/v1/all src/wallpaper.rs \
+> +      --replace-fail '/usr/share' '/run/current-system/sw/share'
+
+Created another PR upstream: https://github.com/pop-os/cosmic-settings/pull/1110

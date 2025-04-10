@@ -1,17 +1,15 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: add ops option
-Date: Sun, 06 Apr 2025 18:21:48 +0000
-Message-ID: <356797.c2781544139@nixpkgs.nixlore.dev>
-In-Reply-To: <356797@nixpkgs.nixlore.dev>
-References: <356797@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: re2 (test timeout)
+Date: Thu, 10 Apr 2025 16:40:35 +0000
+Message-ID: <357051.c2794483097@nixpkgs.nixlore.dev>
+In-Reply-To: <357051@nixpkgs.nixlore.dev>
+References: <357051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/356797#issuecomment-2781544139
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357051#issuecomment-2794483097
+X-GitHub-Login: Pleune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It doesn't make sense to not add the ability to change the level of the op as well.
-
-Done, thanks for the example code!
+Running into this on my machine, too. Running builds on a rarely congested 12600k I hit this timeout pretty much every time since my lock update.

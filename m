@@ -1,105 +1,73 @@
-From: "kuflierl" <kuflierl@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: fceux: Desktop Entry Broken
-Date: Thu, 10 Apr 2025 22:14:36 +0000
-Message-ID: <397820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.plotly: 5.24.1 -> 6.0.1
+Date: Thu, 10 Apr 2025 22:15:03 +0000
+Message-ID: <397787.c2795282917@nixpkgs.nixlore.dev>
+In-Reply-To: <397787@nixpkgs.nixlore.dev>
+References: <397787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397820
-X-GitHub-Login: kuflierl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397787#issuecomment-2795282917
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
-
-- Unstable (25.05)
-- Latest (24.11)
-- master
-
-### Describe the bug
-
-The desktop entry `share/applications/fceux.desktop` for the fceux package is built with FHS paths and not nix paths.
-This means that all application lauchers can not correctly run Fceux.
-
-here is the affected Desktop file:
-```ini
-[Desktop Entry]
-Type=Application
-Version=1.0
-Name=Fceux
-GenericName=NES/Famicom emulator
-NoDisplay=false
-Comment=Emulate NES ROMs
-Exec=/usr/bin/fceux %f
-Icon=/usr/share/pixmaps/fceux1.png
-Terminal=false
-MimeType=application/x-nes-rom
-Categories=Game;Emulator;
-Encoding=UTF-8
-Actions=Fullscreen;DefaultConfig;
-[Desktop Action Fullscreen]
-Name=Open in Fullscreen
-Exec=fceux -f 1
-OnlyShowIn=Unity
-[Desktop Action DefaultConfig]
-Name=Start With the Default Configuration
-Exec=fceux --no-config 1
-OnlyShowIn=Unity
-```
-
-### Steps to reproduce
-
-Install Fceux in any fashion you want and try to run it trough a graphical launcher.
-
-### Expected behaviour
-
-The Application executing
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/96d41361-0029-482a-b653-258b26f3ec5f)
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.85, NixOS, 24.11 (Vicuna), 24.11.20250329.c570c1f`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.13`
- - channels(root): `"nixos-24.11"`
- - nixpkgs: `/nix/store/hc0s89bfk3j52scsq7vs7j7bx73ppp6b-source`
-
-### Notify maintainers
-
-@sbruder 
+This should probably target staging given the number of dependents?
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+Numpy is seemingly not a propagated input:
+```
+>>> import plotly.express as px
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/__init__.py", line 10, in <module>
+    raise ImportError(
+ImportError: Plotly Express requires numpy to be installed. You can install numpy using pip with:
 
+$ pip install numpy
 
-### I assert that this issue is relevant for Nixpkgs
+Or install Plotly Express and its dependencies directly with:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+$ pip install "plotly[express]"
 
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
+You can also use Plotly Graph Objects to create a large number of charts without installing
+numpy. See examples here: https://plotly.com/python/graph-objects/
+```
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/397820
+
+Also pandas:
+```
+❯ python
+Python 3.12.9 (main, Feb  4 2025, 14:38:38) [GCC 14.2.1 20241116] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> import plotly.express as px
+>>> fig = px.scatter(x=[0, 1, 2, 3, 4], y=[0, 1, 4, 9, 16])
+Traceback (most recent call last):
+  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_core.py", line 1182, in to_named_series
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_chart_types.py", line 69, in scatter
+    return make_figure(args=locals(), constructor=go.Scatter)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_core.py", line 2479, in make_figure
+    args = build_dataframe(args, constructor)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_core.py", line 1727, in build_dataframe
+    df_output, wide_id_vars = process_args_into_dataframe(
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_core.py", line 1380, in process_args_into_dataframe
+    df_output[str(col_name)] = to_named_series(
+                               ^^^^^^^^^^^^^^^^
+  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_core.py", line 1187, in to_named_series
+    raise NotImplementedError(msg)
+NotImplementedError: Pandas installation is required if no dataframe is provided.
+```
+---
+
+Other than those issues, this seems to work correctly.

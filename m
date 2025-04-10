@@ -1,53 +1,66 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cosmic-workspaces-epoch: substitute fallback background path
-Date: Thu, 10 Apr 2025 19:19:53 +0000
-Message-ID: <397783@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cosmic-workspaces-epoch: substitute fallback background path
+Date: Thu, 10 Apr 2025 19:19:54 +0000
+Message-ID: <397783.patch.24c9885c8faa@nixpkgs.nixlore.dev>
+In-Reply-To: <397783@nixpkgs.nixlore.dev>
+References: <397783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397783/commits/24c9885c8faa2402e6d5a93932bbbdb0c9a31e24
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The directory `/usr/share/backgrounds/pop/` is not accessible on NixOS because the directory `/usr` does not exist on NixOS. The package `cosmic-wallpapers` exists in nixpkgs that provides the background image that is used in the COSMIC DE's screenshots on the first-party website[0]. Substitute the unreachable, FHS path with a valid path of the background image from the Nix store.
+The directory `/usr/share/backgrounds/pop/` is not accessible on NixOS
+because the directory `/usr` does not exist on NixOS. The package
+`cosmic-wallpapers` exists in nixpkgs that provides the background image
+that is used in the COSMIC DE's screenshots on the first-party
+website[0]. Substitute the unreachable, FHS path with a valid path of
+the background image from the Nix store.
 
-Note: We are putting in a different fallback background path alltogether but I believe that this is okay because that is used by upstream in their marketing materials. Meaning, after substitution, we match marketing screenshots from upstream.
+Note: We are putting in a different fallback background path alltogether
+but I believe that this is okay because that is used by upstream in
+their marketing materials. Meaning, after substitution, we match
+marketing screenshots from upstream.
 
 [0]: https://system76.com/cosmic/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../co/cosmic-workspaces-epoch/package.nix      | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-cc: @NixOS/cosmic
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397783
-base-commit: e84a76de8e1c087ed0d25b93ee845ca2cafc5358
+diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
+index 824f3f960f85..acb63340dc04 100644
+--- a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
++++ b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
+@@ -3,6 +3,7 @@
+   stdenv,
+   rustPlatform,
+   fetchFromGitHub,
++  cosmic-wallpapers,
+   libcosmicAppHook,
+   pkg-config,
+   libinput,
+@@ -23,6 +24,22 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-3jivE0EaSddPxMYn9DDaYUMafPf60XeCwVeQegbt++c=";
+   };
+ 
++  postPatch = ''
++    # While the `kate-hazen-COSMIC-desktop-wallpaper.png` image is present
++    # in the `pop-wallpapers` package, we're using the Orion Nebula image
++    # from NASA available in the `cosmic-wallpapers` package. Mainly because
++    # the previous image was used in the GNOME shell extension and the
++    # Orion Nebula image is widely used in the Rust-based COSMIC DE's
++    # marketing materials. Another reason to use the Orion Nebula image
++    # is that it's actually the default wallpaper as configured by the
++    # `cosmic-bg` package's configuration in upstream [1] [2].
++    #
++    # [1]: https://github.com/pop-os/cosmic-bg/blob/epoch-1.0.0-alpha.6/config/src/lib.rs#L142
++    # [2]: https://github.com/pop-os/cosmic-bg/blob/epoch-1.0.0-alpha.6/data/v1/all#L3
++    substituteInPlace src/view/mod.rs \
++      --replace-fail '/usr/share/backgrounds/pop/kate-hazen-COSMIC-desktop-wallpaper.png' "${cosmic-wallpapers}/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg"
++  '';
++
+   useFetchCargoVendor = true;
+   cargoHash = "sha256-l5y9bOG/h24EfiAFfVKjtzYCzjxU2TI8wh6HBUwoVcE=";
+ 

@@ -1,36 +1,19 @@
-From: "Testare" <Testare@users.noreply.github.com>
+From: "charludo" <charludo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: pinchflat
-Date: Wed, 09 Apr 2025 17:51:27 +0000
-Message-ID: <351127.c2790508809@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 08:16:03 +0000
+Message-ID: <351127.c2791939995@nixpkgs.nixlore.dev>
 In-Reply-To: <351127@nixpkgs.nixlore.dev>
 References: <351127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351127#issuecomment-2790508809
-X-GitHub-Login: Testare
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/351127#issuecomment-2791939995
+X-GitHub-Login: charludo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That works! Thank you so very much =] 
+Great to hear that it's working now for you.
 
-I don't have a "nas" group but I just made a "pinchflat" group too. To make sure it works moving forward, I added an activation script as well. Altogether my changes look like:
+Was the activation script actually necessary? At least for me, once it had the permissions, pinchflat was able to create its media dir without issue.
 
-```nix
-  ..
-  services.pinchflat.mediaDir = "/srv/pinchflat";
-  ..
-  users.users.pinchflat.isSystemUser=true;
-  users.users.pinchflat.group = "pinchflat";
-  users.groups.pinchflat = {};
-  ..
-  systemd.services.pinchflat.serviceConfig.User = "pinchflat";
-  systemd.services.pinchflat.serviceConfig.DynamicUser = lib.mkForce false;
-  system.activationScripts.createPinchflatMediaDir.text = ''
-    mkdir -m 775 -p /srv/pinchflat
-    chown "pinchflat:pinchflat" /srv/pinchflat
-  '';
-  ..
-```
-
-I think I'm a little too new to Nix to know what the idiomatic way to handle dependencies like this is. Should we modify the package to have a "pinchflatSystemUser" option, and perhaps a "createPinchflatMediaDir" option to include the activationScript?
+Maybe a static user would be the best option for pinchflat. I am not really certain about when that is encouraged/discouraged in nixpkgs. But I think I will put some additional time into figuring out if this can not also be done with the DynamicUser first.

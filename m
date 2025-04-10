@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "danhandrea" <danhandrea@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/kafka: Added cluster/MirrorMaker testcase
-Date: Tue, 08 Apr 2025 05:33:42 +0000
-Message-ID: <317496.c2785270007@nixpkgs.nixlore.dev>
-In-Reply-To: <317496@nixpkgs.nixlore.dev>
-References: <317496@nixpkgs.nixlore.dev>
+Subject: Re: `azure-functions-core-tools` templates are missing from `24.05` package
+Date: Thu, 10 Apr 2025 12:06:19 +0000
+Message-ID: <317497.c2792521783@nixpkgs.nixlore.dev>
+In-Reply-To: <317497@nixpkgs.nixlore.dev>
+References: <317497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317496#issuecomment-2785270007
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317497#issuecomment-2792521783
+X-GitHub-Login: danhandrea
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisect says 92840dbee7996134ed0c47d94a7efba2ed556f34 `nixos/kafka: Moved existing test to subdirectory` caused minor `apacheKafka.tests` eval failure. Proposed the fix as:
-- https://github.com/NixOS/nixpkgs/pull/397002
+Coming from a different problem but the cause is the same, this also affects `in-proc8` and `in-proc6` folders not present.

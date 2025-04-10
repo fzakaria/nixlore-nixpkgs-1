@@ -1,45 +1,44 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kdePackages.kwin: backport crash fix recommended by upstream
-Date: Thu, 10 Apr 2025 16:14:25 +0000
-Message-ID: <397722@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kdePackages.kwin: backport crash fix recommended by upstream
+Date: Thu, 10 Apr 2025 16:14:26 +0000
+Message-ID: <397722.patch.a79700995918@nixpkgs.nixlore.dev>
+In-Reply-To: <397722@nixpkgs.nixlore.dev>
+References: <397722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397722
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397722/commits/a79700995918e2f2a2aa5b1207a86f907f082b1f
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/kde/plasma/kwin/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397722
-base-commit: 2b4924abc88f95843a61a35a9e5462315c7fbb3f
+diff --git a/pkgs/kde/plasma/kwin/default.nix b/pkgs/kde/plasma/kwin/default.nix
+index 0d78ac721cf2..6b8bd06d5a0e 100644
+--- a/pkgs/kde/plasma/kwin/default.nix
++++ b/pkgs/kde/plasma/kwin/default.nix
+@@ -17,6 +17,7 @@
+   pipewire,
+   krunner,
+   python3,
++  fetchpatch,
+ }:
+ mkKdeDerivation {
+   pname = "kwin";
+@@ -29,6 +30,13 @@ mkKdeDerivation {
+     ./0003-plugins-qpa-allow-using-nixos-wrapper.patch
+     ./0001-NixOS-Unwrap-executable-name-for-.desktop-search.patch
+     ./0001-Lower-CAP_SYS_NICE-from-the-ambient-set.patch
++
++    # Backport crash fix
++    # FIXME: remove in 6.3.5
++    (fetchpatch {
++      url = "https://invent.kde.org/plasma/kwin/-/commit/93bf2f98ae22e654d997c7140b7fe9936fa3f2d3.patch";
++      hash = "sha256-Jaa7IVuYMfxzUv0y2rUo5hdYavjaUkEW9/yteL5katE=";
++    })
+   ];
+ 
+   postPatch = ''

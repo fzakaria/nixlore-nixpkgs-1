@@ -1,17 +1,20 @@
-From: "soopyc" <soopyc@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.15.2 -> 1.16.0
-Date: Thu, 10 Apr 2025 08:30:51 +0000
-Message-ID: <397605.c2791977514@nixpkgs.nixlore.dev>
-In-Reply-To: <397605@nixpkgs.nixlore.dev>
-References: <397605@nixpkgs.nixlore.dev>
+Subject: pcloud crashes Segmentation fault
+Date: Thu, 10 Apr 2025 08:33:17 +0000
+Message-ID: <397617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397605#issuecomment-2791977514
-X-GitHub-Login: soopyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397617
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was going to update this but you beat me to the punch :p
+Check: https://github.com/NixOS/nixpkgs/issues/226339
 
-regardless, anubis 1.16 removed most generated assets from the repository, so there are additional prebuild steps to be done. see [upstream docs](https://anubis.techaro.lol/docs/developer/building-anubis) for additional dependencies.
+Still having the same issue when trying to start pcloud using` v1.14.8` on `NixOS 24.11` =>
+
+`Segmentation fault (Speicherabzug geschrieben)`
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/397617

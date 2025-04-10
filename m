@@ -1,35 +1,17 @@
-From: "Nurali Aslanbekov" <nix@ilarvne.dev>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update contact info for ilarvne
-Date: Thu, 10 Apr 2025 16:48:37 +0000
-Message-ID: <397735.patch.159104fb4164@nixpkgs.nixlore.dev>
-In-Reply-To: <397735@nixpkgs.nixlore.dev>
-References: <397735@nixpkgs.nixlore.dev>
+Subject: Re: pcloud crashes Segmentation fault
+Date: Thu, 10 Apr 2025 16:48:51 +0000
+Message-ID: <397617.c2794510183@nixpkgs.nixlore.dev>
+In-Reply-To: <397617@nixpkgs.nixlore.dev>
+References: <397617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397735/commits/159104fb41643b8b45f5b8509d2a8be4902d1f03
-X-GitHub-Login: ilarvne
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397617#issuecomment-2794510183
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@SigmaSquadron I'm well aware of our channels and releases, I mixed up the version numbers when I replied.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a29778cab345..1bb3ffe7ef1f 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -10222,10 +10222,10 @@
-     name = "Balázs Lengyel";
-   };
-   ilarvne = {
--    email = "ilarvne@proton.me";
-+    email = "nix@ilarvne.dev";
-     github = "ilarvne";
-     githubId = 99905590;
--    name = "Nurali Aslanbekov";
-+    name = "Nurali A.";
-   };
-   ilaumjd = {
-     email = "ilaumjd@gmail.com";
+OK, so let's just backport the pcloud fix then.

@@ -1,17 +1,25 @@
-From: "mig4ng" <mig4ng@users.noreply.github.com>
+From: "knightpp" <knightpp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubevpn: 2.4.2 -> 2.6.0
-Date: Thu, 10 Apr 2025 08:59:51 +0000
-Message-ID: <397519.r2755912970@nixpkgs.nixlore.dev>
-In-Reply-To: <397519@nixpkgs.nixlore.dev>
-References: <397519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] espup: 0.14.1 -> 0.15.0
+Date: Thu, 10 Apr 2025 09:15:27 +0000
+Message-ID: <397517.rc2036894760@nixpkgs.nixlore.dev>
+In-Reply-To: <397517.patch.85a3655ba712@nixpkgs.nixlore.dev>
+References: <397517@nixpkgs.nixlore.dev> <397517.patch.85a3655ba712@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397519#pullrequestreview-2755912970
-X-GitHub-Login: mig4ng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397517#discussion_r2036894760
+X-GitHub-Login: knightpp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/es/espup/package.nix b/pkgs/by-name/es/espup/package.nix
+> @@ -68,22 +66,21 @@ rustPlatform.buildRustPackage rec {
+>        --zsh <($out/bin/espup completions zsh)
+>    '';
+> 
+> -  passthru.updateScript = gitUpdater { };
 
-Reviewed-by: mig4ng <mig4ng@users.noreply.github.com>
+I think this should be
+```nix
+passthru.updateScript = nix-update-script { };
+```

@@ -1,38 +1,56 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] liboping: fix cross build, modernize
-Date: Thu, 10 Apr 2025 11:39:27 +0000
-Message-ID: <397650@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] liboping: fix cross build
+Date: Thu, 10 Apr 2025 11:39:28 +0000
+Message-ID: <397650.patch.6cea7d279245@nixpkgs.nixlore.dev>
+In-Reply-To: <397650@nixpkgs.nixlore.dev>
+References: <397650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397650
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397650/commits/6cea7d2792452372f58387216a9f1ac3c1831912
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux (cross)
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/397650
-base-commit: fbcf6fdd65e81780eb7fbb56ff3c2d6fc5e248cf
+ pkgs/by-name/li/liboping/package.nix | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/li/liboping/package.nix b/pkgs/by-name/li/liboping/package.nix
+index fefd39aee363..bbedee7b81eb 100644
+--- a/pkgs/by-name/li/liboping/package.nix
++++ b/pkgs/by-name/li/liboping/package.nix
+@@ -4,6 +4,7 @@
+   fetchpatch,
+   ncurses ? null,
+   perl ? null,
++  pkg-config,
+   lib,
+ }:
+ 
+@@ -32,12 +33,24 @@ stdenv.mkDerivation rec {
+ 
+   env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.cc.isGNU "-Wno-error=format-truncation";
+ 
++  nativeBuildInputs = [
++    perl
++    pkg-config
++  ];
++
+   buildInputs = [
+     ncurses
+     perl
+   ];
+ 
+-  configureFlags = lib.optional (perl == null) "--with-perl-bindings=no";
++  configureFlags = [
++    "ac_cv_func_malloc_0_nonnull=yes"
++  ] ++ lib.optional (perl == null) "--with-perl-bindings=no";
++
++  buildFlags = [
++    "CC=${stdenv.cc.targetPrefix}cc"
++    "LD=${stdenv.cc.targetPrefix}cc"
++  ];
+ 
+   meta = with lib; {
+     description = "C library to generate ICMP echo requests (a.k.a. ping packets)";

@@ -1,116 +1,55 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boost188: init at 1.88.0
-Date: Thu, 10 Apr 2025 17:43:39 +0000
-Message-ID: <397759.patch.8ba44929e679@nixpkgs.nixlore.dev>
-In-Reply-To: <397759@nixpkgs.nixlore.dev>
-References: <397759@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] treewide: remove env-vars from build outputs
+Date: Thu, 10 Apr 2025 17:44:07 +0000
+Message-ID: <397760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397759/commits/8ba44929e67961d3d49b88617f7fac1244957938
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397760
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/boost/1.88.nix    | 19 +++++++++++++++++++
- pkgs/development/libraries/boost/default.nix |  1 +
- pkgs/development/libraries/boost/generic.nix | 15 ++++++++++-----
- pkgs/top-level/all-packages.nix              |  1 +
- 4 files changed, 31 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/development/libraries/boost/1.88.nix
+This reduces runtime closures. Found with `nix-locate --top-level --regex '/env-vars$'`. I also found https://github.com/NixOS/nixpkgs/pull/397740 while authoring this PR
 
-diff --git a/pkgs/development/libraries/boost/1.88.nix b/pkgs/development/libraries/boost/1.88.nix
-new file mode 100644
-index 000000000000..d261ba812166
---- /dev/null
-+++ b/pkgs/development/libraries/boost/1.88.nix
-@@ -0,0 +1,19 @@
-+{ callPackage, fetchurl, ... }@args:
-+
-+callPackage ./generic.nix (
-+  args
-+  // rec {
-+    version = "1.88.0";
-+
-+    src = fetchurl {
-+      urls = [
-+        "mirror://sourceforge/boost/boost_${builtins.replaceStrings [ "." ] [ "_" ] version}.tar.bz2"
-+        "https://boostorg.jfrog.io/artifactory/main/release/${version}/source/boost_${
-+          builtins.replaceStrings [ "." ] [ "_" ] version
-+        }.tar.bz2"
-+      ];
-+      # SHA256 from http://www.boost.org/users/history/version_1_88_0.html
-+      sha256 = "46d9d2c06637b219270877c9e16155cbd015b6dc84349af064c088e9b5b12f7b";
-+    };
-+  }
-+)
-diff --git a/pkgs/development/libraries/boost/default.nix b/pkgs/development/libraries/boost/default.nix
-index 6df574055e92..02fa12706ccf 100644
---- a/pkgs/development/libraries/boost/default.nix
-+++ b/pkgs/development/libraries/boost/default.nix
-@@ -29,4 +29,5 @@ in
-   boost183 = makeBoost ./1.83.nix;
-   boost186 = makeBoost ./1.86.nix;
-   boost187 = makeBoost ./1.87.nix;
-+  boost188 = makeBoost ./1.88.nix;
- }
-diff --git a/pkgs/development/libraries/boost/generic.nix b/pkgs/development/libraries/boost/generic.nix
-index f5530b1545d6..d9051e6290b4 100644
---- a/pkgs/development/libraries/boost/generic.nix
-+++ b/pkgs/development/libraries/boost/generic.nix
-@@ -168,8 +168,10 @@ stdenv.mkDerivation {
- 
-   patches =
-     patches
--    ++ lib.optional stdenv.hostPlatform.isDarwin ./darwin-no-system-python.patch
--    ++ [ ./cmake-paths-173.patch ]
-+    ++ lib.optional (
-+      lib.versionOlder version "1.88" && stdenv.hostPlatform.isDarwin
-+    ) ./darwin-no-system-python.patch
-+    ++ lib.optional (lib.versionOlder version "1.88") ./cmake-paths-173.patch
-     ++ lib.optional (version == "1.77.0") (fetchpatch {
-       url = "https://github.com/boostorg/math/commit/7d482f6ebc356e6ec455ccb5f51a23971bf6ce5b.patch";
-       relative = "include";
-@@ -212,7 +214,10 @@ stdenv.mkDerivation {
-         extraPrefix = "libs/python/";
-       })
-     ]
--    ++ lib.optional (lib.versionAtLeast version "1.81" && stdenv.cc.isClang) ./fix-clang-target.patch
-+
-+    ++ lib.optional (
-+      lib.versionAtLeast version "1.81" && lib.versionOlder version "1.88" && stdenv.cc.isClang
-+    ) ./fix-clang-target.patch
-     ++ lib.optional (lib.versionAtLeast version "1.86" && lib.versionOlder version "1.87") [
-       # Backport fix for NumPy 2 support.
-       (fetchpatch {
-@@ -223,7 +228,7 @@ stdenv.mkDerivation {
-         hash = "sha256-0IHK55JSujYcwEVOuLkwOa/iPEkdAKQlwVWR42p/X2U=";
-       })
-     ]
--    ++ lib.optional (lib.versionAtLeast version "1.87") [
-+    ++ lib.optional (version == "1.87.0") [
-       # Fix operator<< for shared_ptr and intrusive_ptr
-       # https://github.com/boostorg/smart_ptr/issues/115
-       (fetchpatch {
-@@ -301,7 +306,7 @@ stdenv.mkDerivation {
-   # Fix compilation to 32-bit ARM with clang in downstream packages
-   # https://github.com/ned14/outcome/pull/308
-   # https://github.com/boostorg/json/pull/1064
--  postPatch = lib.optionalString (lib.versionAtLeast version "1.87") ''
-+  postPatch = lib.optionalString (version == "1.87.0") ''
-     substituteInPlace \
-       boost/outcome/outcome_gdb.h \
-       boost/outcome/experimental/status-code/status_code.hpp \
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 729df4dba04c..d028ee96ea05 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9041,6 +9041,7 @@ with pkgs;
-     boost183
-     boost186
-     boost187
-+    boost188
-     ;
- 
-   boost = boost187;
+- **davmail: remove env-vars from output**
+- **geoserver: remove env-vars from output**
+- **ombi: remove env-vars from output**
+- **powershell: remove env-vars from output**
+- **unihan-database: remove env-vars from output**
+- **xmage: remove env-vars from output**
+- **dotnetPackages.{NewtonsoftJson,Paket}: remove env-vars from output**
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397760
+base-commit: 383b5562858e3e8bda9d00b7756145813934f694

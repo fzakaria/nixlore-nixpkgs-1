@@ -1,21 +1,32 @@
-From: "soopyc" <soopyc@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.15.2 -> 1.16.0
-Date: Thu, 10 Apr 2025 16:09:44 +0000
-Message-ID: <397605.r2757421002@nixpkgs.nixlore.dev>
-In-Reply-To: <397605@nixpkgs.nixlore.dev>
-References: <397605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-settings-daemon: substitute FHS paths
+Date: Thu, 10 Apr 2025 16:12:19 +0000
+Message-ID: <397690.c2794392972@nixpkgs.nixlore.dev>
+In-Reply-To: <397690@nixpkgs.nixlore.dev>
+References: <397690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397605#pullrequestreview-2757421002
-X-GitHub-Login: soopyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397690#issuecomment-2794392972
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Checked and everything seems to be working.
+Command: `nixpkgs-review pr 397690`
 
-Reviewed-by: soopyc <soopyc@users.noreply.github.com>
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-settings-daemon
+
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-settings-daemon

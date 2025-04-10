@@ -1,38 +1,40 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/10] openssh: drop dsaKeysSupport
-Date: Thu, 10 Apr 2025 09:13:58 +0000
-Message-ID: <397626.patch.5792aff1cb96@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/10] openssh: add version check
+Date: Thu, 10 Apr 2025 09:13:59 +0000
+Message-ID: <397626.patch.0f5bfe46dcfe@nixpkgs.nixlore.dev>
 In-Reply-To: <397626@nixpkgs.nixlore.dev>
 References: <397626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626/commits/5792aff1cb966c2a097f41971db33ea571085292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626/commits/0f5bfe46dcfe25c5ddca705a177326d3484864a7
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Check the version of both ssh and sshd in an installCheckPhase.
+Seems prudent given recent version shenanigans upstream:
+
+https://www.openwall.com/lists/oss-security/2025/04/09/6
 ---
- pkgs/tools/networking/openssh/common.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/tools/networking/openssh/common.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
 diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
-index 015667740232..4b10b85ade86 100644
+index 4b10b85ade86..7f94a1e8408d 100644
 --- a/pkgs/tools/networking/openssh/common.nix
 +++ b/pkgs/tools/networking/openssh/common.nix
-@@ -38,7 +38,6 @@
-   withPAM ? stdenv.hostPlatform.isLinux,
-   # Attempts to mlock the entire sshd process on startup to prevent swapping.
-   withLinuxMemlock ? stdenv.hostPlatform.isLinux,
--  dsaKeysSupport ? false,
-   linkOpenssl ? true,
-   isNixos ? stdenv.hostPlatform.isLinux,
- }:
-@@ -108,7 +107,6 @@ stdenv.mkDerivation (finalAttrs: {
-       "--with-libedit=yes"
-       "--disable-strip"
-       (lib.withFeature withPAM "pam")
--      (lib.enableFeature dsaKeysSupport "dsa-keys")
-     ]
-     ++ lib.optional (etcDir != null) "--sysconfdir=${etcDir}"
-     ++ lib.optional (!withSecurityKey) "--disable-security-key"
+@@ -202,6 +202,13 @@ stdenv.mkDerivation (finalAttrs: {
+     "sysconfdir=\${out}/etc/ssh"
+   ];
+ 
++  doInstallCheck = true;
++  installCheckPhase = ''
++    for binary in ssh sshd; do
++      $out/bin/$binary -V 2>&1 | grep -P "$(printf '^OpenSSH_\\Q%s\\E,' "$version")"
++    done
++  '';
++
+   passthru = {
+     inherit withKerberos;
+     tests = {

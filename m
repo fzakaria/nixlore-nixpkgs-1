@@ -1,15 +1,17 @@
-From: "zupo" <zupo@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paretosecurity: 0.1.3 -> 0.1.4
-Date: Thu, 10 Apr 2025 07:41:41 +0000
-Message-ID: <397536.closed.1744270901@nixpkgs.nixlore.dev>
-In-Reply-To: <397536@nixpkgs.nixlore.dev>
-References: <397536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] espup: 0.14.1 -> 0.15.0
+Date: Thu, 10 Apr 2025 08:11:01 +0000
+Message-ID: <397517.r2755765432@nixpkgs.nixlore.dev>
+In-Reply-To: <397517@nixpkgs.nixlore.dev>
+References: <397517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397536
-X-GitHub-Login: zupo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397517#pullrequestreview-2755765432
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: nagy <nagy@users.noreply.github.com>

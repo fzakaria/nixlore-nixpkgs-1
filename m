@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] goperf: 0-unstable-2025-03-05 -> 0-unstable-2025-04-07
-Date: Thu, 10 Apr 2025 15:03:42 +0000
-Message-ID: <397649.merged.1744297422@nixpkgs.nixlore.dev>
-In-Reply-To: <397649@nixpkgs.nixlore.dev>
-References: <397649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-knot-exporter: 3.4.5 -> 3.4.6
+Date: Thu, 10 Apr 2025 15:04:05 +0000
+Message-ID: <397643.merged.1744297445@nixpkgs.nixlore.dev>
+In-Reply-To: <397643@nixpkgs.nixlore.dev>
+References: <397643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397649
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397643
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7754b0049f2e42830a6702a28b5cecb0bb0df65f.
+Merged into master as 4fe0e6891f827ed0e01f97c9b7456017eb8cba9a.

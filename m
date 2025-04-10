@@ -1,27 +1,21 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maturin: Sorts RECORD file in wheel archives to make them deterministic
-Date: Thu, 10 Apr 2025 12:33:46 +0000
-Message-ID: <397290.rc2037239831@nixpkgs.nixlore.dev>
-In-Reply-To: <397290.rc2037211509@nixpkgs.nixlore.dev>
-References: <397290@nixpkgs.nixlore.dev> <397290.rc2037211509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] or-tools: move to by-name, cleanup
+Date: Thu, 10 Apr 2025 12:39:19 +0000
+Message-ID: <397405.r2756531533@nixpkgs.nixlore.dev>
+In-Reply-To: <397405@nixpkgs.nixlore.dev>
+References: <397405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397290#discussion_r2037239831
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397405#pullrequestreview-2756531533
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pydantic-core/wheel-deterministic-record.patch b/pkgs/development/python-modules/pydantic-core/wheel-deterministic-record.patch
-> @@ -0,0 +1,19 @@
-> [...]
-> +             buffer
-> +                 .write_all(format!("{filename},sha256={hash},{len}\n").as_bytes())
-> +@@ -389,6 +391,7 @@
-> +         let record_filename = self.record_file.to_str().unwrap().replace('\\', "/");
-> +         debug!("Adding {}", record_filename);
-> +         self.zip.start_file(&record_filename, options)?;
-> ++        // self.record.sort_by(|(a, _, _), (b, _, _)| a.cmp(b));
-> +         for (filename, hash, len) in self.record {
+Approved.
 
-I suspect this is because you were applying it to `rustPlatform.maturinBuildHook`, which I suspect ignores the `patches` attribute.
+LGTM.
+
+(Though I'm not very confident about unpinning protobuf and abseil, as or-tools 9.12 likely doesn't build with either protobuf 30 or abseil-cpp 202501 as is)
+
+Reviewed-by: wegank <wegank@users.noreply.github.com>

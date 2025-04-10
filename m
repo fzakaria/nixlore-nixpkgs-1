@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: 0-unstable-2025-03-27 -> 0-unstable-2025-04-07
-Date: Thu, 10 Apr 2025 09:00:52 +0000
-Message-ID: <396929.merged.1744275652@nixpkgs.nixlore.dev>
-In-Reply-To: <396929@nixpkgs.nixlore.dev>
-References: <396929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.desktop-notifier: 6.0.0 -> 6.1.0
+Date: Thu, 10 Apr 2025 09:01:50 +0000
+Message-ID: <396758.c2792061137@nixpkgs.nixlore.dev>
+In-Reply-To: <396758@nixpkgs.nixlore.dev>
+References: <396758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396929
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396758#issuecomment-2792061137
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9eb5812580413a61a32f1fd08c3c4076ff8f8e9c.
+Because mweinelt mentioned staging-next, I figured it could go there (and I checked the open staging-next PR and it seems to have other commits merged directly into it).
+
+I'll just wait until it all hits master so I don't keep having to retarget.

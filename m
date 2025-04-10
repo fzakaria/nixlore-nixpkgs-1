@@ -1,17 +1,15 @@
-From: "yellowhat" <yellowhat@users.noreply.github.com>
+From: "geodic" <geodic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvidia-container-toolkit: 1.15.0-rc.3 -> 1.17.5
-Date: Tue, 08 Apr 2025 11:33:47 +0000
-Message-ID: <367769.c2786140093@nixpkgs.nixlore.dev>
-In-Reply-To: <367769@nixpkgs.nixlore.dev>
-References: <367769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] tabby-terminal: init at 1.0.223
+Date: Thu, 10 Apr 2025 23:21:30 +0000
+Message-ID: <368048.c2795379655@nixpkgs.nixlore.dev>
+In-Reply-To: <368048@nixpkgs.nixlore.dev>
+References: <368048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367769#issuecomment-2786140093
-X-GitHub-Login: yellowhat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368048#issuecomment-2795379655
+X-GitHub-Login: geodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @yellowhat can you open a new issue with your configuration, the way you are trying to run podman and the error you are getting? It will help in order to find out the issue, thanks!
-
-Opened https://github.com/NixOS/nixpkgs/issues/397065
+Hi @lucassong3000, this package isn't in upstream yet. My other projects caught up to me. I have just updated the branch to the latest version if you want to use it as an overlay of some sort. Though, IMO, I think this package should be good enough to merge upstream. @lucasew, I tried to craft an update script, but I don't think it will be reliable or maintainable. Therefore, I think we should just rely on manual updates until work is done on https://github.com/Eugeny/tabby/issues/2334.

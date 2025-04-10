@@ -1,15 +1,59 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] linuxPackages.vhba: 20240917 -> 20250329
-Date: Thu, 10 Apr 2025 18:23:57 +0000
-Message-ID: <397358.merged.1744309437@nixpkgs.nixlore.dev>
-In-Reply-To: <397358@nixpkgs.nixlore.dev>
-References: <397358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coiled: 1.90.2 -> 1.90.4
+Date: Thu, 10 Apr 2025 18:48:15 +0000
+Message-ID: <397332.c2794841105@nixpkgs.nixlore.dev>
+In-Reply-To: <397332@nixpkgs.nixlore.dev>
+References: <397332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397358
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397332#issuecomment-2794841105
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f9ebe33a928b5d529c895202263a5ce46bdf12f7.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397332`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.coiled
+- python312Packages.coiled.dist
+- python313Packages.coiled
+- python313Packages.coiled.dist

@@ -1,47 +1,59 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] backlight-auto: mark as broken
-Date: Thu, 10 Apr 2025 06:08:25 +0000
-Message-ID: <397597.patch.f329f393b37d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] dt: 1.3.1 -> 1.3.1-unstable-2024-07-16
+Date: Thu, 10 Apr 2025 06:08:26 +0000
+Message-ID: <397597.patch.bb17e1ac2666@nixpkgs.nixlore.dev>
 In-Reply-To: <397597@nixpkgs.nixlore.dev>
 References: <397597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397597/commits/f329f393b37d240c9e0698e7baa74cb6ce58104e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397597/commits/bb17e1ac26662bbffab8b67ca4fe56f2cfa3c714
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ba/backlight-auto/package.nix | 2 ++
- pkgs/top-level/all-packages.nix            | 4 ----
- 2 files changed, 2 insertions(+), 4 deletions(-)
+ pkgs/by-name/dt/dt/package.nix | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ba/backlight-auto/package.nix b/pkgs/by-name/ba/backlight-auto/package.nix
-index 3d8dc7338a9c..e6f849bf7096 100644
---- a/pkgs/by-name/ba/backlight-auto/package.nix
-+++ b/pkgs/by-name/ba/backlight-auto/package.nix
-@@ -25,6 +25,8 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+diff --git a/pkgs/by-name/dt/dt/package.nix b/pkgs/by-name/dt/dt/package.nix
+index 550d137b206c..aaa9070bf69b 100644
+--- a/pkgs/by-name/dt/dt/package.nix
++++ b/pkgs/by-name/dt/dt/package.nix
+@@ -3,21 +3,21 @@
+   stdenv,
+   fetchFromGitHub,
+   testers,
+-  zig_0_11,
++  zig_0_12,
+ }:
  
-   meta = with lib; {
-+    # Does not support zig 0.12 or newer, hasn't been updated in 2 years.
-+    broken = lib.versionAtLeast zig.version "0.12";
-     description = "Automatically set screen brightness with a webcam";
-     mainProgram = "backlight-auto";
-     homepage = "https://len.falken.directory/backlight-auto.html";
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 99c189b702a0..202a94078f8a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9026,10 +9026,6 @@ with pkgs;
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dt";
+-  version = "1.3.1";
++  version = "1.3.1-unstable-2024-07-16";
  
-   aws-spend-summary = haskellPackages.aws-spend-summary.bin;
+   src = fetchFromGitHub {
+     owner = "so-dang-cool";
+     repo = "dt";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-qHfvHf4T0wWnzqp5FfLg7n7te24xc2aMEdTK3Iia8Q0=";
++    rev = "0d16ca2867131e99a93a412231465cf68f2e594f";
++    hash = "sha256-pfTlOMJpOPbXZaJJvOKDUyCZxFHNLRRUteJFWT9IKOU=";
+   };
  
--  backlight-auto = callPackage ../by-name/ba/backlight-auto/package.nix {
--    zig = buildPackages.zig_0_11;
--  };
--
-   inherit (callPackages ../development/libraries/bashup-events { }) bashup-events32 bashup-events44;
+-  nativeBuildInputs = [ zig_0_11.hook ];
++  nativeBuildInputs = [ zig_0_12.hook ];
  
-   bc-soci = callPackage ../development/libraries/soci/bc-soci.nix { };
+   passthru.tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
+ 
+@@ -37,7 +37,8 @@ stdenv.mkDerivation (finalAttrs: {
+       In short, dt is intended to be generally useful, with zero pretense of
+       elegance.
+     '';
+-    changelog = "https://github.com/so-dang-cool/dt/releases/tag/v${finalAttrs.version}";
++    # TODO: uncomment when dt pushes a new release
++    # changelog = "https://github.com/so-dang-cool/dt/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ booniepepper ];
+     platforms = lib.platforms.unix;

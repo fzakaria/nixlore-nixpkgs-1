@@ -1,34 +1,37 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] linux_5_4: 5.4.291 -> 5.4.292
-Date: Thu, 10 Apr 2025 20:30:41 +0000
-Message-ID: <397801.patch.f959ac7c3537@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] linux-firmware: 20250311 -> 20250410
+Date: Thu, 10 Apr 2025 20:30:42 +0000
+Message-ID: <397801.patch.d9c292d734c3@nixpkgs.nixlore.dev>
 In-Reply-To: <397801@nixpkgs.nixlore.dev>
 References: <397801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397801/commits/f959ac7c353714e970779d03aefac611ace90edb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397801/commits/d9c292d734c34b29a7c5a2352852088d6534f3b9
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c083d009506441ae7b6440d2d508e5326af9e897)
+(cherry picked from commit 5ed6b8e022f560b68f0d5503c42d48eb2f1469d7)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ pkgs/os-specific/linux/firmware/linux-firmware/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index f6100199d255..5aee6d9bad4f 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -16,8 +16,8 @@
-         "hash": "sha256:12gv03hbddwm4nl8xxdvdr983nbh2lzrl4jr9p5kmv9rgn7wr9bd"
-     },
-     "5.4": {
--        "version": "5.4.291",
--        "hash": "sha256:0vpgb3lmhgv5iw9b1z0kqr6vdv44if49marfp5858z3a8yj69bdk"
-+        "version": "5.4.292",
-+        "hash": "sha256:11dy6zvxnripwr4lfg357wdl70kcg5ljs3wxhz2klqpas60gbjqb"
-     },
-     "6.6": {
-         "version": "6.6.87",
+diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
+index dcdad53cb207..31f2c712ed95 100644
+--- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
++++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
+@@ -22,11 +22,11 @@ let
+ in
+ stdenvNoCC.mkDerivation rec {
+   pname = "linux-firmware";
+-  version = "20250311";
++  version = "20250410";
+ 
+   src = fetchzip {
+     url = "https://cdn.kernel.org/pub/linux/kernel/firmware/linux-firmware-${version}.tar.xz ";
+-    hash = "sha256-ZM7j+kUpmWJUQdAGbsfwOqsNV8oE0U2t6qnw0b7pT4g=";
++    hash = "sha256-aQdEl9+7zbNqWSII9hjRuPePvSfWVql5u5TIrGsa+Ao=";
+   };
+ 
+   postUnpack = ''

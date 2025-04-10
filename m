@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go-dnscollector: 1.5.0 -> 1.6.0
-Date: Thu, 10 Apr 2025 20:03:48 +0000
-Message-ID: <397797.patch.97e0a9208121@nixpkgs.nixlore.dev>
-In-Reply-To: <397797@nixpkgs.nixlore.dev>
-References: <397797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/30] cosmic-*: update maintainers to COSMIC team
+Date: Thu, 10 Apr 2025 20:06:25 +0000
+Message-ID: <397791.c2795042994@nixpkgs.nixlore.dev>
+In-Reply-To: <397791@nixpkgs.nixlore.dev>
+References: <397791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397797/commits/97e0a92081211986c534c1b27197cf8fa50ab0c9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397791#issuecomment-2795042994
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/go/go-dnscollector/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> I would prefer if those `updateScript` and `libcosmicAppHook` changes were added in their own separate PRs.
 
-diff --git a/pkgs/by-name/go/go-dnscollector/package.nix b/pkgs/by-name/go/go-dnscollector/package.nix
-index 8f5eb3c77d01..1d602c6e24fd 100644
---- a/pkgs/by-name/go/go-dnscollector/package.nix
-+++ b/pkgs/by-name/go/go-dnscollector/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "go-dnscollector";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "dmachard";
-     repo = "go-dnscollector";
-     rev = "v${version}";
--    sha256 = "sha256-rJHU/hDmnANziJj/K2FGccZjWFe8eyggtjIc2nt0pgo=";
-+    sha256 = "sha256-/jc9OEWxwcMFIdihlyxADHgZKumc/uOqkhjjN1mLw1U=";
-   };
- 
--  vendorHash = "sha256-bAqr2ZVR6x1hJ80oZogA5ZXEuoz5A7yp5rxry1rIhSY=";
-+  vendorHash = "sha256-koWDlmlabDiwnlx+BTTtSQglu2lpccoTh17fRUC3pvg=";
- 
-   subPackages = [ "." ];
- 
+I think adding `updateScript` in this PR is also fine since it won't cause any rebuilds. I will move the other `cosmic-notification` changes since it does. But the rest should be fine.
+
+> I recommend you hold off on this a bit. I'm close to finishing #397209 and that will require you to rebase a bit. That will be painful and I don't want you to rebase constantly. :)
+
+It shouldn't really cause any merge conflicts, so it is fine. But I can rebase it if it does

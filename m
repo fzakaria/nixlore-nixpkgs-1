@@ -1,20 +1,39 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] lock: 1.5.1 -> 1.5.2
-Date: Thu, 10 Apr 2025 17:26:35 +0000
-Message-ID: <397751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lock: 1.5.1 -> 1.5.2
+Date: Thu, 10 Apr 2025 17:26:36 +0000
+Message-ID: <397751.patch.56a855074688@nixpkgs.nixlore.dev>
+In-Reply-To: <397751@nixpkgs.nixlore.dev>
+References: <397751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397751/commits/56a8550746884b19d325b23ab0803becc4ea9620
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #397297.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit c61b18d674c5bf4a650a84eb9a370495144cf1b2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/397751
-base-commit: ee44aada2704d2c52118526b63230e3dc064b2f5
+ pkgs/by-name/lo/lock/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/lo/lock/package.nix b/pkgs/by-name/lo/lock/package.nix
+index 5c9ea9e206be..fb80d95c30de 100644
+--- a/pkgs/by-name/lo/lock/package.nix
++++ b/pkgs/by-name/lo/lock/package.nix
+@@ -19,13 +19,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lock";
+-  version = "1.5.1";
++  version = "1.5.2";
+ 
+   src = fetchFromGitHub {
+     owner = "konstantintutsch";
+     repo = "Lock";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-HXyU+b4CtTeQJrX0vVKV94twCXJRWZn/dGsjyC8fpc8=";
++    hash = "sha256-FcL1BH2ypzBNXBNBR6oZ95dP6Kt50uOoYj8+2U7iYNg=";
+   };
+ 
+   strictDeps = true;

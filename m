@@ -1,34 +1,17 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-workspaces-epoch: substitute fallback background path
-Date: Thu, 10 Apr 2025 19:47:01 +0000
-Message-ID: <397783.c2795005511@nixpkgs.nixlore.dev>
-In-Reply-To: <397783@nixpkgs.nixlore.dev>
-References: <397783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: fix GitLab API usage when generating MELPA packages
+Date: Thu, 10 Apr 2025 19:47:26 +0000
+Message-ID: <397761.r2758193738@nixpkgs.nixlore.dev>
+In-Reply-To: <397761@nixpkgs.nixlore.dev>
+References: <397761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397783#issuecomment-2795005511
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397761#pullrequestreview-2758193738
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397783`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cosmic-workspaces-epoch
-- cosmic-workspaces-epoch.debug
-
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- cosmic-workspaces-epoch
-- cosmic-workspaces-epoch.debug
+Reviewed-by: panchoh <panchoh@users.noreply.github.com>

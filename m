@@ -1,27 +1,27 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.bezier: init at 2024.6.20
-Date: Wed, 09 Apr 2025 23:03:35 +0000
-Message-ID: <396039.rc2036250234@nixpkgs.nixlore.dev>
-In-Reply-To: <396039.rc2036102549@nixpkgs.nixlore.dev>
-References: <396039@nixpkgs.nixlore.dev> <396039.rc2036102549@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 06:34:31 +0000
+Message-ID: <396039.rc2036607370@nixpkgs.nixlore.dev>
+In-Reply-To: <396039.patch.6dd4a9ff9eff@nixpkgs.nixlore.dev>
+References: <396039@nixpkgs.nixlore.dev> <396039.patch.6dd4a9ff9eff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396039#discussion_r2036250234
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396039#discussion_r2036607370
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/python-modules/bezier/default.nix b/pkgs/development/python-modules/bezier/default.nix
-> @@ -0,0 +1,48 @@
+> @@ -0,0 +1,57 @@
 > [...]
-> +      gfortran
-> +    ];
+> +    repo = "bezier";
+> +    tag = version;
+> +    hash = "sha256-TH3x6K5S3uV/K/5e+TXCSiJsyJE0tZ+8ZLc+i/x/fV8=";
 > +  };
 > +
-> +  passthru.updateScript = gitUpdater { };
+> +  build-system = [ setuptools ];
 > +
-> +  meta = {
-> +    description = "Helper for Bézier Curves, Triangles, and Higher Order Objects";
+> +  dependencies = [ numpy ];
 
-I'm unsure if I should be pointing to the latest github release or the website. I've added the website for now
+Please add the optional dependencies as well. bezier has this [list of optional dependencies](https://github.com/dhermes/bezier/blob/main/setup.py#L79), and this is the [nixpkgs documentation for adding optional-dependencies](https://nixos.org/manual/nixpkgs/unstable/#python-optional-dependencies).

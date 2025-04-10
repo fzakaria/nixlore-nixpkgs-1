@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lock: 1.5.1 -> 1.5.2
-Date: Thu, 10 Apr 2025 17:26:36 +0000
-Message-ID: <397297.c2794625093@nixpkgs.nixlore.dev>
-In-Reply-To: <397297@nixpkgs.nixlore.dev>
-References: <397297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ci: Update pinned Nixpkgs
+Date: Thu, 10 Apr 2025 17:36:31 +0000
+Message-ID: <397453.c2794653570@nixpkgs.nixlore.dev>
+In-Reply-To: <397453@nixpkgs.nixlore.dev>
+References: <397453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397297#issuecomment-2794625093
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397453#issuecomment-2794653570
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #397751
+Try updating again. The first packaged version of nix 2.28 used the modular build. But not on master

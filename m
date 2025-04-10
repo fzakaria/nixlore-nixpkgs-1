@@ -1,21 +1,15 @@
-From: "McSinyx" <McSinyx@users.noreply.github.com>
+From: "croots" <croots@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.markdownify: 0.14.1 -> 1.1.0
-Date: Thu, 10 Apr 2025 05:10:25 +0000
-Message-ID: <397554.r2755346471@nixpkgs.nixlore.dev>
-In-Reply-To: <397554@nixpkgs.nixlore.dev>
-References: <397554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] breseq: init at 0.39.0
+Date: Thu, 10 Apr 2025 05:17:13 +0000
+Message-ID: <397531.c2791585234@nixpkgs.nixlore.dev>
+In-Reply-To: <397531@nixpkgs.nixlore.dev>
+References: <397531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397554#pullrequestreview-2755346471
-X-GitHub-Login: McSinyx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397531#issuecomment-2791585234
+X-GitHub-Login: croots
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Same rationale as https://github.com/NixOS/nixpkgs/pull/387974#pullrequestreview-2701744917, but this time let's greenlight this and let @drupol and @microsoft deal with the fallout.
-
-Edit: sorry for the aggressiveness, but this is the third time @r-ryantm by @ryantm has been pinging me for exactly the same PR.  I will send out a patch updating markdownify and marking markitdown down as broken when I'm more available.
-
-Reviewed-by: McSinyx <McSinyx@users.noreply.github.com>
+Thanks @ilarvne, continued this over at #397587 with better care for commit messages and the branch name

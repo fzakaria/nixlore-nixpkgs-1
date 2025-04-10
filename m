@@ -1,47 +1,133 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] dotnet: april 2025 updates
-Date: Thu, 10 Apr 2025 17:34:41 +0000
-Message-ID: <397756@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] garnet: use target packages from sdk
+Date: Thu, 10 Apr 2025 17:34:42 +0000
+Message-ID: <397756.patch.568d2e6ab809@nixpkgs.nixlore.dev>
+In-Reply-To: <397756@nixpkgs.nixlore.dev>
+References: <397756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397756
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397756/commits/568d2e6ab809d14b1c23af26061fea2ea9bb31af
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cc: @NixOS/dotnet
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ga/garnet/deps.json   | 70 ------------------------------
+ pkgs/by-name/ga/garnet/package.nix | 15 ++++++-
+ 2 files changed, 13 insertions(+), 72 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397756
-base-commit: e58dd8c9bc2a6b5bd4c8a07ac4080e9909be7ab6
+diff --git a/pkgs/by-name/ga/garnet/deps.json b/pkgs/by-name/ga/garnet/deps.json
+index 2ca0aaf4e7fa..e20e2b18532d 100644
+--- a/pkgs/by-name/ga/garnet/deps.json
++++ b/pkgs/by-name/ga/garnet/deps.json
+@@ -24,31 +24,6 @@
+     "version": "1.4.1",
+     "hash": "sha256-ouRL7+0bW/VYUNNYQoXenXzYO0HNF3D1IsScqtah3DE="
+   },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Ref",
+-    "version": "8.0.14",
+-    "hash": "sha256-/KLfqaH4v++SyVJR9p+2WxrMDKPEZKmUvLUjB2ZwT/0="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
+-    "version": "8.0.14",
+-    "hash": "sha256-f0PiSIwbh5t4IKMcVBWb6qSEGp/NAHuC/bWdR3Er440="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
+-    "version": "8.0.14",
+-    "hash": "sha256-HGSGesUhWei4IE+jqGh85aokkIg7xufpVn+n1vOLoY4="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.osx-arm64",
+-    "version": "8.0.14",
+-    "hash": "sha256-rAypEtdQcbfckGqa8oAY2WLTDlx54Xi3IOiE42BKV+M="
+-  },
+-  {
+-    "pname": "Microsoft.AspNetCore.App.Runtime.osx-x64",
+-    "version": "8.0.14",
+-    "hash": "sha256-6nKy10sMp/xqjFZvDfv28s9+r8gzYnKpxVq9p2v6FAo="
+-  },
+   {
+     "pname": "Microsoft.Bcl.AsyncInterfaces",
+     "version": "6.0.0",
+@@ -164,51 +139,6 @@
+     "version": "8.6.1",
+     "hash": "sha256-BDdJNDquVEplPJT3fYOakg26bSNyzNyUce+7mCjtc5o="
+   },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.linux-arm64",
+-    "version": "8.0.14",
+-    "hash": "sha256-TCO/TrAqfmDvJfO+oM80frwHtg4hzpGTZXkrR3UiuAc="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.linux-x64",
+-    "version": "8.0.14",
+-    "hash": "sha256-MO52s0Y/7wkAhY4d+ecz1MT+xe7pMqchsakvcY8pWNA="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.osx-arm64",
+-    "version": "8.0.14",
+-    "hash": "sha256-QJeEGCWpGejHQiQVgnwUH60CxM9YPZfyuhywoVf/bE8="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Host.osx-x64",
+-    "version": "8.0.14",
+-    "hash": "sha256-uVxJpshjquHLuWzFOA6gcWSB87U39dJw4y5MhmsPvoM="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Ref",
+-    "version": "8.0.14",
+-    "hash": "sha256-YeIjDhpNaO+7kWYZL0ZrbH+EX3inANNbd7m45cxDwLI="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.linux-arm64",
+-    "version": "8.0.14",
+-    "hash": "sha256-NBmDWdhOzIbS4KzGnndhWV5addf46B8/mn8j7BC/oDs="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
+-    "version": "8.0.14",
+-    "hash": "sha256-l8clUSsyExPwyZ7oO6Dl/K2Md1mnaNdVEe9G4716yCs="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.osx-arm64",
+-    "version": "8.0.14",
+-    "hash": "sha256-OrtH7sxUN+BKS+5LQJxto0QJkakQmFgfTgEyRp3bS2c="
+-  },
+-  {
+-    "pname": "Microsoft.NETCore.App.Runtime.osx-x64",
+-    "version": "8.0.14",
+-    "hash": "sha256-2S+TxQJfLtdpHZftM1YTENQYQpwH+ZWlmLSvwK51Ikk="
+-  },
+   {
+     "pname": "System.ClientModel",
+     "version": "1.1.0",
+diff --git a/pkgs/by-name/ga/garnet/package.nix b/pkgs/by-name/ga/garnet/package.nix
+index 102062f446d6..dd613b092872 100644
+--- a/pkgs/by-name/ga/garnet/package.nix
++++ b/pkgs/by-name/ga/garnet/package.nix
+@@ -20,8 +20,19 @@ buildDotnetModule rec {
+   projectFile = "main/GarnetServer/GarnetServer.csproj";
+   nugetDeps = ./deps.json;
+ 
+-  dotnet-sdk = dotnetCorePackages.sdk_9_0;
+-  dotnet-runtime = dotnetCorePackages.runtime_9_0;
++  dotnet-sdk =
++    with dotnetCorePackages;
++    sdk_9_0
++    // {
++      inherit
++        (combinePackages [
++          sdk_9_0
++          sdk_8_0
++        ])
++        packages
++        targetPackages
++        ;
++    };
+ 
+   dotnetBuildFlags = [
+     "-f"

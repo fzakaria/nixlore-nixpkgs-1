@@ -1,17 +1,15 @@
-From: "polyfloyd" <polyfloyd@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espup: Set passthru.updateScript
-Date: Thu, 10 Apr 2025 09:05:55 +0000
-Message-ID: <392535.c2792073262@nixpkgs.nixlore.dev>
-In-Reply-To: <392535@nixpkgs.nixlore.dev>
-References: <392535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xorg.xf86videovmware: fix 3d support with mesa
+Date: Thu, 10 Apr 2025 11:38:36 +0000
+Message-ID: <392492.c2792456458@nixpkgs.nixlore.dev>
+In-Reply-To: <392492@nixpkgs.nixlore.dev>
+References: <392492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392535#issuecomment-2792073262
-X-GitHub-Login: polyfloyd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392492#issuecomment-2792456458
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Man, sorry about this hassle :(
-
-I should have checked for prior updates
+XA is now officially deprecated and due to be removed in Mesa 25.2.

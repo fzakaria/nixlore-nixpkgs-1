@@ -1,26 +1,53 @@
-From: "jfly" <jfly@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postsrsd: 1.12 -> 2.0.10 + corresponding service changes
-Date: Thu, 10 Apr 2025 20:35:05 +0000
-Message-ID: <397316.rc2038276791@nixpkgs.nixlore.dev>
-In-Reply-To: <397316.rc2034962932@nixpkgs.nixlore.dev>
-References: <397316@nixpkgs.nixlore.dev> <397316.rc2034962932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages: substitue /usr/share with /run/current-system/sw/share
+Date: Thu, 10 Apr 2025 20:48:46 +0000
+Message-ID: <397209.c2795128908@nixpkgs.nixlore.dev>
+In-Reply-To: <397209@nixpkgs.nixlore.dev>
+References: <397209@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397316#discussion_r2038276791
-X-GitHub-Login: jfly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397209#issuecomment-2795128908
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/postsrsd.nix b/nixos/modules/services/mail/postsrsd.nix
-> @@ -7,6 +7,19 @@
->  let
-> 
->    cfg = config.services.postsrsd;
-> +  runtimeDirectoryName = "postsrsd";
-> +  runtimeDirectory = "/run/postsrsd";
-> +  # <<< TODO: follow RFC 42, need a libconfuse format first >>>
+## `nixpkgs-review` result
 
-Thanks. My preference would be to get (some version of) this PR merged up, and then follow up later with proper RFC 42 support (which is blocked by adding libconfuse support to `pkgs.format`).
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-@abbradar, how would you like me to proceed here?
+Command: `nixpkgs-review pr 397209`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-idle
+- cosmic-launcher
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-session
+- cosmic-settings
+- cosmic-settings-daemon
+- cosmic-store
+- cosmic-term
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- forecast
+- libcosmicAppHook
+- oboete
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug

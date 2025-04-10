@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mkdocs-drawio-file: init at 1.5.2, python312Packages.mkdocs-markmap: init at 2.5.2
-Date: Thu, 10 Apr 2025 15:23:37 +0000
-Message-ID: <397684.merged.1744298617@nixpkgs.nixlore.dev>
-In-Reply-To: <397684@nixpkgs.nixlore.dev>
-References: <397684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anubis: 1.15.2 -> 1.16.0
+Date: Thu, 10 Apr 2025 15:28:12 +0000
+Message-ID: <397605.c2794243587@nixpkgs.nixlore.dev>
+In-Reply-To: <397605@nixpkgs.nixlore.dev>
+References: <397605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397684
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397605#issuecomment-2794243587
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f5acc5ef71c96ff28989a019ab2961047d73fae6.
+> was going to update this but you beat me to the punch :p
+> 
+> regardless, anubis 1.16 removed most generated assets from the repository, so there are additional prebuild steps to be done. see [upstream docs](https://anubis.techaro.lol/docs/developer/building-anubis) for additional dependencies.
+
+Fixed, let me know if it works but AFAIK works on my end for me

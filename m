@@ -1,20 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] textpieces: 4.1.1-1 -> 4.2.0
-Date: Thu, 10 Apr 2025 17:19:51 +0000
-Message-ID: <397746@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] textpieces: 4.1.1-1 -> 4.2.0
+Date: Thu, 10 Apr 2025 17:19:52 +0000
+Message-ID: <397746.patch.70c6677b3d3b@nixpkgs.nixlore.dev>
+In-Reply-To: <397746@nixpkgs.nixlore.dev>
+References: <397746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397746/commits/70c6677b3d3b88b1ee33380d7efb24bbae8c9f4b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #395839.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Diff: https://gitlab.com/liferooter/textpieces/-/compare/v4.1.1-1..v4.2.0
+(cherry picked from commit f4890983c4ba74d440c7ea816e95fbf8d09bfa47)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/397746
-base-commit: ee44aada2704d2c52118526b63230e3dc064b2f5
+ pkgs/by-name/te/textpieces/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/by-name/te/textpieces/package.nix b/pkgs/by-name/te/textpieces/package.nix
+index b500371efa8f..05e083d4517d 100644
+--- a/pkgs/by-name/te/textpieces/package.nix
++++ b/pkgs/by-name/te/textpieces/package.nix
+@@ -19,18 +19,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "textpieces";
+-  version = "4.1.1-1";
++  version = "4.2.0";
+ 
+   src = fetchFromGitLab {
+     owner = "liferooter";
+     repo = "textpieces";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-+CmlJrND61w1qXSUgIsacBoJcmmf9eLI2GSvDJbXv44=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JFHDPzVRD3HZI9+TBCe92xTcuIPAF/iD8hIiYPgetLc=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+-    inherit (finalAttrs) src;
+-    hash = "sha256-fpnXMzQFne/TnRgjWy47nVlcwXFZJG4S+VD+D6bz5iQ=";
++    inherit (finalAttrs) pname version src;
++    hash = "sha256-SMNyPo0y8376wjuZVyu3jMjfPgddEMrqCPvUzsYa0xc=";
+   };
+ 
+   nativeBuildInputs = [

@@ -1,17 +1,68 @@
-From: "oomfiee" <oomfiee@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MPV: does not check for userscripts from `/etc/mpv/scripts/`
-Date: Thu, 10 Apr 2025 10:16:51 +0000
-Message-ID: <397333.c2792261751@nixpkgs.nixlore.dev>
-In-Reply-To: <397333@nixpkgs.nixlore.dev>
-References: <397333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] or-tools: move to by-name, cleanup
+Date: Thu, 10 Apr 2025 10:17:36 +0000
+Message-ID: <397405.c2792263702@nixpkgs.nixlore.dev>
+In-Reply-To: <397405@nixpkgs.nixlore.dev>
+References: <397405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397333#issuecomment-2792261751
-X-GitHub-Login: oomfiee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397405#issuecomment-2792263702
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Nice! Is there anything lost by not being able to read that file in /etc it installs? (Worst case it could be linked there in NixOS at least by making a programs.mpv module)
+## `nixpkgs-review` result
 
-it would be nice to have that as well since u need use env.etc to have all of files (mpv.conf, input.conf, etc..) in /etc
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397405`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- openroad
+- or-tools
+- or-tools.python (python312Packages.ortools, python312Packages.ortools.python)
+- python313Packages.ortools (python313Packages.ortools.python)
+
+---
+### `aarch64-linux`
+
+  :x: 1 package failed to build:
+
+- openroad
+
+  :white_check_mark: 3 packages built:
+
+- or-tools
+- or-tools.python (python312Packages.ortools, python312Packages.ortools.python)
+- python313Packages.ortools (python313Packages.ortools.python)
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- openroad
+
+  :white_check_mark: 3 packages built:
+
+- or-tools
+- or-tools.python (python312Packages.ortools, python312Packages.ortools.python)
+- python313Packages.ortools (python313Packages.ortools.python)
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- openroad
+
+  :white_check_mark: 3 packages built:
+
+- or-tools
+- or-tools.python (python312Packages.ortools, python312Packages.ortools.python)
+- python313Packages.ortools (python313Packages.ortools.python)

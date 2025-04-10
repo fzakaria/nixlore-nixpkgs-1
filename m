@@ -1,24 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-packages: substitue /usr/share with /run/current-system/sw/share
-Date: Thu, 10 Apr 2025 11:23:04 +0000
-Message-ID: <397209.rc2037125630@nixpkgs.nixlore.dev>
-In-Reply-To: <397209.rc2034368521@nixpkgs.nixlore.dev>
-References: <397209@nixpkgs.nixlore.dev> <397209.rc2034368521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitea: 1.23.6 -> 1.23.7
+Date: Thu, 10 Apr 2025 11:25:37 +0000
+Message-ID: <397430.merged.1744284337@nixpkgs.nixlore.dev>
+In-Reply-To: <397430@nixpkgs.nixlore.dev>
+References: <397430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397209#discussion_r2037125630
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397430
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
-> @@ -20,6 +21,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      hash = "sha256-4b4laUXTnAbdngLVh8/dD144m9QrGReSEjRZoNR6Iks=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace config/src/lib.rs data/v1/all src/wallpaper.rs \
-> +      --replace-fail '/usr/share' '/run/current-system/sw/share'
-
-Created another PR upstream: https://github.com/pop-os/cosmic-settings/pull/1110
+Merged into master as fbcf6fdd65e81780eb7fbb56ff3c2d6fc5e248cf.

@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] riffdiff: 3.3.9 -> 3.3.10
-Date: Thu, 10 Apr 2025 17:22:13 +0000
-Message-ID: <397747.patch.3df27f7d13cb@nixpkgs.nixlore.dev>
-In-Reply-To: <397747@nixpkgs.nixlore.dev>
-References: <397747@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_sile:_0.15.10_=E2=86=92_0.15.11?=
+Date: Thu, 10 Apr 2025 17:23:41 +0000
+Message-ID: <397742.merged.1744305821@nixpkgs.nixlore.dev>
+In-Reply-To: <397742@nixpkgs.nixlore.dev>
+References: <397742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397747/commits/3df27f7d13cb9d6d90dd4c67ee75db536baef00d
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397742
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 196182389f8a6511f9149379b5299425faed364c)
----
- pkgs/by-name/ri/riffdiff/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/ri/riffdiff/package.nix b/pkgs/by-name/ri/riffdiff/package.nix
-index 6e357a00133e..d6af268c0c79 100644
---- a/pkgs/by-name/ri/riffdiff/package.nix
-+++ b/pkgs/by-name/ri/riffdiff/package.nix
-@@ -9,17 +9,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "riffdiff";
--  version = "3.3.9";
-+  version = "3.3.10";
- 
-   src = fetchFromGitHub {
-     owner = "walles";
-     repo = "riff";
-     tag = version;
--    hash = "sha256-EhRruR5UzVP5OdPRX/k8Tasst9tlVteyfXD9BCXBhtI=";
-+    hash = "sha256-5HxQF8PVDonWpmxHEFT4zWZTWzzn50UzBU1z0ahuaGM=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-a9XLP0ydG/lIXT6fa4QK5MiBN6NWp/IrchXLBm34F6g=";
-+  cargoHash = "sha256-8O4ZLKaQajrvNp7tH8iuVRPriuIIdesBmuv5MXyTafA=";
- 
-   passthru = {
-     tests.version = testers.testVersion { package = riffdiff; };
+Merged into master as e3f3ace63ec7cfed09ed6346d2db553f2b5372c4.

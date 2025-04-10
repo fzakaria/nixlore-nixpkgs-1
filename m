@@ -1,134 +1,65 @@
 From: "Kenichi Kamiya" <kachick1@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] fishnet: add update script
-Date: Thu, 10 Apr 2025 15:38:50 +0000
-Message-ID: <397709.patch.0a2144000ed2@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] fishnet: 2.9.4 -> 2.9.5
+Date: Thu, 10 Apr 2025 15:38:51 +0000
+Message-ID: <397709.patch.b32d0267c035@nixpkgs.nixlore.dev>
 In-Reply-To: <397709@nixpkgs.nixlore.dev>
 References: <397709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397709/commits/0a2144000ed2af68d59ef7d735a68cfd5c7a0501
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397709/commits/b32d0267c035f95a7d6fec9b180feaa71521f397
 X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/lichess-org/fishnet/compare/v2.9.4...v2.9.5
+
+This patch has been generated with following command
+
+```
+nix-shell ./maintainers/scripts/update.nix --argstr package fishnet
+```
 ---
- pkgs/by-name/fi/fishnet/package.nix | 36 ++++++++++++++++++++++--
- pkgs/by-name/fi/fishnet/update.bash | 43 +++++++++++++++++++++++++++++
- 2 files changed, 77 insertions(+), 2 deletions(-)
- create mode 100644 pkgs/by-name/fi/fishnet/update.bash
+ pkgs/by-name/fi/fishnet/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/by-name/fi/fishnet/package.nix b/pkgs/by-name/fi/fishnet/package.nix
-index e45a41c8b2e1..d2fe80135f5c 100644
+index d2fe80135f5c..d77f785d09e7 100644
 --- a/pkgs/by-name/fi/fishnet/package.nix
 +++ b/pkgs/by-name/fi/fishnet/package.nix
-@@ -4,19 +4,26 @@
-   fetchFromGitHub,
-   fetchurl,
-   versionCheckHook,
-+  writeShellApplication,
-+  curl,
-+  jq,
-+  nix-update,
-+  common-updater-scripts,
- }:
+@@ -13,8 +13,8 @@
  
  let
    # These files can be found in Stockfish/src/evaluate.h
-   nnueBigFile = "nn-1111cefa1111.nnue";
-+  nnueBigHash = "sha256-ERHO+hERa3cWG9SxTatMUPJuWSDHVvSGFZK+Pc1t4XQ=";
+-  nnueBigFile = "nn-1111cefa1111.nnue";
+-  nnueBigHash = "sha256-ERHO+hERa3cWG9SxTatMUPJuWSDHVvSGFZK+Pc1t4XQ=";
++  nnueBigFile = "nn-1c0000000000.nnue";
++  nnueBigHash = "sha256-HAAAAAAApn1imZnZMtDDc/dFDOQ80S0FYoaPTq+a4q0=";
    nnueBig = fetchurl {
      url = "https://tests.stockfishchess.org/api/nn/${nnueBigFile}";
--    hash = "sha256-ERHO+hERa3cWG9SxTatMUPJuWSDHVvSGFZK+Pc1t4XQ=";
-+    hash = nnueBigHash;
-   };
-   nnueSmallFile = "nn-37f18f62d772.nnue";
-+  nnueSmallHash = "sha256-N/GPYtdy8xB+HWqso4mMEww8hvKrY+ZVX7vKIGNaiZ0=";
-   nnueSmall = fetchurl {
-     url = "https://tests.stockfishchess.org/api/nn/${nnueSmallFile}";
--    hash = "sha256-N/GPYtdy8xB+HWqso4mMEww8hvKrY+ZVX7vKIGNaiZ0=";
-+    hash = nnueSmallHash;
-   };
+     hash = nnueBigHash;
+@@ -28,13 +28,13 @@ let
  in
  rustPlatform.buildRustPackage (finalAttrs: {
-@@ -48,6 +55,31 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
-   versionCheckProgramArg = "--version";
+   pname = "fishnet";
+-  version = "2.9.4";
++  version = "2.9.5";
  
-+  passthru = {
-+    updateScript = lib.getExe (writeShellApplication {
-+      name = "update-${finalAttrs.pname}";
-+
-+      runtimeInputs = [
-+        curl
-+        jq
-+        nix-update
-+        common-updater-scripts
-+      ];
-+
-+      runtimeEnv = {
-+        PNAME = finalAttrs.pname;
-+        PKG_FILE = builtins.toString ./package.nix;
-+        GITHUB_REPOSITORY = "${finalAttrs.src.owner}/${finalAttrs.src.repo}";
-+        NNUE_BIG_FILE = nnueBigFile;
-+        NNUE_BIG_HASH = nnueBigHash;
-+        NNUE_SMALL_FILE = nnueSmallFile;
-+        NNUE_SMALL_HASH = nnueSmallHash;
-+      };
-+
-+      text = builtins.readFile ./update.bash;
-+    });
-+  };
-+
-   meta = with lib; {
-     description = "Distributed Stockfish analysis for lichess.org";
-     homepage = "https://github.com/lichess-org/fishnet";
-diff --git a/pkgs/by-name/fi/fishnet/update.bash b/pkgs/by-name/fi/fishnet/update.bash
-new file mode 100644
-index 000000000000..8bf6997f3936
---- /dev/null
-+++ b/pkgs/by-name/fi/fishnet/update.bash
-@@ -0,0 +1,43 @@
-+new_version="$(
-+    curl --fail --silent ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/latest" |
-+        jq '.tag_name | ltrimstr("v")' --raw-output
-+)"
-+stockfish_revision="$(
-+    curl --fail --silent ${GITHUB_TOKEN:+-u ":$GITHUB_TOKEN"} "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/Stockfish?ref=v$new_version" |
-+        jq .sha --raw-output
-+)"
-+stockfish_header="$(
-+    curl --fail --silent "https://raw.githubusercontent.com/official-stockfish/Stockfish/$stockfish_revision/src/evaluate.h"
-+)"
-+new_nnue_big_file="$(
-+    echo "$stockfish_header" |
-+        grep --perl-regexp --only-matching 'EvalFileDefaultNameBig "\Knn-(\w+).nnue'
-+)"
-+new_nnue_big_hash="$(
-+    nix hash to-sri --type sha256 "$(
-+        nix-prefetch-url --type sha256 "https://tests.stockfishchess.org/api/nn/${new_nnue_big_file}"
-+    )"
-+)"
-+new_nnue_small_file="$(
-+    echo "$stockfish_header" |
-+        grep --perl-regexp --only-matching 'EvalFileDefaultNameSmall "\Knn-(\w+).nnue'
-+)"
-+new_nnue_small_hash="$(
-+    nix hash to-sri --type sha256 "$(
-+        nix-prefetch-url --type sha256 "https://tests.stockfishchess.org/api/nn/${new_nnue_small_file}"
-+    )"
-+)"
-+
-+# Update NNUE
-+pkg_body="$(<"$PKG_FILE")"
-+pkg_body="${pkg_body//"$NNUE_BIG_FILE"/"$new_nnue_big_file"}"
-+pkg_body="${pkg_body//"$NNUE_BIG_HASH"/"$new_nnue_big_hash"}"
-+pkg_body="${pkg_body//"$NNUE_SMALL_FILE"/"$new_nnue_small_file"}"
-+pkg_body="${pkg_body//"$NNUE_SMALL_HASH"/"$new_nnue_small_hash"}"
-+echo "$pkg_body" >"$PKG_FILE"
-+
-+# Update version, src
-+update-source-version "$PNAME" "$new_version" --ignore-same-version --print-changes
-+
-+# Update cargoHash
-+nix-update --version=skip "$PNAME"
+   src = fetchFromGitHub {
+     owner = "lichess-org";
+     repo = "fishnet";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-JhllThFiHeC/5AAFwwZQ0mgbENIWP1cA7aD01DeDVL8=";
++    hash = "sha256-+JkqxO7wwYZHwWRMboKGe8uo/F223efR+9pIsAIoFpU=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -46,7 +46,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+   '';
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-aUSppXw0UDqCDX7YX+sYNEcmiABXDn0nrow0H9UjpaA=";
++  cargoHash = "sha256-WjBrv4GApT7LTnexLDhY7Zni5kLtvUzaGs2YuA3UiHE=";
+ 
+   nativeInstallCheckInputs = [
+     versionCheckHook

@@ -1,22 +1,19 @@
-From: "sorki" <sorki@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmonad: fix xmonad --recompile when cross-compiled
-Date: Thu, 10 Apr 2025 18:50:32 +0000
-Message-ID: <397767.c2794846877@nixpkgs.nixlore.dev>
-In-Reply-To: <397767@nixpkgs.nixlore.dev>
-References: <397767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] jenkins: 2.492.2 -> 2.492.3
+Date: Thu, 10 Apr 2025 18:51:17 +0000
+Message-ID: <397771.r2758000225@nixpkgs.nixlore.dev>
+In-Reply-To: <397771@nixpkgs.nixlore.dev>
+References: <397771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397767#issuecomment-2794846877
-X-GitHub-Login: sorki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397771#pullrequestreview-2758000225
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah you're right, it points to x86 GHC targeting arm (which is executed by arm `xmonad --recompile` via binfmt hehe).
-```
-$ /nix/store/n4nwg1z8n02alsdmppl7kvqzgcrg9hlh-armv7l-unknown-linux-gnueabihf-ghc-9.6.6/bin/armv7l-unknown-linux-gnueabihf-ghc --print-host-platform 
-x86_64-unknown-linux
+Approved.
 
-$ /nix/store/n4nwg1z8n02alsdmppl7kvqzgcrg9hlh-armv7l-unknown-linux-gnueabihf-ghc-9.6.6/bin/armv7l-unknown-linux-gnueabihf-ghc --print-target-platform
-arm-unknown-linux
-```
+`nix-build -A jenkins.tests` pass.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

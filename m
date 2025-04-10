@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melonDS: 1.0rc-unstable-2025-03-09 -> 1.0rc-unstable-2025-04-09
-Date: Thu, 10 Apr 2025 21:21:40 +0000
-Message-ID: <397563.merged.1744320100@nixpkgs.nixlore.dev>
-In-Reply-To: <397563@nixpkgs.nixlore.dev>
-References: <397563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jtc & jiq: rev -> tag
+Date: Thu, 10 Apr 2025 21:22:07 +0000
+Message-ID: <397557.r2758455890@nixpkgs.nixlore.dev>
+In-Reply-To: <397557@nixpkgs.nixlore.dev>
+References: <397557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397563
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397557#pullrequestreview-2758455890
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f458eb071d0b0cc48498408a2115ba34993db052.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

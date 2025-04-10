@@ -1,27 +1,32 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] fmpy: init at 0.3.23
-Date: Thu, 10 Apr 2025 12:08:36 +0000
-Message-ID: <397658.rc2037195868@nixpkgs.nixlore.dev>
-In-Reply-To: <397658.r2756438891@nixpkgs.nixlore.dev>
-References: <397658@nixpkgs.nixlore.dev> <397658.r2756438891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-osd: substitue path for `audio-volume-change.oga` file
+Date: Thu, 10 Apr 2025 12:11:38 +0000
+Message-ID: <397651.c2792535463@nixpkgs.nixlore.dev>
+In-Reply-To: <397651@nixpkgs.nixlore.dev>
+References: <397651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397658#discussion_r2037195868
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397651#issuecomment-2792535463
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/rpclib/default.nix b/pkgs/development/libraries/rpclib/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ cmake ];
-> +
-> +  meta = with lib; {
-> +    description = "RPC library for C++, providing both a client and server implementation";
-> +    homepage = "https://github.com/rpclib/rpclib/";
-> +    license = with licenses; [ mit ];
-> +    maintainers = with maintainers; [ balodja ];
+## `nixpkgs-review` result
 
-Who is this maintainer? Is it you?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397651`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-osd
+
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cosmic-osd

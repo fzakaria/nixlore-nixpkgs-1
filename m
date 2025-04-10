@@ -1,15 +1,15 @@
-From: "geodic" <geodic@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: 0.11.4 -> 0.11.5
-Date: Thu, 10 Apr 2025 22:54:42 +0000
-Message-ID: <397803.c2795346365@nixpkgs.nixlore.dev>
-In-Reply-To: <397803@nixpkgs.nixlore.dev>
-References: <397803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] hedgedoc: 1.10.2 -> 1.10.3
+Date: Thu, 10 Apr 2025 22:56:14 +0000
+Message-ID: <397818.merged.1744325774@nixpkgs.nixlore.dev>
+In-Reply-To: <397818@nixpkgs.nixlore.dev>
+References: <397818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397803#issuecomment-2795346365
-X-GitHub-Login: geodic
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397818
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Intresting... I was able to run the complied binary just fine. Is the window even opening for you?
+Merged into release-24.11 as 58aff6bffd4df979cefa2b99ac582017501be2af.

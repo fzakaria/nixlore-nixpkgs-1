@@ -1,19 +1,27 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] jenkins: 2.492.2 -> 2.492.3
-Date: Thu, 10 Apr 2025 18:51:17 +0000
-Message-ID: <397771.r2758000225@nixpkgs.nixlore.dev>
-In-Reply-To: <397771@nixpkgs.nixlore.dev>
-References: <397771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] by-name: Batch 1 of rev -> tag migration.
+Date: Thu, 10 Apr 2025 18:51:31 +0000
+Message-ID: <397774.c2794849094@nixpkgs.nixlore.dev>
+In-Reply-To: <397774@nixpkgs.nixlore.dev>
+References: <397774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397771#pullrequestreview-2758000225
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397774#issuecomment-2794849094
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-`nix-build -A jenkins.tests` pass.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+Command: `nixpkgs-review pr 397774`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- git-remote-gcrypt
+- git-remote-gcrypt.man

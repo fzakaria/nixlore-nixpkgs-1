@@ -1,45 +1,251 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains-toolbox: support more platforms
-Date: Thu, 10 Apr 2025 13:44:48 +0000
-Message-ID: <397675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains-toolbox: support more platforms
+Date: Thu, 10 Apr 2025 13:44:49 +0000
+Message-ID: <397675.patch.3b6e8ad1f966@nixpkgs.nixlore.dev>
+In-Reply-To: <397675@nixpkgs.nixlore.dev>
+References: <397675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397675/commits/3b6e8ad1f96682fc52271378c2e3411bea7cc31a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/je/jetbrains-toolbox/package.nix | 155 ++++++++++--------
+ pkgs/by-name/je/jetbrains-toolbox/update.sh   |  41 +++++
+ 2 files changed, 131 insertions(+), 65 deletions(-)
+ create mode 100755 pkgs/by-name/je/jetbrains-toolbox/update.sh
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397675
-base-commit: a18cc672cdd2a68de010fb435623c10cac346a12
+diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+index f9985c5bf3ad..618b19bf11cc 100644
+--- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
++++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+@@ -1,89 +1,114 @@
+ {
+-  stdenv,
+   lib,
++  stdenv,
++  appimageTools,
+   fetchzip,
+-  copyDesktopItems,
++  fetchurl,
+   makeWrapper,
+-  runCommand,
+-  appimageTools,
+   icu,
+-  genericUpdater,
+-  writeShellScript,
+-  jq,
++  undmg,
+ }:
++
+ let
+   pname = "jetbrains-toolbox";
+   version = "2.5.4.38621";
+ 
+-  src = fetchzip {
+-    url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}.tar.gz";
+-    hash = "sha256-FQTw6LPLJV+lV546rFOi/503PuErJs4T5q9MNWwGYEs=";
+-    stripRoot = false;
++  passthru.updateScript = ./update.sh;
++
++  meta = {
++    description = "Jetbrains Toolbox";
++    homepage = "https://jetbrains.com/";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ AnatolyPopov ];
++    platforms = [
++      "aarch64-linux"
++      "aarch64-darwin"
++      "x86_64-linux"
++      "x86_64-darwin"
++    ];
++    mainProgram = "jetbrains-toolbox";
+   };
+ 
+-  appimageContents =
+-    runCommand "${pname}-extracted"
+-      {
+-        nativeBuildInputs = [ appimageTools.appimage-exec ];
+-      }
+-      ''
+-        appimage-exec.sh -x $out ${src}/jetbrains-toolbox-${version}/jetbrains-toolbox
++  selectSystem =
++    attrs:
++    attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
++
++  linux = appimageTools.wrapAppImage rec {
++    inherit
++      pname
++      version
++      passthru
++      meta
++      ;
+ 
+-        # JetBrains ship a broken desktop file. Despite registering a custom
+-        # scheme handler for jetbrains:// URLs, they never mark the command as
+-        # being suitable for passing URLs to. Ergo, the handler never receives
+-        # its payload. This causes various things to break, including login.
+-        # Reported upstream at: https://youtrack.jetbrains.com/issue/TBX-11478/
+-        sed -Ei '/^Exec=/s/( %U)?$/ %U/' $out/jetbrains-toolbox.desktop
++    src = appimageTools.extractType2 {
++      inherit pname version;
++      src =
++        let
++          arch = selectSystem {
++            x86_64-linux = "";
++            aarch64-linux = "-arm64";
++          };
++        in
++        fetchzip {
++          url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}${arch}.tar.gz";
++          hash = selectSystem {
++            x86_64-linux = "sha256-rq0Hn9g+/u9C8vbEVH2mv62c1dvxr+t9tBhf26swQgI=";
++            aarch64-linux = "sha256-52wFejaKBSg/eeJu3NDGl1AdZLsJdi/838YeROD4Loc=";
++          };
++        }
++        + "/jetbrains-toolbox";
++      postExtract = ''
++        patchelf --add-rpath ${lib.makeLibraryPath [ icu ]} $out/jetbrains-toolbox
+       '';
++    };
+ 
+-  appimage = appimageTools.wrapAppImage {
+-    inherit pname version;
+-    src = appimageContents;
++    nativeBuildInputs = [ makeWrapper ];
++
++    extraInstallCommands = ''
++      install -Dm644 ${src}/jetbrains-toolbox.desktop $out/share/applications/jetbrains-toolbox.desktop
++      install -Dm644 ${src}/.DirIcon $out/share/icons/hicolor/scalable/apps/jetbrains-toolbox.svg
++      wrapProgram $out/bin/jetbrains-toolbox \
++        --append-flags "--update-failed"
++    '';
+   };
+-in
+-stdenv.mkDerivation {
+-  inherit
+-    pname
+-    version
+-    src
+-    appimage
+-    ;
+ 
+-  nativeBuildInputs = [
+-    makeWrapper
+-    copyDesktopItems
+-  ];
++  darwin = stdenv.mkDerivation (finalAttrs: {
++    inherit
++      pname
++      version
++      passthru
++      meta
++      ;
+ 
+-  installPhase = ''
+-    runHook preInstall
++    src =
++      let
++        arch = selectSystem {
++          x86_64-darwin = "";
++          aarch64-darwin = "-arm64";
++        };
++      in
++      fetchurl {
++        url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${finalAttrs.version}${arch}.dmg";
++        hash = selectSystem {
++          x86_64-darwin = "sha256-y0zXQEqY5lj/e440dRtyBfaw8CwqqgzO3Ujreb37Z/I=";
++          aarch64-darwin = "sha256-9Bj5puG9NUHO53oXBRlB5DvX9jGTmrkDgjV2QPH9qg0=";
++        };
++      };
+ 
+-    install -Dm644 ${appimageContents}/.DirIcon $out/share/icons/hicolor/scalable/apps/jetbrains-toolbox.svg
+-    makeWrapper ${appimage}/bin/jetbrains-toolbox $out/bin/jetbrains-toolbox \
+-      --append-flags "--update-failed" \
+-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ icu ]}
++    nativeBuildInputs = [ undmg ];
+ 
+-    runHook postInstall
+-  '';
++    sourceRoot = "JetBrains Toolbox.app";
+ 
+-  desktopItems = [ "${appimageContents}/jetbrains-toolbox.desktop" ];
++    installPhase = ''
++      runHook preInstall
+ 
+-  # Disabling the tests, this seems to be very difficult to test this app.
+-  doCheck = false;
++      mkdir -p $out/Applications $out/bin
++      cp -r . $out/Applications/"JetBrains Toolbox.app"
++      ln -s $out/Applications/"JetBrains Toolbox.app"/Contents/MacOS/jetbrains-toolbox $out/bin/jetbrains-toolbox
+ 
+-  passthru.updateScript = genericUpdater {
+-    versionLister = writeShellScript "jetbrains-toolbox-versionLister" ''
+-      curl -Ls 'https://data.services.jetbrains.com/products?code=TBA&release.type=release' \
+-        | ${lib.getExe jq} -r '.[] | .releases | flatten[] | .build'
++      runHook postInstall
+     '';
+-  };
+-
+-  meta = {
+-    description = "Jetbrains Toolbox";
+-    homepage = "https://jetbrains.com/";
+-    license = lib.licenses.unfree;
+-    maintainers = with lib.maintainers; [ AnatolyPopov ];
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "jetbrains-toolbox";
+-  };
+-}
++  });
++in
++if stdenv.hostPlatform.isDarwin then darwin else linux
+diff --git a/pkgs/by-name/je/jetbrains-toolbox/update.sh b/pkgs/by-name/je/jetbrains-toolbox/update.sh
+new file mode 100755
+index 000000000000..a6b1d812c9d9
+--- /dev/null
++++ b/pkgs/by-name/je/jetbrains-toolbox/update.sh
+@@ -0,0 +1,41 @@
++#!/usr/bin/env nix-shell
++#!nix-shell -i bash -p bash nix curl coreutils jq common-updater-scripts
++
++set -eou pipefail
++
++latestVersion=$(curl -Ls 'https://data.services.jetbrains.com/products?code=TBA&release.type=release' | jq -r '.[0].releases | flatten | .[0].build')
++currentVersion=$(nix-instantiate --eval -E "with import ./. {}; jetbrains-toolbox.version or (lib.getVersion jetbrains-toolbox)" | tr -d '"')
++
++echo "latest  version: $latestVersion"
++echo "current version: $currentVersion"
++
++if [[ "$latestVersion" == "$currentVersion" ]]; then
++    echo "package is up-to-date"
++    exit 0
++fi
++
++linux_systems=(
++    "x86_64-linux:"
++    "aarch64-linux:-arm64"
++)
++
++for entry in "${linux_systems[@]}"; do
++    arch="${entry%%:*}"
++    suffix="${entry#*:}"
++    prefetch=$(nix-prefetch-url --unpack "https://download.jetbrains.com/toolbox/jetbrains-toolbox-$latestVersion$suffix.tar.gz")
++    hash=$(nix hash convert --hash-algo sha256 --to sri $prefetch)
++    update-source-version jetbrains-toolbox $latestVersion $hash --system=$arch --ignore-same-version
++done
++
++darwin_systems=(
++    "x86_64-darwin:"
++    "aarch64-darwin:-arm64"
++)
++
++for entry in "${darwin_systems[@]}"; do
++    arch="${entry%%:*}"
++    suffix="${entry#*:}"
++    prefetch=$(nix-prefetch-url "https://download.jetbrains.com/toolbox/jetbrains-toolbox-$latestVersion$suffix.dmg")
++    hash=$(nix hash convert --hash-algo sha256 --to sri $prefetch)
++    update-source-version jetbrains-toolbox $latestVersion $hash --system=$arch --ignore-same-version
++done

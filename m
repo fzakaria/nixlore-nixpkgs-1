@@ -1,57 +1,37 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] openssh: 9.9p2 -> 10.0p2
-Date: Thu, 10 Apr 2025 09:13:52 +0000
-Message-ID: <397626@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] openssh: 9.9p2 -> 10.0p1
+Date: Thu, 10 Apr 2025 09:13:53 +0000
+Message-ID: <397626.patch.2bfcec52138e@nixpkgs.nixlore.dev>
+In-Reply-To: <397626@nixpkgs.nixlore.dev>
+References: <397626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626/commits/2bfcec52138e848c2cbe87626f24a678beda6ef3
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://www.openwall.com/lists/oss-security/2025/04/09/1
-
-Goodbye, DSA keys! :tada:
-
-`nix-build -A nixosTests.openssh` works :smile:
-
-(Notably, I had to disable jemalloc's checkPhase since it's segfaulting right now. ~~Also, the hpn and gssapi patches failed to apply on 10.0, so those are not being updated just yet.)~~
-
-~Draft for now until we decide that it's OK to update one and not the others, or otherwise wait. Undrafting since they are working even though they're on 9.9, since freebsd ports haven't updated.~
-
-cc @philiptaron
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/openssh/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397626
-base-commit: a276ebe8fe027af08af4f7797a41b4e7e8b8db01
+diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
+index 7654eacaca5b..cd2aca48574b 100644
+--- a/pkgs/tools/networking/openssh/default.nix
++++ b/pkgs/tools/networking/openssh/default.nix
+@@ -11,11 +11,11 @@ in
+ {
+   openssh = common rec {
+     pname = "openssh";
+-    version = "9.9p2";
++    version = "10.0p1";
+ 
+     src = fetchurl {
+       url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
+-      hash = "sha256-karbYD4IzChe3fll4RmdAlhfqU2ZTWyuW0Hhch4hVnM=";
++      hash = "sha256-AhoucJoO30JQsSVr1anlAEEakN3avqgw7VnO+Q652Fw=";
+     };
+ 
+     extraPatches = [ ./ssh-keysign-8.5.patch ];

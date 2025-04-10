@@ -1,30 +1,31 @@
 From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/30] cosmic-settings: update maintainers to COSMIC team
-Date: Thu, 10 Apr 2025 19:40:30 +0000
-Message-ID: <397791.patch.52fd893e9be5@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/30] cosmic-store: update maintainers to COSMIC team
+Date: Thu, 10 Apr 2025 19:40:31 +0000
+Message-ID: <397791.patch.925c882cd30a@nixpkgs.nixlore.dev>
 In-Reply-To: <397791@nixpkgs.nixlore.dev>
 References: <397791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397791/commits/52fd893e9be5c38855d6661887b62d2ec0ae8022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397791/commits/925c882cd30a1fd6eeb57613914e4e6143e3d9a7
 X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-settings/package.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/by-name/co/cosmic-store/package.nix | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
-index 76a97c61c3e8..5174eaa5a661 100644
---- a/pkgs/by-name/co/cosmic-settings/package.nix
-+++ b/pkgs/by-name/co/cosmic-settings/package.nix
-@@ -102,10 +102,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     homepage = "https://github.com/pop-os/cosmic-settings";
+diff --git a/pkgs/by-name/co/cosmic-store/package.nix b/pkgs/by-name/co/cosmic-store/package.nix
+index 9387581d4aa8..56c943e1b031 100644
+--- a/pkgs/by-name/co/cosmic-store/package.nix
++++ b/pkgs/by-name/co/cosmic-store/package.nix
+@@ -74,11 +74,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     homepage = "https://github.com/pop-os/cosmic-store";
+     description = "App Store for the COSMIC Desktop Environment";
      license = lib.licenses.gpl3Only;
-     mainProgram = "cosmic-settings";
 -    maintainers = with lib.maintainers; [
+-      ahoneybun
 -      nyabinary
 -      HeitorAugustoLN
 -    ];

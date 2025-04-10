@@ -1,15 +1,17 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: MPV: does not check for userscripts from `/etc/mpv/scripts/`
-Date: Thu, 10 Apr 2025 09:27:24 +0000
-Message-ID: <397333.c2792129872@nixpkgs.nixlore.dev>
-In-Reply-To: <397333@nixpkgs.nixlore.dev>
-References: <397333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] or-tools: move to by-name, cleanup
+Date: Thu, 10 Apr 2025 09:33:28 +0000
+Message-ID: <397405.rc2036930532@nixpkgs.nixlore.dev>
+In-Reply-To: <397405@nixpkgs.nixlore.dev>
+References: <397405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397333#issuecomment-2792129872
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397405#discussion_r2036930532
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice! Is there anything lost by not being able to read that file in /etc it installs? (Worst case it could be linked there in NixOS at least by making a programs.mpv module)
+> diff --git a/pkgs/by-name/or/or-tools/offline.patch b/pkgs/by-name/or/or-tools/offline.patch
+
+Is the patch orphaned?

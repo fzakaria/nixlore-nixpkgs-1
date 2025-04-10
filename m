@@ -1,34 +1,15 @@
-From: "Thomas Berryhill" <thomas@berryhill.me>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnetCorePackages.combinePackages: add "metadata" to linked paths
-Date: Thu, 10 Apr 2025 11:51:10 +0000
-Message-ID: <397655.patch.5e1951154b60@nixpkgs.nixlore.dev>
-In-Reply-To: <397655@nixpkgs.nixlore.dev>
-References: <397655@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-osd: substitue path for `audio-volume-change.oga` file
+Date: Thu, 10 Apr 2025 11:51:44 +0000
+Message-ID: <397651.c2792486897@nixpkgs.nixlore.dev>
+In-Reply-To: <397651@nixpkgs.nixlore.dev>
+References: <397651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397655/commits/5e1951154b605bd510b082ed15363d9d7c0d760a
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397651#issuecomment-2792486897
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables users of `dotnetCorePackages.combinePackages` to install
-.NET workloads.
-
-(cherry picked from commit db305a78b79dd05ef6099e1b1f3cb33f3a012da4)
----
- pkgs/development/compilers/dotnet/combine-packages.nix | 1 +
- 1 file changed, 1 insertion(+)
-
-diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
-index 845abf890ff3..27a5fdc04e9f 100644
---- a/pkgs/development/compilers/dotnet/combine-packages.nix
-+++ b/pkgs/development/compilers/dotnet/combine-packages.nix
-@@ -26,6 +26,7 @@ mkWrapper "sdk" (
-     paths = dotnetPackages;
-     pathsToLink = map (x: "/share/dotnet/${x}") [
-       "host"
-+      "metadata"
-       "packs"
-       "sdk"
-       "sdk-manifests"
+Since some packages require sending patches upstream, let's merge #397209 one package at a time.

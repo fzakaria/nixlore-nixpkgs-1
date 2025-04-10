@@ -1,33 +1,29 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "joshheinrichs-shopify" <joshheinrichs-shopify@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] cosmic-notifications: remove unnecessary patch
-Date: Thu, 10 Apr 2025 20:25:28 +0000
-Message-ID: <397800.patch.d619b3726959@nixpkgs.nixlore.dev>
-In-Reply-To: <397800@nixpkgs.nixlore.dev>
-References: <397800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] code-cursor: fix passing arg to cli on darwin
+Date: Thu, 10 Apr 2025 20:28:02 +0000
+Message-ID: <397798.c2795086542@nixpkgs.nixlore.dev>
+In-Reply-To: <397798@nixpkgs.nixlore.dev>
+References: <397798@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397800/commits/d619b372695971ad104eb167ec8768b708866c0c
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397798#issuecomment-2795086542
+X-GitHub-Login: joshheinrichs-shopify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cosmic-notifications/package.nix | 4 ----
- 1 file changed, 4 deletions(-)
+> Thank you! Can you tell me how you tested this?
 
-diff --git a/pkgs/by-name/co/cosmic-notifications/package.nix b/pkgs/by-name/co/cosmic-notifications/package.nix
-index c33d653ebcd7..37182f07f3a2 100644
---- a/pkgs/by-name/co/cosmic-notifications/package.nix
-+++ b/pkgs/by-name/co/cosmic-notifications/package.nix
-@@ -24,10 +24,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-utip7E8NST88mPaKppkuOcdW+QkFoRqWy3a2McvMHo8=";
- 
--  postPatch = ''
--    substituteInPlace justfile --replace-fail '#!/usr/bin/env' "#!$(command -v env)"
--  '';
--
-   nativeBuildInputs = [
-     just
-     which
+If I try to run `cursor -h` off nixpkgs-unstable, e.g.
+```
+$ NIXPKGS_ALLOW_UNFREE=1 nix-shell -p code-cursor
+$ cursor -h
+```
+it currently boots the app.
+
+If I try to run `cursor -h` off this change, e.g.
+```
+$ NIXPKGS_ALLOW_UNFREE=1 nix-build -A code-cursor .
+$ ./result/bin/cursor -h
+```
+it now prints the help text. Doing other stuff like running `./results/bin/cursor .` and then running `ps`, I can see it's booting the correct cursor, i.e. not the one I have installed into `/Applications/Cursor.app`.

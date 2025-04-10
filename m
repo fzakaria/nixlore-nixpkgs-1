@@ -1,17 +1,17 @@
 From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cosmic-packages: substitue /usr/share with /run/current-system/sw/share
-Date: Thu, 10 Apr 2025 14:44:04 +0000
-Message-ID: <397209.rc2037596738@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 14:44:33 +0000
+Message-ID: <397209.rc2037598113@nixpkgs.nixlore.dev>
 In-Reply-To: <397209.patch.9c2b8f98b7be@nixpkgs.nixlore.dev>
 References: <397209@nixpkgs.nixlore.dev> <397209.patch.9c2b8f98b7be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397209#discussion_r2037596738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397209#discussion_r2037598113
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-osd/package.nix b/pkgs/by-name/co/cosmic-osd/package.nix
+> diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
 
-Done, merged.
+WIP, patch sent upstream

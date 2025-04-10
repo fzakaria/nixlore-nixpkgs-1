@@ -1,85 +1,51 @@
-From: "dramforever" <dramforever@live.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] huion-switcher: init at 0.5.0
-Date: Thu, 10 Apr 2025 09:19:56 +0000
-Message-ID: <397629.patch.3ba38446e7be@nixpkgs.nixlore.dev>
-In-Reply-To: <397629@nixpkgs.nixlore.dev>
-References: <397629@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gitbutler: fix build
+Date: Thu, 10 Apr 2025 09:21:53 +0000
+Message-ID: <397630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397629/commits/3ba38446e7be58ad9c5b21ae700d95228f0abf5f
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397630
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/hu/huion-switcher/package.nix | 60 ++++++++++++++++++++++
- 1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/hu/huion-switcher/package.nix
+Fixes #397620
 
-diff --git a/pkgs/by-name/hu/huion-switcher/package.nix b/pkgs/by-name/hu/huion-switcher/package.nix
-new file mode 100644
-index 000000000000..668543cb4e36
---- /dev/null
-+++ b/pkgs/by-name/hu/huion-switcher/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  nix-update-script,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  udev,
-+  pkg-config,
-+  installShellFiles,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "huion-switcher";
-+  version = "0.5.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "whot";
-+    repo = "huion-switcher";
-+    tag = finalAttrs.version;
-+    hash = "sha256-+cMvBVtJPbsJhEmOh3SEXZrVwp9Uuvx6QmUCcpenS20=";
-+  };
-+
-+  buildInputs = [ udev ];
-+  nativeBuildInputs = [
-+    pkg-config
-+    installShellFiles
-+  ];
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-yj55FMdf91ZG95yuMt3dQFhUjYM0/sUfFKB+W+5xEfo=";
-+
-+  postInstall = ''
-+    mv huion-switcher.{man,1}
-+    installManPage huion-switcher.1
-+
-+    # Install 80-huion-switcher.rules
-+
-+    # Mind the trailing space! We leave the args to huion-switcher in place
-+    substituteInPlace "80-huion-switcher.rules" --replace-fail \
-+      "IMPORT{program}=\"huion-switcher " \
-+      "IMPORT{program}=\"$out/bin/huion-switcher "
-+
-+    install -Dm 0644 -t "$out/lib/udev/rules.d" "80-huion-switcher.rules"
-+  '';
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Utility to switch Huion devices into raw tablet mode";
-+    homepage = "https://github.com/whot/huion-switcher";
-+    changelog = "https://github.com/whot/huion-switcher/releases/tag/${finalAttrs.version}";
-+    license = lib.licenses.gpl2Only;
-+    platforms = lib.platforms.linux;
-+    mainProgram = "huion-switcher";
-+    maintainers = with lib.maintainers; [ dramforever ];
-+  };
-+})
+The 0.14.14 tag got moved, so only some hash changes needed.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+  I'll run it through `nixpkgs-review-gha`, as I'm on my underpowered laptop right now. (it got to the rust build part so I assume everything is OK)
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397630
+base-commit: 77a7ce06a323743d8709934a0022c5f72e47e4cb

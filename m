@@ -1,19 +1,15 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "nanophilip" <nanophilip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jiq: rev -> tag
-Date: Thu, 10 Apr 2025 01:39:17 +0000
-Message-ID: <397550.c2791337273@nixpkgs.nixlore.dev>
-In-Reply-To: <397550@nixpkgs.nixlore.dev>
-References: <397550@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] .
+Date: Thu, 10 Apr 2025 01:42:31 +0000
+Message-ID: <397552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397550#issuecomment-2791337273
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397552
+X-GitHub-Login: nanophilip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397550`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397552
+base-commit: 60e405b241edb6f0573f3d9f944617fe33ac4a73

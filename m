@@ -1,47 +1,21 @@
-From: "emilylange" <git@emilylange.de>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chromium: make warnObsoleteVersionConditional conditional
-Date: Thu, 10 Apr 2025 14:34:45 +0000
-Message-ID: <397695.patch.8f16c0955ec3@nixpkgs.nixlore.dev>
-In-Reply-To: <397695@nixpkgs.nixlore.dev>
-References: <397695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] fmpy: init at 0.3.23
+Date: Thu, 10 Apr 2025 14:39:35 +0000
+Message-ID: <397658.c2793903430@nixpkgs.nixlore.dev>
+In-Reply-To: <397658@nixpkgs.nixlore.dev>
+References: <397658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397695/commits/8f16c0955ec3918f2b68ec9081633952e9155a5c
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397658#issuecomment-2793903430
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prior to this, an obsolete version conditional would trigger an eval
-warning telling you that it can be safely removed now.
-
-In an attempt to make electron-source EOL removals a bit easier for the
-electron maintainers, mute those warnings by default. This way, electron
-maintainers can remove their EOL version on their own and aren't
-required to also touch the chromium derivation for cleanup.
-
-Chromium maintainers (or anyone, really) are able to opt-into those
-warnings by changing the value of enabled to true locally and act
-accordingly.
-
-Hope this clears a hurdle for the electron maintainers.
----
- pkgs/applications/networking/browsers/chromium/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
-index b31c31a7b829..d8c3cf2e3780 100644
---- a/pkgs/applications/networking/browsers/chromium/default.nix
-+++ b/pkgs/applications/networking/browsers/chromium/default.nix
-@@ -46,8 +46,10 @@ let
-     min-version: result:
-     let
-       min-supported-version = (lib.head (lib.attrValues electron-source)).unwrapped.info.chromium.version;
-+      # Warning can be toggled by changing the value of enabled:
-+      enabled = false;
-     in
--    lib.warnIf (lib.versionAtLeast min-supported-version min-version)
-+    lib.warnIf (enabled && lib.versionAtLeast min-supported-version min-version)
-       "chromium: min-supported-version ${min-supported-version} is newer than a conditional bounded at ${min-version}. You can safely delete it."
-       result;
-   chromiumVersionAtLeast =
+Things to fix:
+- [x] `fmpy simulate` fail on dlopen
+- [x] Webapp impl not compat with current dash API: https://github.com/CATIA-Systems/FMPy/issues/756
+- [x] Pyside6 GUI is not generated during build; manual uic call required?
+- [x] Handle build_remoting.py
+- [x] cleanup pyproject.toml artifact override
+- [x] Adhere to [commit message format](https://github.com/NixOS/nixpkgs/pull/397658#pullrequestreview-2756438891)

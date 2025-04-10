@@ -1,99 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ericdallo" <ericdallo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.sparse: 0.15.5 -> 0.16.0
-Date: Thu, 10 Apr 2025 14:10:35 +0000
-Message-ID: <397670.c2793523477@nixpkgs.nixlore.dev>
-In-Reply-To: <397670@nixpkgs.nixlore.dev>
-References: <397670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clojure-lsp: 2025.03.07-17.42.36 -> 2025.03.27-20.21.36
+Date: Thu, 10 Apr 2025 14:13:17 +0000
+Message-ID: <397681.r2757017270@nixpkgs.nixlore.dev>
+In-Reply-To: <397681@nixpkgs.nixlore.dev>
+References: <397681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397670#issuecomment-2793523477
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397681#pullrequestreview-2757017270
+X-GitHub-Login: ericdallo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397670`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.clifford
-- python312Packages.clifford.dist
-- python313Packages.clifford
-- python313Packages.clifford.dist
-
-  :x: 8 packages failed to build:
-
-- python312Packages.dask-glm
-- python312Packages.dask-glm.dist
-- python312Packages.dask-ml
-- python312Packages.dask-ml.dist
-- python313Packages.dask-glm
-- python313Packages.dask-glm.dist
-- python313Packages.dask-ml
-- python313Packages.dask-ml.dist
-
-  :white_check_mark: 16 packages built:
-
-- molbar (python312Packages.molbar)
-- molbar.dist (python312Packages.molbar.dist)
-- python312Packages.array-api-compat
-- python312Packages.array-api-compat.dist
-- python312Packages.dscribe
-- python312Packages.dscribe.dist
-- python312Packages.sparse
-- python312Packages.sparse.dist
-- python313Packages.array-api-compat
-- python313Packages.array-api-compat.dist
-- python313Packages.dscribe
-- python313Packages.dscribe.dist
-- python313Packages.molbar
-- python313Packages.molbar.dist
-- python313Packages.sparse
-- python313Packages.sparse.dist
-
----
-### `aarch64-linux`
-
-  :fast_forward: 4 packages marked as broken and skipped:
-
-- python312Packages.clifford
-- python312Packages.clifford.dist
-- python313Packages.clifford
-- python313Packages.clifford.dist
-
-  :x: 16 packages failed to build:
-
-- molbar (python312Packages.molbar)
-- molbar.dist (python312Packages.molbar.dist)
-- python312Packages.dask-glm
-- python312Packages.dask-glm.dist
-- python312Packages.dask-ml
-- python312Packages.dask-ml.dist
-- python312Packages.dscribe
-- python312Packages.dscribe.dist
-- python313Packages.dask-glm
-- python313Packages.dask-glm.dist
-- python313Packages.dask-ml
-- python313Packages.dask-ml.dist
-- python313Packages.dscribe
-- python313Packages.dscribe.dist
-- python313Packages.molbar
-- python313Packages.molbar.dist
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.array-api-compat
-- python312Packages.array-api-compat.dist
-- python312Packages.sparse
-- python312Packages.sparse.dist
-- python313Packages.array-api-compat
-- python313Packages.array-api-compat.dist
-- python313Packages.sparse
-- python313Packages.sparse.dist
+Reviewed-by: ericdallo <ericdallo@users.noreply.github.com>

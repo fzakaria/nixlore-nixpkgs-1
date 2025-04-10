@@ -1,47 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dav-wolff" <dav-wolff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-go: 0.25.0 -> 0.25.2
-Date: Thu, 10 Apr 2025 01:58:46 +0000
-Message-ID: <397555.patch.58adcecf8e91@nixpkgs.nixlore.dev>
-In-Reply-To: <397555@nixpkgs.nixlore.dev>
-References: <397555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] subfont: init at 7.2.1
+Date: Thu, 10 Apr 2025 02:01:35 +0000
+Message-ID: <397543.c2791360496@nixpkgs.nixlore.dev>
+In-Reply-To: <397543@nixpkgs.nixlore.dev>
+References: <397543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397555/commits/58adcecf8e913c331fee7bcffe73c02a30515bba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397543#issuecomment-2791360496
+X-GitHub-Login: dav-wolff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/im/immich-go/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> The package-lock.json file is too large.
 
-diff --git a/pkgs/by-name/im/immich-go/package.nix b/pkgs/by-name/im/immich-go/package.nix
-index c5489541fc69..8cbe4d22a60a 100644
---- a/pkgs/by-name/im/immich-go/package.nix
-+++ b/pkgs/by-name/im/immich-go/package.nix
-@@ -9,13 +9,13 @@
- }:
- buildGoModule rec {
-   pname = "immich-go";
--  version = "0.25.0";
-+  version = "0.25.2";
- 
-   src = fetchFromGitHub {
-     owner = "simulot";
-     repo = "immich-go";
-     tag = "v${version}";
--    hash = "sha256-C7QfuCJNraOan6N67k7k30hKwJUDzRCNvWpJM3N328s=";
-+    hash = "sha256-YTijKTelSFDVYSx0XocOx2OqEDCtoIMGBLEH3uUbg20=";
- 
-     # Inspired by: https://github.com/NixOS/nixpkgs/blob/f2d7a289c5a5ece8521dd082b81ac7e4a57c2c5c/pkgs/applications/graphics/pdfcpu/default.nix#L20-L32
-     # The intention here is to write the information into files in the `src`'s
-@@ -32,7 +32,7 @@ buildGoModule rec {
-     '';
-   };
- 
--  vendorHash = "sha256-J8vqii0X6GGmOCJ6L9lILz9NQEPa7Idg/ULrdRqBS9U=";
-+  vendorHash = "sha256-AC+nXaUvnppEIPDthfWDffeoh8hcsd3wDynmF34XBD8=";
- 
-   # options used by upstream:
-   # https://github.com/simulot/immich-go/blob/v0.25.0/.goreleaser.yaml
+Unfortunately there is no package-lock.json included in the upstream repository.
+I saw quite a few other packages also include their package-lock.json. A few of them having even larger lock files than subfont with its 12,562 lines. For example [dim](https://github.com/NixOS/nixpkgs/tree/72279b768779d1947b172d4b177af8bfe512305c/pkgs/by-name/di/dim) has a package-lock.json with 19,412 lines and [yo](https://github.com/NixOS/nixpkgs/tree/72279b768779d1947b172d4b177af8bfe512305c/pkgs/by-name/yo/yo) has 18,492 lines.
+
+Also, the Nixpkgs Reference Manual states that it is sometimes okay to commit the lock file (although of course not ideal). 
+> If you have a problem with a particular tool, then it’s best to try another tool, even if this means you will have to recreate a lock file and commit it to nixpkgs.
+
+(https://nixos.org/manual/nixpkgs/stable/#language-javascript)
+
+I'd argue the lock file being non-existent upstream is a problem in this regard.
+
+What do you suggest instead? The lock file is required for a reproducible build and I don't know of any way to reduce its size.

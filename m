@@ -1,50 +1,99 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anubis: 1.15.2 -> 1.16.0
-Date: Thu, 10 Apr 2025 07:35:37 +0000
-Message-ID: <397605@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anubis: 1.15.2 -> 1.16.0
+Date: Thu, 10 Apr 2025 07:35:38 +0000
+Message-ID: <397605.patch.8fa3d003859d@nixpkgs.nixlore.dev>
+In-Reply-To: <397605@nixpkgs.nixlore.dev>
+References: <397605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397605/commits/8fa3d003859d1ec76a65251a93d155a028978ebd
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/TecharoHQ/anubis/releases/tag/v1.16.0
-Diff: https://github.com/TecharoHQ/anubis/compare/v1.15.2...v1.16.0
-
-Targeting staging-next because Anubis requires Go 1.24.2 now.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/an/anubis/package.nix | 52 +++++++++++++++++++++++++++---
+ 1 file changed, 47 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397605
-base-commit: 31d8ecb6a04b0a6a1348e5176a8d4061c0672c17
+diff --git a/pkgs/by-name/an/anubis/package.nix b/pkgs/by-name/an/anubis/package.nix
+index 9282a3bb13e0..8741d9877d48 100644
+--- a/pkgs/by-name/an/anubis/package.nix
++++ b/pkgs/by-name/an/anubis/package.nix
+@@ -1,22 +1,56 @@
+ {
+   lib,
+   buildGoModule,
++  buildNpmPackage,
+   fetchFromGitHub,
+   nix-update-script,
+   stdenv,
++
++  esbuild,
++  brotli,
++  zstd,
+ }:
+-buildGoModule (finalAttrs: {
++let
+   pname = "anubis";
+-  version = "1.15.2";
++  version = "1.16.0";
+ 
+   src = fetchFromGitHub {
+     owner = "TecharoHQ";
+     repo = "anubis";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-5OqpmuRTrM+hseIhR2sTb+K01Co6X+Rhb6mN+U54NAI=";
++    tag = "v${version}";
++    hash = "sha256-/7GMf0QGR0rtz05vHN/yYYuzxN25NhqidITdAf6jSXY=";
++  };
++
++  anubisXess = buildNpmPackage {
++    inherit version src;
++    pname = "${pname}-xess";
++
++    npmDepsHash = "sha256-QrW0grgNRZRum2mCec86Za1UV4R5QSRlhjVYFsZDwY8=";
++
++    buildPhase = ''
++      runHook preBuild
++      npx postcss ./xess/xess.css -o xess.min.css
++      runHook postBuild
++    '';
++
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out
++      cp xess.min.css $out
++      runHook postInstall
++    '';
+   };
++in
++buildGoModule (finalAttrs: {
++  inherit pname version src;
++
++  vendorHash = "sha256-D0+SDJIagAPqd71fIHCh29vPMVL0ZZAFg0rmgW2EaGw=";
+ 
+-  vendorHash = "sha256-Rcra5cu7zxGm2LhL2x9Kd3j/uQaEb8OOh/j5Rhh8S1k=";
++  nativeBuildInputs = [
++    esbuild
++    brotli
++    zstd
++  ];
+ 
+   subPackages = [
+     "cmd/anubis"
+@@ -32,6 +66,14 @@ buildGoModule (finalAttrs: {
+       "-extldflags=-static"
+     ];
+ 
++  postPatch = ''
++    patchShebangs ./web/build.sh
++  '';
++
++  preBuild = ''
++    go generate ./... && ./web/build.sh && cp -r ${anubisXess}/xess.min.css ./xess
++  '';
++
+   preCheck = ''
+     export DONT_USE_NETWORK=1
+   '';

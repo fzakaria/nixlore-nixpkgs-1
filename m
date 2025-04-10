@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tensorflow-metadata: 1.17.0 -> 1.17.1
-Date: Thu, 10 Apr 2025 19:45:58 +0000
-Message-ID: <397786.c2795003454@nixpkgs.nixlore.dev>
-In-Reply-To: <397786@nixpkgs.nixlore.dev>
-References: <397786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-workspaces-epoch: substitute fallback background path
+Date: Thu, 10 Apr 2025 19:47:01 +0000
+Message-ID: <397783.c2795005511@nixpkgs.nixlore.dev>
+In-Reply-To: <397783@nixpkgs.nixlore.dev>
+References: <397783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397786#issuecomment-2795003454
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397783#issuecomment-2795005511
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,44 +16,19 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 397786`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tensorflow-metadata
-- python312Packages.tensorflow-metadata.dist
-- python313Packages.tensorflow-metadata
-- python313Packages.tensorflow-metadata.dist
+Command: `nixpkgs-review pr 397783`
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.tensorflow-metadata
-- python312Packages.tensorflow-metadata.dist
-- python313Packages.tensorflow-metadata
-- python313Packages.tensorflow-metadata.dist
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
 
----
-### `x86_64-darwin`
+### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.tensorflow-metadata
-- python312Packages.tensorflow-metadata.dist
-- python313Packages.tensorflow-metadata
-- python313Packages.tensorflow-metadata.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tensorflow-metadata
-- python312Packages.tensorflow-metadata.dist
-- python313Packages.tensorflow-metadata
-- python313Packages.tensorflow-metadata.dist
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug

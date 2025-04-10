@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] umami: init at 2.19.0; nixos/umami: init
-Date: Tue, 08 Apr 2025 10:16:35 +0000
-Message-ID: <380249.c2785945618@nixpkgs.nixlore.dev>
-In-Reply-To: <380249@nixpkgs.nixlore.dev>
-References: <380249@nixpkgs.nixlore.dev>
+Subject: Re: Tracking issue: Crystal programming language
+Date: Thu, 10 Apr 2025 15:46:05 +0000
+Message-ID: <380143.c2794307834@nixpkgs.nixlore.dev>
+In-Reply-To: <380143@nixpkgs.nixlore.dev>
+References: <380143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380249#issuecomment-2785945618
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380143#issuecomment-2794307834
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5369
+If anyone has time to update Crystal 1.16 is out now https://github.com/crystal-lang/crystal/releases/tag/1.16.0

@@ -1,23 +1,19 @@
 From: "FireyFly" <FireyFly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lib.strings: deprecate lib.strings.{head,tail}
-Date: Thu, 10 Apr 2025 04:36:03 +0000
-Message-ID: <313144.rc2036478841@nixpkgs.nixlore.dev>
-In-Reply-To: <313144.rc1614032977@nixpkgs.nixlore.dev>
-References: <313144@nixpkgs.nixlore.dev> <313144.rc1614032977@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 10:10:02 +0000
+Message-ID: <313144.c2792242894@nixpkgs.nixlore.dev>
+In-Reply-To: <313144@nixpkgs.nixlore.dev>
+References: <313144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313144#discussion_r2036478841
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313144#issuecomment-2792242894
 X-GitHub-Login: FireyFly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -85,7 +94,7 @@ rec {
->      list:
->      if list == [] || length list == 1
->      then list
-> -    else tail (lib.concatMap (x: [separator x]) list);
-> +    else builtins.tail (lib.concatMap (x: [separator x]) list);
+~~It seems there's one or two calls to `head` though `lib.strings.head` now (judging by the CI failures), although I couldn't spot them in nixpkgs even after some more extensive greps.~~
 
-It'd still be nice to get rid of these confusing aliases since they don't work as expected (for their name/location). Could you let me know if there's anything else left to do here, @infinisil?
+~~I don't suppose it'd be possible to get additional details about which attribute failed to eval from the CI? (or at least somehow get at the precise paths.json to replicate only have to inspect the same 10k chunk as failed in CI?)~~
+
+Edit: my bad, was an oversight when rebasing the changes and not noticing the addition of `lib.strings.trim{,With}` which also uses `head`. Updated this to also use `lib.head` explicitly

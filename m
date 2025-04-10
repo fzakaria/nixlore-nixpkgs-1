@@ -1,17 +1,29 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ilarvne" <ilarvne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] goshs: init at 1.0.2
-Date: Wed, 09 Apr 2025 06:33:38 +0000
-Message-ID: <366872.c2788448043@nixpkgs.nixlore.dev>
-In-Reply-To: <366872@nixpkgs.nixlore.dev>
-References: <366872@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 01:00:05 +0000
+Message-ID: <366872.rc2036338905@nixpkgs.nixlore.dev>
+In-Reply-To: <366872.patch.8cfac770ffd3@nixpkgs.nixlore.dev>
+References: <366872@nixpkgs.nixlore.dev> <366872.patch.8cfac770ffd3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366872#issuecomment-2788448043
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366872#discussion_r2036338905
+X-GitHub-Login: ilarvne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> do you want to be included in maintainers?
+> diff --git a/pkgs/by-name/go/goshs/package.nix b/pkgs/by-name/go/goshs/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  buildGoModule,
+> +  fetchFromGitHub,
+> +  gitUpdater,
+> +  versionCheckHook,
+> +  lib,
+> +}:
+> +
+> +buildGoModule rec {
 
-yes please
+```suggestion
+buildGoModule (finalAttrs: {
+```

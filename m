@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2: fix test timeouts
-Date: Thu, 10 Apr 2025 21:39:54 +0000
-Message-ID: <397734.rc2038379567@nixpkgs.nixlore.dev>
-In-Reply-To: <397734.rc2038375253@nixpkgs.nixlore.dev>
-References: <397734@nixpkgs.nixlore.dev> <397734.rc2038375253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jawiki-all-titles-in-ns0: 0-unstable-2025-03-01 -> 0-unstable-2025-04-01
+Date: Thu, 10 Apr 2025 21:40:03 +0000
+Message-ID: <397691.r2758485686@nixpkgs.nixlore.dev>
+In-Reply-To: <397691@nixpkgs.nixlore.dev>
+References: <397691@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397734#discussion_r2038379567
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397691#pullrequestreview-2758485686
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/re2/package.nix b/pkgs/by-name/re/re2/package.nix
-> @@ -44,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
->    propagatedBuildInputs = [ abseil-cpp ] ++ lib.optionals (!stdenv.hostPlatform.isStatic) [ icu ];
->  
->    cmakeFlags =
-> -    [ (lib.cmakeBool "RE2_BUILD_TESTING" true) ]
-> +    [
-> +      (lib.cmakeBool "RE2_BUILD_TESTING" true)
-> +      (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--timeout;999999")
+Approved.
 
-Up to 1200 seconds. I think the default timeout was 600?
-
-And it is not that unusual to set the timeout to 0 or a very large number in nixpkgs.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

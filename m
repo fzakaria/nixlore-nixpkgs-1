@@ -1,73 +1,45 @@
-From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hugo: 0.145.0 -> 0.146.1
-Date: Thu, 10 Apr 2025 19:52:21 +0000
-Message-ID: <397795.patch.d4dac7d86505@nixpkgs.nixlore.dev>
-In-Reply-To: <397795@nixpkgs.nixlore.dev>
-References: <397795@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] rtfm: 0.6.1 -> 0.6.2
+Date: Thu, 10 Apr 2025 19:52:34 +0000
+Message-ID: <397796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397795/commits/d4dac7d86505acd5c0f9c3a17fe8e406a086efd1
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397796
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/gohugoio/hugo/releases/tag/v0.146.0
-https://github.com/gohugoio/hugo/releases/tag/v0.146.1
-https://github.com/gohugoio/hugo/compare/v0.145.0...v0.146.1
+## Things done
 
-Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/hu/hugo/package.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
-index 71cb9daf25f1..c1493553c3f8 100644
---- a/pkgs/by-name/hu/hugo/package.nix
-+++ b/pkgs/by-name/hu/hugo/package.nix
-@@ -9,18 +9,18 @@
-   nix-update-script,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "hugo";
--  version = "0.145.0";
-+  version = "0.146.1";
- 
-   src = fetchFromGitHub {
-     owner = "gohugoio";
-     repo = "hugo";
--    tag = "v${version}";
--    hash = "sha256-5SV6VzNWGnFQBD0fBugS5kKXECvV1ZE7sk7SwJCMbqY=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-WZJdojnjQCzmpZjM8Cjh9iAP+Qtcq+XAY4sRGdua0t4=";
-   };
- 
--  vendorHash = "sha256-aynhBko6ecYyyMG9XO5315kLerWDFZ6V8LQ/WIkvC70=";
-+  vendorHash = "sha256-LSNy65sIuq/zK3swdUvxGwbo/3ulq+JP5ur7M7aTdAs=";
- 
-   checkFlags =
-     let
-@@ -69,13 +69,13 @@ buildGoModule rec {
-     versionCheckHook
-   ];
-   doInstallCheck = true;
--  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-+  versionCheckProgram = "${placeholder "out"}/bin/hugo";
-   versionCheckProgramArg = "version";
- 
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
--    changelog = "https://github.com/gohugoio/hugo/releases/tag/v${version}";
-+    changelog = "https://github.com/gohugoio/hugo/releases/tag/v${finalAttrs.version}";
-     description = "Fast and modern static website engine";
-     homepage = "https://gohugo.io";
-     license = lib.licenses.asl20;
-@@ -88,4 +88,4 @@ buildGoModule rec {
-       federicoschonborn
-     ];
-   };
--}
-+})
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397796
+base-commit: d19cf9dfc633816a437204555afeb9e722386b76

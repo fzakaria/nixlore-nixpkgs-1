@@ -1,43 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "lluchs" <lluchs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diesel-cli: 2.2.8 -> 2.2.9
-Date: Thu, 10 Apr 2025 15:22:17 +0000
-Message-ID: <397706.patch.59917eee8f90@nixpkgs.nixlore.dev>
-In-Reply-To: <397706@nixpkgs.nixlore.dev>
-References: <397706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] canon-cups-ufr2: Fix gcc rpath for libstdc++
+Date: Thu, 10 Apr 2025 15:23:07 +0000
+Message-ID: <397705.c2794222186@nixpkgs.nixlore.dev>
+In-Reply-To: <397705@nixpkgs.nixlore.dev>
+References: <397705@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397706/commits/59917eee8f90dd371e9f797f678a7c0d2a7e0e86
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397705#issuecomment-2794222186
+X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit b8fc49614bd94e28ba14e9f528b4ec8987a4c6f1)
----
- pkgs/by-name/di/diesel-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/di/diesel-cli/package.nix b/pkgs/by-name/di/diesel-cli/package.nix
-index c6349b7a502e..d65b3cc812f1 100644
---- a/pkgs/by-name/di/diesel-cli/package.nix
-+++ b/pkgs/by-name/di/diesel-cli/package.nix
-@@ -27,16 +27,16 @@ assert lib.assertMsg (lib.elem true [
- 
- rustPlatform.buildRustPackage rec {
-   pname = "diesel-cli";
--  version = "2.2.8";
-+  version = "2.2.9";
- 
-   src = fetchCrate {
-     inherit version;
-     crateName = "diesel_cli";
--    hash = "sha256-+h5gLhbFxVnEHsFZqkkQe6rUiiZy6oYcF2mnb44VHDU=";
-+    hash = "sha256-rMNCNvc4kLJxgiNqvGk3lTFTguqYnjo9H5ZplC+Wii4=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-vCdxtrhyIhy3VuLWl7XYysCFecHReHWhAs/BRaBTbrk=";
-+  cargoHash = "sha256-2y2fODciv4NcvvHx1y0NZ6w8DM0QNHUGYSfPz5vVxmY=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+@anna328p please have a look whether that fixes printing for you. I don't run unstable on my print server.

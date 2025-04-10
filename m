@@ -1,10 +1,12 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] keypunch: 5.1 -> 6.3
-Date: Thu, 10 Apr 2025 16:39:11 +0000
-Message-ID: <397731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] keypunch: 5.1 -> 6.3
+Date: Thu, 10 Apr 2025 16:39:12 +0000
+Message-ID: <397731.patch.3c0d340920f8@nixpkgs.nixlore.dev>
+In-Reply-To: <397731@nixpkgs.nixlore.dev>
+References: <397731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397731/commits/3c0d340920f8ca876191957ed327021bdc5bc8b7
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,39 +15,41 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/bragefuglseth/keypunch/compare/v5.1...v6.3
 
 Changelog: https://github.com/bragefuglseth/keypunch/releases/tag/v6.3
-
-~~Waiting on https://github.com/NixOS/nixpkgs/pull/386514~~
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ke/keypunch/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397731
-base-commit: b6ba3caa1bf83f467161dbd0f161055bfc0a40cb
+diff --git a/pkgs/by-name/ke/keypunch/package.nix b/pkgs/by-name/ke/keypunch/package.nix
+index 2b03816e0d01..ed15ad19fccb 100644
+--- a/pkgs/by-name/ke/keypunch/package.nix
++++ b/pkgs/by-name/ke/keypunch/package.nix
+@@ -19,18 +19,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "keypunch";
+-  version = "5.1";
++  version = "6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "bragefuglseth";
+     repo = "keypunch";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-C0WD8vBPlKvCJHVJHSfEbMIxNARoRrCn7PNebJ0rkoI=";
++    hash = "sha256-NjPC7WbzOk0tDjM8la+TKGy+U2NNT2kwcrSkaG7TylQ=";
+   };
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-SQ1BI9BuUfUvafsBnC1P5YQ8qVAaer6ywuRQkfS/V1w=";
++    hash = "sha256-gQg6CCb5OzK2fLWMtkRTv1hK642IezRN+5qLMGVV6s8=";
+   };
+ 
+   strictDeps = true;
+@@ -61,6 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Practice your typing skills";
+     homepage = "https://github.com/bragefuglseth/keypunch";
++    changelog = "https://github.com/bragefuglseth/keypunch/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.gpl3Plus;
+     mainProgram = "keypunch";
+     maintainers = with lib.maintainers; [

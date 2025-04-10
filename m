@@ -1,99 +1,201 @@
-From: "js6pak" <me@6pak.dev>
+From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dotnet-sdk-setup-hook: add nuget.org as a package source when there is no <clear/>
-Date: Thu, 10 Apr 2025 13:47:23 +0000
-Message-ID: <397677.patch.a4b5e397805b@nixpkgs.nixlore.dev>
-In-Reply-To: <397677@nixpkgs.nixlore.dev>
-References: <397677@nixpkgs.nixlore.dev>
+Subject: Build failure: python3Packages.watchfiles
+Date: Thu, 10 Apr 2025 13:48:45 +0000
+Message-ID: <397678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397677/commits/a4b5e397805b1b07b5a26a420bfb9d19a124edd1
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397678
+X-GitHub-Login: Pleune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 86b2ae1989c719a750bcf58c40a8bd04b1dfe815)
----
- pkgs/by-name/ps/ps3-disc-dumper/package.nix          |  6 ------
- pkgs/by-name/re/recyclarr/package.nix                | 12 ------------
- .../compilers/dotnet/dotnet-sdk-setup-hook.sh        |  7 +++++++
- 3 files changed, 7 insertions(+), 18 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ps/ps3-disc-dumper/package.nix b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-index c3c948dcab86..5bac11b6f5c4 100644
---- a/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-+++ b/pkgs/by-name/ps/ps3-disc-dumper/package.nix
-@@ -28,12 +28,6 @@ buildDotnetModule rec {
-       --replace-fail 'net6.0' 'net9.0'
-   '';
- 
--  preConfigureNuGet = ''
--    # This should really be in the upstream nuget.config
--    dotnet nuget add source https://api.nuget.org/v3/index.json \
--      -n nuget.org --configfile nuget.config
--  '';
--
-   runtimeDeps = [
-     zlib
-     openssl
-diff --git a/pkgs/by-name/re/recyclarr/package.nix b/pkgs/by-name/re/recyclarr/package.nix
-index 9e9cdb26ccd9..f218768b40b3 100644
---- a/pkgs/by-name/re/recyclarr/package.nix
-+++ b/pkgs/by-name/re/recyclarr/package.nix
-@@ -1,22 +1,12 @@
- {
-   lib,
-   openssl,
--  writeText,
-   git,
-   buildDotnetModule,
-   dotnetCorePackages,
-   fetchFromGitHub,
-   testers,
- }:
--let
--  nuget-config = writeText "nuget.config" ''
--    <configuration>
--      <packageSources>
--        <add key="nuget.org" value="https://api.nuget.org/v3/index.json" />
--      </packageSources>
--    </configuration>
--  '';
--in
- buildDotnetModule (finalAttrs: {
-   pname = "recyclarr";
-   version = "7.2.4";
-@@ -42,8 +32,6 @@ buildDotnetModule (finalAttrs: {
- 
-   enableParallelBuilding = false;
- 
--  dotnetRestoreFlags = [ "--configfile=${nuget-config}" ];
--
-   doCheck = false;
- 
-   dotnet-sdk = dotnetCorePackages.sdk_8_0;
-diff --git a/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh b/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
-index 76f8734d4e12..fc4a5ba9f315 100644
---- a/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
-+++ b/pkgs/development/compilers/dotnet/dotnet-sdk-setup-hook.sh
-@@ -85,6 +85,7 @@ configureNuget() {
-     rootConfig=$(find . -maxdepth 1 -iname nuget.config -print -quit)
-     if [[ -z $rootConfig ]]; then
-         dotnet new nugetconfig
-+        rootConfig=nuget.config
-     fi
- 
-     (
-@@ -100,6 +101,12 @@ configureNuget() {
-             -i /configuration/packageSources/__new -t attr -n value -v "$nugetSource"
-             -r /configuration/packageSources/__new -v add)
- 
-+        if [[ -n ${keepNugetConfig-} ]] &&
-+            ! @xmlstarlet@/bin/xmlstarlet select -t -i "/configuration/packageSources/clear" -nl "$rootConfig" &&
-+            ! @xmlstarlet@/bin/xmlstarlet select -t -i "/configuration/packageSources/add[@value='https://api.nuget.org/v3/index.json' or @key='nuget.org']" -nl "$rootConfig"; then
-+            dotnet nuget add source https://api.nuget.org/v3/index.json --name nuget.org --configfile "$rootConfig"
-+        fi
-+
-         if [[ -z ${keepNugetConfig-} ]]; then
-             xmlConfigArgs+=(-d '//configuration/*')
-             xmlRootConfigArgs+=("${xmlSourceConfigArgs[@]}")
+- Unstable (25.05)
+
+### Steps to reproduce
+
+Simply build python3Packages.watchfiles
+
+### Can Hydra reproduce this build failure?
+
+No, Hydra cannot reproduce this build failure.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+```console
+============================= test session starts ==============================
+platform linux -- Python 3.12.9, pytest-8.3.5, pluggy-1.5.0
+rootdir: /build/source
+configfile: pyproject.toml
+testpaths: tests
+plugins: mock-3.14.0, timeout-2.3.1, anyio-4.8.0
+timeout: 10.0s
+timeout method: signal
+timeout func_only: False
+collecting ... ^Mcollected 155 items / 1 deselected / 154 selected
+
+tests/test_cli.py .......................                                [ 14%]
+tests/test_docs.py .........s                                            [ 21%]
+tests/test_filters.py ..................                                 [ 33%]
+tests/test_force_polling.py F..........................                  [ 50%]
+tests/test_run_process.py ..s.....................                       [ 66%]
+tests/test_rust_notify.py ....................................           [ 89%]
+tests/test_watch.py ...F...........s                                     [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_watch_polling_not_env __________________________
+
+self = <MagicMock name='RustNotify' id='140737311295728'>
+args = (['.'], False, False, 300, True, False), kwargs = {}
+expected = call(['.'], False, False, 300, True, False)
+actual = call(['.'], False, True, 300, True, False)
+_error_message = <function NonCallableMock.assert_called_with.<locals>._error_message at 0x7ffff57de700>
+cause = None
+
+    def assert_called_with(self, /, *args, **kwargs):
+        """assert that the last call was made with the specified arguments.
+
+        Raises an AssertionError if the args and keyword args passed in are
+        different to the last call to the mock."""
+        if self.call_args is None:
+            expected = self._format_mock_call_signature(args, kwargs)
+            actual = 'not called.'
+            error_message = ('expected call not found.\nExpected: %s\n  Actual: %s'
+                    % (expected, actual))
+            raise AssertionError(error_message)
+
+        def _error_message():
+            msg = self._format_mock_failure_message(args, kwargs)
+            return msg
+        expected = self._call_matcher(_Call((args, kwargs), two=True))
+        actual = self._call_matcher(self.call_args)
+        if actual != expected:
+            cause = expected if isinstance(expected, Exception) else None
+>           raise AssertionError(_error_message()) from cause
+E           AssertionError: expected call not found.
+E           Expected: RustNotify(['.'], False, False, 300, True, False)
+E             Actual: RustNotify(['.'], False, True, 300, True, False)
+
+/nix/store/f2krmq3iv5nibcvn4rw7nrnrciqprdkh-python3-3.12.9/lib/python3.12/unittest/mock.py:949: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+self = <MagicMock name='RustNotify' id='140737311295728'>
+args = (['.'], False, False, 300, True, False), kwargs = {}
+
+    def assert_called_once_with(self, /, *args, **kwargs):
+        """assert that the mock was called exactly once and that that call was
+        with the specified arguments."""
+        if not self.call_count == 1:
+            msg = ("Expected '%s' to be called once. Called %s times.%s"
+                   % (self._mock_name or 'mock',
+                      self.call_count,
+                      self._calls_repr()))
+            raise AssertionError(msg)
+>       return self.assert_called_with(*args, **kwargs)
+E       AssertionError: expected call not found.
+E       Expected: RustNotify(['.'], False, False, 300, True, False)
+E         Actual: RustNotify(['.'], False, True, 300, True, False)
+E
+E       pytest introspection follows:
+E
+E       Args:
+E       assert (['.'], False..., True, False) == (['.'], False..., True, False)
+E
+E         At index 2 diff: True != False
+E         Use -v to get more diff
+
+/nix/store/f2krmq3iv5nibcvn4rw7nrnrciqprdkh-python3-3.12.9/lib/python3.12/unittest/mock.py:961: AssertionError
+
+During handling of the above exception, another exception occurred:
+
+mocker = <pytest_mock.plugin.MockerFixture object at 0x7ffff5727bf0>
+
+    def test_watch_polling_not_env(mocker):
+        m = mocker.patch('watchfiles.main.RustNotify', return_value=MockRustNotify())
+
+        for _ in watch('.'):
+            pass
+
+>       m.assert_called_once_with(['.'], False, False, 300, True, False)
+E       AssertionError: expected call not found.
+E       Expected: RustNotify(['.'], False, False, 300, True, False)
+E         Actual: RustNotify(['.'], False, True, 300, True, False)
+E
+E       pytest introspection follows:
+E
+E       Args:
+E       assert (['.'], False..., True, False) == (['.'], False..., True, False)
+E
+E         At index 2 diff: True != False
+E         Use -v to get more diff
+
+tests/test_force_polling.py:32: AssertionError
+____________________________ test_await_stop_event _____________________________
+
+tmp_path = PosixPath('/build/pytest-of-nixbld/pytest-0/test_await_stop_event0')
+write_soon = <function write_soon.<locals>.start at 0x7ffff52fe340>
+
+    @pytest.mark.filterwarnings('ignore::DeprecationWarning')
+    async def test_await_stop_event(tmp_path: Path, write_soon):
+        sleep(0.05)
+        write_soon(tmp_path / 'foo.txt')
+        stop_event = anyio.Event()
+        async for changes in awatch(tmp_path, debounce=50, step=10, watch_filter=None, stop_event=stop_event):
+>           assert changes == {(Change.added, str(tmp_path / 'foo.txt'))}
+E           AssertionError: assert {(<Change.add...stop_event0')} == {(<Change.add...nt0/foo.txt')}
+E
+E             Extra items in the left set:
+E             (<Change.modified: 2>, '/build/pytest-of-nixbld/pytest-0/test_await_stop_event0')
+E             Use -v to get more diff
+
+tests/test_watch.py:58: AssertionError
+------------------------------ Captured log call -------------------------------
+watchfiles.main INFO: 2 changes detected
+=========================== short test summary info ============================
+FAILED tests/test_force_polling.py::test_watch_polling_not_env - AssertionError: expected call not found.
+FAILED tests/test_watch.py::test_await_stop_event - AssertionError: assert {(<Change.add...stop_event0')} == {(<Change.add...nt...
+============ 2 failed, 149 passed, 3 skipped, 1 deselected in 3.81s ============
+lines 204-254/254 (END)
+```
+### Additional context
+
+Still doing some investigating here, but I am running this build on nix on WSL2, so perhaps that is relevant.
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.167.4-microsoft-standard-WSL2, NixOS, 25.05 (Warbler), 25.05.20250129.9d3ae80`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.25.5`
+ - channels(root): `""`
+ - nixpkgs: `/etc/nix/inputs/nixpkgs`
+
+### Notify maintainers
+
+@fabaff
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/397678

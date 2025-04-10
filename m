@@ -1,20 +1,41 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] pcloud: use patchelfUnstable
-Date: Thu, 10 Apr 2025 17:17:03 +0000
-Message-ID: <397744@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pcloud: use patchelfUnstable
+Date: Thu, 10 Apr 2025 17:17:04 +0000
+Message-ID: <397744.patch.c79af6cb6d2c@nixpkgs.nixlore.dev>
+In-Reply-To: <397744@nixpkgs.nixlore.dev>
+References: <397744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397744
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397744/commits/c79af6cb6d2c396c39df58d1209aa402b3dbb2a4
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #373480.
+Closes https://github.com/NixOS/nixpkgs/issues/226339
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 6541a909098f62c158aacdeb599425eeaa293c18)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/397744
-base-commit: f9ebe33a928b5d529c895202263a5ce46bdf12f7
+ pkgs/by-name/pc/pcloud/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/pc/pcloud/package.nix b/pkgs/by-name/pc/pcloud/package.nix
+index c075971d15dc..1d55f39fc3fc 100644
+--- a/pkgs/by-name/pc/pcloud/package.nix
++++ b/pkgs/by-name/pc/pcloud/package.nix
+@@ -18,6 +18,7 @@
+   # Build dependencies
+   appimageTools,
+   autoPatchelfHook,
++  patchelfUnstable,
+   fetchzip,
+   lib,
+   stdenv,
+@@ -63,6 +64,7 @@ stdenv.mkDerivation {
+ 
+   nativeBuildInputs = [
+     autoPatchelfHook
++    patchelfUnstable
+   ];
+ 
+   buildInputs = [

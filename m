@@ -1,73 +1,43 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "alerque" <alerque@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.plotly: 5.24.1 -> 6.0.1
-Date: Thu, 10 Apr 2025 22:15:03 +0000
-Message-ID: <397787.c2795282917@nixpkgs.nixlore.dev>
-In-Reply-To: <397787@nixpkgs.nixlore.dev>
-References: <397787@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_sile:_0.15.11_=E2=86=92_0.15.12?=
+Date: Thu, 10 Apr 2025 22:15:06 +0000
+Message-ID: <397821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397787#issuecomment-2795282917
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397821
+X-GitHub-Login: alerque
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should probably target staging given the number of dependents?
+Sadly v0.15.11 had the logic inverted on a deprecation notice, which spammed the console with obnoxious and wrong warnings.
+
+- Upstream release: https://github.com/sile-typesetter/sile/releases/tag/v0.15.12
+- Upstream checklist: https://github.com/sile-typesetter/sile/issues/2266
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-
-Numpy is seemingly not a propagated input:
-```
->>> import plotly.express as px
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/__init__.py", line 10, in <module>
-    raise ImportError(
-ImportError: Plotly Express requires numpy to be installed. You can install numpy using pip with:
-
-$ pip install numpy
-
-Or install Plotly Express and its dependencies directly with:
-
-$ pip install "plotly[express]"
-
-You can also use Plotly Graph Objects to create a large number of charts without installing
-numpy. See examples here: https://plotly.com/python/graph-objects/
-```
----
-
-Also pandas:
-```
-❯ python
-Python 3.12.9 (main, Feb  4 2025, 14:38:38) [GCC 14.2.1 20241116] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> import plotly.express as px
->>> fig = px.scatter(x=[0, 1, 2, 3, 4], y=[0, 1, 4, 9, 16])
-Traceback (most recent call last):
-  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_core.py", line 1182, in to_named_series
-    import pandas as pd
-ModuleNotFoundError: No module named 'pandas'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "<stdin>", line 1, in <module>
-  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_chart_types.py", line 69, in scatter
-    return make_figure(args=locals(), constructor=go.Scatter)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_core.py", line 2479, in make_figure
-    args = build_dataframe(args, constructor)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_core.py", line 1727, in build_dataframe
-    df_output, wide_id_vars = process_args_into_dataframe(
-                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_core.py", line 1380, in process_args_into_dataframe
-    df_output[str(col_name)] = to_named_series(
-                               ^^^^^^^^^^^^^^^^
-  File "/nix/store/mp69lphv7g6hbrz92zp1y3k6ilxwd809-python3.12-plotly-6.0.1/lib/python3.12/site-packages/plotly/express/_core.py", line 1187, in to_named_series
-    raise NotImplementedError(msg)
-NotImplementedError: Pandas installation is required if no dataframe is provided.
-```
----
-
-Other than those issues, this seems to work correctly.
+GitHub: https://github.com/NixOS/nixpkgs/pull/397821
+base-commit: 6c2e7236fcad8bdfc184c9e86ecc6cfe89eee90c

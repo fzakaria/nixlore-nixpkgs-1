@@ -1,8 +1,8 @@
 From: "TheRobot2105" <TheRobot2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Package request: vscode-extensions.huacnlee.autocorrect
-Date: Wed, 09 Apr 2025 18:37:40 +0000
-Message-ID: <272611.reopened.1744223860@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 06:06:57 +0000
+Message-ID: <272611.closed.1744265217@nixpkgs.nixlore.dev>
 In-Reply-To: <272611@nixpkgs.nixlore.dev>
 References: <272611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Closed.

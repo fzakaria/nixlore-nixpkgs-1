@@ -1,17 +1,29 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pythonPackages.bezier: init at 2024.6.20
-Date: Thu, 10 Apr 2025 15:14:57 +0000
-Message-ID: <396039.r2757243250@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 15:21:24 +0000
+Message-ID: <396039.c2794214380@nixpkgs.nixlore.dev>
 In-Reply-To: <396039@nixpkgs.nixlore.dev>
 References: <396039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396039#pullrequestreview-2757243250
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396039#issuecomment-2794214380
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396039`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.bezier
+- python312Packages.bezier.dist
+- python313Packages.bezier
+- python313Packages.bezier.dist

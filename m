@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "silvanshade" <silvanshade@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.garth: 0.5.3 -> 0.5.4
-Date: Thu, 10 Apr 2025 18:52:41 +0000
-Message-ID: <397776.patch.25bcf6f1324e@nixpkgs.nixlore.dev>
-In-Reply-To: <397776@nixpkgs.nixlore.dev>
-References: <397776@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libblake3: 1.8.0 -> 1.8.1
+Date: Thu, 10 Apr 2025 18:54:16 +0000
+Message-ID: <397773.r2758010955@nixpkgs.nixlore.dev>
+In-Reply-To: <397773@nixpkgs.nixlore.dev>
+References: <397773@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397776/commits/25bcf6f1324ed28c4a8b483db4772757a2dd856e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397773#pullrequestreview-2758010955
+X-GitHub-Login: silvanshade
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/garth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Changes requested.
 
-diff --git a/pkgs/development/python-modules/garth/default.nix b/pkgs/development/python-modules/garth/default.nix
-index 92fdef89b655..b7c53ca4b108 100644
---- a/pkgs/development/python-modules/garth/default.nix
-+++ b/pkgs/development/python-modules/garth/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "garth";
--  version = "0.5.3";
-+  version = "0.5.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-cyqXCkfkpd71VqguZFOA4bO/dOkKBZkEzJ6BVLCBWFA=";
-+    hash = "sha256-Uv8kdEBPCO0W50zPzdFAgot6H/FURbhR8f1rWjGTJ9I=";
-   };
- 
-   pythonRelaxDeps = [ "requests-oauthlib" ];
+Version `1.8.1` has an issue when building with TBB due to a malformed CFLAG from pkg-config.
+
+The issue was fixed in https://github.com/BLAKE3-team/BLAKE3/pull/463 but is not yet in release.
+
+I think we should wait for that and for that and the following issues to be resolved:
+
+- https://github.com/BLAKE3-team/BLAKE3/pull/464
+- https://github.com/BLAKE3-team/BLAKE3/pull/468 (allows MinGW cross-compiles to build with TBB)

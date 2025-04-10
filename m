@@ -1,15 +1,23 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-expand: 1.0.104 -> 1.0.106
-Date: Thu, 10 Apr 2025 08:57:41 +0000
-Message-ID: <396781.c2792050432@nixpkgs.nixlore.dev>
-In-Reply-To: <396781@nixpkgs.nixlore.dev>
-References: <396781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icestudio: 0-unstable-2024-11-18 -> 0.12-unstable-2025-03-08
+Date: Thu, 10 Apr 2025 08:59:22 +0000
+Message-ID: <396950.rc2036866619@nixpkgs.nixlore.dev>
+In-Reply-To: <396950.rc2033952596@nixpkgs.nixlore.dev>
+References: <396950@nixpkgs.nixlore.dev> <396950.rc2033952596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396781#issuecomment-2792050432
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396950#discussion_r2036866619
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/ic/icestudio/package.nix b/pkgs/by-name/ic/icestudio/package.nix
+> @@ -118,7 +119,7 @@ buildNpmPackage rec {
+>          rcoeurjoly
+>          amerino
+>        ]
+> -      ++ [ lib.teams.ngi ];
+> +      ++ lib.teams.ngi.members;
+
+If my assumptions were correct, a rebase after the merge of #397619 should fix CI.

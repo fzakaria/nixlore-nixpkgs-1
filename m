@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.jaxopt: 0.8.3 -> 0.8.4
-Date: Thu, 10 Apr 2025 20:01:22 +0000
-Message-ID: <397777.c2795033152@nixpkgs.nixlore.dev>
-In-Reply-To: <397777@nixpkgs.nixlore.dev>
-References: <397777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.145.0 -> 0.146.1
+Date: Thu, 10 Apr 2025 20:02:49 +0000
+Message-ID: <397795.c2795035905@nixpkgs.nixlore.dev>
+In-Reply-To: <397795@nixpkgs.nixlore.dev>
+References: <397795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397777#issuecomment-2795033152
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397795#issuecomment-2795035905
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,61 +16,13 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 397777`
+Command: `nixpkgs-review`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
+- hugo
 
----
-### `aarch64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.brax
-- python312Packages.brax.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 2 packages marked as broken and skipped:
-
-- python312Packages.brax
-- python312Packages.brax.dist
-
-  :white_check_mark: 10 packages built:
-
-- python312Packages.bambi
-- python312Packages.bambi.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
-- python313Packages.blackjax
-- python313Packages.blackjax.dist
-- python313Packages.jaxopt
-- python313Packages.jaxopt.dist
+</details

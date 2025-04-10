@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.clarifai-grpc: 11.2.6 -> 11.3.1
-Date: Thu, 10 Apr 2025 21:41:51 +0000
-Message-ID: <397728.r2758488526@nixpkgs.nixlore.dev>
+Date: Thu, 10 Apr 2025 21:41:56 +0000
+Message-ID: <397728.merged.1744321316@nixpkgs.nixlore.dev>
 In-Reply-To: <397728@nixpkgs.nixlore.dev>
 References: <397728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397728#pullrequestreview-2758488526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397728
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 34934cab025e51ec6bee01cb3783423037892e4f.

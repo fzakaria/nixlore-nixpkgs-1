@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] chatbox: init at 1.11.3
-Date: Sun, 06 Apr 2025 08:24:35 +0000
-Message-ID: <360718.merged.1743927875@nixpkgs.nixlore.dev>
-In-Reply-To: <360718@nixpkgs.nixlore.dev>
-References: <360718@nixpkgs.nixlore.dev>
+Subject: Re: Package request: yazi plugins
+Date: Thu, 10 Apr 2025 22:48:23 +0000
+Message-ID: <360867.closed.1744325303@nixpkgs.nixlore.dev>
+In-Reply-To: <360867@nixpkgs.nixlore.dev>
+References: <360867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/360718
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/360867
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c3eb3bc7b65d1a4a01fe7eeac593e4799d29ecb.
+Closed.

@@ -1,15 +1,17 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] garnet: 1.0.58 -> 1.0.61
-Date: Thu, 10 Apr 2025 15:53:23 +0000
-Message-ID: <396932.merged.1744300403@nixpkgs.nixlore.dev>
-In-Reply-To: <396932@nixpkgs.nixlore.dev>
-References: <396932@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: 2025.2.0 -> 2025.3.0
+Date: Thu, 10 Apr 2025 16:25:47 +0000
+Message-ID: <396880.r2757479164@nixpkgs.nixlore.dev>
+In-Reply-To: <396880@nixpkgs.nixlore.dev>
+References: <396880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396932
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396880#pullrequestreview-2757479164
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as ee44aada2704d2c52118526b63230e3dc064b2f5.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

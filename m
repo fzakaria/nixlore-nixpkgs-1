@@ -1,318 +1,105 @@
-From: "WeetHet" <WeetHet@users.noreply.github.com>
+From: "kuflierl" <kuflierl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python3Packages.plotly: 5.24.1 -> 6.0.1
-Date: Thu, 10 Apr 2025 22:14:03 +0000
-Message-ID: <397787.c2795280435@nixpkgs.nixlore.dev>
-In-Reply-To: <397787@nixpkgs.nixlore.dev>
-References: <397787@nixpkgs.nixlore.dev>
+Subject: fceux: Desktop Entry Broken
+Date: Thu, 10 Apr 2025 22:14:36 +0000
+Message-ID: <397820@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397787#issuecomment-2795280435
-X-GitHub-Login: WeetHet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397820
+X-GitHub-Login: kuflierl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A bunch of packages broke after this update, so I'm gonna try and address the fallout now:
+### Nixpkgs version
 
-## `nixpkgs-review` result
+- Unstable (25.05)
+- Latest (24.11)
+- master
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+### Describe the bug
 
-Command: `nixpkgs-review pr 397787`
+The desktop entry `share/applications/fceux.desktop` for the fceux package is built with FHS paths and not nix paths.
+This means that all application lauchers can not correctly run Fceux.
+
+here is the affected Desktop file:
+```ini
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Fceux
+GenericName=NES/Famicom emulator
+NoDisplay=false
+Comment=Emulate NES ROMs
+Exec=/usr/bin/fceux %f
+Icon=/usr/share/pixmaps/fceux1.png
+Terminal=false
+MimeType=application/x-nes-rom
+Categories=Game;Emulator;
+Encoding=UTF-8
+Actions=Fullscreen;DefaultConfig;
+[Desktop Action Fullscreen]
+Name=Open in Fullscreen
+Exec=fceux -f 1
+OnlyShowIn=Unity
+[Desktop Action DefaultConfig]
+Name=Start With the Default Configuration
+Exec=fceux --no-config 1
+OnlyShowIn=Unity
+```
+
+### Steps to reproduce
+
+Install Fceux in any fashion you want and try to run it trough a graphical launcher.
+
+### Expected behaviour
+
+The Application executing
+
+### Screenshots
+
+![Image](https://github.com/user-attachments/assets/96d41361-0029-482a-b653-258b26f3ec5f)
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.85, NixOS, 24.11 (Vicuna), 24.11.20250329.c570c1f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.24.13`
+ - channels(root): `"nixos-24.11"`
+ - nixpkgs: `/nix/store/hc0s89bfk3j52scsq7vs7j7bx73ppp6b-source`
+
+### Notify maintainers
+
+@sbruder 
 
 ---
-### `aarch64-darwin`
 
-  :fast_forward: 26 packages marked as broken and skipped:
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
 
-- private-gpt
-- private-gpt.dist
-- python312Packages.catboost
-- python312Packages.catboost.dist
-- python312Packages.lida
-- python312Packages.lida.dist
-- python312Packages.llama-index-vector-stores-postgres
-- python312Packages.llama-index-vector-stores-postgres.dist
-- python312Packages.orange3
-- python312Packages.orange3.dist
-- python312Packages.private-gpt
-- python312Packages.private-gpt.dist
-- python312Packages.skytemple-dtef
-- python312Packages.skytemple-dtef.dist
-- python312Packages.skytemple-files
-- python312Packages.skytemple-files.dist
-- python313Packages.catboost
-- python313Packages.catboost.dist
-- python313Packages.lida
-- python313Packages.lida.dist
-- python313Packages.orange3
-- python313Packages.orange3.dist
-- python313Packages.skytemple-dtef
-- python313Packages.skytemple-dtef.dist
-- python313Packages.skytemple-files
-- python313Packages.skytemple-files.dist
 
-  :x: 26 packages failed to build:
+### I assert that this issue is relevant for Nixpkgs
 
-- das
-- das.dist
-- python312Packages.chart-studio
-- python312Packages.chart-studio.dist
-- python312Packages.compressai
-- python312Packages.compressai.dist
-- python312Packages.kmapper
-- python312Packages.kmapper.dist
-- python312Packages.niaarm
-- python312Packages.niaarm.dist
-- python312Packages.pymatgen
-- python312Packages.pymatgen.dist
-- python312Packages.scikit-tda
-- python312Packages.scikit-tda.dist
-- python312Packages.sumo
-- python312Packages.sumo.dist
-- python313Packages.chart-studio
-- python313Packages.chart-studio.dist
-- python313Packages.compressai
-- python313Packages.compressai.dist
-- python313Packages.kmapper
-- python313Packages.kmapper.dist
-- python313Packages.niaarm
-- python313Packages.niaarm.dist
-- python313Packages.scikit-tda
-- python313Packages.scikit-tda.dist
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
-  :white_check_mark: 233 packages built:
+### Is this issue important to you?
 
-- aider-chat-full
-- aider-chat-full.dist
-- aider-chat-with-help
-- aider-chat-with-help.dist
-- apkleaks
-- apkleaks.dist
-- beets
-- beets-unstable
-- beets-unstable.dist
-- beets-unstable.doc
-- beets-unstable.man
-- beets.dist
-- beets.doc
-- beets.man
-- checkov
-- checkov.dist
-- cve-bin-tool
-- cve-bin-tool.dist
-- deeptools
-- deeptools.dist
-- flattenReferencesGraph
-- flattenReferencesGraph.dist
-- jadx
-- multiqc
-- multiqc.dist
-- pianotrans
-- pianotrans.dist
-- prowler
-- prowler.dist
-- python312Packages.atopile
-- python312Packages.atopile.dist
-- python312Packages.ax-platform
-- python312Packages.ax-platform.dist
-- python312Packages.dalle-mini
-- python312Packages.dalle-mini.dist
-- python312Packages.dash
-- python312Packages.dash-bootstrap-components
-- python312Packages.dash-bootstrap-components.dist
-- python312Packages.dash-bootstrap-templates
-- python312Packages.dash-bootstrap-templates.dist
-- python312Packages.dash.dist
-- python312Packages.energyflow
-- python312Packages.energyflow.dist
-- python312Packages.experiment-utilities
-- python312Packages.experiment-utilities.dist
-- python312Packages.explorerscript
-- python312Packages.explorerscript.dist
-- python312Packages.fastai
-- python312Packages.fastai.dist
-- python312Packages.hvplot
-- python312Packages.hvplot.dist
-- python312Packages.igraph
-- python312Packages.igraph.dist
-- python312Packages.intake
-- python312Packages.intake.dist
-- python312Packages.k-diffusion
-- python312Packages.k-diffusion.dist
-- python312Packages.leidenalg
-- python312Packages.leidenalg.dist
-- python312Packages.librosa
-- python312Packages.librosa.dist
-- python312Packages.llama-index
-- python312Packages.llama-index-agent-openai
-- python312Packages.llama-index-agent-openai.dist
-- python312Packages.llama-index-cli
-- python312Packages.llama-index-cli.dist
-- python312Packages.llama-index-core
-- python312Packages.llama-index-core.dist
-- python312Packages.llama-index-embeddings-gemini
-- python312Packages.llama-index-embeddings-gemini.dist
-- python312Packages.llama-index-embeddings-google
-- python312Packages.llama-index-embeddings-google.dist
-- python312Packages.llama-index-embeddings-huggingface
-- python312Packages.llama-index-embeddings-huggingface.dist
-- python312Packages.llama-index-embeddings-ollama
-- python312Packages.llama-index-embeddings-ollama.dist
-- python312Packages.llama-index-embeddings-openai
-- python312Packages.llama-index-embeddings-openai.dist
-- python312Packages.llama-index-graph-stores-nebula
-- python312Packages.llama-index-graph-stores-nebula.dist
-- python312Packages.llama-index-graph-stores-neo4j
-- python312Packages.llama-index-graph-stores-neo4j.dist
-- python312Packages.llama-index-graph-stores-neptune
-- python312Packages.llama-index-graph-stores-neptune.dist
-- python312Packages.llama-index-indices-managed-llama-cloud
-- python312Packages.llama-index-indices-managed-llama-cloud.dist
-- python312Packages.llama-index-legacy
-- python312Packages.llama-index-legacy.dist
-- python312Packages.llama-index-llms-ollama
-- python312Packages.llama-index-llms-ollama.dist
-- python312Packages.llama-index-llms-openai
-- python312Packages.llama-index-llms-openai-like
-- python312Packages.llama-index-llms-openai-like.dist
-- python312Packages.llama-index-llms-openai.dist
-- python312Packages.llama-index-multi-modal-llms-openai
-- python312Packages.llama-index-multi-modal-llms-openai.dist
-- python312Packages.llama-index-program-openai
-- python312Packages.llama-index-program-openai.dist
-- python312Packages.llama-index-question-gen-openai
-- python312Packages.llama-index-question-gen-openai.dist
-- python312Packages.llama-index-readers-database
-- python312Packages.llama-index-readers-database.dist
-- python312Packages.llama-index-readers-file
-- python312Packages.llama-index-readers-file.dist
-- python312Packages.llama-index-readers-json
-- python312Packages.llama-index-readers-json.dist
-- python312Packages.llama-index-readers-llama-parse
-- python312Packages.llama-index-readers-llama-parse.dist
-- python312Packages.llama-index-readers-s3
-- python312Packages.llama-index-readers-s3.dist
-- python312Packages.llama-index-readers-twitter
-- python312Packages.llama-index-readers-twitter.dist
-- python312Packages.llama-index-readers-txtai
-- python312Packages.llama-index-readers-txtai.dist
-- python312Packages.llama-index-readers-weather
-- python312Packages.llama-index-readers-weather.dist
-- python312Packages.llama-index-vector-stores-chroma
-- python312Packages.llama-index-vector-stores-chroma.dist
-- python312Packages.llama-index-vector-stores-google
-- python312Packages.llama-index-vector-stores-google.dist
-- python312Packages.llama-index-vector-stores-qdrant
-- python312Packages.llama-index-vector-stores-qdrant.dist
-- python312Packages.llama-index.dist
-- python312Packages.llama-parse
-- python312Packages.llama-parse.dist
-- python312Packages.neurokit2
-- python312Packages.neurokit2.dist
-- python312Packages.optuna
-- python312Packages.optuna.dist
-- python312Packages.piano-transcription-inference
-- python312Packages.piano-transcription-inference.dist
-- python312Packages.plotly
-- python312Packages.plotly.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pyannote-pipeline
-- python312Packages.pyannote-pipeline.dist
-- python312Packages.reflex
-- python312Packages.reflex-chakra
-- python312Packages.reflex-chakra.dist
-- python312Packages.reflex.dist
-- python312Packages.resampy
-- python312Packages.resampy.dist
-- python312Packages.skrl
-- python312Packages.skrl.dist
-- python312Packages.spacy
-- python312Packages.spacy-curated-transformers
-- python312Packages.spacy-curated-transformers.dist
-- python312Packages.spacy-loggers
-- python312Packages.spacy-loggers.dist
-- python312Packages.spacy-lookups-data
-- python312Packages.spacy-lookups-data.dist
-- python312Packages.spacy-transformers
-- python312Packages.spacy-transformers.dist
-- python312Packages.spacy.dist
-- python312Packages.synergy
-- python312Packages.synergy.dist
-- python312Packages.textacy
-- python312Packages.textacy.dist
-- python312Packages.textnets
-- python312Packages.textnets.dist
-- python312Packages.torch-audiomentations
-- python312Packages.torch-audiomentations.dist
-- python312Packages.torchcrepe
-- python312Packages.torchcrepe.dist
-- python312Packages.torchlibrosa
-- python312Packages.torchlibrosa.dist
-- python312Packages.wandb
-- python312Packages.wandb.dist
-- python313Packages.ax-platform
-- python313Packages.ax-platform.dist
-- python313Packages.dash
-- python313Packages.dash-bootstrap-components
-- python313Packages.dash-bootstrap-components.dist
-- python313Packages.dash-bootstrap-templates
-- python313Packages.dash-bootstrap-templates.dist
-- python313Packages.dash.dist
-- python313Packages.experiment-utilities
-- python313Packages.experiment-utilities.dist
-- python313Packages.explorerscript
-- python313Packages.explorerscript.dist
-- python313Packages.hvplot
-- python313Packages.hvplot.dist
-- python313Packages.igraph
-- python313Packages.igraph.dist
-- python313Packages.intake
-- python313Packages.intake.dist
-- python313Packages.k-diffusion
-- python313Packages.k-diffusion.dist
-- python313Packages.leidenalg
-- python313Packages.leidenalg.dist
-- python313Packages.librosa
-- python313Packages.librosa.dist
-- python313Packages.neurokit2
-- python313Packages.neurokit2.dist
-- python313Packages.optuna
-- python313Packages.optuna.dist
-- python313Packages.piano-transcription-inference
-- python313Packages.piano-transcription-inference.dist
-- python313Packages.plotly
-- python313Packages.plotly.dist
-- python313Packages.pyannote-audio
-- python313Packages.pyannote-audio.dist
-- python313Packages.pyannote-pipeline
-- python313Packages.pyannote-pipeline.dist
-- python313Packages.reflex
-- python313Packages.reflex-chakra
-- python313Packages.reflex-chakra.dist
-- python313Packages.reflex.dist
-- python313Packages.resampy
-- python313Packages.resampy.dist
-- python313Packages.skrl
-- python313Packages.skrl.dist
-- python313Packages.spacy-loggers
-- python313Packages.spacy-loggers.dist
-- python313Packages.synergy
-- python313Packages.synergy.dist
-- python313Packages.torch-audiomentations
-- python313Packages.torch-audiomentations.dist
-- python313Packages.torchcrepe
-- python313Packages.torchcrepe.dist
-- python313Packages.torchlibrosa
-- python313Packages.torchlibrosa.dist
-- python313Packages.wandb
-- python313Packages.wandb.dist
-- quark-engine
-- quark-engine.dist
-- theharvester
-- theharvester.dist
-- tts
-- tts.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/397820

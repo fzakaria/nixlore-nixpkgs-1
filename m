@@ -1,23 +1,34 @@
-From: "anadon" <anadon@users.noreply.github.com>
+From: "qvalentin" <qvalentin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: epson-escpr2: `File "/nix/store/...-cups-progs/lib/cups/filter/epson-escpr-wrapper2" not available: No such file or directory`
-Date: Thu, 10 Apr 2025 18:45:05 +0000
-Message-ID: <394969.c2794830750@nixpkgs.nixlore.dev>
-In-Reply-To: <394969@nixpkgs.nixlore.dev>
-References: <394969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
+Date: Thu, 10 Apr 2025 19:27:08 +0000
+Message-ID: <394621.rc2038154352@nixpkgs.nixlore.dev>
+In-Reply-To: <394621.patch.a97b339de864@nixpkgs.nixlore.dev>
+References: <394621@nixpkgs.nixlore.dev> <394621.patch.a97b339de864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394969#issuecomment-2794830750
-X-GitHub-Login: anadon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#discussion_r2038154352
+X-GitHub-Login: qvalentin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Shawn8901 I'm so sorry for not being prompt on this!  OK, here's what you were asking for.
+> diff --git a/nixos/modules/services/web-apps/spliit.nix b/nixos/modules/services/web-apps/spliit.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +        DATABASE_PASSWORD="$(cat ${cfg.database.passwordFile})"
+> +
+> +        POSTGRES_PRISMA_URL="postgresql://${cfg.database.user}:$DATABASE_PASSWORD@${cfg.database.name}?host=${cfg.database.hostname}:${toString cfg.database.port}";
+> +
+> +        echo -n "POSTGRES_PRISMA_URL=\"$POSTGRES_PRISMA_URL\"" > /run/spliit/.env
+> +        echo -n "POSTGRES_URL_NON_POOLING=\"$POSTGRES_PRISMA_URL\"" > /run/spliit/.env
+> +      '';
+> +
 
-```bash
-[anadon@puttimon:~]$ sudo find /nix/store/ -name 'epson-escpr-wrapper2' 
-/nix/store/cjkp6s6rdxia1zzarfrjvcwqys6s8fs4-epson-inkjet-printer-escpr2-1.2.28/lib/cups/filter/epson-escpr-wrapper2
-/nix/store/vg3940wyjjp681wwyi66kjr8kwvqlcsk-system-path/lib/cups/filter/epson-escpr-wrapper2
-
-[anadon@puttimon:~]$ diff /nix/store/cjkp6s6rdxia1zzarfrjvcwqys6s8fs4-epson-inkjet-printer-escpr2-1.2.28/lib/cups/filter/epson-escpr-wrapper2 /nix/store/vg3940wyjjp681wwyi66kjr8kwvqlcsk-system-path/lib/cups/filter/epson-escpr-wrapper2 
+The app gives the warning:
 ```
+Failed to write image to cache S8fJ7l6hAk4Wv4T54G6kEroMfTORQUNkGo4al6dd5YM= Error: ENOENT: no such file or directory, mkdir '/nix/store/w2w22ibczfjndjn7yvd0hg6xzz25ns2r-spliit-1.15.0/.next/cache/images'
+```
+
+But it seems like you can not change the directory for nextJS: https://github.com/vercel/next.js/discussions/55928
+
+Any idea how we can resolve this?

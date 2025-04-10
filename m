@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "implr" <implr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] vscode-extensions.reditorsupport.r: 2.8.4 -> 2.8.5
-Date: Thu, 10 Apr 2025 21:33:21 +0000
-Message-ID: <397812.c2795215626@nixpkgs.nixlore.dev>
-In-Reply-To: <397812@nixpkgs.nixlore.dev>
-References: <397812@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python313Packages.home-assistant-chip-wheels cross: Could not run pkg-config
+Date: Thu, 10 Apr 2025 21:33:32 +0000
+Message-ID: <397769.c2795215905@nixpkgs.nixlore.dev>
+In-Reply-To: <397769@nixpkgs.nixlore.dev>
+References: <397769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397812#issuecomment-2795215626
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397769#issuecomment-2795215905
+X-GitHub-Login: implr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @NickCao
+Retried on a nixos host to make sure it's not gentoo-nix's fault, same failure.

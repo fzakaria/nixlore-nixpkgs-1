@@ -1,83 +1,180 @@
-From: "diagnostics0" <diagnostics0@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Ghostty: Error When Installing Through nix-env
-Date: Thu, 10 Apr 2025 22:25:22 +0000
-Message-ID: <397822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.debugpy: 1.8.13 -> 1.8.14
+Date: Thu, 10 Apr 2025 22:29:03 +0000
+Message-ID: <397810.c2795308095@nixpkgs.nixlore.dev>
+In-Reply-To: <397810@nixpkgs.nixlore.dev>
+References: <397810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397822
-X-GitHub-Login: diagnostics0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397810#issuecomment-2795308095
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (24.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-On LMDE 6 with the multiuser install, Ghostty fails to install with `nix-env -iA nixpkgs.ghostty`.
-
-
-
-### Steps to reproduce
-
-1. With a multiuser install
-2.  From  terminal run nix-env -iA nixpkgs.ghostty
-
-### Expected behaviour
-
-Ghostty should be installed correctly.
-
-### Screenshots
-
-![Image](https://github.com/user-attachments/assets/104a97a9-3104-410d-b547-6b187d3907c4)
-
-### Relevant log output
-
-```console
-error: Unable to build profile. There is a conflict for the following files:
-
-         /nix/store/ijbbn9d0j4jp00njldzwp7cq0lzbgw3r-ghostty-1.1.3-terminfo/share/terminfo/g/ghostty
-         /nix/store/ijbbn9d0j4jp00njldzwp7cq0lzbgw3r-ghostty-1.1.3-terminfo/share/terminfo/g/ghostty
-```
-
-### Additional context
-
-Another user from the forums who was helping me confirmed the package seems to be broken: https://discourse.nixos.org/t/error-when-installing-ghostty-via-nix-env/62855
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.1.0-32-amd64, LMDE, 6 (faye), nobuild`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.1`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/zf8yp25bn9lakdca0vad5kp98gij1mkl-nixpkgs/nixpkgs`
-
-
-### Notify maintainers
-
-@jcollie @pluiedev @getchoo 
+Command: `nixpkgs-review pr 397810`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :fast_forward: 24 packages marked as broken and skipped:
 
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.pulumi
+- python312Packages.pulumi-aws
+- python312Packages.pulumi-aws-native
+- python312Packages.pulumi-aws-native.dist
+- python312Packages.pulumi-aws.dist
+- python312Packages.pulumi-azure-native
+- python312Packages.pulumi-azure-native.dist
+- python312Packages.pulumi-command
+- python312Packages.pulumi-command.dist
+- python312Packages.pulumi-hcloud
+- python312Packages.pulumi-hcloud.dist
+- python312Packages.pulumi-random
+- python312Packages.pulumi-random.dist
+- python312Packages.pulumi.dev
+- python312Packages.pulumi.dist
+- python313Packages.pulumi
+- python313Packages.pulumi-aws
+- python313Packages.pulumi-aws.dist
+- python313Packages.pulumi.dev
+- python313Packages.pulumi.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
 
-### I assert that this issue is relevant for Nixpkgs
+  :x: 20 packages failed to build:
 
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
 
-### Is this issue important to you?
+  :white_check_mark: 105 packages built:
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/397822
+- authentik
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python312Packages.dvc.dist)
+- glitchtip
+- home-assistant-component-tests.debugpy
+- home-assistant-component-tests.evohome
+- paperless-ngx
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python312Packages.celery
+- python312Packages.celery-batches
+- python312Packages.celery-batches.dist
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.celery-singleton
+- python312Packages.celery-singleton.dist
+- python312Packages.celery.dist
+- python312Packages.debugpy
+- python312Packages.debugpy.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python312Packages.django-celery-email
+- python312Packages.django-celery-email.dist
+- python312Packages.django-celery-results
+- python312Packages.django-celery-results.dist
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.django-google-analytics-app
+- python312Packages.django-google-analytics-app.dist
+- python312Packages.django-health-check
+- python312Packages.django-health-check.dist
+- python312Packages.django-raster
+- python312Packages.django-raster.dist
+- python312Packages.djmail
+- python312Packages.djmail.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvc-task
+- python312Packages.dvc-task.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.evohome-async
+- python312Packages.evohome-async.dist
+- python312Packages.flower
+- python312Packages.flower.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.opentelemetry-instrumentation-celery
+- python312Packages.opentelemetry-instrumentation-celery.dist
+- python312Packages.pytest-celery
+- python312Packages.pytest-celery.dist
+- python312Packages.swh-scheduler
+- python312Packages.swh-scheduler.dist
+- python312Packages.tenant-schemas-celery
+- python312Packages.tenant-schemas-celery.dist
+- python313Packages.celery
+- python313Packages.celery-batches
+- python313Packages.celery-batches.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.celery-singleton
+- python313Packages.celery-singleton.dist
+- python313Packages.celery.dist
+- python313Packages.debugpy
+- python313Packages.debugpy.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
+- python313Packages.django-celery-email
+- python313Packages.django-celery-email.dist
+- python313Packages.django-celery-results
+- python313Packages.django-celery-results.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.django-google-analytics-app
+- python313Packages.django-google-analytics-app.dist
+- python313Packages.django-health-check
+- python313Packages.django-health-check.dist
+- python313Packages.django-raster
+- python313Packages.django-raster.dist
+- python313Packages.djmail
+- python313Packages.djmail.dist
+- python313Packages.dvc-task
+- python313Packages.dvc-task.dist
+- python313Packages.evohome-async
+- python313Packages.evohome-async.dist
+- python313Packages.flower
+- python313Packages.flower.dist
+- python313Packages.opentelemetry-instrumentation-celery
+- python313Packages.opentelemetry-instrumentation-celery.dist
+- python313Packages.pytest-celery
+- python313Packages.pytest-celery.dist
+- python313Packages.tenant-schemas-celery
+- python313Packages.tenant-schemas-celery.dist
+- swh
+- vscode-extensions.ms-python.python
+- weblate
+- weblate.dist
+- weblate.static

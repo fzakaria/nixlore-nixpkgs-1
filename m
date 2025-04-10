@@ -1,42 +1,35 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] re2: fix test timeouts
-Date: Thu, 10 Apr 2025 16:48:08 +0000
-Message-ID: <397734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] re2: fix test timeouts
+Date: Thu, 10 Apr 2025 16:48:09 +0000
+Message-ID: <397734.patch.a5154988dae9@nixpkgs.nixlore.dev>
+In-Reply-To: <397734@nixpkgs.nixlore.dev>
+References: <397734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397734/commits/a5154988dae95371b90575a7e8a791f106557bd9
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #357051
-
-Base branch must be changed to staging once the regular merge runs again
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The default timeout value is too low for slow builders.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/397734
-base-commit: e20577f1794f0e6e38d0f223d99b5aeb3c76a7ff
+ pkgs/by-name/re/re2/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/re/re2/package.nix b/pkgs/by-name/re/re2/package.nix
+index 278d63702ed2..8781413e48ba 100644
+--- a/pkgs/by-name/re/re2/package.nix
++++ b/pkgs/by-name/re/re2/package.nix
+@@ -44,7 +44,10 @@ stdenv.mkDerivation (finalAttrs: {
+   propagatedBuildInputs = [ abseil-cpp ] ++ lib.optionals (!stdenv.hostPlatform.isStatic) [ icu ];
+ 
+   cmakeFlags =
+-    [ (lib.cmakeBool "RE2_BUILD_TESTING" true) ]
++    [
++      (lib.cmakeBool "RE2_BUILD_TESTING" true)
++      (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" "--timeout;999999")
++    ]
+     ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
+       (lib.cmakeBool "RE2_USE_ICU" true)
+       (lib.cmakeBool "BUILD_SHARED_LIBS" true)

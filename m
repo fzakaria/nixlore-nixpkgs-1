@@ -1,15 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "geodic" <geodic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] cosmic-*: update maintainers to COSMIC team
-Date: Thu, 10 Apr 2025 22:50:20 +0000
-Message-ID: <397791.r2758663484@nixpkgs.nixlore.dev>
-In-Reply-To: <397791@nixpkgs.nixlore.dev>
-References: <397791@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rquickshare: 0.11.4 -> 0.11.5
+Date: Thu, 10 Apr 2025 22:54:42 +0000
+Message-ID: <397803.c2795346365@nixpkgs.nixlore.dev>
+In-Reply-To: <397803@nixpkgs.nixlore.dev>
+References: <397803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397791#pullrequestreview-2758663484
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397803#issuecomment-2795346365
+X-GitHub-Login: geodic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nixos/modules/services/display-managers/cosmic-greeter.nix` and `nixos/modules/services/desktop-managers/cosmic.nix` should probably also have their maintainers lists updated. I believe this is in scope for this PR.
+Intresting... I was able to run the complied binary just fine. Is the window even opening for you?

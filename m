@@ -1,17 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] chatbox: fix updateScript
-Date: Thu, 10 Apr 2025 00:40:19 +0000
-Message-ID: <397039.c2791269430@nixpkgs.nixlore.dev>
-In-Reply-To: <397039@nixpkgs.nixlore.dev>
-References: <397039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apacheKafka.tests: fix the eval
+Date: Thu, 10 Apr 2025 01:15:50 +0000
+Message-ID: <397002.c2791305095@nixpkgs.nixlore.dev>
+In-Reply-To: <397002@nixpkgs.nixlore.dev>
+References: <397002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397039#issuecomment-2791269430
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397002#issuecomment-2791305095
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@c31io merge not permitted (#305350): 
-R-Ryantm Maintainer merge: pr author is not r-ryantm
-CommitterPR: pr author is not committer
+tested that `github:nixos/nixpkgs/refs/pull/397002/merge#apacheKafka.tests.nixos` builds on x86_64-linux and aarch64-linux

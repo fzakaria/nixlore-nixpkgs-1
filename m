@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pscale: 0.230.0 -> 0.236.0
-Date: Thu, 10 Apr 2025 10:57:35 +0000
-Message-ID: <395457.merged.1744282655@nixpkgs.nixlore.dev>
-In-Reply-To: <395457@nixpkgs.nixlore.dev>
-References: <395457@nixpkgs.nixlore.dev>
+Subject: Re: julia-modules: customisable Python package
+Date: Thu, 10 Apr 2025 14:45:14 +0000
+Message-ID: <395215.c2793963790@nixpkgs.nixlore.dev>
+In-Reply-To: <395215@nixpkgs.nixlore.dev>
+References: <395215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395457
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395215#issuecomment-2793963790
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0827ee619b56fa1cc837c1ff67091d6a93c9776.
+One way I could suggest is to customize the `python3` arg of it, but it's prolly quite tedious and won't solve the problem, when you want to override the `mathplotlib` for `PyPlot` separately from the one for `PythonPlot`.

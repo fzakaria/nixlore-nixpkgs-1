@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "WeetHet" <WeetHet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.qcheck-multicoretests-util: 0.7 -> 0.8
-Date: Thu, 10 Apr 2025 19:34:09 +0000
-Message-ID: <397788.patch.e169744ac721@nixpkgs.nixlore.dev>
-In-Reply-To: <397788@nixpkgs.nixlore.dev>
-References: <397788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python3Packages.plotly: 5.24.1 -> 6.0.1
+Date: Thu, 10 Apr 2025 19:35:28 +0000
+Message-ID: <397787.rc2038173959@nixpkgs.nixlore.dev>
+In-Reply-To: <397787.patch.70c8537a040d@nixpkgs.nixlore.dev>
+References: <397787@nixpkgs.nixlore.dev> <397787.patch.70c8537a040d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397788/commits/e169744ac7210b6f65249b2042b81a3d7339635e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397787#discussion_r2038173959
+X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/ocaml-modules/qcheck/multicoretests-util.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
+> @@ -93,27 +76,26 @@ buildPythonPackage rec {
+> [...]
+>    ];
+> +
+>    disabledTestPaths =
+>      [
+> -      # unable to locate orca binary, adding the package does not fix it
+> -      "plotly/tests/test_orca/"
+> +      # needs anywidget, but adding that requires building JS files
+> +      "tests/test_io/test_to_from_json.py"
 
-diff --git a/pkgs/development/ocaml-modules/qcheck/multicoretests-util.nix b/pkgs/development/ocaml-modules/qcheck/multicoretests-util.nix
-index c659e1343386..1e5201206a35 100644
---- a/pkgs/development/ocaml-modules/qcheck/multicoretests-util.nix
-+++ b/pkgs/development/ocaml-modules/qcheck/multicoretests-util.nix
-@@ -7,13 +7,13 @@
- 
- buildDunePackage rec {
-   pname = "qcheck-multicoretests-util";
--  version = "0.7";
-+  version = "0.8";
- 
-   src = fetchFromGitHub {
-     owner = "ocaml-multicore";
-     repo = "multicoretests";
-     rev = version;
--    hash = "sha256-taaH+hBOdiCK2HT+5OfX892/f1ozlLdd/AteapYWK9Y=";
-+    hash = "sha256-4aAukkhyxJ4EojLF+rrxSRRz4isUelcVEYNP2UYR7WY=";
-   };
- 
-   propagatedBuildInputs = [ qcheck-core ];
+Not sure about this one, feels bad to completely ignore it, but I wasn't able to get it to work

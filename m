@@ -1,47 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] makemkv: 1.17.9 -> 1.18.1
-Date: Thu, 10 Apr 2025 02:57:16 +0000
-Message-ID: <397570.patch.baffc5931c97@nixpkgs.nixlore.dev>
-In-Reply-To: <397570@nixpkgs.nixlore.dev>
-References: <397570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slskd: 0.22.2 -> 0.22.3
+Date: Thu, 10 Apr 2025 02:58:51 +0000
+Message-ID: <397571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397570/commits/baffc5931c9718743ab657e1274e62628f3765eb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397571
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/makemkv/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Contains breaking changes for integration scripts: `$DATA` is no longer substituted in the `script` string directly. Instead, a proper environment variable named `$SLSKD_SCRIPT_DATA` is exported
 
-diff --git a/pkgs/by-name/ma/makemkv/package.nix b/pkgs/by-name/ma/makemkv/package.nix
-index 5832860a7303..a664daaeb4d5 100644
---- a/pkgs/by-name/ma/makemkv/package.nix
-+++ b/pkgs/by-name/ma/makemkv/package.nix
-@@ -17,21 +17,21 @@
- }:
- 
- let
--  version = "1.17.9";
-+  version = "1.18.1";
-   # Using two URLs as the first one will break as soon as a new version is released
-   src_bin = fetchurl {
-     urls = [
-       "http://www.makemkv.com/download/makemkv-bin-${version}.tar.gz"
-       "http://www.makemkv.com/download/old/makemkv-bin-${version}.tar.gz"
-     ];
--    hash = "sha256-q87cvHBzUQRF4wO/ZA07kbGrok0Bkj1BGTi/4i0s1Hs=";
-+    hash = "sha256-sWV2ZR6t7DWF6BeEOioaDryqcTuJ3R4CDYsdBW3bL9Y=";
-   };
-   src_oss = fetchurl {
-     urls = [
-       "http://www.makemkv.com/download/makemkv-oss-${version}.tar.gz"
-       "http://www.makemkv.com/download/old/makemkv-oss-${version}.tar.gz"
-     ];
--    hash = "sha256-JrEV5rpJNRgbXqiKLNUZZtWbZyR44EMTd1kSKVGLZ6o=";
-+    hash = "sha256-3Efu+x5o99U55LB5u5POZBRBBK0jPeVoGJOYEOzQO3s=";
-   };
- in
- libsForQt5.mkDerivation {
+Diff: https://github.com/slskd/slskd/compare/0.22.2...0.22.3
+
+Changelog: https://github.com/slskd/slskd/releases/tag/0.22.3
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397571
+base-commit: 060577c3f0747822c128725585f8b76726abae0d

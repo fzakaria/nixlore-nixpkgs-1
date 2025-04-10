@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nevesenin" <nevesenin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.openssh: Added SFTP testcase
-Date: Wed, 09 Apr 2025 23:23:59 +0000
-Message-ID: <389118.r2754992765@nixpkgs.nixlore.dev>
-In-Reply-To: <389118@nixpkgs.nixlore.dev>
-References: <389118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix partNum calculation
+Date: Thu, 10 Apr 2025 13:01:18 +0000
+Message-ID: <389087.c2792703735@nixpkgs.nixlore.dev>
+In-Reply-To: <389087@nixpkgs.nixlore.dev>
+References: <389087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389118#pullrequestreview-2754992765
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389087#issuecomment-2792703735
+X-GitHub-Login: nevesenin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Another description of this issue can be found here: https://github.com/nix-community/raspberry-pi-nix/pull/92

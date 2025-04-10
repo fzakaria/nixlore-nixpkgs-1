@@ -1,15 +1,18 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nixos-artwork.wallpapers.*: Update
-Date: Thu, 10 Apr 2025 14:22:37 +0000
-Message-ID: <396390.c2793686497@nixpkgs.nixlore.dev>
-In-Reply-To: <396390@nixpkgs.nixlore.dev>
-References: <396390@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Plasma Login Manager
+Date: Thu, 10 Apr 2025 14:37:49 +0000
+Message-ID: <396125.c2793882376@nixpkgs.nixlore.dev>
+In-Reply-To: <396125@nixpkgs.nixlore.dev>
+References: <396125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396390#issuecomment-2793686497
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396125#issuecomment-2793882376
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, my bad. Thanks for that clarification. Maybe that should go into the file as a comment? Ie "dates should correspond to source commit dates, not date added"? Or is this a rule of thumb anyways throughout the `0-unstable-*` versioning scheme?
+> [!important]
+Plasma Login is in a prototype state and is not considered ready for real-world usage.
+
+Literally the first line of README

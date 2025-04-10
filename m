@@ -1,47 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] usql: 0.19.19 -> 0.19.21
-Date: Thu, 10 Apr 2025 11:53:47 +0000
-Message-ID: <397656.patch.826e090a3bea@nixpkgs.nixlore.dev>
-In-Reply-To: <397656@nixpkgs.nixlore.dev>
-References: <397656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] uv: 0.6.13 -> 0.6.14
+Date: Thu, 10 Apr 2025 11:53:51 +0000
+Message-ID: <397657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397656/commits/826e090a3bea817f33132ecdfa42da82f26302bc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397657
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/us/usql/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Changelog: https://github.com/astral-sh/uv/blob/0.6.14/CHANGELOG.md
+Diff: https://github.com/astral-sh/uv/compare/refs/tags/0.6.13..0.6.14
 
-diff --git a/pkgs/by-name/us/usql/package.nix b/pkgs/by-name/us/usql/package.nix
-index 4679440cf830..34ffa9971475 100644
---- a/pkgs/by-name/us/usql/package.nix
-+++ b/pkgs/by-name/us/usql/package.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "usql";
--  version = "0.19.19";
-+  version = "0.19.21";
- 
-   src = fetchFromGitHub {
-     owner = "xo";
-     repo = "usql";
-     tag = "v${version}";
--    hash = "sha256-IDCF/etK9mNjdcgQWEDj9tXP12c2CcEA2RamKlCXgRE=";
-+    hash = "sha256-Ix1+uq5TpYp6JyT2KML8Ts/ElPeQCKz9qAW9DqQahbE=";
-   };
- 
-   buildInputs = [
-@@ -25,7 +25,7 @@ buildGoModule rec {
-     icu
-   ];
- 
--  vendorHash = "sha256-Z1Mjc+sI+8VHO9TTXUzF4yRvCtDs4sr/dGtjacXWCfE=";
-+  vendorHash = "sha256-YXpmzIPs6gvEspC9JrGHw4Yzs8wdtBTsGU9kTOT6c+0=";
-   proxyVendor = true;
- 
-   # Exclude drivers from the bad group
+Of particular interest may be https://github.com/astral-sh/uv/pull/12776 (nixpkgs already provides `uv-build` as a `build-system` for Python packages)
+```
+$ ../result/bin/uv init --build-backend uv-build
+warning: The uv build backend is experimental and may change without warning
+Initialized project `x`
+```
+```toml
+[project]
+name = "x"
+version = "0.1.0"
+
+# snip...
+
+[build-system]
+requires = ["uv_build>=0.6.14,<0.7"]
+build-backend = "uv_build"
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397657
+base-commit: 6dda3fc82602689f51c8b84b8a280d0ea3e048dc

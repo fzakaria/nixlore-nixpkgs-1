@@ -1,17 +1,17 @@
-From: "anna328p" <anna328p@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] canon-cups-ufr2: Fix gcc rpath for libstdc++
-Date: Thu, 10 Apr 2025 15:58:28 +0000
-Message-ID: <397705.c2794347912@nixpkgs.nixlore.dev>
-In-Reply-To: <397705@nixpkgs.nixlore.dev>
-References: <397705@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] typstyle: 0.13.2 -> 0.13.3
+Date: Thu, 10 Apr 2025 15:59:04 +0000
+Message-ID: <397708.r2757384191@nixpkgs.nixlore.dev>
+In-Reply-To: <397708@nixpkgs.nixlore.dev>
+References: <397708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397705#issuecomment-2794347912
-X-GitHub-Login: anna328p
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397708#pullrequestreview-2757384191
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @anna328p please have a look whether that fixes printing for you. I don't run unstable on my print server.
+Approved.
 
-Will let you know whenever I get a chance to test it. Thank you so much!
+Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>

@@ -1,27 +1,27 @@
-From: "goodylove" <goodylove@users.noreply.github.com>
+From: "dvcorreia" <dvcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestudio: 0-unstable-2024-11-18 -> 0.12-unstable-2025-03-08
-Date: Thu, 10 Apr 2025 11:30:01 +0000
-Message-ID: <396950.rc2037135816@nixpkgs.nixlore.dev>
-In-Reply-To: <396950.rc2036823141@nixpkgs.nixlore.dev>
-References: <396950@nixpkgs.nixlore.dev> <396950.rc2036823141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-xmlstruct: init at 1.10.0
+Date: Thu, 10 Apr 2025 11:35:21 +0000
+Message-ID: <396928.rc2037143725@nixpkgs.nixlore.dev>
+In-Reply-To: <396928.rc2036179985@nixpkgs.nixlore.dev>
+References: <396928@nixpkgs.nixlore.dev> <396928.rc2036179985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396950#discussion_r2037135816
-X-GitHub-Login: goodylove
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396928#discussion_r2037143725
+X-GitHub-Login: dvcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ic/icestudio/package.nix b/pkgs/by-name/ic/icestudio/package.nix
-> @@ -5,20 +5,21 @@
+> diff --git a/pkgs/by-name/go/go-xmlstruct/package.nix b/pkgs/by-name/go/go-xmlstruct/package.nix
+> @@ -0,0 +1,28 @@
 > [...]
->    nwjs,
->    python3,
->  }:
->  
->  let
->    # Use unstable because it has improvements for finding python
-> -  version = "0-unstable-2024-11-18";
-> +  version = "0-unstable-2025-03-08";
+> +
+> +  vendorHash = "sha256-dxnMWxcWu67FI833bFoxy+5s2ELp3gXisLiTACZRzGU=";
+> +
+> +  meta = {
+> +    description = "Generate Go structs from multiple XML documents";
+> +    mainProgram = "goxmlstruct";
+> +    homepage = "https://github.com/twpayne/go-xmlstruct";
+> +    changelog = "https://github.com/twpayne/go-xmlstruct/releases/tag/v${version}";
 
-Okay..i will fix that now
+You're totally right! Also used the opportunity to add an install check

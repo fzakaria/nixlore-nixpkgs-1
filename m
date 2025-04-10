@@ -1,19 +1,25 @@
-From: "dav-wolff" <dav-wolff@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] subfont: init at 7.2.1
-Date: Thu, 10 Apr 2025 02:08:07 +0000
-Message-ID: <397543.c2791369538@nixpkgs.nixlore.dev>
-In-Reply-To: <397543@nixpkgs.nixlore.dev>
-References: <397543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .
+Date: Thu, 10 Apr 2025 02:10:26 +0000
+Message-ID: <397552.r2755156144@nixpkgs.nixlore.dev>
+In-Reply-To: <397552@nixpkgs.nixlore.dev>
+References: <397552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397543#issuecomment-2791369538
-X-GitHub-Login: dav-wolff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397552#pullrequestreview-2755156144
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is no need to use let in.
+Changes requested.
 
-There is a need to use `let in` for the version, as it is referenced multiple times. I was under the impression that this is preferred over using `rec` (https://nix.dev/guides/best-practices.html#recursive-attribute-set-rec) "Avoid rec. Use let ... in."
+Thank you for updating `edusong` and contributing to Nixpkgs!
 
-I moved the pname and src up into the `let in` block alongside the version because in my opinion this makes it more readable.
+Please make sure that the PR fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Before going into the diff, please:
+1. Rename the commit and the PR to `edusong: 1.0 -> 4.0`.
+2. Retarget the PR to the main branch `master` instead of the channel branch `nixos-unstable`.
+
+If you are still working on it, you could convert this PR to draft.

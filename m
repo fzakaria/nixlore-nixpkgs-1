@@ -1,141 +1,73 @@
 From: "WeetHet" <stas.ale66@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python3Packages.plotly: 5.24.1 -> 6.0.1
-Date: Thu, 10 Apr 2025 19:31:38 +0000
-Message-ID: <397787.patch.70c8537a040d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python3Packages.chart-studio: 1.1.0-unstable-2024-07-23 -> 1.1.0-unstable-2025-01-30
+Date: Thu, 10 Apr 2025 19:31:39 +0000
+Message-ID: <397787.patch.d4c4d19910f8@nixpkgs.nixlore.dev>
 In-Reply-To: <397787@nixpkgs.nixlore.dev>
 References: <397787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397787/commits/70c8537a040dce65be98c4e4179d14af35345faa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397787/commits/d4c4d19910f8935166dbd0f13107b1f0c3ea442e
 X-GitHub-Login: WeetHet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/plotly/default.nix         | 56 +++++++------------
- 1 file changed, 19 insertions(+), 37 deletions(-)
+ .../python-modules/chart-studio/default.nix   | 25 +++++++++++--------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/plotly/default.nix b/pkgs/development/python-modules/plotly/default.nix
-index 66cc3e49c81a..313819a8f565 100644
---- a/pkgs/development/python-modules/plotly/default.nix
-+++ b/pkgs/development/python-modules/plotly/default.nix
-@@ -5,10 +5,12 @@
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/chart-studio/default.nix b/pkgs/development/python-modules/chart-studio/default.nix
+index b850ed89301e..2f83ec4a25f3 100644
+--- a/pkgs/development/python-modules/chart-studio/default.nix
++++ b/pkgs/development/python-modules/chart-studio/default.nix
+@@ -8,23 +8,29 @@
+   retrying,
    setuptools,
-   packaging,
--  tenacity,
-+  narwhals,
-   kaleido,
    pytestCheckHook,
-   pandas,
-+  polars,
-+  pyarrow,
-   requests,
-   matplotlib,
-   xarray,
-@@ -20,60 +22,41 @@
-   which,
-   nbformat,
-   scikit-image,
--  orca,
--  psutil,
-+  numpy,
++  writableTmpDirAsHomeHook,
  }:
  
- buildPythonPackage rec {
-   pname = "plotly";
--  version = "5.24.1";
-+  version = "6.0.1";
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "chart-studio";
+-  version = "1.1.0-unstable-2024-07-23";
++  version = "1.1.0-unstable-2025-01-30";
    pyproject = true;
  
+   # chart-studio was split from plotly
    src = fetchFromGitHub {
      owner = "plotly";
-     repo = "plotly.py";
-     tag = "v${version}";
--    hash = "sha256-ONuX5/GlirPF8+7bZtib1Xsv5llcXcSelFfGyeTc5L8=";
-+    hash = "sha256-UMXWczd87G535qMGOQDgxU9dBtsHSp+kA6MbdgLm8sY=";
+-    repo = "plotly.py";
+-    # We use plotly's upstream version as it's the same repo, but chart studio has its own version number.
+-    rev = "v5.23.0";
+-    hash = "sha256-K1hEs00AGBCe2fgytyPNWqE5M0jU5ESTzynP55kc05Y=";
++    repo = "chart-studio";
++    rev = "44c7c43be0fe7e031ec281c86ee7dae0efa0619e";
++    hash = "sha256-RekcZzUcunIqXOSriW+RvpLdvATQWTeRAiR8LFodfQg=";
    };
  
--  sourceRoot = "${src.name}/packages/python/plotly";
--
--  # tracking numpy 2 issue: https://github.com/plotly/plotly.py/pull/4622
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "\"jupyterlab~=3.0;python_version>='3.6'\"," ""
--
--    substituteInPlace plotly/tests/test_optional/test_utils/test_utils.py \
--      --replace-fail "np.NaN" "np.nan" \
--      --replace-fail "np.NAN" "np.nan" \
--      --replace-fail "np.Inf" "np.inf"
--
--    substituteInPlace plotly/tests/test_optional/test_px/test_imshow.py \
--      --replace-fail "- 255 * img.max()" "- np.int64(255) * img.max()"
--  '';
--
-   env.SKIP_NPM = true;
+-  sourceRoot = "${src.name}/packages/python/chart-studio";
++  prePatch = ''
++    substituteInPlace chart_studio/api/v2/utils.py --replace-fail \
++      "version.stable_semver()" "version"
++
++    substituteInPlace chart_studio/tests/test_plot_ly/test_api/test_v2/test_utils.py --replace-fail \
++      "version.stable_semver()" "version"
++  '';
  
    build-system = [ setuptools ];
  
-   dependencies = [
-     packaging
--    tenacity
-+    narwhals
-     kaleido
-   ];
- 
-   # packages/python/plotly/optional-requirements.txt
-   optional-dependencies = {
--    orca = [
--      orca
--      requests
--      psutil
--    ];
-+    express = [ numpy ];
-   };
- 
+@@ -37,12 +43,9 @@ buildPythonPackage rec {
    nativeCheckInputs = [
+     mock
      pytestCheckHook
-     pandas
-+    polars
-+    pyarrow
-     requests
-     matplotlib
-     xarray
-@@ -93,27 +76,26 @@ buildPythonPackage rec {
-     "test_linestyle"
-     # test bug, i assume sensitive to dep versions
-     "test_sanitize_json"
--    # requires vaex and polars, vaex is not packaged
--    "test_build_df_from_vaex_and_polars"
--    "test_build_df_with_hover_data_from_vaex_and_polars"
-     # lazy loading error, could it be the sandbox PYTHONPATH?
-     # AssertionError: assert "plotly" not in sys.modules
-     "test_dependencies_not_imported"
-     "test_lazy_imports"
--    # numpy2 related error, RecursionError
--    # https://github.com/plotly/plotly.py/pull/4622#issuecomment-2452886352
--    "test_masked_constants_example"
-+    # AssertionError: rgb(2...4, 96) != #fcff...a5
-+    "test_acceptance_named"
++    writableTmpDirAsHomeHook
    ];
-+
-   disabledTestPaths =
-     [
--      # unable to locate orca binary, adding the package does not fix it
--      "plotly/tests/test_orca/"
-+      # needs anywidget, but adding that requires building JS files
-+      "tests/test_io/test_to_from_json.py"
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       # requires local networking
--      "plotly/tests/test_io/test_renderers.py"
-+      "tests/test_io/test_renderers.py"
-+      # a bunch of errors, recursion depth exceeded
-+      "tests/test_plotly_utils/validators"
-       # fails to launch kaleido subprocess
--      "plotly/tests/test_optional/test_kaleido"
-+      "tests/test_optional/test_kaleido"
-     ];
  
-   pythonImportsCheck = [ "plotly" ];
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+   # most tests talk to a network service, so only run ones that don't do that.
+   pytestFlagsArray = [
+     "chart_studio/tests/test_core"

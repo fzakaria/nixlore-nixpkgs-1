@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] youtrack: 2025.1.67057 -> 2025.1.71685
-Date: Thu, 10 Apr 2025 07:53:02 +0000
-Message-ID: <397609.patch.d66008d555b9@nixpkgs.nixlore.dev>
-In-Reply-To: <397609@nixpkgs.nixlore.dev>
-References: <397609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: --add-flags arguments now properly escaped
+Date: Thu, 10 Apr 2025 07:56:42 +0000
+Message-ID: <397604.c2791881307@nixpkgs.nixlore.dev>
+In-Reply-To: <397604@nixpkgs.nixlore.dev>
+References: <397604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397609/commits/d66008d555b9d6b31c250525a06c1ff0d602090a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397604#issuecomment-2791881307
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/yo/youtrack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I wasnt able to properly test on the whole set of packages that depend on this change,  partially because it's over 5000 packages but also...
 
-diff --git a/pkgs/by-name/yo/youtrack/package.nix b/pkgs/by-name/yo/youtrack/package.nix
-index 7e8c01d9db24..e4414e30b4d9 100644
---- a/pkgs/by-name/yo/youtrack/package.nix
-+++ b/pkgs/by-name/yo/youtrack/package.nix
-@@ -10,11 +10,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "youtrack";
--  version = "2025.1.67057";
-+  version = "2025.1.71685";
- 
-   src = fetchzip {
-     url = "https://download.jetbrains.com/charisma/youtrack-${finalAttrs.version}.zip";
--    hash = "sha256-IWzyVH21mW6KcCL4WbpeBTGs+P+RjeA2gm5uq1r94Jo=";
-+    hash = "sha256-wgVDmUtP/XPl/iHNm8EbDmPs9IDyJ01daIVGINSQ4PA=";
-   };
- 
-   nativeBuildInputs = [ makeBinaryWrapper ];
+Due to a serious of completely unrelated unfortunate mistakes involving updating a system flake, doing a full garbage collection run, and then rebooting, my computer no longer boots and I can't fix it until tomorrow when I get back to my better computer.
+
+I did, however, get to test it out with several things still, and it works as expected as far as I have been able to tell!
+
+I will update with my findings tomorrow when I can do that, feel free to help me test it in the meantime.

@@ -1,17 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot-mono: 4.4-stable -> 4.4.1-stable
-Date: Wed, 09 Apr 2025 22:32:35 +0000
-Message-ID: <393441.c2791125736@nixpkgs.nixlore.dev>
-In-Reply-To: <393441@nixpkgs.nixlore.dev>
-References: <393441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.brax: init at 0.12.1, python3Packages.mujoco-mjx: init at 3.3.0, python3Packages.pytinyrenderer: init at 0.0.14
+Date: Thu, 10 Apr 2025 09:29:44 +0000
+Message-ID: <393394.merged.1744277384@nixpkgs.nixlore.dev>
+In-Reply-To: <393394@nixpkgs.nixlore.dev>
+References: <393394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393441#issuecomment-2791125736
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393394
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Edit: I suppose we could do the latter by stripping the update script from the mono packages...
-
-The update script seems to be working for the `godot-mono` package, removing it would be a meaningful regression for `godot-mono`.
+Merged into master as bbd171ea0dadec912b7adc34ed13b924271235f2.

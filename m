@@ -1,19 +1,39 @@
-From: "Patryk27" <Patryk27@users.noreply.github.com>
+From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.11]_patchelfUnstable:_0.18.0-u?= =?utf-8?q?nstable-2024-06-15_->_0.18.0-unstable-2025-=E2=80=A6?=
-Date: Thu, 10 Apr 2025 19:00:12 +0000
-Message-ID: <397779@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] patchelfUnstable: 0.18.0-unstable-2024-06-15 -> 0.18.0-unstable-2025-01-07
+Date: Thu, 10 Apr 2025 19:00:13 +0000
+Message-ID: <397779.patch.b0ca7e884a60@nixpkgs.nixlore.dev>
+In-Reply-To: <397779@nixpkgs.nixlore.dev>
+References: <397779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397779/commits/b0ca7e884a6080dc4dcff9840901ef28c3eed3ac
 X-GitHub-Login: Patryk27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport of https://github.com/NixOS/nixpkgs/pull/371776, prerequisite for https://github.com/NixOS/nixpkgs/pull/397744.
-
-Auto-backport failed, because the base version of patchelfUnstable on 24.11 happened to be older than when https://github.com/NixOS/nixpkgs/pull/371776 was created.
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/397779
-base-commit: f9ebe33a928b5d529c895202263a5ce46bdf12f7
+ pkgs/development/tools/misc/patchelf/unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/tools/misc/patchelf/unstable.nix b/pkgs/development/tools/misc/patchelf/unstable.nix
+index 3e1c2283e6d8..9536c0dcd415 100644
+--- a/pkgs/development/tools/misc/patchelf/unstable.nix
++++ b/pkgs/development/tools/misc/patchelf/unstable.nix
+@@ -8,13 +8,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "patchelf";
+-  version = "0.18.0-unstable-2024-06-15";
++  version = "0.18.0-unstable-2025-01-07";
+ 
+   src = fetchFromGitHub {
+     owner = "NixOS";
+     repo = "patchelf";
+-    rev = "a0f54334df36770b335c051e540ba40afcbf8378";
+-    sha256 = "sha256-FSoxTcRZMGHNJh8dNtKOkcUtjhmhU6yQXcZZfUPLhQM=";
++    rev = "43b75fbc9ffbc1190fee7c8693ad74cb8286cfd4";
++    sha256 = "sha256-rqFH9xUu36Hky763cQ9D1V7iuWteItAFDM2jIQGP5Us=";
+   };
+ 
+   # Drop test that fails on musl (?)

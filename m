@@ -1,79 +1,36 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python313Packages.whoosh-reloaded: init at 2.7.5
-Date: Thu, 10 Apr 2025 23:21:57 +0000
-Message-ID: <397828.patch.4214cdd7ab47@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] tandoor-recipes: limit parallelism
+Date: Thu, 10 Apr 2025 23:21:58 +0000
+Message-ID: <397828.patch.fd089b24cf6a@nixpkgs.nixlore.dev>
 In-Reply-To: <397828@nixpkgs.nixlore.dev>
 References: <397828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397828/commits/4214cdd7ab47e6edb6860fb5e182cf401d296ddf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397828/commits/fd089b24cf6a459e3f8bd6268ce43d1886c9ec3f
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+On as 96 core machine the tests failed left, right and center with all
+kinds of errors. This seems to be more stable.
 ---
- .../whoosh-reloaded/default.nix               | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/whoosh-reloaded/default.nix
+ pkgs/by-name/ta/tandoor-recipes/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/whoosh-reloaded/default.nix b/pkgs/development/python-modules/whoosh-reloaded/default.nix
-new file mode 100644
-index 000000000000..9ab8054446a6
---- /dev/null
-+++ b/pkgs/development/python-modules/whoosh-reloaded/default.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  cached-property,
-+  fetchFromGitHub,
-+  loguru,
-+  pytestCheckHook,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "whoosh-reloaded";
-+  version = "2.7.5";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "Sygil-Dev";
-+    repo = "whoosh-reloaded";
-+    tag = "v${version}";
-+    hash = "sha256-frM8tw298Yz3u3rLK4CxWUXL6ymCSwYyYhXP/EdyjtQ=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    cached-property
-+    loguru
-+  ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pythonImportsCheck = [ "whoosh" ];
-+
-+  meta = {
-+    description = "Fast, featureful full-text indexing and searching library implemented in pure Python";
-+    homepage = "https://github.com/Sygil-Dev/whoosh-reloaded";
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6c824cc22961..2b5750670737 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18821,6 +18821,8 @@ self: super: with self; {
+diff --git a/pkgs/by-name/ta/tandoor-recipes/package.nix b/pkgs/by-name/ta/tandoor-recipes/package.nix
+index 8e7e30985e83..ebc3e3fec08d 100644
+--- a/pkgs/by-name/ta/tandoor-recipes/package.nix
++++ b/pkgs/by-name/ta/tandoor-recipes/package.nix
+@@ -22,6 +22,11 @@ python.pkgs.buildPythonPackage {
+   ];
  
-   whoosh = callPackage ../development/python-modules/whoosh { };
- 
-+  whoosh-reloaded = callPackage ../development/python-modules/whoosh-reloaded { };
+   postPatch = ''
++    # high parallelism let the tests easily fail with concurrent errors
++    if (( $NIX_BUILD_CORES > 4)); then
++      NIX_BUILD_CORES=4
++    fi
 +
-   widgetsnbextension = callPackage ../development/python-modules/widgetsnbextension { };
+     substituteInPlace pytest.ini --subst-var NIX_BUILD_CORES
+   '';
  
-   widlparser = callPackage ../development/python-modules/widlparser { };

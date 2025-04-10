@@ -1,17 +1,33 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: 0.11.6-unstable-2025-02-04 -> 0.11.7
-Date: Thu, 10 Apr 2025 19:16:30 +0000
-Message-ID: <396912.c2794920893@nixpkgs.nixlore.dev>
-In-Reply-To: <396912@nixpkgs.nixlore.dev>
-References: <396912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xivlauncher: init module, add gamemode support
+Date: Thu, 10 Apr 2025 19:58:22 +0000
+Message-ID: <396815.rc2038222244@nixpkgs.nixlore.dev>
+In-Reply-To: <396815.rc2031992564@nixpkgs.nixlore.dev>
+References: <396815@nixpkgs.nixlore.dev> <396815.rc2031992564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396912#issuecomment-2794920893
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396815#discussion_r2038222244
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There are, however, breaking changes regarding configuration: https://github.com/stalwartlabs/mail-server/blob/v0.11.0/UPGRADING.md#upgrading-from-v010x-to-v0110 (some of these options are handled by the NixOS module tho)
+> diff --git a/nixos/modules/programs/xivlauncher.nix b/nixos/modules/programs/xivlauncher.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +in
+> +{
+> +  options.programs.xivlauncher = {
+> +    enable = lib.mkEnableOption "Custom launcher for FFXIV";
+> +
+> +    enableGameMode = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
 
-That means that backporting is not allowed. IIUC only minor module bug fixes are allowed.
+For some reason adding
+
+```nix
+defaultText = lib.literalExpression "config.programs.gamemode.enable";
+```
+
+seems to fix this. No idea why, but thank you.

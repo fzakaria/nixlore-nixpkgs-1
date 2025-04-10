@@ -1,17 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "tmplt" <tmplt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-settings-daemon: substitute FHS paths
-Date: Thu, 10 Apr 2025 18:17:04 +0000
-Message-ID: <397690.r2757819000@nixpkgs.nixlore.dev>
-In-Reply-To: <397690@nixpkgs.nixlore.dev>
-References: <397690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujoco: 3.3.0 -> 3.3.1
+Date: Thu, 10 Apr 2025 18:18:53 +0000
+Message-ID: <397745.c2794755915@nixpkgs.nixlore.dev>
+In-Reply-To: <397745@nixpkgs.nixlore.dev>
+References: <397745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397690#pullrequestreview-2757819000
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397745#issuecomment-2794755915
+X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+Abseil and eigen3 pins should be bumped, otherwise lgtm.

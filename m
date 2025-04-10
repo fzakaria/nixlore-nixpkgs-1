@@ -1,17 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "zupo" <zupo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] OCaml: default to version 5.3
-Date: Thu, 10 Apr 2025 07:25:21 +0000
-Message-ID: <397478.c2791806578@nixpkgs.nixlore.dev>
-In-Reply-To: <397478@nixpkgs.nixlore.dev>
-References: <397478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] paretosecurity: 0.1.3 -> 0.1.4
+Date: Thu, 10 Apr 2025 07:41:41 +0000
+Message-ID: <397536.closed.1744270901@nixpkgs.nixlore.dev>
+In-Reply-To: <397536@nixpkgs.nixlore.dev>
+References: <397536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397478#issuecomment-2791806578
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397536
+X-GitHub-Login: zupo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Format check is failing
-
-If you have some spare time, you can file a bug report against `nixfmt` (the last argument to `lib.throwIf` should not be indented).
+Closed without merging.

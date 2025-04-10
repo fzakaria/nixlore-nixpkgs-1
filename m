@@ -1,52 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ladas552" <Ladas552@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitbutler: 0.14.14 -> 0.14.16
-Date: Thu, 10 Apr 2025 16:08:28 +0000
-Message-ID: <397719.patch.9015e447f21e@nixpkgs.nixlore.dev>
-In-Reply-To: <397719@nixpkgs.nixlore.dev>
-References: <397719@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_cagebreak_2.3.1_=E2=86=92_2.4.0?=
+Date: Thu, 10 Apr 2025 16:09:04 +0000
+Message-ID: <397720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397719/commits/9015e447f21e40be108ef15842c79be75a02156c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397720
+X-GitHub-Login: Ladas552
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitbutler/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gi/gitbutler/package.nix b/pkgs/by-name/gi/gitbutler/package.nix
-index ba45fa023374..da4aafa6d9ee 100644
---- a/pkgs/by-name/gi/gitbutler/package.nix
-+++ b/pkgs/by-name/gi/gitbutler/package.nix
-@@ -35,13 +35,13 @@ in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitbutler";
--  version = "0.14.14";
-+  version = "0.14.16";
- 
-   src = fetchFromGitHub {
-     owner = "gitbutlerapp";
-     repo = "gitbutler";
-     tag = "release/${version}";
--    hash = "sha256-GBQNk31rgNgAntur5DjmG4CKWvwvbpfaT2T6H7XMHQ0=";
-+    hash = "sha256-SbxoLlXa6ZouZPY4P29ol9caDrM9XyJyBl35Wemmh9Y=";
-   };
- 
-   # Let Tauri know what version we're building
-@@ -60,11 +60,11 @@ rustPlatform.buildRustPackage rec {
-   '';
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-nKBCoKqq93fV3O4imX3sHYj5QnycIWDKvYyOB7Daeo8=";
-+  cargoHash = "sha256-VlGHexsNOwipyKiotWYgt8E+x6C22a7xW2Zft39FeJE=";
- 
-   pnpmDeps = pnpm_9.fetchDeps {
-     inherit pname version src;
--    hash = "sha256-ogCr2gzxox6UkFgaWTgZaEba5l++nzvuZa0NeRexnko=";
-+    hash = "sha256-Zf/n49nb1PcE3RMeBoN3EAershxQh1AO8Hx9m3NV9XM=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.05)
+
+### Package name
+
+cagebreak
+
+### Upstream version
+
+2.4.0
+
+### Nixpkgs version
+
+2.3.1
+
+### Changelog
+
+https://github.com/project-repo/cagebreak/releases/tag/2.4.0
+
+### Notify maintainers
+
+@berbiche 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/397720

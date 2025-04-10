@@ -1,26 +1,17 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixiecore: 2020-03-25 -> 0-unstable-2024-05-31 + add myself as maintainer
-Date: Tue, 08 Apr 2025 15:10:57 +0000
-Message-ID: <378513.c2786780014@nixpkgs.nixlore.dev>
-In-Reply-To: <378513@nixpkgs.nixlore.dev>
-References: <378513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] naps2: 7.4.3 -> 7.5.3 and use non-EOL dotnet
+Date: Thu, 10 Apr 2025 05:04:29 +0000
+Message-ID: <378332.c2791568925@nixpkgs.nixlore.dev>
+In-Reply-To: <378332@nixpkgs.nixlore.dev>
+References: <378332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378513#issuecomment-2786780014
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378332#issuecomment-2791568925
+X-GitHub-Login: elfenermarcell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+It seems upstream released new versions and they fail to build using `dotnet-sdk = dotnetCorePackages.sdk_8_0; dotnet-runtime = dotnetCorePackages.runtime_8_0;`
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 378513`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- pixiecore
+Unfortunately I'm having internet issues so it might be a bit of time before I can look at this.

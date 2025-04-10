@@ -1,45 +1,71 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gz-cmake: init at 4_4.1.1
-Date: Thu, 10 Apr 2025 19:51:34 +0000
-Message-ID: <397794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gz-cmake: init at 4_4.1.1
+Date: Thu, 10 Apr 2025 19:51:35 +0000
+Message-ID: <397794.patch.33e25d6d5f04@nixpkgs.nixlore.dev>
+In-Reply-To: <397794@nixpkgs.nixlore.dev>
+References: <397794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397794/commits/33e25d6d5f04fca6c4bf2ee682a45b78126c8d5b
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gz/gz-cmake/package.nix | 46 ++++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/gz/gz-cmake/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397794
-base-commit: 45d101b0204059e665a5c122fd6b1d30334632c7
+diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
+new file mode 100644
+index 000000000000..2e977b6609f2
+--- /dev/null
++++ b/pkgs/by-name/gz/gz-cmake/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  ruby,
++  doxygen,
++  graphviz,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gz-cmake";
++  version = "4.1.1";
++
++  src = fetchFromGitHub {
++    owner = "gazebosim";
++    repo = "gz-cmake";
++    tag = "gz-cmake${lib.versions.major finalAttrs.version}_${finalAttrs.version}";
++    hash = "sha256-BWgRm+3UW65Cu7TqXtFFG05JlYF52dbpAsIE8aDnJM0=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    doxygen
++    graphviz
++  ];
++
++  buildInputs = [
++    ruby
++  ];
++
++  cmakeFlags = [
++    "-DBUILD_TESTING=OFF"
++  ];
++
++  meta = {
++    description = "CMake modules to build Gazebo projects";
++    homepage = "https://github.com/gazebosim/gz-cmake";
++    changelog = "https://github.com/gazebosim/gz-cmake/releases/tag/gz-cmake${lib.versions.major finalAttrs.version}_${finalAttrs.version}";
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ guelakais ];
++  };
++})

@@ -1,86 +1,53 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/10] openssh{,_hpn,_gssapi}: 10.0p1 -> 10.0p2
-Date: Thu, 10 Apr 2025 09:13:56 +0000
-Message-ID: <397626.patch.c722a577127d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/10] openssh: enable --with-linux-memlock-onfault
+Date: Thu, 10 Apr 2025 09:13:57 +0000
+Message-ID: <397626.patch.2b75b132a19c@nixpkgs.nixlore.dev>
 In-Reply-To: <397626@nixpkgs.nixlore.dev>
 References: <397626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626/commits/c722a577127d5b474723c6c96be73b5d4173284c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626/commits/2b75b132a19c8d783b8c6faccd855c5dda3d9bef
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See: https://www.openwall.com/lists/oss-security/2025/04/09/6
-10.0p1 was accidentally released as 10.0p2, with 10.0p1 in the URL.
+This new configure option attempts to call the following as part of sshd
+startup, simply warning if it fails:
 
-Add a `urlFor` function to sort this out. It can be removed at a
-later date.
+`mlockall(MCL_CURRENT | MCL_FUTURE | MCL_ONFAULT)`
+
+From https://man7.org/linux/man-pages/man2/mlock.2.html:
+
+> Since Linux 2.6.9, no limits are placed on the amount of memory
+> that a privileged process can lock and the RLIMIT_MEMLOCK soft
+> resource limit instead defines a limit on how much memory an
+> unprivileged process may lock.
+
+Since sshd is run as root, locking all current and future pages
+also will not run into hypothetical OOM issues.
 ---
- pkgs/tools/networking/openssh/default.nix | 26 +++++++++++++++++------
- 1 file changed, 20 insertions(+), 6 deletions(-)
+ pkgs/tools/networking/openssh/common.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/networking/openssh/default.nix b/pkgs/tools/networking/openssh/default.nix
-index cbb71f7af818..4215d99601d0 100644
---- a/pkgs/tools/networking/openssh/default.nix
-+++ b/pkgs/tools/networking/openssh/default.nix
-@@ -7,14 +7,28 @@
- }:
- let
-   common = opts: callPackage (import ./common.nix opts) { };
-+
-+  # Gets the correct OpenSSH URL for a given version.
-+  urlFor =
-+    version:
-+    let
-+      urlVersion =
-+        {
-+          # 10.0p1 was accidentally released as 10.0p2:
-+          # https://www.openwall.com/lists/oss-security/2025/04/09/6
-+          "10.0p2" = "10.0p1";
-+        }
-+        .${version} or version;
-+    in
-+    "mirror://openbsd/OpenSSH/portable/openssh-${urlVersion}.tar.gz";
- in
- {
-   openssh = common rec {
-     pname = "openssh";
--    version = "10.0p1";
-+    version = "10.0p2";
+diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+index e25993483f9d..015667740232 100644
+--- a/pkgs/tools/networking/openssh/common.nix
++++ b/pkgs/tools/networking/openssh/common.nix
+@@ -36,6 +36,8 @@
+   withSecurityKey ? !stdenv.hostPlatform.isStatic,
+   withFIDO ? stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isMusl && withSecurityKey,
+   withPAM ? stdenv.hostPlatform.isLinux,
++  # Attempts to mlock the entire sshd process on startup to prevent swapping.
++  withLinuxMemlock ? stdenv.hostPlatform.isLinux,
+   dsaKeysSupport ? false,
+   linkOpenssl ? true,
+   isNixos ? stdenv.hostPlatform.isLinux,
+@@ -119,6 +121,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optional (!linkOpenssl) "--without-openssl"
+     ++ lib.optional withLdns "--with-ldns"
+     ++ lib.optional stdenv.hostPlatform.isOpenBSD "--with-bsd-auth"
++    ++ lib.optional withLinuxMemlock "--with-linux-memlock-onfault"
+     ++ extraConfigureFlags;
  
-     src = fetchurl {
--      url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
-+      url = urlFor version;
-       hash = "sha256-AhoucJoO30JQsSVr1anlAEEakN3avqgw7VnO+Q652Fw=";
-     };
- 
-@@ -24,11 +38,11 @@ in
- 
-   openssh_hpn = common rec {
-     pname = "openssh-with-hpn";
--    version = "10.0p1";
-+    version = "10.0p2";
-     extraDesc = " with high performance networking patches";
- 
-     src = fetchurl {
--      url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
-+      url = urlFor version;
-       hash = "sha256-AhoucJoO30JQsSVr1anlAEEakN3avqgw7VnO+Q652Fw=";
-     };
- 
-@@ -67,11 +81,11 @@ in
- 
-   openssh_gssapi = common rec {
-     pname = "openssh-with-gssapi";
--    version = "10.0p1";
-+    version = "10.0p2";
-     extraDesc = " with GSSAPI support";
- 
-     src = fetchurl {
--      url = "mirror://openbsd/OpenSSH/portable/openssh-${version}.tar.gz";
-+      url = urlFor version;
-       hash = "sha256-AhoucJoO30JQsSVr1anlAEEakN3avqgw7VnO+Q652Fw=";
-     };
- 
+   ${if stdenv.hostPlatform.isStatic then "NIX_LDFLAGS" else null} =

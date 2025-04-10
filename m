@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/tests: Fix eval for Nix >= 2.28
-Date: Thu, 10 Apr 2025 17:39:38 +0000
-Message-ID: <397730.c2794661331@nixpkgs.nixlore.dev>
-In-Reply-To: <397730@nixpkgs.nixlore.dev>
-References: <397730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: --add-flags arguments now properly escaped
+Date: Thu, 10 Apr 2025 17:43:28 +0000
+Message-ID: <397604.c2794671566@nixpkgs.nixlore.dev>
+In-Reply-To: <397604@nixpkgs.nixlore.dev>
+References: <397604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397730#issuecomment-2794661331
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397604#issuecomment-2794671566
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could we move this package out of lib/tests? It's very easy to miss when touching nix packaging. I know about it but I also may forget about it again. Alternative is to link it in passthru tests of nix.
+> @RossComputerGuy you were last person in the commit log so I'm pinging you to either review it, or set someone else to review.
+
+It was a basic touch heh. Maybe @philiptaron may be willing to look at this? I don't have the bandwidth to look at this, I know Philip has done bash stuff before and I think he would be a good person to look at this.

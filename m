@@ -1,52 +1,52 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gnome-secrets: 10.4 -> 11.1.1
-Date: Thu, 10 Apr 2025 15:52:30 +0000
-Message-ID: <397715@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gnome-secrets: 10.4 -> 11.0
+Date: Thu, 10 Apr 2025 15:52:31 +0000
+Message-ID: <397715.patch.0ce97be82d3d@nixpkgs.nixlore.dev>
+In-Reply-To: <397715@nixpkgs.nixlore.dev>
+References: <397715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397715/commits/0ce97be82d3d47f89618a507ac7ea574c11fcdcc
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.gnome.org/World/secrets/-/compare/10.4..11.1
+Diff: https://gitlab.gnome.org/World/secrets/-/compare/10.4..11.0
 
 Changelog: https://gitlab.gnome.org/World/secrets/-/releases/11.0
-Changelog: https://gitlab.gnome.org/World/secrets/-/releases/11.1
-
-~~Waiting on https://github.com/NixOS/nixpkgs/pull/386514~~
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gn/gnome-secrets/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397715
-base-commit: b6ba3caa1bf83f467161dbd0f161055bfc0a40cb
+diff --git a/pkgs/by-name/gn/gnome-secrets/package.nix b/pkgs/by-name/gn/gnome-secrets/package.nix
+index 97f30f26bc83..b4e853fd1c09 100644
+--- a/pkgs/by-name/gn/gnome-secrets/package.nix
++++ b/pkgs/by-name/gn/gnome-secrets/package.nix
+@@ -19,15 +19,15 @@
+ 
+ python3Packages.buildPythonApplication rec {
+   pname = "gnome-secrets";
+-  version = "10.4";
++  version = "11.0";
+   format = "other";
+ 
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "secrets";
+-    rev = version;
+-    hash = "sha256-FyBtw7Gkvd5XONkM7OVGxE+S5FpuUIl7KWLFHoQeoN4=";
++    tag = version;
++    hash = "sha256-FGSRxujj4CfWxVIEkXvu/gJvtJ7F8t1nQZxqD8EwwCg=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -73,6 +73,7 @@ python3Packages.buildPythonApplication rec {
+   meta = with lib; {
+     description = "Password manager for GNOME which makes use of the KeePass v.4 format";
+     homepage = "https://gitlab.gnome.org/World/secrets";
++    changelog = "https://gitlab.gnome.org/World/secrets/-/releases/${version}";
+     license = licenses.gpl3Only;
+     platforms = platforms.linux;
+     maintainers = with maintainers; [ mvnetbiz ];

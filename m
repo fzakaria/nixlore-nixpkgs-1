@@ -1,19 +1,27 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/szurubooru: init at 2.5-unstable-2025-02-11
-Date: Thu, 10 Apr 2025 08:55:09 +0000
-Message-ID: <388710.r2755899520@nixpkgs.nixlore.dev>
-In-Reply-To: <388710@nixpkgs.nixlore.dev>
-References: <388710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] oncall: init at 2.1.7; nixos/oncall: init
+Date: Thu, 10 Apr 2025 15:43:56 +0000
+Message-ID: <388723.rc2037715869@nixpkgs.nixlore.dev>
+In-Reply-To: <388723.rc2031878001@nixpkgs.nixlore.dev>
+References: <388723@nixpkgs.nixlore.dev> <388723.rc2031878001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388710#pullrequestreview-2755899520
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388723#discussion_r2037715869
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/web-apps/oncall.nix b/nixos/modules/services/web-apps/oncall.nix
+> @@ -0,0 +1,186 @@
+> [...]
+> +  config = lib.mkIf cfg.enable {
+> +
+> +    services.oncall.settings = lib.mkMerge [
+> +      ({
+> +        debug = lib.mkDefault false;
+> +        require_auth = lib.mkDefault true;
+> +        auth.debug = lib.mkDefault false;
+> +      })
 
-LGTM on superficial inspection
-
-Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>
+`debug` and `auth.debug` are more or less development flags, should we expose these options in the submodule?

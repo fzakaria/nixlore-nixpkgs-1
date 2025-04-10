@@ -1,47 +1,35 @@
-From: "tmplt" <tmplt@users.noreply.github.com>
+From: "Viktor Sonesten" <v@tmplt.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] fmpy: init at 0.3.23
-Date: Thu, 10 Apr 2025 11:56:57 +0000
-Message-ID: <397658@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers.tmplt: fix email and name
+Date: Thu, 10 Apr 2025 11:56:58 +0000
+Message-ID: <397658.patch.705c1cec9a81@nixpkgs.nixlore.dev>
+In-Reply-To: <397658@nixpkgs.nixlore.dev>
+References: <397658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397658
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397658/commits/705c1cec9a816774e00a674ba890297b58b75f33
 X-GitHub-Login: tmplt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Continuing the work from #131741, [FMpy](https://github.com/CATIA-Systems/FMPy/tree/main), a library for working with the [FMI standard](https://fmi-standard.org/) is packaged.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397658
-base-commit: 1cb1c02a6b1b7cf67e3d7731cbbf327a53da9679
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 6588d522f3b6..ee8c86765f3b 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -24392,10 +24392,10 @@
+     name = "Travis Whitton";
+   };
+   tmplt = {
+-    email = "tmplt@dragons.rocks";
++    email = "v@tmplt.dev";
+     github = "tmplt";
+     githubId = 6118602;
+-    name = "Viktor";
++    name = "Viktor Sonesten";
+   };
+   tne = {
+     email = "tne@garudalinux.org";

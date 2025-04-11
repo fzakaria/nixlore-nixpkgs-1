@@ -1,26 +1,21 @@
 From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mrtrix: 3.0.4 -> 3.0.4-unstable-2025-04-09
-Date: Fri, 11 Apr 2025 02:48:20 +0000
-Message-ID: <397641.c2795707892@nixpkgs.nixlore.dev>
+Date: Fri, 11 Apr 2025 02:51:13 +0000
+Message-ID: <397641.r2759030127@nixpkgs.nixlore.dev>
 In-Reply-To: <397641@nixpkgs.nixlore.dev>
 References: <397641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397641#issuecomment-2795707892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397641#pullrequestreview-2759030127
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM.
 
-Command: `nixpkgs-review pr 397641`
+Thanks for all the fixes!
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- mrtrix
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

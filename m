@@ -1,103 +1,48 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hoarder: don't set phases, don't overwrite fixupPhase, minor cleanups
-Date: Fri, 11 Apr 2025 08:39:11 +0000
-Message-ID: <397826.c2796237922@nixpkgs.nixlore.dev>
-In-Reply-To: <397826@nixpkgs.nixlore.dev>
-References: <397826@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ruff: 0.11.4 -> 0.11.5
+Date: Fri, 11 Apr 2025 08:43:42 +0000
+Message-ID: <397892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397826#issuecomment-2796237922
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397892
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With `pnpm --prod clean`, build time is down to 11 min (~4 min fixup phase) and 125k files totaling 1.5G.
+## Things done
 
-Full diff
-```diff
-diff --git a/pkgs/by-name/ho/hoarder/package.nix b/pkgs/by-name/ho/hoarder/package.nix
-index bd8dd0a2862d..9b17e45bfcf0 100644
---- a/pkgs/by-name/ho/hoarder/package.nix
-+++ b/pkgs/by-name/ho/hoarder/package.nix
-@@ -78,6 +78,15 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postBuild
-   '';
- 
-+  preInstall = ''
-+    # remove dep dependencies
-+    pnpm --ignore-scripts --prod prune
-+
-+    # Remove large dependencies that are not necessary during runtime
-+    rm -rf node_modules/{@next,next,@swc,react-native,monaco-editor,faker,@typescript-eslint,@microsoft,@typescript-eslint,pdfjs-dist,@hoarder/prettier-config}
-+
-+    # Remove broken symlinks
-+    find . -type l ! -exec test -e {} \; -delete
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
-@@ -117,14 +126,6 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  postFixup = ''
--    # Remove large dependencies that are not necessary during runtime
--    rm -rf $out/lib/hoarder/node_modules/{@next,next,@swc,react-native,monaco-editor,faker,@typescript-eslint,@microsoft,@typescript-eslint,pdfjs-dist}
--
--    # Remove broken symlinks
--    find $out -type l ! -exec test -e {} \; -delete
--  '';
--
-   meta = {
-     homepage = "https://github.com/hoarder-app/hoarder";
-     description = "Self-hostable bookmark-everything app with a touch of AI for the data hoarders out there";
-```
-This can be still improved, should I send a PR to this repo, or to your fork, or you prefer patches in comments?
+Diff: https://github.com/astral-sh/ruff/compare/refs/tags/0.11.4...refs/tags/0.11.5
+Changelog: https://github.com/astral-sh/ruff/releases/tag/0.11.5
 
-Also removing .map and .ts files improves it a lot: 8m24s build time (3m38s fixupPhase), 89k files totaling 1.2G
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Full diff
-```diff
-diff --git a/pkgs/by-name/ho/hoarder/package.nix b/pkgs/by-name/ho/hoarder/package.nix
-index bd8dd0a2862d..9a748f800f7c 100644
---- a/pkgs/by-name/ho/hoarder/package.nix
-+++ b/pkgs/by-name/ho/hoarder/package.nix
-@@ -78,6 +78,20 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postBuild
-   '';
- 
-+  preInstall = ''
-+    # Remove dep dependencies
-+    pnpm --ignore-scripts --prod prune
-+
-+    # Remove large dependencies that are not necessary during runtime
-+    rm -rf node_modules/{@next,next,@swc,react-native,monaco-editor,faker,@typescript-eslint,@microsoft,@typescript-eslint,pdfjs-dist,@hoarder/prettier-config}
-+
-+    # Remove file types not needed for production
-+    find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
-+
-+    # Remove broken symlinks
-+    find . -type l ! -exec test -e {} \; -delete
-+  '';
-+
-   installPhase = ''
-     runHook preInstall
- 
-@@ -117,14 +131,6 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
- 
--  postFixup = ''
--    # Remove large dependencies that are not necessary during runtime
--    rm -rf $out/lib/hoarder/node_modules/{@next,next,@swc,react-native,monaco-editor,faker,@typescript-eslint,@microsoft,@typescript-eslint,pdfjs-dist}
--
--    # Remove broken symlinks
--    find $out -type l ! -exec test -e {} \; -delete
--  '';
--
-   meta = {
-     homepage = "https://github.com/hoarder-app/hoarder";
-     description = "Self-hostable bookmark-everything app with a touch of AI for the data hoarders out there";
-```
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397892
+base-commit: e84a76de8e1c087ed0d25b93ee845ca2cafc5358

@@ -1,20 +1,17 @@
-From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tpm2-pkcs11: fix fapi configure option; init tpm2-pkcs11-{fapi,esapi}
-Date: Thu, 10 Apr 2025 23:00:57 +0000
-Message-ID: <396751.r2758722482@nixpkgs.nixlore.dev>
-In-Reply-To: <396751@nixpkgs.nixlore.dev>
-References: <396751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uclibc-ng: 1.0.51 -> 1.0.52
+Date: Fri, 11 Apr 2025 05:27:46 +0000
+Message-ID: <396885.r2759177884@nixpkgs.nixlore.dev>
+In-Reply-To: <396885@nixpkgs.nixlore.dev>
+References: <396885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396751#pullrequestreview-2758722482
-X-GitHub-Login: JeremiahSecrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396885#pullrequestreview-2759177884
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-I tested no esapi usage on my system and it runs as expected. I can't validate the fapi variant as I don't currently use it. 
-Thanks for the work you put in!
-
-Reviewed-by: JeremiahSecrist <JeremiahSecrist@users.noreply.github.com>
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

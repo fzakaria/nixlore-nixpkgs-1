@@ -1,73 +1,49 @@
-From: "Ben Darwin" <bcdarwin@gmail.com>
+From: "three" <three@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.spatial-image: 1.1.0 -> 1.2.1
-Date: Fri, 11 Apr 2025 18:06:37 +0000
-Message-ID: <397976.patch.e02f3ae472ae@nixpkgs.nixlore.dev>
-In-Reply-To: <397976@nixpkgs.nixlore.dev>
-References: <397976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoarder: don't set phases, don't overwrite fixupPhase, minor cleanups
+Date: Fri, 11 Apr 2025 18:12:15 +0000
+Message-ID: <397826.c2797697226@nixpkgs.nixlore.dev>
+In-Reply-To: <397826@nixpkgs.nixlore.dev>
+References: <397826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397976/commits/e02f3ae472ae697174518714852a0753a03399e1
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397826#issuecomment-2797697226
+X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/spatial-image/default.nix   | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+@gepbird I tried running this on my setup with your changes (a8e9780519f7bfb9a9a03781571ff49f5e62324c) and get an error when running the migrations script.
 
-diff --git a/pkgs/development/python-modules/spatial-image/default.nix b/pkgs/development/python-modules/spatial-image/default.nix
-index b826246f8148..bd50198af431 100644
---- a/pkgs/development/python-modules/spatial-image/default.nix
-+++ b/pkgs/development/python-modules/spatial-image/default.nix
-@@ -3,7 +3,7 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
--  flit-core,
-+  hatchling,
-   pytestCheckHook,
-   numpy,
-   xarray,
-@@ -12,21 +12,21 @@
- 
- buildPythonPackage rec {
-   pname = "spatial-image";
--  version = "1.1.0";
-+  version = "1.2.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "spatial-image";
-     repo = "spatial-image";
-     tag = "v${version}";
--    hash = "sha256-yIAqHhq2naTA8PdLOdrNSrhEOhRwlFD6x9dH4xDVt9Y=";
-+    hash = "sha256-PGc2uey2xcfE0PcYDaCp7U0lgeGL1I6MMP3vbTN+Alk=";
-   };
- 
--  nativeBuildInputs = [ flit-core ];
-+  build-system = [ hatchling ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     numpy
-     xarray
-     xarray-dataclasses
-@@ -36,11 +36,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "spatial_image" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Multi-dimensional spatial image data structure for scientific Python";
-     homepage = "https://github.com/spatial-image/spatial-image";
-     changelog = "https://github.com/spatial-image/spatial-image/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ bcdarwin ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ bcdarwin ];
-   };
- }
+migrate script output
+```
+$ DATA_DIR=/tmp/hoarder-test /nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/migrate
+node:internal/modules/cjs/loader:1212
+  const err = new Error(message);
+              ^
+
+Error: Cannot find module '@hoarder/shared/types/bookmarks'
+Require stack:
+- /nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/packages/db/schema.ts
+- /nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/packages/db/drizzle.ts
+- /nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/packages/db/migrate.ts
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1212:15)
+    at a._resolveFilename (/nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/node_modules/tsx/dist/cjs/index.cjs:1:1729)
+    at Module._load (node:internal/modules/cjs/loader:1043:27)
+    at Module.require (node:internal/modules/cjs/loader:1298:19)
+    at require (node:internal/modules/helpers:182:18)
+    at /nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/packages/db/schema.ts:2:2008
+    at Object.<anonymous> (/nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/packages/db/schema.ts:3:3)
+    at Module._compile (node:internal/modules/cjs/loader:1529:14)
+    at Object.S (/nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/node_modules/tsx/dist/cjs/index.cjs:1:1292)
+    at Module.load (node:internal/modules/cjs/loader:1275:32) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/packages/db/schema.ts',
+    '/nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/packages/db/drizzle.ts',
+    '/nix/store/gkk8hl31kvr8i2v67ipv7ika2sgpb486-hoarder-0.23.0/lib/hoarder/packages/db/migrate.ts'
+  ]
+}
+
+Node.js v20.19.0
+```
+In the docker build the migrations script is [compiled into a single file with ncc](https://github.com/karakeep-app/karakeep/commit/25bef5ff35b8cd33cae9ab83c6f3e304dc906116) which is probably what should happen here. But as it's currently packaged it looks like `pnpm prune` might be deleting some necessary stuff from node_modules.

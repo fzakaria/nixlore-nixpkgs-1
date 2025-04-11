@@ -1,19 +1,15 @@
-From: "nyabinary" <nyabinary@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-workspaces-epoch: substitute fallback background path
-Date: Fri, 11 Apr 2025 16:57:05 +0000
-Message-ID: <397783.r2760973372@nixpkgs.nixlore.dev>
-In-Reply-To: <397783@nixpkgs.nixlore.dev>
-References: <397783@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant: support aqara as extraComponents
+Date: Fri, 11 Apr 2025 16:59:38 +0000
+Message-ID: <397903.c2797494341@nixpkgs.nixlore.dev>
+In-Reply-To: <397903@nixpkgs.nixlore.dev>
+References: <397903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397783#pullrequestreview-2760973372
-X-GitHub-Login: nyabinary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397903#issuecomment-2797494341
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Seems good to me :3
-
-Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>
+There is no aqara component. I assume you'll want to use the matter component.

@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] readarr: 0.4.12.2753 -> 0.4.13.2760
-Date: Fri, 11 Apr 2025 19:27:14 +0000
-Message-ID: <397427.c2797850626@nixpkgs.nixlore.dev>
-In-Reply-To: <397427@nixpkgs.nixlore.dev>
-References: <397427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.reactionmenu: init at 3.1.7
+Date: Fri, 11 Apr 2025 20:50:50 +0000
+Message-ID: <397413.rc2040282471@nixpkgs.nixlore.dev>
+In-Reply-To: <397413.patch.94ab289a6eb3@nixpkgs.nixlore.dev>
+References: <397413@nixpkgs.nixlore.dev> <397413.patch.94ab289a6eb3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397427#issuecomment-2797850626
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397413#discussion_r2040282471
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/development/python-modules/reactionmenu/default.nix b/pkgs/development/python-modules/reactionmenu/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  version = "3.1.7";
+> +in
+> +buildPythonPackage {
+> +  inherit pname version;
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-ENo8GWbeK2Jk/N9yU3NIkjxeFRUBZEN1wl9DC/2HBGM=";
+> +  };
+
+fetchFromGitHub is preferred. Don't use pname in src either.

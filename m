@@ -1,33 +1,31 @@
-From: "Martin Joerg" <martin.joerg@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/emacs: make systemd report clean exit status when stopping
-Date: Fri, 11 Apr 2025 12:01:06 +0000
-Message-ID: <397916.patch.8f87b512afd6@nixpkgs.nixlore.dev>
-In-Reply-To: <397916@nixpkgs.nixlore.dev>
-References: <397916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclone-ui: init at 1.0.4
+Date: Fri, 11 Apr 2025 12:01:10 +0000
+Message-ID: <397879.rc2039410819@nixpkgs.nixlore.dev>
+In-Reply-To: <397879.patch.ab0699e79f08@nixpkgs.nixlore.dev>
+References: <397879@nixpkgs.nixlore.dev> <397879.patch.ab0699e79f08@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397916/commits/8f87b512afd60bfddf9ab72b9918b4036f92e932
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397879#discussion_r2039410819
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-see https://debbugs.gnu.org/cgi/bugreport.cgi?bug=45181 for details
----
- nixos/modules/services/editors/emacs.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/rc/rclone-ui/package.nix b/pkgs/by-name/rc/rclone-ui/package.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    homepage = "https://github.com/rclone-ui/rclone-ui";
+> +    changelog = "https://github.com/rclone-ui/rclone-ui/releases/tag/v${finalAttrs.version}";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ genga898 ];
+> +    mainProgram = "rclone-ui";
+> +  };
+> +
+> +})
 
-diff --git a/nixos/modules/services/editors/emacs.nix b/nixos/modules/services/editors/emacs.nix
-index 50bca3596032..65211763e5a2 100644
---- a/nixos/modules/services/editors/emacs.nix
-+++ b/nixos/modules/services/editors/emacs.nix
-@@ -73,7 +73,8 @@ in
-         serviceConfig = {
-           Type = "notify";
-           ExecStart = "${pkgs.runtimeShell} -c 'source ${config.system.build.setEnvironment}; exec ${cfg.package}/bin/emacs --fg-daemon'";
--          ExecStop = "${cfg.package}/bin/emacsclient --eval (kill-emacs)";
-+          # Emacs exits with exit code 15 (SIGTERM), when stopped by systemd.
-+          SuccessExitStatus = 15;
-           Restart = "always";
-         };
- 
+```suggestion
+  };
+})
+```
+big nit

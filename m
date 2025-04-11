@@ -1,50 +1,49 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "Niklas Korz" <niklas@niklaskorz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] conduwuit: mark as EOL, nixos/conduwuit: remove
-Date: Fri, 11 Apr 2025 09:48:25 +0000
-Message-ID: <397902@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] conduwuit: mark as EOL
+Date: Fri, 11 Apr 2025 09:48:26 +0000
+Message-ID: <397902.patch.35de3d675492@nixpkgs.nixlore.dev>
+In-Reply-To: <397902@nixpkgs.nixlore.dev>
+References: <397902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397902/commits/35de3d6754924b8d4e33f57d2e61d9ffb7144806
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On April 11, 2025 the conduwuit [repository](https://github.com/girlbossceo/conduwuit) and [communication channels](https://matrix.to/#/#conduwuit:puppygock.gay) were closed/archived ~~without further explanation, leaving the future of this security-sensitive project in question.~~ and the project has been [officially discontinued](https://girlboss.ceo/~strawberry/conduwuit.txt).
-nixpkgs marks security-sensitive packages that have reached EOL as vulnerable.
-
-As the conduwuit module has been around for less than four months and never appeared in any stable NixOS release, I decided to remove it before it ships with NixOS 25.05.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+On April 11, 2025, the conduwuit project officially ceased development.
+nixpkgs marks security-sensitive projects that have reached EOL as
+vulnerable.
 ---
+ nixos/doc/manual/release-notes/rl-2505.section.md | 2 ++
+ pkgs/by-name/co/conduwuit/package.nix             | 3 +++
+ 2 files changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397902
-base-commit: dad6408193f5911d1806e2f6d0d8e8bbce5da203
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 947b227fb667..b73d8b2db4b8 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -303,6 +303,8 @@
+ - The behavior of `services.hostapd.radios.<name>.networks.<name>.authentication.enableRecommendedPairwiseCiphers` was changed to not include `CCMP-256` anymore.
+   Since all configured pairwise ciphers have to be supported by the radio, this caused startup failures on many devices which is hard to debug in hostapd.
+ 
++- The `conduwuit` matrix server implementation has officially been discontinued by upstream and the package has thus been marked as vulnerable, as it is a security-sensitive package that has reached EOL.
++
+ - `gkraken` software and `hardware.gkraken.enable` option have been removed, use `coolercontrol` via `programs.coolercontrol.enable` option instead.
+ 
+ - To avoid delaying user logins unnecessarily the `multi-user.target` is no longer ordered after `network-online.target`.
+diff --git a/pkgs/by-name/co/conduwuit/package.nix b/pkgs/by-name/co/conduwuit/package.nix
+index 89af36894092..a4436d7b0620 100644
+--- a/pkgs/by-name/co/conduwuit/package.nix
++++ b/pkgs/by-name/co/conduwuit/package.nix
+@@ -98,6 +98,9 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://conduwuit.puppyirl.gay/";
+     changelog = "https://github.com/girlbossceo/conduwuit/releases/tag/v${version}";
+     license = lib.licenses.asl20;
++    knownVulnerabilities = [
++      "On April 11, 2025, the conduwuit project officially ceased development"
++    ];
+     maintainers = with lib.maintainers; [ niklaskorz ];
+     # Not a typo, conduwuit is a drop-in replacement for conduit.
+     mainProgram = "conduit";

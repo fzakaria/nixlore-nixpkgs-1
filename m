@@ -1,22 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "DaRacci" <DaRacci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] treewide: remove env-vars from build outputs
-Date: Fri, 11 Apr 2025 03:49:16 +0000
-Message-ID: <397760.rc2038754652@nixpkgs.nixlore.dev>
-In-Reply-To: <397760.patch.76c48d819fdf@nixpkgs.nixlore.dev>
-References: <397760@nixpkgs.nixlore.dev> <397760.patch.76c48d819fdf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boxflat: 1.28.5 -> 1.29.2
+Date: Fri, 11 Apr 2025 03:56:38 +0000
+Message-ID: <397864.r2759084856@nixpkgs.nixlore.dev>
+In-Reply-To: <397864@nixpkgs.nixlore.dev>
+References: <397864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397760#discussion_r2038754652
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397864#pullrequestreview-2759084856
+X-GitHub-Login: DaRacci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/davmail/default.nix b/pkgs/applications/networking/davmail/default.nix
-> @@ -30,12 +30,18 @@ stdenv.mkDerivation rec {
->      hash = "sha256-45paGy6SfUFXK6vY8L4tHFYiio1/5ah9vTyGImdgwHI=";
->    };
->  
-> +  sourceRoot = "source";
+Approved.
 
-How about using fetchzip and get rid of the unpackPhase?
+Tested and all looks to be working fine
+
+Reviewed-by: DaRacci <DaRacci@users.noreply.github.com>

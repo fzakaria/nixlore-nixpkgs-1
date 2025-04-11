@@ -1,21 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "QF0xB" <QF0xB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] discourse: 3.3.2 -> 3.4.2
-Date: Fri, 11 Apr 2025 18:15:58 +0000
-Message-ID: <394129.r2761203911@nixpkgs.nixlore.dev>
-In-Reply-To: <394129@nixpkgs.nixlore.dev>
-References: <394129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] tidal-hifi: 5.18.0 -> 5.18.1
+Date: Fri, 11 Apr 2025 21:38:59 +0000
+Message-ID: <394484.c2798055463@nixpkgs.nixlore.dev>
+In-Reply-To: <394484@nixpkgs.nixlore.dev>
+References: <394484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394129#pullrequestreview-2761203911
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394484#issuecomment-2798055463
+X-GitHub-Login: QF0xB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff broadly LGTM and it appears to work just fine in my little test instance.
-
-Anything left to do? Else I say we send this.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+The 7 day grace period passed, right? I will squash tomorrow and then we should merge

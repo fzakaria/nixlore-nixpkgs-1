@@ -1,12 +1,12 @@
 From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fabric-ai: 1.4.122 -> 1.4.167
-Date: Fri, 11 Apr 2025 08:19:14 +0000
-Message-ID: <395430.rc2039047813@nixpkgs.nixlore.dev>
+Date: Fri, 11 Apr 2025 08:25:54 +0000
+Message-ID: <395430.rc2039061240@nixpkgs.nixlore.dev>
 In-Reply-To: <395430.rc2039041527@nixpkgs.nixlore.dev>
 References: <395430@nixpkgs.nixlore.dev> <395430.rc2039041527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395430#discussion_r2039047813
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395430#discussion_r2039061240
 X-GitHub-Login: jaredmontoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  vendorHash = "sha256-eV+Wb3IL8veO7NF5Y5zLgTW9eHJF6ke/0SrDojHF3X8=";
 > +  doCheck = false;
 
-ok
+Changes applied

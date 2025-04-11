@@ -1,8 +1,8 @@
 From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Unreproducible Package: linuxPackages_latest
-Date: Fri, 11 Apr 2025 11:46:46 +0000
-Message-ID: <397911.closed.1744372006@nixpkgs.nixlore.dev>
+Date: Fri, 11 Apr 2025 11:46:57 +0000
+Message-ID: <397911.closed.1744372017@nixpkgs.nixlore.dev>
 In-Reply-To: <397911@nixpkgs.nixlore.dev>
 References: <397911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed as not planned.

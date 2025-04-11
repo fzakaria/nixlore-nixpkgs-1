@@ -1,60 +1,76 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "Martin Joerg" <martin.joerg@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] k2pdfopt: fix build against mupdf >= 1.25.0
-Date: Fri, 11 Apr 2025 10:39:57 +0000
-Message-ID: <397905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] k2pdfopt: fix build against mupdf >= 1.25.0
+Date: Fri, 11 Apr 2025 10:39:58 +0000
+Message-ID: <397905.patch.b4c2e8ef4f31@nixpkgs.nixlore.dev>
+In-Reply-To: <397905@nixpkgs.nixlore.dev>
+References: <397905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397905/commits/b4c2e8ef4f3123940833fcb34c6777440750a8ff
 X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 fixes #376898
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/k2/k2pdfopt/package.nix | 33 +++++++++++++++++++++++++++-
+ 1 file changed, 32 insertions(+), 1 deletion(-)
 
-  :white_check_mark: 1 package built:
-
-- k2pdfopt
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397905
-base-commit: e744dc44b941bb5f3b37a942dff8ad0299bc8e34
+diff --git a/pkgs/by-name/k2/k2pdfopt/package.nix b/pkgs/by-name/k2/k2pdfopt/package.nix
+index 8feb2b25d2b5..a7da6638c61b 100644
+--- a/pkgs/by-name/k2/k2pdfopt/package.nix
++++ b/pkgs/by-name/k2/k2pdfopt/package.nix
+@@ -4,6 +4,7 @@
+   runCommand,
+   fetchzip,
+   fetchurl,
++  fetchpatch,
+   fetchFromGitHub,
+   cmake,
+   jbig2dec,
+@@ -117,13 +118,43 @@ stdenv.mkDerivation rec {
+           cp ${k2pdfopt_src}/mupdf_mod/pdf-* ./source/pdf/
+         '';
+       };
++      # mupdf_patch no longer applies cleanly against mupdf 1.25.0 or later, due to a conflicting
++      # hunk (mupdf_conflict) introduced in commit bd8d337939f36f55b96cb6984f5c7bbf2f488ce0 of mupdf.
++      # This merge conflict can be resolved as desired by reverting mupdf_conflict, applying mupdf_patch,
++      # and finally reapplying mupdf_conflict, with an increased fuzz factor (see mupdf_modded below).
++      # TODO: remove workaround with conflicting hunk when mupdf in k2pdfopt is updated to 1.25.0 or later
++      mupdf_conflict =
++        hash: revert:
++        fetchpatch {
++          name = "mupdf-conflicting-hunk" + (lib.optionalString revert "-reverted") + ".patch";
++          url = "https://github.com/ArtifexSoftware/mupdf/commit/bd8d337939f36f55b96cb6984f5c7bbf2f488ce0.patch";
++          inherit hash revert;
++          includes = [ "source/fitz/stext-device.c" ];
++          postFetch = ''
++            filterdiff -#6 "$out" > "$tmpfile"
++            mv "$tmpfile" "$out"
++          '';
++        };
+       mupdf_modded = mupdf.overrideAttrs (
+         {
+           patches ? [ ],
+           ...
+         }:
+         {
+-          patches = patches ++ [ mupdf_patch ];
++          # The fuzz factor is increased to automatically resolve the merge conflict.
++          patchFlags = [
++            "-p1"
++            "-F3"
++          ];
++          # Reverting and reapplying the conflicting hunk is necessary, otherwise the result will be faulty.
++          patches = patches ++ [
++            # revert conflicting hunk
++            (mupdf_conflict "sha256-24tl9YBuZBYhb12yY3T0lKsA7NswfK0QcMYhb2IpepA=" true)
++            # apply modifications
++            mupdf_patch
++            # reapply conflicting hunk
++            (mupdf_conflict "sha256-bnBV7LyX1w/BXxBFF1bkA8x+/0I9Am33o8GiAeEKHYQ=" false)
++          ];
+           # This function is missing in font.c, see font-win32.c
+           postPatch = ''
+             echo "void pdf_install_load_system_font_funcs(fz_context *ctx) {}" >> source/fitz/font.c

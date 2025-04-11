@@ -1,26 +1,36 @@
 From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cloud-provider-kind: init at 0.6.0
-Date: Fri, 11 Apr 2025 14:06:44 +0000
-Message-ID: <397940.c2797018969@nixpkgs.nixlore.dev>
-In-Reply-To: <397940@nixpkgs.nixlore.dev>
-References: <397940@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] ix: remove
+Date: Fri, 11 Apr 2025 14:18:43 +0000
+Message-ID: <397949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397940#issuecomment-2797018969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397949
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Mark `ix` as broken.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+`ix` is the canonical client for the [ix.io](https://ix.io) pastebin, which has been offline since December 2023.
 
-Command: `nixpkgs-review pr 397940`
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- cloud-provider-kind
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397949
+base-commit: 09a05c27e71f0d0168cbd94b500c781b82b2c9b4

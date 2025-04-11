@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patroni: use writableTmpDirAsHomeHook
-Date: Fri, 11 Apr 2025 12:33:57 +0000
-Message-ID: <397345.merged.1744374837@nixpkgs.nixlore.dev>
-In-Reply-To: <397345@nixpkgs.nixlore.dev>
-References: <397345@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] postman: fix passing args in darwin app wrapper
+Date: Fri, 11 Apr 2025 13:34:56 +0000
+Message-ID: <397218.merged.1744378496@nixpkgs.nixlore.dev>
+In-Reply-To: <397218@nixpkgs.nixlore.dev>
+References: <397218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397345
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397218
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 17e0559861409a7861170bb3481f5c2428553e0d.
+Merged into master as c0dd406990a5b8ae9de53248d195075dd5f353bf.

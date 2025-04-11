@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zinit: 3.13.1 -> 3.14.0
+Subject: [PATCH 1/1] nezha-theme-nazhua: 0.6.3 -> 0.6.4
 Date: Fri, 11 Apr 2025 11:53:33 +0000
-Message-ID: <397914.patch.8ca2d5ae0a07@nixpkgs.nixlore.dev>
-In-Reply-To: <397914@nixpkgs.nixlore.dev>
-References: <397914@nixpkgs.nixlore.dev>
+Message-ID: <397915.patch.08fa2df89011@nixpkgs.nixlore.dev>
+In-Reply-To: <397915@nixpkgs.nixlore.dev>
+References: <397915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397914/commits/8ca2d5ae0a0731fcae67cb195aadfba1178cab8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397915/commits/08fa2df89011db0917d73348401565ad512ddb62
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/zi/zinit/package.nix | 4 ++--
+ pkgs/by-name/ne/nezha-theme-nazhua/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/zi/zinit/package.nix b/pkgs/by-name/zi/zinit/package.nix
-index 2f43e0bcf1bb..918a6f8c6df7 100644
---- a/pkgs/by-name/zi/zinit/package.nix
-+++ b/pkgs/by-name/zi/zinit/package.nix
-@@ -8,13 +8,13 @@
+diff --git a/pkgs/by-name/ne/nezha-theme-nazhua/package.nix b/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
+index de3d0de67321..f0e68a0383a5 100644
+--- a/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
++++ b/pkgs/by-name/ne/nezha-theme-nazhua/package.nix
+@@ -12,13 +12,13 @@
  
  stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "zinit";
--  version = "3.13.1";
-+  version = "3.14.0";
+   pname = "nezha-theme-nazhua";
+-  version = "0.6.3";
++  version = "0.6.4";
  
    src = fetchFromGitHub {
-     owner = "zdharma-continuum";
-     repo = "zinit";
+     owner = "hi2shark";
+     repo = "nazhua";
      tag = "v${finalAttrs.version}";
--    hash = "sha256-fnBV0LmC/wJm0pOITJ1mhiBqsg2F8AQJWvn0p/Bgo5Q=";
-+    hash = "sha256-cBMGmFrveBes30aCSLMBO8WrtoPZeMNjcEQoQEzBNvM=";
+-    hash = "sha256-0tbCNj6kglI3/y4e1pp0J3Tw7rrNhaqIRHoM7mFPCow=";
++    hash = "sha256-9mBM8M9pPZMMyFcf4JOyY5rnhpiNEy8ZDDnEoopjcbg=";
    };
  
-   outputs = [
+   yarnOfflineCache = fetchYarnDeps {

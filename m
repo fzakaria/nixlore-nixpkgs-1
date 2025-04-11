@@ -1,52 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Alper-Celik" <Alper-Celik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] magic-enum: 0.9.6 -> 0.9.7
-Date: Fri, 11 Apr 2025 12:45:27 +0000
-Message-ID: <366438.c2796816068@nixpkgs.nixlore.dev>
+Date: Fri, 11 Apr 2025 12:59:51 +0000
+Message-ID: <366438.r2760298229@nixpkgs.nixlore.dev>
 In-Reply-To: <366438@nixpkgs.nixlore.dev>
 References: <366438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366438#issuecomment-2796816068
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366438#pullrequestreview-2760298229
+X-GitHub-Login: Alper-Celik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+i haven't worked on maintaining or using magic-enum for a while but this seems fine
 
-Command: `nixpkgs-review pr 366438`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- basalt-monado
-- kemai
-- magic-enum
-- shadps4
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 3 packages built:
-
-- basalt-monado
-- kemai
-- magic-enum
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- magic-enum
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- magic-enum
+Reviewed-by: Alper-Celik <Alper-Celik@users.noreply.github.com>

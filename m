@@ -1,29 +1,25 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcard: 0.16.1 -> 1.0.0
-Date: Fri, 11 Apr 2025 13:28:33 +0000
-Message-ID: <397614.rc2039568022@nixpkgs.nixlore.dev>
-In-Reply-To: <397614.patch.eafc0af8b7fc@nixpkgs.nixlore.dev>
-References: <397614@nixpkgs.nixlore.dev> <397614.patch.eafc0af8b7fc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .
+Date: Fri, 11 Apr 2025 13:32:20 +0000
+Message-ID: <397573.rc2039574204@nixpkgs.nixlore.dev>
+In-Reply-To: <397573.patch.0ba32d516ff1@nixpkgs.nixlore.dev>
+References: <397573@nixpkgs.nixlore.dev> <397573.patch.0ba32d516ff1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397614#discussion_r2039568022
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397573#discussion_r2039574204
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/vcard/default.nix b/pkgs/development/python-modules/vcard/default.nix
-> @@ -11,20 +11,18 @@
+> diff --git a/pkgs/by-name/ed/eduli/package.nix b/pkgs/by-name/ed/eduli/package.nix
+> @@ -10,8 +10,8 @@ stdenvNoCC.mkDerivation rec {
 >  
->  buildPythonPackage rec {
->    pname = "vcard";
-> -  version = "0.16.1";
-> +  version = "1.0.0";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.8" || pythonAtLeast "3.13";
+>    src = fetchzip {
+>      name = "${pname}-${version}";
+> -    url = "http://language.moe.gov.tw/001/Upload/Files/site_content/M0001/MoeLI-3.0.zip";
+> -    sha256 = "0b4kjdk0h0hx446swi0wzawia0mf16qh9b6v4h4nqg8qx0p2sd3c";
+> +    url = "https://language.moe.gov.tw/001/Upload/Files/site_content/M0001/MoeLI-3.0.zip";
+> +    hash = "sha256-/X5jPtjOvJTUbiKV5r2dWIFL5ft0iemdwj+Zt+Q13OA=";
 
-```suggestion
-  disabled = pythonOlder "3.8";
-```
-Upstream supports 3.13 https://gitlab.com/engmark/vcard/-/commit/665f3e083aa26beb0d6080555e5d4c31b65f79c1
+(Note: the hash is changed, not just converted to sri)

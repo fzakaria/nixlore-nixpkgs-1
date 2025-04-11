@@ -1,19 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] wget2: 2.1.0 -> 2.2.0
-Date: Fri, 11 Apr 2025 11:15:05 +0000
-Message-ID: <397868.r2759998487@nixpkgs.nixlore.dev>
-In-Reply-To: <397868@nixpkgs.nixlore.dev>
-References: <397868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/television: init module
+Date: Fri, 11 Apr 2025 11:16:23 +0000
+Message-ID: <397872.c2796610574@nixpkgs.nixlore.dev>
+In-Reply-To: <397872@nixpkgs.nixlore.dev>
+References: <397872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397868#pullrequestreview-2759998487
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397872#issuecomment-2796610574
+X-GitHub-Login: louis-thevenet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hi, thank you for the PR =)
 
-LGTM
+Shell completions for `television` are not about expanding parameters: https://github.com/alexpasmantier/television/wiki/Shell-Autocompletion.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+You can test it with bash by sourcing the file `source share/bash-completion/completions/tv.bash` and hitting Ctrl-R.
+
+I think this should be an option of each shell's nix module. :thinking:

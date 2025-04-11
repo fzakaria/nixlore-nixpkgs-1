@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "michaelvanstraten" <michaelvanstraten@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib/systems/architectures: Define inferiors for ARM64
-Date: Wed, 02 Apr 2025 12:06:27 +0000
-Message-ID: <348267.merged.1743595587@nixpkgs.nixlore.dev>
-In-Reply-To: <348267@nixpkgs.nixlore.dev>
-References: <348267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/godns: init module
+Date: Fri, 11 Apr 2025 09:19:11 +0000
+Message-ID: <348290.c2796332490@nixpkgs.nixlore.dev>
+In-Reply-To: <348290@nixpkgs.nixlore.dev>
+References: <348290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348267
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/348290#issuecomment-2796332490
+X-GitHub-Login: michaelvanstraten
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e693be89e712390a4f8161ca93976fef39602615.
+@misuzu The `DynamicUser=true` works now with secrets with the changes to https://github.com/TimothyYe/godns/pull/270.

@@ -1,60 +1,77 @@
 From: "Dominic Delabruere" <ddelabru@redhat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] atracdenc: init at 0-unstable-2025-01-04
-Date: Fri, 11 Apr 2025 20:13:56 +0000
-Message-ID: <398002.patch.e552172722e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] netmdplusplus: init at 1.0.3
+Date: Fri, 11 Apr 2025 20:13:57 +0000
+Message-ID: <398002.patch.31f974a196be@nixpkgs.nixlore.dev>
 In-Reply-To: <398002@nixpkgs.nixlore.dev>
 References: <398002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398002/commits/e552172722e832d94966750320b4ab9cc23ea8e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398002/commits/31f974a196be53e40f53b86c2cee5b41e929189d
 X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/at/atracdenc/package.nix | 35 +++++++++++++++++++++++++++
- 1 file changed, 35 insertions(+)
- create mode 100644 pkgs/by-name/at/atracdenc/package.nix
+ pkgs/by-name/ne/netmdplusplus/package.nix | 52 +++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/ne/netmdplusplus/package.nix
 
-diff --git a/pkgs/by-name/at/atracdenc/package.nix b/pkgs/by-name/at/atracdenc/package.nix
+diff --git a/pkgs/by-name/ne/netmdplusplus/package.nix b/pkgs/by-name/ne/netmdplusplus/package.nix
 new file mode 100644
-index 000000000000..15690fb66c7e
+index 000000000000..f432be8e5563
 --- /dev/null
-+++ b/pkgs/by-name/at/atracdenc/package.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/ne/netmdplusplus/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  cmake,
 +  fetchFromGitHub,
 +  lib,
-+  libsndfile,
++  libgpg-error,
++  libgcrypt,
++  libusb1,
 +  stdenv,
++  testers,
 +}:
-+stdenv.mkDerivation {
-+  pname = "atracdenc";
-+  version = "0-unstable-2025-01-04";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "netmdplusplus";
++  version = "1.0.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "dcherednik";
-+    repo = "atracdenc";
-+    rev = "0fe8e1a0d1a495e41a281f54af31d6713c0de01d";
-+    hash = "sha256-Tpg9YOE+UUhNMX2sWZiuM6w4IulYuiwFJFUR9HIMoNU=";
++    owner = "Jo2003";
++    repo = "netmd_plusplus";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-niDt7q6NOhiPTGYkiOfVxPZeHJ5ErDBlgJO+HKsZ+Dk=";
 +  };
 +
 +  buildInputs = [
-+    libsndfile
++    libgcrypt
++    libgpg-error
++    libusb1
 +  ];
 +
 +  nativeBuildInputs = [
 +    cmake
 +  ];
 +
++  cmakeFlags = [
++    # https://github.com/NixOS/nixpkgs/issues/144170
++    "-DCMAKE_INSTALL_INCLUDEDIR=include"
++    "-DCMAKE_INSTALL_LIBDIR=lib"
++  ];
++
++  passthru.tests.pkg-config = testers.hasPkgConfigModules {
++    package = finalAttrs.finalPackage;
++  };
++
 +  meta = {
-+    description = "ATRAC decoder/encoder";
-+    license = lib.licenses.lgpl21Plus;
-+    homepage = "https://github.com/dcherednik/atracdenc";
++    description = "C++ library for transferring audio to NetMD";
++    license = lib.licenses.gpl3Plus;
++    homepage = "https://github.com/Jo2003/netmd_plusplus";
 +    maintainers = with lib.maintainers; [ ddelabru ];
-+    mainProgram = "atracdenc";
++    pkgConfigModules = [
++      "libnetmd++"
++    ];
 +    platforms = lib.platforms.all;
 +  };
-+}
++})

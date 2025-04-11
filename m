@@ -1,48 +1,104 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "Anton Mosich" <anton@mosich.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] khal: 0.11.3 -> 0.13.0
-Date: Fri, 11 Apr 2025 09:18:02 +0000
-Message-ID: <397896@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] khal: 0.11.3 -> 0.13.0
+Date: Fri, 11 Apr 2025 09:18:03 +0000
+Message-ID: <397896.patch.57c346e9985f@nixpkgs.nixlore.dev>
+In-Reply-To: <397896@nixpkgs.nixlore.dev>
+References: <397896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397896/commits/57c346e9985f85781219e44d47459b1fdde32a6a
 X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no GitHub release available (yet?), but it is tagged.
-Closes #397876
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/kh/khal/package.nix | 43 ++++++--------------------------
+ 1 file changed, 8 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397896
-base-commit: 32c543a3c6edfd54d1a43cc37f5b4f0b29667abe
+diff --git a/pkgs/by-name/kh/khal/package.nix b/pkgs/by-name/kh/khal/package.nix
+index ffc0c69aeb52..9c72b3acc06c 100644
+--- a/pkgs/by-name/kh/khal/package.nix
++++ b/pkgs/by-name/kh/khal/package.nix
+@@ -4,48 +4,22 @@
+   fetchFromGitHub,
+   glibcLocales,
+   installShellFiles,
+-  python3,
++  python3Packages,
+ }:
+ 
+-let
+-  python = python3.override {
+-    packageOverrides = self: super: {
+-      # https://github.com/pimutils/khal/issues/1361
+-      icalendar = super.icalendar.overridePythonAttrs (old: rec {
+-        version = "5.0.13";
+-        src = fetchFromGitHub {
+-          owner = "collective";
+-          repo = "icalendar";
+-          tag = "v${version}";
+-          hash = "sha256-2gpWfLXR4HThw23AWxY2rY9oiK6CF3Qiad8DWHCs4Qk=";
+-        };
+-        patches = [ ];
+-        build-system = with self; [ setuptools ];
+-        dependencies = with self; [
+-          python-dateutil
+-          pytz
+-        ];
+-      });
+-    };
+-  };
+-in
+-python.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "khal";
+-  version = "0.11.3";
++  version = "0.13.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pimutils";
+     repo = "khal";
+     tag = "v${version}";
+-    hash = "sha256-YP2kQ/qXPDwvFvlHf+A2Ymvk49dmt5tAnTaOhrOV92M=";
++    hash = "sha256-pbBdScyYQMdT2NjCk2dKPkR75Zcizzco2IkXpHkgPR8=";
+   };
+ 
+-  postPatch = ''
+-    sed -i /intersphinx/d doc/source/conf.py
+-  '';
+-
+-  build-system = with python.pkgs; [
++  build-system = with python3Packages; [
+     setuptools
+     setuptools-scm
+   ];
+@@ -55,8 +29,7 @@ python.pkgs.buildPythonApplication rec {
+     installShellFiles
+   ];
+ 
+-  dependencies = with python.pkgs; [
+-    atomicwrites
++  dependencies = with python3Packages; [
+     click
+     click-log
+     configobj
+@@ -73,7 +46,7 @@ python.pkgs.buildPythonApplication rec {
+     urwid
+   ];
+ 
+-  nativeCheckInputs = with python.pkgs; [
++  nativeCheckInputs = with python3Packages; [
+     freezegun
+     hypothesis
+     packaging
+@@ -90,7 +63,7 @@ python.pkgs.buildPythonApplication rec {
+ 
+     # man page
+     PATH="${
+-      python3.withPackages (
++      python3Packages.python.withPackages (
+         ps: with ps; [
+           sphinx
+           sphinxcontrib-newsfeed

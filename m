@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] picolibc: 1.8.9 -> 1.8.9-2
-Date: Fri, 11 Apr 2025 12:44:06 +0000
-Message-ID: <397929.patch.0d46095c4cc9@nixpkgs.nixlore.dev>
-In-Reply-To: <397929@nixpkgs.nixlore.dev>
-References: <397929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron_33-bin: mark as insecure because it's EOL, electron-source.electron_33: remove as it's EOL
+Date: Fri, 11 Apr 2025 12:45:00 +0000
+Message-ID: <397918.rc2039498557@nixpkgs.nixlore.dev>
+In-Reply-To: <397918@nixpkgs.nixlore.dev>
+References: <397918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397929/commits/0d46095c4cc99169673af54b34c7b199b05607a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397918#discussion_r2039498557
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pi/picolibc/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -505,7 +505,7 @@ let
+>            revert = true;
+>          })
+>        ]
+> -      ++ lib.optionals (chromiumVersionAtLeast "131" && stdenv.hostPlatform.isAarch64) [
+> +      ++ lib.optionals (chromiumVersionAtLeast "132" && stdenv.hostPlatform.isAarch64) [
 
-diff --git a/pkgs/by-name/pi/picolibc/package.nix b/pkgs/by-name/pi/picolibc/package.nix
-index afc7a140b819..e870fbe3d3f3 100644
---- a/pkgs/by-name/pi/picolibc/package.nix
-+++ b/pkgs/by-name/pi/picolibc/package.nix
-@@ -96,7 +96,7 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "picolibc";
--  version = "1.8.9";
-+  version = "1.8.9-2";
-   strictDeps = true;
- 
-   outputs = [
-@@ -108,7 +108,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "picolibc";
-     repo = finalAttrs.pname;
-     tag = finalAttrs.version;
--    hash = "sha256-W1zK9mLMfi5pbOpbSLxiB2qKdiyNjOSQu96NM94/fcY=";
-+    hash = "sha256-djOZKkinsaaYD4tUEA6mKdo+5em0GP1/+rI0mIm7Vs8=";
-   };
- 
-   nativeBuildInputs = [
+This is still not right: all supported versions would match this version check, so the version conditional can just be removed

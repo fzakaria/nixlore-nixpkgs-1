@@ -1,22 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_33-bin: mark as insecure because it's EOL, electron-source.electron_33: remove as it's EOL
-Date: Fri, 11 Apr 2025 12:34:22 +0000
-Message-ID: <397918.rc2039483253@nixpkgs.nixlore.dev>
-In-Reply-To: <397918.rc2039478250@nixpkgs.nixlore.dev>
-References: <397918@nixpkgs.nixlore.dev> <397918.rc2039478250@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/television: init module
+Date: Fri, 11 Apr 2025 12:38:37 +0000
+Message-ID: <397872.c2796801091@nixpkgs.nixlore.dev>
+In-Reply-To: <397872@nixpkgs.nixlore.dev>
+References: <397872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397918#discussion_r2039483253
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397872#issuecomment-2796801091
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -505,22 +505,6 @@ let
->            revert = true;
->          })
->        ]
-> -      ++ lib.optionals (chromiumVersionAtLeast "131" && stdenv.hostPlatform.isAarch64) [
-
-I think `chromiumVersionAtLeast "131" && stdenv.hostPlatform.isAarch64` should be replaced with `stdenv.hostPlatform.isAarch64` instead of removing it.
+Is there a good way to implement (in specific, test) a service for nixpkgs? Or is the best way to implement the service for one's own config so it can be tested and then (blindly) make a pull requests for nixpkgs?

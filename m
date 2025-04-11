@@ -1,15 +1,15 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport 24.11] jetbrains.plugins: update
-Date: Fri, 11 Apr 2025 06:44:38 +0000
-Message-ID: <393659.c2795992518@nixpkgs.nixlore.dev>
-In-Reply-To: <393659@nixpkgs.nixlore.dev>
-References: <393659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pulumi: 3.156.0 -> 3.162.0
+Date: Fri, 11 Apr 2025 08:12:55 +0000
+Message-ID: <393740.c2796173774@nixpkgs.nixlore.dev>
+In-Reply-To: <393740@nixpkgs.nixlore.dev>
+References: <393740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393659#issuecomment-2795992518
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393740#issuecomment-2796173774
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it just needs to be merged by a commiter. I was hoping they would come around this. If nothing happens today I will try to find another one.
+@wolfgangwalther @teto, sorry for the late reply, yes, `--version=skip` with `nix-update-script` works as expected.

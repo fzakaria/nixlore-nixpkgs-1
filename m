@@ -1,26 +1,31 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: =?utf-8?q?=E2=80=AErekc=C3=A4H_nitraM=E2=80=AE?= <spamfaenger@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: Fix typo
-Date: Fri, 11 Apr 2025 20:42:08 +0000
-Message-ID: <398008@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: Fix typo
+Date: Fri, 11 Apr 2025 20:42:09 +0000
+Message-ID: <398008.patch.55983f1157cb@nixpkgs.nixlore.dev>
+In-Reply-To: <398008@nixpkgs.nixlore.dev>
+References: <398008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398008
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398008/commits/55983f1157cb057aed313bbfb2333d1497065f3f
 X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-This just fixes a typo in a comment, no testing should be required for this one.
-
 ---
+ pkgs/stdenv/generic/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398008
-base-commit: 2349f9de17183971db12ae9e0123dab132023bd7
+diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+index 4bb5be6021f7..4d9bb81fbbce 100644
+--- a/pkgs/stdenv/generic/default.nix
++++ b/pkgs/stdenv/generic/default.nix
+@@ -60,7 +60,7 @@ let
+       targetPlatform,
+ 
+       # The implementation of `mkDerivation`, parameterized with the final stdenv so we can tie the knot.
+-      # This is convient to have as a parameter so the stdenv "adapters" work better
++      # This is convenient to have as a parameter so the stdenv "adapters" work better
+       mkDerivationFromStdenv ?
+         stdenv: (import ./make-derivation.nix { inherit lib config; } stdenv).mkDerivation,
+     }:

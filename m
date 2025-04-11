@@ -1,19 +1,23 @@
-From: "momeemt" <momeemt@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mongosh: 2.4.2 -> 2.5.1
-Date: Fri, 11 Apr 2025 14:02:15 +0000
-Message-ID: <397928.r2760471249@nixpkgs.nixlore.dev>
-In-Reply-To: <397928@nixpkgs.nixlore.dev>
-References: <397928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.145.0 -> 0.146.1
+Date: Fri, 11 Apr 2025 14:02:28 +0000
+Message-ID: <397795.rc2039624600@nixpkgs.nixlore.dev>
+In-Reply-To: <397795.rc2038649813@nixpkgs.nixlore.dev>
+References: <397795@nixpkgs.nixlore.dev> <397795.rc2038649813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397928#pullrequestreview-2760471249
-X-GitHub-Login: momeemt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397795#discussion_r2039624600
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
+> @@ -69,13 +69,13 @@ buildGoModule rec {
+>      versionCheckHook
+>    ];
+>    doInstallCheck = true;
+> -  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+> +  versionCheckProgram = "${placeholder "out"}/bin/hugo";
 
-LGTM
-
-Reviewed-by: momeemt <momeemt@users.noreply.github.com>
+I mean if we should change all instances of `$out/bin/hugo` in `postInstall` to `$out/bin/${finalAttrs.meta.mainProgram}`

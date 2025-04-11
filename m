@@ -1,23 +1,38 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hugo: 0.145.0 -> 0.146.1
-Date: Fri, 11 Apr 2025 13:33:02 +0000
-Message-ID: <397795.rc2039575273@nixpkgs.nixlore.dev>
-In-Reply-To: <397795.rc2038649813@nixpkgs.nixlore.dev>
-References: <397795@nixpkgs.nixlore.dev> <397795.rc2038649813@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] cloud-provider-kind: init at 0.6.0
+Date: Fri, 11 Apr 2025 13:33:51 +0000
+Message-ID: <397940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397795#discussion_r2039575273
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397940
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
-> @@ -69,13 +69,13 @@ buildGoModule rec {
->      versionCheckHook
->    ];
->    doInstallCheck = true;
-> -  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
-> +  versionCheckProgram = "${placeholder "out"}/bin/hugo";
+Package [cloud-provider-kind], a load-balancer implementation for Kubernetes-in-Docker
 
-The postInstall is totally fine for me... or I misunderstood your comment?
+It is necessary for testing setups under KinD, which depend on LB objects to expose various services.
+
+[cloud-provider-kind]: https://github.com/kubernetes-sigs/cloud-provider-kind
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397940
+base-commit: 2ae2efad112e0a57dbe6b27ef00291e3b38e5cca

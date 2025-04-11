@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] uplosi: use finalAttrs
-Date: Fri, 11 Apr 2025 11:06:49 +0000
-Message-ID: <397910.patch.99a227638d11@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] jj: use finalAttrs
+Date: Fri, 11 Apr 2025 11:06:50 +0000
+Message-ID: <397910.patch.51af7d609d52@nixpkgs.nixlore.dev>
 In-Reply-To: <397910@nixpkgs.nixlore.dev>
 References: <397910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397910/commits/99a227638d1116b574b9370e3de60fddc71f1964
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397910/commits/51af7d609d523cd13fac12fb80a528e2fda5f10b
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,52 +14,42 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/up/uplosi/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/by-name/jj/jj/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/up/uplosi/package.nix b/pkgs/by-name/up/uplosi/package.nix
-index 14da37539a1f..11f3d8d52e3c 100644
---- a/pkgs/by-name/up/uplosi/package.nix
-+++ b/pkgs/by-name/up/uplosi/package.nix
-@@ -6,14 +6,14 @@
-   nix-update-script,
+diff --git a/pkgs/by-name/jj/jj/package.nix b/pkgs/by-name/jj/jj/package.nix
+index a9def5cf35d5..045338e45112 100644
+--- a/pkgs/by-name/jj/jj/package.nix
++++ b/pkgs/by-name/jj/jj/package.nix
+@@ -8,14 +8,14 @@
+   runCommand,
+   jj,
  }:
- 
 -buildGoModule rec {
 +buildGoModule (finalAttrs: {
-   pname = "uplosi";
-   version = "0.4.0";
+   pname = "jj";
+   version = "1.9.2";
  
    src = fetchFromGitHub {
-     owner = "edgelesssys";
--    repo = pname;
+     owner = "tidwall";
+     repo = "jj";
 -    rev = "v${version}";
-+    repo = "uplosi";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-5I916T70sH4UAq5EGRjR7lnRBbPqMJIxaXwUCJQ4DcM=";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-Yijap5ZghTBe1ahkQgjjxuo++SriJWXgRqrNXIVQ0os=";
    };
  
-@@ -22,7 +22,7 @@ buildGoModule rec {
-   env.CGO_ENABLED = "0";
+@@ -28,7 +28,7 @@ buildGoModule rec {
    ldflags = [
      "-s"
+     "-w"
 -    "-X main.version=${version}"
 +    "-X main.version=${finalAttrs.version}"
    ];
  
-   nativeBuildInputs = [ installShellFiles ];
-@@ -39,7 +39,7 @@ buildGoModule rec {
-   meta = {
-     description = "Upload OS images to cloud provider";
-     homepage = "https://github.com/edgelesssys/uplosi";
--    changelog = "https://github.com/edgelesssys/uplosi/releases/tag/v${version}";
-+    changelog = "https://github.com/edgelesssys/uplosi/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.asl20;
-     mainProgram = "uplosi";
-     maintainers = with lib.maintainers; [
-@@ -48,4 +48,4 @@ buildGoModule rec {
-     ];
-     platforms = lib.platforms.unix;
+   passthru = {
+@@ -71,4 +71,4 @@ buildGoModule rec {
+     mainProgram = "jj";
+     maintainers = with maintainers; [ katexochen ];
    };
 -}
 +})

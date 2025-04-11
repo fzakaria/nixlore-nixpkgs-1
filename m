@@ -1,17 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flclash: 0.8.80 -> 0.8.82
-Date: Fri, 11 Apr 2025 05:24:48 +0000
-Message-ID: <397179.r2759174142@nixpkgs.nixlore.dev>
-In-Reply-To: <397179@nixpkgs.nixlore.dev>
-References: <397179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pay-respects: 0.7.0 -> 0.7.5
+Date: Fri, 11 Apr 2025 06:31:30 +0000
+Message-ID: <397386.r2759272673@nixpkgs.nixlore.dev>
+In-Reply-To: <397386@nixpkgs.nixlore.dev>
+References: <397386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397179#pullrequestreview-2759174142
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397386#pullrequestreview-2759272673
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Reviewed-by: faukah <faukah@users.noreply.github.com>

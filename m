@@ -1,31 +1,30 @@
-From: =?utf-8?q?=E2=80=AErekc=C3=A4H_nitraM=E2=80=AE?= <spamfaenger@gmx.de>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv: Fix typo
-Date: Fri, 11 Apr 2025 20:42:09 +0000
-Message-ID: <398008.patch.55983f1157cb@nixpkgs.nixlore.dev>
-In-Reply-To: <398008@nixpkgs.nixlore.dev>
-References: <398008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-cmake: init at 4_4.1.1
+Date: Fri, 11 Apr 2025 20:42:23 +0000
+Message-ID: <397794.rc2040274071@nixpkgs.nixlore.dev>
+In-Reply-To: <397794.patch.33e25d6d5f04@nixpkgs.nixlore.dev>
+References: <397794@nixpkgs.nixlore.dev> <397794.patch.33e25d6d5f04@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398008/commits/55983f1157cb057aed313bbfb2333d1497065f3f
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397794#discussion_r2040274071
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/stdenv/generic/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pname = "gz-cmake";
+> +  version = "4.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "gazebosim";
+> +    repo = "gz-cmake";
+> +    tag = "gz-cmake4_4.1.1";
+> +    sha256 = "sha256-BWgRm+3UW65Cu7TqXtFFG05JlYF52dbpAsIE8aDnJM0=";
 
-diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-index 4bb5be6021f7..4d9bb81fbbce 100644
---- a/pkgs/stdenv/generic/default.nix
-+++ b/pkgs/stdenv/generic/default.nix
-@@ -60,7 +60,7 @@ let
-       targetPlatform,
- 
-       # The implementation of `mkDerivation`, parameterized with the final stdenv so we can tie the knot.
--      # This is convient to have as a parameter so the stdenv "adapters" work better
-+      # This is convenient to have as a parameter so the stdenv "adapters" work better
-       mkDerivationFromStdenv ?
-         stdenv: (import ./make-derivation.nix { inherit lib config; } stdenv).mkDerivation,
-     }:
+```suggestion
+    tag = "gz-cmake4_${version}";
+    hash = "sha256-BWgRm+3UW65Cu7TqXtFFG05JlYF52dbpAsIE8aDnJM0=";
+```

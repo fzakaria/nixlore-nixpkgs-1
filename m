@@ -1,39 +1,25 @@
-From: "Patrick Hobusch" <patrick@hobusch.net>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] authentik: Add missing dependency on bash
-Date: Fri, 11 Apr 2025 15:27:45 +0000
-Message-ID: <397961.patch.0c540cba1c27@nixpkgs.nixlore.dev>
-In-Reply-To: <397961@nixpkgs.nixlore.dev>
-References: <397961@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.145.0 -> 0.146.1
+Date: Fri, 11 Apr 2025 15:27:56 +0000
+Message-ID: <397795.rc2039765972@nixpkgs.nixlore.dev>
+In-Reply-To: <397795.rc2038649813@nixpkgs.nixlore.dev>
+References: <397795@nixpkgs.nixlore.dev> <397795.rc2038649813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397961/commits/0c540cba1c2767d2a65029aafcc1b65a89959b30
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397795#discussion_r2039765972
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/authentik/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
+> @@ -69,13 +69,13 @@ buildGoModule rec {
+>      versionCheckHook
+>    ];
+>    doInstallCheck = true;
+> -  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+> +  versionCheckProgram = "${placeholder "out"}/bin/hugo";
 
-diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index ea5f865ad081..b6b1a3b465da 100644
---- a/pkgs/by-name/au/authentik/package.nix
-+++ b/pkgs/by-name/au/authentik/package.nix
-@@ -7,6 +7,7 @@
-   buildNpmPackage,
-   buildGoModule,
-   runCommand,
-+  bash,
-   chromedriver,
-   openapi-generator-cli,
-   nodejs,
-@@ -343,6 +344,8 @@ stdenvNoCC.mkDerivation {
-   pname = "authentik";
-   inherit src version;
- 
-+  buildInputs = [ bash ];
-+
-   postPatch = ''
-     rm Makefile
-     patchShebangs lifecycle/ak
+> No don't, keep the string hugo everywhere, meta.mainProgram or pname are not meant to be reused.
+
+So this is resolved, then? Or do we keep `meta.mainProgram` in `versionCheckProgram`?

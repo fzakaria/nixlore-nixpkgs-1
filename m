@@ -1,15 +1,27 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zint: 2.13.0 -> 2.15.0
-Date: Fri, 11 Apr 2025 08:35:01 +0000
-Message-ID: <395614.merged.1744360501@nixpkgs.nixlore.dev>
-In-Reply-To: <395614@nixpkgs.nixlore.dev>
-References: <395614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.compiler.ghc984: self-bootstrap on aarch64 musl
+Date: Fri, 11 Apr 2025 09:01:46 +0000
+Message-ID: <395724.rc2039125036@nixpkgs.nixlore.dev>
+In-Reply-To: <395724.rc2037114821@nixpkgs.nixlore.dev>
+References: <395724@nixpkgs.nixlore.dev> <395724.rc2037114821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395614
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395724#discussion_r2039125036
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e84a76de8e1c087ed0d25b93ee845ca2cafc5358.
+> diff --git a/pkgs/development/compilers/ghc/9.8.4-binary.nix b/pkgs/development/compilers/ghc/9.8.4-binary.nix
+> @@ -0,0 +1,495 @@
+> [...]
+> +          }
+> +        ];
+> +      };
+> +      aarch64-darwin = {
+> +        variantSuffix = "";
+> +        src = {
+> +          url = "${downloadsUrl}/${version}/ghc-${version}-aarch64-apple-darwin.tar.xz";
+> +          sha256 = "de7baacfb1513ab0e4ccf8911045cceee84bc8a4e39b89bd975ed3135e5f7d96";
+
+Oops! I've tested all the hashes now.

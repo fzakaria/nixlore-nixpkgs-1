@@ -1,45 +1,43 @@
-From: "RatCornu" <RatCornu@users.noreply.github.com>
+From: "RatCornu" <balthazar.patiachvili@crans.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hexpatch: 1.11.0 -> 1.11.1
-Date: Fri, 11 Apr 2025 08:27:53 +0000
-Message-ID: <397887@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hexpatch: 1.11.0 -> 1.11.1
+Date: Fri, 11 Apr 2025 08:27:54 +0000
+Message-ID: <397887.patch.54d4ef2fde41@nixpkgs.nixlore.dev>
+In-Reply-To: <397887@nixpkgs.nixlore.dev>
+References: <397887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397887/commits/54d4ef2fde41df96129c761eea3634973a04e2e6
 X-GitHub-Login: RatCornu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/he/hexpatch/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397887
-base-commit: c76d239f14cec7591a30d5346580b146f4ccf6a7
+diff --git a/pkgs/by-name/he/hexpatch/package.nix b/pkgs/by-name/he/hexpatch/package.nix
+index 337232a4c143..18ac5a728a42 100644
+--- a/pkgs/by-name/he/hexpatch/package.nix
++++ b/pkgs/by-name/he/hexpatch/package.nix
+@@ -10,17 +10,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "hexpatch";
+-  version = "1.11.0";
++  version = "1.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Etto48";
+     repo = "HexPatch";
+     tag = "v${version}";
+-    hash = "sha256-soiF4JCTOI/3SE53FdyLE0+qF80F0VVklMuUkCVps1g=";
++    hash = "sha256-/wPRCqHvRiH8snD6D9qyk7YdbchOi0BUz/kI5EitOls=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-3k0sQDO1wt16IB7Qx49S/Qxk4osw1SLv97cAffbgDZc=";
++  cargoHash = "sha256-bJaL2ni0ei9LeeMdt5Zo68ECbzrBtvAZULjHOLcnacY=";
+ 
+   nativeBuildInputs = [
+     cmake

@@ -1,36 +1,19 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "osbm" <osbm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] quassel: set 'meta.mainProgram'
-Date: Fri, 11 Apr 2025 18:40:48 +0000
-Message-ID: <397982.patch.adcbc252edba@nixpkgs.nixlore.dev>
-In-Reply-To: <397982@nixpkgs.nixlore.dev>
-References: <397982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ultralytics: 8.3.99 -> 8.3.107
+Date: Fri, 11 Apr 2025 18:41:00 +0000
+Message-ID: <397964.r2761262163@nixpkgs.nixlore.dev>
+In-Reply-To: <397964@nixpkgs.nixlore.dev>
+References: <397964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397982/commits/adcbc252edbaaa1c3867713e0fd87226f4b3f13d
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397964#pullrequestreview-2761262163
+X-GitHub-Login: osbm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/irc/quassel/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Approved.
 
-diff --git a/pkgs/applications/networking/irc/quassel/default.nix b/pkgs/applications/networking/irc/quassel/default.nix
-index 0807b51f6fca..e87c9896370a 100644
---- a/pkgs/applications/networking/irc/quassel/default.nix
-+++ b/pkgs/applications/networking/irc/quassel/default.nix
-@@ -124,6 +124,13 @@ in
-     '';
-     license = licenses.gpl3;
-     maintainers = with maintainers; [ ttuegel ];
-+    mainProgram =
-+      if monolithic then
-+        "quassel"
-+      else if buildClient then
-+        "quasselclient"
-+      else
-+        "quasselcore";
-     inherit (qtbase.meta) platforms;
-   };
- }
+LGTM :+1:
+
+Reviewed-by: osbm <osbm@users.noreply.github.com>

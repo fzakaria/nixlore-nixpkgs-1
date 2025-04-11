@@ -1,15 +1,22 @@
-From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Merge branch 'NixOS:master' into master
-Date: Fri, 11 Apr 2025 12:28:55 +0000
-Message-ID: <397927.patch.a9405e55b202@nixpkgs.nixlore.dev>
-In-Reply-To: <397927@nixpkgs.nixlore.dev>
-References: <397927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] electron_33-bin: mark as insecure because it's EOL, electron-source.electron_33: remove as it's EOL
+Date: Fri, 11 Apr 2025 12:31:58 +0000
+Message-ID: <397918.rc2039478250@nixpkgs.nixlore.dev>
+In-Reply-To: <397918@nixpkgs.nixlore.dev>
+References: <397918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397927/commits/a9405e55b2027270f3af33ac1c5009f76768850e
-X-GitHub-Login: denisfalqueto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397918#discussion_r2039478250
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a9405e55b2027270f3af33ac1c5009f76768850e is a merge and has no patch of its own.]
+> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+> @@ -505,22 +505,6 @@ let
+>            revert = true;
+>          })
+>        ]
+> -      ++ lib.optionals (chromiumVersionAtLeast "131" && stdenv.hostPlatform.isAarch64) [
+
+It looks wrong that this is being deleted?

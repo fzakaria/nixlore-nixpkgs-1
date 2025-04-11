@@ -1,15 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "stasjok" <stasjok@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pulumi: 3.156.0 -> 3.162.0
-Date: Fri, 11 Apr 2025 08:12:55 +0000
-Message-ID: <393740.c2796173774@nixpkgs.nixlore.dev>
-In-Reply-To: <393740@nixpkgs.nixlore.dev>
-References: <393740@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luaPackages.luv: 1.48.0-2 -> 1.50.0-1
+Date: Fri, 11 Apr 2025 10:32:53 +0000
+Message-ID: <393966.c2796523929@nixpkgs.nixlore.dev>
+In-Reply-To: <393966@nixpkgs.nixlore.dev>
+References: <393966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393740#issuecomment-2796173774
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393966#issuecomment-2796523929
+X-GitHub-Login: stasjok
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wolfgangwalther @teto, sorry for the late reply, yes, `--version=skip` with `nix-update-script` works as expected.
+Will it get merged? I'd like to get it into 25.05.

@@ -1,15 +1,23 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] copilot-cli: 1.34.0 -> 1.34.1
-Date: Fri, 11 Apr 2025 03:45:58 +0000
-Message-ID: <397804.merged.1744343158@nixpkgs.nixlore.dev>
-In-Reply-To: <397804@nixpkgs.nixlore.dev>
-References: <397804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.145.0 -> 0.146.1
+Date: Fri, 11 Apr 2025 03:47:14 +0000
+Message-ID: <397795.rc2038753371@nixpkgs.nixlore.dev>
+In-Reply-To: <397795.rc2038649813@nixpkgs.nixlore.dev>
+References: <397795@nixpkgs.nixlore.dev> <397795.rc2038649813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397795#discussion_r2038753371
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4b40b0c2c6989a86295aaec0b21aebf1596862bf.
+> diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
+> @@ -69,13 +69,13 @@ buildGoModule rec {
+>      versionCheckHook
+>    ];
+>    doInstallCheck = true;
+> -  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+> +  versionCheckProgram = "${placeholder "out"}/bin/hugo";
+
+I agree, this should be reverted.

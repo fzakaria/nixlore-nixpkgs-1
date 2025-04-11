@@ -1,81 +1,46 @@
-From: "gjhenrique" <me@gjhenrique.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.onelogin-aws-assume-role: init at 1.10.1
-Date: Fri, 11 Apr 2025 14:00:26 +0000
-Message-ID: <397946.patch.cddab19521e2@nixpkgs.nixlore.dev>
-In-Reply-To: <397946@nixpkgs.nixlore.dev>
-References: <397946@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_pvs-studio:_7.33.85330.89_=E2=86=92_7.36.91321.455?=
+Date: Fri, 11 Apr 2025 14:00:53 +0000
+Message-ID: <397947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397946/commits/cddab19521e2d71507798ce074f29825e13e6b8d
-X-GitHub-Login: gjhenrique
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397947
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../onelogin-aws-assume-role/default.nix      | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/onelogin-aws-assume-role/default.nix
+[PVS-Studio release history](https://pvs-studio.com/en/docs/manual/0010/)
 
-diff --git a/pkgs/development/python-modules/onelogin-aws-assume-role/default.nix b/pkgs/development/python-modules/onelogin-aws-assume-role/default.nix
-new file mode 100644
-index 000000000000..c4af63223152
---- /dev/null
-+++ b/pkgs/development/python-modules/onelogin-aws-assume-role/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  boto3,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  lib,
-+  lxml,
-+  onelogin_2,
-+  pyyaml,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "onelogin-aws-assume-role";
-+  version = "1.10.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "onelogin";
-+    repo = "onelogin-python-aws-assume-role";
-+    rev = "v${version}";
-+    hash = "sha256-cHaelV6Mkgpv5XaJFRzqJLWfdZ9ctG7GPAMkGnvIpT0=";
-+  };
-+
-+  build-system = [
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    boto3
-+    lxml
-+    onelogin_2
-+    pyyaml
-+  ];
-+
-+  meta = with lib; {
-+    description = "Assume an AWS Role and get temporary credentials using OneLogin";
-+    homepage = "https://github.com/onelogin/onelogin-python-aws-assume-role";
-+    changelog = "https://github.com/onelogin/onelogin-python-aws-assume-role/tag/${src.rev}";
-+    maintainers = with maintainers; [ gjhenrique ];
-+    mainProgram = "onelogin-aws-assume-role";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4ee0974762e9..b9cbf48cffc2 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10149,6 +10149,8 @@ self: super: with self; {
- 
-   onelogin_2 = callPackage ../development/python-modules/onelogin/2.nix { };
- 
-+  onelogin-aws-assume-role = callPackage ../development/python-modules/onelogin-aws-assume-role { };
-+
-   onetimepad = callPackage ../development/python-modules/onetimepad { };
- 
-   onetimepass = callPackage ../development/python-modules/onetimepass { };
+## Things done
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397947
+base-commit: 0ccc0f9894f6b89032df99ff1cbee7586c61024f

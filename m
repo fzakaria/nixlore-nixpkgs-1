@@ -1,32 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "KiaraGrouwstra" <KiaraGrouwstra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.msgraph-sdk: 1.26.0 -> 1.27.0
-Date: Fri, 11 Apr 2025 09:46:52 +0000
-Message-ID: <397652.c2796394921@nixpkgs.nixlore.dev>
-In-Reply-To: <397652@nixpkgs.nixlore.dev>
-References: <397652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-prefetch-git: add `--name` parameter
+Date: Fri, 11 Apr 2025 09:47:12 +0000
+Message-ID: <397627.r2759772527@nixpkgs.nixlore.dev>
+In-Reply-To: <397627@nixpkgs.nixlore.dev>
+References: <397627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397652#issuecomment-2796394921
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397627#pullrequestreview-2759772527
+X-GitHub-Login: KiaraGrouwstra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397652`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 7 packages built:
-
-- authentik
-- prowler
-- prowler.dist
-- python312Packages.msgraph-sdk
-- python312Packages.msgraph-sdk.dist
-- python313Packages.msgraph-sdk
-- python313Packages.msgraph-sdk.dist
+Reviewed-by: KiaraGrouwstra <KiaraGrouwstra@users.noreply.github.com>

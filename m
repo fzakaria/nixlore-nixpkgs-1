@@ -1,13 +1,13 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.matplotlib: remove unused dependencies
-Date: Fri, 11 Apr 2025 10:43:36 +0000
-Message-ID: <397240.c2796545783@nixpkgs.nixlore.dev>
-In-Reply-To: <397240@nixpkgs.nixlore.dev>
-References: <397240@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] patroni: use writableTmpDirAsHomeHook
+Date: Fri, 11 Apr 2025 12:33:35 +0000
+Message-ID: <397345.c2796789836@nixpkgs.nixlore.dev>
+In-Reply-To: <397345@nixpkgs.nixlore.dev>
+References: <397345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397240#issuecomment-2796545783
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397345#issuecomment-2796789836
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 397240`
+Command: `nixpkgs-review pr 397345`
 
 ---
 ### `x86_64-linux`
 
   :white_check_mark: 2 packages built:
 
-- python313Packages.matplotlib
-- python313Packages.matplotlib.dist (python313Packages.matplotlib.dist.dist)
+- patroni
+- patroni.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- patroni
+- patroni.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- patroni
+- patroni.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 2 packages built:
+
+- patroni
+- patroni.dist

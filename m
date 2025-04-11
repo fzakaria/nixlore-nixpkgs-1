@@ -1,61 +1,21 @@
-From: "osbm" <osbm@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ultralytics: 8.3.99 -> 8.3.107
-Date: Fri, 11 Apr 2025 16:15:53 +0000
-Message-ID: <397964.c2797379984@nixpkgs.nixlore.dev>
-In-Reply-To: <397964@nixpkgs.nixlore.dev>
-References: <397964@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ceph: 19.2.1 -> 19.2.2
+Date: Fri, 11 Apr 2025 16:18:19 +0000
+Message-ID: <397849.r2760881804@nixpkgs.nixlore.dev>
+In-Reply-To: <397849@nixpkgs.nixlore.dev>
+References: <397849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397964#issuecomment-2797379984
-X-GitHub-Login: osbm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397849#pullrequestreview-2760881804
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+lgtm
 
-Command: `nixpkgs-review pr 397964`
+The change works fine on my 24.11 cluster and the diff is effectively just a single hotfix so this should translate well onto *master* as long as it builds there (which you already confirmed).
 
-Logs: https://github.com/osbm/nixpkgs-review-gha/actions/runs/14407409132
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.ultralytics
-- python312Packages.ultralytics.dist
-- python313Packages.ultralytics
-- python313Packages.ultralytics.dist
+Reviewed-by: benaryorg <benaryorg@users.noreply.github.com>

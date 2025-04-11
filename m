@@ -1,19 +1,15 @@
-From: "derekcollison" <derekcollison@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.11.0 -> 2.11.1
-Date: Fri, 11 Apr 2025 14:37:38 +0000
-Message-ID: <397860.r2760572307@nixpkgs.nixlore.dev>
-In-Reply-To: <397860@nixpkgs.nixlore.dev>
-References: <397860@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_patchelfUnstable:_0.18?= =?utf-8?q?.0-unstable-2024-06-15_->_0.18.0-unstable-2025-=E2=80=A6?=
+Date: Fri, 11 Apr 2025 14:44:18 +0000
+Message-ID: <397779.c2797123882@nixpkgs.nixlore.dev>
+In-Reply-To: <397779@nixpkgs.nixlore.dev>
+References: <397779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397860#pullrequestreview-2760572307
-X-GitHub-Login: derekcollison
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397779#issuecomment-2797123882
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>
+Chromium is in the dependency chain for playwright.

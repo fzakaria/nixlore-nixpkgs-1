@@ -1,39 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alastortenebris" <alastortenebris@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firefox-devedition-unwrapped: 137.0b10 -> 138.0b5
-Date: Fri, 11 Apr 2025 03:18:41 +0000
-Message-ID: <397862.patch.0165e23dd60f@nixpkgs.nixlore.dev>
-In-Reply-To: <397862@nixpkgs.nixlore.dev>
-References: <397862@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_calibre_8.1.1_=E2=86=92_8.2.1?=
+Date: Fri, 11 Apr 2025 03:29:56 +0000
+Message-ID: <397863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397862/commits/0165e23dd60fad8bb566f8a333ea96dc6c9839bc
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397863
+X-GitHub-Login: alastortenebris
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 25c16b0bbf65d94149aa31776ce67508743288c7)
----
- .../browsers/firefox/packages/firefox-devedition.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-index 99a339361f83..ba7fdb86640b 100644
---- a/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages/firefox-devedition.nix
-@@ -9,13 +9,13 @@
- 
- buildMozillaMach rec {
-   pname = "firefox-devedition";
--  version = "137.0b10";
-+  version = "138.0b5";
-   applicationName = "Mozilla Firefox Developer Edition";
-   requireSigning = false;
-   branding = "browser/branding/aurora";
-   src = fetchurl {
-     url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--    sha512 = "ece2e76830b7f3fa0ea3b077948a874315c225da03f9043a5e63900f251aa7f568278aeae5c9b5be89bf07c2d783fbdfd1f2acf37e6dd7db3d82cb7e925e33d6";
-+    sha512 = "07da38a6aa19de812539ba9b286d5189607ef45e7d8665a0f42facdcf7b3f7854561ad3cb54dce7e049199574b7d6dff01dba03763730e49306efb82833270fb";
-   };
- 
-   meta = {
+- Unstable (25.05)
+
+### Package name
+
+calibre
+
+### Upstream version
+
+8.2.1
+
+### Nixpkgs version
+
+8.1..1
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+@pSub
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/397863

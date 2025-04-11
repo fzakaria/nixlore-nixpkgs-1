@@ -1,28 +1,19 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] amber: Migrate to by-name
-Date: Fri, 11 Apr 2025 05:21:07 +0000
-Message-ID: <397814.c2795861962@nixpkgs.nixlore.dev>
+Date: Fri, 11 Apr 2025 05:21:08 +0000
+Message-ID: <397814.r2759169892@nixpkgs.nixlore.dev>
 In-Reply-To: <397814@nixpkgs.nixlore.dev>
 References: <397814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397814#issuecomment-2795861962
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397814#pullrequestreview-2759169892
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Approved automatically following the successful run of `nixpkgs-review`.
 
-Command: `nixpkgs-review pr 397814`
-
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/14396101269
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- amber
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

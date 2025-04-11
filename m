@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-warp: 2025.1.861 -> 2025.2.600
-Date: Thu, 10 Apr 2025 21:38:23 +0000
-Message-ID: <397049.c2795223629@nixpkgs.nixlore.dev>
-In-Reply-To: <397049@nixpkgs.nixlore.dev>
-References: <397049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chatbox: fix updateScript
+Date: Fri, 11 Apr 2025 13:33:14 +0000
+Message-ID: <397039.merged.1744378394@nixpkgs.nixlore.dev>
+In-Reply-To: <397039@nixpkgs.nixlore.dev>
+References: <397039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397049#issuecomment-2795223629
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397039
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-397049-to-release-24.11 origin/release-24.11
-cd .worktree/backport-397049-to-release-24.11
-git switch --create backport-397049-to-release-24.11
-git cherry-pick -x 1c10880b330bf7f791dd70bf4cd59c93f402bf45
-```
+Merged into master as 2ae2efad112e0a57dbe6b27ef00291e3b38e5cca.

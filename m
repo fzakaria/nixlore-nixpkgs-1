@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smpmgr: cleanup
-Date: Fri, 11 Apr 2025 06:35:41 +0000
-Message-ID: <397875.merged.1744353341@nixpkgs.nixlore.dev>
-In-Reply-To: <397875@nixpkgs.nixlore.dev>
-References: <397875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud: update
+Date: Fri, 11 Apr 2025 06:38:21 +0000
+Message-ID: <397806.c2795978560@nixpkgs.nixlore.dev>
+In-Reply-To: <397806@nixpkgs.nixlore.dev>
+References: <397806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397875
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397806#issuecomment-2795978560
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed6d952a9ab17839ac4556c354ce040d098b45d9.
+I'll also make a follow-up PR to remove nextcloud29 for nixos-unstable since this was the last release of this major version.

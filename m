@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.tableauserverclient: fix building
-Date: Fri, 11 Apr 2025 13:36:56 +0000
-Message-ID: <397160.merged.1744378616@nixpkgs.nixlore.dev>
-In-Reply-To: <397160@nixpkgs.nixlore.dev>
-References: <397160@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krillinai: init at 1.1.0
+Date: Fri, 11 Apr 2025 13:46:33 +0000
+Message-ID: <397203.r2760426153@nixpkgs.nixlore.dev>
+In-Reply-To: <397203@nixpkgs.nixlore.dev>
+References: <397203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397160
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397203#pullrequestreview-2760426153
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48255b201cdfc7b7f2e27cac45265553b00f99c1.
+Approved.
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

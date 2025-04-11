@@ -1,15 +1,15 @@
-From: "oliverwiegers" <oliverwiegers@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/headscale: Add extraSettings option
-Date: Fri, 11 Apr 2025 09:49:40 +0000
-Message-ID: <393096.c2796402564@nixpkgs.nixlore.dev>
-In-Reply-To: <393096@nixpkgs.nixlore.dev>
-References: <393096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-shana: switch from buildrustpackage to mkderivation
+Date: Fri, 11 Apr 2025 11:26:47 +0000
+Message-ID: <393432.merged.1744370807@nixpkgs.nixlore.dev>
+In-Reply-To: <393432@nixpkgs.nixlore.dev>
+References: <393432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393096#issuecomment-2796402564
-X-GitHub-Login: oliverwiegers
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393432
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@kradalby @Misterio77 any thoughts on this change?
+Merged into master as 37697c4d776f3f72cbb72dbf143dfaeb96a7ae68.

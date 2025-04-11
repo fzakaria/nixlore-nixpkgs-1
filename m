@@ -1,97 +1,103 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.hf-xet: init at 1.0.3
-Date: Fri, 11 Apr 2025 08:38:27 +0000
-Message-ID: <397891.patch.c71ad753ca51@nixpkgs.nixlore.dev>
-In-Reply-To: <397891@nixpkgs.nixlore.dev>
-References: <397891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoarder: don't set phases, don't overwrite fixupPhase, minor cleanups
+Date: Fri, 11 Apr 2025 08:39:11 +0000
+Message-ID: <397826.c2796237922@nixpkgs.nixlore.dev>
+In-Reply-To: <397826@nixpkgs.nixlore.dev>
+References: <397826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397891/commits/c71ad753ca51734c8e583835958fa5176041449f
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397826#issuecomment-2796237922
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/hf-xet/default.nix         | 58 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/hf-xet/default.nix
+With `pnpm --prod clean`, build time is down to 11 min (~4 min fixup phase) and 125k files totaling 1.5G.
 
-diff --git a/pkgs/development/python-modules/hf-xet/default.nix b/pkgs/development/python-modules/hf-xet/default.nix
-new file mode 100644
-index 000000000000..4b27b84b125d
---- /dev/null
-+++ b/pkgs/development/python-modules/hf-xet/default.nix
-@@ -0,0 +1,58 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pkg-config,
-+  rustPlatform,
-+  openssl,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "hf-xet";
-+  version = "1.0.3";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "huggingface";
-+    repo = "xet-core";
-+    tag = "v${version}";
-+    hash = "sha256-ZbLSPLRsRVSF9HD+R8k/GR7yq3Ej+c+AyYbyHhKOf3w=";
-+  };
-+
-+  sourceRoot = "${src.name}/hf_xet";
-+
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit
-+      pname
-+      version
-+      src
-+      sourceRoot
-+      ;
-+    hash = "sha256-gO5A457CJUdV7nfy69yliL6uqMu5Fc3rY2uXyMM/Na0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+  ];
-+
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  env.OPENSSL_NO_VENDOR = 1;
-+
-+  pythonImportsCheck = [ "hf_xet" ];
-+
-+  # No tests (yet?)
-+  doCheck = false;
-+
-+  meta = {
-+    description = "Xet client tech, used in huggingface_hub";
-+    homepage = "https://github.com/huggingface/xet-core/hf_xet";
-+    changelog = "https://github.com/huggingface/xet-core/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9353b1c7e320..a4469457ee2b 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6204,6 +6204,8 @@ self: super: with self; {
+Full diff
+```diff
+diff --git a/pkgs/by-name/ho/hoarder/package.nix b/pkgs/by-name/ho/hoarder/package.nix
+index bd8dd0a2862d..9b17e45bfcf0 100644
+--- a/pkgs/by-name/ho/hoarder/package.nix
++++ b/pkgs/by-name/ho/hoarder/package.nix
+@@ -78,6 +78,15 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
  
-   hf-transfer = callPackage ../development/python-modules/hf-transfer { };
- 
-+  hf-xet = callPackage ../development/python-modules/hf-xet { };
++  preInstall = ''
++    # remove dep dependencies
++    pnpm --ignore-scripts --prod prune
 +
-   hfst = callPackage ../development/python-modules/hfst { };
++    # Remove large dependencies that are not necessary during runtime
++    rm -rf node_modules/{@next,next,@swc,react-native,monaco-editor,faker,@typescript-eslint,@microsoft,@typescript-eslint,pdfjs-dist,@hoarder/prettier-config}
++
++    # Remove broken symlinks
++    find . -type l ! -exec test -e {} \; -delete
++  '';
++
+   installPhase = ''
+     runHook preInstall
  
-   hg-commitsigs = callPackage ../development/python-modules/hg-commitsigs { };
+@@ -117,14 +126,6 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  postFixup = ''
+-    # Remove large dependencies that are not necessary during runtime
+-    rm -rf $out/lib/hoarder/node_modules/{@next,next,@swc,react-native,monaco-editor,faker,@typescript-eslint,@microsoft,@typescript-eslint,pdfjs-dist}
+-
+-    # Remove broken symlinks
+-    find $out -type l ! -exec test -e {} \; -delete
+-  '';
+-
+   meta = {
+     homepage = "https://github.com/hoarder-app/hoarder";
+     description = "Self-hostable bookmark-everything app with a touch of AI for the data hoarders out there";
+```
+This can be still improved, should I send a PR to this repo, or to your fork, or you prefer patches in comments?
+
+Also removing .map and .ts files improves it a lot: 8m24s build time (3m38s fixupPhase), 89k files totaling 1.2G
+
+Full diff
+```diff
+diff --git a/pkgs/by-name/ho/hoarder/package.nix b/pkgs/by-name/ho/hoarder/package.nix
+index bd8dd0a2862d..9a748f800f7c 100644
+--- a/pkgs/by-name/ho/hoarder/package.nix
++++ b/pkgs/by-name/ho/hoarder/package.nix
+@@ -78,6 +78,20 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postBuild
+   '';
+ 
++  preInstall = ''
++    # Remove dep dependencies
++    pnpm --ignore-scripts --prod prune
++
++    # Remove large dependencies that are not necessary during runtime
++    rm -rf node_modules/{@next,next,@swc,react-native,monaco-editor,faker,@typescript-eslint,@microsoft,@typescript-eslint,pdfjs-dist,@hoarder/prettier-config}
++
++    # Remove file types not needed for production
++    find -type f \( -name "*.ts" -o -name "*.map" \) -exec rm -rf {} +
++
++    # Remove broken symlinks
++    find . -type l ! -exec test -e {} \; -delete
++  '';
++
+   installPhase = ''
+     runHook preInstall
+ 
+@@ -117,14 +131,6 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
+-  postFixup = ''
+-    # Remove large dependencies that are not necessary during runtime
+-    rm -rf $out/lib/hoarder/node_modules/{@next,next,@swc,react-native,monaco-editor,faker,@typescript-eslint,@microsoft,@typescript-eslint,pdfjs-dist}
+-
+-    # Remove broken symlinks
+-    find $out -type l ! -exec test -e {} \; -delete
+-  '';
+-
+   meta = {
+     homepage = "https://github.com/hoarder-app/hoarder";
+     description = "Self-hostable bookmark-everything app with a touch of AI for the data hoarders out there";
+```

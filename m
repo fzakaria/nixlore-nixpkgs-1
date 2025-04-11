@@ -1,88 +1,47 @@
-From: "Paul Meyer" <katexochen0@gmail.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gofumpt: use finalAttrs, versionCheckHook
-Date: Fri, 11 Apr 2025 10:56:03 +0000
-Message-ID: <397908.patch.d8e9ce040227@nixpkgs.nixlore.dev>
-In-Reply-To: <397908@nixpkgs.nixlore.dev>
-References: <397908@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emulationstation-de: 3.1.1 -> 3.2.0
+Date: Fri, 11 Apr 2025 11:00:43 +0000
+Message-ID: <397909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397908/commits/d8e9ce040227cc5d43ae501f34fb608a80b3c13d
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397909
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Paul Meyer <katexochen0@gmail.com>
----
- pkgs/by-name/go/gofumpt/package.nix | 32 +++++++++++++----------------
- 1 file changed, 14 insertions(+), 18 deletions(-)
+Diff : https://gitlab.com/es-de/emulationstation-de/-/releases/v3.2.0
 
-diff --git a/pkgs/by-name/go/gofumpt/package.nix b/pkgs/by-name/go/gofumpt/package.nix
-index 7d9248cf9d73..13f35f5982b8 100644
---- a/pkgs/by-name/go/gofumpt/package.nix
-+++ b/pkgs/by-name/go/gofumpt/package.nix
-@@ -3,18 +3,17 @@
-   buildGoModule,
-   fetchFromGitHub,
-   nix-update-script,
--  testers,
--  gofumpt,
-+  versionCheckHook,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "gofumpt";
-   version = "0.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "mvdan";
--    repo = pname;
--    rev = "v${version}";
-+    repo = "gofumpt";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-37wYYB0k8mhQq30y1oo77qW3bIqqN/K/NG1RgxK6dyI=";
-   };
- 
-@@ -24,7 +23,7 @@ buildGoModule rec {
- 
-   ldflags = [
-     "-s"
--    "-X main.version=v${version}"
-+    "-X main.version=v${finalAttrs.version}"
-   ];
- 
-   checkFlags = [
-@@ -32,23 +31,20 @@ buildGoModule rec {
-     "-skip=^TestScript/diagnose$"
-   ];
- 
--  passthru = {
--    updateScript = nix-update-script { };
--    tests.version = testers.testVersion {
--      package = gofumpt;
--      version = "v${version}";
--    };
--  };
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Stricter gofmt";
-     homepage = "https://github.com/mvdan/gofumpt";
--    changelog = "https://github.com/mvdan/gofumpt/releases/tag/v${version}";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [
-+    changelog = "https://github.com/mvdan/gofumpt/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
-       rvolosatovs
-       katexochen
-     ];
-     mainProgram = "gofumpt";
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397909
+base-commit: 530c64ab2778e57ff7bd0d3cabf30841453a680c

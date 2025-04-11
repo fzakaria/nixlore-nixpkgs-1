@@ -1,12 +1,12 @@
 From: "Katherine Jamison" <axertheaxe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linuxKernel.kernels.linux_zen: 6.14.1-zen1 -> 6.14.3-zen1
-Date: Fri, 11 Apr 2025 00:30:59 +0000
-Message-ID: <397838.patch.1eaa411e3dd3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linuxKernel.kernels.linux_lqx: 6.14.1-lqx1 -> 6.14.3-lqx1
+Date: Fri, 11 Apr 2025 00:31:00 +0000
+Message-ID: <397838.patch.17beb475f69a@nixpkgs.nixlore.dev>
 In-Reply-To: <397838@nixpkgs.nixlore.dev>
 References: <397838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397838/commits/1eaa411e3dd3b96da2407e5be0ddfc69cc9c5f39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397838/commits/17beb475f69af5de545cdfff78576a8d20b14648
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/zen-kernels.nix b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-index 4ff673a89752..75ed6f4ffe6b 100644
+index 75ed6f4ffe6b..ddb4f41b8688 100644
 --- a/pkgs/os-specific/linux/kernel/zen-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/zen-kernels.nix
-@@ -16,9 +16,9 @@ let
-   variants = {
-     # ./update-zen.py zen
-     zen = {
--      version = "6.14.1"; # zen
-+      version = "6.14.3"; # zen
-       suffix = "zen1"; # zen
--      sha256 = "07fif9yj33lidp7dp8r66bsqyyh6fckjb3nhxynaikgb17hx9w5b"; # zen
-+      sha256 = "17r4gmxbgs0aizlp35pdq515ag50zc3q20fxapbya4yp5qs6ncz0"; # zen
-       isLqx = false;
+@@ -23,9 +23,9 @@ let
      };
      # ./update-zen.py lqx
+     lqx = {
+-      version = "6.14.1"; # lqx
++      version = "6.14.3"; # lqx
+       suffix = "lqx1"; # lqx
+-      sha256 = "0gga9xrdp9q5jdzl3mjbx140wnwxibavvvdgxvqz9f2g3f20d69y"; # lqx
++      sha256 = "1xqhjvi7a6gbsm3zq3gwc5hl8xw17afqx1b1db0p1cp5c9xn3vxa"; # lqx
+       isLqx = true;
+     };
+   };

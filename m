@@ -1,15 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault: 1.18.5 -> 1.19.1
-Date: Fri, 11 Apr 2025 21:50:26 +0000
-Message-ID: <397993.c2798070324@nixpkgs.nixlore.dev>
-In-Reply-To: <397993@nixpkgs.nixlore.dev>
-References: <397993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.plugp100: 5.1.3 -> 5.1.4
+Date: Fri, 11 Apr 2025 21:50:31 +0000
+Message-ID: <397894.r2761650051@nixpkgs.nixlore.dev>
+In-Reply-To: <397894@nixpkgs.nixlore.dev>
+References: <397894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397993#issuecomment-2798070324
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397894#pullrequestreview-2761650051
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

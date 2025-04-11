@@ -1,21 +1,19 @@
-From: "pbek" <pbek@users.noreply.github.com>
+From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/television: init module
-Date: Fri, 11 Apr 2025 12:32:53 +0000
-Message-ID: <397872.c2796787882@nixpkgs.nixlore.dev>
-In-Reply-To: <397872@nixpkgs.nixlore.dev>
-References: <397872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] electron{,-bin,-chromedriver}: 34 -> 35
+Date: Fri, 11 Apr 2025 12:33:26 +0000
+Message-ID: <397926.r2760222505@nixpkgs.nixlore.dev>
+In-Reply-To: <397926@nixpkgs.nixlore.dev>
+References: <397926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397872#issuecomment-2796787882
-X-GitHub-Login: pbek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397926#pullrequestreview-2760222505
+X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Shell completions for television are not about expanding parameters: https://github.com/alexpasmantier/television/wiki/Shell-Autocompletion.
+Approved.
 
-Hah, that's very neat! 
+The packages I'm using are already using electron_35.
 
-> I think this should be an option of each shell's nix module. 🤔
-
-Yes, it would be too intrusive to turn that on by default!
+Reviewed-by: yuyuyureka <yuyuyureka@users.noreply.github.com>

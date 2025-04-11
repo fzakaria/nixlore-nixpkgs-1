@@ -1,18 +1,53 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: 19.2.1 -> 19.2.2
-Date: Fri, 11 Apr 2025 05:13:21 +0000
-Message-ID: <397849.c2795853344@nixpkgs.nixlore.dev>
-In-Reply-To: <397849@nixpkgs.nixlore.dev>
-References: <397849@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] wget2: 2.1.0 -> 2.2.0
+Date: Fri, 11 Apr 2025 05:13:40 +0000
+Message-ID: <397868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397849#issuecomment-2795853344
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397868
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aight, I'll see if I can roll this out tomorrow-ish (basically some time this weekend), however, I am still sort of forced [to backport a patch myself](https://tracker.ceph.com/issues/69418) currently, so I won't be testing the release verbatim \~.\~
-And as always I'll be sitting on 24.11.
+Diff: https://gitlab.com/gnuwget/wget2/-/compare/v2.1.0...v2.2.0
 
-*Edit*: [the x86_64-linux build](https://hydra.cloud.bsocat.net/build/296596) will be running shortly, the [backport of this PR to 24.11](https://git.shell.bsocat.net/infra/tree/nixpkgs/patch/default.nix?h=staging#n10) is [pretty much automatic](https://git.shell.bsocat.net/infra/commit/?h=895aef127f64e75192ffb0bb6b77b042c6eb4a62), so if anyone wants to test this on 24.11 you can [pull the patched nixpkgs tarball](https://hydra.cloud.bsocat.net/build/296633).
+There is no [GitLab release](https://gitlab.com/gnuwget/wget2/-/releases) for this version,
+However announced in GNU mailing list.
+https://lists.gnu.org/archive/html/info-gnu/2024-11/msg00004.html
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+cc: @SuperSandro2000
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/397868
+base-commit: 642c54c23609fefb5708b0e2be261446c59138f6

@@ -1,15 +1,17 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers/team-list: cosmic: init
-Date: Fri, 11 Apr 2025 17:31:19 +0000
-Message-ID: <396719.c2797603350@nixpkgs.nixlore.dev>
-In-Reply-To: <396719@nixpkgs.nixlore.dev>
-References: <396719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] update knots to `28.1.knots20250305`
+Date: Fri, 11 Apr 2025 18:48:48 +0000
+Message-ID: <396795.c2797773050@nixpkgs.nixlore.dev>
+In-Reply-To: <396795@nixpkgs.nixlore.dev>
+References: <396795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396719#issuecomment-2797603350
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396795#issuecomment-2797773050
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm fine either way but prefer lowercase because I'm lazy. :P
+> Please make sure to follow the contribution guidelines for commit messages.
+
+fix the commit message to read: `bitcoin-knots: 26.1.knots20240325 -> 28.1.knots20250305`

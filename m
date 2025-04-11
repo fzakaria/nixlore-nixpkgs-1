@@ -1,24 +1,23 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-workspaces-epoch: substitute fallback background path
-Date: Fri, 11 Apr 2025 07:40:53 +0000
-Message-ID: <397783.rc2038982504@nixpkgs.nixlore.dev>
-In-Reply-To: <397783.rc2038318090@nixpkgs.nixlore.dev>
-References: <397783@nixpkgs.nixlore.dev> <397783.rc2038318090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hoarder: don't set phases, don't overwrite fixupPhase, minor cleanups
+Date: Fri, 11 Apr 2025 07:40:59 +0000
+Message-ID: <397826.rc2038982694@nixpkgs.nixlore.dev>
+In-Reply-To: <397826.patch.89cbfe02cee3@nixpkgs.nixlore.dev>
+References: <397826@nixpkgs.nixlore.dev> <397826.patch.89cbfe02cee3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397783#discussion_r2038982504
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397826#discussion_r2038982694
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-> @@ -23,6 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      hash = "sha256-3jivE0EaSddPxMYn9DDaYUMafPf60XeCwVeQegbt++c=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace src/view/mod.rs \
-> +      --replace-fail '/usr/share/backgrounds/pop/kate-hazen-COSMIC-desktop-wallpaper.png' "${cosmic-wallpapers}/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg"
+> diff --git a/pkgs/by-name/ho/hoarder/package.nix b/pkgs/by-name/ho/hoarder/package.nix
+> @@ -46,14 +46,10 @@ stdenv.mkDerivation (finalAttrs: {
+>      # We need to pass the patched source code, so pnpm sees the patched version
+>      src = stdenv.mkDerivation {
 
-Could ask upstream.  Regardless, if we're not using upstream's default I think the rationale should be noted in a comment so it's obvious that it's on purpose.
+Nit
+```suggestion
+    src = stdenvNoCC.mkDerivation {
+```

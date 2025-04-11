@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "StarryReverie" <StarryReverie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hardware.bluetooth: fix configuration directory mode
-Date: Thu, 10 Apr 2025 23:34:27 +0000
-Message-ID: <396044.merged.1744328067@nixpkgs.nixlore.dev>
-In-Reply-To: <396044@nixpkgs.nixlore.dev>
-References: <396044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lx-music-desktop: build from source, bump electron version
+Date: Fri, 11 Apr 2025 01:58:55 +0000
+Message-ID: <395977.r2758959588@nixpkgs.nixlore.dev>
+In-Reply-To: <395977@nixpkgs.nixlore.dev>
+References: <395977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396044
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395977#pullrequestreview-2758959588
+X-GitHub-Login: StarryReverie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d852aa1cbb414ffe6a05fd93fdac1f8841600f10.
+Approved.
+
+Reviewed-by: StarryReverie <StarryReverie@users.noreply.github.com>

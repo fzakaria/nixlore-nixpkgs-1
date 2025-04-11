@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hedgedoc: 1.10.2 -> 1.10.3
-Date: Thu, 10 Apr 2025 22:01:07 +0000
-Message-ID: <397529.c2795257829@nixpkgs.nixlore.dev>
-In-Reply-To: <397529@nixpkgs.nixlore.dev>
-References: <397529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyiskra: 0.1.17 -> 0.1.18
+Date: Fri, 11 Apr 2025 00:34:52 +0000
+Message-ID: <397523.merged.1744331692@nixpkgs.nixlore.dev>
+In-Reply-To: <397523@nixpkgs.nixlore.dev>
+References: <397523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397529#issuecomment-2795257829
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397523
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #397818
+Merged into master as f55cd8fec500ba5637df8dce51cfe360bc5ebf4d.

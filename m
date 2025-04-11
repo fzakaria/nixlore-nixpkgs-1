@@ -1,28 +1,47 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-workspaces-epoch: substitute fallback background path
-Date: Fri, 11 Apr 2025 02:53:13 +0000
-Message-ID: <397783.rc2038722406@nixpkgs.nixlore.dev>
-In-Reply-To: <397783.rc2038318090@nixpkgs.nixlore.dev>
-References: <397783@nixpkgs.nixlore.dev> <397783.rc2038318090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.ouch: 0-unstable-2025-03-29 -> 0-unstable-2025-04-09
+Date: Fri, 11 Apr 2025 02:59:46 +0000
+Message-ID: <397858.c2795718559@nixpkgs.nixlore.dev>
+In-Reply-To: <397858@nixpkgs.nixlore.dev>
+References: <397858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397783#discussion_r2038722406
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397858#issuecomment-2795718559
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix b/pkgs/by-name/co/cosmic-workspaces-epoch/package.nix
-> @@ -23,6 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      hash = "sha256-3jivE0EaSddPxMYn9DDaYUMafPf60XeCwVeQegbt++c=";
->    };
->  
-> +  postPatch = ''
-> +    substituteInPlace src/view/mod.rs \
-> +      --replace-fail '/usr/share/backgrounds/pop/kate-hazen-COSMIC-desktop-wallpaper.png' "${cosmic-wallpapers}/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg"
+## `nixpkgs-review` result
 
-Old - from `pop-wallpapers` package: https://github.com/pop-os/wallpapers/blob/03a25a14a76eaf3825b980ab50aad6698c1c5a35/original/kate-hazen-COSMIC-desktop-wallpaper.png
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-New - from `cosmic-wallpapers` package: https://github.com/pop-os/cosmic-wallpapers/blob/189c2c63d31da84ebb161acfd21a503f98a1b4c7/original/orion_nebula_nasa_heic0601a.jpg
+Command: `nixpkgs-review pr 397858`
 
-I still think we shouldn't change upstream defaults without good reason. but I will leave this to Cosmic maintainers
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.ouch
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.ouch
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.ouch
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.ouch

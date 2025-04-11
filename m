@@ -1,17 +1,17 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rquickshare: 0.11.4 -> 0.11.5
-Date: Fri, 11 Apr 2025 08:56:07 +0000
-Message-ID: <397803.c2796276334@nixpkgs.nixlore.dev>
-In-Reply-To: <397803@nixpkgs.nixlore.dev>
-References: <397803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost188: init at 1.88.0
+Date: Fri, 11 Apr 2025 08:58:17 +0000
+Message-ID: <397759.c2796281143@nixpkgs.nixlore.dev>
+In-Reply-To: <397759@nixpkgs.nixlore.dev>
+References: <397759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397803#issuecomment-2796276334
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397759#issuecomment-2796281143
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Intresting... I was able to run the complied binary just fine. Is the window even opening for you?
+Ah, that makes sense, @prusnak, thanks for the insight. What are your thoughts on the addition of `versionBetween`?
 
-Yes, it just can't find my phone and my phone can't find the PC
+Happy to rebase onto `master` once the build passes and the number of rebuilds has decreased :)

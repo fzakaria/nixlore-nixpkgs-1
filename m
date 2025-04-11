@@ -1,65 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xrootd: 5.7.1 -> 5.8.0
-Date: Fri, 11 Apr 2025 08:12:21 +0000
-Message-ID: <397667.c2796172374@nixpkgs.nixlore.dev>
-In-Reply-To: <397667@nixpkgs.nixlore.dev>
-References: <397667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] geoserver: 2.26.2 -> 2.27.0
+Date: Fri, 11 Apr 2025 08:25:49 +0000
+Message-ID: <397716.c2796203435@nixpkgs.nixlore.dev>
+In-Reply-To: <397716@nixpkgs.nixlore.dev>
+References: <397716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397667#issuecomment-2796172374
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397716#issuecomment-2796203435
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397667 --package gfal2-util.tests --package xrootd.tests --package root`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- gfal2-util.tests.test-copy-dir-xrootd
-- gfal2-util.tests.test-copy-file-xrootd
-- gfal2-util.tests.test-ls-dir-xrootd
-- root
-- root.debug (root.debug.debug)
-- xrootd.tests.test-xrdcp
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- gfal2-util.tests.test-copy-dir-xrootd
-- gfal2-util.tests.test-copy-file-xrootd
-- gfal2-util.tests.test-ls-dir-xrootd
-- root
-- root.debug (root.debug.debug)
-- xrootd.tests.test-xrdcp
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- gfal2-util.tests.test-copy-dir-xrootd
-- gfal2-util.tests.test-copy-file-xrootd
-- gfal2-util.tests.test-ls-dir-xrootd
-- root
-- xrootd.tests.test-xrdcp
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 5 packages built:
-
-- gfal2-util.tests.test-copy-dir-xrootd
-- gfal2-util.tests.test-copy-file-xrootd
-- gfal2-util.tests.test-ls-dir-xrootd
-- root
-- xrootd.tests.test-xrdcp
+geoserver.passthru tests are failing:
+```
+       >   File "/nix/store/cxhrrsf7spcgdkrxmlbfzc1bh46rzf7w-python3-3.12.9/lib/python3.12/contextlib.py", line 137, in __enter__
+       >     return next(self.gen)
+       >            ^^^^^^^^^^^^^^
+       >   File "<string>", line 13, in running_geoserver
+       >   File "/nix/store/b1m5n13zgsi9frma53q1vwzvnlyffd88-nixos-test-driver-1.1/lib/python3.12/site-packages/test_driver/machine.py", line 700, in wait_until_succeeds
+       >     retry(check_success, timeout)
+       >   File "/nix/store/b1m5n13zgsi9frma53q1vwzvnlyffd88-nixos-test-driver-1.1/lib/python3.12/site-packages/test_driver/machine.py", line 183, in retry
+       >     raise Exception(f"action timed out after {timeout} seconds")
+       > Exception: action timed out after 60 seconds
+       For full logs, run 'nix log /nix/store/q47h963kxfy9lblxmlsyxhm65k6iv34g-vm-test-run-geoserver.drv'.
+```

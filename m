@@ -1,86 +1,80 @@
 From: "gjhenrique" <me@gjhenrique.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.onelogin_2: init at 2.0.4
-Date: Fri, 11 Apr 2025 14:00:25 +0000
-Message-ID: <397946.patch.3bf5af19d8f7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.onelogin-aws-assume-role: init at 1.10.1
+Date: Fri, 11 Apr 2025 14:00:26 +0000
+Message-ID: <397946.patch.cddab19521e2@nixpkgs.nixlore.dev>
 In-Reply-To: <397946@nixpkgs.nixlore.dev>
 References: <397946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397946/commits/3bf5af19d8f732f56d6edb78b3e640c8dcacd1e0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397946/commits/cddab19521e2d71507798ce074f29825e13e6b8d
 X-GitHub-Login: gjhenrique
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/onelogin/2.nix | 48 +++++++++++++++++++
+ .../onelogin-aws-assume-role/default.nix      | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/onelogin/2.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/onelogin-aws-assume-role/default.nix
 
-diff --git a/pkgs/development/python-modules/onelogin/2.nix b/pkgs/development/python-modules/onelogin/2.nix
+diff --git a/pkgs/development/python-modules/onelogin-aws-assume-role/default.nix b/pkgs/development/python-modules/onelogin-aws-assume-role/default.nix
 new file mode 100644
-index 000000000000..d3bd065dbf82
+index 000000000000..c4af63223152
 --- /dev/null
-+++ b/pkgs/development/python-modules/onelogin/2.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/onelogin-aws-assume-role/default.nix
+@@ -0,0 +1,42 @@
 +{
++  boto3,
 +  buildPythonPackage,
-+  defusedxml,
 +  fetchFromGitHub,
 +  lib,
-+  python-dateutil,
-+  requests,
++  lxml,
++  onelogin_2,
++  pyyaml,
 +  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "onelogin";
-+  version = "2.0.4";
++  pname = "onelogin-aws-assume-role";
++  version = "1.10.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "onelogin";
-+    repo = "onelogin-python-sdk";
-+    rev = version;
-+    hash = "sha256-KfrYvsNr+RZOTmhJHYcLhxvKy00vUmejvcX9d1e6Rqo=";
++    repo = "onelogin-python-aws-assume-role";
++    rev = "v${version}";
++    hash = "sha256-cHaelV6Mkgpv5XaJFRzqJLWfdZ9ctG7GPAMkGnvIpT0=";
 +  };
-+
-+  nativeBuildInputs = [ setuptools ];
 +
 +  build-system = [
 +    setuptools
 +  ];
 +
 +  dependencies = [
-+    requests
-+    defusedxml
-+    python-dateutil
++    boto3
++    lxml
++    onelogin_2
++    pyyaml
 +  ];
 +
-+  postConfigure = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "defusedxml>=0.6.0" "defusedxml"
-+  '';
-+
-+  pythonImportsCheck = [ "onelogin" ];
-+
 +  meta = with lib; {
-+    description = "OpenAPI Specification for OneLogin";
-+    homepage = "https://github.com/onelogin/onelogin-python-sdk";
-+    license = licenses.mit;
++    description = "Assume an AWS Role and get temporary credentials using OneLogin";
++    homepage = "https://github.com/onelogin/onelogin-python-aws-assume-role";
++    changelog = "https://github.com/onelogin/onelogin-python-aws-assume-role/tag/${src.rev}";
 +    maintainers = with maintainers; [ gjhenrique ];
++    mainProgram = "onelogin-aws-assume-role";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8cd403ed99c1..4ee0974762e9 100644
+index 4ee0974762e9..b9cbf48cffc2 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10147,6 +10147,8 @@ self: super: with self; {
+@@ -10149,6 +10149,8 @@ self: super: with self; {
  
-   onelogin = callPackage ../development/python-modules/onelogin { };
+   onelogin_2 = callPackage ../development/python-modules/onelogin/2.nix { };
  
-+  onelogin_2 = callPackage ../development/python-modules/onelogin/2.nix { };
++  onelogin-aws-assume-role = callPackage ../development/python-modules/onelogin-aws-assume-role { };
 +
    onetimepad = callPackage ../development/python-modules/onetimepad { };
  

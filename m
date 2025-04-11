@@ -1,36 +1,55 @@
-From: "Tanya" <tanyaarora1866@gmail.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 8.1.1 -> 8.2.100
-Date: Fri, 11 Apr 2025 05:31:33 +0000
-Message-ID: <397870.patch.c966c23abdc4@nixpkgs.nixlore.dev>
-In-Reply-To: <397870@nixpkgs.nixlore.dev>
-References: <397870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wget2: 2.1.0 -> 2.2.0
+Date: Fri, 11 Apr 2025 05:32:30 +0000
+Message-ID: <397868.c2795874637@nixpkgs.nixlore.dev>
+In-Reply-To: <397868@nixpkgs.nixlore.dev>
+References: <397868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397870/commits/c966c23abdc4a2305a2dccd49bcb25630d431c00
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397868#issuecomment-2795874637
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/calibre/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
-index 97927b9289ea..aaa81fd4e587 100644
---- a/pkgs/by-name/ca/calibre/package.nix
-+++ b/pkgs/by-name/ca/calibre/package.nix
-@@ -35,11 +35,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "8.1.1";
-+  version = "8.2.100";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-lz+QlrajIjA2uvo6Iomejk9Y+djDjUNPAd5BZT3Dz5Y=";
-+    hash = "sha256-lUHnaorIUwoac1YgYimxF8KTJOPSUiJg5BKC+hFy0lc=";
-   };
- 
-   patches = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397868`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- wget2
+- wget2.dev
+- wget2.lib
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- wget2
+- wget2.dev
+- wget2.lib
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- wget2
+- wget2.dev
+- wget2.lib
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- wget2
+- wget2.dev
+- wget2.lib

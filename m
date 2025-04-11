@@ -1,12 +1,12 @@
 From: "Paul Meyer" <katexochen0@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] athens: use finalAttrs
-Date: Fri, 11 Apr 2025 11:06:54 +0000
-Message-ID: <397910.patch.270d44021715@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] u-root: use finalAttrs
+Date: Fri, 11 Apr 2025 11:06:55 +0000
+Message-ID: <397910.patch.978d35f30069@nixpkgs.nixlore.dev>
 In-Reply-To: <397910@nixpkgs.nixlore.dev>
 References: <397910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397910/commits/270d44021715335a0d88ab2f4d1fceade5164c77
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397910/commits/978d35f30069b26b82389a3a565506dae9ce9240
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,42 +14,32 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <katexochen0@gmail.com>
 ---
- pkgs/by-name/at/athens/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/u-/u-root/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/at/athens/package.nix b/pkgs/by-name/at/athens/package.nix
-index f4aa1ef22121..236a7527f754 100644
---- a/pkgs/by-name/at/athens/package.nix
-+++ b/pkgs/by-name/at/athens/package.nix
-@@ -6,14 +6,14 @@
-   athens,
+diff --git a/pkgs/by-name/u-/u-root/package.nix b/pkgs/by-name/u-/u-root/package.nix
+index 4275bc704f5c..df55883dd276 100644
+--- a/pkgs/by-name/u-/u-root/package.nix
++++ b/pkgs/by-name/u-/u-root/package.nix
+@@ -10,7 +10,7 @@
+   linux_latest,
  }:
  
 -buildGoModule rec {
 +buildGoModule (finalAttrs: {
-   pname = "athens";
-   version = "0.15.4";
+   pname = "u-root";
+   version = "0.14.0-unstable-2024-09-26";
  
-   src = fetchFromGitHub {
-     owner = "gomods";
-     repo = "athens";
--    rev = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-6NBdif8rQ1aj4nTYXhrWyErzRv0q8WpIheRnb2FCnkU=";
-   };
- 
-@@ -22,7 +22,7 @@ buildGoModule rec {
-   env.CGO_ENABLED = "0";
-   ldflags = [
-     "-s"
--    "-X github.com/gomods/athens/pkg/build.version=${version}"
-+    "-X github.com/gomods/athens/pkg/build.version=${finalAttrs.version}"
-   ];
- 
-   subPackages = [ "cmd/proxy" ];
-@@ -47,4 +47,4 @@ buildGoModule rec {
-     ];
-     platforms = platforms.unix;
+@@ -63,10 +63,10 @@ buildGoModule rec {
+     '';
+     homepage = "https://u-root.org/";
+     downloadPage = "https://github.com/u-root/u-root";
+-    changelog = "https://github.com/u-root/u-root/blob/${src.rev}/RELEASES";
++    changelog = "https://github.com/u-root/u-root/blob/${finalAttrs.src.rev}/RELEASES";
+     license = lib.licenses.bsd3;
+     maintainers = with lib.maintainers; [ katexochen ];
+     mainProgram = "u-root";
+     platforms = lib.platforms.linux;
    };
 -}
 +})

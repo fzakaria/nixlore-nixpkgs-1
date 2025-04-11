@@ -1,22 +1,29 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.compiler.ghc984: self-bootstrap on aarch64 musl
-Date: Thu, 10 Apr 2025 18:41:35 +0000
-Message-ID: <395724.rc2038066467@nixpkgs.nixlore.dev>
-In-Reply-To: <395724.rc2037102202@nixpkgs.nixlore.dev>
-References: <395724@nixpkgs.nixlore.dev> <395724.rc2037102202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zint: 2.13.0 -> 2.15.0
+Date: Fri, 11 Apr 2025 01:29:33 +0000
+Message-ID: <395614.rc2038662674@nixpkgs.nixlore.dev>
+In-Reply-To: <395614.rc2030124709@nixpkgs.nixlore.dev>
+References: <395614@nixpkgs.nixlore.dev> <395614.rc2030124709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395724#discussion_r2038066467
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395614#discussion_r2038662674
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/ghc/common-hadrian.nix b/pkgs/development/compilers/ghc/common-hadrian.nix
-> @@ -638,15 +636,12 @@ stdenv.mkDerivation (
+> diff --git a/pkgs/by-name/zi/zint/package.nix b/pkgs/by-name/zi/zint/package.nix
+> @@ -2,56 +2,45 @@
+> [...]
+> +    hash = "sha256-+dXIU66HIS2mE0pa99UemMMFBGCYjupUX8P7q3G7Nis=";
+>    };
 >  
->      nativeBuildInputs =
->        [
-> +        autoreconfHook
+> -  outputs = [
+> -    "out"
+> -    "dev"
+> -  ];
+> -
 
-I was able to build a ghcjs cross compiler, so it seems to be alright.
+fixed in https://github.com/zint/zint/pull/8
+
+Going to force push this onto this PR.

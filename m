@@ -1,68 +1,45 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python313Packages.approvaltests: 14.3.1 -> 14.5.0
-Date: Fri, 11 Apr 2025 21:27:46 +0000
-Message-ID: <398017.patch.254b8abbcbe7@nixpkgs.nixlore.dev>
-In-Reply-To: <398017@nixpkgs.nixlore.dev>
-References: <398017@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
+Date: Fri, 11 Apr 2025 21:29:44 +0000
+Message-ID: <398018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398017/commits/254b8abbcbe7a6a3249fd2bc1710bc1269377e5c
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/approvals/ApprovalTests.Python/compare/refs/tags/v14.3.1...v14.5.0
+## Things done
 
-Changelog: https://github.com/approvals/ApprovalTests.Python/releases/tag/v14.4.0
-           https://github.com/approvals/ApprovalTests.Python/releases/tag/v14.5.0
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/approvaltests/default.nix        | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/approvaltests/default.nix b/pkgs/development/python-modules/approvaltests/default.nix
-index 639272c089f2..da7715b3e347 100644
---- a/pkgs/development/python-modules/approvaltests/default.nix
-+++ b/pkgs/development/python-modules/approvaltests/default.nix
-@@ -13,7 +13,6 @@
-   pytest,
-   pytest-asyncio,
-   pytestCheckHook,
--  pythonOlder,
-   setuptools,
-   testfixtures,
-   typing-extensions,
-@@ -21,16 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "approvaltests";
--  version = "14.3.1";
-+  version = "14.5.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
--
-   src = fetchFromGitHub {
-     owner = "approvals";
-     repo = "ApprovalTests.Python";
-     tag = "v${version}";
--    hash = "sha256-cFxa+QNfMk8+5jC4cxhbUs09/0tHjOgdsaE8XfxG6yk=";
-+    hash = "sha256-VWYl+8hS9XnvtqmokNntdKGHWSJVlGPomvAEwaBcjY8=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -67,11 +64,11 @@ buildPythonPackage rec {
-     "approvaltests.reporters.generic_diff_reporter_factory"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Assertion/verification library to aid testing";
-     homepage = "https://github.com/approvals/ApprovalTests.Python";
--    changelog = "https://github.com/approvals/ApprovalTests.Python/releases/tag/v${version}";
--    license = licenses.asl20;
-+    changelog = "https://github.com/approvals/ApprovalTests.Python/releases/tag/${src.tag}";
-+    license = lib.licenses.asl20;
-     maintainers = [ ];
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398018
+base-commit: 9140c5ca7090a73f5c491e8ef1385a1ad97f356b

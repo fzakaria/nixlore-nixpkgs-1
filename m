@@ -1,45 +1,152 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
-Date: Fri, 11 Apr 2025 21:29:44 +0000
-Message-ID: <398018@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dino: 0.4.5 -> 0.5.0
+Date: Fri, 11 Apr 2025 21:29:45 +0000
+Message-ID: <398018.patch.acac22aafcfb@nixpkgs.nixlore.dev>
+In-Reply-To: <398018@nixpkgs.nixlore.dev>
+References: <398018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018/commits/acac22aafcfba3a891f7a5d24e50bd207f498b22
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/dino/default.nix       | 64 +++++++------------
+ 1 file changed, 23 insertions(+), 41 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398018
-base-commit: 9140c5ca7090a73f5c491e8ef1385a1ad97f356b
+diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+index 0c3e2b095c03..b730bb4eb176 100644
+--- a/pkgs/applications/networking/instant-messengers/dino/default.nix
++++ b/pkgs/applications/networking/instant-messengers/dino/default.nix
+@@ -2,9 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
+-  buildPackages,
+   vala,
+-  cmake,
+   ninja,
+   wrapGAppsHook4,
+   pkg-config,
+@@ -15,17 +13,17 @@
+   gtk4,
+   glib-networking,
+   libadwaita,
++  libcanberra,
+   libnotify,
+-  libsoup_2_4,
++  libsoup_3,
+   libgee,
+-  libsignal-protocol-c,
++  libomemo-c,
+   libgcrypt,
++  meson,
+   sqlite,
+   gpgme,
+-  pcre2,
+   qrencode,
+   icu,
+-  gspell,
+   srtp,
+   libnice,
+   gnutls,
+@@ -34,30 +32,28 @@
+   gst-plugins-good,
+   gst-plugins-bad,
+   gst-vaapi,
+-  webrtc-audio-processing,
++  webrtc-audio-processing_1,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dino";
+-  version = "0.4.5";
++  version = "0.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dino";
+     repo = "dino";
+-    rev = "v${finalAttrs.version}";
+-    sha256 = "sha256-lF2cUalCrVD6274Ey8wggEXNvKXydlRjvX+815geL1c=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Y3MGKpfhjmqnIvmt4mXnkmpjF/riXPDXyUiSrsceY6o=";
+   };
+ 
+   postPatch = ''
+-    # don't overwrite manually set version information
+-    substituteInPlace CMakeLists.txt \
+-      --replace "include(ComputeVersion)" ""
++    echo ${finalAttrs.version} > VERSION
+   '';
+ 
+   nativeBuildInputs = [
+     vala
+-    cmake
+-    ninja # https://github.com/dino/dino/issues/230
++    meson
++    ninja
+     pkg-config
+     wrapGAppsHook4
+     gettext
+@@ -76,11 +72,10 @@ stdenv.mkDerivation (finalAttrs: {
+     libnotify
+     gpgme
+     libgcrypt
+-    libsoup_2_4
+-    pcre2
++    libsoup_3
+     icu
+-    libsignal-protocol-c
+-    gspell
++    libcanberra
++    libomemo-c
+     srtp
+     libnice
+     gnutls
+@@ -89,35 +84,22 @@ stdenv.mkDerivation (finalAttrs: {
+     gst-plugins-good # contains rtpbin, required for VP9
+     gst-plugins-bad # required for H264, MSDK
+     gst-vaapi # required for VAAPI
+-    webrtc-audio-processing
++    webrtc-audio-processing_1
+   ];
+ 
+-  cmakeFlags = [
+-    "-DBUILD_TESTS=true"
+-    "-DRTP_ENABLE_H264=true"
+-    "-DRTP_ENABLE_MSDK=true"
+-    "-DRTP_ENABLE_VAAPI=true"
+-    "-DRTP_ENABLE_VP9=true"
+-    "-DVERSION_FOUND=true"
+-    "-DVERSION_IS_RELEASE=true"
+-    "-DVERSION_FULL=${finalAttrs.version}"
+-    "-DXGETTEXT_EXECUTABLE=${lib.getBin buildPackages.gettext}/bin/xgettext"
+-    "-DMSGFMT_EXECUTABLE=${lib.getBin buildPackages.gettext}/bin/msgfmt"
+-    "-DGLIB_COMPILE_RESOURCES_EXECUTABLE=${lib.getDev buildPackages.glib}/bin/glib-compile-resources"
+-    "-DSOUP_VERSION=${lib.versions.major libsoup_2_4.version}"
++  doCheck = true;
++
++  mesonFlags = [
++    "-Dplugin-notification-sound=enabled"
++    "-Dplugin-rtp-h264=enabled"
++    "-Dplugin-rtp-msdk=enabled"
++    "-Dplugin-rtp-vaapi=enabled"
++    "-Dplugin-rtp-vp9=enabled"
+   ];
+ 
+   # Undefined symbols for architecture arm64: "_gpg_strerror"
+   NIX_LDFLAGS = lib.optionalString stdenv.hostPlatform.isDarwin "-lgpg-error";
+ 
+-  doCheck = true;
+-  checkPhase = ''
+-    runHook preCheck
+-    ./xmpp-vala-test
+-    ./signal-protocol-vala-test
+-    runHook postCheck
+-  '';
+-
+   # Dino looks for plugins with a .so filename extension, even on macOS where
+   # .dylib is appropriate, and despite the fact that it builds said plugins with
+   # that as their filename extension

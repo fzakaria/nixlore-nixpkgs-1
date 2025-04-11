@@ -1,15 +1,23 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.11]_patchelfUnstable:_0.18?= =?utf-8?q?.0-unstable-2024-06-15_->_0.18.0-unstable-2025-=E2=80=A6?=
-Date: Fri, 11 Apr 2025 14:44:18 +0000
-Message-ID: <397779.c2797123882@nixpkgs.nixlore.dev>
-In-Reply-To: <397779@nixpkgs.nixlore.dev>
-References: <397779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.145.0 -> 0.146.1
+Date: Fri, 11 Apr 2025 14:47:27 +0000
+Message-ID: <397795.rc2039700677@nixpkgs.nixlore.dev>
+In-Reply-To: <397795.rc2038649813@nixpkgs.nixlore.dev>
+References: <397795@nixpkgs.nixlore.dev> <397795.rc2038649813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397779#issuecomment-2797123882
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397795#discussion_r2039700677
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Chromium is in the dependency chain for playwright.
+> diff --git a/pkgs/by-name/hu/hugo/package.nix b/pkgs/by-name/hu/hugo/package.nix
+> @@ -69,13 +69,13 @@ buildGoModule rec {
+>      versionCheckHook
+>    ];
+>    doInstallCheck = true;
+> -  versionCheckProgram = "${placeholder "out"}/bin/${meta.mainProgram}";
+> +  versionCheckProgram = "${placeholder "out"}/bin/hugo";
+
+maybe related https://github.com/NixOS/nixpkgs/issues/310373

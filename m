@@ -1,15 +1,17 @@
-From: "rollf" <rollf@users.noreply.github.com>
+From: "samchouse" <samchouse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_corretto{11,17,21}:_{11.0.25.9.1,17.0.13.11.1,2?= =?utf-8?q?1.0.5.11.1}_->_{11.0.2=E2=80=A6?=
-Date: Fri, 11 Apr 2025 11:06:48 +0000
-Message-ID: <392159.c2796590154@nixpkgs.nixlore.dev>
-In-Reply-To: <392159@nixpkgs.nixlore.dev>
-References: <392159@nixpkgs.nixlore.dev>
+Subject: Re: nixos/vscode: Disable symbol stripping for VSCode
+Date: Fri, 11 Apr 2025 13:44:06 +0000
+Message-ID: <392444.c2796960519@nixpkgs.nixlore.dev>
+In-Reply-To: <392444@nixpkgs.nixlore.dev>
+References: <392444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392159#issuecomment-2796590154
-X-GitHub-Login: rollf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392444#issuecomment-2796960519
+X-GitHub-Login: samchouse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @thiagokokada!
+It's not an issue with the dotnet extension installed within VSCode, it's an issue with symbol stripping and the native code (written in dotnet) that verifies all extension signatures from what I understand.
+
+I have the same issue on Insiders which I presume will come to Stable once it is merged in. All extensions throw this error and this prevents things like extensions autoupdating.

@@ -1,15 +1,28 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "DavidEGrayson" <DavidEGrayson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_webkitgtk_`2.44.3+abi=3D4.0`_=E2=86=92_`2.4?= =?utf-8?q?4.4+abi=3D4.0`?=
-Date: Sat, 05 Apr 2025 21:43:03 +0000
-Message-ID: <355336.closed.1743889383@nixpkgs.nixlore.dev>
-In-Reply-To: <355336@nixpkgs.nixlore.dev>
-References: <355336@nixpkgs.nixlore.dev>
+Subject: Re: Package request: STM32CubeProgrammer
+Date: Fri, 11 Apr 2025 19:04:54 +0000
+Message-ID: <355181.c2797808185@nixpkgs.nixlore.dev>
+In-Reply-To: <355181@nixpkgs.nixlore.dev>
+References: <355181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355336
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/355181#issuecomment-2797808185
+X-GitHub-Login: DavidEGrayson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Thanks for figuring that out!  I was able to improve it a little bit and get `STM32_Programmer_CLI` working (no need to use a wrapper shell script).  Also, I removed the bundled version of Qt6 and some other big files that aren't needed.  Here is the key part of my build script:
+
+```sh
+unzip -q $src
+installer-env auto-install.xml
+mv tmpInst $out
+
+rm -r $out/bin/jre $out/bin/STM32CubeProgrammerLauncher $out/bin/Utilities
+rm $out/lib/libQt6* $out/lib/libicu*
+addAutoPatchelfSearchPath $out/lib
+
+autoPatchelf $out/bin/STM32_Programmer_CLI
+autoPatchelf $out/lib/libSTLinkUSBDriver.so
+```

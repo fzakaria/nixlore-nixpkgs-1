@@ -1,48 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bitwarden-directory-connector-cli: 2025.3.0 -> 2025.4.0
-Date: Fri, 11 Apr 2025 21:22:12 +0000
-Message-ID: <398016.patch.57bf8247588e@nixpkgs.nixlore.dev>
-In-Reply-To: <398016@nixpkgs.nixlore.dev>
-References: <398016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.*: use the same apple-sdk_13 for all subpackages
+Date: Fri, 11 Apr 2025 21:22:26 +0000
+Message-ID: <398010.c2798033230@nixpkgs.nixlore.dev>
+In-Reply-To: <398010@nixpkgs.nixlore.dev>
+References: <398010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398016/commits/57bf8247588e2b5d790783926f977d65400ff53a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398010#issuecomment-2798033230
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../security/bitwarden-directory-connector/default.nix      | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Note to future self. We may want to enforce the same version across all subpackages. This is already done for 12 here:
 
-diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-index ab25caee50ac..f7ee00e9eb87 100644
---- a/pkgs/tools/security/bitwarden-directory-connector/default.nix
-+++ b/pkgs/tools/security/bitwarden-directory-connector/default.nix
-@@ -19,14 +19,14 @@ let
-     }:
-     buildNpmPackage rec {
-       pname = name;
--      version = "2025.3.0";
-+      version = "2025.4.0";
-       nodejs = nodejs_22;
- 
-       src = fetchFromGitHub {
-         owner = "bitwarden";
-         repo = "directory-connector";
-         rev = "v${version}";
--        hash = "sha256-8EY+bU7i3fdUBQYsykUzgOIWS5VAJlmRYW8fsp0xfnY=";
-+        hash = "sha256-dT5E3i04GLtpKCpF6a6GOf0ozrSsbcvsRquKA2hYmco=";
-       };
- 
-       postPatch = ''
-@@ -38,7 +38,7 @@ let
-           --replace-fail "AppImage" "dir"
-       '';
- 
--      npmDepsHash = "sha256-2McM5o6CxEu8YcFl4ey9cirfJYYIY3kLkuyLL020E+A=";
-+      npmDepsHash = "sha256-vvVZIfRZw5C4pLUkNHS+kgD7MzoImvsf8CGxdH2xXOs=";
- 
-       env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
- 
+```
+  gst_all_1 = recurseIntoAttrs (
+    callPackage ../development/libraries/gstreamer {
+      callPackage = newScope gst_all_1;
+      stdenv = if stdenv.hostPlatform.isDarwin then overrideSDK stdenv "12.3" else stdenv;
+      inherit (darwin.apple_sdk_12_3.frameworks)
+        AudioToolbox
+        AVFoundation
+        Cocoa
+        CoreFoundation
+        CoreMedia
+        CoreServices
+        CoreVideo
+        DiskArbitration
+        Foundation
+        IOKit
+        MediaToolbox
+        OpenGL
+        Security
+        SystemConfiguration
+        VideoToolbox
+        ;
+      inherit (darwin.apple_sdk_12_3.libs) xpc;
+    }
+  );
+
+```
+
+(Which can also be cleaned up in the same vein.)

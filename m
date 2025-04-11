@@ -1,15 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geoserver: 2.26.2 -> 2.27.0
-Date: Fri, 11 Apr 2025 08:26:47 +0000
-Message-ID: <397716.c2796205624@nixpkgs.nixlore.dev>
-In-Reply-To: <397716@nixpkgs.nixlore.dev>
-References: <397716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openssh: 9.9p2 -> 10.0p2
+Date: Fri, 11 Apr 2025 08:29:27 +0000
+Message-ID: <397626.c2796211184@nixpkgs.nixlore.dev>
+In-Reply-To: <397626@nixpkgs.nixlore.dev>
+References: <397626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397716#issuecomment-2796205624
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626#issuecomment-2796211184
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test geoserver
+Add a new withMlock option that sets --with-linux-memlock-onfault on Linux. Tests still pass.

@@ -1,22 +1,21 @@
-From: "yuyuyureka" <yuyuyureka@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] electron_33-bin: mark as insecure because it's EOL, electron-source.electron_33: remove as it's EOL
-Date: Fri, 11 Apr 2025 12:31:58 +0000
-Message-ID: <397918.rc2039478250@nixpkgs.nixlore.dev>
-In-Reply-To: <397918@nixpkgs.nixlore.dev>
-References: <397918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/television: init module
+Date: Fri, 11 Apr 2025 12:32:53 +0000
+Message-ID: <397872.c2796787882@nixpkgs.nixlore.dev>
+In-Reply-To: <397872@nixpkgs.nixlore.dev>
+References: <397872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397918#discussion_r2039478250
-X-GitHub-Login: yuyuyureka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397872#issuecomment-2796787882
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
-> @@ -505,22 +505,6 @@ let
->            revert = true;
->          })
->        ]
-> -      ++ lib.optionals (chromiumVersionAtLeast "131" && stdenv.hostPlatform.isAarch64) [
+> Shell completions for television are not about expanding parameters: https://github.com/alexpasmantier/television/wiki/Shell-Autocompletion.
 
-It looks wrong that this is being deleted?
+Hah, that's very neat! 
+
+> I think this should be an option of each shell's nix module. 🤔
+
+Yes, it would be too intrusive to turn that on by default!

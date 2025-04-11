@@ -1,15 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] signal-desktop-source: 7.49.0 -> 7.50.0
-Date: Fri, 11 Apr 2025 20:50:45 +0000
-Message-ID: <398005.c2797988377@nixpkgs.nixlore.dev>
+Date: Fri, 11 Apr 2025 20:50:53 +0000
+Message-ID: <398005.merged.1744404653@nixpkgs.nixlore.dev>
 In-Reply-To: <398005@nixpkgs.nixlore.dev>
 References: <398005@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398005#issuecomment-2797988377
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398005
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 8422b92d6eecb2d6c8ebcd7dec9e7bb3139d098b.

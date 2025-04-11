@@ -1,15 +1,21 @@
-From: "jmbaur" <jmbaur@users.noreply.github.com>
+From: "timower" <timower@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vpd: init at R117-15572.B
-Date: Sun, 23 Mar 2025 18:11:19 +0000
-Message-ID: <263902.closed.1742753479@nixpkgs.nixlore.dev>
-In-Reply-To: <263902@nixpkgs.nixlore.dev>
-References: <263902@nixpkgs.nixlore.dev>
+Subject: Re: Package request: pseudo
+Date: Fri, 11 Apr 2025 08:51:19 +0000
+Message-ID: <263934.c2796265315@nixpkgs.nixlore.dev>
+In-Reply-To: <263934@nixpkgs.nixlore.dev>
+References: <263934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/263902
-X-GitHub-Login: jmbaur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/263934#issuecomment-2796265315
+X-GitHub-Login: timower
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I was looking into this because `fakeroot` doesn't work for `mkfs.btrfs` which breaks `make-btrfs-fs.nix`.
+https://bugs-devel.debian.org/cgi-bin/bugreport.cgi?bug=1081976
+
+Pseudo also doesn't work, but has an open patch set to fix that:
+https://patchwork.yoctoproject.org/project/yocto/list/?series=33401
+
+With the above changes I got `make-btrfs-fs.nix` working again.

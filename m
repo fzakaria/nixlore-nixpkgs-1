@@ -1,39 +1,51 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-eval-jobs: 2.28.0 -> 2.28.1
-Date: Fri, 11 Apr 2025 12:16:34 +0000
-Message-ID: <397919.patch.7fffdc0268ad@nixpkgs.nixlore.dev>
-In-Reply-To: <397919@nixpkgs.nixlore.dev>
-References: <397919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: 3.41.0 -> 3.42.1
+Date: Fri, 11 Apr 2025 12:20:25 +0000
+Message-ID: <397917.c2796759231@nixpkgs.nixlore.dev>
+In-Reply-To: <397917@nixpkgs.nixlore.dev>
+References: <397917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397919/commits/7fffdc0268adff4ac3d43c8088bb8a62fa57ad36
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397917#issuecomment-2796759231
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nix-community/nix-eval-jobs/compare/v2.28.0...v2.28.1
----
- pkgs/tools/package-management/nix-eval-jobs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/package-management/nix-eval-jobs/default.nix b/pkgs/tools/package-management/nix-eval-jobs/default.nix
-index d229bc50e301..03d6989c2a8c 100644
---- a/pkgs/tools/package-management/nix-eval-jobs/default.nix
-+++ b/pkgs/tools/package-management/nix-eval-jobs/default.nix
-@@ -13,13 +13,13 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "nix-eval-jobs";
--  version = "2.28.0";
-+  version = "2.28.1";
- 
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-v5n6t49X7MOpqS9j0FtI6TWOXvxuZMmGsp2OfUK5QfA=";
-+    hash = "sha256-QuSt8PsB1huFQVXeSASfbXX0r5hmEFLNgYX4dpKewWs=";
-   };
- 
-   buildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397917`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- arduino-ci
+- arduino-cli
+- go-task
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- arduino-ci
+- arduino-cli
+- go-task
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- go-task
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- go-task

@@ -1,41 +1,35 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ceph: 19.2.1 -> 19.2.2
-Date: Fri, 11 Apr 2025 01:26:09 +0000
-Message-ID: <397849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ceph: 19.2.1 -> 19.2.2
+Date: Fri, 11 Apr 2025 01:26:10 +0000
+Message-ID: <397849.patch.4297574bcbd2@nixpkgs.nixlore.dev>
+In-Reply-To: <397849@nixpkgs.nixlore.dev>
+References: <397849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397849/commits/4297574bcbd27ddd08e52e90d7aea42695ab3550
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Contains only a single RGW data loss bug: https://docs.ceph.com/en/latest/releases/squid/#v19-2-2-squid
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/filesystems/ceph/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397849
-base-commit: f55cd8fec500ba5637df8dce51cfe360bc5ebf4d
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index 0cb9d3158564..52e3054b6ce7 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -356,10 +356,10 @@ let
+   );
+   inherit (ceph-python-env.python) sitePackages;
+ 
+-  version = "19.2.1";
++  version = "19.2.2";
+   src = fetchurl {
+     url = "https://download.ceph.com/tarballs/ceph-${version}.tar.gz";
+-    hash = "sha256-QEX3LHxySVgLBg21iQga1DnyQsXFi6593e+WSjgT/h8=";
++    hash = "sha256-7FD9LJs25VzUCRIBm01Cm3ss1YLTN9YLwPZnHSMd8rs=";
+   };
+ in
+ rec {

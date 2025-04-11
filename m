@@ -1,27 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aporetic-bin: init at 1.1.0
-Date: Fri, 11 Apr 2025 07:01:28 +0000
-Message-ID: <397867.rc2038927295@nixpkgs.nixlore.dev>
-In-Reply-To: <397867.rc2038858660@nixpkgs.nixlore.dev>
-References: <397867@nixpkgs.nixlore.dev> <397867.rc2038858660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost188: init at 1.88.0
+Date: Fri, 11 Apr 2025 07:02:03 +0000
+Message-ID: <397759.c2796030548@nixpkgs.nixlore.dev>
+In-Reply-To: <397759@nixpkgs.nixlore.dev>
+References: <397759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397867#discussion_r2038927295
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397759#issuecomment-2796030548
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/aporetic-bin/package.nix b/pkgs/by-name/ap/aporetic-bin/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-> +    homepage = "https://github.com/protesilaos/aporetic";
-> +    description = ''
-> +      Custom build of Iosevka with different style and metrics than the default. This is the successor to my "Iosevka Comfy" fonts.
+The reason why there is a rebuild is because the patches are not applied when you use `version == "1.87"` because the version is `"1.87.0"`. This also means the PR logic is wrong. 
 
-Done, thanks for the reminder.
+You should use `versionAtLeast "1.87" && versionOlder "1.88"` instead or `version == "1.87.0"`
+
+That should fix the rebuild and we could target the master branch again

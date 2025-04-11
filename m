@@ -1,21 +1,19 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] electron: simplify usage of headers
-Date: Thu, 10 Apr 2025 21:22:00 +0000
-Message-ID: <385341.r2758455724@nixpkgs.nixlore.dev>
+Date: Fri, 11 Apr 2025 10:48:58 +0000
+Message-ID: <385341.r2759939054@nixpkgs.nixlore.dev>
 In-Reply-To: <385341@nixpkgs.nixlore.dev>
 References: <385341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385341#pullrequestreview-2758455724
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385341#pullrequestreview-2759939054
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM
+Thank you for improving this.
 
-@teutat3s , @yayayayaka , what do you think?
-
-Reviewed-by: TomaSajt <TomaSajt@users.noreply.github.com>
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

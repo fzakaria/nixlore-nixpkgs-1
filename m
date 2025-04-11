@@ -1,15 +1,15 @@
-From: "jasonjckn" <jasonjckn@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: emacs: fails to launch on macOS Sequoia 15.4
-Date: Fri, 11 Apr 2025 03:58:25 +0000
-Message-ID: <395169.c2795774821@nixpkgs.nixlore.dev>
-In-Reply-To: <395169@nixpkgs.nixlore.dev>
-References: <395169@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] boogie: 3.4.2 -> 3.5.1
+Date: Fri, 11 Apr 2025 07:24:26 +0000
+Message-ID: <395211.c2796073064@nixpkgs.nixlore.dev>
+In-Reply-To: <395211@nixpkgs.nixlore.dev>
+References: <395211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395169#issuecomment-2795774821
-X-GitHub-Login: jasonjckn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395211#issuecomment-2796073064
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-does someone have a workaround that doesn't involve disabling native comp?
+Rebased to fix merge conflicts

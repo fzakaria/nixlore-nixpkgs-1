@@ -1,10 +1,12 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.pytibber: 0.30.8 -> 0.31.0
-Date: Fri, 11 Apr 2025 18:47:04 +0000
-Message-ID: <397984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.pytibber: 0.30.8 -> 0.31.0
+Date: Fri, 11 Apr 2025 18:47:05 +0000
+Message-ID: <397984.patch.20fb935272ac@nixpkgs.nixlore.dev>
+In-Reply-To: <397984@nixpkgs.nixlore.dev>
+References: <397984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397984/commits/20fb935272acc19b5ce7fc7828072f65cbb4eedc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,52 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/Danielhiversen/pyTibber/compare/refs/tags/0.30.8...0.31.0
 
 Changelog: https://github.com/Danielhiversen/pyTibber/releases/tag/0.31.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pytibber/default.nix            | 14 ++++++--------
+ 1 file changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397984
-base-commit: a13a18b5f8d2934b1eca80d3336b72cddcc37098
+diff --git a/pkgs/development/python-modules/pytibber/default.nix b/pkgs/development/python-modules/pytibber/default.nix
+index ef4eeecbb3eb..35dd27c37979 100644
+--- a/pkgs/development/python-modules/pytibber/default.nix
++++ b/pkgs/development/python-modules/pytibber/default.nix
+@@ -12,7 +12,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytibber";
+-  version = "0.30.8";
++  version = "0.31.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
+     owner = "Danielhiversen";
+     repo = "pyTibber";
+     tag = version;
+-    hash = "sha256-lUxID4D9wxKvDF3epEznTof9lHYKFniTDYv7/gvW7Z4=";
++    hash = "sha256-NCzgh/hPbbKgJLvfOzXSkOCrV53w/F0F5TglQ2gOAJk=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -36,18 +36,16 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  pytestFlagsArray = [ "test/test.py" ];
+-
+   # Tests access network
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "tibber" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Python library to communicate with Tibber";
+     homepage = "https://github.com/Danielhiversen/pyTibber";
+-    changelog = "https://github.com/Danielhiversen/pyTibber/releases/tag/${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ dotlambda ];
++    changelog = "https://github.com/Danielhiversen/pyTibber/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
+   };
+ }

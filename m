@@ -1,42 +1,42 @@
 From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nextcloud30: 30.0.8 -> 30.0.9
-Date: Fri, 11 Apr 2025 12:25:04 +0000
-Message-ID: <397924.patch.1c515bcee20a@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nextcloud31: 31.0.2 -> 31.0.3
+Date: Fri, 11 Apr 2025 12:25:05 +0000
+Message-ID: <397924.patch.a6ac24066c0b@nixpkgs.nixlore.dev>
 In-Reply-To: <397924@nixpkgs.nixlore.dev>
 References: <397924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397924/commits/1c515bcee20a58d724815c1bb426f9140179766e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397924/commits/a6ac24066c0bcb7be06e8ae57b6b4726343fcb8b
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit ee2ec74a1db9092fdca3af07575c49f3e9eaa978)
+(cherry picked from commit 73fc79b77e167c8f1a327e5364700dbf1cba6e9a)
 ---
  pkgs/servers/nextcloud/default.nix      |  4 +-
- pkgs/servers/nextcloud/packages/30.json | 60 ++++++++++++-------------
+ pkgs/servers/nextcloud/packages/31.json | 60 ++++++++++++-------------
  2 files changed, 32 insertions(+), 32 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 79f66aa3062d..635d9245189e 100644
+index 635d9245189e..3939a4756150 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -73,8 +73,8 @@ in
+@@ -79,8 +79,8 @@ in
    };
  
-   nextcloud30 = generic {
--    version = "30.0.8";
--    hash = "sha256-uwhqES+zUW50SSHXrhSCzBvVN+39HxQFHBNI1LatWKI=";
-+    version = "30.0.9";
-+    hash = "sha256-gkWL1whsCCqHrR8UldkjuJ4jMRCajZXosA5jm70OHxY=";
-     packages = nextcloud30Packages;
+   nextcloud31 = generic {
+-    version = "31.0.2";
+-    hash = "sha256-ALVyERt8K5iELZXARt5570Y8z63IoEtUAGx4bh+UwxA=";
++    version = "31.0.3";
++    hash = "sha256-koOuvY/aWtc5zaVvfKuqg1zDv5j3lTbDbczXMJ4rMFo=";
+     packages = nextcloud31Packages;
    };
  
-diff --git a/pkgs/servers/nextcloud/packages/30.json b/pkgs/servers/nextcloud/packages/30.json
-index efe5f456d81a..e069e7b5cfe3 100644
---- a/pkgs/servers/nextcloud/packages/30.json
-+++ b/pkgs/servers/nextcloud/packages/30.json
+diff --git a/pkgs/servers/nextcloud/packages/31.json b/pkgs/servers/nextcloud/packages/31.json
+index 00dceeef4df3..9240c3403755 100644
+--- a/pkgs/servers/nextcloud/packages/31.json
++++ b/pkgs/servers/nextcloud/packages/31.json
 @@ -20,9 +20,9 @@
      ]
    },
@@ -89,7 +89,7 @@ index efe5f456d81a..e069e7b5cfe3 100644
      "description": "**💌 A mail app for Nextcloud**\n\n- **🚀 Integration with other Nextcloud apps!** Currently Contacts, Calendar & Files – more to come.\n- **📥 Multiple mail accounts!** Personal and company account? No problem, and a nice unified inbox. Connect any IMAP account.\n- **🔒 Send & receive encrypted mails!** Using the great [Mailvelope](https://mailvelope.com) browser extension.\n- **🙈 We’re not reinventing the wheel!** Based on the great [Horde](https://horde.org) libraries.\n- **📬 Want to host your own mail server?** We do not have to reimplement this as you could set up [Mail-in-a-Box](https://mailinabox.email)!\n\n## Ethical AI Rating\n\n### Priority Inbox\n\nPositive:\n* The software for training and inferencing of this model is open source.\n* The model is created and trained on-premises based on the user's own data.\n* The training data is accessible to the user, making it possible to check or correct for bias or optimise the performance and CO2 usage.\n\n### Thread Summaries (opt-in)\n\n**Rating:** 🟢/🟡/🟠/🔴\n\nThe rating depends on the installed text processing backend. See [the rating overview](https://docs.nextcloud.com/server/latest/admin_manual/ai/index.html) for details.\n\nLearn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).",
      "homepage": "https://github.com/nextcloud/mail#readme",
      "licenses": [
-@@ -220,9 +220,9 @@
+@@ -210,9 +210,9 @@
      ]
    },
    "music": {
@@ -102,7 +102,7 @@ index efe5f456d81a..e069e7b5cfe3 100644
      "description": "A stand-alone music player app and a \"lite\" player for the Files app\n\n- On modern browsers, supports audio types .mp3, .ogg, .m4a, .m4b, .flac, .wav, and more\n- Playlist support with import from m3u, m3u8, and pls files\n- Browse by artists, albums, genres, or folders\n- Gapless play\n- Filter the shown content with the search function\n- Advanced search to freely use and combine dozens of search criteria\n- Play internet radio and podcast channels\n- Setup Last.fm connection to see background information on artists, albums, and songs\n- Control with media control keys on the keyboard or OS\n- The app can handle libraries consisting of thousands of albums and tens of thousands of songs\n- Includes a server backend compatible with the Subsonic and Ampache protocols, allowing playback and browsing of your library on dozens of external apps on Android, iOS, Windows, Linux, etc.\n- Widget for the Nextcloud Dashboard",
      "homepage": "https://github.com/owncloud/music",
      "licenses": [
-@@ -250,9 +250,9 @@
+@@ -240,9 +240,9 @@
      ]
    },
    "onlyoffice": {
@@ -115,7 +115,7 @@ index efe5f456d81a..e069e7b5cfe3 100644
      "description": "ONLYOFFICE app allows you to view, edit and collaborate on text documents, spreadsheets and presentations within Nextcloud using ONLYOFFICE Docs. This will create a new Edit in ONLYOFFICE action within the document library for Office documents. This allows multiple users to co-author documents in real time from the familiar web interface and save the changes back to your file storage.",
      "homepage": "https://www.onlyoffice.com",
      "licenses": [
-@@ -270,9 +270,9 @@
+@@ -260,9 +260,9 @@
      ]
    },
    "polls": {
@@ -128,7 +128,7 @@ index efe5f456d81a..e069e7b5cfe3 100644
      "description": "A polls app, similar to Doodle/Dudle with the possibility to restrict access (members, certain groups/users, hidden and public).",
      "homepage": "https://github.com/nextcloud/polls",
      "licenses": [
-@@ -310,9 +310,9 @@
+@@ -300,9 +300,9 @@
      ]
    },
    "registration": {
@@ -141,29 +141,29 @@ index efe5f456d81a..e069e7b5cfe3 100644
      "description": "User registration\n\nThis app allows users to register a new account.\n\n# Features\n\n- Add users to a given group\n- Allow-list with email domains (including wildcard) to register with\n- Administrator will be notified via email for new user creation or require approval\n- Supports Nextcloud's Client Login Flow v1 and v2 - allowing registration in the mobile Apps and Desktop clients\n\n# Web form registration flow\n\n1. User enters their email address\n2. Verification link is sent to the email address\n3. User clicks on the verification link\n4. User is lead to a form where they can choose their username and password\n5. New account is created and is logged in automatically",
      "homepage": "https://github.com/nextcloud/registration",
      "licenses": [
-@@ -320,9 +320,9 @@
+@@ -310,9 +310,9 @@
      ]
    },
    "richdocuments": {
--    "hash": "sha256-A+d3fHOrna0DR4hbB6nn8NwLzZqxXErXkj2Npzvi+Ls=",
--    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.5.5/richdocuments-v8.5.5.tar.gz",
--    "version": "8.5.5",
-+    "hash": "sha256-4J4tEwwVjSUgJa6A1Luz8u0x8wjlkA6nukaqtt1VOZc=",
-+    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.5.6/richdocuments-v8.5.6.tar.gz",
-+    "version": "8.5.6",
+-    "hash": "sha256-/Qj9P9QZO2GLD/dZTsx++wgCT+8b13lJ67UGdkTnI2s=",
+-    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.6.3/richdocuments-v8.6.3.tar.gz",
+-    "version": "8.6.3",
++    "hash": "sha256-jwwp3nnHxxO31dNwfv4OG6sPmTO2VmnFzNxylMVNVYo=",
++    "url": "https://github.com/nextcloud-releases/richdocuments/releases/download/v8.6.4/richdocuments-v8.6.4.tar.gz",
++    "version": "8.6.4",
      "description": "This application can connect to a Collabora Online (or other) server (WOPI-like Client). Nextcloud is the WOPI Host. Please read the documentation to learn more about that.\n\nYou can also edit your documents off-line with the Collabora Office app from the **[Android](https://play.google.com/store/apps/details?id=com.collabora.libreoffice)** and **[iOS](https://apps.apple.com/us/app/collabora-office/id1440482071)** store.",
      "homepage": "https://collaboraoffice.com/",
      "licenses": [
-@@ -340,9 +340,9 @@
+@@ -330,9 +330,9 @@
      ]
    },
    "spreed": {
--    "hash": "sha256-Ld/1UKhch7QYsfxGHpcjviGPna3moMsLCOMOGi937SI=",
--    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v20.1.5/spreed-v20.1.5.tar.gz",
--    "version": "20.1.5",
-+    "hash": "sha256-KldJD49vxL1cRxsS8eOXTc0uYfj8ctChEwYMKicfJgY=",
-+    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v20.1.6/spreed-v20.1.6.tar.gz",
-+    "version": "20.1.6",
+-    "hash": "sha256-ztc0u9lYd5rZmzFPt1J4fmSBP3ZINswTaqVr4QZtidQ=",
+-    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v21.0.1/spreed-v21.0.1.tar.gz",
+-    "version": "21.0.1",
++    "hash": "sha256-lNct7bAJ7uyucSUvBwcDf3lPJiKx3N2k7+fi5Y5xLqg=",
++    "url": "https://github.com/nextcloud-releases/spreed/releases/download/v21.0.2/spreed-v21.0.2.tar.gz",
++    "version": "21.0.2",
      "description": "Chat, video & audio-conferencing using WebRTC\n\n* 💬 **Chat** Nextcloud Talk comes with a simple text chat, allowing you to share or upload files from your Nextcloud Files app or local device and mention other participants.\n* 👥 **Private, group, public and password protected calls!** Invite someone, a whole group or send a public link to invite to a call.\n* 🌐 **Federated chats** Chat with other Nextcloud users on their servers\n* 💻 **Screen sharing!** Share your screen with the participants of your call.\n* 🚀 **Integration with other Nextcloud apps** like Files, Calendar, User status, Dashboard, Flow, Maps, Smart picker, Contacts, Deck, and many more.\n* 🌉 **Sync with other chat solutions** With [Matterbridge](https://github.com/42wim/matterbridge/) being integrated in Talk, you can easily sync a lot of other chat solutions to Nextcloud Talk and vice-versa.",
      "homepage": "https://github.com/nextcloud/spreed",
      "licenses": [

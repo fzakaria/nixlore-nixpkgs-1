@@ -1,21 +1,15 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: 19.2.1 -> 19.2.2
-Date: Fri, 11 Apr 2025 16:18:19 +0000
-Message-ID: <397849.r2760881804@nixpkgs.nixlore.dev>
-In-Reply-To: <397849@nixpkgs.nixlore.dev>
-References: <397849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] btcpayserver: 2.0.8 -> 2.1.0
+Date: Fri, 11 Apr 2025 16:25:42 +0000
+Message-ID: <397913.merged.1744388742@nixpkgs.nixlore.dev>
+In-Reply-To: <397913@nixpkgs.nixlore.dev>
+References: <397913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397849#pullrequestreview-2760881804
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397913
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm
-
-The change works fine on my 24.11 cluster and the diff is effectively just a single hotfix so this should translate well onto *master* as long as it builds there (which you already confirmed).
-
-Reviewed-by: benaryorg <benaryorg@users.noreply.github.com>
+Merged into master as fa1956213348379e77bd15348f79ddcd659c1ccf.

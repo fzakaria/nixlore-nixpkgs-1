@@ -1,21 +1,22 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mrtrix: 3.0.4 -> 3.0.4-unstable-2025-04-09
-Date: Fri, 11 Apr 2025 02:51:13 +0000
-Message-ID: <397641.r2759030127@nixpkgs.nixlore.dev>
-In-Reply-To: <397641@nixpkgs.nixlore.dev>
-References: <397641@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: --add-flags arguments now properly escaped
+Date: Fri, 11 Apr 2025 02:55:54 +0000
+Message-ID: <397604.rc2038724236@nixpkgs.nixlore.dev>
+In-Reply-To: <397604.patch.e21c23dd0b27@nixpkgs.nixlore.dev>
+References: <397604@nixpkgs.nixlore.dev> <397604.patch.e21c23dd0b27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397641#pullrequestreview-2759030127
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397604#discussion_r2038724236
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+> @@ -216,7 +222,9 @@ addFlags() {
+>      fi
+>      set -o noglob
+>      # shellcheck disable=SC2086
+> -    before=($1) after=($2)
 
-LGTM.
-
-Thanks for all the fixes!
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+Why isn't this as simple as fixing the shellcheck recommendation and doing `before=("$1") after=("$2")`?

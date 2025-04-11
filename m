@@ -1,21 +1,19 @@
-From: "louis-thevenet" <louis-thevenet@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/television: init module
-Date: Fri, 11 Apr 2025 11:16:23 +0000
-Message-ID: <397872.c2796610574@nixpkgs.nixlore.dev>
-In-Reply-To: <397872@nixpkgs.nixlore.dev>
-References: <397872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] use finalAttrs on Go packages I maintain
+Date: Fri, 11 Apr 2025 11:18:23 +0000
+Message-ID: <397910.r2760008126@nixpkgs.nixlore.dev>
+In-Reply-To: <397910@nixpkgs.nixlore.dev>
+References: <397910@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397872#issuecomment-2796610574
-X-GitHub-Login: louis-thevenet
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397910#pullrequestreview-2760008126
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, thank you for the PR =)
+Approved.
 
-Shell completions for `television` are not about expanding parameters: https://github.com/alexpasmantier/television/wiki/Shell-Autocompletion.
+Diff looks good
 
-You can test it with bash by sourcing the file `source share/bash-completion/completions/tv.bash` and hitting Ctrl-R.
-
-I think this should be an option of each shell's nix module. :thinking:
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

@@ -1,52 +1,202 @@
-From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
+From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] libxcvt, makedepend, util-macros, xbitmaps, xcb-proto: refactor and move to pkgs/by-name from xorg namespace
-Date: Fri, 11 Apr 2025 13:51:32 +0000
-Message-ID: <397945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] libxcvt: refactor and move to pkgs/by-name from xorg namespace
+Date: Fri, 11 Apr 2025 13:51:33 +0000
+Message-ID: <397945.patch.5d7e0e358387@nixpkgs.nixlore.dev>
+In-Reply-To: <397945@nixpkgs.nixlore.dev>
+References: <397945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397945/commits/5d7e0e358387d3227e3622411abd0bea1139fc65
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrated in this pr:
-- [x] libxcvt
-- [x] makedepend
-- [x] utilmacros
-- [x] xbitmaps
-- [x] xcbproto
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libxcvt/package.nix           | 50 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 39 +--------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/servers/x11/xorg/overrides.nix           | 16 ------
+ pkgs/servers/x11/xorg/tarballs.list           |  1 -
+ 5 files changed, 54 insertions(+), 54 deletions(-)
+ create mode 100644 pkgs/by-name/li/libxcvt/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/397945
-base-commit: c376a565f94a569b21e46e7bdc00b4231e95ae97
+diff --git a/pkgs/by-name/li/libxcvt/package.nix b/pkgs/by-name/li/libxcvt/package.nix
+new file mode 100644
+index 000000000000..0688e25aa636
+--- /dev/null
++++ b/pkgs/by-name/li/libxcvt/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  pkg-config,
++  meson,
++  ninja,
++  writeScript,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libxcvt";
++  version = "0.1.3";
++
++  src = fetchurl {
++    url = "mirror://xorg/individual/lib/libxcvt-${finalAttrs.version}.tar.xz";
++    hash = "sha256-qSmZiodn3n36NtbaR1HNvu807WMHFPL0p2ezUfJELgE=";
++  };
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    pkg-config
++    meson
++    ninja
++  ];
++
++  passthru = {
++    updateScript = writeScript "update-${finalAttrs.pname}" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p common-updater-scripts
++      version="$(list-directory-versions --pname ${finalAttrs.pname} \
++        --url https://xorg.freedesktop.org/releases/individual/lib/ \
++        | sort -V | tail -n1)"
++      update-source-version ${finalAttrs.pname} "$version"
++    '';
++  };
++
++  meta = {
++    description = "VESA CVT standard timing modeline generation library & utility";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxcvt";
++    license = with lib.licenses; [
++      mit
++      hpndSellVariant
++    ];
++    mainProgram = "cvt";
++    maintainers = [ ];
++    platforms = lib.platforms.unix;
++    badPlatforms = [ lib.systems.inspect.platformPatterns.isStatic ];
++  };
++})
+diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
+index 0bdcf2653c85..f0402c8ebf38 100644
+--- a/pkgs/servers/x11/xorg/default.nix
++++ b/pkgs/servers/x11/xorg/default.nix
+@@ -6,6 +6,7 @@
+   gccmakedep,
+   libpciaccess,
+   libpthread-stubs,
++  libxcvt,
+   luit,
+   pixman,
+ }:
+@@ -15,6 +16,7 @@ self: with self; {
+   inherit
+     gccmakedep
+     libpciaccess
++    libxcvt
+     luit
+     pixman
+     ;
+@@ -3277,43 +3279,6 @@ self: with self; {
+     })
+   ) { };
+ 
+-  # THIS IS A GENERATED FILE.  DO NOT EDIT!
+-  libxcvt = callPackage (
+-    {
+-      stdenv,
+-      pkg-config,
+-      fetchurl,
+-      meson,
+-      ninja,
+-      testers,
+-    }:
+-    stdenv.mkDerivation (finalAttrs: {
+-      pname = "libxcvt";
+-      version = "0.1.3";
+-      builder = ./builder.sh;
+-      src = fetchurl {
+-        url = "mirror://xorg/individual/lib/libxcvt-0.1.3.tar.xz";
+-        sha256 = "009f8kr53cv7lzsg4507cgnk9vxyrm8lgnnn6vx7vpk7hy59jad9";
+-      };
+-      hardeningDisable = [
+-        "bindnow"
+-        "relro"
+-      ];
+-      strictDeps = true;
+-      nativeBuildInputs = [
+-        pkg-config
+-        meson
+-        ninja
+-      ];
+-      buildInputs = [ ];
+-      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+-      meta = {
+-        pkgConfigModules = [ ];
+-        platforms = lib.platforms.unix;
+-      };
+-    })
+-  ) { };
+-
+   # THIS IS A GENERATED FILE.  DO NOT EDIT!
+   libxkbfile = callPackage (
+     {
+diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+index 3a58856b599d..052bc85d8324 100755
+--- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
++++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
+@@ -268,6 +268,7 @@ print OUT <<EOF;
+   gccmakedep,
+   libpciaccess,
+   libpthread-stubs,
++  libxcvt,
+   luit,
+   pixman,
+ }:
+@@ -277,6 +278,7 @@ self: with self; {
+   inherit
+     gccmakedep
+     libpciaccess
++    libxcvt
+     luit
+     pixman
+     ;
+diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
+index 0d621d703d9d..778dc4a211e8 100644
+--- a/pkgs/servers/x11/xorg/overrides.nix
++++ b/pkgs/servers/x11/xorg/overrides.nix
+@@ -227,22 +227,6 @@ self: super:
+     };
+   });
+ 
+-  libxcvt = super.libxcvt.overrideAttrs (
+-    {
+-      meta ? { },
+-      ...
+-    }:
+-    {
+-      meta = meta // {
+-        homepage = "https://gitlab.freedesktop.org/xorg/lib/libxcvt";
+-        mainProgram = "cvt";
+-        badPlatforms = meta.badPlatforms or [ ] ++ [
+-          lib.systems.inspect.platformPatterns.isStatic
+-        ];
+-      };
+-    }
+-  );
+-
+   libX11 = super.libX11.overrideAttrs (attrs: {
+     outputs = [
+       "out"
+diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
+index 47ae0e74d88e..15e89b54aabd 100644
+--- a/pkgs/servers/x11/xorg/tarballs.list
++++ b/pkgs/servers/x11/xorg/tarballs.list
+@@ -174,7 +174,6 @@ mirror://xorg/individual/lib/libXaw-1.0.16.tar.xz
+ mirror://xorg/individual/lib/libxcb-1.17.0.tar.xz
+ mirror://xorg/individual/lib/libXcomposite-0.4.6.tar.xz
+ mirror://xorg/individual/lib/libXcursor-1.2.3.tar.xz
+-mirror://xorg/individual/lib/libxcvt-0.1.3.tar.xz
+ mirror://xorg/individual/lib/libXdamage-1.1.6.tar.xz
+ mirror://xorg/individual/lib/libXdmcp-1.1.5.tar.xz
+ mirror://xorg/individual/lib/libXext-1.3.6.tar.xz

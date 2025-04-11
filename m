@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.timescaledb-apache: 2.19.1 -> 2.19.2
-Date: Fri, 11 Apr 2025 20:53:56 +0000
-Message-ID: <397958.merged.1744404836@nixpkgs.nixlore.dev>
-In-Reply-To: <397958@nixpkgs.nixlore.dev>
-References: <397958@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suitesparse-graphblas: 10.0.2 -> 10.0.3
+Date: Fri, 11 Apr 2025 20:57:42 +0000
+Message-ID: <397988.c2797998586@nixpkgs.nixlore.dev>
+In-Reply-To: <397988@nixpkgs.nixlore.dev>
+References: <397988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397958
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397988#issuecomment-2797998586
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 24643dbcae1c819878c290bce74e1f4851b670ab.
+@NixOS/nixpkgs-merge-bot merge

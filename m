@@ -1,13 +1,13 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] espup: 0.14.1 -> 0.15.0
-Date: Fri, 11 Apr 2025 17:05:56 +0000
-Message-ID: <397517.rc2039946130@nixpkgs.nixlore.dev>
+Date: Fri, 11 Apr 2025 17:07:42 +0000
+Message-ID: <397517.rc2039948993@nixpkgs.nixlore.dev>
 In-Reply-To: <397517.rc2036894760@nixpkgs.nixlore.dev>
 References: <397517@nixpkgs.nixlore.dev> <397517.rc2036894760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397517#discussion_r2039946130
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397517#discussion_r2039948993
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 > 
 > -  passthru.updateScript = gitUpdater { };
 
-By "previous state" i meant before any update script was added.
-
-Which the bot handled updating just fine, i could add the nix-update-script if you want.
-
-I don't really see what adding it would change though
+There is one benefit to providing passthru.updateScript: you can do local updates. (using `maintainers/scripts/update.nix`)

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vulkan-tools-lunarg: fix library paths
-Date: Fri, 11 Apr 2025 13:43:10 +0000
-Message-ID: <396897.merged.1744378990@nixpkgs.nixlore.dev>
-In-Reply-To: <396897@nixpkgs.nixlore.dev>
-References: <396897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: cosmic: init
+Date: Fri, 11 Apr 2025 16:59:58 +0000
+Message-ID: <396719.c2797495242@nixpkgs.nixlore.dev>
+In-Reply-To: <396719@nixpkgs.nixlore.dev>
+References: <396719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396897
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396719#issuecomment-2797495242
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as baab40ce09f7e0d1190e57cd22c6da5333fab817.
+Question: Should we capitalize the team name? To fit with upstreaming capitalization of the DE, like GNOME is currently capitalized right now?

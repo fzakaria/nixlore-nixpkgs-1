@@ -1,34 +1,47 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] postgresqlPackages: refactor finalAttrs support
-Date: Sat, 12 Apr 2025 19:04:00 +0000
-Message-ID: <398194@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] postgresqlPackages: use lib.extendMkDerivation in postgresqlBuildExtension
+Date: Sat, 12 Apr 2025 19:04:01 +0000
+Message-ID: <398194.patch.54d293fc5056@nixpkgs.nixlore.dev>
+In-Reply-To: <398194@nixpkgs.nixlore.dev>
+References: <398194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398194/commits/54d293fc50564787db8252c2468d97aa44655ead
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuilds are caused by not passing `enableUpdateScript` through, anymore.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../sql/postgresql/postgresqlBuildExtension.nix     | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398194
-base-commit: 06c3a28f6356830667387ca2e720140a06574106
+diff --git a/pkgs/servers/sql/postgresql/postgresqlBuildExtension.nix b/pkgs/servers/sql/postgresql/postgresqlBuildExtension.nix
+index 9ea82fb80f84..e328a0783993 100644
+--- a/pkgs/servers/sql/postgresql/postgresqlBuildExtension.nix
++++ b/pkgs/servers/sql/postgresql/postgresqlBuildExtension.nix
+@@ -63,10 +63,14 @@
+   nix-update-script,
+ }:
+ 
+-args:
++lib.extendMkDerivation {
++  constructDrv = stdenv.mkDerivation;
+ 
+-let
+-  postgresqlBuildExtension =
++  excludeDrvArgNames = [
++    "enableUpdateScript"
++  ];
++
++  extendDrvArgs =
+     finalAttrs:
+     {
+       enableUpdateScript ? true,
+@@ -145,5 +149,4 @@ let
+         ''
+         + prevAttrs.postInstall or "";
+     };
+-in
+-stdenv.mkDerivation (lib.extends postgresqlBuildExtension (lib.toFunction args))
++}

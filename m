@@ -1,49 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.sectools: 1.4.3 -> 1.4.4
-Date: Sat, 12 Apr 2025 06:50:48 +0000
-Message-ID: <398075.patch.e0d42f575a25@nixpkgs.nixlore.dev>
-In-Reply-To: <398075@nixpkgs.nixlore.dev>
-References: <398075@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] pdfpc: 4.6.0 -> 4.7.0, add update script
+Date: Sat, 12 Apr 2025 06:52:21 +0000
+Message-ID: <398076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398075/commits/e0d42f575a2554288945280ff918ddc52594fa9c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398076
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/sectools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+pdfpc: 4.6.0 -> 4.7.0
+Diff: https://github.com/pdfpc/pdfpc/compare/v4.6.0...v4.7.0
 
-diff --git a/pkgs/development/python-modules/sectools/default.nix b/pkgs/development/python-modules/sectools/default.nix
-index 9571731418ea..4f70a3672b26 100644
---- a/pkgs/development/python-modules/sectools/default.nix
-+++ b/pkgs/development/python-modules/sectools/default.nix
-@@ -9,7 +9,7 @@
- 
- buildPythonPackage rec {
-   pname = "sectools";
--  version = "1.4.3";
-+  version = "1.4.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-     owner = "p0dalirius";
-     repo = "sectools";
-     tag = version;
--    hash = "sha256-k3k1/DFmv0resnsNht/C+2Xh6qbSQmk83eN/3vtDU00=";
-+    hash = "sha256-dI0zokmndMZ4C7aX73WOdyXvOjCQJzZU6C1uXDt97Vg=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "library containing functions to write security tools";
-     homepage = "https://github.com/p0dalirius/sectools";
--    changelog = "https://github.com/p0dalirius/sectools/releases/tag/${version}";
-+    changelog = "https://github.com/p0dalirius/sectools/releases/tag/${src.tag}";
-     license = with licenses; [ gpl3Only ];
-     maintainers = with maintainers; [ fab ];
-   };
+Since https://github.com/pdfpc/pdfpc/pull/728,
+libsoup3 (and thus webkitgtk_4_1) is supported.
+
+The two previously applied patches are included in the release, see:
+https://github.com/pdfpc/pdfpc/commit/d38edfac63bec54173b4b31eae5c7fb46cd8f714
+https://github.com/pdfpc/pdfpc/commit/29a5d226f62ae081de5ee779baef827b51e3841c
+
+This is mainly motivated by https://github.com/NixOS/nixpkgs/issues/360897. The newer version of pdfpc supports libsoup_3, and therefore it should be updated.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398076
+base-commit: fe24d8526fe90e49fd04bd36e18722a1894ea41f

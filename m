@@ -1,53 +1,17 @@
-From: "lilly" <li@lly.sh>
+From: "toofewtooextra" <toofewtooextra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nm-file-secret-agent: update canonical repo location
-Date: Sat, 12 Apr 2025 18:20:18 +0000
-Message-ID: <398189.patch.445e2046d60a@nixpkgs.nixlore.dev>
-In-Reply-To: <398189@nixpkgs.nixlore.dev>
-References: <398189@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: waybar
+Date: Sat, 12 Apr 2025 18:20:38 +0000
+Message-ID: <398186.c2798937293@nixpkgs.nixlore.dev>
+In-Reply-To: <398186@nixpkgs.nixlore.dev>
+References: <398186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398189/commits/445e2046d60a937713d4257edf889287d4a01d32
-X-GitHub-Login: lilioid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398186#issuecomment-2798937293
+X-GitHub-Login: toofewtooextra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The canonical location of this repository has been changed to
-codeberg.org.
----
- pkgs/by-name/nm/nm-file-secret-agent/package.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+yes, I found similar issue: https://gitlab.archlinux.org/archlinux/packaging/packages/nix-busybox/-/issues/2
 
-diff --git a/pkgs/by-name/nm/nm-file-secret-agent/package.nix b/pkgs/by-name/nm/nm-file-secret-agent/package.nix
-index e3f448c3dad8..5cce4afde6cd 100644
---- a/pkgs/by-name/nm/nm-file-secret-agent/package.nix
-+++ b/pkgs/by-name/nm/nm-file-secret-agent/package.nix
-@@ -1,6 +1,6 @@
- {
-   lib,
--  fetchFromGitHub,
-+  fetchFromGitea,
-   rustPlatform,
-   dbus,
-   networkmanager,
-@@ -11,8 +11,9 @@ rustPlatform.buildRustPackage rec {
-   name = "nm-file-secret-agent";
-   version = "1.1.0";
- 
--  src = fetchFromGitHub {
--    owner = "lilioid";
-+  src = fetchFromGitea {
-+    domain = "codeberg.org";
-+    owner = "lilly";
-     repo = "nm-file-secret-agent";
-     rev = "v${version}";
-     hash = "sha256-FZef9qMJeQkoLvCHcsGMqr0riC98WVXntQtbt76Iev4=";
-@@ -27,7 +28,7 @@ rustPlatform.buildRustPackage rec {
-   meta = {
-     description = "NetworkManager secret agent that responds with the content of preconfigured files";
-     mainProgram = "nm-file-secret-agent";
--    homepage = "https://github.com/lilioid/nm-file-secret-agent/";
-+    homepage = "https://codeberg.org/lilly/nm-file-secret-agent";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ lilioid ];
-     platforms = lib.lists.intersectLists dbus.meta.platforms networkmanager.meta.platforms;
+and it is likely proper one since i'm also on arch (x86_64). So closing it in favor of mentioned

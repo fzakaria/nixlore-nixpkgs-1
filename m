@@ -1,45 +1,34 @@
-From: "Sefa Eyeoglu" <contact@scrumplex.net>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wlx-overlay-s: 25.4.0 -> 25.4.2
-Date: Sat, 12 Apr 2025 19:00:31 +0000
-Message-ID: <398193.patch.682c430bfa7f@nixpkgs.nixlore.dev>
-In-Reply-To: <398193@nixpkgs.nixlore.dev>
-References: <398193@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] postgresqlPackages: refactor finalAttrs support
+Date: Sat, 12 Apr 2025 19:04:00 +0000
+Message-ID: <398194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398193/commits/682c430bfa7f9feae4ffa3162a69c07431cd34e9
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398194
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
-(cherry picked from commit 8754c330e0cfbc173cb1f9387c74e00820f69061)
----
- pkgs/by-name/wl/wlx-overlay-s/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Rebuilds are caused by not passing `enableUpdateScript` through, anymore.
 
-diff --git a/pkgs/by-name/wl/wlx-overlay-s/package.nix b/pkgs/by-name/wl/wlx-overlay-s/package.nix
-index 2441a6f18f2f..f34c70f0d683 100644
---- a/pkgs/by-name/wl/wlx-overlay-s/package.nix
-+++ b/pkgs/by-name/wl/wlx-overlay-s/package.nix
-@@ -26,17 +26,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wlx-overlay-s";
--  version = "25.4.0";
-+  version = "25.4.2";
- 
-   src = fetchFromGitHub {
-     owner = "galister";
-     repo = "wlx-overlay-s";
-     rev = "v${version}";
--    hash = "sha256-sddB0DhtCRbCaj+yksm3UOdy0NJ5FVZeQx4eNkqLBqI=";
-+    hash = "sha256-lWUfhiHRxu72p9ZG2f2fZH6WZECm/fOKcK05MLZV+MI=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-OwRUjjUMkQIIh9LGWioqDb7dgYForPrJnf/lmDKDmwk=";
-+  cargoHash = "sha256-em5sWSty2/pZp2jTwBnLUIBgPOcoMpwELwj984XYf+k=";
- 
-   nativeBuildInputs = [
-     makeWrapper
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398194
+base-commit: 06c3a28f6356830667387ca2e720140a06574106

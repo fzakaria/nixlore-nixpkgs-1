@@ -1,61 +1,48 @@
-From: "PhiliPdB" <phlpdbrn@gmail.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode: 1.99.1 -> 1.99.2
-Date: Sat, 12 Apr 2025 16:22:08 +0000
-Message-ID: <398178.patch.1fd38757fdbb@nixpkgs.nixlore.dev>
-In-Reply-To: <398178@nixpkgs.nixlore.dev>
-References: <398178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] outline: 0.82.0 -> 0.83.0
+Date: Sat, 12 Apr 2025 16:26:53 +0000
+Message-ID: <398169.c2798895635@nixpkgs.nixlore.dev>
+In-Reply-To: <398169@nixpkgs.nixlore.dev>
+References: <398169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398178/commits/1fd38757fdbb2e0166f4759d8657ec6ca1b28aac
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398169#issuecomment-2798895635
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vscode/vscode.nix | 16 ++++++++--------
- 1 file changed, 8 insertions(+), 8 deletions(-)
+```
+error: builder for '/nix/store/yb93lrj8agnw6l86yz8mbny3xd700ff3-outline-0.83.0.drv' failed with exit code 1;
+       last 25 log lines:
+       > <--- Last few GCs --->
+       >
+       > [759:0x30bdde0]    55657 ms: Mark-Compact (reduce) 2033.4 (2083.2) -> 2033.1 (2083.7) MB, 898.39 / 0.00 ms  (average mu = 0.181, current mu = 0.002) allocation failure; scavenge might not succeed
+       > [759:0x30bdde0]    56488 ms: Mark-Compact (reduce) 2034.2 (2083.9) -> 2033.8 (2084.7) MB, 827.98 / 0.00 ms  (average mu = 0.101, current mu = 0.004) allocation failure; scavenge might not succeed
+       >
+       >
+       > <--- JS stacktrace --->
+       >
+       > FATAL ERROR: Reached heap limit Allocation failed - JavaScript heap out of memory
+       > ----- Native stack trace -----
+       >
+       >  1: 0xaa3323 node::OOMErrorHandler(char const*, v8::OOMDetails const&) [/nix/store/0spgg02awhcqn989vyn40w8yjna681gh-nodejs-20.19.0/bin/node]
+       >  2: 0xe7b4b0 v8::Utils::ReportOOMFailure(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/nix/store/0spgg02awhcqn989vyn40w8yjna681gh-nodejs-20.19.0/bin/node]
+       >  3: 0xe7b8bb v8::internal::V8::FatalProcessOutOfMemory(v8::internal::Isolate*, char const*, v8::OOMDetails const&) [/nix/store/0spgg02awhcqn989vyn40w8yjna681gh-nodejs-20.19.0/bin/node]
+       >  4: 0x10b23d7  [/nix/store/0spgg02awhcqn989vyn40w8yjna681gh-nodejs-20.19.0/bin/node]
+       >  5: 0x10ca7f9 v8::internal::Heap::CollectGarbage(v8::internal::AllocationSpace, v8::internal::GarbageCollectionReason, v8::GCCallbackFlags) [/nix/store/0spgg02awhcqn989vyn40w8yjna681gh-nodejs-20.19.0/bin/node]
+       >  6: 0x10a2bec v8::internal::HeapAllocator::AllocateRawWithLightRetrySlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [/nix/store/0spgg02awhcqn989vyn40w8yjna681gh-nodejs-20.19.0/bin/node]
+       >  7: 0x10a4204 v8::internal::HeapAllocator::AllocateRawWithRetryOrFailSlowPath(int, v8::internal::AllocationType, v8::internal::AllocationOrigin, v8::internal::AllocationAlignment) [/nix/store/0spgg02awhcqn989vyn40w8yjna681gh-nodejs-20.19.0/bin/node]
+       >  8: 0x1082ed7 v8::internal::Factory::NewFillerObject(int, v8::internal::AllocationAlignment, v8::internal::AllocationType, v8::internal::AllocationOrigin) [/nix/store/0spgg02awhcqn989vyn40w8yjna681gh-nodejs-20.19.0/bin/node]
+       >  9: 0x14ff230 v8::internal::Runtime_AllocateInYoungGeneration(int, unsigned long*, v8::internal::Isolate*) [/nix/store/0spgg02awhcqn989vyn40w8yjna681gh-nodejs-20.19.0/bin/node]
+       > 10: 0x7fffebed9ef6
+       > error Command failed with signal "SIGABRT".
+       > info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+       > error Command failed with exit code 1.
+       > info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+       For full logs, run:
+         nix log /nix/store/yb93lrj8agnw6l86yz8mbny3xd700ff3-outline-0.83.0.drv
+error: 1 dependencies of derivation '/nix/store/hkh0ypb8pmvzl1xz38wxzfp3fb95gpgd-review-shell.drv' failed to build
 
-diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
-index 62e54f855d05..437bce33e321 100644
---- a/pkgs/applications/editors/vscode/vscode.nix
-+++ b/pkgs/applications/editors/vscode/vscode.nix
-@@ -36,22 +36,22 @@ let
- 
-   sha256 =
-     {
--      x86_64-linux = "05abq952zv63zz99dib7l1y7w15l4d8zjk924ag25jasbqdl48fm";
--      x86_64-darwin = "0ak1avw3s327npqx3fb0gxpdwa6hwf48fv1xf3kdrcjrizwwdy1y";
--      aarch64-linux = "02v57sfg13xdy7rzn7dvymimp6q3wlf4fl08nv75vv8r9kdpwza0";
--      aarch64-darwin = "0km0spd1ppmlkwnf1yc1hm8b1hwddhy25ydfb8lbfcx3y2n0dgag";
--      armv7l-linux = "0h96b3cpnzz7wcnnarl6dd0cw50m54k74lbxbdasl3kq84zq8y0h";
-+      x86_64-linux = "0hb1rmrrd7zjihrl080h7jf4dprpr7mvm3ykv13mg0xmmv0d7pww";
-+      x86_64-darwin = "0bf69y7xxn499r35zxliqx0jvhyd11b46p5a87w62g90q4kcald8";
-+      aarch64-linux = "05zjk3l05lxh21anxxds6fn98fxlkrak37sz79jg50cxrpn5jvxg";
-+      aarch64-darwin = "1sjvj4d0d3mcjczb1sjia6gl34vkr91z7jxbyqbf5c88j3zybvw5";
-+      armv7l-linux = "1m7g179hlz2kri0pqsaigdyfnkkv4xwaxmxrbdpxh0sjb2imv8x2";
-     }
-     .${system} or throwSystem;
- in
- callPackage ./generic.nix rec {
-   # Please backport all compatible updates to the stable release.
-   # This is important for the extension ecosystem.
--  version = "1.99.1";
-+  version = "1.99.2";
-   pname = "vscode" + lib.optionalString isInsiders "-insiders";
- 
-   # This is used for VS Code - Remote SSH test
--  rev = "7c6fdfb0b8f2f675eb0b47f3d95eeca78962565b";
-+  rev = "4949701c880d4bdb949e3c0e6b400288da7f474b";
- 
-   executableName = "code" + lib.optionalString isInsiders "-insiders";
-   longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
-@@ -75,7 +75,7 @@ callPackage ./generic.nix rec {
-     src = fetchurl {
-       name = "vscode-server-${rev}.tar.gz";
-       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
--      sha256 = "03znn17l4qb40yml5kq5l7j65yr5axxa44g6a03g6dkj8fqnaz8s";
-+      sha256 = "0rd5j7n0cc3srn8rcm3ia1knp6zwwjvbjw4067xv0nvb8ilalssw";
-     };
-     stdenv = stdenvNoCC;
-   };
+```
+Phh... guess I need to increase /run further to build this now

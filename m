@@ -1,15 +1,15 @@
-From: "0x7067" <0x7067@users.noreply.github.com>
+From: "CHN-beta" <CHN-beta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Spotify doesn't open after upgrade
-Date: Fri, 11 Apr 2025 15:57:39 +0000
-Message-ID: <295670.closed.1744387059@nixpkgs.nixlore.dev>
-In-Reply-To: <295670@nixpkgs.nixlore.dev>
-References: <295670@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cudaPackages.nvcpp and NVidia's HPC SDK
+Date: Sat, 12 Apr 2025 06:18:49 +0000
+Message-ID: <295654.c2798520334@nixpkgs.nixlore.dev>
+In-Reply-To: <295654@nixpkgs.nixlore.dev>
+References: <295654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295670
-X-GitHub-Login: 0x7067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/295654#issuecomment-2798520334
+X-GitHub-Login: CHN-beta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@sheepforce Instead of splitting related packages into another repository, I write a minimal example configuration showing how to pick them from my nixos configuration repository. See https://github.com/CHN-beta/nix-hpc-test . Hope it to be useful.

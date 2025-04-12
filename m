@@ -1,40 +1,31 @@
 From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] nitrokey-start-firmware: use gcc-arm-embedded-13
-Date: Sat, 12 Apr 2025 19:36:25 +0000
-Message-ID: <398202.patch.273c60999ba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] gcc-arm-embedded: make gcc-arm-embedded-14 default
+Date: Sat, 12 Apr 2025 19:36:26 +0000
+Message-ID: <398202.patch.d685fc6192be@nixpkgs.nixlore.dev>
 In-Reply-To: <398202@nixpkgs.nixlore.dev>
 References: <398202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398202/commits/273c60999ba77c65dc47714af41423239bf7acdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398202/commits/d685fc6192be7985151c6c45e5b8641b5b27a812
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ni/nitrokey-start-firmware/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/top-level/all-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ni/nitrokey-start-firmware/package.nix b/pkgs/by-name/ni/nitrokey-start-firmware/package.nix
-index 8bad7ed5fbc2..4169ccf702c0 100644
---- a/pkgs/by-name/ni/nitrokey-start-firmware/package.nix
-+++ b/pkgs/by-name/ni/nitrokey-start-firmware/package.nix
-@@ -2,7 +2,7 @@
-   lib,
-   stdenv,
-   fetchFromGitHub,
--  gcc-arm-embedded,
-+  gcc-arm-embedded-13,
- }:
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 729df4dba04c..cd694d480d5a 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -6371,7 +6371,7 @@ with pkgs;
+     inherit (llvmPackages_15) llvm;
+   };
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -34,7 +34,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "--enable-certdo"
-   ];
+-  gcc-arm-embedded = gcc-arm-embedded-12;
++  gcc-arm-embedded = gcc-arm-embedded-14;
  
--  nativeBuildInputs = [ gcc-arm-embedded ];
-+  nativeBuildInputs = [ gcc-arm-embedded-13 ];
- 
-   enableParallelBuilding = true;
- 
+   # It would be better to match the default gcc so that there are no linking errors
+   # when using C/C++ libraries in D packages, but right now versions >= 12 are broken.

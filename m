@@ -1,41 +1,45 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "goatastronaut0212" <goatastronaut0212@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rust-analyzer-unwrapped: 2025-03-31 -> 2025-04-07
-Date: Sat, 12 Apr 2025 05:33:00 +0000
-Message-ID: <398069.patch.ff2e5c0fa564@nixpkgs.nixlore.dev>
-In-Reply-To: <398069@nixpkgs.nixlore.dev>
-References: <398069@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] unciv: 4.15.16 -> 4.16.5
+Date: Sat, 12 Apr 2025 05:36:58 +0000
+Message-ID: <398070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398069/commits/ff2e5c0fa564fcf4978ace1653db7f2848396920
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398070
+X-GitHub-Login: goatastronaut0212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/rust-lang/rust-analyzer/releases/tag/2025-04-07
----
- pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-index 4271b93eb79b..be2f44777db8 100644
---- a/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-+++ b/pkgs/by-name/ru/rust-analyzer-unwrapped/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rust-analyzer-unwrapped";
--  version = "2025-03-31";
-+  version = "2025-04-07";
-   useFetchCargoVendor = true;
-   cargoHash = "sha256-sOuswCnF5y/L8x586PpcrLQj19+5x8COi9xBE2SRLYY=";
- 
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
-     owner = "rust-lang";
-     repo = "rust-analyzer";
-     rev = version;
--    hash = "sha256-GLefofvDqIcyZ/S8rcF6cuKoSPJOVkm7TSK23MGT3Kk=";
-+    hash = "sha256-3lJ0W+mzfuR5FZM7JS7EfCJ5wBhu44fRBFu2/gKORzc=";
-   };
- 
-   cargoBuildFlags = [
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398070
+base-commit: 0b67119ac3dc4df1a0427af497a62ac7a33123ac

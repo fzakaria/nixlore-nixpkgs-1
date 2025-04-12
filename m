@@ -1,134 +1,40 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/10] garnet: use target packages from sdk
-Date: Sat, 12 Apr 2025 13:16:08 +0000
-Message-ID: <398137.patch.55a8c9bd4553@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/10] dotnet/update.sh: set inherit_errexit
+Date: Sat, 12 Apr 2025 13:16:09 +0000
+Message-ID: <398137.patch.0cdacffe66a8@nixpkgs.nixlore.dev>
 In-Reply-To: <398137@nixpkgs.nixlore.dev>
 References: <398137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398137/commits/55a8c9bd4553daae6d3cf15bc56b41c6d3bdc19a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398137/commits/0cdacffe66a8460bc16c18e79439d408eff90e16
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 568d2e6ab809d14b1c23af26061fea2ea9bb31af)
+(cherry picked from commit cbdad8704f12f459636f11a65aef880a9cb82563)
 ---
- pkgs/by-name/ga/garnet/deps.json   | 70 ------------------------------
- pkgs/by-name/ga/garnet/package.nix | 15 ++++++-
- 2 files changed, 13 insertions(+), 72 deletions(-)
+ pkgs/development/compilers/dotnet/update.sh | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ga/garnet/deps.json b/pkgs/by-name/ga/garnet/deps.json
-index 2ca0aaf4e7fa..e20e2b18532d 100644
---- a/pkgs/by-name/ga/garnet/deps.json
-+++ b/pkgs/by-name/ga/garnet/deps.json
-@@ -24,31 +24,6 @@
-     "version": "1.4.1",
-     "hash": "sha256-ouRL7+0bW/VYUNNYQoXenXzYO0HNF3D1IsScqtah3DE="
-   },
--  {
--    "pname": "Microsoft.AspNetCore.App.Ref",
--    "version": "8.0.14",
--    "hash": "sha256-/KLfqaH4v++SyVJR9p+2WxrMDKPEZKmUvLUjB2ZwT/0="
--  },
--  {
--    "pname": "Microsoft.AspNetCore.App.Runtime.linux-arm64",
--    "version": "8.0.14",
--    "hash": "sha256-f0PiSIwbh5t4IKMcVBWb6qSEGp/NAHuC/bWdR3Er440="
--  },
--  {
--    "pname": "Microsoft.AspNetCore.App.Runtime.linux-x64",
--    "version": "8.0.14",
--    "hash": "sha256-HGSGesUhWei4IE+jqGh85aokkIg7xufpVn+n1vOLoY4="
--  },
--  {
--    "pname": "Microsoft.AspNetCore.App.Runtime.osx-arm64",
--    "version": "8.0.14",
--    "hash": "sha256-rAypEtdQcbfckGqa8oAY2WLTDlx54Xi3IOiE42BKV+M="
--  },
--  {
--    "pname": "Microsoft.AspNetCore.App.Runtime.osx-x64",
--    "version": "8.0.14",
--    "hash": "sha256-6nKy10sMp/xqjFZvDfv28s9+r8gzYnKpxVq9p2v6FAo="
--  },
-   {
-     "pname": "Microsoft.Bcl.AsyncInterfaces",
-     "version": "6.0.0",
-@@ -164,51 +139,6 @@
-     "version": "8.6.1",
-     "hash": "sha256-BDdJNDquVEplPJT3fYOakg26bSNyzNyUce+7mCjtc5o="
-   },
--  {
--    "pname": "Microsoft.NETCore.App.Host.linux-arm64",
--    "version": "8.0.14",
--    "hash": "sha256-TCO/TrAqfmDvJfO+oM80frwHtg4hzpGTZXkrR3UiuAc="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Host.linux-x64",
--    "version": "8.0.14",
--    "hash": "sha256-MO52s0Y/7wkAhY4d+ecz1MT+xe7pMqchsakvcY8pWNA="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Host.osx-arm64",
--    "version": "8.0.14",
--    "hash": "sha256-QJeEGCWpGejHQiQVgnwUH60CxM9YPZfyuhywoVf/bE8="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Host.osx-x64",
--    "version": "8.0.14",
--    "hash": "sha256-uVxJpshjquHLuWzFOA6gcWSB87U39dJw4y5MhmsPvoM="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Ref",
--    "version": "8.0.14",
--    "hash": "sha256-YeIjDhpNaO+7kWYZL0ZrbH+EX3inANNbd7m45cxDwLI="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Runtime.linux-arm64",
--    "version": "8.0.14",
--    "hash": "sha256-NBmDWdhOzIbS4KzGnndhWV5addf46B8/mn8j7BC/oDs="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Runtime.linux-x64",
--    "version": "8.0.14",
--    "hash": "sha256-l8clUSsyExPwyZ7oO6Dl/K2Md1mnaNdVEe9G4716yCs="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Runtime.osx-arm64",
--    "version": "8.0.14",
--    "hash": "sha256-OrtH7sxUN+BKS+5LQJxto0QJkakQmFgfTgEyRp3bS2c="
--  },
--  {
--    "pname": "Microsoft.NETCore.App.Runtime.osx-x64",
--    "version": "8.0.14",
--    "hash": "sha256-2S+TxQJfLtdpHZftM1YTENQYQpwH+ZWlmLSvwK51Ikk="
--  },
-   {
-     "pname": "System.ClientModel",
-     "version": "1.1.0",
-diff --git a/pkgs/by-name/ga/garnet/package.nix b/pkgs/by-name/ga/garnet/package.nix
-index 102062f446d6..dd613b092872 100644
---- a/pkgs/by-name/ga/garnet/package.nix
-+++ b/pkgs/by-name/ga/garnet/package.nix
-@@ -20,8 +20,19 @@ buildDotnetModule rec {
-   projectFile = "main/GarnetServer/GarnetServer.csproj";
-   nugetDeps = ./deps.json;
+diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
+index be3e5c6f9086..c28c7752b8ef 100755
+--- a/pkgs/development/compilers/dotnet/update.sh
++++ b/pkgs/development/compilers/dotnet/update.sh
+@@ -3,6 +3,7 @@
+ # shellcheck shell=bash
  
--  dotnet-sdk = dotnetCorePackages.sdk_9_0;
--  dotnet-runtime = dotnetCorePackages.runtime_9_0;
-+  dotnet-sdk =
-+    with dotnetCorePackages;
-+    sdk_9_0
-+    // {
-+      inherit
-+        (combinePackages [
-+          sdk_9_0
-+          sdk_8_0
-+        ])
-+        packages
-+        targetPackages
-+        ;
-+    };
+ set -Eeuo pipefail
++shopt -s inherit_errexit
  
-   dotnetBuildFlags = [
-     "-f"
+ rids=({linux-{,musl-}{arm,arm64,x64},osx-{arm64,x64},win-{arm64,x64,x86}})
+ 
+@@ -25,7 +26,7 @@ release_platform_attr () {
+     local platform="$2"
+     local attr="$3"
+ 
+-    jq -er '.[] | select((.rid == "'"$platform"'") and (.name | contains("composite") | not)) | ."'"$attr"'"' <<< "$release_files"
++    jq -r '.[] | select((.rid == "'"$platform"'") and (.name | contains("composite") | not)) | ."'"$attr"'"' <<< "$release_files"
+ }
+ 
+ platform_sources () {

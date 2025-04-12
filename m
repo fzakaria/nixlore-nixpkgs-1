@@ -1,19 +1,16 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: Fix typo
-Date: Sat, 12 Apr 2025 00:59:39 +0000
-Message-ID: <398008.r2761893888@nixpkgs.nixlore.dev>
-In-Reply-To: <398008@nixpkgs.nixlore.dev>
-References: <398008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] leocad: remove hetraeus from maintainers (eval error)
+Date: Sat, 12 Apr 2025 01:02:11 +0000
+Message-ID: <398046.c2798348796@nixpkgs.nixlore.dev>
+In-Reply-To: <398046@nixpkgs.nixlore.dev>
+References: <398046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398008#pullrequestreview-2761893888
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398046#issuecomment-2798348796
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Will merge after commit fix per @Artturin
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+@hetraeus if you want to maintain this package, please declare yourself within the `maintainers/maintainer-list.nix` file
+See https://github.com/NixOS/nixpkgs/tree/master/maintainers for a guide to add yourself

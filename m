@@ -1,46 +1,20 @@
-From: "transcaffeine" <transcaffeine@finally.coffee>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] netbox_4_1: 4.1.7 -> 4.1.11
-Date: Sat, 12 Apr 2025 09:17:56 +0000
-Message-ID: <398097.patch.c4692bcda1d9@nixpkgs.nixlore.dev>
-In-Reply-To: <398097@nixpkgs.nixlore.dev>
-References: <398097@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] php: 8.4.5 -> 8.4.6
+Date: Sat, 12 Apr 2025 09:21:08 +0000
+Message-ID: <398098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398097/commits/c4692bcda1d9d550b14cfd6e4b76af759c6a4f72
-X-GitHub-Login: transcaffeine
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398098
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes:
-- https://github.com/netbox-community/netbox/releases/tag/v4.1.8
-- https://github.com/netbox-community/netbox/releases/tag/v4.1.9
-- https://github.com/netbox-community/netbox/releases/tag/v4.1.10
-- https://github.com/netbox-community/netbox/releases/tag/v4.1.11
-Full changelog: https://github.com/netbox-community/netbox/compare/v4.1.7...v4.1.11
----
- pkgs/by-name/ne/netbox_4_1/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.11`, triggered by a label in #397979.
 
-diff --git a/pkgs/by-name/ne/netbox_4_1/package.nix b/pkgs/by-name/ne/netbox_4_1/package.nix
-index 384e6ddb99f5..ab399f5128b7 100644
---- a/pkgs/by-name/ne/netbox_4_1/package.nix
-+++ b/pkgs/by-name/ne/netbox_4_1/package.nix
-@@ -15,7 +15,7 @@ let
- in
- py.pkgs.buildPythonApplication rec {
-   pname = "netbox";
--  version = "4.1.7";
-+  version = "4.1.11";
- 
-   format = "other";
- 
-@@ -23,7 +23,7 @@ py.pkgs.buildPythonApplication rec {
-     owner = "netbox-community";
-     repo = "netbox";
-     tag = "v${version}";
--    hash = "sha256-0AyIXSiNsAHELM8Ry/bcm7sd7K+ApeoEguiEm8ecAU0=";
-+    hash = "sha256-Nd8HWXn7v0llmg934KGtS5+Tj2RvBhJDuXEvB2Pg3nQ=";
-   };
- 
-   patches = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398098
+base-commit: 26d499fc9f1d567283d5d56fcf367edd815dba1d

@@ -1,15 +1,35 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhydrogen: init at 0-unstable-2025-04-06 (bbca575b)
-Date: Sat, 12 Apr 2025 09:38:13 +0000
-Message-ID: <397183.merged.1744450693@nixpkgs.nixlore.dev>
-In-Reply-To: <397183@nixpkgs.nixlore.dev>
-References: <397183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] black-hole-solver: migrate to by-name, fix cross
+Date: Sat, 12 Apr 2025 10:48:00 +0000
+Message-ID: <397056.rc2040630763@nixpkgs.nixlore.dev>
+In-Reply-To: <397056.patch.e12c51a047bc@nixpkgs.nixlore.dev>
+References: <397056@nixpkgs.nixlore.dev> <397056.patch.e12c51a047bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397183
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397056#discussion_r2040630763
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dc853845bbafaca2e367daf229339bb1aeb045d.
+> diff --git a/pkgs/by-name/bl/black-hole-solver/package.nix b/pkgs/by-name/bl/black-hole-solver/package.nix
+> @@ -21,24 +20,23 @@ stdenv.mkDerivation rec {
+>  
+>    nativeBuildInputs = [
+>      cmake
+> -    perl
+> +    (buildPackages.perl.withPackages (ps: [ ps.PathTiny ]))
+
+```suggestion
+    (perl.withPackages (ps: [ ps.PathTiny ]))
+```
+
+I guess this should be sufficient because packages in `nativeBuildInputs` are chosen `pkgsBuildHost` in slicing?
+
+Or you want this?
+
+```
+  depsBuildBuild = [
+    (perl.withPackages (ps: [ ps.PathTiny ]))
+  ];
+```

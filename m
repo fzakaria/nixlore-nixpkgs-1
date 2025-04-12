@@ -1,42 +1,53 @@
 From: "lilly" <li@lly.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nm-file-secret-agent: v1.0.1 -> v1.1.0
-Date: Sat, 12 Apr 2025 18:20:17 +0000
-Message-ID: <398189.patch.5df6dfcd3057@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nm-file-secret-agent: update canonical repo location
+Date: Sat, 12 Apr 2025 18:20:18 +0000
+Message-ID: <398189.patch.445e2046d60a@nixpkgs.nixlore.dev>
 In-Reply-To: <398189@nixpkgs.nixlore.dev>
 References: <398189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398189/commits/5df6dfcd3057ef7e7c494d4b041dc5d7f545602f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398189/commits/445e2046d60a937713d4257edf889287d4a01d32
 X-GitHub-Login: lilioid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The canonical location of this repository has been changed to
+codeberg.org.
 ---
- pkgs/by-name/nm/nm-file-secret-agent/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/nm/nm-file-secret-agent/package.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/by-name/nm/nm-file-secret-agent/package.nix b/pkgs/by-name/nm/nm-file-secret-agent/package.nix
-index ac4993ad9af1..e3f448c3dad8 100644
+index e3f448c3dad8..5cce4afde6cd 100644
 --- a/pkgs/by-name/nm/nm-file-secret-agent/package.nix
 +++ b/pkgs/by-name/nm/nm-file-secret-agent/package.nix
-@@ -9,16 +9,16 @@
- }:
- rustPlatform.buildRustPackage rec {
+@@ -1,6 +1,6 @@
+ {
+   lib,
+-  fetchFromGitHub,
++  fetchFromGitea,
+   rustPlatform,
+   dbus,
+   networkmanager,
+@@ -11,8 +11,9 @@ rustPlatform.buildRustPackage rec {
    name = "nm-file-secret-agent";
--  version = "1.0.1";
-+  version = "1.1.0";
+   version = "1.1.0";
  
-   src = fetchFromGitHub {
-     owner = "lilioid";
+-  src = fetchFromGitHub {
+-    owner = "lilioid";
++  src = fetchFromGitea {
++    domain = "codeberg.org";
++    owner = "lilly";
      repo = "nm-file-secret-agent";
      rev = "v${version}";
--    hash = "sha256-xQWgNxrbpHOfnKXa57cV1F3JmtJcvQsqUfgwfWg5Ni4=";
-+    hash = "sha256-FZef9qMJeQkoLvCHcsGMqr0riC98WVXntQtbt76Iev4=";
-   };
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Q2RQ6pWYKOr/6nD7PLpTonVldOfyUu2lvwNRAc8zkLg=";
-+  cargoHash = "sha256-HYyL0r9YrDL22uQdypJQ7Xep9Uqt4b16bhl0D9kRByU=";
-   buildInputs = [ dbus ];
-   nativeBuildInputs = [ pkg-config ];
- 
+     hash = "sha256-FZef9qMJeQkoLvCHcsGMqr0riC98WVXntQtbt76Iev4=";
+@@ -27,7 +28,7 @@ rustPlatform.buildRustPackage rec {
+   meta = {
+     description = "NetworkManager secret agent that responds with the content of preconfigured files";
+     mainProgram = "nm-file-secret-agent";
+-    homepage = "https://github.com/lilioid/nm-file-secret-agent/";
++    homepage = "https://codeberg.org/lilly/nm-file-secret-agent";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ lilioid ];
+     platforms = lib.lists.intersectLists dbus.meta.platforms networkmanager.meta.platforms;

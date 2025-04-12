@@ -1,22 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/podman: use nftables as firewall driver when enabled
-Date: Wed, 09 Apr 2025 12:20:16 +0000
-Message-ID: <365847.rc2035248486@nixpkgs.nixlore.dev>
-In-Reply-To: <365847.rc1889130801@nixpkgs.nixlore.dev>
-References: <365847@nixpkgs.nixlore.dev> <365847.rc1889130801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/soju: remove default db definition from generated config
+Date: Sat, 12 Apr 2025 05:59:18 +0000
+Message-ID: <366042.c2798511243@nixpkgs.nixlore.dev>
+In-Reply-To: <366042@nixpkgs.nixlore.dev>
+References: <366042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365847#discussion_r2035248486
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/366042#issuecomment-2798511243
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/podman/package.nix b/pkgs/by-name/po/podman/package.nix
-> @@ -46,6 +47,7 @@ let
->        util-linux
->        iptables
->        iproute2
-> +      nftables
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I think we should probably also move iptables to there to not have unnecessary tools in the closure.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5378

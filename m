@@ -1,46 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] palemoon-bin: 33.6.1 -> 33.7.0
-Date: Sat, 12 Apr 2025 16:09:27 +0000
-Message-ID: <398175.patch.b0a6d2cbfd2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] palemoon-bin: Pin ffmpeg to ffmpeg_6
+Date: Sat, 12 Apr 2025 16:09:28 +0000
+Message-ID: <398175.patch.cf211afdc427@nixpkgs.nixlore.dev>
 In-Reply-To: <398175@nixpkgs.nixlore.dev>
 References: <398175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398175/commits/b0a6d2cbfd2aedd78d590803faa3d8f026554e6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398175/commits/cf211afdc427897527a0137553fb61205b9a9b6e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8da39e5b2911cbbbbab4abe2f768db504edaa8dd)
+ffmpeg 7 is not supported yet: https://repo.palemoon.org/MoonchildProductions/UXP/issues/2523
+
+(cherry picked from commit eb752fde7c973bef0e64fdb40ecac86612d50c1a)
 ---
- pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
-index b05c73387394..d87d0f8ef211 100644
+index d87d0f8ef211..d6baf363af04 100644
 --- a/pkgs/applications/networking/browsers/palemoon/bin.nix
 +++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
-@@ -21,7 +21,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "palemoon-bin";
--  version = "33.6.1";
-+  version = "33.7.0";
- 
-   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
- 
-@@ -172,11 +172,11 @@ stdenv.mkDerivation (finalAttrs: {
-       {
-         gtk3 = fetchzip {
-           urls = urlRegionVariants "gtk3";
--          hash = "sha256-OaiY34UcPZ0zxDZP/VrJyEXou2Kz77SqMuJMiVCRIbA=";
-+          hash = "sha256-pWqBcYBSRFI67Q4A38qf7KibZQ1vRlDnTEhJJbTw1Yg=";
-         };
-         gtk2 = fetchzip {
-           urls = urlRegionVariants "gtk2";
--          hash = "sha256-Yq9bpvyNP+tOKvcZbjxbNhrtimi6Ylb5vBytx+OEgiI=";
-+          hash = "sha256-hZhhWIuRu1329VNArT7bsaDqcw/NCopZ5/x5rXVE6y4=";
-         };
-       };
- 
+@@ -6,7 +6,9 @@
+   autoPatchelfHook,
+   copyDesktopItems,
+   dbus-glib,
+-  ffmpeg,
++  # ffmpeg 7 not supported yet, results in MP4 playback being unavailable
++  # https://repo.palemoon.org/MoonchildProductions/UXP/issues/2523
++  ffmpeg_6,
+   gtk2-x11,
+   withGTK3 ? true,
+   gtk3,
+@@ -145,7 +147,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gappsWrapperArgs+=(
+       --prefix LD_LIBRARY_PATH : "${
+         lib.makeLibraryPath [
+-          ffmpeg
++          ffmpeg_6
+           libglvnd
+           libpulseaudio
+         ]

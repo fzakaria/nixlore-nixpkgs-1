@@ -1,37 +1,30 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffoscope: 293 -> 294
-Date: Sat, 12 Apr 2025 21:12:05 +0000
-Message-ID: <398213.patch.d3cf3c1596be@nixpkgs.nixlore.dev>
-In-Reply-To: <398213@nixpkgs.nixlore.dev>
-References: <398213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/gowitness: init module
+Date: Sat, 12 Apr 2025 21:14:00 +0000
+Message-ID: <398196.rc2040741808@nixpkgs.nixlore.dev>
+In-Reply-To: <398196.patch.10b6062e4609@nixpkgs.nixlore.dev>
+References: <398196@nixpkgs.nixlore.dev> <398196.patch.10b6062e4609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398213/commits/d3cf3c1596bef08a8212151543b8fe558e54498e
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398196#discussion_r2040741808
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://diffoscope.org/news/diffoscope-294-released/
----
- pkgs/by-name/di/diffoscope/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/security/gowitness.nix b/nixos/modules/services/security/gowitness.nix
+> @@ -0,0 +1,142 @@
+> [...]
+> +}:
+> +let
+> +  cfg = config.services.gowitness;
+> +in
+> +{
+> +
+> +  options.services.gowitness = {
+> +    enable = lib.mkEnableOption "Wether to enable gowitness.";
 
-diff --git a/pkgs/by-name/di/diffoscope/package.nix b/pkgs/by-name/di/diffoscope/package.nix
-index 98e4e8d584b0..39f83389db5d 100644
---- a/pkgs/by-name/di/diffoscope/package.nix
-+++ b/pkgs/by-name/di/diffoscope/package.nix
-@@ -106,11 +106,11 @@ in
- # Note: when upgrading this package, please run the list-missing-tools.sh script as described below!
- python.pkgs.buildPythonApplication rec {
-   pname = "diffoscope";
--  version = "293";
-+  version = "294";
- 
-   src = fetchurl {
-     url = "https://diffoscope.org/archive/diffoscope-${version}.tar.bz2";
--    hash = "sha256-DZLeZhhWHcBGbO0lCucs5+6kXfwKk71Iwxhjej0ClLE=";
-+    hash = "sha256-9LwP/IL58OdKlB9X4zo0HDEG3nuR6HOBZmSp5166N6E=";
-   };
- 
-   outputs = [
+```suggestion
+    enable = lib.mkEnableOption "gowitness";
+```
+"Whether to enable" already gets prepended, see https://github.com/NixOS/nixpkgs/blob/78863b295ae8f041bd1777af18de1d0e43840ec0/lib/options.nix#L180-L187

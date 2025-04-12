@@ -1,27 +1,26 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofumpt: use finalAttrs, versionCheckHook
-Date: Sat, 12 Apr 2025 21:11:27 +0000
-Message-ID: <397908.rc2040741478@nixpkgs.nixlore.dev>
-In-Reply-To: <397908.patch.d8e9ce040227@nixpkgs.nixlore.dev>
-References: <397908@nixpkgs.nixlore.dev> <397908.patch.d8e9ce040227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
+Date: Sat, 12 Apr 2025 21:14:10 +0000
+Message-ID: <398018.c2799041315@nixpkgs.nixlore.dev>
+In-Reply-To: <398018@nixpkgs.nixlore.dev>
+References: <398018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397908#discussion_r2040741478
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018#issuecomment-2799041315
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gofumpt/package.nix b/pkgs/by-name/go/gofumpt/package.nix
-> @@ -24,21 +23,17 @@ buildGoModule rec {
-> [...]
-> -    tests.version = testers.testVersion {
-> -      package = gofumpt;
-> -      version = "v${version}";
-> -    };
-> -  };
-> +  passthru.updateScript = nix-update-script { };
->  
->    meta = with lib; {
+## `nixpkgs-review` result
 
-why not remove this with lib?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398018`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dino

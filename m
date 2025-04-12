@@ -1,15 +1,29 @@
-From: "Yarny0" <Yarny0@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.jsonrpclib-pelix: 0.4.3.3 -> 0.4.3.4
-Date: Sat, 12 Apr 2025 19:18:14 +0000
-Message-ID: <397941.c2798977456@nixpkgs.nixlore.dev>
-In-Reply-To: <397941@nixpkgs.nixlore.dev>
-References: <397941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add onelogin and onelogin-aws-assume-role python libraries
+Date: Sat, 12 Apr 2025 19:43:27 +0000
+Message-ID: <397946.rc2040728239@nixpkgs.nixlore.dev>
+In-Reply-To: <397946.patch.67ce8f8157cb@nixpkgs.nixlore.dev>
+References: <397946@nixpkgs.nixlore.dev> <397946.patch.67ce8f8157cb@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397941#issuecomment-2798977456
-X-GitHub-Login: Yarny0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397946#discussion_r2040728239
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For the record: `nixfmt` is complaining about `pkgs/development/web/playwright/webkit.nix`, a file completely unaffected by the pull request at hand.
+> diff --git a/pkgs/development/python-modules/onelogin/default.nix b/pkgs/development/python-modules/onelogin/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    urllib3
+> +  ];
+> +
+> +  pytestCheckHook = ''
+> +    runHook preCheck
+> +    python -m unittest
+> +    runHook postCheck
+> +  '';
+
+```suggestion
+  nativeCheckInputs = [ pytestCheckHook ];
+```

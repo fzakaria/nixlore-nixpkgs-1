@@ -1,39 +1,345 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boinc: 8.0.4 -> 8.2.1
-Date: Sat, 12 Apr 2025 12:43:49 +0000
-Message-ID: <398133.patch.8b0c01c5af23@nixpkgs.nixlore.dev>
-In-Reply-To: <398133@nixpkgs.nixlore.dev>
-References: <398133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.textual: 2.1.2 -> 3.1.0
+Date: Sat, 12 Apr 2025 12:44:03 +0000
+Message-ID: <398096.c2798818088@nixpkgs.nixlore.dev>
+In-Reply-To: <398096@nixpkgs.nixlore.dev>
+References: <398096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398133/commits/8b0c01c5af234cafe21cf45d7b67d3fbb4858d86
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398096#issuecomment-2798818088
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/misc/boinc/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/science/misc/boinc/default.nix b/pkgs/applications/science/misc/boinc/default.nix
-index 6ac7ef85e075..bc3fd08bdae1 100644
---- a/pkgs/applications/science/misc/boinc/default.nix
-+++ b/pkgs/applications/science/misc/boinc/default.nix
-@@ -28,14 +28,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "boinc";
--  version = "8.0.4";
-+  version = "8.2.1";
- 
-   src = fetchFromGitHub {
-     name = "${pname}-${version}-src";
-     owner = "BOINC";
-     repo = "boinc";
-     rev = "client_release/${lib.versions.majorMinor version}/${version}";
--    hash = "sha256-dp0zRMIG0PGXhth+Cc8FDhzl5X/4ud3GFCdE7wqPL/c=";
-+    hash = "sha256-kBCoDB0+STKIOVFnQ1FWKulJ0qNwNfvxB3QwaGnl7sM=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398096`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 79 packages built:
+
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isd
+- isd.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- memray
+- memray.dist
+- mutmut
+- mutmut.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tree-sitter-markdown
+- python312Packages.tree-sitter-markdown.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-autocomplete
+- python313Packages.textual-autocomplete.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tree-sitter-markdown
+- python313Packages.tree-sitter-markdown.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 79 packages built:
+
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- isd
+- isd.dist
+- isponsorblocktv
+- isponsorblocktv.dist
+- memray
+- memray.dist
+- mutmut
+- mutmut.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tree-sitter-markdown
+- python312Packages.tree-sitter-markdown.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-autocomplete
+- python313Packages.textual-autocomplete.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tree-sitter-markdown
+- python313Packages.tree-sitter-markdown.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- streamcontroller
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 72 packages built:
+
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- mutmut
+- mutmut.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tree-sitter-markdown
+- python312Packages.tree-sitter-markdown.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-autocomplete
+- python313Packages.textual-autocomplete.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tree-sitter-markdown
+- python313Packages.tree-sitter-markdown.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 72 packages built:
+
+- browsr
+- browsr.dist
+- dooit
+- dooit-extras
+- dooit-extras.dist
+- dooit.dist
+- frogmouth
+- frogmouth.dist
+- harlequin
+- harlequin.dist
+- mutmut
+- mutmut.dist
+- oterm
+- oterm.dist
+- posting
+- posting.dist
+- python312Packages.manifestoo
+- python312Packages.manifestoo.dist
+- python312Packages.pytest-textual-snapshot
+- python312Packages.pytest-textual-snapshot.dist
+- python312Packages.textual
+- python312Packages.textual-autocomplete
+- python312Packages.textual-autocomplete.dist
+- python312Packages.textual-dev
+- python312Packages.textual-dev.dist
+- python312Packages.textual-fastdatatable
+- python312Packages.textual-fastdatatable.dist
+- python312Packages.textual-serve
+- python312Packages.textual-serve.dist
+- python312Packages.textual-slider
+- python312Packages.textual-slider.dist
+- python312Packages.textual-textarea
+- python312Packages.textual-textarea.dist
+- python312Packages.textual-universal-directorytree
+- python312Packages.textual-universal-directorytree.dist
+- python312Packages.textual.dist
+- python312Packages.tree-sitter-markdown
+- python312Packages.tree-sitter-markdown.dist
+- python313Packages.manifestoo
+- python313Packages.manifestoo.dist
+- python313Packages.pytest-textual-snapshot
+- python313Packages.pytest-textual-snapshot.dist
+- python313Packages.textual
+- python313Packages.textual-autocomplete
+- python313Packages.textual-autocomplete.dist
+- python313Packages.textual-dev
+- python313Packages.textual-dev.dist
+- python313Packages.textual-fastdatatable
+- python313Packages.textual-fastdatatable.dist
+- python313Packages.textual-serve
+- python313Packages.textual-serve.dist
+- python313Packages.textual-slider
+- python313Packages.textual-slider.dist
+- python313Packages.textual-textarea
+- python313Packages.textual-textarea.dist
+- python313Packages.textual-universal-directorytree
+- python313Packages.textual-universal-directorytree.dist
+- python313Packages.textual.dist
+- python313Packages.tree-sitter-markdown
+- python313Packages.tree-sitter-markdown.dist
+- rich-cli
+- rich-cli.dist
+- smassh
+- smassh.dist
+- tftui
+- tftui.dist
+- toolong
+- toolong.dist
+- upiano
+- upiano.dist
+- wsrepl
+- wsrepl.dist

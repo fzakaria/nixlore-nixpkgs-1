@@ -1,12 +1,12 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] liboqs-rust: init at 0.10.1
-Date: Sat, 12 Apr 2025 18:37:27 +0000
-Message-ID: <398124.rc2040717490@nixpkgs.nixlore.dev>
+Date: Sat, 12 Apr 2025 18:38:23 +0000
+Message-ID: <398124.rc2040717563@nixpkgs.nixlore.dev>
 In-Reply-To: <398124.patch.f4c2e7519c28@nixpkgs.nixlore.dev>
 References: <398124@nixpkgs.nixlore.dev> <398124.patch.f4c2e7519c28@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398124#discussion_r2040717490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398124#discussion_r2040717563
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,20 +15,22 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/li/liboqs-rust/package.nix b/pkgs/by-name/li/liboqs-rust/package.nix
 > @@ -0,0 +1,53 @@
 > [...]
-> +    liboqs
-> +    openssl
-> +  ];
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "liboqs-rust";
+> +  version = "0.10.1";
 > +
-> +  LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
-> +  BINDGEN_EXTRA_CLANG_ARGS = "-I${liboqs.dev}/include";
-> +  LIBOQS_NO_VENDOR = "1";
-> +  PKG_CONFIG_PATH = "${liboqs.dev}/lib/pkgconfig";
+> +  src = fetchFromGitHub {
+> +    owner = "open-quantum-safe";
+> +    repo = "liboqs-rust";
+> +    rev = "v${version}";
 
 ```suggestion
-  env = {
-    LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
-    BINDGEN_EXTRA_CLANG_ARGS = "-I${liboqs.dev}/include";
-    LIBOQS_NO_VENDOR = "1";
-    PKG_CONFIG_PATH = "${liboqs.dev}/lib/pkgconfig";
-  };
+rustPlatform.buildRustPackage (finalAttrs: {
+  pname = "liboqs-rust";
+  version = "0.10.1";
+
+  src = fetchFromGitHub {
+    owner = "open-quantum-safe";
+    repo = "liboqs-rust";
+    rev = "v${finalAttrs.version}";
 ```

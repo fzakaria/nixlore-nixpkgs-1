@@ -1,15 +1,15 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.desktop-notifier: 6.0.0 -> 6.1.0
-Date: Sat, 12 Apr 2025 06:42:59 +0000
-Message-ID: <396758.closed.1744440179@nixpkgs.nixlore.dev>
-In-Reply-To: <396758@nixpkgs.nixlore.dev>
-References: <396758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hypothesis: fix downstream flaky test failures
+Date: Sat, 12 Apr 2025 09:35:22 +0000
+Message-ID: <396831.c2798758881@nixpkgs.nixlore.dev>
+In-Reply-To: <396831@nixpkgs.nixlore.dev>
+References: <396831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396758
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396831#issuecomment-2798758881
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+It seems this changes `hypothesis.settings.default.deadline` to `None` in downstream tests, at least one package is affected. Fix is added here.

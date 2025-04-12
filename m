@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vectorcode: 0.5.3 -> 0.5.5
-Date: Sat, 12 Apr 2025 02:11:37 +0000
-Message-ID: <398053.patch.3df73bdfb15d@nixpkgs.nixlore.dev>
-In-Reply-To: <398053@nixpkgs.nixlore.dev>
-References: <398053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.*: use the same apple-sdk_13 for all subpackages
+Date: Sat, 12 Apr 2025 02:13:33 +0000
+Message-ID: <398010.rc2040507938@nixpkgs.nixlore.dev>
+In-Reply-To: <398010.patch.e8a40a55b0e3@nixpkgs.nixlore.dev>
+References: <398010@nixpkgs.nixlore.dev> <398010.patch.e8a40a55b0e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398053/commits/3df73bdfb15dfa4a05db9d6ef3336138b1d28c76
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398010#discussion_r2040507938
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ve/vectorcode/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+> @@ -3,69 +3,48 @@
+> [...]
+>  }:
+>  
+> +let
+> +  callGstreamerPackage =
+> +    path: attrs:
+> +    (callPackage path attrs).overrideAttrs (oldAttrs: {
+> +      buildInputs = oldAttrs.buildInputs ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_13 ];
+> +    });
 
-diff --git a/pkgs/by-name/ve/vectorcode/package.nix b/pkgs/by-name/ve/vectorcode/package.nix
-index 1a3636d3e707..5ab9bcbffb37 100644
---- a/pkgs/by-name/ve/vectorcode/package.nix
-+++ b/pkgs/by-name/ve/vectorcode/package.nix
-@@ -9,14 +9,14 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "vectorcode";
--  version = "0.5.3";
-+  version = "0.5.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "Davidyz";
-     repo = "VectorCode";
-     tag = version;
--    hash = "sha256-Vfo+wY51b3triiDhURlMl1iKNlYDy7eqEtT9/RVNZCM=";
-+    hash = "sha256-hoANo+CqGvMyFSPDVYVWJUf6UUo3n9C1Yu8xt5yrZUs=";
-   };
- 
-   build-system = with python3Packages; [
+Let’s avoid `overrideAttrs` and spooky action at a distance – we can do this like Qt 6 by including `apple-sdk_gstreamer = apple-sdk_13;` in the scope and listing it in the `buildInputs` of each sub‐package. A little noisy, but explicit, and crucially centralizes the SDK version decision.

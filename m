@@ -1,33 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "vacy" <vacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nginx: add plainRedirectExtraConfig
-Date: Wed, 09 Apr 2025 15:21:27 +0000
-Message-ID: <340170.c2790097885@nixpkgs.nixlore.dev>
-In-Reply-To: <340170@nixpkgs.nixlore.dev>
-References: <340170@nixpkgs.nixlore.dev>
+Subject: Re: gotenberg doesn't utilize extraArgs
+Date: Sat, 12 Apr 2025 13:17:26 +0000
+Message-ID: <340447.c2798829206@nixpkgs.nixlore.dev>
+In-Reply-To: <340447@nixpkgs.nixlore.dev>
+References: <340447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340170#issuecomment-2790097885
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/340447#issuecomment-2798829206
+X-GitHub-Login: vacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Sorry, I don't understand.
+is there some way to easily fix that in my config while that is not merged?
+I am trying something like this, but that doesn't work.
 
-Example config:
+thanks!
+
 ```
-    virtualHosts."example.com" = {
-      quic = true;
-      onlySSL = false;
-      forceSSL = true;
-      enableACME = true;
-      extraConfig = ''
-        error_log /var/log/nginx/example.com_error.log;
-        access_log /var/log/nginx/example.com_access.log;
-      '';
-      extraConfigForceSSL = ''
-        error_log /var/log/nginx/example.com_error.log;
-        access_log /var/log/nginx/example.com_access.log;
-      '';
-    };
+  services.gotenberg = {
+    enable = true;
+    libreoffice.autoStart = true;
+    extraArgs = [ "--api-bind-ip=127.0.0.1" ];
+    args = config.services.gotenberg.args ++ config.services.gotenberg.extraArgs;
+  };
 ```

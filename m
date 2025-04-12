@@ -1,27 +1,17 @@
-From: "tanya1866" <tanya1866@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libhydrogen: init at 0-unstable-2025-04-06 (bbca575b)
-Date: Sat, 12 Apr 2025 07:25:04 +0000
-Message-ID: <397183.rc2040596372@nixpkgs.nixlore.dev>
-In-Reply-To: <397183.rc2038894585@nixpkgs.nixlore.dev>
-References: <397183@nixpkgs.nixlore.dev> <397183.rc2038894585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] black-hole-solver: migrate to by-name, fix cross
+Date: Sat, 12 Apr 2025 08:20:36 +0000
+Message-ID: <397056.r2762113196@nixpkgs.nixlore.dev>
+In-Reply-To: <397056@nixpkgs.nixlore.dev>
+References: <397056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397183#discussion_r2040596372
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397056#pullrequestreview-2762113196
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libhydrogen/package.nix b/pkgs/by-name/li/libhydrogen/package.nix
-> @@ -0,0 +1,66 @@
-> [...]
-> +  enableParallelBuilding = true;
-> +
-> +  makeFlags = [
-> +    "PREFIX=${placeholder "out"}"
-> +    "INCLUDE_INSTALL_DIR=${placeholder "dev"}/include"
-> +    "LIBRARY_INSTALL_DIR=${placeholder "out"}/lib"
-> +    "PKGCONFIG_INSTALL_DIR=${placeholder "dev"}/lib/pkgconfig"
-> +  ];
+Approved.
 
-yepp
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

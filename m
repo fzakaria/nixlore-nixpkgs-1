@@ -1,24 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SuperSamus" <SuperSamus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] pulumiPackages: update
-Date: Sat, 12 Apr 2025 12:47:40 +0000
-Message-ID: <394166.c2798819320@nixpkgs.nixlore.dev>
-In-Reply-To: <394166@nixpkgs.nixlore.dev>
-References: <394166@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_bottles_51.17_=E2=86=92_51.21?=
+Date: Sat, 12 Apr 2025 16:20:41 +0000
+Message-ID: <394421.c2798893685@nixpkgs.nixlore.dev>
+In-Reply-To: <394421@nixpkgs.nixlore.dev>
+References: <394421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394166#issuecomment-2798819320
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394421#issuecomment-2798893685
+X-GitHub-Login: SuperSamus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Those commits are quite big again. Any chance to split things up into a bit more reviewable pieces? Looklng at the first commit only, so far, it seems like a complete rewrite of the package... and then some more.
-
-For example, those two are independent changes already:
-
-> Updates all packages in pulumiPackages package set.
-> Updated packages use buildGoModule instead of an internal mkPulumiPackage helper.
-
-And then another update script, a split python package etc.
-
-Also, I am missing the motivation for removing `mkPulumiPackage` in the first place. Why's that?
+Tried updating it myself, but it's blocked by Libadwaita 1.7.

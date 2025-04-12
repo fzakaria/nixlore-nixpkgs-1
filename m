@@ -1,30 +1,15 @@
-From: "Niklas Korz" <niklas@niklaskorz.de>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] libsignal-ffi: drop maintainer niklaskorz, add alyaeanyx
-Date: Sat, 12 Apr 2025 15:20:11 +0000
-Message-ID: <398166.patch.7c4582e93df1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mautrix-signal, mautrix-signal, libsignal-ffi: drop maintainer niklaskorz, add alyaeanyx
+Date: Sat, 12 Apr 2025 15:21:31 +0000
+Message-ID: <398166.c2798872928@nixpkgs.nixlore.dev>
 In-Reply-To: <398166@nixpkgs.nixlore.dev>
 References: <398166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398166/commits/7c4582e93df14f5e8b9526dcf936520f2acf962b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398166#issuecomment-2798872928
 X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libsignal-ffi/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/li/libsignal-ffi/package.nix b/pkgs/by-name/li/libsignal-ffi/package.nix
-index c474a86bfdfe..9d3f621b9215 100644
---- a/pkgs/by-name/li/libsignal-ffi/package.nix
-+++ b/pkgs/by-name/li/libsignal-ffi/package.nix
-@@ -54,6 +54,6 @@ rustPlatform.buildRustPackage rec {
-     description = "C ABI library which exposes Signal protocol logic";
-     homepage = "https://github.com/signalapp/libsignal";
-     license = licenses.agpl3Plus;
--    maintainers = with maintainers; [ niklaskorz ];
-+    maintainers = with maintainers; [ alyaeanyx ];
-   };
- }
+This does hurt a bit as this was my first big contribution to nixpkgs, both the package and the module, and I want to thank @Ma27 for the one and a half years of co-maintainership.

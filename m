@@ -1,29 +1,26 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gowitness: init module
-Date: Sat, 12 Apr 2025 21:18:03 +0000
-Message-ID: <398196.rc2040742283@nixpkgs.nixlore.dev>
-In-Reply-To: <398196.patch.10b6062e4609@nixpkgs.nixlore.dev>
-References: <398196@nixpkgs.nixlore.dev> <398196.patch.10b6062e4609@nixpkgs.nixlore.dev>
+Subject: pythonPackages.numba: numba-cuda: split CUDA from the core project
+Date: Sat, 12 Apr 2025 21:18:13 +0000
+Message-ID: <398216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398196#discussion_r2040742283
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398216
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/security/gowitness.nix b/nixos/modules/services/security/gowitness.nix
-> @@ -0,0 +1,142 @@
-> [...]
-> +      description = ''
-> +        The gowitness service group.
-> +      '';
-> +    };
-> +  };
-> +
-> +  config = lib.mkIf cfg.enable {
-> +    systemd.packages = [ cfg.package ];
+I was made aware of the numba project wanting to split the CUDA part of the project into a separate package [numba-cuda](https://github.com/NVIDIA/numba-cuda), which Nvidia manages.
 
-```suggestion
-```
-`systemd.packages` is to use systemd units from the packages, and Gowitness doesn't provide any. Since you're writing the units yourself, you don't need that
+The deprecation notice can be found [here](https://numba.readthedocs.io/en/stable/reference/deprecation.html#cuda-builtin-target-deprecation-notice), but for convenience, here is the planned schedule:
+- In Numba 0.61: The built-in CUDA target is deprecated.
+- In Numba 0.62: Use of the CUDA target when the `numba-cuda` package is not installed will cause the emission of a warning prompting the installation of `numba-cuda`.
+- In a future version of Numba no less than 0.63: The built-in CUDA target will be removed, and use of the CUDA target in the absence of the `numba-cuda` package will raise an error.
+
+There is still some time left to package the CUDA version, and there is no need for the heist, but I would like to make this issue in case issues or questions arise.
+
+I will look into packaging the CUDA version in the future, but I do not have that much experience. There is also a patch for CUDA stuff in the previous core version, so I will have to look at how relevant it is for the new separate version!
+Any help is appreciated here!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/398216

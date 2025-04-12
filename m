@@ -1,45 +1,67 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "Pratham Patel" <prathampatel@thefossguy.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests/cosmic: add timeouts as to not waste time and hold resources
-Date: Sat, 12 Apr 2025 16:14:12 +0000
-Message-ID: <398176@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests/cosmic: add timeouts as to not waste time and hold resources
+Date: Sat, 12 Apr 2025 16:14:13 +0000
+Message-ID: <398176.patch.8c2ea1d5ff6b@nixpkgs.nixlore.dev>
+In-Reply-To: <398176@nixpkgs.nixlore.dev>
+References: <398176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398176/commits/8c2ea1d5ff6b3584cf02ce4d164212dd5333add9
 X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+The NixOS tests for COSMIC fail on `aarch64-linux`. So far, this points
+to virgl/opengl not working properly on aarch64+qemu but we don't
+enable 3D acceleration on `x86_64-linux` either.
 
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Regardless, this means that tests on `aarch64-linux` that are failing,
+are not failing early enough and become a 15 minute (900 seconds is the
+default timeout) resource hog on Ofborg and Hydra. A temporary way
+around this problem is to introduce shorter timeouts than the default of
+900 seconds.
 ---
+ nixos/tests/cosmic.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398176
-base-commit: ca71e45b960696fcbf9729bf83f8dd5236b29495
+diff --git a/nixos/tests/cosmic.nix b/nixos/tests/cosmic.nix
+index 227640c078ee..3f48a384913a 100644
+--- a/nixos/tests/cosmic.nix
++++ b/nixos/tests/cosmic.nix
+@@ -75,14 +75,14 @@
+       if (enableAutologin) then
+         ''
+           with subtest("cosmic-greeter initialisation"):
+-              machine.wait_for_unit("graphical.target")
++              machine.wait_for_unit("graphical.target", timeout=120)
+         ''
+       else
+         ''
+           from time import sleep
+ 
+-          machine.wait_for_unit("graphical.target")
+-          machine.wait_until_succeeds("pgrep --uid ${toString cfg.users.users.cosmic-greeter.name} --full cosmic-greeter")
++          machine.wait_for_unit("graphical.target", timeout=120)
++          machine.wait_until_succeeds("pgrep --uid ${toString cfg.users.users.cosmic-greeter.name} --full cosmic-greeter", timeout=30)
+           # Sleep for 10 seconds for ensuring that `greetd` loads the
+           # password prompt for the login screen properly.
+           sleep(10)
+@@ -96,7 +96,7 @@
+           # `cosmic-session` target is the Workspaces applet. So, wait
+           # for it to start. The process existing means that COSMIC
+           # now handles any opened windows from now on.
+-          machine.wait_until_succeeds("pgrep --uid ${toString user.uid} --full 'cosmic-panel-button com.system76.CosmicWorkspaces'")
++          machine.wait_until_succeeds("pgrep --uid ${toString user.uid} --full 'cosmic-panel-button com.system76.CosmicWorkspaces'", timeout=30)
+ 
+       # The best way to test for Wayland and XWayland is to launch
+       # the GUI applications and see the results yourself.
+@@ -121,7 +121,7 @@
+               machine.wait_until_succeeds(f''''su - ${user.name} -c 'WAYLAND_DISPLAY=wayland-1 XDG_RUNTIME_DIR=/run/user/${toString user.uid} lswt --json | jq ".toplevels" | grep "^    \\"app-id\\": \\"{app_id}\\"$"' '''', timeout=30)
+               machine.succeed(f"pkill {gui_app}", timeout=5)
+ 
+-      machine.succeed("echo 'test completed succeessfully' > /${testName}")
++      machine.succeed("echo 'test completed succeessfully' > /${testName}", timeout=5)
+       machine.copy_from_vm('/${testName}')
+ 
+       machine.shutdown()

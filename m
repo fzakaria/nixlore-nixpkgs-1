@@ -1,38 +1,45 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "Emin017" <Emin017@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patchShebangs: patchShebangs breaking the wrapped script on 24.11
-Date: Sat, 12 Apr 2025 04:22:16 +0000
-Message-ID: <398060.c2798453155@nixpkgs.nixlore.dev>
-In-Reply-To: <398060@nixpkgs.nixlore.dev>
-References: <398060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] circt: 1.112.0 -> 1.113.0
+Date: Sat, 12 Apr 2025 04:23:09 +0000
+Message-ID: <398061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398060#issuecomment-2798453155
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398061
+X-GitHub-Login: Emin017
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If anyone wants at hotfix for authentik specifically (given that the backport would cause significant rebuilds and thus will probably be somewhat delayed if implemented at all with 25.05 coming out next month):
+## Things done
 
-```diff
-diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index 552c128d38fa..35224f3e1613 100644
---- a/pkgs/by-name/au/authentik/package.nix
-+++ b/pkgs/by-name/au/authentik/package.nix
-@@ -12,6 +12,7 @@
-   nodejs,
-   python312,
-   makeWrapper,
-+  bash,
- }:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
- let
-@@ -343,6 +344,7 @@ stdenvNoCC.mkDerivation {
-   postPatch = ''
-     rm Makefile
-     patchShebangs lifecycle/ak
-+    sed -i -E "1 c\\${bash}/bin/bash" lifecycle/ak
+---
 
-     # This causes issues in systemd services
-     substituteInPlace lifecycle/ak \
-```
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398061
+base-commit: 9663c3e85ab9798d4655d67b3306cbdb6f643373

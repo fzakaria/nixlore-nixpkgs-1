@@ -1,17 +1,15 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-cmake: init at 4_4.1.1
-Date: Sat, 12 Apr 2025 20:03:08 +0000
-Message-ID: <397794.r2762245663@nixpkgs.nixlore.dev>
-In-Reply-To: <397794@nixpkgs.nixlore.dev>
-References: <397794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.ufomerge: 1.8.2 -> 1.8.3
+Date: Sat, 12 Apr 2025 20:48:57 +0000
+Message-ID: <397953.merged.1744490937@nixpkgs.nixlore.dev>
+In-Reply-To: <397953@nixpkgs.nixlore.dev>
+References: <397953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397794#pullrequestreview-2762245663
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397953
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Merged into master as 8942550656f21775f68d16f24508aaa800e0bb62.

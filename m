@@ -1,17 +1,28 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-04-03
-Date: Sat, 12 Apr 2025 15:10:18 +0000
-Message-ID: <395862.c2798868219@nixpkgs.nixlore.dev>
-In-Reply-To: <395862@nixpkgs.nixlore.dev>
-References: <395862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexbv-free: init at 5.0687
+Date: Sat, 12 Apr 2025 17:06:54 +0000
+Message-ID: <395609.rc2040699981@nixpkgs.nixlore.dev>
+In-Reply-To: <395609.patch.45666a27c051@nixpkgs.nixlore.dev>
+References: <395609@nixpkgs.nixlore.dev> <395609.patch.45666a27c051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862#issuecomment-2798868219
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395609#discussion_r2040699981
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [x] `python3Packages.wandb` regressed some tests
-  https://hydra.nixos.org/build/294645255/nixlog/2/tail
-  maintainer: @samuela
+> diff --git a/pkgs/by-name/fl/flexbv-free/package.nix b/pkgs/by-name/fl/flexbv-free/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +          glib
+> +        ]
+> +      }
+> +      )
+> +  '';
+> +
+> +  meta = {
+> +    description = "FlexBV FREE Edition - Modern Boardview software for Win, macOS and Linux";
+
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
+description should not start with the name of the package

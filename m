@@ -1,15 +1,142 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] claude-code: 0.2.67 -> 0.2.69
-Date: Sat, 12 Apr 2025 17:31:09 +0000
-Message-ID: <398090.merged.1744479069@nixpkgs.nixlore.dev>
-In-Reply-To: <398090@nixpkgs.nixlore.dev>
-References: <398090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] [Backport release-24.11] dotnet: april 2025 updates
+Date: Sat, 12 Apr 2025 17:44:00 +0000
+Message-ID: <398137.c2798923150@nixpkgs.nixlore.dev>
+In-Reply-To: <398137@nixpkgs.nixlore.dev>
+References: <398137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398090
-X-GitHub-Login: domenkozar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398137#issuecomment-2798923150
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca82b3ec2b85899573cf03075021bc2eb0b585a8.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398137`
+
+---
+### `aarch64-darwin`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- alcom
+- certdump
+
+  :white_check_mark: 112 packages built:
+
+- ArchiSteamFarm
+- avalonia-ilspy
+- azure-functions-core-tools
+- bicep
+- btcpayserver
+- btcpayserver-altcoins
+- bump-my-version (python312Packages.bump-my-version)
+- bump-my-version.dist (python312Packages.bump-my-version.dist)
+- clps2c-compiler
+- csharp-ls
+- csharpier
+- csharprepl
+- cyclonedx-cli
+- dafny
+- dependency-track
+- depotdownloader
+- dotnet-aspnetcore
+- dotnet-aspnetcore_10
+- dotnet-aspnetcore_9
+- dotnet-ef
+- dotnet-outdated
+- dotnet-repl
+- dotnet-runtime
+- dotnet-runtime_10
+- dotnet-runtime_9
+- dotnet-sdk
+- dotnet-sdk_10
+- dotnet-sdk_9
+- dotnetCorePackages.dotnet_10.aspnetcore
+- dotnetCorePackages.dotnet_10.aspnetcore.man
+- dotnetCorePackages.dotnet_10.runtime
+- dotnetCorePackages.dotnet_10.runtime.man
+- dotnetCorePackages.dotnet_10.sdk
+- dotnetCorePackages.dotnet_10.sdk.man
+- dotnetCorePackages.dotnet_10.vmr
+- dotnetCorePackages.dotnet_10.vmr.man
+- dotnetCorePackages.dotnet_8.aspnetcore
+- dotnetCorePackages.dotnet_8.aspnetcore.man
+- dotnetCorePackages.dotnet_8.runtime
+- dotnetCorePackages.dotnet_8.runtime.man
+- dotnetCorePackages.dotnet_8.sdk
+- dotnetCorePackages.dotnet_8.sdk.man
+- dotnetCorePackages.dotnet_8.vmr
+- dotnetCorePackages.dotnet_8.vmr.man
+- dotnetCorePackages.dotnet_9.aspnetcore
+- dotnetCorePackages.dotnet_9.aspnetcore.man
+- dotnetCorePackages.dotnet_9.runtime
+- dotnetCorePackages.dotnet_9.runtime.man
+- dotnetCorePackages.dotnet_9.sdk
+- dotnetCorePackages.dotnet_9.sdk.man
+- dotnetCorePackages.dotnet_9.vmr
+- dotnetCorePackages.dotnet_9.vmr.man
+- dotnetCorePackages.sdk_8_0_1xx
+- dotnetCorePackages.sdk_8_0_3xx
+- dotnetCorePackages.sdk_9_0_1xx
+- famistudio
+- fantomas
+- formula
+- fsautocomplete
+- garnet
+- gh-gei
+- git-credential-manager
+- github-runner
+- gitversion
+- ilspycmd
+- jackett
+- jellyfin
+- juniper
+- knossosnet
+- kryptor
+- libation
+- lubelogger
+- marksman
+- mesen
+- msgraph-cli
+- nbxplorer
+- netcoredbg
+- omnisharp-roslyn
+- openutau
+- pre-commit
+- pre-commit.dist
+- prowlarr
+- python311Packages.asteroid-filterbanks
+- python311Packages.asteroid-filterbanks.dist
+- python311Packages.bump-my-version
+- python311Packages.bump-my-version.dist
+- python311Packages.clr-loader
+- python311Packages.clr-loader.dist
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python312Packages.asteroid-filterbanks
+- python312Packages.asteroid-filterbanks.dist
+- python312Packages.clr-loader
+- python312Packages.clr-loader.dist
+- python312Packages.pyannote-audio
+- python312Packages.pyannote-audio.dist
+- radarr
+- recyclarr
+- roslyn-ls
+- rzls
+- seq-cli
+- skeditor
+- smtp4dev
+- sonarr
+- tone
+- torrentstream
+- upgrade-assistant
+- vrcadvert
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wiseunpacker
+- yafc-ce

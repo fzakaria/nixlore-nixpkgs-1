@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/13] python313Packages.opower: 0.10.1 -> 0.11.1
-Date: Sat, 12 Apr 2025 15:05:53 +0000
-Message-ID: <398160.patch.08a0c363398e@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/13] python313Packages.pyvicare: 2.43.1 -> 2.44.0
+Date: Sat, 12 Apr 2025 15:05:54 +0000
+Message-ID: <398160.patch.5486448cb760@nixpkgs.nixlore.dev>
 In-Reply-To: <398160@nixpkgs.nixlore.dev>
 References: <398160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398160/commits/08a0c363398ea55a5a648df80f6e1577bac8ba2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398160/commits/5486448cb7602cbf55fb73df07e6cfc3ea077d14
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/tronikos/opower/releases/tag/v0.11.1
+https://github.com/openviess/PyViCare/releases/tag/2.44.0
 ---
- pkgs/development/python-modules/opower/default.nix | 4 ++--
+ pkgs/development/python-modules/pyvicare/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opower/default.nix b/pkgs/development/python-modules/opower/default.nix
-index 034a6bd31e83..eb780f46e0a3 100644
---- a/pkgs/development/python-modules/opower/default.nix
-+++ b/pkgs/development/python-modules/opower/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/pyvicare/default.nix b/pkgs/development/python-modules/pyvicare/default.nix
+index b233ff6c349a..15c1d7696b24 100644
+--- a/pkgs/development/python-modules/pyvicare/default.nix
++++ b/pkgs/development/python-modules/pyvicare/default.nix
+@@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
-   pname = "opower";
--  version = "0.10.1";
-+  version = "0.11.1";
+   pname = "pyvicare";
+-  version = "2.43.1";
++  version = "2.44.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "tronikos";
-     repo = "opower";
-     tag = "v${version}";
--    hash = "sha256-egkXrTKqUz6AiOr55QRUTkz/3CnhTO2GeBDcd40QGvQ=";
-+    hash = "sha256-8wUzv5iUKunWu2wR8abw28vQxqrhPVxsIsFhpI1uBbM=";
+   src = fetchFromGitHub {
+     owner = "openviess";
+     repo = "PyViCare";
+     tag = version;
+-    hash = "sha256-dVUb3v8r+1Kkh6BCWtny1F2vzynSRijT62OnrQCTTao=";
++    hash = "sha256-R7GhMiE4gXCTQkew7meSkMBGSdZlTKd9X2A1zEgC8ng=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

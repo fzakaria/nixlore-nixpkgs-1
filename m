@@ -1,47 +1,151 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.takeEnd: init
-Date: Sat, 12 Apr 2025 21:46:27 +0000
-Message-ID: <398222@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.takeEnd: init
+Date: Sat, 12 Apr 2025 21:46:28 +0000
+Message-ID: <398222.patch.9fee9e737163@nixpkgs.nixlore.dev>
+In-Reply-To: <398222@nixpkgs.nixlore.dev>
+References: <398222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398222
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398222/commits/9fee9e737163b093afd46661d125e559863f6286
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modelled after #370558. I'm really surprised this function wasn't added earlier.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/default.nix    |  1 +
+ lib/lists.nix      | 34 +++++++++++++++++++++++++
+ lib/tests/misc.nix | 63 ++++++++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 98 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398222
-base-commit: b66efe158edfc013d4036503ca4e0ac868968435
+diff --git a/lib/default.nix b/lib/default.nix
+index 19316addb8cb..eeed3d8e3f42 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -279,6 +279,7 @@ let
+         naturalSort
+         compareLists
+         take
++        takeEnd
+         drop
+         dropEnd
+         sublist
+diff --git a/lib/lists.nix b/lib/lists.nix
+index e119606dd5e7..ec0fe22d2afa 100644
+--- a/lib/lists.nix
++++ b/lib/lists.nix
+@@ -1462,6 +1462,40 @@ rec {
+   */
+   take = count: sublist 0 count;
+ 
++  /**
++    Return the last (at most) N elements of a list.
++
++    # Inputs
++
++    `count`
++
++    : Maximum number of elements to pick
++
++    `list`
++
++    : Input list
++
++    # Type
++
++    ```
++    takeEnd :: int -> [a] -> [a]
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.lists.takeEnd` usage example
++
++    ```nix
++    takeEnd 2 [ "a" "b" "c" "d" ]
++    => [ "c" "d" ]
++    takeEnd 2 [ ]
++    => [ ]
++    ```
++
++    :::
++  */
++  takeEnd = n: xs: drop (max 0 (length xs - n)) xs;
++
+   /**
+     Remove the first (at most) N elements of a list.
+ 
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index d17231061d69..5b86e92c5750 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -1262,6 +1262,69 @@ runTests {
+     )
+   ];
+ 
++  testTakeEnd =
++    let
++      inherit (lib) takeEnd;
++    in
++    testAllTrue [
++      (
++        takeEnd 0 [
++          1
++          2
++          3
++        ] == [ ]
++      )
++      (
++        takeEnd 1 [
++          1
++          2
++          3
++        ] == [ 3 ]
++      )
++      (
++        takeEnd 2 [
++          1
++          2
++          3
++        ] == [
++          2
++          3
++        ]
++      )
++      (
++        takeEnd 3 [
++          1
++          2
++          3
++        ] == [
++          1
++          2
++          3
++        ]
++      )
++      (
++        takeEnd 4 [
++          1
++          2
++          3
++        ] == [
++          1
++          2
++          3
++        ]
++      )
++      (takeEnd 0 [ ] == [ ])
++      (takeEnd 1 [ ] == [ ])
++      (
++        takeEnd (-1) [
++          1
++          2
++          3
++        ] == [ ]
++      )
++      (takeEnd (-1) [ ] == [ ])
++    ];
++
+   testDrop =
+     let
+       inherit (lib) drop;

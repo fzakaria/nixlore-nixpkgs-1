@@ -1,41 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python313Packages.aioshelly: 13.4.0 -> 13.4.1
-Date: Sat, 12 Apr 2025 15:05:50 +0000
-Message-ID: <398160.patch.03f69205c2c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python313Packages.ical: 9.0.3 -> 9.1.0
+Date: Sat, 12 Apr 2025 15:05:51 +0000
+Message-ID: <398160.patch.147e598cc61e@nixpkgs.nixlore.dev>
 In-Reply-To: <398160@nixpkgs.nixlore.dev>
 References: <398160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398160/commits/03f69205c2c26772afed067f5b771727a5f1c9a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398160/commits/147e598cc61ec2fe504eed69f6c598832e7c5aff
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/aioshelly/releases/tag/13.4.1
+https://github.com/allenporter/ical/releases/tag/9.1.0
 ---
- pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
+ pkgs/development/python-modules/ical/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index 34bd31ebded3..99c9ba8d6527 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -16,7 +16,7 @@
+diff --git a/pkgs/development/python-modules/ical/default.nix b/pkgs/development/python-modules/ical/default.nix
+index d94b7757a0d4..1b672c802b58 100644
+--- a/pkgs/development/python-modules/ical/default.nix
++++ b/pkgs/development/python-modules/ical/default.nix
+@@ -17,7 +17,7 @@
  
  buildPythonPackage rec {
-   pname = "aioshelly";
--  version = "13.4.0";
-+  version = "13.4.1";
+   pname = "ical";
+-  version = "9.0.3";
++  version = "9.1.0";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -25,7 +25,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "aioshelly";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "allenporter";
+     repo = "ical";
      tag = version;
--    hash = "sha256-sGcI8+y/l8meYmlerWC2cEhW+LMKnZpoCw4ZWG26c6g=";
-+    hash = "sha256-1QefCtEjbcvH+VIIoTBbyuMbkPj7z5YtYROFpj2VtH0=";
+-    hash = "sha256-f2MGG+E6YxziEK4eGoyPBfp/HVVF7qV3yU8N2uw4Lnc=";
++    hash = "sha256-E5CIvjWi18E8PYuOsXhsQempa2pPw1frSWK+/R3UqmQ=";
    };
  
    build-system = [ setuptools ];

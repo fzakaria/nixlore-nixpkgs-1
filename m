@@ -1,13 +1,13 @@
-From: "tricktron" <tricktron@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sonarlint-ls: 3.18.0.75982 -> 3.20.0.76057
-Date: Sat, 12 Apr 2025 17:01:23 +0000
-Message-ID: <396198.c2798907589@nixpkgs.nixlore.dev>
-In-Reply-To: <396198@nixpkgs.nixlore.dev>
-References: <396198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlx-overlay-s: 25.3.0 -> 25.4.2
+Date: Sat, 12 Apr 2025 18:58:53 +0000
+Message-ID: <396275.c2798954502@nixpkgs.nixlore.dev>
+In-Reply-To: <396275@nixpkgs.nixlore.dev>
+References: <396275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396198#issuecomment-2798907589
-X-GitHub-Login: tricktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396275#issuecomment-2798954502
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,11 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 396198`
+Command: `nixpkgs-review pr 396275`
 
 ---
-### `aarch64-darwin`
+### `x86_64-linux`
 
-  :x: 1 package failed to build:
+  :white_check_mark: 1 package built:
 
-- sonarlint-ls
+- wlx-overlay-s

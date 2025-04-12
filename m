@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.*: use the same apple-sdk_13 for all subpackages
-Date: Sat, 12 Apr 2025 14:42:06 +0000
-Message-ID: <398010.r2762175361@nixpkgs.nixlore.dev>
-In-Reply-To: <398010@nixpkgs.nixlore.dev>
-References: <398010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] checkov: 3.2.402 -> 3.2.403
+Date: Sat, 12 Apr 2025 14:58:58 +0000
+Message-ID: <397899.merged.1744469938@nixpkgs.nixlore.dev>
+In-Reply-To: <397899@nixpkgs.nixlore.dev>
+References: <397899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398010#pullrequestreview-2762175361
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397899
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 254afc192152f6b536086ea9546995299cd75be1.

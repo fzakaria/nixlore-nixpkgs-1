@@ -1,52 +1,71 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] google-cloud-cpp: pin protobuf_29
-Date: Sat, 12 Apr 2025 21:02:47 +0000
-Message-ID: <398211@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] google-cloud-cpp: pin protobuf_29
+Date: Sat, 12 Apr 2025 21:02:48 +0000
+Message-ID: <398211.patch.ace364b96d39@nixpkgs.nixlore.dev>
+In-Reply-To: <398211@nixpkgs.nixlore.dev>
+References: <398211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398211
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398211/commits/ace364b96d3976610959d52cbaf0bb62c067d297
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pin Protobuf 29 for now, until upstream is ready: https://github.com/googleapis/google-cloud-cpp/pull/14974
-
-ref. #387201
-
-By the way, all those conditionals on `doInstallCheck` seem very fishy. doInstallCheck is always true, right? Since it is just a regular variable at this point?
-(gtest, gbenchmark were moved to buildInputs for eventual strictDeps support)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See upstream PR
+https://github.com/googleapis/google-cloud-cpp/pull/14974
 ---
+ pkgs/by-name/go/google-cloud-cpp/package.nix | 26 ++++++++------------
+ 1 file changed, 10 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398211
-base-commit: 300fb309b37b6555ba2f2fb72d6dfa2e66c2e012
+diff --git a/pkgs/by-name/go/google-cloud-cpp/package.nix b/pkgs/by-name/go/google-cloud-cpp/package.nix
+index 3b8a0fe9f0f4..1f6c115e09ae 100644
+--- a/pkgs/by-name/go/google-cloud-cpp/package.nix
++++ b/pkgs/by-name/go/google-cloud-cpp/package.nix
+@@ -14,7 +14,8 @@
+   nlohmann_json,
+   openssl,
+   pkg-config,
+-  protobuf,
++  # upstream PR to update: https://github.com/googleapis/google-cloud-cpp/pull/14974
++  protobuf_29,
+   pkgsBuildHost,
+   # default list of APIs: https://github.com/googleapis/google-cloud-cpp/blob/v1.32.1/CMakeLists.txt#L173
+   apis ? [ "*" ],
+@@ -48,20 +49,11 @@ stdenv.mkDerivation rec {
+     })
+   ];
+ 
+-  nativeBuildInputs =
+-    [
+-      cmake
+-      ninja
+-      pkg-config
+-    ]
+-    ++ lib.optionals (!doInstallCheck) [
+-      # enable these dependencies when doInstallCheck is false because we're
+-      # unconditionally building tests and benchmarks
+-      #
+-      # when doInstallCheck is true, these deps are added to nativeInstallCheckInputs
+-      gbenchmark
+-      gtest
+-    ];
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++  ];
+ 
+   buildInputs = [
+     c-ares
+@@ -70,7 +62,9 @@ stdenv.mkDerivation rec {
+     grpc
+     nlohmann_json
+     openssl
+-    protobuf
++    protobuf_29
++    gbenchmark
++    gtest
+   ];
+ 
+   doInstallCheck = true;

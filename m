@@ -1,15 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugreen-leds-cli: init at 0.3
-Date: Sat, 12 Apr 2025 12:05:18 +0000
-Message-ID: <397944.r2762148786@nixpkgs.nixlore.dev>
-In-Reply-To: <397944@nixpkgs.nixlore.dev>
-References: <397944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zinit: 3.13.1 -> 3.14.0
+Date: Sat, 12 Apr 2025 12:05:51 +0000
+Message-ID: <397914.r2762148914@nixpkgs.nixlore.dev>
+In-Reply-To: <397914@nixpkgs.nixlore.dev>
+References: <397914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397944#pullrequestreview-2762148786
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397914#pullrequestreview-2762148914
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+After a day of testing, zinit works fine and no problems were found.
+
+Reviewed-by: Moraxyc <Moraxyc@users.noreply.github.com>

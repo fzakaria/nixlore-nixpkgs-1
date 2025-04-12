@@ -1,15 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gz-cmake: init at 4_4.1.1
-Date: Sat, 12 Apr 2025 21:15:44 +0000
-Message-ID: <397794.r2762255627@nixpkgs.nixlore.dev>
-In-Reply-To: <397794@nixpkgs.nixlore.dev>
-References: <397794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
+Date: Sat, 12 Apr 2025 21:16:08 +0000
+Message-ID: <398018.c2799041943@nixpkgs.nixlore.dev>
+In-Reply-To: <398018@nixpkgs.nixlore.dev>
+References: <398018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397794#pullrequestreview-2762255627
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018#issuecomment-2799041943
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+so this *does* technically build - but i hate the overrides. It should work just as well just based on the libnice PR.

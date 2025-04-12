@@ -1,39 +1,64 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "transcaffeine" <transcaffeine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yaziPlugins.yatline: 0-unstable-2025-03-05 -> 0-unstable-2025-04-11
-Date: Sat, 12 Apr 2025 08:31:15 +0000
-Message-ID: <398089.patch.60dac5e176b0@nixpkgs.nixlore.dev>
-In-Reply-To: <398089@nixpkgs.nixlore.dev>
-References: <398089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netbox_4_2: 4.2.6 -> 4.2.7
+Date: Sat, 12 Apr 2025 08:42:38 +0000
+Message-ID: <398084.c2798740388@nixpkgs.nixlore.dev>
+In-Reply-To: <398084@nixpkgs.nixlore.dev>
+References: <398084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398089/commits/60dac5e176b0fc6318169be9613504d2f9a96253
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398084#issuecomment-2798740388
+X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yazi/plugins/yatline/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ya/yazi/plugins/yatline/default.nix b/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
-index 8a247292af2c..17b78fd76452 100644
---- a/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
-+++ b/pkgs/by-name/ya/yazi/plugins/yatline/default.nix
-@@ -5,13 +5,13 @@
- }:
- mkYaziPlugin {
-   pname = "yatline.yazi";
--  version = "0-unstable-2025-03-05";
-+  version = "0-unstable-2025-04-11";
- 
-   src = fetchFromGitHub {
-     owner = "imsi32";
-     repo = "yatline.yazi";
--    rev = "6b0fc1ef5eca034460b4c69cb87c424103227a2e";
--    hash = "sha256-JiUik4umi+ujsJmHliUbLsIj7ZTKayrWAAM8HmRdjwk=";
-+    rev = "90e0284b22f922e7e024c403e7e596359e3aa2a0";
-+    hash = "sha256-99HcvxylfPf5MlAnDOi/eg3C1XwzKnGz/vmMTBnSm/o=";
-   };
- 
-   meta = {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 39 packages built:
+
+- netbox
+- python312Packages.netbox-attachments
+- python312Packages.netbox-attachments.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-contract
+- python312Packages.netbox-contract.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-routing
+- python312Packages.netbox-routing.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.netbox-routing
+- python313Packages.netbox-routing.dist

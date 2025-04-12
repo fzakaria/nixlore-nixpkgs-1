@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: firefox wrapper: ability to customise autoconfig.js
-Date: Fri, 11 Apr 2025 10:30:18 +0000
-Message-ID: <299595.c2796518739@nixpkgs.nixlore.dev>
-In-Reply-To: <299595@nixpkgs.nixlore.dev>
-References: <299595@nixpkgs.nixlore.dev>
+Subject: Re: gcc-arm-embedded: broken dependency on python38
+Date: Sat, 12 Apr 2025 19:38:02 +0000
+Message-ID: <299754.c2799012862@nixpkgs.nixlore.dev>
+In-Reply-To: <299754@nixpkgs.nixlore.dev>
+References: <299754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299595#issuecomment-2796518739
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299754#issuecomment-2799012862
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`firefox.policies.Preferences` is less flexible than `firefox.autoConfig` (which instead modifies `lib/firefox/mozilla.cfg`), i'd rather use the latter (it additionally allows set parameters in such way, that they aren't locked and can be changed by a user, but reset on restart)
+Removing Python support in gcc-arm-embedded in https://github.com/NixOS/nixpkgs/pull/398190

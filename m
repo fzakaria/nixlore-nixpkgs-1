@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.sparse: 0.15.5 -> 0.16.0
-Date: Sat, 12 Apr 2025 19:19:48 +0000
-Message-ID: <397670.r2762239261@nixpkgs.nixlore.dev>
-In-Reply-To: <397670@nixpkgs.nixlore.dev>
-References: <397670@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.lxml-html-clean: 0.4.1 -> 0.4.2
+Date: Sat, 12 Apr 2025 19:32:06 +0000
+Message-ID: <397653.merged.1744486326@nixpkgs.nixlore.dev>
+In-Reply-To: <397653@nixpkgs.nixlore.dev>
+References: <397653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397670#pullrequestreview-2762239261
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397653
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Merged into master as 1e29f9dc6a47c6c7e22ae685e329c8cfaf37088f.

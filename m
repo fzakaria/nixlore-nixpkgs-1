@@ -1,47 +1,33 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@systemli.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] javaPackages: remove path interpolation syntax
-Date: Sat, 12 Apr 2025 11:28:42 +0000
-Message-ID: <398119@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] javaPackages: remove path interpolation syntax
+Date: Sat, 12 Apr 2025 11:28:43 +0000
+Message-ID: <398119.patch.a653ffe425ad@nixpkgs.nixlore.dev>
+In-Reply-To: <398119@nixpkgs.nixlore.dev>
+References: <398119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398119/commits/a653ffe425ad7fca3ea0039bdd5c33f705e8fa48
 X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Path interpolation is not supported in the minimum Nix version nixpkgs maintains support for.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Path interpolation is not supported in the minimum Nix version nixpkgs
+maintains support for.
 ---
+ pkgs/top-level/java-packages.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398119
-base-commit: d73c877f053c3af021775cc48f4e72248bae949b
+diff --git a/pkgs/top-level/java-packages.nix b/pkgs/top-level/java-packages.nix
+index 1b2c7126781a..a08cb4a55c7a 100644
+--- a/pkgs/top-level/java-packages.nix
++++ b/pkgs/top-level/java-packages.nix
+@@ -33,7 +33,7 @@ with pkgs;
+               headless = mergeMetaPlatforms openjdkLinuxHeadless openjdkDarwin;
+             };
+           openjdkLinuxHeadless = openjdkLinux.override { headless = true; };
+-          openjdkDarwin = (callPackage ../development/compilers/zulu/${featureVersion}.nix { }) // {
++          openjdkDarwin = (callPackage (../development/compilers/zulu + "/${featureVersion}.nix") { }) // {
+             headless = mergeMetaPlatforms openjdkDarwin openjdkLinuxHeadless;
+           };
+         in

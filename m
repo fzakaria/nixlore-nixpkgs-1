@@ -1,15 +1,19 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "pizzapim" <pizzapim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zint: fetch submitted patch
-Date: Sat, 12 Apr 2025 10:10:44 +0000
-Message-ID: <397948.merged.1744452644@nixpkgs.nixlore.dev>
-In-Reply-To: <397948@nixpkgs.nixlore.dev>
-References: <397948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prowlarr: 1.32.2.4987 -> 1.33.3.5008
+Date: Sat, 12 Apr 2025 10:10:47 +0000
+Message-ID: <397819.r2762131184@nixpkgs.nixlore.dev>
+In-Reply-To: <397819@nixpkgs.nixlore.dev>
+References: <397819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397948
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397819#pullrequestreview-2762131184
+X-GitHub-Login: pizzapim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35b4bd1f3df1ad5a89c4208213c4a82f9822962e.
+Approved.
+
+Tested in my homelab, works fine.
+
+Reviewed-by: pizzapim <pizzapim@users.noreply.github.com>

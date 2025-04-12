@@ -1,13 +1,13 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] libhydrogen: init at 0-unstable-2025-04-06 (bbca575b)
-Date: Sat, 12 Apr 2025 06:55:57 +0000
-Message-ID: <397183.rc2040590796@nixpkgs.nixlore.dev>
+Date: Sat, 12 Apr 2025 07:25:04 +0000
+Message-ID: <397183.rc2040596372@nixpkgs.nixlore.dev>
 In-Reply-To: <397183.rc2038894585@nixpkgs.nixlore.dev>
 References: <397183@nixpkgs.nixlore.dev> <397183.rc2038894585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397183#discussion_r2040590796
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397183#discussion_r2040596372
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    "PKGCONFIG_INSTALL_DIR=${placeholder "dev"}/lib/pkgconfig"
 > +  ];
 
-Did you try this? ^
+yepp

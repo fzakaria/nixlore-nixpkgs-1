@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "delliottxyz" <delliottxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firewalld fails to start: ImportError: cannot import name GLib, introspection typelib not found
-Date: Sat, 12 Apr 2025 09:36:43 +0000
-Message-ID: <371129.closed.1744450603@nixpkgs.nixlore.dev>
-In-Reply-To: <371129@nixpkgs.nixlore.dev>
-References: <371129@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild-ng: --sudo --ask-sudo-password fails with sudo-rs
+Date: Sat, 12 Apr 2025 17:51:29 +0000
+Message-ID: <371156.c2798925856@nixpkgs.nixlore.dev>
+In-Reply-To: <371156@nixpkgs.nixlore.dev>
+References: <371156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371129
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371156#issuecomment-2798925856
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Just so people know, upstream has since added cli and env var prompt config support, so this is now solved and works correctly.
+
+For more information see https://github.com/trifectatechfoundation/sudo-rs/issues/842

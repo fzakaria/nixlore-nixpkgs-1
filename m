@@ -1,17 +1,27 @@
 From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicedb: 1.42.0 -> 1.42.1
-Date: Sat, 12 Apr 2025 11:57:15 +0000
-Message-ID: <397957.r2762147674@nixpkgs.nixlore.dev>
-In-Reply-To: <397957@nixpkgs.nixlore.dev>
-References: <397957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugreen-leds-cli: init at 0.3
+Date: Sat, 12 Apr 2025 12:05:00 +0000
+Message-ID: <397944.rc2040643507@nixpkgs.nixlore.dev>
+In-Reply-To: <397944.patch.94415470108a@nixpkgs.nixlore.dev>
+References: <397944@nixpkgs.nixlore.dev> <397944.patch.94415470108a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397957#pullrequestreview-2762147674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397944#discussion_r2040643507
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ug/ugreen-leds-cli/package.nix b/pkgs/by-name/ug/ugreen-leds-cli/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +    substituteInPlace Makefile --replace-warn "-static" ""
+> +  '';
+> +
+> +  installPhase = ''
+> +    install -Dm755 ugreen_leds_cli $out/bin/ugreen_leds_cli
+> +  '';
+> +
+> +  meta = {
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+We certainly need a license here before we can consider whether to merge it.

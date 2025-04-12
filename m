@@ -1,45 +1,80 @@
-From: "domenkozar" <domenkozar@users.noreply.github.com>
+From: =?utf-8?q?Domen_Ko=C5=BEar?= <domen@cachix.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] devenv: 1.4.1 -> 1.5
-Date: Sat, 12 Apr 2025 17:21:44 +0000
-Message-ID: <398181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] devenv: 1.4.1 -> 1.5
+Date: Sat, 12 Apr 2025 17:21:45 +0000
+Message-ID: <398181.patch.59b8c9b5e769@nixpkgs.nixlore.dev>
+In-Reply-To: <398181@nixpkgs.nixlore.dev>
+References: <398181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398181/commits/59b8c9b5e769547c7cecf058d4426a5a44be83be
 X-GitHub-Login: domenkozar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/devenv/package.nix | 22 +++++-----------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398181
-base-commit: 98e45db76da9492efa4c66d24ec43894085789bb
+diff --git a/pkgs/by-name/de/devenv/package.nix b/pkgs/by-name/de/devenv/package.nix
+index d3ebaef3882a..38b949855124 100644
+--- a/pkgs/by-name/de/devenv/package.nix
++++ b/pkgs/by-name/de/devenv/package.nix
+@@ -6,7 +6,6 @@
+   rustPlatform,
+   testers,
+   cachix,
+-  sqlx-cli,
+   nixVersions,
+   openssl,
+   pkg-config,
+@@ -20,14 +19,14 @@ let
+     src = fetchFromGitHub {
+       owner = "domenkozar";
+       repo = "nix";
+-      rev = "f6c5ae4c1b2e411e6b1e6a8181cc84363d6a7546";
+-      hash = "sha256-X8ES7I1cfNhR9oKp06F6ir4Np70WGZU5sfCOuNBEwMg=";
++      rev = "f3f44b2baaf6c4c6e179de8cbb1cc6db031083cd";
++      hash = "sha256-E3j+3MoY8Y96mG1dUIiLFm2tZmNbRvSiyN7CrSKuAVg=";
+     };
+     doCheck = false;
+     doInstallCheck = false;
+   });
+ 
+-  version = "1.4.1";
++  version = "1.5";
+ in
+ rustPlatform.buildRustPackage {
+   pname = "devenv";
+@@ -37,29 +36,18 @@ rustPlatform.buildRustPackage {
+     owner = "cachix";
+     repo = "devenv";
+     rev = "v${version}";
+-    hash = "sha256-OjdnHKQ+eWA8YvPUpl3xxyaNK91c9sMebqXgVdN8Lm4=";
++    hash = "sha256-bJlcIFcEhobOiaJsxub48fR8nIZDU4QK4FIycmDW2mk=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-Z7xf1fuXi2Lx005rQwWa7ZNw8nJGz1z33KPnX/pxO3E=";
++  cargoHash = "sha256-9veQGMUEJDVXNouhpU8pAx8lJZHLyZbFSnMGMK58VVw=";
+ 
+   buildAndTestSubdir = "devenv";
+ 
+-  # Force sqlx to use the prepared queries
+-  SQLX_OFFLINE = true;
+-  # A local database to use for preparing queries
+-  DATABASE_URL = "sqlite:nix-eval-cache.db";
+-
+-  preBuild = ''
+-    cargo sqlx database setup --source devenv-eval-cache/migrations
+-    cargo sqlx prepare --workspace
+-  '';
+-
+   nativeBuildInputs = [
+     installShellFiles
+     makeBinaryWrapper
+     pkg-config
+-    sqlx-cli
+   ];
+ 
+   buildInputs = [ openssl ];

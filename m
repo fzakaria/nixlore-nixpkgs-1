@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.lxml-html-clean: 0.4.1 -> 0.4.2
-Date: Sat, 12 Apr 2025 19:32:06 +0000
-Message-ID: <397653.merged.1744486326@nixpkgs.nixlore.dev>
-In-Reply-To: <397653@nixpkgs.nixlore.dev>
-References: <397653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.sparse: 0.15.5 -> 0.16.0
+Date: Sat, 12 Apr 2025 19:57:19 +0000
+Message-ID: <397670.merged.1744487839@nixpkgs.nixlore.dev>
+In-Reply-To: <397670@nixpkgs.nixlore.dev>
+References: <397670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397653
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397670
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e29f9dc6a47c6c7e22ae685e329c8cfaf37088f.
+Merged into master as 5464c34f4dceb6df09add66125bc88424025a2b3.

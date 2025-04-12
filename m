@@ -1,39 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.gekko: 1.2.1 -> 1.3.0
-Date: Sat, 12 Apr 2025 14:45:02 +0000
-Message-ID: <398158.patch.67163aba8a41@nixpkgs.nixlore.dev>
-In-Reply-To: <398158@nixpkgs.nixlore.dev>
-References: <398158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] maintainers/scripts/update: default to nix-update-script
+Date: Sat, 12 Apr 2025 14:53:22 +0000
+Message-ID: <398131.c2798861606@nixpkgs.nixlore.dev>
+In-Reply-To: <398131@nixpkgs.nixlore.dev>
+References: <398131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398158/commits/67163aba8a41f550bf68cc5f204836cb8998d66c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398131#issuecomment-2798861606
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gekko/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I feel like it’s confusing/unexpected if the update script works but @r-ryantm doesn’t. As in, if `update.nix` correctly uses `nix-update` to update some Rust package but @r-ryantm doesn’t because it’s trying to do a naive thing without updating the Cargo hash and I’d need to set what locally seems like a no‐op explicitly to fix it, I’d find that strange.
 
-diff --git a/pkgs/development/python-modules/gekko/default.nix b/pkgs/development/python-modules/gekko/default.nix
-index 1a4461a1b472..e5e6776b4afa 100644
---- a/pkgs/development/python-modules/gekko/default.nix
-+++ b/pkgs/development/python-modules/gekko/default.nix
-@@ -9,14 +9,14 @@
- 
- buildPythonPackage rec {
-   pname = "gekko";
--  version = "1.2.1";
-+  version = "1.3.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-a3Iy61B3JddLeEilaa5Z0smQepjkfyNr4mOCEx+1LlM=";
-+    hash = "sha256-S/uHA1UPPX159ZOk/vItSVWZ4VVu1Bylhc98LslAutI=";
-   };
- 
-   build-system = [ setuptools ];
+I don’t mind defaulting to `nix-update-script` across the board though. I guess maybe it would slow @r-ryantm down? But it seems generally superior and maintaining two universal update programs is a bit silly.

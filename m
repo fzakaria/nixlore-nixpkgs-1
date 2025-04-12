@@ -1,15 +1,15 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re2: fix test timeouts
-Date: Sat, 12 Apr 2025 10:09:49 +0000
-Message-ID: <397734.merged.1744452589@nixpkgs.nixlore.dev>
-In-Reply-To: <397734@nixpkgs.nixlore.dev>
-References: <397734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slskd: 0.22.2 -> 0.22.3
+Date: Sat, 12 Apr 2025 10:49:01 +0000
+Message-ID: <397571.merged.1744454941@nixpkgs.nixlore.dev>
+In-Reply-To: <397571@nixpkgs.nixlore.dev>
+References: <397571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397734
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397571
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 5099b098b1eef77ceace779de3f4d141c27e3b8f.
+Merged into master as d73c877f053c3af021775cc48f4e72248bae949b.

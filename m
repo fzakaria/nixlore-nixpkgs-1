@@ -1,32 +1,26 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mbedtls: disable trivialautovarinit hardening flag on clang
-Date: Sat, 12 Apr 2025 15:07:40 +0000
-Message-ID: <398162.patch.35a4f4ae41c1@nixpkgs.nixlore.dev>
-In-Reply-To: <398162@nixpkgs.nixlore.dev>
-References: <398162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-04-10 -> 2025-04-11
+Date: Sat, 12 Apr 2025 15:11:28 +0000
+Message-ID: <398159.c2798868681@nixpkgs.nixlore.dev>
+In-Reply-To: <398159@nixpkgs.nixlore.dev>
+References: <398159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398162/commits/35a4f4ae41c188a1ee4809b8a5177f399859e1bc
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398159#issuecomment-2798868681
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/mbedtls/generic.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/mbedtls/generic.nix b/pkgs/development/libraries/mbedtls/generic.nix
-index 0b5082fe96f8..e986ea51ecb6 100644
---- a/pkgs/development/libraries/mbedtls/generic.nix
-+++ b/pkgs/development/libraries/mbedtls/generic.nix
-@@ -38,6 +38,9 @@ stdenv.mkDerivation rec {
- 
-   strictDeps = true;
- 
-+  # trivialautovarinit on clang causes test failures
-+  hardeningDisable = lib.optional stdenv.cc.isClang "trivialautovarinit";
-+
-   postConfigure = lib.optionalString enableThreading ''
-     perl scripts/config.pl set MBEDTLS_THREADING_C    # Threading abstraction layer
-     perl scripts/config.pl set MBEDTLS_THREADING_PTHREAD    # POSIX thread wrapper layer for the threading layer.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398159`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- exploitdb

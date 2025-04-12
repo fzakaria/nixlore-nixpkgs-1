@@ -1,78 +1,26 @@
-From: "theEmeraldM" <theEmeraldM@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python312Packages.about-time: LICENSE file at the root of its $out directory
-Date: Sat, 12 Apr 2025 09:40:02 +0000
-Message-ID: <398101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] birdfont: 2.33.3 -> 2.33.6
+Date: Sat, 12 Apr 2025 09:43:27 +0000
+Message-ID: <398100.c2798761454@nixpkgs.nixlore.dev>
+In-Reply-To: <398100@nixpkgs.nixlore.dev>
+References: <398100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398101
-X-GitHub-Login: theEmeraldM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398100#issuecomment-2798761454
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Unstable (25.05)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Describe the bug
-
-The package `python312Packages.about-time` includes files at the root of its `$out` directory, increasing the chances for conflicts. (semi-related [discourse discussion](https://discourse.nixos.org/t/collision-between-2-license-txt-from-2-different-packages/22071)).
-
-### Steps to reproduce
-
-Steps to reproduce the behavior:
-1. `nix build github:NixOS/nixpkgs#python312Packages.about-time`
-2. `ls -l ./result/`
-
-
-### Expected behaviour
-
-There should only be folders in `./result/`.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"x86_64-linux"`
-- host os: `Linux 6.12.16, NixOS, 25.05 (Warbler), 25.05.20250226.5135c59`
-- multi-user?: `yes`
-- sandbox: `yes`
-- version: `nix-env (Nix) 2.24.12`
-- nixpkgs: `/nix/store/vdyq3cl640n39sclkc8br4xgd09fdj2w-source`
-
-### Notify maintainers
-
-@thiagokokada 
+Command: `nixpkgs-review pr 398100`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/398101
+- birdfont

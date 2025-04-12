@@ -1,12 +1,12 @@
 From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] assimp: remove boost
-Date: Sat, 12 Apr 2025 14:02:40 +0000
-Message-ID: <398149.c2798843505@nixpkgs.nixlore.dev>
+Date: Sat, 12 Apr 2025 14:03:07 +0000
+Message-ID: <398149.c2798843674@nixpkgs.nixlore.dev>
 In-Reply-To: <398149@nixpkgs.nixlore.dev>
 References: <398149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398149#issuecomment-2798843505
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398149#issuecomment-2798843674
 X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

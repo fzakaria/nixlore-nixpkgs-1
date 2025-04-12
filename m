@@ -1,20 +1,46 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] palemoon-bin: 33.6.1 -> 33.7.0
-Date: Sat, 12 Apr 2025 16:09:26 +0000
-Message-ID: <398175@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] palemoon-bin: 33.6.1 -> 33.7.0
+Date: Sat, 12 Apr 2025 16:09:27 +0000
+Message-ID: <398175.patch.b0a6d2cbfd2a@nixpkgs.nixlore.dev>
+In-Reply-To: <398175@nixpkgs.nixlore.dev>
+References: <398175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398175
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398175/commits/b0a6d2cbfd2aedd78d590803faa3d8f026554e6e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #397417.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8da39e5b2911cbbbbab4abe2f768db504edaa8dd)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/398175
-base-commit: d067330e18d535ed53b470de2a641d37ed3376f9
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index b05c73387394..d87d0f8ef211 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -21,7 +21,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "33.6.1";
++  version = "33.7.0";
+ 
+   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
+ 
+@@ -172,11 +172,11 @@ stdenv.mkDerivation (finalAttrs: {
+       {
+         gtk3 = fetchzip {
+           urls = urlRegionVariants "gtk3";
+-          hash = "sha256-OaiY34UcPZ0zxDZP/VrJyEXou2Kz77SqMuJMiVCRIbA=";
++          hash = "sha256-pWqBcYBSRFI67Q4A38qf7KibZQ1vRlDnTEhJJbTw1Yg=";
+         };
+         gtk2 = fetchzip {
+           urls = urlRegionVariants "gtk2";
+-          hash = "sha256-Yq9bpvyNP+tOKvcZbjxbNhrtimi6Ylb5vBytx+OEgiI=";
++          hash = "sha256-hZhhWIuRu1329VNArT7bsaDqcw/NCopZ5/x5rXVE6y4=";
+         };
+       };
+ 

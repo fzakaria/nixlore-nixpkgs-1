@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.*: use the same apple-sdk_13 for all subpackages
-Date: Sat, 12 Apr 2025 03:37:07 +0000
-Message-ID: <398010.rc2040534059@nixpkgs.nixlore.dev>
-In-Reply-To: <398010.rc2040507938@nixpkgs.nixlore.dev>
-References: <398010@nixpkgs.nixlore.dev> <398010.rc2040507938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyprland-protocols: 0.6.3 -> 0.6.4
+Date: Sat, 12 Apr 2025 05:10:04 +0000
+Message-ID: <398052.merged.1744434604@nixpkgs.nixlore.dev>
+In-Reply-To: <398052@nixpkgs.nixlore.dev>
+References: <398052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398010#discussion_r2040534059
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398052
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
-> @@ -3,69 +3,48 @@
-> [...]
->  }:
->  
-> +let
-> +  callGstreamerPackage =
-> +    path: attrs:
-> +    (callPackage path attrs).overrideAttrs (oldAttrs: {
-> +      buildInputs = oldAttrs.buildInputs ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_13 ];
-> +    });
-
-It’s at least a big net reduction in noise!
+Merged into master as 78f3901ab1fdb4cf5495b34d68000c51f6babcb4.

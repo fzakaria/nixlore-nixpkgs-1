@@ -1,17 +1,15 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] [Backport release-24.11] dotnet: april 2025 updates
-Date: Sat, 12 Apr 2025 16:55:55 +0000
-Message-ID: <398137.r2762203244@nixpkgs.nixlore.dev>
-In-Reply-To: <398137@nixpkgs.nixlore.dev>
-References: <398137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.islpy: 2025.1.2 -> 2025.1.3
+Date: Sat, 12 Apr 2025 16:58:21 +0000
+Message-ID: <398099.merged.1744477101@nixpkgs.nixlore.dev>
+In-Reply-To: <398099@nixpkgs.nixlore.dev>
+References: <398099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398137#pullrequestreview-2762203244
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398099
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GGG-KILLER <GGG-KILLER@users.noreply.github.com>
+Merged into master as 98e45db76da9492efa4c66d24ec43894085789bb.

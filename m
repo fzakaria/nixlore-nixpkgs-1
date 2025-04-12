@@ -1,17 +1,24 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k2pdfopt: fix build against mupdf >= 1.25.0
-Date: Sat, 12 Apr 2025 12:12:15 +0000
-Message-ID: <397905.r2762150244@nixpkgs.nixlore.dev>
-In-Reply-To: <397905@nixpkgs.nixlore.dev>
-References: <397905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cosmic-notifications: refactor
+Date: Sat, 12 Apr 2025 12:27:57 +0000
+Message-ID: <397800.rc2040647328@nixpkgs.nixlore.dev>
+In-Reply-To: <397800.rc2039039489@nixpkgs.nixlore.dev>
+References: <397800@nixpkgs.nixlore.dev> <397800.rc2039039489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397905#pullrequestreview-2762150244
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397800#discussion_r2040647328
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/cosmic-notifications/package.nix b/pkgs/by-name/co/cosmic-notifications/package.nix
+> @@ -31,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    ];
+>  
+>    dontUseJustBuild = true;
+> +  dontUseJustCheck = true;
 
-Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>
+> Yeah, a comment in the code would be best for this so that it's clear to future readers.
+
+I don't really think this is necessary, many other COSMIC packages already have this same pattern, because of the same reason

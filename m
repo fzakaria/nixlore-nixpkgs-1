@@ -1,15 +1,15 @@
-From: "mettz" <mettz@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] nixos/bitcraze: init, cfclient: init at 2023.6
-Date: Fri, 04 Apr 2025 16:31:24 +0000
-Message-ID: <346413.c2779241700@nixpkgs.nixlore.dev>
-In-Reply-To: <346413@nixpkgs.nixlore.dev>
-References: <346413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devpod: 0.5.20 -> 0.6.13
+Date: Sat, 12 Apr 2025 09:59:21 +0000
+Message-ID: <346139.c2798766629@nixpkgs.nixlore.dev>
+In-Reply-To: <346139@nixpkgs.nixlore.dev>
+References: <346139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346413#issuecomment-2779241700
-X-GitHub-Login: mettz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/346139#issuecomment-2798766629
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-any update on this?
+This is failing to build because the new devpod depends on `webkitgtk_4_1`, trivial to fix. Related to https://github.com/NixOS/nixpkgs/issues/360897

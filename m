@@ -1,44 +1,27 @@
-From: "PhiliPdB" <phlpdbrn@gmail.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-runner: improve update script
-Date: Sat, 12 Apr 2025 12:34:32 +0000
-Message-ID: <398130.patch.d3f7e98831ab@nixpkgs.nixlore.dev>
-In-Reply-To: <398130@nixpkgs.nixlore.dev>
-References: <398130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] maintainers/scripts/update: default to nix-update-script
+Date: Sat, 12 Apr 2025 12:38:48 +0000
+Message-ID: <398131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398130/commits/d3f7e98831ab2e6235b499142caca8919ff8bd93
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398131
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- get latest version from github releases instead of git tags
-- use long option names in update script
----
- pkgs/by-name/vs/vscode-runner/update.sh | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+I've seen plenty of additions of `passthru.updateScript = nix-update-script { }` in the past, where the only reason seemed to be, to make the maintainer-update-script work with it.
 
-diff --git a/pkgs/by-name/vs/vscode-runner/update.sh b/pkgs/by-name/vs/vscode-runner/update.sh
-index 6bf963990836..faef7c5b66e6 100755
---- a/pkgs/by-name/vs/vscode-runner/update.sh
-+++ b/pkgs/by-name/vs/vscode-runner/update.sh
-@@ -1,5 +1,5 @@
- #!/usr/bin/env nix-shell
--#!nix-shell -i bash -p yq ripgrep common-updater-scripts dart
-+#!nix-shell -i bash -p yq jq common-updater-scripts dart
- 
- set -xeu -o pipefail
- 
-@@ -10,10 +10,8 @@ NIXPKGS_DIR="$PWD"
- 
- # Get latest version number from GitHub
- version="$(
--  list-git-tags --url=https://github.com/Merrit/vscode-runner |
--    rg '^v(.*)' -r '$1' |
--    sort --version-sort |
--    tail -n1
-+  curl --silent https://api.github.com/repos/Merrit/vscode-runner/releases/latest |
-+    jq '.tag_name | ltrimstr("v")' --raw-output
- )"
- 
- # Update to latest version
+How about we default to that instead?
+
+This means you'd need to opt-out for some packages explicitly, as shown in the second commit for example. Breakage would be restricted to those running the update scripts, though.
+
+Upside: We don't need to add those updateScripts in packages manually anymore...
+
+Recent examples:
+- https://github.com/NixOS/nixpkgs/pull/397517#discussion_r2039948993 @FliegendeWurst 
+- https://github.com/NixOS/nixpkgs/pull/393419#discussion_r2031622424 @JohnRTitor @Mic92
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398131
+base-commit: 4a610ef5776b37616429a7c9f13666f1f65d5387

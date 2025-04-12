@@ -1,17 +1,30 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lyto: init at 0.2.2
-Date: Fri, 11 Apr 2025 19:43:03 +0000
-Message-ID: <389520.c2797878037@nixpkgs.nixlore.dev>
-In-Reply-To: <389520@nixpkgs.nixlore.dev>
-References: <389520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] firewalld: repackage
+Date: Sat, 12 Apr 2025 08:12:44 +0000
+Message-ID: <389437.rc2040605189@nixpkgs.nixlore.dev>
+In-Reply-To: <389437.patch.afd5a4bf7ba9@nixpkgs.nixlore.dev>
+References: <389437@nixpkgs.nixlore.dev> <389437.patch.afd5a4bf7ba9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389520#issuecomment-2797878037
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389437#discussion_r2040605189
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If there aren't any substantial issues with this, I'd like this to be merged soon.
+> diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
+> @@ -77,40 +88,79 @@ stdenv.mkDerivation rec {
+> [...]
+>    meta = with lib; {
+>      description = "Firewall daemon with D-Bus interface";
+> -    homepage = "https://github.com/firewalld/firewalld";
+> +    homepage = "https://firewalld.org";
+> +    downloadPage = "https://github.com/firewalld/firewalld/releases";
+>      license = licenses.gpl2Plus;
+> -    maintainers = [ ];
+> +    sourceProvenance = [ sourceTypes.fromSource ];
 
-If the python packaging isn't up to standard, that can always be changed later too.
+```suggestion
+```
+
+This is set by default

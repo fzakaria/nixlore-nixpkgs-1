@@ -1,38 +1,19 @@
-From: "Sizhe Zhao" <prc.zhao@outlook.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] luau: 0.667 -> 0.670
-Date: Sat, 12 Apr 2025 12:30:18 +0000
-Message-ID: <398128.patch.f46ca77b4ec4@nixpkgs.nixlore.dev>
-In-Reply-To: <398128@nixpkgs.nixlore.dev>
-References: <398128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/nix-parse-v2: also check parseability with Nix 2.3
+Date: Sat, 12 Apr 2025 12:31:01 +0000
+Message-ID: <398122.r2762153691@nixpkgs.nixlore.dev>
+In-Reply-To: <398122@nixpkgs.nixlore.dev>
+References: <398122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398128/commits/f46ca77b4ec40f16f63c182eaa22bcd75e8389e1
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398122#pullrequestreview-2762153691
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lu/luau/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> See https://github.com/sternenseemann/nixpkgs/actions/runs/14419515028?pr=2 for an example run.
 
-diff --git a/pkgs/by-name/lu/luau/package.nix b/pkgs/by-name/lu/luau/package.nix
-index 2599620a53ca..0543c2efcbfa 100644
---- a/pkgs/by-name/lu/luau/package.nix
-+++ b/pkgs/by-name/lu/luau/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "luau";
--  version = "0.667";
-+  version = "0.670";
- 
-   src = fetchFromGitHub {
-     owner = "luau-lang";
-     repo = "luau";
-     rev = version;
--    hash = "sha256-AEPUdqQ+uIWxSTOwwbZ8tWSz3VKKHa1D08o6oeEREkg=";
-+    hash = "sha256-3iRQJ3v8MyW9LZiaEAkRFubFBdPxg7EEzXYqzbKspFY=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Since this only runs on changed files, but the test PR didn't have any, I think this only tested the install.
+
+Are we sure that currently all files on master parse with nix 2.3, so that CI doesn't start failing for unrelated changes?

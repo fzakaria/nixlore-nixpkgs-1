@@ -1,15 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_python312Packages.watchfiles_0.22.0_?= =?utf-8?q?=E2=86=92_0.23.0?=
-Date: Sat, 05 Apr 2025 21:25:30 +0000
-Message-ID: <333269.closed.1743888330@nixpkgs.nixlore.dev>
-In-Reply-To: <333269@nixpkgs.nixlore.dev>
-References: <333269@nixpkgs.nixlore.dev>
+Subject: Re: ollama 0.3.1 option for cuda no longer seems to be invoking the GPU
+Date: Sat, 12 Apr 2025 21:53:27 +0000
+Message-ID: <333123.c2799052497@nixpkgs.nixlore.dev>
+In-Reply-To: <333123@nixpkgs.nixlore.dev>
+References: <333123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333269
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333123#issuecomment-2799052497
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+no response from the OP
+
+closing

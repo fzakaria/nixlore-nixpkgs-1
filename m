@@ -1,17 +1,22 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-cosmic: substitute fallback background path
-Date: Sat, 12 Apr 2025 06:57:45 +0000
-Message-ID: <397972.r2762094309@nixpkgs.nixlore.dev>
-In-Reply-To: <397972@nixpkgs.nixlore.dev>
-References: <397972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cosmic-notifications: refactor
+Date: Sat, 12 Apr 2025 06:59:29 +0000
+Message-ID: <397800.rc2040591361@nixpkgs.nixlore.dev>
+In-Reply-To: <397800.rc2039039489@nixpkgs.nixlore.dev>
+References: <397800@nixpkgs.nixlore.dev> <397800.rc2039039489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397972#pullrequestreview-2762094309
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397800#discussion_r2040591361
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/co/cosmic-notifications/package.nix b/pkgs/by-name/co/cosmic-notifications/package.nix
+> @@ -31,6 +31,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>    ];
+>  
+>    dontUseJustBuild = true;
+> +  dontUseJustCheck = true;
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Yeah, a comment in the code would be best for this so that it's clear to future readers.

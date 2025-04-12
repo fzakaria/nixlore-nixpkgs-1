@@ -1,28 +1,17 @@
-From: "ithinuel" <ithinuel@users.noreply.github.com>
+From: "teohz" <teohz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vimPlugins: update on 2025-04-04
-Date: Sat, 12 Apr 2025 05:18:14 +0000
-Message-ID: <396080.c2798496523@nixpkgs.nixlore.dev>
-In-Reply-To: <396080@nixpkgs.nixlore.dev>
-References: <396080@nixpkgs.nixlore.dev>
+Subject: Re: citrix_workspace: version 24.11.0.85 is no longer available
+Date: Sat, 12 Apr 2025 08:17:21 +0000
+Message-ID: <396516.c2798732228@nixpkgs.nixlore.dev>
+In-Reply-To: <396516@nixpkgs.nixlore.dev>
+References: <396516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396080#issuecomment-2798496523
-X-GitHub-Login: ithinuel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396516#issuecomment-2798732228
+X-GitHub-Login: teohz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@khaneliman 
-
-> Yeah, something is going on with ocamllex and fetching for macos... it's also not consistent, since we've seen it before and nixpkgs-review didn't catch it either.
-
-I have the very same issue with coc.nvim since the commit bac4857abe1789c4399600c90a488b813fdff2c1.
-
-```
-error: hash mismatch in fixed-output derivation '/nix/store/gy2ql8l84bljm5f5ql50ps2z3vc1b9r9-source.drv':
-         specified: sha256-oFU4EMBrAckId2PbHpLPI82zQqNhXaddUTY+DcJGerM=
-            got:    sha256-5CR0sT568EIag16HHUSCBZ9TTvNYG+/+LV5TsYVuqHI=
-```
-
-It seems like since this PR, the hash stored in this file don't match what is fetched.
-It may be worth nothing, coc.nvim is the only package I pull from nixpkgs unstable's vimplugins. Others plugins may be affected.
+@caffeinatedgeneral the source is still available in the link below, however I cannot vouch for authenticity.
+After importing it does seem to work - I suppose if the hash was different, the installation would fail - in short, 'works for me'. 
+http://magellan-linux.de/magellan/R11/sources/ica-client/

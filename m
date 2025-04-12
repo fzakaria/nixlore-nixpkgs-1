@@ -1,66 +1,158 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] postgresqlPackages.rum: use postgresqlTestExtension helper
-Date: Sat, 12 Apr 2025 20:17:26 +0000
-Message-ID: <398205.patch.debf86e09e2a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] postgresqlPackages.citus: move test from VM to postgresqlTestExtension
+Date: Sat, 12 Apr 2025 20:17:27 +0000
+Message-ID: <398205.patch.6cc89cd16e25@nixpkgs.nixlore.dev>
 In-Reply-To: <398205@nixpkgs.nixlore.dev>
 References: <398205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398205/commits/debf86e09e2a8c21a22c189baab94ba514356187
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398205/commits/6cc89cd16e252f86e35004136f1d963b2dedae7f
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/rum.nix | 25 +++----------------------
- 1 file changed, 3 insertions(+), 22 deletions(-)
+ nixos/tests/postgresql/citus.nix          | 73 -----------------------
+ nixos/tests/postgresql/default.nix        |  1 -
+ pkgs/servers/sql/postgresql/ext/citus.nix | 28 +++++++++
+ 3 files changed, 28 insertions(+), 74 deletions(-)
+ delete mode 100644 nixos/tests/postgresql/citus.nix
 
-diff --git a/pkgs/servers/sql/postgresql/ext/rum.nix b/pkgs/servers/sql/postgresql/ext/rum.nix
-index 1124ab9a445a..d6a11d6cec4a 100644
---- a/pkgs/servers/sql/postgresql/ext/rum.nix
-+++ b/pkgs/servers/sql/postgresql/ext/rum.nix
-@@ -3,7 +3,7 @@
-   lib,
+diff --git a/nixos/tests/postgresql/citus.nix b/nixos/tests/postgresql/citus.nix
+deleted file mode 100644
+index 6739b32d5642..000000000000
+--- a/nixos/tests/postgresql/citus.nix
++++ /dev/null
+@@ -1,73 +0,0 @@
+-{
+-  pkgs,
+-  makeTest,
+-  genTests,
+-}:
+-
+-let
+-  inherit (pkgs) lib;
+-
+-  test-sql = pkgs.writeText "postgresql-test" ''
+-    CREATE EXTENSION citus;
+-
+-    CREATE TABLE examples (
+-      id bigserial,
+-      shard_key int,
+-      PRIMARY KEY (id, shard_key)
+-    );
+-
+-    SELECT create_distributed_table('examples', 'shard_key');
+-
+-    INSERT INTO examples (shard_key) SELECT shard % 10 FROM generate_series(1,1000) shard;
+-  '';
+-
+-  makeTestFor =
+-    package:
+-    makeTest {
+-      name = "citus-${package.name}";
+-      meta = with lib.maintainers; {
+-        maintainers = [ typetetris ];
+-      };
+-
+-      nodes.machine =
+-        { ... }:
+-        {
+-          services.postgresql = {
+-            inherit package;
+-            enable = true;
+-            enableJIT = lib.hasInfix "-jit-" package.name;
+-            extensions =
+-              ps: with ps; [
+-                citus
+-              ];
+-            settings = {
+-              shared_preload_libraries = "citus";
+-            };
+-          };
+-        };
+-
+-      testScript = ''
+-        def check_count(statement, lines):
+-            return 'test $(sudo -u postgres psql postgres -tAc "{}") -eq {}'.format(
+-                statement, lines
+-            )
+-
+-
+-        machine.start()
+-        machine.wait_for_unit("postgresql")
+-
+-        with subtest("Postgresql with extension citus is available just after unit start"):
+-            machine.succeed(
+-                "sudo -u postgres psql -f ${test-sql}"
+-            )
+-
+-        machine.succeed(check_count("SELECT count(*) FROM examples;", 1000))
+-
+-        machine.shutdown()
+-      '';
+-    };
+-in
+-genTests {
+-  inherit makeTestFor;
+-  filter = _: p: !p.pkgs.citus.meta.broken;
+-}
+diff --git a/nixos/tests/postgresql/default.nix b/nixos/tests/postgresql/default.nix
+index 474f54a17201..91f7694208b1 100644
+--- a/nixos/tests/postgresql/default.nix
++++ b/nixos/tests/postgresql/default.nix
+@@ -36,7 +36,6 @@ in
+ 
+   # extensions
+   anonymizer = importWithArgs ./anonymizer.nix;
+-  citus = importWithArgs ./citus.nix;
+   pgjwt = importWithArgs ./pgjwt.nix;
+   pgvecto-rs = importWithArgs ./pgvecto-rs.nix;
+   timescaledb = importWithArgs ./timescaledb.nix;
+diff --git a/pkgs/servers/sql/postgresql/ext/citus.nix b/pkgs/servers/sql/postgresql/ext/citus.nix
+index 9298156aacd5..a0861ae0aebc 100644
+--- a/pkgs/servers/sql/postgresql/ext/citus.nix
++++ b/pkgs/servers/sql/postgresql/ext/citus.nix
+@@ -6,6 +6,7 @@
+   lz4,
    postgresql,
    postgresqlBuildExtension,
--  postgresqlTestHook,
 +  postgresqlTestExtension,
    stdenv,
  }:
  
-@@ -20,32 +20,13 @@ postgresqlBuildExtension (finalAttrs: {
+@@ -35,6 +36,33 @@ postgresqlBuildExtension (finalAttrs: {
+     lz4
+   ];
  
-   makeFlags = [ "USE_PGXS=1" ];
- 
--  passthru.tests.extension = stdenv.mkDerivation {
--    inherit (finalAttrs) version;
--    pname = "rum-test";
--
--    dontUnpack = true;
--    doCheck = true;
--    nativeCheckInputs = [
--      postgresqlTestHook
--      (postgresql.withPackages (_: [ finalAttrs.finalPackage ]))
--    ];
--    failureHook = "postgresqlStop";
--    postgresqlTestUserOptions = "LOGIN SUPERUSER";
--    passAsFile = [ "sql" ];
 +  passthru.tests.extension = postgresqlTestExtension {
 +    inherit (finalAttrs) finalPackage;
-     sql = ''
-       CREATE EXTENSION rum;
-       CREATE TABLE test_table (t text, v tsvector);
-       CREATE INDEX test_table_rumindex ON test_table USING rum (v rum_tsvector_ops);
-     '';
--    checkPhase = ''
--      runHook preCheck
--
--      psql -a -v ON_ERROR_STOP=1 -f $sqlPath
--
--      runHook postCheck
--    '';
--    installPhase = "touch $out";
-   };
- 
++    postgresqlExtraSettings = ''
++      shared_preload_libraries=citus
++    '';
++    sql = ''
++      CREATE EXTENSION citus;
++
++      CREATE TABLE examples (
++        id bigserial,
++        shard_key int,
++        PRIMARY KEY (id, shard_key)
++      );
++
++      SELECT create_distributed_table('examples', 'shard_key');
++
++      INSERT INTO examples (shard_key) SELECT shard % 10 FROM generate_series(1,1000) shard;
++    '';
++    asserts = [
++      {
++        query = "SELECT count(*) FROM examples";
++        expected = "1000";
++        description = "Distributed table can be queried successfully.";
++      }
++    ];
++  };
++
    meta = {
+     # "Our soft policy for Postgres version compatibility is to support Citus'
+     # latest release with Postgres' 3 latest releases."

@@ -1,64 +1,49 @@
-From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] lixPackageSets.git: init at 2.94.0-pre-20250509_dcb0a97000d5
-Date: Sat, 12 Apr 2025 13:35:37 +0000
-Message-ID: <398141.patch.39529f928b82@nixpkgs.nixlore.dev>
-In-Reply-To: <398141@nixpkgs.nixlore.dev>
-References: <398141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] cosmic-ext-ctl: 1.1.0 -> 1.4.0
+Date: Sat, 12 Apr 2025 13:40:49 +0000
+Message-ID: <398143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398141/commits/39529f928b82ecc4e80a504a1cd37831d6c37461
-X-GitHub-Login: alois31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398143
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix                     |  1 +
- pkgs/tools/package-management/lix/default.nix | 22 +++++++++++++++++++
- 2 files changed, 23 insertions(+)
+Diff: https://github.com/cosmic-utils/cosmic-ctl/compare/refs/tags/v1.1.0...v1.4.0
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index c46260d483e0..fd2734bc3a5a 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -869,6 +869,7 @@ with lib.maintainers;
-       qyriad
-       _9999years
-       lf-
-+      alois31
-     ];
-     scope = "Maintain the Lix package manager inside of Nixpkgs.";
-     shortName = "Lix ecosystem";
-diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-index 0273a7561c0e..494c35050823 100644
---- a/pkgs/tools/package-management/lix/default.nix
-+++ b/pkgs/tools/package-management/lix/default.nix
-@@ -230,6 +230,28 @@ lib.makeExtensible (self: {
-     };
-   };
- 
-+  git = self.makeLixScope {
-+    attrName = "git";
-+
-+    lix-args = rec {
-+      version = "2.94.0-pre-20250509_${builtins.substring 0 12 src.rev}";
-+
-+      src = fetchFromGitea {
-+        domain = "git.lix.systems";
-+        owner = "lix-project";
-+        repo = "lix";
-+        rev = "dcb0a97000d50b2868ed4f8d9fd465c5a5b8eb3a";
-+        hash = "sha256-qCRBy8Bbh5XhPalPkhonxNgfsbw3lP0UIXBLSrhxAvI=";
-+      };
-+
-+      cargoDeps = rustPlatform.fetchCargoVendor {
-+        name = "lix-${version}";
-+        inherit src;
-+        hash = "sha256-YMyNOXdlx0I30SkcmdW/6DU0BYc3ZOa2FMJSKMkr7I8=";
-+      };
-+    };
-+  };
-+
-   latest = self.lix_2_93;
- 
-   # Note: This is not yet 2.92 because of a non-deterministic `curl` error.
+Changelog: https://github.com/cosmic-utils/cosmic-ctl/releases/tag/v1.4.0
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398143
+base-commit: 3449d76857c8948ea6718d062add81b44ecf2b3a

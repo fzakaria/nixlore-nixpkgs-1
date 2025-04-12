@@ -1,30 +1,15 @@
-From: "Copcraft22" <Copcraft22@users.noreply.github.com>
+From: "timbertson" <timbertson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Microsoft Edge Sidebar and copilot doesn't work
-Date: Sat, 05 Apr 2025 19:26:04 +0000
-Message-ID: <345125.c2781053067@nixpkgs.nixlore.dev>
-In-Reply-To: <345125@nixpkgs.nixlore.dev>
-References: <345125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cacert: ensure that NIX_SSL_CERT_FILE is readable before using it
+Date: Sat, 12 Apr 2025 11:45:06 +0000
+Message-ID: <345322.c2798798985@nixpkgs.nixlore.dev>
+In-Reply-To: <345322@nixpkgs.nixlore.dev>
+References: <345322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345125#issuecomment-2781053067
-X-GitHub-Login: Copcraft22
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345322#issuecomment-2798798985
+X-GitHub-Login: timbertson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-i found a solution ok really i was not the guy who solved that but here is the guid that i used 
- # Remove existing Edge installation
-sudo apt remove microsoft-edge-stable
-
-# Remove existing configuration files
-rm -rf ~/.config/microsoft-edge
-
-# Download and install an older version of Edge
-curl -o microsoft-edge-stable_121.0.2277.128-1_amd64.deb https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_121.0.2277.128-1_amd64.deb
-sudo apt install ./microsoft-edge-stable_121.0.2277.128-1_amd64.deb
-
-# Update to the latest version of Edge
-curl -o microsoft-edge-stable_131.0.2903.112-1_amd64.deb https://packages.microsoft.com/repos/edge/pool/main/m/microsoft-edge-stable/microsoft-edge-stable_131.0.2903.112-1_amd64.deb
-sudo apt install ./microsoft-edge-stable_131.0.2903.112-1_amd64.deb
-
-that was for debian basd linux OSes
+@lukegb I don't support you have permission to merge this do you?

@@ -1,27 +1,23 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-runner: 1.6.1 -> 1.8.0
-Date: Sat, 12 Apr 2025 15:40:35 +0000
-Message-ID: <398130.c2798879605@nixpkgs.nixlore.dev>
-In-Reply-To: <398130@nixpkgs.nixlore.dev>
-References: <398130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .github/workflows/nix-parse-v2: also check parseability with Nix 2.3
+Date: Sat, 12 Apr 2025 15:43:11 +0000
+Message-ID: <398122.rc2040680617@nixpkgs.nixlore.dev>
+In-Reply-To: <398122.rc2040647304@nixpkgs.nixlore.dev>
+References: <398122@nixpkgs.nixlore.dev> <398122.rc2040647304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398130#issuecomment-2798879605
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398122#discussion_r2040680617
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/.github/workflows/nix-parse-v2.yml b/.github/workflows/nix-parse-v2.yml
+> @@ -10,10 +10,17 @@ jobs:
+>      uses: ./.github/workflows/get-merge-commit.yml
+>  
+>    tests:
+> -    name: nix-files-parseable-check
+> +    name: ${{ format('nix-files-parseable-check ({0})', matrix.nix_version.name) }}
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398130`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- vscode-runner
-- vscode-runner.pubcache
+This did not work for me when I tried it initially…

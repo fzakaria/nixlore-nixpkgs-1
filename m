@@ -1,15 +1,21 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdformat: 0.7.19 -> 0.7.22
-Date: Wed, 09 Apr 2025 10:30:05 +0000
-Message-ID: <383077.c2789202676@nixpkgs.nixlore.dev>
-In-Reply-To: <383077@nixpkgs.nixlore.dev>
-References: <383077@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luakit: 2.3.3 -> 2.4.0, add maintainer
+Date: Sat, 12 Apr 2025 08:39:21 +0000
+Message-ID: <383092.c2798739312@nixpkgs.nixlore.dev>
+In-Reply-To: <383092@nixpkgs.nixlore.dev>
+References: <383092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383077#issuecomment-2789202676
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383092#issuecomment-2798739312
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@snpschaaf yes sure, feel free to cherry-pick them!
+> i mean doesn't this also link against both soup2 and soup3, which is not supported?
+cant find anything that would be affected by this (the browser seemingly works fine, including video playback)
+for reference: https://github.com/NixOS/nixpkgs/pull/265771#pullrequestreview-2610596772
+>
+> its prooobably fine ...
+
+Probably not. `luakit` is already pulling `libsoup_3` via `gst-plugins-good`. After https://github.com/NixOS/nixpkgs/pull/395063, the libnice will be libsoup_3 too.

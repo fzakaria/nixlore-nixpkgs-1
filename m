@@ -1,15 +1,27 @@
-From: "kwinz" <kwinz@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_openssl_3.4.1_=E2=86=92_3.5.0?=
-Date: Sat, 12 Apr 2025 03:30:38 +0000
-Message-ID: <397975.c2798423057@nixpkgs.nixlore.dev>
-In-Reply-To: <397975@nixpkgs.nixlore.dev>
-References: <397975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gst_all_1.*: use the same apple-sdk_13 for all subpackages
+Date: Sat, 12 Apr 2025 03:37:07 +0000
+Message-ID: <398010.rc2040534059@nixpkgs.nixlore.dev>
+In-Reply-To: <398010.rc2040507938@nixpkgs.nixlore.dev>
+References: <398010@nixpkgs.nixlore.dev> <398010.rc2040507938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397975#issuecomment-2798423057
-X-GitHub-Login: kwinz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398010#discussion_r2040534059
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, I was searching with `label:"8.has: package (update)"` and didn't see that pull request.
+> diff --git a/pkgs/development/libraries/gstreamer/default.nix b/pkgs/development/libraries/gstreamer/default.nix
+> @@ -3,69 +3,48 @@
+> [...]
+>  }:
+>  
+> +let
+> +  callGstreamerPackage =
+> +    path: attrs:
+> +    (callPackage path attrs).overrideAttrs (oldAttrs: {
+> +      buildInputs = oldAttrs.buildInputs ++ lib.optionals stdenv.hostPlatform.isDarwin [ apple-sdk_13 ];
+> +    });
+
+It’s at least a big net reduction in noise!

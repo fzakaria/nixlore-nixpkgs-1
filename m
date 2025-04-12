@@ -1,59 +1,43 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] SDL2_classic: 2.32.2 -> 2.32.4
-Date: Sat, 12 Apr 2025 05:29:08 +0000
-Message-ID: <398067.patch.35eaead711c5@nixpkgs.nixlore.dev>
-In-Reply-To: <398067@nixpkgs.nixlore.dev>
-References: <398067@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fnirsi: init at unstable-2025-07-01
+Date: Sat, 12 Apr 2025 05:32:13 +0000
+Message-ID: <398068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398067/commits/35eaead711c5d1008f344a6abc7481ef42d58f2b
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398068
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/libsdl-org/SDL/releases/tag/release-2.32.4
----
- pkgs/by-name/sd/SDL2_classic/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+Small Python module for FNIRSI FNB58 USB power meter.
 
-diff --git a/pkgs/by-name/sd/SDL2_classic/package.nix b/pkgs/by-name/sd/SDL2_classic/package.nix
-index 7af6f1a9cb81..95a8c1ebf0bf 100644
---- a/pkgs/by-name/sd/SDL2_classic/package.nix
-+++ b/pkgs/by-name/sd/SDL2_classic/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   config,
-   fetchFromGitHub,
--  fetchpatch,
-   nix-update-script,
-   pkg-config,
-   mesa,
-@@ -71,13 +70,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "SDL2";
--  version = "2.32.2";
-+  version = "2.32.4";
- 
-   src = fetchFromGitHub {
-     owner = "libsdl-org";
-     repo = "SDL";
-     rev = "release-${finalAttrs.version}";
--    hash = "sha256-Gtg8G1tRouGZbes1KhsXpYbItpNHYqJCiQKW/L77b+U=";
-+    hash = "sha256-4yUJkttUAbDC/5IdcCFY5ZTIG1qsxEEOjTTuplXV/p4=";
-   };
-   dontDisableStatic = if withStatic then 1 else 0;
-   outputs = [
-@@ -92,11 +91,6 @@ stdenv.mkDerivation (finalAttrs: {
-     # but on NixOS they're spread across different paths.
-     # This patch + the setup-hook will ensure that `sdl2-config --cflags` works correctly.
-     ./find-headers.patch
--    # https://github.com/libsdl-org/SDL/issues/12224
--    (fetchpatch {
--      url = "https://github.com/libsdl-org/SDL/commit/9e079fe9c7931738ed63d257b1d7fb8a07b66824.diff";
--      hash = "sha256-G8gAivCtw5zuPVI9wvEq2oIo/NxFdnPqyLwrmHG1EJ4=";
--    })
-   ];
- 
-   postPatch = ''
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398068
+base-commit: 6b433a6e2165e485cc928d04f0f748d34d3f9cf6

@@ -1,43 +1,33 @@
-From: "Patrick Hobusch" <patrick@hobusch.net>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] [Backport release-24.11] authentik: Add missing dependency on bash
-Date: Sat, 12 Apr 2025 12:01:10 +0000
-Message-ID: <398125.patch.a2146d0faa25@nixpkgs.nixlore.dev>
-In-Reply-To: <398125@nixpkgs.nixlore.dev>
-References: <398125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruri: init at 3.8
+Date: Sat, 12 Apr 2025 12:02:11 +0000
+Message-ID: <398079.rc2040643144@nixpkgs.nixlore.dev>
+In-Reply-To: <398079.patch.8d568e70ed6e@nixpkgs.nixlore.dev>
+References: <398079@nixpkgs.nixlore.dev> <398079.patch.8d568e70ed6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398125/commits/a2146d0faa25ae734495ecb74ecfc8001e2683ba
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398079#discussion_r2040643144
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0c540cba1c2767d2a65029aafcc1b65a89959b30)
+> diff --git a/pkgs/by-name/ru/ruri/package.nix b/pkgs/by-name/ru/ruri/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  buildInputs = [
+> +    libcap
+> +    libseccomp
+> +  ];
+> +
+> +  installPhase = ''
+> +    install -Dm755 ruri $out/bin/ruri
+> +  '';
 
-Reason: Package is currently not able to execute without missing
-dependency on bash.
----
- pkgs/by-name/au/authentik/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
-
-diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
-index 552c128d38fa..108073ed580f 100644
---- a/pkgs/by-name/au/authentik/package.nix
-+++ b/pkgs/by-name/au/authentik/package.nix
-@@ -7,6 +7,7 @@
-   buildNpmPackage,
-   buildGoModule,
-   runCommand,
-+  bash,
-   chromedriver,
-   openapi-generator-cli,
-   nodejs,
-@@ -340,6 +341,8 @@ stdenvNoCC.mkDerivation {
-   pname = "authentik";
-   inherit src version;
- 
-+  buildInputs = [ bash ];
-+
-   postPatch = ''
-     rm Makefile
-     patchShebangs lifecycle/ak
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    install -Dm755 ruri $out/bin/ruri
+    runHook postInstall
+  '';
+```

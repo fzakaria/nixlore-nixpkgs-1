@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "jl1990" <jl1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: re2 (test timeout)
-Date: Thu, 10 Apr 2025 16:48:24 +0000
-Message-ID: <357051.c2794508849@nixpkgs.nixlore.dev>
-In-Reply-To: <357051@nixpkgs.nixlore.dev>
-References: <357051@nixpkgs.nixlore.dev>
+Subject: Re: Katago not building with tensorrt backend
+Date: Sat, 12 Apr 2025 18:36:45 +0000
+Message-ID: <356824.c2798944321@nixpkgs.nixlore.dev>
+In-Reply-To: <356824@nixpkgs.nixlore.dev>
+References: <356824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/357051#issuecomment-2794508849
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/356824#issuecomment-2798944321
+X-GitHub-Login: jl1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened a PR with the suggested fix #397734
+I think this can be closed now. Everything seems to be working properly

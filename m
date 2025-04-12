@@ -1,232 +1,49 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] dotnet: april 2025 updates
-Date: Fri, 11 Apr 2025 23:40:28 +0000
-Message-ID: <397756.c2798221074@nixpkgs.nixlore.dev>
-In-Reply-To: <397756@nixpkgs.nixlore.dev>
-References: <397756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ffmpeg: disable `pacret` & `shadowstack` if `withCudaLLVM`
+Date: Sat, 12 Apr 2025 00:00:43 +0000
+Message-ID: <398037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397756#issuecomment-2798221074
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398037
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+for the same reason as with `zerocallusedregs` (people need to stop using wrapped compilers for this stuff). Only really affects `pkgsExtraHardening` users.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+See also  #398027
 
-Command: `nixpkgs-review pr 397756`
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 6 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- eddie
-- naps2
-- python312Packages.pythonnet
-- python312Packages.pythonnet.dist
-- python313Packages.pythonnet
-- python313Packages.pythonnet.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 1 package failed to build:
-
-- audiothekar
-
-  :white_check_mark: 194 packages built:
-
-- ArchiSteamFarm
-- alcom
-- alttpr-opentracker
-- am2rlauncher
-- avalonia-ilspy
-- avdump3
-- azure-artifacts-credprovider
-- azure-functions-core-tools
-- bicep
-- bililiverecorder
-- blendfarm
-- bms-to-osu
-- btcpayserver
-- btcpayserver-altcoins
-- bump-my-version (python312Packages.bump-my-version)
-- bump-my-version.dist (python312Packages.bump-my-version.dist)
-- cavalier
-- celeste64
-- certdump
-- clps2c-compiler
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- denaro
-- dependency-track
-- depotdownloader
-- discordchatexporter-cli
-- discordchatexporter-desktop
-- docfx
-- dotnet-aspnetcore (dotnet-aspnetcore_8, dotnetCorePackages.aspnetcore_8_0, dotnetCorePackages.dotnet_8.aspnetcore)
-- dotnet-aspnetcore.man (dotnet-aspnetcore_8.man, dotnetCorePackages.aspnetcore_8_0.man, dotnetCorePackages.dotnet_8.aspnetcore.man)
-- dotnet-aspnetcore_10 (dotnetCorePackages.aspnetcore_10_0, dotnetCorePackages.dotnet_10.aspnetcore)
-- dotnet-aspnetcore_10.man (dotnetCorePackages.aspnetcore_10_0.man, dotnetCorePackages.dotnet_10.aspnetcore.man)
-- dotnet-aspnetcore_9 (dotnetCorePackages.aspnetcore_9_0, dotnetCorePackages.dotnet_9.aspnetcore)
-- dotnet-aspnetcore_9.man (dotnetCorePackages.aspnetcore_9_0.man, dotnetCorePackages.dotnet_9.aspnetcore.man)
-- dotnet-ef
-- dotnet-outdated
-- dotnet-repl
-- dotnet-runtime (dotnet-runtime_8, dotnetCorePackages.dotnet_8.runtime, dotnetCorePackages.runtime_8_0)
-- dotnet-runtime.man (dotnet-runtime_8.man, dotnetCorePackages.dotnet_8.runtime.man, dotnetCorePackages.runtime_8_0.man)
-- dotnet-runtime_10 (dotnetCorePackages.dotnet_10.runtime, dotnetCorePackages.runtime_10_0)
-- dotnet-runtime_10.man (dotnetCorePackages.dotnet_10.runtime.man, dotnetCorePackages.runtime_10_0.man)
-- dotnet-runtime_9 (dotnetCorePackages.dotnet_9.runtime, dotnetCorePackages.runtime_9_0)
-- dotnet-runtime_9.man (dotnetCorePackages.dotnet_9.runtime.man, dotnetCorePackages.runtime_9_0.man)
-- dotnet-sdk (dotnet-sdk_8, dotnetCorePackages.sdk_8_0, dotnetCorePackages.sdk_8_0_4xx)
-- dotnet-sdk_10 (dotnetCorePackages.dotnet_10.sdk, dotnetCorePackages.sdk_10_0, dotnetCorePackages.sdk_10_0-source, dotnetCorePackages.sdk_10_0_1xx)
-- dotnet-sdk_10.man (dotnetCorePackages.dotnet_10.sdk.man, dotnetCorePackages.sdk_10_0-source.man, dotnetCorePackages.sdk_10_0.man, dotnetCorePackages.sdk_10_0_1xx.man)
-- dotnet-sdk_9 (dotnetCorePackages.sdk_9_0, dotnetCorePackages.sdk_9_0_2xx)
-- dotnetCorePackages.aspnetcore_10_0-bin
-- dotnetCorePackages.aspnetcore_8_0-bin
-- dotnetCorePackages.aspnetcore_9_0-bin
-- dotnetCorePackages.dotnet_10.vmr
-- dotnetCorePackages.dotnet_10.vmr.man
-- dotnetCorePackages.sdk_8_0_1xx (dotnetCorePackages.dotnet_8.sdk)
-- dotnetCorePackages.sdk_8_0_1xx.man (dotnetCorePackages.dotnet_8.sdk.man)
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.dotnet_8.vmr.man
-- dotnetCorePackages.sdk_9_0_1xx (dotnetCorePackages.dotnet_9.sdk)
-- dotnetCorePackages.sdk_9_0_1xx.man (dotnetCorePackages.dotnet_9.sdk.man)
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.dotnet_9.vmr.man
-- dotnetCorePackages.runtime_10_0-bin
-- dotnetCorePackages.runtime_8_0-bin
-- dotnetCorePackages.runtime_9_0-bin
-- dotnetCorePackages.sdk_10_0-bin (dotnetCorePackages.sdk_10_0_1xx-bin)
-- dotnetCorePackages.sdk_8_0-bin (dotnetCorePackages.sdk_8_0_4xx-bin)
-- dotnetCorePackages.sdk_8_0_1xx-bin
-- dotnetCorePackages.sdk_8_0_3xx
-- dotnetCorePackages.sdk_8_0_3xx-bin
-- dotnetCorePackages.sdk_9_0-bin (dotnetCorePackages.sdk_9_0_2xx-bin)
-- dotnetCorePackages.sdk_9_0_1xx-bin
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- garnet
-- gh-gei
-- git-credential-manager
-- github-runner
-- gitversion
-- godot-mono (godot_4-mono, godot_4_4-mono)
-- godot-mono.debug (godot_4-mono.debug, godot_4_4-mono.debug)
-- godot-mono.man (godot_4-mono.man, godot_4_4-mono.man)
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
-- godot_4_3-mono
-- godot_4_3-mono.debug
-- godot_4_3-mono.man
-- ilspycmd
-- imewlconverter
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.clion
-- jetbrains.rider
-- juniper
-- kavita
-- knossosnet
-- kryptor
-- libation
-- lidarr
-- lubelogger
-- lumafly
-- marksman
-- mesen
-- mqttmultimeter
-- msbuild-structured-log-viewer
-- msgraph-cli
-- n-m3u8dl-re
-- nbxplorer
-- netcoredbg
-- nexusmods-app
-- nexusmods-app-unfree
-- obj2tiles
-- omnisharp-roslyn
-- opentabletdriver
-- openutau
-- osu-lazer
-- pablodraw
-- pbm
-- pinta
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- ps3-disc-dumper
-- pupdate
-- python312Packages.clr-loader
-- python312Packages.clr-loader.dist
-- python313Packages.bump-my-version
-- python313Packages.bump-my-version.dist
-- python313Packages.clr-loader
-- python313Packages.clr-loader.dist
-- qbittorrent-cli
-- radarr
-- readarr
-- recyclarr
-- renode
-- renode-unstable
-- retrospy
-- rockstarlang
-- roslyn-ls
-- ryubing
-- ryujinx
-- rzls
-- scarab
-- seq-cli
-- skeditor
-- slskd
-- smtp4dev
-- sonarr
-- sourcegit
-- space-station-14-launcher
-- tagger
-- technitium-dns-server
-- technitium-dns-server-library
-- tests.dotnet.final-attrs.check-output
-- tests.dotnet.final-attrs.output-matches-const
-- tests.dotnet.final-attrs.override-has-no-effect
-- tests.dotnet.final-attrs.override-modifies-output
-- tests.dotnet.nuget-deps.derivation
-- tests.dotnet.nuget-deps.json-file
-- tests.dotnet.nuget-deps.list
-- tests.dotnet.nuget-deps.nix-file
-- tests.dotnet.nuget-deps.null
-- tests.dotnet.project-references
-- tests.dotnet.structured-attrs.check-output
-- tests.dotnet.structured-attrs.no-structured-attrs
-- tests.dotnet.use-dotnet-from-env.fallback
-- tests.dotnet.use-dotnet-from-env.use-dotnet-path-env
-- tests.dotnet.use-dotnet-from-env.use-dotnet-root-env
-- tests.dotnet.use-dotnet-from-env.without-fallback
-- tests.writers.simple.fsharpNoNugetDeps
-- tone
-- torrentstream
-- upgrade-assistant
-- v2rayn
-- vrcadvert
-- vrcx
-- whisparr
-- windmill
-- wiseunpacker
-- xivlauncher
-- yafc-ce
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398037
+base-commit: 542765a510d3b6d61eaec879c0efac5709fa006c

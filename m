@@ -1,40 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] asymptote: 3.01 -> 3.02
-Date: Sat, 12 Apr 2025 12:54:56 +0000
-Message-ID: <398136.patch.026ceae23cd9@nixpkgs.nixlore.dev>
-In-Reply-To: <398136@nixpkgs.nixlore.dev>
-References: <398136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: cleanup, modernize
+Date: Sat, 12 Apr 2025 13:02:02 +0000
+Message-ID: <398126.c2798823952@nixpkgs.nixlore.dev>
+In-Reply-To: <398126@nixpkgs.nixlore.dev>
+References: <398126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398136/commits/026ceae23cd96262d16c8610b1df5f9f9ad146e7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398126#issuecomment-2798823952
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/graphics/asymptote/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/tools/graphics/asymptote/default.nix b/pkgs/tools/graphics/asymptote/default.nix
-index a5574cf8303d..95ee6d5f141f 100644
---- a/pkgs/tools/graphics/asymptote/default.nix
-+++ b/pkgs/tools/graphics/asymptote/default.nix
-@@ -36,7 +36,7 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "3.01";
-+  version = "3.02";
-   pname = "asymptote";
- 
-   outputs = [
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/asymptote/${finalAttrs.version}/asymptote-${finalAttrs.version}.src.tgz";
--    hash = "sha256-egUACsP2vwYx2uvSCZ8H/jLU9f17Siz8gFWwCNSXsIQ=";
-+    hash = "sha256-Z5bec53elWwwxon7DPOSenEUe0lho32IOTPgJxM/xwo=";
-   };
- 
-   # override with TeX Live containers to avoid building sty, docs from source
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398126`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- restate

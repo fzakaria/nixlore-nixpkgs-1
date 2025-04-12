@@ -1,42 +1,40 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] keycloak.plugins.quarkus-systemd-notify{,-deployment}: 1.0.1 -> 1.0.2
-Date: Sat, 12 Apr 2025 09:45:14 +0000
-Message-ID: <398102.patch.33fb59587e3e@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] keycloak: 26.1.4 -> 26.2.0
+Date: Sat, 12 Apr 2025 09:45:15 +0000
+Message-ID: <398102.patch.b4b6a19fdfb4@nixpkgs.nixlore.dev>
 In-Reply-To: <398102@nixpkgs.nixlore.dev>
 References: <398102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398102/commits/33fb59587e3e721e1127eddeaa129453847619a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398102/commits/b4b6a19fdfb4aad938b2378b3835ddc3a44400c7
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Release notes:
+- https://github.com/keycloak/keycloak/releases/tag/26.1.5
+- https://github.com/keycloak/keycloak/releases/tag/26.2.0
+Full changelog: https://github.com/keycloak/keycloak/compare/26.1.4...26.2.0
 ---
- pkgs/by-name/ke/keycloak/all-plugins.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/by-name/ke/keycloak/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ke/keycloak/all-plugins.nix b/pkgs/by-name/ke/keycloak/all-plugins.nix
-index a62b65fe3f4c..aa36bfc0b0c3 100644
---- a/pkgs/by-name/ke/keycloak/all-plugins.nix
-+++ b/pkgs/by-name/ke/keycloak/all-plugins.nix
-@@ -13,15 +13,15 @@
-     (fetchMavenArtifact {
-       groupId = "io.quarkiverse.systemd.notify";
-       artifactId = "quarkus-systemd-notify";
--      version = "1.0.1";
--      hash = "sha256-3I4j22jyIpokU4kdobkt6cDsALtxYFclA+DV+BqtmLY=";
-+      version = "1.0.2";
-+      hash = "sha256-tADHHxpGRzj6cZ0K83M5eQXkRs+Px4n8daNeQu00UHI=";
-     }).passthru.jar;
+diff --git a/pkgs/by-name/ke/keycloak/package.nix b/pkgs/by-name/ke/keycloak/package.nix
+index 27b2790a7d8f..607f5840078a 100644
+--- a/pkgs/by-name/ke/keycloak/package.nix
++++ b/pkgs/by-name/ke/keycloak/package.nix
+@@ -24,11 +24,11 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "keycloak";
+-  version = "26.1.4";
++  version = "26.2.0";
  
-   quarkus-systemd-notify-deployment =
-     (fetchMavenArtifact {
-       groupId = "io.quarkiverse.systemd.notify";
-       artifactId = "quarkus-systemd-notify-deployment";
--      version = "1.0.1";
--      hash = "sha256-xHxzBxriSd/OU8gEcDG00VRkJYPYJDfAfPh/FkQe+zg=";
-+      version = "1.0.2";
-+      hash = "sha256-NB+JAt0T3lL6YYudZbSTxv107SRWzzECndjyAKbmJBE=";
-     }).passthru.jar;
- }
+   src = fetchzip {
+     url = "https://github.com/keycloak/keycloak/releases/download/${version}/keycloak-${version}.zip";
+-    hash = "sha256-pYUiTVJRoUTXfFv7B2Oi+0xofMf5yjhNsqTnV8ehAlU=";
++    hash = "sha256-MbasbvWzmPRBTgMz6+q3jkFINJCt6MRD5pjC+3lrBEc=";
+   };
+ 
+   nativeBuildInputs = [

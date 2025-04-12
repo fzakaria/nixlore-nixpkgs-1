@@ -1,47 +1,108 @@
-From: "asakura" <asakura@users.noreply.github.com>
+From: "Alois Wohlschlager" <alois1@gmx-topmail.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.alive-progress: move LICENSE to $out/share/doc/ folder
-Date: Sat, 12 Apr 2025 13:35:34 +0000
-Message-ID: <398142@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lixPackageSets.*.lix: test the correct Lix in passthru.tests
+Date: Sat, 12 Apr 2025 13:35:35 +0000
+Message-ID: <398141.patch.89663951afe2@nixpkgs.nixlore.dev>
+In-Reply-To: <398141@nixpkgs.nixlore.dev>
+References: <398141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398142
-X-GitHub-Login: asakura
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398141/commits/89663951afe2316d67a21438d2c12f0d9b9327d4
+X-GitHub-Login: alois31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #398103
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Previously always the top-level lix package would be used, which is obviously
+not what we want.
 ---
+ nixos/tests/installer.nix                     | 13 +++++++-----
+ nixos/tests/nix/misc.nix                      | 20 ++++++++-----------
+ .../package-management/lix/common-lix.nix     |  4 ++--
+ 3 files changed, 18 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398142
-base-commit: 3449d76857c8948ea6718d062add81b44ecf2b3a
+diff --git a/nixos/tests/installer.nix b/nixos/tests/installer.nix
+index f089e0074085..7ee3a771184a 100644
+--- a/nixos/tests/installer.nix
++++ b/nixos/tests/installer.nix
+@@ -632,6 +632,7 @@ let
+       grubUseEfi ? false,
+       enableOCR ? false,
+       meta ? { },
++      passthru ? { },
+       testSpecialisationConfig ? false,
+       testFlakeSwitch ? false,
+       testByAttrSwitch ? false,
+@@ -644,7 +645,7 @@ let
+       isEfi = bootLoader == "systemd-boot" || (bootLoader == "grub" && grubUseEfi);
+     in
+     makeTest {
+-      inherit enableOCR;
++      inherit enableOCR passthru;
+       name = "installer-" + name;
+       meta = {
+         # put global maintainers here, individuals go into makeInstallerTest fkt call
+@@ -1109,10 +1110,12 @@ in
+ 
+   # The (almost) simplest partitioning scheme: a swap partition and
+   # one big filesystem partition.
+-  simple = makeInstallerTest "simple" simple-test-config;
+-  lix-simple = makeInstallerTest "simple" simple-test-config // {
+-    selectNixPackage = pkgs: pkgs.lix;
+-  };
++  simple = makeInstallerTest "simple" (
++    simple-test-config
++    // {
++      passthru.override = args: makeInstallerTest "simple" simple-test-config // args;
++    }
++  );
+ 
+   switchToFlake = makeInstallerTest "switch-to-flake" simple-test-config-flake;
+ 
+diff --git a/nixos/tests/nix/misc.nix b/nixos/tests/nix/misc.nix
+index be23d4e450e3..c594f4055cfc 100644
+--- a/nixos/tests/nix/misc.nix
++++ b/nixos/tests/nix/misc.nix
+@@ -3,20 +3,16 @@
+ 
+ let
+   inherit (pkgs) lib;
+-  tests = {
+-    default = testsForPackage { nixPackage = pkgs.nix; };
+-    lix = testsForPackage { nixPackage = pkgs.lix; };
+-  };
++  tests.default = testsForPackage { nixPackage = pkgs.nix; };
+ 
+-  testsForPackage =
+-    args:
+-    lib.recurseIntoAttrs {
+-      # If the attribute is not named 'test'
+-      # You will break all the universe on the release-*.nix side of things.
+-      # `discoverTests` relies on `test` existence to perform a `callTest`.
+-      test = testMiscFeatures args;
+-      passthru.override = args': testsForPackage (args // args');
++  testsForPackage = args: {
++    # If the attribute is not named 'test'
++    # You will break all the universe on the release-*.nix side of things.
++    # `discoverTests` relies on `test` existence to perform a `callTest`.
++    test = testMiscFeatures args // {
++      passthru.override = args': (testsForPackage (args // args')).test;
+     };
++  };
+ 
+   testMiscFeatures =
+     { nixPackage, ... }:
+diff --git a/pkgs/tools/package-management/lix/common-lix.nix b/pkgs/tools/package-management/lix/common-lix.nix
+index 4f332142526e..1e62021c7f68 100644
+--- a/pkgs/tools/package-management/lix/common-lix.nix
++++ b/pkgs/tools/package-management/lix/common-lix.nix
+@@ -347,8 +347,8 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     inherit aws-sdk-cpp boehmgc;
+     tests = {
+-      misc = nixosTests.nix-misc.lix;
+-      installer = nixosTests.installer.lix-simple;
++      misc = nixosTests.nix-misc.default.passthru.override { nixPackage = finalAttrs.finalPackage; };
++      installer = nixosTests.installer.simple.override { selectNixPackage = _: finalAttrs.finalPackage; };
+     };
+   };
+ 

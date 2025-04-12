@@ -1,17 +1,18 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "gabevenberg" <gabevenberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] .github/workflows/nix-parse-v2: also check parseability with Nix 2.3
-Date: Sat, 12 Apr 2025 15:44:10 +0000
-Message-ID: <398122.c2798880745@nixpkgs.nixlore.dev>
-In-Reply-To: <398122@nixpkgs.nixlore.dev>
-References: <398122@nixpkgs.nixlore.dev>
+Subject: restic.server: add option to specify htpasswd path.
+Date: Sat, 12 Apr 2025 15:47:54 +0000
+Message-ID: <398172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398122#issuecomment-2798880745
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398172
+X-GitHub-Login: gabevenberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Since this only runs on changed files, but the test PR didn't have any, I think this only tested the install.
+Ever since https://github.com/restic/rest-server/pull/188 was merged, you can set the path to the htpasswd file for restic-server with `--htpasswd-file`. Currently it can be done with extraOptions, but it would aid discoverability to have a dedicated option for it.
 
-It had one changed file at the time of the run.
+Actually, it cant be done with extraOptions, as the path to htpasswd is not made accessible through systemd hardening.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/398172

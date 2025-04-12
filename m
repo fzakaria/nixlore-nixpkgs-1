@@ -1,44 +1,42 @@
 From: "transcaffeine" <transcaffeine@finally.coffee>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] keycloak-metrics-spi: 6.0.0 -> 7.0.0
-Date: Sat, 12 Apr 2025 09:45:13 +0000
-Message-ID: <398102.patch.972ec41344d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] keycloak.plugins.quarkus-systemd-notify{,-deployment}: 1.0.1 -> 1.0.2
+Date: Sat, 12 Apr 2025 09:45:14 +0000
+Message-ID: <398102.patch.33fb59587e3e@nixpkgs.nixlore.dev>
 In-Reply-To: <398102@nixpkgs.nixlore.dev>
 References: <398102@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398102/commits/972ec41344d428e958515accc0c053fa1ccf9eb3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398102/commits/33fb59587e3e721e1127eddeaa129453847619a7
 X-GitHub-Login: transcaffeine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/aerogear/keycloak-metrics-spi/releases/tag/7.0.0
-Full changelog: https://github.com/aerogear/keycloak-metrics-spi/compare/6.0.0...7.0.0
 ---
- pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ke/keycloak/all-plugins.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix b/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
-index a595dab70333..3fd55c94cf6b 100644
---- a/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
-+++ b/pkgs/by-name/ke/keycloak/keycloak-metrics-spi/default.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/ke/keycloak/all-plugins.nix b/pkgs/by-name/ke/keycloak/all-plugins.nix
+index a62b65fe3f4c..aa36bfc0b0c3 100644
+--- a/pkgs/by-name/ke/keycloak/all-plugins.nix
++++ b/pkgs/by-name/ke/keycloak/all-plugins.nix
+@@ -13,15 +13,15 @@
+     (fetchMavenArtifact {
+       groupId = "io.quarkiverse.systemd.notify";
+       artifactId = "quarkus-systemd-notify";
+-      version = "1.0.1";
+-      hash = "sha256-3I4j22jyIpokU4kdobkt6cDsALtxYFclA+DV+BqtmLY=";
++      version = "1.0.2";
++      hash = "sha256-tADHHxpGRzj6cZ0K83M5eQXkRs+Px4n8daNeQu00UHI=";
+     }).passthru.jar;
  
- maven.buildMavenPackage rec {
-   pname = "keycloak-metrics-spi";
--  version = "6.0.0";
-+  version = "7.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "aerogear";
-     repo = pname;
-     rev = "refs/tags/${version}";
--    hash = "sha256-MMonBRau8FpfCqija6NEdvp4zJfEub2Kwk4MA7FYWHI=";
-+    hash = "sha256-C6ueYhSMVMGpjHF5QQj9jfaS9sGTZ3wKZq2xmNgTmAg=";
-   };
- 
--  mvnHash = "sha256-u+UAbKDqtlBEwrzh6LRgs8sZfMZ1u2TAluzOxsBrb/k=";
-+  mvnHash = "sha256-oHMkzXHR4mETH6VsxhFuap3AcjvTXytNkKlLY/mzT3g=";
- 
-   installPhase = ''
-     runHook preInstall
+   quarkus-systemd-notify-deployment =
+     (fetchMavenArtifact {
+       groupId = "io.quarkiverse.systemd.notify";
+       artifactId = "quarkus-systemd-notify-deployment";
+-      version = "1.0.1";
+-      hash = "sha256-xHxzBxriSd/OU8gEcDG00VRkJYPYJDfAfPh/FkQe+zg=";
++      version = "1.0.2";
++      hash = "sha256-NB+JAt0T3lL6YYudZbSTxv107SRWzzECndjyAKbmJBE=";
+     }).passthru.jar;
+ }

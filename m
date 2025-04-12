@@ -1,15 +1,15 @@
-From: "dtomvan" <dtomvan@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Logseq outputs error everytime the graph content is edited
-Date: Wed, 02 Apr 2025 10:43:04 +0000
-Message-ID: <341683.c2772165222@nixpkgs.nixlore.dev>
-In-Reply-To: <341683@nixpkgs.nixlore.dev>
-References: <341683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] devpod-desktop: refactor; devpod{,-desktop}: 0.5.20 -> 0.6.15
+Date: Sat, 12 Apr 2025 21:55:37 +0000
+Message-ID: <341884.c2799053043@nixpkgs.nixlore.dev>
+In-Reply-To: <341884@nixpkgs.nixlore.dev>
+References: <341884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341683#issuecomment-2772165222
-X-GitHub-Login: dtomvan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341884#issuecomment-2799053043
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be fixed by now as the PR mentioned above should be fixed. I guess this can be closed and/or confirmed by anyone interested?
+Merge conflict :3

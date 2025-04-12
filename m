@@ -1,19 +1,28 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ephemeral: drop due to upstream archival
-Date: Sat, 12 Apr 2025 11:05:39 +0000
-Message-ID: <398111.r2762139381@nixpkgs.nixlore.dev>
-In-Reply-To: <398111@nixpkgs.nixlore.dev>
-References: <398111@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruri: init at 3.8
+Date: Sat, 12 Apr 2025 11:06:25 +0000
+Message-ID: <398079.rc2040633973@nixpkgs.nixlore.dev>
+In-Reply-To: <398079.patch.8d568e70ed6e@nixpkgs.nixlore.dev>
+References: <398079@nixpkgs.nixlore.dev> <398079.patch.8d568e70ed6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398111#pullrequestreview-2762139381
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398079#discussion_r2040633973
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ru/ruri/package.nix b/pkgs/by-name/ru/ruri/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    libseccomp
+> +  ];
+> +
+> +  enableParallelBuilding = true;
+> +
+> +  installPhase = ''
+> +    install -Dm755 ruri $out/bin/ruri
+> +    install -Dm644 LICENSE $out/share/licenses/${pname}/LICENSE
 
-This should probably get a release note. Otherwise LGTM
-
-Reviewed-by: getchoo <getchoo@users.noreply.github.com>
+```suggestion
+```

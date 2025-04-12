@@ -1,88 +1,115 @@
 From: "Marcel" <me@m4rc3l.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-mailman3-exporter: init at 0.9.1
-Date: Sat, 12 Apr 2025 15:17:09 +0000
-Message-ID: <398164.patch.51ddcb481f73@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/prometheus-mailman3-exporter: init module
+Date: Sat, 12 Apr 2025 15:17:10 +0000
+Message-ID: <398164.patch.d33d1dda8f50@nixpkgs.nixlore.dev>
 In-Reply-To: <398164@nixpkgs.nixlore.dev>
 References: <398164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398164/commits/51ddcb481f73e90137a19b2948a77185d885b794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398164/commits/d33d1dda8f50f1cf681ff8806bede4c9b5e8d599
 X-GitHub-Login: MarcelCoding
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../prometheus-mailman3-exporter/package.nix  | 63 +++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/pr/prometheus-mailman3-exporter/package.nix
+ .../monitoring/prometheus/exporters.nix       |  1 +
+ .../prometheus/exporters/mailman3.nix         | 77 +++++++++++++++++++
+ 2 files changed, 78 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/prometheus/exporters/mailman3.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-mailman3-exporter/package.nix b/pkgs/by-name/pr/prometheus-mailman3-exporter/package.nix
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters.nix b/nixos/modules/services/monitoring/prometheus/exporters.nix
+index 258d13e3c7c7..0e92249ccba8 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters.nix
+@@ -85,6 +85,7 @@ let
+         "libvirt"
+         "lnd"
+         "mail"
++        "mailman3"
+         "mikrotik"
+         "modemmanager"
+         "mongodb"
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/mailman3.nix b/nixos/modules/services/monitoring/prometheus/exporters/mailman3.nix
 new file mode 100644
-index 000000000000..b15a356c6e37
+index 000000000000..cbfede2bb9e2
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-mailman3-exporter/package.nix
-@@ -0,0 +1,63 @@
++++ b/nixos/modules/services/monitoring/prometheus/exporters/mailman3.nix
+@@ -0,0 +1,77 @@
 +{
++  config,
 +  lib,
-+  python3,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchpatch2,
++  pkgs,
++  ...
 +}:
 +
 +let
-+  python = python3.withPackages (
-+    pp: with pp; [
-+      certifi
-+      charset-normalizer
-+      idna
-+      prometheus-client
-+      requests
-+      six
-+      urllib3
-+    ]
-+  );
++  cfg = config.services.prometheus.exporters.mailman3;
 +in
-+stdenv.mkDerivation rec {
-+  pname = "mailman3-exporter";
-+  version = "0.9.1";
++{
++  port = 9934;
++  extraOpts = {
++    logLevel = lib.mkOption {
++      type = lib.types.enum [
++        "debug"
++        "info"
++        "warning"
++        "error"
++        "critical"
++      ];
++      default = "info";
++      description = ''
++        Detail level to log.
++      '';
++    };
 +
-+  src = fetchFromGitHub {
-+    owner = "rivimey";
-+    repo = "mailman3_exporter";
-+    tag = version;
-+    hash = "sha256-IupfZ3/MXBYpIyH8kJRc+WYabzSZyIu1WDITKTB5+Zc=";
++    mailman = {
++      addr = lib.mkOption {
++        type = lib.types.str;
++        default = "http://127.0.0.1:8001";
++        description = ''
++          Mailman3 Core REST API address.
++        '';
++      };
++
++      user = lib.mkOption {
++        type = lib.types.str;
++        default = "restadmin";
++        description = ''
++          Mailman3 Core REST API username.
++        '';
++      };
++
++      passFile = lib.mkOption {
++        type = lib.types.str;
++        default = config.services.mailman.restApiPassFile;
++        defaultText = lib.literalExpression "config.services.mailman.restApiPassFile";
++        description = ''
++          Mailman3 Core REST API password.
++        '';
++      };
++    };
 +  };
-+
-+  patches = [
-+    # https://github.com/rivimey/mailman3_exporter/pull/3
-+    (fetchpatch2 {
-+      url = "https://github.com/MarcelCoding/mailman3_exporter/commit/65070106451c6aafe8956387111343e490e34df8.patch?full_index=1";
-+      hash = "sha256-2XM0ktLC4+7/PEgeToVR84Gfjx1UKxl/+jo6JGnVZMw=";
-+    })
-+    # https://github.com/rivimey/mailman3_exporter/pull/4
-+    (fetchpatch2 {
-+      url = "https://github.com/MarcelCoding/mailman3_exporter/commit/a7850a1e9ce65f91683eef67eb1c6537c2c2eb77.patch?full_index=1";
-+      hash = "sha256-bBIin/7Y1bWrvxCuw1kJG8gaoKjkKdQnxfqpRipvyFs=";
-+    })
-+  ];
-+
-+  buildInputs = [
-+    python
-+  ];
-+
-+  installPhase = ''
-+    install -D mailman_exporter.py $out/bin/mailman3_exporter
-+  '';
-+
-+  meta = {
-+    description = "Mailman3 Exporter for Prometheus";
-+    homepage = "https://github.com/rivimey/mailman3_exporter";
-+    # no license in repo
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [ marcel ];
-+    mainProgram = "mailman3_exporter";
-+    platforms = lib.platforms.all;
++  serviceOpts = {
++    serviceConfig = {
++      LoadCredential = [
++        "password:${cfg.mailman.passFile}"
++      ];
++      ExecStart =
++        let
++          addr = "${
++            if (lib.hasInfix ":" cfg.listenAddress) then "[${cfg.listenAddress}]" else cfg.listenAddress
++          }:${toString cfg.port}";
++        in
++        ''
++          ${lib.getExe pkgs.prometheus-mailman3-exporter} \
++            --log-level ${cfg.logLevel} \
++            --web.listen ${addr} \
++            --mailman.address ${cfg.mailman.addr} \
++            --mailman.user ${cfg.mailman.user} \
++            --mailman.password-file %d/password \
++            ${lib.concatStringsSep " \\\n  " cfg.extraFlags}
++        '';
++    };
 +  };
 +}

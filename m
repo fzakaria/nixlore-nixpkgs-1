@@ -1,40 +1,32 @@
 From: "David McFarland" <corngood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] dotnet/update.sh: set inherit_errexit
-Date: Sat, 12 Apr 2025 13:16:09 +0000
-Message-ID: <398137.patch.0cdacffe66a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] dotent/update.sh: ignore new apphost-pack and targeting-pack releases
+Date: Sat, 12 Apr 2025 13:16:10 +0000
+Message-ID: <398137.patch.353dff03e32e@nixpkgs.nixlore.dev>
 In-Reply-To: <398137@nixpkgs.nixlore.dev>
 References: <398137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398137/commits/0cdacffe66a8460bc16c18e79439d408eff90e16
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398137/commits/353dff03e32e5aa9559cc9f21ce8de471af0020d
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cbdad8704f12f459636f11a65aef880a9cb82563)
+(cherry picked from commit be9c47e30185b5c9c9ba40f873c6c23b34f7ba31)
 ---
- pkgs/development/compilers/dotnet/update.sh | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/development/compilers/dotnet/update.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/compilers/dotnet/update.sh b/pkgs/development/compilers/dotnet/update.sh
-index be3e5c6f9086..c28c7752b8ef 100755
+index c28c7752b8ef..971ae38879f0 100755
 --- a/pkgs/development/compilers/dotnet/update.sh
 +++ b/pkgs/development/compilers/dotnet/update.sh
-@@ -3,6 +3,7 @@
- # shellcheck shell=bash
- 
- set -Eeuo pipefail
-+shopt -s inherit_errexit
- 
- rids=({linux-{,musl-}{arm,arm64,x64},osx-{arm64,x64},win-{arm64,x64,x86}})
- 
-@@ -25,7 +26,7 @@ release_platform_attr () {
+@@ -26,7 +26,7 @@ release_platform_attr () {
      local platform="$2"
      local attr="$3"
  
--    jq -er '.[] | select((.rid == "'"$platform"'") and (.name | contains("composite") | not)) | ."'"$attr"'"' <<< "$release_files"
-+    jq -r '.[] | select((.rid == "'"$platform"'") and (.name | contains("composite") | not)) | ."'"$attr"'"' <<< "$release_files"
+-    jq -r '.[] | select((.rid == "'"$platform"'") and (.name | contains("composite") | not)) | ."'"$attr"'"' <<< "$release_files"
++    jq -r '.[] | select((.rid == "'"$platform"'") and (.name | contains("-composite-") or contains("-pack-") | not)) | ."'"$attr"'"' <<< "$release_files"
  }
  
  platform_sources () {

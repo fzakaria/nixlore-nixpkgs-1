@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Release_schedule?=
-Date: Wed, 09 Apr 2025 20:34:53 +0000
-Message-ID: <390768.c2790938964@nixpkgs.nixlore.dev>
-In-Reply-To: <390768@nixpkgs.nixlore.dev>
-References: <390768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdm: fix AGPL issues
+Date: Sat, 12 Apr 2025 15:49:48 +0000
+Message-ID: <390944.r2762187099@nixpkgs.nixlore.dev>
+In-Reply-To: <390944@nixpkgs.nixlore.dev>
+References: <390944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390768#issuecomment-2790938964
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390944#pullrequestreview-2762187099
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Breaking changes to the [Release critical packages](https://nixos.github.io/release-wiki/Release-Critical-Packages.html) are now restricted.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

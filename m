@@ -1,37 +1,22 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asitop -> macpm: fix python application build (Darwin-only) and migrate to maintained fork 'macpm'
-Date: Sat, 12 Apr 2025 16:42:28 +0000
-Message-ID: <397213.c2798900839@nixpkgs.nixlore.dev>
-In-Reply-To: <397213@nixpkgs.nixlore.dev>
-References: <397213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: 1.1.6 -> 1.2.2
+Date: Sat, 12 Apr 2025 16:47:28 +0000
+Message-ID: <397091.rc2040694559@nixpkgs.nixlore.dev>
+In-Reply-To: <397091.rc2036102727@nixpkgs.nixlore.dev>
+References: <397091@nixpkgs.nixlore.dev> <397091.rc2036102727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397213#issuecomment-2798900839
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397091#discussion_r2040694559
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/re/restate/package.nix b/pkgs/by-name/re/restate/package.nix
+> @@ -86,6 +93,14 @@ rustPlatform.buildRustPackage rec {
+>    # Feature resolution seems to be failing due to this https://github.com/rust-lang/cargo/issues/7754
+>    auditable = false;
+>  
+> +  checkFlags = [
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397213`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- macpm (asitop)
-- macpm.dist (asitop.dist)
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 2 packages built:
-
-- macpm (asitop)
-- macpm.dist (asitop.dist)
-
-LGTM
+Yes, I'm not sure how we are supposed to skip tests with nextest.

@@ -1,39 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hashaam-011" <hashaam-011@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.netbox-dns: 1.2.6 -> 1.2.7
-Date: Sat, 12 Apr 2025 23:27:06 +0000
-Message-ID: <398232.patch.fcf1d26dfd38@nixpkgs.nixlore.dev>
-In-Reply-To: <398232@nixpkgs.nixlore.dev>
-References: <398232@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/zitadel: support pre-existing database/role, fix #393873fix #393873
+Date: Sat, 12 Apr 2025 23:30:08 +0000
+Message-ID: <398233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398232/commits/fcf1d26dfd389c9268ad1c4c5e257f06f04e0f3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398233
+X-GitHub-Login: hashaam-011
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/netbox-dns/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This PR modifies the existing Zitadel module (`nixos/modules/services/web-apps/zitadel.nix`) to use pre-existing PostgreSQL databases and roles created via `services.postgresql.ensureDatabases` and `ensureUsers`, removing the need for admin credentials during initialization. It switches from `start-from-init` to `start-from-setup` when admin credentials are not provided, while maintaining compatibility by using `start-from-init` if admin credentials are present.
 
-diff --git a/pkgs/development/python-modules/netbox-dns/default.nix b/pkgs/development/python-modules/netbox-dns/default.nix
-index ecaaa80126b7..5838982bbc26 100644
---- a/pkgs/development/python-modules/netbox-dns/default.nix
-+++ b/pkgs/development/python-modules/netbox-dns/default.nix
-@@ -7,14 +7,14 @@
- }:
- buildPythonPackage rec {
-   pname = "netbox-plugin-dns";
--  version = "1.2.6";
-+  version = "1.2.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "peteeckel";
-     repo = "netbox-plugin-dns";
-     tag = version;
--    hash = "sha256-jpxKq5dASyPlbmVzm7it65g8eZ78XuXKdpJKKhzx614=";
-+    hash = "sha256-l0jPn4dyUHm/E8tmSpmSXkSRa5dsD7ap8Gl3RSdfRoU=";
-   };
- 
-   build-system = [ setuptools ];
+A release note has been added to `nixos/doc/manual/release-notes/rl-2511.md`.
+
+A test has been added in `nixos/tests/zitadel.nix` to verify the service (though I couldn’t fully test due to the missing `zitadel` package).
+
+Note: I couldn't fully test the service because the `zitadel` package was not found in my environment. I verified the configuration builds correctly with `nix-build` in WSL. If the package exists in a different branch or needs to be added, please let me know.
+
+Resolves #393873
+
+#### Tested using sandboxing
+- [ ] Tested using sandboxing (nix.useSandbox on NixOS, or option `sandbox` in `nix.conf` on non-NixOS linux)
+- Note: I’m using WSL, and sandboxing isn’t enabled by default. I couldn’t enable it due to WSL limitations.
+
+#### Built on platform(s)
+- [x] NixOS (via nix-build in WSL)
+- [ ] macOS
+- [ ] other Linux distributions
+
+#### Tested via one or more NixOS test(s) if existing and applicable
+- [x] Added a new test in `nixos/tests/zitadel.nix` (though execution couldn’t be tested due to missing package)
+
+#### Tested compilation of all pkgs that depend on this change
+- [x] No dependent packages (this is a modification to an existing module)
+
+#### Tested execution of all binary files
+- [ ] Tested execution (couldn’t test due to missing `zitadel` package)
+
+#### Meets Nixpkgs contribution standards
+- [x] Meets Nixpkgs contribution standards
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398233
+base-commit: accf4b87454266d6e2a2def7c5d1b359b85bdb09

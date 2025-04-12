@@ -1,46 +1,19 @@
-From: "emilylange" <git@emilylange.de>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/forgejo: leverage systemd-notify support
-Date: Sat, 12 Apr 2025 20:54:19 +0000
-Message-ID: <398210.patch.5eefeb3fe0df@nixpkgs.nixlore.dev>
-In-Reply-To: <398210@nixpkgs.nixlore.dev>
-References: <398210@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc-arm-embedded-{6,7,8,9,10,11,12}: drop
+Date: Sat, 12 Apr 2025 20:56:24 +0000
+Message-ID: <398204.c2799036132@nixpkgs.nixlore.dev>
+In-Reply-To: <398204@nixpkgs.nixlore.dev>
+References: <398204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398210/commits/5eefeb3fe0dfd67f7ed5ac8178c0dfba904e1897
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398204#issuecomment-2799036132
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This feature goes all the way back to v1.20.0 (mid 2023) back when
-Forgejo was still a soft-fork and simply used the nixos/gitea module.
+> Could probably mention that `pkgCross.arm-embedded` and `pkgsCross.arm-embedded-nano` are viable alternatives. 
 
-The tl;dr:
-nixos/gitea enabled it as part of the Gitea 1.20 bump PR, while Forgejo
-was still at 1.19.4 and did not support this yet, causing Forgejo to
-get restarted after 90s by systemd in a loop. This, among other things,
-was part of the reason why Forgejo forked the nixos/gitea module into
-nixos/forgejo and it since moving independently in nixpkgs.
+They are not - see https://github.com/NixOS/nixpkgs/pull/385908#issuecomment-2798871979
 
-systemd-notify provides more accurate service unit states over the
-previous service type "simple".
-
-Ref: b61919e5e0b4a6ad12eededfee4af703a9182c4e
-Ref: 44aee345944600958be579ce34a93844f3fdeeb9
----
- nixos/modules/services/misc/forgejo.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/misc/forgejo.nix b/nixos/modules/services/misc/forgejo.nix
-index 08e1b85a7544..7da42084550d 100644
---- a/nixos/modules/services/misc/forgejo.nix
-+++ b/nixos/modules/services/misc/forgejo.nix
-@@ -722,7 +722,7 @@ in
-       '';
- 
-       serviceConfig = {
--        Type = "simple";
-+        Type = "notify";
-         User = cfg.user;
-         Group = cfg.group;
-         WorkingDirectory = cfg.stateDir;
+And there are still gcc-arm-embedded-13 and 14.

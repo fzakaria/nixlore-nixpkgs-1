@@ -1,26 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/syncoid: allow interval to be list of strings
-Date: Tue, 08 Apr 2025 11:02:09 +0000
-Message-ID: <344355.rc2032945564@nixpkgs.nixlore.dev>
-In-Reply-To: <344355.rc1988131483@nixpkgs.nixlore.dev>
-References: <344355@nixpkgs.nixlore.dev> <344355.rc1988131483@nixpkgs.nixlore.dev>
+Subject: Re: libpsl cannot be cross-compiled on netbsd
+Date: Sat, 12 Apr 2025 23:29:48 +0000
+Message-ID: <344423.closed.1744500588@nixpkgs.nixlore.dev>
+In-Reply-To: <344423@nixpkgs.nixlore.dev>
+References: <344423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344355#discussion_r2032945564
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/344423
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/syncoid.nix b/nixos/modules/services/backup/syncoid.nix
-> @@ -87,7 +87,7 @@ in
->      package = lib.mkPackageOption pkgs "sanoid" {};
->  
->      interval = lib.mkOption {
-> -      type = lib.types.str;
-> +      type = with lib.types; either str (listOf str);
->        default = "hourly";
->        example = "*-*-* *:15:00";
->        description = ''
-
-Don't worry. You are more impacted by that than we are :)
+Closed.

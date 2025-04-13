@@ -1,18 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kopia-ui: unable to open repository:"rclone": executable file not found in $PATH
-Date: Sun, 13 Apr 2025 15:19:12 +0000
-Message-ID: <398298.c2799994059@nixpkgs.nixlore.dev>
-In-Reply-To: <398298@nixpkgs.nixlore.dev>
-References: <398298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libdeltachat: 1.159.0 -> 1.159.1
+Date: Sun, 13 Apr 2025 15:21:42 +0000
+Message-ID: <398241.merged.1744557702@nixpkgs.nixlore.dev>
+In-Reply-To: <398241@nixpkgs.nixlore.dev>
+References: <398241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398298#issuecomment-2799994059
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398241
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be a straight-forward fix, just adding `rclone` to the deps.
-
-I don't have an rclone remote, so could you test this for me by using an override? `pkgs.kopia-ui.overrideAttrs (oldAttrs: {
-  buildInputs = oldAttrs.buildInputs ++ [ pkgs.rclone ];`
+Merged into master as b8f5a77d133bd4b5555b328bb92579f6c15bfd83.

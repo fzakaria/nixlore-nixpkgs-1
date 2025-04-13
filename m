@@ -1,15 +1,15 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: kopia-ui: unable to open repository:"rclone": executable file not found in $PATH
-Date: Sun, 13 Apr 2025 17:27:48 +0000
-Message-ID: <398298.c2800043056@nixpkgs.nixlore.dev>
-In-Reply-To: <398298@nixpkgs.nixlore.dev>
-References: <398298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK32, python3Packages.wxpython: update to libsoup_3
+Date: Sun, 13 Apr 2025 17:30:01 +0000
+Message-ID: <398405.c2800043789@nixpkgs.nixlore.dev>
+In-Reply-To: <398405@nixpkgs.nixlore.dev>
+References: <398405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398298#issuecomment-2800043056
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398405#issuecomment-2800043789
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually, I believe this shouldn't be caused by KopiaUI; KopiaUI just calls kopia internally, it shouldn't touch rclone itself. Does connecting to an rclone remote via the CLI work? I believe it should fail as well
+This is currently breaking prusa-slicer, that one will get its own update.

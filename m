@@ -1,19 +1,16 @@
-From: "mannp" <mannp@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] conduwuit: mark as EOL, nixos/conduwuit: remove
-Date: Sun, 13 Apr 2025 15:57:11 +0000
-Message-ID: <397902.c2800007963@nixpkgs.nixlore.dev>
-In-Reply-To: <397902@nixpkgs.nixlore.dev>
-References: <397902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
+Date: Sun, 13 Apr 2025 16:19:38 +0000
+Message-ID: <398018.c2800016349@nixpkgs.nixlore.dev>
+In-Reply-To: <398018@nixpkgs.nixlore.dev>
+References: <398018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397902#issuecomment-2800007963
-X-GitHub-Login: mannp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018#issuecomment-2800016349
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As for the module, you may copy it into your own system's configuration if you relied on it.
-
-Currently giving me errors, but anyway, EOL within an hour of EOL seems overzealous to me, albeit with ALL of your very valid reasoning above. 
-
-With all the thumbs down it seems some people are really happy this has been EOLed so quickly, which is a shame. I will certainly look out for YOUR forks.
+it might make sense to now stage this to be bundled with the other libsoup updates planned in `libsoup-updates`, see https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2800012149.
+Thank you Alyssa!

@@ -1,31 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.vld: 0.18.0-unstable-2024-08-22 -> 0.18.0
-Date: Sun, 13 Apr 2025 10:02:59 +0000
-Message-ID: <398319.patch.70ca7ff14b36@nixpkgs.nixlore.dev>
-In-Reply-To: <398319@nixpkgs.nixlore.dev>
-References: <398319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-bg: add FHS substitutes and upstream patch
+Date: Sun, 13 Apr 2025 10:04:48 +0000
+Message-ID: <398312.rc2041090421@nixpkgs.nixlore.dev>
+In-Reply-To: <398312.rc2041086754@nixpkgs.nixlore.dev>
+References: <398312@nixpkgs.nixlore.dev> <398312.rc2041086754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398319/commits/70ca7ff14b36d4fed3b9eaba08ad66b5573335dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398312#discussion_r2041090421
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/vld/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
+> @@ -21,6 +22,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-4b4laUXTnAbdngLVh8/dD144m9QrGReSEjRZoNR6Iks=";
+>    };
+>  
+> +  patches = [
+> +  ];
 
-diff --git a/pkgs/development/php-packages/vld/default.nix b/pkgs/development/php-packages/vld/default.nix
-index 290350fc48af..3eca4d6b5172 100644
---- a/pkgs/development/php-packages/vld/default.nix
-+++ b/pkgs/development/php-packages/vld/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPecl {
-   pname = "vld";
--  version = "0.18.0-unstable-2024-08-22";
-+  version = "0.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "derickr";
+`cosmic-bg: add upstream patch to lookup wallpapers in $XDG_DATA_DIRS` is the second commit...

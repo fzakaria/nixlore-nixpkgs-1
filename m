@@ -1,19 +1,23 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/nvidia: relax conditions eager loading nvidia-uvm
-Date: Sun, 13 Apr 2025 14:06:25 +0000
-Message-ID: <398355.r2762768050@nixpkgs.nixlore.dev>
-In-Reply-To: <398355@nixpkgs.nixlore.dev>
-References: <398355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.watchfiles: cleanup, update
+Date: Sun, 13 Apr 2025 14:06:36 +0000
+Message-ID: <398228.rc2041132821@nixpkgs.nixlore.dev>
+In-Reply-To: <398228.rc2041132087@nixpkgs.nixlore.dev>
+References: <398228@nixpkgs.nixlore.dev> <398228.rc2041132087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398355#pullrequestreview-2762768050
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398228#discussion_r2041132821
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/web/playwright/webkit.nix b/pkgs/development/web/playwright/webkit.nix
+> @@ -80,7 +80,7 @@ let
+>          hash = "sha256-ME/mkaHhFeHajTbc7zhg9vtf/8XgkgSRu9I/mlQXnds=";
+>        };
+>        postPatch = "";
+> -      patches = [];
+> +      patches = [ ];
 
-LGTM, thanks.
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+The formatting check.

@@ -1,117 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.ms-ceintl.vscode-language-pack-fr: 1.99.2025040209 -> 1.99.2025041609
-Date: Sun, 13 Apr 2025 04:13:33 +0000
-Message-ID: <398275.patch.e86010c9e412@nixpkgs.nixlore.dev>
-In-Reply-To: <398275@nixpkgs.nixlore.dev>
-References: <398275@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yaziPlugins.ouch: 0-unstable-2025-04-09 -> 0-unstable-2025-04-12
+Date: Sun, 13 Apr 2025 04:17:41 +0000
+Message-ID: <398276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398275/commits/e86010c9e412f52853b13dea7d6f7b99fb0126dc
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398276
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vscode/extensions/language-packs.nix      | 30 +++++++++----------
- 1 file changed, 15 insertions(+), 15 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/editors/vscode/extensions/language-packs.nix b/pkgs/applications/editors/vscode/extensions/language-packs.nix
-index 627e009c9a54..0eb7f1dcb5cb 100644
---- a/pkgs/applications/editors/vscode/extensions/language-packs.nix
-+++ b/pkgs/applications/editors/vscode/extensions/language-packs.nix
-@@ -13,7 +13,7 @@ let
-   buildVscodeLanguagePack =
-     {
-       language,
--      version ? "1.99.2025040209",
-+      version ? "1.99.2025041609",
-       hash,
-     }:
-     buildVscodeMarketplaceExtension {
-@@ -41,71 +41,71 @@ in
-   # French
-   vscode-language-pack-fr = buildVscodeLanguagePack {
-     language = "fr";
--    hash = "sha256-QQHaNifN6ol6dnmuLZcIv74g8gbAWJgQBX4BPNx1bgM=";
-+    hash = "sha256-c4p/wVQ9GIxEkF/82ZZpRKxem7IVMK3AzCI/YfZKF4U=";
-   };
-   # Italian
-   vscode-language-pack-it = buildVscodeLanguagePack {
-     language = "it";
--    hash = "sha256-b8HVmF9Wf4jLpaHMK+9EuCayMLxAKyPRJpohBNTDk7I=";
-+    hash = "sha256-ftAYkS5WRSqc+rB901J7X8IRE+XuqtIdRiBJfEKumQ8=";
-   };
-   # German
-   vscode-language-pack-de = buildVscodeLanguagePack {
-     language = "de";
--    hash = "sha256-e7slPjnns7Y3GwmYDKjvIi7eJBkrBUG6KTnUJFoz0nk=";
-+    hash = "sha256-37pDfoFi4QPOBP9vYPw/+zOXDOluuEojI6ZSYsiwv64=";
-   };
-   # Spanish
-   vscode-language-pack-es = buildVscodeLanguagePack {
-     language = "es";
--    hash = "sha256-OtxIM70wTLkgxFN6s4myLGe2fdjVG3p13tYko0MzhUc=";
-+    hash = "sha256-IASRtQag6wuNmKtes7L6i0coLluo6ryRW4lUEgQAiz4=";
-   };
-   # Russian
-   vscode-language-pack-ru = buildVscodeLanguagePack {
-     language = "ru";
--    hash = "sha256-JLcQ2JVR7eFThgKrabQPo0Z27AigWfeHVY+lW2ZY1es=";
-+    hash = "sha256-H8UxMc1FKkfWOcITdwYrI6giD11Sk4YN2er+wnnFvBs=";
-   };
-   # Chinese (Simplified)
-   vscode-language-pack-zh-hans = buildVscodeLanguagePack {
-     language = "zh-hans";
--    hash = "sha256-oUb3nj67HBAavB6b0XLgwpbQO2aZ9HMF42Rdw53Z9B4=";
-+    hash = "sha256-3yvzcJXdTIYbBNBaiuW92UYADSUeYPm3clSpSM3k71w=";
-   };
-   # Chinese (Traditional)
-   vscode-language-pack-zh-hant = buildVscodeLanguagePack {
-     language = "zh-hant";
--    hash = "sha256-1ESY/7woVrPN/PITD2T0/Cm9zFKDyYcGy4x1/oBxZeE=";
-+    hash = "sha256-AiZYIoE2wdiRXdJVpOTnj0vFJH5UsYh8k5tf/0lNqVY=";
-   };
-   # Japanese
-   vscode-language-pack-ja = buildVscodeLanguagePack {
-     language = "ja";
--    hash = "sha256-nHeWIcipl/nztwPkUTzetO5eGTVEaEp7oW3a31c5Obo=";
-+    hash = "sha256-96bavTK4JNYk6tfDxnzujHA5V3a1/AL7PTnrNZsyiXU=";
-   };
-   # Korean
-   vscode-language-pack-ko = buildVscodeLanguagePack {
-     language = "ko";
--    hash = "sha256-R/mbXCUsVTYhRpvCUr44jbDvYWYKqBXF4kr+TRl/MeU=";
-+    hash = "sha256-NEkFv+I0TmK9wvfQ9Wc34Q0EnzrHuccQypIAVVYoofY=";
-   };
-   # Czech
-   vscode-language-pack-cs = buildVscodeLanguagePack {
-     language = "cs";
--    hash = "sha256-oVpGg7OMZ+8WrO2vGzmwF2mDwTaRGYvM1kOXEtmFvdw=";
-+    hash = "sha256-U1loNdDlYC8ahsy2xdeE/zBs/EhAo/DvoUI0rFFCA88=";
-   };
-   # Portuguese (Brazil)
-   vscode-language-pack-pt-br = buildVscodeLanguagePack {
-     language = "pt-BR";
--    hash = "sha256-cY1hGBNeTa3rul8ZtvtZW2PCLp0MZwugufdLTaI7rx0=";
-+    hash = "sha256-M02Q5HNCkT1Se+AuJXDNz3YfT9+kyuUTvosqor4bZ4k=";
-   };
-   # Turkish
-   vscode-language-pack-tr = buildVscodeLanguagePack {
-     language = "tr";
--    hash = "sha256-DzPerwuqvHk4G5/AcrXLJh0PINd5HK+TelO9C4EOdVc=";
-+    hash = "sha256-ieYvmzK+5QmcwKSXK4X+NQQfd4OCf6IAKuepYByq4b8=";
-   };
-   # Polish
-   vscode-language-pack-pl = buildVscodeLanguagePack {
-     language = "pl";
--    hash = "sha256-9UilVHsAWCZq6N6sqrGpnIEzjCBfalBL9LgCfEGFLvU=";
-+    hash = "sha256-DhhlFKICXWjC+c0POuO9upCD0DSzEJ6shkQoK/oTeM4=";
-   };
-   # Pseudo Language
-   vscode-language-pack-qps-ploc = buildVscodeLanguagePack {
-     language = "qps-ploc";
--    hash = "sha256-lYS+uje6eLUr7J7diq2Lkh3xjhPKWdU+ccwVQrOs75g=";
-+    hash = "sha256-mpKx+rluYIuKmpvJVJH6uBPTk6OHBzCIpE7KpOskuEE=";
-   };
- }
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398276
+base-commit: ae29fc75d2d3ee07f88ce1a252d76964eb1efb24

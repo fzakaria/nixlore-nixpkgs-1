@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "al3xtjames" <al3xtjames@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: reformat nix code blocks using `nixfmt-rfc-style`
-Date: Sun, 13 Apr 2025 14:53:57 +0000
-Message-ID: <397142.rc2041141759@nixpkgs.nixlore.dev>
-In-Reply-To: <397142.rc2041134005@nixpkgs.nixlore.dev>
-References: <397142@nixpkgs.nixlore.dev> <397142.rc2041134005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.opencv-python[-headless]: mark as broken on x86_64-darwin
+Date: Sun, 13 Apr 2025 18:15:52 +0000
+Message-ID: <397302.c2800061277@nixpkgs.nixlore.dev>
+In-Reply-To: <397302@nixpkgs.nixlore.dev>
+References: <397302@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142#discussion_r2041141759
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397302#issuecomment-2800061277
+X-GitHub-Login: al3xtjames
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/tests/check-nix-code-blocks.nix b/doc/tests/check-nix-code-blocks.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  }
-> +  ''
-> +    set +e
-> +
-> +    mdcr --check --config ${./mdcr-config.toml} ${./..}
-> +
-> +    if [ $? -ne 0 ]; then
-> +      echo -e "Error: mdcr command failed. Please make sure the Nix code snippets in Markdown files are correctly formatted.\n"
-
-Fixed.
+I believe this should be fixed by https://github.com/NixOS/nixpkgs/commit/12f58047cd1036b2fc4b94152de467810bd07f41.

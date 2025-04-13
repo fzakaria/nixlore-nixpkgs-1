@@ -1,15 +1,15 @@
-From: "khabdrick" <khabdrick@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] oranchelo-icon-theme: fix build
-Date: Sun, 13 Apr 2025 15:52:27 +0000
-Message-ID: <398392.c2800006358@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 15:56:05 +0000
+Message-ID: <398392.c2800007598@nixpkgs.nixlore.dev>
 In-Reply-To: <398392@nixpkgs.nixlore.dev>
 References: <398392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398392#issuecomment-2800006358
-X-GitHub-Login: khabdrick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398392#issuecomment-2800007598
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Or pr title
+Both

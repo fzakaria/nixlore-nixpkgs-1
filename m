@@ -1,23 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-bg: add FHS substitutes and upstream patch
-Date: Sun, 13 Apr 2025 10:06:44 +0000
-Message-ID: <398312.rc2041090757@nixpkgs.nixlore.dev>
-In-Reply-To: <398312.rc2041086754@nixpkgs.nixlore.dev>
-References: <398312@nixpkgs.nixlore.dev> <398312.rc2041086754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpExtensions.vld: 0.18.0-unstable-2024-08-22 -> 0.18.0
+Date: Sun, 13 Apr 2025 10:10:26 +0000
+Message-ID: <398319.closed.1744539026@nixpkgs.nixlore.dev>
+In-Reply-To: <398319@nixpkgs.nixlore.dev>
+References: <398319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398312#discussion_r2041090757
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398319
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
-> @@ -21,6 +22,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
->      hash = "sha256-4b4laUXTnAbdngLVh8/dD144m9QrGReSEjRZoNR6Iks=";
->    };
->  
-> +  patches = [
-> +  ];
-
-Oh wait nvm, I commited the empty `patches` list. I see what you mean.
+Closed without merging.

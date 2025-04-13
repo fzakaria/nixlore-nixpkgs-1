@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: allow the use of a token file
-Date: Sun, 13 Apr 2025 11:20:14 +0000
-Message-ID: <392769.c2799912066@nixpkgs.nixlore.dev>
-In-Reply-To: <392769@nixpkgs.nixlore.dev>
-References: <392769@nixpkgs.nixlore.dev>
+Subject: Re: mumble: crash on launch (missing paths/libs?)
+Date: Sun, 13 Apr 2025 18:31:23 +0000
+Message-ID: <392992.c2800067805@nixpkgs.nixlore.dev>
+In-Reply-To: <392992@nixpkgs.nixlore.dev>
+References: <392992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769#issuecomment-2799912066
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392992#issuecomment-2800067805
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not too familiar with secrets management tools. But I would think that they all need `--impure`, if you want to hide secrets from your flake repository.
+Wild. Seems the `rtkit` _was_ the issue, but it seems odd it showed up now when it did, but the unexpected time killing might explain why it looks like different parts failed to load. @eyJhb excellent detective work tracking this down—I don’t think I would have been able to.

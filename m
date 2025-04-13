@@ -1,47 +1,42 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] nixosTests.lomiri*: Optimise
-Date: Sun, 13 Apr 2025 17:59:50 +0000
-Message-ID: <398413@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] nixos/test-driver: Allow xwininfo to fail intermittently
+Date: Sun, 13 Apr 2025 17:59:51 +0000
+Message-ID: <398413.patch.66162fde0306@nixpkgs.nixlore.dev>
+In-Reply-To: <398413@nixpkgs.nixlore.dev>
+References: <398413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398413/commits/66162fde0306f6104ed45fa40662848d7c4b2f30
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Optimise these tests abit more, to cut down on test runtime. Especially relevant for aarch64-linux OfBorg CI, to get further away from the timeout limit.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/test-driver/src/test_driver/machine.py | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398413
-base-commit: 707f5c1eb6de5e0437ff8e97d6bf0f45927a7e25
+diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
+index 1b9dd1262ce6..26a9ebce5a0b 100644
+--- a/nixos/lib/test-driver/src/test_driver/machine.py
++++ b/nixos/lib/test-driver/src/test_driver/machine.py
+@@ -1230,9 +1230,17 @@ class Machine:
+             retry(check_x, timeout)
+ 
+     def get_window_names(self) -> list[str]:
+-        return self.succeed(
++        command = (
+             r"xwininfo -root -tree | sed 's/.*0x[0-9a-f]* \"\([^\"]*\)\".*/\1/; t; d'"
+-        ).splitlines()
++        )
++        output = ""
++        with self.nested(f"trying: {command}"):
++            (status, out) = self.execute(command)
++            if status != 0:
++                self.log(f"command failed (exit code {status}), output: {out}")
++            else:
++                output += out
++        return output.splitlines()
+ 
+     def wait_for_window(self, regexp: str, timeout: int = 900) -> None:
+         """

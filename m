@@ -1,47 +1,287 @@
-From: "Kritnich" <Kritnich@users.noreply.github.com>
+From: "Kritnich" <kritnich@kritni.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ism7mqtt: init at 0.0.17
-Date: Sun, 13 Apr 2025 11:22:32 +0000
-Message-ID: <398331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ism7mqtt: init at 0.0.17
+Date: Sun, 13 Apr 2025 11:22:33 +0000
+Message-ID: <398331.patch.4d2c9f9992c7@nixpkgs.nixlore.dev>
+In-Reply-To: <398331@nixpkgs.nixlore.dev>
+References: <398331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398331/commits/4d2c9f9992c7827d34835be31d1d18c13b90b27a
 X-GitHub-Login: Kritnich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR adds a new package and module for [ism7mqtt](https://github.com/zivillian/ism7mqtt), a MQTT connector for Wolf SmartSet-enabled domestic heating devices.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2505.section.md   |   2 +
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/home-automation/ism7mqtt.nix     | 113 ++++++++++++++++++
+ pkgs/by-name/is/ism7mqtt/deps.json            |  72 +++++++++++
+ pkgs/by-name/is/ism7mqtt/package.nix          |  34 ++++++
+ 5 files changed, 222 insertions(+)
+ create mode 100644 nixos/modules/services/home-automation/ism7mqtt.nix
+ create mode 100644 pkgs/by-name/is/ism7mqtt/deps.json
+ create mode 100644 pkgs/by-name/is/ism7mqtt/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398331
-base-commit: ef86c70442e5cd8f13f62ce92e2be432670386af
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 8bea08ecd164..ed10651ce870 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -72,6 +72,8 @@ Alongside many enhancements to NixOS modules and general system improvements, th
+ 
+ - [ytdl-sub](https://github.com/jmbannon/ytdl-sub), a tool that downloads media via yt-dlp and prepares it for your favorite media player, including Kodi, Jellyfin, Plex, Emby, and modern music players. Available as [services.ytdl-sub](#opt-services.ytdl-sub.instances).
+ 
++- [ism7mqtt](https://github.com/zivillian/ism7mqtt), a MQTT connector for Wolf SmartSet-enabled domestic heating devices. Available as [services.ism7mqtt](options.html#opt-services.ism7mqtt)
++
+ - [MaryTTS](https://github.com/marytts/marytts), an open-source, multilingual text-to-speech synthesis system written in pure Java. Available as [services.marytts](#opt-services.marytts.enable).
+ 
+ - [Continuwuity](https://continuwuity.org/), a federated chat server implementing the Matrix protocol, forked from Conduwuit. Available as [services.matrix-continuwuity](#opt-services.matrix-continuwuity.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 6995f3ba1ed2..32709542f6ff 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -732,6 +732,7 @@
+   ./services/home-automation/home-assistant-matter-hub.nix
+   ./services/home-automation/home-assistant.nix
+   ./services/home-automation/homebridge.nix
++  ./services/home-automation/ism7mqtt.nix
+   ./services/home-automation/matter-server.nix
+   ./services/home-automation/openthread-border-router.nix
+   ./services/home-automation/wyoming/faster-whisper.nix
+diff --git a/nixos/modules/services/home-automation/ism7mqtt.nix b/nixos/modules/services/home-automation/ism7mqtt.nix
+new file mode 100644
+index 000000000000..2d7e1ddaab56
+--- /dev/null
++++ b/nixos/modules/services/home-automation/ism7mqtt.nix
+@@ -0,0 +1,113 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++with lib;
++let
++  cfg = config.services.ism7mqtt;
++in
++{
++  options.services.ism7mqtt = {
++    enable = mkEnableOption "the ism7mqtt daemon";
++
++    package = mkPackageOption pkgs "ism7mqtt" { };
++
++    ipAddress = mkOption {
++      description = "Wolf device hostname or IP address";
++      type = types.nonEmptyStr;
++    };
++
++    passwordFile = mkOption {
++      description = "Path to file containing device password";
++      type = types.path;
++    };
++
++    parameterFile = mkOption {
++      description = "Path to parameter.json generated by `ism7config`";
++      type = types.path;
++    };
++
++    mqtt = mkOption {
++      description = "MQTT configuration";
++      type = types.submodule {
++        options = {
++          server = mkOption {
++            description = "MQTT server";
++            type = types.nonEmptyStr;
++          };
++          port = mkOption {
++            description = "MQTT server port";
++            type = types.port;
++            default = 1883;
++          };
++          user = mkOption {
++            description = "MQTT username";
++            type = types.str;
++            default = "";
++          };
++          passwordFile = mkOption {
++            description = "Path to MQTT user password";
++            type = with types; nullOr path;
++            default = null;
++          };
++          qos = mkOption {
++            description = "MQTT Quality of Service";
++            type = types.enum [
++              0
++              1
++              2
++            ];
++            default = 0;
++          };
++        };
++      };
++    };
++
++    extraFlags = mkOption {
++      description = "Extra flags to append to `ism7mqtt`. See `ism7mqtt -h` for options";
++      type = with types; listOf str;
++      default = [ ];
++    };
++  };
++
++  config = mkIf cfg.enable {
++    systemd.services."ism7mqtt" = {
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++      description = "ism7mqtt daemon";
++      environment.DOTNET_CLI_TELEMETRY_OPTOUT = "1";
++      serviceConfig = {
++        Type = "simple";
++        LoadCredential = [
++          "WOLFLINK_PASS:${cfg.passwordFile}"
++        ]
++        ++ (optional (cfg.mqtt.passwordFile != null) "MQTT_PASS:${cfg.mqtt.passwordFile}");
++        Restart = "always";
++        DynamicUser = true;
++      };
++      script = ''
++        ${cfg.package}/bin/ism7mqtt \
++                    -i ${cfg.ipAddress} \
++                    -t ${cfg.parameterFile} \
++                    -m ${cfg.mqtt.server} \
++                    -p $(cat "$CREDENTIALS_DIRECTORY/WOLFLINK_PASS") \
++                    ${optionalString (cfg.mqtt.user != null) "--mqttuser=${cfg.mqtt.user}"} \
++                    ${
++                      optionalString (
++                        cfg.mqtt.passwordFile != null
++                      ) "--mqttpass=$(cat \"$CREDENTIALS_DIRECTORY/MQTT_PASS\")"
++                    } \
++                    --mqttport=${toString cfg.mqtt.port} \
++                    --mqttqos=${toString cfg.mqtt.qos} \
++                    ${escapeShellArgs cfg.extraFlags}
++      '';
++    };
++
++    environment.systemPackages = [
++      cfg.package
++    ];
++  };
++}
+diff --git a/pkgs/by-name/is/ism7mqtt/deps.json b/pkgs/by-name/is/ism7mqtt/deps.json
+new file mode 100644
+index 000000000000..1e733b2068bd
+--- /dev/null
++++ b/pkgs/by-name/is/ism7mqtt/deps.json
+@@ -0,0 +1,72 @@
++[
++  {
++    "pname": "BouncyCastle.Cryptography",
++    "version": "2.4.0",
++    "hash": "sha256-DoDZNWtYM+0OLIclOEZ+tjcGXymGlXvdvq2ZMPmiAJA="
++  },
++  {
++    "pname": "Microsoft.Extensions.Configuration.Abstractions",
++    "version": "8.0.0",
++    "hash": "sha256-4eBpDkf7MJozTZnOwQvwcfgRKQGcNXe0K/kF+h5Rl8o="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection",
++    "version": "8.0.0",
++    "hash": "sha256-+qIDR8hRzreCHNEDtUcPfVHQdurzWPo/mqviCH78+EQ="
++  },
++  {
++    "pname": "Microsoft.Extensions.DependencyInjection.Abstractions",
++    "version": "8.0.1",
++    "hash": "sha256-lzTYLpRDAi3wW9uRrkTNJtMmaYdtGJJHdBLbUKu60PM="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging",
++    "version": "8.0.0",
++    "hash": "sha256-Meh0Z0X7KyOEG4l0RWBcuHHihcABcvCyfUXgasmQ91o="
++  },
++  {
++    "pname": "Microsoft.Extensions.Logging.Abstractions",
++    "version": "8.0.1",
++    "hash": "sha256-TYce3qvMr92JbAZ62ATBsocaH0joJzw0px0tYGZ9N0U="
++  },
++  {
++    "pname": "Microsoft.Extensions.Options",
++    "version": "8.0.0",
++    "hash": "sha256-n2m4JSegQKUTlOsKLZUUHHKMq926eJ0w9N9G+I3FoFw="
++  },
++  {
++    "pname": "Microsoft.Extensions.Primitives",
++    "version": "8.0.0",
++    "hash": "sha256-FU8qj3DR8bDdc1c+WeGZx/PCZeqqndweZM9epcpXjSo="
++  },
++  {
++    "pname": "Mono.Options",
++    "version": "6.12.0.148",
++    "hash": "sha256-YKYb5juLBDFxDNC0u1oasGRjGZToDz1HUkA6xeRMah8="
++  },
++  {
++    "pname": "MQTTnet",
++    "version": "4.3.6.1152",
++    "hash": "sha256-VQFMPAZ40y90JLeS972jXDJAnau1VNnW20tKT1ERaEA="
++  },
++  {
++    "pname": "NLog",
++    "version": "5.3.3",
++    "hash": "sha256-M6IbNKj4cUplxS7vi54m2SZe4bQdmMusDTMmsjqmZKg="
++  },
++  {
++    "pname": "NLog.Extensions.Logging",
++    "version": "5.3.12",
++    "hash": "sha256-KAqPPDIXrqM85yb1TfhqHUhBYrHug/bOlrEepV+0BEc="
++  },
++  {
++    "pname": "smartset.net",
++    "version": "4.0.7",
++    "hash": "sha256-jDzAHoK8gw5zru8/qmHbwXMMRQesdZoKKYnEZVMlNuo="
++  },
++  {
++    "pname": "System.IO.Pipelines",
++    "version": "8.0.0",
++    "hash": "sha256-LdpB1s4vQzsOODaxiKstLks57X9DTD5D6cPx8DE1wwE="
++  }
++]
+diff --git a/pkgs/by-name/is/ism7mqtt/package.nix b/pkgs/by-name/is/ism7mqtt/package.nix
+new file mode 100644
+index 000000000000..6fdf8c6dc3f4
+--- /dev/null
++++ b/pkgs/by-name/is/ism7mqtt/package.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  fetchFromGitHub,
++  buildDotnetModule,
++  dotnetCorePackages,
++}:
++
++buildDotnetModule rec {
++  pname = "ism7mqtt";
++  version = "0.0.17";
++
++  src = fetchFromGitHub {
++    owner = "zivillian";
++    repo = "ism7mqtt";
++    tag = "v${version}";
++    hash = "sha256-hswtuIJqpPCnRNHQ0Uq2NtKY06dERSmc4+nB8BKUjao=";
++  };
++
++  strictDeps = true;
++  nugetDeps = ./deps.json;
++  __structuredAttrs = true;
++
++  dotnet-sdk = dotnetCorePackages.sdk_8_0;
++  dotnet-runtime = dotnetCorePackages.runtime_8_0;
++
++  enableParallelBuilding = false;
++
++  meta = {
++    homepage = "https://github.com/zivillian/ism7mqtt";
++    description = "Get all statistics and values from your Wolf ISM7 and send them to an MQTT server without using the SmartSet cloud";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ kritnich ];
++  };
++}

@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_workout-tracker:_2.2.0_=E2=86=92_2.2.1?=
-Date: Sun, 13 Apr 2025 11:00:34 +0000
-Message-ID: <398174.c2799906015@nixpkgs.nixlore.dev>
-In-Reply-To: <398174@nixpkgs.nixlore.dev>
-References: <398174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] orion-rs: init at 0.17.10
+Date: Sun, 13 Apr 2025 11:05:11 +0000
+Message-ID: <398285.c2799907485@nixpkgs.nixlore.dev>
+In-Reply-To: <398285@nixpkgs.nixlore.dev>
+References: <398285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398174#issuecomment-2799906015
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398285#issuecomment-2799907485
+X-GitHub-Login: NyCodeGHG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I'm not sure if I'm misunderstanding something, but the project doesn't seem to have any binaries and building it results in an empty store path, so I don't really see the point of this package?

@@ -1,44 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpPackages.php-codesniffer: 3.12.0 -> 3.12.2
-Date: Sun, 13 Apr 2025 10:32:51 +0000
-Message-ID: <398323.patch.ceec6c1e5208@nixpkgs.nixlore.dev>
-In-Reply-To: <398323@nixpkgs.nixlore.dev>
-References: <398323@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-bg: add FHS substitutes and upstream patch
+Date: Sun, 13 Apr 2025 10:37:08 +0000
+Message-ID: <398312.r2762731653@nixpkgs.nixlore.dev>
+In-Reply-To: <398312@nixpkgs.nixlore.dev>
+References: <398312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398323/commits/ceec6c1e52087619a04a55d45b8e9fcfd59e5ce9
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398312#pullrequestreview-2762731653
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c86bc1d321461136d560cc42040927132c1e6edf)
----
- pkgs/development/php-packages/php-codesniffer/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/php-packages/php-codesniffer/default.nix b/pkgs/development/php-packages/php-codesniffer/default.nix
-index 3da3c55795e7..3228ccfd0dd7 100644
---- a/pkgs/development/php-packages/php-codesniffer/default.nix
-+++ b/pkgs/development/php-packages/php-codesniffer/default.nix
-@@ -6,16 +6,16 @@
- 
- php.buildComposerProject2 (finalAttrs: {
-   pname = "php-codesniffer";
--  version = "3.12.0";
-+  version = "3.12.2";
- 
-   src = fetchFromGitHub {
-     owner = "PHPCSStandards";
-     repo = "PHP_CodeSniffer";
--    tag = "${finalAttrs.version}";
--    hash = "sha256-wlI/ylBeSkeg96sDwvDV9EedSLILFqsl96yWIOFtDQo=";
-+    tag = finalAttrs.version;
-+    hash = "sha256-6bv5ejTsCAlSoCqtb7NOGVWJ9rYodAgl2zke+2x7ZaM=";
-   };
- 
--  vendorHash = "sha256-RY/GOMK+Qq36du8GLXXiwjDjKD49gNN02OugwjOvrJ4=";
-+  vendorHash = "sha256-z3DWMACau49Z46OiUw88y7aTuaFywbFquhjla90FS3E=";
- 
-   meta = {
-     changelog = "https://github.com/PHPCSStandards/PHP_CodeSniffer/releases/tag/${finalAttrs.version}";
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

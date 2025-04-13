@@ -1,49 +1,579 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiojobs: 1.3.0 -> 1.4.0
-Date: Sun, 13 Apr 2025 11:47:02 +0000
-Message-ID: <398336.patch.8362b07d26ea@nixpkgs.nixlore.dev>
-In-Reply-To: <398336@nixpkgs.nixlore.dev>
-References: <398336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cramjam: 2.9.1-unstable-2025-01-04 -> 2.10.0
+Date: Sun, 13 Apr 2025 11:49:13 +0000
+Message-ID: <398182.c2799920428@nixpkgs.nixlore.dev>
+In-Reply-To: <398182@nixpkgs.nixlore.dev>
+References: <398182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398336/commits/8362b07d26ead5f41afb9af4e5bbc102774d98f2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398182#issuecomment-2799920428
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/aiojobs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/aiojobs/default.nix b/pkgs/development/python-modules/aiojobs/default.nix
-index b2ec1b5e8dbc..181e98b63fff 100644
---- a/pkgs/development/python-modules/aiojobs/default.nix
-+++ b/pkgs/development/python-modules/aiojobs/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiojobs";
--  version = "1.3.0";
-+  version = "1.4.0";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "aio-libs";
-     repo = "aiojobs";
-     tag = "v${version}";
--    hash = "sha256-FNc71YyAjtR+hd0UOqFAy6XW0PwHSlM76C3ecPM5vsU=";
-+    hash = "sha256-MgGUmDG0b0V/k+mCeiVRnBxa+ChK3URnGv6P8QP7RzQ=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
-@@ -51,7 +51,7 @@ buildPythonPackage rec {
-   meta = {
-     description = "Jobs scheduler for managing background task (asyncio)";
-     homepage = "https://github.com/aio-libs/aiojobs";
--    changelog = "https://github.com/aio-libs/aiojobs/blob/v${version}/CHANGES.rst";
-+    changelog = "https://github.com/aio-libs/aiojobs/blob/${src.tag}/CHANGES.rst";
-     license = lib.licenses.asl20;
-     maintainers = with lib.maintainers; [ cmcdragonkai ];
-   };
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398182`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 20 packages marked as broken and skipped:
+
+- baserow
+- baserow.dist
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python313Packages.parsedmarc
+- python313Packages.parsedmarc.dist
+- python313Packages.swh-export
+- python313Packages.swh-export.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
+
+  :x: 22 packages failed to build:
+
+- python312Packages.bytewax
+- python312Packages.bytewax.dist
+- python313Packages.bytewax
+- python313Packages.bytewax.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
+
+  :white_check_mark: 226 packages built:
+
+- authentik
+- barman
+- barman.dist
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python312Packages.dvc.dist)
+- glitchtip
+- gpt-cli
+- gpt-cli.dist
+- paperless-ngx
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.celery
+- python312Packages.celery-batches
+- python312Packages.celery-batches.dist
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.celery-singleton
+- python312Packages.celery-singleton.dist
+- python312Packages.celery.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.confluent-kafka
+- python312Packages.confluent-kafka.dist
+- python312Packages.cramjam
+- python312Packages.cramjam.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python312Packages.django-celery-email
+- python312Packages.django-celery-email.dist
+- python312Packages.django-celery-results
+- python312Packages.django-celery-results.dist
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.django-google-analytics-app
+- python312Packages.django-google-analytics-app.dist
+- python312Packages.django-health-check
+- python312Packages.django-health-check.dist
+- python312Packages.django-raster
+- python312Packages.django-raster.dist
+- python312Packages.djmail
+- python312Packages.djmail.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvc-task
+- python312Packages.dvc-task.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.fastavro
+- python312Packages.fastavro.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.fastparquet
+- python312Packages.fastparquet.dist
+- python312Packages.flow-record
+- python312Packages.flow-record.dist
+- python312Packages.flower
+- python312Packages.flower.dist
+- python312Packages.flowlogs-reader
+- python312Packages.flowlogs-reader.dist
+- python312Packages.hdfs
+- python312Packages.hdfs.dist
+- python312Packages.intake
+- python312Packages.intake-parquet
+- python312Packages.intake-parquet.dist
+- python312Packages.intake.dist
+- python312Packages.kafka-python-ng
+- python312Packages.kafka-python-ng.dist
+- python312Packages.kombu
+- python312Packages.kombu.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.nameko
+- python312Packages.nameko.dist
+- python312Packages.opentelemetry-instrumentation-celery
+- python312Packages.opentelemetry-instrumentation-celery.dist
+- python312Packages.parquet
+- python312Packages.parquet.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.pytest-kafka
+- python312Packages.pytest-kafka.dist
+- python312Packages.python-snappy
+- python312Packages.python-snappy.dist
+- python312Packages.swh-export
+- python312Packages.swh-export.dist
+- python312Packages.swh-journal
+- python312Packages.swh-journal.dist
+- python312Packages.swh-scheduler
+- python312Packages.swh-scheduler.dist
+- python312Packages.swh-storage
+- python312Packages.swh-storage.dist
+- python312Packages.tenant-schemas-celery
+- python312Packages.tenant-schemas-celery.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.acquire
+- python313Packages.acquire.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.celery
+- python313Packages.celery-batches
+- python313Packages.celery-batches.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.celery-singleton
+- python313Packages.celery-singleton.dist
+- python313Packages.celery.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.cohere
+- python313Packages.cohere.dist
+- python313Packages.confluent-kafka
+- python313Packages.confluent-kafka.dist
+- python313Packages.cramjam
+- python313Packages.cramjam.dist
+- python313Packages.dask-awkward
+- python313Packages.dask-awkward.dist
+- python313Packages.dask-histogram
+- python313Packages.dask-histogram.dist
+- python313Packages.dissect
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.dissect-target
+- python313Packages.dissect-target.dist
+- python313Packages.dissect.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
+- python313Packages.django-celery-email
+- python313Packages.django-celery-email.dist
+- python313Packages.django-celery-results
+- python313Packages.django-celery-results.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.django-google-analytics-app
+- python313Packages.django-google-analytics-app.dist
+- python313Packages.django-health-check
+- python313Packages.django-health-check.dist
+- python313Packages.django-raster
+- python313Packages.django-raster.dist
+- python313Packages.djmail
+- python313Packages.djmail.dist
+- python313Packages.dvc-task
+- python313Packages.dvc-task.dist
+- python313Packages.fastavro
+- python313Packages.fastavro.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.fastparquet
+- python313Packages.fastparquet.dist
+- python313Packages.flow-record
+- python313Packages.flow-record.dist
+- python313Packages.flower
+- python313Packages.flower.dist
+- python313Packages.flowlogs-reader
+- python313Packages.flowlogs-reader.dist
+- python313Packages.hdfs
+- python313Packages.hdfs.dist
+- python313Packages.intake
+- python313Packages.intake-parquet
+- python313Packages.intake-parquet.dist
+- python313Packages.intake.dist
+- python313Packages.kafka-python-ng
+- python313Packages.kafka-python-ng.dist
+- python313Packages.kombu
+- python313Packages.kombu.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.nameko
+- python313Packages.nameko.dist
+- python313Packages.opentelemetry-instrumentation-celery
+- python313Packages.opentelemetry-instrumentation-celery.dist
+- python313Packages.parquet
+- python313Packages.parquet.dist
+- python313Packages.pins
+- python313Packages.pins.dist
+- python313Packages.pytest-kafka
+- python313Packages.pytest-kafka.dist
+- python313Packages.python-snappy
+- python313Packages.python-snappy.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
+- python313Packages.tenant-schemas-celery
+- python313Packages.tenant-schemas-celery.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- swh
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 24 packages marked as broken and skipped:
+
+- baserow
+- baserow.dist
+- froide
+- froide-govplan
+- froide-govplan.dist
+- froide.dist
+- python312Packages.bytewax
+- python312Packages.bytewax.dist
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.froide
+- python312Packages.froide.dist
+- python312Packages.parsedmarc
+- python312Packages.parsedmarc.dist
+- python313Packages.bytewax
+- python313Packages.bytewax.dist
+- python313Packages.parsedmarc
+- python313Packages.parsedmarc.dist
+- python313Packages.swh-export
+- python313Packages.swh-export.dist
+- python313Packages.swh-scheduler
+- python313Packages.swh-scheduler.dist
+- python313Packages.swh-storage
+- python313Packages.swh-storage.dist
+
+  :x: 18 packages failed to build:
+
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist
+
+  :white_check_mark: 226 packages built:
+
+- authentik
+- barman
+- barman.dist
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python312Packages.dvc.dist)
+- glitchtip
+- gpt-cli
+- gpt-cli.dist
+- paperless-ngx
+- parsedmarc
+- parsedmarc.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
+- python312Packages.celery
+- python312Packages.celery-batches
+- python312Packages.celery-batches.dist
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.celery-singleton
+- python312Packages.celery-singleton.dist
+- python312Packages.celery.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.cohere
+- python312Packages.cohere.dist
+- python312Packages.confluent-kafka
+- python312Packages.confluent-kafka.dist
+- python312Packages.cramjam
+- python312Packages.cramjam.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.dask-histogram
+- python312Packages.dask-histogram.dist
+- python312Packages.dissect-cobaltstrike
+- python312Packages.dissect-cobaltstrike.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python312Packages.django-celery-email
+- python312Packages.django-celery-email.dist
+- python312Packages.django-celery-results
+- python312Packages.django-celery-results.dist
+- python312Packages.django-filingcabinet
+- python312Packages.django-filingcabinet.dist
+- python312Packages.django-google-analytics-app
+- python312Packages.django-google-analytics-app.dist
+- python312Packages.django-health-check
+- python312Packages.django-health-check.dist
+- python312Packages.django-raster
+- python312Packages.django-raster.dist
+- python312Packages.djmail
+- python312Packages.djmail.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvc-task
+- python312Packages.dvc-task.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.fastavro
+- python312Packages.fastavro.dist
+- python312Packages.fastjet
+- python312Packages.fastjet.dist
+- python312Packages.fastparquet
+- python312Packages.fastparquet.dist
+- python312Packages.flow-record
+- python312Packages.flow-record.dist
+- python312Packages.flower
+- python312Packages.flower.dist
+- python312Packages.flowlogs-reader
+- python312Packages.flowlogs-reader.dist
+- python312Packages.hdfs
+- python312Packages.hdfs.dist
+- python312Packages.intake
+- python312Packages.intake-parquet
+- python312Packages.intake-parquet.dist
+- python312Packages.intake.dist
+- python312Packages.kafka-python-ng
+- python312Packages.kafka-python-ng.dist
+- python312Packages.kombu
+- python312Packages.kombu.dist
+- python312Packages.lida
+- python312Packages.lida.dist
+- python312Packages.llmx
+- python312Packages.llmx.dist
+- python312Packages.mmcv
+- python312Packages.mmcv.dist
+- python312Packages.mmengine
+- python312Packages.mmengine.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.nameko
+- python312Packages.nameko.dist
+- python312Packages.opentelemetry-instrumentation-celery
+- python312Packages.opentelemetry-instrumentation-celery.dist
+- python312Packages.parquet
+- python312Packages.parquet.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python312Packages.pyiceberg
+- python312Packages.pyiceberg.dist
+- python312Packages.pytest-kafka
+- python312Packages.pytest-kafka.dist
+- python312Packages.python-snappy
+- python312Packages.python-snappy.dist
+- python312Packages.swh-export
+- python312Packages.swh-export.dist
+- python312Packages.swh-journal
+- python312Packages.swh-journal.dist
+- python312Packages.swh-scheduler
+- python312Packages.swh-scheduler.dist
+- python312Packages.swh-storage
+- python312Packages.swh-storage.dist
+- python312Packages.tenant-schemas-celery
+- python312Packages.tenant-schemas-celery.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- python313Packages.acquire
+- python313Packages.acquire.dist
+- python313Packages.apache-beam
+- python313Packages.apache-beam.dist
+- python313Packages.celery
+- python313Packages.celery-batches
+- python313Packages.celery-batches.dist
+- python313Packages.celery-redbeat
+- python313Packages.celery-redbeat.dist
+- python313Packages.celery-singleton
+- python313Packages.celery-singleton.dist
+- python313Packages.celery.dist
+- python313Packages.coffea
+- python313Packages.coffea.dist
+- python313Packages.cohere
+- python313Packages.cohere.dist
+- python313Packages.confluent-kafka
+- python313Packages.confluent-kafka.dist
+- python313Packages.cramjam
+- python313Packages.cramjam.dist
+- python313Packages.dask-awkward
+- python313Packages.dask-awkward.dist
+- python313Packages.dask-histogram
+- python313Packages.dask-histogram.dist
+- python313Packages.dissect
+- python313Packages.dissect-cobaltstrike
+- python313Packages.dissect-cobaltstrike.dist
+- python313Packages.dissect-target
+- python313Packages.dissect-target.dist
+- python313Packages.dissect.dist
+- python313Packages.django-celery-beat
+- python313Packages.django-celery-beat.dist
+- python313Packages.django-celery-email
+- python313Packages.django-celery-email.dist
+- python313Packages.django-celery-results
+- python313Packages.django-celery-results.dist
+- python313Packages.django-filingcabinet
+- python313Packages.django-filingcabinet.dist
+- python313Packages.django-google-analytics-app
+- python313Packages.django-google-analytics-app.dist
+- python313Packages.django-health-check
+- python313Packages.django-health-check.dist
+- python313Packages.django-raster
+- python313Packages.django-raster.dist
+- python313Packages.djmail
+- python313Packages.djmail.dist
+- python313Packages.dvc-task
+- python313Packages.dvc-task.dist
+- python313Packages.fastavro
+- python313Packages.fastavro.dist
+- python313Packages.fastjet
+- python313Packages.fastjet.dist
+- python313Packages.fastparquet
+- python313Packages.fastparquet.dist
+- python313Packages.flow-record
+- python313Packages.flow-record.dist
+- python313Packages.flower
+- python313Packages.flower.dist
+- python313Packages.flowlogs-reader
+- python313Packages.flowlogs-reader.dist
+- python313Packages.hdfs
+- python313Packages.hdfs.dist
+- python313Packages.intake
+- python313Packages.intake-parquet
+- python313Packages.intake-parquet.dist
+- python313Packages.intake.dist
+- python313Packages.kafka-python-ng
+- python313Packages.kafka-python-ng.dist
+- python313Packages.kombu
+- python313Packages.kombu.dist
+- python313Packages.lida
+- python313Packages.lida.dist
+- python313Packages.llmx
+- python313Packages.llmx.dist
+- python313Packages.mplhep
+- python313Packages.mplhep.dist
+- python313Packages.nameko
+- python313Packages.nameko.dist
+- python313Packages.opentelemetry-instrumentation-celery
+- python313Packages.opentelemetry-instrumentation-celery.dist
+- python313Packages.parquet
+- python313Packages.parquet.dist
+- python313Packages.pins
+- python313Packages.pins.dist
+- python313Packages.pytest-kafka
+- python313Packages.pytest-kafka.dist
+- python313Packages.python-snappy
+- python313Packages.python-snappy.dist
+- python313Packages.swh-journal
+- python313Packages.swh-journal.dist
+- python313Packages.tenant-schemas-celery
+- python313Packages.tenant-schemas-celery.dist
+- python313Packages.uproot
+- python313Packages.uproot.dist
+- python313Packages.vector
+- python313Packages.vector.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- swh
+- weblate
+- weblate.dist
+- weblate.static

@@ -1,146 +1,102 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] xorg-docs: refactor, move to pkgs/by-name and rename from xorg.xorgdocs
-Date: Sun, 13 Apr 2025 15:04:40 +0000
-Message-ID: <398391.patch.7e7e5721a62a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] xorg-sgml-doctools: refactor, move to pkgs/by-name and rename from xorg.xorgsgmldoctools
+Date: Sun, 13 Apr 2025 15:04:41 +0000
+Message-ID: <398391.patch.ba5254abef6a@nixpkgs.nixlore.dev>
 In-Reply-To: <398391@nixpkgs.nixlore.dev>
 References: <398391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398391/commits/7e7e5721a62a54c5e913f2c0645cc11b7236033c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398391/commits/ba5254abef6a730e98742395fd10729506186c17
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix                              | 11 ++++
- pkgs/by-name/xo/xorg-docs/package.nix         | 65 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 33 +---------
+ .../by-name/xo/xorg-sgml-doctools/package.nix | 45 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 33 +-------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           |  6 --
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 6 files changed, 80 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/by-name/xo/xorg-docs/package.nix
+ 4 files changed, 49 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/by-name/xo/xorg-sgml-doctools/package.nix
 
-diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 2aa16bc0f305..b295ba15e0f8 100644
---- a/lib/licenses.nix
-+++ b/lib/licenses.nix
-@@ -232,6 +232,17 @@ lib.mapAttrs mkLicense (
-       fullName = "Lawrence Berkeley National Labs BSD variant license";
-     };
- 
-+    bsd3TheodoreTso = {
-+      fullName = "BSD 3 Clause Theodore Tso Variant";
-+      # TODO: if the license gets accepted to spdx then
-+      #   add spdxId
-+      # else
-+      #   remove license
-+      #   && replace all references with bsd3
-+      # https://tools.spdx.org/app/license_requests/442/
-+      # https://github.com/spdx/license-list-XML/issues/2702
-+    };
-+
-     bsdAxisNoDisclaimerUnmodified = {
-       fullName = "BSD-Axis without Warranty Disclaimer with Unmodified requirement";
-       url = "https://scancode-licensedb.aboutcode.org/bsd-no-disclaimer-unmodified.html";
-diff --git a/pkgs/by-name/xo/xorg-docs/package.nix b/pkgs/by-name/xo/xorg-docs/package.nix
+diff --git a/pkgs/by-name/xo/xorg-sgml-doctools/package.nix b/pkgs/by-name/xo/xorg-sgml-doctools/package.nix
 new file mode 100644
-index 000000000000..8858cb6857cf
+index 000000000000..4a1798bfed0a
 --- /dev/null
-+++ b/pkgs/by-name/xo/xorg-docs/package.nix
-@@ -0,0 +1,65 @@
++++ b/pkgs/by-name/xo/xorg-sgml-doctools/package.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
 +  writeScript,
++  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xorg-docs";
-+  version = "1.7.3";
++  pname = "xorg-sgml-doctools";
++  version = "1.12.1";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/doc/xorg-docs-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-KKLy7rXZ/1i4WWH/Pte6qvH/oTLiqB+LK7l8tJm83e8=";
++    url = "mirror://xorg/individual/doc/xorg-sgml-doctools-${finalAttrs.version}.tar.xz";
++    hash = "sha256-Cl1UwHBrTonVrNTUVds3RatK0mvmJ8zgFbkK1AO1bW8=";
 +  };
 +
 +  strictDeps = true;
 +
 +  nativeBuildInputs = [ pkg-config ];
 +
-+  # This makes the man pages discoverable by the default man,
-+  # since it looks for packages in $PATH
-+  postInstall = "mkdir $out/bin";
-+
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
 +      version="$(list-directory-versions --pname ${finalAttrs.pname} \
-+        --url https://xorg.freedesktop.org/releases/individual/doc/ \
++        --url https://xorg.freedesktop.org/releases/individual/doc \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
 +    '';
++    tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 +  };
 +
 +  meta = {
-+    description = "Documentation for the X Window System";
-+    homepage = "https://gitlab.freedesktop.org/xorg/doc/xorg-docs";
++    description = "SGML entities and XML/CSS stylesheets used in X.Org docs";
++    homepage = "https://gitlab.freedesktop.org/xorg/doc/xorg-sgml-doctools";
 +    license = with lib.licenses; [
-+      # The project does not provide a top-level license or copying file, so I scoured the whole
-+      # codebase (which is quite small, fortunately) to find all licenses.
-+      # There is a licensing file at general/Licenses.xml.
 +      mit
-+      icu
-+      x11
 +      hpndSellVariant
-+      hpnd
-+      bsd3
-+      bsdOriginalUC
-+      bsd3TheodoreTso
-+      bsd2
-+      isc
-+      sgi-b-20
-+      # Luxi fonts license is listed in general/Licenses.xml.
-+      # However, since there is no font is in the repo, this license is not added here.
-+      # There is a high chance that some of the other licenses are not used in xorg-docs either
-+      # but there is no way to find out.
-+
-+      # repo contains the X logo, which was converted from Xmu/DrawLogo.c, licensed under:
-+      mitOpenGroup
 +    ];
 +    maintainers = [ ];
++    pkgConfigModules = [ "xorg-sgml-doctools" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index f84a158a2c6f..0fc648329edf 100644
+index 0fc648329edf..eabcb2bdb72a 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -15,6 +15,7 @@
-   xcb-proto,
+@@ -16,6 +16,7 @@
    xkeyboard-config,
    xorg-cf-files,
-+  xorg-docs,
+   xorg-docs,
++  xorg-sgml-doctools,
  }:
  
  self: with self; {
-@@ -35,6 +36,7 @@ self: with self; {
-   xcbproto = xcb-proto;
+@@ -37,6 +38,7 @@ self: with self; {
    xkeyboardconfig = xkeyboard-config;
    xorgcffiles = xorg-cf-files;
-+  xorgdocs = xorg-docs;
+   xorgdocs = xorg-docs;
++  xorgsgmldoctools = xorg-sgml-doctools;
  
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
    appres = callPackage (
-@@ -7607,37 +7609,6 @@ self: with self; {
+@@ -7743,37 +7745,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xorgdocs = callPackage (
+-  xorgsgmldoctools = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -148,12 +104,12 @@ index f84a158a2c6f..0fc648329edf 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xorg-docs";
--      version = "1.7.3";
+-      pname = "xorg-sgml-doctools";
+-      version = "1.12.1";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/doc/xorg-docs-1.7.3.tar.xz";
--        sha256 = "1vyxpjcv8z5r5f5iza726ahzzwdapbbkxzv1b6w5izyrnppg58i8";
+-        url = "mirror://xorg/individual/doc/xorg-sgml-doctools-1.12.1.tar.xz";
+-        sha256 = "0vvdnl1x82mr2phcq9z6dg94mas56zdmbm6lmkaqjkkbf3058p8a";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -164,61 +120,44 @@ index f84a158a2c6f..0fc648329edf 100644
 -      buildInputs = [ ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ ];
+-        pkgConfigModules = [ "xorg-sgml-doctools" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xorgproto = callPackage (
+   xpr = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index ae5b6b23e9ce..74b1428b3e1e 100755
+index 74b1428b3e1e..9ccbaa7c4f84 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -279,6 +279,7 @@ print OUT <<EOF;
-   xcb-proto,
+@@ -280,6 +280,7 @@ print OUT <<EOF;
    xkeyboard-config,
    xorg-cf-files,
-+  xorg-docs,
+   xorg-docs,
++  xorg-sgml-doctools,
  }:
  
  self: with self; {
-@@ -299,6 +300,7 @@ self: with self; {
-   xcbproto = xcb-proto;
+@@ -301,6 +302,7 @@ self: with self; {
    xkeyboardconfig = xkeyboard-config;
    xorgcffiles = xorg-cf-files;
-+  xorgdocs = xorg-docs;
+   xorgdocs = xorg-docs;
++  xorgsgmldoctools = xorg-sgml-doctools;
  
  EOF
  
-diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 5cf12ec42847..7d1a21ad6026 100644
---- a/pkgs/servers/x11/xorg/overrides.nix
-+++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -1414,12 +1414,6 @@ self: super:
-   xmodmap = addMainProgram super.xmodmap { };
-   xmore = addMainProgram super.xmore { };
- 
--  xorgdocs = super.xorgdocs.overrideAttrs (attrs: {
--    # This makes the man pages discoverable by the default man,
--    # since it looks for packages in $PATH
--    postInstall = "mkdir $out/bin";
--  });
--
-   xpr = addMainProgram super.xpr { };
-   xprop = addMainProgram super.xprop { };
- 
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index b8d2a2e2fc82..d29d6b6066de 100644
+index d29d6b6066de..3e075168bfb7 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
 @@ -70,7 +70,6 @@ mirror://xorg/individual/app/xwd-1.0.9.tar.xz
  mirror://xorg/individual/app/xwininfo-1.1.6.tar.xz
  mirror://xorg/individual/app/xwud-1.0.7.tar.xz
  mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
--mirror://xorg/individual/doc/xorg-docs-1.7.3.tar.xz
- mirror://xorg/individual/doc/xorg-sgml-doctools-1.12.1.tar.xz
+-mirror://xorg/individual/doc/xorg-sgml-doctools-1.12.1.tar.xz
  mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz
  mirror://xorg/individual/driver/xf86-input-joystick-1.6.4.tar.xz
+ mirror://xorg/individual/driver/xf86-input-keyboard-2.0.0.tar.xz

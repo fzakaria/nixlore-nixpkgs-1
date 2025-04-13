@@ -1,15 +1,15 @@
-From: "shift" <shift@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] go-dnscollector: 1.5.0 -> 1.6.0
-Date: Sun, 13 Apr 2025 13:36:30 +0000
-Message-ID: <397797.c2799956613@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 13:36:37 +0000
+Message-ID: <397797.merged.1744551397@nixpkgs.nixlore.dev>
 In-Reply-To: <397797@nixpkgs.nixlore.dev>
 References: <397797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397797#issuecomment-2799956613
-X-GitHub-Login: shift
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397797
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as 5c57009e62b765d5ee3352e1686d367f5b573668.

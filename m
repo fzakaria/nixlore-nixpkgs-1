@@ -1,45 +1,48 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yaziPlugins.yatline-catppuccin: init at 0-unstable-2025-03-05
-Date: Sun, 13 Apr 2025 02:55:27 +0000
-Message-ID: <398266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yaziPlugins.yatline-catppuccin: init at 0-unstable-2025-03-05
+Date: Sun, 13 Apr 2025 02:55:28 +0000
+Message-ID: <398266.patch.67afa4df8638@nixpkgs.nixlore.dev>
+In-Reply-To: <398266@nixpkgs.nixlore.dev>
+References: <398266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398266/commits/67afa4df8638e1132df02d8c516bdd993edde0c1
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../plugins/yatline-catppuccin/default.nix    | 23 +++++++++++++++++++
+ 1 file changed, 23 insertions(+)
+ create mode 100644 pkgs/by-name/ya/yazi/plugins/yatline-catppuccin/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398266
-base-commit: e528b296de8491656a3c5e4fd315e95af10e2126
+diff --git a/pkgs/by-name/ya/yazi/plugins/yatline-catppuccin/default.nix b/pkgs/by-name/ya/yazi/plugins/yatline-catppuccin/default.nix
+new file mode 100644
+index 000000000000..e1de72b64bf7
+--- /dev/null
++++ b/pkgs/by-name/ya/yazi/plugins/yatline-catppuccin/default.nix
+@@ -0,0 +1,23 @@
++{
++  lib,
++  fetchFromGitHub,
++  mkYaziPlugin,
++}:
++mkYaziPlugin {
++  pname = "yatline-catppuccin.yazi";
++  version = "0-unstable-2025-03-05";
++
++  src = fetchFromGitHub {
++    owner = "imsi32";
++    repo = "yatline-catppuccin.yazi";
++    rev = "8cc4773ecab8ee8995485d53897e1c46991a7fea";
++    hash = "sha256-Wz53zjwFyflnxCIMjAv+nzcgDriJwVYBX81pFXJUzc4=";
++  };
++
++  meta = {
++    description = "Soothing pastel theme for Yatline";
++    homepage = "https://github.com/imsi32/yatline-catppuccin.yazi";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ khaneliman ];
++  };
++}

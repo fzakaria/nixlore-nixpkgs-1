@@ -1,31 +1,15 @@
-From: "Isaac Kabel" <me@igk.nz>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Update prisma,prima-engines version in release notes
-Date: Sun, 13 Apr 2025 03:18:22 +0000
-Message-ID: <398270.patch.e0191a1b090d@nixpkgs.nixlore.dev>
-In-Reply-To: <398270@nixpkgs.nixlore.dev>
-References: <398270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yaziPlugins.yatline-catppuccin: init at 0-unstable-2025-03-05
+Date: Sun, 13 Apr 2025 03:19:29 +0000
+Message-ID: <398266.merged.1744514369@nixpkgs.nixlore.dev>
+In-Reply-To: <398266@nixpkgs.nixlore.dev>
+References: <398266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398270/commits/e0191a1b090d0b03a4a2be78825faffd3d241326
-X-GitHub-Login: ik-nz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398266
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2505.section.md | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
-index 213b0c0b346a..847c254fcff3 100644
---- a/doc/release-notes/rl-2505.section.md
-+++ b/doc/release-notes/rl-2505.section.md
-@@ -298,7 +298,7 @@
-   add `vimPlugins.notmuch-vim` to your (Neo)vim configuration if you want the
-   vim plugin.
- 
--- `prisma` and `prisma-engines` have been updated to version 6.3.0, which
-+- `prisma` and `prisma-engines` have been updated to version 6.5.0, which
-   introduces several breaking changes. See the
-   [Prisma ORM upgrade guide](https://www.prisma.io/docs/orm/more/upgrade-guides/upgrading-versions/upgrading-to-prisma-6)
-   for more information.
+Merged into master as ae29fc75d2d3ee07f88ce1a252d76964eb1efb24.

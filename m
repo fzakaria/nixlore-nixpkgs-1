@@ -1,42 +1,39 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] octave-kernel.sizedLogo: fix and enable strictDeps
-Date: Sun, 13 Apr 2025 13:45:05 +0000
-Message-ID: <398368@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] octave-kernel.sizedLogo: fix and enable strictDeps
+Date: Sun, 13 Apr 2025 13:45:06 +0000
+Message-ID: <398368.patch.16d232ef30bc@nixpkgs.nixlore.dev>
+In-Reply-To: <398368@nixpkgs.nixlore.dev>
+References: <398368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398368/commits/16d232ef30bcc345e42be3a3211ba8d7530a7e29
 X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes regular strictDeps build, ref. #178468
-
-Also replace deprecated `convert` usage
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/398368
-base-commit: 69c6ec4d82ee04237128ea0044e7171a1481c7a8
+ pkgs/applications/editors/jupyter-kernels/octave/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/jupyter-kernels/octave/default.nix b/pkgs/applications/editors/jupyter-kernels/octave/default.nix
+index 158fc967056b..74ea3d9b60f5 100644
+--- a/pkgs/applications/editors/jupyter-kernels/octave/default.nix
++++ b/pkgs/applications/editors/jupyter-kernels/octave/default.nix
+@@ -51,13 +51,14 @@ rec {
+ 
+       src = octave.src;
+ 
+-      buildInputs = [ imagemagick ];
++      nativeBuildInputs = [ imagemagick ];
++      strictDeps = true;
+ 
+       dontConfigure = true;
+       dontInstall = true;
+ 
+       buildPhase = ''
+-        convert ./libgui/src/icons/octave/128x128/logo.png -resize ${size}x${size} $out
++        magick ./libgui/src/icons/octave/128x128/logo.png -resize ${size}x${size} $out
+       '';
+     };
+ 

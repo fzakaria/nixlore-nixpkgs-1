@@ -1,15 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anubis: 1.15.2 -> 1.16.0
-Date: Sun, 13 Apr 2025 17:37:01 +0000
-Message-ID: <397605.merged.1744565821@nixpkgs.nixlore.dev>
-In-Reply-To: <397605@nixpkgs.nixlore.dev>
-References: <397605@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: composeAndroidPackages "The version xx is missing in paclage addons"
+Date: Sun, 13 Apr 2025 17:52:04 +0000
+Message-ID: <397610.closed.1744566724@nixpkgs.nixlore.dev>
+In-Reply-To: <397610@nixpkgs.nixlore.dev>
+References: <397610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397605
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397610
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e049c438a985eca2c9e2c6bf35fd6e3ea8b655ac.
+Closed.

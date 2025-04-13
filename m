@@ -1,15 +1,34 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/48] stdenv/darwin: disable gnugrep tests in early bootstrap (#398414)
-Date: Sun, 13 Apr 2025 18:28:27 +0000
-Message-ID: <398415.patch.c2835b5530bd@nixpkgs.nixlore.dev>
-In-Reply-To: <398415@nixpkgs.nixlore.dev>
-References: <398415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitget: init at 0.0.2
+Date: Sun, 13 Apr 2025 18:32:28 +0000
+Message-ID: <398168.rc2041182703@nixpkgs.nixlore.dev>
+In-Reply-To: <398168.patch.65405354df65@nixpkgs.nixlore.dev>
+References: <398168@nixpkgs.nixlore.dev> <398168.patch.65405354df65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398415/commits/c2835b5530bdfd8ab1af8c56da98f2b8b37278d4
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398168#discussion_r2041182703
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c2835b5530bdfd8ab1af8c56da98f2b8b37278d4 is a merge and has no patch of its own.]
+> diff --git a/pkgs/by-name/ki/kitget/package.nix b/pkgs/by-name/ki/kitget/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +
+> +  # the project does not implement rust unit testing
+> +  doCheck = false;
+> +  cargoHash = "sha256-RT2sl5p3d4FixtkpuUDLeMmFLN7kceoR3GCD5DW91mY=";
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ openssl ];
+> +
+
+```suggestion
+
+  doInstallCheck = true;
+  nativeInstallCheck = [ versionCheckHook ];
+
+  passthru.updateScript = nix-update-script { };
+
+```

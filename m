@@ -1,20 +1,23 @@
-From: "taku0" <taku0@users.noreply.github.com>
+From: "DaniD3v" <DaniD3v@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: `extraPolicies` doesn't work on firefox-devedition-bin
-Date: Sun, 13 Apr 2025 06:48:59 +0000
-Message-ID: <265779.c2799811658@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 15:09:14 +0000
+Message-ID: <265779.c2799990122@nixpkgs.nixlore.dev>
 In-Reply-To: <265779@nixpkgs.nixlore.dev>
 References: <265779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265779#issuecomment-2799811658
-X-GitHub-Login: taku0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/265779#issuecomment-2799990122
+X-GitHub-Login: DaniD3v
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Both `firefox-bin` and `firefox-devedition-bin` set `libName` to `"firefox-bin-${version}"`:
-https://github.com/NixOS/nixpkgs/blob/10189aca67b6595de22c3b48f4fba3517694a353/pkgs/applications/networking/browsers/firefox-bin/default.nix#L111
+Sorry for the wrong information I found it really odd that the path for the dev-edition is different from the normal Firefox so I immediately jumped to conclusions.
 
-So, if `extraPolicies` works for `firefox-bin` but not `firefox-devedition-bin`, setting `libName` to `firefox` would be a wrong direction, though I'm not sure what is the right way.
+I ran a `strace` and apperently firefox tries searching for the `policies.json` file in the unwrapped directory instead of the wrapped one. 
 
-By the way, `firefox-devedition-bin` is defined here: https://github.com/NixOS/nixpkgs/blob/10189aca67b6595de22c3b48f4fba3517694a353/pkgs/top-level/all-packages.nix#L14449-L14458
+```
+openat(AT_FDCWD, "/nix/store/3flprhc4gv9w692dsg9i87g5203r2kg9-firefox-developer-edition-bin-unwrapped-133.0b1/lib/firefox-bin-133.0b1/distribution/policies.json", O_RDONLY) = 39
+```
+
+Do you have any idea why that could be the case?

@@ -1,12 +1,12 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rose-pine-kvantum: init at unstable-2025-03-26
-Date: Sun, 13 Apr 2025 05:21:13 +0000
-Message-ID: <398265.rc2040928218@nixpkgs.nixlore.dev>
-In-Reply-To: <398265.patch.faf2530eb262@nixpkgs.nixlore.dev>
-References: <398265@nixpkgs.nixlore.dev> <398265.patch.faf2530eb262@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 05:21:34 +0000
+Message-ID: <398265.rc2040928252@nixpkgs.nixlore.dev>
+In-Reply-To: <398265.rc2040928218@nixpkgs.nixlore.dev>
+References: <398265@nixpkgs.nixlore.dev> <398265.rc2040928218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398265#discussion_r2040928218
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398265#discussion_r2040928252
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +  pname = "rose-pine-kvantum";
 > +  version = "unstable-2025-03-26";
 
-```suggestion
-  version = "0-unstable-2025-03-26";
-```
+If upstream doesn't have a tag, we use 0 as the starting version.

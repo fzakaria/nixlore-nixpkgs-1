@@ -1,27 +1,17 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "famfo" <famfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: reformat nix code blocks using `nixfmt-rfc-style`
-Date: Sun, 13 Apr 2025 14:13:06 +0000
-Message-ID: <397142.rc2041134005@nixpkgs.nixlore.dev>
-In-Reply-To: <397142.patch.71cf4bb1c9e9@nixpkgs.nixlore.dev>
-References: <397142@nixpkgs.nixlore.dev> <397142.patch.71cf4bb1c9e9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] carapace-bridge: 1.2.5 -> 1.2.7
+Date: Sun, 13 Apr 2025 14:13:28 +0000
+Message-ID: <397433.r2762769390@nixpkgs.nixlore.dev>
+In-Reply-To: <397433@nixpkgs.nixlore.dev>
+References: <397433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142#discussion_r2041134005
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397433#pullrequestreview-2762769390
+X-GitHub-Login: famfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/tests/check-nix-code-blocks.nix b/doc/tests/check-nix-code-blocks.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  }
-> +  ''
-> +    set +e
-> +
-> +    mdcr --check --config ${./mdcr-config.toml} ${./..}
-> +
-> +    if [ $? -ne 0 ]; then
-> +      echo -e "Error: mdcr command failed. Please make sure the Nix code snippets in Markdown files are correctly formatted.\n"
+Approved.
 
-Why `echo -e` and not `cat << EOF`? It's kinda hard to read and edit that way.
+Reviewed-by: famfo <famfo@users.noreply.github.com>

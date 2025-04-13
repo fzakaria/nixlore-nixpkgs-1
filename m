@@ -1,42 +1,15 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] prismlauncher: 9.3 -> 9.4
-Date: Sun, 13 Apr 2025 11:52:58 +0000
-Message-ID: <398337.patch.5fa7fe9dec25@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] prismlauncher: 9.2 -> 9.4
+Date: Sun, 13 Apr 2025 11:57:07 +0000
+Message-ID: <398337.c2799922758@nixpkgs.nixlore.dev>
 In-Reply-To: <398337@nixpkgs.nixlore.dev>
 References: <398337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398337/commits/5fa7fe9dec25685a057c938b7b302f25f9212a62
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398337#issuecomment-2799922758
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/PrismLauncher/PrismLauncher/compare/refs/tags/9.3...9.4
-
-Changelog: https://github.com/PrismLauncher/PrismLauncher/releases/tag/9.4
-(cherry picked from commit 7f0c5811617ea712cef21b23dcfa3859f742020e)
----
- pkgs/by-name/pr/prismlauncher-unwrapped/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-index 1fadc169b8c7..cd2afa2eeaa4 100644
---- a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-+++ b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
-@@ -35,13 +35,13 @@ assert lib.assertMsg (
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "prismlauncher-unwrapped";
--  version = "9.3";
-+  version = "9.4";
- 
-   src = fetchFromGitHub {
-     owner = "PrismLauncher";
-     repo = "PrismLauncher";
-     tag = finalAttrs.version;
--    hash = "sha256-jG/w114iYkkBz0NCe7iBJlgR4usVm83cI+ZqxOLUCWA=";
-+    hash = "sha256-q8ln54nepwbJhC212vGODaafsbOCtdXar7F2NacKWO4=";
-   };
- 
-   postUnpack = ''
+Seems like the MangoHud backport was never brought to 24.11. I think we can disregard the failing backport check here.

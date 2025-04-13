@@ -1,110 +1,67 @@
 From: "c3n21" <nonno.felice69uwu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] feat(nixos/verdaccio): restart service when settings is changed
-Date: Sun, 13 Apr 2025 20:36:18 +0000
-Message-ID: <398441.patch.002548e5c149@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] feat(nixos/verdaccio): map `listen` in settings to sockets
+Date: Sun, 13 Apr 2025 20:36:19 +0000
+Message-ID: <398441.patch.22185756fdbd@nixpkgs.nixlore.dev>
 In-Reply-To: <398441@nixpkgs.nixlore.dev>
 References: <398441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398441/commits/002548e5c149d7e929baa9eaf380a63579776f6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398441/commits/22185756fdbd6e7174bc4f7a8b1c9ddd2ebd8e2d
 X-GitHub-Login: c3n21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/web-apps/verdaccio.nix | 85 +++++++++++++++++++
- 1 file changed, 85 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/verdaccio.nix
+ nixos/modules/services/web-apps/verdaccio.nix | 30 +++++++++++++++++--
+ 1 file changed, 27 insertions(+), 3 deletions(-)
 
 diff --git a/nixos/modules/services/web-apps/verdaccio.nix b/nixos/modules/services/web-apps/verdaccio.nix
-new file mode 100644
-index 000000000000..33260833bcc3
---- /dev/null
+index 33260833bcc3..e4c493114918 100644
+--- a/nixos/modules/services/web-apps/verdaccio.nix
 +++ b/nixos/modules/services/web-apps/verdaccio.nix
-@@ -0,0 +1,85 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
-+
-+with lib;
-+
-+let
-+  cfg = config.services.verdaccio;
-+  format = pkgs.formats.yaml { };
+@@ -8,17 +8,41 @@
+ with lib;
+ 
+ let
 +  configFileName = "config.yaml";
-+  configFile = format.generate configFileName cfg.settings;
-+in
-+{
-+  options.services.verdaccio = {
-+    enable = mkEnableOption "Verdaccio npm registry";
+   cfg = config.services.verdaccio;
+   format = pkgs.formats.yaml { };
+-  configFileName = "config.yaml";
+-  configFile = format.generate configFileName cfg.settings;
 +
-+    settings = mkOption {
-+      type = types.attrs;
-+      default = { };
-+      description = ''
-+        Verdaccio configuration options as a Nix attribute set.
-+        These will be rendered to YAML and used as the Verdaccio configuration.
++  mapToSocketsList = lib.pipe lib.attrsets.mapAttrsToList [
++    (host: ports: map (port: "${host}:${toString port}") ports)
++  ];
 +
-+        Check here https://verdaccio.org/docs/configuration for all available
-+        configuration options.
-+      '';
-+    };
++  listen = lib.pipe cfg.settings.listen [
++    mapToSocketsList
++    lib.lists.concatLists
++  ];
 +
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.nodePackages.verdaccio;
-+      description = "The Verdaccio package to use.";
-+    };
-+
-+    user = mkOption {
-+      type = types.str;
-+      default = "verdaccio";
-+      description = "User under which Verdaccio runs.";
-+    };
-+
-+    group = mkOption {
-+      type = types.str;
-+      default = "verdaccio";
-+      description = "Group under which Verdaccio runs.";
-+    };
-+
-+    dataDir = mkOption {
-+      type = types.path;
-+      default = "/var/lib/verdaccio";
-+      description = "Directory where Verdaccio stores data.";
-+    };
-+  };
-+
-+  config = mkIf cfg.enable {
-+    users.users.verdaccio = {
-+      isSystemUser = true;
-+      group = cfg.group;
-+      home = cfg.dataDir;
-+    };
-+
-+    users.groups.verdaccio = { };
-+
-+    systemd.tmpfiles.rules = [
-+      "d '${cfg.dataDir}' 0700 ${cfg.user} ${cfg.group} - -"
-+    ];
-+
-+    systemd.services.verdaccio = {
-+      description = "Verdaccio lightweight npm proxy registry";
-+      wantedBy = [ "multi-user.target" ];
-+      restartTriggers = [ configFile ];
-+      serviceConfig = {
-+        ExecStart = "${cfg.package}/bin/verdaccio --config /etc/verdaccio/${configFileName}";
-+        User = cfg.user;
-+        Group = cfg.group;
-+        WorkingDirectory = cfg.dataDir;
-+        Restart = "on-failure";
++  configFile = format.generate configFileName (
++    if cfg.settings.listen != null then cfg.settings // { inherit listen; } else cfg.settings
++  );
+ in
+ {
+   options.services.verdaccio = {
+     enable = mkEnableOption "Verdaccio npm registry";
+ 
+     settings = mkOption {
+-      type = types.attrs;
++      type = types.submodule {
++        freeformType = types.anything;
++        options = {
++          listen = mkOption {
++            type = types.nullOr (types.attrsOf (types.listOf types.port));
++            default = null;
++            description = ''
++              Attribute set in which the key is the host and the value is a list of ports.
++              This will be used to configure the Verdaccio server to listen on multiple interfaces.
++            '';
++          };
++        };
 +      };
-+    };
-+
-+    environment.etc."verdaccio/${configFileName}".source = configFile;
-+  };
-+}
+       default = { };
+       description = ''
+         Verdaccio configuration options as a Nix attribute set.

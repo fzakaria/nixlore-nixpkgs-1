@@ -1,19 +1,26 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libloot: 0.24.5 -> 0.25.5; limo: 1.1 -> 1.2
-Date: Sun, 13 Apr 2025 22:29:11 +0000
-Message-ID: <395572.r2762866531@nixpkgs.nixlore.dev>
-In-Reply-To: <395572@nixpkgs.nixlore.dev>
-References: <395572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/security: init lsm option
+Date: Sun, 13 Apr 2025 23:20:12 +0000
+Message-ID: <395855.rc2041241011@nixpkgs.nixlore.dev>
+In-Reply-To: <395855.patch.6fb5b228210c@nixpkgs.nixlore.dev>
+References: <395855@nixpkgs.nixlore.dev> <395855.patch.6fb5b228210c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395572#pullrequestreview-2762866531
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395855#discussion_r2041241011
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
+> @@ -200,10 +200,7 @@ in
+>            sed '1,/\[qualifiers\]/d' $footer >> $out
+>          '';
+>  
+> -    boot.kernelParams = [
+> -      "apparmor=1"
+> -      "security=apparmor"
+> -    ];
+> +    security.lsm = [ "apparmor" ];
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: MattSturgeon <MattSturgeon@users.noreply.github.com>
+Are these equivalent?

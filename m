@@ -1,27 +1,17 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jre_minimal: fix cross build
-Date: Sun, 13 Apr 2025 09:27:35 +0000
-Message-ID: <394601.rc2041084313@nixpkgs.nixlore.dev>
-In-Reply-To: <394601.rc2041069221@nixpkgs.nixlore.dev>
-References: <394601@nixpkgs.nixlore.dev> <394601.rc2041069221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [release-24.11] Full treewide Nix format and enforcement [skip treewide]
+Date: Sun, 13 Apr 2025 11:01:07 +0000
+Message-ID: <395018.c2799906216@nixpkgs.nixlore.dev>
+In-Reply-To: <395018@nixpkgs.nixlore.dev>
+References: <395018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394601#discussion_r2041084313
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395018#issuecomment-2799906216
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6086,11 +6086,15 @@ with pkgs;
-> [...]
-> +    jlink = "${buildPackages.jdk17}/lib/*/bin/jlink";
->    };
->    jre21_minimal = callPackage ../development/compilers/openjdk/jre.nix {
->      jdk = jdk21;
-> +    jlink = "${buildPackages.jdk21}/lib/*/bin/jlink";
-> +  };
-> +  jre_minimal = callPackage ../development/compilers/openjdk/jre.nix {
-> +    jlink = "${buildPackages.jdk}/lib/*/bin/jlink";
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Changed to just put the build JDK in nativeBuildInputs.
+https://discourse.nixos.org/t/nix-formatting-team-full-nixpkgs-reformat/61867/13

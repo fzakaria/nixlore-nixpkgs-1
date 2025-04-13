@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gale-explores" <gale-explores@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pe-bear: 0.7.0 -> 0.7.0.4
-Date: Sun, 13 Apr 2025 19:38:49 +0000
-Message-ID: <398431.patch.2d266dd1844c@nixpkgs.nixlore.dev>
-In-Reply-To: <398431@nixpkgs.nixlore.dev>
-References: <398431@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slimevr: 0.13.2 -> 0.14.1
+Date: Sun, 13 Apr 2025 19:40:03 +0000
+Message-ID: <398432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398431/commits/2d266dd1844cbc6284ca5c3390d019346b8dbb49
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398432
+X-GitHub-Login: gale-explores
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/pe-bear/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+changelog: https://github.com/SlimeVR/SlimeVR-Server/releases/tag/v0.14.0
 
-diff --git a/pkgs/applications/misc/pe-bear/default.nix b/pkgs/applications/misc/pe-bear/default.nix
-index c85fc3f9403b..57084d86e364 100644
---- a/pkgs/applications/misc/pe-bear/default.nix
-+++ b/pkgs/applications/misc/pe-bear/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "pe-bear";
--  version = "0.7.0";
-+  version = "0.7.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "hasherezade";
-     repo = "pe-bear";
-     rev = "v${version}";
--    hash = "sha256-jHFH1GAbAtOzUh+Gma89YCU5r/yuwekv/bqiyy8VmRk=";
-+    hash = "sha256-W8Sa7MKTf7mbdzAEL6tNDpmXIFWAC/8qSXBqqsZ4WFk=";
-     fetchSubmodules = true;
-   };
- 
+Resolves #398342
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398432
+base-commit: 7271b3a2c3851fa47d52f03e9d14451ee47aecf9

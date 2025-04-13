@@ -1,42 +1,51 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nixos/test-driver: Allow xwininfo to fail intermittently
-Date: Sun, 13 Apr 2025 17:59:51 +0000
-Message-ID: <398413.patch.66162fde0306@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nixosTests.lomiri-calculator-app: Optimise
+Date: Sun, 13 Apr 2025 17:59:52 +0000
+Message-ID: <398413.patch.4f107f7ee857@nixpkgs.nixlore.dev>
 In-Reply-To: <398413@nixpkgs.nixlore.dev>
 References: <398413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398413/commits/66162fde0306f6104ed45fa40662848d7c4b2f30
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398413/commits/4f107f7ee857fc644a3f0a1531e5e9092efdd7f4
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- Use wait_for_window to look for launched application
+  This test is on X11, so we don't have to rely on OCR for this.
+- Lengthen sleep before sending math question, so OfBorg aarch64-linux CI can pass
 ---
- nixos/lib/test-driver/src/test_driver/machine.py | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ nixos/tests/lomiri-calculator-app.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/lib/test-driver/src/test_driver/machine.py b/nixos/lib/test-driver/src/test_driver/machine.py
-index 1b9dd1262ce6..26a9ebce5a0b 100644
---- a/nixos/lib/test-driver/src/test_driver/machine.py
-+++ b/nixos/lib/test-driver/src/test_driver/machine.py
-@@ -1230,9 +1230,17 @@ class Machine:
-             retry(check_x, timeout)
+diff --git a/nixos/tests/lomiri-calculator-app.nix b/nixos/tests/lomiri-calculator-app.nix
+index 14d8073611f2..34e66d57953b 100644
+--- a/nixos/tests/lomiri-calculator-app.nix
++++ b/nixos/tests/lomiri-calculator-app.nix
+@@ -35,10 +35,15 @@
  
-     def get_window_names(self) -> list[str]:
--        return self.succeed(
-+        command = (
-             r"xwininfo -root -tree | sed 's/.*0x[0-9a-f]* \"\([^\"]*\)\".*/\1/; t; d'"
--        ).splitlines()
-+        )
-+        output = ""
-+        with self.nested(f"trying: {command}"):
-+            (status, out) = self.execute(command)
-+            if status != 0:
-+                self.log(f"command failed (exit code {status}), output: {out}")
-+            else:
-+                output += out
-+        return output.splitlines()
+     with subtest("lomiri calculator launches"):
+         machine.execute("lomiri-calculator-app >&2 &")
+-        machine.wait_for_text("Calculator")
++        machine.wait_for_window("Calculator")
+         machine.screenshot("lomiri-calculator")
  
-     def wait_for_window(self, regexp: str, timeout: int = 900) -> None:
-         """
+     with subtest("lomiri calculator works"):
++        # Seems like on slower hardware, we might find it too quickly now, with the math library not being set up properly yet
++        # qml: [LOG]: Unable to calculate formula : "22*16", math.js: TypeError: Cannot call method 'evaluate' of null
++        # OfBorg aarch64 CI is *incredibly slow*, hence the long duration
++        machine.sleep(60)
++
+         machine.send_key("tab") # Fix focus
+ 
+         machine.send_chars("22*16\n")
+@@ -49,7 +54,7 @@
+ 
+     with subtest("lomiri calculator localisation works"):
+         machine.execute("env LANG=de_DE.UTF-8 lomiri-calculator-app >&2 &")
+-        machine.wait_for_text("Rechner")
++        machine.wait_for_window("Rechner")
+         machine.screenshot("lomiri-calculator_localised")
+ 
+     # History of previous run should have loaded

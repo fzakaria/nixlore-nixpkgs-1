@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rssguard: 4.8.2 -> 4.8.3
-Date: Sun, 13 Apr 2025 13:49:22 +0000
-Message-ID: <397955.merged.1744552162@nixpkgs.nixlore.dev>
-In-Reply-To: <397955@nixpkgs.nixlore.dev>
-References: <397955@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_pvs-studio:_7.33.85330.89_=E2=86=92_7.36.91321.?= =?utf-8?q?455?=
+Date: Sun, 13 Apr 2025 13:50:10 +0000
+Message-ID: <397947.r2762764883@nixpkgs.nixlore.dev>
+In-Reply-To: <397947@nixpkgs.nixlore.dev>
+References: <397947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397955
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397947#pullrequestreview-2762764883
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b28bbfcaf6928a2124ac2273ec93d229b236089.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

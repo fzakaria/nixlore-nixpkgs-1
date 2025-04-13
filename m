@@ -1,77 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pycrdt: 0.12.11 -> 0.12.12
-Date: Sun, 13 Apr 2025 00:11:43 +0000
-Message-ID: <398240.patch.a4205c096875@nixpkgs.nixlore.dev>
-In-Reply-To: <398240@nixpkgs.nixlore.dev>
-References: <398240@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libdeltachat: 1.159.0 -> 1.159.1
+Date: Sun, 13 Apr 2025 00:17:32 +0000
+Message-ID: <398241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398240/commits/a4205c096875433d9627071b84242421e8e61693
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398241
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pycrdt/Cargo.lock  | 10 +++++-----
- pkgs/development/python-modules/pycrdt/default.nix |  4 ++--
- 2 files changed, 7 insertions(+), 7 deletions(-)
+Diff: https://github.com/chatmail/core/compare/refs/tags/v1.159.0...v1.159.1
 
-diff --git a/pkgs/development/python-modules/pycrdt/Cargo.lock b/pkgs/development/python-modules/pycrdt/Cargo.lock
-index af359221b346..a71c586dbe55 100644
---- a/pkgs/development/python-modules/pycrdt/Cargo.lock
-+++ b/pkgs/development/python-modules/pycrdt/Cargo.lock
-@@ -245,7 +245,7 @@ dependencies = [
- 
- [[package]]
- name = "pycrdt"
--version = "0.12.11"
-+version = "0.12.12"
- dependencies = [
-  "pyo3",
-  "yrs",
-@@ -325,9 +325,9 @@ dependencies = [
- 
- [[package]]
- name = "redox_syscall"
--version = "0.5.10"
-+version = "0.5.11"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "0b8c0c260b63a8219631167be35e6a988e9554dbd323f8bd08439c8ed1302bd1"
-+checksum = "d2f103c6d277498fbceb16e84d317e2a400f160f46904d5f5410848c829511a3"
- dependencies = [
-  "bitflags",
- ]
-@@ -387,9 +387,9 @@ dependencies = [
- 
- [[package]]
- name = "smallvec"
--version = "1.14.0"
-+version = "1.15.0"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7fcf8323ef1faaee30a44a340193b1ac6814fd9b7b4e88e9d4519a3e4abe1cfd"
-+checksum = "8917285742e9f3e1683f0a9c4e6b57960b7314d0b08d30d1ecd426713ee2eee9"
- 
- [[package]]
- name = "syn"
-diff --git a/pkgs/development/python-modules/pycrdt/default.nix b/pkgs/development/python-modules/pycrdt/default.nix
-index 40694329fec5..bd3bc1cd4a97 100644
---- a/pkgs/development/python-modules/pycrdt/default.nix
-+++ b/pkgs/development/python-modules/pycrdt/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "pycrdt";
--  version = "0.12.11";
-+  version = "0.12.12";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "jupyter-server";
-     repo = "pycrdt";
-     tag = version;
--    hash = "sha256-qeDhNr7ZQ0Sxmulye1u5Y2ETdAKYbmYWY0udUaAclpQ=";
-+    hash = "sha256-qRr6L27X0g0mvxPECijunpxJilse9fzdKAQZOM0MoDQ=";
-   };
- 
-   postPatch = ''
+Changelog: https://github.com/chatmail/core/blob/v1.159.1/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398241
+base-commit: f6db44a8daa59c40ae41ba6e5823ec77fe0d2124

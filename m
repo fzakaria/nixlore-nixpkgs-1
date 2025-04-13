@@ -1,45 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] birdfont: 2.33.3 -> 2.33.6
-Date: Sun, 13 Apr 2025 21:33:54 +0000
-Message-ID: <398100.c2800134527@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 21:35:38 +0000
+Message-ID: <398100.c2800135160@nixpkgs.nixlore.dev>
 In-Reply-To: <398100@nixpkgs.nixlore.dev>
 References: <398100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398100#issuecomment-2800134527
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398100#issuecomment-2800135160
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream diff looks okay to me.
-
-This being leaf package and looking at the dependency chain, this should be fine to go to master just like https://github.com/NixOS/nixpkgs/pull/383092#issuecomment-2800115326:
-
-```ShellSession
-$ nix why-depends  --all --precise .#birdfont .#libsoup_2_4
-/nix/store/hhch1lr62nrpmz3s0mdgpvyc9s7skm4z-birdfont-2.33.6
-└───bin/.birdfont-wrapped: …k-pixbuf-2.42.12/lib:/nix/store/a6kavciaqla0cazwjpz996a9aqh2s3hi-webkitgtk-2.48.1+abi=4.1/lib:/n…
-    bin/birdfont: …lib/girepository-1.0:/nix/store/a6kavciaqla0cazwjpz996a9aqh2s3hi-webkitgtk-2.48.1+abi=4.1/lib/gi…
-    bin/birdfont-autotrace: …lib/girepository-1.0:/nix/store/a6kavciaqla0cazwjpz996a9aqh2s3hi-webkitgtk-2.48.1+abi=4.1/lib/gi…
-    bin/birdfont-export: …lib/girepository-1.0:/nix/store/a6kavciaqla0cazwjpz996a9aqh2s3hi-webkitgtk-2.48.1+abi=4.1/lib/gi…
-    bin/birdfont-import: …lib/girepository-1.0:/nix/store/a6kavciaqla0cazwjpz996a9aqh2s3hi-webkitgtk-2.48.1+abi=4.1/lib/gi…
-    → /nix/store/a6kavciaqla0cazwjpz996a9aqh2s3hi-webkitgtk-2.48.1+abi=4.1
-    └───lib/libwebkit2gtk-4.1.so.0.17.6: …3h-libjxl-0.11.1/lib:/nix/store/2n83imxvsvz6wvikqf92121x3zpj306i-gst-plugins-bad-1.24.10/lib:/ni…
-        libexec/webkit2gtk-4.1/MiniBrowser: …3h-libjxl-0.11.1/lib:/nix/store/2n83imxvsvz6wvikqf92121x3zpj306i-gst-plugins-bad-1.24.10/lib:/ni…
-        → /nix/store/2n83imxvsvz6wvikqf92121x3zpj306i-gst-plugins-bad-1.24.10
-        └───lib/libgstwebrtcnice-1.0.so.0.2410.0: …streamer-1.24.10/lib:/nix/store/cgl5sjvbg8smql87r9mf0n5vqcp27bc2-libnice-0.1.22/lib:/nix/store/r…
-            → /nix/store/cgl5sjvbg8smql87r9mf0n5vqcp27bc2-libnice-0.1.22
-            └───lib/libnice.so.10.14.0: …hh8-gnutls-3.8.9/lib:/nix/store/fb040iayf2qxazqhyxym80ab4jbqsvgy-gupnp-igd-1.2.0/lib:/nix/store/…
-                → /nix/store/fb040iayf2qxazqhyxym80ab4jbqsvgy-gupnp-igd-1.2.0
-                ├───lib/libgupnp-igd-1.0.so.4.2.1: …3ij9-glib-2.82.5/lib:/nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1/lib:/nix/store/kc4n…
-                │   → /nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1
-                │   └───lib/libgssdp-1.2.so.0.104.1: …3ij9-glib-2.82.5/lib:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib:/nix/store/r…
-                │       → /nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3
-                └───lib/libgupnp-igd-1.0.so.4.2.1: …f3v7-gssdp-1.4.1/lib:/nix/store/kc4nhp41xn4g9v0nafhqfwzs379a61z5-gupnp-1.4.4/lib:/nix/store/rmy6…
-                    → /nix/store/kc4nhp41xn4g9v0nafhqfwzs379a61z5-gupnp-1.4.4
-                    ├───lib/libgupnp-1.2.so.1.104.4: …7-libxml2-2.13.6/lib:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib:/nix/store/r…
-                    │   → /nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3
-                    └───lib/libgupnp-1.2.so.1.104.4: …nimal-2.40.4-lib/lib:/nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1/lib:/nix/store/rhl3…
-                        → /nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1
-```
+Alright! I was on the cautious side, but you have a point, retargetted.

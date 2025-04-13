@@ -1,15 +1,27 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: androidenv: composeAndroidPackages "The version xx is missing in paclage addons"
-Date: Sat, 12 Apr 2025 23:22:17 +0000
-Message-ID: <397610.c2799086802@nixpkgs.nixlore.dev>
-In-Reply-To: <397610@nixpkgs.nixlore.dev>
-References: <397610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] huion-switcher: init at 0.5.0
+Date: Sun, 13 Apr 2025 04:04:55 +0000
+Message-ID: <397629.rc2040886729@nixpkgs.nixlore.dev>
+In-Reply-To: <397629.rc2040742395@nixpkgs.nixlore.dev>
+References: <397629@nixpkgs.nixlore.dev> <397629.rc2040742395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397610#issuecomment-2799086802
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397629#discussion_r2040886729
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened because I believe it's a regression.
+> diff --git a/pkgs/by-name/hu/huion-switcher/package.nix b/pkgs/by-name/hu/huion-switcher/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "huion-switcher";
+> +  version = "0.5.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "whot";
+> +    repo = pname;
+> +    tag = version;
+
+That would not work, consider: https://github.com/NixOS/nixpkgs/issues/310373

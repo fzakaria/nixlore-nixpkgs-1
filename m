@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Yarny0" <Yarny0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.granian: 2.2.3 -> 2.2.4
-Date: Sun, 13 Apr 2025 14:11:02 +0000
-Message-ID: <398034.merged.1744553462@nixpkgs.nixlore.dev>
-In-Reply-To: <398034@nixpkgs.nixlore.dev>
-References: <398034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.jsonrpclib-pelix: 0.4.3.3 -> 0.4.3.4
+Date: Sun, 13 Apr 2025 15:02:18 +0000
+Message-ID: <397941.c2799987340@nixpkgs.nixlore.dev>
+In-Reply-To: <397941@nixpkgs.nixlore.dev>
+References: <397941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398034
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397941#issuecomment-2799987340
+X-GitHub-Login: Yarny0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ba04da8657f2bf88c9861e8d8f0fca941c2b6fb.
+Now that `staging-next` got merged, I have converted this to go to `master`;  it now resembles a simple package update.

@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
-Date: Sun, 13 Apr 2025 16:12:46 +0000
-Message-ID: <395063.c2800013870@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 16:20:57 +0000
+Message-ID: <395063.c2800016831@nixpkgs.nixlore.dev>
 In-Reply-To: <395063@nixpkgs.nixlore.dev>
 References: <395063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2800013870
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2800016831
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now this PR should be safe to merge into the libsoup-updates branch, where it won't break anything until all the rest is in there too
+Okay, so about this PR: why do we need to keep the old one around?

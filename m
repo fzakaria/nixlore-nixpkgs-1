@@ -1,15 +1,17 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nuget-to-nix` fails only via `fetch-deps` on certain .NET project
-Date: Tue, 08 Apr 2025 15:00:34 +0000
-Message-ID: <363497.closed.1744124434@nixpkgs.nixlore.dev>
-In-Reply-To: <363497@nixpkgs.nixlore.dev>
-References: <363497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sbclPackages.cl-project: add skeleton.asd to output
+Date: Sun, 13 Apr 2025 07:01:38 +0000
+Message-ID: <363325.c2799831944@nixpkgs.nixlore.dev>
+In-Reply-To: <363325@nixpkgs.nixlore.dev>
+References: <363325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/363497
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363325#issuecomment-2799831944
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5380

@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Mrmaxmeier" <Mrmaxmeier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] j: rev -> tag
-Date: Sun, 13 Apr 2025 10:09:26 +0000
-Message-ID: <397676.rc2041091175@nixpkgs.nixlore.dev>
-In-Reply-To: <397676.rc2041089392@nixpkgs.nixlore.dev>
-References: <397676@nixpkgs.nixlore.dev> <397676.rc2041089392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] condense-json: init at 0.1.2
+Date: Sun, 13 Apr 2025 11:50:49 +0000
+Message-ID: <397599.c2799920960@nixpkgs.nixlore.dev>
+In-Reply-To: <397599@nixpkgs.nixlore.dev>
+References: <397599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397676#discussion_r2041091175
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397599#issuecomment-2799920960
+X-GitHub-Login: Mrmaxmeier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/j/j/package.nix b/pkgs/by-name/j/j/package.nix
-> @@ -14,7 +14,7 @@ stdenv.mkDerivation rec {
->    src = fetchFromGitHub {
->      owner = "jsoftware";
->      repo = "jsource";
-> -    rev = "${version}";
-> +    tag = "${version}";
-
-Nice, I missed that one.
+FWIW this is a duplicate of https://github.com/NixOS/nixpkgs/pull/397420

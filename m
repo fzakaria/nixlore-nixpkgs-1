@@ -1,45 +1,89 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "GueLaKais" <koroyeldiores@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.colcon-parallel-executor: init at 0.3.0
-Date: Sun, 13 Apr 2025 19:07:00 +0000
-Message-ID: <398423@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.colcon-parallel-executor: init at 0.3.0
+Date: Sun, 13 Apr 2025 19:07:01 +0000
+Message-ID: <398423.patch.6bd72ea41a2f@nixpkgs.nixlore.dev>
+In-Reply-To: <398423@nixpkgs.nixlore.dev>
+References: <398423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398423
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398423/commits/6bd72ea41a2fd417a24d51523bab1b99bb2864d5
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../colcon-parallel-executor/default.nix      | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 52 insertions(+)
+ create mode 100644 pkgs/development/python-modules/colcon-parallel-executor/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398423
-base-commit: baf9421eeda6b16f5851f08a4e2aa52a9c12318a
+diff --git a/pkgs/development/python-modules/colcon-parallel-executor/default.nix b/pkgs/development/python-modules/colcon-parallel-executor/default.nix
+new file mode 100644
+index 000000000000..bcd6cbfdf548
+--- /dev/null
++++ b/pkgs/development/python-modules/colcon-parallel-executor/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  colcon,
++  pytestCheckHook,
++  setuptools,
++  scspell,
++  writableTmpDirAsHomeHook,
++}:
++
++buildPythonPackage rec {
++  pname = "colcon-parallel-executor";
++  version = "0.3.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "colcon";
++    repo = "colcon-parallel-executor";
++    tag = version;
++    hash = "sha256-uhVl1fqoyMF/L98PYCmM6m7+52c4mWj2qlna5sz/RxE=";
++  };
++  build-system = [ setuptools ];
++
++  dependencies = [
++    colcon
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    scspell
++    writableTmpDirAsHomeHook
++  ];
++
++  pythonImportsCheck = [
++    "colcon_parallel_executor"
++  ];
++
++  disabledTestPaths = [
++    # Skip the linter tests
++    "test/test_flake8.py"
++  ];
++
++  meta = {
++    description = "Extension for colcon-core to process packages in parallel";
++    homepage = "https://github.com/colcon/colcon-parallel-executor";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ guelakais ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 144581c5e046..b17e36440705 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2687,6 +2687,8 @@ self: super: with self; {
+ 
+   colcon-notification = callPackage ../development/python-modules/colcon-notification { };
+ 
++  colcon-parallel-executor = callPackage ../development/python-modules/colcon-parallel-executor { };
++
+   collections-extended = callPackage ../development/python-modules/collections-extended { };
+ 
+   collidoscope = callPackage ../development/python-modules/collidoscope { };

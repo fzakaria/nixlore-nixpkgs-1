@@ -1,15 +1,27 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.llm: 0.23 -> 0.24.2
-Date: Sun, 13 Apr 2025 14:51:28 +0000
-Message-ID: <397424.c2799983485@nixpkgs.nixlore.dev>
-In-Reply-To: <397424@nixpkgs.nixlore.dev>
-References: <397424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: reformat nix code blocks using `nixfmt-rfc-style`
+Date: Sun, 13 Apr 2025 14:52:25 +0000
+Message-ID: <397142.rc2041141484@nixpkgs.nixlore.dev>
+In-Reply-To: <397142.rc2041134463@nixpkgs.nixlore.dev>
+References: <397142@nixpkgs.nixlore.dev> <397142.rc2041134463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397424#issuecomment-2799983485
-X-GitHub-Login: josh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142#discussion_r2041141484
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#397420 has been merged. This PR has been rebased and is ready for review.
+> diff --git a/doc/tests/check-nix-code-blocks.nix b/doc/tests/check-nix-code-blocks.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +      markdown-code-runner
+> +      nixfmt-rfc-style
+> +    ];
+> +  }
+> +  ''
+> +    set +e
+> +
+> +    mdcr --check --config ${./mdcr-config.toml} ${./..}
+
+I have tried this, it seems that it doesn't work as it should. I don't really understand why

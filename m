@@ -1,56 +1,49 @@
-From: "Tyler Cook" <10459406+cilki@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sledtool: init at 0.1.3
-Date: Sun, 13 Apr 2025 16:09:20 +0000
-Message-ID: <398402.patch.902a72c6b398@nixpkgs.nixlore.dev>
-In-Reply-To: <398402@nixpkgs.nixlore.dev>
-References: <398402@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mistral-rs: make free again, refactor
+Date: Sun, 13 Apr 2025 16:09:29 +0000
+Message-ID: <398403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398402/commits/902a72c6b398e947f27ab94e15ffe83e3f6c5557
-X-GitHub-Login: cilki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398403
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/sledtool/package.nix | 31 ++++++++++++++++++++++++++++
- 1 file changed, 31 insertions(+)
- create mode 100644 pkgs/by-name/sl/sledtool/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/sl/sledtool/package.nix b/pkgs/by-name/sl/sledtool/package.nix
-new file mode 100644
-index 000000000000..a6767217312e
---- /dev/null
-+++ b/pkgs/by-name/sl/sledtool/package.nix
-@@ -0,0 +1,31 @@
-+{
-+  fetchFromGitHub,
-+  rustPlatform,
-+  lib,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "sledtool";
-+  version = "0.1.3";
-+
-+  cargoHash = "sha256-BrI4Xq3Kuj06aPKSXNhCKCWZurO1npIsbBil3MrbQfk=";
-+
-+  src = fetchFromGitHub {
-+    owner = "vi";
-+    repo = "sledtool";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-8D1zrRecU3s4EWKRAnnQ8Ga/kvKR0TCG6agoBCw+bEI=";
-+  };
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    mainProgram = "sledtool";
-+    description = "CLI tool to work with Sled key-value databases";
-+    homepage = "https://github.com/vi/sledtool";
-+    changelog = "https://github.com/vi/sledtool/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ cilki ];
-+  };
-+})
+This prevent the package to build on darwin (and ships CUDA in the supposedly "free" build on linux).
+
+cc @SomeoneSerge
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398403
+base-commit: b3d1b70c947078b7084763752f80779b8552633c

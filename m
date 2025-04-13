@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-dnscollector: 1.5.0 -> 1.6.0
-Date: Sun, 13 Apr 2025 13:36:38 +0000
-Message-ID: <397797.c2799956650@nixpkgs.nixlore.dev>
-In-Reply-To: <397797@nixpkgs.nixlore.dev>
-References: <397797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silx: 2.2.1 -> 2.2.2
+Date: Sun, 13 Apr 2025 13:43:51 +0000
+Message-ID: <397980.r2762763857@nixpkgs.nixlore.dev>
+In-Reply-To: <397980@nixpkgs.nixlore.dev>
+References: <397980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397797#issuecomment-2799956650
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397980#pullrequestreview-2762763857
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

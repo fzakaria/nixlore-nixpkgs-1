@@ -1,37 +1,29 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] deepin.qt6integration: 6.0.24 -> 6.0.33
-Date: Sun, 13 Apr 2025 07:37:55 +0000
-Message-ID: <398294.patch.b3d643428837@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] deepin.qt6platform-plugins: 6.0.24 -> 6.0.33
+Date: Sun, 13 Apr 2025 07:37:56 +0000
+Message-ID: <398294.patch.6b6b7f25be0b@nixpkgs.nixlore.dev>
 In-Reply-To: <398294@nixpkgs.nixlore.dev>
 References: <398294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398294/commits/b3d6434288370b210176630928525a30ea896838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398294/commits/6b6b7f25be0bd093a22ebded1e16102f02d08208
 X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../deepin/library/qt6integration/default.nix       | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ pkgs/desktops/deepin/library/qt6platform-plugins/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/library/qt6integration/default.nix b/pkgs/desktops/deepin/library/qt6integration/default.nix
-index 1383ef81e07e..5b69215df8c6 100644
---- a/pkgs/desktops/deepin/library/qt6integration/default.nix
-+++ b/pkgs/desktops/deepin/library/qt6integration/default.nix
-@@ -2,6 +2,7 @@
-   stdenv,
-   lib,
-   fetchFromGitHub,
-+  fetchpatch,
-   cmake,
-   pkg-config,
-   dtk6widget,
-@@ -11,15 +12,23 @@
+diff --git a/pkgs/desktops/deepin/library/qt6platform-plugins/default.nix b/pkgs/desktops/deepin/library/qt6platform-plugins/default.nix
+index 2befb9219bd3..aa4243b07d80 100644
+--- a/pkgs/desktops/deepin/library/qt6platform-plugins/default.nix
++++ b/pkgs/desktops/deepin/library/qt6platform-plugins/default.nix
+@@ -12,13 +12,13 @@
  
  stdenv.mkDerivation rec {
-   pname = "qt6integration";
+   pname = "qt6platform-plugins";
 -  version = "6.0.24";
 +  version = "6.0.33";
  
@@ -39,18 +31,8 @@ index 1383ef81e07e..5b69215df8c6 100644
      owner = "linuxdeepin";
      repo = pname;
      rev = version;
--    hash = "sha256-J0HKtxnQCizHFf2VR9srS/CxWqAkczia7kDWxvGzKsw=";
-+    hash = "sha256-fxeXjUn1hJUE1Le24sqVEvKBX9Uo8qUVjr3sfz/5cQQ=";
+-    hash = "sha256-Ih3VlEv2hl8y/Cc5uI8gQFgIVvcCaHUhHAudNOSqfs4=";
++    hash = "sha256-uQ/dfk/HEvngTjHDLQOg965Jy+fH2YNfhKwXB+1BoUM=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      name = "resolve-compilation-issues-on-Qt-6_9.patch";
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/deepin-qt6integration/-/raw/e85e6836919d8e8424e800d7d4c8681bb23c29f9/qt-6.9.patch";
-+      hash = "sha256-GJH25cOEcA5Zep6FABwlRXU7HfpgMXNJzsbmWQdzx+Y=";
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-     cmake
-     pkg-config
+   postUnpack = ''

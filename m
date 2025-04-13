@@ -1,42 +1,49 @@
-From: "Dan Sully" <dsully@users.noreply.github.com>
+From: "cilki" <cilki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-clone: add zlib to build inputs
-Date: Sun, 13 Apr 2025 16:08:38 +0000
-Message-ID: <398401.patch.39c14792ab54@nixpkgs.nixlore.dev>
-In-Reply-To: <398401@nixpkgs.nixlore.dev>
-References: <398401@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sledtool: init at 0.1.3
+Date: Sun, 13 Apr 2025 16:09:19 +0000
+Message-ID: <398402@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398401/commits/39c14792ab54be0b53db0dfc4aadc1c2c103e142
-X-GitHub-Login: dsully
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398402
+X-GitHub-Login: cilki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-clone/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+Add `sledtool` which is a CLI utility for working with sled databases.
 
-diff --git a/pkgs/development/tools/rust/cargo-clone/default.nix b/pkgs/development/tools/rust/cargo-clone/default.nix
-index 1aad2fdf19b9..73eae241f3fd 100644
---- a/pkgs/development/tools/rust/cargo-clone/default.nix
-+++ b/pkgs/development/tools/rust/cargo-clone/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   pkg-config,
-   openssl,
-+  zlib,
-   stdenv,
-   CoreServices,
-   Security,
-@@ -27,7 +28,10 @@ rustPlatform.buildRustPackage rec {
-   nativeBuildInputs = [ pkg-config ];
- 
-   buildInputs =
--    [ openssl ]
-+    [
-+      openssl
-+      zlib
-+    ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       CoreServices
-       Security
+Note: waiting on #387127 for my `maintainers-list.nix` entry to be added.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398402
+base-commit: 23577c842f0d6b60618c5e711e80fbe804b4da4e

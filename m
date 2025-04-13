@@ -1,23 +1,22 @@
-From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
+From: "daspk04" <daspk04@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: --add-flags arguments now properly escaped
-Date: Sun, 13 Apr 2025 05:37:45 +0000
-Message-ID: <397604.c2799687646@nixpkgs.nixlore.dev>
-In-Reply-To: <397604@nixpkgs.nixlore.dev>
-References: <397604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lakectl: 1.53.1 -> 1.54.0
+Date: Sun, 13 Apr 2025 05:49:07 +0000
+Message-ID: <397628.c2799693323@nixpkgs.nixlore.dev>
+In-Reply-To: <397628@nixpkgs.nixlore.dev>
+References: <397628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397604#issuecomment-2799687646
-X-GitHub-Login: BirdeeHub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397628#issuecomment-2799693323
+X-GitHub-Login: daspk04
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't meaningfully test this on my machine.
+Hi @GaetanLepage !
 
-There are too many packages. It just crashes my PC.
+I tried to build this locally, it seems to build fine, but I'm not sure regarding the failed checks from the CI, seems unrelated to lakectl can these be ignored or any suggestion how these can be fixed ?
 
-What would be the best way of leveraging existing CI infrastructure to test this change against all the packages it causes rebuild for?
-
-I can run nix flake check -Lv on nixpkgs, and test random packages in isolation by using overrideAttrs on their nativeBuildInputs, but thats about the most I can do on my personal machine.
-
-I also can only test changes on x86_64-linux on my machine. It would be nice to run this on all systems to find out for sure.
+Command I used to build locally:
+```
+nix build github:r-ryantm/nixpkgs/caac3796e052cb71df83ce3d0565e295e03991a2#lakectl
+```

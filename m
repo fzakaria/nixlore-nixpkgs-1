@@ -1,38 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nuclei-templates: 10.1.6 -> 10.1.7
-Date: Sun, 13 Apr 2025 01:43:50 +0000
-Message-ID: <398259.patch.f8fb37de7830@nixpkgs.nixlore.dev>
-In-Reply-To: <398259@nixpkgs.nixlore.dev>
-References: <398259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruri: init at 3.8
+Date: Sun, 13 Apr 2025 01:48:37 +0000
+Message-ID: <398079.rc2040868384@nixpkgs.nixlore.dev>
+In-Reply-To: <398079.patch.8d568e70ed6e@nixpkgs.nixlore.dev>
+References: <398079@nixpkgs.nixlore.dev> <398079.patch.8d568e70ed6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398259/commits/f8fb37de7830bf5236952f4c534f8bc73f5dd3ba
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398079#discussion_r2040868384
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nu/nuclei-templates/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ru/ruri/package.nix b/pkgs/by-name/ru/ruri/package.nix
+> @@ -0,0 +1,42 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 ruri $out/bin/ruri
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "A self-contained Linux container implementation";
 
-diff --git a/pkgs/by-name/nu/nuclei-templates/package.nix b/pkgs/by-name/nu/nuclei-templates/package.nix
-index 63cd50a39d0c..d4a6c82395ae 100644
---- a/pkgs/by-name/nu/nuclei-templates/package.nix
-+++ b/pkgs/by-name/nu/nuclei-templates/package.nix
-@@ -6,13 +6,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "nuclei-templates";
--  version = "10.1.6";
-+  version = "10.1.7";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "nuclei-templates";
-     tag = "v${version}";
--    hash = "sha256-4li7585M7Pp1/mzD91+tgZgsnoo/Hfy55O+7bEyxUtA=";
-+    hash = "sha256-wpsnxaWU3U5dxqGtgF8QyJzbi+Ft9ZHiuEF8WStiCpo=";
-   };
- 
-   installPhase = ''
+```suggestion
+    description = "Self-contained Linux container implementation";
+```

@@ -1,31 +1,31 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] xorg-sgml-doctools: refactor, move to pkgs/by-name and rename from xorg.xorgsgmldoctools
-Date: Sun, 13 Apr 2025 15:04:41 +0000
-Message-ID: <398391.patch.ba5254abef6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] xtrans: refactor and move to pkgs/by-name from xorg namespace
+Date: Sun, 13 Apr 2025 15:04:42 +0000
+Message-ID: <398391.patch.6937e42168a6@nixpkgs.nixlore.dev>
 In-Reply-To: <398391@nixpkgs.nixlore.dev>
 References: <398391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398391/commits/ba5254abef6a730e98742395fd10729506186c17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398391/commits/6937e42168a66ea64528080bbd2d427aa1a9dbc6
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/xo/xorg-sgml-doctools/package.nix | 45 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 33 +-------------
- .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
+ pkgs/by-name/xt/xtrans/package.nix            | 48 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 33 +------------
+ .../x11/xorg/generate-expr-from-tarballs.pl   |  3 ++
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- 4 files changed, 49 insertions(+), 32 deletions(-)
- create mode 100644 pkgs/by-name/xo/xorg-sgml-doctools/package.nix
+ 4 files changed, 53 insertions(+), 32 deletions(-)
+ create mode 100644 pkgs/by-name/xt/xtrans/package.nix
 
-diff --git a/pkgs/by-name/xo/xorg-sgml-doctools/package.nix b/pkgs/by-name/xo/xorg-sgml-doctools/package.nix
+diff --git a/pkgs/by-name/xt/xtrans/package.nix b/pkgs/by-name/xt/xtrans/package.nix
 new file mode 100644
-index 000000000000..4a1798bfed0a
+index 000000000000..f5b69cdf854d
 --- /dev/null
-+++ b/pkgs/by-name/xo/xorg-sgml-doctools/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/xt/xtrans/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  stdenv,
@@ -35,12 +35,12 @@ index 000000000000..4a1798bfed0a
 +  testers,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xorg-sgml-doctools";
-+  version = "1.12.1";
++  pname = "xtrans";
++  version = "1.6.0";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/doc/xorg-sgml-doctools-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-Cl1UwHBrTonVrNTUVds3RatK0mvmJ8zgFbkK1AO1bW8=";
++    url = "mirror://xorg/individual/lib/xtrans-${finalAttrs.version}.tar.xz";
++    hash = "sha256-+q/qFmvyRRoXPZ1ZM1KUDsZAQUXF0dpcITQjzk01npI=";
 +  };
 +
 +  strictDeps = true;
@@ -52,7 +52,7 @@ index 000000000000..4a1798bfed0a
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
 +      version="$(list-directory-versions --pname ${finalAttrs.pname} \
-+        --url https://xorg.freedesktop.org/releases/individual/doc \
++        --url https://xorg.freedesktop.org/releases/individual/lib/ \
 +        | sort -V | tail -n1)"
 +      update-source-version ${finalAttrs.pname} "$version"
 +    '';
@@ -60,43 +60,46 @@ index 000000000000..4a1798bfed0a
 +  };
 +
 +  meta = {
-+    description = "SGML entities and XML/CSS stylesheets used in X.Org docs";
-+    homepage = "https://gitlab.freedesktop.org/xorg/doc/xorg-sgml-doctools";
++    description = "X Window System Protocols Transport layer shared code";
++    homepage = "https://gitlab.freedesktop.org/xorg/lib/libxtrans";
 +    license = with lib.licenses; [
++      mitOpenGroup
++      hpnd
 +      mit
++      x11
 +      hpndSellVariant
 +    ];
 +    maintainers = [ ];
-+    pkgConfigModules = [ "xorg-sgml-doctools" ];
++    pkgConfigModules = [ "xtrans" ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index 0fc648329edf..eabcb2bdb72a 100644
+index eabcb2bdb72a..c991094bfc50 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -16,6 +16,7 @@
-   xkeyboard-config,
+@@ -17,6 +17,7 @@
    xorg-cf-files,
    xorg-docs,
-+  xorg-sgml-doctools,
+   xorg-sgml-doctools,
++  xtrans,
  }:
  
  self: with self; {
-@@ -37,6 +38,7 @@ self: with self; {
-   xkeyboardconfig = xkeyboard-config;
-   xorgcffiles = xorg-cf-files;
-   xorgdocs = xorg-docs;
-+  xorgsgmldoctools = xorg-sgml-doctools;
- 
-   # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   appres = callPackage (
-@@ -7743,37 +7745,6 @@ self: with self; {
+@@ -29,6 +30,7 @@ self: with self; {
+     makedepend
+     pixman
+     xbitmaps
++    xtrans
+     ;
+   fontalias = font-alias;
+   fontutil = font-util;
+@@ -8103,37 +8105,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xorgsgmldoctools = callPackage (
+-  xtrans = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -104,12 +107,12 @@ index 0fc648329edf..eabcb2bdb72a 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xorg-sgml-doctools";
--      version = "1.12.1";
+-      pname = "xtrans";
+-      version = "1.6.0";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/doc/xorg-sgml-doctools-1.12.1.tar.xz";
--        sha256 = "0vvdnl1x82mr2phcq9z6dg94mas56zdmbm6lmkaqjkkbf3058p8a";
+-        url = "mirror://xorg/individual/lib/xtrans-1.6.0.tar.xz";
+-        sha256 = "14ly6m6ww8rl45fdmlf58m0l1ihfji936ncx7lbiligjdcbfmbzs";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -120,44 +123,52 @@ index 0fc648329edf..eabcb2bdb72a 100644
 -      buildInputs = [ ];
 -      passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
 -      meta = {
--        pkgConfigModules = [ "xorg-sgml-doctools" ];
+-        pkgConfigModules = [ "xtrans" ];
 -        platforms = lib.platforms.unix;
 -      };
 -    })
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xpr = callPackage (
+   xtrap = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 74b1428b3e1e..9ccbaa7c4f84 100755
+index 9ccbaa7c4f84..3c524df264b9 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -280,6 +280,7 @@ print OUT <<EOF;
-   xkeyboard-config,
+@@ -41,6 +41,7 @@ $pcMap{"pciaccess"} = "libpciaccess";
+ $pcMap{"pthread-stubs"} = "libpthreadstubs";
+ $pcMap{"xbitmaps"} = "xbitmaps";
+ $pcMap{"xcb-proto"} = "xcbproto";
++$pcMap{"xtrans"} = "xtrans";
+ $pcMap{"\$PIXMAN"} = "pixman";
+ $pcMap{"\$RENDERPROTO"} = "xorgproto";
+ $pcMap{"\$DRI3PROTO"} = "xorgproto";
+@@ -281,6 +282,7 @@ print OUT <<EOF;
    xorg-cf-files,
    xorg-docs,
-+  xorg-sgml-doctools,
+   xorg-sgml-doctools,
++  xtrans,
  }:
  
  self: with self; {
-@@ -301,6 +302,7 @@ self: with self; {
-   xkeyboardconfig = xkeyboard-config;
-   xorgcffiles = xorg-cf-files;
-   xorgdocs = xorg-docs;
-+  xorgsgmldoctools = xorg-sgml-doctools;
- 
- EOF
- 
+@@ -293,6 +295,7 @@ self: with self; {
+     makedepend
+     pixman
+     xbitmaps
++    xtrans
+     ;
+   fontalias = font-alias;
+   fontutil = font-util;
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index d29d6b6066de..3e075168bfb7 100644
+index 3e075168bfb7..4695f9241e62 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -70,7 +70,6 @@ mirror://xorg/individual/app/xwd-1.0.9.tar.xz
- mirror://xorg/individual/app/xwininfo-1.1.6.tar.xz
- mirror://xorg/individual/app/xwud-1.0.7.tar.xz
- mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
--mirror://xorg/individual/doc/xorg-sgml-doctools-1.12.1.tar.xz
- mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz
- mirror://xorg/individual/driver/xf86-input-joystick-1.6.4.tar.xz
- mirror://xorg/individual/driver/xf86-input-keyboard-2.0.0.tar.xz
+@@ -198,7 +198,6 @@ mirror://xorg/individual/lib/libXxf86dga-1.1.6.tar.xz
+ mirror://xorg/individual/lib/libXxf86misc-1.0.4.tar.bz2
+ mirror://xorg/individual/lib/libXxf86vm-1.1.6.tar.xz
+ mirror://xorg/individual/lib/xcb-util-cursor-0.1.5.tar.xz
+-mirror://xorg/individual/lib/xtrans-1.6.0.tar.xz
+ mirror://xorg/individual/proto/xorgproto-2024.1.tar.xz
+ mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz
+ mirror://xorg/individual/util/imake-1.0.10.tar.xz

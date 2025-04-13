@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "L-Trump" <L-Trump@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] postgresqlPackages: refactor finalAttrs support
-Date: Sun, 13 Apr 2025 12:31:54 +0000
-Message-ID: <398194.merged.1744547514@nixpkgs.nixlore.dev>
-In-Reply-To: <398194@nixpkgs.nixlore.dev>
-References: <398194@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/easytier: init module
+Date: Sun, 13 Apr 2025 12:32:47 +0000
+Message-ID: <398170.c2799935460@nixpkgs.nixlore.dev>
+In-Reply-To: <398170@nixpkgs.nixlore.dev>
+References: <398170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398194
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398170#issuecomment-2799935460
+X-GitHub-Login: L-Trump
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ad1a0ec6712d4c157c899e9bbd302838021887e.
+@ofborg test easytier

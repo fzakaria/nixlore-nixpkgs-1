@@ -1,12 +1,12 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfpc: 4.6.0 -> 4.7.0, add update script
-Date: Sun, 13 Apr 2025 16:18:04 +0000
-Message-ID: <398076.c2800015775@nixpkgs.nixlore.dev>
-In-Reply-To: <398076@nixpkgs.nixlore.dev>
-References: <398076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] birdfont: 2.33.3 -> 2.33.6
+Date: Sun, 13 Apr 2025 16:18:34 +0000
+Message-ID: <398100.c2800015946@nixpkgs.nixlore.dev>
+In-Reply-To: <398100@nixpkgs.nixlore.dev>
+References: <398100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398076#issuecomment-2800015775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398100#issuecomment-2800015946
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,38 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cdncheck: 1.1.13 -> 1.1.14
-Date: Sun, 13 Apr 2025 06:39:56 +0000
-Message-ID: <398288.patch.4098dde2ae5a@nixpkgs.nixlore.dev>
-In-Reply-To: <398288@nixpkgs.nixlore.dev>
-References: <398288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.textual: 2.1.2 -> 3.1.0
+Date: Sun, 13 Apr 2025 06:59:21 +0000
+Message-ID: <398096.c2799831257@nixpkgs.nixlore.dev>
+In-Reply-To: <398096@nixpkgs.nixlore.dev>
+References: <398096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398288/commits/4098dde2ae5aa95ed806f0bf60dc3291afc53a64
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398096#issuecomment-2799831257
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cd/cdncheck/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/cd/cdncheck/package.nix b/pkgs/by-name/cd/cdncheck/package.nix
-index 008fedf7eb1a..8b03704f2353 100644
---- a/pkgs/by-name/cd/cdncheck/package.nix
-+++ b/pkgs/by-name/cd/cdncheck/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "cdncheck";
--  version = "1.1.13";
-+  version = "1.1.14";
- 
-   src = fetchFromGitHub {
-     owner = "projectdiscovery";
-     repo = "cdncheck";
-     tag = "v${version}";
--    hash = "sha256-jHUFHmVVugshheRjz5ztIVK1jsrW7kSWSgEjZj9OVQw=";
-+    hash = "sha256-VbFpZilrPR7Ajs1FY0a+qlkBnwvh+F18fmIf2oYlIFE=";
-   };
- 
-   vendorHash = "sha256-/1REkZ5+sz/H4T4lXhloz7fu5cLv1GoaD3dlttN+Qd4=";
+This broke `harlequin`, see https://github.com/NixOS/nixpkgs/pull/393988#issuecomment-2762479271:
+```console
+❯ nix run github:NixOS/nixpkgs/10189aca67b6595de22c3b48f4fba3517694a353#harlequin
+...
+LanguageDoesNotExist: tree-sitter is available, but no built-in or user-registered language called 'sql'.
+Ensure the language is installed (e.g. `pip install tree-sitter-ruby`)
+Falling back to plain text.
+_GatheringFuture exception was never retrieved
+future: <_GatheringFuture finished exception=CancelledError()>
+Traceback (most recent call last):
+  File "/nix/store/f2krmq3iv5nibcvn4rw7nrnrciqprdkh-python3-3.12.9/lib/python3.12/asyncio/queues.py", line 215, in join
+    await self._finished.wait()
+  File "/nix/store/f2krmq3iv5nibcvn4rw7nrnrciqprdkh-python3-3.12.9/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+_GatheringFuture exception was never retrieved
+future: <_GatheringFuture finished exception=CancelledError()>
+Traceback (most recent call last):
+  File "/nix/store/f2krmq3iv5nibcvn4rw7nrnrciqprdkh-python3-3.12.9/lib/python3.12/asyncio/queues.py", line 215, in join
+    await self._finished.wait()
+  File "/nix/store/f2krmq3iv5nibcvn4rw7nrnrciqprdkh-python3-3.12.9/lib/python3.12/asyncio/locks.py", line 212, in wait
+    await fut
+asyncio.exceptions.CancelledError
+```

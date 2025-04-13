@@ -1,15 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] prismlauncher: 9.2 -> 9.4
-Date: Sun, 13 Apr 2025 11:57:07 +0000
-Message-ID: <398337.c2799922758@nixpkgs.nixlore.dev>
-In-Reply-To: <398337@nixpkgs.nixlore.dev>
-References: <398337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] phpPackages.phive: 0.15.3 -> 0.16.0
+Date: Sun, 13 Apr 2025 11:58:14 +0000
+Message-ID: <398325.merged.1744545494@nixpkgs.nixlore.dev>
+In-Reply-To: <398325@nixpkgs.nixlore.dev>
+References: <398325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398337#issuecomment-2799922758
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398325
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like the MangoHud backport was never brought to 24.11. I think we can disregard the failing backport check here.
+Merged into release-24.11 as 7b2d67d1f487e1fde85bd7831128614636403377.

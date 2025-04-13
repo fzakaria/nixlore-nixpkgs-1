@@ -1,61 +1,66 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bindfs: 1.17.7 -> 1.18.1
-Date: Sun, 13 Apr 2025 00:44:48 +0000
-Message-ID: <398248.patch.d139ff7561a8@nixpkgs.nixlore.dev>
-In-Reply-To: <398248@nixpkgs.nixlore.dev>
-References: <398248@nixpkgs.nixlore.dev>
+Subject: `cuda_gdb` build failure on x86_64-linux as of `f6db44a8`
+Date: Sun, 13 Apr 2025 00:46:07 +0000
+Message-ID: <398249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398248/commits/d139ff7561a884bb88545176546293ccd90ac14c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398249
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bi/bindfs/package.nix | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/bi/bindfs/package.nix b/pkgs/by-name/bi/bindfs/package.nix
-index f84391880f57..aa1b715bbd70 100644
---- a/pkgs/by-name/bi/bindfs/package.nix
-+++ b/pkgs/by-name/bi/bindfs/package.nix
-@@ -2,21 +2,36 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-+  autoreconfHook,
-   pkg-config,
-   fuse,
-   fuse3,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "1.17.7";
-+  version = "1.18.1";
-   pname = "bindfs";
- 
-   src = fetchurl {
-     url = "https://bindfs.org/downloads/bindfs-${finalAttrs.version}.tar.gz";
--    hash = "sha256-wLBg6Uw6IxodSqC88mb/GJmBpO845C++IylqfYFxm3o=";
-+    hash = "sha256-KnBk2ZOl8lXFLXI4XvFONJwTG8RBlXZuIXNCjgbSef0=";
-   };
- 
-+  patches = [
-+    # This commit fixes macfuse support but breaks fuse support
-+    # The condition to include `uint32_t position` in bindfs_setxattr and bindfs_getxattr
-+    # is wrong, leading to -Wincompatible-function-pointer-types
-+    # https://github.com/mpartel/bindfs/issues/169
-+    (fetchpatch {
-+      url = "https://github.com/mpartel/bindfs/commit/3293dc98e37eed0fb0cbfcbd40434d3c37c69480.patch";
-+      hash = "sha256-dtjvSJTS81R+sksl7n1QiyssseMQXPlm+LJYZ8/CESQ=";
-+      revert = true;
-+    })
-+  ];
-+
-   nativeBuildInputs = [
-+    autoreconfHook
-     pkg-config
-   ];
- 
+## Issue description
+Build of `cuda_gdb` failed on x86_64-linux as of f6db44a8daa59c40ae41ba6e5823ec77fe0d2124. This is currently breaking `python3Packages.tensorflow-bin`.
+
+```
+error: builder for '/nix/store/bw71i16sr33c824j3086kj96g8ilclpv-cuda_gdb-12.8.90.drv' failed with exit code 1;
+       last 10 log lines:
+       >     libncursesw.so.6 -> found: /nix/store/80l1sb3vcmrkcdd7ihlizkcnv19rq9fj-ncurses-6.5/lib
+       >     libtinfo.so.6 -> found: /nix/store/80l1sb3vcmrkcdd7ihlizkcnv19rq9fj-ncurses-6.5/lib
+       >     libpython3.12.so.1.0 -> found: /nix/store/f2krmq3iv5nibcvn4rw7nrnrciqprdkh-python3-3.12.9/lib
+       >     libstdc++.so.6 -> found: /nix/store/ik84lbv5jvjm1xxvdl8mhg52ry3xycvm-gcc-14-20241116-lib/lib
+       >     libgcc_s.so.1 -> found: /nix/store/id29wx2vp10d5xi6wzsykd4rb9ssaikx-gcc-14-20241116-libgcc/lib
+       > setting RPATH to: /nix/store/h89gh873zcsfjjp7w0f2mw357np32br7-gmp-with-cxx-6.3.0/lib:/nix/store/80l1sb3vcmrkcdd7ihlizkcnv19rq9fj-ncurses-6.5/lib:/nix/store/f2krmq3iv5nibcvn4rw7nrnrciqprdkh-python3-3.12.9/lib:/nix/store/ik84lbv5jvjm1xxvdl8mhg52ry3xycvm-gcc-14-20241116-lib/lib:/nix/store/id29wx2vp10d5xi6wzsykd4rb9ssaikx-gcc-14-20241116-libgcc/lib:$ORIGIN
+       > auto-patchelf: 1 dependencies could not be satisfied
+       > error: auto-patchelf could not satisfy dependency libpython3.9.so.1.0 wanted by /nix/store/dlwwbmsq7w6rbnd65kyfyrzs0scamgrc-cuda_gdb-12.8.90-bin/bin/cuda-gdb-python3.9-tui
+       > auto-patchelf failed to find all the required dependencies.
+       > Add the missing dependencies to --libs or use `--ignore-missing="foo.so.1 bar.so etc.so"`.
+       For full logs, run 'nix log /nix/store/bw71i16sr33c824j3086kj96g8ilclpv-cuda_gdb-12.8.90.drv'.
+error: 1 dependencies of derivation '/nix/store/18l6xax8a51xgp1r1sqf6xzpky6yrrgv-cuda-merged-12.8.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/dmr3rbx0mpkag7ln9s5hzbab47yw68zq-python3.12-tensorflow-gpu-2.19.0.drv' failed to build
+```
+
+[full build log](https://github.com/samuela/nixpkgs-upkeep/actions/runs/14424590829)
+
+python3Packages.tensorflow-bin maintainers cc: @jyp @abbradar
+cuda_gdb maintainers cc: 
+Other cc: n/a
+
+### Steps to reproduce
+1. Checkout nixpkgs at commit f6db44a8daa59c40ae41ba6e5823ec77fe0d2124
+2. Run `nix-build -A cuda_gdb`
+
+## Technical details
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.0-1021-azure, Ubuntu, 24.04.2 LTS (Noble Numbat), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.16.1`
+ - nixpkgs: `/nix/store/9vsq7a64dykhdj8162q9lm7lgrskad29-source`
+```
+
+Contents of `~/.config/nixpkgs/config.nix`:
+```
+{ allowUnfree = true; cudaSupport = true; cudaCapabilities = ["8.0"]; }
+```
+
+## Misc.
+This issue was automatically generated by [nixpkgs-upkeep](https://github.com/samuela/nixpkgs-upkeep).
+- [CI workflow](https://github.com/samuela/nixpkgs-upkeep/actions/runs/14424590829) that created this issue.
+- Internal tags: 5540820156485848519 8952891675460815770
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/398249

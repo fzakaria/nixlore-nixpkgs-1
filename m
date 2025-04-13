@@ -1,97 +1,47 @@
-From: "Guider-le-recit" <Guider-le-recit@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unreproducible Package: libpinyin due to Berkeley DB uid field in generated index files
-Date: Sun, 13 Apr 2025 13:58:26 +0000
-Message-ID: <398375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] acme-dns: Migrate to by-name
+Date: Sun, 13 Apr 2025 13:59:02 +0000
+Message-ID: <398376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398375
-X-GitHub-Login: Guider-le-recit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398376
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Introduction
+Migrate to by-name
 
-This is a continuation of https://github.com/NixOS/nixpkgs/issues/393693.
+## Things done
 
-**Initial Findings:**
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Affected Files: diffoscope analysis confirms differences occur in all Berkeley DB (BDB) files generated during the build, located in $out/lib/libpinyin/data/:
-
-addon_phrase_index.bin (B-Tree)
-
-addon_pinyin_index.bin (B-Tree)
-
-bigram.db (Hash - originally)
-
-phrase_index.bin (B-Tree)
-
-pinyin_index.bin (B-Tree)
-
-punct.bin (B-Tree)
-
-Nature of Difference: The differences consistently appear in the file headers, specifically within bytes around offsets 0x30 to 0x4F. diffoscope's specialized BDB analysis falls back to a binary diff, indicating the difference is not in the logical key/value content or higher-level structure. (Diffoscope output showing this pattern previously shared/available).
-
-ASLR Sensitivity: https://github.com/libpinyin/libpinyin/issues/162 linked this non-reproducibility to ASLR, suggesting runtime memory layout influences file generation.
-
-Generating Utilities: Build logs confirm utils/storage/gen_binary_files and utils/storage/import_interpolation generate these files.
-
-Application Logic Analysis: Examination of load_text methods in the relevant C++ classes (ChewingLargeTable2, PhraseLargeTable3, FacadePhraseIndex, PunctTable) indicates sequential processing of input files and immediate database insertion calls. No evidence of unstable iteration (e.g., over std::unordered_map) causing non-deterministic insertion order was found at the application level.
-
-Experiment (DB_BTREE for bigram.db): Modifying ngram_bdb.cpp to change bigram.db from DB_HASH to DB_BTREE allowed the build to complete but still failed the reproducibility check. diffoscope confirmed bigram.db (now a B-Tree file) exhibited the exact same header difference pattern around offset 0x34 as all the other original B-Tree files.
-
-**Possible Root Cause Identification:**
-
-The consistent failure pattern across all files, even after changing bigram.db's access method, points definitively to the Berkeley DB library itself.
-
-Research based on BDB source headers (db_page.h [1]) identifies a 20-byte uid field at offsets 0x34-0x47 within the common DBMETA structure on Page 0. This uid is documented [1, 3] as an inherently non-deterministic unique file identifier generated during database creation, influenced by runtime factors (likely including ASLR). Standard BDB C API documentation [2, 4] confirms there are no API flags controllable via DB->set_flags() on standalone DB handles (as used by libpinyin) to suppress or stabilize this uid generation.
-
-**Conclusion**
-
-The non-reproducibility of libpinyin is caused by the non-deterministic uid field (offsets 0x34-0x47) generated by the Berkeley DB library in the headers of all created database files. This is sensitive to the build environment (ASLR) and cannot be controlled via standard BDB API flags in the current configuration.
-
-References:
-
-[1] BDB Source Header (Illustrative): https://github.com/zvelo/BerkeleyDB/blob/master/src/dbinc/db_page.h
-
-[2] DB->set_flags() Docs: e.g., https://apps.state.or.us/tech/berkeleyDB/api_c/db_set_flags.html / Oracle BDB C API Reference
-
-[3] BDB FAQs/General Info: https://www.oracle.com/database/technologies/berkeleydb-db-faq.html
-
-[4] BDB C API Reference: e.g., https://docs.oracle.com/database/bdb181/html/api_reference/C/index.html
-
-### Steps to reproduce
-
-
-Found here: https://github.com/NixOS/nixpkgs/issues/393693
-
-
-### Diffoscope log
-
-```console
-https://reproducible.nixos.org/diffoscope/libpinyin-fedcba/index.html
-```
-
-### Notify maintainers
-
-
-@raboof , @sig
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%226.topic%3A+reproducible+builds%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/398375
+GitHub: https://github.com/NixOS/nixpkgs/pull/398376
+base-commit: a25b10485e04ff8db41d3325b24ff7161f3c84e9

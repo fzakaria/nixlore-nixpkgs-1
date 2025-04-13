@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ashuffle: 3.14.8 -> 3.14.9
-Date: Sun, 13 Apr 2025 13:56:57 +0000
-Message-ID: <398007.merged.1744552617@nixpkgs.nixlore.dev>
-In-Reply-To: <398007@nixpkgs.nixlore.dev>
-References: <398007@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lint-staged: 15.5.0 -> 15.5.1
+Date: Sun, 13 Apr 2025 13:57:38 +0000
+Message-ID: <397995.r2762766357@nixpkgs.nixlore.dev>
+In-Reply-To: <397995@nixpkgs.nixlore.dev>
+References: <397995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397995#pullrequestreview-2762766357
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b21a399a872fa29de3cda985f4a77ab841ffc537.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

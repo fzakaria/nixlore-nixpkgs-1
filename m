@@ -1,70 +1,53 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pdfpc: 4.6.0 -> 4.7.0, add update script
-Date: Sun, 13 Apr 2025 20:51:35 +0000
-Message-ID: <398076.c2800118930@nixpkgs.nixlore.dev>
-In-Reply-To: <398076@nixpkgs.nixlore.dev>
-References: <398076@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Broken workspace lead to close this issue
+Date: Sun, 13 Apr 2025 20:52:22 +0000
+Message-ID: <398446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398076#issuecomment-2800118930
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398446
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on the analysis in https://github.com/NixOS/nixpkgs/pull/383092#issuecomment-2800115326, I believe this to be safe for master. Being a leaf package, it cannot affect anything else, and it [does not use webrtc](https://github.com/search?q=repo%3Apdfpc%2Fpdfpc%20webrtc&type=code) (it would not make sense for presenter to use it anyway).
+Add jsql-injection: A Java tool for automatic SQL database injection
 
-```ShellSession
-$ nix why-depends  --all --precise .#pdfpc .#libsoup_2_4
-/nix/store/glbrkgylw0jzz71kscn9a880km7sb8aw-pdfpc-4.6.0
-├───bin/.pdfpc-wrapped: …6-qrencode-4.1.1/lib:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib:/nix/store/y…
-│   bin/pdfpc: …lib/girepository-1.0:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib/girepository…
-│   → /nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3
-└───bin/.pdfpc-wrapped: …a-libsoup-2.74.3/lib:/nix/store/ykcgp98hvwigjl9fvfascdi5p455zkya-webkitgtk-2.48.0+abi=4.0/lib:/n…
-    bin/pdfpc: …lib/girepository-1.0:/nix/store/ykcgp98hvwigjl9fvfascdi5p455zkya-webkitgtk-2.48.0+abi=4.0/lib/gi…
-    → /nix/store/ykcgp98hvwigjl9fvfascdi5p455zkya-webkitgtk-2.48.0+abi=4.0
-    ├───bin/WebKitWebDriver: …nl-systemd-257.3/lib:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib:/nix/store/r…
-    │   lib/libwebkit2gtk-4.0.so.37.72.5: …77-gtk+3-3.24.48/lib:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib:/nix/store/r…
-    │   libexec/webkit2gtk-4.0/MiniBrowser: …77-gtk+3-3.24.48/lib:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib:/nix/store/r…
-    │   → /nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3
-    └───lib/libwebkit2gtk-4.0.so.37.72.5: …3h-libjxl-0.11.1/lib:/nix/store/2n83imxvsvz6wvikqf92121x3zpj306i-gst-plugins-bad-1.24.10/lib:/ni…
-        libexec/webkit2gtk-4.0/MiniBrowser: …3h-libjxl-0.11.1/lib:/nix/store/2n83imxvsvz6wvikqf92121x3zpj306i-gst-plugins-bad-1.24.10/lib:/ni…
-        → /nix/store/2n83imxvsvz6wvikqf92121x3zpj306i-gst-plugins-bad-1.24.10
-        └───lib/libgstwebrtcnice-1.0.so.0.2410.0: …streamer-1.24.10/lib:/nix/store/cgl5sjvbg8smql87r9mf0n5vqcp27bc2-libnice-0.1.22/lib:/nix/store/r…
-            → /nix/store/cgl5sjvbg8smql87r9mf0n5vqcp27bc2-libnice-0.1.22
-            └───lib/libnice.so.10.14.0: …hh8-gnutls-3.8.9/lib:/nix/store/fb040iayf2qxazqhyxym80ab4jbqsvgy-gupnp-igd-1.2.0/lib:/nix/store/…
-                → /nix/store/fb040iayf2qxazqhyxym80ab4jbqsvgy-gupnp-igd-1.2.0
-                ├───lib/libgupnp-igd-1.0.so.4.2.1: …3ij9-glib-2.82.5/lib:/nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1/lib:/nix/store/kc4n…
-                │   → /nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1
-                │   └───lib/libgssdp-1.2.so.0.104.1: …3ij9-glib-2.82.5/lib:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib:/nix/store/r…
-                │       → /nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3
-                └───lib/libgupnp-igd-1.0.so.4.2.1: …f3v7-gssdp-1.4.1/lib:/nix/store/kc4nhp41xn4g9v0nafhqfwzs379a61z5-gupnp-1.4.4/lib:/nix/store/rmy6…
-                    → /nix/store/kc4nhp41xn4g9v0nafhqfwzs379a61z5-gupnp-1.4.4
-                    ├───lib/libgupnp-1.2.so.1.104.4: …7-libxml2-2.13.6/lib:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib:/nix/store/r…
-                    │   → /nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3
-                    └───lib/libgupnp-1.2.so.1.104.4: …nimal-2.40.4-lib/lib:/nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1/lib:/nix/store/rhl3…
-                        → /nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1
+This PR adds the jsql-injection package, a popular penetration testing tool used for finding and exploiting SQL injection vulnerabilities in web applications. It's commonly included in security-focused distributions like Kali Linux.
 
-$ nix why-depends  --all --precise .#pdfpc .#libsoup_2_4
-/nix/store/apsbj0bkcs95hxirnail4jg4b1fp36qj-pdfpc-4.7.0
-└───bin/.pdfpc-wrapped: …ji-libsoup-3.6.4/lib:/nix/store/a6kavciaqla0cazwjpz996a9aqh2s3hi-webkitgtk-2.48.1+abi=4.1/lib:/n…
-    bin/pdfpc: …lib/girepository-1.0:/nix/store/a6kavciaqla0cazwjpz996a9aqh2s3hi-webkitgtk-2.48.1+abi=4.1/lib/gi…
-    → /nix/store/a6kavciaqla0cazwjpz996a9aqh2s3hi-webkitgtk-2.48.1+abi=4.1
-    └───lib/libwebkit2gtk-4.1.so.0.17.6: …3h-libjxl-0.11.1/lib:/nix/store/2n83imxvsvz6wvikqf92121x3zpj306i-gst-plugins-bad-1.24.10/lib:/ni…
-        libexec/webkit2gtk-4.1/MiniBrowser: …3h-libjxl-0.11.1/lib:/nix/store/2n83imxvsvz6wvikqf92121x3zpj306i-gst-plugins-bad-1.24.10/lib:/ni…
-        → /nix/store/2n83imxvsvz6wvikqf92121x3zpj306i-gst-plugins-bad-1.24.10
-        └───lib/libgstwebrtcnice-1.0.so.0.2410.0: …streamer-1.24.10/lib:/nix/store/cgl5sjvbg8smql87r9mf0n5vqcp27bc2-libnice-0.1.22/lib:/nix/store/r…
-            → /nix/store/cgl5sjvbg8smql87r9mf0n5vqcp27bc2-libnice-0.1.22
-            └───lib/libnice.so.10.14.0: …hh8-gnutls-3.8.9/lib:/nix/store/fb040iayf2qxazqhyxym80ab4jbqsvgy-gupnp-igd-1.2.0/lib:/nix/store/…
-                → /nix/store/fb040iayf2qxazqhyxym80ab4jbqsvgy-gupnp-igd-1.2.0
-                ├───lib/libgupnp-igd-1.0.so.4.2.1: …3ij9-glib-2.82.5/lib:/nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1/lib:/nix/store/kc4n…
-                │   → /nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1
-                │   └───lib/libgssdp-1.2.so.0.104.1: …3ij9-glib-2.82.5/lib:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib:/nix/store/r…
-                │       → /nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3
-                └───lib/libgupnp-igd-1.0.so.4.2.1: …f3v7-gssdp-1.4.1/lib:/nix/store/kc4nhp41xn4g9v0nafhqfwzs379a61z5-gupnp-1.4.4/lib:/nix/store/rmy6…
-                    → /nix/store/kc4nhp41xn4g9v0nafhqfwzs379a61z5-gupnp-1.4.4
-                    ├───lib/libgupnp-1.2.so.1.104.4: …7-libxml2-2.13.6/lib:/nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3/lib:/nix/store/r…
-                    │   → /nix/store/n5zlckilylcj90xj2z6kf6av7dig72pa-libsoup-2.74.3
-                    └───lib/libgupnp-1.2.so.1.104.4: …nimal-2.40.4-lib/lib:/nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1/lib:/nix/store/rhl3…
-                        → /nix/store/idjfhdy33jihklwvipybnjjxg8idf3v7-gssdp-1.4.1
-```
+More information: https://github.com/ron190/jsql-injection
+
+I am doing this PR in my free time after reading issue #81418 , as an effort to address the problem.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [[Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html)](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [ ] [[NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [[nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests)](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - [ ] and/or [[package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - [ ] or, for functions and "core" functionality, tests in [[lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests)](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [[pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - [ ] made sure NixOS tests are [[linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package)](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [[nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [ ] [[25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md)](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [[24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md)](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [[25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md)](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [[CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md)](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [[reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/)] to [[pull requests you find important](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc)].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398446
+base-commit: fe24d8526fe90e49fd04bd36e18722a1894ea41f

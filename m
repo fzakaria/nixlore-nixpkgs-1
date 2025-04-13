@@ -1,13 +1,13 @@
-From: "kilyanni" <kilyanni@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bitbox: 4.46.3 -> 4.47.2
-Date: Sun, 13 Apr 2025 17:41:23 +0000
-Message-ID: <389926.rc2041173465@nixpkgs.nixlore.dev>
-In-Reply-To: <389926.patch.0bbeedc62cb8@nixpkgs.nixlore.dev>
-References: <389926@nixpkgs.nixlore.dev> <389926.patch.0bbeedc62cb8@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 17:47:39 +0000
+Message-ID: <389926.rc2041174559@nixpkgs.nixlore.dev>
+In-Reply-To: <389926.rc2041173465@nixpkgs.nixlore.dev>
+References: <389926@nixpkgs.nixlore.dev> <389926.rc2041173465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389926#discussion_r2041173465
-X-GitHub-Login: kilyanni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389926#discussion_r2041174559
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mkdir -p $out/bin
 > +    cp ${lib.getExe' libsForQt5.qt5.qtbase.dev "rcc"} $out/bin
 
-I believe this should be made to reference QT6 also
+Ideally yes, but the `rcc` binary is not present in Qt 6.

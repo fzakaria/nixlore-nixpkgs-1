@@ -1,38 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermostLatest: 10.4.4 -> 10.6.1
-Date: Sun, 13 Apr 2025 07:27:18 +0000
-Message-ID: <398293.patch.1e8ea80c0cf4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] mattermostLatest: 10.4.4 -> 10.6.1
+Date: Sun, 13 Apr 2025 07:35:14 +0000
+Message-ID: <398293.c2799841942@nixpkgs.nixlore.dev>
 In-Reply-To: <398293@nixpkgs.nixlore.dev>
 References: <398293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398293/commits/1e8ea80c0cf4a966970c1145fcfee408e5412ce7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398293#issuecomment-2799841942
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit a121e8905799b5a7afe08c0dc182d8ae3c727c6e)
----
- pkgs/by-name/ma/mattermostLatest/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/ma/mattermostLatest/package.nix b/pkgs/by-name/ma/mattermostLatest/package.nix
-index 34615efda61b..cdd22ef281e7 100644
---- a/pkgs/by-name/ma/mattermostLatest/package.nix
-+++ b/pkgs/by-name/ma/mattermostLatest/package.nix
-@@ -11,10 +11,10 @@ mattermost.override {
-     # and make sure the version regex is up to date here.
-     # Ensure you also check ../mattermost/package.nix for ESR releases.
-     regex = "^v(10\\.[0-9]+\\.[0-9]+)$";
--    version = "10.4.4";
--    srcHash = "sha256-1DCcAVY/EngoOOsbiBY1px6JDeXsgN4/bajlCcYO5SI=";
--    vendorHash = "sha256-7jghoXFKA+WZ/ywOT0wWDMTfqAcBqp5gswOvpB7weL0=";
--    npmDepsHash = "sha256-OBnJqiZPnafcVw8bd7DCamWK79BQ1ZWK1Vx/ZDJMTHo=";
-+    version = "10.6.1";
-+    srcHash = "sha256-xCrjJc6JCZXnCZ5lJ3o1bRbt7sxlEmcWeiw2cKmyWG0=";
-+    vendorHash = "sha256-wj+bAQNJSs9m2SSfl+Ipm965iAhKQ2v1iMjH7I79qf4=";
-+    npmDepsHash = "sha256-MdLfjLmizFbLfSqOdAZ+euXomB2ZPjZOqspQYnyHcuk=";
-     lockfileOverlay = ''
-       unlock(.; "@floating-ui/react"; "channels/node_modules/@floating-ui/react")
-     '';
+```
+./result/bin/mattermost version
+Version: 10.6.1
+Build Number: 10.6.1-nixpkgs
+Build Date: 1970-01-01
+Build Hash: v10.6.1
+Build Enterprise Ready: false
+```

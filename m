@@ -1,47 +1,73 @@
-From: "stepbrobd" <stepbrobd@users.noreply.github.com>
+From: "Yifei Sun" <ysun@hey.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cfspeedtest: 1.3.2 -> 1.3.4
-Date: Sun, 13 Apr 2025 19:53:18 +0000
-Message-ID: <398435@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cfspeedtest: 1.3.2 -> 1.3.4
+Date: Sun, 13 Apr 2025 19:53:19 +0000
+Message-ID: <398435.patch.f359e34ad295@nixpkgs.nixlore.dev>
+In-Reply-To: <398435@nixpkgs.nixlore.dev>
+References: <398435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398435/commits/f359e34ad295815053fa1e6cb31ea24818e12874
 X-GitHub-Login: stepbrobd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-update to [1.3.3](https://github.com/code-inflation/cfspeedtest/releases/tag/v1.3.3)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cf/cfspeedtest/package.nix | 32 +++++++++++++++++--------
+ 1 file changed, 22 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398435
-base-commit: 270ec7014fb4e4bbe52cea02656662dc998e7b16
+diff --git a/pkgs/by-name/cf/cfspeedtest/package.nix b/pkgs/by-name/cf/cfspeedtest/package.nix
+index e4fe48bb2b10..c9decc92d1c0 100644
+--- a/pkgs/by-name/cf/cfspeedtest/package.nix
++++ b/pkgs/by-name/cf/cfspeedtest/package.nix
+@@ -3,28 +3,40 @@
+   stdenv,
+   rustPlatform,
+   fetchFromGitHub,
++  installShellFiles,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "cfspeedtest";
+-  version = "1.3.2";
++  version = "1.3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "code-inflation";
+     repo = "cfspeedtest";
+-    tag = "v${version}";
+-    hash = "sha256-Q1K5UcrSckEN+6W9UO2u07R3mZ6+J8E1ZYRZqnXif1s=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-6ea9qOAFP7+1UIrGASFiAPyem+VDVgzrgD44ELsXRzc=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-moYovJamW9xX3niO10bG9K3choDMV3wtuUSCn/5g1Yw=";
++  cargoHash = "sha256-uyLd4KQa9zWMCuurpdQv0OnCSguE180dm6FzHR+nC40=";
+ 
+-  meta = with lib; {
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd cfspeedtest \
++      --bash <($out/bin/cfspeedtest --generate-completion bash) \
++      --fish <($out/bin/cfspeedtest --generate-completion fish) \
++      --zsh <($out/bin/cfspeedtest --generate-completion zsh)
++  '';
++
++  meta = {
+     description = "Unofficial CLI for speed.cloudflare.com";
+     homepage = "https://github.com/code-inflation/cfspeedtest";
+-    license = with licenses; [ mit ];
+-    broken = stdenv.hostPlatform.isDarwin;
+-    maintainers = with maintainers; [ colemickens ];
++    license = with lib.licenses; [ mit ];
++    maintainers = with lib.maintainers; [
++      colemickens
++      stepbrobd
++    ];
+     mainProgram = "cfspeedtest";
+   };
+-}
++})

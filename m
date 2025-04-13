@@ -1,24 +1,22 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "TheCataliasTNT2k" <TheCataliasTNT2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pypdfium2: fix cross, reduce closure size
-Date: Sun, 13 Apr 2025 12:42:24 +0000
-Message-ID: <396787.rc2041116927@nixpkgs.nixlore.dev>
-In-Reply-To: <396787.rc2040733419@nixpkgs.nixlore.dev>
-References: <396787@nixpkgs.nixlore.dev> <396787.rc2040733419@nixpkgs.nixlore.dev>
+Subject: Re: nixos/acme: defaults are mostly ignored
+Date: Sun, 13 Apr 2025 13:45:51 +0000
+Message-ID: <396949.c2799959567@nixpkgs.nixlore.dev>
+In-Reply-To: <396949@nixpkgs.nixlore.dev>
+References: <396949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396787#discussion_r2041116927
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396949#issuecomment-2799959567
+X-GitHub-Login: TheCataliasTNT2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pypdfium2/default.nix b/pkgs/development/python-modules/pypdfium2/default.nix
-> @@ -104,6 +118,11 @@ buildPythonPackage rec {
->      '';
->    env.PDFIUM_PLATFORM = "system:${pdfiumVersion}";
->  
-> +  # Remove references to stdenv in comments.
-> +  postInstall = ''
-> +    remove-references-to -t ${stdenv.cc.cc} $out/${python.sitePackages}/pypdfium2_raw/bindings.py
+Thank you for your reply!
 
-Wondering what it would use on musl, LLVM, etc. :thinking:
+I searched for "acmeRoot" in my files before and did not set it in any file.
+What is the "best way", to generate certs by dns?
+Setting "acmeRoot" to "null" for each domain?
+I did that and it works, but I hope there is a "general way" to do this for all domains at once.
+
+[This](https://nixos.wiki/wiki/ACME) does not mention any of this. Is there any additional documentation?

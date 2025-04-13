@@ -1,12 +1,12 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] asitop -> macpm: fix python application build (Darwin-only) and migrate to maintained fork 'macpm'
-Date: Sun, 13 Apr 2025 12:24:56 +0000
-Message-ID: <397213.rc2041113763@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 12:25:06 +0000
+Message-ID: <397213.rc2041113810@nixpkgs.nixlore.dev>
 In-Reply-To: <397213.patch.c31603e6447c@nixpkgs.nixlore.dev>
 References: <397213@nixpkgs.nixlore.dev> <397213.patch.c31603e6447c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397213#discussion_r2041113763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397213#discussion_r2041113810
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ma/macpm/package.nix b/pkgs/by-name/ma/macpm/package.nix
 > @@ -0,0 +1,46 @@
 > [...]
-> +  doCheck = false;
+> +  version = "2024-11-19";
+> +  format = "setuptools";
 > +
-> +  # backwards compatibility for users still expecting 'asitop'
-> +  postInstall = ''
-> +    ln -rs $out/bin/macpm $out/bin/asitop
-> +  '';
+> +  disabled = python3Packages.pythonOlder "3.7";
 > +
-> +  propagatedBuildInputs = with python3Packages; [
+> +  src = fetchFromGitHub {
+> +    owner = "visualcjy";
+> +    repo = pname;
 
 ```suggestion
-  dependencies = with python3Packages; [
+    repo = "macpm";
 ```

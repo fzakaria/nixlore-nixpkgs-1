@@ -1,45 +1,73 @@
-From: "ik-nz" <ik-nz@users.noreply.github.com>
+From: "Isaac Kabel" <me@igk.nz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] prisma,prisma-engines: 6.3.0 -> 6.5.0
-Date: Sun, 13 Apr 2025 03:18:20 +0000
-Message-ID: <398270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prisma,prisma-engines: 6.3.0 -> 6.5.0
+Date: Sun, 13 Apr 2025 03:18:21 +0000
+Message-ID: <398270.patch.86ceaa46f466@nixpkgs.nixlore.dev>
+In-Reply-To: <398270@nixpkgs.nixlore.dev>
+References: <398270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398270/commits/86ceaa46f4666f6b84712e78d1a58b2894f237fe
 X-GitHub-Login: ik-nz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/prisma-engines/package.nix | 6 +++---
+ pkgs/by-name/pr/prisma/package.nix         | 6 +++---
+ 2 files changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398270
-base-commit: 5d4016b5029e6eb5960fc69a89ffb666093c47b1
+diff --git a/pkgs/by-name/pr/prisma-engines/package.nix b/pkgs/by-name/pr/prisma-engines/package.nix
+index d7156eaa6ba9..cdd7de693da2 100644
+--- a/pkgs/by-name/pr/prisma-engines/package.nix
++++ b/pkgs/by-name/pr/prisma-engines/package.nix
+@@ -13,17 +13,17 @@
+ # function correctly.
+ rustPlatform.buildRustPackage rec {
+   pname = "prisma-engines";
+-  version = "6.3.0";
++  version = "6.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prisma";
+     repo = "prisma-engines";
+     rev = version;
+-    hash = "sha256-gQLDskabTaNk19BJi9Kv4TiEfVck2QZ7xdhopt5KH6M=";
++    hash = "sha256-m3LBIMIVMI5GlY0+QNw/nTlNWt2rGOZ28z+CfdP51cY=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-GLOGivOH8psE5/M5kYakh9Cab4Xe5Q8isY1c6YDyAB8=";
++  cargoHash = "sha256-yG+omKAS1eWq3sFgKXMoZWhTP4M34dVRes7OhhTUyTQ=";
+ 
+   # Use system openssl.
+   OPENSSL_NO_VENDOR = 1;
+diff --git a/pkgs/by-name/pr/prisma/package.nix b/pkgs/by-name/pr/prisma/package.nix
+index 5240f890a1a7..aa029b42879f 100644
+--- a/pkgs/by-name/pr/prisma/package.nix
++++ b/pkgs/by-name/pr/prisma/package.nix
+@@ -13,13 +13,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prisma";
+-  version = "6.3.0";
++  version = "6.5.0";
+ 
+   src = fetchFromGitHub {
+     owner = "prisma";
+     repo = "prisma";
+     rev = finalAttrs.version;
+-    hash = "sha256-Buu+E0xxjcrPOyEHkQTp7IVS9kymmR1PTegeOXxb2PA=";
++    hash = "sha256-j/2XUrkxoplvXB8XNOqceZgVxG7F2J7N8wiLY4nHhKo=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   pnpmDeps = pnpm_9.fetchDeps {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-rAEUkk3uWVuUDrSRz6d2Ewr3vi4rzYmO0yLTCl21qZ4=";
++    hash = "sha256-EED14kiAKEIiEinYHRpWhTuZA6zLVZvtULZvkZviNbE=";
+   };
+ 
+   patchPhase = ''

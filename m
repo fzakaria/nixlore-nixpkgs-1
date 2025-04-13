@@ -1,52 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "yosys: mark as broken on darwin"
-Date: Sun, 13 Apr 2025 23:15:58 +0000
-Message-ID: <398462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "yosys: mark as broken on darwin"
+Date: Sun, 13 Apr 2025 23:15:59 +0000
+Message-ID: <398462.patch.4f4f5ef5c266@nixpkgs.nixlore.dev>
+In-Reply-To: <398462@nixpkgs.nixlore.dev>
+References: <398462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398462/commits/4f4f5ef5c2668eac856a2d6faac5def94a8e13a9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Revert https://github.com/NixOS/nixpkgs/pull/398107.
-Fixed in https://github.com/NixOS/nixpkgs/pull/397632.
-
-Closes #398121.
-
-cc @VShell @thoughtpolice @Luflosi @Liamolucko
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit ad60ae83a2f2ec0ef5a19db6ca8d6b08089c8b14.
 ---
+ pkgs/development/compilers/yosys/default.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398462
-base-commit: e1cb306b28ac225c04db66f8534cd7cdb4dc0274
+diff --git a/pkgs/development/compilers/yosys/default.nix b/pkgs/development/compilers/yosys/default.nix
+index abf678223c14..708d1fd40d10 100644
+--- a/pkgs/development/compilers/yosys/default.nix
++++ b/pkgs/development/compilers/yosys/default.nix
+@@ -177,11 +177,6 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://yosyshq.net/yosys/";
+     license = licenses.isc;
+     platforms = platforms.all;
+-    badPlatforms = [
+-      # Tests fail
+-      # https://github.com/NixOS/nixpkgs/issues/398121
+-      lib.systems.inspect.patterns.isDarwin
+-    ];
+     maintainers = with maintainers; [
+       shell
+       thoughtpolice

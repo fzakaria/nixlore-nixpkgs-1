@@ -1,17 +1,18 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flaresolverr package and module do not work
-Date: Thu, 27 Mar 2025 21:43:31 +0000
-Message-ID: <332776.c2759538775@nixpkgs.nixlore.dev>
-In-Reply-To: <332776@nixpkgs.nixlore.dev>
-References: <332776@nixpkgs.nixlore.dev>
+Subject: Re: Nheko shows blank window
+Date: Sun, 13 Apr 2025 10:26:12 +0000
+Message-ID: <333009.c2799895740@nixpkgs.nixlore.dev>
+In-Reply-To: <333009@nixpkgs.nixlore.dev>
+References: <333009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332776#issuecomment-2759538775
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333009#issuecomment-2799895740
+X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+I also had this problem for a while now. I finally took the time to PR a fix. Had I only known, it would be that easy, I would have done this earlier.
 
-https://discourse.nixos.org/t/pinning-packages-in-modules-using-flakes/62263/2
+I would appreciate reviewing and testing of #398322 
+Just unsetting `QT_STYLE_OVERRIDE` did fix the blank window for me, hope it does the same for you.

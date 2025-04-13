@@ -1,24 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asitop -> macpm: fix python application build (Darwin-only) and migrate to maintained fork 'macpm'
-Date: Sun, 13 Apr 2025 12:28:38 +0000
-Message-ID: <397213.rc2041114481@nixpkgs.nixlore.dev>
-In-Reply-To: <397213.patch.c31603e6447c@nixpkgs.nixlore.dev>
-References: <397213@nixpkgs.nixlore.dev> <397213.patch.c31603e6447c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs: skip tests that are failing on macOS 15.4
+Date: Sun, 13 Apr 2025 13:57:26 +0000
+Message-ID: <397172.merged.1744552646@nixpkgs.nixlore.dev>
+In-Reply-To: <397172@nixpkgs.nixlore.dev>
+References: <397172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397213#discussion_r2041114481
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397172
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -282,7 +282,8 @@ with pkgs;
->      extraPackages = [ jdk17 ];
->    };
->  
-> -  asitop = callPackage ../os-specific/darwin/asitop { };
-> +  # 'macpm' is a better-maintained downstream; keep 'asitop' for backwards-compatibility
-> +  asitop = macpm;
-
-Put this line in `aliases.nix`
+Merged into staging-next as 2e57d9e0fbd5b56a76b5bcc46fa715182757ec50.

@@ -1,45 +1,61 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gmsh: fix openmp and find_library on Darwin platform
-Date: Sun, 13 Apr 2025 06:08:14 +0000
-Message-ID: <398286@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gmsh: fix find_library for Darwin platform
+Date: Sun, 13 Apr 2025 06:08:15 +0000
+Message-ID: <398286.patch.c2de8ffc8843@nixpkgs.nixlore.dev>
+In-Reply-To: <398286@nixpkgs.nixlore.dev>
+References: <398286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398286/commits/c2de8ffc884380f133970e6e82feb16de14b9bf5
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gm/gmsh/fix-python.patch | 13 -------------
+ pkgs/by-name/gm/gmsh/package.nix      |  4 ++--
+ 2 files changed, 2 insertions(+), 15 deletions(-)
+ delete mode 100644 pkgs/by-name/gm/gmsh/fix-python.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398286
-base-commit: e84383fa4d2df4bea2b6cbb3c4cfe63977d045fd
+diff --git a/pkgs/by-name/gm/gmsh/fix-python.patch b/pkgs/by-name/gm/gmsh/fix-python.patch
+deleted file mode 100644
+index 41c5c3b8f976..000000000000
+--- a/pkgs/by-name/gm/gmsh/fix-python.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/api/gmsh.py b/api/gmsh.py
+-index f525284..a225c85 100644
+---- a/api/gmsh.py
+-+++ b/api/gmsh.py
+-@@ -78,6 +78,8 @@ if not libpath:
+-     else:
+-         libpath = find_library("gmsh")
+- 
+-+libpath = "@LIBPATH@"
+-+
+- # ... and print a warning if everything failed
+- if not libpath:
+-     print("Warning: could not find Gmsh shared library " + libname +
+diff --git a/pkgs/by-name/gm/gmsh/package.nix b/pkgs/by-name/gm/gmsh/package.nix
+index c3c7092d0b79..ba3a25c8be7a 100644
+--- a/pkgs/by-name/gm/gmsh/package.nix
++++ b/pkgs/by-name/gm/gmsh/package.nix
+@@ -59,7 +59,6 @@ stdenv.mkDerivation rec {
+   enableParallelBuilding = true;
+ 
+   patches = [
+-    ./fix-python.patch
+     (fetchpatch {
+       url = "https://gitlab.onelab.info/gmsh/gmsh/-/commit/7d5094fb0a5245cb435afd3f3e8c35e2ecfe70fd.patch";
+       hash = "sha256-3atm1NGsMI4KEct2xakRG6EasRpF6YRI4raoVYxBV4g=";
+@@ -67,7 +66,8 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   postPatch = ''
+-    substituteInPlace api/gmsh.py --subst-var-by LIBPATH ${placeholder "out"}/lib/libgmsh.so
++    substituteInPlace api/gmsh.py \
++      --replace-fail 'find_library("gmsh")' \"$out/lib/libgmsh${stdenv.hostPlatform.extensions.sharedLibrary}\"
+   '';
+ 
+   # N.B. the shared object is used by bindings

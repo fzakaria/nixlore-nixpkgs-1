@@ -1,16 +1,17 @@
-From: "dasanibroto" <dasanibroto@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] glfw3-minecraft: Fix startup crash on Forge 1.20.1 on Wayland
-Date: Sat, 12 Apr 2025 20:13:36 +0000
-Message-ID: <378543.c2799023695@nixpkgs.nixlore.dev>
-In-Reply-To: <378543@nixpkgs.nixlore.dev>
-References: <378543@nixpkgs.nixlore.dev>
+Subject: Re: envision: Cannot build any profile outside of WiVRn
+Date: Sun, 13 Apr 2025 02:32:55 +0000
+Message-ID: <378252.c2799557050@nixpkgs.nixlore.dev>
+In-Reply-To: <378252@nixpkgs.nixlore.dev>
+References: <378252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378543#issuecomment-2799023695
-X-GitHub-Login: dasanibroto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/378252#issuecomment-2799557050
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi guys, this seems to work for me after the fml.conf/ fml.toml changes.
-Not sure if this is a regression as I cannot get the older patch to work, but sometimes fullscreening the application offsets mouse position (mouse at bottom left, interacts with center of the screen). Using hyprland with a fractional scaling of 1.6 at 3840x2160.
+Can confirm that after about 30 minutes of compiling, WMR does hit the libtiff issue. I'll see if I can open a PR to fix that.
+
+EDIT: This seems like it might be a bug in basalt-monado. I'll submit the PR there if the patch fixes the issue.

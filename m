@@ -1,15 +1,26 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] immich: 1.131.2 -> 1.131.3
-Date: Sun, 13 Apr 2025 09:07:51 +0000
-Message-ID: <397085.c2799871073@nixpkgs.nixlore.dev>
-In-Reply-To: <397085@nixpkgs.nixlore.dev>
-References: <397085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] libcef: refactor
+Date: Sun, 13 Apr 2025 11:23:13 +0000
+Message-ID: <397452.c2799912899@nixpkgs.nixlore.dev>
+In-Reply-To: <397452@nixpkgs.nixlore.dev>
+References: <397452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397085#issuecomment-2799871073
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397452#issuecomment-2799912899
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda can you merge?
+Your PR breaks `bolt-launcher`, these are the errors I'm getting when running it:
+```console
+➜ nix build github:emaryn/nixpkgs/libcef#bolt-launcher
+
+~ 
+➜ ./result/bin/bolt-launcher 
+[0413/132014.468281:WARNING:alloy_main_delegate.cc(559)] Alloy bootstrap is deprecated and will be removed in ~M127. See https://github.com/chromiumembedded/cef/issues/3685
+[0100/000000.850268:ERROR:zygote_linux.cc(634)] Zygote could not fork: process_type gpu-process numfds 3 child_pid -1
+[0100/000000.850366:ERROR:zygote_linux.cc(666)] write: Broken pipe (32)
+```
+
+I'm unsure what this is caused by, I know that we managed to fix it in the previous version (it might be some dependency missing).

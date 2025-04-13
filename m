@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/zfs: add option to load pool credentials into kernel keyring
-Date: Wed, 09 Apr 2025 03:34:13 +0000
-Message-ID: <324918.merged.1744169653@nixpkgs.nixlore.dev>
-In-Reply-To: <324918@nixpkgs.nixlore.dev>
-References: <324918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeref: init at 0.3.3
+Date: Sun, 13 Apr 2025 16:50:19 +0000
+Message-ID: <324581.c2800029433@nixpkgs.nixlore.dev>
+In-Reply-To: <324581@nixpkgs.nixlore.dev>
+References: <324581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324918
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324581#issuecomment-2800029433
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 79448d6a6e415bc5d923290fc0c85a721a378791.
+rebased to master. rectangle-packer got merged to 2.0.4 since last time.

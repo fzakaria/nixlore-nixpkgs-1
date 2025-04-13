@@ -1,40 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] phpExtensions.zstd: 0.14.0 -> 0.14.0+pie
-Date: Sun, 13 Apr 2025 09:44:17 +0000
-Message-ID: <398316.patch.2495c63a8dc0@nixpkgs.nixlore.dev>
-In-Reply-To: <398316@nixpkgs.nixlore.dev>
-References: <398316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cosmic-bg: add FHS substitutes and upstream patch
+Date: Sun, 13 Apr 2025 09:44:21 +0000
+Message-ID: <398312.rc2041086961@nixpkgs.nixlore.dev>
+In-Reply-To: <398312.patch.4a116543a3de@nixpkgs.nixlore.dev>
+References: <398312@nixpkgs.nixlore.dev> <398312.patch.4a116543a3de@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398316/commits/2495c63a8dc0a40515a5100152f6b4fec49ca4b2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398312#discussion_r2041086961
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/zstd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
+> @@ -21,6 +22,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+>    };
+>  
+> +  patches = [
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace config/src/lib.rs data/v1/all \
+> +      --replace-fail '/usr/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg' "${cosmic-wallpapers}/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg"
 
-diff --git a/pkgs/development/php-packages/zstd/default.nix b/pkgs/development/php-packages/zstd/default.nix
-index 1e249c5aa9ad..ce8c2ad2b16d 100644
---- a/pkgs/development/php-packages/zstd/default.nix
-+++ b/pkgs/development/php-packages/zstd/default.nix
-@@ -7,7 +7,7 @@
- }:
- 
- let
--  version = "0.14.0";
-+  version = "0.14.0+pie";
- in
- buildPecl {
-   inherit version;
-@@ -17,7 +17,7 @@ buildPecl {
-     owner = "kjdev";
-     repo = "php-ext-zstd";
-     rev = version;
--    hash = "sha256-XB8GatrL2gQbTiZp6eJCFu8yRAOcrQbcJCaKol3or8Q=";
-+    hash = "sha256-BfxYPc7Y9VKjm/RiyO+/thpqNJFGMdD5xK07EZMb+E8=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
+[nit] I would write this as follows, so that the line doesn't end up so long:
+
+```sh
+    substituteInPlace config/src/lib.rs data/v1/all --replace-fail \
+      '/usr/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg' \
+      "${cosmic-wallpapers}/share/backgrounds/cosmic/orion_nebula_nasa_heic0601a.jpg"
+```

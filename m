@@ -1,15 +1,36 @@
-From: "anotherhadi" <anotherhadi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: services.power-profiles-daemon.enable install the daemon but does not start on pc startup
-Date: Sat, 05 Apr 2025 20:24:36 +0000
-Message-ID: <342989.closed.1743884676@nixpkgs.nixlore.dev>
-In-Reply-To: <342989@nixpkgs.nixlore.dev>
-References: <342989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moshi: init at 0.2.3
+Date: Sun, 13 Apr 2025 23:32:46 +0000
+Message-ID: <343021.c2800179774@nixpkgs.nixlore.dev>
+In-Reply-To: <343021@nixpkgs.nixlore.dev>
+References: <343021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/342989
-X-GitHub-Login: anotherhadi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/343021#issuecomment-2800179774
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 343021 --package moshi.tests`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moshi.tests.withCuda
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- moshi.tests.withCuda
+
+---
+### `aarch64-darwin`

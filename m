@@ -1,31 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Kritnich" <Kritnich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/nvidia: relax conditions eager loading nvidia-uvm
-Date: Sun, 13 Apr 2025 21:54:19 +0000
-Message-ID: <398355.rc2041220705@nixpkgs.nixlore.dev>
-In-Reply-To: <398355.rc2041131351@nixpkgs.nixlore.dev>
-References: <398355@nixpkgs.nixlore.dev> <398355.rc2041131351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ism7mqtt: init at 0.0.17
+Date: Sun, 13 Apr 2025 21:56:49 +0000
+Message-ID: <398331.rc2041221296@nixpkgs.nixlore.dev>
+In-Reply-To: <398331.rc2041174609@nixpkgs.nixlore.dev>
+References: <398331@nixpkgs.nixlore.dev> <398331.rc2041174609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398355#discussion_r2041220705
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398331#discussion_r2041221296
+X-GitHub-Login: Kritnich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -343,14 +343,20 @@ in
+> diff --git a/pkgs/by-name/is/ism7mqtt/package.nix b/pkgs/by-name/is/ism7mqtt/package.nix
+> @@ -0,0 +1,34 @@
 > [...]
->              # after `nvidia` kernel module is loaded and `udev` rules are applied.
->              extraModprobeConfig = ''
->                softdep nvidia post: nvidia-uvm
->              '';
+> +  };
 > +
-> +            # Exception is the open-source kernel module failing to load nvidia-uvm using softdep,
-> +            # for unknown reasons.
-> +            # This breaks CUDA: https://github.com/NixOS/nixpkgs/issues/334180
+> +  nugetDeps = ./deps.json;
+> +
+> +  dotnet-sdk = dotnetCorePackages.sdk_8_0;
+> +  dotnet-runtime = dotnetCorePackages.runtime_8_0;
+> +
+> +  enableParallelBuilding = false;
 
-Nope:
-```
-nix-repl> nixosConfigurations.cuda.config.services.xserver.enable
-false
-```
+Is parallel building disabled by default? When testing the build, it would fail without this option set.

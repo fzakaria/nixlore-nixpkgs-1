@@ -1,19 +1,31 @@
-From: "timbertson" <timbertson@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.httpx: unset SSL_CERT_FILE in hook
-Date: Sun, 13 Apr 2025 00:28:04 +0000
-Message-ID: <395400.c2799300024@nixpkgs.nixlore.dev>
-In-Reply-To: <395400@nixpkgs.nixlore.dev>
-References: <395400@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scotty: init at 0.4.1
+Date: Sun, 13 Apr 2025 00:51:32 +0000
+Message-ID: <395363.rc2040836828@nixpkgs.nixlore.dev>
+In-Reply-To: <395363.patch.2d40122e73e7@nixpkgs.nixlore.dev>
+References: <395363@nixpkgs.nixlore.dev> <395363.patch.2d40122e73e7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395400#issuecomment-2799300024
-X-GitHub-Login: timbertson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395363#discussion_r2040836828
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If it doesn't access the network anyway, this ought to be safe. I think it's still redundant, because the PR I linked would cause $SSL_CERT_FILE to be set to a file that exists.
+> diff --git a/pkgs/by-name/sc/scotty/package.nix b/pkgs/by-name/sc/scotty/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +      package = finalAttrs.finalPackage;
+> +    };
+> +
+> +    updateScript = nix-update-script { };
+> +  };
+> +
+> +  meta = {
+> +    description = "Transfers your listens between various music listen tracking and streaming services.";
 
-(unless there's some difference between "stdenv" and what you describe as "the default build setup" which I'm missing, there's a lot going on 😅 )
-
-But that other PR has been sitting unmerged for a while, so this should unblock you if you don't actually use the network.
+```suggestion
+    description = "Transfers your listens between various music listen tracking and streaming services";
+```
+https://nixos.org/manual/nixpkgs/unstable/#var-meta-description
+> Not end with a period (or any punctuation for that matter).

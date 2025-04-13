@@ -1,48 +1,126 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tiny-rdm: init at 1.2.3
-Date: Sun, 13 Apr 2025 14:48:10 +0000
-Message-ID: <398390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tiny-rdm: init at 1.2.3
+Date: Sun, 13 Apr 2025 14:48:11 +0000
+Message-ID: <398390.patch.cdc85f24171a@nixpkgs.nixlore.dev>
+In-Reply-To: <398390@nixpkgs.nixlore.dev>
+References: <398390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398390/commits/cdc85f24171a41a4e4b7ed4ba9ce5d0493c3a40a
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves #370125
-Tiny RDM (Tiny Redis Desktop Manager) - A modern, colorful, super lightweight Redis GUI client for Mac, Windows, and Linux. https://github.com/tiny-craft/tiny-rdm
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ti/tiny-rdm/package.nix | 101 +++++++++++++++++++++++++++
+ 1 file changed, 101 insertions(+)
+ create mode 100644 pkgs/by-name/ti/tiny-rdm/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398390
-base-commit: 31d8ecb6a04b0a6a1348e5176a8d4061c0672c17
+diff --git a/pkgs/by-name/ti/tiny-rdm/package.nix b/pkgs/by-name/ti/tiny-rdm/package.nix
+new file mode 100644
+index 000000000000..17b95f7dbdeb
+--- /dev/null
++++ b/pkgs/by-name/ti/tiny-rdm/package.nix
+@@ -0,0 +1,101 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  fetchNpmDeps,
++  npmHooks,
++  nodejs,
++  wails,
++  webkitgtk_4_0,
++  pkg-config,
++  libsoup_3,
++  copyDesktopItems,
++  makeDesktopItem,
++  autoPatchelfHook,
++  nix-update-script,
++}:
++
++buildGoModule (finalAttrs: {
++  pname = "tiny-rdm";
++  version = "1.2.3";
++
++  src = fetchFromGitHub {
++    owner = "tiny-craft";
++    repo = "tiny-rdm";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-7e+thMIEYmPHJAePJdEQo1q/Zzf+iKPhlkqrrr2O9iE=";
++  };
++
++  postPatch = ''
++    substituteInPlace frontend/src/App.vue \
++      --replace-fail "prefStore.autoCheckUpdate" "false"
++  '';
++
++  vendorHash = "sha256-LWa0eZibFc7bXYMWgm+/awOaerd6kBrFpk/dDSGoKlE=";
++
++  env = {
++    CGO_ENABLED = 1;
++    npmDeps = fetchNpmDeps {
++      src = "${finalAttrs.src}/frontend";
++      hash = "sha256-/kkLabtYXcipyiBpY2UFYBbbbNYHaFqYSNgLYiwErGc=";
++    };
++    npmRoot = "frontend";
++  };
++
++  nativeBuildInputs = [
++    wails
++    pkg-config
++    autoPatchelfHook
++    nodejs
++    npmHooks.npmConfigHook
++    copyDesktopItems
++  ];
++
++  buildInputs = [
++    webkitgtk_4_0
++    libsoup_3
++  ];
++
++  buildPhase = ''
++    runHook preBuild
++
++    wails build -m -trimpath -devtools -tags webkit2_40 -o tiny-rdm
++
++    runHook postBuild
++  '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "tiny-rdm";
++      exec = "tiny-rdm %U";
++      icon = "tiny-rdm";
++      type = "Application";
++      terminal = false;
++      desktopName = "Tiny RDM";
++      startupWMClass = "tinyrdm";
++      categories = [ "Office" ];
++      mimeTypes = [ "x-scheme-handler/tinyrdm" ];
++      comment = "Tiny Redis Desktop Manager";
++    })
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm 0755 build/bin/tiny-rdm $out/bin/tiny-rdm
++    install -Dm 0644 frontend/src/assets/images/icon.png $out/share/pixmaps/tiny-rdm.png
++
++    runHook postInstall
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Modern, colorful, super lightweight Redis GUI client";
++    homepage = "https://github.com/tiny-craft/tiny-rdm";
++    mainProgram = "tiny-rdm";
++    license = with lib.licenses; [ gpl3Plus ];
++    maintainers = with lib.maintainers; [ emaryn ];
++    platforms = lib.platforms.linux;
++  };
++})

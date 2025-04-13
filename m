@@ -1,38 +1,52 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "goatastronaut0212" <goatastronaut0212@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] github-markdown-toc-go: 1.4.0 -> 2.0.0
-Date: Sun, 13 Apr 2025 07:14:54 +0000
-Message-ID: <398291.patch.4072420b0358@nixpkgs.nixlore.dev>
-In-Reply-To: <398291@nixpkgs.nixlore.dev>
-References: <398291@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ibus_1.5.31_=E2=86=92_1.5.32?=
+Date: Sun, 13 Apr 2025 07:19:42 +0000
+Message-ID: <398292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398291/commits/4072420b0358c8198e1fa2d1bc4c98858e366a33
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398292
+X-GitHub-Login: goatastronaut0212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/github-markdown-toc-go/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gi/github-markdown-toc-go/package.nix b/pkgs/by-name/gi/github-markdown-toc-go/package.nix
-index a80ac4af93b6..eabfa0b57b1e 100644
---- a/pkgs/by-name/gi/github-markdown-toc-go/package.nix
-+++ b/pkgs/by-name/gi/github-markdown-toc-go/package.nix
-@@ -5,13 +5,13 @@
- }:
- buildGoModule rec {
-   pname = "github-markdown-toc-go";
--  version = "1.4.0";
-+  version = "2.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "ekalinin";
-     repo = "github-markdown-toc.go";
-     rev = "v${version}";
--    hash = "sha256-tZGAvbC9lrNhtRubCJUkQShRsfCsaAeI6XHhSp4FkS0=";
-+    hash = "sha256-hCkahhnTAF17ctJTL83wZxZiKGDzIKLwWKTTnwYQ3cs=";
-   };
- 
-   vendorHash = "sha256-K5yb7bnW6eS5UESK9wgNEUwGjB63eJk6+B0jFFiFero=";
+- Unstable (25.05)
+
+### Package name
+
+ibus
+
+### Upstream version
+
+1.5.32
+
+### Nixpkgs version
+
+1.5.31
+
+### Changelog
+
+https://github.com/ibus/ibus/releases/tag/1.5.32
+
+### Notify maintainers
+
+
+@ttuegel ibus is now supporting Wayland input method v2 protocol
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/398292

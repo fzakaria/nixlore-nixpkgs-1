@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.watchfiles: use fetchCargoVendor and refactor
-Date: Sat, 12 Apr 2025 17:06:36 +0000
-Message-ID: <386814.c2798909456@nixpkgs.nixlore.dev>
-In-Reply-To: <386814@nixpkgs.nixlore.dev>
-References: <386814@nixpkgs.nixlore.dev>
+Subject: Re: firefox: marked as broken on 32-bit systems
+Date: Sun, 13 Apr 2025 15:23:45 +0000
+Message-ID: <386961.c2799995675@nixpkgs.nixlore.dev>
+In-Reply-To: <386961@nixpkgs.nixlore.dev>
+References: <386961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386814#issuecomment-2798909456
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386961#issuecomment-2799995675
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sad. That said, I am pretty sure @GaetanLepage will take over this at some point
+Firefox isn't able to compile on 32-bit natively anymore.  It would need to be cross-compiled.  While that is technically possible, I believe we don't want to maintain that in nixpkgs (or cache.nixos.org).  So `firefox-bin` it is...

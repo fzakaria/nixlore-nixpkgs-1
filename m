@@ -1,53 +1,73 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Add `nixpkgsFlake.lib.lib`
-Date: Sun, 13 Apr 2025 11:23:59 +0000
-Message-ID: <398332@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] flake: Add lib.lib
+Date: Sun, 13 Apr 2025 11:24:00 +0000
+Message-ID: <398332.patch.04ed4be91406@nixpkgs.nixlore.dev>
+In-Reply-To: <398332@nixpkgs.nixlore.dev>
+References: <398332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398332/commits/04ed4be914063e326b269327d8bf04e0db710b11
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Best reviewed commit-by-commit due to reformatting.
 
 A simple preparation for plans discussed in
 - https://github.com/NixOS/nixpkgs/pull/376033
 
 Crucially, without these changes, the identifier `lib` has too many
 meanings and therefore doesn't mean anything, making it unmaintainable.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ flake.nix | 25 ++++++++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398332
-base-commit: 32ba344ba1bcf64ebfeaf742f88aa3f0c581e9fa
+diff --git a/flake.nix b/flake.nix
+index 3bd0a48a5cce..d7e921f88de0 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -18,8 +18,7 @@
+           inherit system;
+         }
+       );
+-    in
+-    {
++
+       /**
+         `nixpkgs.lib` is a combination of the [Nixpkgs library](https://nixos.org/manual/nixpkgs/unstable/#id-1.4), and other attributes
+         that are _not_ part of the Nixpkgs library, but part of the Nixpkgs flake:
+@@ -30,7 +29,7 @@
+       */
+       # DON'T USE lib.extend TO ADD NEW FUNCTIONALITY.
+       # THIS WAS A MISTAKE. See the warning in lib/default.nix.
+-      lib = lib.extend (
++      legacyFlakeLib = lib.extend (
+         final: prev: {
+ 
+           /**
+@@ -96,6 +95,26 @@
+         }
+       );
+ 
++      # The `lib` flake output attribute which isn't an unsound merger of the flake `lib` and the Nixpkgs standard library.
++      newFlakeLib = {
++        inherit lib;
++      };
++
++    in
++    {
++
++      /**
++        `lib` is the standard flake attribute for libraries. The nixpkgs flake
++        includes libraries for
++        - The Nixpkgs standard library, also known as `lib` or (here) `nixpkgsFlake.lib.lib`
++        - NixOS: `nixpkgsFlake.lib.nixos` and `nixpkgsFlake.lib.nixosSystem`
++
++        Before Nixpkgs 25.05, `lib` was a combination of the Nixpkgs standard library *and* the NixOS library.
++        In Nixpkgs 25.05, this continues to be the case, while making available `nixpkgsFlake.lib.lib` to clear the way
++        for an ecosystem-wide migration.
++      */
++      lib = legacyFlakeLib // newFlakeLib;
++
+       checks = forAllSystems (
+         system:
+         { }

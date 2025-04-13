@@ -1,22 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: disable failing tests
-Date: Sun, 13 Apr 2025 21:04:19 +0000
-Message-ID: <398434.rc2041211456@nixpkgs.nixlore.dev>
-In-Reply-To: <398434.patch.6b70902298e6@nixpkgs.nixlore.dev>
-References: <398434@nixpkgs.nixlore.dev> <398434.patch.6b70902298e6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdfpc: 4.6.0 -> 4.7.0, add update script
+Date: Sun, 13 Apr 2025 21:09:33 +0000
+Message-ID: <398076.c2800125613@nixpkgs.nixlore.dev>
+In-Reply-To: <398076@nixpkgs.nixlore.dev>
+References: <398076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398434#discussion_r2041211456
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398076#issuecomment-2800125613
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-> @@ -102,6 +102,12 @@ rustPlatform.buildRustPackage rec {
->      "--skip=smtp::inbound::data::data"
->      # Expected "X-My-Header: true" but got Received: from foobar.net (unknown [10.0.0.123])
->      "--skip=smtp::inbound::scripts::sieve_scripts"
-> +    # thread 'smtp::outbound::lmtp::lmtp_delivery' panicked at tests/src/smtp/session.rs:313:13:
+Alright, switched back to master :+1: 
 
-Is there a test supposed to be disabled after this comment?
+I saw there were some webrendering features (something something markdown?) and wasn't sure, but it makes sense it wouldn't use webrtc.

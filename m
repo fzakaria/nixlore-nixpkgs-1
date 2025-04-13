@@ -1,12 +1,12 @@
 From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kitget: init at 0.0.2
-Date: Sun, 13 Apr 2025 03:02:42 +0000
-Message-ID: <398168.rc2040877390@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 03:02:58 +0000
+Message-ID: <398168.rc2040877419@nixpkgs.nixlore.dev>
 In-Reply-To: <398168.patch.65405354df65@nixpkgs.nixlore.dev>
 References: <398168@nixpkgs.nixlore.dev> <398168.patch.65405354df65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398168#discussion_r2040877390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398168#discussion_r2040877419
 X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,6 +15,7 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ki/kitget/package.nix b/pkgs/by-name/ki/kitget/package.nix
 > @@ -0,0 +1,37 @@
 > [...]
+> +  doCheck = false;
 > +  useFetchCargoVendor = true;
 > +  cargoHash = "sha256-RT2sl5p3d4FixtkpuUDLeMmFLN7kceoR3GCD5DW91mY=";
 > +
@@ -22,6 +23,5 @@ Content-Transfer-Encoding: 8bit
 > +  buildInputs = [ openssl ];
 > +
 > +  meta = with lib; {
-> +    homepage = "https://github.com/adamperkowski/${pname}";
 
-Use of pname like this is discouraged. Please change it.
+Remove with lib; as it increases eval times.

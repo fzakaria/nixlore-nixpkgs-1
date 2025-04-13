@@ -1,50 +1,90 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.ydata-profiling: 4.12.1 -> 4.16.1
-Date: Sun, 13 Apr 2025 02:56:32 +0000
-Message-ID: <398267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.ydata-profiling: 4.12.1 -> 4.16.1
+Date: Sun, 13 Apr 2025 02:56:33 +0000
+Message-ID: <398267.patch.c8231006dabb@nixpkgs.nixlore.dev>
+In-Reply-To: <398267@nixpkgs.nixlore.dev>
+References: <398267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398267/commits/c8231006dabb49aad25c41d3854c9854f911e0d8
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Routine update [changelog](https://github.com/ydataai/ydata-profiling/releases)
-
-Doesn't build with python 3.13 since dependency `python313Packages.htmlmin` as marked broken.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-
 ---
+ .../ydata-profiling/default.nix               | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398267
-base-commit: d7690bace388390ff4b73b5558dcbf46a6a32591
+diff --git a/pkgs/development/python-modules/ydata-profiling/default.nix b/pkgs/development/python-modules/ydata-profiling/default.nix
+index 782d0d6a6959..17ae6e388cf9 100644
+--- a/pkgs/development/python-modules/ydata-profiling/default.nix
++++ b/pkgs/development/python-modules/ydata-profiling/default.nix
+@@ -20,6 +20,7 @@
+   requests,
+   scipy,
+   setuptools,
++  setuptools-scm,
+   seaborn,
+   statsmodels,
+   tqdm,
+@@ -30,7 +31,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "ydata-profiling";
+-  version = "4.12.1";
++  version = "4.16.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -39,18 +40,23 @@ buildPythonPackage rec {
+     owner = "ydataai";
+     repo = "ydata-profiling";
+     tag = "v${version}";
+-    hash = "sha256-K2axhkshKnJO8sKqSWW4AbdQXsVlR6xwuhRP3Q5J08E=";
++    hash = "sha256-gmMEW1aAwBar/xR22Wm98hbjP20ty3idvxfqCJ1uRGM=";
+   };
+ 
+   preBuild = ''
+     echo ${version} > VERSION
+   '';
+ 
+-  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+   pythonRelaxDeps = [
+     "imagehash"
+-    "scipy"
++    "matplotlib"
++    "multimethod"
++    "numpy"
+   ];
+ 
+   dependencies = [
+@@ -69,6 +75,7 @@ buildPythonPackage rec {
+     requests
+     scipy
+     seaborn
++    setuptools
+     statsmodels
+     tqdm
+     typeguard
+@@ -101,12 +108,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "ydata_profiling" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Create HTML profiling reports from Pandas DataFrames";
+     homepage = "https://ydata-profiling.ydata.ai";
+     changelog = "https://github.com/ydataai/ydata-profiling/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ bcdarwin ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ bcdarwin ];
+     mainProgram = "ydata_profiling";
+   };
+ }

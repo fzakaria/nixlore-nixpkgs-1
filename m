@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.scripttest: 2.0 -> 2.0.post1
-Date: Sun, 13 Apr 2025 13:54:31 +0000
-Message-ID: <398024.r2762765772@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 13:54:36 +0000
+Message-ID: <398024.merged.1744552476@nixpkgs.nixlore.dev>
 In-Reply-To: <398024@nixpkgs.nixlore.dev>
 References: <398024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398024#pullrequestreview-2762765772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398024
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as ae2a0817c87bb3cdccfab1629bb6217a28c3ce68.

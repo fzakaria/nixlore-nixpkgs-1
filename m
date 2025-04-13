@@ -1,38 +1,82 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trufflehog: 3.88.21 -> 3.88.23
-Date: Sun, 13 Apr 2025 08:52:49 +0000
-Message-ID: <398304.patch.b257be3279ab@nixpkgs.nixlore.dev>
-In-Reply-To: <398304@nixpkgs.nixlore.dev>
-References: <398304@nixpkgs.nixlore.dev>
+Subject: nixos/cross-seed: should `settings` default to values from `cross-seed gen-config`
+Date: Sun, 13 Apr 2025 08:53:51 +0000
+Message-ID: <398305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398304/commits/b257be3279ab0951e84874cfb3ce6b78d5b2f6e2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398305
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/trufflehog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/tools/security/trufflehog/default.nix b/pkgs/tools/security/trufflehog/default.nix
-index 7e56c8a73eda..90e5f637e2d4 100644
---- a/pkgs/tools/security/trufflehog/default.nix
-+++ b/pkgs/tools/security/trufflehog/default.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "trufflehog";
--  version = "3.88.21";
-+  version = "3.88.23";
- 
-   src = fetchFromGitHub {
-     owner = "trufflesecurity";
-     repo = "trufflehog";
-     tag = "v${version}";
--    hash = "sha256-hUBUpsfVKifeQ9DpeNKwBGnoLH1OK2T4IOb7yFWxz+Q=";
-+    hash = "sha256-dGk3cVFEaeaZfZxJYeGMvexssbUPssAqdJbBTOV8b6I=";
-   };
- 
-   vendorHash = "sha256-vJl2gIS14NA9nV9j+81xKv3NnsDce4V7XoeipOZV+wI=";
+- Unstable (25.05)
+
+### Describe the bug
+
+More of a discussion than an actual bug report: I was bitten a few times from `settings` being empty rather than e.g: defaulting to the values from `cross-seed gen-config` (see cross-seed/cross-seed#951).
+
+This is especially pertinent for the various timing/search options which are documented as being finely tuned for performance without hammering trackers. I ended up having to run `cross-seed gen-config` and copy-pasting those values straight into my configuration.
+
+Should the module be modified to use `cross-seed gen-config` for its default settings (then user settings, then secret settings)?
+
+### Steps to reproduce
+
+Setup the module without any of the search/timing options, observe that `cross-seed` is not doing anything.
+
+Add search/timing options, observe that `cross-seed` has started searching for torrents to link and cross-seed.
+
+### Expected behaviour
+
+It Just Works :tm:
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.62, NixOS, 25.05 (Warbler), 25.05.20250409.ef3a956`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.1`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/d3zlixrjdffnpc2g6sjgmsdkj8r5cn0c-source`
+
+### Notify maintainers
+
+@pta2002 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/398305

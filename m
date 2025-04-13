@@ -1,260 +1,47 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "Lykos153" <Lykos153@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wxGTK32, python3Packages.wxpython: update to libsoup_3
-Date: Sun, 13 Apr 2025 20:04:35 +0000
-Message-ID: <398405.c2800102623@nixpkgs.nixlore.dev>
-In-Reply-To: <398405@nixpkgs.nixlore.dev>
-References: <398405@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/matrix-media-repo: init module
+Date: Sun, 13 Apr 2025 20:05:19 +0000
+Message-ID: <398437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398405#issuecomment-2800102623
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398437
+X-GitHub-Login: Lykos153
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Add a nixos module for matrix-media-repo
 
-Command: `nixpkgs-review pr 398405`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 3 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- slade
-- sladeUnstable
-- springLobby
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :x: 24 packages failed to build:
-
-- beam26Packages.erlang-ls
-- digikam
-- dvdstyler
-- easyabc
-- fityk
-- odamex
-- perl538Packages.AppMusicChordPro
-- perl538Packages.AppMusicChordPro.devdoc
-- perl538Packages.Wx
-- perl538Packages.Wx.devdoc
-- perl538Packages.WxGLCanvas
-- perl538Packages.WxGLCanvas.devdoc
-- perl540Packages.AppMusicChordPro
-- perl540Packages.AppMusicChordPro.devdoc
-- perl540Packages.Wx
-- perl540Packages.Wx.devdoc
-- perl540Packages.WxGLCanvas
-- perl540Packages.WxGLCanvas.devdoc
-- prusa-slicer
-- prusa-slicer.debug
-- scorched3d
-- slic3r
-- sonic-pi
-- sooperlooper
-
-  :white_check_mark: 202 packages built:
-
-- aegisub
-- amule
-- amule-daemon
-- amule-gui
-- amule-web
-- asc
-- asn1editor
-- asn1editor.dist
-- audacity
-- beam26Packages.elixir (beam26Packages.elixir_1_18)
-- beam26Packages.elixir-ls
-- beam26Packages.elixir_1_14
-- beam26Packages.elixir_1_15
-- beam26Packages.elixir_1_16
-- beam26Packages.elixir_1_17
-- beam26Packages.elvis-erlang
-- erlang_26 (beam26Packages.erlang)
-- beam26Packages.erlfmt
-- beam26Packages.ex_doc
-- beam26Packages.hex
-- beam26Packages.lfe (beam26Packages.lfe_2_1)
-- beam26Packages.pc
-- beam26Packages.rebar
-- beam26Packages.rebar3
-- beam26Packages.rebar3-nix
-- beam26Packages.rebar3-proper
-- beam26Packages.webdriver
-- elixir (beam27Packages.elixir, elixir_1_18)
-- elixir-ls (beam27Packages.elixir-ls)
-- elixir_1_17 (beam27Packages.elixir_1_17)
-- elvis-erlang (beam27Packages.elvis-erlang)
-- erlang (beam27Packages.erlang, erlang_27)
-- erlang-ls (beam27Packages.erlang-ls)
-- erlfmt (beam27Packages.erlfmt)
-- ex_doc (beam27Packages.ex_doc)
-- beam27Packages.hex
-- lfe (beam27Packages.lfe, lfe_2_1)
-- beam27Packages.pc
-- rebar (beam27Packages.rebar)
-- rebar3 (beam27Packages.rebar3)
-- beam27Packages.rebar3-nix
-- beam27Packages.rebar3-proper
-- beam27Packages.webdriver
-- bochs
-- boinc
-- bossa
-- bossa-arduino
-- cemu
-- chirp
-- chirp.dist
-- cl
-- codeblocks
-- codeblocksFull
-- comical
-- couchdb3
-- cqrlog
-- cubicsdr
-- darkradiant
-- diff-pdf
-- displaycal
-- displaycal.dist
-- ejabberd
-- electricsheep
-- erlang_28
-- espanso
-- espanso-wayland
-- espeakedit
-- far2l
-- filezilla
-- firezone-server (firezone-server-domain)
-- firezone-server-api
-- firezone-server-web
-- flamerobin
-- freedv
-- freefilesync
-- freqtweak
-- fsg
-- gleam
-- gnudatalanguage
-- golly
-- grandorgue
-- grass
-- hugin
-- inkscape-extensions.inkstitch
-- inkscape-extensions.silhouette
-- inkscape-extensions.silhouette.dist
-- interactive-html-bom
-- interactive-html-bom.dist
-- kicad
-- kicad-small
-- kicad-testing
-- kicad-testing-small
-- kicad-unstable
-- kicad-unstable-small
-- kicadAddons.kikit
-- kicadAddons.kikit-library
-- kikit
-- kikit.dist
-- klipper-firmware
-- klipper-flash
-- lenmus
-- lexical
-- limesuiteWithGui
-- livebook
-- loxodo
-- loxodo.dist
-- mavproxy
-- mavproxy.dist
-- mediainfo-gui
-- meerk40t
-- meerk40t.dist
-- megaglest
-- mercury
-- metamorphose2
-- mix2nix
-- mmex
-- mobilizon
-- multivnc
-- mymcplus
-- mymcplus.dist
-- next-ls
-- notmuch-bower
-- opencpn
-- pcem
-- perl538Packages.AlienWxWidgets
-- perl538Packages.AlienWxWidgets.devdoc
-- perl540Packages.AlienWxWidgets
-- perl540Packages.AlienWxWidgets.devdoc
-- phd2
-- pinchflat
-- pixelflasher
-- plausible
-- playonlinux
-- pleroma
-- poedit
-- printrun
-- printrun.dist
-- protoc-gen-elixir
-- pterm
-- pwsafe
-- pyfa
-- python312Packages.fslpy
-- python312Packages.fslpy.dist
-- python312Packages.humblewx
-- python312Packages.humblewx.dist
-- python312Packages.kicad
-- python312Packages.pcbnewtransition
-- python312Packages.pcbnewtransition.dist
-- python312Packages.wxpython
-- python313Packages.fslpy
-- python313Packages.fslpy.dist
-- python313Packages.humblewx
-- python313Packages.humblewx.dist
-- python313Packages.kicad
-- python313Packages.pcbnewtransition
-- python313Packages.pcbnewtransition.dist
-- python313Packages.wxpython
-- quisk
-- quisk.dist
-- rabbitmq-server
-- rabbitmq-server.doc
-- rabbitmq-server.man
-- radiotray-ng
-- rapidsvn
-- rehex
-- saga
-- sound-of-sorting
-- spatialite-gui
-- spek
-- survex
-- tenacity
-- therion
-- timeline
-- tqsl (trustedqsl)
-- treesheets
-- tsung
-- tunnelx
-- ucblogo
-- urbackup-client
-- ut1999
-- vbam
-- veracrypt
-- wings
-- woeusb-ng
-- woeusb-ng.dist
-- wxGTK32
-- wxSVG
-- wxc
-- wxformbuilder
-- wxhexeditor
-- wxmacmolplt
-- wxmaxima
-- wxsqlite3
-- wxsqliteplus
-- xchm
-- xmlcopyeditor
-- xylib
-- yaws
-- yt-dlg
-- yt-dlg.dist
-- zeroad-unwrapped
-- zod
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398437
+base-commit: 2f8d949a1834b4585c59191bb82fc8898857d742

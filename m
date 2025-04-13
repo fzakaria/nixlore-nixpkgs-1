@@ -1,27 +1,27 @@
-From: "amadaluzia" <amadaluzia@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rose-pine-kvantum: init at unstable-2025-03-26
-Date: Sun, 13 Apr 2025 03:02:27 +0000
-Message-ID: <398265.rc2040877355@nixpkgs.nixlore.dev>
-In-Reply-To: <398265.rc2040876976@nixpkgs.nixlore.dev>
-References: <398265@nixpkgs.nixlore.dev> <398265.rc2040876976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitget: init at 0.0.2
+Date: Sun, 13 Apr 2025 03:02:42 +0000
+Message-ID: <398168.rc2040877390@nixpkgs.nixlore.dev>
+In-Reply-To: <398168.patch.65405354df65@nixpkgs.nixlore.dev>
+References: <398168@nixpkgs.nixlore.dev> <398168.patch.65405354df65@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398265#discussion_r2040877355
-X-GitHub-Login: amadaluzia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398168#discussion_r2040877390
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rose-pine-kvantum/package.nix b/pkgs/by-name/ro/rose-pine-kvantum/package.nix
-> @@ -0,0 +1,36 @@
+> diff --git a/pkgs/by-name/ki/kitget/package.nix b/pkgs/by-name/ki/kitget/package.nix
+> @@ -0,0 +1,37 @@
 > [...]
-> +        tar -xf $i -C $out/share/Kvantum/themes
-> +    done
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-RT2sl5p3d4FixtkpuUDLeMmFLN7kceoR3GCD5DW91mY=";
 > +
-> +    runHook postInstall
-> +  '';
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ openssl ];
 > +
-> +  meta = {
-> +    description = "Kvantum-themes based on";
+> +  meta = with lib; {
+> +    homepage = "https://github.com/adamperkowski/${pname}";
 
-Thanks for catching that.
+Use of pname like this is discouraged. Please change it.

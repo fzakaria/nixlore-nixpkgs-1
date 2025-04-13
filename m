@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python313Packages.pymodbus: 3.9.0 -> 3.9.1
-Date: Sun, 13 Apr 2025 15:20:59 +0000
-Message-ID: <397518.merged.1744557659@nixpkgs.nixlore.dev>
-In-Reply-To: <397518@nixpkgs.nixlore.dev>
-References: <397518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pnpm.configHook: improve error message when install fails due to hash
+Date: Sun, 13 Apr 2025 15:30:31 +0000
+Message-ID: <397491.rc2041148653@nixpkgs.nixlore.dev>
+In-Reply-To: <397491.rc2041110018@nixpkgs.nixlore.dev>
+References: <397491@nixpkgs.nixlore.dev> <397491.rc2041110018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397518
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397491#discussion_r2041148653
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a0bfadf604367c3900a999d92b08cb6e0ed7764.
+> diff --git a/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh b/pkgs/development/tools/pnpm/fetch-deps/pnpm-config-hook.sh
+> @@ -44,11 +44,24 @@ pnpmConfigHook() {
+> [...]
+>  
+> -    pnpm install \
+> +    if
+> +        ! pnpm install \
+>          --offline \
+>          --ignore-scripts \
+>          "${pnpmInstallFlags[@]}" \
+>          --frozen-lockfile
+
+Hmm. I think the way it is now after your last push is fine.

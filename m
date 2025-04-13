@@ -1,112 +1,47 @@
-From: "Twiggeh" <Twiggeh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: playwright-driver: Can't find webkit
-Date: Sun, 13 Apr 2025 10:42:30 +0000
-Message-ID: <398324@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] phpPackages.phive: 0.15.3 -> 0.16.0
+Date: Sun, 13 Apr 2025 10:42:54 +0000
+Message-ID: <398325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398324
-X-GitHub-Login: Twiggeh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398325
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+(cherry picked from commit e76e86061b2f7e7bace0fafe483ba637ef3ae352)
 
-- Stable (24.11)
+## Things done
 
-### Describe the bug
-
-When running playwright, it cannot find webkit, as it is searching in `"playwright-browsers/webkit_ubuntu..."`, whereas the actual dependency is installed in just `"playwright-browsers/webkit-number"`.
-
-It doesn't seem to be a version mismatch as the version specified in nix is `1.50.1`& in `node_modules/@playwright/test` it's the same. 
-
-### Steps to reproduce
-
-Version of `@playwright/test` is `1.50.1`
-
-```nix
-{
-  description = "Client Test";
-
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-24.11";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
-
-  outputs = { self, nixpkgs, flake-utils }:
-    flake-utils.lib.eachDefaultSystem (system: 
-      let 
-        pkgs = nixpkgs.legacyPackages.${system};
-        buildPkgs = with pkgs; [ nodejs ];
-        buildInputPkgs = with pkgs; [ playwright-driver.browsers ];
-      in
-        {
-          devShell = pkgs.mkShell {
-            buildInputs = buildPkgs;
-            nativeBuildInputs = buildInputPkgs;
-            shellHook = ''
-                export PLAYWRIGHT_BROWSERS_PATH=${pkgs.playwright-driver.browsers}
-                export PLAYWRIGHT_SKIP_VALIDATE_HOST_REQUIREMENTS=true
-              '';
-          };
-        }
-    );
-}
-```
-
-### Expected behaviour
-
-It should probably use the supplied webkit ? I am unsure as how non-apple devices would be handled.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-Error: browserType.launch: Executable doesn't exist at /nix/store/z0r4ysn6a6igv2qv8hy1mhbj48lc2fby-playwright-browsers/webkit_ubuntu20.04_x64_special-2092/pw_run.sh
-
-## ls 
-z0r4ysn6a6igv2qv8hy1mhbj48lc2fby-playwright-browsers/
-chromium-1155  chromium_headless_shell-1155  ffmpeg-1011  firefox-1471  webkit-2123
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.19-1-MANJARO, Manjaro Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.24.10`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-
-### Notify maintainers
-
-@kalekseev 
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/398324
+GitHub: https://github.com/NixOS/nixpkgs/pull/398325
+base-commit: 86484f6076aac9141df2bfcddbf7dcfce5e0c6bb

@@ -1,16 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] librewolf-unwrapped: 137.0-3 -> 137.0.1-1
-Date: Sun, 13 Apr 2025 13:33:53 +0000
-Message-ID: <397694.c2799955737@nixpkgs.nixlore.dev>
-In-Reply-To: <397694@nixpkgs.nixlore.dev>
-References: <397694@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] openssh: 9.9p2 -> 10.0p2
+Date: Sun, 13 Apr 2025 14:45:13 +0000
+Message-ID: <397626.r2762774904@nixpkgs.nixlore.dev>
+In-Reply-To: <397626@nixpkgs.nixlore.dev>
+References: <397626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397694#issuecomment-2799955737
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626#pullrequestreview-2762774904
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #398365
+Approved.
+
+Tested it on my machine. For a major version bump, it's pretty much a nonevent.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rusty-psn-gui: add mainProgram, fix wayland
-Date: Sun, 13 Apr 2025 09:20:57 +0000
-Message-ID: <398255.merged.1744536057@nixpkgs.nixlore.dev>
-In-Reply-To: <398255@nixpkgs.nixlore.dev>
-References: <398255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rat-king-adventure: 2.0.2 -> 2.1.0
+Date: Sun, 13 Apr 2025 09:21:32 +0000
+Message-ID: <398261.r2762720798@nixpkgs.nixlore.dev>
+In-Reply-To: <398261@nixpkgs.nixlore.dev>
+References: <398261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398255
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398261#pullrequestreview-2762720798
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e230ebe0fc122e329605f989ef903584deb81339.
+Approved.
+
+Reviewed-by: fgaz <fgaz@users.noreply.github.com>

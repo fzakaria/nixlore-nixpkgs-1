@@ -1,139 +1,104 @@
 From: "Zitrone" <general@dev.quantenzitrone.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] xkeyboard-config: refactor, move to pkgs/by-name and rename from xorg.xkeyboardconfig
-Date: Sun, 13 Apr 2025 15:04:38 +0000
-Message-ID: <398391.patch.5fa2cf0a320b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] xorg-cf-files: refactor, move to pkgs/by-name and rename from xorg.xorgcffiles
+Date: Sun, 13 Apr 2025 15:04:39 +0000
+Message-ID: <398391.patch.d2298641256d@nixpkgs.nixlore.dev>
 In-Reply-To: <398391@nixpkgs.nixlore.dev>
 References: <398391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398391/commits/5fa2cf0a320b87f4b6b191a4a01c979babb250f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398391/commits/d2298641256d3bb306eb759f7eaa7a1b85a22e26
 X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xk/xkeyboard-config/package.nix  | 80 +++++++++++++++++++
- pkgs/servers/x11/xorg/default.nix             | 33 +-------
+ pkgs/by-name/xo/xorg-cf-files/package.nix     | 46 +++++++++++++++++++
+ pkgs/servers/x11/xorg/default.nix             | 33 +------------
  .../x11/xorg/generate-expr-from-tarballs.pl   |  2 +
- pkgs/servers/x11/xorg/overrides.nix           | 23 ------
+ pkgs/servers/x11/xorg/overrides.nix           |  6 ---
  pkgs/servers/x11/xorg/tarballs.list           |  1 -
- pkgs/top-level/all-packages.nix               |  2 +-
- 6 files changed, 85 insertions(+), 56 deletions(-)
- create mode 100644 pkgs/by-name/xk/xkeyboard-config/package.nix
+ 5 files changed, 50 insertions(+), 38 deletions(-)
+ create mode 100644 pkgs/by-name/xo/xorg-cf-files/package.nix
 
-diff --git a/pkgs/by-name/xk/xkeyboard-config/package.nix b/pkgs/by-name/xk/xkeyboard-config/package.nix
+diff --git a/pkgs/by-name/xo/xorg-cf-files/package.nix b/pkgs/by-name/xo/xorg-cf-files/package.nix
 new file mode 100644
-index 000000000000..1e92d87503ae
+index 000000000000..5e3ddefd8aa8
 --- /dev/null
-+++ b/pkgs/by-name/xk/xkeyboard-config/package.nix
-@@ -0,0 +1,80 @@
++++ b/pkgs/by-name/xo/xorg-cf-files/package.nix
+@@ -0,0 +1,46 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
 +  pkg-config,
-+  meson,
-+  ninja,
-+  python3,
-+  perl,
-+  libxslt,
-+  gettext,
 +  writeScript,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "xkeyboard-config";
-+  version = "2.44";
++  pname = "xorg-cf-files";
++  version = "1.0.8";
 +
 +  src = fetchurl {
-+    url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-VNLDPu67Ax1I+lkMVD5Uyby9DwA4brxkibL0eg2kNCo=";
++    url = "mirror://xorg/individual/util/xorg-cf-files-${finalAttrs.version}.tar.xz";
++    hash = "sha256-dAiVXe/Pqw9E0b7dTsDCDbYZFJF60Xv8Hxyb9WrMF7k=";
 +  };
 +
 +  strictDeps = true;
 +
-+  nativeBuildInputs = [
-+    pkg-config
-+    meson
-+    ninja
-+    python3
-+    perl
-+    libxslt # xsltproc
-+    gettext # msgfmt
-+  ];
++  nativeBuildInputs = [ pkg-config ];
 +
-+  mesonFlags = [
-+    (lib.mesonBool "xorg-rules-symlinks" true)
-+  ];
-+
-+  prePatch = ''
-+    patchShebangs rules/merge.py rules/compat/map-variants.py rules/generate-options-symbols.py rules/xml2lst.pl
-+  '';
-+
-+  # 1: compatibility for X11/xkb location
-+  # 2: I think pkg-config/ is supposed to be in /lib/
-+  postInstall = ''
-+    ln -s share "$out/etc"
-+    mkdir -p "$out/lib" && ln -s ../share/pkgconfig "$out/lib/"
++  postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    substituteInPlace $out/lib/X11/config/darwin.cf --replace "/usr/bin/" ""
 +  '';
 +
 +  passthru = {
 +    updateScript = writeScript "update-${finalAttrs.pname}" ''
 +      #!/usr/bin/env nix-shell
 +      #!nix-shell -i bash -p common-updater-scripts
-+
 +      version="$(list-directory-versions --pname ${finalAttrs.pname} \
-+        --url https://xorg.freedesktop.org/releases/individual/data/xkeyboard-config/ \
++        --url https://xorg.freedesktop.org/releases/individual/util/ \
 +        | sort -V | tail -n1)"
-+
 +      update-source-version ${finalAttrs.pname} "$version"
 +    '';
 +  };
 +
 +  meta = {
-+    description = "Provides a consistent, well-structured, database of keyboard configuration data";
-+    homepage = "https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config";
++    description = "Xorg imake configuration files";
++    homepage = "https://gitlab.freedesktop.org/xorg/util/cf";
 +    license = with lib.licenses; [
-+      hpndSellVariant
++      icu
 +      x11
-+      mitOpenGroup
-+      mit
-+      hpnd
-+      cronyx
-+      # there is another unknown license at the end but it seems free
-+      # also see this issue https://gitlab.freedesktop.org/xkeyboard-config/xkeyboard-config/-/issues/527
-+      free
 +    ];
 +    maintainers = [ ];
 +    platforms = lib.platforms.unix;
 +  };
 +})
 diff --git a/pkgs/servers/x11/xorg/default.nix b/pkgs/servers/x11/xorg/default.nix
-index f88d67535fe0..8e7424bffd78 100644
+index 8e7424bffd78..f84a158a2c6f 100644
 --- a/pkgs/servers/x11/xorg/default.nix
 +++ b/pkgs/servers/x11/xorg/default.nix
-@@ -13,6 +13,7 @@
-   util-macros,
+@@ -14,6 +14,7 @@
    xbitmaps,
    xcb-proto,
-+  xkeyboard-config,
+   xkeyboard-config,
++  xorg-cf-files,
  }:
  
  self: with self; {
-@@ -31,6 +32,7 @@ self: with self; {
-   libpthreadstubs = libpthread-stubs;
+@@ -33,6 +34,7 @@ self: with self; {
    utilmacros = util-macros;
    xcbproto = xcb-proto;
-+  xkeyboardconfig = xkeyboard-config;
+   xkeyboardconfig = xkeyboard-config;
++  xorgcffiles = xorg-cf-files;
  
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
    appres = callPackage (
-@@ -7253,37 +7255,6 @@ self: with self; {
+@@ -7605,37 +7607,6 @@ self: with self; {
      })
    ) { };
  
 -  # THIS IS A GENERATED FILE.  DO NOT EDIT!
--  xkeyboardconfig = callPackage (
+-  xorgcffiles = callPackage (
 -    {
 -      stdenv,
 -      pkg-config,
@@ -141,12 +106,12 @@ index f88d67535fe0..8e7424bffd78 100644
 -      testers,
 -    }:
 -    stdenv.mkDerivation (finalAttrs: {
--      pname = "xkeyboard-config";
--      version = "2.44";
+-      pname = "xorg-cf-files";
+-      version = "1.0.8";
 -      builder = ./builder.sh;
 -      src = fetchurl {
--        url = "mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.44.tar.xz";
--        sha256 = "0aillh6pmx5ji5jbqviq007vvg69ahz5832rz941s0xvxqzc7ljl";
+-        url = "mirror://xorg/individual/util/xorg-cf-files-1.0.8.tar.xz";
+-        sha256 = "1f8primgb6qw3zy7plbsj4a1kdhdqb04xpdys520zaygxxfra23l";
 -      };
 -      hardeningDisable = [
 -        "bindnow"
@@ -164,84 +129,52 @@ index f88d67535fe0..8e7424bffd78 100644
 -  ) { };
 -
    # THIS IS A GENERATED FILE.  DO NOT EDIT!
-   xkill = callPackage (
+   xorgdocs = callPackage (
      {
 diff --git a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-index 5cf5068021d1..6c3bae5c35ee 100755
+index 6c3bae5c35ee..ae5b6b23e9ce 100755
 --- a/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
 +++ b/pkgs/servers/x11/xorg/generate-expr-from-tarballs.pl
-@@ -277,6 +277,7 @@ print OUT <<EOF;
-   util-macros,
+@@ -278,6 +278,7 @@ print OUT <<EOF;
    xbitmaps,
    xcb-proto,
-+  xkeyboard-config,
+   xkeyboard-config,
++  xorg-cf-files,
  }:
  
  self: with self; {
-@@ -295,6 +296,7 @@ self: with self; {
-   libpthreadstubs = libpthread-stubs;
+@@ -297,6 +298,7 @@ self: with self; {
    utilmacros = util-macros;
    xcbproto = xcb-proto;
-+  xkeyboardconfig = xkeyboard-config;
+   xkeyboardconfig = xkeyboard-config;
++  xorgcffiles = xorg-cf-files;
  
  EOF
  
 diff --git a/pkgs/servers/x11/xorg/overrides.nix b/pkgs/servers/x11/xorg/overrides.nix
-index 6239be5aa87c..d705b23bac76 100644
+index d705b23bac76..5cf12ec42847 100644
 --- a/pkgs/servers/x11/xorg/overrides.nix
 +++ b/pkgs/servers/x11/xorg/overrides.nix
-@@ -903,29 +903,6 @@ self: super:
-     };
-   });
+@@ -1414,12 +1414,6 @@ self: super:
+   xmodmap = addMainProgram super.xmodmap { };
+   xmore = addMainProgram super.xmore { };
  
--  xkeyboardconfig = super.xkeyboardconfig.overrideAttrs (attrs: {
--    prePatch = ''
--      patchShebangs rules/merge.py rules/compat/map-variants.py rules/generate-options-symbols.py rules/xml2lst.pl
--    '';
--    nativeBuildInputs = attrs.nativeBuildInputs ++ [
--      meson
--      ninja
--      python3
--      perl
--      libxslt # xsltproc
--      gettext # msgfmt
--    ];
--    mesonFlags = [
--      (lib.mesonBool "xorg-rules-symlinks" true)
--    ];
--    # 1: compatibility for X11/xkb location
--    # 2: I think pkg-config/ is supposed to be in /lib/
--    postInstall = ''
--      ln -s share "$out/etc"
--      mkdir -p "$out/lib" && ln -s ../share/pkgconfig "$out/lib/"
+-  xorgcffiles = super.xorgcffiles.overrideAttrs (attrs: {
+-    postInstall = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      substituteInPlace $out/lib/X11/config/darwin.cf --replace "/usr/bin/" ""
 -    '';
 -  });
 -
-   # xkeyboardconfig variant extensible with custom layouts.
-   # See nixos/modules/services/x11/extra-layouts.nix
-   xkeyboardconfig_custom =
+   xorgdocs = super.xorgdocs.overrideAttrs (attrs: {
+     # This makes the man pages discoverable by the default man,
+     # since it looks for packages in $PATH
 diff --git a/pkgs/servers/x11/xorg/tarballs.list b/pkgs/servers/x11/xorg/tarballs.list
-index 0cdbaee136da..b2cbd47dabd4 100644
+index b2cbd47dabd4..b8d2a2e2fc82 100644
 --- a/pkgs/servers/x11/xorg/tarballs.list
 +++ b/pkgs/servers/x11/xorg/tarballs.list
-@@ -70,7 +70,6 @@ mirror://xorg/individual/app/xwd-1.0.9.tar.xz
- mirror://xorg/individual/app/xwininfo-1.1.6.tar.xz
- mirror://xorg/individual/app/xwud-1.0.7.tar.xz
- mirror://xorg/individual/data/xcursor-themes-1.0.7.tar.xz
--mirror://xorg/individual/data/xkeyboard-config/xkeyboard-config-2.44.tar.xz
- mirror://xorg/individual/doc/xorg-docs-1.7.3.tar.xz
- mirror://xorg/individual/doc/xorg-sgml-doctools-1.12.1.tar.xz
- mirror://xorg/individual/driver/xf86-input-evdev-2.11.0.tar.xz
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 0f734cf38307..bd968c2d9e05 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12504,7 +12504,7 @@ with pkgs;
- 
-   whitesur-kde = kdePackages.callPackage ../data/themes/whitesur-kde { };
- 
--  xkeyboard_config = xorg.xkeyboardconfig;
-+  xkeyboard_config = xkeyboard-config;
- 
-   xlsx2csv = with python3Packages; toPythonApplication xlsx2csv;
- 
+@@ -205,5 +205,4 @@ mirror://xorg/individual/proto/xorgproto-2024.1.tar.xz
+ mirror://xorg/individual/util/bdftopcf-1.1.2.tar.xz
+ mirror://xorg/individual/util/imake-1.0.10.tar.xz
+ mirror://xorg/individual/util/lndir-1.0.5.tar.xz
+-mirror://xorg/individual/util/xorg-cf-files-1.0.8.tar.xz
+ mirror://xorg/individual/xserver/xorg-server-21.1.16.tar.xz

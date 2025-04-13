@@ -1,25 +1,27 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "nrabulinski" <nrabulinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] pkgs/zitadel: buf resiliency & update script
-Date: Sun, 13 Apr 2025 22:47:19 +0000
-Message-ID: <389737.c2800162390@nixpkgs.nixlore.dev>
-In-Reply-To: <389737@nixpkgs.nixlore.dev>
-References: <389737@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 23:22:25 +0000
+Message-ID: <389737.rc2041241564@nixpkgs.nixlore.dev>
+In-Reply-To: <389737.rc2041202979@nixpkgs.nixlore.dev>
+References: <389737@nixpkgs.nixlore.dev> <389737.rc2041202979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389737#issuecomment-2800162390
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389737#discussion_r2041241564
+X-GitHub-Login: nrabulinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Other than that LGTM.
+> diff --git a/pkgs/by-name/zi/zitadel/package.nix b/pkgs/by-name/zi/zitadel/package.nix
+> @@ -72,20 +101,31 @@ let
+> [...]
+> 
+>        buildPhase = ''
+> +        runHook preBuild
+> +
+> +        yq --inplace '.deps = []' proto/buf.yaml
+> +        yq --inplace '.deps = []' proto/buf.lock
+> +        yq eval-all --inplace '[ select(fileIndex == 0),select(fileIndex == 1) ] | .[0].directories += .[1] | .[0]' buf.work.yaml - <<"END"
+> +        ${builtins.toJSON (builtins.attrNames generatedSrc.protobufDeps)}
 
-Thanks for the input, much appreciated.
-I changed the symlink thing and resolved the thread (again, feel free to reopen).
-The other one I double checked my syntax and I'm reasonably sure I didn't mess up, but I didn't feel sure enough to resolve that one, so if you don't see anything wrong with my patch please resolve that one yourself (unless you have further input of course).
-
-Otherwise, merge at your leisure.?
-Since we were already on the most current version we won't get to see the script in action until the next release though.
-Please ping me when that happens, I'd like to know that it worked ^^
-
-(also the offer to add me as a maintainer still stands, though I did move over to Authentik so I'm not an ideal maintainer, but better than none at all I guess)
+Hmmm... I'm not sure why something like `yq eval-all --inplace '[ select(fileIndex == 0),select(fileIndex == 1) ] | .[0].directories += .[1] | .[0]' buf.work.yaml - < $protobufReplacements` wouldn't work? That should produce exactly the same result while not requiring the heredoc hack

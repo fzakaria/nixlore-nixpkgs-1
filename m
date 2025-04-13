@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vault-ssh-plus: 0.7.7 -> 0.7.8
-Date: Sun, 13 Apr 2025 14:21:57 +0000
-Message-ID: <398134.merged.1744554117@nixpkgs.nixlore.dev>
-In-Reply-To: <398134@nixpkgs.nixlore.dev>
-References: <398134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyorthanc: 1.19.1 -> 1.20.0
+Date: Sun, 13 Apr 2025 14:22:54 +0000
+Message-ID: <398120.r2762771028@nixpkgs.nixlore.dev>
+In-Reply-To: <398120@nixpkgs.nixlore.dev>
+References: <398120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398120#pullrequestreview-2762771028
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc79a9374145457e2cf85583d54c91da6a3a73cf.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

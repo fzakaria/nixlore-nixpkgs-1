@@ -1,22 +1,15 @@
-From: "daspk04" <daspk04@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lakectl: 1.53.1 -> 1.54.0
-Date: Sun, 13 Apr 2025 05:49:07 +0000
-Message-ID: <397628.c2799693323@nixpkgs.nixlore.dev>
-In-Reply-To: <397628@nixpkgs.nixlore.dev>
-References: <397628@nixpkgs.nixlore.dev>
+Subject: Re: androidenv: composeAndroidPackages "The version xx is missing in paclage addons"
+Date: Sun, 13 Apr 2025 05:58:42 +0000
+Message-ID: <397610.c2799698384@nixpkgs.nixlore.dev>
+In-Reply-To: <397610@nixpkgs.nixlore.dev>
+References: <397610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397628#issuecomment-2799693323
-X-GitHub-Login: daspk04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397610#issuecomment-2799698384
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @GaetanLepage !
-
-I tried to build this locally, it seems to build fine, but I'm not sure regarding the failed checks from the CI, seems unrelated to lakectl can these be ignored or any suggestion how these can be fixed ?
-
-Command I used to build locally:
-```
-nix build github:r-ryantm/nixpkgs/caac3796e052cb71df83ce3d0565e295e03991a2#lakectl
-```
+Should be fixed by #396768.

@@ -1,17 +1,17 @@
-From: "MisileLab" <MisileLab@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 2.2.8 -> 2.2.10
-Date: Sun, 13 Apr 2025 21:36:31 +0000
-Message-ID: <398057.c2800135428@nixpkgs.nixlore.dev>
-In-Reply-To: <398057@nixpkgs.nixlore.dev>
-References: <398057@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pdfpc: 4.6.0 -> 4.7.0, add update script
+Date: Sun, 13 Apr 2025 21:38:33 +0000
+Message-ID: <398076.r2762849295@nixpkgs.nixlore.dev>
+In-Reply-To: <398076@nixpkgs.nixlore.dev>
+References: <398076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398057#issuecomment-2800135428
-X-GitHub-Login: MisileLab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398076#pullrequestreview-2762849295
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, `cargoHash` is incorrect. Did you make this diff by hand or by running the updater script?
+Approved.
 
-I used an update script.
+Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>

@@ -1,90 +1,110 @@
 From: "c3n21" <nonno.felice69uwu@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] verdaccio: init at version 6.1.2
-Date: Sun, 13 Apr 2025 20:36:17 +0000
-Message-ID: <398441.patch.35d493484790@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] feat(nixos/verdaccio): restart service when settings is changed
+Date: Sun, 13 Apr 2025 20:36:18 +0000
+Message-ID: <398441.patch.002548e5c149@nixpkgs.nixlore.dev>
 In-Reply-To: <398441@nixpkgs.nixlore.dev>
 References: <398441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398441/commits/35d4934847909ca31afafc99757b34fc56fb1916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398441/commits/002548e5c149d7e929baa9eaf380a63579776f6d
 X-GitHub-Login: c3n21
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ve/verdaccio/package.nix | 65 +++++++++++++++++++++++++++
- 1 file changed, 65 insertions(+)
- create mode 100644 pkgs/by-name/ve/verdaccio/package.nix
+ nixos/modules/services/web-apps/verdaccio.nix | 85 +++++++++++++++++++
+ 1 file changed, 85 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/verdaccio.nix
 
-diff --git a/pkgs/by-name/ve/verdaccio/package.nix b/pkgs/by-name/ve/verdaccio/package.nix
+diff --git a/nixos/modules/services/web-apps/verdaccio.nix b/nixos/modules/services/web-apps/verdaccio.nix
 new file mode 100644
-index 000000000000..5b1bebe06387
+index 000000000000..33260833bcc3
 --- /dev/null
-+++ b/pkgs/by-name/ve/verdaccio/package.nix
-@@ -0,0 +1,65 @@
++++ b/nixos/modules/services/web-apps/verdaccio.nix
+@@ -0,0 +1,85 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  yarn-berry_3,
-+  makeWrapper,
++  pkgs,
++  ...
 +}:
++
++with lib;
++
 +let
-+  yarn-berry = yarn-berry_3;
++  cfg = config.services.verdaccio;
++  format = pkgs.formats.yaml { };
++  configFileName = "config.yaml";
++  configFile = format.generate configFileName cfg.settings;
 +in
++{
++  options.services.verdaccio = {
++    enable = mkEnableOption "Verdaccio npm registry";
 +
-+stdenv.mkDerivation (finalAttrs: rec {
-+  pname = "verdaccio";
-+  version = "6.1.2";
++    settings = mkOption {
++      type = types.attrs;
++      default = { };
++      description = ''
++        Verdaccio configuration options as a Nix attribute set.
++        These will be rendered to YAML and used as the Verdaccio configuration.
 +
-+  src = fetchFromGitHub {
-+    owner = "verdaccio";
-+    repo = pname;
-+    rev = "v${version}";
-+    hash = "sha256-EssvN5HtGI5Hmw4EXetj5nzrkBZAAJGgOx09dlYJzhI=";
++        Check here https://verdaccio.org/docs/configuration for all available
++        configuration options.
++      '';
++    };
++
++    package = mkOption {
++      type = types.package;
++      default = pkgs.nodePackages.verdaccio;
++      description = "The Verdaccio package to use.";
++    };
++
++    user = mkOption {
++      type = types.str;
++      default = "verdaccio";
++      description = "User under which Verdaccio runs.";
++    };
++
++    group = mkOption {
++      type = types.str;
++      default = "verdaccio";
++      description = "Group under which Verdaccio runs.";
++    };
++
++    dataDir = mkOption {
++      type = types.path;
++      default = "/var/lib/verdaccio";
++      description = "Directory where Verdaccio stores data.";
++    };
 +  };
 +
-+  nativeBuildInputs = [
-+    makeWrapper
-+    yarn-berry
-+    yarn-berry.yarnBerryConfigHook
-+  ];
++  config = mkIf cfg.enable {
++    users.users.verdaccio = {
++      isSystemUser = true;
++      group = cfg.group;
++      home = cfg.dataDir;
++    };
 +
-+  offlineCache = yarn-berry.fetchYarnBerryDeps {
-+    inherit (finalAttrs) src;
-+    hash = "sha256-jzkmDxQtIFMa1LIPcvKKsXIItPntgXTavoWhd5eZWyQ=";
++    users.groups.verdaccio = { };
++
++    systemd.tmpfiles.rules = [
++      "d '${cfg.dataDir}' 0700 ${cfg.user} ${cfg.group} - -"
++    ];
++
++    systemd.services.verdaccio = {
++      description = "Verdaccio lightweight npm proxy registry";
++      wantedBy = [ "multi-user.target" ];
++      restartTriggers = [ configFile ];
++      serviceConfig = {
++        ExecStart = "${cfg.package}/bin/verdaccio --config /etc/verdaccio/${configFileName}";
++        User = cfg.user;
++        Group = cfg.group;
++        WorkingDirectory = cfg.dataDir;
++        Restart = "on-failure";
++      };
++    };
++
++    environment.etc."verdaccio/${configFileName}".source = configFile;
 +  };
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    yarn install
-+    yarn run build
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share
-+    cp -r . $out/share/verdaccio
-+
-+     # PnP based packages need `yarn node` instead of `node` to run binaries
-+    makeWrapper ${lib.getExe yarn-berry} "$out/bin/verdaccio" \
-+      --chdir "$out/share/verdaccio" \
-+      --add-flags "node ./bin/verdaccio"
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "A simple, zero-config-required local private npm registry";
-+    longDescription = ''
-+      Verdaccio is a simple, zero-config-required local private npm registry. No need for an entire database just to get started! Verdaccio comes out of the box with its own tiny database, and the ability to proxy other registries (eg. npmjs.org), caching the downloaded modules along the way. For those looking to extend their storage capabilities, Verdaccio supports various community-made plugins to hook into services such as Amazon's s3, Google Cloud Storage or create your own plugin.
-+    '';
-+    homepage = "https://verdaccio.org";
-+    license = licenses.mit;
-+  };
-+})
++}

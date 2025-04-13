@@ -1,55 +1,39 @@
 From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] tests.importCargoLock.gitDependencyRevNonWorkspaceNestedCrate: use system zlib
-Date: Sun, 13 Apr 2025 04:30:31 +0000
-Message-ID: <398278.patch.67652478eb2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] tests.importCargoLock.gitDependencyWorkspaceInheritance: fix build
+Date: Sun, 13 Apr 2025 04:30:32 +0000
+Message-ID: <398278.patch.288b1da000dc@nixpkgs.nixlore.dev>
 In-Reply-To: <398278@nixpkgs.nixlore.dev>
 References: <398278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398278/commits/67652478eb2e61df8f5a8b041ca4f3d166b5695e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398278/commits/288b1da000dc9845799e816231c8fc89aa588c3e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes build on Darwin. (We could just bump libz-sys, but this is the
-preferred change anyways.)
+Regressed in f80228a8059fd8b2ecf03bc82e910013badb3625.
 
-(cherry picked from commit 1c1c517c8d6e9b92179cb6f5b7c6a74e68bb8b79)
+This shouldn't happen again unless we change the order that keys are
+inserted (like we did here), as tomli-w respects the sort order of its
+input.
+
+(cherry picked from commit 0d25674d1d48022fafcd1792719c358c4d419de7)
 ---
- .../default.nix                                    | 14 +++++---------
- 1 file changed, 5 insertions(+), 9 deletions(-)
+ .../git-dependency-workspace-inheritance/want.toml              | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-rev-non-workspace-nested-crate/default.nix b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-rev-non-workspace-nested-crate/default.nix
-index 5b1dcc1aef61..6dac7a801284 100644
---- a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-rev-non-workspace-nested-crate/default.nix
-+++ b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-rev-non-workspace-nested-crate/default.nix
-@@ -2,9 +2,8 @@
-   rustPlatform,
-   pkg-config,
-   openssl,
-+  zlib,
-   lib,
--  darwin,
--  stdenv,
- }:
- let
-   fs = lib.fileset;
-@@ -26,13 +25,10 @@ rustPlatform.buildRustPackage {
-     pkg-config
-   ];
+diff --git a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/want.toml b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/want.toml
+index ec1331455bec..cd1cb594a769 100644
+--- a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/want.toml
++++ b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-workspace-inheritance/want.toml
+@@ -12,8 +12,8 @@ keywords = [
+ bar = "1.0.0"
  
--  buildInputs =
--    [
--      openssl
--    ]
--    ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      darwin.apple_sdk.frameworks.Security
--    ];
-+  buildInputs = [
-+    openssl
-+    zlib
-+  ];
- 
-   cargoLock = {
-     lockFile = ./Cargo.lock;
+ [dependencies.foo]
++version = "1.0.0"
+ features = [
+     "cat",
+     "meow",
+ ]
+-version = "1.0.0"

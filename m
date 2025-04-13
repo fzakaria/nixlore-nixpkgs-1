@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fiji: 20241114-1317 -> 20250408-1717
-Date: Sun, 13 Apr 2025 07:47:44 +0000
-Message-ID: <398295.patch.8545a98767c5@nixpkgs.nixlore.dev>
-In-Reply-To: <398295@nixpkgs.nixlore.dev>
-References: <398295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] deepin: resolve compilation issues on qt 6.9
+Date: Sun, 13 Apr 2025 07:47:47 +0000
+Message-ID: <398294.c2799845473@nixpkgs.nixlore.dev>
+In-Reply-To: <398294@nixpkgs.nixlore.dev>
+References: <398294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398295/commits/8545a98767c5a24a1529dc9dc865230d29242858
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398294#issuecomment-2799845473
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fiji/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+[ 89%] Generating .rcc/qmlcache/dock-plugin_OverflowContainer_qml.cpp, .rcc/qmlcache/dock-plugin_OverflowContainer_qml.cpp.aotstats
+Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+If this causes problems, reconfigure your locale. See the locale(1) manual
+for more information.
+make[2]: *** [panels/dock/CMakeFiles/dock-plugin.dir/build.make:134: panels/dock/.rcc/qmlcache/dock-plugin_OverflowContainer_qml.cpp] Segmentation fault (core dumped)
+make[1]: *** [CMakeFiles/Makefile2:4397: panels/dock/CMakeFiles/dock-plugin.dir/all] Error 2
+make[1]: *** Waiting for unfinished jobs....
+```
 
-diff --git a/pkgs/by-name/fi/fiji/package.nix b/pkgs/by-name/fi/fiji/package.nix
-index dd2b5f67dccc..a0594e38dd4f 100644
---- a/pkgs/by-name/fi/fiji/package.nix
-+++ b/pkgs/by-name/fi/fiji/package.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "fiji";
--  version = "20241114-1317";
-+  version = "20250408-1717";
- 
-   src = fetchurl {
-     url = "https://downloads.imagej.net/fiji/archive/${version}/fiji-nojre.zip";
--    sha256 = "sha256-dNpscgZiiE2cuuo11YLs+mgoBRZ/MpUXDaAX3x+E/w8=";
-+    sha256 = "sha256-bqVrTBKII58E7WSlQfRPE0Dxd4h/oJALFvIOdAAFZoI=";
-   };
- 
-   dontBuild = true;
+qmlcachegen crash in deepin.dde-shell,  https://bugreports.qt.io/browse/QTBUG-135885
+
+Should fixed in https://github.com/NixOS/nixpkgs/pull/398296

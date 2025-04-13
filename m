@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serie: 0.4.4 -> 0.4.5
-Date: Sun, 13 Apr 2025 14:34:15 +0000
-Message-ID: <398262.merged.1744554855@nixpkgs.nixlore.dev>
-In-Reply-To: <398262@nixpkgs.nixlore.dev>
-References: <398262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv/darwin: disable `gnugrep` tests in early bootstrap
+Date: Sun, 13 Apr 2025 14:34:47 +0000
+Message-ID: <398385.c2799977213@nixpkgs.nixlore.dev>
+In-Reply-To: <398385@nixpkgs.nixlore.dev>
+References: <398385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398262
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398385#issuecomment-2799977213
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a42541b4b67985a18801442e3b99b09bf5a0afa.
+Building at https://hydra.nixos.org/eval/1814622

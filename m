@@ -1,13 +1,13 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] j: rev -> tag
-Date: Sun, 13 Apr 2025 09:58:27 +0000
-Message-ID: <397676.rc2041089392@nixpkgs.nixlore.dev>
-In-Reply-To: <397676.patch.a566fe337bfb@nixpkgs.nixlore.dev>
-References: <397676@nixpkgs.nixlore.dev> <397676.patch.a566fe337bfb@nixpkgs.nixlore.dev>
+Date: Sun, 13 Apr 2025 10:09:26 +0000
+Message-ID: <397676.rc2041091175@nixpkgs.nixlore.dev>
+In-Reply-To: <397676.rc2041089392@nixpkgs.nixlore.dev>
+References: <397676@nixpkgs.nixlore.dev> <397676.rc2041089392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397676#discussion_r2041089392
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397676#discussion_r2041091175
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,8 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    rev = "${version}";
 > +    tag = "${version}";
 
-If this line is getting tweaked, might as well fix this too:
-
-```suggestion
-    tag = version;
-```
+Nice, I missed that one.

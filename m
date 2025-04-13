@@ -1,20 +1,55 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] tests.importCargoLock: various fixes
-Date: Sun, 13 Apr 2025 04:30:30 +0000
-Message-ID: <398278@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tests.importCargoLock.gitDependencyRevNonWorkspaceNestedCrate: use system zlib
+Date: Sun, 13 Apr 2025 04:30:31 +0000
+Message-ID: <398278.patch.67652478eb2e@nixpkgs.nixlore.dev>
+In-Reply-To: <398278@nixpkgs.nixlore.dev>
+References: <398278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398278/commits/67652478eb2e61df8f5a8b041ca4f3d166b5695e
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #397281.
+Fixes build on Darwin. (We could just bump libz-sys, but this is the
+preferred change anyways.)
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 1c1c517c8d6e9b92179cb6f5b7c6a74e68bb8b79)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/398278
-base-commit: 86484f6076aac9141df2bfcddbf7dcfce5e0c6bb
+ .../default.nix                                    | 14 +++++---------
+ 1 file changed, 5 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-rev-non-workspace-nested-crate/default.nix b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-rev-non-workspace-nested-crate/default.nix
+index 5b1dcc1aef61..6dac7a801284 100644
+--- a/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-rev-non-workspace-nested-crate/default.nix
++++ b/pkgs/build-support/rust/test/import-cargo-lock/git-dependency-rev-non-workspace-nested-crate/default.nix
+@@ -2,9 +2,8 @@
+   rustPlatform,
+   pkg-config,
+   openssl,
++  zlib,
+   lib,
+-  darwin,
+-  stdenv,
+ }:
+ let
+   fs = lib.fileset;
+@@ -26,13 +25,10 @@ rustPlatform.buildRustPackage {
+     pkg-config
+   ];
+ 
+-  buildInputs =
+-    [
+-      openssl
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      darwin.apple_sdk.frameworks.Security
+-    ];
++  buildInputs = [
++    openssl
++    zlib
++  ];
+ 
+   cargoLock = {
+     lockFile = ./Cargo.lock;

@@ -1,36 +1,28 @@
-From: "Siegema" <Siegema@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] supabase-py client
-Date: Sun, 13 Apr 2025 23:35:11 +0000
-Message-ID: <398467@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] reqable: init at 2.33.8
+Date: Sun, 13 Apr 2025 23:38:14 +0000
+Message-ID: <398468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398467
-X-GitHub-Login: Siegema
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398468
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-adding the [supabase-py](https://github.com/supabase/supabase-py) client with dependencies
-- [realtime](https://github.com/supabase/realtime-py)
-- [storage3](https://github.com/supabase/storage-py)
-- [supafunc](https://github.com/supabase/functions-py)
-- [postgrest](https://github.com/supabase/postgrest-py)
-- [supabase-auth](https://github.com/supabase/auth-py)
-- [gotrue](https://github.com/supabase/auth-py)
-
-gotrue and supabase-auth point to the same repo because their builds result in 2 pypi packages where the import names are different
+Generation API debugging and testing one-stop solution. https://reqable.com
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
   - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
   - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
   - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
   - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
@@ -51,5 +43,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/398467
-base-commit: fb777966eb979e6798888d740f8e856dd5c2b312
+GitHub: https://github.com/NixOS/nixpkgs/pull/398468
+base-commit: 39177bd4d3fb3a7e930828532915cf09ab249413

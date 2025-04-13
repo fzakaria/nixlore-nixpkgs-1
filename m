@@ -1,17 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] openssh: 9.9p2 -> 10.0p2
-Date: Sun, 13 Apr 2025 21:11:08 +0000
-Message-ID: <397626.r2762844609@nixpkgs.nixlore.dev>
-In-Reply-To: <397626@nixpkgs.nixlore.dev>
-References: <397626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pdm-backend: 2.4.3 -> 2.4.4
+Date: Sun, 13 Apr 2025 23:08:52 +0000
+Message-ID: <397713.merged.1744585732@nixpkgs.nixlore.dev>
+In-Reply-To: <397713@nixpkgs.nixlore.dev>
+References: <397713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626#pullrequestreview-2762844609
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397713
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+Merged into staging as 9dc67ecf9aa64f4d675e4fd3b99d3be4823d0c54.

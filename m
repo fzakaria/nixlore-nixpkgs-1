@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.11] prismlauncher: 9.2 -> 9.4
-Date: Sun, 13 Apr 2025 11:52:56 +0000
-Message-ID: <398337@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] prismlauncher: 9.2 -> 9.3
+Date: Sun, 13 Apr 2025 11:52:57 +0000
+Message-ID: <398337.patch.474067ebeb9d@nixpkgs.nixlore.dev>
+In-Reply-To: <398337@nixpkgs.nixlore.dev>
+References: <398337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398337/commits/474067ebeb9da72ca08c76aabc2af5ad7357dff3
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #396661.
+Diff: https://github.com/PrismLauncher/PrismLauncher/compare/refs/tags/9.2...9.3
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changelog: https://github.com/PrismLauncher/PrismLauncher/releases/tag/9.3
+(cherry picked from commit 90be08cffe30c4f2792e8537f518df9cb4ce81ad)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/398337
-base-commit: 86484f6076aac9141df2bfcddbf7dcfce5e0c6bb
+ pkgs/by-name/pr/prismlauncher-unwrapped/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+index 7e1a8db9b9a4..1fadc169b8c7 100644
+--- a/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
++++ b/pkgs/by-name/pr/prismlauncher-unwrapped/package.nix
+@@ -35,13 +35,13 @@ assert lib.assertMsg (
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "prismlauncher-unwrapped";
+-  version = "9.2";
++  version = "9.3";
+ 
+   src = fetchFromGitHub {
+     owner = "PrismLauncher";
+     repo = "PrismLauncher";
+     tag = finalAttrs.version;
+-    hash = "sha256-0KDhX8mfh11pyYQS/lB6qlUvRSOcYEbQKgsdQVA+Q3U=";
++    hash = "sha256-jG/w114iYkkBz0NCe7iBJlgR4usVm83cI+ZqxOLUCWA=";
+   };
+ 
+   postUnpack = ''

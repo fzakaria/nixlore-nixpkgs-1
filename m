@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-prefetch-github: add nix to dependencies
-Date: Sun, 13 Apr 2025 16:08:06 +0000
-Message-ID: <393781.merged.1744560486@nixpkgs.nixlore.dev>
-In-Reply-To: <393781@nixpkgs.nixlore.dev>
-References: <393781@nixpkgs.nixlore.dev>
+Subject: Re: nix-prefetch-github: Required dependencies nix-prefetch-git and nix-prefetch-url are not referenced
+Date: Sun, 13 Apr 2025 16:08:07 +0000
+Message-ID: <393703.closed.1744560487@nixpkgs.nixlore.dev>
+In-Reply-To: <393703@nixpkgs.nixlore.dev>
+References: <393703@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393703
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f8a0e96fa842d9079a288f5d47e31784a1bd1c7d.
+Closed.

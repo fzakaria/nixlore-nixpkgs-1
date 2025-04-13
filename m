@@ -1,27 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/nvidia: relax conditions eager loading nvidia-uvm
-Date: Sun, 13 Apr 2025 14:01:20 +0000
-Message-ID: <398355.rc2041131948@nixpkgs.nixlore.dev>
-In-Reply-To: <398355.rc2041127797@nixpkgs.nixlore.dev>
-References: <398355@nixpkgs.nixlore.dev> <398355.rc2041127797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lttng-tools: 2.13.14 -> 2.13.15
+Date: Sun, 13 Apr 2025 14:01:36 +0000
+Message-ID: <398364.r2762767126@nixpkgs.nixlore.dev>
+In-Reply-To: <398364@nixpkgs.nixlore.dev>
+References: <398364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398355#discussion_r2041131948
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398364#pullrequestreview-2762767126
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-> @@ -343,14 +343,20 @@ in
-> [...]
->              extraModprobeConfig = ''
->                softdep nvidia post: nvidia-uvm
->              '';
-> +
-> +            # Exception is the open-source kernel module failing to load nvidia-uvm using softdep,
-> +            # for unknown reasons.
-> +            # This breaks CUDA: https://github.com/NixOS/nixpkgs/issues/334180
-> +            kernelModules = lib.optionals cfg.open [ "nvidia-uvm" ];
+Approved.
 
-Applied.
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

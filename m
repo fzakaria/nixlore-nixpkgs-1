@@ -1,12 +1,12 @@
 From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] asitop -> macpm: fix python application build (Darwin-only) and migrate to maintained fork 'macpm'
-Date: Mon, 14 Apr 2025 07:41:07 +0000
-Message-ID: <397213.rc2041584632@nixpkgs.nixlore.dev>
-In-Reply-To: <397213.rc2041113627@nixpkgs.nixlore.dev>
-References: <397213@nixpkgs.nixlore.dev> <397213.rc2041113627@nixpkgs.nixlore.dev>
+Date: Mon, 14 Apr 2025 07:41:15 +0000
+Message-ID: <397213.rc2041584837@nixpkgs.nixlore.dev>
+In-Reply-To: <397213.rc2041113676@nixpkgs.nixlore.dev>
+References: <397213@nixpkgs.nixlore.dev> <397213.rc2041113676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397213#discussion_r2041584632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397213#discussion_r2041584837
 X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ma/macpm/package.nix b/pkgs/by-name/ma/macpm/package.nix
 > @@ -0,0 +1,46 @@
 > [...]
+> +    humanize
+> +    psutil
+> +  ];
+> +
+> +  meta = with lib; {
 > +    homepage = "https://github.com/visualcjy/macpm";
 > +    description = "Perf monitoring CLI tool for Apple Silicon; previously named 'asitop'";
 > +    platforms = platforms.darwin;
-> +    license = licenses.mit;
-> +    maintainers = with maintainers; [
-> +      juliusrickert
-> +      siriobalmelli
-> +    ];
 
 ok, respinning with changes

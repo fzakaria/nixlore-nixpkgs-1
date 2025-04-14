@@ -1,39 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] lock: 1.5.1 -> 1.5.2
-Date: Mon, 14 Apr 2025 21:02:39 +0000
-Message-ID: <398678.patch.56a855074688@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] morphosis: 1.4.1 -> 48.1
+Date: Mon, 14 Apr 2025 21:02:40 +0000
+Message-ID: <398678.patch.22b3c4a1cddf@nixpkgs.nixlore.dev>
 In-Reply-To: <398678@nixpkgs.nixlore.dev>
 References: <398678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398678/commits/56a8550746884b19d325b23ab0803becc4ea9620
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398678/commits/22b3c4a1cddf2b97f1b72fdb3c559dd55872c91f
 X-GitHub-Login: devvythelopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit c61b18d674c5bf4a650a84eb9a370495144cf1b2)
+Diff: https://gitlab.gnome.org/World/morphosis/-/compare/v1.4.1..48.1
+(cherry picked from commit 8936931884411f05f52957a4c0757c9012031934)
 ---
- pkgs/by-name/lo/lock/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/mo/morphosis/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/lo/lock/package.nix b/pkgs/by-name/lo/lock/package.nix
-index 5c9ea9e206be..fb80d95c30de 100644
---- a/pkgs/by-name/lo/lock/package.nix
-+++ b/pkgs/by-name/lo/lock/package.nix
-@@ -19,13 +19,13 @@
+diff --git a/pkgs/by-name/mo/morphosis/package.nix b/pkgs/by-name/mo/morphosis/package.nix
+index 7a9271d4dcd5..72eae1709170 100644
+--- a/pkgs/by-name/mo/morphosis/package.nix
++++ b/pkgs/by-name/mo/morphosis/package.nix
+@@ -20,15 +20,15 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lock";
--  version = "1.5.1";
-+  version = "1.5.2";
+ python3Packages.buildPythonApplication rec {
+   pname = "morphosis";
+-  version = "1.4.1";
++  version = "48.1";
+   pyproject = false;
  
-   src = fetchFromGitHub {
-     owner = "konstantintutsch";
-     repo = "Lock";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-HXyU+b4CtTeQJrX0vVKV94twCXJRWZn/dGsjyC8fpc8=";
-+    hash = "sha256-FcL1BH2ypzBNXBNBR6oZ95dP6Kt50uOoYj8+2U7iYNg=";
+   src = fetchFromGitLab {
+     domain = "gitlab.gnome.org";
+     owner = "World";
+     repo = "morphosis";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-ZpxenBqC5qr7yNwjld0u7gSBQfL7Kpa4FWE9gkzG0hg=";
++    tag = version;
++    hash = "sha256-8Z1c0TtMAOPxzaFhEHDURTk2islHky8B/EIAdmj5hE0=";
    };
  
    strictDeps = true;

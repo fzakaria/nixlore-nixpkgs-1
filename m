@@ -1,17 +1,19 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gz-cmake: init at 4_4.1.1
-Date: Mon, 14 Apr 2025 15:17:31 +0000
-Message-ID: <397794.c2802060640@nixpkgs.nixlore.dev>
+Date: Mon, 14 Apr 2025 15:19:42 +0000
+Message-ID: <397794.c2802067159@nixpkgs.nixlore.dev>
 In-Reply-To: <397794@nixpkgs.nixlore.dev>
 References: <397794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397794#issuecomment-2802060640
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397794#issuecomment-2802067159
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> also commit should be renamed
+> > also commit should be renamed
+> 
+> No. The commit message is the same as the pull request title.
 
-No. The commit message is the same as the pull request title.
+the commit msg and pr title should be change to `gz-cmake: init at 4.1.1`

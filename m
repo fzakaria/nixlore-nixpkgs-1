@@ -1,33 +1,57 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "ilarvne" <ilarvne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-runner: 1.6.1 -> 1.8.0
-Date: Mon, 14 Apr 2025 19:29:01 +0000
-Message-ID: <398130.rc2042809421@nixpkgs.nixlore.dev>
-In-Reply-To: <398130.patch.d3f7e98831ab@nixpkgs.nixlore.dev>
-References: <398130@nixpkgs.nixlore.dev> <398130.patch.d3f7e98831ab@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidapitester: init at 0.5
+Date: Mon, 14 Apr 2025 19:34:27 +0000
+Message-ID: <398429.c2802800023@nixpkgs.nixlore.dev>
+In-Reply-To: <398429@nixpkgs.nixlore.dev>
+References: <398429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398130#discussion_r2042809421
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398429#issuecomment-2802800023
+X-GitHub-Login: ilarvne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vs/vscode-runner/update.sh b/pkgs/by-name/vs/vscode-runner/update.sh
-> @@ -0,0 +1,36 @@
-> [...]
-> +cd "$PACKAGE_DIR/.."
-> +while ! test -f flake.nix; do cd ..; done
-> +NIXPKGS_DIR="$PWD"
-> +
-> +# Get latest version number from GitHub
-> +version="$(
-> +  list-git-tags --url=https://github.com/Merrit/vscode-runner |
-> +    rg '^v(.*)' -r '$1' |
+## `nixpkgs-review` result
 
-for documentation and scripts, to improve readability and be more explicit, i recommend the long options when available
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-for example, in this case
+Command: `nixpkgs-review pr 398429`
 
-```suggestion
-    rg '^v(.*)' --replace '$1' |
+Logs: https://github.com/ilarvne/nixpkgs-review-gha/actions/runs/14454077672
+
+Download packages from cache:
+
+- `x86_64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-398429-x86_64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ilarvne.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ilarvne.cachix.org-1:wgJB0Qc+6NHOsBj5r9HinhjrjH1TOIvGapUvCiej0L0=
+  ' \
+  /nix/store/89awaxazmmw1f09icf4pnqid2jc08a8z-hidapitester-0.5
 ```
+- `aarch64-linux`
+```shell
+nix-store -r --add-root nixpkgs-pr-398429-aarch64-linux \
+  --option binary-caches 'https://cache.nixos.org/ https://ilarvne.cachix.org' \
+  --option trusted-public-keys '
+  cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY=
+  ilarvne.cachix.org-1:wgJB0Qc+6NHOsBj5r9HinhjrjH1TOIvGapUvCiej0L0=
+  ' \
+  /nix/store/drp8bma1gbwlc2xpmk7jjglfs1gxaxml-hidapitester-0.5
+```
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hidapitester
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hidapitester

@@ -1,82 +1,81 @@
 From: "Siege" <15473103+Siegema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] storage3: init at 0.12.0
-Date: Mon, 14 Apr 2025 13:21:13 +0000
-Message-ID: <398562.patch.c8e0b7876860@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] supafunc: init at 0.10.1
+Date: Mon, 14 Apr 2025 13:21:14 +0000
+Message-ID: <398562.patch.636ab3caccdc@nixpkgs.nixlore.dev>
 In-Reply-To: <398562@nixpkgs.nixlore.dev>
 References: <398562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398562/commits/c8e0b7876860bfb8f5795c820ec8315bc0fd9f59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398562/commits/636ab3caccdc16194f64fa805b6e4963063996cb
 X-GitHub-Login: Siegema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/storage3/default.nix       | 43 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/storage3/default.nix
+ .../python-modules/supafunc/default.nix       | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  4 ++
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/supafunc/default.nix
 
-diff --git a/pkgs/development/python-modules/storage3/default.nix b/pkgs/development/python-modules/storage3/default.nix
+diff --git a/pkgs/development/python-modules/supafunc/default.nix b/pkgs/development/python-modules/supafunc/default.nix
 new file mode 100644
-index 000000000000..f022c39ccf80
+index 000000000000..8ecce5f94487
 --- /dev/null
-+++ b/pkgs/development/python-modules/storage3/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/supafunc/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
++  fetchPypi,
 +  poetry-core,
-+  python-dateutil,
++  strenum,
 +  httpx,
 +  h2,
-+  deprecation,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "storage3";
-+  version = "0.12.0";
++  pname = "supafunc";
++  version = "0.10.1";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "supabase";
-+    repo = "storage-py";
-+    rev = "v${version}";
-+    hash = "sha256-3Z+j9n/seL1ZuB1djOVpA6Qci/Ygi9g8g2lLQGKRUHM=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-pbM8i67La1KX0l2imiUD4uxn7mmG89RME35lG4pZoX0=";
 +  };
 +
 +  dependencies = [
-+    python-dateutil
++    strenum
 +    httpx
 +    h2
-+    deprecation
 +  ];
 +
 +  build-system = [ poetry-core ];
 +
-+  pythonImportCheck = [ "storage3" ];
++  pythonImportsCheck = [ "supafunc" ];
 +
-+  # tests fail due to mock server not starting
++  # tests are not in pypi package
++  doCheck = false;
 +
 +  meta = {
-+    homepage = "https://github.com/supabase/storage-py";
++    homepage = "https://github.com/supabase/functions-py";
 +    license = lib.licenses.mit;
-+    description = "Supabase Storage client for Python.";
++    description = "Library for Supabase Functions";
 +    maintainers = with lib.maintainers; [ siegema ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 3640d4391b54..61e31802fbc1 100644
+index 61e31802fbc1..79996d47ecf9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17328,6 +17328,8 @@ self: super: with self; {
+@@ -17450,6 +17450,10 @@ self: super: with self; {
  
-   stopit = callPackage ../development/python-modules/stopit { };
+   sunweg = callPackage ../development/python-modules/sunweg { };
  
-+  storage3 = callPackage ../development/python-modules/storage3 { };
++  supabase-functions = self.supafunc;
 +
-   stp = toPythonModule (pkgs.stp.override { python3 = self.python; });
++  supafunc = callPackage ../development/python-modules/supafunc { };
++
+   superqt = callPackage ../development/python-modules/superqt { };
  
-   stransi = callPackage ../development/python-modules/stransi { };
+   supervise-api = callPackage ../development/python-modules/supervise-api { };

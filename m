@@ -1,35 +1,35 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] materialgram: 5.12.5.1 -> 5.13.1.1
-Date: Mon, 14 Apr 2025 19:55:24 +0000
-Message-ID: <398549.c2802842067@nixpkgs.nixlore.dev>
-In-Reply-To: <398549@nixpkgs.nixlore.dev>
-References: <398549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK32, python3Packages.wxpython: update to libsoup_3
+Date: Mon, 14 Apr 2025 19:55:48 +0000
+Message-ID: <398405.c2802842948@nixpkgs.nixlore.dev>
+In-Reply-To: <398405@nixpkgs.nixlore.dev>
+References: <398405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398549#issuecomment-2802842067
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398405#issuecomment-2802842948
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems the patch needs update
-```
-error: builder for '/nix/store/mr7gcznanhsr5hw59zadmzccxr349x6q-materialgram-unwrapped-5.13.1.1.drv' failed with exit code 1;
-       last 16 log lines:
-       > Running phase: qtPreHook
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/q2a96b2yfm472wxamli22idn1fzkqapd-source
-       > source root is source
-       > Running phase: patchPhase
-       > applying patch /nix/store/n5v7364m1249wrqahv1im9521badw9ls-qt-6.9.patch
-       > patching file Telegram/SourceFiles/media/view/media_view_pip.cpp
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 1 out of 1 hunk ignored -- saving rejects to file Telegram/SourceFiles/media/view/media_view_pip.cpp.rej
-       > patching file Telegram/lib_base/base/platform/linux/base_linux_xdp_utilities.cpp
-       > Reversed (or previously applied) patch detected!  Assume -R? [n]
-       > Apply anyway? [n]
-       > Skipping patch.
-       > 2 out of 2 hunks ignored -- saving rejects to file Telegram/lib_base/base/platform/linux/base_linux_xdp_utilities.cpp.rej
-```
+Broken packages on master:
+- beamPackages.erlang-ls: checkPhase fail (directory permissions) on master
+- beamPackages.*: dependency fail, erlang-ls
+- digikam: broke with Qt 6.9
+- dvdstyler: fails test compile in configure phase
+- easyabc: dependency fail (cx-freeze)
+- fityk: missing boost lib
+- kicad: flaky with many build cores, unrelated
+- odamex: dependency fail, missing `alsa-lib`
+- perlPackages.Wx: Cryptic failure that is present on master already
+- perlPackages.*: dependency fails on perlPackages.WX
+- scorched3d: fails to link against OpenAL
+- sonic-pi: ruby gem version mismatch for dependencies
+- sooperlooper: Gcc14 (`-fpermissive`)
+- slic3r: dependency fail, the perl stuff listed above
+
+Fixes included:
+- prusa-slicer
+- prusa-slicer.debug
+
+I conclude: this currently does not break any existing package that wasn't broken before.

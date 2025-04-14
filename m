@@ -1,15 +1,23 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_llvmPackages=5Fgit:_21.0.0-unstable-2025-04-06_?= =?utf-8?q?->_21.0.0-unstable-2025-=E2=80=A6?=
-Date: Mon, 14 Apr 2025 05:20:11 +0000
-Message-ID: <398488.merged.1744608011@nixpkgs.nixlore.dev>
-In-Reply-To: <398488@nixpkgs.nixlore.dev>
-References: <398488@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-settings: add upstream patch looking up wallpaper in NixOS-specific path
+Date: Mon, 14 Apr 2025 05:21:00 +0000
+Message-ID: <398493.rc2041432457@nixpkgs.nixlore.dev>
+In-Reply-To: <398493.patch.c9371e37715d@nixpkgs.nixlore.dev>
+References: <398493@nixpkgs.nixlore.dev> <398493.patch.c9371e37715d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398488
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398493#discussion_r2041432457
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 76d386bfbe11634737fc5b9437843c99ed0938f0.
+> diff --git a/pkgs/by-name/co/cosmic-settings/package.nix b/pkgs/by-name/co/cosmic-settings/package.nix
+> @@ -36,6 +37,14 @@ rustPlatform.buildRustPackage (finalAttrs: {
+>      hash = "sha256-UKg3TIpyaqtynk6wLFFPpv69F74hmqfMVPra2+iFbvE=";
+>    };
+>  
+> +  patches = [
+> +    # TOOD: This is merged and will be included in the 7th Alpha release, remove it then.
+
+typo: "TOOD"

@@ -1,15 +1,23 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] keepassxc: move to by-name, modernize, fix build on darwin
-Date: Mon, 14 Apr 2025 20:20:09 +0000
-Message-ID: <398600.r2765561199@nixpkgs.nixlore.dev>
-In-Reply-To: <398600@nixpkgs.nixlore.dev>
-References: <398600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rure: use only nix2 commands in the update script
+Date: Mon, 14 Apr 2025 20:23:43 +0000
+Message-ID: <398598.rc2042876509@nixpkgs.nixlore.dev>
+In-Reply-To: <398598.rc2042861535@nixpkgs.nixlore.dev>
+References: <398598@nixpkgs.nixlore.dev> <398598.rc2042861535@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398600#pullrequestreview-2765561199
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398598#discussion_r2042876509
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first commit contains both the move to `by-name` and some of the modernization changes: I'd split it into a pure move then modernization (which could probably be squashed into the next commit which does more modernization).
+> diff --git a/pkgs/by-name/ru/rure/update.sh b/pkgs/by-name/ru/rure/update.sh
+> @@ -27,7 +27,7 @@ cat > pin.json <<EOF
+>  {
+>    "pname": "$crate",
+>    "version": "$version",
+> -  "hash": "$(nix hash to-sri --type sha256 "$(printf '%s' "$prefetch" | head -n1)")"
+> +  "hash": "$(nix-hash --type sha256 --to-sri "$(printf '%s' "$prefetch" | head -n1)")"
+
+hmm, the hash will be different tho

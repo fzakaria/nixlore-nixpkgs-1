@@ -1,47 +1,46 @@
-From: "Georg Haas" <hax404foogit@hax404.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] mediawiki: 1.42.3 -> 1.42.6
-Date: Mon, 14 Apr 2025 21:03:34 +0000
-Message-ID: <398678.patch.347cb928a82d@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] palemoon-bin: 33.6.1 -> 33.7.0
+Date: Mon, 14 Apr 2025 21:03:35 +0000
+Message-ID: <398678.patch.b0a6d2cbfd2a@nixpkgs.nixlore.dev>
 In-Reply-To: <398678@nixpkgs.nixlore.dev>
 References: <398678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398678/commits/347cb928a82d8381cb8107d2a5e2ebc56c798e39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398678/commits/b0a6d2cbfd2aedd78d590803faa3d8f026554e6e
 X-GitHub-Login: devvythelopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://lists.wikimedia.org/hyperkitty/list/mediawiki-announce@lists.wikimedia.org/thread/OXIGQIHBL26HFKG6TT5SWSH7K7W6RO4H/
-
-According to https://phabricator.wikimedia.org/T382326 this fixes
-- CVE-2025-32077
-- CVE-2025-32078
-- CVE-2025-32074
-- CVE-2025-32075
-- CVE-2025-32068
-- CVE-2025-32069
-- CVE-2025-32070
-- CVE-2025-32071
+(cherry picked from commit 8da39e5b2911cbbbbab4abe2f768db504edaa8dd)
 ---
- pkgs/by-name/me/mediawiki/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/browsers/palemoon/bin.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/me/mediawiki/package.nix b/pkgs/by-name/me/mediawiki/package.nix
-index cfe9d7913fe2..27633be8b1c4 100644
---- a/pkgs/by-name/me/mediawiki/package.nix
-+++ b/pkgs/by-name/me/mediawiki/package.nix
-@@ -8,11 +8,11 @@
+diff --git a/pkgs/applications/networking/browsers/palemoon/bin.nix b/pkgs/applications/networking/browsers/palemoon/bin.nix
+index b05c73387394..d87d0f8ef211 100644
+--- a/pkgs/applications/networking/browsers/palemoon/bin.nix
++++ b/pkgs/applications/networking/browsers/palemoon/bin.nix
+@@ -21,7 +21,7 @@
  
- stdenvNoCC.mkDerivation rec {
-   pname = "mediawiki";
--  version = "1.42.3";
-+  version = "1.42.6";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "palemoon-bin";
+-  version = "33.6.1";
++  version = "33.7.0";
  
-   src = fetchurl {
-     url = "https://releases.wikimedia.org/mediawiki/${lib.versions.majorMinor version}/mediawiki-${version}.tar.gz";
--    hash = "sha256-4FVjA/HYRnnNk5sykMyrP4nLxp02B/8dRJymxZU7ILw=";
-+    hash = "sha256-NqoZRCoGhfqqXqOKeoVZ+MjpkovPH3XQioY9kGYRW2A=";
-   };
+   src = finalAttrs.passthru.sources."gtk${if withGTK3 then "3" else "2"}";
  
-   postPatch = ''
+@@ -172,11 +172,11 @@ stdenv.mkDerivation (finalAttrs: {
+       {
+         gtk3 = fetchzip {
+           urls = urlRegionVariants "gtk3";
+-          hash = "sha256-OaiY34UcPZ0zxDZP/VrJyEXou2Kz77SqMuJMiVCRIbA=";
++          hash = "sha256-pWqBcYBSRFI67Q4A38qf7KibZQ1vRlDnTEhJJbTw1Yg=";
+         };
+         gtk2 = fetchzip {
+           urls = urlRegionVariants "gtk2";
+-          hash = "sha256-Yq9bpvyNP+tOKvcZbjxbNhrtimi6Ylb5vBytx+OEgiI=";
++          hash = "sha256-hZhhWIuRu1329VNArT7bsaDqcw/NCopZ5/x5rXVE6y4=";
+         };
+       };
+ 

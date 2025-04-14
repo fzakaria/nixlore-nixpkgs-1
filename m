@@ -1,29 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "athyfr" <athyfr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xdg-desktop-portal-gtk: stop depending on gnome-settings-daemon at runtime
-Date: Thu, 10 Apr 2025 20:28:25 +0000
-Message-ID: <347739.rc2038267759@nixpkgs.nixlore.dev>
-In-Reply-To: <347739.rc1795977363@nixpkgs.nixlore.dev>
-References: <347739@nixpkgs.nixlore.dev> <347739.rc1795977363@nixpkgs.nixlore.dev>
+Subject: Re: Package request: godots
+Date: Mon, 14 Apr 2025 17:30:43 +0000
+Message-ID: <347828.c2802405115@nixpkgs.nixlore.dev>
+In-Reply-To: <347828@nixpkgs.nixlore.dev>
+References: <347828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/347739#discussion_r2038267759
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/347828#issuecomment-2802405115
+X-GitHub-Login: athyfr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix b/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix
-> @@ -36,8 +36,16 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> +    (runCommand "gnome-settings-daemon-${gnome-settings-daemon.version}-gsettings-schemas" {} ''
-> +      mkdir -p $out/share
-> +      cp -r ${gnome-settings-daemon}/share/gsettings-schemas/ $out/share/
-> +    '')
-> +  ];
-> +
-> +  mesonFlags = [
-> +    # only useful on Gnome which uses xdg-desktop-portal-gnome
+Godots is a Godot (4.4) project, so packaging might be similar to, for example, `pkgs.a-keys-path` (though that was made using Godot 3)
 
-I do not think asking upstreams to create their own wallpaper portals so that it can be dropped from x-d-p-gtk would be likely to succeed – it would require duplication of efforts for a not very important feature because of reason that is only an issue because of Nix eschewing FHS.
-
-Now that the portals are configurable, we could split `x-d-p-gtk` package and patch `${budgie-desktop}/share/xdg-desktop-portal/budgie-portals.conf` to use `org.freedesktop.impl.portal.Wallpaper=gtk-walpaper` but not sure it is worth the effort.
+I might make time to try packaging it, but I can't guarantee it.

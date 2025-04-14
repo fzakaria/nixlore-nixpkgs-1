@@ -1,27 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rure: use only nix2 commands in the update script
-Date: Mon, 14 Apr 2025 20:11:54 +0000
-Message-ID: <398598.rc2042861535@nixpkgs.nixlore.dev>
-In-Reply-To: <398598.patch.4a80f5747025@nixpkgs.nixlore.dev>
-References: <398598@nixpkgs.nixlore.dev> <398598.patch.4a80f5747025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] buildbox: Simplify wrapper for `buildbox-run`
+Date: Mon, 14 Apr 2025 20:13:32 +0000
+Message-ID: <398654.merged.1744661612@nixpkgs.nixlore.dev>
+In-Reply-To: <398654@nixpkgs.nixlore.dev>
+References: <398654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398598#discussion_r2042861535
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398654
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rure/update.sh b/pkgs/by-name/ru/rure/update.sh
-> @@ -27,7 +27,7 @@ cat > pin.json <<EOF
->  {
->    "pname": "$crate",
->    "version": "$version",
-> -  "hash": "$(nix hash to-sri --type sha256 "$(printf '%s' "$prefetch" | head -n1)")"
-> +  "hash": "$(nix-hash --type sha256 --to-sri "$(printf '%s' "$prefetch" | head -n1)")"
-
-The solution is probably to avoid the sri conversion altogether (untested).
-
-```suggestion
-  "hash": "sha256:$(printf '%s' "$prefetch" | head -n1)"
-```
+Merged into release-24.11 as b7c7d6e1e5d56ee6c93bf9dd8e40bb5ed966d30c.

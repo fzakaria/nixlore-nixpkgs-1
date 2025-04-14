@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "CertainLach" <CertainLach@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] autokbisw: init at 2.0.1
-Date: Mon, 14 Apr 2025 19:59:36 +0000
-Message-ID: <390096.c2802850309@nixpkgs.nixlore.dev>
-In-Reply-To: <390096@nixpkgs.nixlore.dev>
-References: <390096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] prusa-slicer: 2.9.0 -> 2.9.1
+Date: Mon, 14 Apr 2025 20:01:55 +0000
+Message-ID: <390476.c2802855010@nixpkgs.nixlore.dev>
+In-Reply-To: <390476@nixpkgs.nixlore.dev>
+References: <390476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390096#issuecomment-2802850309
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390476#issuecomment-2802855010
+X-GitHub-Login: CertainLach
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+~~Seems like also worth rebasing on top of~~ Will cherry-pick prusa-slicer changes from here
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5386
+https://github.com/NixOS/nixpkgs/pull/398405

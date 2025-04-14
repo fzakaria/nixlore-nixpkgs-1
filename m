@@ -1,37 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rabbitmq-server: 4.0.8 -> 4.0.9
-Date: Mon, 14 Apr 2025 19:14:12 +0000
-Message-ID: <398646.patch.2520b2e6d7f1@nixpkgs.nixlore.dev>
-In-Reply-To: <398646@nixpkgs.nixlore.dev>
-References: <398646@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tests.haskell.documentationTarball: switch to random
+Date: Mon, 14 Apr 2025 19:14:34 +0000
+Message-ID: <398647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398646/commits/2520b2e6d7f1566a4332e0c860393a004ca5e660
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398647
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/rabbitmq-server/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+We only need *a* package, to test the "documentationTarball" function, not specifically vector. I guess we should use a package that is rarely broken itself... for which a *dependency* of vector should be a good choice. I took a random one... "random"!
 
-diff --git a/pkgs/by-name/ra/rabbitmq-server/package.nix b/pkgs/by-name/ra/rabbitmq-server/package.nix
-index c1bcbd99b138..997478adf5e2 100644
---- a/pkgs/by-name/ra/rabbitmq-server/package.nix
-+++ b/pkgs/by-name/ra/rabbitmq-server/package.nix
-@@ -42,12 +42,12 @@ in
- 
- stdenv.mkDerivation rec {
-   pname = "rabbitmq-server";
--  version = "4.0.8";
-+  version = "4.0.9";
- 
-   # when updating, consider bumping elixir version in all-packages.nix
-   src = fetchurl {
-     url = "https://github.com/rabbitmq/rabbitmq-server/releases/download/v${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-FWB5riSCb8WsGLfNJO6SZRtQxvHpwea+YosvvU8iqng=";
-+    hash = "sha256-imBxBn8RQS0jBGfT5KLLLt+fKvyybzLzPZu9DpFOos8=";
-   };
- 
-   nativeBuildInputs = [
+The error for vector-docs before was something like this:
+```
+benchlib/Bench/Vector/TestData/ParenTree.hs:3:1: error: [GHC-22211]
+    Could not load module ‘Data.Vector.Unboxed’.
+    There are files missing in the ‘vector-0.13.2.0’ package,
+    try running 'ghc-pkg check'.
+    Use -v to see a list of the files searched for.
+  |
+3 | import qualified Data.Vector.Unboxed as V
+```
+This indicates a packaging problem for `vector`, so nothing we should worry about here.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398647
+base-commit: e4cf55554a5f895b63e21dd3b69e0c53e8c74391

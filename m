@@ -1,15 +1,27 @@
-From: "gabevenberg" <gabevenberg@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: restic.server: add option to specify htpasswd path.
-Date: Mon, 14 Apr 2025 12:48:10 +0000
-Message-ID: <398172.reopened.1744634890@nixpkgs.nixlore.dev>
-In-Reply-To: <398172@nixpkgs.nixlore.dev>
-References: <398172@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/cross-seed: add 'useGenConfigDefaults'
+Date: Mon, 14 Apr 2025 13:06:56 +0000
+Message-ID: <398420.rc2042102751@nixpkgs.nixlore.dev>
+In-Reply-To: <398420.rc2041232423@nixpkgs.nixlore.dev>
+References: <398420@nixpkgs.nixlore.dev> <398420.rc2041232423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398172
-X-GitHub-Login: gabevenberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398420#discussion_r2042102751
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> diff --git a/nixos/modules/services/torrent/cross-seed.nix b/nixos/modules/services/torrent/cross-seed.nix
+> @@ -138,9 +170,11 @@ in
+> [...]
+>              const settings_json = "${jsonSettingsFile}";
+> -            let loaded_settings = JSON.parse(fs.readFileSync(settings_json, "utf8"));
+> +            let loaded_settings = {};
+> +            ${genConfigSegment}
+> +            Object.assign(loaded_settings, JSON.parse(fs.readFileSync(settings_json, "utf8")));
+>              ${secretSettingsSegment}
+> -            module.exports = loaded_settings;
+> +            module.exports = settings;
+
+Just lmk when you fix it and then I'll approve

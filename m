@@ -1,26 +1,21 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] check-meta: add a teams attribute
-Date: Mon, 14 Apr 2025 05:31:47 +0000
-Message-ID: <394797.rc2041440872@nixpkgs.nixlore.dev>
-In-Reply-To: <394797.rc2041439948@nixpkgs.nixlore.dev>
-References: <394797@nixpkgs.nixlore.dev> <394797.rc2041439948@nixpkgs.nixlore.dev>
+Date: Mon, 14 Apr 2025 05:35:49 +0000
+Message-ID: <394797.c2800521583@nixpkgs.nixlore.dev>
+In-Reply-To: <394797@nixpkgs.nixlore.dev>
+References: <394797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394797#discussion_r2041440872
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394797#issuecomment-2800521583
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -108,7 +108,10 @@ let
->  
->    hasUnfreeLicense = attrs: hasLicense attrs && isUnfree attrs.meta.license;
->  
-> -  hasNoMaintainers = attrs: attrs ? meta.maintainers && (length attrs.meta.maintainers) == 0;
-> +  hasNoMaintainers =
-> +    attrs:
-> +    (attrs ? meta.maintainers && (length attrs.meta.maintainers) == 0)
-> +    || (attrs ? meta.teams && (length attrs.meta.teams) == 0);
+Some pair programming in Carlsbad for this one. :-)
 
-Done
+A few notes:
+
+- It's now backwards-compatible with existing GH mentions. Maintainer pings should work if the maintainers are teams, by pinging individual maintainers within the team.
+- There's a new maintainer script, `maintainers/scripts/get-maintainer-pings-between.sh`, which does as advertised: gets the maintainers that will be pinged by forking off two worktrees and evaluating nixpkgs between the two given git revisions. (This logic was borrowed from the GH Actions config).
+- search.nixos.org will need new logic to show teams if this is merged. The maintainers in a team will currently not show up there.

@@ -1,15 +1,27 @@
-From: "benaryorg" <benaryorg@users.noreply.github.com>
+From: "tmssngr" <tmssngr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pkgs/zitadel: buf resiliency & update script
-Date: Mon, 14 Apr 2025 12:07:44 +0000
-Message-ID: <389737.c2801496030@nixpkgs.nixlore.dev>
-In-Reply-To: <389737@nixpkgs.nixlore.dev>
-References: <389737@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] smartsynchronize: init at 4.6.0
+Date: Mon, 14 Apr 2025 12:44:05 +0000
+Message-ID: <390039.rc2042063975@nixpkgs.nixlore.dev>
+In-Reply-To: <390039.rc2041554856@nixpkgs.nixlore.dev>
+References: <390039@nixpkgs.nixlore.dev> <390039.rc2041554856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389737#issuecomment-2801496030
-X-GitHub-Login: benaryorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#discussion_r2042063975
+X-GitHub-Login: tmssngr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW I've been thinking about how to handle NixOS stable, and it [doesn't look like there's a flag](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#automatic-package-updates) that passes the "branch" the script is acting on, otherwise I would've taken a stab at making it so the package always follows the newest release on *master*, but sticks to the current minor version on the stable branches (if that's even a thing with that slice of update infrastructure, doesn't quite look like it).
+> diff --git a/pkgs/by-name/sm/smartsynchronize/package.nix b/pkgs/by-name/sm/smartsynchronize/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +      SmartSynchronize is a dual-pane, keyboard-centric, multi-platform file manager.
+> +      It also is known for its file compare, directory compare and file merge.
+> +      SmartSynchronize is free to use for active Open Source developers and users from academic institutions.
+> +    '';
+> +    homepage = "https://www.syntevo.com/smartsynchronize/";
+> +    changelog = "https://www.syntevo.com/smartsynchronize/changelog-${lib.versions.majorMinor finalAttrs.version}.txt";
+> +    license = lib.licenses.unfree;
+> +    mainProgram = "$out/bin/smartsynchronize";
+
+Are you sure it really needs to be set at all, even if it is the same as the `pname`?

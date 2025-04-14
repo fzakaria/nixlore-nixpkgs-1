@@ -1,22 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: disable failing tests
-Date: Mon, 14 Apr 2025 07:13:31 +0000
-Message-ID: <398434.rc2041544461@nixpkgs.nixlore.dev>
-In-Reply-To: <398434.rc2041211456@nixpkgs.nixlore.dev>
-References: <398434@nixpkgs.nixlore.dev> <398434.rc2041211456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tageditor: 3.9.4 -> 3.9.5
+Date: Mon, 14 Apr 2025 07:13:43 +0000
+Message-ID: <398418.merged.1744614823@nixpkgs.nixlore.dev>
+In-Reply-To: <398418@nixpkgs.nixlore.dev>
+References: <398418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398434#discussion_r2041544461
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398418
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
-> @@ -102,6 +102,12 @@ rustPlatform.buildRustPackage rec {
->      "--skip=smtp::inbound::data::data"
->      # Expected "X-My-Header: true" but got Received: from foobar.net (unknown [10.0.0.123])
->      "--skip=smtp::inbound::scripts::sieve_scripts"
-> +    # thread 'smtp::outbound::lmtp::lmtp_delivery' panicked at tests/src/smtp/session.rs:313:13:
-
-No the next line is from the same error message (same as with the other two comments that belong to one failing test)
+Merged into master as 7b53eae571f53be17ea044c1dccec01e44813932.

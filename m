@@ -1,32 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.mvc-updates: jailbreak
-Date: Mon, 14 Apr 2025 20:08:56 +0000
-Message-ID: <398644.c2802868759@nixpkgs.nixlore.dev>
-In-Reply-To: <398644@nixpkgs.nixlore.dev>
-References: <398644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rure: use only nix2 commands in the update script
+Date: Mon, 14 Apr 2025 20:09:59 +0000
+Message-ID: <398598.r2765543310@nixpkgs.nixlore.dev>
+In-Reply-To: <398598@nixpkgs.nixlore.dev>
+References: <398598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398644#issuecomment-2802868759
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398598#pullrequestreview-2765543310
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried this yesterday and now again: This doesn't build for me, but fails with:
-```
-[1 of 1] Compiling MVC.Updates      ( src/MVC/Updates.hs, dist/build/MVC/Updates.o, dist/build/MVC/Updates.dyn_o )
+Changes requested.
 
-src/MVC/Updates.hs:164:21: error: [GHC-76037]
-    Not in scope: ‘L.pretraverseM’
-    NB: the module ‘Control.Foldl’ does not export ‘pretraverseM’.
-    |
-164 |             foldT = L.pretraverseM _Left foldL <*> L.pretraverseM _Right foldR
-    |                     ^^^^^^^^^^^^^^
-
-src/MVC/Updates.hs:164:52: error: [GHC-76037]
-    Not in scope: ‘L.pretraverseM’
-    NB: the module ‘Control.Foldl’ does not export ‘pretraverseM’.
-    |
-164 |             foldT = L.pretraverseM _Left foldL <*> L.pretraverseM _Right foldR
-    |  
-```
+`nix-hash --to-sri` doesn't work in Nix 2.3, unfortunately, which is what I use.

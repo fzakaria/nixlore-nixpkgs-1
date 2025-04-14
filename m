@@ -1,47 +1,32 @@
 From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] meilisearch: 1.11.3 -> 1.14.0
-Date: Mon, 14 Apr 2025 09:28:19 +0000
-Message-ID: <398526.patch.3f1f8de18a9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] doc: add meilisearch upgrade to 25.05 release notes
+Date: Mon, 14 Apr 2025 09:28:20 +0000
+Message-ID: <398526.patch.5ac8c94f7c7d@nixpkgs.nixlore.dev>
 In-Reply-To: <398526@nixpkgs.nixlore.dev>
 References: <398526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398526/commits/3f1f8de18a9d4d7fbf01cdbc9cbf22705fef90b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398526/commits/5ac8c94f7c7d426d550dfd4b7f195e2c184813a3
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/meilisearch/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ doc/release-notes/rl-2505.section.md | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/me/meilisearch/package.nix b/pkgs/by-name/me/meilisearch/package.nix
-index 1dbb5c1c0420..7336f922581b 100644
---- a/pkgs/by-name/me/meilisearch/package.nix
-+++ b/pkgs/by-name/me/meilisearch/package.nix
-@@ -7,7 +7,7 @@
- }:
+diff --git a/doc/release-notes/rl-2505.section.md b/doc/release-notes/rl-2505.section.md
+index 1fd281475dbe..2f117e12ae18 100644
+--- a/doc/release-notes/rl-2505.section.md
++++ b/doc/release-notes/rl-2505.section.md
+@@ -223,6 +223,9 @@
  
- let
--  version = "1.11.3";
-+  version = "1.14.0";
- in
- rustPlatform.buildRustPackage {
-   pname = "meilisearch";
-@@ -17,13 +17,13 @@ rustPlatform.buildRustPackage {
-     owner = "meilisearch";
-     repo = "meiliSearch";
-     tag = "v${version}";
--    hash = "sha256-CVofke9tOGeDEhRHEt6EYwT52eeAYNqlEd9zPpmXQ2U=";
-+    hash = "sha256-nPOhiJJbZCr9PBlR6bsZ9trSn/2XCI2O+nXeYbZEQpU=";
-   };
+ - `fluxus` has been removed, as it depends on `racket_7_9` and had no updates in 9 years.
  
-   cargoBuildFlags = [ "--package=meilisearch" ];
++- `meilisearch` has been upgraded from 1.11.3 to 1.14.0, which requires manually dumping and importing the data.
++  See Meilisearch's [upgrade guide](https://www.meilisearch.com/docs/learn/update_and_migration/updating) for more information.
++
+ - `sm64ex-coop` has been removed as it was archived upstream. Consider migrating to `sm64coopdx`.
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-cEJTokDJQuc9Le5+3ObMDNJmEhWEb+Qh0TV9xZkD9D8=";
-+  cargoHash = "sha256-8fcOXAzheG9xm1v7uD3T+6oc/dD4cjtu3zzBBh2EkcE=";
- 
-   # Default features include mini dashboard which downloads something from the internet.
-   buildNoDefaultFeatures = true;
+ - `tldr` now uses [`tldr-python-client`](https://github.com/tldr-pages/tldr-python-client) instead of [`tldr-c-client`](https://github.com/tldr-pages/tldr-c-client) which is unmaintained.

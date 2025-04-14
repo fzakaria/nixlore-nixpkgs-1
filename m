@@ -1,55 +1,23 @@
-From: "vacy" <vacy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-automounts: might cause orphaned mount units -> inhibiting switch generations
-Date: Mon, 14 Apr 2025 09:30:51 +0000
-Message-ID: <398523.c2801081850@nixpkgs.nixlore.dev>
-In-Reply-To: <398523@nixpkgs.nixlore.dev>
-References: <398523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodePackages.hardhat: init
+Date: Mon, 14 Apr 2025 09:32:44 +0000
+Message-ID: <398498.rc2041779030@nixpkgs.nixlore.dev>
+In-Reply-To: <398498.patch.6fcfe8dee576@nixpkgs.nixlore.dev>
+References: <398498@nixpkgs.nixlore.dev> <398498.patch.6fcfe8dee576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398523#issuecomment-2801081850
-X-GitHub-Login: vacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398498#discussion_r2041779030
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran down a rabbithole going to blame automount for it. But it seems to be something more general.
-I don't know how to flag the report properly and need your help changing it.
+> diff --git a/pkgs/development/node-packages/node-env.nix b/pkgs/development/node-packages/node-env.nix
+> @@ -547,8 +551,8 @@ let
+>              python
+>              nodejs
+>            ]
+> -          ++ lib.optional (stdenv.hostPlatform.isLinux) pkgs.util-linux
+> -          ++ lib.optional (stdenv.hostPlatform.isDarwin) libtool
 
-What I found is:
-I am able to reproduce the issue without automounts.
-
-Going to a generation with this configuration works:
-```
-  fileSystems."/tomb" = {
-    device = "//nax/tomb";
-    fsType = "cifs";
-    options = [ "noauto, user=user,credentials=/home/user/.smb-secrets,workgroup=lan,uid=1000,gid=100"  ];
-  };
-```
-and switching afterwards to a generation with this config:
-```
-  fileSystems."/tomb" = {
-    device = "//nax/tomb";
-    fsType = "cifs";
-    options = [ "user=user,credentials=/home/user/.smb-secrets,workgroup=lan,uid=1000,gid=100"  ];
-  };
-```
-causes similar issues:
-```
-activating the configuration...
-setting up /etc...
-reloading user units for user...
-restarting sysinit-reactivation.target
-Error: Failed to open unit file /nix/store/cis9xdif18mjy8issfgd0k2960256sn4-nixos-system-nixtop-desktop-24.11.20250412.26d499f/etc/systemd/system/tomb.mount
-
-Caused by:
-    No such file or directory (os error 2)
-warning: error(s) occurred while switching to the new configuration
-
-```
-```
-↳ systemctl list-units  | grep tomb
-14.04.2025 11:24:03
-<empty>
-```
-removing the whole mountpoint from my config doesnt help as well - same as outlined before.
+Looks like nodeToNix is making changes it is not supposed to do.

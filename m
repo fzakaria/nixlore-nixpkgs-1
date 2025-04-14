@@ -1,15 +1,17 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "octvs" <octvs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] gitlab: 17.9.3 -> 17.10.1
-Date: Mon, 14 Apr 2025 13:16:05 +0000
-Message-ID: <395180.merged.1744636565@nixpkgs.nixlore.dev>
-In-Reply-To: <395180@nixpkgs.nixlore.dev>
-References: <395180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnupg: fix availability of libexec tools
+Date: Mon, 14 Apr 2025 17:27:55 +0000
+Message-ID: <395155.c2802398824@nixpkgs.nixlore.dev>
+In-Reply-To: <395155@nixpkgs.nixlore.dev>
+References: <395155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395180
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395155#issuecomment-2802398824
+X-GitHub-Login: octvs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 706209a65a7ca7ea829454dd9c40a80dc3eb0074.
+> Just noticed the little typo but otherwise LGTM.
+
+Thanks, just fixed the commit msg as well!

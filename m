@@ -1,29 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.python-ironicclient: 5.10.0 -> 5.10.1
-Date: Mon, 14 Apr 2025 11:22:29 +0000
-Message-ID: <397971.rc2041943953@nixpkgs.nixlore.dev>
-In-Reply-To: <397971.patch.7653993cac22@nixpkgs.nixlore.dev>
-References: <397971@nixpkgs.nixlore.dev> <397971.patch.7653993cac22@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] paperless-ngx: 2.14.7 -> 2.15.1
+Date: Mon, 14 Apr 2025 11:27:42 +0000
+Message-ID: <397828.r2764020865@nixpkgs.nixlore.dev>
+In-Reply-To: <397828@nixpkgs.nixlore.dev>
+References: <397828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397971#discussion_r2041943953
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397828#pullrequestreview-2764020865
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-ironicclient/default.nix b/pkgs/development/python-modules/python-ironicclient/default.nix
-> @@ -25,12 +25,14 @@
-> [...]
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-Eg2eakri5+1hPuKyq9+f4dL33il6G4LYLZvoWYfU4LY=";
-> +  src = fetchFromGitHub {
-> +    owner = "openstack";
-> +    repo = pname;
-> +    rev = "refs/tags/${version}";
+Approved.
 
-```suggestion
-    tag = version;
-```
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

@@ -1,45 +1,90 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] alibuild: 1.11.2 -> 1.17.18
-Date: Mon, 14 Apr 2025 20:57:11 +0000
-Message-ID: <398674@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] alibuild: 1.11.2 -> 1.17.18
+Date: Mon, 14 Apr 2025 20:57:12 +0000
+Message-ID: <398674.patch.0301aafa1935@nixpkgs.nixlore.dev>
+In-Reply-To: <398674@nixpkgs.nixlore.dev>
+References: <398674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398674
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398674/commits/0301aafa19351ae10a231c46d95de78c19f01c35
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/alibuild/default.nix | 29 +++++++++++++------
+ pkgs/top-level/all-packages.nix               |  4 +--
+ 2 files changed, 21 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398674
-base-commit: b01104b8163a761ceb34c5d6432b2656de761f3e
+diff --git a/pkgs/development/tools/build-managers/alibuild/default.nix b/pkgs/development/tools/build-managers/alibuild/default.nix
+index ff502781d317..d9315f52f68c 100644
+--- a/pkgs/development/tools/build-managers/alibuild/default.nix
++++ b/pkgs/development/tools/build-managers/alibuild/default.nix
+@@ -1,20 +1,27 @@
+ {
+   lib,
+-  python,
++  python3Packages,
+   fetchPypi,
+ }:
+ 
+-python.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "alibuild";
+-  version = "1.11.2";
++  version = "1.17.18";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-wq2H2inUf2CjPD45krCNdjw2s4FXsEDlfOHqW8VaVKg=";
++    hash = "sha256-771XCMYNJsQzD7rb/7q5rheeIL8X2bvMWwLkA40CJ9Y=";
+   };
+ 
+-  doCheck = false;
+-  propagatedBuildInputs = with python.pkgs; [
++  build-system = with python3Packages; [
++    setuptools
++    setuptools-scm
++  ];
++
++  nativeBuildInputs = with python3Packages; [ pip ];
++
++  dependencies = with python3Packages; [
+     requests
+     pyyaml
+     boto3
+@@ -22,10 +29,14 @@ python.pkgs.buildPythonApplication rec {
+     distro
+   ];
+ 
+-  meta = with lib; {
++  pythonRelaxDeps = [ "boto3" ];
++
++  doCheck = false;
++
++  meta = {
+     homepage = "https://alisw.github.io/alibuild/";
+     description = "Build tool for ALICE experiment software";
+-    license = licenses.gpl3;
+-    maintainers = with maintainers; [ ktf ];
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ ktf ];
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b03ffcc2e61f..b3fa34e71acb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19438,9 +19438,7 @@ with pkgs;
+ 
+   openbsd = callPackage ../os-specific/bsd/openbsd { };
+ 
+-  alibuild = callPackage ../development/tools/build-managers/alibuild {
+-    python = python3;
+-  };
++  alibuild = callPackage ../development/tools/build-managers/alibuild { };
+ 
+   bcompare = libsForQt5.callPackage ../applications/version-management/bcompare { };
+ 

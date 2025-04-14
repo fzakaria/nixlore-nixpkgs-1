@@ -1,39 +1,50 @@
-From: "Alexandre Esteves" <alexfmpe@proton.me>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.mvc-updates: jailbreak and patch
-Date: Mon, 14 Apr 2025 19:13:16 +0000
-Message-ID: <398644.patch.06bdf84cd548@nixpkgs.nixlore.dev>
-In-Reply-To: <398644@nixpkgs.nixlore.dev>
-References: <398644@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.transformers: 4.51.2 -> 4.51.3
+Date: Mon, 14 Apr 2025 19:13:28 +0000
+Message-ID: <398645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398644/commits/06bdf84cd548ff2248f6527d342a6176aec48619
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398645
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix           | 10 ++++++++++
- 1 file changed, 10 insertions(+)
+## Things done
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index de31a5a203d4..979c0d622599 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -879,6 +879,16 @@ self: super:
-   # "base" dependency.
-   haddock-cheatsheet = doJailbreak super.haddock-cheatsheet;
- 
-+  # https://github.com/Gabriella439/Haskell-MVC-Updates-Library/pull/1
-+  mvc-updates = appendPatches [
-+    (pkgs.fetchpatch {
-+      name = "rename-pretraverse.patch";
-+      url = "https://github.com/Gabriella439/Haskell-MVC-Updates-Library/commit/47b31202b761439947ffbc89ec1c6854c1520819.patch";
-+      sha256 = "sha256-a6k3lWtXNYUIjWXR+vRAHz2bANq/2eM0F5FLL8Qt2lA=";
-+      includes = [ "src/MVC/Updates.hs" ];
-+    })
-+  ] (doJailbreak super.mvc-updates);
-+
-   # Too strict bounds on bytestring < 0.12
-   # https://github.com/Gabriella439/Haskell-Pipes-HTTP-Library/issues/18
-   pipes-http = doJailbreak super.pipes-http;
+Diff: https://github.com/huggingface/transformers/compare/refs/tags/v4.51.2...refs/tags/v4.51.3
+Changelog: https://github.com/huggingface/transformers/releases/tag/v4.51.3
+
+cc @pashashocky @happysalada
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398645
+base-commit: 7e54d9cb00c1e5a599938ee36605602e2144557c

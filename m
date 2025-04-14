@@ -1,53 +1,39 @@
 From: "Dmitry Kalinkin" <dmitry.kalinkin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python313Packages.snakemake-interface-storage-plugins: 3.3.0 -> 4.2.1
-Date: Mon, 14 Apr 2025 03:11:11 +0000
-Message-ID: <398494.patch.68418f04a96d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python313Packages.snakemake-storage-plugin-fs: 1.0.6 -> 1.1.1
+Date: Mon, 14 Apr 2025 03:11:12 +0000
+Message-ID: <398494.patch.1b111b45f4d4@nixpkgs.nixlore.dev>
 In-Reply-To: <398494@nixpkgs.nixlore.dev>
 References: <398494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398494/commits/68418f04a96d3daf66d2d622130f453e13686449
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398494/commits/1b111b45f4d44eda053c6651c72866d9cb3d96d8
 X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../snakemake-interface-storage-plugins/default.nix         | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../python-modules/snakemake-storage-plugin-fs/default.nix    | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix b/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
-index a50fec725053..f40ea176ee08 100644
---- a/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
-+++ b/pkgs/development/python-modules/snakemake-interface-storage-plugins/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   poetry-core,
-+  humanfriendly,
-   reretry,
-   snakemake-interface-common,
-   throttler,
-@@ -11,19 +12,20 @@
+diff --git a/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix b/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
+index e3da29ae9b04..632f9da90058 100644
+--- a/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
++++ b/pkgs/development/python-modules/snakemake-storage-plugin-fs/default.nix
+@@ -10,14 +10,14 @@
  
  buildPythonPackage rec {
-   pname = "snakemake-interface-storage-plugins";
--  version = "3.3.0";
-+  version = "4.2.1";
-   format = "pyproject";
+   pname = "snakemake-storage-plugin-fs";
+-  version = "1.0.6";
++  version = "1.1.1";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "snakemake";
      repo = pname;
      tag = "v${version}";
--    hash = "sha256-qjQZc7DIXIPmqXq+Fjslgrq2LbjbdRS/twGsp/jrxRY=";
-+    hash = "sha256-mGpKmKWWL4ue9Dddjs4fXCaITrC97yHC58Jh2vclXAY=";
+-    hash = "sha256-9A2W+V0d9K1Ei4WXqIZfIcOYsWgpGVP7P/ANy8jOGu0=";
++    hash = "sha256-Y+Fofz4D/CWgdG3lOneadRu/VfJ23D4Dz751j9rUKNo=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
- 
-   propagatedBuildInputs = [
-+    humanfriendly
-     reretry
-     snakemake-interface-common
-     throttler
+   build-system = [ poetry-core ];

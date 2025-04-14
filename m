@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferron: init at 1.0.0
-Date: Mon, 14 Apr 2025 12:01:01 +0000
-Message-ID: <398547.merged.1744632061@nixpkgs.nixlore.dev>
-In-Reply-To: <398547@nixpkgs.nixlore.dev>
-References: <398547@nixpkgs.nixlore.dev>
+Subject: Re: php-ctypes: cannot build (Do not inherit LC_CTYPE from environment [tests/lc_ctype_inheritance.phpt])
+Date: Mon, 14 Apr 2025 12:01:06 +0000
+Message-ID: <398486.c2801479026@nixpkgs.nixlore.dev>
+In-Reply-To: <398486@nixpkgs.nixlore.dev>
+References: <398486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398547
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398486#issuecomment-2801479026
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 65e8af03a32a04c953cc2c877ec912758e125a98.
+(I decided to merge the patch removing the test only for `aarch64-darwin` to unblock the situation, we can improve the situation if upstream decide to publish a patch to fix it)

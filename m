@@ -1,113 +1,45 @@
-From: "Leona Maroni" <dev@leona.is>
+From: "stellessia" <stellessia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gitlab: 17.10.1 -> 17.10.4
-Date: Mon, 14 Apr 2025 11:50:30 +0000
-Message-ID: <398548.patch.1e28b01f4fa8@nixpkgs.nixlore.dev>
-In-Reply-To: <398548@nixpkgs.nixlore.dev>
-References: <398548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] materialgram: 5.12.5.1 -> 5.13.1.1
+Date: Mon, 14 Apr 2025 11:50:49 +0000
+Message-ID: <398549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398548/commits/1e28b01f4fa83a8425bcddd66d401e74559cb66f
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398549
+X-GitHub-Login: stellessia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://about.gitlab.com/releases/2025/04/09/patch-release-gitlab-17-10-4-released/
----
- .../applications/version-management/gitlab/data.json | 12 ++++++------
- .../gitlab/gitlab-workhorse/default.nix              |  4 ++--
- pkgs/by-name/gi/gitaly/package.nix                   |  4 ++--
- pkgs/by-name/gi/gitlab-pages/package.nix             |  4 ++--
- 4 files changed, 12 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/applications/version-management/gitlab/data.json b/pkgs/applications/version-management/gitlab/data.json
-index b8dcb9dca0f0..e9a2ea12859b 100644
---- a/pkgs/applications/version-management/gitlab/data.json
-+++ b/pkgs/applications/version-management/gitlab/data.json
-@@ -1,15 +1,15 @@
- {
--  "version": "17.10.1",
--  "repo_hash": "1bxkfn49dih3i3z6z1l5xx5hrvrxwwr1ag66aw4vmncw4vyxl2wj",
-+  "version": "17.10.4",
-+  "repo_hash": "1ppfg904q1ikl21k21iyzknpd7l51zxpi144416myr5m1a6a3kza",
-   "yarn_hash": "0fw84hf9qswajmjhds59fn6l6xmyha6vja13dvb5slfw9cmbq9pi",
-   "owner": "gitlab-org",
-   "repo": "gitlab",
--  "rev": "v17.10.1-ee",
-+  "rev": "v17.10.4-ee",
-   "passthru": {
--    "GITALY_SERVER_VERSION": "17.10.1",
--    "GITLAB_PAGES_VERSION": "17.10.1",
-+    "GITALY_SERVER_VERSION": "17.10.4",
-+    "GITLAB_PAGES_VERSION": "17.10.4",
-     "GITLAB_SHELL_VERSION": "14.41.0",
-     "GITLAB_ELASTICSEARCH_INDEXER_VERSION": "5.4.0",
--    "GITLAB_WORKHORSE_VERSION": "17.10.1"
-+    "GITLAB_WORKHORSE_VERSION": "17.10.4"
-   }
- }
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-index 62713f7b9144..45ab20ae40f6 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-workhorse/default.nix
-@@ -10,7 +10,7 @@ in
- buildGoModule rec {
-   pname = "gitlab-workhorse";
- 
--  version = "17.10.1";
-+  version = "17.10.4";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
-@@ -22,7 +22,7 @@ buildGoModule rec {
- 
-   sourceRoot = "${src.name}/workhorse";
- 
--  vendorHash = "sha256-b8HLad4oK5x7uzlr1SQAZt20+OhB3iswhpIQnk4VF/o=";
-+  vendorHash = "sha256-rPTFHQ7b3l9wPURu50sur+PsxKYI4xiRs5uHNab9YUg=";
-   buildInputs = [ git ];
-   ldflags = [ "-X main.Version=${version}" ];
-   doCheck = false;
-diff --git a/pkgs/by-name/gi/gitaly/package.nix b/pkgs/by-name/gi/gitaly/package.nix
-index 59a5dfa0729b..cf7ef674ace1 100644
---- a/pkgs/by-name/gi/gitaly/package.nix
-+++ b/pkgs/by-name/gi/gitaly/package.nix
-@@ -7,7 +7,7 @@
- }:
- 
- let
--  version = "17.10.1";
-+  version = "17.10.4";
-   package_version = "v${lib.versions.major version}";
-   gitaly_package = "gitlab.com/gitlab-org/gitaly/${package_version}";
- 
-@@ -21,7 +21,7 @@ let
-       owner = "gitlab-org";
-       repo = "gitaly";
-       rev = "v${version}";
--      hash = "sha256-uyXxNuHQUlXCNQcrEIoaJXpatfM5fcIk5MCNYt8QW9A=";
-+      hash = "sha256-NUTo5JVolc4WUinyCn4BKDqJPn3KWXOnBs6MRj7178o=";
-     };
- 
-     vendorHash = "sha256-umtSuLQiohSarzZDU7tHEYI6t8B7MlkaDu8//fnr1Ms=";
-diff --git a/pkgs/by-name/gi/gitlab-pages/package.nix b/pkgs/by-name/gi/gitlab-pages/package.nix
-index 7edd5a1c238e..2c7cc930f1d2 100644
---- a/pkgs/by-name/gi/gitlab-pages/package.nix
-+++ b/pkgs/by-name/gi/gitlab-pages/package.nix
-@@ -6,14 +6,14 @@
- 
- buildGoModule rec {
-   pname = "gitlab-pages";
--  version = "17.10.1";
-+  version = "17.10.4";
- 
-   # nixpkgs-update: no auto update
-   src = fetchFromGitLab {
-     owner = "gitlab-org";
-     repo = "gitlab-pages";
-     rev = "v${version}";
--    hash = "sha256-B/v0jj5hoNmF9cygvi9eLQ4pLuZ1+wIyNnJN2uCAXdE=";
-+    hash = "sha256-kvmM8cWAAlDT+FJBVUiZD9h/qT6iAaz+gOncvyCsvtY=";
-   };
- 
-   vendorHash = "sha256-o2DgP2YP2aejtuQ4NC90kysvwDy0XvSb4CW5oE2x2qQ=";
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398549
+base-commit: 3bf4a7a2efd6d15e785777b31564b801113f252a

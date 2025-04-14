@@ -1,36 +1,27 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ceph: 19.2.1 -> 19.2.2
-Date: Mon, 14 Apr 2025 11:16:43 +0000
-Message-ID: <398540.patch.ecf1a6a16b7a@nixpkgs.nixlore.dev>
-In-Reply-To: <398540@nixpkgs.nixlore.dev>
-References: <398540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Package.mpi4py: align with upstream checkPhase
+Date: Mon, 14 Apr 2025 11:18:47 +0000
+Message-ID: <398388.c2801374967@nixpkgs.nixlore.dev>
+In-Reply-To: <398388@nixpkgs.nixlore.dev>
+References: <398388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398540/commits/ecf1a6a16b7abf300b3931b44dee82b09710dee5
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398388#issuecomment-2801374967
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4297574bcbd27ddd08e52e90d7aea42695ab3550)
----
- pkgs/tools/filesystems/ceph/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Hmm I'm not sure about this... It seems to me like there are lots of failures that don't fail the build now, and produce lines like this:
 
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 0a6a857718dd..ae945b5383a2 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -352,10 +352,10 @@ let
-   );
-   inherit (ceph-python-env.python) sitePackages;
- 
--  version = "19.2.1";
-+  version = "19.2.2";
-   src = fetchurl {
-     url = "https://download.ceph.com/tarballs/ceph-${version}.tar.gz";
--    hash = "sha256-QEX3LHxySVgLBg21iQga1DnyQsXFi6593e+WSjgT/h8=";
-+    hash = "sha256-7FD9LJs25VzUCRIBm01Cm3ss1YLTN9YLwPZnHSMd8rs=";
-   };
- in
- rec {
+These failure is due to pytest not run by mpiexec/prterun, some PRTR_/OMPI_ enviroment set by mpiCheckPhaseHook only work if program is run by mpiexec. for now these failure does not fail the build, so we need not worry about this.
+
+> I also tested the `pytestCheckHook` approach with `mpich`, and haven't encountered failures everywhere, only in:
+
+you can run single `pytest test/test_util_pool.py` either by setting pytestFlagsArray or develop in `nix develop`
+and compare with simply run "python test/test_util_pool.py". The same for  demo/futures/test_futures.py.
+
+
+To summarize: 
+1. pytestCheckHook can not cover tests `mpiexec -n $nproc` with nproc>=2, and it does not benefit from some PRTR_/OMPI_ enviroment set by mpicheckPhaseHook.
+2. pytestCheckHook is not fully compatible with unittest examples, it will throw a module not found error if the tests_*.py import itself. I encounter this error in petsc4py and slepc4py.

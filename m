@@ -1,43 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aiken: 1.1.15 -> 1.1.16
-Date: Mon, 14 Apr 2025 20:59:26 +0000
-Message-ID: <398676.patch.d7399b428fc4@nixpkgs.nixlore.dev>
-In-Reply-To: <398676@nixpkgs.nixlore.dev>
-References: <398676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mypy-boto3-entityresolution: 1.37.0 -> 1.37.34, python313Packages.boto3-stubs: 1.37.33 -> 1.37.34
+Date: Mon, 14 Apr 2025 20:59:39 +0000
+Message-ID: <398664.c2802974277@nixpkgs.nixlore.dev>
+In-Reply-To: <398664@nixpkgs.nixlore.dev>
+References: <398664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398676/commits/d7399b428fc4fddbf85c4224869a96012cd05071
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398664#issuecomment-2802974277
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ai/aiken/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ai/aiken/package.nix b/pkgs/by-name/ai/aiken/package.nix
-index a05dead8c537..305167f6ed5c 100644
---- a/pkgs/by-name/ai/aiken/package.nix
-+++ b/pkgs/by-name/ai/aiken/package.nix
-@@ -10,17 +10,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "aiken";
--  version = "1.1.15";
-+  version = "1.1.16";
- 
-   src = fetchFromGitHub {
-     owner = "aiken-lang";
-     repo = "aiken";
-     rev = "v${version}";
--    hash = "sha256-zbtsSEWgzhMeRMLb/ocsbz28lYXbSgucnPLVB9z7iwo=";
-+    hash = "sha256-cz0lyBrAOi1gAIXsoe/KAk8W5wzHmq4N187FI3imV+Y=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-k4gjgeQTZQw0OU1bHJPWskeZ974pTJGaKaIpM5+lZeU=";
-+  cargoHash = "sha256-m6CFu0HA4e/9hWgYcRPjfa0h5vk0zwt5PqgvsuJuPNk=";
- 
-   buildInputs =
-     [ openssl ]
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398664`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 10 packages built:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.mypy-boto3-entityresolution
+- python312Packages.mypy-boto3-entityresolution.dist
+- python313Packages.boto3-stubs
+- python313Packages.boto3-stubs.dist
+- python313Packages.mypy-boto3-entityresolution
+- python313Packages.mypy-boto3-entityresolution.dist

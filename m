@@ -1,38 +1,84 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] altus: 5.6.1 -> 5.7.0
-Date: Mon, 14 Apr 2025 04:39:54 +0000
-Message-ID: <398497.patch.8f85bfc30b00@nixpkgs.nixlore.dev>
-In-Reply-To: <398497@nixpkgs.nixlore.dev>
-References: <398497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-settings: add upstream patch looking up wallpaper in NixOS-specific path
+Date: Mon, 14 Apr 2025 04:47:48 +0000
+Message-ID: <398493.c2800464774@nixpkgs.nixlore.dev>
+In-Reply-To: <398493@nixpkgs.nixlore.dev>
+References: <398493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398497/commits/8f85bfc30b0038a1ea5da7b73418773550146a7b
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398493#issuecomment-2800464774
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: John Titor <50095635+JohnRTitor@users.noreply.github.com>
----
- pkgs/by-name/al/altus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/al/altus/package.nix b/pkgs/by-name/al/altus/package.nix
-index f45196542f99..f91eff143376 100644
---- a/pkgs/by-name/al/altus/package.nix
-+++ b/pkgs/by-name/al/altus/package.nix
-@@ -7,12 +7,12 @@
- 
- let
-   pname = "altus";
--  version = "5.6.1";
-+  version = "5.7.0";
- 
-   src = fetchurl {
-     name = "altus-${version}.AppImage";
-     url = "https://github.com/amanharwara/altus/releases/download/${version}/Altus-${version}.AppImage";
--    hash = "sha512-wkH9ZEmEJTP8PAPBG4QeewGrR2Nmd4p2ZWTP/il4+bHREz0N8GttUwkjhYOy1heRSV/S+zlkGjfB8VTaNjGaaA==";
-+    hash = "sha256-75mNEXH+C/gRptq3Cx2GUdm3+goDbIvHzpYl0tU3WoU=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398493`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-idle
+- cosmic-launcher
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-session
+- cosmic-settings
+- cosmic-store
+- cosmic-term
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- forecast
+- libcosmicAppHook
+- oboete
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug
+
+### `x86_64-linux`
+
+  :white_check_mark: 27 packages built:
+
+- cosmic-applets
+- cosmic-applibrary
+- cosmic-bg
+- cosmic-comp
+- cosmic-comp.debug
+- cosmic-design-demo
+- cosmic-ext-calculator
+- cosmic-ext-tweaks
+- cosmic-files
+- cosmic-greeter
+- cosmic-idle
+- cosmic-launcher
+- cosmic-osd
+- cosmic-panel
+- cosmic-player
+- cosmic-session
+- cosmic-settings
+- cosmic-store
+- cosmic-term
+- cosmic-workspaces-epoch
+- cosmic-workspaces-epoch.debug
+- forecast
+- libcosmicAppHook
+- oboete
+- tasks
+- xdg-desktop-portal-cosmic
+- xdg-desktop-portal-cosmic.debug

@@ -1,82 +1,50 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "RCasatta" <RCasatta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mongodb-atlas-cli: init at 1.42.0
-Date: Mon, 14 Apr 2025 10:14:42 +0000
-Message-ID: <398530.patch.a09871dc9835@nixpkgs.nixlore.dev>
-In-Reply-To: <398530@nixpkgs.nixlore.dev>
-References: <398530@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] clightning: 24.11.1 -> 25.02.1
+Date: Mon, 14 Apr 2025 10:19:10 +0000
+Message-ID: <398531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398530/commits/a09871dc983587be9e12490ddf849ba9ca75f27a
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398531
+X-GitHub-Login: RCasatta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mongodb-atlas-cli/package.nix | 57 +++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/mo/mongodb-atlas-cli/package.nix
+Update to latest release, postInstall is not required anymore
 
-diff --git a/pkgs/by-name/mo/mongodb-atlas-cli/package.nix b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-new file mode 100644
-index 000000000000..a7c0ab3fa31e
---- /dev/null
-+++ b/pkgs/by-name/mo/mongodb-atlas-cli/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  nix-update-script,
-+  testers,
-+  mongodb-atlas-cli,
-+}:
-+
-+buildGoModule rec {
-+  pname = "mongodb-atlas-cli";
-+  version = "1.42.0";
-+
-+  vendorHash = "sha256-5kCaQ4bBRiGjRh65Tx3g5SlwAb+/S8o+z/2x8IqSXDM=";
-+
-+  src = fetchFromGitHub {
-+    owner = "mongodb";
-+    repo = "mongodb-atlas-cli";
-+    rev = "refs/tags/atlascli/v${version}";
-+    sha256 = "sha256-7umwluhPNhY/AGmVhxITLeoAGJPglRP+1PuXOM6TmBA=";
-+  };
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/mongodb/mongodb-atlas-cli/atlascli/internal/version.GitCommit=${src.rev}"
-+    "-X github.com/mongodb/mongodb-atlas-cli/atlascli/internal/version.Version=v${version}"
-+  ];
-+
-+  postInstall = ''
-+    installShellCompletion --cmd atlas \
-+      --bash <($out/bin/atlas completion bash) \
-+      --fish <($out/bin/atlas completion fish) \
-+      --zsh <($out/bin/atlas completion zsh)
-+  '';
-+
-+  passthru = {
-+    updateScript = nix-update-script {
-+      extraArgs = [ "--version-regex=atlascli/v(.+)" ];
-+    };
-+    tests.version = testers.testVersion {
-+      package = mongodb-atlas-cli;
-+      version = "v${version}";
-+    };
-+  };
-+
-+  meta = {
-+    homepage = "https://www.mongodb.com/try/download/shell";
-+    description = "CLI utility to manage MongoDB Atlas from the terminal";
-+    maintainers = with lib.maintainers; [ aduh95 ];
-+    license = lib.licenses.asl20;
-+    mainProgram = "atlas";
-+  };
-+}
+With it there is this error:
+`rm: cannot remove '/nix/store/dnhp52r7fr6cg3gawss0wrw7nbvzzckq-clightning-25.02.1/libexec/c-lightning/plugins/clnrest': No such file or director`
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398531
+base-commit: 1a11438b83b5694ed1a4e2b950ed7c111f6fe1cf

@@ -1,25 +1,93 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminer: 5.1.1 -> 5.2.1
-Date: Mon, 14 Apr 2025 23:00:30 +0000
-Message-ID: <398662.rc2043112683@nixpkgs.nixlore.dev>
-In-Reply-To: <398662.patch.fd75ab0135c7@nixpkgs.nixlore.dev>
-References: <398662@nixpkgs.nixlore.dev> <398662.patch.fd75ab0135c7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
+Date: Mon, 14 Apr 2025 23:06:07 +0000
+Message-ID: <398653.c2803263954@nixpkgs.nixlore.dev>
+In-Reply-To: <398653@nixpkgs.nixlore.dev>
+References: <398653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398662#discussion_r2043112683
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#issuecomment-2803263954
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ad/adminer/package.nix b/pkgs/by-name/ad/adminer/package.nix
-> @@ -40,21 +40,19 @@ stdenv.mkDerivation (finalAttrs: {
->      runHook postInstall
->    '';
->  
-> -  passthru = {
-> -    updateScript = nix-update-script { };
-> -  };
-> +  passthru.updateScript = nix-update-script { };
+## `nixpkgs-review` result
 
-I prefer the unpacked syntax since it makes diff clearer when adding more passthru attributes.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398653`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- pocl
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- pocl
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 12 packages built:
+
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist

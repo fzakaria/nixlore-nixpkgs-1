@@ -1,53 +1,56 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.craft-platforms: 0.7.0 -> 0.7.1
-Date: Mon, 14 Apr 2025 13:35:58 +0000
-Message-ID: <398565.patch.f38b8836f614@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.craft-parts: 2.7.0 -> 2.8.0
+Date: Mon, 14 Apr 2025 13:35:59 +0000
+Message-ID: <398565.patch.5eab2f5385da@nixpkgs.nixlore.dev>
 In-Reply-To: <398565@nixpkgs.nixlore.dev>
 References: <398565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398565/commits/f38b8836f61450f78b06a591869467097ecd4bef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398565/commits/5eab2f5385dad8800901d3d6d11f6be9bb7cb635
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/craft-platforms/default.nix         | 10 ++++++++--
- 1 file changed, 8 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/craft-parts/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-platforms/default.nix b/pkgs/development/python-modules/craft-platforms/default.nix
-index c00db93c93f8..375fac3aaef2 100644
---- a/pkgs/development/python-modules/craft-platforms/default.nix
-+++ b/pkgs/development/python-modules/craft-platforms/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
+index c3601041d17c..585e66d25fa1 100644
+--- a/pkgs/development/python-modules/craft-parts/default.nix
++++ b/pkgs/development/python-modules/craft-parts/default.nix
+@@ -9,6 +9,7 @@
+   pyyaml,
+   requests,
+   requests-unixsocket,
++  pyfakefs,
+   pytestCheckHook,
+   pytest-check,
+   pytest-mock,
+@@ -28,7 +29,7 @@
  
  buildPythonPackage rec {
-   pname = "craft-platforms";
--  version = "0.7.0";
-+  version = "0.7.1";
+   pname = "craft-parts";
+-  version = "2.7.0";
++  version = "2.8.0";
+ 
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
+@@ -36,7 +37,7 @@ buildPythonPackage rec {
      owner = "canonical";
-     repo = "craft-platforms";
+     repo = "craft-parts";
      tag = version;
--    hash = "sha256-BFs+LqcJWqKMgEr7IzyP5qME+zaV6EFc79ustOB1Cno=";
-+    hash = "sha256-+7uaN+ePu+88goPCj9KM3dKhTwV2erP0/Fg05LqOWPg=";
+-    hash = "sha256-Diu8cHy3tRWsyI7mPsAcYREK9nUG7tzasmZYAARzpXU=";
++    hash = "sha256-1SnT/yB6vJm82yhszBRjeph13B91KYap8/KR4L9VcjM=";
    };
  
-   postPatch = ''
-@@ -47,6 +47,12 @@ buildPythonPackage rec {
- 
-   pytestFlagsArray = [ "tests/unit" ];
- 
-+  disabledTests = [
-+    # Attempts to get distro information, and expects "ubuntu-ish"
-+    # information to be returned, which doesn't work under NixOS
-+    "test_fuzz_get_platforms_build_plan_single_base"
-+  ];
-+
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
+   patches = [ ./bash-path.patch ];
+@@ -67,6 +68,7 @@ buildPythonPackage rec {
+     jdk
+     jsonschema
+     maven
++    pyfakefs
+     pytest-check
+     pytest-mock
+     pytest-subprocess

@@ -1,47 +1,65 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "Guy Chronister" <guychronister@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] weasis: hardcode jre to jdk23 to fully encapsulate package
-Date: Mon, 14 Apr 2025 01:07:34 +0000
-Message-ID: <398479@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] weasis: hardcode jre to jdk23 to fully encapsulate package
+Date: Mon, 14 Apr 2025 01:07:35 +0000
+Message-ID: <398479.patch.4aac9783f773@nixpkgs.nixlore.dev>
+In-Reply-To: <398479@nixpkgs.nixlore.dev>
+References: <398479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398479
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398479/commits/4aac9783f77309c10132f868e1be22309928a940
 X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Refactor to hardcode jre to jdk23 to fully encapsulate package
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/we/weasis/package.nix | 6 +++---
+ pkgs/top-level/all-packages.nix    | 4 ----
+ 2 files changed, 3 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398479
-base-commit: 908a512fd3500b4080c738cba7d7819c777d69d1
+diff --git a/pkgs/by-name/we/weasis/package.nix b/pkgs/by-name/we/weasis/package.nix
+index c1c4410e5263..cd2a81853fe9 100644
+--- a/pkgs/by-name/we/weasis/package.nix
++++ b/pkgs/by-name/we/weasis/package.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   fetchzip,
+-  jre,
++  jdk23,
+   copyDesktopItems,
+   makeDesktopItem,
+ }:
+@@ -55,7 +55,7 @@ stdenv.mkDerivation rec {
+   buildPhase = ''
+     runHook preBuild
+ 
+-    ./build/script/package-weasis.sh --no-installer --jdk ${jre}
++    ./build/script/package-weasis.sh --no-installer --jdk ${jdk23}
+ 
+     runHook postBuild
+   '';
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+ 
+     mkdir -p $out/share/{applications,pixmaps}
+ 
+-    mv weasis-${platform}-jdk${lib.versions.major jre.version}-${version}/Weasis/* $out/
++    mv weasis-${platform}-jdk${lib.versions.major jdk23.version}-${version}/Weasis/* $out/
+     mv $out/lib/*.png $out/share/pixmaps/
+ 
+     runHook postInstall
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 27b6c4de43e8..2b227fef349e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -19473,10 +19473,6 @@ with pkgs;
+     inherit (gst_all_1) gstreamer gst-plugins-base;
+   };
+ 
+-  weasis = callPackage ../by-name/we/weasis/package.nix {
+-    jre = jdk23;
+-  };
+-
+   sieveshell = with python3.pkgs; toPythonApplication managesieve;
+ 
+   jami = qt6Packages.callPackage ../applications/networking/instant-messengers/jami {

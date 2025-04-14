@@ -1,27 +1,87 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asitop -> macpm: fix python application build (Darwin-only) and migrate to maintained fork 'macpm'
-Date: Mon, 14 Apr 2025 16:29:47 +0000
-Message-ID: <397213.rc2042499367@nixpkgs.nixlore.dev>
-In-Reply-To: <397213.rc2041113676@nixpkgs.nixlore.dev>
-References: <397213@nixpkgs.nixlore.dev> <397213.rc2041113676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llm: 0.23 -> 0.24.2
+Date: Mon, 14 Apr 2025 16:29:58 +0000
+Message-ID: <397424.c2802257857@nixpkgs.nixlore.dev>
+In-Reply-To: <397424@nixpkgs.nixlore.dev>
+References: <397424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397213#discussion_r2042499367
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397424#issuecomment-2802257857
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/macpm/package.nix b/pkgs/by-name/ma/macpm/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +    humanize
-> +    psutil
-> +  ];
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/visualcjy/macpm";
-> +    description = "Perf monitoring CLI tool for Apple Silicon; previously named 'asitop'";
-> +    platforms = platforms.darwin;
+## `nixpkgs-review` result
 
-This package actually works on all darwin platforms, and also  did in my test? @Aleksanaa Any specific reason to restrict this to only aarch64-darwin?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397424`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- llm (python312Packages.llm)
+- llm.dist (python312Packages.llm.dist)
+- python312Packages.llm-anthropic
+- python312Packages.llm-anthropic.dist
+- python312Packages.llm-cmd
+- python312Packages.llm-cmd.dist
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python312Packages.llm-jq
+- python312Packages.llm-jq.dist
+- python312Packages.llm-ollama
+- python312Packages.llm-ollama.dist
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-anthropic.dist
+- python313Packages.llm-cmd
+- python313Packages.llm-cmd.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+- python313Packages.llm-jq
+- python313Packages.llm-jq.dist
+- python313Packages.llm-ollama
+- python313Packages.llm-ollama.dist
+- python313Packages.llm.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 28 packages built:
+
+- llm (python312Packages.llm)
+- llm.dist (python312Packages.llm.dist)
+- python312Packages.llm-anthropic
+- python312Packages.llm-anthropic.dist
+- python312Packages.llm-cmd
+- python312Packages.llm-cmd.dist
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python312Packages.llm-gguf
+- python312Packages.llm-gguf.dist
+- python312Packages.llm-jq
+- python312Packages.llm-jq.dist
+- python312Packages.llm-ollama
+- python312Packages.llm-ollama.dist
+- python313Packages.llm
+- python313Packages.llm-anthropic
+- python313Packages.llm-anthropic.dist
+- python313Packages.llm-cmd
+- python313Packages.llm-cmd.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+- python313Packages.llm-gguf
+- python313Packages.llm-gguf.dist
+- python313Packages.llm-jq
+- python313Packages.llm-jq.dist
+- python313Packages.llm-ollama
+- python313Packages.llm-ollama.dist
+- python313Packages.llm.dist

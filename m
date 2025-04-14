@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-skyline: 0.1.4 -> 0.1.5
-Date: Mon, 14 Apr 2025 23:27:27 +0000
-Message-ID: <398709.patch.5715e64f6f90@nixpkgs.nixlore.dev>
-In-Reply-To: <398709@nixpkgs.nixlore.dev>
-References: <398709@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_ruby=5F3=5F4_3.4.2_=E2=86=92_3.4.3?=
+Date: Mon, 14 Apr 2025 23:30:40 +0000
+Message-ID: <398710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398709/commits/5715e64f6f909f2327365e689eef6441f8f704cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398710
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-skyline/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gh/gh-skyline/package.nix b/pkgs/by-name/gh/gh-skyline/package.nix
-index 2e2024557344..b4d2ba692582 100644
---- a/pkgs/by-name/gh/gh-skyline/package.nix
-+++ b/pkgs/by-name/gh/gh-skyline/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "gh-skyline";
--  version = "0.1.4";
-+  version = "0.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "github";
-     repo = "gh-skyline";
-     tag = "v${version}";
--    hash = "sha256-2i1f3iOrabTc+r5iUzghF3sJ7vgpTC1dmzY/z6h/oCg=";
-+    hash = "sha256-jcdOLoyOXq270SaObMpCD+ts6Hj8wqSAjUZWEg3F9+w=";
-   };
- 
--  vendorHash = "sha256-g4YqNts50RUBh1Gu9vSI29uvk0iHSnMgI1+KBFm5rNI=";
-+  vendorHash = "sha256-rCFHYofUQlfRMP7bJav2se7oAkE7rS8KJl1n8kCsSag=";
- 
-   ldflags = [
-     "-s"
+- Unstable (25.05)
+
+### Package name
+
+ruby_3_4
+
+### Upstream version
+
+3.4.3
+
+### Nixpkgs version
+
+3.4.2
+
+### Changelog
+
+https://github.com/ruby/ruby/releases/tag/v3_4_3
+
+### Notify maintainers
+
+@manveru 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/398710

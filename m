@@ -1,22 +1,18 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] yarr: 2.4 -> 2.5, nixos/yarr: init
-Date: Mon, 14 Apr 2025 09:49:57 +0000
-Message-ID: <393922.rc2041806645@nixpkgs.nixlore.dev>
-In-Reply-To: <393922.patch.ba3fecf0ef5f@nixpkgs.nixlore.dev>
-References: <393922@nixpkgs.nixlore.dev> <393922.patch.ba3fecf0ef5f@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: libsForQt5.qtwebengine.out
+Date: Mon, 14 Apr 2025 15:11:41 +0000
+Message-ID: <393832.c2802043941@nixpkgs.nixlore.dev>
+In-Reply-To: <393832@nixpkgs.nixlore.dev>
+References: <393832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393922#discussion_r2041806645
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393832#issuecomment-2802043941
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -1437,6 +1437,7 @@ in
->    xterm = runTest ./xterm.nix;
->    xxh = runTest ./xxh.nix;
->    yabar = runTest ./yabar.nix;
-> +  yarr = handleTest ./yarr.nix { };
-
-It's better to use `runTest`, see https://github.com/NixOS/nixpkgs/issues/386873.
+@raboof I think the package you meant here is `pyqtwebengine` right? `qtwebengine` doesn't exists when I try
+```sh
+error: attribute 'qtwebengine' in selection path 'qtwebengine' not found
+```

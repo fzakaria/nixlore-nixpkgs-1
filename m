@@ -1,15 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitget: init at 0.0.2
-Date: Mon, 14 Apr 2025 15:25:10 +0000
-Message-ID: <398168.r2764751912@nixpkgs.nixlore.dev>
-In-Reply-To: <398168@nixpkgs.nixlore.dev>
-References: <398168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jsql-injection: init at 0.112
+Date: Mon, 14 Apr 2025 15:31:55 +0000
+Message-ID: <398510.c2802105606@nixpkgs.nixlore.dev>
+In-Reply-To: <398510@nixpkgs.nixlore.dev>
+References: <398510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398168#pullrequestreview-2764751912
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398510#issuecomment-2802105606
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also the commits should be squashed into one
+Thanks to @octodi on #81418 I spotted what I got wrong thanks for @Gerg-L  too for hinting me in the right direction.

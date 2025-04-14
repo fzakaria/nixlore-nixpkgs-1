@@ -1,17 +1,15 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meilisearch: 1.11.3 -> 1.14.0
-Date: Mon, 14 Apr 2025 15:24:57 +0000
-Message-ID: <398526.r2764751938@nixpkgs.nixlore.dev>
-In-Reply-To: <398526@nixpkgs.nixlore.dev>
-References: <398526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitget: init at 0.0.2
+Date: Mon, 14 Apr 2025 15:25:10 +0000
+Message-ID: <398168.r2764751912@nixpkgs.nixlore.dev>
+In-Reply-To: <398168@nixpkgs.nixlore.dev>
+References: <398168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398526#pullrequestreview-2764751938
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398168#pullrequestreview-2764751912
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bbenno <bbenno@users.noreply.github.com>
+also the commits should be squashed into one

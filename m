@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.ms-dotnettools.csdevkit: 1.16.6 -> 1.18.23
-Date: Mon, 14 Apr 2025 03:02:09 +0000
-Message-ID: <397204.merged.1744599729@nixpkgs.nixlore.dev>
-In-Reply-To: <397204@nixpkgs.nixlore.dev>
-References: <397204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-packages: substitue /usr/share with /run/current-system/sw/share
+Date: Mon, 14 Apr 2025 03:09:26 +0000
+Message-ID: <397209.rc2041348977@nixpkgs.nixlore.dev>
+In-Reply-To: <397209.rc2037595532@nixpkgs.nixlore.dev>
+References: <397209@nixpkgs.nixlore.dev> <397209.rc2037595532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397204
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397209#discussion_r2041348977
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46eb8bbe209e805f87192be1e19f21bf2d1c7dac.
+> diff --git a/pkgs/by-name/co/cosmic-bg/package.nix b/pkgs/by-name/co/cosmic-bg/package.nix
+
+Done, merged.

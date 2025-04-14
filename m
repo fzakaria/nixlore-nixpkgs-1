@@ -1,60 +1,29 @@
-From: "J. T. Elscott" <78996170+99jte@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] skytemple: disable new version check
-Date: Mon, 14 Apr 2025 11:27:47 +0000
-Message-ID: <398542.patch.a91bb68eaa36@nixpkgs.nixlore.dev>
-In-Reply-To: <398542@nixpkgs.nixlore.dev>
-References: <398542@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Package.mpi4py: align with upstream checkPhase
+Date: Mon, 14 Apr 2025 11:28:49 +0000
+Message-ID: <398388.c2801400107@nixpkgs.nixlore.dev>
+In-Reply-To: <398388@nixpkgs.nixlore.dev>
+References: <398388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398542/commits/a91bb68eaa3663665a0f68c9be5ef27c6b288073
-X-GitHub-Login: 99jte
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398388#issuecomment-2801400107
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../sk/skytemple/disable-update-check.patch   | 19 +++++++++++++++++++
- pkgs/by-name/sk/skytemple/package.nix         |  4 ++++
- 2 files changed, 23 insertions(+)
- create mode 100644 pkgs/by-name/sk/skytemple/disable-update-check.patch
+I partially understand what you are saying, but I don't understand how your suggestion is better. TBH, I don't understand how this comment helps:
 
-diff --git a/pkgs/by-name/sk/skytemple/disable-update-check.patch b/pkgs/by-name/sk/skytemple/disable-update-check.patch
-new file mode 100644
-index 000000000000..10eaae557bc7
---- /dev/null
-+++ b/pkgs/by-name/sk/skytemple/disable-update-check.patch
-@@ -0,0 +1,19 @@
-+diff --git a/skytemple/controller/main.py b/skytemple/controller/main.py
-+index f3ed6ef4..524acb90 100644
-+--- a/skytemple/controller/main.py
-++++ b/skytemple/controller/main.py
-+@@ -976,14 +976,6 @@ class MainController:
-+         # TODO Update recent files store too!
-+ 
-+     def _check_for_updates(self):
-+-        try:
-+-            new_version = check_newest_release(ReleaseType.SKYTEMPLE)
-+-            if packaging.version.parse(version()) < packaging.version.parse(new_version):
-+-                builder_get_assert(self.builder, Gtk.Label, "update_new_version").set_text(new_version)
-+-                return
-+-        except Exception:
-+-            pass
-+-        # else/except:
-+         builder_get_assert(self.builder, Gtk.Box, "update_info").hide()
-+ 
-+     def _check_for_banner(self):
-diff --git a/pkgs/by-name/sk/skytemple/package.nix b/pkgs/by-name/sk/skytemple/package.nix
-index 918275e1e341..4554118554fa 100644
---- a/pkgs/by-name/sk/skytemple/package.nix
-+++ b/pkgs/by-name/sk/skytemple/package.nix
-@@ -21,6 +21,10 @@ python3Packages.buildPythonApplication rec {
-     hash = "sha256-RFLxDV/L6Qbz14KqIEcMX/EnirNUrHL0MW8v5Z8ByK0=";
-   };
- 
-+  patches = [
-+    ./disable-update-check.patch
-+  ];
-+
-   build-system = with python3Packages; [ setuptools ];
- 
-   buildInputs = [
+https://github.com/NixOS/nixpkgs/blob/31180a926e448a45fc371f1f37e5fbaefb4bbe12/pkgs/by-name/mp/mpiCheckPhaseHook/mpi-check-hook.sh#L51-L55
+
+> you can run single `pytest test/test_util_pool.py` either by setting pytestFlagsArray or develop in `nix develop` and compare with simply run "python test/test_util_pool.py". The same for demo/futures/test_futures.py.
+
+I'm not sure I understand what do you suggest here exactly - what will happen if I'll do that? What would it prove? I anticipate that it will fail just like it failed in the context of the full test suite.
+
+> 2\. pytestCheckHook is not fully compatible with unittest examples, it will throw a module not found error if the tests_*.py import itself.
+
+Then why don't we experience this issue with openmpi?
+
+> I encounter this error in petsc4py and slepc4py.
+
+And with which mpi implementation?

@@ -1,15 +1,16 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] scotty: init at 0.4.1
-Date: Mon, 14 Apr 2025 07:28:49 +0000
-Message-ID: <395363.merged.1744615729@nixpkgs.nixlore.dev>
+Date: Mon, 14 Apr 2025 07:29:25 +0000
+Message-ID: <395363.c2800723654@nixpkgs.nixlore.dev>
 In-Reply-To: <395363@nixpkgs.nixlore.dev>
 References: <395363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395363
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395363#issuecomment-2800723654
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 860f88db5cd9de32603f72126b9a3388dd7d59e7.
+Successfully created backport PR for `release-24.11`:
+- #398506

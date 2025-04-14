@@ -1,25 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Package.mpi4py: align with upstream checkPhase
-Date: Mon, 14 Apr 2025 11:56:26 +0000
-Message-ID: <398388.c2801466304@nixpkgs.nixlore.dev>
-In-Reply-To: <398388@nixpkgs.nixlore.dev>
-References: <398388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK32, python3Packages.wxpython: update to libsoup_3
+Date: Mon, 14 Apr 2025 11:56:55 +0000
+Message-ID: <398405.rc2041992298@nixpkgs.nixlore.dev>
+In-Reply-To: <398405.rc2041879355@nixpkgs.nixlore.dev>
+References: <398405@nixpkgs.nixlore.dev> <398405.rc2041879355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398388#issuecomment-2801466304
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398405#discussion_r2041992298
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, running pytest with pytestCheckHook does not start with mpiexec, you will still see these errors.
+> diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+> @@ -43,19 +43,28 @@
+> [...]
+> +        src = fetchFromGitHub {
+> +          owner = "prusa3d";
+> +          repo = "wxWidgets";
+> +          rev = "78aa2dc0ea7ce99dc19adc1140f74c3e2e3f3a26";
+> +          hash = "sha256-rYvmNmvv48JSKVT4ph9AS+JdstnLSRmcpWz1IdgBzQo=";
+> +          fetchSubmodules = true;
+> +        };
+> +      });
 
-As an example, this sentence is phrased horribly.. In general, although you seem competent, cooperating with you is very hard :( due to such confusing sentences.
-
-> This prove pytestCheckHook is not fully compatible with unittest examples.
-
-I think I understand this part of your claims. Did you try using `unittestCheckHook`?
-
-> avoide these errors. (Since these error does fail the test, setting mpiexec before pytest is not realy needed)
-
-I'm sorry but I don't understand why.
+Alright, i managed to fix it, pulling in one of the fedora patches.

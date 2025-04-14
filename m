@@ -1,25 +1,21 @@
-From: "pathob" <pathob@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omada-software-controller: init at 6.3.0.45
-Date: Fri, 11 Apr 2025 12:49:13 +0000
-Message-ID: <345652.c2796824624@nixpkgs.nixlore.dev>
-In-Reply-To: <345652@nixpkgs.nixlore.dev>
-References: <345652@nixpkgs.nixlore.dev>
+Subject: Re: Package request: darawich
+Date: Mon, 14 Apr 2025 17:10:28 +0000
+Message-ID: <345622.c2802360517@nixpkgs.nixlore.dev>
+In-Reply-To: <345622@nixpkgs.nixlore.dev>
+References: <345622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/345652#issuecomment-2796824624
-X-GitHub-Login: pathob
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/345622#issuecomment-2802360517
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > @nazarewk Would you be able to test and review again? And maybe merge?
-> 
-> I can try running it again, but:
-> 
-> 1. I'm not a NixOS maintainer (cannot merge),
-> 2. I have just a single AP that I found time to configure directly (without a controller) only last week so I might not find time to run the controller again until after Easter
+> Does somebody know of projects already packaged into nixpkgs using the same stack that I can use as a template?
 
-1. Ahh, I thought being in the NixOS/nixpkgs-maintainers group makes someone a maintainer.
-2. Of course it would be nice to have someone testing it with real hardware, but being able to start the controller should possibly be enough. I think the only thing else that could go wrong are the used ports and I'm using the controller since half a year now with backups, updates, etc. without any issues:
+Started taking a look into this, Mastodon seems to be quite a similar stack. https://github.com/NixOS/nixpkgs/tree/master/pkgs/servers/mastodon
 
-![image](https://github.com/user-attachments/assets/ce786bbf-984c-4b02-8dc0-a598833513fb)
+It appears that upstream's `Gemfile.lock` does not yet have checksums (and there is not support for that yet in nixpkgs, see #372597), so we will need a `gemset.nix` file just like Mastodon.
+
+I have never used Ruby before so I'm very unfamiliar with the ecosystem, it would be great if someone could package this instead. Otherwise, if no one steps up, I can perhaps give it a try in a few weeks. I'll be happy to test any attempts to package this.

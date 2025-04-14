@@ -1,15 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] macos-instantview: init
-Date: Mon, 14 Apr 2025 19:59:30 +0000
-Message-ID: <388324.c2802850088@nixpkgs.nixlore.dev>
-In-Reply-To: <388324@nixpkgs.nixlore.dev>
-References: <388324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lpairs2: 2.3.1 -> 2.3.2
+Date: Mon, 14 Apr 2025 21:22:57 +0000
+Message-ID: <388383.c2803058383@nixpkgs.nixlore.dev>
+In-Reply-To: <388383@nixpkgs.nixlore.dev>
+References: <388383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388324#issuecomment-2802850088
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388383#issuecomment-2803058383
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR just fell through the cracks. I'll post it in the matrix and someone will review and hopefully merge it.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5387

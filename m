@@ -1,13 +1,13 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
-Date: Mon, 14 Apr 2025 18:38:47 +0000
-Message-ID: <392804.rc2042712550@nixpkgs.nixlore.dev>
-In-Reply-To: <392804.patch.0b504d027a80@nixpkgs.nixlore.dev>
-References: <392804@nixpkgs.nixlore.dev> <392804.patch.0b504d027a80@nixpkgs.nixlore.dev>
+Date: Mon, 14 Apr 2025 18:43:13 +0000
+Message-ID: <392804.rc2042725359@nixpkgs.nixlore.dev>
+In-Reply-To: <392804.rc2042712550@nixpkgs.nixlore.dev>
+References: <392804@nixpkgs.nixlore.dev> <392804.rc2042712550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#discussion_r2042712550
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#discussion_r2042725359
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,14 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      [ "services" "desktopManager" "gnome" "enable" ]
 > +    )
 
-_If_ you wanted to, you could make this a little less repetitive and verbose using a `moveOutOfXserver` helper function:
-
-```nix
-moveFromXserver =
-  loc:
-  lib.mkRenamedOptionModule
-    ([ "services" "xserver" ] ++ loc)
-    ([ "services" ] ++ loc);
-```
-
-It's fine as-is, though.
+tysm for pointing on, but i think om my *current* level of skills probably would be better to let it as-is :D

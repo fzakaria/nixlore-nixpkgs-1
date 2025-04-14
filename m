@@ -1,54 +1,57 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "NullCube" <nullcub3@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/anubis: Add common Open Graph and webmaster email settings
-Date: Mon, 14 Apr 2025 01:25:12 +0000
-Message-ID: <398483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/anubis: add common open graph and webmaster email settings
+Date: Mon, 14 Apr 2025 01:25:13 +0000
+Message-ID: <398483.patch.15106b683f68@nixpkgs.nixlore.dev>
+In-Reply-To: <398483@nixpkgs.nixlore.dev>
+References: <398483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398483/commits/15106b683f68535a76e11d5b6db8b96d641ae1a9
 X-GitHub-Login: nullcubee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added `OG_PASSTHROUGH`, `OG_EXPIRY_TIME`, and `WEBMASTER_EMAIL` options to `defaultOptions.settings` (`commonSubmodule`) to allow them to be set for all Anubis instances.
-
-https://anubis.techaro.lol/docs/admin/configuration/open-graph/
-https://anubis.techaro.lol/docs/admin/installation#environment-variables
-
-I have this version of the module running in my server config and everything appears to be working great on my end.
-
-@soopyc
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Added
+defaultOptions.settings.{OG_PASSTHROUGH,OG_EXPIRY_TIME,WEBMASTER_EMAIL}
+to allow them to be set for all Anubis instances
 ---
+ nixos/modules/services/networking/anubis.nix | 25 ++++++++++++++++++++
+ 1 file changed, 25 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398483
-base-commit: c7a486774cdaf5f2b82b336a03cc8c4b49e34952
+diff --git a/nixos/modules/services/networking/anubis.nix b/nixos/modules/services/networking/anubis.nix
+index e2d9fdc0f290..a920fdb95ca7 100644
+--- a/nixos/modules/services/networking/anubis.nix
++++ b/nixos/modules/services/networking/anubis.nix
+@@ -146,6 +146,31 @@ let
+                   '';
+                   type = types.bool;
+                 };
++                OG_PASSTHROUGH = mkDefaultOption "settings.OG_PASSTHROUGH" {
++                  default = false;
++                  description = ''
++                    Whether to enable the Open Graph tag passthrough system.
++                    This enables social previews of resources protected by Anubis without having to exempt each scraper individually.
++                  '';
++                  type = types.bool;
++                };
++                OG_EXPIRY_TIME = mkDefaultOption "settings.OG_EXPIRY_TIME" {
++                  default = "24h";
++                  description = ''
++                    Cache expiration time for Open Graph tags.
++                  '';
++                  example = "1h";
++                  type = types.str;
++                };
++                WEBMASTER_EMAIL = mkDefaultOption "settings.WEBMASTER_EMAIL" {
++                  default = null;
++                  description = ''
++                    If set, shows a contact email address when rendering error pages.
++                    This email address will be how users can get in contact with administrators.
++                  '';
++                  example = "alice@example.com";
++                  type = types.nullOr types.str;
++                };
+ 
+                 # generated by default
+                 POLICY_FNAME = mkDefaultOption "settings.POLICY_FNAME" {

@@ -1,15 +1,15 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "bengsparks" <bengsparks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deskflow: 1.20.1 -> 1.21.2
-Date: Mon, 14 Apr 2025 16:41:13 +0000
-Message-ID: <394769.merged.1744648873@nixpkgs.nixlore.dev>
-In-Reply-To: <394769@nixpkgs.nixlore.dev>
-References: <394769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: 0.8.2 -> 0.8.2-unstable-2025-04-14
+Date: Mon, 14 Apr 2025 17:36:32 +0000
+Message-ID: <394720.c2802417789@nixpkgs.nixlore.dev>
+In-Reply-To: <394720@nixpkgs.nixlore.dev>
+References: <394720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394769
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394720#issuecomment-2802417789
+X-GitHub-Login: bengsparks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0d5f1b02f2206b0c8f5aab4b97f2bfa197ba6c32.
+@TomaSajt I'm against disabling tests. `quickwit` is fairly complex software, and running tests should definitely be considered normal instead of throwing them away.

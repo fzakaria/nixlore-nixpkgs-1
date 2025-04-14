@@ -1,122 +1,103 @@
 From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] nixos/tests/firewall: add firewalld backend
-Date: Mon, 14 Apr 2025 15:03:23 +0000
-Message-ID: <398587.patch.2051b59942b5@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] nixos/tests/firewalld: init
+Date: Mon, 14 Apr 2025 15:03:24 +0000
+Message-ID: <398587.patch.9ca60dbb793c@nixpkgs.nixlore.dev>
 In-Reply-To: <398587@nixpkgs.nixlore.dev>
 References: <398587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587/commits/2051b59942b5d5f6cf5413db19309f8ae0b77926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587/commits/9ca60dbb793c338c30501f2c4c13291929ff524e
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/all-tests.nix             |  8 ++++++--
- nixos/tests/firewall.nix              | 20 ++++++++++++++------
- pkgs/by-name/fi/firewalld/package.nix |  5 +++++
- 3 files changed, 25 insertions(+), 8 deletions(-)
+ nixos/tests/all-tests.nix             |  1 +
+ nixos/tests/firewalld.nix             | 52 +++++++++++++++++++++++++++
+ pkgs/by-name/fi/firewalld/package.nix |  1 +
+ 3 files changed, 54 insertions(+)
+ create mode 100644 nixos/tests/firewalld.nix
 
 diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-index 0b4b244b263b..c6bd23538dee 100644
+index c6bd23538dee..40f6d0afbf65 100644
 --- a/nixos/tests/all-tests.nix
 +++ b/nixos/tests/all-tests.nix
-@@ -569,11 +569,15 @@ in
-   firejail = runTest ./firejail.nix;
-   firewall = runTest {
+@@ -579,6 +579,7 @@ in
      imports = [ ./firewall.nix ];
--    _module.args.nftables = false;
-+    _module.args.backend = "iptables";
-+  };
-+  firewall-firewalld = runTest {
-+    imports = [ ./firewall.nix ];
-+    _module.args.backend = "firewalld";
+     _module.args.backend = "nftables";
    };
-   firewall-nftables = runTest {
-     imports = [ ./firewall.nix ];
--    _module.args.nftables = true;
-+    _module.args.backend = "nftables";
-   };
++  firewalld = runTest ./firewalld.nix;
    firezone = runTest ./firezone/firezone.nix;
    fish = runTest ./fish.nix;
-diff --git a/nixos/tests/firewall.nix b/nixos/tests/firewall.nix
-index 2adf54f007ad..31db36ef8dc1 100644
---- a/nixos/tests/firewall.nix
-+++ b/nixos/tests/firewall.nix
-@@ -1,10 +1,11 @@
- # Test the firewall module.
- 
--{ lib, nftables, ... }:
-+{ lib, backend, ... }:
- {
--  name = "firewall" + lib.optionalString nftables "-nftables";
-+  name = "firewall-${backend}";
-   meta = with lib.maintainers; {
-     maintainers = [
-+      prince213
-       rvfg
-       garyguo
-     ];
-@@ -59,7 +60,8 @@
-             };
-           };
-         };
--        networking.nftables.enable = nftables;
-+        services.firewalld.enable = backend == "firewalld";
-+        networking.nftables.enable = backend != "iptables";
-         services.httpd.enable = true;
-         services.httpd.adminAddr = "foo@example.org";
- 
-@@ -80,7 +82,13 @@
-   testScript =
-     { nodes, ... }:
-     let
--      unit = if nftables then "nftables" else "firewall";
-+      unit = if backend == "iptables" then "firewall" else backend;
-+      openPort =
-+        if backend == "firewalld" then
-+          "firewall-cmd --add-port=80/tcp"
-+        else
-+          "nixos-firewall-tool open tcp 80";
-+      reset = if backend == "firewalld" then "firewall-cmd --reload" else "nixos-firewall-tool reset";
-     in
-     ''
-       start_all()
-@@ -101,11 +109,11 @@
-       walled.succeed("ping -c 1 attacker >&2")
- 
-       # Open tcp port 80 at runtime
--      walled.succeed("nixos-firewall-tool open tcp 80")
-+      walled.succeed("${openPort}")
-       attacker.succeed("curl -v http://walled/ >&2")
- 
-       # Reset the firewall
--      walled.succeed("nixos-firewall-tool reset")
-+      walled.succeed("${reset}")
-       attacker.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
- 
-       # If we stop the firewall, then connections should succeed.
-diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
-index fbab1684c4e8..2a009be7de0b 100644
---- a/pkgs/by-name/fi/firewalld/package.nix
-+++ b/pkgs/by-name/fi/firewalld/package.nix
-@@ -26,6 +26,7 @@
-   sysctl,
-   wrapGAppsNoGuiHook,
-   withGui ? false,
-+  nixosTests,
- }:
- 
- let
-@@ -153,6 +154,10 @@ stdenv.mkDerivation rec {
-     wrapPythonProgramsIn "$out/bin" "$out ${pythonPath}"
-   '';
- 
-+  passthru.tests = {
-+    firewall-firewalld = nixosTests.firewall-firewalld;
+   flannel = runTestOn [ "x86_64-linux" ] ./flannel.nix;
+diff --git a/nixos/tests/firewalld.nix b/nixos/tests/firewalld.nix
+new file mode 100644
+index 000000000000..a191fe806354
+--- /dev/null
++++ b/nixos/tests/firewalld.nix
+@@ -0,0 +1,52 @@
++{ lib, pkgs, ... }:
++{
++  name = "firewalld";
++  meta.maintainers = with pkgs.lib.maintainers; [
++    prince213
++  ];
++
++  nodes = {
++    walled = {
++      networking.nftables.enable = true;
++      services.firewalld.enable = true;
++      services.httpd.enable = true;
++      services.httpd.adminAddr = "foo@example.org";
++    };
++
++    open = {
++      networking.nftables.enable = true;
++      services.firewalld = {
++        enable = true;
++        settings.DefaultZone = "trusted";
++      };
++      services.httpd.enable = true;
++      services.httpd.adminAddr = "foo@example.org";
++    };
 +  };
 +
-   meta = {
-     description = "Firewall daemon with D-Bus interface";
-     homepage = "https://firewalld.org";
++  testScript = ''
++    start_all()
++
++    walled.wait_for_unit("firewalld")
++    walled.wait_for_unit("httpd")
++
++    open.wait_for_unit("network.target")
++
++    with subtest("walled local httpd works"):
++      walled.succeed("curl -v http://localhost/ >&2")
++
++    with subtest("incoming connections are blocked"):
++      open.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
++
++    with subtest("outgoing connections are allowed"):
++      walled.succeed("curl -v http://open/ >&2")
++
++    with subtest("runtime configuration can be changed"):
++      walled.succeed("firewall-cmd --add-service=http")
++      open.succeed("curl -v http://walled/ >&2")
++
++    with subtest("runtime configuration are not permanent"):
++      walled.succeed("firewall-cmd --complete-reload")
++      open.fail("curl --fail --connect-timeout 2 http://walled/ >&2")
++  '';
++}
+diff --git a/pkgs/by-name/fi/firewalld/package.nix b/pkgs/by-name/fi/firewalld/package.nix
+index 2a009be7de0b..9b0abeb7cbfd 100644
+--- a/pkgs/by-name/fi/firewalld/package.nix
++++ b/pkgs/by-name/fi/firewalld/package.nix
+@@ -155,6 +155,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   passthru.tests = {
++    firewalld = nixosTests.firewalld;
+     firewall-firewalld = nixosTests.firewall-firewalld;
+   };
+ 

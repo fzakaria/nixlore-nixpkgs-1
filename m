@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "LordMZTE" <LordMZTE@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-clone: add zlib to build inputs
-Date: Mon, 14 Apr 2025 15:39:21 +0000
-Message-ID: <398401.merged.1744645161@nixpkgs.nixlore.dev>
-In-Reply-To: <398401@nixpkgs.nixlore.dev>
-References: <398401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-tui: 2.6.18 -> 2.6.19
+Date: Mon, 14 Apr 2025 15:43:52 +0000
+Message-ID: <398440.c2802141446@nixpkgs.nixlore.dev>
+In-Reply-To: <398440@nixpkgs.nixlore.dev>
+References: <398440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398401
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398440#issuecomment-2802141446
+X-GitHub-Login: LordMZTE
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 01ae5084d4c5c6dc12c889c4d564dbca8021fb57.
+@tgharib Please review. It seems like you didn't get automatically added to the nixpkgs maintainers org, I'd recommend asking about that in the [Github org owners help desk](https://matrix.to/#/%23org_owners:nixos.org) :)

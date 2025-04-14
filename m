@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pipewire: 1.4.1 -> 1.4.2
-Date: Mon, 14 Apr 2025 15:12:54 +0000
-Message-ID: <398579.merged.1744643574@nixpkgs.nixlore.dev>
-In-Reply-To: <398579@nixpkgs.nixlore.dev>
-References: <398579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] charmcraft: 3.4.3 -> 3.4.4
+Date: Mon, 14 Apr 2025 15:13:07 +0000
+Message-ID: <398565.r2764715862@nixpkgs.nixlore.dev>
+In-Reply-To: <398565@nixpkgs.nixlore.dev>
+References: <398565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398579
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398565#pullrequestreview-2764715862
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as f94846d3948a2c41e332698c459fe8754d0bd537.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

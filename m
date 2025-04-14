@@ -1,47 +1,94 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Pavol Rusnak" <pavol@rusnak.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gcc-arm-embedded-{13,14}: fix info file causing rebuild error
-Date: Mon, 14 Apr 2025 16:59:21 +0000
-Message-ID: <398615@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gcc-arm-embedded-{13,14}: fix info file causing rebuild error
+Date: Mon, 14 Apr 2025 16:59:22 +0000
+Message-ID: <398615.patch.771daa9bf5c0@nixpkgs.nixlore.dev>
+In-Reply-To: <398615@nixpkgs.nixlore.dev>
+References: <398615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398615
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398615/commits/771daa9bf5c042851340f84bb8fc655bcae6944d
 X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes https://github.com/NixOS/nixpkgs/issues/363902
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/issues/363902
 ---
+ pkgs/by-name/gc/gcc-arm-embedded-13/info-fix.patch | 12 ++++++++++++
+ pkgs/by-name/gc/gcc-arm-embedded-13/package.nix    |  6 ++++++
+ pkgs/by-name/gc/gcc-arm-embedded-14/info-fix.patch | 12 ++++++++++++
+ pkgs/by-name/gc/gcc-arm-embedded-14/package.nix    |  6 ++++++
+ 4 files changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/gc/gcc-arm-embedded-13/info-fix.patch
+ create mode 100644 pkgs/by-name/gc/gcc-arm-embedded-14/info-fix.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398615
-base-commit: 7706e9911fbdb551cd1ed60d01c99c7946937d9c
+diff --git a/pkgs/by-name/gc/gcc-arm-embedded-13/info-fix.patch b/pkgs/by-name/gc/gcc-arm-embedded-13/info-fix.patch
+new file mode 100644
+index 000000000000..5304fcc73002
+--- /dev/null
++++ b/pkgs/by-name/gc/gcc-arm-embedded-13/info-fix.patch
+@@ -0,0 +1,12 @@
++--- a/share/info/porting.info
+++++ b/share/info/porting.info
++@@ -16,9 +16,7 @@ a permission notice identical to this one.
++ manual into another language, under the above conditions for modified
++ versions.
++ START-INFO-DIR-ENTRY
++-START-INFO-DIR-ENTRY
++ * Embed with GNU: (porting-).         Embed with GNU
++-END-INFO-DIR-ENTRY
++ END-INFO-DIR-ENTRY
++ 
++    Copyright (C) 1993, 1994, 1995 Cygnus Support
+diff --git a/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix b/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix
+index 2fc5c091f53d..910f095a6763 100644
+--- a/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix
++++ b/pkgs/by-name/gc/gcc-arm-embedded-13/package.nix
+@@ -32,6 +32,12 @@ stdenv.mkDerivation rec {
+       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
+ 
++  patches = [
++    # fix double entry in share/info/porting.info
++    # https://github.com/NixOS/nixpkgs/issues/363902
++    ./info-fix.patch
++  ];
++
+   dontConfigure = true;
+   dontBuild = true;
+   dontPatchELF = true;
+diff --git a/pkgs/by-name/gc/gcc-arm-embedded-14/info-fix.patch b/pkgs/by-name/gc/gcc-arm-embedded-14/info-fix.patch
+new file mode 100644
+index 000000000000..5304fcc73002
+--- /dev/null
++++ b/pkgs/by-name/gc/gcc-arm-embedded-14/info-fix.patch
+@@ -0,0 +1,12 @@
++--- a/share/info/porting.info
+++++ b/share/info/porting.info
++@@ -16,9 +16,7 @@ a permission notice identical to this one.
++ manual into another language, under the above conditions for modified
++ versions.
++ START-INFO-DIR-ENTRY
++-START-INFO-DIR-ENTRY
++ * Embed with GNU: (porting-).         Embed with GNU
++-END-INFO-DIR-ENTRY
++ END-INFO-DIR-ENTRY
++ 
++    Copyright (C) 1993, 1994, 1995 Cygnus Support
+diff --git a/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix b/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix
+index b18edddb55d4..757969b43095 100644
+--- a/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix
++++ b/pkgs/by-name/gc/gcc-arm-embedded-14/package.nix
+@@ -34,6 +34,12 @@ stdenv.mkDerivation rec {
+       .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+   };
+ 
++  patches = [
++    # fix double entry in share/info/porting.info
++    # https://github.com/NixOS/nixpkgs/issues/363902
++    ./info-fix.patch
++  ];
++
+   dontConfigure = true;
+   dontBuild = true;
+   dontPatchELF = true;

@@ -1,12 +1,12 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] electron_33-bin: 33.4.8 -> 33.4.9
-Date: Mon, 14 Apr 2025 14:14:21 +0000
-Message-ID: <398574.patch.b42345542f9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] electron-chromedriver_33: 33.4.8 -> 33.4.9
+Date: Mon, 14 Apr 2025 14:14:22 +0000
+Message-ID: <398574.patch.31019420786e@nixpkgs.nixlore.dev>
 In-Reply-To: <398574@nixpkgs.nixlore.dev>
 References: <398574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398574/commits/b42345542f9dc993a50fe9c494154116a467e8c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398574/commits/31019420786eecf52f475b140e782be101ab390c
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,28 +15,29 @@ Content-Transfer-Encoding: 8bit
 - Changelog: https://github.com/electron/electron/releases/tag/v33.4.9
 - Diff: https://github.com/electron/electron/compare/refs/tags/v33.4.8...v33.4.9
 ---
- pkgs/development/tools/electron/binary/info.json | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../tools/electron/chromedriver/info.json          | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 9eb46415019a..17012b43528f 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
+diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
+index 489a70b27547..f571232864d7 100644
+--- a/pkgs/development/tools/electron/chromedriver/info.json
++++ b/pkgs/development/tools/electron/chromedriver/info.json
 @@ -12,14 +12,14 @@
      },
      "33": {
          "hashes": {
--            "aarch64-darwin": "b1425938a053b47bdf1c3c28abd146defb7372a8e645adb0a2f2a9650ca6a36d",
--            "aarch64-linux": "0f7350d2aa0d03b4e57aced4cc921a71fa15a0a5528ee463651771cb415e0381",
--            "armv7l-linux": "153938fe15bf90e2ff6429d1f7db19144b01b8ec12a00a351fdb9fee56c585c3",
-+            "aarch64-darwin": "daef5f578fdd274d4a5d662c5ed599e835a35c02ebeeb02df6a81c5488b97b2b",
-+            "aarch64-linux": "405f01c3eb4bb054e611c9268e61bfbb46ac3b80f88786d7667a6710029cdb42",
-+            "armv7l-linux": "b77649009ec91f4e7281cd4e99d8359da477f491b4f770087be665e6313690a7",
-             "headers": "0gwin292x5ryx41kw0c801b4ipin9q1agnigdv31vcd4y0na2p3s",
--            "x86_64-darwin": "38d247a3540650e21ee8d99a8e07b3c9f40439ad09cc176628adb2af948070f6",
--            "x86_64-linux": "ae5cb348d7697f4acfb6d19dddc4ffc9fae1a687be5bee66684279a82fd8621b"
-+            "x86_64-darwin": "a36a81878c05b10d415323077320e0be0d99581728e565e30cf29aa228ca2dc0",
-+            "x86_64-linux": "bdb3ef8f1700ed8a770b108d12a755038e49c6040c62d5396271ca7ccb30e6e5"
+-            "aarch64-darwin": "70fd7d0e788c76f750f50e09ac12956cb2393ae8160f412b48bd32da076d53c4",
+-            "aarch64-linux": "e3edec29ac7a4dff69957b7848de324816c68215ba413d5536f934ea3b41c362",
+-            "armv7l-linux": "67de15769a70713c7422bd6eb1390f4150e83218e5bdba7409eaaa429c640b1b",
+-            "headers": "1ji9mxjh2pigx1ldvp6m9ydlkcyvl6mrrpqsbvzvxd2spppzih0d",
+-            "x86_64-darwin": "476d91e836986d49518da86869a2b923417718d8be008ef50738ef5920a995ba",
+-            "x86_64-linux": "8109a11081311b94b2fbf38cb9e505857aaf5dbc952cc5d0c2fd6477603084f6"
++            "aarch64-darwin": "f13e2d405a72749ba2c0a740a1d5606e2302b1b020694b08a6f1c0ce81430197",
++            "aarch64-linux": "7757dd128b538fbc4836724966ba5b041cbbc415cac245b3f992d9fa7bd43ed2",
++            "armv7l-linux": "506d9907d40066ef3a1cd87a00bdf141992e59303601104e1ae8f60a9e410c42",
++            "headers": "0gwin292x5ryx41kw0c801b4ipin9q1agnigdv31vcd4y0na2p3s",
++            "x86_64-darwin": "2330d31c8d3703e32fbb394bd005bb5d62a5a98ec2435bdd98df4cadb81f96d3",
++            "x86_64-linux": "1dcfbf6c6cf572b64565cfc3dfc52c7832a03c66a1e621b25d1fad36c244ea9c"
          },
 -        "version": "33.4.8"
 +        "version": "33.4.9"

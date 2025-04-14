@@ -1,32 +1,19 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] zoom-us: use `buildFHSEnv`, update, `xdg-desktop-portal`, minor improvements
-Date: Mon, 14 Apr 2025 10:34:39 +0000
-Message-ID: <397036.c2801268279@nixpkgs.nixlore.dev>
-In-Reply-To: <397036@nixpkgs.nixlore.dev>
-References: <397036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synapse-admin-etkecc: init at 0.10.3-etke39
+Date: Mon, 14 Apr 2025 17:44:38 +0000
+Message-ID: <397055.c2802435580@nixpkgs.nixlore.dev>
+In-Reply-To: <397055@nixpkgs.nixlore.dev>
+References: <397055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397036#issuecomment-2801268279
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397055#issuecomment-2802435580
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems to be working fine. I'll test it without the portal links I made as a hotfix for the previous version later.
+generally yes if the other upstream is dead then we can do that. we're close to branch off so maybe after that. (we can get this pr in before that too just not the replace)
 
-The only thing I don't like is that `hyprland` had to be downloaded and compiled for this but that'll be fine once the resulting portal package is cached upstream.
+~~the package synapse-admin has recently gotten features. stuff like support for the configuration: https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/sy/synapse-admin/package.nix#L13-L17 (which this version of synapse-admin also supports). that could be ported over.~~ oh wait it's in passthru
 
----
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397036`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zoom-us
+also if the new upstream uses/starts to use the newer yarn it could be taken from there

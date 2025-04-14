@@ -1,34 +1,15 @@
-From: "K900" <me@0upti.me>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] node-gyp: change replace-fail to replace-warn
-Date: Mon, 14 Apr 2025 17:22:56 +0000
-Message-ID: <398623.patch.7f4d5901d66d@nixpkgs.nixlore.dev>
-In-Reply-To: <398623@nixpkgs.nixlore.dev>
-References: <398623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf: fix extraPolicies
+Date: Mon, 14 Apr 2025 17:24:44 +0000
+Message-ID: <398612.c2802391530@nixpkgs.nixlore.dev>
+In-Reply-To: <398612@nixpkgs.nixlore.dev>
+References: <398612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398623/commits/7f4d5901d66df194d71c92e57cee64f144bc4692
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398612#issuecomment-2802391530
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not all files need the replacement, so replace-fail, well, fails.
-
-Fixes #387729
----
- pkgs/by-name/no/node-gyp/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/no/node-gyp/package.nix b/pkgs/by-name/no/node-gyp/package.nix
-index eb9aca673bb9..989f64ed0479 100644
---- a/pkgs/by-name/no/node-gyp/package.nix
-+++ b/pkgs/by-name/no/node-gyp/package.nix
-@@ -21,7 +21,7 @@
- 
-   postPatch = ''
-     ln -s ${./package-lock.json} package-lock.json
--    substituteInPlace gyp/pylib/gyp/**.py --replace-fail sys.platform '"${stdenv.targetPlatform.parsed.kernel.name}"'
-+    substituteInPlace gyp/pylib/gyp/**.py --replace-warn sys.platform '"${stdenv.targetPlatform.parsed.kernel.name}"'
-   '';
- 
-   dontNpmBuild = true;
+Your edit is close to mine (https://github.com/NixOS/nixpkgs/pull/397970/files#diff-3c9ade456e415bf908ea34b59cd484eee8e408773f651677b8f2eeeaa7de24f1L522-R524), so if one of us gets merged earlier, the other one will have to resolve the conflict

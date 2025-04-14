@@ -1,15 +1,29 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.dj-rest-auth: fix build
-Date: Mon, 14 Apr 2025 20:29:34 +0000
-Message-ID: <398537.merged.1744662574@nixpkgs.nixlore.dev>
-In-Reply-To: <398537@nixpkgs.nixlore.dev>
-References: <398537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-runner: 1.6.1 -> 1.8.0
+Date: Mon, 14 Apr 2025 20:29:49 +0000
+Message-ID: <398130.rc2042883794@nixpkgs.nixlore.dev>
+In-Reply-To: <398130.rc2042803026@nixpkgs.nixlore.dev>
+References: <398130@nixpkgs.nixlore.dev> <398130.rc2042803026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398537
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398130#discussion_r2042883794
+X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0792bfd41672b53deaeb0f70a948d6847cfac204.
+> diff --git a/pkgs/by-name/vs/vscode-runner/update.sh b/pkgs/by-name/vs/vscode-runner/update.sh
+> @@ -0,0 +1,36 @@
+> [...]
+> +NIXPKGS_DIR="$PWD"
+> +
+> +# Get latest version number from GitHub
+> +version="$(
+> +  list-git-tags --url=https://github.com/Merrit/vscode-runner |
+> +    rg '^v(.*)' -r '$1' |
+> +    sort --version-sort |
+> +    tail -n1
+
+I like that this relies on Github to tell the latest version. Looking at the `protoc-gen-dart` package, the releases in their source repo seem more cluttered, which might explain this approach. But not sure of course.
+
+Since I do like the suggested approach more, I'll rewrite it that way.

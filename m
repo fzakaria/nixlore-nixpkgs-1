@@ -1,91 +1,35 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-04-14
-Date: Mon, 14 Apr 2025 18:09:52 +0000
-Message-ID: <398626.c2802497075@nixpkgs.nixlore.dev>
-In-Reply-To: <398626@nixpkgs.nixlore.dev>
-References: <398626@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] readest: 0.9.33 -> 0.9.35
+Date: Mon, 14 Apr 2025 18:11:38 +0000
+Message-ID: <398622.c2802514678@nixpkgs.nixlore.dev>
+In-Reply-To: <398622@nixpkgs.nixlore.dev>
+References: <398622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398626#issuecomment-2802497075
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398622#issuecomment-2802514678
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
 
-Command: `nixpkgs-review pr 398626`
+Command: `nixpkgs-review pr 398622`
+
+Logs: https://github.com/eljamm/nixpkgs-review-gha/actions/runs/14452274081
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.brightscript
-- vimPlugins.syntax-tree-surfer
-- vimPluginsUpdater
+- readest
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 12 packages built:
+  :white_check_mark: 1 package built:
 
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.brightscript
-- vimPlugins.syntax-tree-surfer
-- vimPluginsUpdater
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.brightscript
-- vimPlugins.syntax-tree-surfer
-- vimPluginsUpdater
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 12 packages built:
-
-- lua51Packages.fzf-lua
-- luaPackages.fzf-lua (lua52Packages.fzf-lua)
-- lua53Packages.fzf-lua
-- lua54Packages.fzf-lua
-- luajitPackages.fzf-lua
-- vimPlugins.avante-nvim
-- vimPlugins.barbecue-nvim
-- vimPlugins.corePlugins
-- vimPlugins.fzf-lua
-- vimPlugins.nvim-treesitter-parsers.brightscript
-- vimPlugins.syntax-tree-surfer
-- vimPluginsUpdater
+- readest

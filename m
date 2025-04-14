@@ -1,56 +1,40 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.craft-parts: 2.7.0 -> 2.8.0
-Date: Mon, 14 Apr 2025 13:35:59 +0000
-Message-ID: <398565.patch.5eab2f5385da@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] charmcraft: 3.4.3 -> 3.4.4
+Date: Mon, 14 Apr 2025 13:36:00 +0000
+Message-ID: <398565.patch.764e87376af3@nixpkgs.nixlore.dev>
 In-Reply-To: <398565@nixpkgs.nixlore.dev>
 References: <398565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398565/commits/5eab2f5385dad8800901d3d6d11f6be9bb7cb635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398565/commits/764e87376af352f02411dd51c3bbd298c82c96c9
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/craft-parts/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/by-name/ch/charmcraft/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/craft-parts/default.nix b/pkgs/development/python-modules/craft-parts/default.nix
-index c3601041d17c..585e66d25fa1 100644
---- a/pkgs/development/python-modules/craft-parts/default.nix
-+++ b/pkgs/development/python-modules/craft-parts/default.nix
-@@ -9,6 +9,7 @@
-   pyyaml,
-   requests,
-   requests-unixsocket,
-+  pyfakefs,
-   pytestCheckHook,
-   pytest-check,
-   pytest-mock,
-@@ -28,7 +29,7 @@
+diff --git a/pkgs/by-name/ch/charmcraft/package.nix b/pkgs/by-name/ch/charmcraft/package.nix
+index 99d094dd7f50..660bdfc2d112 100644
+--- a/pkgs/by-name/ch/charmcraft/package.nix
++++ b/pkgs/by-name/ch/charmcraft/package.nix
+@@ -8,7 +8,7 @@
  
- buildPythonPackage rec {
-   pname = "craft-parts";
--  version = "2.7.0";
-+  version = "2.8.0";
+ python3Packages.buildPythonApplication rec {
+   pname = "charmcraft";
+-  version = "3.4.3";
++  version = "3.4.4";
  
    pyproject = true;
  
-@@ -36,7 +37,7 @@ buildPythonPackage rec {
+@@ -16,7 +16,7 @@ python3Packages.buildPythonApplication rec {
      owner = "canonical";
-     repo = "craft-parts";
+     repo = "charmcraft";
      tag = version;
--    hash = "sha256-Diu8cHy3tRWsyI7mPsAcYREK9nUG7tzasmZYAARzpXU=";
-+    hash = "sha256-1SnT/yB6vJm82yhszBRjeph13B91KYap8/KR4L9VcjM=";
+-    hash = "sha256-TCr6iZHUIJ/dZhj8pWsCYKAfqv9LXD3fGP432UQh/Lo=";
++    hash = "sha256-EdpnTKbSDo2ZF4J/bWlcBYWuPSkxW3dmrQYjBeIyTzo=";
    };
  
-   patches = [ ./bash-path.patch ];
-@@ -67,6 +68,7 @@ buildPythonPackage rec {
-     jdk
-     jsonschema
-     maven
-+    pyfakefs
-     pytest-check
-     pytest-mock
-     pytest-subprocess
+   postPatch = ''

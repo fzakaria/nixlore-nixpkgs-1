@@ -1,27 +1,27 @@
-From: "ddelabru" <ddelabru@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cd2netmd-gui: init at 2.1.4
-Date: Mon, 14 Apr 2025 14:09:57 +0000
-Message-ID: <398002.rc2042224833@nixpkgs.nixlore.dev>
-In-Reply-To: <398002.rc2040740820@nixpkgs.nixlore.dev>
-References: <398002@nixpkgs.nixlore.dev> <398002.rc2040740820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
+Date: Mon, 14 Apr 2025 14:44:20 +0000
+Message-ID: <398018.rc2042308060@nixpkgs.nixlore.dev>
+In-Reply-To: <398018.rc2040591587@nixpkgs.nixlore.dev>
+References: <398018@nixpkgs.nixlore.dev> <398018.rc2040591587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398002#discussion_r2042224833
-X-GitHub-Login: ddelabru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018#discussion_r2042308060
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netmdplusplus/package.nix b/pkgs/by-name/ne/netmdplusplus/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+> @@ -34,30 +35,53 @@
 > [...]
-> +  lib,
-> +  libgpg-error,
-> +  libgcrypt,
-> +  libusb1,
-> +  stdenv,
-> +  testers,
-> +}:
-> +stdenv.mkDerivation (finalAttrs: rec {
+> +      (oldAttrs: {
+> +        postPatch =
+> +          oldAttrs.postPatch or ""
+> +          + ''
+> +            substituteInPlace meson.build \
+> +              --replace-fail "gupnp-igd-1.0" "gupnp-igd-1.6"
+> +          '';
+> +      });
 
-Thank you; removed unnecessary `rec`
+If it isn't is as hard as I thought initially then we can also wait a week or two or also three for the other to be merged.

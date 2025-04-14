@@ -1,33 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "yosys: mark as broken on darwin"
-Date: Mon, 14 Apr 2025 13:45:27 +0000
-Message-ID: <398462.c2801769064@nixpkgs.nixlore.dev>
-In-Reply-To: <398462@nixpkgs.nixlore.dev>
-References: <398462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wxGTK32, python3Packages.wxpython: update to libsoup_3
+Date: Mon, 14 Apr 2025 13:48:46 +0000
+Message-ID: <398405.rc2042184925@nixpkgs.nixlore.dev>
+In-Reply-To: <398405.rc2042126280@nixpkgs.nixlore.dev>
+References: <398405@nixpkgs.nixlore.dev> <398405.rc2042126280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398462#issuecomment-2801769064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398405#discussion_r2042184925
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+> @@ -47,14 +47,6 @@ let
+>      pname = "wxwidgets-prusa3d-patched";
+>      version = "3.2.0";
+>      configureFlags = old.configureFlags ++ [ "--disable-glcanvasegl" ];
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398462 --package yosys`
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yosys
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yosys
+Presumably Fedora and co aren't building it that way.

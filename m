@@ -1,36 +1,51 @@
-From: "Pavol Rusnak" <pavol@rusnak.io>
+From: "jerith666" <jerith666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] magma: remove no longer necessary rocmPackages version check
-Date: Mon, 14 Apr 2025 15:20:07 +0000
-Message-ID: <398593.patch.531cc317c408@nixpkgs.nixlore.dev>
-In-Reply-To: <398593@nixpkgs.nixlore.dev>
-References: <398593@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] eclipses: add version to eclipses.json
+Date: Mon, 14 Apr 2025 15:24:27 +0000
+Message-ID: <398594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398593/commits/531cc317c408899acc0acb72f654e9e0e560ed1d
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398594
+X-GitHub-Login: jerith666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-because now we have ROCm 6.3.3
----
- pkgs/development/libraries/science/math/magma/generic.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+this is necessary for the auto-update script to be able to see that the version has changed as a result of running update.sh.
 
-diff --git a/pkgs/development/libraries/science/math/magma/generic.nix b/pkgs/development/libraries/science/math/magma/generic.nix
-index ff3cab98b4f7..e68949dd3290 100644
---- a/pkgs/development/libraries/science/math/magma/generic.nix
-+++ b/pkgs/development/libraries/science/math/magma/generic.nix
-@@ -254,11 +254,6 @@ stdenv.mkDerivation {
-       || !(cudaSupport || rocmSupport) # At least one back-end enabled
-       || (cudaSupport && rocmSupport) # Mutually exclusive
-       || (cudaSupport && strings.versionOlder version "2.7.1" && cudaPackages_11 == null)
--      || (rocmSupport && strings.versionOlder version "2.8.0" && rocmPackages_5 == null)
--      || (
--        rocmSupport
--        && strings.versionAtLeast version "2.8.0"
--        && strings.versionOlder rocmPackages.clr.version "6.3"
--      );
-+      || (rocmSupport && strings.versionOlder version "2.8.0" && rocmPackages_5 == null);
-   };
- }
+I have run `nixpkgs-update` locally and confirmed that with this in the upstream branches, it successfully produces an update commit.
+
+follow-up to #395242 and #396370
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398594
+base-commit: 45d101b0204059e665a5c122fd6b1d30334632c7

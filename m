@@ -1,12 +1,12 @@
 From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cd2netmd-gui: init at 2.1.4
-Date: Mon, 14 Apr 2025 17:11:10 +0000
-Message-ID: <398002.rc2042577549@nixpkgs.nixlore.dev>
+Date: Mon, 14 Apr 2025 17:20:06 +0000
+Message-ID: <398002.rc2042589929@nixpkgs.nixlore.dev>
 In-Reply-To: <398002.rc2042467563@nixpkgs.nixlore.dev>
 References: <398002@nixpkgs.nixlore.dev> <398002.rc2042467563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398002#discussion_r2042577549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398002#discussion_r2042589929
 X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    'static constexpr const char* XENC_CLI = "atracdenc";' \
 > +    'static constexpr const char* XENC_CLI = "${lib.getExe atracdenc}";'
 
-Apologies, unresolving, I see now that this suggestion was about line breaks
+Applied the suggested hanging indent to all invocations of `substituteInPlace`

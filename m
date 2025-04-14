@@ -1,46 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Patryk Wychowaniec" <pwychowaniec@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] sydbox: 3.32.6 -> 3.32.7
-Date: Mon, 14 Apr 2025 21:02:35 +0000
-Message-ID: <398678.patch.f24e317e0e2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] pcloud: use patchelfUnstable
+Date: Mon, 14 Apr 2025 21:02:36 +0000
+Message-ID: <398678.patch.c79af6cb6d2c@nixpkgs.nixlore.dev>
 In-Reply-To: <398678@nixpkgs.nixlore.dev>
 References: <398678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398678/commits/f24e317e0e2efc639d078c5810c59c43251a8d94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398678/commits/c79af6cb6d2c396c39df58d1209aa402b3dbb2a4
 X-GitHub-Login: devvythelopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2a9f456158afe0002e08369bf0c4637b6df0a489)
----
- pkgs/by-name/sy/sydbox/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Closes https://github.com/NixOS/nixpkgs/issues/226339
 
-diff --git a/pkgs/by-name/sy/sydbox/package.nix b/pkgs/by-name/sy/sydbox/package.nix
-index 69a2c5721c11..faff6b29ed50 100644
---- a/pkgs/by-name/sy/sydbox/package.nix
-+++ b/pkgs/by-name/sy/sydbox/package.nix
-@@ -12,7 +12,7 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "sydbox";
--  version = "3.32.6";
-+  version = "3.32.7";
- 
-   outputs = [
-     "out"
-@@ -24,11 +24,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     owner = "Sydbox";
-     repo = "sydbox";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-7tU1H8Du2O4Ay+isZwSUcx+Ws9gr0Djq5uQeRPCuQEo=";
-+    hash = "sha256-l1CWCSd1ORw0Pvt9tcvbie5hEcysw0MoFhKxheIevEA=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-SukVs5VG7NEkwF78iliD0SZZgdT0Kz/yQV3LTBo2Nn0=";
-+  cargoHash = "sha256-3eFYf8+ESNLBgV7thEWseocPQG7mCrjCt42FfzEnB6Q=";
+(cherry picked from commit 6541a909098f62c158aacdeb599425eeaa293c18)
+---
+ pkgs/by-name/pc/pcloud/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/pkgs/by-name/pc/pcloud/package.nix b/pkgs/by-name/pc/pcloud/package.nix
+index c075971d15dc..1d55f39fc3fc 100644
+--- a/pkgs/by-name/pc/pcloud/package.nix
++++ b/pkgs/by-name/pc/pcloud/package.nix
+@@ -18,6 +18,7 @@
+   # Build dependencies
+   appimageTools,
+   autoPatchelfHook,
++  patchelfUnstable,
+   fetchzip,
+   lib,
+   stdenv,
+@@ -63,6 +64,7 @@ stdenv.mkDerivation {
  
    nativeBuildInputs = [
-     mandoc
+     autoPatchelfHook
++    patchelfUnstable
+   ];
+ 
+   buildInputs = [

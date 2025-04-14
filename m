@@ -1,17 +1,15 @@
-From: "tanya1866" <tanya1866@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orion-rs: init at 0.17.10
-Date: Mon, 14 Apr 2025 17:34:28 +0000
-Message-ID: <398285.c2802413472@nixpkgs.nixlore.dev>
-In-Reply-To: <398285@nixpkgs.nixlore.dev>
-References: <398285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] envision: Add librealsense dependency
+Date: Mon, 14 Apr 2025 17:42:19 +0000
+Message-ID: <398274.c2802430582@nixpkgs.nixlore.dev>
+In-Reply-To: <398274@nixpkgs.nixlore.dev>
+References: <398274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398285#issuecomment-2802413472
-X-GitHub-Login: tanya1866
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398274#issuecomment-2802430582
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure if I'm misunderstanding something, but the project doesn't seem to have any binaries and building it results in an empty store path, so I don't really see the point of this package?
-
-should work now
+Bump; would like this merged ASAP!

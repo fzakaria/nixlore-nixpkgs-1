@@ -1,17 +1,17 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "Kek5chen" <Kek5chen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.buildstream-plugins: init at 2.4.0
-Date: Mon, 14 Apr 2025 18:44:37 +0000
-Message-ID: <398620.c2802632533@nixpkgs.nixlore.dev>
-In-Reply-To: <398620@nixpkgs.nixlore.dev>
-References: <398620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boot.growPartition: fix unit crashing for encrypted devices
+Date: Mon, 14 Apr 2025 18:49:49 +0000
+Message-ID: <398635.c2802650441@nixpkgs.nixlore.dev>
+In-Reply-To: <398635@nixpkgs.nixlore.dev>
+References: <398635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398620#issuecomment-2802632533
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398635#issuecomment-2802650441
+X-GitHub-Login: Kek5chen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As per edit, I've removed `buildstream-plugins` as a default propagated dependency of Buildstream, as Buildstream projects don't always use `buildstream-plugins`, it makes sense to add a optional argument (by default false) which optionally makes `buildstream-plugins` a `propagatedBuildInput` to Buildstream.
+> Okay but that only solves half of the problem. You also need code to resize the LUKS container.
 
-Happy for reviews.
+that's true. but that doesn't work right now anyways, and i don't feel too comfortable taking care of that right now. i'm not very fluent in bash at all but i'd like to fix this at least.

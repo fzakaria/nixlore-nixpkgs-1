@@ -1,45 +1,73 @@
-From: "Cylis-Dragneel" <Cylis-Dragneel@users.noreply.github.com>
+From: "Taha Ahmad" <craftingcaptain456@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.persistent-breakpoints-nvim: init at 2025-03-22
-Date: Mon, 14 Apr 2025 11:30:13 +0000
-Message-ID: <398543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.persistent-breakpoints-nvim: init at 2025-03-22
+Date: Mon, 14 Apr 2025 11:30:14 +0000
+Message-ID: <398543.patch.2768d1db3ae5@nixpkgs.nixlore.dev>
+In-Reply-To: <398543@nixpkgs.nixlore.dev>
+References: <398543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398543/commits/2768d1db3ae54751d407d1b2cbe1c49f565b81af
 X-GitHub-Login: Cylis-Dragneel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix | 13 +++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix |  6 ++++++
+ .../editors/vim/plugins/vim-plugin-names            |  1 +
+ 3 files changed, 20 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398543
-base-commit: 1a11438b83b5694ed1a4e2b950ed7c111f6fe1cf
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 358a337c882f..be2951ed3883 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -11831,6 +11831,19 @@ final: prev: {
+     meta.hydraPlatforms = [ ];
+   };
+ 
++  persistent-breakpoints-nvim = buildVimPlugin {
++    pname = "persistent-breakpoints.nvim";
++    version = "2025-03-22";
++    src = fetchFromGitHub {
++      owner = "weissle";
++      repo = "persistent-breakpoints.nvim";
++      rev = "d1656221836207787b8a7969cc2dc72668c4742a";
++      sha256 = "ed958d4725406d0b8cff2de316e67941f9af23ea53e099a8e645b61f08c34b56";
++    };
++    meta.homepage = "https://github.com/Weissle/persistent-breakpoints.nvim";
++    meta.hydraPlatforms = [ ];
++  };
++
+   pest-vim = buildVimPlugin {
+     pname = "pest.vim";
+     version = "2024-04-25";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index 244932ee9371..aca53b9a801b 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -2725,6 +2725,12 @@ in
+     ];
+   };
+ 
++  persistent-breakpoints-nvim = super.persistent-breakpoints-nvim.overrideAttrs {
++    dependencies = with self; [
++      nvim-dap
++    ];
++  };
++
+   phpactor = buildVimPlugin {
+     inherit (phpactor)
+       pname
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 18059181e5d7..c00c22784bba 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -908,6 +908,7 @@ https://github.com/tmsvg/pear-tree/,,
+ https://github.com/steelsojka/pears.nvim/,,
+ https://github.com/olimorris/persisted.nvim/,HEAD,
+ https://github.com/folke/persistence.nvim/,,
++https://github.com/Weissle/persistent-breakpoints.nvim/,,
+ https://github.com/pest-parser/pest.vim/,HEAD,
+ https://github.com/lifepillar/pgsql.vim/,,
+ https://github.com/phha/zenburn.nvim/,,phha-zenburn

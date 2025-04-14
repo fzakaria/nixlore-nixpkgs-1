@@ -1,47 +1,19 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] keepassxc: move to by-name, modernize, fix build on darwin
-Date: Mon, 14 Apr 2025 17:51:51 +0000
-Message-ID: <398600.c2802451565@nixpkgs.nixlore.dev>
-In-Reply-To: <398600@nixpkgs.nixlore.dev>
-References: <398600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2025-04-14
+Date: Mon, 14 Apr 2025 17:52:03 +0000
+Message-ID: <398626.r2765136971@nixpkgs.nixlore.dev>
+In-Reply-To: <398626@nixpkgs.nixlore.dev>
+References: <398626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398600#issuecomment-2802451565
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398626#pullrequestreview-2765136971
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Diff LGTM, review incoming.
 
-Command: `nixpkgs-review pr 398600`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- keepassxc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- keepassxc
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- keepassxc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- keepassxc
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

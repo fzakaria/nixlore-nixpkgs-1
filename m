@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] SDL2_image: 2.8.5 -> 2.8.8
-Date: Mon, 14 Apr 2025 21:22:59 +0000
-Message-ID: <391741.c2803058455@nixpkgs.nixlore.dev>
+Date: Mon, 14 Apr 2025 21:51:28 +0000
+Message-ID: <391741.merged.1744667488@nixpkgs.nixlore.dev>
 In-Reply-To: <391741@nixpkgs.nixlore.dev>
 References: <391741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391741#issuecomment-2803058455
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391741
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5387
+Merged into staging as 9742b70fe3de9a881b0ecf00f781a1e522f89a88.

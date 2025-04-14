@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Documentation: libglvnd vs libGL vs libGLX vs libGLU vs mesa
-Date: Mon, 14 Apr 2025 07:43:34 +0000
-Message-ID: <398473.c2800756420@nixpkgs.nixlore.dev>
-In-Reply-To: <398473@nixpkgs.nixlore.dev>
-References: <398473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfal2: 2.23.0 -> 2.23.2
+Date: Mon, 14 Apr 2025 07:46:06 +0000
+Message-ID: <398505.c2800762513@nixpkgs.nixlore.dev>
+In-Reply-To: <398505@nixpkgs.nixlore.dev>
+References: <398505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398473#issuecomment-2800756420
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398505#issuecomment-2800762513
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, in most cases it should be replaced by libGL or whatever is appropriate.
+@ofborg build gfal2-util.tests

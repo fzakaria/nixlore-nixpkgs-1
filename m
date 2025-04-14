@@ -1,15 +1,26 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtkdialog: 0.8.3 -> 0.8.6-pre
-Date: Mon, 14 Apr 2025 12:08:23 +0000
-Message-ID: <398551.c2801497794@nixpkgs.nixlore.dev>
-In-Reply-To: <398551@nixpkgs.nixlore.dev>
-References: <398551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos-rebuild: Fix quoting in build-image output, improve docs
+Date: Mon, 14 Apr 2025 12:09:31 +0000
+Message-ID: <398529.rc2042009907@nixpkgs.nixlore.dev>
+In-Reply-To: <398529.rc2041855727@nixpkgs.nixlore.dev>
+References: <398529@nixpkgs.nixlore.dev> <398529.rc2041855727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398551#issuecomment-2801497794
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398529#discussion_r2042009907
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, should probably take another shot and copy manpages & examples as well
+> diff --git a/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md b/nixos/doc/manual/installation/building-images-via-nixos-rebuild-build-image.chapter.md
+> @@ -2,15 +2,26 @@
+>  
+>  Nixpkgs contains a variety of modules to build custom images for different virtualization platforms and cloud providers, such as e.g. `amazon-image.nix` and `proxmox-lxc.nix`.
+>  
+> -While those can be imported individually, `system.build.images` provides an attribute set mapping variant names to image derivations. Available variants are defined - end extendable - in `image.modules`, an attribute set mapping variant names to a list of NixOS modules.
+> +While those can be imported directly, `system.build.images` provides an attribute set mapping variant names to image derivations. Available variants are defined - end extendable - in `image.modules`, an attribute set mapping variant names to NixOS modules.
+>  
+> -All of those images can be built via both, their `system.build.image` attribute, and the CLI `nixos-rebuild build-image`. To build i.e. an Amazon image from your existing NixOS configuration:
+> +All of those images can be built via both, their `system.build.image` attribute, as well as the CLI command `nixos-rebuild build-image`. To build i.e. an Amazon image from your existing NixOS configuration, run:
+
+BTW did you run `rg example **/*.md` or what exactly? Because examples typically get an anchor, so it looks more like `:::{.example #something}`.

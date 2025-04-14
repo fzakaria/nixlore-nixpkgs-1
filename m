@@ -1,48 +1,44 @@
-From: "Seth Flynn" <getchoo@tuta.io>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] textpieces: 4.1.1-1 -> 4.2.0
-Date: Mon, 14 Apr 2025 21:02:37 +0000
-Message-ID: <398678.patch.70c6677b3d3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] riffdiff: 3.3.9 -> 3.3.10
+Date: Mon, 14 Apr 2025 21:02:38 +0000
+Message-ID: <398678.patch.3df27f7d13cb@nixpkgs.nixlore.dev>
 In-Reply-To: <398678@nixpkgs.nixlore.dev>
 References: <398678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398678/commits/70c6677b3d3b88b1ee33380d7efb24bbae8c9f4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398678/commits/3df27f7d13cb9d6d90dd4c67ee75db536baef00d
 X-GitHub-Login: devvythelopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/liferooter/textpieces/-/compare/v4.1.1-1..v4.2.0
-(cherry picked from commit f4890983c4ba74d440c7ea816e95fbf8d09bfa47)
+(cherry picked from commit 196182389f8a6511f9149379b5299425faed364c)
 ---
- pkgs/by-name/te/textpieces/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/ri/riffdiff/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/te/textpieces/package.nix b/pkgs/by-name/te/textpieces/package.nix
-index b500371efa8f..05e083d4517d 100644
---- a/pkgs/by-name/te/textpieces/package.nix
-+++ b/pkgs/by-name/te/textpieces/package.nix
-@@ -19,18 +19,18 @@
+diff --git a/pkgs/by-name/ri/riffdiff/package.nix b/pkgs/by-name/ri/riffdiff/package.nix
+index 6e357a00133e..d6af268c0c79 100644
+--- a/pkgs/by-name/ri/riffdiff/package.nix
++++ b/pkgs/by-name/ri/riffdiff/package.nix
+@@ -9,17 +9,17 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "textpieces";
--  version = "4.1.1-1";
-+  version = "4.2.0";
+ rustPlatform.buildRustPackage rec {
+   pname = "riffdiff";
+-  version = "3.3.9";
++  version = "3.3.10";
  
-   src = fetchFromGitLab {
-     owner = "liferooter";
-     repo = "textpieces";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-+CmlJrND61w1qXSUgIsacBoJcmmf9eLI2GSvDJbXv44=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-JFHDPzVRD3HZI9+TBCe92xTcuIPAF/iD8hIiYPgetLc=";
+   src = fetchFromGitHub {
+     owner = "walles";
+     repo = "riff";
+     tag = version;
+-    hash = "sha256-EhRruR5UzVP5OdPRX/k8Tasst9tlVteyfXD9BCXBhtI=";
++    hash = "sha256-5HxQF8PVDonWpmxHEFT4zWZTWzzn50UzBU1z0ahuaGM=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoVendor {
--    inherit (finalAttrs) src;
--    hash = "sha256-fpnXMzQFne/TnRgjWy47nVlcwXFZJG4S+VD+D6bz5iQ=";
-+    inherit (finalAttrs) pname version src;
-+    hash = "sha256-SMNyPo0y8376wjuZVyu3jMjfPgddEMrqCPvUzsYa0xc=";
-   };
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-a9XLP0ydG/lIXT6fa4QK5MiBN6NWp/IrchXLBm34F6g=";
++  cargoHash = "sha256-8O4ZLKaQajrvNp7tH8iuVRPriuIIdesBmuv5MXyTafA=";
  
-   nativeBuildInputs = [
+   passthru = {
+     tests.version = testers.testVersion { package = riffdiff; };

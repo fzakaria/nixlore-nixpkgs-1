@@ -1,17 +1,20 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] boot.growPartition: fix unit crashing for encrypted devices
-Date: Mon, 14 Apr 2025 18:49:49 +0000
-Message-ID: <398635.c2802650441@nixpkgs.nixlore.dev>
-In-Reply-To: <398635@nixpkgs.nixlore.dev>
-References: <398635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport staging-24.11] rust-cbindgen: 0.27.0 -> 0.28.0
+Date: Mon, 14 Apr 2025 18:50:22 +0000
+Message-ID: <398638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398635#issuecomment-2802650441
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398638
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay but that only solves half of the problem. You also need code to resize the LUKS container.
+Bot-based backport to `staging-24.11`, triggered by a label in #374202.
 
-that's true. but that doesn't work right now anyways, and i don't feel too comfortable taking care of that right now. i'm not very fluent in bash at all but i'd like to fix this at least.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398638
+base-commit: 5be55d255dc23c94c92fbed2bd58d3e8e6000471

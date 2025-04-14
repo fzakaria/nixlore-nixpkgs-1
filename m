@@ -1,37 +1,22 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php84Extensions.ctype: remove flaky test for `aarch64-darwin`
-Date: Mon, 14 Apr 2025 08:56:18 +0000
-Message-ID: <398521.patch.1a563db44834@nixpkgs.nixlore.dev>
-In-Reply-To: <398521@nixpkgs.nixlore.dev>
-References: <398521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] root: 6.34.06 -> 6.34.08
+Date: Mon, 14 Apr 2025 08:56:46 +0000
+Message-ID: <398477.rc2041710344@nixpkgs.nixlore.dev>
+In-Reply-To: <398477.patch.799e37ee6b34@nixpkgs.nixlore.dev>
+References: <398477@nixpkgs.nixlore.dev> <398477.patch.799e37ee6b34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398521/commits/1a563db44834574f7646cfe43c7cd07d8d4640b6
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398477#discussion_r2041710344
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/top-level/php-packages.nix | 8 +++++++-
- 1 file changed, 7 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ro/root/package.nix b/pkgs/by-name/ro/root/package.nix
+> @@ -137,9 +137,6 @@ stdenv.mkDerivation rec {
+>        # Eliminate impure reference to /System/Library/PrivateFrameworks
+>        substituteInPlace core/macosx/CMakeLists.txt \
+>          --replace-fail "-F/System/Library/PrivateFrameworks " ""
+> -      # Just like in libpng/12.nix to build the builtin libpng on macOS
 
-diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
-index c7672a23c0e9..ea7031d03df8 100644
---- a/pkgs/top-level/php-packages.nix
-+++ b/pkgs/top-level/php-packages.nix
-@@ -428,7 +428,13 @@ lib.makeScope pkgs.newScope (
-                 configureFlags = [ "--with-bz2=${bzip2.dev}" ];
-               }
-               { name = "calendar"; }
--              { name = "ctype"; }
-+              {
-+                name = "ctype";
-+                postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-+                  # Broken test on aarch64-darwin
-+                  rm ext/ctype/tests/lc_ctype_inheritance.phpt
-+                '';
-+              }
-               {
-                 name = "curl";
-                 buildInputs = [ curl ];
+Thanks for removing that! The whole point of the patch release was actually to make ROOT compatible with the new Apple Clang, which also meant that this patch is not necessary anymore

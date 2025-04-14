@@ -1,27 +1,47 @@
-From: "usertam" <usertam@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asitop -> macpm: fix python application build (Darwin-only) and migrate to maintained fork 'macpm'
-Date: Mon, 14 Apr 2025 08:09:54 +0000
-Message-ID: <397213.rc2041632062@nixpkgs.nixlore.dev>
-In-Reply-To: <397213.rc2041114219@nixpkgs.nixlore.dev>
-References: <397213@nixpkgs.nixlore.dev> <397213.rc2041114219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: 1.1.6 -> 1.2.2
+Date: Mon, 14 Apr 2025 08:29:44 +0000
+Message-ID: <397091.c2800869656@nixpkgs.nixlore.dev>
+In-Reply-To: <397091@nixpkgs.nixlore.dev>
+References: <397091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397213#discussion_r2041632062
-X-GitHub-Login: usertam
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397091#issuecomment-2800869656
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/macpm/package.nix b/pkgs/by-name/ma/macpm/package.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +
-> +  python3Packages,
-> +  fetchFromGitHub,
-> +}:
-> +
-> +python3Packages.buildPythonApplication rec {
-> +  pname = "macpm";
-> +  version = "2024-11-19";
+## `nixpkgs-review` result
 
-Just a heads-up that there are guidelines for unstable versioning, so here should be `0.24-unstable-2024-11-19`. https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397091`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- restate

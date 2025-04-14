@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] net-tools: adjust homepage to have index-able URL
-Date: Mon, 14 Apr 2025 12:39:21 +0000
-Message-ID: <396587.closed.1744634361@nixpkgs.nixlore.dev>
-In-Reply-To: <396587@nixpkgs.nixlore.dev>
-References: <396587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: adopt android packages as NixOS/android
+Date: Mon, 14 Apr 2025 12:40:47 +0000
+Message-ID: <396869.c2801583555@nixpkgs.nixlore.dev>
+In-Reply-To: <396869@nixpkgs.nixlore.dev>
+References: <396869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396587
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396869#issuecomment-2801583555
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Are apksigner and aapt missed?

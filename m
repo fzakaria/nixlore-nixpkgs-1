@@ -1,131 +1,47 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] alibuild: move to by-name
-Date: Mon, 14 Apr 2025 20:57:13 +0000
-Message-ID: <398674.patch.f161e2ab2586@nixpkgs.nixlore.dev>
-In-Reply-To: <398674@nixpkgs.nixlore.dev>
-References: <398674@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] exploitdb: 2025-04-12 -> 2025-04-14
+Date: Mon, 14 Apr 2025 20:57:30 +0000
+Message-ID: <398675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398674/commits/f161e2ab25867ce710c811414a1e789966269ab0
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398675
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/al/alibuild/package.nix          | 42 +++++++++++++++++++
- .../tools/build-managers/alibuild/default.nix | 42 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 42 insertions(+), 44 deletions(-)
- create mode 100644 pkgs/by-name/al/alibuild/package.nix
- delete mode 100644 pkgs/development/tools/build-managers/alibuild/default.nix
+Diff: https://gitlab.com/exploit-database/exploitdb/-/compare/refs/tags/2025-04-12...2025-04-14
 
-diff --git a/pkgs/by-name/al/alibuild/package.nix b/pkgs/by-name/al/alibuild/package.nix
-new file mode 100644
-index 000000000000..d9315f52f68c
---- /dev/null
-+++ b/pkgs/by-name/al/alibuild/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchPypi,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "alibuild";
-+  version = "1.17.18";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-771XCMYNJsQzD7rb/7q5rheeIL8X2bvMWwLkA40CJ9Y=";
-+  };
-+
-+  build-system = with python3Packages; [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  nativeBuildInputs = with python3Packages; [ pip ];
-+
-+  dependencies = with python3Packages; [
-+    requests
-+    pyyaml
-+    boto3
-+    jinja2
-+    distro
-+  ];
-+
-+  pythonRelaxDeps = [ "boto3" ];
-+
-+  doCheck = false;
-+
-+  meta = {
-+    homepage = "https://alisw.github.io/alibuild/";
-+    description = "Build tool for ALICE experiment software";
-+    license = lib.licenses.gpl3;
-+    maintainers = with lib.maintainers; [ ktf ];
-+  };
-+}
-diff --git a/pkgs/development/tools/build-managers/alibuild/default.nix b/pkgs/development/tools/build-managers/alibuild/default.nix
-deleted file mode 100644
-index d9315f52f68c..000000000000
---- a/pkgs/development/tools/build-managers/alibuild/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{
--  lib,
--  python3Packages,
--  fetchPypi,
--}:
--
--python3Packages.buildPythonApplication rec {
--  pname = "alibuild";
--  version = "1.17.18";
--  pyproject = true;
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-771XCMYNJsQzD7rb/7q5rheeIL8X2bvMWwLkA40CJ9Y=";
--  };
--
--  build-system = with python3Packages; [
--    setuptools
--    setuptools-scm
--  ];
--
--  nativeBuildInputs = with python3Packages; [ pip ];
--
--  dependencies = with python3Packages; [
--    requests
--    pyyaml
--    boto3
--    jinja2
--    distro
--  ];
--
--  pythonRelaxDeps = [ "boto3" ];
--
--  doCheck = false;
--
--  meta = {
--    homepage = "https://alisw.github.io/alibuild/";
--    description = "Build tool for ALICE experiment software";
--    license = lib.licenses.gpl3;
--    maintainers = with lib.maintainers; [ ktf ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b3fa34e71acb..a3160cfdd846 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -19438,8 +19438,6 @@ with pkgs;
- 
-   openbsd = callPackage ../os-specific/bsd/openbsd { };
- 
--  alibuild = callPackage ../development/tools/build-managers/alibuild { };
--
-   bcompare = libsForQt5.callPackage ../applications/version-management/bcompare { };
- 
-   xp-pen-deco-01-v2-driver = libsForQt5.xp-pen-deco-01-v2-driver;
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398675
+base-commit: 15dcdc6add2beb75fca798aacd6b2b0744e57956

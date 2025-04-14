@@ -1,27 +1,34 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Thomas Berryhill" <thomas@berryhill.me>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] theharvester: 4.7.0 -> 4.7.1
+Subject: [PATCH 013/100] dotnetCorePackages.combinePackages: add "metadata" to linked paths
 Date: Mon, 14 Apr 2025 21:02:26 +0000
-Message-ID: <398670.c2802985069@nixpkgs.nixlore.dev>
-In-Reply-To: <398670@nixpkgs.nixlore.dev>
-References: <398670@nixpkgs.nixlore.dev>
+Message-ID: <398678.patch.5e1951154b60@nixpkgs.nixlore.dev>
+In-Reply-To: <398678@nixpkgs.nixlore.dev>
+References: <398678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398670#issuecomment-2802985069
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398678/commits/5e1951154b605bd510b082ed15363d9d7c0d760a
+X-GitHub-Login: devvythelopper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+This enables users of `dotnetCorePackages.combinePackages` to install
+.NET workloads.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398670`
-
+(cherry picked from commit db305a78b79dd05ef6099e1b1f3cb33f3a012da4)
 ---
-### `x86_64-linux`
+ pkgs/development/compilers/dotnet/combine-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-  :white_check_mark: 2 packages built:
-
-- theharvester
-- theharvester.dist
+diff --git a/pkgs/development/compilers/dotnet/combine-packages.nix b/pkgs/development/compilers/dotnet/combine-packages.nix
+index 845abf890ff3..27a5fdc04e9f 100644
+--- a/pkgs/development/compilers/dotnet/combine-packages.nix
++++ b/pkgs/development/compilers/dotnet/combine-packages.nix
+@@ -26,6 +26,7 @@ mkWrapper "sdk" (
+     paths = dotnetPackages;
+     pathsToLink = map (x: "/share/dotnet/${x}") [
+       "host"
++      "metadata"
+       "packs"
+       "sdk"
+       "sdk-manifests"

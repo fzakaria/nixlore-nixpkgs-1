@@ -1,15 +1,17 @@
-From: "Rhys-T" <Rhys-T@users.noreply.github.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blink: unvendor zlib; fix darwin
-Date: Mon, 14 Apr 2025 06:33:45 +0000
-Message-ID: <398503.c2800612143@nixpkgs.nixlore.dev>
-In-Reply-To: <398503@nixpkgs.nixlore.dev>
-References: <398503@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-04-11 -> 2025-04-12
+Date: Mon, 14 Apr 2025 06:35:22 +0000
+Message-ID: <398453.r2763270256@nixpkgs.nixlore.dev>
+In-Reply-To: <398453@nixpkgs.nixlore.dev>
+References: <398453@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398503#issuecomment-2800612143
-X-GitHub-Login: Rhys-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398453#pullrequestreview-2763270256
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sigh… I _always_ manage to forget `nixfmt`. Should be fixed now.
+Approved.
+
+Reviewed-by: applePrincess <applePrincess@users.noreply.github.com>

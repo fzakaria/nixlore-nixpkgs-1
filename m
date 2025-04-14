@@ -1,15 +1,15 @@
-From: "aschleck" <aschleck@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 515.0.0 -> 517.0.0
-Date: Mon, 14 Apr 2025 18:32:51 +0000
-Message-ID: <397837.c2802591073@nixpkgs.nixlore.dev>
-In-Reply-To: <397837@nixpkgs.nixlore.dev>
-References: <397837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.homeassistant-stubs: 2025.3.4 -> 2025.4.1
+Date: Mon, 14 Apr 2025 19:03:42 +0000
+Message-ID: <397832.closed.1744657422@nixpkgs.nixlore.dev>
+In-Reply-To: <397832@nixpkgs.nixlore.dev>
+References: <397832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397837#issuecomment-2802591073
-X-GitHub-Login: aschleck
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397832
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@marcusramberg I think you're a maintainer on this, is there anything I need to do? Thank you!
+Closed without merging.

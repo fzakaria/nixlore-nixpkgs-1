@@ -1,64 +1,44 @@
-From: "Silvio Ankermann" <silvio.ankermann@cloudandheat.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tfmigrate: init at 0.4.1
-Date: Mon, 14 Apr 2025 11:45:49 +0000
-Message-ID: <398546.patch.a68460857be7@nixpkgs.nixlore.dev>
-In-Reply-To: <398546@nixpkgs.nixlore.dev>
-References: <398546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Package.mpi4py: align with upstream checkPhase
+Date: Mon, 14 Apr 2025 11:48:07 +0000
+Message-ID: <398388.c2801447272@nixpkgs.nixlore.dev>
+In-Reply-To: <398388@nixpkgs.nixlore.dev>
+References: <398388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398546/commits/a68460857be7a0764e9a47bc860e7fbc93baf632
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398388#issuecomment-2801447272
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tf/tfmigrate/package.nix | 39 +++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/tf/tfmigrate/package.nix
+> TBH, I don't understand how this comment helps:
 
-diff --git a/pkgs/by-name/tf/tfmigrate/package.nix b/pkgs/by-name/tf/tfmigrate/package.nix
-new file mode 100644
-index 000000000000..7af98f909ead
---- /dev/null
-+++ b/pkgs/by-name/tf/tfmigrate/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  versionCheckHook,
-+}:
-+
-+buildGoModule (finalAttrs: {
-+  pname = "tfmigrate";
-+  version = "0.4.1";
-+
-+  src = fetchFromGitHub {
-+    owner = "minamijoyo";
-+    repo = "tfmigrate";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-hmNTtDYo6ldBbLKcvuorM5QHju1Na8W18+OAcawXSXg=";
-+  };
-+
-+  vendorHash = "sha256-mm34U4nLow4lCz/AgfqYZJRb71GpQjR14+tm0hfmdDc=";
-+
-+  checkFlags = [
-+    "-skip TestExecutorDir" # assumes /usr/bin to be present
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheck = [ versionCheckHook ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "A Terraform / OpenTofu state migration tool for GitOps ";
-+    homepage = "https://github.com/minamijoyo/tfmigrate";
-+    changelog = "https://github.com/minamijoyo/tfmigrate/releases/tag/v${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ lykos153 ];
-+    mainProgram = "tfmigrate";
-+  };
-+})
+you can bypass the annoying error/warning 
+```
+[hwloc/linux] failed to find sysfs cpu topology directory, aborting linux discovery. 
+tcp_iface.c:893  UCX  ERROR scandir(/sys/class/net) failed: No such file or directory 
+```
+running mpi program in sandbox.
+However, running pytest with pytestCheckHook does not start with mpiexec, you will still see these errors.
+settting
+```
+checkPhase = "mpiexec -n 1 python -m pytest"
+```
+avoide these errors. (Since these error does fail the test, setting mpiexec before pytest is not realy needed)
+
+> I'm not sure I understand what do you suggest here exactly - what will happen if I'll do that? What would it prove?
+
+`pytest test/test_util_pool.py` will throw module not found error while `python test/test_util_pool.py` succeeded.
+BTW, you can amend this failure by setting PYTHONPATH=$PWD/test:$PYTHONPATH
+This prove pytestCheckHook is not fully compatible with unittest examples.
+
+
+> Then why don't we experience this issue with openmpi?
+
+I dont know, it may differ when mpi4py handle openmpi/mpich
+
+
+> And with which mpi implementation?
+
+Using openmpi

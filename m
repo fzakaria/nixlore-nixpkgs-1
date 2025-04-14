@@ -1,31 +1,22 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rush: init module
-Date: Mon, 14 Apr 2025 07:12:53 +0000
-Message-ID: <398463.rc2041543677@nixpkgs.nixlore.dev>
-In-Reply-To: <398463.patch.24ad63ef2a4c@nixpkgs.nixlore.dev>
-References: <398463@nixpkgs.nixlore.dev> <398463.patch.24ad63ef2a4c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail: disable failing tests
+Date: Mon, 14 Apr 2025 07:13:31 +0000
+Message-ID: <398434.rc2041544461@nixpkgs.nixlore.dev>
+In-Reply-To: <398434.rc2041211456@nixpkgs.nixlore.dev>
+References: <398434@nixpkgs.nixlore.dev> <398434.rc2041211456@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398463#discussion_r2041543677
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398434#discussion_r2041544461
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/rush.nix b/nixos/modules/programs/rush.nix
-> @@ -0,0 +1,127 @@
-> [...]
-> +      (lib.mkIf (lib.versionAtLeast cfg.package.version "2.0") {
-> +        environment.etc."rush.rc".text =
-> +          lib.pipe
-> +            [
-> +              "# This file was created by the module `programs.rush`;"
-> +              "rush 2.0"
-> +              (lib.optionalString (opt.global.isDefined && cfg.global != "") "global\n${indent cfg.global}")
-> +              (lib.optionals (opt.rules.isDefined && cfg.rules != { }) (
+> diff --git a/pkgs/by-name/st/stalwart-mail/package.nix b/pkgs/by-name/st/stalwart-mail/package.nix
+> @@ -102,6 +102,12 @@ rustPlatform.buildRustPackage rec {
+>      "--skip=smtp::inbound::data::data"
+>      # Expected "X-My-Header: true" but got Received: from foobar.net (unknown [10.0.0.123])
+>      "--skip=smtp::inbound::scripts::sieve_scripts"
+> +    # thread 'smtp::outbound::lmtp::lmtp_delivery' panicked at tests/src/smtp/session.rs:313:13:
 
-```suggestion
-              (lib.optionalString (cfg.global != "") "global\n${indent cfg.global}")
-              (lib.optionals (cfg.rules != { }) (
-```
-If these values are not empty, they are 100% defined, that check was unnecessary.
+No the next line is from the same error message (same as with the other two comments that belong to one failing test)

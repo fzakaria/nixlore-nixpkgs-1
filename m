@@ -1,33 +1,30 @@
-From: "Kek5chen" <52585984+Kek5chen@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] boot.growPartition: fix unit crashing for encrypted devices
-Date: Mon, 14 Apr 2025 18:30:24 +0000
-Message-ID: <398635.patch.55257a25100b@nixpkgs.nixlore.dev>
-In-Reply-To: <398635@nixpkgs.nixlore.dev>
-References: <398635@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/9] haskellPackages: fix some unmaintained packages
+Date: Mon, 14 Apr 2025 18:35:03 +0000
+Message-ID: <398636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398635/commits/55257a25100b9a8a184e95c74135f313cc34ddd2
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398636
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/boot/grow-partition.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Fixed some packages from the top of the unmaintained list and ran the `unbreak.nu` script once.
 
-diff --git a/nixos/modules/system/boot/grow-partition.nix b/nixos/modules/system/boot/grow-partition.nix
-index 1910ff52eac8..0e6f714f4569 100644
---- a/nixos/modules/system/boot/grow-partition.nix
-+++ b/nixos/modules/system/boot/grow-partition.nix
-@@ -39,6 +39,10 @@ with lib;
-       script = ''
-         rootDevice="${config.fileSystems."/".device}"
-         rootDevice="$(readlink -f "$rootDevice")"
-+        if [[ "$rootDevice" == /dev/dm-* ]]; then
-+          echo "Skipping growpart for device mapper device: $rootDevice" >&2
-+          exit 0
-+        fi
-         parentDevice="$rootDevice"
-         while [ "''${parentDevice%[0-9]}" != "''${parentDevice}" ]; do
-           parentDevice="''${parentDevice%[0-9]}";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398636
+base-commit: e4cf55554a5f895b63e21dd3b69e0c53e8c74391

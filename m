@@ -1,38 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glbinding: 3.4.0 -> 3.5.0
-Date: Mon, 14 Apr 2025 19:59:39 +0000
-Message-ID: <398657.patch.a4e52dc60c04@nixpkgs.nixlore.dev>
-In-Reply-To: <398657@nixpkgs.nixlore.dev>
-References: <398657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
+Date: Mon, 14 Apr 2025 20:00:31 +0000
+Message-ID: <398653.rc2042848453@nixpkgs.nixlore.dev>
+In-Reply-To: <398653.patch.83c1b8dce355@nixpkgs.nixlore.dev>
+References: <398653@nixpkgs.nixlore.dev> <398653.patch.83c1b8dce355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398657/commits/a4e52dc60c0431446b7e686bd1fa8fc58bbfbe6c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#discussion_r2042848453
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glbinding/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pyopencl/default.nix b/pkgs/development/python-modules/pyopencl/default.nix
+> @@ -53,7 +59,6 @@ buildPythonPackage rec {
+>    dontUseCmakeConfigure = true;
+>  
+>    buildInputs = [
+> -    opencl-headers
+>      pybind11
+>    ] ++ os-specific-buildInputs;
 
-diff --git a/pkgs/by-name/gl/glbinding/package.nix b/pkgs/by-name/gl/glbinding/package.nix
-index 91d92fa27d7c..b965149ae64d 100644
---- a/pkgs/by-name/gl/glbinding/package.nix
-+++ b/pkgs/by-name/gl/glbinding/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "glbinding";
--  version = "3.4.0";
-+  version = "3.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "cginternals";
-     repo = "glbinding";
-     rev = "v${version}";
--    sha256 = "sha256-EHvudihHL/MEVo0lbSqxrgc6TJnPH8Ia6bCJK0yNCbg=";
-+    sha256 = "sha256-oLtOsiXfl/18rY/89vl9JDDWpPmEELOFKAHuClveU0c=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+```suggestion
+  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+    ocl-icd
+    opencl-headers
+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+    apple-sdk_15
+  ];
+```
+This is a more common syntax.

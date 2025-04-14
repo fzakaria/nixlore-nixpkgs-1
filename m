@@ -1,31 +1,19 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "yayayayaka" <yayayayaka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meilisearch: 1.11.3 -> 1.14.0
-Date: Mon, 14 Apr 2025 15:02:21 +0000
-Message-ID: <398526.c2802016443@nixpkgs.nixlore.dev>
-In-Reply-To: <398526@nixpkgs.nixlore.dev>
-References: <398526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 17.10.1 -> 17.10.4
+Date: Mon, 14 Apr 2025 15:04:25 +0000
+Message-ID: <398548.r2764682132@nixpkgs.nixlore.dev>
+In-Reply-To: <398548@nixpkgs.nixlore.dev>
+References: <398548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398526#issuecomment-2802016443
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398548#pullrequestreview-2764682132
+X-GitHub-Login: yayayayaka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Pushed another commit to fix the nixos test. Looking good to me, thanks! :heart:
 
-Command: `nixpkgs-review pr 398526`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- meilisearch
-- nixpkgs-manual
+Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>

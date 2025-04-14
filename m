@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.sentry-sdk_2: 2.15.0 -> 2.22.0
-Date: Sat, 12 Apr 2025 16:16:20 +0000
-Message-ID: <383825.closed.1744474580@nixpkgs.nixlore.dev>
-In-Reply-To: <383825@nixpkgs.nixlore.dev>
-References: <383825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocksndiamonds: 4.4.03 -> 4.4.0.4
+Date: Mon, 14 Apr 2025 21:22:56 +0000
+Message-ID: <383851.c2803058363@nixpkgs.nixlore.dev>
+In-Reply-To: <383851@nixpkgs.nixlore.dev>
+References: <383851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383825
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383851#issuecomment-2803058363
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5387

@@ -1,59 +1,56 @@
-From: "hlad" <hladma@gmail.com>
+From: "Siegema" <Siegema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gajim: 2.0.3 -> 2.1.0, nbxmpp: 6.0.2 -> 6.1.1
-Date: Mon, 14 Apr 2025 13:10:15 +0000
-Message-ID: <398561.patch.c8c05b7ea68c@nixpkgs.nixlore.dev>
-In-Reply-To: <398561@nixpkgs.nixlore.dev>
-References: <398561@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] Python supabase
+Date: Mon, 14 Apr 2025 13:21:10 +0000
+Message-ID: <398562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398561/commits/c8c05b7ea68c16eb35ca3bae51d00880c23e3987
-X-GitHub-Login: hlad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398562
+X-GitHub-Login: Siegema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/gajim/default.nix           | 4 ++--
- pkgs/development/python-modules/nbxmpp/default.nix            | 4 ++--
- 2 files changed, 4 insertions(+), 4 deletions(-)
+adding the [supabase-py](https://github.com/supabase/supabase-py) client with dependencies
 
-diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-index 471a7d47abb6..d06c751e31b1 100644
---- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
-@@ -40,11 +40,11 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "gajim";
--  version = "2.0.3";
-+  version = "2.1.0";
- 
-   src = fetchurl {
-     url = "https://gajim.org/downloads/${lib.versions.majorMinor version}/gajim-${version}.tar.gz";
--    hash = "sha256-DbM80fyJ+jwB9Yc9vfoiDqW7Sx7MDR0OEkHdOC6nRG4=";
-+    hash = "sha256-LuguvOkqFDHG46+J2Q0rXnRHRuiVdCG84FuZ8CeLDYE=";
-   };
- 
-   format = "pyproject";
-diff --git a/pkgs/development/python-modules/nbxmpp/default.nix b/pkgs/development/python-modules/nbxmpp/default.nix
-index ce4a11f8e5f8..61218791fd01 100644
---- a/pkgs/development/python-modules/nbxmpp/default.nix
-+++ b/pkgs/development/python-modules/nbxmpp/default.nix
-@@ -16,7 +16,7 @@
- 
- buildPythonPackage rec {
-   pname = "nbxmpp";
--  version = "6.0.2";
-+  version = "6.1.1";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "gajim";
-     repo = "python-nbxmpp";
-     rev = "refs/tags/${version}";
--    hash = "sha256-k7cC1H+o+17sTahsjhkAzq5f8/61DRtK9gi+sbPCM6w=";
-+    hash = "sha256-zuPaQCBXJl515MFSfJ2Y9cQtVccDGGSQzpZn3DTSa3Q=";
-   };
- 
-   nativeBuildInputs = [
+[realtime](https://github.com/supabase/realtime-py)
+[storage3](https://github.com/supabase/storage-py)
+[supafunc](https://github.com/supabase/functions-py)
+[postgrest](https://github.com/supabase/postgrest-py)
+[supabase-auth](https://github.com/supabase/auth-py)
+[gotrue](https://github.com/supabase/auth-py)
+
+gotrue and supabase-auth point to the same repo because their builds result in 2 pypi packages where the import names are different
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398562
+base-commit: f75d41d6c05fe6e0ffd9e6e24cc70a81015a81dd

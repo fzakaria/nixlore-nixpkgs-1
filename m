@@ -1,74 +1,45 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ahoy: 2.2.0 -> 2.4.0
-Date: Mon, 14 Apr 2025 20:36:07 +0000
-Message-ID: <398663.patch.30ac05c8b282@nixpkgs.nixlore.dev>
-In-Reply-To: <398663@nixpkgs.nixlore.dev>
-References: <398663@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.mypy-boto3-entityresolution: 1.37.0 -> 1.37.34, python313Packages.boto3-stubs: 1.37.33 -> 1.37.34
+Date: Mon, 14 Apr 2025 20:40:59 +0000
+Message-ID: <398664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398663/commits/30ac05c8b282fe03eb34befdf1c121594e572b91
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398664
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ah/ahoy/package.nix | 27 ++++++++++++++++++---------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/ah/ahoy/package.nix b/pkgs/by-name/ah/ahoy/package.nix
-index a1bd10628946..3ce01640ca15 100644
---- a/pkgs/by-name/ah/ahoy/package.nix
-+++ b/pkgs/by-name/ah/ahoy/package.nix
-@@ -2,33 +2,42 @@
-   lib,
-   fetchFromGitHub,
-   buildGoModule,
-+  versionCheckHook,
-   nix-update-script,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "ahoy";
--  version = "2.2.0";
-+  version = "2.4.0";
- 
-   src = fetchFromGitHub {
-     owner = "ahoy-cli";
-     repo = "ahoy";
--    tag = "v${version}";
--    hash = "sha256-xwjfY9HudxVz3xEEyRPtWysbojtan56ABBL3KgG0J/8=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-wYsPutdO9ZkXQu4mrFV56mrJTeSFF/3oRaHO0ia7DHk=";
-   };
- 
-+  sourceRoot = "${finalAttrs.src.name}/v2";
-+
-   # vendor folder exists
-   vendorHash = null;
- 
--  passthru = {
--    updateScript = nix-update-script { };
--  };
-+  ldflags = [ "-X main.version=${finalAttrs.version}" ];
-+
-+  doInstallCheck = true;
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  versionCheckProgramArg = "--version";
-+
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "Create self-documenting cli programs from YAML files";
-     homepage = "https://github.com/ahoy-cli/ahoy";
--    changelog = "https://github.com/ahoy-cli/ahoy/releases/tag/v${version}";
-+    changelog = "https://github.com/ahoy-cli/ahoy/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ genga898 ];
-     mainProgram = "ahoy";
-   };
--}
-+})
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398664
+base-commit: 96a52f777536adcef3fe28522de2d081057aa886

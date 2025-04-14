@@ -1,49 +1,75 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cloudstack: add to image/images
-Date: Mon, 14 Apr 2025 12:06:14 +0000
-Message-ID: <398556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cloudstack: add to image/images
+Date: Mon, 14 Apr 2025 12:06:15 +0000
+Message-ID: <398556.patch.d7e76ed0a24a@nixpkgs.nixlore.dev>
+In-Reply-To: <398556@nixpkgs.nixlore.dev>
+References: <398556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398556/commits/d7e76ed0a24ab5284ab30e24d04ba0028c402031
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was an oversight in https://github.com/NixOS/nixpkgs/pull/347275, so it's currently missing from the variants listed in nixos-rebuild build-image
-
-Also incorporates changes in https://github.com/NixOS/nixpkgs/pull/397330
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This was an oversight in https://github.com/NixOS/nixpkgs/pull/347275,
+so it's currently missing from the variants listed in nixos-rebuild build-image
 ---
+ .../scripts/cloudstack/cloudstack-image.nix           | 11 ++++++++++-
+ nixos/modules/image/images.nix                        |  1 +
+ nixos/modules/virtualisation/cloudstack-config.nix    |  3 ++-
+ 3 files changed, 13 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398556
-base-commit: db0c531d95b6edc45fc5cfb258b42ac23d3043de
+diff --git a/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix b/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix
+index 724c220abaf8..4b966bd431ef 100644
+--- a/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix
++++ b/nixos/maintainers/scripts/cloudstack/cloudstack-image.nix
+@@ -8,10 +8,19 @@
+ }:
+ 
+ {
+-  imports = [ ../../../modules/virtualisation/cloudstack-config.nix ];
++  imports = [
+ 
++    ../../../modules/virtualisation/cloudstack-config.nix
++    ../../../modules/image/file-options.nix
++  ];
++
++  system.nixos.tags = [ "cloudstack" ];
++  image.extension = "qcow2";
++  system.build.image = config.system.build.cloudstackImage;
+   system.build.cloudstackImage = import ../../../lib/make-disk-image.nix {
+     inherit lib config pkgs;
++    inherit (config.virtualisation) diskSize;
++    baseName = config.image.baseName;
+     format = "qcow2";
+     configFile = pkgs.writeText "configuration.nix" ''
+       {
+diff --git a/nixos/modules/image/images.nix b/nixos/modules/image/images.nix
+index f3cdde327d36..b0f86ed5c455 100644
+--- a/nixos/modules/image/images.nix
++++ b/nixos/modules/image/images.nix
+@@ -11,6 +11,7 @@ let
+   imageModules = {
+     amazon = ../../maintainers/scripts/ec2/amazon-image.nix;
+     azure = ../virtualisation/azure-image.nix;
++    cloudstack = ../../maintainers/scripts/cloudstack/cloudstack-image.nix;
+     digital-ocean = ../virtualisation/digital-ocean-image.nix;
+     google-compute = ../virtualisation/google-compute-image.nix;
+     hyperv = ../virtualisation/hyperv-image.nix;
+diff --git a/nixos/modules/virtualisation/cloudstack-config.nix b/nixos/modules/virtualisation/cloudstack-config.nix
+index 7df3c9c613b4..bb08b68a8d39 100644
+--- a/nixos/modules/virtualisation/cloudstack-config.nix
++++ b/nixos/modules/virtualisation/cloudstack-config.nix
+@@ -8,9 +8,10 @@ with lib;
+   ];
+ 
+   config = {
+-    fileSystems."/" = {
++    fileSystems."/" = lib.mkImageMediaOverride {
+       device = "/dev/disk/by-label/nixos";
+       autoResize = true;
++      fsType = "ext4";
+     };
+ 
+     boot.growPartition = true;

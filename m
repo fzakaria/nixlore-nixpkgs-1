@@ -1,47 +1,85 @@
-From: "jstncnnr" <jstncnnr@users.noreply.github.com>
+From: "Justin Conner" <jstncnnr@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] citrix-workspace: 24.11.0.85 -> 25.03.0.66
-Date: Mon, 14 Apr 2025 17:50:30 +0000
-Message-ID: <398631@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] citrix-workspace: 24.11.0.85 -> 25.03.0.66
+Date: Mon, 14 Apr 2025 17:50:31 +0000
+Message-ID: <398631.patch.450ffeb54235@nixpkgs.nixlore.dev>
+In-Reply-To: <398631@nixpkgs.nixlore.dev>
+References: <398631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398631
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398631/commits/450ffeb542359bec46e17e1b9ed1db4064eaa041
 X-GitHub-Login: jstncnnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update citrix-workspace to 25.03.0 because 24.11.0 is no longer available for download on the website.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../networking/remote/citrix-workspace/generic.nix   |  2 ++
+ .../networking/remote/citrix-workspace/sources.nix   | 12 +++++++++++-
+ pkgs/top-level/all-packages.nix                      |  3 ++-
+ 3 files changed, 15 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398631
-base-commit: 90c9cb7509e7e6ff34582669b920acbe239fbbc9
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/generic.nix b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+index aa423f202c14..28724dbeb95f 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/generic.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/generic.nix
+@@ -45,6 +45,7 @@
+   symlinkJoin,
+   libpulseaudio,
+   pcsclite,
++  sane-backends,
+   glib-networking,
+   llvmPackages,
+   opencv4,
+@@ -165,6 +166,7 @@ stdenv.mkDerivation rec {
+     openssl'
+     pango
+     pcsclite
++    sane-backends
+     speex
+     (lib.getLib systemd)
+     stdenv.cc.cc
+diff --git a/pkgs/applications/networking/remote/citrix-workspace/sources.nix b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
+index 801ba69d20f5..24559b1827ad 100644
+--- a/pkgs/applications/networking/remote/citrix-workspace/sources.nix
++++ b/pkgs/applications/networking/remote/citrix-workspace/sources.nix
+@@ -80,7 +80,7 @@ let
+       x86hash = "";
+       x64suffix = "98";
+       x86suffix = "";
+-      homepage = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
++      homepage = "https://www.citrix.com/downloads/workspace-app/legacy-workspace-app-for-linux/workspace-app-for-linux-latest-2408.html";
+     };
+ 
+     "24.11.0" = {
+@@ -94,6 +94,16 @@ let
+       homepage = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
+     };
+ 
++    "25.03.0" = {
++      major = "25";
++      minor = "03";
++      patch = "0";
++      x64hash = "052zibykhig9091xl76z2x9vn4f74w5q8i9frlpc473pvfplsczk";
++      x86hash = "";
++      x64suffix = "66";
++      x86suffix = "";
++      homepage = "https://www.citrix.com/downloads/workspace-app/linux/workspace-app-for-linux-latest.html";
++    };
+   };
+ 
+   # Retain attribute-names for abandoned versions of Citrix workspace to
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 69583de3f219..995951ce9b4d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2908,8 +2908,9 @@ with pkgs;
+     citrix_workspace_24_05_0
+     citrix_workspace_24_08_0
+     citrix_workspace_24_11_0
++    citrix_workspace_25_03_0
+     ;
+-  citrix_workspace = citrix_workspace_24_11_0;
++  citrix_workspace = citrix_workspace_25_03_0;
+ 
+   cmst = libsForQt5.callPackage ../tools/networking/cmst { };
+ 

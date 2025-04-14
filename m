@@ -1,17 +1,15 @@
-From: "dwt" <dwt@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zig: misc Darwin fixes
-Date: Mon, 14 Apr 2025 05:45:25 +0000
-Message-ID: <389137.c2800535279@nixpkgs.nixlore.dev>
-In-Reply-To: <389137@nixpkgs.nixlore.dev>
-References: <389137@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bookstack: 24.12.1 -> 25.05.1, nixos/bookstack: refactor, nixosTests.bookstack: init
+Date: Mon, 14 Apr 2025 12:23:47 +0000
+Message-ID: <389071.c2801539704@nixpkgs.nixlore.dev>
+In-Reply-To: <389071@nixpkgs.nixlore.dev>
+References: <389071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389137#issuecomment-2800535279
-X-GitHub-Login: dwt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389071#issuecomment-2801539704
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It's been discussed on the Matrix, not GitHub.
-
-I would be delighted if you could link the issue as soon as we have one, I would like to follow and understand the fix.
+Hi @savyajha , can you update this PR for BookStack v25.02.2 [Latest](https://github.com/BookStackApp/BookStack/releases/latest)

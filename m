@@ -1,27 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] keepassxc: move to by-name, modernize, fix build on darwin
-Date: Mon, 14 Apr 2025 16:17:39 +0000
-Message-ID: <398600.rc2042481217@nixpkgs.nixlore.dev>
-In-Reply-To: <398600.rc2042460638@nixpkgs.nixlore.dev>
-References: <398600@nixpkgs.nixlore.dev> <398600.rc2042460638@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] pnpm.configHook: improve error message when install fails due to hash
+Date: Mon, 14 Apr 2025 16:21:10 +0000
+Message-ID: <398608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398600#discussion_r2042481217
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398608
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ke/keepassxc/package.nix b/pkgs/by-name/ke/keepassxc/package.nix
-> @@ -66,26 +61,42 @@ stdenv.mkDerivation rec {
-> [...]
-> -    ++ (lib.optional withKeePassBrowser "-DWITH_XC_BROWSER=ON")
-> -    ++ (lib.optional withKeePassBrowserPasskeys "-DWITH_XC_BROWSER_PASSKEYS=ON")
-> -    ++ (lib.optional withKeePassKeeShare "-DWITH_XC_KEESHARE=ON")
-> -    ++ (lib.optional withKeePassNetworking "-DWITH_XC_NETWORKING=ON")
-> -    ++ (lib.optional withKeePassSSHAgent "-DWITH_XC_SSHAGENT=ON");
-> +    ++ lib.optionals (!withKeePassX11) [
-> +      (lib.cmakeBool "WITH_XC_X11" false)
-> +    ]
+Bot-based backport to `release-24.11`, triggered by a label in #397491.
 
-Good idea! Done.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398608
+base-commit: 802544cb5cd8bf3ac4a3e7df95a30c329a6f3e45

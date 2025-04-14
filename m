@@ -1,15 +1,15 @@
-From: "ndossche" <ndossche@users.noreply.github.com>
+From: "Profpatsch" <Profpatsch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: php-ctypes: cannot build (Do not inherit LC_CTYPE from environment [tests/lc_ctype_inheritance.phpt])
-Date: Mon, 14 Apr 2025 12:07:58 +0000
-Message-ID: <398486.c2801496613@nixpkgs.nixlore.dev>
-In-Reply-To: <398486@nixpkgs.nixlore.dev>
-References: <398486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gtkdialog: 0.8.3 -> 0.8.6-pre
+Date: Mon, 14 Apr 2025 12:08:23 +0000
+Message-ID: <398551.c2801497794@nixpkgs.nixlore.dev>
+In-Reply-To: <398551@nixpkgs.nixlore.dev>
+References: <398551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398486#issuecomment-2801496613
-X-GitHub-Login: ndossche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398551#issuecomment-2801497794
+X-GitHub-Login: Profpatsch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened https://github.com/php/php-src/issues/18324
+Hm, should probably take another shot and copy manpages & examples as well

@@ -1,42 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/firewalld: init
-Date: Tue, 15 Apr 2025 12:54:18 +0000
-Message-ID: <398587.rc2044463286@nixpkgs.nixlore.dev>
-In-Reply-To: <398587.patch.cb2857835654@nixpkgs.nixlore.dev>
-References: <398587@nixpkgs.nixlore.dev> <398587.patch.cb2857835654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.2 -> 3.4.3
+Date: Tue, 15 Apr 2025 12:54:40 +0000
+Message-ID: <398804.c2804959630@nixpkgs.nixlore.dev>
+In-Reply-To: <398804@nixpkgs.nixlore.dev>
+References: <398804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2044463286
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398804#issuecomment-2804959630
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewalld/settings.nix b/nixos/modules/services/networking/firewalld/settings.nix
-> @@ -0,0 +1,133 @@
-> [...]
-> +        };
-> +        FirewallBackend = mkOption {
-> +          type = enum [
-> +            "nftables"
-> +            "iptables"
-> +          ];
-> +          description = "";
-> +          default = "nftables";
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Here we have to do some little tricks.
-```nix
-{
-  assertions = [
-    {
-      assert = cfg.settings.FirewallBackend = "nftables" && networking.nftables.enable;
-      message = ''
-        FirewallD uses nftables as default firewall backend, but nftables support isn't enabled.
-        Please read description of networking.nftables.enable first to know possible drawbacks.
-        If using nftables is not desired, you can set services.firewalld.settings.FirewallBackend
-        to "iptables", but firewalld will override firewall rule set by other services, if any.
-      '';
-    }
-  ];
-}
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-398804-to-release-24.11 origin/release-24.11
+cd .worktree/backport-398804-to-release-24.11
+git switch --create backport-398804-to-release-24.11
+git cherry-pick -x fb4390604f89825e423bd82c9e3d60b2ae1c7e08
 ```

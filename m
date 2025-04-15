@@ -1,36 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wavebox: 10.135.5-2 -> 10.135.15-2
-Date: Tue, 15 Apr 2025 04:42:27 +0000
-Message-ID: <398763.patch.fa5d88626c00@nixpkgs.nixlore.dev>
-In-Reply-To: <398763@nixpkgs.nixlore.dev>
-References: <398763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandcamp-collection-downloader: init at 0-unstable-2024-10-29 (fe8a98d9)
+Date: Tue, 15 Apr 2025 04:43:31 +0000
+Message-ID: <398719.rc2043575196@nixpkgs.nixlore.dev>
+In-Reply-To: <398719.patch.194b153c033e@nixpkgs.nixlore.dev>
+References: <398719@nixpkgs.nixlore.dev> <398719.patch.194b153c033e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398763/commits/fa5d88626c00643816be4ce6bdf5c446c262a016
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398719#discussion_r2043575196
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wavebox/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ba/bandcamp-collection-downloader/package.nix b/pkgs/by-name/ba/bandcamp-collection-downloader/package.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +
+> +  gradleBuildTask = "fatjar";
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/bin
+> +    mkdir -p $out/share/java/bandcamp-collection-downloader
 
-diff --git a/pkgs/by-name/wa/wavebox/package.nix b/pkgs/by-name/wa/wavebox/package.nix
-index a8a0e0b29b58..fabb5162c298 100644
---- a/pkgs/by-name/wa/wavebox/package.nix
-+++ b/pkgs/by-name/wa/wavebox/package.nix
-@@ -156,11 +156,11 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wavebox";
--  version = "10.135.5-2";
-+  version = "10.135.15-2";
- 
-   src = fetchurl {
-     url = "https://download.wavebox.app/stable/linux/deb/amd64/wavebox_${finalAttrs.version}_amd64.deb";
--    hash = "sha256-TTRTQI7CwAs4H47pkCo50yuoXsrD7DXyTyYQDycP9e8=";
-+    hash = "sha256-nQWaPDHkwBjV7IUYf+e1NkYzXpnV15XZmqkT/Vz16Gc=";
-   };
- 
-   nativeBuildInputs = [
+Is the jar supposed to be a library? If it's only for internal use, put it in `$out/share`: https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/java.section.md?plain=1#L42-L60

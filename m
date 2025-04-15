@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rush: init module
-Date: Tue, 15 Apr 2025 14:16:53 +0000
-Message-ID: <398463.c2805335898@nixpkgs.nixlore.dev>
-In-Reply-To: <398463@nixpkgs.nixlore.dev>
-References: <398463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitlab: 17.10.1 -> 17.10.4
+Date: Tue, 15 Apr 2025 14:17:48 +0000
+Message-ID: <398548.c2805344787@nixpkgs.nixlore.dev>
+In-Reply-To: <398548@nixpkgs.nixlore.dev>
+References: <398548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398463#issuecomment-2805335898
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398548#issuecomment-2805344787
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't, I'm no org member 🤷
+nixos test works on x86_64-linux, aarch64-linux and tested manually on my instance.

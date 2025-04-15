@@ -1,15 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/firefox: remove redundant policy
-Date: Tue, 15 Apr 2025 11:45:21 +0000
-Message-ID: <398811.c2804771633@nixpkgs.nixlore.dev>
-In-Reply-To: <398811@nixpkgs.nixlore.dev>
-References: <398811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ctranslate2: respect cudaSupport
+Date: Tue, 15 Apr 2025 11:46:07 +0000
+Message-ID: <398840.c2804773537@nixpkgs.nixlore.dev>
+In-Reply-To: <398840@nixpkgs.nixlore.dev>
+References: <398840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398811#issuecomment-2804771633
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398840#issuecomment-2804773537
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-But it also overrides the policies that Librewolf sets (which are a decent part of its functionality). I don't think that this module should reject so much functionality from the programs it may use.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398840`

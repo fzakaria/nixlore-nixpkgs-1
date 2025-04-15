@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Thiago-Assis-T" <Thiago-Assis-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages.rpp-cpu: 6.0.2 -> 6.3.2
-Date: Mon, 24 Mar 2025 20:18:13 +0000
-Message-ID: <304774.closed.1742847493@nixpkgs.nixlore.dev>
-In-Reply-To: <304774@nixpkgs.nixlore.dev>
-References: <304774@nixpkgs.nixlore.dev>
+Subject: Re: Foldingathome ROCM GPU Support
+Date: Tue, 15 Apr 2025 22:27:26 +0000
+Message-ID: <304868.c2807668276@nixpkgs.nixlore.dev>
+In-Reply-To: <304868@nixpkgs.nixlore.dev>
+References: <304868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304774
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304868#issuecomment-2807668276
+X-GitHub-Login: Thiago-Assis-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Is there any update on this? I've also been trying...

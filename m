@@ -1,63 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slskd: 0.22.3 -> 0.22.5
-Date: Tue, 15 Apr 2025 20:17:18 +0000
-Message-ID: <398969.patch.705449d59320@nixpkgs.nixlore.dev>
-In-Reply-To: <398969@nixpkgs.nixlore.dev>
-References: <398969@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ghidra-with-extensions: fix GDB behaviour
+Date: Tue, 15 Apr 2025 20:17:28 +0000
+Message-ID: <398970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398969/commits/705449d593207eb26f693131c99fec7d3a4c393f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398970
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sl/slskd/deps.json   | 4 ++--
- pkgs/by-name/sl/slskd/package.nix | 6 +++---
- 2 files changed, 5 insertions(+), 5 deletions(-)
+The GDB started by Ghidra tries to import files from ${out}/lib which we didn't provide in the wrapped
+Ghidra.
 
-diff --git a/pkgs/by-name/sl/slskd/deps.json b/pkgs/by-name/sl/slskd/deps.json
-index 2229e5050cb4..afffb6a8d3dd 100644
---- a/pkgs/by-name/sl/slskd/deps.json
-+++ b/pkgs/by-name/sl/slskd/deps.json
-@@ -781,8 +781,8 @@
-   },
-   {
-     "pname": "Soulseek",
--    "version": "7.0.1",
--    "hash": "sha256-sGs+AomE20UILH0+RcArkMAR/Xk7yewppMnvg2YZ1WQ="
-+    "version": "7.0.3",
-+    "hash": "sha256-/GCUh4XJ4zs5etxQ0GjNJozkS2GZ/Qq1cot1+bRQack="
-   },
-   {
-     "pname": "SQLitePCLRaw.bundle_e_sqlite3",
-diff --git a/pkgs/by-name/sl/slskd/package.nix b/pkgs/by-name/sl/slskd/package.nix
-index d022abfbc63c..c42b98dad505 100644
---- a/pkgs/by-name/sl/slskd/package.nix
-+++ b/pkgs/by-name/sl/slskd/package.nix
-@@ -19,13 +19,13 @@ let
- in
- buildDotnetModule rec {
-   pname = "slskd";
--  version = "0.22.3";
-+  version = "0.22.5";
- 
-   src = fetchFromGitHub {
-     owner = "slskd";
-     repo = "slskd";
-     tag = version;
--    hash = "sha256-CXJ55mtNVaPZVxuzYyiMjnJJZPAUlRc/DHKt6+ZfWHo=";
-+    hash = "sha256-gLPWbRffoCJAdg8zP9idfnzqT1nIZrI88cYUd/DyxZA=";
-   };
- 
-   nativeBuildInputs = [
-@@ -40,7 +40,7 @@ buildDotnetModule rec {
-     name = "${pname}-${version}-npm-deps";
-     inherit src;
-     sourceRoot = "${src.name}/${npmRoot}";
--    hash = "sha256-I/rgSIFFCA47Y22zbmrrdUWS7mHCxKmFwO3QNBHTdCM=";
-+    hash = "sha256-GACe+ufxiSlS1aD9R+I8VqbZqi2gCHUp+Dm/XMx2WZQ=";
-   };
- 
-   projectFile = "slskd.sln";
+Closes #393241
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398970
+base-commit: 9f3c716b2bcaa6f688fe0bbdab160bb3b5dbde26

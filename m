@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aider-chat-with-playwright: 0.81.2 -> 0.82.0
+Subject: [PATCH 1/1] aider-chat-with-browser: 0.81.2 -> 0.82.0
 Date: Tue, 15 Apr 2025 00:43:20 +0000
-Message-ID: <398728.patch.1beda5e14d8d@nixpkgs.nixlore.dev>
-In-Reply-To: <398728@nixpkgs.nixlore.dev>
-References: <398728@nixpkgs.nixlore.dev>
+Message-ID: <398729.patch.e2d2e5bed6cc@nixpkgs.nixlore.dev>
+In-Reply-To: <398729@nixpkgs.nixlore.dev>
+References: <398729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398728/commits/1beda5e14d8db2d2d0aaecf23848a7d548d2399d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398729/commits/e2d2e5bed6cc5c9696bc61992135e6f5841f8d28
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,45 +1,64 @@
-From: "MagicRB" <MagicRB@users.noreply.github.com>
+From: "magic_rb" <richard@brezak.sk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Fix LightDM being unable to launch UWSM wayland sessions
-Date: Tue, 15 Apr 2025 09:17:59 +0000
-Message-ID: <398809@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] `nixos/services/x11/display-managers`: handle the case when xsession wrapper is executed for a wayland session
+Date: Tue, 15 Apr 2025 09:18:00 +0000
+Message-ID: <398809.patch.675fb97c2ce6@nixpkgs.nixlore.dev>
+In-Reply-To: <398809@nixpkgs.nixlore.dev>
+References: <398809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398809
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398809/commits/675fb97c2ce6dfc96bd162e693772b33e8c38303
 X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
+LightDM is not handling this properly and doesn't distinguish X11 and Wayland
+sessions properly. It will run `<xserver> <session-wrapper>` for X11 sessions
+and `<session-wrapper>` for Wayland. So we must do the distinguishing in
+`<session-wrapper>` for it.
 
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: magic_rb <richard@brezak.sk>
 ---
+ .../services/x11/display-managers/default.nix | 22 +++++++++++--------
+ 1 file changed, 13 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398809
-base-commit: 0fa4e66233b454eca241f09086250cd0103885b6
+diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
+index d4f222543119..e302669f47c5 100644
+--- a/nixos/modules/services/x11/display-managers/default.nix
++++ b/nixos/modules/services/x11/display-managers/default.nix
+@@ -88,12 +88,14 @@ let
+       exec &> >(tee ~/.xsession-errors)
+     ''}
+ 
+-    # Load X defaults. This should probably be safe on wayland too.
+-    ${pkgs.xrdb}/bin/xrdb -merge ${xresourcesXft}
+-    if test -e ~/.Xresources; then
+-        ${pkgs.xrdb}/bin/xrdb -merge ~/.Xresources
+-    elif test -e ~/.Xdefaults; then
+-        ${pkgs.xrdb}/bin/xrdb -merge ~/.Xdefaults
++    if [ -z "$_WAYLAND_SESSION" ] ; then
++      # Load X defaults. This should probably be safe on wayland too.
++      ${pkgs.xrdb}/bin/xrdb -merge ${xresourcesXft}
++      if test -e ~/.Xresources; then
++          ${pkgs.xrdb}/bin/xrdb -merge ~/.Xresources
++      elif test -e ~/.Xdefaults; then
++          ${pkgs.xrdb}/bin/xrdb -merge ~/.Xdefaults
++      fi
+     fi
+ 
+     # Import environment variables into the systemd user environment.
+@@ -123,9 +125,11 @@ let
+ 
+     ${fakeSession "start"}
+ 
+-    # Allow the user to setup a custom session type.
+-    if test -x ~/.xsession; then
+-        eval exec ~/.xsession "$@"
++    if [ -z "$_WAYLAND_SESSION" ] ; then
++        # Allow the user to setup a custom session type.
++        if test -x ~/.xsession; then
++            eval exec ~/.xsession "$@"
++        fi
+     fi
+ 
+     if test "$1"; then

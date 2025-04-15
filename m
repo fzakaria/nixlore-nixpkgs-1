@@ -1,19 +1,24 @@
 From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] openssh: 9.9p2 -> 10.0p2
-Date: Tue, 15 Apr 2025 08:24:20 +0000
-Message-ID: <397626.c2804238420@nixpkgs.nixlore.dev>
-In-Reply-To: <397626@nixpkgs.nixlore.dev>
-References: <397626@nixpkgs.nixlore.dev>
+Date: Tue, 15 Apr 2025 08:25:25 +0000
+Message-ID: <397626.rc2043961580@nixpkgs.nixlore.dev>
+In-Reply-To: <397626.rc2041735370@nixpkgs.nixlore.dev>
+References: <397626@nixpkgs.nixlore.dev> <397626.rc2041735370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626#issuecomment-2804238420
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397626#discussion_r2043961580
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cherry picked on master:
+> diff --git a/pkgs/tools/networking/openssh/common.nix b/pkgs/tools/networking/openssh/common.nix
+> @@ -36,6 +36,8 @@
+>    withSecurityKey ? !stdenv.hostPlatform.isStatic,
+>    withFIDO ? stdenv.hostPlatform.isUnix && !stdenv.hostPlatform.isMusl && withSecurityKey,
+>    withPAM ? stdenv.hostPlatform.isLinux,
+> +  # Attempts to mlock the entire sshd process on startup to prevent swapping.
+> +  withMlock ? stdenv.hostPlatform.isLinux,
+>    dsaKeysSupport ? false,
 
-`nix-build -A openssh -A openssh_hpn -A openssh_gssapi -A nixosTests.openssh -A pam_rssh` works.
-
-Kept the commits separated for now.
+Fixed.

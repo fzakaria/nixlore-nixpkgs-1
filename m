@@ -1,45 +1,65 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.docling: 2.28.4 -> 2.30.0, unbreak build
-Date: Tue, 15 Apr 2025 19:08:20 +0000
-Message-ID: <398949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.tesserocr: add patch, unbreak build
+Date: Tue, 15 Apr 2025 19:08:21 +0000
+Message-ID: <398949.patch.c4687d9a93f5@nixpkgs.nixlore.dev>
+In-Reply-To: <398949@nixpkgs.nixlore.dev>
+References: <398949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398949/commits/c4687d9a93f5e99e70d90554e7965239586d73ec
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tesserocr/default.nix      | 20 +++++++++++++++----
+ 1 file changed, 16 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398949
-base-commit: 0fe97f6681eee0e337945c76a09134f0d2ead4d5
+diff --git a/pkgs/development/python-modules/tesserocr/default.nix b/pkgs/development/python-modules/tesserocr/default.nix
+index c54732a8826a..40c5dbfb49af 100644
+--- a/pkgs/development/python-modules/tesserocr/default.nix
++++ b/pkgs/development/python-modules/tesserocr/default.nix
+@@ -1,6 +1,7 @@
+ {
+   buildPythonPackage,
+   fetchPypi,
++  fetchpatch,
+   lib,
+ 
+   # build-system
+@@ -29,6 +30,17 @@ buildPythonPackage rec {
+     hash = "sha256-vlGNGxtf9UwRqtoeD9EpQlCepwWB4KizmipHOgstvTY=";
+   };
+ 
++  patches = [
++    # Fix a broken test. The issue has been reported upstream at
++    # https://github.com/sirfz/tesserocr/issues/363
++    # Check the status of the issue before removing this patch at the next
++    # update.
++    (fetchpatch {
++      url = "https://github.com/sirfz/tesserocr/commit/78d9e8187bd4d282d572bd5221db2c69e560e017.patch";
++      hash = "sha256-s51s9EIV9AZT6UoqwTuQ8lOjToqwIIUkDLjsvCsyYFU=";
++    })
++  ];
++
+   # https://github.com/sirfz/tesserocr/issues/314
+   postPatch = ''
+     sed -i '/allheaders.h/a\    pass\n\ncdef extern from "leptonica/pix_internal.h" nogil:' tesserocr/tesseract.pxd
+@@ -55,12 +67,12 @@ buildPythonPackage rec {
+     rm -rf tesserocr
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     changelog = "https://github.com/sirfz/tesserocr/releases/tag/v${version}";
+     description = "Simple, Pillow-friendly, wrapper around the tesseract-ocr API for Optical Character Recognition (OCR)";
+     homepage = "https://github.com/sirfz/tesserocr";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ mtrsk ];
+-    platforms = platforms.unix;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mtrsk ];
++    platforms = lib.platforms.unix;
+   };
+ }

@@ -1,54 +1,74 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] weblate: 5.10.4 -> 5.11
-Date: Tue, 15 Apr 2025 21:27:08 +0000
-Message-ID: <398994@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.disposable-email-domains: init at 0.0.126
+Date: Tue, 15 Apr 2025 21:27:09 +0000
+Message-ID: <398994.patch.30e34896e2ca@nixpkgs.nixlore.dev>
+In-Reply-To: <398994@nixpkgs.nixlore.dev>
+References: <398994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994/commits/30e34896e2ca871b9f078b8617936051d8e39cae
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- **python312Packages.disposable-email-domains: init at 0.0.126**
-- **python312Packages.altcha: 0.1.7 -> 0.1.9**
-- **weblate: 5.10.4 -> 5.11**
-
-Diff: https://github.com/WeblateOrg/weblate/compare/refs/tags/weblate-5.10.4...weblate-5.11
-Changelog: https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.11
-
-cc @erictapen
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../disposable-email-domains/default.nix      | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/disposable-email-domains/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398994
-base-commit: 83e1e2920209acf6f107bacd369c7180645822ad
+diff --git a/pkgs/development/python-modules/disposable-email-domains/default.nix b/pkgs/development/python-modules/disposable-email-domains/default.nix
+new file mode 100644
+index 000000000000..355668993c0d
+--- /dev/null
++++ b/pkgs/development/python-modules/disposable-email-domains/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "disposable-email-domains";
++  version = "0.0.126";
++  pyproject = true;
++
++  # No tags on GitHub
++  src = fetchPypi {
++    pname = "disposable_email_domains";
++    inherit version;
++    hash = "sha256-fPxAOOT7yIT7DoupnUlC6iQQWBMw5iaNoH8hjjWBKMI=";
++  };
++
++  build-system = [
++    setuptools
++  ];
++
++  pythonImportsCheck = [ "disposable_email_domains" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = {
++    description = "Set of disposable email domains";
++    homepage = "https://github.com/disposable-email-domains/disposable-email-domains";
++    license = lib.licenses.cc0;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 155c29d3b09a..3728b25ce818 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3488,6 +3488,8 @@ self: super: with self; {
+ 
+   disnake = callPackage ../development/python-modules/disnake { };
+ 
++  disposable-email-domains = callPackage ../development/python-modules/disposable-email-domains { };
++
+   dissect = callPackage ../development/python-modules/dissect { };
+ 
+   dissect-archive = callPackage ../development/python-modules/dissect-archive { };

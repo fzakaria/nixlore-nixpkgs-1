@@ -1,31 +1,18 @@
-From: "jupblb" <jupblb@google.com>
+From: "YarekTyshchenko" <YarekTyshchenko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.plumbum: fix build
-Date: Tue, 15 Apr 2025 08:19:33 +0000
-Message-ID: <398795.patch.00606619aedb@nixpkgs.nixlore.dev>
-In-Reply-To: <398795@nixpkgs.nixlore.dev>
-References: <398795@nixpkgs.nixlore.dev>
+Subject: Re: teams-for-linux: 1.13.1 Screen sharing broken when recording
+Date: Tue, 15 Apr 2025 08:20:33 +0000
+Message-ID: <398791.c2804227403@nixpkgs.nixlore.dev>
+In-Reply-To: <398791@nixpkgs.nixlore.dev>
+References: <398791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398795/commits/00606619aedb670d5938210b35413f7e153f257c
-X-GitHub-Login: jupblb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398791#issuecomment-2804227403
+X-GitHub-Login: YarekTyshchenko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/plumbum/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Sigh, consider me having egg on my face: Just tested it with a friend running latest teams WPA in chrome, on switching codecs, screen sharing works without issues, for both of us in either direction.
 
-diff --git a/pkgs/development/python-modules/plumbum/default.nix b/pkgs/development/python-modules/plumbum/default.nix
-index be81d3e3d5dc..ea5d832f8fe9 100644
---- a/pkgs/development/python-modules/plumbum/default.nix
-+++ b/pkgs/development/python-modules/plumbum/default.nix
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     pytest-mock
-     pytest-timeout
-     pytestCheckHook
--  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
-+  ];
- 
-   preCheck = ''
-     export HOME=$TMP
+Something must have been updated/fixed in between the versions we were using that fixed the issues (Issues that were extremely annoying before we figured out what were the conditions that triggered them), so apollogies to the maintainers for pinging you, great work on maintaining and updating this package, I have to use it for work heavily (as with many others I'm sure).
+I thank you for all your work <3

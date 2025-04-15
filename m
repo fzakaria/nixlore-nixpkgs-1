@@ -1,19 +1,21 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] hawkeye: use `finalAttrs` pattern; fix typo
-Date: Tue, 15 Apr 2025 13:20:02 +0000
-Message-ID: <398841.c2805036738@nixpkgs.nixlore.dev>
+Date: Tue, 15 Apr 2025 13:20:40 +0000
+Message-ID: <398841.r2768251537@nixpkgs.nixlore.dev>
 In-Reply-To: <398841@nixpkgs.nixlore.dev>
 References: <398841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398841#issuecomment-2805036738
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398841#pullrequestreview-2768251537
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+If it is not too much of an effort for you, I would like you to split the commit into one that fixes the typo and one that converts the package to finalAttrs.
 
-Command: `nixpkgs-review pr 398841`
+If you're on the road or smth, don't bother!
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimir: Fix Darwin builds.
-Date: Tue, 15 Apr 2025 10:35:54 +0000
-Message-ID: <398755.c2804606654@nixpkgs.nixlore.dev>
-In-Reply-To: <398755@nixpkgs.nixlore.dev>
-References: <398755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add basic x32 support
+Date: Tue, 15 Apr 2025 10:41:45 +0000
+Message-ID: <398802.r2767772780@nixpkgs.nixlore.dev>
+In-Reply-To: <398802@nixpkgs.nixlore.dev>
+References: <398802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398755#issuecomment-2804606654
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398802#pullrequestreview-2767772780
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why not disable static linking only on Darwin?
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

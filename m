@@ -1,67 +1,230 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_00/11]_darwin.libcxx:_(=E2=95=AF=C2=B0=E2=96=A1=C2=B0?= =?utf-8?q?=EF=BC=89=E2=95=AF=EF=B8=B5_=E2=94=BB=E2=94=81=E2=94=BB?=
-Date: Tue, 15 Apr 2025 00:41:30 +0000
-Message-ID: <398727@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] apple-sdk_15: 15.2 -> 15.5
+Date: Tue, 15 Apr 2025 00:41:31 +0000
+Message-ID: <398727.patch.53ac93da0a4d@nixpkgs.nixlore.dev>
+In-Reply-To: <398727@nixpkgs.nixlore.dev>
+References: <398727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727/commits/53ac93da0a4d63a7e89155ad5231aa75511fd525
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin currently uses libc++ from nixpkgs, but it probably shouldn’t (at least not by default). The libc++ that is built in nixpkgs comes from LLVM. [According][1] to Louis Dionne (of Apple and a member of the C++ committee), the libc++ shipped by Apple should be considered distinct from the libc++ in LLVM. We’ve been lucky that we have not had problems with ODR violations. This PR was prompted by leakage of symbols from the system libc++ that started happening with the release of macOS 15.4. It changes a number of things to improve the compatibility of C++ on Darwin.
-
-* It makes the system libc++ the default C++. The Darwin bootstrap is built against it. The default stdenv uses it. This is done by making the libc++ headers and text-based stubs available from the 15.2 SDK. This is safe to do because using symbols that are not available on your deployment target results in a compile-time error.
-
-### Testing
-
-I also confirmed that all of the packages updated in this PR built (except for servo, which is broken due to Darwin having a case-insensitive build location), that Qt 5 and opencv4 built on x86_64-darwin, and that my [configs](https://github.com/reckenrode/nixos-configs) built (except for util-linux, which appears broken again on Darwin).
-
-## Breaking Change
-
-The primary points of breakage are as follows:
-
-* Packages (such as Bazel and MoltenVK) that work around [#150655](https://github.com/NixOS/nixpkgs/issues/150655) by referencing `libcxx` should instead reference `stdenv.cc.libcxx`. (Those are also fixed in this PR.)
-* The system libc++ expects Clang 16 or newer (due to libc++ support policies). To build with an older Clang, you need to override the SDK used by libc++ to make it use older libc++ headers.
-* `overrideLibcxx` doesn’t work with the system libc++. If you really need to use it, you should use it with `llvmPackages.libcxxStdenv`.
-
-# Notes about fixed packages
-
-* Several packages depend on qt6.qtdeclarative, but it doesn’t build. Fixed in [#398849](https://github.com/NixOS/nixpkgs/pull/398849).
-* python3Packages.py3exid2 looks for Boost in `/usr/local/lib`. Fixed in [#399005](https://github.com/NixOS/nixpkgs/pull/399005).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../metadata/apple-oss-lockfile.json          | 92 +++++++++----------
+ .../ap/apple-sdk/metadata/versions.json       |  8 +-
+ 2 files changed, 50 insertions(+), 50 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-[1]: https://discourse.llvm.org/t/apples-libc-now-provides-std-type-descriptor-t-functionality-not-found-in-upstream-libc/73881/3
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398727
-base-commit: 94ce9acecbb702b55f7d05166c9486bda8c94e1b
+diff --git a/pkgs/by-name/ap/apple-sdk/metadata/apple-oss-lockfile.json b/pkgs/by-name/ap/apple-sdk/metadata/apple-oss-lockfile.json
+index 5157b58ce3df..2dc99f12620d 100644
+--- a/pkgs/by-name/ap/apple-sdk/metadata/apple-oss-lockfile.json
++++ b/pkgs/by-name/ap/apple-sdk/metadata/apple-oss-lockfile.json
+@@ -711,14 +711,14 @@
+       "version": "10063.101.15"
+     }
+   },
+-  "15.2": {
++  "15.5": {
+     "CarbonHeaders": {
+       "hash": "sha256-nIPXnLr21yVnpBhx9K5q3l/nPARA6JL/dED08MeyhP8=",
+       "version": "18.1"
+     },
+     "CommonCrypto": {
+       "hash": "sha256-+qAwL6+s7di9cX/qXtapLkjCFoDuZaSYltRJEG4qekM=",
+-      "version": "600033.60.1"
++      "version": "600035"
+     },
+     "IOAudioFamily": {
+       "hash": "sha256-VSk3jvsITJugtL67Qt0m4qJ879i7Fj6B/NGBFVCwpiU=",
+@@ -757,16 +757,16 @@
+       "version": "261"
+     },
+     "IOGraphics": {
+-      "hash": "sha256-Ag37fd3tZJLXLVq1yzHOCWGOYYfwwTkC8hnvNaTEaWg=",
+-      "version": "598"
++      "hash": "sha256-iysZE42mOKZbFxSZBNspaBTCRKEKK38DFGBxZWQxZxI=",
++      "version": "599"
+     },
+     "IOHIDFamily": {
+-      "hash": "sha256-utWAwmn9jss/6fc4flDHXeJR5ZBymO0ZFbDFIFVBnt4=",
+-      "version": "2104.61.1"
++      "hash": "sha256-gEYPyjXgQ2ABGufCKPjmzMdNRLxhELkCvOURCokyTO4=",
++      "version": "2115.100.21"
+     },
+     "IOKitUser": {
+-      "hash": "sha256-vfz/kLZlVyoHKOlrNdNrf2HcUOB6bY+mpbCvEEg2sus=",
+-      "version": "100140.60.14"
++      "hash": "sha256-p32U+jHfwA/tqnjF4p1BmojghEXK8KxiflW3IHs2iIY=",
++      "version": "100150.120.2"
+     },
+     "IONetworkingFamily": {
+       "hash": "sha256-gZ7Dkk4Iu7AV9K2ioqSeJ1W7bTNxv77bmT18iv3ljLg=",
+@@ -777,28 +777,28 @@
+       "version": "93"
+     },
+     "IOStorageFamily": {
+-      "hash": "sha256-tjzvlJYVjSTG7oF3AhHgCASKax1fYjOBAxcsrKh/urY=",
+-      "version": "317.40.2"
++      "hash": "sha256-/0H0tqWUWkgYigYypucbc7lOCFYDuukwF9fvLEOhwOk=",
++      "version": "323"
+     },
+     "IOUSBFamily": {
+       "hash": "sha256-Z0E3TfKP49toYo1Fo9kElRap8CZ+mVDHy5RIexgJTpA=",
+       "version": "630.4.5"
+     },
+     "Libc": {
+-      "hash": "sha256-/J1Oawa+cMbcAlMlpr6ce32KQQp2lMGnfbRi/2Oc1cY=",
+-      "version": "1669.60.4"
++      "hash": "sha256-nWDokN0Vr5pUyNGculnDOah9RNgHiWr3S13RSQLmZrc=",
++      "version": "1698.100.8"
+     },
+     "Libinfo": {
+-      "hash": "sha256-D7JMCakQVCQ9j2zUHQSGB8zZcHD6azwYY3bsJU0JfEE=",
+-      "version": "592"
++      "hash": "sha256-UI5mGvzZ6BPafGYD6CrNAJAKjeJLB6urAS2lpB6X/Ec=",
++      "version": "597"
+     },
+     "Libm": {
+       "hash": "sha256-p4BndAag9d0XSMYWQ+c4myGv5qXbKx5E1VghudSbpTk=",
+       "version": "2026"
+     },
+     "Libnotify": {
+-      "hash": "sha256-XwVB4sYXPLAHDuLv8mxAWlC1ia17V4cf73DEJDDm4ck=",
+-      "version": "327.60.1"
++      "hash": "sha256-GDYMVi1034f9empq0YOuumQp/BDJ7phTb0Zl4KTY9xg=",
++      "version": "342"
+     },
+     "Librpcsvc": {
+       "hash": "sha256-UWYdCQ9QsBqwM01bWr+igINAHSdSluB/FrOclC5AjTI=",
+@@ -813,80 +813,80 @@
+       "version": "146"
+     },
+     "Security": {
+-      "hash": "sha256-sRpFQyMk3x4kRthXpqeAnfQ9dE5RMxiSFUiUKRCneck=",
+-      "version": "61439.60.117"
++      "hash": "sha256-ZOrOOCk+hZbzDilzkihpQfsDpzV3Ul4zy6fpFRWUQHw=",
++      "version": "61439.120.27"
+     },
+     "architecture": {
+       "hash": "sha256-PRNUrhzSOrwmxSPkKmV0LV7yEIik65sdkfKdBqcwFhU=",
+       "version": "282"
+     },
+     "configd": {
+-      "hash": "sha256-xRaEzq/OOMBi7lvi2bV2/ObN5JJJ5vcFy8DGHLItUWM=",
+-      "version": "1351"
++      "hash": "sha256-ZdUq1SrOwB88Lx68ekrA4zeVsLDZz4TAJywNnF+uAzY=",
++      "version": "1351.120.3"
+     },
+     "copyfile": {
+-      "hash": "sha256-Vz1fo4p2b6S8xfyDPu1FNgMkH1aX0tkpXCZkdzkRdq0=",
+-      "version": "213.40.2"
++      "hash": "sha256-rLqT6e44W2ohgwUXREmiOyJBYCrV3gRLbtVnbUq60xc=",
++      "version": "221.121.1"
+     },
+     "dtrace": {
+       "hash": "sha256-iNEZyxK3DmEwO3gzrfvCaVZSEuuOMQm5IG/6FodPNdI=",
+       "version": "411"
+     },
+     "dyld": {
+-      "hash": "sha256-DDhV7X81nhd3oeJuICEvF8FU43yE/afQ/LYgDNtXswA=",
+-      "version": "1241.17"
++      "hash": "sha256-4OOghgUYyMJbsTe96fiWCndTJ1BS94rK9v6Kqn/ooYs=",
++      "version": "1285.19"
+     },
+     "eap8021x": {
+-      "hash": "sha256-2FdEb76KBbCAl2iwly4c1Xstar53O8qgGdN/3WXO23U=",
+-      "version": "364"
++      "hash": "sha256-Kx/wwnt108hDm0qQPyTNbZ8KoHkD5m7L4yb5qjSuQjI=",
++      "version": "365.120.2"
+     },
+     "hfs": {
+-      "hash": "sha256-isTLSBDxh12W10I5KY6O6SsygqnOvqJ0TfdWIKSK3pM=",
+-      "version": "677.60.1"
++      "hash": "sha256-5/3Ycp3cKqlgAl1kjBmbF5tFlfJYQS5rbrbk4SS66b8=",
++      "version": "683.120.3"
+     },
+     "launchd": {
+       "hash": "sha256-8mW9bnuHmRXCx9py8Wy28C5b2QPICW0rlAps5njYa00=",
+       "version": "842.1.4"
+     },
+     "libclosure": {
+-      "hash": "sha256-I0PKQFnoJVRMA7H3yT+inHS0454/FXHhQB6nwmHFvFs=",
+-      "version": "95"
++      "hash": "sha256-pvwfcbeEJmTEPdt6/lgVswiabLRG+sMN6VT5FwG7C4Q=",
++      "version": "96"
+     },
+     "libdispatch": {
+-      "hash": "sha256-f2ex/53OFeSR5A0nMapxC6AocqBSweecNtEhp4bWjhE=",
+-      "version": "1504.60.7"
++      "hash": "sha256-jTp2DolOOCQPBt1HRotkmPnKgQ2LGgniEqeHoM+vlKg=",
++      "version": "1521.120.4"
+     },
+     "libmalloc": {
+-      "hash": "sha256-Rw/9s7yY3qPtKfDhP+p+0z+aaCsxgwvdUyRG2V1N6D8=",
+-      "version": "657.60.21"
++      "hash": "sha256-d9AVHSYTqHDlgctv8Hh4HAYW53MJelj4F8LWPsjrsws=",
++      "version": "715.120.13"
+     },
+     "libplatform": {
+-      "hash": "sha256-o/W1pQ9yGTE8HQlGcggM+XiJbEyqgc/s0uiY3+yBtnA=",
+-      "version": "340.60.2"
++      "hash": "sha256-gpijoTMvdkM0PdG8gyIllOJlh/MtTc4ro9ODDAhN6gM=",
++      "version": "349"
+     },
+     "libpthread": {
+-      "hash": "sha256-eYHDAt2wNk7hJZJxsC7Y9w4ASKdexidu613kPo7TAKs=",
+-      "version": "535"
++      "hash": "sha256-N+MMXdbthsxauTTfZ5ElUs39dVH+Chn1yyU6pObZpkU=",
++      "version": "536"
+     },
+     "mDNSResponder": {
+-      "hash": "sha256-mDyY/2S4EHbGh02J6VWZVxhNXXZmWGX+NjUjPfMZgZA=",
+-      "version": "2559.60.39.0.1"
++      "hash": "sha256-ILx12PRxj/+VqfpCCErJFEJXFI9yzTh4g+FK0UCenIE=",
++      "version": "2600.120.12"
+     },
+     "objc4": {
+-      "hash": "sha256-uBFS5extMQkXAXJfPtPlBYAQpz+zsRHQnEaLpDOcYGM=",
+-      "version": "928.3"
++      "hash": "sha256-DMxa25gXjKCkiDnVJ/8SyJUjaBlmBGABg8EfCHcmTj0=",
++      "version": "940.4"
+     },
+     "ppp": {
+       "hash": "sha256-8+QUA79sHf85yvGSPE9qCmGsrZDT3NZnbgZVroJw/Hg=",
+       "version": "1016"
+     },
+     "removefile": {
+-      "hash": "sha256-h1jb4DcgDHwi9eiUguc2e5OLP8ZHxCN3B4Myp/DFDBg=",
+-      "version": "75"
++      "hash": "sha256-Z5UD0mk/s80CQB0PZWDzSl2JWXmnVmwUvlNb28+hR3k=",
++      "version": "81"
+     },
+     "xnu": {
+-      "hash": "sha256-o8CxHvM2OXiAWJmnFe5ERQYnrNyJ+Bpdb9H0sjd6L10=",
+-      "version": "11215.61.5"
++      "hash": "sha256-o4tCuCAIgAYg/Li3wTs12mVWr5C/4vbwu1zi+kJ9d6w=",
++      "version": "11417.121.6"
+     }
+   }
+ }
+diff --git a/pkgs/by-name/ap/apple-sdk/metadata/versions.json b/pkgs/by-name/ap/apple-sdk/metadata/versions.json
+index 8de44211cfa1..6c0b1ecabf46 100644
+--- a/pkgs/by-name/ap/apple-sdk/metadata/versions.json
++++ b/pkgs/by-name/ap/apple-sdk/metadata/versions.json
+@@ -33,10 +33,10 @@
+   },
+   "15": {
+     "urls": [
+-      "https://swcdn.apple.com/content/downloads/36/33/072-44426-A_G1AII30AST/ddbss9h6gse6a32rg6luosbrm6vgniu033/CLTools_macOSNMOS_SDK.pkg",
+-      "https://web.archive.org/web/20250210234739/https://swcdn.apple.com/content/downloads/36/33/072-44426-A_G1AII30AST/ddbss9h6gse6a32rg6luosbrm6vgniu033/CLTools_macOSNMOS_SDK.pkg"
++      "https://swcdn.apple.com/content/downloads/52/01/082-41241-A_0747ZN8FHV/dectd075r63pppkkzsb75qk61s0lfee22j/CLTools_macOSNMOS_SDK.pkg",
++      "https://web.archive.org/web/20250530132510/https://swcdn.apple.com/content/downloads/52/01/082-41241-A_0747ZN8FHV/dectd075r63pppkkzsb75qk61s0lfee22j/CLTools_macOSNMOS_SDK.pkg"
+     ],
+-    "version": "15.2",
+-    "hash": "sha256-OP5Ah/JnSZ6sD42BD5vGDmikgFzjsfFBmz1hvQD1dOI="
++    "version": "15.5",
++    "hash": "sha256-HBiSJuw1XBUK5R/8Sj65c3rftSEvQl/O9ZZVp/g1Amo="
+   }
+ }

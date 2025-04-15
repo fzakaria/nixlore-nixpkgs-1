@@ -1,42 +1,80 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] steampipePackages.steampipe-plugin-azure: 1.2.0 -> 1.3.0
-Date: Tue, 15 Apr 2025 04:17:44 +0000
-Message-ID: <398760.patch.05198c46053e@nixpkgs.nixlore.dev>
-In-Reply-To: <398760@nixpkgs.nixlore.dev>
-References: <398760@nixpkgs.nixlore.dev>
+Subject: Build failure: radicle-node
+Date: Tue, 15 Apr 2025 04:33:07 +0000
+Message-ID: <398761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398760/commits/05198c46053ed1fb6374e665f7607b051c9ccd96
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398761
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../steampipe-packages/steampipe-plugin-azure/default.nix   | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix
-index 8d2cd62e5fb3..88b8e2886ee3 100644
---- a/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix
-+++ b/pkgs/tools/misc/steampipe-packages/steampipe-plugin-azure/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "steampipe-plugin-azure";
--  version = "1.2.0";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "turbot";
-     repo = "steampipe-plugin-azure";
-     tag = "v${version}";
--    hash = "sha256-vpd42VbAdQspVmMXZp7XpDY+JXnsfi9LJB8DVDmmUak=";
-+    hash = "sha256-flIgdQ10qrkjgf5Z0i47G/h5VIQicZ50itQ77CYuue0=";
-   };
- 
--  vendorHash = "sha256-9Qgm+1NaSJrmvAfLPON7rCanjKfoY0d5x9Ntm9saXZI=";
-+  vendorHash = "sha256-CYz76ttMgwS9VfCO/2MQ59bBsOpzOzT39q4ma19x644=";
- 
-   ldflags = [
-     "-s"
+- Unstable (25.05)
+
+### Steps to reproduce
+
+- build *radicle-node*
+
+### Can Hydra reproduce this build failure?
+
+Hydra is currently rebuilding this package.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+https://bpa.st/TZAQ
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.23, NixOS, 25.05 (Warbler), 25.05.20250413.18dd725`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.91.1
+System type: x86_64-linux
+Additional system types: i686-linux, x86_64-v1-linux, x86_64-v2-linux, x86_64-v3-linux
+Features: gc, signed-caches
+System configuration file: /etc/nix/nix.conf
+User configuration files: /home/misile/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/home/misile/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/home/misile/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/misile/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
+Store directory: /nix/store
+State directory: /nix/var/nix
+Data directory: /nix/store/b9b8mvcrbq5dy1xb4n5y59hc8axj0yzf-lix-2.91.1/share`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/0d3h8gi2q46fb4l563h6pginjw2a90r4-source`
+
+### Notify maintainers
+
+@amesgen @lorenzleutgeb
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/398761

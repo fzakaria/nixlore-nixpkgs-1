@@ -1,19 +1,15 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jsql-injection: init at 0.112
-Date: Tue, 15 Apr 2025 14:00:56 +0000
-Message-ID: <398510.r2768422256@nixpkgs.nixlore.dev>
-In-Reply-To: <398510@nixpkgs.nixlore.dev>
-References: <398510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rush: init module
+Date: Tue, 15 Apr 2025 14:16:53 +0000
+Message-ID: <398463.c2805335898@nixpkgs.nixlore.dev>
+In-Reply-To: <398463@nixpkgs.nixlore.dev>
+References: <398463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398510#pullrequestreview-2768422256
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398463#issuecomment-2805335898
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+I can't, I'm no org member 🤷

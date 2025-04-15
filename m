@@ -1,49 +1,59 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] twitch-dl: use writableTmpDirAsHomeHook
-Date: Tue, 15 Apr 2025 16:25:48 +0000
-Message-ID: <398906.patch.d908f957550e@nixpkgs.nixlore.dev>
-In-Reply-To: <398906@nixpkgs.nixlore.dev>
-References: <398906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
+Date: Tue, 15 Apr 2025 16:26:49 +0000
+Message-ID: <398653.c2806752538@nixpkgs.nixlore.dev>
+In-Reply-To: <398653@nixpkgs.nixlore.dev>
+References: <398653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398906/commits/d908f957550e3d6bffbf30d3c6000d4e99488111
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#issuecomment-2806752538
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tw/twitch-dl/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/tw/twitch-dl/package.nix b/pkgs/by-name/tw/twitch-dl/package.nix
-index 3bb334df819a..52697924aa43 100644
---- a/pkgs/by-name/tw/twitch-dl/package.nix
-+++ b/pkgs/by-name/tw/twitch-dl/package.nix
-@@ -5,6 +5,7 @@
-   installShellFiles,
-   scdoc,
-   ffmpeg,
-+  writableTmpDirAsHomeHook,
- }:
- 
- python3Packages.buildPythonApplication rec {
-@@ -38,6 +39,7 @@ python3Packages.buildPythonApplication rec {
- 
-   nativeCheckInputs = [
-     python3Packages.pytestCheckHook
-+    writableTmpDirAsHomeHook
-   ];
- 
-   disabledTestPaths = [
-@@ -72,10 +74,6 @@ python3Packages.buildPythonApplication rec {
-     installManPage twitch-dl.1
-   '';
- 
--  preInstallCheck = ''
--    export HOME="$(mktemp -d)"
--  '';
--
-   meta = with lib; {
-     description = "CLI tool for downloading videos from Twitch";
-     homepage = "https://github.com/ihabunek/twitch-dl";
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 398653`
+
+Logs: https://github.com/JohnRTitor/nixpkgs-review-gha/actions/runs/14474219562
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- pocl
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- pocl
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist

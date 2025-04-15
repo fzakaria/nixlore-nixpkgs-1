@@ -1,31 +1,15 @@
-From: "mjoerg" <mjoerg@users.noreply.github.com>
+From: "ddelabru" <ddelabru@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] calibre: 8.1.1 -> 8.2.100
-Date: Tue, 15 Apr 2025 15:29:49 +0000
-Message-ID: <397870.r2768881720@nixpkgs.nixlore.dev>
-In-Reply-To: <397870@nixpkgs.nixlore.dev>
-References: <397870@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cd2netmd-gui: init at 2.1.4
+Date: Tue, 15 Apr 2025 15:36:01 +0000
+Message-ID: <398002.c2806331144@nixpkgs.nixlore.dev>
+In-Reply-To: <398002@nixpkgs.nixlore.dev>
+References: <398002@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397870#pullrequestreview-2768881720
-X-GitHub-Login: mjoerg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398002#issuecomment-2806331144
+X-GitHub-Login: ddelabru
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397870`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- calibre
-- unbook
-
-Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>
+Because I had noticed CI builds failing on darwin, I tried adding a `substituteInPlace` fix to replace the now-deprecated `Q_OS_MAC` macro with `Q_OS_DARWIN`.

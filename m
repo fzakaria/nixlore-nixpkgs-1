@@ -1,57 +1,44 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/16] coqPackages.mathcomp-real-closed: 2.0.2 -> 2.0.3
-Date: Tue, 15 Apr 2025 12:33:32 +0000
-Message-ID: <398851.patch.8dc7857af194@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/16] coqPackages.gaia: 2.2 -> 2.3
+Date: Tue, 15 Apr 2025 12:33:33 +0000
+Message-ID: <398851.patch.5d074e492cb1@nixpkgs.nixlore.dev>
 In-Reply-To: <398851@nixpkgs.nixlore.dev>
 References: <398851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398851/commits/8dc7857af1945b840c26e5d0c2430114cc7695ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398851/commits/5d074e492cb1a8d5f8c0b3a342b82611e1bd71a4
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../coq-modules/mathcomp-real-closed/default.nix     | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+ pkgs/development/coq-modules/gaia/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/coq-modules/mathcomp-real-closed/default.nix b/pkgs/development/coq-modules/mathcomp-real-closed/default.nix
-index 7654c47abf08..522000b7c379 100644
---- a/pkgs/development/coq-modules/mathcomp-real-closed/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp-real-closed/default.nix
+diff --git a/pkgs/development/coq-modules/gaia/default.nix b/pkgs/development/coq-modules/gaia/default.nix
+index c10aab6198d8..9dc1865dcea3 100644
+--- a/pkgs/development/coq-modules/gaia/default.nix
++++ b/pkgs/development/coq-modules/gaia/default.nix
 @@ -17,6 +17,7 @@ mkCoqDerivation {
-   owner = "math-comp";
+   release."1.15".sha256 = "sha256:04zchnkvaq2mzpcilpspn5l947689gj3m0w20m0nd7w4drvlahnw";
+   release."1.17".sha256 = "sha256-2VzdopXgKS/wC5Rd1/Zlr12J5bSIGINFjG1nrMjDrGE=";
+   release."2.2".sha256 = "sha256-y8LlQg9d9rfPFjzS9Xu3BW/H3tPiOC+Eb/zwXJGW9d4=";
++  release."2.3".sha256 = "sha256-inWJok0F3SZpVfoyMfpRXHVHn4z2aY8JjCKKhdVTnoc=";
+   releaseRev = (v: "v${v}");
+ 
    inherit version;
-   release = {
-+    "2.0.3".sha256 = "sha256-heZ7aZ7TO9YNAESIvbAc1qqzO91xMyLAox8VKueIk/s=";
-     "2.0.2".sha256 = "sha256-hBo9JMtmXDYBmf5ihKGksQLHv3c0+zDBnd8/aI2V/ao=";
-     "2.0.1".sha256 = "sha256-tQTI3PCl0q1vWpps28oATlzOI8TpVQh1jhTwVmhaZic=";
-     "2.0.0".sha256 = "sha256-sZvfiC5+5Lg4nRhfKKqyFzovCj2foAhqaq/w9F2bdU8=";
-@@ -35,17 +36,24 @@ mkCoqDerivation {
+@@ -25,6 +26,13 @@ mkCoqDerivation {
      lib.switch
        [ coq.version mathcomp.version ]
        [
 +        {
 +          cases = [
-+            (range "8.18" "9.0")
-+            (isGe "2.2.0")
++            (range "8.16" "9.0")
++            (range "2.0" "2.4")
 +          ];
-+          out = "2.0.3";
++          out = "2.3";
 +        }
          {
            cases = [
-             (range "8.17" "9.0")
--            (isGe "2.1.0")
-+            (range "2.1.0" "2.3.0")
-           ];
-           out = "2.0.2";
-         }
-         {
-           cases = [
-             (range "8.17" "8.20")
--            (isGe "2.0.0")
-+            (range "2.0.0" "2.2.0")
-           ];
-           out = "2.0.1";
-         }
+             (range "8.16" "9.0")

@@ -1,64 +1,68 @@
 From: "magic_rb" <richard@brezak.sk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] `nixos/services/x11/display-managers`: handle the case when xsession wrapper is executed for a wayland session
-Date: Tue, 15 Apr 2025 09:18:00 +0000
-Message-ID: <398809.patch.675fb97c2ce6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] `nixos/services/x11/display-managers`: add a way to add extra systemd aware sessions
+Date: Tue, 15 Apr 2025 09:18:01 +0000
+Message-ID: <398809.patch.573835ed3a06@nixpkgs.nixlore.dev>
 In-Reply-To: <398809@nixpkgs.nixlore.dev>
 References: <398809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398809/commits/675fb97c2ce6dfc96bd162e693772b33e8c38303
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398809/commits/573835ed3a06b7232d60557c46eb4d3bc1e26a2a
 X-GitHub-Login: MagicRB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LightDM is not handling this properly and doesn't distinguish X11 and Wayland
-sessions properly. It will run `<xserver> <session-wrapper>` for X11 sessions
-and `<session-wrapper>` for Wayland. So we must do the distinguishing in
-`<session-wrapper>` for it.
+UWSM wrapped Wayland compositors become systemd-aware, but there is no easy way
+to detect UWSM in the session wrapper. So we should at least allow to user to
+specify extra systemd-aware sessions, so that UWSM works properly.
 
 Signed-off-by: magic_rb <richard@brezak.sk>
 ---
- .../services/x11/display-managers/default.nix | 22 +++++++++++--------
- 1 file changed, 13 insertions(+), 9 deletions(-)
+ .../services/x11/display-managers/default.nix | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/modules/services/x11/display-managers/default.nix b/nixos/modules/services/x11/display-managers/default.nix
-index d4f222543119..e302669f47c5 100644
+index e302669f47c5..c39f7ba8512a 100644
 --- a/nixos/modules/services/x11/display-managers/default.nix
 +++ b/nixos/modules/services/x11/display-managers/default.nix
-@@ -88,12 +88,14 @@ let
-       exec &> >(tee ~/.xsession-errors)
-     ''}
+@@ -46,9 +46,9 @@ let
+   fakeSession = action: ''
+     session_is_systemd_aware=$(
+       IFS=:
+-      for i in $XDG_CURRENT_DESKTOP; do
++      for i in $XDG_CURRENT_DESKTOP $XDG_SESSION_DESKTOP; do
+         case $i in
+-          KDE|GNOME|Pantheon|X-NIXOS-SYSTEMD-AWARE) echo "1"; exit; ;;
++          ${lib.concatStringsSep "|" cfg.displayManager.extraSystemdAwareSessions}) echo "1"; exit; ;;
+           *) ;;
+         esac
+       done
+@@ -232,6 +232,14 @@ in
+         '';
+       };
  
--    # Load X defaults. This should probably be safe on wayland too.
--    ${pkgs.xrdb}/bin/xrdb -merge ${xresourcesXft}
--    if test -e ~/.Xresources; then
--        ${pkgs.xrdb}/bin/xrdb -merge ~/.Xresources
--    elif test -e ~/.Xdefaults; then
--        ${pkgs.xrdb}/bin/xrdb -merge ~/.Xdefaults
-+    if [ -z "$_WAYLAND_SESSION" ] ; then
-+      # Load X defaults. This should probably be safe on wayland too.
-+      ${pkgs.xrdb}/bin/xrdb -merge ${xresourcesXft}
-+      if test -e ~/.Xresources; then
-+          ${pkgs.xrdb}/bin/xrdb -merge ~/.Xresources
-+      elif test -e ~/.Xdefaults; then
-+          ${pkgs.xrdb}/bin/xrdb -merge ~/.Xdefaults
-+      fi
-     fi
++      extraSystemdAwareSessions = mkOption {
++        type = types.listOf types.str;
++        description = ''
++          A list of sessions that are systemd aware and don't need the
++          systemd awareness workaround. This list will be checked against
++          `$XDG_SESSION_DESKTOP` and `$XDG_CURRENT_DESKTOP`.
++        '';
++      };
+     };
  
-     # Import environment variables into the systemd user environment.
-@@ -123,9 +125,11 @@ let
+   };
+@@ -241,6 +249,13 @@ in
  
-     ${fakeSession "start"}
+     services.xserver.displayManager.xserverBin = "${pkgs.xorg-server.out}/bin/X";
  
--    # Allow the user to setup a custom session type.
--    if test -x ~/.xsession; then
--        eval exec ~/.xsession "$@"
-+    if [ -z "$_WAYLAND_SESSION" ] ; then
-+        # Allow the user to setup a custom session type.
-+        if test -x ~/.xsession; then
-+            eval exec ~/.xsession "$@"
-+        fi
-     fi
- 
-     if test "$1"; then
++    services.xserver.displayManager.extraSystemdAwareSessions = [
++      "KDE"
++      "GNOME"
++      "Pantheon"
++      "X-NIXOS-SYSTEMD-AWARE"
++    ];
++
+     services.xserver.displayManager.importedVariables = [
+       # This is required by user units using the session bus.
+       "DBUS_SESSION_BUS_ADDRESS"

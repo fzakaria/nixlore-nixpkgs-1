@@ -1,18 +1,29 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
-Date: Tue, 15 Apr 2025 16:46:05 +0000
-Message-ID: <398653.c2806828051@nixpkgs.nixlore.dev>
-In-Reply-To: <398653@nixpkgs.nixlore.dev>
-References: <398653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beyond-all-reason: init at 1.2988.0
+Date: Tue, 15 Apr 2025 16:46:19 +0000
+Message-ID: <398686.rc2045057331@nixpkgs.nixlore.dev>
+In-Reply-To: <398686.patch.1fab1498a5a4@nixpkgs.nixlore.dev>
+References: <398686@nixpkgs.nixlore.dev> <398686.patch.1fab1498a5a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#issuecomment-2806828051
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398686#discussion_r2045057331
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If this change would make me instead get pocl that would be a bit inconvenient
+> diff --git a/pkgs/by-name/be/beyond-all-reason/package.nix b/pkgs/by-name/be/beyond-all-reason/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  inherit pname version src;
+> +
+> +  extraPkgs = pkgs: [ openal ];
+> +
+> +  meta = {
+> +    homepage = "https://www.beyondallreason.info/";
+> +    downloadPage = "https://www.beyondallreason.info/download";
+> +    description = "Free Real Time Strategy Game with a grand scale and full physical simulation in a sci-fi setting.";
 
-Not worry, pocl is the nativeCheckInputs of pyopencl, you will not have pocl in your python-venv unless you explicitly declare pocl.
-Also, install pocl in your nixos system does not set  OCL_ICD_VENDORS in your develop shell
+```suggestion
+    description = "Free Real Time Strategy Game with a grand scale and full physical simulation in a sci-fi setting";
+```

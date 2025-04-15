@@ -1,15 +1,31 @@
-From: "axman6" <axman6@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aerospace: 0.17.1-Beta -> 0.18.2-Beta
-Date: Tue, 15 Apr 2025 01:36:57 +0000
-Message-ID: <398427.c2803504815@nixpkgs.nixlore.dev>
-In-Reply-To: <398427@nixpkgs.nixlore.dev>
-References: <398427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meilisearch: 1.11.3 -> 1.14.0
+Date: Tue, 15 Apr 2025 01:57:42 +0000
+Message-ID: <398526.c2803539136@nixpkgs.nixlore.dev>
+In-Reply-To: <398526@nixpkgs.nixlore.dev>
+References: <398526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398427#issuecomment-2803504815
-X-GitHub-Login: axman6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398526#issuecomment-2803539136
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[v0.18.2-Beta](https://github.com/nikitabobko/AeroSpace/releases/tag/v0.18.2-Beta) has been released, and looks like it fixes some regressions including a crash, so might be worth getting in this update?
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398526`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 2 packages built:
+
+- meilisearch
+- nixpkgs-manual

@@ -1,15 +1,15 @@
-From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: bambu-studio: failed to install network library
-Date: Tue, 15 Apr 2025 14:44:26 +0000
-Message-ID: <391622.c2805615086@nixpkgs.nixlore.dev>
-In-Reply-To: <391622@nixpkgs.nixlore.dev>
-References: <391622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ISSUE_TEMPLATES: remove the package request template
+Date: Tue, 15 Apr 2025 19:38:52 +0000
+Message-ID: <391926.c2807290713@nixpkgs.nixlore.dev>
+In-Reply-To: <391926@nixpkgs.nixlore.dev>
+References: <391926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391622#issuecomment-2805615086
-X-GitHub-Login: taciturnaxolotl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391926#issuecomment-2807290713
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh interesting; i was already logged into bambu studio so it didn't crash for me. So far orca has been rock solid but to upload print profiles to makerworld you need to use bambu studio which is annoying.
+@griffi-gh I think opening «tracking issue: packagename: init» when there is some initial work to track is different from what is being no-longer-encouraged here. Note that the template here is user-oriented, and it's an improvement if the tracking issues get written acording to the expected structure of the work!

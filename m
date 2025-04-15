@@ -1,50 +1,39 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "vringar" <git@zabka.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghidra-with-extensions: fix GDB behaviour
-Date: Tue, 15 Apr 2025 20:17:28 +0000
-Message-ID: <398970@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghidra-with-extensions: fix GDB behaviour
+Date: Tue, 15 Apr 2025 20:17:29 +0000
+Message-ID: <398970.patch.0a1f103582e3@nixpkgs.nixlore.dev>
+In-Reply-To: <398970@nixpkgs.nixlore.dev>
+References: <398970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398970
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398970/commits/0a1f103582e3c1177ebd477ebb45e91d095c3c5f
 X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The GDB started by Ghidra tries to import files from ${out}/lib which we didn't provide in the wrapped
+The GDB started by Ghidra tries to import files from
+${out}/lib which we didn't provide in the wrapped
 Ghidra.
 
 Closes #393241
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/security/ghidra/with-extensions.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398970
-base-commit: 9f3c716b2bcaa6f688fe0bbdab160bb3b5dbde26
+diff --git a/pkgs/tools/security/ghidra/with-extensions.nix b/pkgs/tools/security/ghidra/with-extensions.nix
+index e1ddfed4a06a..ff62e7f25804 100644
+--- a/pkgs/tools/security/ghidra/with-extensions.nix
++++ b/pkgs/tools/security/ghidra/with-extensions.nix
+@@ -35,6 +35,11 @@ let
+           makeWrapper '${ghidra}/bin/ghidra-analyzeHeadless' "$out/bin/ghidra-analyzeHeadless" \
+             --set NIX_GHIDRAHOME "$out/lib/ghidra/Ghidra"
+           ln -s ${ghidra}/share $out/share
++          mkdir -p $out/lib/ghidra/Ghidra
++          shopt -s extglob
++          ln -s ${ghidra}/lib/ghidra/Ghidra/!(Extensions) $out/lib/ghidra/Ghidra/
++          shopt -u extglob
++          ln -s ${ghidra}/lib/ghidra/Ghidra/Extensions/* $out/lib/ghidra/Ghidra/Extensions
+         ''
+         + lib.optionalString stdenv.hostPlatform.isDarwin ''
+           convertDesktopFiles $prefix

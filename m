@@ -1,15 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_calibre_8.1.1_=E2=86=92_8.2.1?=
-Date: Tue, 15 Apr 2025 16:24:34 +0000
-Message-ID: <397863.closed.1744734274@nixpkgs.nixlore.dev>
-In-Reply-To: <397863@nixpkgs.nixlore.dev>
-References: <397863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.orderly-set: 5.3.0 -> 5.3.2
+Date: Tue, 15 Apr 2025 17:19:21 +0000
+Message-ID: <397815.c2806936207@nixpkgs.nixlore.dev>
+In-Reply-To: <397815@nixpkgs.nixlore.dev>
+References: <397815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397863
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397815#issuecomment-2806936207
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I was worried about the nixpkgs-review report of @r-ryantm that showed there are regressions due to this update, however, I don't experience them now from some reason.. Very peculiar. A similar experience but in a smaller scale was at https://github.com/NixOS/nixpkgs/pull/398419 ...

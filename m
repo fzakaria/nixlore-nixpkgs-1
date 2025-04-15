@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahoy: 2.2.0 -> 2.4.0
-Date: Tue, 15 Apr 2025 16:21:51 +0000
-Message-ID: <398663.c2806731119@nixpkgs.nixlore.dev>
-In-Reply-To: <398663@nixpkgs.nixlore.dev>
-References: <398663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.mvc-updates: jailbreak
+Date: Tue, 15 Apr 2025 16:22:07 +0000
+Message-ID: <398644.r2769048052@nixpkgs.nixlore.dev>
+In-Reply-To: <398644@nixpkgs.nixlore.dev>
+References: <398644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398663#issuecomment-2806731119
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398644#pullrequestreview-2769048052
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Approved.
+
+Good find with the unreleased commit from 10 years ago...
+
+Reviewed-by: wolfgangwalther <wolfgangwalther@users.noreply.github.com>

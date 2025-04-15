@@ -1,15 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: gettext (mingwW64)
-Date: Tue, 15 Apr 2025 16:43:52 +0000
-Message-ID: <398669.c2806819331@nixpkgs.nixlore.dev>
-In-Reply-To: <398669@nixpkgs.nixlore.dev>
-References: <398669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoind: 28.1 -> 29.0
+Date: Tue, 15 Apr 2025 16:43:57 +0000
+Message-ID: <398586.c2806819618@nixpkgs.nixlore.dev>
+In-Reply-To: <398586@nixpkgs.nixlore.dev>
+References: <398586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398669#issuecomment-2806819331
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398586#issuecomment-2806819618
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This seems to be a issue with the bundled gettext-tools/gnulib-lib/localtime.c, and has been resolved by 0.24.
+> ZMQ and legacy wallet support (Berkeley DB) seems to be missing. Could possibly add -DWITH_USDT=ON too as it's included in upstream release builds, but not as important I think.
+
+doing this in https://github.com/NixOS/nixpkgs/pull/398911

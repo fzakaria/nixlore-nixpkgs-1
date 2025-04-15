@@ -1,42 +1,51 @@
-From: "JumpIn-Git" <JumpIn-Git@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: sherlock
-Date: Tue, 15 Apr 2025 09:46:03 +0000
-Message-ID: <398816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.146.1 -> 0.146.4
+Date: Tue, 15 Apr 2025 09:46:07 +0000
+Message-ID: <398781.r2767603593@nixpkgs.nixlore.dev>
+In-Reply-To: <398781@nixpkgs.nixlore.dev>
+References: <398781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398816
-X-GitHub-Login: JumpIn-Git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398781#pullrequestreview-2767603593
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the package
-sherlock is a gtk launcher for wayland written in rust
+Approved.
 
-### Upstream homepage
-https://github.com/Skxxtz/sherlock
+## `nixpkgs-review` result
 
-### Source URL
-https://github.com/Skxxtz/sherlock
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### License
-CC BY-NC 4.0
-
-### Platforms
-x86_64-linux, aarch64-linux
-
-### Additional context
-there already is a `sherlock` package in nixpkgs, so it should be named something like `sherlock-launcher`
-
-### I assert that this issue is relevant for Nixpkgs
-* [x]  I assert that this package does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28new%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-* [x]  I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%220.kind%3A+packaging+request%22).
-* [x]  I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### For this package's maintainers:
-Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+Command: `nixpkgs-review pr 398781`
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/398816
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hugo
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hugo
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hugo
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- hugo
+
+Reviewed-by: kachick <kachick@users.noreply.github.com>

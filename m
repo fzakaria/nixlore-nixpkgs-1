@@ -1,49 +1,27 @@
-From: "Emin017" <Emin017@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tsduck: 3.31-2761 -> 3.40-4165; fix Darwin build
-Date: Tue, 15 Apr 2025 11:19:22 +0000
-Message-ID: <398829.c2804708223@nixpkgs.nixlore.dev>
-In-Reply-To: <398829@nixpkgs.nixlore.dev>
-References: <398829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mate.libmateweather: build against libsoup_3
+Date: Tue, 15 Apr 2025 11:21:31 +0000
+Message-ID: <398828.rc2044296692@nixpkgs.nixlore.dev>
+In-Reply-To: <398828.rc2044232169@nixpkgs.nixlore.dev>
+References: <398828@nixpkgs.nixlore.dev> <398828.rc2044232169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398829#issuecomment-2804708223
-X-GitHub-Login: Emin017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398828#discussion_r2044296692
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/desktops/mate/libmateweather/default.nix b/pkgs/desktops/mate/libmateweather/default.nix
+> @@ -22,17 +24,24 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  strictDeps = true;
+> +  patches = [
+> +    # https://github.com/mate-desktop/libmateweather/pull/133
+> +    ./libsoup_3_support.patch
+> +  ];
+> +
+> +  strictDeps = false;
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 398829`
-
-Logs: https://github.com/Emin017/nixpkgs-review-gha/actions/runs/14467485005
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tsduck
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- tsduck
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tsduck
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- tsduck
+Right, `libsoup_3` no longer propagates `libxml2`. So this was a bug in `libmateweather` packaging that it relied on propagation for a direct dependency.

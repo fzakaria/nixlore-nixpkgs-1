@@ -1,17 +1,15 @@
-From: "delliottxyz" <delliottxyz@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild-ng: --sudo --ask-sudo-password fails with sudo-rs
-Date: Sat, 12 Apr 2025 17:51:29 +0000
-Message-ID: <371156.c2798925856@nixpkgs.nixlore.dev>
-In-Reply-To: <371156@nixpkgs.nixlore.dev>
-References: <371156@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: raylib
+Date: Tue, 15 Apr 2025 01:17:32 +0000
+Message-ID: <371367.c2803475028@nixpkgs.nixlore.dev>
+In-Reply-To: <371367@nixpkgs.nixlore.dev>
+References: <371367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371156#issuecomment-2798925856
-X-GitHub-Login: delliottxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371367#issuecomment-2803475028
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just so people know, upstream has since added cli and env var prompt config support, so this is now solved and works correctly.
-
-For more information see https://github.com/trifectatechfoundation/sudo-rs/issues/842
+it seems to build fine for me and on [hydra](https://hydra.nixos.org/build/294911197), can you try building again?

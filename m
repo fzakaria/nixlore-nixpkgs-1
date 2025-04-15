@@ -1,80 +1,45 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] restish: use writableTmpDirAsHomeHook and finalAttrs pattern
-Date: Tue, 15 Apr 2025 16:24:11 +0000
-Message-ID: <398905.patch.247b9b6598e9@nixpkgs.nixlore.dev>
-In-Reply-To: <398905@nixpkgs.nixlore.dev>
-References: <398905@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] twitch-dl: use writableTmpDirAsHomeHook
+Date: Tue, 15 Apr 2025 16:25:47 +0000
+Message-ID: <398906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398905/commits/247b9b6598e99b242af79f93780b32ce3db29ecc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398906
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/restish/package.nix | 26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/re/restish/package.nix b/pkgs/by-name/re/restish/package.nix
-index 153e083f313c..0903afb9f91e 100644
---- a/pkgs/by-name/re/restish/package.nix
-+++ b/pkgs/by-name/re/restish/package.nix
-@@ -4,19 +4,19 @@
-   buildGoModule,
-   darwin,
-   fetchFromGitHub,
--  restish,
-   testers,
-   xorg,
-+  writableTmpDirAsHomeHook,
- }:
- 
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "restish";
-   version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "danielgtaylor";
-     repo = "restish";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-a0ObgFgWEsLYjGmCCi/py2PADAWJ0By+AZ4wh+Yeam4=";
-   };
- 
-@@ -38,23 +38,25 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X=main.version=${version}"
-+    "-X=main.version=${finalAttrs.version}"
-   ];
- 
--  preCheck = ''
--    export HOME=$(mktemp -d)
--  '';
-+  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
- 
--  passthru.tests.version = testers.testVersion {
--    package = restish;
--  };
-+  passthru.tests.version =
-+    (testers.testVersion {
-+      package = finalAttrs.finalPackage;
-+    }).overrideAttrs
-+      (old: {
-+        nativeBuildInputs = old.nativeBuildInputs ++ [ writableTmpDirAsHomeHook ];
-+      });
- 
-   meta = with lib; {
-     description = "CLI tool for interacting with REST-ish HTTP APIs";
-     homepage = "https://rest.sh/";
--    changelog = "https://github.com/danielgtaylor/restish/releases/tag/v${version}";
-+    changelog = "https://github.com/danielgtaylor/restish/releases/tag/v${finalAttrs.version}";
-     license = licenses.mit;
-     maintainers = with maintainers; [ fab ];
-     mainProgram = "restish";
-   };
--}
-+})
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398906
+base-commit: 3e5bb71d1ab409b4110a66b8aa340d664892579a

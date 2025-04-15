@@ -1,228 +1,50 @@
-From: "kilianar" <mail@kilianar.de>
+From: "tanya1866" <tanya1866@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python3Packages.qiskit-terra: drop
-Date: Tue, 15 Apr 2025 16:27:25 +0000
-Message-ID: <398907.patch.78bfec276dce@nixpkgs.nixlore.dev>
-In-Reply-To: <398907@nixpkgs.nixlore.dev>
-References: <398907@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] oxidized: 0.30.1 -> 0.33.0
+Date: Tue, 15 Apr 2025 16:30:38 +0000
+Message-ID: <398908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398907/commits/78bfec276dceb6339d611aa077d05e1eaf13c88b
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398908
+X-GitHub-Login: tanya1866
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/qiskit-aer/default.nix           |  4 ++--
- .../python-modules/qiskit-finance/default.nix       |  4 ++--
- .../qiskit-machine-learning/default.nix             | 13 ++++++++-----
- .../python-modules/qiskit-nature/default.nix        |  4 ++--
- .../python-modules/qiskit-optimization/default.nix  |  4 ++--
- pkgs/development/python-modules/qiskit/default.nix  | 12 ++++++------
- pkgs/top-level/python-aliases.nix                   |  3 +++
- 7 files changed, 25 insertions(+), 19 deletions(-)
+Updated oxidized: 0.30.1 -> 0.33.0
+[Changelog](https://github.com/ytti/oxidized/blob/master/CHANGELOG.md#0330---2025-03-26)
 
-diff --git a/pkgs/development/python-modules/qiskit-aer/default.nix b/pkgs/development/python-modules/qiskit-aer/default.nix
-index 3163166ced01..5452fc5d98b8 100644
---- a/pkgs/development/python-modules/qiskit-aer/default.nix
-+++ b/pkgs/development/python-modules/qiskit-aer/default.nix
-@@ -23,7 +23,7 @@
-   ddt,
-   fixtures,
-   pytest-timeout,
--  qiskit-terra,
-+  qiskit,
-   testtools,
- }:
- 
-@@ -123,7 +123,7 @@ buildPythonPackage rec {
-     ddt
-     fixtures
-     pytest-timeout
--    qiskit-terra
-+    qiskit
-     testtools
-   ];
- 
-diff --git a/pkgs/development/python-modules/qiskit-finance/default.nix b/pkgs/development/python-modules/qiskit-finance/default.nix
-index 0fb5525fee2c..4f8075eecbc4 100644
---- a/pkgs/development/python-modules/qiskit-finance/default.nix
-+++ b/pkgs/development/python-modules/qiskit-finance/default.nix
-@@ -12,7 +12,7 @@
-   numpy,
-   pandas,
-   psutil,
--  qiskit-terra,
-+  qiskit,
-   qiskit-optimization,
-   scikit-learn,
-   scipy,
-@@ -50,7 +50,7 @@ buildPythonPackage rec {
-     numpy
-     pandas
-     psutil
--    qiskit-terra
-+    qiskit
-     qiskit-optimization
-     quandl
-     scikit-learn
-diff --git a/pkgs/development/python-modules/qiskit-machine-learning/default.nix b/pkgs/development/python-modules/qiskit-machine-learning/default.nix
-index 7729729999c8..b4ffb3f5b954 100644
---- a/pkgs/development/python-modules/qiskit-machine-learning/default.nix
-+++ b/pkgs/development/python-modules/qiskit-machine-learning/default.nix
-@@ -11,7 +11,7 @@
-   fastdtw,
-   numpy,
-   psutil,
--  qiskit-terra,
-+  qiskit,
-   scikit-learn,
-   sparse,
-   torch,
-@@ -43,7 +43,7 @@ buildPythonPackage rec {
-     numpy
-     psutil
-     torch
--    qiskit-terra
-+    qiskit
-     scikit-learn
-     sparse
-   ];
-@@ -81,12 +81,15 @@ buildPythonPackage rec {
-     "test_qgan_training"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Software for developing quantum computing programs";
-     homepage = "https://qiskit.org";
-     downloadPage = "https://github.com/QISKit/qiskit-optimization/releases";
-     changelog = "https://qiskit.org/documentation/release_notes.html";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ drewrisinger ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      drewrisinger
-+      guelakais
-+    ];
-   };
- }
-diff --git a/pkgs/development/python-modules/qiskit-nature/default.nix b/pkgs/development/python-modules/qiskit-nature/default.nix
-index 61710ba4c8e3..22c79ddbbf18 100644
---- a/pkgs/development/python-modules/qiskit-nature/default.nix
-+++ b/pkgs/development/python-modules/qiskit-nature/default.nix
-@@ -11,7 +11,7 @@
-   h5py,
-   numpy,
-   psutil,
--  qiskit-terra,
-+  qiskit,
-   rustworkx,
-   scikit-learn,
-   scipy,
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
-     h5py
-     numpy
-     psutil
--    qiskit-terra
-+    qiskit
-     rustworkx
-     scikit-learn
-     scipy
-diff --git a/pkgs/development/python-modules/qiskit-optimization/default.nix b/pkgs/development/python-modules/qiskit-optimization/default.nix
-index 539f7bcbe28b..b3d34b60174d 100644
---- a/pkgs/development/python-modules/qiskit-optimization/default.nix
-+++ b/pkgs/development/python-modules/qiskit-optimization/default.nix
-@@ -12,7 +12,7 @@
-   docplex,
-   networkx,
-   numpy,
--  qiskit-terra,
-+  qiskit,
-   scipy,
-   # Check Inputs
-   pytestCheckHook,
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
-     decorator
-     networkx
-     numpy
--    qiskit-terra
-+    qiskit
-     scipy
-   ];
- 
-diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
-index 7adec6a7cea2..94361377c346 100644
---- a/pkgs/development/python-modules/qiskit/default.nix
-+++ b/pkgs/development/python-modules/qiskit/default.nix
-@@ -1,8 +1,6 @@
- {
-   stdenv,
-   lib,
--  pythonAtLeast,
--  pythonOlder,
-   buildPythonPackage,
-   fetchFromGitHub,
-   cargo,
-@@ -26,6 +24,8 @@
-   pillow,
-   pydot,
-   pylatexenc,
-+  pythonOlder,
-+  pythonAtLeast,
-   seaborn,
- 
-   withCrosstalkPass ? false,
-@@ -61,19 +61,19 @@ buildPythonPackage rec {
-     tag = version;
-     hash = "sha256-Dqd8ywnACfvrfY7Fzw5zYwhlsDvHZErPGvxBPs2pS04=";
-   };
-+  build-system = [ setuptools-rust ];
- 
--  nativeBuildInputs = [
-+  dependencies = [
-     cargo
-     rustc
-     rustPlatform.cargoSetupHook
--    setuptools-rust
-   ];
- 
-   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src pname version;
--    hash = "sha256-GVGSeNt11jw1jtBPcWq3YgjRpFnvDH/SN8CaLb5iM9Y=";
-+    hash = "sha256-xjZQRvq9HTDpAJ0Uxmjct0GZZMrhka5FfrQclYQAtvM=";
-   };
- 
-   propagatedBuildInputs =
-@@ -94,7 +94,6 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [
-     "qiskit"
--    "qiskit.pulse"
-   ];
- 
-   meta = {
-@@ -110,6 +109,7 @@ buildPythonPackage rec {
-     maintainers = with lib.maintainers; [
-       drewrisinger
-       pandaman
-+      guelakais
-     ];
-   };
- }
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 43c91f01609a..c053269f9a2b 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -641,6 +641,9 @@ mapAliases ({
-   pyxb = throw "pyxb has been removed, its last release was in 2017 and it has finally been archived in April 2023."; # added 2024-01-05
-   pyzufall = throw "pyzufall was removed, because it is no longer maintained"; # added 2024-05-14
-   qasm2image = throw "qasm2image is no longer maintained (since November 2018), and is not compatible with the latest pythonPackages.qiskit versions."; # added 2020-12-09
-+  qiskit-ibmq-provider = throw "qiskit-ibmq-provider is no longer maintained sinse Jul 24, 2024. It is now read-only.";
-+  qiskit-ignis = throw "qiskit-ignis github repository doesn't exist anymore";
-+  qiskit-terra = throw "qiskit-terra github repository doesn't exist anymore";
-   qds-sdk = throw "qds-sdk was removed as it is unmaintained upstream and depends on the removed boto package"; # Added 2024-09-22
-   qds_sdk = qds-sdk; # added 2023-10-21
-   qmk-dotty-dict = throw "qmk-dotty-dict has been removed. It is no longer needed since the fixes have been merged into dotty-dict."; # added 2025-01-01
+Closes #398869
+Maintainers: @nicknovitski @n0emis @johannwagner @yuyuyureka
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398908
+base-commit: 3e5bb71d1ab409b4110a66b8aa340d664892579a

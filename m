@@ -1,47 +1,41 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] calibre: add update script; 8.2.100 -> 8.4.0
-Date: Tue, 15 Apr 2025 19:33:38 +0000
-Message-ID: <398957@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] calibre: add update script
+Date: Tue, 15 Apr 2025 19:33:39 +0000
+Message-ID: <398957.patch.8c613c96572d@nixpkgs.nixlore.dev>
+In-Reply-To: <398957@nixpkgs.nixlore.dev>
+References: <398957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398957
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398957/commits/8c613c96572d03d2461d457aa2f159b22179cbf4
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built on aarch64-linux together with #397205
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/calibre/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398957
-base-commit: 4f03c4d8bae923dfb64a9da6033ba815aa8d0c1c
+diff --git a/pkgs/by-name/ca/calibre/package.nix b/pkgs/by-name/ca/calibre/package.nix
+index fdfa5d6b195f..b7bbb0e82df8 100644
+--- a/pkgs/by-name/ca/calibre/package.nix
++++ b/pkgs/by-name/ca/calibre/package.nix
+@@ -17,6 +17,7 @@
+   libuchardet,
+   libusb1,
+   libwebp,
++  nix-update-script,
+   optipng,
+   piper-tts,
+   pkg-config,
+@@ -228,6 +229,10 @@ stdenv.mkDerivation (finalAttrs: {
+     runHook postInstallCheck
+   '';
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [ "--url=https://github.com/kovidgoyal/calibre" ];
++  };
++
+   meta = {
+     homepage = "https://calibre-ebook.com";
+     description = "Comprehensive e-book software";

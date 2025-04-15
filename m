@@ -1,28 +1,17 @@
-From: "aqrln" <aqrln@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] prisma,prisma-engines: 6.3.0 -> 6.5.0
-Date: Tue, 15 Apr 2025 09:14:08 +0000
-Message-ID: <398270.c2804381267@nixpkgs.nixlore.dev>
-In-Reply-To: <398270@nixpkgs.nixlore.dev>
-References: <398270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meilisearch: 1.11.3 -> 1.14.0
+Date: Tue, 15 Apr 2025 09:19:51 +0000
+Message-ID: <398526.c2804397208@nixpkgs.nixlore.dev>
+In-Reply-To: <398526@nixpkgs.nixlore.dev>
+References: <398526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398270#issuecomment-2804381267
-X-GitHub-Login: aqrln
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398526#issuecomment-2804397208
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`documenso` fails to build for an unrelated reason and should be ignored:
+> We should be able to add the experimental upgrade flag now to not have peoples system break on every minor upgrade.
 
-```
-ERROR: noBrokenSymlinks: the symlink /nix/store/dpxx6gsgjhdp2jblfwjp5inbn41iysqz-documenso-0.9/nod>
-ERROR: noBrokenSymlinks: the symlink /nix/store/dpxx6gsgjhdp2jblfwjp5inbn41iysqz-documenso-0.9/nod>
-ERROR: noBrokenSymlinks: the symlink /nix/store/dpxx6gsgjhdp2jblfwjp5inbn41iysqz-documenso-0.9/nod>
-ERROR: noBrokenSymlinks: the symlink /nix/store/dpxx6gsgjhdp2jblfwjp5inbn41iysqz-documenso-0.9/nod>
-ERROR: noBrokenSymlinks: the symlink /nix/store/dpxx6gsgjhdp2jblfwjp5inbn41iysqz-documenso-0.9/nod>
-ERROR: noBrokenSymlinks: the symlink /nix/store/dpxx6gsgjhdp2jblfwjp5inbn41iysqz-documenso-0.9/nod>
-ERROR: noBrokenSymlinks: the symlink /nix/store/dpxx6gsgjhdp2jblfwjp5inbn41iysqz-documenso-0.9/nod>
-ERROR: noBrokenSymlinks: found 7 dangling symlinks, 0 reflexive symlinks and 0 unreadable symlinks
-```
-
-The same failure is present on `master`.
+Should we add it now or in the next update?

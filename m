@@ -1,15 +1,24 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
-Date: Tue, 15 Apr 2025 07:59:36 +0000
-Message-ID: <395063.merged.1744703976@nixpkgs.nixlore.dev>
-In-Reply-To: <395063@nixpkgs.nixlore.dev>
-References: <395063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib/modules: export `class` inside `specialArgs`
+Date: Tue, 15 Apr 2025 14:41:51 +0000
+Message-ID: <395141.c2805583566@nixpkgs.nixlore.dev>
+In-Reply-To: <395141@nixpkgs.nixlore.dev>
+References: <395141@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395141#issuecomment-2805583566
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into libsoup-updates as 399845afd6f4292dda288ff0b2e089a55b4b7620.
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-395141-to-release-24.11 origin/release-24.11
+cd .worktree/backport-395141-to-release-24.11
+git switch --create backport-395141-to-release-24.11
+git cherry-pick -x 6de9039315c8798f9d56f0045cb454767775138b
+```

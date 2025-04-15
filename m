@@ -1,40 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rowan amber-jones" <roarch@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libvmi: 0.14.0-unstable-2025-02-27 -> 0.14.0-unstable-2025-04-09
-Date: Tue, 15 Apr 2025 13:49:42 +0000
-Message-ID: <398872.patch.f6121b0b7be4@nixpkgs.nixlore.dev>
-In-Reply-To: <398872@nixpkgs.nixlore.dev>
-References: <398872@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/17] format
+Date: Tue, 15 Apr 2025 13:49:43 +0000
+Message-ID: <398871.patch.8e520744f9c4@nixpkgs.nixlore.dev>
+In-Reply-To: <398871@nixpkgs.nixlore.dev>
+References: <398871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398872/commits/f6121b0b7be41862baf35a4fff7212568000fa4e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398871/commits/8e520744f9c419361ae62e524240dd7a8a67e8b9
+X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libvmi/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ nixos/modules/services/backup/restic.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/li/libvmi/package.nix b/pkgs/by-name/li/libvmi/package.nix
-index 8a0ed3339a74..56f5baf3c663 100644
---- a/pkgs/by-name/li/libvmi/package.nix
-+++ b/pkgs/by-name/li/libvmi/package.nix
-@@ -24,14 +24,14 @@
- 
- let
-   pname = "libvmi";
--  version = "0.14.0-unstable-2025-02-27";
-+  version = "0.14.0-unstable-2025-04-09";
-   libVersion = "0.0.15";
- 
-   src = fetchFromGitHub {
-     owner = "libvmi";
-     repo = "libvmi";
--    rev = "f02aeb751fd27bd4ae753dcd5904a4ef3232821e";
--    hash = "sha256-h5kevP8B1iKJBZMaEaxkrAIgnUy7yOCnN3G3oYf/eNo=";
-+    rev = "872ccc6efac607b83b603fef691c3641656fed34";
-+    hash = "sha256-8rqcDU4y86Uq6I7LOOMhMYWLEt7TxvzHilddUoutMOw=";
-   };
- in
- 
+diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
+index 6f5c41623cf5..45dedc2cf6eb 100644
+--- a/nixos/modules/services/backup/restic.nix
++++ b/nixos/modules/services/backup/restic.nix
+@@ -1,5 +1,5 @@
+ {
+-config,
++  config,
+   lib,
+   pkgs,
+   utils,
+@@ -375,7 +375,9 @@ in
+               b: (b.paths != null && b.paths != [ ]) || (b.dynamicFilesFrom != null && b.dynamicFilesFrom != [ ]);
+             commandBackup = b: (b.command != [ ]);
+           in
+-          !lib.any (backup: (fileBackup backup && commandBackup backup)) (lib.attrValues config.services.restic.backups);
++          !lib.any (backup: (fileBackup backup && commandBackup backup)) (
++            lib.attrValues config.services.restic.backups
++          );
+         message = "services.restic.backups.<name>: command is mutually exclusive with paths and dynamicFilesFrom";
+       }
+     ];

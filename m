@@ -1,26 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] koto: 0.15.2 -> 0.15.3, refactor
-Date: Tue, 15 Apr 2025 21:44:22 +0000
-Message-ID: <398599.c2807593931@nixpkgs.nixlore.dev>
-In-Reply-To: <398599@nixpkgs.nixlore.dev>
-References: <398599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tootik: 0.15.5 -> 0.15.6
+Date: Tue, 15 Apr 2025 21:45:16 +0000
+Message-ID: <398718.r2769975826@nixpkgs.nixlore.dev>
+In-Reply-To: <398718@nixpkgs.nixlore.dev>
+References: <398718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398599#issuecomment-2807593931
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398718#pullrequestreview-2769975826
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398599`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- koto
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,32 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "RossSmyth" <RossSmyth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cve-bin-tool: 3.3 -> 3.4
-Date: Mon, 14 Apr 2025 20:56:43 +0000
-Message-ID: <369188.rc2042915490@nixpkgs.nixlore.dev>
-In-Reply-To: <369188.patch.aa7b2df78dd9@nixpkgs.nixlore.dev>
-References: <369188@nixpkgs.nixlore.dev> <369188.patch.aa7b2df78dd9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] typst: add initial support for typst packages
+Date: Tue, 15 Apr 2025 02:15:11 +0000
+Message-ID: <369283.c2803564558@nixpkgs.nixlore.dev>
+In-Reply-To: <369283@nixpkgs.nixlore.dev>
+References: <369283@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369188#discussion_r2042915490
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369283#issuecomment-2803564558
+X-GitHub-Login: RossSmyth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lib4vex/default.nix b/pkgs/development/python-modules/lib4vex/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    csaf-tool
-> +    lib4sbom
-> +    packageurl-python
-> +  ];
-> +
+Oh I did not think to look here, I made my own little library for building Typst packages a little bit ago
+https://github.com/RossSmyth/press
 
-```suggestion
-
-  # has no tests
-  doCheck = false;
-
-```
+integrating into nixpkgs is much nicer though. The main difference is that my library allows to put packages into custom namespaces.

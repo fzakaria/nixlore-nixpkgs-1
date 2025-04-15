@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "benbouillet" <benbouillet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] add pyecore python package
-Date: Mon, 14 Apr 2025 21:48:35 +0000
-Message-ID: <391036.rc2042991799@nixpkgs.nixlore.dev>
-In-Reply-To: <391036.patch.1f09b8d4443f@nixpkgs.nixlore.dev>
-References: <391036@nixpkgs.nixlore.dev> <391036.patch.1f09b8d4443f@nixpkgs.nixlore.dev>
+Subject: Re: chromium: illegal instruction crash when trying to screen share on wayland+pipewire system
+Date: Tue, 15 Apr 2025 09:10:23 +0000
+Message-ID: <390975.c2804371103@nixpkgs.nixlore.dev>
+In-Reply-To: <390975@nixpkgs.nixlore.dev>
+References: <390975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391036#discussion_r2042991799
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390975#issuecomment-2804371103
+X-GitHub-Login: benbouillet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyecore/default.nix b/pkgs/development/python-modules/pyecore/default.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +    restrictedpython
-> +    future-fstrings
-> +    lxml
-> +  ];
-> +  pyproject = true;
-> +  build-system = [
-> +    setuptools
-> +    wheel
-
-```suggestion
-```
+Getting the same behavior with nixOS + Hyprland 0.48.1 with Chromium 135.0.7049.84

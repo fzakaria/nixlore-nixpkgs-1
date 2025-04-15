@@ -1,23 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "tboerger" <tboerger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rure: use only nix2 commands in the update script
-Date: Tue, 15 Apr 2025 12:22:36 +0000
-Message-ID: <398598.rc2044402650@nixpkgs.nixlore.dev>
-In-Reply-To: <398598.rc2042861535@nixpkgs.nixlore.dev>
-References: <398598@nixpkgs.nixlore.dev> <398598.rc2042861535@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ansible-doctor: 2.0.4 -> 7.0.5
+Date: Tue, 15 Apr 2025 12:22:55 +0000
+Message-ID: <398695.r2768047395@nixpkgs.nixlore.dev>
+In-Reply-To: <398695@nixpkgs.nixlore.dev>
+References: <398695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398598#discussion_r2044402650
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398695#pullrequestreview-2768047395
+X-GitHub-Login: tboerger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rure/update.sh b/pkgs/by-name/ru/rure/update.sh
-> @@ -27,7 +27,7 @@ cat > pin.json <<EOF
->  {
->    "pname": "$crate",
->    "version": "$version",
-> -  "hash": "$(nix hash to-sri --type sha256 "$(printf '%s' "$prefetch" | head -n1)")"
-> +  "hash": "$(nix-hash --type sha256 --to-sri "$(printf '%s' "$prefetch" | head -n1)")"
+Approved.
 
-Done in #398848.
+Reviewed-by: tboerger <tboerger@users.noreply.github.com>

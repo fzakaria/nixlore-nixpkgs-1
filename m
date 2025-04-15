@@ -1,15 +1,19 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] beyond-all-reason: init at 1.2988.0
-Date: Tue, 15 Apr 2025 10:15:44 +0000
-Message-ID: <398686.c2804552942@nixpkgs.nixlore.dev>
-In-Reply-To: <398686@nixpkgs.nixlore.dev>
-References: <398686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pixi: 0.44.0 -> 0.45.0
+Date: Tue, 15 Apr 2025 10:16:21 +0000
+Message-ID: <398821.r2767705629@nixpkgs.nixlore.dev>
+In-Reply-To: <398821@nixpkgs.nixlore.dev>
+References: <398821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398686#issuecomment-2804552942
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398821#pullrequestreview-2767705629
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add `fixes #343597` to your description then to close that issue
+Approved.
+
+Briefly tested on x86_64-linux.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

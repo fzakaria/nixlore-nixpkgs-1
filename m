@@ -1,17 +1,27 @@
-From: "DieracDelta" <DieracDelta@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bore-cli: 0.5.2 -> 0.5.3
-Date: Tue, 15 Apr 2025 12:04:28 +0000
-Message-ID: <398726.r2767991339@nixpkgs.nixlore.dev>
-In-Reply-To: <398726@nixpkgs.nixlore.dev>
-References: <398726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/firewalld: init
+Date: Tue, 15 Apr 2025 12:05:13 +0000
+Message-ID: <398587.rc2044370930@nixpkgs.nixlore.dev>
+In-Reply-To: <398587.patch.cb2857835654@nixpkgs.nixlore.dev>
+References: <398587@nixpkgs.nixlore.dev> <398587.patch.cb2857835654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398726#pullrequestreview-2767991339
-X-GitHub-Login: DieracDelta
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2044370930
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/firewalld/zone.nix b/nixos/modules/services/networking/firewalld/zone.nix
+> @@ -0,0 +1,261 @@
+> [...]
+> +    nonEmptyStr
+> +    nullOr
+> +    strMatching
+> +    submodule
+> +    ;
+> +in
+> +{
+> +  options.services.firewalld.zones = mkOption {
 
-Reviewed-by: DieracDelta <DieracDelta@users.noreply.github.com>
+(freeform type not possible this time? I don't have an idea)

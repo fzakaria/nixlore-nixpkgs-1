@@ -1,89 +1,100 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] lib.modules: Add prefix to imports type check error
-Date: Tue, 15 Apr 2025 11:25:05 +0000
-Message-ID: <398839.patch.38bb05d169a5@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] doc: Module arguments
+Date: Tue, 15 Apr 2025 11:25:06 +0000
+Message-ID: <398839.patch.1de329f5e181@nixpkgs.nixlore.dev>
 In-Reply-To: <398839@nixpkgs.nixlore.dev>
 References: <398839@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398839/commits/38bb05d169a51fc7c7187867440d2968212d1267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398839/commits/1de329f5e181b4e46607934ef323f4931803e42b
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/modules.nix                              |  7 ++++++-
- lib/tests/modules.sh                         |  1 +
- lib/tests/modules/import-error-submodule.nix | 18 ++++++++++++++++++
- 3 files changed, 25 insertions(+), 1 deletion(-)
- create mode 100644 lib/tests/modules/import-error-submodule.nix
+ doc/module-system/module-system.chapter.md | 45 ++++++++++++++++++++++
+ doc/redirects.json                         | 18 +++++++++
+ 2 files changed, 63 insertions(+)
 
-diff --git a/lib/modules.nix b/lib/modules.nix
-index 89c12bcf1a77..73cc9fc94ca4 100644
---- a/lib/modules.nix
-+++ b/lib/modules.nix
-@@ -389,6 +389,7 @@ let
-                 value = m;
-                 _type = m._type;
-                 expectedClass = class;
-+                prefix = args._prefix;
-               }
-             )
-         else if isList m then
-@@ -1977,6 +1978,10 @@ let
-           file != null && file != unknownModule
-         ) ", while trying to load a module into ${toString file}";
+diff --git a/doc/module-system/module-system.chapter.md b/doc/module-system/module-system.chapter.md
+index 0c91012eebb4..eaeda870def6 100644
+--- a/doc/module-system/module-system.chapter.md
++++ b/doc/module-system/module-system.chapter.md
+@@ -115,3 +115,48 @@ A nominal type marker, always `"configuration"`.
+ #### `class` {#module-system-lib-evalModules-return-value-_configurationClass}
  
-+      into_prefix_maybe =
-+        prefix:
-+        optionalString (prefix != [ ]) ", while trying to load a module into ${code (showOption prefix)}";
+ The [`class` argument](#module-system-lib-evalModules-param-class).
 +
-       /**
-         Format text with one line break between each list item.
-       */
-@@ -2029,7 +2034,7 @@ let
-         paragraphs (
-           [
-             ''
--              Expected a module, but found a value of type ${warn (escapeNixString _type)}${into_fallback_file_maybe fallbackFile}.
-+              Expected a module, but found a value of type ${warn (escapeNixString _type)}${into_fallback_file_maybe fallbackFile}${into_prefix_maybe prefix}.
-               A module is typically loaded by adding it to the ${code "imports = [ ... ];"} attribute of an existing module, or in the ${code "modules = [ ... ];"} argument of various functions.
-               Please make sure that each of the list items is a module, and not a different kind of value.
-             ''
-diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
-index d7006d9c58fc..929543fd827f 100755
---- a/lib/tests/modules.sh
-+++ b/lib/tests/modules.sh
-@@ -606,6 +606,7 @@ checkConfigError 'Expected a module, but found a value of type .*"flake".*, whil
- checkConfigOutput '^true$' config.enable ./declare-enable.nix ./define-enable-with-top-level-mkIf.nix
- checkConfigError 'Expected a module, but found a value of type .*"configuration".*, while trying to load a module into .*/import-configuration.nix.' config ./import-configuration.nix
- checkConfigError 'please only import the modules that make up the configuration' config ./import-configuration.nix
-+checkConfigError 'Expected a module, but found a value of type "configuration", while trying to load a module into .*/import-error-submodule.nix, while trying to load a module into .*foo.*\.' config.foo ./import-error-submodule.nix
- 
- # doRename works when `warnings` does not exist.
- checkConfigOutput '^1234$' config.c.d.e ./doRename-basic.nix
-diff --git a/lib/tests/modules/import-error-submodule.nix b/lib/tests/modules/import-error-submodule.nix
-new file mode 100644
-index 000000000000..d2237c58bb5a
---- /dev/null
-+++ b/lib/tests/modules/import-error-submodule.nix
-@@ -0,0 +1,18 @@
-+{ lib, ... }:
-+let
-+  myconf = lib.evalModules { modules = [ { } ]; };
-+in
-+{
-+  options.foo = lib.mkOption {
-+    type = lib.types.submodule { };
-+    default = { };
-+  };
-+  config.foo =
-+    { ... }:
-+    {
-+      imports = [
-+        # error, like `import-configuration.nix`, but in a submodule this time
-+        myconf
-+      ];
-+    };
-+}
++## Module arguments {#module-system-module-arguments}
++
++Module arguments are the attribute values passed to modules when they are evaluated.
++
++They originate from these sources:
++1. Built-in arguments
++  - `lib`,
++  - `config`,
++  - `options`,
++  - `_class`,
++  - `_prefix`,
++2. Attributes from the [`specialArgs`] which were passed to [`evalModules`] or `submoduleWith`. These are application-specific.
++3. Attributes from the `_module.args` option value. These are application-specific and can be provided by any module.
++
++The prior two categories are available while evaluating the `imports`, whereas
++the last category is only available after the `imports` have been resolved.
++
++### `lib` {#module-system-module-argument-lib}
++
++A reference to the Nixpkgs library.
++
++### `config` {#module-system-module-argument-config}
++
++All option values.
++Unlike the `evalModules` [`config` return attribute](#module-system-lib-evalModules-return-value-config), this includes `_module`.
++
++### `options` {#module-system-module-argument-options}
++
++All evaluated option declarations.
++
++### `_class` {#module-system-module-argument-_class}
++
++The [expected class](#module-system-lib-evalModules-param-class) of the loaded modules.
++
++### `_prefix` {#module-system-module-argument-_prefix}
++
++The location under which the module is evaluated. This is used to improve error reporting and find the implicit `name` module argument in submodules.
++
++It is a good practice not to rely on `_prefix`. A module should not make assumptions about its location in the configuration tree.
++For example, the root of a NixOS configuration may have a non-empty prefix, for example when it is a specialisation, or when it is part of a larger, multi-host configuration such as a [NixOS test](https://nixos.org/manual/nixos/unstable/#sec-nixos-tests).
++Any dependencies on `_prefix` should be replaced with explicit options, whose default definitions can be provided by the module that imports them.
++
++[`evalModules`]: #module-system-lib-evalModules
++[`specialArgs`]: #module-system-lib-evalModules-param-specialArgs
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 2a8069a490bb..714e4a691753 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -4363,5 +4363,23 @@
+   ],
+   "sec-interop.cylonedx-fod": [
+     "index.html#sec-interop.cylonedx-fod"
++  ],
++  "module-system-module-argument-_prefix": [
++    "index.html#module-system-module-argument-_prefix"
++  ],
++  "module-system-module-argument-lib": [
++    "index.html#module-system-module-argument-lib"
++  ],
++  "module-system-module-argument-config": [
++    "index.html#module-system-module-argument-config"
++  ],
++  "module-system-module-arguments": [
++    "index.html#module-system-module-arguments"
++  ],
++  "module-system-module-argument-_class": [
++    "index.html#module-system-module-argument-_class"
++  ],
++  "module-system-module-argument-options": [
++    "index.html#module-system-module-argument-options"
+   ]
+ }

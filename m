@@ -1,15 +1,15 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] openssl: 3.4.1 -> 3.5.0
-Date: Tue, 15 Apr 2025 14:32:39 +0000
-Message-ID: <397123.c2805483562@nixpkgs.nixlore.dev>
-In-Reply-To: <397123@nixpkgs.nixlore.dev>
-References: <397123@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fpm: 1.15.1 -> 1.16.0
+Date: Tue, 15 Apr 2025 15:38:09 +0000
+Message-ID: <397449.c2806357634@nixpkgs.nixlore.dev>
+In-Reply-To: <397449@nixpkgs.nixlore.dev>
+References: <397449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397123#issuecomment-2805483562
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397449#issuecomment-2806357634
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What's holding you back from doing a custom override in your own config?
+Merging as this is needed for fpm to work with the current version of rpmbuild we have in Nixpkgs.

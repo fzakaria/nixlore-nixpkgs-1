@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "felixsinger" <felixsinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ssh-tpm-agent: 0.7.0 -> 0.8.0
-Date: Tue, 15 Apr 2025 22:25:27 +0000
-Message-ID: <394097.c2807665559@nixpkgs.nixlore.dev>
-In-Reply-To: <394097@nixpkgs.nixlore.dev>
-References: <394097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uboot: init Pine64 Quartz64 B
+Date: Tue, 15 Apr 2025 22:34:37 +0000
+Message-ID: <394086.c2807682411@nixpkgs.nixlore.dev>
+In-Reply-To: <394086@nixpkgs.nixlore.dev>
+References: <394086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394097#issuecomment-2807665559
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394086#issuecomment-2807682411
+X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Filed https://github.com/Foxboron/ssh-tpm-agent/issues/92 for when you have time. :) I'd say let's move forward here for now since we have a buildable package.
+I've tested that Uboot works on this board.

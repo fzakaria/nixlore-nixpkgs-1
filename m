@@ -1,24 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hawkeye: use `finalAttrs` pattern; fix typo
-Date: Tue, 15 Apr 2025 14:09:19 +0000
-Message-ID: <398841.c2805265809@nixpkgs.nixlore.dev>
-In-Reply-To: <398841@nixpkgs.nixlore.dev>
-References: <398841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gh: 2.69.0 -> 2.70.0
+Date: Tue, 15 Apr 2025 14:15:13 +0000
+Message-ID: <398875.r2768513147@nixpkgs.nixlore.dev>
+In-Reply-To: <398875@nixpkgs.nixlore.dev>
+References: <398875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398841#issuecomment-2805265809
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398875#pullrequestreview-2768513147
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@doggfoodd you're basing on master, so I would:
+Approved.
 
-```commandline
-git reset --soft master
-git reset
-git add -p # then pick what to commit
-git commit -s
-# repeat the two above until everything is committed as wanted
-git push --force-with-lease
-```
+Briefly tested on x86_64-linux.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

@@ -1,48 +1,77 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] copyq: 9.1.0 -> 10.0.0; refactor
-Date: Tue, 15 Apr 2025 17:32:43 +0000
-Message-ID: <398926@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] copyq: 9.1.0 -> 10.0.0
+Date: Tue, 15 Apr 2025 17:32:44 +0000
+Message-ID: <398926.patch.be621a4f602a@nixpkgs.nixlore.dev>
+In-Reply-To: <398926@nixpkgs.nixlore.dev>
+References: <398926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398926
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398926/commits/be621a4f602a4011bf55d4db367cc662d7e56924
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/hluk/CopyQ/releases/tag/v10.0.0
-
-cc https://github.com/NixOS/nixpkgs/issues/308324
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/copyq/default.nix | 16 ++++++++++++++--
+ 1 file changed, 14 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398926
-base-commit: 863284cf0516a1b5b66605ba3272aae2dccbfb22
+diff --git a/pkgs/applications/misc/copyq/default.nix b/pkgs/applications/misc/copyq/default.nix
+index bb395236a66c..0e6025a2ee1b 100644
+--- a/pkgs/applications/misc/copyq/default.nix
++++ b/pkgs/applications/misc/copyq/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchFromGitHub,
++  fetchpatch,
+   cmake,
+   ninja,
+   qtbase,
+@@ -12,19 +13,20 @@
+   libXtst,
+   qtwayland,
+   wayland,
++  pkg-config,
+   wrapQtAppsHook,
+   kdePackages,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "CopyQ";
+-  version = "9.1.0";
++  version = "10.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "hluk";
+     repo = "CopyQ";
+     rev = "v${version}";
+-    hash = "sha256-WBJyLfiPPEQ/Cj5uuwy9KhVc1kw4Hv5TeEuRFDydlGk=";
++    hash = "sha256-lH3WJ6cK2eCnmcLVLnYUypABj73UZjGqqDPp92QE+V4=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -32,6 +34,7 @@ stdenv.mkDerivation rec {
+     ninja
+     kdePackages.extra-cmake-modules
+     wrapQtAppsHook
++    pkg-config
+   ];
+ 
+   buildInputs = [
+@@ -53,6 +56,15 @@ stdenv.mkDerivation rec {
+       --replace copyq "$out/bin/copyq"
+   '';
+ 
++  patches = [
++    (fetchpatch {
++      # Can be removed after next release
++      name = "fix-qchar-construction-for-qt-6.9.patch";
++      url = "https://github.com/hluk/CopyQ/commit/f08c0d46a239362c5d3525ef9c3ba943bb00f734.patch";
++      hash = "sha256-dsDIUVJHFFqzZ3tFOcYdwol/tm4viHM0CRs6wYfVKbQ=";
++    })
++  ];
++
+   cmakeFlags = [ "-DWITH_QT6=ON" ];
+ 
+   meta = with lib; {

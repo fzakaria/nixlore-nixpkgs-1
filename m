@@ -1,27 +1,21 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: init at 0.2.9
-Date: Tue, 15 Apr 2025 19:16:55 +0000
-Message-ID: <398406.rc2045297969@nixpkgs.nixlore.dev>
-In-Reply-To: <398406.patch.af53253aa9f3@nixpkgs.nixlore.dev>
-References: <398406@nixpkgs.nixlore.dev> <398406.patch.af53253aa9f3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] weasis: hardcode jre to jdk23 to fully encapsulate package
+Date: Tue, 15 Apr 2025 19:20:56 +0000
+Message-ID: <398479.c2807248379@nixpkgs.nixlore.dev>
+In-Reply-To: <398479@nixpkgs.nixlore.dev>
+References: <398479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398406#discussion_r2045297969
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398479#issuecomment-2807248379
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codebook/package.nix b/pkgs/by-name/co/codebook/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "blopker";
-> +    repo = "codebook";
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-DDh9yQn5KqsKTi0YP4ulxVMmZv74CgaLA7QF67TnfYY=";
-> +  };
-> +
-> +  buildAndTestSubdir = "crates/codebook-lsp";
+## `nixpkgs-review` result
 
-why are we calling codebook-lsp "codebook"? should this package be called "codebbook-lsp"?
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 398479`
+
+Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/14477568294

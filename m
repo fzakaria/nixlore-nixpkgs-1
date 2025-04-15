@@ -1,41 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] istioctl: 1.25.1 -> 1.25.2
-Date: Tue, 15 Apr 2025 01:53:00 +0000
-Message-ID: <398737.patch.8348d11a8543@nixpkgs.nixlore.dev>
-In-Reply-To: <398737@nixpkgs.nixlore.dev>
-References: <398737@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/11]_darwin.libcxx:_(=E2=95=AF=C2=B0=E2=96=A1?= =?utf-8?q?=C2=B0=EF=BC=89=E2=95=AF=EF=B8=B5_=E2=94=BB=E2=94=81=E2=94=BB?=
+Date: Tue, 15 Apr 2025 01:57:30 +0000
+Message-ID: <398727.rc2043340414@nixpkgs.nixlore.dev>
+In-Reply-To: <398727.rc2043294788@nixpkgs.nixlore.dev>
+References: <398727@nixpkgs.nixlore.dev> <398727.rc2043294788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398737/commits/8348d11a85437fc76f16c0a680a4fc4227b5f173
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727#discussion_r2043340414
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/is/istioctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -218,6 +220,13 @@ let
+> [...]
+>  
+> +      systemLibcxxClang = wrapCCWith rec {
+> +        cc = tools.clang-unwrapped;
+> +        libcxx = darwin.libcxx;
+> +        extraPackages = [ targetLlvmLibraries.compiler-rt ];
+> +        extraBuildCommands = mkExtraBuildCommands cc;
+> +      };
+> +
 
-diff --git a/pkgs/by-name/is/istioctl/package.nix b/pkgs/by-name/is/istioctl/package.nix
-index 1a4b2f80e207..39e1fb0cab2d 100644
---- a/pkgs/by-name/is/istioctl/package.nix
-+++ b/pkgs/by-name/is/istioctl/package.nix
-@@ -7,15 +7,15 @@
- 
- buildGoModule rec {
-   pname = "istioctl";
--  version = "1.25.1";
-+  version = "1.25.2";
- 
-   src = fetchFromGitHub {
-     owner = "istio";
-     repo = "istio";
-     rev = version;
--    hash = "sha256-DAr7JHZsop1+BuPKC5mD+9pL4JFEp6jjjeSvX+I9uH0=";
-+    hash = "sha256-8CisYUKQCspgs3uXFcM4MNsWbsYSgd7VYv++3JzSOik=";
-   };
--  vendorHash = "sha256-dhAJEjKq1wfti2j2xt3NoQUoVRgowIKJhUfJxsFG5yw=";
-+  vendorHash = "sha256-TfIzpdq2H7RHqx9xVrGiStGn4lIROR36li/JDe7W2pQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Sure. It would be cool if this were something that could be controlled by https://github.com/NixOS/nixpkgs/pull/365057.

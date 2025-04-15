@@ -1,47 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "szkiba" <szkiba@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yaziPlugins.glow: 0-unstable-2025-02-22 -> 0-unstable-2025-04-14
-Date: Tue, 15 Apr 2025 03:40:11 +0000
-Message-ID: <398659.c2803691785@nixpkgs.nixlore.dev>
-In-Reply-To: <398659@nixpkgs.nixlore.dev>
-References: <398659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xk6: 0.16.1 -> 0.18.0
+Date: Tue, 15 Apr 2025 03:41:01 +0000
+Message-ID: <398714.r2766590014@nixpkgs.nixlore.dev>
+In-Reply-To: <398714@nixpkgs.nixlore.dev>
+References: <398714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398659#issuecomment-2803691785
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398714#pullrequestreview-2766590014
+X-GitHub-Login: szkiba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM
 
-Command: `nixpkgs-review pr 398659`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.glow
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.glow
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.glow
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- yaziPlugins.glow
+Reviewed-by: szkiba <szkiba@users.noreply.github.com>

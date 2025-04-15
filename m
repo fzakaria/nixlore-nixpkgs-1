@@ -1,23 +1,20 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rure: use only nix2 commands in the update script
-Date: Tue, 15 Apr 2025 12:12:32 +0000
-Message-ID: <398598.rc2044382658@nixpkgs.nixlore.dev>
-In-Reply-To: <398598.rc2042861535@nixpkgs.nixlore.dev>
-References: <398598@nixpkgs.nixlore.dev> <398598.rc2042861535@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] vscode-extensions.woberg.godot-dotnet-tools: init 0.5.1
+Date: Tue, 15 Apr 2025 12:14:25 +0000
+Message-ID: <398847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398598#discussion_r2044382658
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398847
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rure/update.sh b/pkgs/by-name/ru/rure/update.sh
-> @@ -27,7 +27,7 @@ cat > pin.json <<EOF
->  {
->    "pname": "$crate",
->    "version": "$version",
-> -  "hash": "$(nix hash to-sri --type sha256 "$(printf '%s' "$prefetch" | head -n1)")"
-> +  "hash": "$(nix-hash --type sha256 --to-sri "$(printf '%s' "$prefetch" | head -n1)")"
+Bot-based backport to `release-24.11`, triggered by a label in #398020.
 
-Just the representation/printing, not the hash itself.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398847
+base-commit: eff64d6c1a13c9a3348f332f75cbde1935dc3d21

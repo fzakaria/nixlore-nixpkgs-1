@@ -1,24 +1,19 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.7 -> 3.3.8
-Date: Tue, 15 Apr 2025 12:53:01 +0000
-Message-ID: <398801.c2804954331@nixpkgs.nixlore.dev>
-In-Reply-To: <398801@nixpkgs.nixlore.dev>
-References: <398801@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_4: 3.4.2 -> 3.4.3
+Date: Tue, 15 Apr 2025 12:53:58 +0000
+Message-ID: <398804.r2768149179@nixpkgs.nixlore.dev>
+In-Reply-To: <398804@nixpkgs.nixlore.dev>
+References: <398804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398801#issuecomment-2804954331
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398804#pullrequestreview-2768149179
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.11`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.11
-git worktree add -d .worktree/backport-398801-to-staging-24.11 origin/staging-24.11
-cd .worktree/backport-398801-to-staging-24.11
-git switch --create backport-398801-to-staging-24.11
-git cherry-pick -x ecc7e57d8ea69aff72c0b6d96a2e95c82ec67f87
-```
+New `ruby_3_4` builds on x64 Linux. Cross build fails (different reason than 3.3): https://paste.fliegendewurst.eu/-BWUPc.log
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

@@ -1,23 +1,27 @@
-From: "randormi" <randormi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vintagestory: 1.20.6 -> 1.20.7
-Date: Tue, 15 Apr 2025 20:48:30 +0000
-Message-ID: <398627.c2807463761@nixpkgs.nixlore.dev>
-In-Reply-To: <398627@nixpkgs.nixlore.dev>
-References: <398627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.docling: 2.28.4 -> 2.30.0, unbreak build
+Date: Tue, 15 Apr 2025 20:49:11 +0000
+Message-ID: <398949.rc2045462018@nixpkgs.nixlore.dev>
+In-Reply-To: <398949.rc2045432454@nixpkgs.nixlore.dev>
+References: <398949@nixpkgs.nixlore.dev> <398949.rc2045432454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398627#issuecomment-2807463761
-X-GitHub-Login: randormi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398949#discussion_r2045462018
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`NIXPKGS_ALLOW_UNFREE=1 NIXPKGS_ALLOW_INSECURE=1 nix-shell -p nixpkgs-review --run "nixpkgs-review pr 398627"`
+> diff --git a/pkgs/development/python-modules/tesserocr/fix-test.patch b/pkgs/development/python-modules/tesserocr/fix-test.patch
+> @@ -0,0 +1,13 @@
+> [...]
+> +--- i/tests/test_api.py
+> ++++ w/tests/test_api.py
+> +@@ -83,7 +83,7 @@ class TestTessBaseApi(unittest.TestCase):
+> +         self._api.End()
+> +         self._api.InitFull(configs=configs, variables=vars_)
+> +         # assert file_type from box.train and custom edges_childarea
+> +-        self.assertEqual(self._api.GetVariableAsString("file_type"), ".bl")
+> ++        self.assertEqual(self._api.GetVariableAsString("file_type"), ".tif")
 
---------- Report for 'x86_64-linux' ---------
-1 package built:
-vintagestory
-
-Builds and runs.
-
-Wanting to double check as we're on track to 25.05 release if we're still good to accept PRs to `master` until 23-April ? If so, I'll approve the PR.
+Job done!

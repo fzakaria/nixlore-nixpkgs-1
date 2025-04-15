@@ -1,78 +1,45 @@
-From: "lucasew" <lucas59356@gmail.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] cockpit: format
-Date: Tue, 15 Apr 2025 14:51:30 +0000
-Message-ID: <398885.patch.51ac5d673e3d@nixpkgs.nixlore.dev>
-In-Reply-To: <398885@nixpkgs.nixlore.dev>
-References: <398885@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [nixos-24.11] portunus: 2.1.1 -> 2.1.2
+Date: Tue, 15 Apr 2025 14:53:15 +0000
+Message-ID: <398886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398885/commits/51ac5d673e3de02326de991e673d01d84cfb5505
-X-GitHub-Login: lucasew
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398886
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: lucasew <lucas59356@gmail.com>
----
- nixos/modules/services/monitoring/cockpit.nix |  5 +++--
- nixos/tests/cockpit.nix                       |  2 +-
- pkgs/by-name/co/cockpit/package.nix           | 10 ++++++----
- 3 files changed, 10 insertions(+), 7 deletions(-)
+## Things done
 
-diff --git a/nixos/modules/services/monitoring/cockpit.nix b/nixos/modules/services/monitoring/cockpit.nix
-index fe98c7be2f33..7f2f5a6ced1b 100644
---- a/nixos/modules/services/monitoring/cockpit.nix
-+++ b/nixos/modules/services/monitoring/cockpit.nix
-@@ -28,7 +28,7 @@ in
-       allowed-origins = lib.mkOption {
-         type = types.listOf types.str;
- 
--        default = [];
-+        default = [ ];
- 
-         description = ''
-           List of allowed origins.
-@@ -98,7 +98,8 @@ in
-       "https://localhost:${toString config.services.cockpit.port}"
-     ];
- 
--    services.cockpit.settings.WebService.Origins = builtins.concatStringsSep " " config.services.cockpit.allowed-origins;
-+    services.cockpit.settings.WebService.Origins =
-+      builtins.concatStringsSep " " config.services.cockpit.allowed-origins;
-   };
- 
-   meta.maintainers = pkgs.cockpit.meta.maintainers;
-diff --git a/nixos/tests/cockpit.nix b/nixos/tests/cockpit.nix
-index cc7cd783452f..29692f10aad2 100644
---- a/nixos/tests/cockpit.nix
-+++ b/nixos/tests/cockpit.nix
-@@ -125,7 +125,7 @@ import ./make-test-python.nix (
-                         if 'admin' in button.text:
-                             button.click()
-                     driver.switch_to.default_content()
--                    
-+
-                     log("Checking that /nonexistent is not a thing")
-                     assert '/nonexistent' not in driver.page_source
-                     assert len(driver.find_elements(By.CSS_SELECTOR, '#machine-reconnect')) == 0
-diff --git a/pkgs/by-name/co/cockpit/package.nix b/pkgs/by-name/co/cockpit/package.nix
-index 356e7d99243b..0f0fc1a79759 100644
---- a/pkgs/by-name/co/cockpit/package.nix
-+++ b/pkgs/by-name/co/cockpit/package.nix
-@@ -180,10 +180,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-     patchShebangs $out/share/cockpit/issue/update-issue
-     wrapProgram $out/share/cockpit/issue/update-issue \
--      --prefix PATH : ${lib.makeBinPath [
--        iproute2
--        gnused
--      ]}
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          iproute2
-+          gnused
-+        ]
-+      }
- 
- 
-     substituteInPlace $out/${python3Packages.python.sitePackages}/cockpit/_vendor/systemd_ctypes/libsystemd.py \
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398886
+base-commit: 49af742b4dafc14f1aebf02d448cfef013385871

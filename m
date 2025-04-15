@@ -1,15 +1,17 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-annex: adjust for 10.20250320
-Date: Tue, 15 Apr 2025 11:01:08 +0000
-Message-ID: <397978.merged.1744714868@nixpkgs.nixlore.dev>
-In-Reply-To: <397978@nixpkgs.nixlore.dev>
-References: <397978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
+Date: Tue, 15 Apr 2025 11:12:54 +0000
+Message-ID: <398018.r2767852379@nixpkgs.nixlore.dev>
+In-Reply-To: <398018@nixpkgs.nixlore.dev>
+References: <398018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397978
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018#pullrequestreview-2767852379
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as bc9837ea4212c7fade7c5e5a517358cd29f35e3f.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

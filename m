@@ -1,17 +1,26 @@
 From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edmarketconnector: init at 5.13.1
-Date: Tue, 15 Apr 2025 15:24:18 +0000
-Message-ID: <386646.r2768862602@nixpkgs.nixlore.dev>
-In-Reply-To: <386646@nixpkgs.nixlore.dev>
-References: <386646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] min-ed-launcher: init at 0.11.3
+Date: Tue, 15 Apr 2025 15:28:07 +0000
+Message-ID: <386645.c2806237178@nixpkgs.nixlore.dev>
+In-Reply-To: <386645@nixpkgs.nixlore.dev>
+References: <386645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386646#pullrequestreview-2768862602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386645#issuecomment-2806237178
 X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 386645`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- min-ed-launcher

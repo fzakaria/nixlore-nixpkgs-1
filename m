@@ -1,25 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aapt, apksigner: add NixOS/android to maintainers
-Date: Tue, 15 Apr 2025 10:56:54 +0000
-Message-ID: <398810.rc2044254340@nixpkgs.nixlore.dev>
-In-Reply-To: <398810.patch.8a2631f0c924@nixpkgs.nixlore.dev>
-References: <398810@nixpkgs.nixlore.dev> <398810.patch.8a2631f0c924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mate.libmateweather: build against libsoup_3
+Date: Tue, 15 Apr 2025 10:57:29 +0000
+Message-ID: <398828.rc2044255256@nixpkgs.nixlore.dev>
+In-Reply-To: <398828.rc2044232169@nixpkgs.nixlore.dev>
+References: <398828@nixpkgs.nixlore.dev> <398828.rc2044232169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398810#discussion_r2044254340
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398828#discussion_r2044255256
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/aa/aapt/package.nix b/pkgs/by-name/aa/aapt/package.nix
-> @@ -50,7 +50,7 @@ stdenvNoCC.mkDerivation rec {
->      mainProgram = "aapt2";
->      homepage = "https://developer.android.com/tools/aapt2";
->      license = lib.licenses.asl20;
-> -    maintainers = with lib.maintainers; [ linsui ];
-> +    maintainers = with lib.maintainers; [ linsui ] ++ teams.android.members;
+> diff --git a/pkgs/desktops/mate/libmateweather/default.nix b/pkgs/desktops/mate/libmateweather/default.nix
+> @@ -22,17 +24,24 @@ stdenv.mkDerivation rec {
+> [...]
+>  
+> -  strictDeps = true;
+> +  patches = [
+> +    # https://github.com/mate-desktop/libmateweather/pull/133
+> +    ./libsoup_3_support.patch
+> +  ];
+> +
+> +  strictDeps = false;
 
-```suggestion
-    maintainers = with lib.maintainers; [ linsui ] ++ lib.teams.android.members;
-```
+https://termbin.com/d37o

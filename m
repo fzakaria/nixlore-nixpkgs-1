@@ -1,147 +1,174 @@
 From: "kilianar" <mail@kilianar.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python3Packages.qiskit-ibmq-provider: drop
-Date: Tue, 15 Apr 2025 16:27:23 +0000
-Message-ID: <398907.patch.e05c67a9a59f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.qiskit: 1.2.2 -> 1.2.4
+Date: Tue, 15 Apr 2025 16:27:24 +0000
+Message-ID: <398907.patch.a2c7b04c4f3b@nixpkgs.nixlore.dev>
 In-Reply-To: <398907@nixpkgs.nixlore.dev>
 References: <398907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398907/commits/e05c67a9a59f66310616b29ce7bc2222bfce7323
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398907/commits/a2c7b04c4f3b4f302ecca7e9d3c02b0b2d408a17
 X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The package has been deprecated upstream.
+https://github.com/Qiskit/qiskit/releases/tag/1.2.4
 ---
- .../qiskit-ibmq-provider/default.nix          | 107 ------------------
- pkgs/top-level/python-packages.nix            |   2 -
- 2 files changed, 109 deletions(-)
- delete mode 100644 pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
+ .../python-modules/qiskit/default.nix         | 113 ++++++++++++------
+ 1 file changed, 75 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix b/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-deleted file mode 100644
-index 833dec1f0d2c..000000000000
---- a/pkgs/development/python-modules/qiskit-ibmq-provider/default.nix
-+++ /dev/null
-@@ -1,107 +0,0 @@
--{
--  lib,
--  pythonOlder,
--  buildPythonPackage,
--  fetchFromGitHub,
--  arrow,
--  nest-asyncio,
--  qiskit-terra,
--  requests,
--  requests-ntlm,
--  websocket-client,
--  # Visualization inputs
--  withVisualization ? true,
--  ipython,
--  ipyvuetify,
--  ipywidgets,
--  matplotlib,
--  plotly,
--  pyperclip,
--  seaborn,
--  # check inputs
--  pytestCheckHook,
--  nbconvert,
--  nbformat,
--  pproxy,
+diff --git a/pkgs/development/python-modules/qiskit/default.nix b/pkgs/development/python-modules/qiskit/default.nix
+index e120256b0e2d..7adec6a7cea2 100644
+--- a/pkgs/development/python-modules/qiskit/default.nix
++++ b/pkgs/development/python-modules/qiskit/default.nix
+@@ -1,42 +1,59 @@
+ {
++  stdenv,
+   lib,
++  pythonAtLeast,
+   pythonOlder,
+   buildPythonPackage,
+   fetchFromGitHub,
++  cargo,
++  rustPlatform,
++  rustc,
++  libiconv,
+ 
+-  # build-system
+-  setuptools,
++  dill,
++  numpy,
++  python-dateutil,
++  rustworkx,
++  scipy,
++  setuptools-rust,
++  stevedore,
++  symengine,
++  sympy,
++  typing-extensions,
+ 
+-  # Python Inputs
 -  qiskit-aer,
--  websockets,
--  vcrpy,
--}:
--
--let
--  visualizationPackages = [
--    ipython
--    ipyvuetify
--    ipywidgets
--    matplotlib
--    plotly
--    pyperclip
--    seaborn
--  ];
--in
--buildPythonPackage rec {
--  pname = "qiskit-ibmq-provider";
--  version = "0.20.2";
--  format = "setuptools";
--
+-  qiskit-ibmq-provider,
+-  qiskit-ignis,
+-  qiskit-terra,
+-  # Optional inputs
+-  withOptionalPackages ? true,
+-  qiskit-finance,
+-  qiskit-machine-learning,
+-  qiskit-nature,
+-  qiskit-optimization,
+-  # Check Inputs
+-  pytestCheckHook,
++  withVisualization ? false,
++  matplotlib,
++  pillow,
++  pydot,
++  pylatexenc,
++  seaborn,
++
++  withCrosstalkPass ? false,
++  z3-solver,
++
++  withCspLayoutPass ? false,
++  python-constraint,
+ }:
+ 
+ let
+-  optionalQiskitPackages = [
+-    qiskit-finance
+-    qiskit-machine-learning
+-    qiskit-nature
+-    qiskit-optimization
++  visualizationPackages = [
++    matplotlib
++    pillow
++    pydot
++    pylatexenc
++    seaborn
+   ];
++  crosstalkPackages = [ z3-solver ];
++  cspLayoutPackages = [ python-constraint ];
+ in
++
+ buildPythonPackage rec {
+   pname = "qiskit";
+   # NOTE: This version denotes a specific set of subpackages. See https://qiskit.org/documentation/release_notes.html#version-history
+   version = "1.3.1";
+   pyproject = true;
+ 
 -  disabled = pythonOlder "3.6";
--
--  src = fetchFromGitHub {
--    owner = "Qiskit";
--    repo = pname;
--    rev = "refs/tags/${version}";
--    hash = "sha256-7dIspeJpukLDfICoBPPZZWdzkVumtvh+NRxvtmnvWH0=";
--  };
--
++  disabled = pythonOlder "3.8" || pythonAtLeast "3.13";
+ 
+   src = fetchFromGitHub {
+     owner = "Qiskit";
+@@ -45,32 +62,52 @@ buildPythonPackage rec {
+     hash = "sha256-Dqd8ywnACfvrfY7Fzw5zYwhlsDvHZErPGvxBPs2pS04=";
+   };
+ 
+-  nativeBuildInputs = [ setuptools ];
++  nativeBuildInputs = [
++    cargo
++    rustc
++    rustPlatform.cargoSetupHook
++    setuptools-rust
++  ];
++
++  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+ 
 -  propagatedBuildInputs = [
--    arrow
--    nest-asyncio
--    qiskit-terra
--    requests
--    requests-ntlm
--    websocket-client
--    websockets
--  ] ++ lib.optionals withVisualization visualizationPackages;
--
--  postPatch = ''
--    substituteInPlace setup.py --replace "websocket-client>=1.0.1" "websocket-client"
--  '';
--
--  # Most tests require credentials to run on IBMQ
--  nativeCheckInputs = [
--    pytestCheckHook
--    nbconvert
--    nbformat
--    pproxy
 -    qiskit-aer
--    vcrpy
--  ] ++ lib.optionals (!withVisualization) visualizationPackages;
--
--  pythonImportsCheck = [ "qiskit.providers.ibmq" ];
--  disabledTests = [
--    "test_coder_operators" # fails for some reason on nixos-21.05+
--    # These disabled tests require internet connection, aren't skipped elsewhere
--    "test_old_api_url"
--    "test_non_auth_url"
--    "test_non_auth_url_with_hub"
--    "test_coder_optimizers" # TODO: reenable when package scikit-quant is packaged, either in NUR or nixpkgs
--
--    # slow tests
--    "test_websocket_retry_failure"
--    "test_invalid_url"
--  ];
--
--  # Skip tests that rely on internet access (mostly to IBM Quantum Experience cloud).
--  # Options defined in qiskit.terra.test.testing_options.py::get_test_options
--  preCheck = ''
--    export QISKIT_TESTS=skip_online
--  '';
--
+-    qiskit-ibmq-provider
+-    qiskit-ignis
+-    qiskit-terra
+-  ] ++ lib.optionals withOptionalPackages optionalQiskitPackages;
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src pname version;
++    hash = "sha256-GVGSeNt11jw1jtBPcWq3YgjRpFnvDH/SN8CaLb5iM9Y=";
++  };
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  propagatedBuildInputs =
++    [
++      dill
++      numpy
++      python-dateutil
++      rustworkx
++      scipy
++      stevedore
++      symengine
++      sympy
++      typing-extensions
++    ]
++    ++ lib.optionals withVisualization visualizationPackages
++    ++ lib.optionals withCrosstalkPass crosstalkPackages
++    ++ lib.optionals withCspLayoutPass cspLayoutPackages;
+ 
+   pythonImportsCheck = [
+     "qiskit"
+-    "qiskit.circuit"
+-    "qiskit.ignis"
+-    "qiskit.providers.aer"
+-    "qiskit.providers.ibmq"
++    "qiskit.pulse"
+   ];
+ 
 -  meta = with lib; {
--    description = "Qiskit provider for accessing the quantum devices and simulators at IBMQ";
--    homepage = "https://github.com/Qiskit/qiskit-ibmq-provider";
++  meta = {
+     description = "Software for developing quantum computing programs";
+-    homepage = "https://qiskit.org";
++    longDescription = ''
++      Open-source SDK for working with quantum computers at the level of
++      extended quantum circuits, operators, and primitives.
++    '';
++    homepage = "https://www.ibm.com/quantum/qiskit";
+     downloadPage = "https://github.com/QISKit/qiskit/releases";
 -    changelog = "https://qiskit.org/documentation/release_notes.html";
 -    license = licenses.asl20;
--    maintainers = with maintainers; [ drewrisinger ];
--  };
--}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cefe0a41ea2e..a9881ae8d9cb 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -14564,8 +14564,6 @@ self: super: with self; {
- 
-   qiskit-finance = callPackage ../development/python-modules/qiskit-finance { };
- 
--  qiskit-ibmq-provider = callPackage ../development/python-modules/qiskit-ibmq-provider { };
--
-   qiskit-machine-learning = callPackage ../development/python-modules/qiskit-machine-learning { };
- 
-   qiskit-nature = callPackage ../development/python-modules/qiskit-nature { };
+-    maintainers = with maintainers; [
++    changelog = "https://docs.quantum.ibm.com/api/qiskit/release-notes";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
+       drewrisinger
+       pandaman
+     ];

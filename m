@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] bird2: 2.16.1 -> 2.17
-Date: Tue, 15 Apr 2025 18:46:54 +0000
-Message-ID: <397143.merged.1744742814@nixpkgs.nixlore.dev>
-In-Reply-To: <397143@nixpkgs.nixlore.dev>
-References: <397143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: reformat nix code blocks using `nixfmt-rfc-style`
+Date: Tue, 15 Apr 2025 19:30:12 +0000
+Message-ID: <397142.rc2045317544@nixpkgs.nixlore.dev>
+In-Reply-To: <397142.rc2041134463@nixpkgs.nixlore.dev>
+References: <397142@nixpkgs.nixlore.dev> <397142.rc2041134463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397143
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142#discussion_r2045317544
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as e1167d77c142c61e338bc2dcf1cdc79e145c036c.
+> diff --git a/doc/tests/check-nix-code-blocks.nix b/doc/tests/check-nix-code-blocks.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +      markdown-code-runner
+> +      nixfmt-rfc-style
+> +    ];
+> +  }
+> +  ''
+> +    set +e
+> +
+> +    mdcr --check --config ${./mdcr-config.toml} ${./..}
+
+@fricklerhandwerk Have you got some other feedback to share regarding this?

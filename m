@@ -1,17 +1,18 @@
-From: "qjoly" <qjoly@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: use writableTmpDirAsHomeHook
-Date: Tue, 15 Apr 2025 16:44:35 +0000
-Message-ID: <398902.r2769117701@nixpkgs.nixlore.dev>
-In-Reply-To: <398902@nixpkgs.nixlore.dev>
-References: <398902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
+Date: Tue, 15 Apr 2025 16:46:05 +0000
+Message-ID: <398653.c2806828051@nixpkgs.nixlore.dev>
+In-Reply-To: <398653@nixpkgs.nixlore.dev>
+References: <398653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398902#pullrequestreview-2769117701
-X-GitHub-Login: qjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#issuecomment-2806828051
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If this change would make me instead get pocl that would be a bit inconvenient
 
-Reviewed-by: qjoly <qjoly@users.noreply.github.com>
+Not worry, pocl is the nativeCheckInputs of pyopencl, you will not have pocl in your python-venv unless you explicitly declare pocl.
+Also, install pocl in your nixos system does not set  OCL_ICD_VENDORS in your develop shell

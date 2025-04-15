@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams-for-linux: 1.13.1 -> 2.0.7
-Date: Tue, 15 Apr 2025 03:44:09 +0000
-Message-ID: <397827.merged.1744688649@nixpkgs.nixlore.dev>
-In-Reply-To: <397827@nixpkgs.nixlore.dev>
-References: <397827@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant: support aqara as extraComponents
+Date: Tue, 15 Apr 2025 05:21:29 +0000
+Message-ID: <397903.c2803840242@nixpkgs.nixlore.dev>
+In-Reply-To: <397903@nixpkgs.nixlore.dev>
+References: <397903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397827
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397903#issuecomment-2803840242
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 41bb44a543ea4c38b2bb5421c42e53437a4f1dc2.
+> [@dotlambda](https://github.com/dotlambda) Hello, thanks for your response, did you open this link? https://www.home-assistant.io/integrations/aqara/
+
+I did and if you follow the link to https://github.com/home-assistant/core/tree/dev/homeassistant/components/aqara on that page you'll see that there is no such component.

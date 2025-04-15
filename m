@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocksndiamonds: 4.4.03 -> 4.4.0.4
-Date: Mon, 14 Apr 2025 21:52:32 +0000
-Message-ID: <383851.merged.1744667552@nixpkgs.nixlore.dev>
-In-Reply-To: <383851@nixpkgs.nixlore.dev>
-References: <383851@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cryptsetup
+Date: Tue, 15 Apr 2025 02:28:22 +0000
+Message-ID: <384015.c2803582003@nixpkgs.nixlore.dev>
+In-Reply-To: <384015@nixpkgs.nixlore.dev>
+References: <384015@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383851
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384015#issuecomment-2803582003
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 92f565f96b040e4e1e8e9f2a49edc42b4f6394cf.
+fixed by https://github.com/NixOS/nixpkgs/pull/386257, [hydra link](https://hydra.nixos.org/build/294727077)

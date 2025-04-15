@@ -1,16 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_latest: 23.11.0 -> 24.0.0-rc.2
-Date: Tue, 15 Apr 2025 01:48:06 +0000
-Message-ID: <395431.c2803522945@nixpkgs.nixlore.dev>
-In-Reply-To: <395431@nixpkgs.nixlore.dev>
-References: <395431@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_gupnp-igd:_1.2.0_=E2=86=92_1.6.0;_gupnp-igd:_re?= =?utf-8?q?factor;_libnice:_refactor_and_switch_to_gupnp-igd=5F1=5F6?=
+Date: Tue, 15 Apr 2025 06:17:51 +0000
+Message-ID: <395063.c2803937618@nixpkgs.nixlore.dev>
+In-Reply-To: <395063@nixpkgs.nixlore.dev>
+References: <395063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395431#issuecomment-2803522945
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395063#issuecomment-2803937618
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@winterqt what do you think about the proposal to merge this as is and backport the update from rc to stable ?
-Since 23 is going to be end of life it makes sense to me.
+I took the liberty of rebasing this to the `libsoup-updates` merge base for easier review - this way i get caches when building, and this is a better representative of what would happen on merge.

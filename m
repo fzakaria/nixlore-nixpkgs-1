@@ -1,21 +1,22 @@
-From: "rypervenche" <rypervenche@users.noreply.github.com>
+From: "mkoby" <mkoby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: blueman doesn't use locales
-Date: Fri, 28 Feb 2025 12:05:46 +0000
-Message-ID: <339683.c2690481350@nixpkgs.nixlore.dev>
-In-Reply-To: <339683@nixpkgs.nixlore.dev>
-References: <339683@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: bitwarden-cli
+Date: Tue, 15 Apr 2025 19:31:45 +0000
+Message-ID: <339576.c2807272477@nixpkgs.nixlore.dev>
+In-Reply-To: <339576@nixpkgs.nixlore.dev>
+References: <339576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339683#issuecomment-2690481350
-X-GitHub-Login: rypervenche
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/339576#issuecomment-2807272477
+X-GitHub-Login: mkoby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking more at this, it looks like perhaps due to the `wrapPythonProgramsIn` in `postFixup`, blueman-applet is only looking for the locale files inside of (on my current system):
+This appears to still be happening with `bitwarden-cli-2025.03` and the suggested fix of using an overlay doesn't seem to work for me.
 
-`/nix/store/kjgslpdqchx1sm7a5h9xibi5rrqcqfnl-python3-3.12.8/share/locale/`
+> The simple fix is to create an overlay to use llvm 18 and cc 18:
+> `nixpkgs.overlays = [ (final: prev: { bitwarden-cli = prev.bitwarden-cli.overrideAttrs (oldAttrs: { nativeBuildInputs = (oldAttrs.nativeBuildInputs or [ ]) ++ [ prev.llvmPackages_18.stdenv.cc ]; stdenv = prev.llvmPackages_18.stdenv; }); }) ];`
 
-I would be happy to make a PR to fix this, but I'm not quite sure how to make the locales available inside of the `wrapPythonProgramsIn` environment. Any help would be greatly appreciated.
+It is definitely breaking because of the `error: implicit instantiation of undefined template 'std::char_traits<unsigned char>'` error as that's what pops up.
 
-Thanks!
+Editing to mention that I'm on MacOS and using nix-darwin, however I don't think that matters much here as the package info says that's supported.

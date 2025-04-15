@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Firefox: 137.0.1 -> 137.0.2
-Date: Tue, 15 Apr 2025 22:54:27 +0000
-Message-ID: <398703.c2807710894@nixpkgs.nixlore.dev>
-In-Reply-To: <398703@nixpkgs.nixlore.dev>
-References: <398703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gl3w: 0-unstable-2023-10-10 -> 0-unstable-2025-04-08
+Date: Tue, 15 Apr 2025 22:54:28 +0000
+Message-ID: <398927.merged.1744757668@nixpkgs.nixlore.dev>
+In-Reply-To: <398927@nixpkgs.nixlore.dev>
+References: <398927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398703#issuecomment-2807710894
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398927
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.mozilla.org/security/advisories/mfsa2025-25
+Merged into master as b01104b8163a761ceb34c5d6432b2656de761f3e.

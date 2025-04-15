@@ -1,76 +1,31 @@
 From: "rowan amber-jones" <roarch@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/17] run nixfmt
-Date: Tue, 15 Apr 2025 13:49:46 +0000
-Message-ID: <398871.patch.bb0df6dd0b6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/17] update release notes
+Date: Tue, 15 Apr 2025 13:49:47 +0000
+Message-ID: <398871.patch.60b8f17db94f@nixpkgs.nixlore.dev>
 In-Reply-To: <398871@nixpkgs.nixlore.dev>
 References: <398871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398871/commits/bb0df6dd0b6afbe785a36cbe51643d50264ae103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398871/commits/60b8f17db94f67a503b60223a18bebf7ef47441a
 X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/restic.nix | 47 ++++++++++++------------
- 1 file changed, 23 insertions(+), 24 deletions(-)
+ nixos/doc/manual/release-notes/rl-2511.section.md | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index 91142cb7e41b..bba8b76702b7 100644
---- a/nixos/modules/services/backup/restic.nix
-+++ b/nixos/modules/services/backup/restic.nix
-@@ -438,30 +438,29 @@ in
-           restartIfChanged = false;
-           wants = [ "network-online.target" ];
-           after = [ "network-online.target" ];
--          serviceConfig =
--            {
--              Type = "oneshot";
--              ExecStart =
--                lib.optionals doBackup [
--                  "${resticCmd} backup ${
--                    lib.concatStringsSep " " (
--                      backup.extraBackupArgs
--                      ++ lib.optionals fileBackup (excludeFlags ++ [ "--files-from=${filesFromTmpFile}" ])
--                      ++ lib.optionals commandBackup ([ "--stdin-from-command=true --" ] ++ backup.command)
--                    )
--                  }"
--                ]
--                ++ pruneCmd
--                ++ checkCmd;
--              User = backup.user;
--              RuntimeDirectory = "restic-backups-${name}";
--              CacheDirectory = "restic-backups-${name}";
--              CacheDirectoryMode = "0700";
--              PrivateTmp = true;
--            }
--            // lib.optionalAttrs (backup.environmentFile != null) {
--              EnvironmentFile = backup.environmentFile;
--            };
-+          serviceConfig = {
-+            Type = "oneshot";
-+            ExecStart =
-+              lib.optionals doBackup [
-+                "${resticCmd} backup ${
-+                  lib.concatStringsSep " " (
-+                    backup.extraBackupArgs
-+                    ++ lib.optionals fileBackup (excludeFlags ++ [ "--files-from=${filesFromTmpFile}" ])
-+                    ++ lib.optionals commandBackup ([ "--stdin-from-command=true --" ] ++ backup.command)
-+                  )
-+                }"
-+              ]
-+              ++ pruneCmd
-+              ++ checkCmd;
-+            User = backup.user;
-+            RuntimeDirectory = "restic-backups-${name}";
-+            CacheDirectory = "restic-backups-${name}";
-+            CacheDirectoryMode = "0700";
-+            PrivateTmp = true;
-+          }
-+          // lib.optionalAttrs (backup.environmentFile != null) {
-+            EnvironmentFile = backup.environmentFile;
-+          };
-         }
-         // lib.optionalAttrs (backup.initialize || doBackup || backup.backupPrepareCommand != null) {
-           preStart = ''
+diff --git a/nixos/doc/manual/release-notes/rl-2511.section.md b/nixos/doc/manual/release-notes/rl-2511.section.md
+index cf7fff41de48..b998401422e9 100644
+--- a/nixos/doc/manual/release-notes/rl-2511.section.md
++++ b/nixos/doc/manual/release-notes/rl-2511.section.md
+@@ -182,6 +182,8 @@
+ 
+ - `services.pfix-srsd` now automatically integrates with the local Postfix instance, when enabled. This behavior can disabled using the [services.pfix-srsd.configurePostfix](#opt-services.pfix-srsd.configurePostfix) option.
+ 
++- `services.restic.backups` now includes a `command` option for passing a command to the [--stdin-from-command](https://github.com/restic/restic/pull/4410) flag.
++
+ - `services.monero` now includes the `environmentFile` option for adding secrets to the Monero daemon config.
+ 
+ - The new option [networking.ipips](#opt-networking.ipips) has been added to create IP within IP kind of tunnels (including 4in6, ip6ip6 and ipip).

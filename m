@@ -1,45 +1,17 @@
-From: "Jost Alemann" <jost_alemann@me.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] hawkeye: use `final.Attrs` pattern
-Date: Tue, 15 Apr 2025 11:39:30 +0000
-Message-ID: <398841.patch.c55b8f1e5744@nixpkgs.nixlore.dev>
-In-Reply-To: <398841@nixpkgs.nixlore.dev>
-References: <398841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/firefox: remove redundant policy
+Date: Tue, 15 Apr 2025 11:40:26 +0000
+Message-ID: <398811.c2804759865@nixpkgs.nixlore.dev>
+In-Reply-To: <398811@nixpkgs.nixlore.dev>
+References: <398811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398841/commits/c55b8f1e5744d7d270e7dc4bf3b92f62bb8e1605
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398811#issuecomment-2804759865
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hawkeye/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> And for me, the latter (which was mostly empty) completely overrode the former:
 
-diff --git a/pkgs/by-name/ha/hawkeye/package.nix b/pkgs/by-name/ha/hawkeye/package.nix
-index f363131d7b47..2dc04ad5a976 100644
---- a/pkgs/by-name/ha/hawkeye/package.nix
-+++ b/pkgs/by-name/ha/hawkeye/package.nix
-@@ -5,14 +5,14 @@
-   pkg-config,
- }:
- 
--rustPackages.rustPlatform.buildRustPackage rec {
-+rustPackages.rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "hawkeye";
-   version = "6.0.3";
- 
-   src = fetchFromGitHub {
-     owner = "korandoru";
-     repo = "hawkeye";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-reeNsnWvn7sSfyqjGIk8jFnv8HaEBJsqitmNbRa9eTM=";
-   };
- 
-@@ -30,4 +30,4 @@ rustPackages.rustPlatform.buildRustPackage rec {
-     mainProgram = "hawkeye";
-     maintainers = with lib.maintainers; [ matthiasbeyer ];
-   };
--}
-+})
+Yes, because it's the system-wide policy. It should override the former. This is how it should work.

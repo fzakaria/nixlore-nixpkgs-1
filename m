@@ -1,46 +1,134 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] deltachat-tauri: init at 2.25.3
-Date: Tue, 15 Apr 2025 21:50:25 +0000
-Message-ID: <398998@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] deltachat-tauri: init at 2.49.1
+Date: Tue, 15 Apr 2025 21:50:26 +0000
+Message-ID: <398998.patch.1c4d9720dab7@nixpkgs.nixlore.dev>
+In-Reply-To: <398998@nixpkgs.nixlore.dev>
+References: <398998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398998
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398998/commits/1c4d9720dab7b8a393f2e33de4297a0e59b16707
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/deltachat-tauri/package.nix | 109 ++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
+ create mode 100644 pkgs/by-name/de/deltachat-tauri/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398998
-base-commit: 7a2bc003b546bc500af7a778e4c7e24ae2574a8e
+diff --git a/pkgs/by-name/de/deltachat-tauri/package.nix b/pkgs/by-name/de/deltachat-tauri/package.nix
+new file mode 100644
+index 000000000000..a716a6da1aa5
+--- /dev/null
++++ b/pkgs/by-name/de/deltachat-tauri/package.nix
+@@ -0,0 +1,109 @@
++{
++  apple-sdk_14,
++  cargo-tauri,
++  darwin,
++  fetchFromGitHub,
++  fetchPnpmDeps,
++  gst_all_1,
++  lib,
++  libayatana-appindicator,
++  makeWrapper,
++  nodejs,
++  openssl,
++  perl,
++  pkg-config,
++  pnpm_9,
++  pnpmConfigHook,
++  python3,
++  rustPlatform,
++  stdenv,
++  versionCheckHook,
++  webkitgtk_4_1,
++  wrapGAppsHook4,
++}:
++
++let
++  pnpm = pnpm_9;
++in
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "deltachat-tauri";
++  version = "2.49.1";
++  __structuredAttrs = true;
++
++  src = fetchFromGitHub {
++    owner = "deltachat";
++    repo = "deltachat-desktop";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-JTbhKOTtPNlromdOsdekw6hhuE4gRwm1QB+5qaKy53o=";
++  };
++
++  pnpmDeps = fetchPnpmDeps {
++    inherit (finalAttrs) pname version src;
++    inherit pnpm;
++    fetcherVersion = 3;
++    hash = "sha256-UZ6/OTUtIiOA1D5PanY4aS+VCBNj/AIbIGYe1eibGMQ=";
++  };
++
++  cargoHash = "sha256-xxO17cpZ86Pg/zlfoEYLdBkY9MstsgNqoJbPWxTaXrw=";
++
++  postPatch = lib.optionalString stdenv.hostPlatform.isLinux ''
++    substituteInPlace $cargoDepsCopy/source-registry-0/libappindicator-sys-*/src/lib.rs \
++      --replace-fail libayatana-appindicator3.so.1 '${libayatana-appindicator}/lib/libayatana-appindicator3.so.1'
++  '';
++
++  nativeBuildInputs = [
++    cargo-tauri.hook
++    nodejs
++    perl
++    pnpm
++    pnpmConfigHook
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isLinux [
++    pkg-config
++    python3
++    wrapGAppsHook4
++  ]
++  ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.autoSignDarwinBinariesHook
++  ];
++
++  buildInputs =
++    lib.optionals stdenv.hostPlatform.isLinux [
++      gst_all_1.gst-libav
++      gst_all_1.gst-plugins-base
++      gst_all_1.gst-plugins-good
++      gst_all_1.gst-plugins-bad
++      gst_all_1.gst-vaapi
++      gst_all_1.gstreamer
++      libayatana-appindicator
++      openssl
++      webkitgtk_4_1
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      apple-sdk_14
++    ];
++
++  buildAndTestSubdir = "packages/target-tauri";
++
++  env = {
++    VERSION_INFO_GIT_REF = finalAttrs.src.tag;
++  };
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    install -Dm 444 images/tray/deltachat.svg "$out/share/icons/hicolor/scalable/apps/deltachat-tauri.svg"
++  '';
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++
++  meta = {
++    changelog = "https://github.com/deltachat/deltachat-desktop/blob/${finalAttrs.src.tag}/CHANGELOG.md";
++    description = "Email-based instant messaging for Desktop";
++    homepage = "https://github.com/deltachat/deltachat-desktop";
++    license = lib.licenses.gpl3Plus;
++    mainProgram = "deltachat-tauri";
++    maintainers = [ lib.maintainers.dotlambda ];
++    platforms = lib.platforms.darwin ++ lib.platforms.linux;
++  };
++})

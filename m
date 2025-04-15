@@ -1,44 +1,46 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chromium: fix SIGKILL when trying to screenshare with PipeWire 1.4
-Date: Tue, 15 Apr 2025 19:48:27 +0000
-Message-ID: <398963@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chromium: fix SIGKILL when trying to screenshare with PipeWire 1.4
+Date: Tue, 15 Apr 2025 19:48:28 +0000
+Message-ID: <398963.patch.cf8b14541445@nixpkgs.nixlore.dev>
+In-Reply-To: <398963@nixpkgs.nixlore.dev>
+References: <398963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398963
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398963/commits/cf8b14541445a6ed5b8f596ded0e65d3b3667eb3
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #390975.
-
 See <https://chromium-review.googlesource.com/c/chromium/src/+/6421030>.
 
 Electron is not affected by this because it is built with use_cfi=false.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/398963
-base-commit: 2a7067f357dc1726b73276c9861cb4f2b0e2cec4
+ .../networking/browsers/chromium/common.nix        | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index d4532106533f..573eed048030 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -520,6 +520,20 @@ let
+           revert = true;
+           hash = "sha256-PuinMLhJ2W4KPXI5K0ujw85ENTB1wG7Hv785SZ55xnY=";
+         })
++      ]
++      ++ lib.optionals (!isElectron && !chromiumVersionAtLeast "137") [
++        # Backport "Add more CFI suppressions for inline PipeWire functions" from M137
++        # to fix SIGKILL (ud1) when screensharing with PipeWire 1.4+ and is_cfi = true.
++        # Our chromium builds set is_official_build = true, which in turn enables is_cfi.
++        # We don't apply this patch to electron, because we build electron with
++        # is_cfi = false and as such is not affected by this.
++        # https://chromium-review.googlesource.com/c/chromium/src/+/6421030
++        (fetchpatch {
++          name = "add-more-CFI-suppressions-for-inline-PipeWire-functions.patch";
++          url = "https://chromium.googlesource.com/chromium/src/+/0eebf40b9914bca8fe69bef8eea89522c1a5d4ce^!?format=TEXT";
++          decode = "base64 -d";
++          hash = "sha256-xMqGdu5Q8BGF/OIRdmMzPrrrMGDOSY2xElFfhRsJlDU=";
++        })
+       ];
+ 
+     postPatch =

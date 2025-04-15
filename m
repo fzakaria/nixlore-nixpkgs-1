@@ -1,36 +1,81 @@
-From: "Kirill Radzikhovskyy" <kirillrdy@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ruby_3_3: 3.3.7 -> 3.3.8
-Date: Tue, 15 Apr 2025 22:02:30 +0000
-Message-ID: <399002.patch.664f0edcc102@nixpkgs.nixlore.dev>
-In-Reply-To: <399002@nixpkgs.nixlore.dev>
-References: <399002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
+Date: Tue, 15 Apr 2025 22:02:50 +0000
+Message-ID: <398994.c2807628418@nixpkgs.nixlore.dev>
+In-Reply-To: <398994@nixpkgs.nixlore.dev>
+References: <398994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399002/commits/664f0edcc10226289069920bdffda8d8e9b211d2
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#issuecomment-2807628418
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release notes: https://github.com/ruby/ruby/releases/tag/v3_3_8
+## `nixpkgs-review` result
 
-(cherry picked from commit ecc7e57d8ea69aff72c0b6d96a2e95c82ec67f87)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398994`
+
 ---
- pkgs/development/interpreters/ruby/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/interpreters/ruby/default.nix b/pkgs/development/interpreters/ruby/default.nix
-index 15a02c1f4e02..dc11864ec69a 100644
---- a/pkgs/development/interpreters/ruby/default.nix
-+++ b/pkgs/development/interpreters/ruby/default.nix
-@@ -435,8 +435,8 @@ in
-   };
- 
-   ruby_3_3 = generic {
--    version = rubyVersion "3" "3" "7" "";
--    hash = "sha256-nDfDsSKIx67CDKEhznaEW+W7XXdmKiSRllGq8dEshig=";
-+    version = rubyVersion "3" "3" "8" "";
-+    hash = "sha256-WuKKh6WaPkrWa8KTHSMturlT0KqPa687xPj4CXfInKs=";
-     cargoHash = "sha256-GeelTMRFIyvz1QS2L+Q3KAnyQy7jc0ejhx3TdEFVEbk=";
-   };
- 
+  :white_check_mark: 11 packages built:
+
+- python312Packages.altcha
+- python312Packages.altcha.dist
+- python312Packages.disposable-email-domains
+- python312Packages.disposable-email-domains.dist
+- python313Packages.altcha
+- python313Packages.altcha.dist
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 11 packages built:
+
+- python312Packages.altcha
+- python312Packages.altcha.dist
+- python312Packages.disposable-email-domains
+- python312Packages.disposable-email-domains.dist
+- python313Packages.altcha
+- python313Packages.altcha.dist
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+- weblate
+- weblate.dist
+- weblate.static
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.altcha
+- python312Packages.altcha.dist
+- python312Packages.disposable-email-domains
+- python312Packages.disposable-email-domains.dist
+- python313Packages.altcha
+- python313Packages.altcha.dist
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.altcha
+- python312Packages.altcha.dist
+- python312Packages.disposable-email-domains
+- python312Packages.disposable-email-domains.dist
+- python313Packages.altcha
+- python313Packages.altcha.dist
+- python313Packages.disposable-email-domains
+- python313Packages.disposable-email-domains.dist

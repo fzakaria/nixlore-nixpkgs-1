@@ -1,27 +1,19 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/firewalld: init
-Date: Tue, 15 Apr 2025 12:51:37 +0000
-Message-ID: <398587.rc2044457097@nixpkgs.nixlore.dev>
-In-Reply-To: <398587.rc2044370930@nixpkgs.nixlore.dev>
-References: <398587@nixpkgs.nixlore.dev> <398587.rc2044370930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruby_3_3: 3.3.7 -> 3.3.8
+Date: Tue, 15 Apr 2025 12:52:03 +0000
+Message-ID: <398801.r2768142944@nixpkgs.nixlore.dev>
+In-Reply-To: <398801@nixpkgs.nixlore.dev>
+References: <398801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2044457097
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398801#pullrequestreview-2768142944
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewalld/zone.nix b/nixos/modules/services/networking/firewalld/zone.nix
-> @@ -0,0 +1,261 @@
-> [...]
-> +    nonEmptyStr
-> +    nullOr
-> +    strMatching
-> +    submodule
-> +    ;
-> +in
-> +{
-> +  options.services.firewalld.zones = mkOption {
+Approved.
 
-It needs to be converted to XML, so we would not want to have extra unknown fields.  But we might need to allow for "rich language" rules which aren't currently configurable from Nix.
+New `ruby_3_3` builds on x64 Linux. Cross build fails, but that is probably not new: https://paste.fliegendewurst.eu/PPAaxa.log
+
+Reviewed-by: FliegendeWurst <FliegendeWurst@users.noreply.github.com>

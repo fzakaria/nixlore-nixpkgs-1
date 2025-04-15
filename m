@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grig: fix for hamlib-4.6.x
-Date: Tue, 15 Apr 2025 13:58:31 +0000
-Message-ID: <397963.rc2044623622@nixpkgs.nixlore.dev>
-In-Reply-To: <397963.patch.c14ba6140fdc@nixpkgs.nixlore.dev>
-References: <397963@nixpkgs.nixlore.dev> <397963.patch.c14ba6140fdc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugreen-leds-cli: init at 0.3
+Date: Tue, 15 Apr 2025 14:40:10 +0000
+Message-ID: <397944.rc2044790068@nixpkgs.nixlore.dev>
+In-Reply-To: <397944.patch.94415470108a@nixpkgs.nixlore.dev>
+References: <397944@nixpkgs.nixlore.dev> <397944.patch.94415470108a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397963#discussion_r2044623622
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397944#discussion_r2044790068
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gr/grig/package.nix b/pkgs/by-name/gr/grig/package.nix
-> @@ -20,6 +20,8 @@ stdenv.mkDerivation rec {
->      sha256 = "sha256-OgIgHW9NMW/xSSti3naIR8AQWUtNSv5bYdOcObStBlM=";
->    };
->  
-> +  patches = [ ./0001-Fix-grig-for-hamlib-4.6.x.patch ];
+> diff --git a/pkgs/by-name/ug/ugreen-leds-cli/package.nix b/pkgs/by-name/ug/ugreen-leds-cli/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +    homepage = "https://github.com/miskcoo/ugreen_leds_controller";
+> +    license = lib.licenses.mit;
+> +    mainProgram = "ugreen_leds_cli";
+> +    maintainers = with lib.maintainers; [ michaelvanstraten ];
+> +    platforms = lib.platforms.linux;
+> +  };
+> +
+> +  passthru.updateScript = nix-update-script { };
 
-```suggestion
-  patches = [
-    # https://github.com/fillods/grig/issues/22
-    ./0001-Fix-grig-for-hamlib-4.6.x.patch
-  ];
-```
+Move this between sourceRoot and postPatch.

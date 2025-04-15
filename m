@@ -1,47 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ahoy: 2.2.0 -> 2.4.0
-Date: Tue, 15 Apr 2025 15:53:26 +0000
-Message-ID: <398663.c2806532876@nixpkgs.nixlore.dev>
-In-Reply-To: <398663@nixpkgs.nixlore.dev>
-References: <398663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos-anywhere: 1.8.0 -> 1.9.0
+Date: Tue, 15 Apr 2025 15:55:56 +0000
+Message-ID: <398893.r2768970695@nixpkgs.nixlore.dev>
+In-Reply-To: <398893@nixpkgs.nixlore.dev>
+References: <398893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398663#issuecomment-2806532876
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398893#pullrequestreview-2768970695
+X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398663`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- ahoy
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- ahoy
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- ahoy
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- ahoy
+Reviewed-by: phaer <phaer@users.noreply.github.com>

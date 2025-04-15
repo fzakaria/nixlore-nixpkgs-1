@@ -1,19 +1,27 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: make use of finalAttrs
-Date: Tue, 15 Apr 2025 17:53:55 +0000
-Message-ID: <398928.r2769306023@nixpkgs.nixlore.dev>
-In-Reply-To: <398928@nixpkgs.nixlore.dev>
-References: <398928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mpi4py: disable failing tests with mpich
+Date: Tue, 15 Apr 2025 17:54:02 +0000
+Message-ID: <398920.rc2045174052@nixpkgs.nixlore.dev>
+In-Reply-To: <398920.rc2045162923@nixpkgs.nixlore.dev>
+References: <398920@nixpkgs.nixlore.dev> <398920.rc2045162923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398928#pullrequestreview-2769306023
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398920#discussion_r2045174052
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
+> @@ -36,12 +36,18 @@ buildPythonPackage rec {
+> [...]
+>      pytestCheckHook
+>      mpiCheckPhaseHook
+>    ];
+> +  disabledTestPaths = lib.optionals (mpi.pname == "mpich") [
+> +    # These tests from some reason cause pytest to crash, and therefor it is
+> +    # hard to debug them. Upstream mentions these tests to raise issues in
+> +    # https://github.com/mpi4py/mpi4py/issues/418  but the workaround suggested
+> +    # there (setting MPI4PY_RC_RECV_MPROBE=0) doesn't work.
 
-Yeah this is fine, i wasn't gonna bother
-
-Reviewed-by: Gerg-L <Gerg-L@users.noreply.github.com>
+tried, not work, with mpich

@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rdmark" <rdmark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] buildkit: 0.20.2 -> 0.21.0
-Date: Tue, 15 Apr 2025 20:46:05 +0000
-Message-ID: <398979.patch.1491c478345b@nixpkgs.nixlore.dev>
-In-Reply-To: <398979@nixpkgs.nixlore.dev>
-References: <398979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] netatalk: 4.2.0 -> 4.2.3
+Date: Tue, 15 Apr 2025 20:48:07 +0000
+Message-ID: <398742.rc2045459033@nixpkgs.nixlore.dev>
+In-Reply-To: <398742.patch.82c87ea0c7a1@nixpkgs.nixlore.dev>
+References: <398742@nixpkgs.nixlore.dev> <398742.patch.82c87ea0c7a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398979/commits/1491c478345b794123c6310d91329325a5144d3f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398742#discussion_r2045459033
+X-GitHub-Login: rdmark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bu/buildkit/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
+> @@ -80,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+>      "-Dwith-cracklib=true"
+>      "-Dwith-cracklib-path=${cracklib.out}"
+>      "-Dwith-docbook-path=${docbook-xsl-nons.out}/share/xml/docbook-xsl-nons/"
 
-diff --git a/pkgs/by-name/bu/buildkit/package.nix b/pkgs/by-name/bu/buildkit/package.nix
-index 210e4d6f61cb..abd9b401f6ba 100644
---- a/pkgs/by-name/bu/buildkit/package.nix
-+++ b/pkgs/by-name/bu/buildkit/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "buildkit";
--  version = "0.20.2";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "moby";
-     repo = "buildkit";
-     rev = "v${version}";
--    hash = "sha256-2zLXkiouPLmjxveoggsr+WUmdcZEN+FzeiVR1Dk6EA8=";
-+    hash = "sha256-0QzbRswTPfO2U6lrClpAsH2QbTfE7JcMjv1Qt033UZs=";
-   };
- 
-   vendorHash = null;
+Docbook is no longer needed. We use cmark for man page generation now.

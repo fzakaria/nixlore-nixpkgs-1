@@ -1,74 +1,17 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mate.libmateweather: build against libsoup_3
-Date: Tue, 15 Apr 2025 11:31:52 +0000
-Message-ID: <398828.c2804737364@nixpkgs.nixlore.dev>
-In-Reply-To: <398828@nixpkgs.nixlore.dev>
-References: <398828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-ament-build: init at 0.1.9
+Date: Tue, 15 Apr 2025 11:34:17 +0000
+Message-ID: <398799.c2804743005@nixpkgs.nixlore.dev>
+In-Reply-To: <398799@nixpkgs.nixlore.dev>
+References: <398799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398828#issuecomment-2804737364
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398799#issuecomment-2804743005
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Ah, forgot to mention: you'll have to `cp` or `ln -s` the lockfile before building (for example, in `postPatch`). I apologize for the confusion
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398828`
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 49 packages built:
-
-- blueberry
-- cinnamon-common
-- cinnamon-gsettings-overrides
-- cinnamon-screensaver
-- cinnamon-session
-- hypnotix
-- lightdm-slick-greeter
-- mate.libmateweather
-- mate.mate-applets
-- mate.mate-control-center
-- mate.mate-gsettings-overrides
-- mate.mate-indicator-applet
-- mate.mate-media
-- mate.mate-netbook
-- mate.mate-notification-daemon
-- mate.mate-panel
-- mate.mate-panel-with-applets
-- mate.mate-power-manager
-- mate.mate-screensaver
-- mate.mate-sensors-applet
-- mate.mate-session-manager
-- mate.mate-settings-daemon-wrapped
-- mate.mate-tweak
-- mate.mate-tweak.dist
-- mate.mate-utils
-- mate.mate-wayland-session
-- nemo
-- nemo-fileroller
-- nemo-preview
-- nemo-python
-- nemo-seahorse
-- nemo-with-extensions
-- nemo.dev
-- pix
-- python312Packages.python-xapp
-- python313Packages.python-xapp
-- sticky
-- themechanger
-- timeshift
-- timeshift-minimal
-- timeshift-unwrapped
-- warpinator
-- xapp
-- xapp.dev
-- xdg-desktop-portal-xapp
-- xed-editor
-- xmonad_log_applet_mate
-- xreader
-- xviewer
+This does work

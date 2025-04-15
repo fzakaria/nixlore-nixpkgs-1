@@ -1,75 +1,851 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] gdal: 3.10.2 -> 3.10.3
-Date: Tue, 15 Apr 2025 18:58:18 +0000
-Message-ID: <398947.patch.dafbe823bebc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] gdal: move to pkgs/by-name
+Date: Tue, 15 Apr 2025 18:58:19 +0000
+Message-ID: <398947.patch.24086345fe1c@nixpkgs.nixlore.dev>
 In-Reply-To: <398947@nixpkgs.nixlore.dev>
 References: <398947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398947/commits/dafbe823bebc01f28e058c532b2d17c62e418fc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398947/commits/24086345fe1c535b44a8471143049141b48e3bc7
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/OSGeo/gdal/compare/v3.10.2...v3.10.3
-
-Changelog: https://github.com/OSGeo/gdal/blob/v3.10.3/NEWS.md
 ---
- pkgs/development/libraries/gdal/default.nix | 23 ++++-----------------
- 1 file changed, 4 insertions(+), 19 deletions(-)
+ pkgs/by-name/gd/gdal/package.nix            | 324 ++++++++++++++++++++
+ pkgs/by-name/gd/gdal/tests.nix              |  69 +++++
+ pkgs/development/libraries/gdal/default.nix | 324 --------------------
+ pkgs/development/libraries/gdal/tests.nix   |  69 -----
+ pkgs/top-level/all-packages.nix             |   4 +-
+ 5 files changed, 394 insertions(+), 396 deletions(-)
+ create mode 100644 pkgs/by-name/gd/gdal/package.nix
+ create mode 100644 pkgs/by-name/gd/gdal/tests.nix
+ delete mode 100644 pkgs/development/libraries/gdal/default.nix
+ delete mode 100644 pkgs/development/libraries/gdal/tests.nix
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index f908456749ad..c140cd76be7a 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   callPackage,
-   fetchFromGitHub,
--  fetchpatch,
- 
-   useMinimalFeatures ? false,
-   useArmadillo ? (!useMinimalFeatures),
-@@ -84,29 +83,15 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
--  version = "3.10.2";
+diff --git a/pkgs/by-name/gd/gdal/package.nix b/pkgs/by-name/gd/gdal/package.nix
+new file mode 100644
+index 000000000000..c140cd76be7a
+--- /dev/null
++++ b/pkgs/by-name/gd/gdal/package.nix
+@@ -0,0 +1,324 @@
++{
++  lib,
++  stdenv,
++  callPackage,
++  fetchFromGitHub,
++
++  useMinimalFeatures ? false,
++  useArmadillo ? (!useMinimalFeatures),
++  useArrow ? (!useMinimalFeatures),
++  useHDF ? (!useMinimalFeatures),
++  useJava ? (!useMinimalFeatures),
++  useLibAvif ? (!useMinimalFeatures),
++  useLibHEIF ? (!useMinimalFeatures),
++  useLibJXL ? (!useMinimalFeatures),
++  useMysql ? (!useMinimalFeatures),
++  useNetCDF ? (!useMinimalFeatures),
++  usePoppler ? (!useMinimalFeatures),
++  usePostgres ? (!useMinimalFeatures),
++  useTiledb ?
++    (!useMinimalFeatures) && !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64),
++
++  ant,
++  armadillo,
++  arrow-cpp,
++  bison,
++  brunsli,
++  c-blosc,
++  cfitsio,
++  cmake,
++  crunch,
++  cryptopp,
++  curl,
++  dav1d,
++  doxygen,
++  expat,
++  geos,
++  giflib,
++  graphviz,
++  gtest,
++  hdf4,
++  hdf5-cpp,
++  jdk,
++  json_c,
++  lerc,
++  libaom,
++  libavif,
++  libde265,
++  libdeflate,
++  libgeotiff,
++  libheif,
++  libhwy,
++  libiconv,
++  libjpeg,
++  libjxl,
++  libmysqlclient,
++  libpq,
++  libpng,
++  libspatialite,
++  libtiff,
++  libwebp,
++  libxml2,
++  lz4,
++  netcdf,
++  openexr,
++  openjpeg,
++  openssl,
++  pcre2,
++  pkg-config,
++  poppler,
++  proj,
++  python3,
++  qhull,
++  rav1e,
++  sqlite,
++  swig,
++  tiledb,
++  x265,
++  xercesc,
++  xz,
++  zlib,
++  zstd,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
 +  version = "3.10.3";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-PanWqieJU1opR8iAwGsAeAt5cPXNOkwT5E6D6xPNCWs=";
++
++  src = fetchFromGitHub {
++    owner = "OSGeo";
++    repo = "gdal";
 +    tag = "v${finalAttrs.version}";
 +    hash = "sha256-dILIEg5BXRbRcHEh6U1FfPgR/U3J0q4ypRMM6yakuwc=";
++  };
++
++  nativeBuildInputs =
++    [
++      bison
++      cmake
++      doxygen
++      graphviz
++      pkg-config
++      python3.pkgs.setuptools
++      python3.pkgs.wrapPython
++      swig
++    ]
++    ++ lib.optionals useJava [
++      ant
++      jdk
++    ];
++
++  cmakeFlags =
++    [
++      "-DGDAL_USE_INTERNAL_LIBS=OFF"
++      "-DGEOTIFF_INCLUDE_DIR=${lib.getDev libgeotiff}/include"
++      "-DGEOTIFF_LIBRARY_RELEASE=${lib.getLib libgeotiff}/lib/libgeotiff${stdenv.hostPlatform.extensions.sharedLibrary}"
++      "-DMYSQL_INCLUDE_DIR=${lib.getDev libmysqlclient}/include/mysql"
++      "-DMYSQL_LIBRARY=${lib.getLib libmysqlclient}/lib/${
++        lib.optionalString (libmysqlclient.pname != "mysql") "mysql/"
++      }libmysqlclient${stdenv.hostPlatform.extensions.sharedLibrary}"
++    ]
++    ++ lib.optionals finalAttrs.doInstallCheck [
++      "-DBUILD_TESTING=ON"
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
++      "-DCMAKE_SKIP_BUILD_RPATH=ON" # without, libgdal.so can't find libmariadb.so
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
++    ]
++    ++ lib.optionals (!useTiledb) [
++      "-DGDAL_USE_TILEDB=OFF"
++    ]
++    ++ lib.optionals (!useJava) [
++      # This is not strictly needed as the Java bindings wouldn't build anyway if
++      # ant/jdk were not available.
++      "-DBUILD_JAVA_BINDINGS=OFF"
++    ];
++
++  buildInputs =
++    let
++      tileDbDeps = lib.optionals useTiledb [ tiledb ];
++      libAvifDeps = lib.optionals useLibAvif [ libavif ];
++      libHeifDeps = lib.optionals useLibHEIF [
++        libheif
++        dav1d
++        libaom
++        libde265
++        rav1e
++        x265
++      ];
++      libJxlDeps = lib.optionals useLibJXL [
++        libjxl
++        libhwy
++      ];
++      mysqlDeps = lib.optionals useMysql [ libmysqlclient ];
++      postgresDeps = lib.optionals usePostgres [ libpq ];
++      popplerDeps = lib.optionals usePoppler [ poppler ];
++      arrowDeps = lib.optionals useArrow [ arrow-cpp ];
++      hdfDeps = lib.optionals useHDF [
++        hdf4
++        hdf5-cpp
++      ];
++      netCdfDeps = lib.optionals useNetCDF [ netcdf ];
++      armadilloDeps = lib.optionals useArmadillo [ armadillo ];
++
++      darwinDeps = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
++      nonDarwinDeps = lib.optionals (!stdenv.hostPlatform.isDarwin) (
++        [
++          # tests for formats enabled by these packages fail on macos
++          openexr
++          xercesc
++        ]
++        ++ arrowDeps
++      );
++    in
++    [
++      c-blosc
++      brunsli
++      cfitsio
++      crunch
++      curl
++      cryptopp
++      libdeflate
++      expat
++      libgeotiff
++      geos
++      giflib
++      libjpeg
++      json_c
++      lerc
++      xz
++      libxml2
++      lz4
++      openjpeg
++      openssl
++      pcre2
++      libpng
++      proj
++      qhull
++      libspatialite
++      sqlite
++      libtiff
++      gtest
++      libwebp
++      zlib
++      zstd
++      python3
++      python3.pkgs.numpy
++    ]
++    ++ tileDbDeps
++    ++ libAvifDeps
++    ++ libHeifDeps
++    ++ libJxlDeps
++    ++ mysqlDeps
++    ++ postgresDeps
++    ++ popplerDeps
++    ++ arrowDeps
++    ++ hdfDeps
++    ++ netCdfDeps
++    ++ armadilloDeps
++    ++ darwinDeps
++    ++ nonDarwinDeps;
++
++  pythonPath = [ python3.pkgs.numpy ];
++  postInstall =
++    ''
++      wrapPythonProgramsIn "$out/bin" "$out $pythonPath"
++    ''
++    + lib.optionalString useJava ''
++      cd $out/lib
++      ln -s ./jni/libgdalalljni${stdenv.hostPlatform.extensions.sharedLibrary}
++      cd -
++    '';
++
++  enableParallelBuilding = true;
++
++  doInstallCheck = true;
++  # preCheck rather than preInstallCheck because this is what pytestCheckHook
++  # calls (coming from the python world)
++  preCheck = ''
++    pushd autotest
++
++    export HOME=$(mktemp -d)
++    export PYTHONPATH="$out/${python3.sitePackages}:$PYTHONPATH"
++    export GDAL_DOWNLOAD_TEST_DATA=OFF
++    # allows to skip tests that fail because of file handle leak
++    # the issue was not investigated
++    # https://github.com/OSGeo/gdal/blob/v3.9.0/autotest/gdrivers/bag.py#L54
++    export CI=1
++  '';
++  nativeInstallCheckInputs = with python3.pkgs; [
++    pytestCheckHook
++    pytest-benchmark
++    pytest-env
++    filelock
++    lxml
++  ];
++  pytestFlagsArray = [
++    "--benchmark-disable"
++  ];
++  disabledTestPaths = [
++    # tests that attempt to make network requests
++    "gcore/vsis3.py"
++    "gdrivers/gdalhttp.py"
++    "gdrivers/wms.py"
++  ];
++  disabledTests =
++    [
++      # tests that attempt to make network requests
++      "test_jp2openjpeg_45"
++      # tests that require the full proj dataset which we don't package yet
++      # https://github.com/OSGeo/gdal/issues/5523
++      "test_transformer_dem_overrride_srs"
++      "test_osr_ct_options_area_of_interest"
++      # ZIP does not support timestamps before 1980
++      "test_sentinel2_zipped"
++      # tries to call unwrapped executable
++      "test_SetPROJAuxDbPaths"
++      # failing for unknown reason
++      # https://github.com/OSGeo/gdal/pull/10806#issuecomment-2362054085
++      "test_ogr_gmlas_billion_laugh"
++      # Flaky on hydra, collected in https://github.com/NixOS/nixpkgs/pull/327323.
++      "test_ogr_gmlas_huge_processing_time"
++      "test_ogr_gpkg_background_rtree_build"
++      "test_vsiaz_fake_write"
++      "test_vsioss_6"
++    ]
++    ++ lib.optionals (!stdenv.hostPlatform.isx86_64) [
++      # likely precision-related expecting x87 behaviour
++      "test_jp2openjpeg_22"
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      # flaky on macos
++      "test_rda_download_queue"
++    ]
++    ++ lib.optionals (lib.versionOlder proj.version "8") [
++      "test_ogr_parquet_write_crs_without_id_in_datum_ensemble_members"
++    ]
++    ++ lib.optionals (!usePoppler) [
++      "test_pdf_jpx_compression"
++    ];
++  postCheck = ''
++    popd # autotest
++  '';
++
++  passthru.tests = callPackage ./tests.nix { gdal = finalAttrs.finalPackage; };
++
++  __darwinAllowLocalNetworking = true;
++
++  meta = with lib; {
++    changelog = "https://github.com/OSGeo/gdal/blob/${finalAttrs.src.tag}/NEWS.md";
++    description = "Translator library for raster geospatial data formats";
++    homepage = "https://www.gdal.org/";
++    license = licenses.mit;
++    maintainers =
++      with maintainers;
++      teams.geospatial.members
++      ++ [
++        marcweber
++        dotlambda
++      ];
++    platforms = platforms.unix;
++  };
++})
+diff --git a/pkgs/by-name/gd/gdal/tests.nix b/pkgs/by-name/gd/gdal/tests.nix
+new file mode 100644
+index 000000000000..7b648fefa9e9
+--- /dev/null
++++ b/pkgs/by-name/gd/gdal/tests.nix
+@@ -0,0 +1,69 @@
++{
++  runCommand,
++  gdal,
++  jdk,
++  lib,
++  testers,
++}:
++
++let
++  inherit (gdal) pname version;
++
++in
++{
++  ogrinfo-version = testers.testVersion {
++    package = gdal;
++    command = "ogrinfo --version";
++  };
++
++  gdalinfo-version = testers.testVersion {
++    package = gdal;
++    command = "gdalinfo --version";
++  };
++
++  ogrinfo-format-geopackage = runCommand "${pname}-ogrinfo-format-geopackage" { } ''
++    ${lib.getExe' gdal "ogrinfo"} --formats \
++      | grep 'GPKG.*GeoPackage'
++    touch $out
++  '';
++
++  gdalinfo-format-geotiff = runCommand "${pname}-gdalinfo-format-geotiff" { } ''
++    ${lib.getExe' gdal "gdalinfo"} --formats \
++      | grep 'GTiff.*GeoTIFF'
++    touch $out
++  '';
++
++  vector-file = runCommand "${pname}-vector-file" { } ''
++    echo -e "Latitude,Longitude,Name\n48.1,0.25,'Test point'" > test.csv
++    ${lib.getExe' gdal "ogrinfo"} ./test.csv
++    touch $out
++  '';
++
++  raster-file = runCommand "${pname}-raster-file" { } ''
++    ${lib.getExe' gdal "gdal_create"} \
++      -a_srs "EPSG:4326" \
++      -of GTiff \
++      -ot UInt16 \
++      -a_nodata 255 \
++      -burn 0 \
++      -outsize 800 600 \
++      -co COMPRESS=LZW \
++      test.tif
++
++    ${lib.getExe' gdal "gdalinfo"} ./test.tif
++    touch $out
++  '';
++
++  java-bindings = runCommand "${pname}-java-bindings" { } ''
++    cat <<EOF > main.java
++    import org.gdal.gdal.gdal;
++    class Main {
++      public static void main(String[] args) {
++      gdal.AllRegister();
++      }
++    }
++    EOF
++    ${lib.getExe jdk} -Djava.library.path=${gdal}/lib/ -cp ${gdal}/share/java/gdal-${version}.jar main.java
++    touch $out
++  '';
++}
+diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
+deleted file mode 100644
+index c140cd76be7a..000000000000
+--- a/pkgs/development/libraries/gdal/default.nix
++++ /dev/null
+@@ -1,324 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  callPackage,
+-  fetchFromGitHub,
+-
+-  useMinimalFeatures ? false,
+-  useArmadillo ? (!useMinimalFeatures),
+-  useArrow ? (!useMinimalFeatures),
+-  useHDF ? (!useMinimalFeatures),
+-  useJava ? (!useMinimalFeatures),
+-  useLibAvif ? (!useMinimalFeatures),
+-  useLibHEIF ? (!useMinimalFeatures),
+-  useLibJXL ? (!useMinimalFeatures),
+-  useMysql ? (!useMinimalFeatures),
+-  useNetCDF ? (!useMinimalFeatures),
+-  usePoppler ? (!useMinimalFeatures),
+-  usePostgres ? (!useMinimalFeatures),
+-  useTiledb ?
+-    (!useMinimalFeatures) && !(stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64),
+-
+-  ant,
+-  armadillo,
+-  arrow-cpp,
+-  bison,
+-  brunsli,
+-  c-blosc,
+-  cfitsio,
+-  cmake,
+-  crunch,
+-  cryptopp,
+-  curl,
+-  dav1d,
+-  doxygen,
+-  expat,
+-  geos,
+-  giflib,
+-  graphviz,
+-  gtest,
+-  hdf4,
+-  hdf5-cpp,
+-  jdk,
+-  json_c,
+-  lerc,
+-  libaom,
+-  libavif,
+-  libde265,
+-  libdeflate,
+-  libgeotiff,
+-  libheif,
+-  libhwy,
+-  libiconv,
+-  libjpeg,
+-  libjxl,
+-  libmysqlclient,
+-  libpq,
+-  libpng,
+-  libspatialite,
+-  libtiff,
+-  libwebp,
+-  libxml2,
+-  lz4,
+-  netcdf,
+-  openexr,
+-  openjpeg,
+-  openssl,
+-  pcre2,
+-  pkg-config,
+-  poppler,
+-  proj,
+-  python3,
+-  qhull,
+-  rav1e,
+-  sqlite,
+-  swig,
+-  tiledb,
+-  x265,
+-  xercesc,
+-  xz,
+-  zlib,
+-  zstd,
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
+-  version = "3.10.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "OSGeo";
+-    repo = "gdal";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-dILIEg5BXRbRcHEh6U1FfPgR/U3J0q4ypRMM6yakuwc=";
+-  };
+-
+-  nativeBuildInputs =
+-    [
+-      bison
+-      cmake
+-      doxygen
+-      graphviz
+-      pkg-config
+-      python3.pkgs.setuptools
+-      python3.pkgs.wrapPython
+-      swig
+-    ]
+-    ++ lib.optionals useJava [
+-      ant
+-      jdk
+-    ];
+-
+-  cmakeFlags =
+-    [
+-      "-DGDAL_USE_INTERNAL_LIBS=OFF"
+-      "-DGEOTIFF_INCLUDE_DIR=${lib.getDev libgeotiff}/include"
+-      "-DGEOTIFF_LIBRARY_RELEASE=${lib.getLib libgeotiff}/lib/libgeotiff${stdenv.hostPlatform.extensions.sharedLibrary}"
+-      "-DMYSQL_INCLUDE_DIR=${lib.getDev libmysqlclient}/include/mysql"
+-      "-DMYSQL_LIBRARY=${lib.getLib libmysqlclient}/lib/${
+-        lib.optionalString (libmysqlclient.pname != "mysql") "mysql/"
+-      }libmysqlclient${stdenv.hostPlatform.extensions.sharedLibrary}"
+-    ]
+-    ++ lib.optionals finalAttrs.doInstallCheck [
+-      "-DBUILD_TESTING=ON"
+-    ]
+-    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [
+-      "-DCMAKE_SKIP_BUILD_RPATH=ON" # without, libgdal.so can't find libmariadb.so
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      "-DCMAKE_BUILD_WITH_INSTALL_NAME_DIR=ON"
+-    ]
+-    ++ lib.optionals (!useTiledb) [
+-      "-DGDAL_USE_TILEDB=OFF"
+-    ]
+-    ++ lib.optionals (!useJava) [
+-      # This is not strictly needed as the Java bindings wouldn't build anyway if
+-      # ant/jdk were not available.
+-      "-DBUILD_JAVA_BINDINGS=OFF"
+-    ];
+-
+-  buildInputs =
+-    let
+-      tileDbDeps = lib.optionals useTiledb [ tiledb ];
+-      libAvifDeps = lib.optionals useLibAvif [ libavif ];
+-      libHeifDeps = lib.optionals useLibHEIF [
+-        libheif
+-        dav1d
+-        libaom
+-        libde265
+-        rav1e
+-        x265
+-      ];
+-      libJxlDeps = lib.optionals useLibJXL [
+-        libjxl
+-        libhwy
+-      ];
+-      mysqlDeps = lib.optionals useMysql [ libmysqlclient ];
+-      postgresDeps = lib.optionals usePostgres [ libpq ];
+-      popplerDeps = lib.optionals usePoppler [ poppler ];
+-      arrowDeps = lib.optionals useArrow [ arrow-cpp ];
+-      hdfDeps = lib.optionals useHDF [
+-        hdf4
+-        hdf5-cpp
+-      ];
+-      netCdfDeps = lib.optionals useNetCDF [ netcdf ];
+-      armadilloDeps = lib.optionals useArmadillo [ armadillo ];
+-
+-      darwinDeps = lib.optionals stdenv.hostPlatform.isDarwin [ libiconv ];
+-      nonDarwinDeps = lib.optionals (!stdenv.hostPlatform.isDarwin) (
+-        [
+-          # tests for formats enabled by these packages fail on macos
+-          openexr
+-          xercesc
+-        ]
+-        ++ arrowDeps
+-      );
+-    in
+-    [
+-      c-blosc
+-      brunsli
+-      cfitsio
+-      crunch
+-      curl
+-      cryptopp
+-      libdeflate
+-      expat
+-      libgeotiff
+-      geos
+-      giflib
+-      libjpeg
+-      json_c
+-      lerc
+-      xz
+-      libxml2
+-      lz4
+-      openjpeg
+-      openssl
+-      pcre2
+-      libpng
+-      proj
+-      qhull
+-      libspatialite
+-      sqlite
+-      libtiff
+-      gtest
+-      libwebp
+-      zlib
+-      zstd
+-      python3
+-      python3.pkgs.numpy
+-    ]
+-    ++ tileDbDeps
+-    ++ libAvifDeps
+-    ++ libHeifDeps
+-    ++ libJxlDeps
+-    ++ mysqlDeps
+-    ++ postgresDeps
+-    ++ popplerDeps
+-    ++ arrowDeps
+-    ++ hdfDeps
+-    ++ netCdfDeps
+-    ++ armadilloDeps
+-    ++ darwinDeps
+-    ++ nonDarwinDeps;
+-
+-  pythonPath = [ python3.pkgs.numpy ];
+-  postInstall =
+-    ''
+-      wrapPythonProgramsIn "$out/bin" "$out $pythonPath"
+-    ''
+-    + lib.optionalString useJava ''
+-      cd $out/lib
+-      ln -s ./jni/libgdalalljni${stdenv.hostPlatform.extensions.sharedLibrary}
+-      cd -
+-    '';
+-
+-  enableParallelBuilding = true;
+-
+-  doInstallCheck = true;
+-  # preCheck rather than preInstallCheck because this is what pytestCheckHook
+-  # calls (coming from the python world)
+-  preCheck = ''
+-    pushd autotest
+-
+-    export HOME=$(mktemp -d)
+-    export PYTHONPATH="$out/${python3.sitePackages}:$PYTHONPATH"
+-    export GDAL_DOWNLOAD_TEST_DATA=OFF
+-    # allows to skip tests that fail because of file handle leak
+-    # the issue was not investigated
+-    # https://github.com/OSGeo/gdal/blob/v3.9.0/autotest/gdrivers/bag.py#L54
+-    export CI=1
+-  '';
+-  nativeInstallCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-    pytest-benchmark
+-    pytest-env
+-    filelock
+-    lxml
+-  ];
+-  pytestFlagsArray = [
+-    "--benchmark-disable"
+-  ];
+-  disabledTestPaths = [
+-    # tests that attempt to make network requests
+-    "gcore/vsis3.py"
+-    "gdrivers/gdalhttp.py"
+-    "gdrivers/wms.py"
+-  ];
+-  disabledTests =
+-    [
+-      # tests that attempt to make network requests
+-      "test_jp2openjpeg_45"
+-      # tests that require the full proj dataset which we don't package yet
+-      # https://github.com/OSGeo/gdal/issues/5523
+-      "test_transformer_dem_overrride_srs"
+-      "test_osr_ct_options_area_of_interest"
+-      # ZIP does not support timestamps before 1980
+-      "test_sentinel2_zipped"
+-      # tries to call unwrapped executable
+-      "test_SetPROJAuxDbPaths"
+-      # failing for unknown reason
+-      # https://github.com/OSGeo/gdal/pull/10806#issuecomment-2362054085
+-      "test_ogr_gmlas_billion_laugh"
+-      # Flaky on hydra, collected in https://github.com/NixOS/nixpkgs/pull/327323.
+-      "test_ogr_gmlas_huge_processing_time"
+-      "test_ogr_gpkg_background_rtree_build"
+-      "test_vsiaz_fake_write"
+-      "test_vsioss_6"
+-    ]
+-    ++ lib.optionals (!stdenv.hostPlatform.isx86_64) [
+-      # likely precision-related expecting x87 behaviour
+-      "test_jp2openjpeg_22"
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      # flaky on macos
+-      "test_rda_download_queue"
+-    ]
+-    ++ lib.optionals (lib.versionOlder proj.version "8") [
+-      "test_ogr_parquet_write_crs_without_id_in_datum_ensemble_members"
+-    ]
+-    ++ lib.optionals (!usePoppler) [
+-      "test_pdf_jpx_compression"
+-    ];
+-  postCheck = ''
+-    popd # autotest
+-  '';
+-
+-  passthru.tests = callPackage ./tests.nix { gdal = finalAttrs.finalPackage; };
+-
+-  __darwinAllowLocalNetworking = true;
+-
+-  meta = with lib; {
+-    changelog = "https://github.com/OSGeo/gdal/blob/${finalAttrs.src.tag}/NEWS.md";
+-    description = "Translator library for raster geospatial data formats";
+-    homepage = "https://www.gdal.org/";
+-    license = licenses.mit;
+-    maintainers =
+-      with maintainers;
+-      teams.geospatial.members
+-      ++ [
+-        marcweber
+-        dotlambda
+-      ];
+-    platforms = platforms.unix;
+-  };
+-})
+diff --git a/pkgs/development/libraries/gdal/tests.nix b/pkgs/development/libraries/gdal/tests.nix
+deleted file mode 100644
+index 7b648fefa9e9..000000000000
+--- a/pkgs/development/libraries/gdal/tests.nix
++++ /dev/null
+@@ -1,69 +0,0 @@
+-{
+-  runCommand,
+-  gdal,
+-  jdk,
+-  lib,
+-  testers,
+-}:
+-
+-let
+-  inherit (gdal) pname version;
+-
+-in
+-{
+-  ogrinfo-version = testers.testVersion {
+-    package = gdal;
+-    command = "ogrinfo --version";
+-  };
+-
+-  gdalinfo-version = testers.testVersion {
+-    package = gdal;
+-    command = "gdalinfo --version";
+-  };
+-
+-  ogrinfo-format-geopackage = runCommand "${pname}-ogrinfo-format-geopackage" { } ''
+-    ${lib.getExe' gdal "ogrinfo"} --formats \
+-      | grep 'GPKG.*GeoPackage'
+-    touch $out
+-  '';
+-
+-  gdalinfo-format-geotiff = runCommand "${pname}-gdalinfo-format-geotiff" { } ''
+-    ${lib.getExe' gdal "gdalinfo"} --formats \
+-      | grep 'GTiff.*GeoTIFF'
+-    touch $out
+-  '';
+-
+-  vector-file = runCommand "${pname}-vector-file" { } ''
+-    echo -e "Latitude,Longitude,Name\n48.1,0.25,'Test point'" > test.csv
+-    ${lib.getExe' gdal "ogrinfo"} ./test.csv
+-    touch $out
+-  '';
+-
+-  raster-file = runCommand "${pname}-raster-file" { } ''
+-    ${lib.getExe' gdal "gdal_create"} \
+-      -a_srs "EPSG:4326" \
+-      -of GTiff \
+-      -ot UInt16 \
+-      -a_nodata 255 \
+-      -burn 0 \
+-      -outsize 800 600 \
+-      -co COMPRESS=LZW \
+-      test.tif
+-
+-    ${lib.getExe' gdal "gdalinfo"} ./test.tif
+-    touch $out
+-  '';
+-
+-  java-bindings = runCommand "${pname}-java-bindings" { } ''
+-    cat <<EOF > main.java
+-    import org.gdal.gdal.gdal;
+-    class Main {
+-      public static void main(String[] args) {
+-      gdal.AllRegister();
+-      }
+-    }
+-    EOF
+-    ${lib.getExe jdk} -Djava.library.path=${gdal}/lib/ -cp ${gdal}/share/java/gdal-${version}.jar main.java
+-    touch $out
+-  '';
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 85278cf90f59..4d09246f5ffd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9403,9 +9403,7 @@ with pkgs;
+ 
+   gettext = callPackage ../development/libraries/gettext { };
+ 
+-  gdal = callPackage ../development/libraries/gdal { };
+-
+-  gdalMinimal = callPackage ../development/libraries/gdal {
++  gdalMinimal = gdal.override {
+     useMinimalFeatures = true;
    };
  
--  patches = [
--    # Fix tests for GEOS 3.13.1
--    (fetchpatch {
--      url = "https://github.com/OSGeo/gdal/commit/e873236abfb7885d0b987934041c6b61f6aea5d0.patch";
--      hash = "sha256-iThP8Dfu6k6uhb+jB5Vs5P10UVeY6rLotdDAgX1v6vE=";
--    })
--
--    # Fix tests for PROJ 9.6.0
--    (fetchpatch {
--      url = "https://github.com/OSGeo/gdal/commit/49ef64108b6875e5b90a4fb6cadd089e84fe53c1.patch";
--      hash = "sha256-+HQvE5zxwCU03qRRjtzN9t7QgFfgRu4YZNZ9VRfKYEw=";
--    })
--  ];
--
-   nativeBuildInputs =
-     [
-       bison
-@@ -323,7 +308,7 @@ stdenv.mkDerivation (finalAttrs: {
-   __darwinAllowLocalNetworking = true;
- 
-   meta = with lib; {
--    changelog = "https://github.com/OSGeo/gdal/blob/v${finalAttrs.version}/NEWS.md";
-+    changelog = "https://github.com/OSGeo/gdal/blob/${finalAttrs.src.tag}/NEWS.md";
-     description = "Translator library for raster geospatial data formats";
-     homepage = "https://www.gdal.org/";
-     license = licenses.mit;

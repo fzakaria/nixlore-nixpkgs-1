@@ -1,48 +1,142 @@
-From: "erichelgeson" <erichelgeson@users.noreply.github.com>
+From: "Eric Helgeson" <erichelgeson@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] netatalk: 4.2.0 -> 4.2.3
-Date: Tue, 15 Apr 2025 02:23:18 +0000
-Message-ID: <398742@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] netatalk: 4.2.0 -> 4.2.3
+Date: Tue, 15 Apr 2025 02:23:19 +0000
+Message-ID: <398742.patch.82c87ea0c7a1@nixpkgs.nixlore.dev>
+In-Reply-To: <398742@nixpkgs.nixlore.dev>
+References: <398742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398742/commits/82c87ea0c7a1d707394de8ad81d3ef72025ff62a
 X-GitHub-Login: erichelgeson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update to 4.2.3 with build patches from upstream to remove our patches.
-https://github.com/Netatalk/netatalk/releases/tag/netatalk-4-2-3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0000-no-install-under-usr-cupsd.patch     | 29 -------------------
+ .../0001-no-install-under-var-CNID.patch      | 13 ---------
+ pkgs/by-name/ne/netatalk/package.nix          | 25 ++++++----------
+ 3 files changed, 9 insertions(+), 58 deletions(-)
+ delete mode 100644 pkgs/by-name/ne/netatalk/0000-no-install-under-usr-cupsd.patch
+ delete mode 100644 pkgs/by-name/ne/netatalk/0001-no-install-under-var-CNID.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398742
-base-commit: 809637ecf66a34cd7dbfe7611838067e2e8321fa
+diff --git a/pkgs/by-name/ne/netatalk/0000-no-install-under-usr-cupsd.patch b/pkgs/by-name/ne/netatalk/0000-no-install-under-usr-cupsd.patch
+deleted file mode 100644
+index aa816565c03e..000000000000
+--- a/pkgs/by-name/ne/netatalk/0000-no-install-under-usr-cupsd.patch
++++ /dev/null
+@@ -1,29 +0,0 @@
+-diff --git a/config/meson.build b/config/meson.build
+-index 4d750dba..f6bd6e6e 100644
+---- a/config/meson.build
+-+++ b/config/meson.build
+-@@ -55,15 +55,15 @@ elif host_os in ['linux']
+-     cups_libdir = '/usr/lib'
+- endif
+- 
+--if have_appletalk and have_cups and cups_libdir != ''
+--    configure_file(
+--        input: 'pap.in',
+--        output: 'pap',
+--        configuration: cdata,
+--        install: true,
+--        install_dir: cups_libdir / 'cups/backend',
+--    )
+--endif
+-+#if have_appletalk and have_cups and cups_libdir != ''
+-+#    configure_file(
+-+#        input: 'pap.in',
+-+#        output: 'pap',
+-+#        configuration: cdata,
+-+#        install: true,
+-+#        install_dir: cups_libdir / 'cups/backend',
+-+#    )
+-+#endif
+- 
+- foreach file : static_conf_files
+-     if (
+diff --git a/pkgs/by-name/ne/netatalk/0001-no-install-under-var-CNID.patch b/pkgs/by-name/ne/netatalk/0001-no-install-under-var-CNID.patch
+deleted file mode 100644
+index 740756d89ad6..000000000000
+--- a/pkgs/by-name/ne/netatalk/0001-no-install-under-var-CNID.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-diff --git a/config/meson.build b/config/meson.build
+-index 4d750dba..111389e7 100644
+---- a/config/meson.build
+-+++ b/config/meson.build
+-@@ -89,7 +89,7 @@ if (
+-     )
+- endif
+- 
+--install_data('README', install_dir: localstatedir / 'netatalk/CNID')
+-+# install_data('README', install_dir: localstatedir / 'netatalk/CNID')
+- 
+- if have_pam
+-     subdir('pam')
+diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
+index 0558aa9649af..83de57d738fb 100644
+--- a/pkgs/by-name/ne/netatalk/package.nix
++++ b/pkgs/by-name/ne/netatalk/package.nix
+@@ -22,25 +22,19 @@
+   openldap,
+   glib,
+   dbus,
+-  docbook-xsl-nons,
+-  cmark-gfm,
+   iniparser,
++  pandoc,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "netatalk";
+-  version = "4.2.0";
++  version = "4.2.3";
+ 
+   src = fetchurl {
+     url = "mirror://sourceforge/netatalk/netatalk/netatalk-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-doqRAU4pjcHRTvKOvjMN2tSZKOPDTzBzU7i90xf1ClI=";
++    hash = "sha256-EKPDpMEazsZX35wzxppiaeMZ26dZxeHfpB7lo/G4DEM=";
+   };
+ 
+-  patches = [
+-    ./0000-no-install-under-usr-cupsd.patch
+-    ./0001-no-install-under-var-CNID.patch
+-  ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     meson
+@@ -64,9 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
+     glib
+     perl
+     dbus
+-    docbook-xsl-nons
+-    cmark-gfm
+     iniparser
++    pandoc
+   ];
+ 
+   mesonFlags = [
+@@ -79,16 +72,16 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Dwith-lockfile-path=/run/lock/"
+     "-Dwith-cracklib=true"
+     "-Dwith-cracklib-path=${cracklib.out}"
+-    "-Dwith-docbook-path=${docbook-xsl-nons.out}/share/xml/docbook-xsl-nons/"
++    "-Dwith-statedir-creation=false"
+   ];
+ 
+   enableParallelBuilding = true;
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Apple Filing Protocol Server";
+     homepage = "https://netatalk.io/";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ jcumming ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ jcumming ];
+   };
+ })

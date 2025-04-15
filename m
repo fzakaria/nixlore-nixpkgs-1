@@ -1,17 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] goldboot: init at 0.0.10
-Date: Tue, 15 Apr 2025 15:10:52 +0000
-Message-ID: <387127.r2768812012@nixpkgs.nixlore.dev>
-In-Reply-To: <387127@nixpkgs.nixlore.dev>
-References: <387127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cups-pdf: misc improvements in package, module, vmtest
+Date: Tue, 15 Apr 2025 16:01:41 +0000
+Message-ID: <387364.c2806614114@nixpkgs.nixlore.dev>
+In-Reply-To: <387364@nixpkgs.nixlore.dev>
+References: <387364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387127#pullrequestreview-2768812012
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387364#issuecomment-2806614114
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5390

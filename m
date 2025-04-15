@@ -1,29 +1,44 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sooperlooper: unbreak, moderinize
-Date: Tue, 15 Apr 2025 19:48:26 +0000
-Message-ID: <398722.rc2045353519@nixpkgs.nixlore.dev>
-In-Reply-To: <398722.patch.26886efec9bb@nixpkgs.nixlore.dev>
-References: <398722@nixpkgs.nixlore.dev> <398722.patch.26886efec9bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chromium: fix SIGKILL when trying to screenshare with PipeWire 1.4
+Date: Tue, 15 Apr 2025 19:48:27 +0000
+Message-ID: <398963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398722#discussion_r2045353519
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398963
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sooperlooper/package.nix b/pkgs/by-name/so/sooperlooper/package.nix
-> @@ -67,9 +67,12 @@ stdenv.mkDerivation rec {
->      fftw
->    ];
->  
-> +  # see https://bugs.gentoo.org/925275
-> +  env.NIX_CFLAGS_COMPILE = "-fpermissive";
+Fixes #390975.
 
-`NIX_CFLAGS_COMPILE` is not recommended to use (#79303). It breaks build system assumptions, and can break some tools. 
+See <https://chromium-review.googlesource.com/c/chromium/src/+/6421030>.
 
-Looks like this is an autoconf thing so should just need this. 
-> Autoconf: By setting environment variables like CFLAGS before the ./configure invocation (e.g. by writing CFLAGS = "..."; into mkDerivation)
-```suggestion
-  CFLAGS = "-fpermissive";
-```
+Electron is not affected by this because it is built with use_cfi=false.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398963
+base-commit: 2a7067f357dc1726b73276c9861cb4f2b0e2cec4

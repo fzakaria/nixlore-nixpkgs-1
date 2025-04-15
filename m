@@ -1,112 +1,47 @@
-From: "NovaViper" <NovaViper@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: digikam
-Date: Tue, 15 Apr 2025 14:47:22 +0000
-Message-ID: <398882@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] portunus: 2.1.1 -> 2.1.2
+Date: Tue, 15 Apr 2025 14:48:03 +0000
+Message-ID: <398883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398882
-X-GitHub-Login: NovaViper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398883
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Diff: https://github.com/majewsky/portunus/compare/v2.1.1...v2.1.2
 
-- Unstable (25.05)
+## Things done
 
-### Steps to reproduce
-
-1. Update nixpkgs-unstable-small from d9d5f4b7972df076fe146bf1eb946f6e9df87231' (2025-03-31) ti 41bb44a543ea4c38b2bb5421c42e53437a4f1dc2' (2025-04-15)
-3. Build digikam
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/294729353
-
-### Relevant log output
-
-```console
-error: builder for '/nix/store/q6srfqri59g1lxy74i6x5mds5y3nxfgs-digikam-8.5.0.drv' failed with exit code 1;
-       last 25 log lines:
-       > [450/3523] Building CXX object core/libs/widgets/CMakeFiles/core_digikamwidgets_obj.dir/text/donlinetranslator_bing.cpp.o
-       > In file included from /nix/store/nwyiczjdw4yrw5hdy1a52m29swxq9wg6-ki18n-6.13.0-dev/include/KF6/KI18n/klocalizedstring.h:21,
-       >                  from /build/source/core/libs/widgets/text/donlinetranslator_p.h:30,
-       >                  from /build/source/core/libs/widgets/text/donlinetranslator_bing.cpp:16:
-       > /nix/store/nwyiczjdw4yrw5hdy1a52m29swxq9wg6-ki18n-6.13.0-dev/include/KF6/KI18n/klocalizedcontext.h:43:20: warning: attribute ignored in declaration of 'class KLocalizedContext' [-Wattributes]
-       >    43 | class KI18N_EXPORT KLocalizedContext : public QObject
-       >       |                    ^~~~~~~~~~~~~~~~~
-       > /nix/store/nwyiczjdw4yrw5hdy1a52m29swxq9wg6-ki18n-6.13.0-dev/include/KF6/KI18n/klocalizedcontext.h:43:20: note: attribute for 'class KLocalizedContext' must follow the 'class' keyword
-       > [451/3523] Building CXX object core/libs/widgets/CMakeFiles/core_digikamwidgets_obj.dir/text/donlinetranslator_p.cpp.o
-       > In file included from /nix/store/nwyiczjdw4yrw5hdy1a52m29swxq9wg6-ki18n-6.13.0-dev/include/KF6/KI18n/klocalizedstring.h:21,
-       >                  from /build/source/core/libs/widgets/text/donlinetranslator_p.h:30,
-       >                  from /build/source/core/libs/widgets/text/donlinetranslator_p.cpp:16:
-       > /nix/store/nwyiczjdw4yrw5hdy1a52m29swxq9wg6-ki18n-6.13.0-dev/include/KF6/KI18n/klocalizedcontext.h:43:20: warning: attribute ignored in declaration of 'class KLocalizedContext' [-Wattributes]
-       >    43 | class KI18N_EXPORT KLocalizedContext : public QObject
-       >       |                    ^~~~~~~~~~~~~~~~~
-       > /nix/store/nwyiczjdw4yrw5hdy1a52m29swxq9wg6-ki18n-6.13.0-dev/include/KF6/KI18n/klocalizedcontext.h:43:20: note: attribute for 'class KLocalizedContext' must follow the 'class' keyword
-       > [452/3523] Building CXX object core/libs/widgets/CMakeFiles/core_digikamwidgets_obj.dir/text/donlinetranslator_properties.cpp.o
-       > In file included from /nix/store/nwyiczjdw4yrw5hdy1a52m29swxq9wg6-ki18n-6.13.0-dev/include/KF6/KI18n/klocalizedstring.h:21,
-       >                  from /build/source/core/libs/widgets/text/donlinetranslator_p.h:30,
-       >                  from /build/source/core/libs/widgets/text/donlinetranslator_properties.cpp:16:
-       > /nix/store/nwyiczjdw4yrw5hdy1a52m29swxq9wg6-ki18n-6.13.0-dev/include/KF6/KI18n/klocalizedcontext.h:43:20: warning: attribute ignored in declaration of 'class KLocalizedContext' [-Wattributes]
-       >    43 | class KI18N_EXPORT KLocalizedContext : public QObject
-       >       |                    ^~~~~~~~~~~~~~~~~
-       > /nix/store/nwyiczjdw4yrw5hdy1a52m29swxq9wg6-ki18n-6.13.0-dev/include/KF6/KI18n/klocalizedcontext.h:43:20: note: attribute for 'class KLocalizedContext' must follow the 'class' keyword
-       > ninja: build stopped: subcommand failed.
-       For full logs, run:
-         nix log /nix/store/q6srfqri59g1lxy74i6x5mds5y3nxfgs-digikam-8.5.0.drv
-error: 1 dependencies of derivation '/nix/store/vh4pabvccnfvsm5jfvi03h4vhkkkbqw4-digikam-8.5.0-fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/gkbkn48yhjx2817qvj8fq84nwznbzlh6-home-manager-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/lxms4w3sfh81l0hfylqdwclx88b021kn-man-paths.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/vswx827z9fwz0v6s9fixz6h71dkiv043-hm_fontconfigconf.d10hmfonts.conf.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/llbpad857hnyh3drwpz1dbn2cpb38izz-man-cache.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/2jmyb48jcavb73ldry4xx79qh069v7lf-novaviper-fish-completions.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/3p31na7k7yzwkv6i9dpr3g0h38gn74bf-user-environment.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/4y21wnsnb4lnbmqcvh1dmnd6jfry6wyd-hm_.manpath.drv' failed to build
-error: 3 dependencies of derivation '/nix/store/jxpcq5y8cak6iwf4y40f36yanl7v3clk-home-manager-files.drv' failed to build
-error: 2 dependencies of derivation '/nix/store/wmm2z9dj7jpcnmpv776a6h1zy53abn4c-home-manager-generation.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/cv3r3r1cx9f3yp8bd8jfifw1znxqyrv4-unit-home-manager-novaviper.service.drv' failed to build
-```
-
-### Additional context
-
-I have `nixpkgs.cudaSupport` enabled for my flake
-
-### System metadata
-
-❯ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.21, NixOS, 25.05 (Warbler), 25.05.20250406.da98c5d`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.26.3`
- - nixpkgs: `/nix/store/dda1fgi0jrqh3aj4rhbmmf6svimk5ybc-source`
-
-### Notify maintainers
-
-
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/398882
+GitHub: https://github.com/NixOS/nixpkgs/pull/398883
+base-commit: 1052d81a4ae020f3c576d91d7e3ff04706969606

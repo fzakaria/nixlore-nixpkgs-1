@@ -1,44 +1,44 @@
 From: "Pierre Roux" <pierre.roux@onera.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] coqPackages.ssprove: 0.2.3 -> 0.2.4
-Date: Tue, 15 Apr 2025 12:33:41 +0000
-Message-ID: <398851.patch.2ddc04df7e9d@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] coqPackages.reglang: 1.2.1 -> 1.2.2
+Date: Tue, 15 Apr 2025 12:33:42 +0000
+Message-ID: <398851.patch.02e39df3238a@nixpkgs.nixlore.dev>
 In-Reply-To: <398851@nixpkgs.nixlore.dev>
 References: <398851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398851/commits/2ddc04df7e9dc20572bbe3356c9d7ad9a42858d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398851/commits/02e39df3238a534b40efea880d1c39cda4272df3
 X-GitHub-Login: proux01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/coq-modules/ssprove/default.nix | 8 ++++++++
+ pkgs/development/coq-modules/reglang/default.nix | 8 ++++++++
  1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/coq-modules/ssprove/default.nix b/pkgs/development/coq-modules/ssprove/default.nix
-index 6212990e8cc4..b1a26558a0bd 100644
---- a/pkgs/development/coq-modules/ssprove/default.nix
-+++ b/pkgs/development/coq-modules/ssprove/default.nix
-@@ -22,6 +22,13 @@
-     lib.switch
-       [ coq.coq-version mathcomp-boot.version ]
-       [
-+        {
-+          cases = [
-+            (range "8.18" "9.0")
-+            (range "2.3.0" "2.4.0")
-+          ];
-+          out = "0.2.4";
-+        }
-         {
-           cases = [
-             (range "8.18" "8.20")
-@@ -55,6 +62,7 @@
+diff --git a/pkgs/development/coq-modules/reglang/default.nix b/pkgs/development/coq-modules/reglang/default.nix
+index cb1a070d488c..cb00b6f48991 100644
+--- a/pkgs/development/coq-modules/reglang/default.nix
++++ b/pkgs/development/coq-modules/reglang/default.nix
+@@ -12,6 +12,7 @@ mkCoqDerivation {
  
    releaseRev = v: "v${v}";
  
-+  release."0.2.4".sha256 = "sha256-uglr47aDgSkKi2JyVyN+2BrokZISZUAE8OUylGjy7ds=";
-   release."0.2.3".sha256 = "sha256-Y3dmNIF36IuIgrVILteofOv8e5awKfq93S4YN7enswI=";
-   release."0.2.2".sha256 = "sha256-tBF8equJd6hKZojpe+v9h6Tg9xEnMTVFgOYK7ZnMfxk=";
-   release."0.2.1".sha256 = "sha256-X00q5QFxdcGWeNqOV/PLTOqQyyfqFEinbGUTO7q8bC4=";
++  release."1.2.2".sha256 = "sha256-js1JaLSpYbxfiAfh8XvGsnJpx5DV13heouUm3oeBfNg=";
+   release."1.2.1".sha256 = "sha256-giCRK8wzpVVzXAkFAieQDWqSsP7upSJSUUHkwG4QqO4=";
+   release."1.2.0".sha256 = "sha256-gSqQ7D2HLwM4oYopTWkMFYfYXxsH/7VxI3AyrLwNf3o=";
+   release."1.1.3".sha256 = "sha256-kaselYm8K0JBsTlcI6K24m8qpv8CZ9+VNDJrOtFaExg=";
+@@ -23,6 +24,13 @@ mkCoqDerivation {
+     lib.switch
+       [ coq.coq-version mathcomp.version ]
+       [
++        {
++          cases = [
++            (range "8.16" "9.0")
++            (range "2.0.0" "2.4.0")
++          ];
++          out = "1.2.2";
++        }
+         {
+           cases = [
+             (range "8.16" "9.0")

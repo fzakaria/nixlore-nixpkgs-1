@@ -1,50 +1,45 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.woberg.godot-dotnet-tools: init 0.5.1
-Date: Tue, 15 Apr 2025 12:14:26 +0000
-Message-ID: <398847.patch.0c115ba27334@nixpkgs.nixlore.dev>
-In-Reply-To: <398847@nixpkgs.nixlore.dev>
-References: <398847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] nixos/firewalld: init
+Date: Tue, 15 Apr 2025 12:14:55 +0000
+Message-ID: <398587.rc2044388917@nixpkgs.nixlore.dev>
+In-Reply-To: <398587.patch.87882c1e3eb9@nixpkgs.nixlore.dev>
+References: <398587@nixpkgs.nixlore.dev> <398587.patch.87882c1e3eb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398847/commits/0c115ba27334c15e3eb37da082f90be228799fe3
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2044388917
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://marketplace.visualstudio.com/items?itemName=woberg.godot-dotnet-tools
+> diff --git a/nixos/modules/services/networking/firewall-iptables.nix b/nixos/modules/services/networking/firewall-iptables.nix
+> @@ -322,50 +322,54 @@ in
+> [...]
+> -  config = lib.mkIf (cfg.enable && config.networking.nftables.enable == false) {
+> -
+> -    assertions = [
+> -      # This is approximately "checkReversePath -> kernelHasRPFilter",
+> -      # but the checkReversePath option can include non-boolean
+> -      # values.
+> +  config =
+> +    lib.mkIf (cfg.enable && config.networking.nftables.enable == false && cfg.firewalld.enable == false)
 
-https://github.com/williamoberg/godot-dotnet-tools
-(cherry picked from commit b0fb4e160b5fe9a53a238805e0763604a50ada7f)
----
- .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+I still feel like "backend" would be better:
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 0885a134c6af..b3efaee028c4 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -5394,6 +5394,23 @@ let
-         };
-       };
- 
-+      woberg.godot-dotnet-tools = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          publisher = "woberg";
-+          name = "godot-dotnet-tools";
-+          version = "0.5.1";
-+          hash = "sha256-qZdQiW1RvzUR5+5QlVdMPBY82IOPUPs3GNOl6bOhnWM=";
-+        };
-+        meta = {
-+          description = "VSCode extension for Godot 4 Mono supporting C# language";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=woberg.godot-dotnet-tools";
-+          homepage = "https://github.com/williamoberg/godot-dotnet-tools";
-+          license = lib.licenses.mit;
-+          # For instructions on configuring this extension see:
-+          # https://wiki.nixos.org/wiki/Godot-Mono
-+        };
-+      };
-+
-       xadillax.viml = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "viml";
+```nix
+{
+  options.networking.firewall = {
+    backend = lib.mkOption {
+      type = lib.types.enum [ "iptables" "nftables" "firewalld" ];
+      default = if services.firewalld.enable then "firewalld" else if networking.nftables.enable then nftables else "iptables";
+      defaultText = ''
+        # formatted default above with line break
+      '';
+    };
+  };
+}
+```
+
+(which doesn't change the current behavior)
+
+This clearly indicates that we are not allowed to use two backends at the same time, and avoids jumping around three conditions.

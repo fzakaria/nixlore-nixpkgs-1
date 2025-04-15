@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.oelint-parser: 7.0.0 -> 8.1.0
-Date: Tue, 15 Apr 2025 10:50:28 +0000
-Message-ID: <398833.patch.f025e8ac49c7@nixpkgs.nixlore.dev>
-In-Reply-To: <398833@nixpkgs.nixlore.dev>
-References: <398833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dprint-plugins: getPluginList helper
+Date: Tue, 15 Apr 2025 10:50:56 +0000
+Message-ID: <398815.rc2044245005@nixpkgs.nixlore.dev>
+In-Reply-To: <398815.patch.0ae2e31243ce@nixpkgs.nixlore.dev>
+References: <398815@nixpkgs.nixlore.dev> <398815.patch.0ae2e31243ce@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398833/commits/f025e8ac49c72b6fbebb57b70f12e5a8f7c95d36
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2044245005
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/oelint-parser/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/dp/dprint/plugins/default.nix b/pkgs/by-name/dp/dprint/plugins/default.nix
+> @@ -12,28 +16,26 @@ let
+> [...]
+> -      inherit
+> -        hash
+> -        url
+> -        pname
+> -        version
+> -        ;
+> -      name = "${pname}-${version}.wasm";
+> +    stdenv.mkDerivation (finalAttrs: {
 
-diff --git a/pkgs/development/python-modules/oelint-parser/default.nix b/pkgs/development/python-modules/oelint-parser/default.nix
-index 1b9528b97271..dfb6d52efc9a 100644
---- a/pkgs/development/python-modules/oelint-parser/default.nix
-+++ b/pkgs/development/python-modules/oelint-parser/default.nix
-@@ -14,14 +14,14 @@
- 
- buildPythonPackage rec {
-   pname = "oelint-parser";
--  version = "7.0.0";
-+  version = "8.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "priv-kweihmann";
-     repo = "oelint-parser";
-     tag = version;
--    hash = "sha256-NTMAgAN/YJu8vdk1AV4Ji962MIq4Wf5w+0yryz9cLh4=";
-+    hash = "sha256-UGRc3pTgWjxqJAjkzL2U3RLPhpM8+KzLowzY/pLdUR0=";
-   };
- 
-   pythonRelaxDeps = [ "regex" ];
+👍 for translating to mkDerivation, keeping the file extensions, and decoupling pname.
+
+- It makes simple to add checkPhase when addressing issues like https://github.com/NixOS/nixpkgs/pull/370188
+- Dprint plugins can provide json schema for configurations, using mkDerivation might include these files in future.

@@ -1,56 +1,26 @@
-From: "alemonmk" <alemonmk@users.noreply.github.com>
+From: "karolchmist" <karolchmist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_Request:_oxidized_0.30.1=E2=86=92_0.33.0?=
-Date: Tue, 15 Apr 2025 13:45:04 +0000
-Message-ID: <398869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] devilutionx: add libtiff and libwebp as dependencies
+Date: Tue, 15 Apr 2025 13:45:35 +0000
+Message-ID: <398730.c2805113797@nixpkgs.nixlore.dev>
+In-Reply-To: <398730@nixpkgs.nixlore.dev>
+References: <398730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398869
-X-GitHub-Login: alemonmk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398730#issuecomment-2805113797
+X-GitHub-Login: karolchmist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+## `nixpkgs-review` result
 
-- Stable (24.11)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-### Package name
-
-oxidized
-
-### Upstream version
-
-0.33.0
-
-### Nixpkgs version
-
-0.30.1
-
-### Changelog
-
-https://github.com/ytti/oxidized/blob/master/CHANGELOG.md#0330---2025-03-26
-
-### Notify maintainers
-
-@nicknovitski @n0emis @vidister @johannwagner @yuyuyureka 
+Command: `nixpkgs-review pr 398730`
 
 ---
+### `x86_64-linux`
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+  :white_check_mark: 1 package built:
 
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
-- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/398869
+- devilutionx

@@ -1,92 +1,82 @@
 From: "rowan amber-jones" <roarch@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/17] fix
-Date: Tue, 15 Apr 2025 13:49:34 +0000
-Message-ID: <398871.patch.5f892610771a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/17] finally works!
+Date: Tue, 15 Apr 2025 13:49:35 +0000
+Message-ID: <398871.patch.5f03c4a21296@nixpkgs.nixlore.dev>
 In-Reply-To: <398871@nixpkgs.nixlore.dev>
 References: <398871@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398871/commits/5f892610771a414206df82ade36337b3df0e08fe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398871/commits/5f03c4a2129639b64b366f3f380b9d3f7e178108
 X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/restic.nix | 38 +++++++++++++++---------
- 1 file changed, 24 insertions(+), 14 deletions(-)
+ nixos/modules/services/backup/restic.nix | 38 ++++++++++--------------
+ 1 file changed, 15 insertions(+), 23 deletions(-)
 
 diff --git a/nixos/modules/services/backup/restic.nix b/nixos/modules/services/backup/restic.nix
-index c81e9d43b951..3a23b81f0d92 100644
+index 3a23b81f0d92..87d5f753937c 100644
 --- a/nixos/modules/services/backup/restic.nix
 +++ b/nixos/modules/services/backup/restic.nix
-@@ -349,19 +349,19 @@ in {
-         assertion =
-           lib.all (
-             backup:
--            with backup;
--              lib.count [
--                (path
--                  != null
--                  || path != []
--                  || extraBackupArgs != null
--                  || extraBackupArgs != [])
--                (command != [])
--              ]
--              <= 1
-+              with backup;
-+                lib.count [
-+                  (path
-+                    != null
-+                    || path != []
-+                    || dynamicFilesFrom != null
-+                    || dynamicFilesFrom != [])
-+                  (command != [])
-+                ]
-+                <= 1
-           )
+@@ -346,22 +346,13 @@ in {
+         message = "services.restic.backups.<name>: exactly one of repository or repositoryFile should be set";
+       }
+       {
+-        assertion =
+-          lib.all (
+-            backup:
+-              with backup;
+-                lib.count [
+-                  (path
+-                    != null
+-                    || path != []
+-                    || dynamicFilesFrom != null
+-                    || dynamicFilesFrom != [])
+-                  (command != [])
+-                ]
+-                <= 1
+-          )
++        assertion = let
++          fileBackup = b: (b.paths != null && b.paths != []) || (b.dynamicFilesFrom != null && b.dynamicFilesFrom != []);
++          commandBackup = b: (b.command != []);
++        in
++          !lib.any (backup: (fileBackup backup && commandBackup backup))
            (lib.attrValues backups);
--        message = "services.restic.backups.<name>: command is mutually exclusive with path and  or repositoryFile should be set";
-+        message = "services.restic.backups.<name>: command is mutually exclusive with path and dynamicFilesFrom";
+-        message = "services.restic.backups.<name>: command is mutually exclusive with path and dynamicFilesFrom";
++        message = "services.restic.backups.<name>: command is mutually exclusive with paths and dynamicFilesFrom";
        }
      ];
      systemd.services =
-@@ -379,13 +379,14 @@ in {
-             "--what='sleep'"
-             "--why=${lib.escapeShellArg "Scheduled backup ${name}"} "
-           ];
--          resticCmd = "${lib.optionalString backup.inhibitsSleep inhibitCmd}${lib.getExe backup.package}${extraOptions}${stdinFromCommand}";
-+          resticCmd = "${lib.optionalString backup.inhibitsSleep inhibitCmd}${lib.getExe backup.package}${extraOptions}";
-           excludeFlags = lib.optional (
-             backup.exclude != []
-           ) "--exclude-file=${pkgs.writeText "exclude-patterns" (lib.concatStringsSep "\n" backup.exclude)}";
-           filesFromTmpFile = "/run/restic-backups-${name}/includes";
-           fileBackup = (backup.dynamicFilesFrom != null) || (backup.paths != null && backup.paths != []);
--          doBackup = fileBackup || backup.command != [];
-+          commandBackup = backup.command != [];
-+          doBackup = fileBackup || commandBackup;
-           pruneCmd = lib.optionals (builtins.length backup.pruneOpts > 0) [
-             (resticCmd + " unlock")
-             (resticCmd + " forget --prune " + (lib.concatStringsSep " " backup.pruneOpts))
-@@ -438,11 +439,20 @@ in {
-                 {
-                   Type = "oneshot";
-                   ExecStart =
--                    (lib.optionals doBackup [
-+                    (lib.optionals fileBackup [
-                       "${resticCmd} backup ${
-                         lib.concatStringsSep " " (backup.extraBackupArgs ++ excludeFlags)
+@@ -445,13 +436,14 @@ in {
                        } --files-from=${filesFromTmpFile}"
                      ])
-+                    ++ (lib.optionals commandBackup [
-+                      "${resticCmd} backup
-+                        ${lib.concatStringsSep " " (
-+                        backup.extraBackupArgs
-+                        ++ excludeFlags
-+                        ++ [" --stdin-from-command=true --"]
-+                        ++ backup.command
-+                      )}"
-+                    ])
+                     ++ (lib.optionals commandBackup [
+-                      "${resticCmd} backup
+-                        ${lib.concatStringsSep " " (
+-                        backup.extraBackupArgs
+-                        ++ excludeFlags
+-                        ++ [" --stdin-from-command=true --"]
+-                        ++ backup.command
+-                      )}"
++                      "${resticCmd} backup ${
++                        lib.concatStringsSep " " (
++                          backup.extraBackupArgs
++                          ++ excludeFlags
++                          ++ [" --stdin-from-command=true --"]
++                          ++ backup.command
++                        )
++                      }"
+                     ])
                      ++ pruneCmd
                      ++ checkCmd;
-                   User = backup.user;
+@@ -486,7 +478,7 @@ in {
+                 ${lib.optionalString (backup.backupCleanupCommand != null) ''
+                   ${pkgs.writeScript "backupCleanupCommand" backup.backupCleanupCommand}
+                 ''}
+-                ${lib.optionalString doBackup ''
++                ${lib.optionalString fileBackup ''
+                   rm ${filesFromTmpFile}
+                 ''}
+               '';

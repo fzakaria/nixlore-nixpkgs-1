@@ -1,15 +1,21 @@
-From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nyan: ensure reproducible builds by disabling ad-hoc codesigning
-Date: Tue, 15 Apr 2025 10:09:29 +0000
-Message-ID: <395875.closed.1744711769@nixpkgs.nixlore.dev>
-In-Reply-To: <395875@nixpkgs.nixlore.dev>
-References: <395875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] staging-next 2025-04-03
+Date: Tue, 15 Apr 2025 10:20:40 +0000
+Message-ID: <395862.c2804567282@nixpkgs.nixlore.dev>
+In-Reply-To: <395862@nixpkgs.nixlore.dev>
+References: <395862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395875
-X-GitHub-Login: 3pleX-dev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862#issuecomment-2804567282
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+- [x] `nixosTests.gitlab` regressed in this PR, blocking the `nixos-unstable` channel now
+  ```
+  gitlab: must succeed: mkdir -m 700 /root/.ssh
+  gitlab # mkdir: cannot create directory ‘/root/.ssh’: File exists
+  ```
+  maintainers: @globin, @yayayayaka
+  Hydra e.g. https://hydra.nixos.org/build/294952619

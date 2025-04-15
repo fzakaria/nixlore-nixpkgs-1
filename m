@@ -1,45 +1,77 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] gqlgenc: add versionCheckHook
-Date: Tue, 15 Apr 2025 14:28:03 +0000
-Message-ID: <398878@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] gqlgenc: add versionCheckHook
+Date: Tue, 15 Apr 2025 14:28:04 +0000
+Message-ID: <398878.patch.df06134e637d@nixpkgs.nixlore.dev>
+In-Reply-To: <398878@nixpkgs.nixlore.dev>
+References: <398878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398878
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398878/commits/df06134e637d345367fbfdf969ce416a240e1e25
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gq/gqlgenc/fix-version.patch | 11 +++++++++++
+ pkgs/by-name/gq/gqlgenc/package.nix       | 18 ++++++++++++++++++
+ 2 files changed, 29 insertions(+)
+ create mode 100644 pkgs/by-name/gq/gqlgenc/fix-version.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398878
-base-commit: bc649ee47ca0afc280dd3a0a35c48a3c3d866ae5
+diff --git a/pkgs/by-name/gq/gqlgenc/fix-version.patch b/pkgs/by-name/gq/gqlgenc/fix-version.patch
+new file mode 100644
+index 000000000000..083660c9b2f7
+--- /dev/null
++++ b/pkgs/by-name/gq/gqlgenc/fix-version.patch
+@@ -0,0 +1,11 @@
++--- a/main.go
+++++ b/main.go
++@@ -9,7 +9,7 @@
++ 	"github.com/urfave/cli/v2"
++ )
++ 
++-const version = "0.31.0"
+++var version string
++ 
++ var versionCmd = &cli.Command{
++ 	Name:  "version",
+diff --git a/pkgs/by-name/gq/gqlgenc/package.nix b/pkgs/by-name/gq/gqlgenc/package.nix
+index 36b886bd49b4..40977cdcb766 100644
+--- a/pkgs/by-name/gq/gqlgenc/package.nix
++++ b/pkgs/by-name/gq/gqlgenc/package.nix
+@@ -2,6 +2,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   lib,
++  versionCheckHook,
+ }:
+ 
+ buildGoModule rec {
+@@ -15,10 +16,27 @@ buildGoModule rec {
+     sha256 = "sha256-AGbE+R3502Igl4/HaN8yvFVJBsKQ6iVff8IEvddJLEo=";
+   };
+ 
++  patches = [
++    ./fix-version.patch
++  ];
++
+   excludedPackages = [ "example" ];
+ 
+   vendorHash = "sha256-kBv9Kit5KdPB48V/g1OaeB0ABFd1A1I/9F5LaQDWxUE=";
+ 
++  ldflags = [
++    "-X"
++    "main.version=${version}"
++  ];
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgramArg = "version";
++
++  # FAIL: TestLoadConfig_LoadSchema/correct_schema
++  # panic: httptest: failed to listen on a port: listen tcp6 [::1]:0: bind: operation not permitted
++  __darwinAllowLocalNetworking = true;
++
+   meta = with lib; {
+     description = "Go tool for building GraphQL client with gqlgen";
+     mainProgram = "gqlgenc";

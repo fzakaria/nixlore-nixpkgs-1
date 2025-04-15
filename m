@@ -1,27 +1,16 @@
-From: "Masrkai" <Masrkai@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jsql-injection: init at 0.112
-Date: Tue, 15 Apr 2025 11:50:18 +0000
-Message-ID: <398510.rc2044346430@nixpkgs.nixlore.dev>
-In-Reply-To: <398510.rc2044264996@nixpkgs.nixlore.dev>
-References: <398510@nixpkgs.nixlore.dev> <398510.rc2044264996@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: libpinyin due to Berkeley DB uid field in generated index files
+Date: Tue, 15 Apr 2025 12:05:56 +0000
+Message-ID: <398375.c2804823527@nixpkgs.nixlore.dev>
+In-Reply-To: <398375@nixpkgs.nixlore.dev>
+References: <398375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398510#discussion_r2044346430
-X-GitHub-Login: Masrkai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398375#issuecomment-2804823527
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/js/jsql-injection/package.nix b/pkgs/by-name/js/jsql-injection/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +
-> +    # Install icon
-> +    install -Dm444 ${icon} $out/share/icons/hicolor/scalable/apps/${pname}.svg
-> +
-> +    runHook postInstall
-> +  '';
-> +
-> +  meta = {
-
-why is it important or relevant ? (just for learning)
+> Right, so you want to track replacing BDB in other packages in this ticket as well?
+This would be ideal. Other distros have similar tracking issues regarding BDB usage, and since every package that generates a Berkeley database is by definition unreproducible, it'd be good for us to catch up and remove/fix BDB in Nixpkgs.

@@ -1,47 +1,34 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kitty: append instead of prepend extra deps to PATH
-Date: Tue, 15 Apr 2025 14:21:24 +0000
-Message-ID: <398877@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kitty: append instead of prepend extra deps to PATH
+Date: Tue, 15 Apr 2025 14:21:25 +0000
+Message-ID: <398877.patch.9a1032fa4ffb@nixpkgs.nixlore.dev>
+In-Reply-To: <398877@nixpkgs.nixlore.dev>
+References: <398877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398877
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398877/commits/9a1032fa4ffb3c94391379361154a0916991beeb
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This allows those in the PATH already to be preferred. Prepending might lead to confusing behavior as this may have overridden the user’s choice for these in the shell that Kitty starts.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows those in the PATH already to be preferred. Prepending might
+lead to confusing behavior as this may have overridden the user’s choice
+for these in the shell that Kitty starts.
 ---
+ pkgs/by-name/ki/kitty/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398877
-base-commit: 2acb5c3a916c9c2e59cf86b4fb72f644fc33141b
+diff --git a/pkgs/by-name/ki/kitty/package.nix b/pkgs/by-name/ki/kitty/package.nix
+index cf8920486320..9546a34ab7b0 100644
+--- a/pkgs/by-name/ki/kitty/package.nix
++++ b/pkgs/by-name/ki/kitty/package.nix
+@@ -294,7 +294,7 @@ buildPythonApplication rec {
+ 
+     # dereference the `kitty` symlink to make sure the actual executable
+     # is wrapped on macOS as well (and not just the symlink)
+-    wrapProgram $(realpath "$out/bin/kitty") --prefix PATH : "$out/bin:${
++    wrapProgram $(realpath "$out/bin/kitty") --suffix PATH : "$out/bin:${
+       lib.makeBinPath [
+         imagemagick
+         ncurses.dev

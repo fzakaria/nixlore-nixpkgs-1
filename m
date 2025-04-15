@@ -1,21 +1,17 @@
-From: "rdmark" <rdmark@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netatalk: 4.2.0 -> 4.2.3
+Subject: Re: [PATCH 0/1] mimir: Fix Darwin builds.
 Date: Tue, 15 Apr 2025 20:48:07 +0000
-Message-ID: <398742.rc2045459033@nixpkgs.nixlore.dev>
-In-Reply-To: <398742.patch.82c87ea0c7a1@nixpkgs.nixlore.dev>
-References: <398742@nixpkgs.nixlore.dev> <398742.patch.82c87ea0c7a1@nixpkgs.nixlore.dev>
+Message-ID: <398755.c2807462574@nixpkgs.nixlore.dev>
+In-Reply-To: <398755@nixpkgs.nixlore.dev>
+References: <398755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398742#discussion_r2045459033
-X-GitHub-Login: rdmark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398755#issuecomment-2807462574
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/netatalk/package.nix b/pkgs/by-name/ne/netatalk/package.nix
-> @@ -80,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
->      "-Dwith-cracklib=true"
->      "-Dwith-cracklib-path=${cracklib.out}"
->      "-Dwith-docbook-path=${docbook-xsl-nons.out}/share/xml/docbook-xsl-nons/"
+Static linking reduces the output closure size as the package will no longer depend on glibc, etc. It also allows nix to be used as a build tool without relying on nix for the resulting binaries. I think there are still benefits to static linking.
 
-Docbook is no longer needed. We use cmark for man page generation now.
+That said, Darwin doesn't support static linking so I'm surprised this wasn't a problem. Also, checking x86_64-linux on master, the binaries aren't statically linked so this isn't providing the intended result as-is.

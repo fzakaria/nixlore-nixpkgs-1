@@ -1,15 +1,17 @@
-From: "luochen1990" <luochen1990@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: home-assistant: support aqara as extraComponents
-Date: Tue, 15 Apr 2025 00:37:53 +0000
-Message-ID: <397903.c2803425506@nixpkgs.nixlore.dev>
-In-Reply-To: <397903@nixpkgs.nixlore.dev>
-References: <397903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bedops: 2.4.41 -> 2.4.42
+Date: Tue, 15 Apr 2025 01:30:00 +0000
+Message-ID: <397841.r2766236254@nixpkgs.nixlore.dev>
+In-Reply-To: <397841@nixpkgs.nixlore.dev>
+References: <397841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397903#issuecomment-2803425506
-X-GitHub-Login: luochen1990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397841#pullrequestreview-2766236254
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@dotlambda Hello, thanks for your response, did you open this link?  https://www.home-assistant.io/integrations/aqara/
+Approved.
+
+Reviewed-by: jbedo <jbedo@users.noreply.github.com>

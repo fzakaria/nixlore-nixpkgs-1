@@ -1,15 +1,19 @@
-From: "proux01" <proux01@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.mathcomp: 2.3.0 -> 2.4.0
-Date: Tue, 15 Apr 2025 16:47:25 +0000
-Message-ID: <398611.c2806832546@nixpkgs.nixlore.dev>
-In-Reply-To: <398611@nixpkgs.nixlore.dev>
-References: <398611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpinyin: replace db with kyotocabinet for reproducibility
+Date: Tue, 15 Apr 2025 16:50:28 +0000
+Message-ID: <398909.r2769132445@nixpkgs.nixlore.dev>
+In-Reply-To: <398909@nixpkgs.nixlore.dev>
+References: <398909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398611#issuecomment-2806832546
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398909#pullrequestreview-2769132445
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I only checked coq-nix-toolbox and didn't though about checking here. You're formating is much nicer, I should retrieve it. Otherwise, it's indeed redundant with https://github.com/NixOS/nixpkgs/pull/398851
+Approved.
+
+Looks good to me!
+
+Reviewed-by: SigmaSquadron <SigmaSquadron@users.noreply.github.com>

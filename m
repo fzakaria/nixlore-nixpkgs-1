@@ -1,47 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 11.1.0 -> 11.2.0
-Date: Tue, 15 Apr 2025 14:39:26 +0000
-Message-ID: <398880.patch.6461a7b380f9@nixpkgs.nixlore.dev>
-In-Reply-To: <398880@nixpkgs.nixlore.dev>
-References: <398880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hawkeye: use `finalAttrs` pattern; fix typo
+Date: Tue, 15 Apr 2025 14:39:57 +0000
+Message-ID: <398841.c2805561014@nixpkgs.nixlore.dev>
+In-Reply-To: <398841@nixpkgs.nixlore.dev>
+References: <398841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398880/commits/6461a7b380f956335538cfb70147c91c6f646200
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398841#issuecomment-2805561014
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/fastly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ `git reset --hard 2a0ba2637bf414a05247530feb9c9b0183f4268d`
+will get you back to the current branch. I copied the commit hash from the github UI, you could use `REMOTE/improve-hawkeye` instead where REMOTE is the name of your own fork's remote.
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index 07fa97d868fd..b91f35595517 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -11,13 +11,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "11.1.0";
-+  version = "11.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-f1GzxDd7ZG9WyB91vqCsKemp9zyBTliKHznWnQhY9/s=";
-+    hash = "sha256-2bZEPwAj9K3ubKoM0P1xRS/NmJp+CMRYo7tXk6miRRs=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -34,7 +34,7 @@ buildGoModule rec {
-     "cmd/fastly"
-   ];
- 
--  vendorHash = "sha256-Q/L9Q78vOM9loSGFqSkcKqAmaffxEnGVjYrgA6TpepE=";
-+  vendorHash = "sha256-dmUqlkBwnz4/u3vOxNfk/rMFuPwB5OoHz5/xjYnffRk=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+You don't want to use `git reset master` because `master` can be ahead of the current branch.
+I would really recommend you consider the rebase workflow instead, as it may be more intuitive.
+If you want the correct `reset` command, it should be using one commit before HEAD (`@^` or `HEAD^`).
+
+----
+
+There's actually a section in the git manual for this exact scenario.
+So, run `git reset --hard 2a0ba2637bf414a05247530feb9c9b0183f4268d` then look at https://git-scm.com/docs/git-reset#Documentation/git-reset.txt-Splitacommitapartintoasequenceofcommits.

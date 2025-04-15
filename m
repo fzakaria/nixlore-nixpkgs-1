@@ -1,17 +1,27 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eliza: init at 0-unstable-2025-02-21
-Date: Mon, 14 Apr 2025 20:43:23 +0000
-Message-ID: <386830.c2802940046@nixpkgs.nixlore.dev>
-In-Reply-To: <386830@nixpkgs.nixlore.dev>
-References: <386830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] edmarketconnector: init at 5.13.1
+Date: Tue, 15 Apr 2025 04:59:31 +0000
+Message-ID: <386646.rc2043600527@nixpkgs.nixlore.dev>
+In-Reply-To: <386646.rc2042822633@nixpkgs.nixlore.dev>
+References: <386646@nixpkgs.nixlore.dev> <386646.rc2042822633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386830#issuecomment-2802940046
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386646#discussion_r2043600527
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/ed/edmarketconnector/package.nix b/pkgs/by-name/ed/edmarketconnector/package.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  fetchFromGitHub,
+> +  stdenv,
+> +  python3Full,
+> +  makeWrapper,
+> +  makeDesktopItem,
+> +}:
+> +let
+> +  pythonEnv = python3Full.buildEnv.override {
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2341
+If I remember correctly it was because of issues with `tkinter`. I'll look into it again to be sure.

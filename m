@@ -1,50 +1,40 @@
 From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kexec-tools: Enable update script
-Date: Tue, 15 Apr 2025 02:24:09 +0000
-Message-ID: <398743.patch.63cfb094e2f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] kexec-tools: 2.0.29 -> 2.0.31
+Date: Tue, 15 Apr 2025 02:24:10 +0000
+Message-ID: <398743.patch.7ac339abd265@nixpkgs.nixlore.dev>
 In-Reply-To: <398743@nixpkgs.nixlore.dev>
 References: <398743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398743/commits/63cfb094e2f80dcff5d00f0d7006f3570ab8c4cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398743/commits/7ac339abd265c0255c37b4f70c587ec8a45fc86e
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Easier regexes cause false-positives with several tags. So this is the
-simplest one I've found.
-
 Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
- pkgs/by-name/ke/kexec-tools/package.nix | 10 +++++++++-
- 1 file changed, 9 insertions(+), 1 deletion(-)
+ pkgs/by-name/ke/kexec-tools/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ke/kexec-tools/package.nix b/pkgs/by-name/ke/kexec-tools/package.nix
-index f546ac0e3747..cf9d56bf7d45 100644
+index cf9d56bf7d45..3b39c3d2cbe4 100644
 --- a/pkgs/by-name/ke/kexec-tools/package.nix
 +++ b/pkgs/by-name/ke/kexec-tools/package.nix
-@@ -5,6 +5,7 @@
-   fetchurl,
-   fetchpatch,
-   nixosTests,
-+  gitUpdater,
-   zlib,
- }:
+@@ -11,14 +11,14 @@
  
-@@ -47,7 +48,14 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation rec {
+   pname = "kexec-tools";
+-  version = "2.0.29";
++  version = "2.0.31";
  
-   enableParallelBuilding = true;
+   src = fetchurl {
+     urls = [
+       "mirror://kernel/linux/utils/kernel/kexec/${pname}-${version}.tar.xz"
+       "http://horms.net/projects/kexec/kexec-tools/${pname}-${version}.tar.xz"
+     ];
+-    sha256 = "sha256-Z7GsUDqt5FpU2wvHkiiogwo11dT4PO6TLP8+eoGkqew=";
++    sha256 = "sha256-io81Ddxm4ckFo6tSWn6bqWyB4E5w72k5ewFVtnuSLDE=";
+   };
  
--  passthru.tests.kexec = nixosTests.kexec;
-+  passthru = {
-+    tests.kexec = nixosTests.kexec;
-+    updateScript = gitUpdater {
-+      url = "https://git.kernel.org/pub/scm/utils/kernel/kexec/kexec-tools.git";
-+      rev-prefix = "v";
-+      allowedVersions = "^([0-9]+\\.){2}[0-9]+$";
-+    };
-+  };
- 
-   meta = with lib; {
-     homepage = "http://horms.net/projects/kexec/kexec-tools";
+   patches = [

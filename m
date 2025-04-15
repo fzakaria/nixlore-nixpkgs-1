@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/firewalld: init
-Date: Tue, 15 Apr 2025 12:05:13 +0000
-Message-ID: <398587.rc2044370930@nixpkgs.nixlore.dev>
-In-Reply-To: <398587.patch.cb2857835654@nixpkgs.nixlore.dev>
-References: <398587@nixpkgs.nixlore.dev> <398587.patch.cb2857835654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/team-list: remove laalsaas from flyingcircus team
+Date: Tue, 15 Apr 2025 12:07:04 +0000
+Message-ID: <398814.r2767997974@nixpkgs.nixlore.dev>
+In-Reply-To: <398814@nixpkgs.nixlore.dev>
+References: <398814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2044370930
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398814#pullrequestreview-2767997974
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewalld/zone.nix b/nixos/modules/services/networking/firewalld/zone.nix
-> @@ -0,0 +1,261 @@
-> [...]
-> +    nonEmptyStr
-> +    nullOr
-> +    strMatching
-> +    submodule
-> +    ;
-> +in
-> +{
-> +  options.services.firewalld.zones = mkOption {
+Approved.
 
-(freeform type not possible this time? I don't have an idea)
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

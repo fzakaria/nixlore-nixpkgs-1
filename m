@@ -1,52 +1,39 @@
-From: "lucasew" <lucasew@users.noreply.github.com>
+From: "lucasew" <lucas59356@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cockpit: fix sudo login
-Date: Tue, 15 Apr 2025 14:51:26 +0000
-Message-ID: <398885@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixosTests.cockpit: tests more complete
+Date: Tue, 15 Apr 2025 14:51:27 +0000
+Message-ID: <398885.patch.d74ba4879946@nixpkgs.nixlore.dev>
+In-Reply-To: <398885@nixpkgs.nixlore.dev>
+References: <398885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398885
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398885/commits/d74ba487994663cf01175e4a532407c17852a120
 X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **nixosTests.cockpit: tests more complete**
-- **cockpit: properly wrap libexec/cockpit-askpass**
-- **cockpit: fix sudo login, patch tweaking, option for allowed origins**
-
-Also tested it using the interactive test driver, the test uses a different port to test
-if a different port works so make sure the port 7890 is exposed instead of 9090.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: lucasew <lucas59356@gmail.com>
 ---
+ nixos/tests/cockpit.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398885
-base-commit: 1052d81a4ae020f3c576d91d7e3ff04706969606
+diff --git a/nixos/tests/cockpit.nix b/nixos/tests/cockpit.nix
+index 0433cebf3b56..b7dcf9cc629b 100644
+--- a/nixos/tests/cockpit.nix
++++ b/nixos/tests/cockpit.nix
+@@ -123,10 +123,14 @@ import ./make-test-python.nix (
+                     assert "Web console is running in limited access mode" in driver.page_source
+ 
+                     log("Clicking the sudo button")
++                    for button in driver.find_elements(By.TAG_NAME, "button"):
++                        if 'admin' in button.text:
++                            button.click()
+                     driver.switch_to.default_content()
+-                    driver.find_element(By.CSS_SELECTOR, 'button.ct-locked').click()
++                    
+                     log("Checking that /nonexistent is not a thing")
+                     assert '/nonexistent' not in driver.page_source
++                    assert driver.find_element(By.CSS_SELECTOR, '#machine-reconnect') is not None
+ 
+                     driver.close()
+                   '';

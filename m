@@ -1,32 +1,17 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/firefox: remove redundant policies
-Date: Tue, 15 Apr 2025 09:27:29 +0000
-Message-ID: <398811.patch.6125494ca6c1@nixpkgs.nixlore.dev>
-In-Reply-To: <398811@nixpkgs.nixlore.dev>
-References: <398811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zellij: 0.42.1 -> 0.42.2
+Date: Tue, 15 Apr 2025 09:27:34 +0000
+Message-ID: <398788.r2767544599@nixpkgs.nixlore.dev>
+In-Reply-To: <398788@nixpkgs.nixlore.dev>
+References: <398788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398811/commits/6125494ca6c114b033d5ceebbedb2dbecf55fc3a
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398788#pullrequestreview-2767544599
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`DisableAppUpdate = true` is already set in the wrapper:
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/networking/browsers/firefox/wrapper.nix#L154
----
- nixos/modules/programs/firefox.nix | 1 -
- 1 file changed, 1 deletion(-)
+Approved.
 
-diff --git a/nixos/modules/programs/firefox.nix b/nixos/modules/programs/firefox.nix
-index b041e1d072b0..e03bd655d799 100644
---- a/nixos/modules/programs/firefox.nix
-+++ b/nixos/modules/programs/firefox.nix
-@@ -337,7 +337,6 @@ in
- 
-       # Preferences are converted into a policy
-       programs.firefox.policies = {
--        DisableAppUpdate = true;
-         Preferences = (
-           builtins.mapAttrs (_: value: {
-             Value = value;
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

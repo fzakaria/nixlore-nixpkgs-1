@@ -1,78 +1,47 @@
-From: "0xB10C" <0xB10C@users.noreply.github.com>
+From: "amarshall" <amarshall@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitcoind: 28.1 -> 29.0
-Date: Tue, 15 Apr 2025 14:20:54 +0000
-Message-ID: <398586.c2805376013@nixpkgs.nixlore.dev>
-In-Reply-To: <398586@nixpkgs.nixlore.dev>
-References: <398586@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kitty: append instead of prepend extra deps to PATH
+Date: Tue, 15 Apr 2025 14:21:24 +0000
+Message-ID: <398877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398586#issuecomment-2805376013
-X-GitHub-Login: 0xB10C
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398877
+X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For pkg `bitcoind`:
-```
-bitcoind> Configure summary
-bitcoind> =================
-bitcoind> Executables:
-bitcoind>   bitcoind ............................ ON
-bitcoind>   bitcoin-node (multiprocess) ......... OFF
-bitcoind>   bitcoin-qt (GUI) .................... OFF
-bitcoind>   bitcoin-gui (GUI, multiprocess) ..... OFF
-bitcoind>   bitcoin-cli ......................... ON
-bitcoind>   bitcoin-tx .......................... ON
-bitcoind>   bitcoin-util ........................ ON
-bitcoind>   bitcoin-wallet ...................... ON
-bitcoind>   bitcoin-chainstate (experimental) ... OFF
-bitcoind>   libbitcoinkernel (experimental) ..... OFF
-bitcoind> Optional features:
-bitcoind>   wallet support ...................... ON
-bitcoind>    - descriptor wallets (SQLite) ...... ON
-bitcoind>    - legacy wallets (Berkeley DB) ..... OFF
-bitcoind>   external signer ..................... ON
-bitcoind>   ZeroMQ .............................. OFF
-bitcoind>   USDT tracing ........................ OFF
-bitcoind>   QR code (GUI) ....................... OFF
-bitcoind>   DBus (GUI, Linux only) .............. OFF
-bitcoind> Tests:
-bitcoind>   test_bitcoin ........................ ON
-bitcoind>   test_bitcoin-qt ..................... OFF
-bitcoind>   bench_bitcoin ....................... FALSE
-bitcoind>   fuzz binary ......................... OFF
-```
+This allows those in the PATH already to be preferred. Prepending might lead to confusing behavior as this may have overridden the user’s choice for these in the shell that Kitty starts.
 
-For pkg `bitcoin` (with GUI):
+## Things done
 
-```
-bitcoin> Configure summary
-bitcoin> =================
-bitcoin> Executables:
-bitcoin>   bitcoind ............................ ON
-bitcoin>   bitcoin-node (multiprocess) ......... OFF
-bitcoin>   bitcoin-qt (GUI) .................... TRUE
-bitcoin>   bitcoin-gui (GUI, multiprocess) ..... OFF
-bitcoin>   bitcoin-cli ......................... ON
-bitcoin>   bitcoin-tx .......................... ON
-bitcoin>   bitcoin-util ........................ ON
-bitcoin>   bitcoin-wallet ...................... ON
-bitcoin>   bitcoin-chainstate (experimental) ... OFF
-bitcoin>   libbitcoinkernel (experimental) ..... OFF
-bitcoin> Optional features:
-bitcoin>   wallet support ...................... ON
-bitcoin>    - descriptor wallets (SQLite) ...... ON
-bitcoin>    - legacy wallets (Berkeley DB) ..... OFF
-bitcoin>   external signer ..................... ON
-bitcoin>   ZeroMQ .............................. OFF
-bitcoin>   USDT tracing ........................ OFF
-bitcoin>   QR code (GUI) ....................... ON
-bitcoin>   DBus (GUI, Linux only) .............. ON
-bitcoin> Tests:
-bitcoin>   test_bitcoin ........................ ON
-bitcoin>   test_bitcoin-qt ..................... ON
-bitcoin>   bench_bitcoin ....................... FALSE
-bitcoin>   fuzz binary ......................... OFF
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-ZMQ and legacy wallet support (Berkeley DB) seems to be missing. Could possibly add `-DWITH_USDT=ON` too as it's included in upstream release builds, but not as important I think.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/398877
+base-commit: 2acb5c3a916c9c2e59cf86b4fb72f644fc33141b

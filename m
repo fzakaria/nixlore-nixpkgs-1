@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ThoFrank" <ThoFrank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] nixos/wayland-session: fix conflicts between users
-Date: Tue, 15 Apr 2025 18:36:45 +0000
-Message-ID: <394721.merged.1744742205@nixpkgs.nixlore.dev>
-In-Reply-To: <394721@nixpkgs.nixlore.dev>
-References: <394721@nixpkgs.nixlore.dev>
+Subject: Re: home-assistant: FAILED tests/test_test_fixtures.py
+Date: Tue, 15 Apr 2025 19:50:33 +0000
+Message-ID: <394862.c2807323525@nixpkgs.nixlore.dev>
+In-Reply-To: <394862@nixpkgs.nixlore.dev>
+References: <394862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394721
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394862#issuecomment-2807323525
+X-GitHub-Login: ThoFrank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 1d02766500b721e445d1c1bb2ae76bb1861df1de.
+@soulwhisper I ran into the same issue. It's possible to disable the test like this:
+
+```
+  services.home-assistant = {
+    enable = true;
+    package = pkgs.home-assistant.overrideAttrs (old: {
+      disabledTestPaths = old.disabledTestPaths ++ ["tests/test_test_fixtures.py"];
+    });
+  };
+
+```
+
+I didn't look into it more. So no guarantees that this is actually a good idea.

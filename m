@@ -1,15 +1,33 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: qemu-host-cpu-only-for-vm-tests: stdenv-linux/setup: line 269: cd: build: No such file or directory
-Date: Tue, 15 Apr 2025 06:53:57 +0000
-Message-ID: <396998.c2804011705@nixpkgs.nixlore.dev>
-In-Reply-To: <396998@nixpkgs.nixlore.dev>
-References: <396998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synapse-admin-etkecc: init at 0.10.3-etke39
+Date: Tue, 15 Apr 2025 12:28:07 +0000
+Message-ID: <397055.rc2044412421@nixpkgs.nixlore.dev>
+In-Reply-To: <397055.rc2042632181@nixpkgs.nixlore.dev>
+References: <397055@nixpkgs.nixlore.dev> <397055.rc2042632181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396998#issuecomment-2804011705
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397055#discussion_r2044412421
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No idea. Try making it not noexec?
+> diff --git a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  fetchFromGitHub,
+> +  fetchYarnDeps,
+> +  yarnConfigHook,
+> +  yarnBuildHook,
+> +  nodejs,
+> +  nix-update-script,
+> +  writers,
+> +}:
+
+I found this:
+
+```
+    assert lib.asserts.assertMsg (
+      !lib.strings.hasInfix "=" name
+    ) "kernel parameter cannot have '=' in name";
+```

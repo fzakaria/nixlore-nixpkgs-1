@@ -1,21 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hawkeye: use `finalAttrs` pattern; fix typo
-Date: Tue, 15 Apr 2025 13:20:40 +0000
-Message-ID: <398841.r2768251537@nixpkgs.nixlore.dev>
-In-Reply-To: <398841@nixpkgs.nixlore.dev>
-References: <398841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] vscode-extensions.woberg.godot-dotnet-tools: init 0.5.1
+Date: Tue, 15 Apr 2025 13:21:28 +0000
+Message-ID: <398847.c2805040831@nixpkgs.nixlore.dev>
+In-Reply-To: <398847@nixpkgs.nixlore.dev>
+References: <398847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398841#pullrequestreview-2768251537
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398847#issuecomment-2805040831
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-If it is not too much of an effort for you, I would like you to split the commit into one that fixes the typo and one that converts the package to finalAttrs.
-
-If you're on the road or smth, don't bother!
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+@superherointj this seems safe to backport.  Sound good to you?

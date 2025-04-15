@@ -1,50 +1,91 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] librdf_raptor: drop
-Date: Tue, 15 Apr 2025 02:56:41 +0000
-Message-ID: <398752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] librdf_raptor: drop
+Date: Tue, 15 Apr 2025 02:56:42 +0000
+Message-ID: <398752.patch.4884316af1d1@nixpkgs.nixlore.dev>
+In-Reply-To: <398752@nixpkgs.nixlore.dev>
+References: <398752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398752/commits/4884316af1d1baa8398a10fb0e0633267bd5e284
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- no update in 16 years
-- borked on gcc 14 #388196
-
-fixes #368134
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/librdf/raptor.nix | 39 --------------------
+ pkgs/top-level/aliases.nix                   |  1 +
+ pkgs/top-level/all-packages.nix              |  2 -
+ 3 files changed, 1 insertion(+), 41 deletions(-)
+ delete mode 100644 pkgs/development/libraries/librdf/raptor.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398752
-base-commit: 005c8291f3b20a67f5414f8b532413eb0b46d514
+diff --git a/pkgs/development/libraries/librdf/raptor.nix b/pkgs/development/libraries/librdf/raptor.nix
+deleted file mode 100644
+index 627d7a43869d..000000000000
+--- a/pkgs/development/libraries/librdf/raptor.nix
++++ /dev/null
+@@ -1,39 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchurl,
+-  libxml2,
+-  curl,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "raptor";
+-  version = "1.4.21";
+-
+-  src = fetchurl {
+-    url = "http://download.librdf.org/source/raptor-${version}.tar.gz";
+-    sha256 = "db3172d6f3c432623ed87d7d609161973d2f7098e3d2233d0702fbcc22cfd8ca";
+-  };
+-
+-  buildInputs = [
+-    libxml2
+-    curl
+-  ];
+-
+-  preBuild = ''
+-    sed -e '/curl\/types/d' -i src/*.c src/*.h
+-  '';
+-
+-  meta = {
+-    description = "RDF Parser Toolkit";
+-    homepage = "https://librdf.org/raptor";
+-    license = with lib.licenses; [
+-      lgpl21
+-      asl20
+-    ];
+-    maintainers = [ lib.maintainers.marcweber ];
+-    platforms = lib.platforms.linux;
+-    # error: passing argument 2 of 'xmlSetStructuredErrorFunc' from incompatible pointer type [-Wincompatible-pointer-types]
+-    broken = true;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 816f42206132..2e107ffefe1f 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -944,6 +944,7 @@ mapAliases {
+   libquotient = libsForQt5.libquotient; # Added 2023-11-11
+   librarian-puppet-go = throw "'librarian-puppet-go' has been removed, as it's upstream is unmaintained"; # Added 2024-06-10
+   librdf = throw "'librdf' has been renamed to/replaced by 'lrdf'"; # Converted to throw 2024-10-17
++  librdf_raptor = throw "librdf_raptor has been remove due to failing to build and being unmaintained"; # Added 2025-04-14
+   LibreArp = librearp; # Added 2024-06-12
+   LibreArp-lv2 = librearp-lv2; # Added 2024-06-12
+   libreddit = throw "'libreddit' has been removed because it is unmaintained upstream. Consider using 'redlib', a maintained fork"; # Added 2024-07-17
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 44ec2f5dc1f3..5688907e20c7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -11068,8 +11068,6 @@ with pkgs;
+     haskellLib = haskell.lib.compose;
+   };
+ 
+-  librdf_raptor = callPackage ../development/libraries/librdf/raptor.nix { };
+-
+   librdf_raptor2 = callPackage ../development/libraries/librdf/raptor2.nix { };
+ 
+   librdf_rasqal = callPackage ../development/libraries/librdf/rasqal.nix { };

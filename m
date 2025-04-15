@@ -1,17 +1,15 @@
-From: "lunik1" <lunik1@users.noreply.github.com>
+From: "jcollie" <jcollie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 33.0.1 -> 33.2.1
-Date: Tue, 15 Apr 2025 13:12:06 +0000
-Message-ID: <398853.r2768221627@nixpkgs.nixlore.dev>
-In-Reply-To: <398853@nixpkgs.nixlore.dev>
-References: <398853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/anubis: Fix defaultOptions not applying user-defined settings
+Date: Tue, 15 Apr 2025 13:15:11 +0000
+Message-ID: <398790.c2805022578@nixpkgs.nixlore.dev>
+In-Reply-To: <398790@nixpkgs.nixlore.dev>
+References: <398790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398853#pullrequestreview-2768221627
-X-GitHub-Login: lunik1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398790#issuecomment-2805022578
+X-GitHub-Login: jcollie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: lunik1 <lunik1@users.noreply.github.com>
+Any thoughts on using `LoadCredential` to pass `ED25519_PRIVATE_KEY_HEX_FILE` into the systemd unit?

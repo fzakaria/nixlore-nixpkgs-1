@@ -1,45 +1,71 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] libtorch-bin: drop libc++ replacement
-Date: Tue, 15 Apr 2025 00:41:38 +0000
-Message-ID: <398727.patch.8db6e714ee53@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] doc/stdenv/platform-notes: add section about libc++
+Date: Tue, 15 Apr 2025 00:41:39 +0000
+Message-ID: <398727.patch.cdb5d3a13cf1@nixpkgs.nixlore.dev>
 In-Reply-To: <398727@nixpkgs.nixlore.dev>
 References: <398727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727/commits/8db6e714ee534d44719ad6483bd82188e013998a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727/commits/cdb5d3a13cf1ceb8b411ff5bd821cd223a4440fe
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Darwin now uses the system libc++ by default, so drop the replacement.
-The nixpkgs libc++ is not ABI-compatible with the system libc++, so this
-replacement was not guaranteed to work anyway.
-
-See: https://discourse.llvm.org/t/apples-libc-now-provides-std-type-descriptor-t-functionality-not-found-in-upstream-libc/73881/3
 ---
- pkgs/development/libraries/science/math/libtorch/bin.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ doc/redirects.json                   |  6 ++++++
+ doc/stdenv/platform-notes.chapter.md | 17 +++++++++++++++++
+ 2 files changed, 23 insertions(+)
 
-diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
-index 5118017b247d..3f0168644a18 100644
---- a/pkgs/development/libraries/science/math/libtorch/bin.nix
-+++ b/pkgs/development/libraries/science/math/libtorch/bin.nix
-@@ -24,7 +24,6 @@ let
-   device = if cudaSupport then "cuda" else "cpu";
-   srcs = import ./binary-hashes.nix version;
-   unavailable = throw "libtorch is not available for this platform";
--  libcxx-for-libtorch = if stdenv.hostPlatform.isDarwin then libcxx else (lib.getLib stdenv.cc.cc);
- in
- stdenv.mkDerivation {
-   inherit version;
-@@ -87,9 +86,6 @@ stdenv.mkDerivation {
-         for rpath in $(otool -L $f | grep rpath | awk '{print $1}');do
-           install_name_tool -change $rpath $out/lib/$(basename $rpath) $f
-         done
--        if otool -L $f | grep /usr/lib/libc++ >& /dev/null; then
--          install_name_tool -change /usr/lib/libc++.1.dylib ${libcxx-for-libtorch.outPath}/lib/libc++.1.0.dylib $f
--        fi
-       done
-       for f in $out/lib/*.dylib; do
-           otool -L $f
+diff --git a/doc/redirects.json b/doc/redirects.json
+index 1230b6460b54..4b5484f5b5c3 100644
+--- a/doc/redirects.json
++++ b/doc/redirects.json
+@@ -216,6 +216,12 @@
+   "sec-building-packages-with-llvm-using-clang-stdenv": [
+     "index.html#sec-building-packages-with-llvm-using-clang-stdenv"
+   ],
++  "sec-darwin-libcxx-deployment-targets": [
++    "index.html#sec-darwin-libcxx-deployment-targets"
++  ],
++  "sec-darwin-libcxx-versions": [
++    "index.html#sec-darwin-libcxx-versions"
++  ],
+   "sec-functions-library-treefmt": [
+     "index.html#sec-functions-library-treefmt"
+   ],
+diff --git a/doc/stdenv/platform-notes.chapter.md b/doc/stdenv/platform-notes.chapter.md
+index f7e9b4fcc351..06662bbc76fa 100644
+--- a/doc/stdenv/platform-notes.chapter.md
++++ b/doc/stdenv/platform-notes.chapter.md
+@@ -12,6 +12,9 @@ If it does, you’re done; skip the rest of this.
+ - Darwin uses Clang by default instead of GCC. Packages that refer to `$CC` or `cc` should just work in most cases.
+   Some packages may hardcode `gcc` or `g++`. You can usually fix that by setting `makeFlags = [ "CC=cc" "CXX=C++" ]`.
+   If that does not work, you will have to patch the build scripts yourself to use the correct compiler for Darwin.
++- Darwin uses the system libc++ by default to avoid ODR violations and potential compatibility issues from mixing LLVM libc++ with the system libc++.
++  While mixing the two usually worked, the two implementations are not guaranteed to be ABI compatible and are considered distinct by upstream.
++  See the troubleshooting guide below if you need to use newer C++ library features than those supported by the default deployment target.
+ - Darwin needs an SDK to build software.
+   The SDK provides a default set of frameworks and libraries to build software, most of which are specific to Darwin.
+   There are multiple versions of the SDK packages in Nixpkgs, but one is included by default in the `stdenv`.
+@@ -30,6 +33,20 @@ If you run into issues or failures, continue reading below for how to deal with
+ 
+ ### Darwin Issue Troubleshooting {#sec-darwin-troubleshooting}
+ 
++#### Building a C++ package or library says that certain APIs are unavailable {#sec-darwin-libcxx-versions}
++
++While some newer APIs may be available via headers only, some require using a system libc++ with the required API support.
++When that happens, your build will fail because libc++ makes failure to use the correct deployment target an error.
++To make the newer API available, increase the deployment target to the required version.
++Note that it is possible to use libc++ from LLVM instead of increasing the deployment target, but it is not recommended.
++Doing so can cause problems when multiple libc++ implementations are linked into a binary (e.g., from dependencies).
++
++##### Using a newer deployment target {#sec-darwin-libcxx-deployment-targets}
++
++See below for how to use a newer deployment target.
++For example, `std::print` depends on features that are only available on macOS 13.3 or newer.
++To make them available, set the deployment target to 13.3 using `darwinMinVersionHook`.
++
+ #### Package requires a non-default SDK or fails to build due to missing frameworks or symbols {#sec-darwin-troubleshooting-using-sdks}
+ 
+ In some cases, you may have to use a non-default SDK.

@@ -1,31 +1,26 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "alexandru0-dev" <alexandru0-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meilisearch: 1.11.3 -> 1.14.0
-Date: Tue, 15 Apr 2025 01:57:42 +0000
-Message-ID: <398526.c2803539136@nixpkgs.nixlore.dev>
-In-Reply-To: <398526@nixpkgs.nixlore.dev>
-References: <398526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerospace: 0.17.1-Beta -> 0.18.2-Beta
+Date: Tue, 15 Apr 2025 02:04:40 +0000
+Message-ID: <398427.rc2043350819@nixpkgs.nixlore.dev>
+In-Reply-To: <398427.patch.291e8e4ac50b@nixpkgs.nixlore.dev>
+References: <398427@nixpkgs.nixlore.dev> <398427.patch.291e8e4ac50b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398526#issuecomment-2803539136
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398427#discussion_r2043350819
+X-GitHub-Login: alexandru0-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ae/aerospace/package.nix b/pkgs/by-name/ae/aerospace/package.nix
+> @@ -9,7 +9,7 @@
+>  
+>  let
+>    appName = "AeroSpace.app";
+> -  version = "0.17.1-Beta";
+> +  version = "0.18.1-Beta";
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398526`
-
----
-### `x86_64-linux`
-
-  :fast_forward: 1 package blacklisted:
-
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 2 packages built:
-
-- meilisearch
-- nixpkgs-manual
+update to the latest version
+```suggestion
+  version = "0.18.2-Beta";
+```

@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cups-pdf: misc improvements in package, module, vmtest
-Date: Tue, 15 Apr 2025 17:24:43 +0000
-Message-ID: <387364.merged.1744737883@nixpkgs.nixlore.dev>
-In-Reply-To: <387364@nixpkgs.nixlore.dev>
-References: <387364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rustPlatform.fetchCargoVendor: allow duplicated dependencies
+Date: Tue, 15 Apr 2025 22:46:35 +0000
+Message-ID: <387337.c2807698799@nixpkgs.nixlore.dev>
+In-Reply-To: <387337@nixpkgs.nixlore.dev>
+References: <387337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387364
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387337#issuecomment-2807698799
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e69996921059e39edcb57a104464948663eb3bb5.
+> do NOT merge before we decide on a final design
+
+Whose opinion would you like to hear before merging?
+
+Since this is a breaking change, we have to wait until 2025-05-08 before merging according to https://github.com/NixOS/nixpkgs/issues/390768.
+
+Btw, I successfully built [deltachat-tauri](https://github.com/deltachat/deltachat-desktop/tree/main/packages/target-tauri) using this branch: https://github.com/NixOS/nixpkgs/pull/398998

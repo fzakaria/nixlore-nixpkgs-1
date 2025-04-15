@@ -1,17 +1,49 @@
-From: "nullcubee" <nullcubee@users.noreply.github.com>
+From: "veprbl" <veprbl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/anubis: Add common Open Graph and webmaster email settings
-Date: Tue, 15 Apr 2025 04:27:47 +0000
-Message-ID: <398483.c2803754810@nixpkgs.nixlore.dev>
-In-Reply-To: <398483@nixpkgs.nixlore.dev>
-References: <398483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] snakemake: 8.29.2 -> 9.1.10
+Date: Tue, 15 Apr 2025 04:28:02 +0000
+Message-ID: <398494.c2803755195@nixpkgs.nixlore.dev>
+In-Reply-To: <398494@nixpkgs.nixlore.dev>
+References: <398494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398483#issuecomment-2803754810
-X-GitHub-Login: nullcubee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398494#issuecomment-2803755195
+X-GitHub-Login: veprbl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-After some poking around, it appears that mkDefaultOption is in fact the cause of the bug, and why the options aren't getting merged. Since mkDefaultOption is the function that sets the defaultOptions for each instance, if an option isn't listed in commonSubmodule then it won't get updated from defaultOptions.
+## `nixpkgs-review` result
 
-I think I might be able to fix this, and get rid of mkDefaultOption by using lib.recursiveUpdate instead, or similar, so I think I'll work on that, and maybe make a new PR for it? Not sure what would be best.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398494 --checkout commit`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 24 packages built:
+
+- snakemake (python312Packages.snakemake)
+- python312Packages.snakemake-interface-logger-plugins
+- python312Packages.snakemake-interface-logger-plugins.dist
+- python312Packages.snakemake-interface-storage-plugins
+- python312Packages.snakemake-interface-storage-plugins.dist
+- python312Packages.snakemake-storage-plugin-fs
+- python312Packages.snakemake-storage-plugin-fs.dist
+- python312Packages.snakemake-storage-plugin-s3
+- python312Packages.snakemake-storage-plugin-s3.dist
+- python312Packages.snakemake-storage-plugin-xrootd
+- python312Packages.snakemake-storage-plugin-xrootd.dist
+- snakemake.dist (python312Packages.snakemake.dist)
+- python313Packages.snakemake
+- python313Packages.snakemake-interface-logger-plugins
+- python313Packages.snakemake-interface-logger-plugins.dist
+- python313Packages.snakemake-interface-storage-plugins
+- python313Packages.snakemake-interface-storage-plugins.dist
+- python313Packages.snakemake-storage-plugin-fs
+- python313Packages.snakemake-storage-plugin-fs.dist
+- python313Packages.snakemake-storage-plugin-s3
+- python313Packages.snakemake-storage-plugin-s3.dist
+- python313Packages.snakemake-storage-plugin-xrootd
+- python313Packages.snakemake-storage-plugin-xrootd.dist
+- python313Packages.snakemake.dist

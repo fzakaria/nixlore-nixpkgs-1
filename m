@@ -1,15 +1,65 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dash: 3.0.2 -> 3.0.3
-Date: Tue, 15 Apr 2025 22:22:03 +0000
-Message-ID: <398812.merged.1744755723@nixpkgs.nixlore.dev>
-In-Reply-To: <398812@nixpkgs.nixlore.dev>
-References: <398812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: update to webkitgtk_4_1 where possible
+Date: Tue, 15 Apr 2025 22:25:12 +0000
+Message-ID: <398999.c2807665243@nixpkgs.nixlore.dev>
+In-Reply-To: <398999@nixpkgs.nixlore.dev>
+References: <398999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398812
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398999#issuecomment-2807665243
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1227010d7c823a1bd8bea9da992f115ac082bd0a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398999`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 40 packages built:
+
+- apvlv
+- badwolf
+- bespokesynth
+- bespokesynth-with-vst2
+- claws-mail
+- claws-mail.dev
+- dbeaver-bin
+- eclipses.eclipse-committers
+- eclipses.eclipse-cpp
+- eclipses.eclipse-dsl
+- eclipses.eclipse-embedcpp
+- eclipses.eclipse-java
+- eclipses.eclipse-jee
+- eclipses.eclipse-modeling
+- eclipses.eclipse-platform
+- eclipses.eclipse-rcp
+- eclipses.eclipse-sdk
+- ente-auth
+- ente-auth.debug
+- ente-auth.pubcache
+- formiko
+- formiko.dist
+- giara
+- gp-saml-gui
+- gp-saml-gui.dist
+- juce
+- mihomo-party
+- nyxt
+- obs-studio-plugins.obs-webkitgtk
+- osmo
+- plugdata
+- rednotebook
+- rednotebook.dist
+- rnnoise-plugin
+- sbclPackages.cl-webkit2
+- socalabs-sid
+- ulauncher
+- ulauncher.dist
+- wasistlos
+- ysfx

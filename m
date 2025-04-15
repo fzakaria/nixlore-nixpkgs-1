@@ -1,17 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] devpod-desktop: refactor; devpod{,-desktop}: 0.5.20 -> 0.6.15
-Date: Sun, 13 Apr 2025 15:48:15 +0000
-Message-ID: <341884.c2800004900@nixpkgs.nixlore.dev>
-In-Reply-To: <341884@nixpkgs.nixlore.dev>
-References: <341884@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_nvidia-container-toolkit_1.15.0-rc.3_?= =?utf-8?q?=E2=86=92_1.16.1?=
+Date: Tue, 15 Apr 2025 09:50:44 +0000
+Message-ID: <341911.closed.1744710644@nixpkgs.nixlore.dev>
+In-Reply-To: <341911@nixpkgs.nixlore.dev>
+References: <341911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/341884#issuecomment-2800004900
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/341911
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Merge conflict :3
-
-Resolved
+Closed.

@@ -1,33 +1,34 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] doc/rl-2511: mention libc++ changes on Darwin
-Date: Tue, 15 Apr 2025 00:41:40 +0000
-Message-ID: <398727.patch.dc4c97529db7@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] ovftool: drop libc++ replacement
+Date: Tue, 15 Apr 2025 00:41:41 +0000
+Message-ID: <398727.patch.b5bbaf2d5264@nixpkgs.nixlore.dev>
 In-Reply-To: <398727@nixpkgs.nixlore.dev>
 References: <398727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727/commits/dc4c97529db7073c9e70a4a161a67cff25efcd39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727/commits/b5bbaf2d5264e929187fcf0d9d35d357fd8aa607
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/release-notes/rl-2511.section.md | 4 ++++
- 1 file changed, 4 insertions(+)
+The libc++ in nixpkgs is not ABI-compatible with the system libc++, so
+replacements are not guaranteed to work.
 
-diff --git a/doc/release-notes/rl-2511.section.md b/doc/release-notes/rl-2511.section.md
-index 018554743449..93c547661640 100644
---- a/doc/release-notes/rl-2511.section.md
-+++ b/doc/release-notes/rl-2511.section.md
-@@ -10,6 +10,10 @@
-   supported. `pkgsCross.loongarch64-linux-embedded` can be used to build software and systems for these platforms.
- - The official Nix formatter `nixfmt` is now stable and available as `pkgs.nixfmt`, deprecating the temporary `pkgs.nixfmt-rfc-style` attribute. The classic `nixfmt` will stay available for some more time as `pkgs.nixfmt-classic`.
+See: https://discourse.llvm.org/t/apples-libc-now-provides-std-type-descriptor-t-functionality-not-found-in-upstream-libc/73881/3
+---
+ pkgs/by-name/ov/ovftool/package.nix | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/pkgs/by-name/ov/ovftool/package.nix b/pkgs/by-name/ov/ovftool/package.nix
+index 20cb2cb206cf..23c18565c499 100644
+--- a/pkgs/by-name/ov/ovftool/package.nix
++++ b/pkgs/by-name/ov/ovftool/package.nix
+@@ -240,7 +240,6 @@ stdenv.mkDerivation (final: {
+       done
  
-+- Darwin has switched to using the system libc++. This was done for improved compatibility and to avoid ODR violations.
-+  If a newer C++ library feature is not available on the default deployment target, you will need to increase the deployment target.
-+  See the Darwin platform documentation for more details.
-+
- ## Backward Incompatibilities {#sec-nixpkgs-release-25.11-incompatibilities}
- 
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+       # Patches for ovftool binary
+-      change_args+=(-change /usr/lib/libc++.1.dylib ${stdenv.cc.libcxx}/lib/libc++.1.dylib)
+       change_args+=(-change /usr/lib/libiconv.2.dylib ${libiconv}/lib/libiconv.2.dylib)
+       change_args+=(-change /usr/lib/libxml2.2.dylib ${libxml2}/lib/libxml2.2.dylib)
+       change_args+=(-change /usr/lib/libz.1.dylib ${zlib}/lib/libz.1.dylib)

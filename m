@@ -1,41 +1,39 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] dune_3: drop deprecated apple_sdk
+Subject: [PATCH 1/1] lacus: 1.13.0 -> 1.13.1
 Date: Tue, 15 Apr 2025 22:36:18 +0000
-Message-ID: <399008.patch.13747a2f267b@nixpkgs.nixlore.dev>
-In-Reply-To: <399008@nixpkgs.nixlore.dev>
-References: <399008@nixpkgs.nixlore.dev>
+Message-ID: <399009.patch.9762fda13f7d@nixpkgs.nixlore.dev>
+In-Reply-To: <399009@nixpkgs.nixlore.dev>
+References: <399009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399008/commits/13747a2f267b568d02e5f38fc73bb788e5aecd1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399009/commits/9762fda13f7d2cb3717576f41f758b2d7c89c99a
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/ocaml/dune/3.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/by-name/la/lacus/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/ocaml/dune/3.nix b/pkgs/development/tools/ocaml/dune/3.nix
-index 8e518ec9c258..6bf02decd1b1 100644
---- a/pkgs/development/tools/ocaml/dune/3.nix
-+++ b/pkgs/development/tools/ocaml/dune/3.nix
-@@ -4,7 +4,6 @@
-   fetchurl,
-   ocaml,
-   findlib,
--  darwin,
-   ocaml-lsp,
-   dune-release,
- }:
-@@ -27,10 +26,6 @@ else
-       findlib
-     ];
+diff --git a/pkgs/by-name/la/lacus/package.nix b/pkgs/by-name/la/lacus/package.nix
+index b62de38ac785..b989d86c1d26 100644
+--- a/pkgs/by-name/la/lacus/package.nix
++++ b/pkgs/by-name/la/lacus/package.nix
+@@ -6,14 +6,14 @@
  
--    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--      darwin.apple_sdk.frameworks.CoreServices
--    ];
--
-     strictDeps = true;
+ python3.pkgs.buildPythonApplication rec {
+   pname = "lacus";
+-  version = "1.13.0";
++  version = "1.13.1";
+   pyproject = true;
  
-     buildFlags = [ "release" ];
+   src = fetchFromGitHub {
+     owner = "ail-project";
+     repo = "lacus";
+     tag = "v${version}";
+-    hash = "sha256-5hADBSvbdazCMAbPya5H2iOl/sQjg6ixv7crJ2FlFpk=";
++    hash = "sha256-M9ZRlvQvDV5eiWOHh3LgezIN5gUgJ6w24OEo4RArip8=";
+   };
+ 
+   pythonRelaxDeps = [

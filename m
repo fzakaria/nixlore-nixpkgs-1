@@ -1,17 +1,26 @@
-From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iosevka: 33.0.1 -> 33.2.1
-Date: Tue, 15 Apr 2025 14:57:27 +0000
-Message-ID: <398853.r2768762582@nixpkgs.nixlore.dev>
-In-Reply-To: <398853@nixpkgs.nixlore.dev>
-References: <398853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cockpit: fix sudo login
+Date: Tue, 15 Apr 2025 14:59:02 +0000
+Message-ID: <398885.c2805831560@nixpkgs.nixlore.dev>
+In-Reply-To: <398885@nixpkgs.nixlore.dev>
+References: <398885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398853#pullrequestreview-2768762582
-X-GitHub-Login: JarvisCraft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398885#issuecomment-2805831560
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: JarvisCraft <JarvisCraft@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398885 --package nixosTests.cockpit`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.cockpit

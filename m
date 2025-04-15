@@ -1,75 +1,69 @@
 From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] kodiPackages.jurialmunkey: init at 0.2.21
-Date: Tue, 15 Apr 2025 23:33:45 +0000
-Message-ID: <399019.patch.c912d9b3fca3@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] kodiPackages.texturemaker: init at 0.2.10
+Date: Tue, 15 Apr 2025 23:33:46 +0000
+Message-ID: <399019.patch.03c4f3657c47@nixpkgs.nixlore.dev>
 In-Reply-To: <399019@nixpkgs.nixlore.dev>
 References: <399019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399019/commits/c912d9b3fca3628dc8d53a89d9e69e3c888a65cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399019/commits/03c4f3657c47cd364429d01a504c31ce8c24cd55
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../kodi/addons/jurialmunkey/default.nix      | 36 +++++++++++++++++++
+ .../kodi/addons/texturemaker/default.nix      | 30 +++++++++++++++++++
  pkgs/top-level/kodi-packages.nix              |  2 ++
- 2 files changed, 38 insertions(+)
- create mode 100644 pkgs/applications/video/kodi/addons/jurialmunkey/default.nix
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/texturemaker/default.nix
 
-diff --git a/pkgs/applications/video/kodi/addons/jurialmunkey/default.nix b/pkgs/applications/video/kodi/addons/jurialmunkey/default.nix
+diff --git a/pkgs/applications/video/kodi/addons/texturemaker/default.nix b/pkgs/applications/video/kodi/addons/texturemaker/default.nix
 new file mode 100644
-index 000000000000..ee3e7679fbd2
+index 000000000000..bbbd3ff04553
 --- /dev/null
-+++ b/pkgs/applications/video/kodi/addons/jurialmunkey/default.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/applications/video/kodi/addons/texturemaker/default.nix
+@@ -0,0 +1,30 @@
 +{
 +  lib,
 +  buildKodiAddon,
 +  fetchFromGitHub,
-+  requests,
-+  infotagger,
++  jurialmunkey,
 +}:
 +
 +buildKodiAddon rec {
-+  pname = "jurialmunkey";
-+  namespace = "script.module.jurialmunkey";
-+  version = "0.2.21";
++  pname = "texturemaker";
++  namespace = "script.texturemaker";
++  version = "0.2.10";
 +
 +  src = fetchFromGitHub {
 +    owner = "jurialmunkey";
 +    repo = namespace;
 +    rev = "v${version}";
-+    hash = "sha256-vcYydVrcVJ7jaeFXCad7pgxvoZy63QLlRS3HO9GsmtU=";
++    hash = "sha256-GtUDNc0qatGzgSqQdDJgZnrhI1f+SPyoG9Og+oRFxRM=";
 +  };
 +
 +  propagatedBuildInputs = [
-+    requests
-+    infotagger
++    jurialmunkey
 +  ];
 +
-+  passthru = {
-+    pythonPath = "resources/modules";
-+  };
-+
 +  meta = with lib; {
-+    homepage = "https://github.com/jurialmunkey/script.module.jurialmunkey/tree/main";
-+    description = "Common code required by TMDbHelper and other related jurialmunkey add-ons";
++    homepage = "https://github.com/jurialmunkey/script.texturemaker/tree/main";
++    description = "Texture Maker helps skinners build gradient based textures";
 +    license = licenses.gpl3Plus;
 +    maintainers = teams.kodi.members;
 +  };
 +}
 diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
-index e182c15cef47..1c9a6950ad75 100644
+index 1c9a6950ad75..6873c2af19d5 100644
 --- a/pkgs/top-level/kodi-packages.nix
 +++ b/pkgs/top-level/kodi-packages.nix
-@@ -215,6 +215,8 @@ let
+@@ -159,6 +159,8 @@ let
  
-     inputstreamhelper = callPackage ../applications/video/kodi/addons/inputstreamhelper { };
+     osmc-skin = callPackage ../applications/video/kodi/addons/osmc-skin { };
  
-+    jurialmunkey = callPackage ../applications/video/kodi/addons/jurialmunkey { };
++    texturemaker = callPackage ../applications/video/kodi/addons/texturemaker { };
 +
-     kodi-six = callPackage ../applications/video/kodi/addons/kodi-six { };
+     upnext = callPackage ../applications/video/kodi/addons/upnext { };
  
-     myconnpy = callPackage ../applications/video/kodi/addons/myconnpy { };
+     vfs-libarchive = callPackage ../applications/video/kodi/addons/vfs-libarchive { };

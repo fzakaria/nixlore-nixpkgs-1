@@ -1,23 +1,15 @@
-From: "commiterate" <commiterate@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: mimir-2.16.0 (Darwin only)
-Date: Tue, 15 Apr 2025 02:57:35 +0000
-Message-ID: <398744.c2803624496@nixpkgs.nixlore.dev>
-In-Reply-To: <398744@nixpkgs.nixlore.dev>
-References: <398744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librdf_raptor: drop
+Date: Tue, 15 Apr 2025 02:57:55 +0000
+Message-ID: <398752.c2803625103@nixpkgs.nixlore.dev>
+In-Reply-To: <398752@nixpkgs.nixlore.dev>
+References: <398752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398744#issuecomment-2803624496
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398752#issuecomment-2803625103
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seems like it might be the `-static` flag.
-
-https://github.com/NixOS/nixpkgs/blob/2631b0b7abcea6e640ce31cd78ea58910d31e650/pkgs/by-name/mi/mimir/package.nix#L54
-
-Similar issue for the `earthly` package from 4 years back.
-
-https://github.com/NixOS/nixpkgs/issues/135693
-
-Looks like something with 2.16.0 triggered the issue?
+hmm it seems like nothing uses it so we could drop it as suggested in https://github.com/NixOS/nixpkgs/issues/368134#issuecomment-2580756684

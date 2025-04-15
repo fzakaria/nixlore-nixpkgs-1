@@ -1,40 +1,27 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kexec-tools: 2.0.29 -> 2.0.30
-Date: Tue, 15 Apr 2025 02:09:01 +0000
-Message-ID: <398740.patch.57d4e49b51d4@nixpkgs.nixlore.dev>
-In-Reply-To: <398740@nixpkgs.nixlore.dev>
-References: <398740@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/11]_darwin.libcxx:_(=E2=95=AF=C2=B0=E2=96=A1?= =?utf-8?q?=C2=B0=EF=BC=89=E2=95=AF=EF=B8=B5_=E2=94=BB=E2=94=81=E2=94=BB?=
+Date: Tue, 15 Apr 2025 02:09:21 +0000
+Message-ID: <398727.rc2043354720@nixpkgs.nixlore.dev>
+In-Reply-To: <398727.rc2043294788@nixpkgs.nixlore.dev>
+References: <398727@nixpkgs.nixlore.dev> <398727.rc2043294788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398740/commits/57d4e49b51d4d626953a80c5c5428603c0ad21b3
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727#discussion_r2043354720
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- pkgs/by-name/ke/kexec-tools/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -218,6 +220,13 @@ let
+> [...]
+>  
+> +      systemLibcxxClang = wrapCCWith rec {
+> +        cc = tools.clang-unwrapped;
+> +        libcxx = darwin.libcxx;
+> +        extraPackages = [ targetLlvmLibraries.compiler-rt ];
+> +        extraBuildCommands = mkExtraBuildCommands cc;
+> +      };
+> +
 
-diff --git a/pkgs/by-name/ke/kexec-tools/package.nix b/pkgs/by-name/ke/kexec-tools/package.nix
-index eaaa22ab1a92..f3d55e77adc4 100644
---- a/pkgs/by-name/ke/kexec-tools/package.nix
-+++ b/pkgs/by-name/ke/kexec-tools/package.nix
-@@ -10,14 +10,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "kexec-tools";
--  version = "2.0.29";
-+  version = "2.0.30";
- 
-   src = fetchurl {
-     urls = [
-       "mirror://kernel/linux/utils/kernel/kexec/${pname}-${version}.tar.xz"
-       "http://horms.net/projects/kexec/kexec-tools/${pname}-${version}.tar.xz"
-     ];
--    sha256 = "sha256-Z7GsUDqt5FpU2wvHkiiogwo11dT4PO6TLP8+eoGkqew=";
-+    sha256 = "sha256-dIpfp68nqAWdHekHvd/DKsUwxxibV3DIPm89iY2CEk4=";
-   };
- 
-   patches = [
+With all the different C++ and C++ ABI libraries, it would be nice if the boilerplate could be reduced and switching between them made easier.

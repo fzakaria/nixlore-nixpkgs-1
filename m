@@ -1,13 +1,13 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.docling: 2.28.4 -> 2.30.0, unbreak build
-Date: Tue, 15 Apr 2025 20:35:36 +0000
-Message-ID: <398949.rc2045432454@nixpkgs.nixlore.dev>
-In-Reply-To: <398949@nixpkgs.nixlore.dev>
-References: <398949@nixpkgs.nixlore.dev>
+Date: Tue, 15 Apr 2025 20:39:37 +0000
+Message-ID: <398949.rc2045442818@nixpkgs.nixlore.dev>
+In-Reply-To: <398949.rc2045432454@nixpkgs.nixlore.dev>
+References: <398949@nixpkgs.nixlore.dev> <398949.rc2045432454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398949#discussion_r2045432454
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398949#discussion_r2045442818
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-        self.assertEqual(self._api.GetVariableAsString("file_type"), ".bl")
 > ++        self.assertEqual(self._api.GetVariableAsString("file_type"), ".tif")
 
-Maybe a `substituteInPlace` would be more succinct?
+I wanted to use that in the beginning. But... since this is a bug upstream, I thought that making a patch would make more sense.

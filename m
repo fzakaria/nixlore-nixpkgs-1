@@ -1,15 +1,31 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ugreen-leds-cli: init at 0.3
-Date: Tue, 15 Apr 2025 14:40:19 +0000
-Message-ID: <397944.r2768685234@nixpkgs.nixlore.dev>
-In-Reply-To: <397944@nixpkgs.nixlore.dev>
-References: <397944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 8.1.1 -> 8.2.100
+Date: Tue, 15 Apr 2025 15:29:49 +0000
+Message-ID: <397870.r2768881720@nixpkgs.nixlore.dev>
+In-Reply-To: <397870@nixpkgs.nixlore.dev>
+References: <397870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397944#pullrequestreview-2768685234
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397870#pullrequestreview-2768881720
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397870`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- calibre
+- unbook
+
+Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>

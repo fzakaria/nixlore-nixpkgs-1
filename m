@@ -1,34 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "jorikvanveen" <jorikvanveen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2025-04-03
-Date: Tue, 15 Apr 2025 11:07:15 +0000
-Message-ID: <395862.c2804681419@nixpkgs.nixlore.dev>
-In-Reply-To: <395862@nixpkgs.nixlore.dev>
-References: <395862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] posting: 2.6.0 -> 2.7.0
+Date: Tue, 15 Apr 2025 12:03:21 +0000
+Message-ID: <395888.c2804816913@nixpkgs.nixlore.dev>
+In-Reply-To: <395888@nixpkgs.nixlore.dev>
+References: <395888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395862#issuecomment-2804681419
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395888#issuecomment-2804816913
+X-GitHub-Login: jorikvanveen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * [ ]  `nixosTests.gitlab` regressed in this PR, blocking the `nixos-unstable` channel now
->       ```
->       gitlab: must succeed: mkdir -m 700 /root/.ssh
->       gitlab # mkdir: cannot create directory ‘/root/.ssh’: File exists
->       ```
->       
->       
->           
->             
->           
->       
->             
->           
->       
->           
->         
->       maintainers: @globin, @yayayayaka
->       Hydra e.g. https://hydra.nixos.org/build/294952619
-
-Proposed a fix in #398837.
+textual-autocomplete has been updated in master which should fix that issue. There is another crash which can be fixed by adding `tree-sitter-json` and `tree-sitter-html` to the dependencies. Is it possible for me to change this PR? Should I maybe open another one instead?

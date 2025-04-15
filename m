@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xB10C" <0xB10C@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh: 2.69.0 -> 2.70.0
-Date: Tue, 15 Apr 2025 14:07:46 +0000
-Message-ID: <398875.patch.a0ca02700ab4@nixpkgs.nixlore.dev>
-In-Reply-To: <398875@nixpkgs.nixlore.dev>
-References: <398875@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitcoind: 28.1 -> 29.0
+Date: Tue, 15 Apr 2025 14:08:27 +0000
+Message-ID: <398586.c2805256870@nixpkgs.nixlore.dev>
+In-Reply-To: <398586@nixpkgs.nixlore.dev>
+References: <398586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398875/commits/a0ca02700ab442afbe614624ed35313cdc54f71a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398586#issuecomment-2805256870
+X-GitHub-Login: 0xB10C
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ZMQ isn't compiled in anymore since it's now opt-in with `-DWITH_ZMQ=ON`. See https://x.com/hhebasto/status/1911779596451578196 and https://github.com/bitcoin/bitcoin/issues/32258#issuecomment-2799595773
 
-diff --git a/pkgs/by-name/gh/gh/package.nix b/pkgs/by-name/gh/gh/package.nix
-index 4d27294ce455..1c1df63ecdfa 100644
---- a/pkgs/by-name/gh/gh/package.nix
-+++ b/pkgs/by-name/gh/gh/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "gh";
--  version = "2.69.0";
-+  version = "2.70.0";
- 
-   src = fetchFromGitHub {
-     owner = "cli";
-     repo = "cli";
-     tag = "v${version}";
--    hash = "sha256-T5H84RH5uBXXNCiyd27ZjDu4g5UBK4yUjZWQAFp3cH0=";
-+    hash = "sha256-FMv/W7Q9IZw0Pxj37Y/npLXHiF9s2tKqbNc9pmKrhcQ=";
-   };
- 
--  vendorHash = "sha256-BJK8XzCdbbyzj1rEJtnE6hKOy7Q9xSrkicBPzxz9gkw=";
-+  vendorHash = "sha256-q0JkYiOiAUDrdEzcrclnzU9WrxGTJxNn9nkihPvAqXo=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Other now opt-in features possibly affected too.

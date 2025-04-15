@@ -1,15 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mattermost-desktop: 5.10.2 -> 5.11.2
-Date: Tue, 15 Apr 2025 06:36:45 +0000
-Message-ID: <393773.merged.1744699005@nixpkgs.nixlore.dev>
-In-Reply-To: <393773@nixpkgs.nixlore.dev>
-References: <393773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] mautrix-signal: 0.8.0 -> 0.8.1
+Date: Tue, 15 Apr 2025 18:34:33 +0000
+Message-ID: <393944.merged.1744742073@nixpkgs.nixlore.dev>
+In-Reply-To: <393944@nixpkgs.nixlore.dev>
+References: <393944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393773
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393944
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b1518a77c790ea72397ab5ba2338b1f4f4f9af13.
+Merged into release-24.11 as 415facee1a7e42d25050cb43ec9052bd0c578809.

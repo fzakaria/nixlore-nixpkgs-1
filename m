@@ -1,100 +1,169 @@
 From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nixos/ax25/axlisten: init
-Date: Tue, 15 Apr 2025 23:34:22 +0000
-Message-ID: <399020.patch.9b70561e1598@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/tests/ax25: init
+Date: Tue, 15 Apr 2025 23:34:23 +0000
+Message-ID: <399020.patch.ad963072251a@nixpkgs.nixlore.dev>
 In-Reply-To: <399020@nixpkgs.nixlore.dev>
 References: <399020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399020/commits/9b70561e159862257cab6d4822da482486cb2c13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399020/commits/ad963072251a39374410387b74808b43f363f8c3
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/module-list.nix                 |  1 +
- .../services/networking/ax25/axlisten.nix     | 62 +++++++++++++++++++
- 2 files changed, 63 insertions(+)
- create mode 100644 nixos/modules/services/networking/ax25/axlisten.nix
+ nixos/tests/all-tests.nix |   1 +
+ nixos/tests/ax25.nix      | 131 ++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 132 insertions(+)
+ create mode 100644 nixos/tests/ax25.nix
 
-diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index d7dddff46352..1f1317ddcdfe 100644
---- a/nixos/modules/module-list.nix
-+++ b/nixos/modules/module-list.nix
-@@ -1055,6 +1055,7 @@
-   ./services/networking/atticd.nix
-   ./services/networking/autossh.nix
-   ./services/networking/avahi-daemon.nix
-+  ./services/networking/ax25/axlisten.nix
-   ./services/networking/ax25/axports.nix
-   ./services/networking/babeld.nix
-   ./services/networking/bee.nix
-diff --git a/nixos/modules/services/networking/ax25/axlisten.nix b/nixos/modules/services/networking/ax25/axlisten.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 9ffc0db8513b..d8179f85771f 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -213,6 +213,7 @@ in
+   atop = import ./atop.nix { inherit pkgs runTest; };
+   atticd = runTest ./atticd.nix;
+   atuin = runTest ./atuin.nix;
++  ax25 = handleTest ./ax25.nix { };
+   audiobookshelf = runTest ./audiobookshelf.nix;
+   auth-mysql = runTest ./auth-mysql.nix;
+   authelia = runTest ./authelia.nix;
+diff --git a/nixos/tests/ax25.nix b/nixos/tests/ax25.nix
 new file mode 100644
-index 000000000000..ad887885c142
+index 000000000000..f1092d5de101
 --- /dev/null
-+++ b/nixos/modules/services/networking/ax25/axlisten.nix
-@@ -0,0 +1,62 @@
-+{
-+  config,
-+  lib,
-+  pkgs,
-+  ...
-+}:
++++ b/nixos/tests/ax25.nix
+@@ -0,0 +1,131 @@
++import ./make-test-python.nix (
++  { pkgs, lib, ... }:
++  let
 +
-+let
-+  inherit (lib)
-+    types
-+    ;
++    baud = 57600;
++    tty = "/dev/ttyACM0";
++    port = "tnc0";
++    socatPort = 1234;
 +
-+  inherit (lib.modules)
-+    mkIf
-+    ;
++    createAX25Node = nodeId: {
 +
-+  inherit (lib.options)
-+    mkEnableOption
-+    mkOption
-+    literalExpression
-+    ;
++      boot.kernelPackages = pkgs.linuxPackages_ham;
++      boot.kernelModules = [ "ax25" ];
 +
-+  cfg = config.services.ax25.axlisten;
-+in
-+{
-+  options = {
++      networking.firewall.allowedTCPPorts = [ socatPort ];
 +
-+    services.ax25.axlisten = {
++      environment.systemPackages = with pkgs; [
++        libax25
++        ax25-tools
++        ax25-apps
++        socat
++      ];
 +
-+      enable = mkEnableOption "AX.25 axlisten daemon";
-+
-+      package = mkOption {
-+        type = types.package;
-+        default = pkgs.ax25-apps;
-+        defaultText = literalExpression "pkgs.ax25-apps";
-+        description = "The ax25-apps package to use.";
++      services.ax25.axports."${port}" = {
++        inherit baud tty;
++        enable = true;
++        callsign = "NOCALL-${toString nodeId}";
++        description = "mocked tnc";
 +      };
 +
-+      config = mkOption {
-+        type = types.str;
-+        default = "-art";
-+        description = ''
-+          Options that will be passed to the axlisten daemon.
-+        '';
++      services.ax25.axlisten = {
++        enable = true;
 +      };
-+    };
-+  };
 +
-+  config = mkIf cfg.enable {
-+
-+    systemd.services.axlisten = {
-+      description = "AX.25 traffic monitor";
-+      wantedBy = [ "multi-user.target" ];
-+      after = [ "ax25-axports.target" ];
-+      requires = [ "ax25-axports.target" ];
-+      serviceConfig = {
-+        Type = "exec";
-+        ExecStart = "${cfg.package}/bin/axlisten ${cfg.config}";
++      # All mocks radios will connect back to socat-broker on node 1 in order to get
++      # all messages that are "broadcasted over the ether"
++      systemd.services.ax25-mock-hardware = {
++        description = "mock AX.25 TNC and Radio";
++        wantedBy = [ "default.target" ];
++        before = [
++          "ax25-kissattach-${port}.service"
++          "axlisten.service"
++        ];
++        after = [ "network.target" ];
++        serviceConfig = {
++          Type = "exec";
++          ExecStart = "${pkgs.socat}/bin/socat -d -d tcp:192.168.1.1:${toString socatPort} pty,link=${tty},b${toString baud},raw";
++        };
 +      };
 +    };
-+  };
-+}
++  in
++  {
++    name = "ax25Simple";
++    nodes = {
++      node1 = lib.mkMerge [
++        (createAX25Node 1)
++        # mimicking radios on the same frequency
++        {
++          systemd.services.ax25-mock-ether = {
++            description = "mock radio ether";
++            wantedBy = [ "default.target" ];
++            requires = [ "network.target" ];
++            before = [ "ax25-mock-hardware.service" ];
++            # broken needs access to "ss" or "netstat"
++            path = [ pkgs.iproute2 ];
++            serviceConfig = {
++              Type = "exec";
++              ExecStart = "${pkgs.socat}/bin/socat-broker.sh tcp4-listen:${toString socatPort}";
++            };
++            postStart = "${pkgs.coreutils}/bin/sleep 2";
++          };
++        }
++      ];
++      node2 = createAX25Node 2;
++      node3 = createAX25Node 3;
++    };
++    testScript =
++      { ... }:
++      ''
++        def wait_for_machine(m):
++          m.succeed("lsmod | grep ax25")
++          m.wait_for_unit("ax25-axports.target")
++          m.wait_for_unit("axlisten.service")
++          m.fail("journalctl -o cat -u axlisten.service | grep -i \"no AX.25 port data configured\"")
++
++        # start the first node since the socat-broker needs to be running
++        node1.start()
++        node1.wait_for_unit("ax25-mock-ether.service")
++        wait_for_machine(node1)
++
++        node2.start()
++        node3.start()
++        wait_for_machine(node2)
++        wait_for_machine(node3)
++
++        # Node 1 -> Node 2
++        node1.succeed("echo hello | ax25_call ${port} NOCALL-1 NOCALL-2")
++        node2.sleep(1)
++        node2.succeed("journalctl -o cat -u axlisten.service | grep -A1 \"NOCALL-1 to NOCALL-2 ctl I00\" | grep hello")
++
++        # Node 1 -> Node 3
++        node1.succeed("echo hello | ax25_call ${port} NOCALL-1 NOCALL-3")
++        node3.sleep(1)
++        node3.succeed("journalctl -o cat -u axlisten.service | grep -A1 \"NOCALL-1 to NOCALL-3 ctl I00\" | grep hello")
++
++        # Node 2 -> Node 1
++        # must sleep due to previous ax25_call lingering
++        node2.sleep(5)
++        node2.succeed("echo hello | ax25_call ${port} NOCALL-2 NOCALL-1")
++        node1.sleep(1)
++        node1.succeed("journalctl -o cat -u axlisten.service | grep -A1 \"NOCALL-2 to NOCALL-1 ctl I00\" | grep hello")
++
++        # Node 2 -> Node 3
++        node2.succeed("echo hello | ax25_call ${port} NOCALL-2 NOCALL-3")
++        node3.sleep(1)
++        node3.succeed("journalctl -o cat -u axlisten.service | grep -A1 \"NOCALL-2 to NOCALL-3 ctl I00\" | grep hello")
++
++        # Node 3 -> Node 1
++        # must sleep due to previous ax25_call lingering
++        node3.sleep(5)
++        node3.succeed("echo hello | ax25_call ${port} NOCALL-3 NOCALL-1")
++        node1.sleep(1)
++        node1.succeed("journalctl -o cat -u axlisten.service | grep -A1 \"NOCALL-3 to NOCALL-1 ctl I00\" | grep hello")
++
++        # Node 3 -> Node 2
++        node3.succeed("echo hello | ax25_call ${port} NOCALL-3 NOCALL-2")
++        node2.sleep(1)
++        node2.succeed("journalctl -o cat -u axlisten.service | grep -A1 \"NOCALL-3 to NOCALL-2 ctl I00\" | grep hello")
++      '';
++  }
++)

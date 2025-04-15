@@ -1,17 +1,47 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mimir: Fix Darwin builds.
-Date: Tue, 15 Apr 2025 20:48:07 +0000
-Message-ID: <398755.c2807462574@nixpkgs.nixlore.dev>
-In-Reply-To: <398755@nixpkgs.nixlore.dev>
-References: <398755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: 1.3.0 -> 1.3.1
+Date: Tue, 15 Apr 2025 20:48:11 +0000
+Message-ID: <398924.c2807462757@nixpkgs.nixlore.dev>
+In-Reply-To: <398924@nixpkgs.nixlore.dev>
+References: <398924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398755#issuecomment-2807462574
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398924#issuecomment-2807462757
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Static linking reduces the output closure size as the package will no longer depend on glibc, etc. It also allows nix to be used as a build tool without relying on nix for the resulting binaries. I think there are still benefits to static linking.
+## `nixpkgs-review` result
 
-That said, Darwin doesn't support static linking so I'm surprised this wasn't a problem. Also, checking x86_64-linux on master, the binaries aren't statically linked so this isn't providing the intended result as-is.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398924`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- restate

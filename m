@@ -1,22 +1,30 @@
-From: "joergdw" <joergdw@users.noreply.github.com>
+From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cf-uaac: init at 4.28.0
-Date: Tue, 15 Apr 2025 09:48:32 +0000
-Message-ID: <398808.c2804477427@nixpkgs.nixlore.dev>
-In-Reply-To: <398808@nixpkgs.nixlore.dev>
-References: <398808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
+Date: Tue, 15 Apr 2025 09:49:55 +0000
+Message-ID: <398813.rc2044134841@nixpkgs.nixlore.dev>
+In-Reply-To: <398813.rc2044119080@nixpkgs.nixlore.dev>
+References: <398813@nixpkgs.nixlore.dev> <398813.rc2044119080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398808#issuecomment-2804477427
-X-GitHub-Login: joergdw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#discussion_r2044134841
+X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hmm, this PR seems to do _a lot_ more than described in the title
+> diff --git a/pkgs/applications/networking/geph5/default.nix b/pkgs/applications/networking/geph5/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +  jemalloc,
+> +  sqlite,
+> +  vulkan-loader,
+> +  wayland,
+> +}:
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "geph5";
+> +  version = "0.2.43"; # 0.2.44 and above needs rust 2024.
 
-This is a three-step PR:
-1. Edit pkgs/development/ruby-modules/with-packages/Gemfile (single line)
-2. `./maintainers/scripts/update-ruby-packages`
-3. `nix-shell --run treefmt`
+> Rust 2024 (1.85) has been in `nixos-unstable` for a while, you can safely use it.
 
-And the result is, what you see here. As a side-effect, some gems get an update and some get a downgrade. Bundler figures it out.
+I'm still using NixOS 24.11, so I'm testing with it.
+I'm not familiar with the NixOS release model, can I submit a new package for 24.11 now?

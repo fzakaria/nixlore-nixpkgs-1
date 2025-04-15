@@ -1,49 +1,42 @@
-From: "superherointj" <5861043+superherointj@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.andrew-butson.vscode-openai: init 1.6.17
-Date: Tue, 15 Apr 2025 13:27:47 +0000
-Message-ID: <398861.patch.df0b7a3a070f@nixpkgs.nixlore.dev>
-In-Reply-To: <398861@nixpkgs.nixlore.dev>
-References: <398861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.mkdocs: fix cross build
+Date: Tue, 15 Apr 2025 13:32:07 +0000
+Message-ID: <398862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398861/commits/df0b7a3a070fc590f2746563d7d2d0d60849fd5e
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398862
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://marketplace.visualstudio.com/items?itemName=AndrewButson.vscode-openai
+setuptools is required unconditionally as tool.hatch.build.hooks.custom. Failing log https://paste.fliegendewurst.eu/uwcsQd.log
 
-https://github.com/arbs-io/vscode-openai/releases/tag/1.6.17
+See https://github.com/mkdocs/mkdocs/blob/4c7404485f988f409ccaf42fefe705222ff5965a/pyproject.toml#L92-L102
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux (cross)
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../editors/vscode/extensions/default.nix       | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
-
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index b616f280edfd..1a2f503a5b0c 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -255,6 +255,23 @@ let
-         };
-       };
- 
-+      andrew-butson.vscode-openai = buildVscodeMarketplaceExtension {
-+        mktplcRef = {
-+          publisher = "AndrewButson";
-+          name = "vscode-openai";
-+          version = "1.6.17";
-+          hash = "sha256-nROvrAO34y9+SVb40+Day9LSKG0eJl0iU8pgQ9CuOko=";
-+        };
-+        meta = {
-+          changelog = "https://github.com/arbs-io/vscode-openai/blob/main/CHANGELOG.md";
-+          description = "VSCode extension for OpenAI providing integration with SCM, code editor and chat";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=AndrewButson.vscode-openai";
-+          homepage = "https://github.com/arbs-io/vscode-openai";
-+          license = lib.licenses.mit;
-+          maintainers = [ ];
-+        };
-+      };
-+
-       angular.ng-template = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "ng-template";
+GitHub: https://github.com/NixOS/nixpkgs/pull/398862
+base-commit: b05c2997b1c7e04b41dd7219e2317334c0c0726c

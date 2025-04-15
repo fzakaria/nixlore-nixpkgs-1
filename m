@@ -1,13 +1,13 @@
-From: "jiriks74" <jiriks74@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] min-ed-launcher: init at 0.11.3
-Date: Tue, 15 Apr 2025 19:11:44 +0000
-Message-ID: <386645.c2807225238@nixpkgs.nixlore.dev>
+Date: Tue, 15 Apr 2025 19:28:44 +0000
+Message-ID: <386645.c2807265217@nixpkgs.nixlore.dev>
 In-Reply-To: <386645@nixpkgs.nixlore.dev>
 References: <386645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386645#issuecomment-2807225238
-X-GitHub-Login: jiriks74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386645#issuecomment-2807265217
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,6 @@ Command: `nixpkgs-review pr 386645`
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :x: 1 package failed to build:
 
 - min-ed-launcher

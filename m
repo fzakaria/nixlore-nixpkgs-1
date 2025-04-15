@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Module improvement: gitlab-runner settings for individual runners
-Date: Tue, 01 Apr 2025 09:41:13 +0000
-Message-ID: <326256.c2768784677@nixpkgs.nixlore.dev>
-In-Reply-To: <326256@nixpkgs.nixlore.dev>
-References: <326256@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cpplint
+Date: Tue, 15 Apr 2025 03:24:55 +0000
+Message-ID: <326332.c2803667749@nixpkgs.nixlore.dev>
+In-Reply-To: <326332@nixpkgs.nixlore.dev>
+References: <326332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326256#issuecomment-2768784677
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326332#issuecomment-2803667749
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/gitlab-runner-with-cache/52370/2
+seem to be fixed by #339081 ([hydra](https://hydra.nixos.org/build/294726716))

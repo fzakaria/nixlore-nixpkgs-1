@@ -1,17 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] atlantis: v0.33.0 -> v0.34.0
-Date: Tue, 15 Apr 2025 06:58:59 +0000
-Message-ID: <395591.r2767061775@nixpkgs.nixlore.dev>
-In-Reply-To: <395591@nixpkgs.nixlore.dev>
-References: <395591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nyan: ensure reproducible builds by disabling ad-hoc codesigning
+Date: Tue, 15 Apr 2025 10:09:29 +0000
+Message-ID: <395875.c2804535109@nixpkgs.nixlore.dev>
+In-Reply-To: <395875@nixpkgs.nixlore.dev>
+References: <395875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395591#pullrequestreview-2767061775
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395875#issuecomment-2804535109
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+Closing this because this package is actually reproducible. see #396823

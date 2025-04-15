@@ -1,27 +1,15 @@
-From: "ddelabru" <ddelabru@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cd2netmd-gui: init at 2.1.4
-Date: Tue, 15 Apr 2025 15:49:06 +0000
-Message-ID: <398002.rc2044956259@nixpkgs.nixlore.dev>
-In-Reply-To: <398002.rc2044944197@nixpkgs.nixlore.dev>
-References: <398002@nixpkgs.nixlore.dev> <398002.rc2044944197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre: 8.1.1 -> 8.2.100
+Date: Tue, 15 Apr 2025 16:24:32 +0000
+Message-ID: <397870.merged.1744734272@nixpkgs.nixlore.dev>
+In-Reply-To: <397870@nixpkgs.nixlore.dev>
+References: <397870@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398002#discussion_r2044956259
-X-GitHub-Login: ddelabru
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397870
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cd/cd2netmd-gui/package.nix b/pkgs/by-name/cd/cd2netmd-gui/package.nix
-> @@ -0,0 +1,150 @@
-> [...]
-> +
-> +    # Fix CLI invocation of ffmpeg to use absolute path
-> +    substituteInPlace cffmpeg.h \
-> +      --replace-fail \
-> +        'static constexpr const char* FFMPEG_CLI = "toolchain/ffmpeg.exe";' \
-> +        'static constexpr const char* FFMPEG_CLI = "${lib.getExe ffmpeg}";'
-> +    substituteInPlace cffmpeg.h \
-> +      --replace-fail \
-
-Thank you. Consolidated `substituteInPlace` calls that operate on the same file set.
+Merged into master as 3e5bb71d1ab409b4110a66b8aa340d664892579a.

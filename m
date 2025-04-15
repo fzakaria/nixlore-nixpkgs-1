@@ -1,39 +1,30 @@
-From: "commiterate" <111539270+commiterate@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mimir: Fix Darwin builds.
-Date: Tue, 15 Apr 2025 03:31:15 +0000
-Message-ID: <398755.patch.058e77647c57@nixpkgs.nixlore.dev>
-In-Reply-To: <398755@nixpkgs.nixlore.dev>
-References: <398755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beyond-all-reason: init at 1.2988.0
+Date: Tue, 15 Apr 2025 03:31:25 +0000
+Message-ID: <398686.rc2043479900@nixpkgs.nixlore.dev>
+In-Reply-To: <398686.patch.1fab1498a5a4@nixpkgs.nixlore.dev>
+References: <398686@nixpkgs.nixlore.dev> <398686.patch.1fab1498a5a4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398755/commits/058e77647c57c8f393c3338c24828a286c90245f
-X-GitHub-Login: commiterate
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398686#discussion_r2043479900
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mi/mimir/package.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/be/beyond-all-reason/package.nix b/pkgs/by-name/be/beyond-all-reason/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  src = fetchurl {
+> +    url = "https://github.com/beyond-all-reason/BYAR-Chobby/releases/download/v${version}/Beyond-All-Reason-${version}.AppImage";
+> +    hash = "sha256-ZJW5BdxxqyrM2TJTO0SBp4BXt3ILyi77EZx73X8hqJE=";
+> +  };
+> +  appimageContents = appimageTools.extractType1 { inherit name src; };
+> +in
+> +appimageTools.wrapType2 rec {
 
-diff --git a/pkgs/by-name/mi/mimir/package.nix b/pkgs/by-name/mi/mimir/package.nix
-index 5892858a7230..c4b335ba16c0 100644
---- a/pkgs/by-name/mi/mimir/package.nix
-+++ b/pkgs/by-name/mi/mimir/package.nix
-@@ -30,7 +30,7 @@ buildGoModule rec {
-       "delete-objects"
-       "list-deduplicated-blocks"
-       "listblocks"
--      "markblocks"
-+      "mark-blocks"
-       "undelete-blocks"
-     ]);
- 
-@@ -51,7 +51,6 @@ buildGoModule rec {
-       t = "github.com/grafana/mimir/pkg/util/version";
-     in
-     [
--      ''-extldflags "-static"''
-       "-s"
-       "-w"
-       "-X ${t}.Version=${version}"
+this rec is unnecessary
+```suggestion
+appimageTools.wrapType2 {
+```

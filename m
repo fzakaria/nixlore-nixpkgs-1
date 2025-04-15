@@ -1,45 +1,45 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "linsui" <36977733+linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] aapt, apksigner: add NixOS/android to maintainers
-Date: Tue, 15 Apr 2025 09:19:23 +0000
-Message-ID: <398810@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] aapt, apksigner: add NixOS/android to maintainers
+Date: Tue, 15 Apr 2025 09:19:24 +0000
+Message-ID: <398810.patch.8a2631f0c924@nixpkgs.nixlore.dev>
+In-Reply-To: <398810@nixpkgs.nixlore.dev>
+References: <398810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398810
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398810/commits/8a2631f0c924d90c68e4b438b25366f705aaddd2
 X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/aa/aapt/package.nix      | 2 +-
+ pkgs/by-name/ap/apksigner/package.nix | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398810
-base-commit: 02f17eb63e47e2a2cbdf463d74e532228752e888
+diff --git a/pkgs/by-name/aa/aapt/package.nix b/pkgs/by-name/aa/aapt/package.nix
+index c9944f844520..53bec816b815 100644
+--- a/pkgs/by-name/aa/aapt/package.nix
++++ b/pkgs/by-name/aa/aapt/package.nix
+@@ -50,7 +50,7 @@ stdenvNoCC.mkDerivation rec {
+     mainProgram = "aapt2";
+     homepage = "https://developer.android.com/tools/aapt2";
+     license = lib.licenses.asl20;
+-    maintainers = with lib.maintainers; [ linsui ];
++    maintainers = with lib.maintainers; [ linsui ] ++ lib.teams.android.members;
+     platforms = lib.platforms.unix;
+     badPlatforms = [
+       # The linux executable only supports x86_64
+diff --git a/pkgs/by-name/ap/apksigner/package.nix b/pkgs/by-name/ap/apksigner/package.nix
+index 108d15a89e99..84391b020bdc 100644
+--- a/pkgs/by-name/ap/apksigner/package.nix
++++ b/pkgs/by-name/ap/apksigner/package.nix
+@@ -67,7 +67,7 @@ stdenv.mkDerivation rec {
+     mainProgram = "apksigner";
+     homepage = "https://developer.android.com/studio/command-line/apksigner";
+     license = licenses.asl20;
+-    maintainers = with maintainers; [ linsui ];
++    maintainers = with maintainers; [ linsui ] ++ lib.teams.android.members;
+     platforms = platforms.unix;
+   };
+ }

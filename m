@@ -1,34 +1,29 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] pythonPackages.python-coinmarketcap: init at 0.6
-Date: Tue, 15 Apr 2025 19:05:57 +0000
-Message-ID: <398465.rc2045280742@nixpkgs.nixlore.dev>
-In-Reply-To: <398465.patch.564c1c2b218f@nixpkgs.nixlore.dev>
-References: <398465@nixpkgs.nixlore.dev> <398465.patch.564c1c2b218f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidapitester: init at 0.5
+Date: Tue, 15 Apr 2025 19:10:21 +0000
+Message-ID: <398429.rc2045287619@nixpkgs.nixlore.dev>
+In-Reply-To: <398429.patch.9746d9835bba@nixpkgs.nixlore.dev>
+References: <398429@nixpkgs.nixlore.dev> <398429.patch.9746d9835bba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398465#discussion_r2045280742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398429#discussion_r2045287619
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/python-coinmarketcap/default.nix b/pkgs/development/python-modules/python-coinmarketcap/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/by-name/hi/hidapitester/package.nix b/pkgs/by-name/hi/hidapitester/package.nix
+> @@ -0,0 +1,57 @@
 > [...]
-> +    "coinmarketcapapi"
-> +  ];
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 hidapitester $out/bin/hidapitester
+> +    runHook postInstall
+> +  '';
 > +
-> +  meta = with lib; {
-> +    description = "Python package to wrap the CoinMarketCap API";
-> +    homepage = "https://github.com/rsz44/python-coinmarketcap";
-> +    license = with licenses; [ mit ];
-> +    maintainers = with maintainers; [ dolphindalt ];
+> +  meta = {
+> +    description = "Simple command-line program to test HIDAPI ";
 
-with lib increase eval time
 ```suggestion
-  meta = {
-    description = "Python package to wrap the CoinMarketCap API";
-    homepage = "https://github.com/rsz44/python-coinmarketcap";
-    license = lib.licenses.mit;
-    maintainers = with lib.maintainers; [ dolphindalt ];
+    description = "Simple command-line program to test HIDAPI";
 ```

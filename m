@@ -1,47 +1,64 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "Aaron Andersen" <aaron@fosslib.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Kodi packages/texturemaker
-Date: Tue, 15 Apr 2025 23:33:43 +0000
-Message-ID: <399019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] kodiPackages.robotocjksc: init at 0.0.3
+Date: Tue, 15 Apr 2025 23:33:44 +0000
+Message-ID: <399019.patch.09e6a49dd59e@nixpkgs.nixlore.dev>
+In-Reply-To: <399019@nixpkgs.nixlore.dev>
+References: <399019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399019/commits/09e6a49dd59eba64652d069324808f423b9db0e5
 X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-packaging some dependencies for arctic fuse 2 skin
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../video/kodi/addons/robotocjksc/default.nix | 25 +++++++++++++++++++
+ pkgs/top-level/kodi-packages.nix              |  2 ++
+ 2 files changed, 27 insertions(+)
+ create mode 100644 pkgs/applications/video/kodi/addons/robotocjksc/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399019
-base-commit: bda426255c00a4b93fae9fd459287c7a1ae4b64f
+diff --git a/pkgs/applications/video/kodi/addons/robotocjksc/default.nix b/pkgs/applications/video/kodi/addons/robotocjksc/default.nix
+new file mode 100644
+index 000000000000..5ed3fa6345bf
+--- /dev/null
++++ b/pkgs/applications/video/kodi/addons/robotocjksc/default.nix
+@@ -0,0 +1,25 @@
++{
++  lib,
++  buildKodiAddon,
++  fetchFromGitHub,
++}:
++
++buildKodiAddon rec {
++  pname = "robotocjksc";
++  namespace = "resource.font.robotocjksc";
++  version = "0.0.3";
++
++  src = fetchFromGitHub {
++    owner = "jurialmunkey";
++    repo = namespace;
++    rev = "v${version}";
++    hash = "sha256-s/h/KKlGYGMvf7RdI9ONk4S+NCzlaDX5w3CdNfbC2KE=";
++  };
++
++  meta = with lib; {
++    homepage = "https://github.com/jurialmunkey/resource.font.robotocjksc";
++    description = "Roboto CJKSC fonts";
++    license = licenses.asl20;
++    maintainers = teams.kodi.members;
++  };
++}
+diff --git a/pkgs/top-level/kodi-packages.nix b/pkgs/top-level/kodi-packages.nix
+index 0a3b2d864bd0..e182c15cef47 100644
+--- a/pkgs/top-level/kodi-packages.nix
++++ b/pkgs/top-level/kodi-packages.nix
+@@ -133,6 +133,8 @@ let
+ 
+     raiplay = callPackage ../applications/video/kodi/addons/raiplay { };
+ 
++    robotocjksc = callPackage ../applications/video/kodi/addons/robotocjksc { };
++
+     skyvideoitalia = callPackage ../applications/video/kodi/addons/skyvideoitalia { };
+ 
+     svtplay = callPackage ../applications/video/kodi/addons/svtplay { };

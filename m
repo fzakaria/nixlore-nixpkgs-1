@@ -1,88 +1,45 @@
-From: "Emily" <vcs@emily.moe>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/11] overrideLibcxx: drop
-Date: Tue, 15 Apr 2025 00:41:37 +0000
-Message-ID: <398727.patch.22455076d7b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/11] libtorch-bin: drop libc++ replacement
+Date: Tue, 15 Apr 2025 00:41:38 +0000
+Message-ID: <398727.patch.8db6e714ee53@nixpkgs.nixlore.dev>
 In-Reply-To: <398727@nixpkgs.nixlore.dev>
 References: <398727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727/commits/22455076d7b361937528750e996dd34acc6243f4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727/commits/8db6e714ee534d44719ad6483bd82188e013998a
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We now use the latest SDK’s libc++ headers, and longer have Clang
-versions old enough for version compatibility to be a concern.
----
- pkgs/stdenv/adapters.nix   | 44 --------------------------------------
- pkgs/top-level/aliases.nix |  1 +
- 2 files changed, 1 insertion(+), 44 deletions(-)
+Darwin now uses the system libc++ by default, so drop the replacement.
+The nixpkgs libc++ is not ABI-compatible with the system libc++, so this
+replacement was not guaranteed to work anyway.
 
-diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
-index fcfc01d7f890..255ff6a68889 100644
---- a/pkgs/stdenv/adapters.nix
-+++ b/pkgs/stdenv/adapters.nix
-@@ -67,50 +67,6 @@ rec {
-       extraBuildInputs = (prev.extraBuildInputs or [ ]) ++ pkgs;
-     });
- 
--  # Override the libc++ dynamic library used in the stdenv to use the one from the platform’s
--  # default stdenv. This allows building packages and linking dependencies with different
--  # compiler versions while still using the same libc++ implementation for compatibility.
--  #
--  # Note that this adapter still uses the headers from the new stdenv’s libc++. This is necessary
--  # because older compilers may not be able to parse the headers from the default stdenv’s libc++.
--  overrideLibcxx =
--    stdenv:
--    assert stdenv.cc.libcxx != null;
--    assert pkgs.stdenv.cc.libcxx != null;
--    # only unified libcxx / libcxxabi stdenv's are supported
--    assert lib.versionAtLeast pkgs.stdenv.cc.libcxx.version "12";
--    assert lib.versionAtLeast stdenv.cc.libcxx.version "12";
--    let
--      llvmLibcxxVersion = lib.getVersion llvmLibcxx;
--
--      stdenvLibcxx = pkgs.stdenv.cc.libcxx;
--      llvmLibcxx = stdenv.cc.libcxx;
--
--      libcxx =
--        pkgs.runCommand "${stdenvLibcxx.name}-${llvmLibcxxVersion}"
--          {
--            outputs = [
--              "out"
--              "dev"
--            ];
--            isLLVM = true;
--          }
--          ''
--            mkdir -p "$dev/nix-support"
--            ln -s '${stdenvLibcxx}' "$out"
--            echo '${stdenvLibcxx}' > "$dev/nix-support/propagated-build-inputs"
--            ln -s '${lib.getDev llvmLibcxx}/include' "$dev/include"
--          '';
--    in
--    overrideCC stdenv (
--      stdenv.cc.override {
--        inherit libcxx;
--        extraPackages = [
--          pkgs.buildPackages.targetPackages."llvmPackages_${lib.versions.major llvmLibcxxVersion}".compiler-rt
--        ];
--      }
--    );
--
-   # Override the setup script of stdenv.  Useful for testing new
-   # versions of the setup script without causing a rebuild of
-   # everything.
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index 2c41954b72aa..e3306ad583ac 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1911,6 +1911,7 @@ mapAliases {
-   oraclejdk11 = throw "All Oracle JDKs and JREs were dropped due to being unmaintained and heavily insecure. OpenJDK provides compatible replacements for JDKs and JREs."; # Added 2024-11-01
-   OSCAR = oscar; # Added 2024-06-12
-   osxfuse = throw "'osxfuse' has been renamed to/replaced by 'macfuse-stubs'"; # Converted to throw 2024-10-17
-+  overrideLibcxx = "overrideLibcxx has beeen removed, as it was no longer used and Darwin now uses libc++ from the latest SDK; see the Nixpkgs 25.11 release notes for details"; # Added 2025-09-15
-   overrideSDK = "overrideSDK has been removed as it was a legacy compatibility stub. See <https://nixos.org/manual/nixpkgs/stable/#sec-darwin-legacy-frameworks-overrides> for migration instructions"; # Added 2025-08-04
-   ovn-lts = throw "ovn-lts has been removed. Please use the latest version available under ovn"; # Added 2024-08-24
-   oxygen-icons5 = throw ''
+See: https://discourse.llvm.org/t/apples-libc-now-provides-std-type-descriptor-t-functionality-not-found-in-upstream-libc/73881/3
+---
+ pkgs/development/libraries/science/math/libtorch/bin.nix | 4 ----
+ 1 file changed, 4 deletions(-)
+
+diff --git a/pkgs/development/libraries/science/math/libtorch/bin.nix b/pkgs/development/libraries/science/math/libtorch/bin.nix
+index 5118017b247d..3f0168644a18 100644
+--- a/pkgs/development/libraries/science/math/libtorch/bin.nix
++++ b/pkgs/development/libraries/science/math/libtorch/bin.nix
+@@ -24,7 +24,6 @@ let
+   device = if cudaSupport then "cuda" else "cpu";
+   srcs = import ./binary-hashes.nix version;
+   unavailable = throw "libtorch is not available for this platform";
+-  libcxx-for-libtorch = if stdenv.hostPlatform.isDarwin then libcxx else (lib.getLib stdenv.cc.cc);
+ in
+ stdenv.mkDerivation {
+   inherit version;
+@@ -87,9 +86,6 @@ stdenv.mkDerivation {
+         for rpath in $(otool -L $f | grep rpath | awk '{print $1}');do
+           install_name_tool -change $rpath $out/lib/$(basename $rpath) $f
+         done
+-        if otool -L $f | grep /usr/lib/libc++ >& /dev/null; then
+-          install_name_tool -change /usr/lib/libc++.1.dylib ${libcxx-for-libtorch.outPath}/lib/libc++.1.0.dylib $f
+-        fi
+       done
+       for f in $out/lib/*.dylib; do
+           otool -L $f

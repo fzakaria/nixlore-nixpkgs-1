@@ -1,56 +1,64 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.siosocks: refactor
-Date: Tue, 15 Apr 2025 06:05:12 +0000
-Message-ID: <398772.patch.e19d435a1cb7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.aioftp: 0.24.1 -> 0.25.1
+Date: Tue, 15 Apr 2025 06:05:13 +0000
+Message-ID: <398772.patch.40c6ae96ee24@nixpkgs.nixlore.dev>
 In-Reply-To: <398772@nixpkgs.nixlore.dev>
 References: <398772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398772/commits/e19d435a1cb775471caba79ea3812b4b534cd49b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398772/commits/40c6ae96ee2444de4e03f963ccaa0a51c65757a9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/aio-libs/aioftp/blob/0.25.1/history.rst
 ---
- pkgs/development/python-modules/siosocks/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aioftp/default.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/siosocks/default.nix b/pkgs/development/python-modules/siosocks/default.nix
-index 7bbcce74073f..5532b256346f 100644
---- a/pkgs/development/python-modules/siosocks/default.nix
-+++ b/pkgs/development/python-modules/siosocks/default.nix
-@@ -4,15 +4,17 @@
+diff --git a/pkgs/development/python-modules/aioftp/default.nix b/pkgs/development/python-modules/aioftp/default.nix
+index 7daff8dc5845..d40ada974b8e 100644
+--- a/pkgs/development/python-modules/aioftp/default.nix
++++ b/pkgs/development/python-modules/aioftp/default.nix
+@@ -6,6 +6,7 @@
    fetchPypi,
    pytest-asyncio,
-   pytest-trio,
+   pytest-cov-stub,
 +  pytest-mock,
    pytestCheckHook,
    pythonOlder,
-+  setuptools,
-   trio,
- }:
+   setuptools,
+@@ -15,14 +16,14 @@
  
  buildPythonPackage rec {
-   pname = "siosocks";
-   version = "0.3.0";
--  format = "setuptools";
-+  pyproject = true;
+   pname = "aioftp";
+-  version = "0.24.1";
++  version = "0.25.1";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.11";
  
-@@ -21,10 +23,13 @@ buildPythonPackage rec {
-     hash = "sha256-uja79vWhPYOhhTUBIh+XpS4GnrYJy0/XpDXXQjnyHWM=";
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-dKx8buSFXk24/6LC+xWXeJppeBfEe6IaVOuQOfQ1aK8=";
++    hash = "sha256-TS+wt30/2kKCz/zQW6cFZ9iUDNn97t8QvfeIoAEggBY=";
    };
  
--  propagatedBuildInputs = [ trio ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ trio ];
- 
-   nativeCheckInputs = [
+   build-system = [ setuptools ];
+@@ -35,6 +36,7 @@ buildPythonPackage rec {
+     async-timeout
      pytest-asyncio
+     pytest-cov-stub
 +    pytest-mock
      pytestCheckHook
-     pytest-trio
-   ];
+     trustme
+   ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+@@ -49,6 +51,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Python FTP client/server for asyncio";
+     homepage = "https://aioftp.readthedocs.io/";
++    changelog = "https://github.com/aio-libs/aioftp/blob/${version}/history.rst";
+     license = licenses.asl20;
+     maintainers = [ ];
+   };

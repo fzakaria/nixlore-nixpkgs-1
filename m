@@ -1,93 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
-Date: Tue, 15 Apr 2025 10:24:19 +0000
-Message-ID: <398653.c2804576482@nixpkgs.nixlore.dev>
-In-Reply-To: <398653@nixpkgs.nixlore.dev>
-References: <398653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ckan: 1.35.2 -> 1.36.0; add updateScript
+Date: Tue, 15 Apr 2025 10:27:45 +0000
+Message-ID: <398819.r2767739380@nixpkgs.nixlore.dev>
+In-Reply-To: <398819@nixpkgs.nixlore.dev>
+References: <398819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#issuecomment-2804576482
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398819#pullrequestreview-2767739380
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398653`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- pocl
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
-- python313Packages.pyopencl
-- python313Packages.pyopencl.dist
-- python313Packages.reikna
-- python313Packages.reikna.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 13 packages built:
-
-- pocl
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
-- python313Packages.pyopencl
-- python313Packages.pyopencl.dist
-- python313Packages.reikna
-- python313Packages.reikna.dist
-
----
-### `x86_64-darwin`
-
-  :x: 12 packages failed to build:
-
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
-- python313Packages.pyopencl
-- python313Packages.pyopencl.dist
-- python313Packages.reikna
-- python313Packages.reikna.dist
-
----
-### `aarch64-darwin`
-
-  :x: 12 packages failed to build:
-
-- python312Packages.loopy
-- python312Packages.loopy.dist
-- python312Packages.pyopencl
-- python312Packages.pyopencl.dist
-- python312Packages.reikna
-- python312Packages.reikna.dist
-- python313Packages.loopy
-- python313Packages.loopy.dist
-- python313Packages.pyopencl
-- python313Packages.pyopencl.dist
-- python313Packages.reikna
-- python313Packages.reikna.dist
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

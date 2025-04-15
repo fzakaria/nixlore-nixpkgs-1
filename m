@@ -1,45 +1,76 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Daniel Nagy" <danielnagy@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] gotop: use writableTmpDirAsHomeHook and finalAttrs pattern
-Date: Tue, 15 Apr 2025 16:14:46 +0000
-Message-ID: <398900@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] gotop: use writableTmpDirAsHomeHook and finalAttrs pattern
+Date: Tue, 15 Apr 2025 16:14:47 +0000
+Message-ID: <398900.patch.def5bfa84b3a@nixpkgs.nixlore.dev>
+In-Reply-To: <398900@nixpkgs.nixlore.dev>
+References: <398900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398900/commits/def5bfa84b3affd2f67cf1b619fef1fe2431ca6a
 X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/gotop/default.nix | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/398900
-base-commit: 35482917cb383a356ad5404ea11d75a91201f3b9
+diff --git a/pkgs/tools/system/gotop/default.nix b/pkgs/tools/system/gotop/default.nix
+index 3c220cf9fd05..e0c1ffffa372 100644
+--- a/pkgs/tools/system/gotop/default.nix
++++ b/pkgs/tools/system/gotop/default.nix
+@@ -5,9 +5,10 @@
+   fetchFromGitHub,
+   installShellFiles,
+   IOKit,
++  writableTmpDirAsHomeHook,
+ }:
+ 
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "gotop";
+   version = "4.2.0";
+ 
+@@ -18,8 +19,8 @@ buildGoModule rec {
+ 
+   src = fetchFromGitHub {
+     owner = "xxxserxxx";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "gotop";
++    rev = "v${finalAttrs.version}";
+     hash = "sha256-W7a3QnSIR95N88RqU2sr6oEDSqOXVfAwacPvS219+1Y=";
+   };
+ 
+@@ -29,16 +30,14 @@ buildGoModule rec {
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X main.Version=v${version}"
++    "-X main.Version=v${finalAttrs.version}"
+   ];
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 
+   buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ IOKit ];
+ 
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
++  nativeCheckInputs = [ writableTmpDirAsHomeHook ];
+ 
+   postInstall = ''
+     $out/bin/gotop --create-manpage > gotop.1
+@@ -48,9 +47,9 @@ buildGoModule rec {
+   meta = with lib; {
+     description = "Terminal based graphical activity monitor inspired by gtop and vtop";
+     homepage = "https://github.com/xxxserxxx/gotop";
+-    changelog = "https://github.com/xxxserxxx/gotop/raw/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/xxxserxxx/gotop/raw/v${finalAttrs.version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = [ maintainers.magnetophon ];
+     mainProgram = "gotop";
+   };
+-}
++})

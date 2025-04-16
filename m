@@ -1,58 +1,41 @@
-From: "TophC7" <TophC7@users.noreply.github.com>
+From: "orvitpng" <orvitpng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Citron emu
-Date: Wed, 16 Apr 2025 08:10:20 +0000
-Message-ID: <369905.c2808757576@nixpkgs.nixlore.dev>
-In-Reply-To: <369905@nixpkgs.nixlore.dev>
-References: <369905@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] polymc-unwrapped: init at 7.0, polymc: init at 7.0
+Date: Wed, 16 Apr 2025 19:35:47 +0000
+Message-ID: <369915.rc2047623055@nixpkgs.nixlore.dev>
+In-Reply-To: <369915.rc2009001039@nixpkgs.nixlore.dev>
+References: <369915@nixpkgs.nixlore.dev> <369915.rc2009001039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/369905#issuecomment-2808757576
-X-GitHub-Login: TophC7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369915#discussion_r2047623055
+X-GitHub-Login: orvitpng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For anyone interested on this
-This is the pkg im currently using for citron, based on [this](https://github.com/knoopx/nix/blob/720729e47d7f41b74a48e5714c1f5ea8c9cbbf48/pkgs/gaming/emulation/citron-emu-bin.nix) working great for me until there's an official one :)
-```nix
-{ pkgs, ... }:
-pkgs.stdenvNoCC.mkDerivation rec {
-  pname = "citron-emu";
-  version = "0.6.1-canary-refresh";
-  src = fetchTarball {
-    url = "https://git.citron-emu.org/Citron/Citron/releases/download/v0.6.1-canary-refresh/Citron-Linux-Canary-Refresh_0.6.1_compatibility.tar.gz";
-    sha256 = "sha256:00d2mn2pc51gaz47db15q95gkd6x3566a2a8vc0lhq37jvyfq72r";
-  };
+> diff --git a/pkgs/by-name/po/polymc-unwrapped/package.nix b/pkgs/by-name/po/polymc-unwrapped/package.nix
+> @@ -0,0 +1,103 @@
+> [...]
+> +  ] ++ lib.optional gamemodeSupport gamemode.dev;
+> +
+> +  hardeningEnable = lib.optionals stdenv.hostPlatform.isLinux [ "pie" ];
+> +
+> +  cmakeFlags =
+> +    [
+> +      (lib.cmakeFeature "Launcher_BUILD_PLATFORM" "nixpkgs")
+> +      (lib.cmakeFeature "Launcher_QT_VERSION_MAJOR" (lib.versions.major kdePackages.qtbase.version))
 
-  runtimeLibs = with pkgs; [
-    qt6.qtbase
-    ffmpeg
-    libusb1
-    libva
-    SDL2
-  ];
+I'm fine with adding this if this is absolutely necessary, but I would prefer not to. Mostly based on the premises discussed in the original issue #365781. In the final decision of the steering committee:
 
-  nativeBuildInputs =
-    with pkgs;
-    [
-      autoPatchelfHook
-      kdePackages.wrapQtAppsHook
-    ]
-    ++ runtimeLibs;
+> We, the Nix Steering Committee, believe that Nixpkgs can accept the contribution of a PolyMC package, so long as whoever maintains that package abides by our Code of Conduct and values and there are no other reasons for rejection.
 
-  installPhase = ''
-      install -Dm755 $src/citron $out/bin/${pname}
-      mkdir -p $out/share/applications
-      cat > $out/share/applications/${pname}.desktop <<EOF
-    [Desktop Entry]
-    Name=Citron Emu
-    Exec=${pname}
-    Icon=applications-games
-    Type=Application
-    Categories=Utility;
-    Terminal=false
-    EOF
-  '';
-}
+I can find no reference of this in the Code of Conduct to DRM circumvention being disallowed as it primarily focuses on interpersonal behavior in the community (which I hope and believe I have followed the standards set forth in).
 
-```
+Further, I feel as though DRM violating software has been something that Nixpkgs has consistently approved of and packaged: yt-dlp pulls all the tricks imaginable and breaks all the EULAs and terms of service of nearly all the platforms it supports, and pretty much anything having to do with physical media or ebook collection has some sort of DRM-adjacent activity. At the end of the day, there is no special thing going on in the background for this but a simple if statement requiring a premium account in the launcher. The content of the game is downloaded the same, and there is no trickery or attempt to conceal the activity from Mojang.
+
+I'd rather package this as closely to what is intended by the team behind it, in the words of Lenny:
+
+> [The team] believe[s] in user freedom, it makes no sense to impose an arbitrary DRM restriction (which generally hurt legitimate users more than anyone else) in a libre software project. The only reason it's even kept as a compile time option is in order to comply with some distribution platforms potentially requiring it to be set.
+
+---
+
+Given all of the above and that I don’t see any CoC or policy conflict with adding PolyMC, I support the PR landing as is.

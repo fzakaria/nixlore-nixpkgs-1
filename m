@@ -1,19 +1,26 @@
-From: "liberodark" <liberodark@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbao-bin: init at 2.2.1
-Date: Wed, 16 Apr 2025 16:36:44 +0000
-Message-ID: <398935.c2810127666@nixpkgs.nixlore.dev>
-In-Reply-To: <398935@nixpkgs.nixlore.dev>
-References: <398935@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferrishot: init at 0.1.0
+Date: Wed, 16 Apr 2025 16:40:59 +0000
+Message-ID: <399006.c2810139328@nixpkgs.nixlore.dev>
+In-Reply-To: <399006@nixpkgs.nixlore.dev>
+References: <399006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398935#issuecomment-2810127666
-X-GitHub-Login: liberodark
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399006#issuecomment-2810139328
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can you please explain what is the difference to the from source compiled version?
+## `nixpkgs-review` result
 
-Hi,
-Yes, this allows you to have the UI as for vault and vault-bin.
-Best Regards
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399006`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ferrishot

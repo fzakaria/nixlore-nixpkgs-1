@@ -1,27 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Siegema" <Siegema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
-Date: Wed, 16 Apr 2025 15:30:41 +0000
-Message-ID: <398994.rc2047194658@nixpkgs.nixlore.dev>
-In-Reply-To: <398994.rc2046908158@nixpkgs.nixlore.dev>
-References: <398994@nixpkgs.nixlore.dev> <398994.rc2046908158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Python supabase
+Date: Wed, 16 Apr 2025 15:32:45 +0000
+Message-ID: <398562.rc2047199016@nixpkgs.nixlore.dev>
+In-Reply-To: <398562.rc2042990458@nixpkgs.nixlore.dev>
+References: <398562@nixpkgs.nixlore.dev> <398562.rc2042990458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#discussion_r2047194658
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398562#discussion_r2047199016
+X-GitHub-Login: Siegema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/disposable-email-domains/default.nix b/pkgs/development/python-modules/disposable-email-domains/default.nix
-> @@ -0,0 +1,44 @@
+> diff --git a/pkgs/development/python-modules/supafunc/default.nix b/pkgs/development/python-modules/supafunc/default.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> +
-> +  build-system = [
-> +    setuptools
+> +    h2
 > +  ];
 > +
-> +  optional-dependencies = {
-> +    dev = [
-> +      check-manifest
+> +  build-system = [ poetry-core ];
+> +
+> +  pythonImportsCheck = [ "supafunc" ];
+> +
+> +  # tests are not in pypi package
 
-You are right. Removed.
+yea had to add that and another package, it started the test session then hangs

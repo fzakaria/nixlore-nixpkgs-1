@@ -1,37 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nik-rev" <nik-rev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.nomadnet: 0.6.1 -> 0.6.2, rns: 0.9.3 -> 0.9.4
-Date: Wed, 16 Apr 2025 15:50:42 +0000
-Message-ID: <398945.c2810010874@nixpkgs.nixlore.dev>
-In-Reply-To: <398945@nixpkgs.nixlore.dev>
-References: <398945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferrishot: init at 0.1.0
+Date: Wed, 16 Apr 2025 15:51:50 +0000
+Message-ID: <399006.c2810013896@nixpkgs.nixlore.dev>
+In-Reply-To: <399006@nixpkgs.nixlore.dev>
+References: <399006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398945#issuecomment-2810010874
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399006#issuecomment-2810013896
+X-GitHub-Login: nik-rev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> @nik-rev have you already built `ferrishot` on darwin through nix? Are you familiar with the error I mentioned above?
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Yes, I was able to build it in the github CI: https://github.com/nik-rev/ferrishot/actions/runs/14433549229/job/40471245304
 
-Command: `nixpkgs-review pr 398945`
+I tested it both on Windows and Linux and it works so I assume it works on MacOS too, although I haven't tested it since I don't have a mac.
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 12 packages built:
-
-- python312Packages.lxmf
-- python312Packages.lxmf.dist
-- python312Packages.nomadnet
-- python312Packages.nomadnet.dist
-- rns (python312Packages.rns)
-- rns.dist (python312Packages.rns.dist)
-- python313Packages.lxmf
-- python313Packages.lxmf.dist
-- python313Packages.nomadnet
-- python313Packages.nomadnet.dist
-- python313Packages.rns
-- python313Packages.rns.dist
+I have not built it with Nix on Darwin though.

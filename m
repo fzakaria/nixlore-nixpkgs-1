@@ -1,44 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polarity: latest-unstable-2025-04-06 -> latest-unstable-2025-04-14
-Date: Wed, 16 Apr 2025 14:51:55 +0000
-Message-ID: <399238.patch.00e9cac6357a@nixpkgs.nixlore.dev>
-In-Reply-To: <399238@nixpkgs.nixlore.dev>
-References: <399238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] darktable: remove unused libsoup_2_4 dependency
+Date: Wed, 16 Apr 2025 14:52:11 +0000
+Message-ID: <399086.c2809844194@nixpkgs.nixlore.dev>
+In-Reply-To: <399086@nixpkgs.nixlore.dev>
+References: <399086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399238/commits/00e9cac6357acd097463df34b306c16f183fe16a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399086#issuecomment-2809844194
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/po/polarity/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Did you look through the cmake output? I dug thru cmake and satisfied pretty much all of the dependencies it asked for a few years ago. I'd like to make sure cmake doesn't want libsoup before removing it.
 
-diff --git a/pkgs/by-name/po/polarity/package.nix b/pkgs/by-name/po/polarity/package.nix
-index d424b8f126ac..c61c6579140b 100644
---- a/pkgs/by-name/po/polarity/package.nix
-+++ b/pkgs/by-name/po/polarity/package.nix
-@@ -7,17 +7,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "polarity";
--  version = "latest-unstable-2025-04-06";
-+  version = "latest-unstable-2025-04-14";
- 
-   src = fetchFromGitHub {
-     owner = "polarity-lang";
-     repo = "polarity";
--    rev = "3d661ea0485a83b0c1065595839cb2d9d594e4e8";
--    hash = "sha256-4NeDOGzCq211SVVtfISq/Z901Et1zYhMQ/t7eNEBW9Y=";
-+    rev = "9ee17a9a167efdd660c4806e2d3cd5bc2b3177e1";
-+    hash = "sha256-9MsPMQnqzePhxF9f9DgmZ9aq8TzLYi3jZA9HF2McVss=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-S0d64jFKiyGVIFH8HhT4mzBEVUPDIMevvClTeqy0/28=";
-+  cargoHash = "sha256-23qr4bEAsN75ONnNmym9eWH38fRoMmP1EkmOaka73Ko=";
- 
-   passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
- 
+On April 16, 2025 12:10:24 AM PDT, "nix-owners[bot]" ***@***.***> wrote:
+>@nix-owners[bot] requested your review on: NixOS/nixpkgs#399086 darktable: remove unused libsoup_2_4 dependency.
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/pull/399086#event-17283247427
+>You are receiving this because your review was requested.
+>
+>Message ID: ***@***.***>

@@ -1,49 +1,85 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "Peter H. Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] linuxPackages.acer-wmi-battery: init at 0.1.0-unstable-2025-04-24
-Date: Wed, 16 Apr 2025 10:12:33 +0000
-Message-ID: <399159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] linuxPackages.acer-wmi-battery: init at 0.1.0-unstable-2025-04-24
+Date: Wed, 16 Apr 2025 10:12:34 +0000
+Message-ID: <399159.patch.272ca52efa92@nixpkgs.nixlore.dev>
+In-Reply-To: <399159@nixpkgs.nixlore.dev>
+References: <399159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399159/commits/272ca52efa92419dbf8e0d80e83bd70fde104649
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Kernel module that allows setting a charging limit on Acer laptop batteries.
-
-No risk of regressions as it doesn't change any existing behaviour.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../linux/acer-wmi-battery/default.nix        | 46 +++++++++++++++++++
+ pkgs/top-level/linux-kernels.nix              |  2 +
+ 2 files changed, 48 insertions(+)
+ create mode 100644 pkgs/os-specific/linux/acer-wmi-battery/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399159
-base-commit: 06ca2caa63920ed39e1180b6895024adf39a40c7
+diff --git a/pkgs/os-specific/linux/acer-wmi-battery/default.nix b/pkgs/os-specific/linux/acer-wmi-battery/default.nix
+new file mode 100644
+index 000000000000..5eac3ff6a1a3
+--- /dev/null
++++ b/pkgs/os-specific/linux/acer-wmi-battery/default.nix
+@@ -0,0 +1,46 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  kernel,
++}:
++
++let
++  release = "0.1.0-unstable-2025-04-24";
++
++in
++stdenv.mkDerivation {
++  pname = "acer-wmi-battery";
++  version = "${kernel.version}-${release}";
++
++  src = fetchFromGitHub {
++    owner = "frederik-h";
++    repo = "acer-wmi-battery";
++    rev = "0889d3ea54655eaa88de552b334911ce7375952f";
++    hash = "sha256-mI6Ob9BmNfwqT3nndWf3jkz8f7tV10odkTnfApsNo+A=";
++  };
++
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-fail '/lib/modules/$(shell uname -r)/build' ${kernel.dev}/lib/modules/${kernel.modDirVersion}/build
++  '';
++
++  enableParallelBuilding = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    find . -name '*.ko' -exec xz -f {} \;
++    install -Dm444 -t $out/lib/modules/${kernel.modDirVersion}/kernel/drivers/platform/x86 *.ko.xz
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Driver for the Acer WMI battery health control interface";
++    homepage = "https://github.com/frederik-h/acer-wmi-battery";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ peterhoeg ];
++  };
++}
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 20be82251746..c17896bb5618 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -384,6 +384,8 @@ in
+         inherit (pkgs) oci-seccomp-bpf-hook; # added 2022-11
+         inherit (pkgs) dpdk; # added 2024-03
+ 
++        acer-wmi-battery = callPackage ../os-specific/linux/acer-wmi-battery { };
++
+         acpi_call = callPackage ../os-specific/linux/acpi-call { };
+ 
+         ajantv2 = callPackage ../os-specific/linux/ajantv2 { };

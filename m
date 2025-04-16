@@ -1,10 +1,12 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpiCheckPhaseHook: use low-level env HWLOC_XMLFILE in all MPI implementations
-Date: Wed, 16 Apr 2025 13:19:32 +0000
-Message-ID: <399205@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpiCheckPhaseHook: use low-level env HWLOC_XMLFILE in all MPI implementations
+Date: Wed, 16 Apr 2025 13:19:33 +0000
+Message-ID: <399205.patch.fd12b140a4ab@nixpkgs.nixlore.dev>
+In-Reply-To: <399205@nixpkgs.nixlore.dev>
+References: <399205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399205
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399205/commits/fd12b140a4ab66ec7e2f057701efff3db4e09e57
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,32 @@ Content-Transfer-Encoding: 8bit
 HWLOC_XMLFILE is lower-level than PRTE_MCA_hwloc_use_topo_file.
 Setting PRTE_MCA_hwloc_use_topo_file require processes managed by prterun/mpiexec.
 While setting HWLOC_XMLFILE will always work in sandbox environment.
-
 This commit fix the annoying error message
     "[hwloc/linux] failed to find sysfs cpu topology directory, aborting linux discovery."
 When running mpi4py related python tests not managed by mpiexec.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mp/mpiCheckPhaseHook/mpi-check-hook.sh | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399205
-base-commit: 0d8cfebe1cfeeb4ea5638f80a9e93c7a1f367aef
+diff --git a/pkgs/by-name/mp/mpiCheckPhaseHook/mpi-check-hook.sh b/pkgs/by-name/mp/mpiCheckPhaseHook/mpi-check-hook.sh
+index 77d7290e2ec1..be2203951c0f 100644
+--- a/pkgs/by-name/mp/mpiCheckPhaseHook/mpi-check-hook.sh
++++ b/pkgs/by-name/mp/mpiCheckPhaseHook/mpi-check-hook.sh
+@@ -55,7 +55,7 @@ setupMpiCheck() {
+       # The solution is to use a preset cpu topology file and disable ucx model.
+ 
+       # Disable sysfs cpu topology directory discovery.
+-      export PRTE_MCA_hwloc_use_topo_file="@topology@"
++      export HWLOC_XMLFILE="@topology@"
+       # Use the network model ob1 instead of ucx.
+       export OMPI_MCA_pml=ob1
+       ;;
+@@ -68,6 +68,8 @@ setupMpiCheck() {
+     MVAPICH)
+       # Disable CPU pinning
+       export MV2_ENABLE_AFFINITY=0
++      # Disable sysfs cpu topology directory discovery.
++      export HWLOC_XMLFILE="@topology@"
+       ;;
+   esac
+ 

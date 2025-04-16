@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "joergdw" <joergdw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pyfa: 2.62.2 -> 2.62.3
-Date: Wed, 16 Apr 2025 08:06:59 +0000
-Message-ID: <398942.c2808749083@nixpkgs.nixlore.dev>
-In-Reply-To: <398942@nixpkgs.nixlore.dev>
-References: <398942@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cf-uaac: init at 4.28.0
+Date: Wed, 16 Apr 2025 08:14:44 +0000
+Message-ID: <398808.c2808768142@nixpkgs.nixlore.dev>
+In-Reply-To: <398808@nixpkgs.nixlore.dev>
+References: <398808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398942#issuecomment-2808749083
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398808#issuecomment-2808768142
+X-GitHub-Login: joergdw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #399110
+Thank you @SuperSandro2000 !

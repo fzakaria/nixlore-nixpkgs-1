@@ -1,27 +1,15 @@
-From: "Ruixi-rebirth" <Ruixi-rebirth@users.noreply.github.com>
+From: "juliuskreutz" <juliuskreutz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] g-ls: init at 0.30.0
-Date: Sat, 12 Apr 2025 15:54:30 +0000
-Message-ID: <364505.rc2040682783@nixpkgs.nixlore.dev>
-In-Reply-To: <364505.rc2039576602@nixpkgs.nixlore.dev>
-References: <364505@nixpkgs.nixlore.dev> <364505.rc2039576602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zoho-mail-desktop: init at 1.7.1
+Date: Wed, 16 Apr 2025 16:03:14 +0000
+Message-ID: <364133.closed.1744819394@nixpkgs.nixlore.dev>
+In-Reply-To: <364133@nixpkgs.nixlore.dev>
+References: <364133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364505#discussion_r2040682783
-X-GitHub-Login: Ruixi-rebirth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364133
+X-GitHub-Login: juliuskreutz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/g-/g-ls/package.nix b/pkgs/by-name/g-/g-ls/package.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "g-ls";
-> +  version = "0.29.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "Equationzhao";
-> +    repo = "g";
-> +    rev = "v${version}";
-
-Done
+Closed without merging.

@@ -1,26 +1,17 @@
-From: "jf-uu" <jf-uu@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: jetbrains.goland: full line inference not working
-Date: Wed, 16 Apr 2025 21:19:03 +0000
-Message-ID: <399315.c2810819742@nixpkgs.nixlore.dev>
-In-Reply-To: <399315@nixpkgs.nixlore.dev>
-References: <399315@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.oci: 6.32.0 -> 6.34.0
+Date: Wed, 16 Apr 2025 21:19:39 +0000
+Message-ID: <399153.r2773882128@nixpkgs.nixlore.dev>
+In-Reply-To: <399153@nixpkgs.nixlore.dev>
+References: <399153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399315#issuecomment-2810819742
-X-GitHub-Login: jf-uu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399153#pullrequestreview-2773882128
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A workaround seems to be to wrap GoLand in a FHS:
-```nix
-let
-  pkgs = import <nixpkgs> { config.allowUnfree = true; };
-in
-pkgs.buildFHSEnv {
-  pname = "goland";
-  inherit (pkgs.jetbrains.goland) version meta;
-  targetPkgs = pkgs: [ pkgs.jetbrains.goland ];
-  runScript = "goland";
-}
-```
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

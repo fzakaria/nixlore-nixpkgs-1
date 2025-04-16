@@ -1,33 +1,59 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jemalloc: revert Darwin reproducibility fixes
-Date: Wed, 16 Apr 2025 15:22:50 +0000
-Message-ID: <399244.patch.bef0e9644eab@nixpkgs.nixlore.dev>
-In-Reply-To: <399244@nixpkgs.nixlore.dev>
-References: <399244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] knot-dns: fix darwin build by allowing local networking in the sandbox
+Date: Wed, 16 Apr 2025 15:24:37 +0000
+Message-ID: <399240.c2809939358@nixpkgs.nixlore.dev>
+In-Reply-To: <399240@nixpkgs.nixlore.dev>
+References: <399240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399244/commits/bef0e9644eab2ac275e4888589ef008a26160a5e
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399240#issuecomment-2809939358
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/jemalloc/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-index 0eea127c8c39..05a82ccffb13 100644
---- a/pkgs/development/libraries/jemalloc/default.nix
-+++ b/pkgs/development/libraries/jemalloc/default.nix
-@@ -50,9 +50,7 @@ stdenv.mkDerivation rec {
-     automake
-   ];
- 
--  preConfigure = lib.optionalString stdenv.hostPlatform.isDarwin ''
--    export LDFLAGS="$LDFLAGS -Wl,-no_uuid -Wl,-install_name,@rpath/libjemalloc.2.dylib";
--  '';
-+  preConfigure = "";
- 
-   # TODO: switch to autoreconfHook when updating beyond 5.3.0
-   # https://github.com/jemalloc/jemalloc/issues/2346
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399240`
+
+---
+### `x86_64-darwin`
+
+  :x: 2 packages failed to build:
+
+- knot-resolver
+- knot-resolver.dev
+
+  :white_check_mark: 9 packages built:
+
+- knot-dns
+- knot-dns.bin
+- knot-dns.dev
+- prometheus-knot-exporter
+- prometheus-knot-exporter.dist
+- python312Packages.libknot
+- python312Packages.libknot.dist
+- python313Packages.libknot
+- python313Packages.libknot.dist
+
+---
+### `aarch64-darwin`
+
+  :x: 2 packages failed to build:
+
+- knot-resolver
+- knot-resolver.dev
+
+  :white_check_mark: 9 packages built:
+
+- knot-dns
+- knot-dns.bin
+- knot-dns.dev
+- prometheus-knot-exporter
+- prometheus-knot-exporter.dist
+- python312Packages.libknot
+- python312Packages.libknot.dist
+- python313Packages.libknot
+- python313Packages.libknot.dist

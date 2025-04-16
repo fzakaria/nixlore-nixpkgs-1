@@ -1,33 +1,15 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] smartsynchronize: init at 4.6.0
-Date: Wed, 16 Apr 2025 19:18:29 +0000
-Message-ID: <390039.c2810528570@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 19:18:35 +0000
+Message-ID: <390039.merged.1744831115@nixpkgs.nixlore.dev>
 In-Reply-To: <390039@nixpkgs.nixlore.dev>
 References: <390039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039#issuecomment-2810528570
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390039
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 390039`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- smartsynchronize
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- smartsynchronize
+Merged into master as 6a6acafed9a5e6e4f36829242245978b18f20dd6.

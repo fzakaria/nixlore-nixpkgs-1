@@ -1,76 +1,68 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] aws-c-sdkutils: 0.2.1 -> 0.2.3
-Date: Wed, 16 Apr 2025 00:19:33 +0000
-Message-ID: <399024.patch.25b607f7061d@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] aws-checksums: 0.2.2 -> 0.2.7
+Date: Wed, 16 Apr 2025 00:19:34 +0000
+Message-ID: <399024.patch.f066b482608f@nixpkgs.nixlore.dev>
 In-Reply-To: <399024@nixpkgs.nixlore.dev>
 References: <399024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399024/commits/25b607f7061df16b59d265c59b4576c46386341b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399024/commits/f066b482608f036047b0e9cb0bc932b6565a0a74
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/aws-c-sdkutils/package.nix | 30 +++++++++-------------
- 1 file changed, 12 insertions(+), 18 deletions(-)
+ pkgs/by-name/aw/aws-checksums/package.nix | 22 ++++++++++------------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-c-sdkutils/package.nix b/pkgs/by-name/aw/aws-c-sdkutils/package.nix
-index 2de7db683f34..e80c3620da60 100644
---- a/pkgs/by-name/aw/aws-c-sdkutils/package.nix
-+++ b/pkgs/by-name/aw/aws-c-sdkutils/package.nix
-@@ -7,29 +7,23 @@
+diff --git a/pkgs/by-name/aw/aws-checksums/package.nix b/pkgs/by-name/aw/aws-checksums/package.nix
+index 6e1645620942..5660b0e31f04 100644
+--- a/pkgs/by-name/aw/aws-checksums/package.nix
++++ b/pkgs/by-name/aw/aws-checksums/package.nix
+@@ -7,35 +7,33 @@
    nix,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-c-sdkutils";
+   pname = "aws-checksums";
    # nixpkgs-update: no auto update
--  version = "0.2.1";
-+  version = "0.2.3";
+-  version = "0.2.2";
++  version = "0.2.7";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-sdkutils";
+     repo = "aws-checksums";
 -    rev = "v${version}";
--    hash = "sha256-Z9c+uBiGMXW5v+khdNaElhno16ikBO4voTzwd2mP6rA=";
+-    sha256 = "sha256-hiqV6FrOZ19YIxL3UKBuexLJwoC2mY7lqysnV7ze0gg=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-NFHn+w3YoP4UULFtMUDvl5RwzCaJzRJzL3ki8B7eVSc=";
++    hash = "sha256-dYDTDWZJJ0JlvkMfLS376uUt5QzSmbV0UNRC4aq35TY=";
    };
  
--  nativeBuildInputs = [
--    cmake
--  ];
-+  nativeBuildInputs = [ cmake ];
+   nativeBuildInputs = [ cmake ];
  
--  buildInputs = [
--    aws-c-common
--  ];
-+  buildInputs = [ aws-c-common ];
+   buildInputs = [ aws-c-common ];
  
 -  cmakeFlags = [
 -    "-DBUILD_SHARED_LIBS=ON"
 -  ];
 +  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
  
-   doCheck = true;
- 
-@@ -37,11 +31,11 @@ stdenv.mkDerivation rec {
+   passthru.tests = {
      inherit nix;
    };
  
 -  meta = with lib; {
 +  meta = {
-     description = "AWS SDK utility library";
-     homepage = "https://github.com/awslabs/aws-c-sdkutils";
+     description = "HW accelerated CRC32c and CRC32";
+     homepage = "https://github.com/awslabs/aws-checksums";
 -    license = licenses.asl20;
 -    platforms = platforms.unix;
--    maintainers = with maintainers; [ r-burns ];
+-    maintainers = with maintainers; [ orivej ];
 +    license = lib.licenses.asl20;
 +    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ r-burns ];
++    maintainers = with lib.maintainers; [ orivej ];
    };
 -}
 +})

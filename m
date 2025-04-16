@@ -1,160 +1,107 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Sk7Str1p3" <Sk7Str1p3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] hobbits: migrate to by-name
-Date: Wed, 16 Apr 2025 19:48:35 +0000
-Message-ID: <399305.patch.6bc52f475d8a@nixpkgs.nixlore.dev>
-In-Reply-To: <399305@nixpkgs.nixlore.dev>
-References: <399305@nixpkgs.nixlore.dev>
+Subject: nixos/tmpfiles: escape errors
+Date: Wed, 16 Apr 2025 19:50:38 +0000
+Message-ID: <399306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399305/commits/6bc52f475d8a0f6a607245a39bea8f18aaca55d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399306
+X-GitHub-Login: Sk7Str1p3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ho/hobbits/package.nix     | 56 ++++++++++++++++++++++++
- pkgs/tools/graphics/hobbits/default.nix | 57 -------------------------
- pkgs/top-level/all-packages.nix         |  2 -
- 3 files changed, 56 insertions(+), 59 deletions(-)
- create mode 100644 pkgs/by-name/ho/hobbits/package.nix
- delete mode 100644 pkgs/tools/graphics/hobbits/default.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ho/hobbits/package.nix b/pkgs/by-name/ho/hobbits/package.nix
-new file mode 100644
-index 000000000000..40afc2fbbadc
---- /dev/null
-+++ b/pkgs/by-name/ho/hobbits/package.nix
-@@ -0,0 +1,56 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  pkg-config,
-+  pffft,
-+  libpcap,
-+  libusb1,
-+  python3,
-+  qt5,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "hobbits";
-+  version = "0.55.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "Mahlet-Inc";
-+    repo = "hobbits";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-W6QBLj+GkmM88cOVSIc1PLiVXysjv74J7citFW6SRDM=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace src/hobbits-core/settingsdata.cpp \
-+      --replace-warn "pythonHome = \"/usr\"" "pythonHome = \"${python3}\""
-+    substituteInPlace cmake/gitversion.cmake \
-+      --replace-warn "[Mystery Build]" "${finalAttrs.version}"
-+  '';
-+
-+  buildInputs = [
-+    pffft
-+    libpcap
-+    libusb1
-+    python3
-+  ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    pkg-config
-+    qt5.wrapQtAppsHook
-+  ];
-+
-+  cmakeFlags = [ (lib.cmakeBool "USE_SYSTEM_PFFFT" true) ];
-+
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isAarch64 "-Wno-error=narrowing";
-+
-+  meta = {
-+    description = "Multi-platform GUI for bit-based analysis, processing, and visualization";
-+    homepage = "https://github.com/Mahlet-Inc/hobbits";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sikmir ];
-+    platforms = lib.platforms.linux;
-+  };
-+})
-diff --git a/pkgs/tools/graphics/hobbits/default.nix b/pkgs/tools/graphics/hobbits/default.nix
-deleted file mode 100644
-index 46b72e5b92d5..000000000000
---- a/pkgs/tools/graphics/hobbits/default.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{
--  lib,
--  stdenv,
--  mkDerivation,
--  fetchFromGitHub,
--  cmake,
--  pkg-config,
--  pffft,
--  libpcap,
--  libusb1,
--  python3,
--  wrapQtAppsHook,
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "hobbits";
--  version = "0.55.0";
--
--  src = fetchFromGitHub {
--    owner = "Mahlet-Inc";
--    repo = "hobbits";
--    tag = "v${finalAttrs.version}";
--    hash = "sha256-W6QBLj+GkmM88cOVSIc1PLiVXysjv74J7citFW6SRDM=";
--  };
--
--  postPatch = ''
--    substituteInPlace src/hobbits-core/settingsdata.cpp \
--      --replace-warn "pythonHome = \"/usr\"" "pythonHome = \"${python3}\""
--    substituteInPlace cmake/gitversion.cmake \
--      --replace-warn "[Mystery Build]" "${finalAttrs.version}"
--  '';
--
--  buildInputs = [
--    pffft
--    libpcap
--    libusb1
--    python3
--  ];
--
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    wrapQtAppsHook
--  ];
--
--  cmakeFlags = [ (lib.cmakeBool "USE_SYSTEM_PFFFT" true) ];
--
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isAarch64 "-Wno-error=narrowing";
--
--  meta = {
--    description = "Multi-platform GUI for bit-based analysis, processing, and visualization";
--    homepage = "https://github.com/Mahlet-Inc/hobbits";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ sikmir ];
--    platforms = lib.platforms.linux;
--  };
--})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 74de04a60503..edb35316c35e 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -3810,8 +3810,6 @@ with pkgs;
-     buildGoModule = buildGo123Module;
-   };
+- Unstable (25.05)
+
+### Describe the bug
+
+When module generate tmpfiles argument, it replaces `\n` with `\xa` which makes unescape to fail
+
+### Steps to reproduce
+
+1. use config like this:
+```Nix
+systemd.tmpfiles = {
+    settings = {
+      "foo" = {
+        "/var/lib/foo/bar" = {
+          f = {
+            argument = lib.generators.toINI { } {
+              Foo = {
+                Bar = "Baz";
+                Baz = "Foo";
+              };
+            };
+          };
+        };
+        "/var/lib/foo/Baz" = {
+          f = {
+            argument = ''[Foo]\nBar=Baz\nBaz=Foo'';
+          };
+        };
+      };
+    };
+  };
+```
+2. rebuild system
+3. check systemd-tmpfiles-(re)setup.service status
+4. find errors
+  `Failed to unescape parameter to write:`
+   and
+   `Failed to substitute specifiers in argument: Invalid argument`
+
+### Expected behaviour
+
+Generate multiline file
+
+### Screenshots
+
+### Relevant log output
+
+```console
+Apr 15 18:21:50 pcnix systemd[1]: Starting Re-setup tmpfiles on a system that is already running....
+Apr 15 18:21:50 pcnix systemd-tmpfiles[10907]: Failed to unescape parameter to write: [Foo]\xaBar=Baz\xaBaz=Foo
+Apr 15 18:21:50 pcnix systemd-tmpfiles[10907]: /etc/tmpfiles.d/foo.conf:1: Failed to substitute specifiers in argument: Invalid argument
+Apr 15 18:21:50 pcnix systemd-tmpfiles[10907]: Failed to unescape parameter to write: [Foo]\xaBar=Baz\xaBaz=Foo
+Apr 15 18:21:50 pcnix systemd-tmpfiles[10907]: /etc/tmpfiles.d/foo.conf:2: Failed to substitute specifiers in argument: Invalid argument
+Apr 15 18:21:50 pcnix systemd[1]: Finished Re-setup tmpfiles on a system that is already running..
+```
+
+### Additional context
+
+- `systemd-escape -u` is able to unescape generated argument
+
+### System metadata
+
+- system: `"x86_64-linux"`
+ - host os: `Linux 6.12.23, NixOS, 25.05 (Warbler), 25.05.20250412.2631b0b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.1`
+ - nixpkgs: `/nix/store/5ds20jm3x2s4z7wn3581r6lc9ybmh45b-source`
+
+### Notify maintainers
  
--  hobbits = libsForQt5.callPackage ../tools/graphics/hobbits { };
--
-   highlight = callPackage ../tools/text/highlight {
-     lua = lua5;
-   };
+@illdefined 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399306

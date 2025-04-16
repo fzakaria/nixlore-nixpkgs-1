@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jf-uu" <jf-uu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] clickable: 8.3.0 -> 8.3.1
-Date: Wed, 16 Apr 2025 18:12:26 +0000
-Message-ID: <399275.patch.dcea429398ce@nixpkgs.nixlore.dev>
-In-Reply-To: <399275@nixpkgs.nixlore.dev>
-References: <399275@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] overseerr: init at 1.34.0
+Date: Wed, 16 Apr 2025 18:15:42 +0000
+Message-ID: <399266.c2810356302@nixpkgs.nixlore.dev>
+In-Reply-To: <399266@nixpkgs.nixlore.dev>
+References: <399266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399275/commits/dcea429398ce3550942cd3da5104c733bffbe0ed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399266#issuecomment-2810356302
+X-GitHub-Login: jf-uu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/clickable/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/cl/clickable/package.nix b/pkgs/by-name/cl/clickable/package.nix
-index 741103455c39..ba25c7e69d2d 100644
---- a/pkgs/by-name/cl/clickable/package.nix
-+++ b/pkgs/by-name/cl/clickable/package.nix
-@@ -8,13 +8,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "clickable";
--  version = "8.3.0";
-+  version = "8.3.1";
- 
-   src = fetchFromGitLab {
-     owner = "clickable";
-     repo = "clickable";
-     rev = "v${version}";
--    hash = "sha256-5fymmsZUYwB+wc1X7Y1HwwJbGRjQPwkk9JLTxnfH8fo=";
-+    hash = "sha256-Vn2PyALaRrE+jJRdZzW+jjCm3f2GfpgrQcFGB7kr4EM=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 1 package blacklisted:
+
+- nixos-install-tools
+
+  :white_check_mark: 1 package built:
+
+- overseerr

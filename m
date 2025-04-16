@@ -1,17 +1,21 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/headplane: init module, 0.6.1
-Date: Wed, 16 Apr 2025 14:04:06 +0000
-Message-ID: <398667.c2809698415@nixpkgs.nixlore.dev>
-In-Reply-To: <398667@nixpkgs.nixlore.dev>
-References: <398667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: add toolchains and llvm
+Date: Wed, 16 Apr 2025 14:06:10 +0000
+Message-ID: <398741.rc2047018965@nixpkgs.nixlore.dev>
+In-Reply-To: <398741.rc2046242975@nixpkgs.nixlore.dev>
+References: <398741@nixpkgs.nixlore.dev> <398741.rc2046242975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#issuecomment-2809698415
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398741#discussion_r2047018965
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems that upstream [has packaged the tool](https://github.com/tale/headplane/blob/main/flake.nix#L31-L34) already. They even provide a [NixOS module](https://github.com/tale/headplane/blob/main/flake.nix#L67).
+> diff --git a/doc/toolchains/llvm.chapter.md b/doc/toolchains/llvm.chapter.md
+> @@ -0,0 +1,32 @@
+> +# The LLVM Toolchain {#chap-toolchains}
+> +
+> +LLVM is a target-independent optimizer and code generator and serves as the basis for many compilers such as Haskell's GHC, Rust, Zig, and many others. It forms the base tools for Apple's Darwin platform.
 
-I don't 100% know what our policy is regarding this case, but it feels silly to add it to `nixpkgs`, because it adds maintenance burden here, and we will always lag behind upstream.
+Zig's is just the Zig compiler, aka Zig.

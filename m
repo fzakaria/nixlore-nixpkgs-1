@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests/cosmic: add timeouts as to not waste time and hold resources
-Date: Wed, 16 Apr 2025 07:14:42 +0000
-Message-ID: <398176.merged.1744787682@nixpkgs.nixlore.dev>
-In-Reply-To: <398176@nixpkgs.nixlore.dev>
-References: <398176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mautrix-signal, mautrix-signal, libsignal-ffi: drop maintainer niklaskorz, add alyaeanyx
+Date: Wed, 16 Apr 2025 08:14:26 +0000
+Message-ID: <398166.r2771597759@nixpkgs.nixlore.dev>
+In-Reply-To: <398166@nixpkgs.nixlore.dev>
+References: <398166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398176
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398166#pullrequestreview-2771597759
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 017470398f7535913a86922779a5a46ef93cdfef.
+Approved.
+
+Thank you for your work @niklaskorz and welcome @alyaeanyx !
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

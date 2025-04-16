@@ -1,17 +1,26 @@
-From: "jstncnnr" <jstncnnr@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix-workspace: 24.11.0.85 -> 25.03.0.66
-Date: Wed, 16 Apr 2025 18:18:53 +0000
-Message-ID: <398631.c2810363242@nixpkgs.nixlore.dev>
-In-Reply-To: <398631@nixpkgs.nixlore.dev>
-References: <398631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k9s: 0.40.10 -> 0.50.3
+Date: Wed, 16 Apr 2025 18:47:54 +0000
+Message-ID: <398938.c2810433634@nixpkgs.nixlore.dev>
+In-Reply-To: <398938@nixpkgs.nixlore.dev>
+References: <398938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398631#issuecomment-2810363242
-X-GitHub-Login: jstncnnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398938#issuecomment-2810433634
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I only have a limited test case using Virtual Apps with printing, scanning, and mapped drives, but they work as expected. The resulting binaries all work as well so I assumed it is fine.
+## `nixpkgs-review` result
 
-What is the error?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398938`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- k9s

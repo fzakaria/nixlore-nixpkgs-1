@@ -1,15 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: add toolchains and llvm
-Date: Wed, 16 Apr 2025 07:16:43 +0000
-Message-ID: <398741.r2771414411@nixpkgs.nixlore.dev>
-In-Reply-To: <398741@nixpkgs.nixlore.dev>
-References: <398741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kexec-tools: 2.0.29 -> 2.0.31
+Date: Wed, 16 Apr 2025 07:19:14 +0000
+Message-ID: <398743.c2808629754@nixpkgs.nixlore.dev>
+In-Reply-To: <398743@nixpkgs.nixlore.dev>
+References: <398743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398741#pullrequestreview-2771414411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398743#issuecomment-2808629754
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Looks like something is newly going wrong in the kernel on aarch64??

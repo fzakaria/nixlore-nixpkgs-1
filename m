@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] khal: 0.11.3 -> 0.13.0
-Date: Wed, 16 Apr 2025 00:30:43 +0000
-Message-ID: <397896.r2770281029@nixpkgs.nixlore.dev>
-In-Reply-To: <397896@nixpkgs.nixlore.dev>
-References: <397896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] yaziPlugins: add more to set
+Date: Wed, 16 Apr 2025 00:54:53 +0000
+Message-ID: <398038.c2807893626@nixpkgs.nixlore.dev>
+In-Reply-To: <398038@nixpkgs.nixlore.dev>
+References: <398038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397896#pullrequestreview-2770281029
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398038#issuecomment-2807893626
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~The commit message should be `python313Packages.khal: 0.11.3 -> 0.13.0`.~
+> `hide-preview` and `max-preview` were replaced with `toggle-pane`
 
-Sorry, never mind.
+🤦‍♀️ thanks!

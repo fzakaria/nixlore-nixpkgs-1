@@ -1,86 +1,53 @@
-From: "tobiasBora" <tobiasBora@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: qt: should update to fix instability (notably in plasma: unsupported buffer GL_BACK_LEFT)
-Date: Wed, 16 Apr 2025 07:46:08 +0000
-Message-ID: <399100@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-resolved: add RFC6762 (MuilticastDNS) support
+Date: Wed, 16 Apr 2025 07:47:27 +0000
+Message-ID: <399101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399100
-X-GitHub-Login: tobiasBora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399101
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Add nixos systemd-resolved MulticastDNS configuration option support, add configuration notes.
 
-- Unstable (25.05)
+Rationale:
+- Systemd-Resoved declarative configuration currently only supports [LLMNR / RFC4795 / year:2007](https://datatracker.ietf.org/doc/html/rfc4795) configuration.
+- Since 2017 [systemd-resolved-234](httips://www.freedesktop.org/software/systemd/man/latest/resolved.conf.html) introduced  [MulticastDNS / RFC 6762 / year:2013](https://datatracker.ietf.org/doc/html/rfc6762).
+- We are at system 257.3 and MulticastDNS defaults to true.
+- Nixos lacks a programmatic configuration option to control MulticastDNS (eg. for hardening/security).
 
-### Describe the bug
+## Things done
 
-In plasma, I often get errors in journalctl like:
-```
-kwin_wayland[2785]: kwin_scene_opengl: 0x2: GL_INVALID_OPERATION in glDrawBuffers(unsupported buffer GL_BACK_LEFT)
-```
-notably when I do alt-tab to switch tab (and I think it relates to most kwin animations). People reported also lot's of frame drops here due to this issue https://bugs.kde.org/show_bug.cgi?id=488860
-
-**SOLUTION**
-
-the bug is an upstream QT bug that is now fixed in Qt 6.8.3 according to https://bugreports.qt.io/browse/QTBUG-122819
-
-### Steps to reproduce
-
-- Get plasma
-- start `journalctl -f`
-- do Alt-tab, but keep it holded a few seconds. You will see many repetitions of the above error.
-
-### Expected behaviour
-
-No error nor frame drop
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-kwin_wayland[2785]: kwin_scene_opengl: 0x2: GL_INVALID_OPERATION in glDrawBuffers(unsupported buffer GL_BACK_LEFT)
-```
-
-### Additional context
-
-This relates to https://github.com/NixOS/nixpkgs/issues/361067
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.12.23, NixOS, 25.05 (Warbler), 25.05.20250412.2631b0b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.1`
- - nixpkgs: `/nix/store/5ds20jm3x2s4z7wn3581r6lc9ybmh45b-source`
-
-
-### Notify maintainers
-
- @ttuegel @qknight @periklis @bkchr @nyanloutre @seqizz
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/399100
+GitHub: https://github.com/NixOS/nixpkgs/pull/399101
+base-commit: bbaef2f9aedf7c294db9ea8a75ac51138bd6027f

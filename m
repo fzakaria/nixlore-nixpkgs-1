@@ -1,47 +1,59 @@
-From: "viperML" <viperML@users.noreply.github.com>
+From: "Fernando Ayats" <ayatsfer@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gitlab-ci-local: add rsync to wrapper
-Date: Wed, 16 Apr 2025 06:50:48 +0000
-Message-ID: <399084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-ci-local: add rsync to wrapper
+Date: Wed, 16 Apr 2025 06:50:49 +0000
+Message-ID: <399084.patch.9e0eea626cff@nixpkgs.nixlore.dev>
+In-Reply-To: <399084@nixpkgs.nixlore.dev>
+References: <399084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399084/commits/9e0eea626cff230f73278bdd30e3154d194c320a
 X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rsync is used at runtime, this PR adds it with wrapProgram.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gi/gitlab-ci-local/package.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399084
-base-commit: 299fb5a5290100225369f375e39f1c2c5fe268b8
+diff --git a/pkgs/by-name/gi/gitlab-ci-local/package.nix b/pkgs/by-name/gi/gitlab-ci-local/package.nix
+index 1dc740ba16f2..20f10ef517a4 100644
+--- a/pkgs/by-name/gi/gitlab-ci-local/package.nix
++++ b/pkgs/by-name/gi/gitlab-ci-local/package.nix
+@@ -5,6 +5,9 @@
+   nix-update-script,
+   gitlab-ci-local,
+   testers,
++  makeBinaryWrapper,
++  rsync,
++  gitMinimal,
+ }:
+ 
+ buildNpmPackage rec {
+@@ -20,12 +23,26 @@ buildNpmPackage rec {
+ 
+   npmDepsHash = "sha256-fndSJd15sZ/sIFvh+MzNw25kuP9D9+Qc0mDqgnvjnPo=";
+ 
++  nativeBuildInputs = [
++    makeBinaryWrapper
++  ];
++
+   postPatch = ''
+     # remove cleanup which runs git commands
+     substituteInPlace package.json \
+       --replace-fail "npm run cleanup" "true"
+   '';
+ 
++  postInstall = ''
++    wrapProgram $out/bin/gitlab-ci-local \
++      --prefix PATH : "${
++        lib.makeBinPath [
++          rsync
++          gitMinimal
++        ]
++      }"
++  '';
++
+   passthru = {
+     updateScript = nix-update-script { };
+     tests.version = testers.testVersion {

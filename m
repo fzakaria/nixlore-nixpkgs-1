@@ -1,28 +1,47 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
-Date: Wed, 16 Apr 2025 13:33:20 +0000
-Message-ID: <398994.rc2046951889@nixpkgs.nixlore.dev>
-In-Reply-To: <398994.rc2046899325@nixpkgs.nixlore.dev>
-References: <398994@nixpkgs.nixlore.dev> <398994.rc2046899325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] keepassxc: move to by-name, modernize, fix build on darwin
+Date: Wed, 16 Apr 2025 13:39:21 +0000
+Message-ID: <398600.c2809625768@nixpkgs.nixlore.dev>
+In-Reply-To: <398600@nixpkgs.nixlore.dev>
+References: <398600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#discussion_r2046951889
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398600#issuecomment-2809625768
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-> @@ -40,14 +40,9 @@ python.pkgs.buildPythonApplication rec {
-> [...]
->      tag = "weblate-${version}";
-> -    hash = "sha256-ReODTMaKMkvbaR8JETSeOrXxQIsL1Vy1pjKYWo5mw+A=";
-> +    hash = "sha256-A1XnXr97DhAZpDlttsMTBjOgdSO/bEN5jfOgZrzcxQo=";
->    };
->  
-> -  patches = [
-> -    # FIXME This shouldn't be necessary and probably has to do with some dependency mismatch.
-> -    ./cache.lock.patch
+## `nixpkgs-review` result
 
-yes, I've seen that :/
-It could be related to https://github.com/orgs/WeblateOrg/discussions/11059.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398600`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keepassxc
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- keepassxc
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- keepassxc
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- keepassxc

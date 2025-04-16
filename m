@@ -1,47 +1,86 @@
-From: "xddxdd" <xddxdd@users.noreply.github.com>
+From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] usque: init at 1.4.1
-Date: Wed, 16 Apr 2025 05:01:41 +0000
-Message-ID: <399064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] usque: init at 1.4.1
+Date: Wed, 16 Apr 2025 05:01:42 +0000
+Message-ID: <399064.patch.80b321b88f9a@nixpkgs.nixlore.dev>
+In-Reply-To: <399064@nixpkgs.nixlore.dev>
+References: <399064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399064/commits/80b321b88f9a636afd0d7b31f58b22701eaddb26
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`usque` is an open-source reimplementation of the Cloudflare WARP client's MASQUE protocol.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/us/usque/package.nix | 61 +++++++++++++++++++++++++++++++
+ 1 file changed, 61 insertions(+)
+ create mode 100644 pkgs/by-name/us/usque/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399064
-base-commit: 2788ca785c6175b28e82cbbe405b082217e3bd1d
+diff --git a/pkgs/by-name/us/usque/package.nix b/pkgs/by-name/us/usque/package.nix
+new file mode 100644
+index 000000000000..7ecd7503c709
+--- /dev/null
++++ b/pkgs/by-name/us/usque/package.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  stdenv,
++  nix-update-script,
++  buildPackages,
++  installShellFiles,
++  versionCheckHook,
++}:
++buildGoModule (finalAttrs: {
++  pname = "usque";
++  version = "1.4.1";
++  src = fetchFromGitHub {
++    owner = "Diniboy1123";
++    repo = "usque";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-/4/hsoWGdNe5vF22hFXuItXlYiLZ5BKrfg5XSFyljhE=";
++  };
++
++  vendorHash = "sha256-ngLlG9HP0KJPjIBVsNZuwnlJj2egMEh9U0xVQpVEg1Q=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X github.com/Diniboy1123/usque/cmd.version=${finalAttrs.version}"
++  ];
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall =
++    let
++      exe =
++        if stdenv.buildPlatform.canExecute stdenv.hostPlatform then
++          "$out/bin/usque"
++        else
++          lib.getExe buildPackages.usque;
++    in
++    ''
++      installShellCompletion --cmd usque \
++        --bash <(${exe} completion bash) \
++        --fish <(${exe} completion fish) \
++        --zsh <(${exe} completion zsh)
++    '';
++
++  nativeInstallCheckInputs = [
++    versionCheckHook
++  ];
++  doInstallCheck = true;
++  versionCheckProgram = "${placeholder "out"}/bin/${finalAttrs.meta.mainProgram}";
++  versionCheckProgramArg = "version";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    mainProgram = "usque";
++    maintainers = with lib.maintainers; [ xddxdd ];
++    description = "Open-source reimplementation of the Cloudflare WARP client's MASQUE protocol";
++    homepage = "https://github.com/Diniboy1123/usque";
++    license = lib.licenses.mit;
++    changelog = "https://github.com/Diniboy1123/usque/releases/tag/v${finalAttrs.version}";
++  };
++})

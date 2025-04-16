@@ -1,13 +1,13 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] doc: reformat nix code blocks using `nixfmt-rfc-style`
-Date: Wed, 16 Apr 2025 18:13:52 +0000
-Message-ID: <397142.rc2047471701@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 18:16:30 +0000
+Message-ID: <397142.rc2047475460@nixpkgs.nixlore.dev>
 In-Reply-To: <397142.rc2041134463@nixpkgs.nixlore.dev>
 References: <397142@nixpkgs.nixlore.dev> <397142.rc2041134463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142#discussion_r2047471701
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142#discussion_r2047475460
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    mdcr --check --config ${./mdcr-config.toml} ${./..}
 
-In that case my suggestion wasn't helpful, sorry :)
+No problem, I restored the commits, setting it to review now.

@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minecraft-server: 1.21.4 -> 1.21.5
-Date: Wed, 16 Apr 2025 13:20:31 +0000
-Message-ID: <393427.merged.1744809631@nixpkgs.nixlore.dev>
-In-Reply-To: <393427@nixpkgs.nixlore.dev>
-References: <393427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] boringssl: unstable-2024-09-20 -> 0.20250415.0
+Date: Wed, 16 Apr 2025 22:06:20 +0000
+Message-ID: <393230.c2810922409@nixpkgs.nixlore.dev>
+In-Reply-To: <393230@nixpkgs.nixlore.dev>
+References: <393230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393427
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393230#issuecomment-2810922409
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c0be0e2ade865d4f807248675ac1ce6a276803f3.
+It seems to have been wrong already, but `version` must start with a digit as per [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning). It seems boringssl is now being tagged monthly-ish, is there a reason not to use the tags?

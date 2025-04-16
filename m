@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Binary-Eater" <Binary-Eater@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.sankey-chart: 3.6.0 -> 3.7.0
-Date: Wed, 16 Apr 2025 15:03:48 +0000
-Message-ID: <399220.merged.1744815828@nixpkgs.nixlore.dev>
-In-Reply-To: <399220@nixpkgs.nixlore.dev>
-References: <399220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpauth: drop unused libsoup dependency
+Date: Wed, 16 Apr 2025 15:06:12 +0000
+Message-ID: <399139.r2772890861@nixpkgs.nixlore.dev>
+In-Reply-To: <399139@nixpkgs.nixlore.dev>
+References: <399139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399220
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399139#pullrequestreview-2772890861
+X-GitHub-Login: Binary-Eater
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d9a31650dea59ffd8c1706060fca6a045fb9810d.
+Approved.
+
+Reviewed-by: Binary-Eater <Binary-Eater@users.noreply.github.com>

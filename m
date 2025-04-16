@@ -1,17 +1,15 @@
-From: "74k1" <74k1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/it-tools: init module
-Date: Sat, 12 Apr 2025 10:17:05 +0000
-Message-ID: <380162.r2762132211@nixpkgs.nixlore.dev>
-In-Reply-To: <380162@nixpkgs.nixlore.dev>
-References: <380162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.azure-storage-blob: 12.24.0 -> 12.24.1
+Date: Wed, 16 Apr 2025 09:31:58 +0000
+Message-ID: <380345.closed.1744795918@nixpkgs.nixlore.dev>
+In-Reply-To: <380345@nixpkgs.nixlore.dev>
+References: <380345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380162#pullrequestreview-2762132211
-X-GitHub-Login: 74k1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380345
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: 74k1 <74k1@users.noreply.github.com>
+Closed without merging.

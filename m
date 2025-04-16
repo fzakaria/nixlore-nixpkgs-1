@@ -1,81 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
-Date: Wed, 16 Apr 2025 11:20:43 +0000
-Message-ID: <398994.c2809266967@nixpkgs.nixlore.dev>
-In-Reply-To: <398994@nixpkgs.nixlore.dev>
-References: <398994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] catboost: 1.2.7 -> 1.2.8
+Date: Wed, 16 Apr 2025 11:40:49 +0000
+Message-ID: <399028.c2809311995@nixpkgs.nixlore.dev>
+In-Reply-To: <399028@nixpkgs.nixlore.dev>
+References: <399028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#issuecomment-2809266967
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399028#issuecomment-2809311995
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Diff LGTM.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398994`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- python312Packages.altcha
-- python312Packages.altcha.dist
-- python312Packages.disposable-email-domains
-- python312Packages.disposable-email-domains.dist
-- python313Packages.altcha
-- python313Packages.altcha.dist
-- python313Packages.disposable-email-domains
-- python313Packages.disposable-email-domains.dist
-- weblate
-- weblate.dist
-- weblate.static
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 11 packages built:
-
-- python312Packages.altcha
-- python312Packages.altcha.dist
-- python312Packages.disposable-email-domains
-- python312Packages.disposable-email-domains.dist
-- python313Packages.altcha
-- python313Packages.altcha.dist
-- python313Packages.disposable-email-domains
-- python313Packages.disposable-email-domains.dist
-- weblate
-- weblate.dist
-- weblate.static
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.altcha
-- python312Packages.altcha.dist
-- python312Packages.disposable-email-domains
-- python312Packages.disposable-email-domains.dist
-- python313Packages.altcha
-- python313Packages.altcha.dist
-- python313Packages.disposable-email-domains
-- python313Packages.disposable-email-domains.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 8 packages built:
-
-- python312Packages.altcha
-- python312Packages.altcha.dist
-- python312Packages.disposable-email-domains
-- python312Packages.disposable-email-domains.dist
-- python313Packages.altcha
-- python313Packages.altcha.dist
-- python313Packages.disposable-email-domains
-- python313Packages.disposable-email-domains.dist
+But it doesn't build. Any idea how to fix that?

@@ -1,47 +1,76 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bandwidth: refactor
-Date: Wed, 16 Apr 2025 02:20:35 +0000
-Message-ID: <399043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bandwidth: refactor
+Date: Wed, 16 Apr 2025 02:20:36 +0000
+Message-ID: <399043.patch.af6ffa606cbf@nixpkgs.nixlore.dev>
+In-Reply-To: <399043@nixpkgs.nixlore.dev>
+References: <399043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399043/commits/af6ffa606cbff55bf77114188c680fcec3573475
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The upstream website and download link are no longer valid. These links may lead to websites that are harmful to users. In theory it would be possible to build it from cache.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/bandwidth/package.nix | 30 ++++++++++++++-------------
+ 1 file changed, 16 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399043
-base-commit: 08ea6efa0ea847926c169fdea60a88cc777c7c62
+diff --git a/pkgs/by-name/ba/bandwidth/package.nix b/pkgs/by-name/ba/bandwidth/package.nix
+index b6471d2d7597..8f0965b2ea27 100644
+--- a/pkgs/by-name/ba/bandwidth/package.nix
++++ b/pkgs/by-name/ba/bandwidth/package.nix
+@@ -1,20 +1,20 @@
+ {
+   lib,
+   stdenv,
+-  fetchurl,
++  requireFile,
+   nasm,
+ }:
+ 
+ let
+-  inherit (stdenv.hostPlatform.parsed.cpu) bits;
+-  arch = "bandwidth${toString bits}";
++  arch = "bandwidth${toString stdenv.hostPlatform.parsed.cpu.bits}";
+ in
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "bandwidth";
+   version = "1.11.2d";
+ 
+-  src = fetchurl {
+-    url = "https://zsmith.co/archives/bandwidth-${version}.tar.gz";
++  src = requireFile {
++    message = "This file does not have a valid url.";
++    name = "bandwidth-${finalAttrs.version}.tar.gz";
+     hash = "sha256-7IrNiCXKf1vyRGl73Ccu3aYMqPVc4PpEr6lnSqIa4Q8=";
+   };
+ 
+@@ -48,16 +48,18 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   installPhase = ''
+-    mkdir -p $out/bin
+-    cp ${arch} $out/bin/bandwidth
++    runHook preInstall
++
++    install -Dm755 ${arch} $out/bin/bandwidth
++
++    runHook postInstall
+   '';
+ 
+-  meta = with lib; {
+-    homepage = "https://zsmith.co/bandwidth.html";
++  meta = {
+     description = "Artificial benchmark for identifying weaknesses in the memory subsystem";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.x86 ++ platforms.arm ++ platforms.aarch64;
+-    maintainers = with maintainers; [ r-burns ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.x86 ++ lib.platforms.arm ++ lib.platforms.aarch64;
++    maintainers = with lib.maintainers; [ r-burns ];
+     mainProgram = "bandwidth";
+   };
+-}
++})

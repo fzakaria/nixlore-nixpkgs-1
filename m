@@ -1,35 +1,17 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wiki-tui: Migrate wiki tui to by-name
-Date: Wed, 16 Apr 2025 01:56:21 +0000
-Message-ID: <399003.c2807985379@nixpkgs.nixlore.dev>
-In-Reply-To: <399003@nixpkgs.nixlore.dev>
-References: <399003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screen-pipe: Remove remaining darwin.apple_sdk_12_3 use
+Date: Wed, 16 Apr 2025 01:57:08 +0000
+Message-ID: <399032.c2807986589@nixpkgs.nixlore.dev>
+In-Reply-To: <399032@nixpkgs.nixlore.dev>
+References: <399032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399003#issuecomment-2807985379
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399032#issuecomment-2807986589
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+ITYM `darwin.apple_sdk_12_3`?
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 399003`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/14482878328
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wiki-tui
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- wiki-tui
+Formatter is unhappy. `mitm-cache` change looks like a mistake.

@@ -1,42 +1,56 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frp: 0.61.2 -> 0.62.0
-Date: Wed, 16 Apr 2025 14:13:43 +0000
-Message-ID: <399227.patch.c4d9c65501b5@nixpkgs.nixlore.dev>
-In-Reply-To: <399227@nixpkgs.nixlore.dev>
-References: <399227@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_envoy_1.33.0_=E2=86=92_1.34.0?=
+Date: Wed, 16 Apr 2025 14:16:21 +0000
+Message-ID: <399228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399227/commits/c4d9c65501b5816c81b6b3d15e142c4e90d0d4d6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399228
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/frp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/fr/frp/package.nix b/pkgs/by-name/fr/frp/package.nix
-index 09708fd6130a..186bd32ac24a 100644
---- a/pkgs/by-name/fr/frp/package.nix
-+++ b/pkgs/by-name/fr/frp/package.nix
-@@ -7,16 +7,16 @@
- 
- buildGoModule rec {
-   pname = "frp";
--  version = "0.61.2";
-+  version = "0.62.0";
- 
-   src = fetchFromGitHub {
-     owner = "fatedier";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-speKU15zsg7jpPP3X6/QovHWtQxzHbVMWz4YLsZhE8A=";
-+    hash = "sha256-ZzNn2iYrj0FZmZm0aQdbCeS3fCnwqqSCh2mVfjO9d5Q=";
-   };
- 
--  vendorHash = "sha256-ZKhOBD6rLcZtllSQxkpYbHLyb3Ga2teZnGr8jJcETKQ=";
-+  vendorHash = "sha256-koeOCkqYy1TUYXp2I7M+BIjmQEJGXtizOnqJuvzhHJM=";
- 
-   doCheck = false;
- 
+- Unstable (25.05)
+
+### Package name
+
+envoy
+
+### Upstream version
+
+1.34.0
+
+### Nixpkgs version
+
+1.33.0
+
+### Changelog
+
+https://github.com/envoyproxy/envoy/releases/tag/v1.34.0
+
+### Notify maintainers
+
+@lukegb
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399228

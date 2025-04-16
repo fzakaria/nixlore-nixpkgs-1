@@ -1,30 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofumpt: use finalAttrs, versionCheckHook
-Date: Wed, 16 Apr 2025 18:28:44 +0000
-Message-ID: <397908.rc2047492108@nixpkgs.nixlore.dev>
-In-Reply-To: <397908.patch.d8e9ce040227@nixpkgs.nixlore.dev>
-References: <397908@nixpkgs.nixlore.dev> <397908.patch.d8e9ce040227@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.approvaltests: 14.3.1 -> 14.5.0
+Date: Wed, 16 Apr 2025 18:33:29 +0000
+Message-ID: <398017.merged.1744828409@nixpkgs.nixlore.dev>
+In-Reply-To: <398017@nixpkgs.nixlore.dev>
+References: <398017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397908#discussion_r2047492108
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398017
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gofumpt/package.nix b/pkgs/by-name/go/gofumpt/package.nix
-> @@ -24,31 +23,27 @@ buildGoModule rec {
->  
->    ldflags = [
->      "-s"
-> -    "-X main.version=v${version}"
-> +    "-X main.version=v${finalAttrs.version}"
->    ];
->  
-> +  nativeCheckInputs = [ versionCheckHook ];
-
-seems like version check should be in install check https://nixos.org/manual/nixpkgs/unstable/#versioncheckhook
-```suggestion
-  doInstallCheck = true;
-  nativeInstallCheckInputs = [ versionCheckHook ];
-```
+Merged into master as dc585df320c28969f7cf38f091c71b24c9aab6b5.

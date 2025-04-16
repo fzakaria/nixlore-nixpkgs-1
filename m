@@ -1,77 +1,77 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
+From: "tsssni" <tsssni@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] fixup! catboost: 1.2.7 -> 1.2.8
-Date: Wed, 16 Apr 2025 00:46:01 +0000
-Message-ID: <399028.patch.148fe0ce570c@nixpkgs.nixlore.dev>
-In-Reply-To: <399028@nixpkgs.nixlore.dev>
-References: <399028@nixpkgs.nixlore.dev>
+Subject: Build failure: openvdb (template error on darwin)
+Date: Wed, 16 Apr 2025 00:54:02 +0000
+Message-ID: <399029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399028/commits/148fe0ce570ce07d6160bc8ad878d4f2235c7823
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399029
+X-GitHub-Login: tsssni
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/catboost/default.nix       | 30 ++++++++++++++-----
- 1 file changed, 22 insertions(+), 8 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
-index d0fc77b70038..f669863960ba 100644
---- a/pkgs/development/python-modules/catboost/default.nix
-+++ b/pkgs/development/python-modules/catboost/default.nix
-@@ -5,6 +5,10 @@
-   python,
- 
-   # build-system
-+  cmake,
-+  conan,
-+  cython,
-+  jupyterlab,
-   setuptools,
- 
-   # dependencies
-@@ -28,10 +32,24 @@ buildPythonPackage rec {
- 
-   sourceRoot = "${src.name}/catboost/python-package";
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml setup.py \
-+      --replace-fail "conan ~= 2.4.1" conan \
-+      --replace-fail "cython ~= 3.0.10" cython \
-+      --replace-fail "jupyterlab (>=3.0.6, <3.6.0)" jupyterlab
-+  '';
-+
-   build-system = [
-+    cmake
-+    conan
-+    cython
-+    jupyterlab
-+    numpy
-     setuptools
-   ];
- 
-+  dontUseCmakeConfigure = true;
-+
-   dependencies = [
-     graphviz
-     matplotlib
-@@ -42,14 +60,10 @@ buildPythonPackage rec {
-     six
-   ];
- 
--  buildPhase = ''
--    runHook preBuild
--
--    # these arguments must set after bdist_wheel
--    ${python.pythonOnBuildForHost.interpreter} setup.py bdist_wheel --no-widget --prebuilt-extensions-build-root-dir=${lib.getDev catboost}
--
--    runHook postBuild
--  '';
-+  pypaBuildFlags = [
-+    "-C--no-widget"
-+    "-C--prebuilt-extensions-build-root-dir=${lib.getDev catboost}"
-+  ];
- 
-   # setup a test is difficult
-   doCheck = false;
+- Unstable (25.05)
+
+### Steps to reproduce
+
+build openvdb
+
+### Can Hydra reproduce this build failure?
+
+Please select the Hydra Status.
+
+### Link to Hydra build job
+
+_No response_
+
+### Relevant log output
+
+```console
+/tmp/nix-build-openvdb-12.0.0.drv-0/source/openvdb/openvdb/../openvdb/tree/NodeManager.h:331:31: error: a template argument list
+ is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
+  331 |                 OpT::template eval(mNodeOp, it);
+      |                               ^
+/tmp/nix-build-openvdb-12.0.0.drv-0/source/openvdb/openvdb/../openvdb/tree/NodeManager.h:351:31: error: a template argument list
+ is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
+  351 |                 OpT::template eval(mNodeOp, it);
+      |                               ^
+/tmp/nix-build-openvdb-12.0.0.drv-0/source/openvdb/openvdb/../openvdb/tree/NodeManager.h:376:31: error: a template argument list is expected after a name prefixed by the template keyword [-Wmissing-template-arg-list-after-template-kw]
+  376 |                 OpT::template eval(*mNodeOp, it);
+      |                               ^
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+- system: `"aarch64-darwin"`
+ - host os: `Darwin 24.4.0, macOS 15.4`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.1`
+ - nixpkgs: `/nix/store/zd0x43g1jcav0xy0k6q9pdhy3bvif77n-source`
+
+### Notify maintainers
+
+@guibou 
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399029

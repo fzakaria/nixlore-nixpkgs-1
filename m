@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] mcaselector: 2.4.2 -> 2.5.1
-Date: Wed, 16 Apr 2025 07:56:01 +0000
-Message-ID: <396594.merged.1744790161@nixpkgs.nixlore.dev>
-In-Reply-To: <396594@nixpkgs.nixlore.dev>
-References: <396594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aioesphomeapi: 29.4.0 -> 29.9.0
+Date: Wed, 16 Apr 2025 08:30:50 +0000
+Message-ID: <396579.closed.1744792250@nixpkgs.nixlore.dev>
+In-Reply-To: <396579@nixpkgs.nixlore.dev>
+References: <396579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396594
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396579
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 49af742b4dafc14f1aebf02d448cfef013385871.
+Closed without merging.

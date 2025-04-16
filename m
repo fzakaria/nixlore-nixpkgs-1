@@ -1,15 +1,32 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] interactive-html-bom: 2.9.0 -> 2.10.0
-Date: Wed, 16 Apr 2025 22:07:59 +0000
-Message-ID: <398113.c2810924855@nixpkgs.nixlore.dev>
-In-Reply-To: <398113@nixpkgs.nixlore.dev>
-References: <398113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.ydata-profiling: 4.12.1 -> 4.16.1
+Date: Wed, 16 Apr 2025 22:44:20 +0000
+Message-ID: <398267.c2811002988@nixpkgs.nixlore.dev>
+In-Reply-To: <398267@nixpkgs.nixlore.dev>
+References: <398267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398113#issuecomment-2810924855
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398267#issuecomment-2811002988
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398267`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- python313Packages.ydata-profiling
+- python313Packages.ydata-profiling.dist
+
+  :white_check_mark: 2 packages built:
+
+- python312Packages.ydata-profiling
+- python312Packages.ydata-profiling.dist

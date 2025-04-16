@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "emacs: disable __structuredAttrs for elisp packages for now"
-Date: Wed, 16 Apr 2025 00:12:02 +0000
-Message-ID: <398988.r2770254473@nixpkgs.nixlore.dev>
-In-Reply-To: <398988@nixpkgs.nixlore.dev>
-References: <398988@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: radicle-node
+Date: Wed, 16 Apr 2025 00:12:19 +0000
+Message-ID: <398761.c2807826600@nixpkgs.nixlore.dev>
+In-Reply-To: <398761@nixpkgs.nixlore.dev>
+References: <398761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398988#pullrequestreview-2770254473
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398761#issuecomment-2807826600
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Might be a flaky test? Waiting for the Hydra rebuild.
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+https://hydra.nixos.org/build/294910970

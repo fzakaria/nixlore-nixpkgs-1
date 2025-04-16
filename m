@@ -1,42 +1,26 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "sehe" <sehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.kubernetes-asyncio: 31.1.0 -> 32.3.0
-Date: Wed, 16 Apr 2025 22:41:58 +0000
-Message-ID: <399330.patch.4062e1076423@nixpkgs.nixlore.dev>
-In-Reply-To: <399330@nixpkgs.nixlore.dev>
-References: <399330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roon-server: 2.48.1517 -> 2.49.1525
+Date: Wed, 16 Apr 2025 22:44:02 +0000
+Message-ID: <399327.c2810999310@nixpkgs.nixlore.dev>
+In-Reply-To: <399327@nixpkgs.nixlore.dev>
+References: <399327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399330/commits/4062e10764233e229ca45eeda994e91b78a448af
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399327#issuecomment-2810999310
+X-GitHub-Login: sehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tomplus/kubernetes_asyncio/compare/refs/tags/31.1.0...refs/tags/32.3.0
+## `nixpkgs-review` result
 
-Changelog: https://github.com/tomplus/kubernetes_asyncio/blob/refs/tags/32.3.0/CHANGELOG.md
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
 ---
- .../development/python-modules/kubernetes-asyncio/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/kubernetes-asyncio/default.nix b/pkgs/development/python-modules/kubernetes-asyncio/default.nix
-index 308d7dd8bb7b..456ce3e9b6cd 100644
---- a/pkgs/development/python-modules/kubernetes-asyncio/default.nix
-+++ b/pkgs/development/python-modules/kubernetes-asyncio/default.nix
-@@ -21,14 +21,14 @@
- 
- buildPythonPackage rec {
-   pname = "kubernetes-asyncio";
--  version = "31.1.0";
-+  version = "32.3.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "tomplus";
-     repo = "kubernetes_asyncio";
-     tag = version;
--    hash = "sha256-YKBqhUeLqLiQ6bK235zTm4salnSLUxl4DUiFLQSjWqw=";
-+    hash = "sha256-EqFecu389zS/DqwoMz9ptaLv+jwJhABTEdMv8nwCSTQ=";
-   };
- 
-   postPatch = ''
+  :white_check_mark: 1 package built:
+
+- roon-server

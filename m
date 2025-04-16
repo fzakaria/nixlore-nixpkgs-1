@@ -1,15 +1,15 @@
-From: "honnip" <honnip@users.noreply.github.com>
+From: "rhysmdnz" <rhysmdnz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnomeExtensions: auto-update
-Date: Wed, 16 Apr 2025 05:06:52 +0000
-Message-ID: <397108.c2808311010@nixpkgs.nixlore.dev>
-In-Reply-To: <397108@nixpkgs.nixlore.dev>
-References: <397108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microsoft-edge: 134.0.3124.95 -> 135.0.3179.54
+Date: Wed, 16 Apr 2025 05:34:15 +0000
+Message-ID: <397385.c2808367546@nixpkgs.nixlore.dev>
+In-Reply-To: <397385@nixpkgs.nixlore.dev>
+References: <397385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397108#issuecomment-2808311010
-X-GitHub-Login: honnip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397385#issuecomment-2808367546
+X-GitHub-Login: rhysmdnz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ofborg failed to login to gdm 🤔
+@NixOS/nixpkgs-merge-bot merge

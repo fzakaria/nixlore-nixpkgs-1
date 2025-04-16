@@ -1,15 +1,19 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tile38: 1.34.2 -> 1.34.3
-Date: Wed, 16 Apr 2025 19:57:42 +0000
-Message-ID: <399284.merged.1744833462@nixpkgs.nixlore.dev>
-In-Reply-To: <399284@nixpkgs.nixlore.dev>
-References: <399284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nkeys: 0.4.10 -> 0.4.11
+Date: Wed, 16 Apr 2025 20:01:29 +0000
+Message-ID: <399295.r2773704588@nixpkgs.nixlore.dev>
+In-Reply-To: <399295@nixpkgs.nixlore.dev>
+References: <399295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399284
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399295#pullrequestreview-2773704588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 40997eabe2e15f2328b0d461e345e5fe9a3a63b9.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

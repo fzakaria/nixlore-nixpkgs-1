@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "panchoh" <panchoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytest-repeat: 0.9.3 -> 0.9.4
-Date: Wed, 16 Apr 2025 04:17:24 +0000
-Message-ID: <398028.merged.1744777044@nixpkgs.nixlore.dev>
-In-Reply-To: <398028@nixpkgs.nixlore.dev>
-References: <398028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/emacs: make systemd report clean exit status when stopping
+Date: Wed, 16 Apr 2025 05:45:41 +0000
+Message-ID: <397916.r2770866922@nixpkgs.nixlore.dev>
+In-Reply-To: <397916@nixpkgs.nixlore.dev>
+References: <397916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398028
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397916#pullrequestreview-2770866922
+X-GitHub-Login: panchoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a6f7f4c1c69eee05641beaa40e7f85da8e69fb0.
+Approved.
+
+Reviewed-by: panchoh <panchoh@users.noreply.github.com>

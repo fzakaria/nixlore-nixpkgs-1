@@ -1,47 +1,73 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "Seth Flynn" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] soularr: init at 0-unstable-2025-04-14
-Date: Wed, 16 Apr 2025 01:11:34 +0000
-Message-ID: <399031@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.slskd-api: init at 0.1.5
+Date: Wed, 16 Apr 2025 01:11:35 +0000
+Message-ID: <399031.patch.829372fd3958@nixpkgs.nixlore.dev>
+In-Reply-To: <399031@nixpkgs.nixlore.dev>
+References: <399031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399031/commits/829372fd3958a66905c71ff7482417c3efd28631
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Soularr](https://soularr.net) is a Python script that connects Lidarr with Soulseek
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/slskd-api/default.nix      | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/slskd-api/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399031
-base-commit: f581f84022ee3495c275914d620c1b19bfeda730
+diff --git a/pkgs/development/python-modules/slskd-api/default.nix b/pkgs/development/python-modules/slskd-api/default.nix
+new file mode 100644
+index 000000000000..84393f97a475
+--- /dev/null
++++ b/pkgs/development/python-modules/slskd-api/default.nix
+@@ -0,0 +1,34 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  requests,
++  setuptools-git-versioning,
++}:
++
++buildPythonPackage rec {
++  pname = "slskd-api";
++  version = "0.1.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "bigoulours";
++    repo = "slskd-python-api";
++    tag = "v${version}";
++    hash = "sha256-Kyzbd8y92VFzjIp9xVbhkK9rHA/6KCCJh7kNS/MtixI=";
++  };
++
++  nativeBuildInputs = [ setuptools-git-versioning ];
++
++  dependencies = [ requests ];
++
++  pythonImportsCheck = [ "slskd_api" ];
++
++  meta = {
++    description = "API Wrapper to interact with slskd";
++    homepage = "https://slskd-api.readthedocs.io/";
++    changelog = "https://github.com/bigoulours/slskd-python-api/releases/tag/${src.tag}";
++    license = lib.licenses.agpl3Only;
++    maintainers = with lib.maintainers; [ getchoo ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dfb5f4b148d4..b183d14bf78a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15912,6 +15912,8 @@ self: super: with self; {
+ 
+   slpp = callPackage ../development/python-modules/slpp { };
+ 
++  slskd-api = callPackage ../development/python-modules/slskd-api { };
++
+   slugid = callPackage ../development/python-modules/slugid { };
+ 
+   sly = callPackage ../development/python-modules/sly { };

@@ -1,17 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.torch[-bin]: 2.5.1 -> 2.6.0
-Date: Wed, 16 Apr 2025 11:47:04 +0000
-Message-ID: <377785.c2809327330@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 11:55:40 +0000
+Message-ID: <377785.c2809348329@nixpkgs.nixlore.dev>
 In-Reply-To: <377785@nixpkgs.nixlore.dev>
 References: <377785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2809327330
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2809348329
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #398407 is merged. Should this retarget staging, or we wait for another staging next cycle to happen?
+Maybe merging to staging is a little bit better because it frees up the mental space now rather then later :) 
 
-Either is fine. If we can merge it to `staging` we could stop worrying about it.
+@GaetanLepage Will you do the rebase or I should do it? (Don't forget to drop the last commit if you are going do it)

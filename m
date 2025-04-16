@@ -1,84 +1,196 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] catboost: 1.2.7 -> 1.2.8
-Date: Wed, 16 Apr 2025 00:45:58 +0000
-Message-ID: <399028@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] catboost: 1.2.7 -> 1.2.8
+Date: Wed, 16 Apr 2025 00:45:59 +0000
+Message-ID: <399028.patch.1c28f2447391@nixpkgs.nixlore.dev>
+In-Reply-To: <399028@nixpkgs.nixlore.dev>
+References: <399028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399028
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399028/commits/1c28f24473910902193217a5bc9237c63f4e58d4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It fails to build with
-```
-CMake Error at library/cpp/neh/CMakeLists.linux-x86_64.txt:29 (target_link_libraries):
-  Target "library-cpp-neh" links to:
-
-    openssl::openssl
-
-  but the target was not found.  Possible reasons include:
-
-    * There is a typo in the target name.
-    * A find_package call is missing for an IMPORTED target.
-    * An ALIAS target is missing.
-
-Call Stack (most recent call first):
-  library/cpp/neh/CMakeLists.txt:16 (include)
-
-
-CMake Error at library/cpp/openssl/init/CMakeLists.linux-x86_64.txt:20 (target_link_libraries):
-  Target "cpp-openssl-init" links to:
-
-    openssl::openssl
-
-  but the target was not found.  Possible reasons include:
-
-    * There is a typo in the target name.
-    * A find_package call is missing for an IMPORTED target.
-    * An ALIAS target is missing.
-
-Call Stack (most recent call first):
-  library/cpp/openssl/init/CMakeLists.txt:16 (include)
-```
-Help is appreciated!
-
 Diff: https://github.com/catboost/catboost/compare/refs/tags/v1.2.7...v1.2.8
 
 Changelog: https://github.com/catboost/catboost/blob/v1.2.8/RELEASE.md
-
-fixes https://github.com/NixOS/nixpkgs/issues/370716
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/catboost/package.nix          | 28 ++++++-------
+ pkgs/by-name/ca/catboost/remove-conan.patch   | 39 -------------------
+ .../python-modules/catboost/default.nix       |  6 +--
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 4 files changed, 16 insertions(+), 59 deletions(-)
+ delete mode 100644 pkgs/by-name/ca/catboost/remove-conan.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399028
-base-commit: 740ccecccb097c71993a3ad1090c9151272b3c7d
+diff --git a/pkgs/by-name/ca/catboost/package.nix b/pkgs/by-name/ca/catboost/package.nix
+index d79ad9ef84cb..43fdc298c265 100644
+--- a/pkgs/by-name/ca/catboost/package.nix
++++ b/pkgs/by-name/ca/catboost/package.nix
+@@ -4,11 +4,10 @@
+   fetchFromGitHub,
+   cmake,
+   cctools,
+-  libiconv,
+   llvmPackages,
+   ninja,
+   openssl,
+-  python3Packages,
++  python3,
+   ragel,
+   yasm,
+   zlib,
+@@ -24,19 +23,15 @@ in
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "catboost";
+-  version = "1.2.7";
++  version = "1.2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "catboost";
+     repo = "catboost";
+     tag = "v${finalAttrs.version}";
+-    hash = "sha256-I3geFdVQ1Pm61eRXi+ueaxel3QRb8EJV9f4zV2Q7kk4=";
++    hash = "sha256-TsBob9vxFqE4HxuvEpjIbyc3deOpU+gDl4ysn6I+DNY=";
+   };
+ 
+-  patches = [
+-    ./remove-conan.patch
+-  ];
+-
+   postPatch = ''
+     substituteInPlace cmake/common.cmake \
+       --replace-fail  "\''${RAGEL_BIN}" "${ragel}/bin/ragel" \
+@@ -44,7 +39,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     shopt -s globstar
+     for cmakelists in **/CMakeLists.*; do
+-      sed -i "s/OpenSSL::OpenSSL/OpenSSL::SSL/g" $cmakelists
++      sed -i "s/openssl::openssl/OpenSSL::SSL/g" $cmakelists
+       ${lib.optionalString (cudaPackages.cudaOlder "11.8") ''
+         sed -i 's/-gencode=arch=compute_89,code=sm_89//g' $cmakelists
+         sed -i 's/-gencode=arch=compute_90,code=sm_90//g' $cmakelists
+@@ -62,7 +57,7 @@ stdenv.mkDerivation (finalAttrs: {
+       cmake
+       llvmPackages.bintools
+       ninja
+-      (python3Packages.python.withPackages (ps: with ps; [ six ]))
++      python3
+       ragel
+       yasm
+     ]
+@@ -71,6 +66,14 @@ stdenv.mkDerivation (finalAttrs: {
+     ]
+     ++ lib.optionals cudaSupport [
+       cudaPackages.cuda_nvcc
++    ]
++    ++ lib.optionals pythonSupport [
++      (python3.withPackages (
++        ps: with ps; [
++          cython
++          numpy
++        ]
++      ))
+     ];
+ 
+   buildInputs =
+@@ -78,9 +81,6 @@ stdenv.mkDerivation (finalAttrs: {
+       openssl
+       zlib
+     ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      libiconv
+-    ]
+     ++ lib.optionals cudaSupport [
+       cudaPackages.cuda_cudart
+       cudaPackages.cuda_cccl
+@@ -132,7 +132,7 @@ stdenv.mkDerivation (finalAttrs: {
+       library, used for ranking, classification, regression and other machine
+       learning tasks for Python, R, Java, C++. Supports computation on CPU and GPU.
+     '';
+-    changelog = "https://github.com/catboost/catboost/releases/tag/v${finalAttrs.version}";
++    changelog = "https://github.com/catboost/catboost/blob/${finalAttrs.src.tag}/RELEASE.md";
+     license = lib.licenses.asl20;
+     platforms = lib.platforms.unix;
+     homepage = "https://catboost.ai";
+diff --git a/pkgs/by-name/ca/catboost/remove-conan.patch b/pkgs/by-name/ca/catboost/remove-conan.patch
+deleted file mode 100644
+index 4e3ab6f436f9..000000000000
+--- a/pkgs/by-name/ca/catboost/remove-conan.patch
++++ /dev/null
+@@ -1,39 +0,0 @@
+-diff --git a/CMakeLists.txt b/CMakeLists.txt
+-index 24ffd1225a..700adcc246 100644
+---- a/CMakeLists.txt
+-+++ b/CMakeLists.txt
+-@@ -39,7 +39,6 @@ include(cmake/global_flags.cmake)
+- include(cmake/global_vars.cmake)
+- include(cmake/archive.cmake)
+- include(cmake/common.cmake)
+--include(cmake/conan1_deprecated.cmake)
+- include(cmake/cuda.cmake)
+- include(cmake/cython.cmake)
+- include(cmake/fbs.cmake)
+-@@ -48,21 +47,6 @@ include(cmake/recursive_library.cmake)
+- include(cmake/shared_libs.cmake)
+- include(cmake/swig.cmake)
+- 
+--if (CMAKE_CROSSCOMPILING)
+--  include(${PROJECT_BINARY_DIR}/conan_paths.cmake)
+--else()
+--  conan_cmake_autodetect(settings)
+--  conan_cmake_install(
+--    PATH_OR_REFERENCE ${PROJECT_SOURCE_DIR}
+--    INSTALL_FOLDER ${PROJECT_BINARY_DIR}
+--    BUILD missing
+--    REMOTE conancenter
+--    SETTINGS ${settings}
+--    ENV "CONAN_CMAKE_GENERATOR=${CMAKE_GENERATOR}"
+--    CONF "tools.cmake.cmaketoolchain:generator=${CMAKE_GENERATOR}"
+--  )
+--endif()
+--
+- 
+- if (CMAKE_SYSTEM_NAME STREQUAL "Linux" AND CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64" AND NOT HAVE_CUDA)
+-   include(CMakeLists.linux-x86_64.txt)
+-@@ -93,4 +77,3 @@ elseif (ANDROID AND CMAKE_ANDROID_ARCH STREQUAL "x86")
+- elseif (ANDROID AND CMAKE_ANDROID_ARCH STREQUAL "x86_64")
+-   include(CMakeLists.android-x86_64.txt)
+- endif()
+--
+diff --git a/pkgs/development/python-modules/catboost/default.nix b/pkgs/development/python-modules/catboost/default.nix
+index 5bb4e58d151e..d0fc77b70038 100644
+--- a/pkgs/development/python-modules/catboost/default.nix
++++ b/pkgs/development/python-modules/catboost/default.nix
+@@ -22,6 +22,7 @@ buildPythonPackage rec {
+     pname
+     version
+     src
++    meta
+     ;
+   pyproject = true;
+ 
+@@ -54,9 +55,4 @@ buildPythonPackage rec {
+   doCheck = false;
+ 
+   pythonImportsCheck = [ "catboost" ];
+-
+-  meta = catboost.meta // {
+-    # https://github.com/catboost/catboost/issues/2671
+-    broken = lib.versionAtLeast numpy.version "2";
+-  };
+ }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 1ddfa14cb224..aea800d8076d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2272,7 +2272,7 @@ self: super: with self; {
+   catboost = callPackage ../development/python-modules/catboost {
+     catboost = pkgs.catboost.override {
+       pythonSupport = true;
+-      python3Packages = self;
++      python3 = python;
+     };
+   };
+ 

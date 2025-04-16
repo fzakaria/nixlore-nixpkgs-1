@@ -1,19 +1,15 @@
-From: "yayayayaka" <yayayayaka@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.gitlab: add minimal test for gitlab-container-registry
-Date: Wed, 16 Apr 2025 11:28:23 +0000
-Message-ID: <390623.r2772172344@nixpkgs.nixlore.dev>
-In-Reply-To: <390623@nixpkgs.nixlore.dev>
-References: <390623@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_gimp_2.10.38_=E2=86=92_3.0?=
+Date: Wed, 16 Apr 2025 15:32:35 +0000
+Message-ID: <390754.closed.1744817555@nixpkgs.nixlore.dev>
+In-Reply-To: <390754@nixpkgs.nixlore.dev>
+References: <390754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390623#pullrequestreview-2772172344
-X-GitHub-Login: yayayayaka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/390754
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Rebased locally against master and the test succeeded. Looking fine to me, thanks!
-
-Reviewed-by: yayayayaka <yayayayaka@users.noreply.github.com>
+Closed.

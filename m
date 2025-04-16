@@ -1,67 +1,49 @@
-From: "Lan Tian" <xuyh0120@outlook.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] igsc: init at 0.9.6
-Date: Wed, 16 Apr 2025 04:58:31 +0000
-Message-ID: <399062.patch.567702bb43bd@nixpkgs.nixlore.dev>
-In-Reply-To: <399062@nixpkgs.nixlore.dev>
-References: <399062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.multidict: 6.2.0 -> 6.4.3
+Date: Wed, 16 Apr 2025 05:00:53 +0000
+Message-ID: <399063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399062/commits/567702bb43bd4b62b54e498feb709c5e69e83eea
-X-GitHub-Login: xddxdd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399063
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/igsc/package.nix | 42 ++++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/ig/igsc/package.nix
+Diff: https://github.com/aio-libs/multidict/compare/refs/tags/v6.2.0...v6.4.3
 
-diff --git a/pkgs/by-name/ig/igsc/package.nix b/pkgs/by-name/ig/igsc/package.nix
-new file mode 100644
-index 000000000000..aa5281d62be5
---- /dev/null
-+++ b/pkgs/by-name/ig/igsc/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  nix-update-script,
-+  stdenv,
-+  cmake,
-+  metee,
-+  udev,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "igsc";
-+  version = "0.9.6";
-+  src = fetchFromGitHub {
-+    owner = "intel";
-+    repo = "igsc";
-+    tag = "V${finalAttrs.version}";
-+    hash = "sha256-ecjcDYirbJC2s48+SOwFuJAJQ6eaabTrmgTjgb+dXrA=";
-+  };
-+
-+  buildInputs = [
-+    metee
-+    udev
-+  ];
-+  nativeBuildInputs = [ cmake ];
-+
-+  cmakeFlags = [
-+    "-DMETEE_LIB_PATH=${metee}/lib"
-+    "-DMETEE_HEADER_PATH=${metee}/include"
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    mainProgram = "igsc";
-+    maintainers = with lib.maintainers; [ xddxdd ];
-+    description = "Intel graphics system controller firmware update library";
-+    homepage = "https://github.com/intel/igsc";
-+    license = lib.licenses.asl20;
-+    changelog = "https://github.com/intel/igsc/releases/tag/V${finalAttrs.version}";
-+    platforms = lib.platforms.linux;
-+  };
-+})
+Changelog: https://github.com/aio-libs/multidict/blob/v6.4.3/CHANGES.rst
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399063
+base-commit: 104144a1dc9e237f7175519fe3313cebfd05a322

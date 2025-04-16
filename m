@@ -1,17 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] pyfa: 2.62.2 -> 2.62.3
-Date: Wed, 16 Apr 2025 20:12:35 +0000
-Message-ID: <399110.r2773729741@nixpkgs.nixlore.dev>
-In-Reply-To: <399110@nixpkgs.nixlore.dev>
-References: <399110@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_Request:_goxlr-utility_1.1.4_=E2=86=92_1.2.1?=
+Date: Wed, 16 Apr 2025 20:13:18 +0000
+Message-ID: <399166.c2810655979@nixpkgs.nixlore.dev>
+In-Reply-To: <399166@nixpkgs.nixlore.dev>
+References: <399166@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399110#pullrequestreview-2773729741
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399166#issuecomment-2810655979
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+PR added, didn't notice any issues. 
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+I did notice that the maintainer of goxlr-utility mentioned that 1.2.0 will likely be their last major release.

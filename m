@@ -1,29 +1,27 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plutovg: init at 1.0.0
-Date: Wed, 16 Apr 2025 13:10:43 +0000
-Message-ID: <398966.rc2046901692@nixpkgs.nixlore.dev>
-In-Reply-To: <398966@nixpkgs.nixlore.dev>
-References: <398966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
+Date: Wed, 16 Apr 2025 13:13:30 +0000
+Message-ID: <398994.rc2046908158@nixpkgs.nixlore.dev>
+In-Reply-To: <398994.patch.30e34896e2ca@nixpkgs.nixlore.dev>
+References: <398994@nixpkgs.nixlore.dev> <398994.patch.30e34896e2ca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398966#discussion_r2046901692
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#discussion_r2046908158
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/plutovg/default.nix b/pkgs/development/libraries/plutovg/default.nix
-> @@ -0,0 +1,30 @@
+> diff --git a/pkgs/development/python-modules/disposable-email-domains/default.nix b/pkgs/development/python-modules/disposable-email-domains/default.nix
+> @@ -0,0 +1,44 @@
 > [...]
-> +  nativeBuildInputs = [
-> +    cmake
-> +    pkg-config
+> +
+> +  build-system = [
+> +    setuptools
 > +  ];
 > +
-> +  meta = {
-> +    homepage = "https://github.com/sammycage/plutovg/";
-> +    description = " Tiny 2D vector graphics library in C ";
+> +  optional-dependencies = {
+> +    dev = [
+> +      check-manifest
 
-```suggestion
-    description = "Tiny 2D vector graphics library in C";
-```
+What would a Nixpkgs user use this for? Usually optional-dependencies like `dev` or `lint` is not included in pythonPackages.

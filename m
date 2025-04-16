@@ -1,15 +1,27 @@
-From: "FirelightFlagboy" <FirelightFlagboy@users.noreply.github.com>
+From: "Defelo" <Defelo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wasmedge: Fix use supported llvm version by the project
-Date: Wed, 16 Apr 2025 07:14:33 +0000
-Message-ID: <397043.c2808619253@nixpkgs.nixlore.dev>
-In-Reply-To: <397043@nixpkgs.nixlore.dev>
-References: <397043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synapse-admin-etkecc: init at 0.10.3-etke39
+Date: Wed, 16 Apr 2025 09:46:15 +0000
+Message-ID: <397055.rc2046546519@nixpkgs.nixlore.dev>
+In-Reply-To: <397055.rc2042632181@nixpkgs.nixlore.dev>
+References: <397055@nixpkgs.nixlore.dev> <397055.rc2042632181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397043#issuecomment-2808619253
-X-GitHub-Login: FirelightFlagboy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397055#discussion_r2046546519
+X-GitHub-Login: Defelo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @dit7ya, would you have time to review this PR?
+> diff --git a/pkgs/by-name/sy/synapse-admin-etkecc/package.nix b/pkgs/by-name/sy/synapse-admin-etkecc/package.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +  fetchFromGitHub,
+> +  fetchYarnDeps,
+> +  yarnConfigHook,
+> +  yarnBuildHook,
+> +  nodejs,
+> +  nix-update-script,
+> +  writers,
+> +}:
+
+Thanks!

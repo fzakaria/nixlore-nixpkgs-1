@@ -1,23 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "flacks" <flacks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sooperlooper: unbreak, moderinize
-Date: Wed, 16 Apr 2025 15:20:54 +0000
-Message-ID: <398722.rc2047176377@nixpkgs.nixlore.dev>
-In-Reply-To: <398722.rc2046174388@nixpkgs.nixlore.dev>
-References: <398722@nixpkgs.nixlore.dev> <398722.rc2046174388@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: 24.11.0.85 -> 25.03.0.66
+Date: Wed, 16 Apr 2025 15:25:56 +0000
+Message-ID: <398631.r2772951629@nixpkgs.nixlore.dev>
+In-Reply-To: <398631@nixpkgs.nixlore.dev>
+References: <398631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398722#discussion_r2047176377
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398631#pullrequestreview-2772951629
+X-GitHub-Login: flacks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/sooperlooper/package.nix b/pkgs/by-name/so/sooperlooper/package.nix
-> @@ -67,9 +67,12 @@ stdenv.mkDerivation rec {
->      fftw
->    ];
->  
-> +  # see https://bugs.gentoo.org/925275
-> +  CPPFLAGS = "-fpermissive";
-
-doesn't fix this issue, but it does let me remove the patch
+Looks good so far, testing if I can actually open a machine on my end. Meanwhile, can you squash the typo commit?

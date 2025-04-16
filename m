@@ -1,26 +1,17 @@
 From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ferrishot: init at 0.1.0
-Date: Wed, 16 Apr 2025 16:40:59 +0000
-Message-ID: <399006.c2810139328@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 16:41:02 +0000
+Message-ID: <399006.r2773188970@nixpkgs.nixlore.dev>
 In-Reply-To: <399006@nixpkgs.nixlore.dev>
 References: <399006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399006#issuecomment-2810139328
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399006#pullrequestreview-2773188970
 X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399006`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ferrishot
+Reviewed-by: nadir-ishiguro <nadir-ishiguro@users.noreply.github.com>

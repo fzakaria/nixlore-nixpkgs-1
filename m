@@ -1,11 +1,11 @@
-From: "Kek5chen" <Kek5chen@users.noreply.github.com>
+From: "greed-d" <greed-d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/boot.growPartition: service script fails for LUKS/LVM partitions
-Date: Wed, 16 Apr 2025 13:36:10 +0000
-Message-ID: <399213@nixpkgs.nixlore.dev>
+Subject: SDDM Astronau theme: Theme doesn't ship with all the necessary fonts
+Date: Wed, 16 Apr 2025 13:38:32 +0000
+Message-ID: <399214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399213
-X-GitHub-Login: Kek5chen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399214
+X-GitHub-Login: greed-d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,47 +16,65 @@ Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
 
-Using boot.growPartition on a device with block devices fails the unit since the service script wasn't written with this in mind.
-
-When a block device at, for example: /dev/dm-1 (subdevice of encrypted partition /dev/sda1) is mounted at root ("/"), the unit fails to parse the parent device properly and crashes the unit.
-
-I tried to address half of this issue in #398635, where I stopped the unit from crashing for this case. This, however, does not address the fact that the unit still doesn't run "successfully", where it would go and resize the dm-N block device.
+When changing the theme for SDDM to SDDM Astronaut it changes the theme but font change doesn't follow
 
 ### Steps to reproduce
 
-set up a LVM root partition in the following or a similar layout:
+```nix
+{ pkgs, ... }:
+let
+  sddm-astronaut = pkgs.sddm-astronaut.override {
+    embeddedTheme = "japanese_aesthetic";
+    themeConfig = { background = toString /home/greed/ricing3.png; };
+  };
+in {
+  services.displayManager.sddm = {
+    enable = true;
+    package = pkgs.kdePackages.sddm;
 
-```
-sda             8:0    0    XG  0 disk
-├─sda1          8:1    0    XG  0 part
-│ ├─vg00-swap 254:0    0    XG  0 lvm  [SWAP]
-│ └─vg00-root 254:1    0    XG  0 lvm  /nix/store
-│                                      /
-└─sda2          8:2    0    XM  0 part /boot
+    theme = "sddm-astronaut-theme";
+    extraPackages = [ sddm-astronaut ];
+
+    wayland.enable = true;
+  };
+
+  environment.systemPackages = [ sddm-astronaut ];
+}
 ```
 
-Here you can see that a LVM subdevice is mounted at / which results in the link resolution to end up at:
-```
-# readlink -f /dev/mapper/vg00-root
-/dev/dm-1
-```
-
-This then goes through the script, and it will try to find the parent device for /dev/dm-1 which it determines to be "/dev/dm-".
-
-Since this is blatantly incorrect and the later behavior does not catch this parsing error, the unit fails.
 
 ### Expected behaviour
 
-The encrypted partition gets resized if there is space available, in any case, the unit exits successfully.
+Font is changed with theme
+
+![Image](https://github.com/user-attachments/assets/fa63df74-56a9-43d2-9fb8-c44acaba9a5e)
+
+Looks something like this
 
 ### Screenshots
 
-_No response_
+![Image](https://github.com/user-attachments/assets/a90ff251-1f4e-4458-8c82-be8a65a8fdca)
+
+For `japanese_aesthetic` theme it should change font too
 
 ### Relevant log output
 
 ```console
-
+High-DPI autoscaling Enabled
+Reading from "/nix/store/kb4328q74bcnz6m8d2dklc31v0qrnlkk-desktops/share/wayland-sessions/niri.desktop"
+Loading theme configuration from "/run/current-system/sw/share/sddm/themes/sddm-astronaut-theme//Themes/japanese_aesthetic.conf"
+Socket error:  "QLocalSocket::connectToServer: Invalid name"
+Loading file:///run/current-system/sw/share/sddm/themes/sddm-astronaut-theme//Main.qml...
+qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
+qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
+qt.multimedia.ffmpeg: Using Qt multimedia with FFmpeg version 7.1.1 GPL version 3 or later
+qt.multimedia.ffmpeg: Available HW decoding frameworks:
+qt.multimedia.ffmpeg:      vaapi
+qt.multimedia.ffmpeg:      vulkan
+qt.multimedia.ffmpeg: Available HW encoding frameworks:
+qt.multimedia.ffmpeg:      vaapi
+qt.multimedia.ffmpeg:      vulkan
+Adding view for "eDP-1" QRect(0,0 1920x1080)
 ```
 
 ### Additional context
@@ -66,23 +84,15 @@ _No response_
 ### System metadata
 
  - system: `"x86_64-linux"`
- - host os: `Linux 6.6.80, NixOS, 24.11 (Vicuna), 24.11.20250305.646b578`
+ - host os: `Linux 6.14.2, NixOS, 25.05 (Warbler), 25.05.20250412.2631b0b`
  - multi-user?: `yes`
  - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.92.0
-System type: x86_64-linux
-Additional system types: i686-linux, x86_64-v1-linux
-Features: gc, signed-caches
-System configuration file: /etc/nix/nix.conf
-User configuration files: /root/.config/nix/nix.conf:/etc/xdg/nix/nix.conf:/root/.nix-profile/etc/xdg/nix/nix.conf:/nix/profile/etc/xdg/nix/nix.conf:/root/.local/state/nix/profile/etc/xdg/nix/nix.conf:/etc/profiles/per-user/root/etc/xdg/nix/nix.conf:/nix/var/nix/profiles/default/etc/xdg/nix/nix.conf:/run/current-system/sw/etc/xdg/nix/nix.conf
-Store directory: /nix/store
-State directory: /nix/var/nix
-Data directory: /nix/store/vyfqgaip2hbylhhm1lci1zfvxv6a5g28-lix-2.92.0/share`
- - nixpkgs: `/run/current-system/nixpkgs`
+ - version: `nix-env (Nix) 2.28.1`
+ - nixpkgs: `/nix/store/5ds20jm3x2s4z7wn3581r6lc9ybmh45b-source`
 
 ### Notify maintainers
 
-
+@DaniD3v @uxodb 
 
 ---
 
@@ -92,7 +102,7 @@ Data directory: /nix/store/vyfqgaip2hbylhhm1lci1zfvxv6a5g28-lix-2.92.0/share`
 ### I assert that this issue is relevant for Nixpkgs
 
 - [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
 - [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
 
 ### Is this issue important to you?
@@ -103,4 +113,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/399213
+GitHub: https://github.com/NixOS/nixpkgs/issues/399214

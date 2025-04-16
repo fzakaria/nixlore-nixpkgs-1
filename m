@@ -1,13 +1,13 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "linuxmobile" <linuxmobile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wrkflw: init at v0.3.0
-Date: Wed, 16 Apr 2025 23:18:49 +0000
-Message-ID: <399316.rc2047918606@nixpkgs.nixlore.dev>
-In-Reply-To: <399316.patch.f65abc7ce47c@nixpkgs.nixlore.dev>
-References: <399316@nixpkgs.nixlore.dev> <399316.patch.f65abc7ce47c@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 23:23:44 +0000
+Message-ID: <399316.rc2047922515@nixpkgs.nixlore.dev>
+In-Reply-To: <399316.rc2047918606@nixpkgs.nixlore.dev>
+References: <399316@nixpkgs.nixlore.dev> <399316.rc2047918606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399316#discussion_r2047918606
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399316#discussion_r2047922515
+X-GitHub-Login: linuxmobile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  doCheck = false;
 > +
 
-```suggestion
-
-  doInstallCheck = true;
-  nativeInstallCheck = [ versionCheckHook ];
-   
-```
+Can you give me context about this please?

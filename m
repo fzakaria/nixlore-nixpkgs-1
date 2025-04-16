@@ -1,23 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] python312Packages.torch[-bin]: 2.5.1 -> 2.6.0
-Date: Wed, 16 Apr 2025 12:03:24 +0000
-Message-ID: <377785.c2809368441@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 13:34:18 +0000
+Message-ID: <377785.c2809612302@nixpkgs.nixlore.dev>
 In-Reply-To: <377785@nixpkgs.nixlore.dev>
 References: <377785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2809368441
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2809612302
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe merging to staging is a little bit better because it frees up the mental space now rather then later :)
+When merging this into staging, `python312Packages.torch` now fails due to unrelated reasons (other regressions in staging).
 
-Definitely!
+I kicked off a build starting with 167ef0417008ac6fce811cc077afa116ecda395e (from https://github.com/NixOS/nixpkgs/pull/398407) as a base, then cherry-picking in these 6 commits, trying to reproduce https://github.com/NixOS/nixpkgs/pull/398407#issuecomment-2801814034.
 
-
-
-> @GaetanLepage Will you do the rebase or I should do it? (Don't forget to drop the last commit if you are going do it)
-
-Done!
+Assuming this succeeds, I'd personally feel happy to merge this in. @prusnak, WDYT?

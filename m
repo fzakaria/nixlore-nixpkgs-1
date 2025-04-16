@@ -1,15 +1,20 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] yelp: CVE-2025-3155
-Date: Wed, 16 Apr 2025 13:05:04 +0000
-Message-ID: <399185.merged.1744808704@nixpkgs.nixlore.dev>
-In-Reply-To: <399185@nixpkgs.nixlore.dev>
-References: <399185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] yelp: CVE-2025-3155
+Date: Wed, 16 Apr 2025 13:05:37 +0000
+Message-ID: <399204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399185
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399204
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aa09c6a44858d15701fad20e80c003d55107364b.
+Bot-based backport to `release-24.11`, triggered by a label in #399185.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399204
+base-commit: d68a147bcd8c3879914a400baa29dc62d991161a

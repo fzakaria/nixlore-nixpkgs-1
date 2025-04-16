@@ -1,21 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "igor-ramazanov" <igor-ramazanov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: add toolchains and llvm
-Date: Wed, 16 Apr 2025 14:06:10 +0000
-Message-ID: <398741.rc2047018965@nixpkgs.nixlore.dev>
-In-Reply-To: <398741.rc2046242975@nixpkgs.nixlore.dev>
-References: <398741@nixpkgs.nixlore.dev> <398741.rc2046242975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/headplane: init module, 0.6.1
+Date: Wed, 16 Apr 2025 14:12:39 +0000
+Message-ID: <398667.c2809724840@nixpkgs.nixlore.dev>
+In-Reply-To: <398667@nixpkgs.nixlore.dev>
+References: <398667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398741#discussion_r2047018965
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#issuecomment-2809724840
+X-GitHub-Login: igor-ramazanov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/toolchains/llvm.chapter.md b/doc/toolchains/llvm.chapter.md
-> @@ -0,0 +1,32 @@
-> +# The LLVM Toolchain {#chap-toolchains}
-> +
-> +LLVM is a target-independent optimizer and code generator and serves as the basis for many compilers such as Haskell's GHC, Rust, Zig, and many others. It forms the base tools for Apple's Darwin platform.
+@Pamplemousse It was actually me who added `nix` support there :sweat_smile:.
 
-Zig's is just the Zig compiler, aka Zig.
+I thought that it's better to add to the `nixpkgs` to provide more streamlined experience, but not sure too, since I am not that familiar with the `nixpkgs`.

@@ -1,17 +1,38 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] catboost: 1.2.7 -> 1.2.8
-Date: Wed, 16 Apr 2025 11:40:49 +0000
-Message-ID: <399028.c2809311995@nixpkgs.nixlore.dev>
-In-Reply-To: <399028@nixpkgs.nixlore.dev>
-References: <399028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
+Date: Wed, 16 Apr 2025 11:41:33 +0000
+Message-ID: <398653.c2809313613@nixpkgs.nixlore.dev>
+In-Reply-To: <398653@nixpkgs.nixlore.dev>
+References: <398653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399028#issuecomment-2809311995
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#issuecomment-2809313613
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff LGTM.
+## `nixpkgs-review` result
 
-But it doesn't build. Any idea how to fix that?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398653`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 13 packages built:
+
+- pocl
+- python312Packages.loopy
+- python312Packages.loopy.dist
+- python312Packages.pyopencl
+- python312Packages.pyopencl.dist
+- python312Packages.reikna
+- python312Packages.reikna.dist
+- python313Packages.loopy
+- python313Packages.loopy.dist
+- python313Packages.pyopencl
+- python313Packages.pyopencl.dist
+- python313Packages.reikna
+- python313Packages.reikna.dist

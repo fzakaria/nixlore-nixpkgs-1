@@ -1,27 +1,15 @@
-From: "mabl" <mabl@users.noreply.github.com>
+From: "Ekleog" <Ekleog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hyperhdr: 20.0.0.0 -> 21.0.0.0
-Date: Wed, 16 Apr 2025 04:55:20 +0000
-Message-ID: <398965.rc2046065135@nixpkgs.nixlore.dev>
-In-Reply-To: <398965.patch.d4fd88cf17d3@nixpkgs.nixlore.dev>
-References: <398965@nixpkgs.nixlore.dev> <398965.patch.d4fd88cf17d3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-nextest: 0.9.93 -> 0.9.94
+Date: Wed, 16 Apr 2025 04:55:40 +0000
+Message-ID: <398913.merged.1744779340@nixpkgs.nixlore.dev>
+In-Reply-To: <398913@nixpkgs.nixlore.dev>
+References: <398913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398965#discussion_r2046065135
-X-GitHub-Login: mabl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398913
+X-GitHub-Login: Ekleog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/hy/hyperhdr/package.nix b/pkgs/by-name/hy/hyperhdr/package.nix
-> @@ -38,8 +42,19 @@ stdenv.mkDerivation rec {
-> [...]
-> +      url = "https://github.com/awawa-dev/HyperHDR/pull/1140.patch";
-> +      hash = "sha256-Fuog++K3qaDeC/HymLPl5RF0yolNFL891EY4f36ILwE=";
-> +    })
-> +  ];
-> +
->    cmakeFlags = [
->      "-DPLATFORM=linux"
-> +    "-DUSE_SYSTEM_SDBUS_CPP_LIBS=true"
-
-Should probably be `(cmakeBool "USE_SYSTEM_SDBUS_CPP_LIBS" true)`
+Merged into master as 779a8a362cd3b8ecbb2e7b6fd3c2a1a512adf027.

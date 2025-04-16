@@ -1,30 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "jstncnnr" <jstncnnr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-ament-build: init at 0.1.9
-Date: Wed, 16 Apr 2025 16:15:27 +0000
-Message-ID: <398799.rc2047281306@nixpkgs.nixlore.dev>
-In-Reply-To: <398799.patch.aa31eb2b610e@nixpkgs.nixlore.dev>
-References: <398799@nixpkgs.nixlore.dev> <398799.patch.aa31eb2b610e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] citrix-workspace: 24.11.0.85 -> 25.03.0.66
+Date: Wed, 16 Apr 2025 16:16:10 +0000
+Message-ID: <398631.c2810077772@nixpkgs.nixlore.dev>
+In-Reply-To: <398631@nixpkgs.nixlore.dev>
+References: <398631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398799#discussion_r2047281306
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398631#issuecomment-2810077772
+X-GitHub-Login: jstncnnr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-ament-build/package.nix b/pkgs/by-name/ca/cargo-ament-build/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  '';
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "This cargo plugin is a wrapper around cargo build which installs build artifacts in a layout expected by ament and ROS 2 tools.";
-
-from the Cargo.toml
-```suggestion
-    description = "Cargo plugin for use with colcon workspaces";
-```
+Thanks, typo squashed

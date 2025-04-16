@@ -1,45 +1,77 @@
-From: "einetuer" <einetuer@users.noreply.github.com>
+From: "0x5a4" <1444@wienstroer.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gh-classroom: init at 0.1.14
-Date: Wed, 16 Apr 2025 12:50:59 +0000
-Message-ID: <399196@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gh-classroom: init at 0.1.14
+Date: Wed, 16 Apr 2025 12:51:00 +0000
+Message-ID: <399196.patch.1aa67c9db1d0@nixpkgs.nixlore.dev>
+In-Reply-To: <399196@nixpkgs.nixlore.dev>
+References: <399196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399196/commits/1aa67c9db1d01fc35a262342d742652e5439024d
 X-GitHub-Login: einetuer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gh/gh-classroom/package.nix | 52 ++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/gh/gh-classroom/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399196
-base-commit: 9d0f5a5c2fb35132d1665a1fe35b9e593b09a746
+diff --git a/pkgs/by-name/gh/gh-classroom/package.nix b/pkgs/by-name/gh/gh-classroom/package.nix
+new file mode 100644
+index 000000000000..910e31d7f12f
+--- /dev/null
++++ b/pkgs/by-name/gh/gh-classroom/package.nix
+@@ -0,0 +1,52 @@
++{
++  lib,
++  stdenv,
++  buildPackages,
++  fetchFromGitHub,
++  buildGoModule,
++  nix-update-script,
++  installShellFiles,
++}:
++buildGoModule (finalAttrs: {
++  pname = "gh-classroom";
++  version = "0.1.14";
++
++  src = fetchFromGitHub {
++    owner = "github";
++    repo = "gh-classroom";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-h9j8B/MGZ4JJOJRj41IIQ9trQJZ4oqvT6ee9lc0P4oo=";
++  };
++
++  vendorHash = "sha256-UFV3KiRnefrdOwRsHQeo8mx8Z+sI1Rk5yu3jdZxUHxo=";
++
++  ldflags = [
++    "-s"
++    "-w"
++    "-X main.Version=${finalAttrs.version}"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
++    let
++      emulator = stdenv.hostPlatform.emulator buildPackages;
++    in
++    ''
++      installShellCompletion --cmd gh-classroom \
++        --bash <(${emulator} $out/bin/gh-classroom --bash-completion) \
++        --fish <(${emulator} $out/bin/gh-classroom --fish-completion) \
++        --zsh <(${emulator} $out/bin/gh-classroom --zsh-completion)
++    ''
++  );
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/github/gh-classroom";
++    description = "Extension for the GitHub CLI, that enhances it for educators using GitHub classroom";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ _0x5a4 ];
++    mainProgram = "gh-classroom";
++  };
++})

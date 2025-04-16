@@ -1,51 +1,41 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] geocode-glib: drop, geocode-glib_2: refactor
-Date: Wed, 16 Apr 2025 07:18:39 +0000
-Message-ID: <399091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tuner: remove unused dependencies
+Date: Wed, 16 Apr 2025 07:18:40 +0000
+Message-ID: <399091.patch.ecada6f9eaa7@nixpkgs.nixlore.dev>
+In-Reply-To: <399091@nixpkgs.nixlore.dev>
+References: <399091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399091/commits/ecada6f9eaa73d4e6203acf5e716a0ec4eecd3ef
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libsoup_3 support was added upstream in release 3.26.3 and and stabilized in 3.26.4, see upstream commit aab9d79aff2424ad5ee74a86c8b51166cb6dc4dd.
-
-The only dependent in nixpkgs already uses libsoup_3, see https://github.com/NixOS/nixpkgs/pull/388415.
-
-`geocode-glib` in tuner was unused and can be dropped.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+geoclue and geocode were removed upstream in https://github.com/louis77/tuner/commit/04b6e1a5dc8a141bc6b863b641ae8f92c0f46681
 ---
+ pkgs/by-name/tu/tuner/package.nix | 4 ----
+ 1 file changed, 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399091
-base-commit: caea1cba7d888e70ffc85b041a5aef36febc50e4
+diff --git a/pkgs/by-name/tu/tuner/package.nix b/pkgs/by-name/tu/tuner/package.nix
+index ce4dc34a82e2..5c3be6074447 100644
+--- a/pkgs/by-name/tu/tuner/package.nix
++++ b/pkgs/by-name/tu/tuner/package.nix
+@@ -12,8 +12,6 @@
+   desktop-file-utils,
+   libsoup_3,
+   json-glib,
+-  geoclue2,
+-  geocode-glib,
+   libgee,
+   gtk3,
+   pantheon,
+@@ -45,8 +43,6 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libsoup_3
+     json-glib
+-    geoclue2
+-    geocode-glib
+     libgee
+     glib
+     gtk3

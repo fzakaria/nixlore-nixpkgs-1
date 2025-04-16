@@ -1,45 +1,126 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains-toolbox: 2.5.4.38621 -> 2.6.1.40902
-Date: Wed, 16 Apr 2025 15:55:03 +0000
-Message-ID: <399253@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains-toolbox: 2.5.4.38621 -> 2.6.1.40902
+Date: Wed, 16 Apr 2025 15:55:04 +0000
+Message-ID: <399253.patch.93d2a0e824ce@nixpkgs.nixlore.dev>
+In-Reply-To: <399253@nixpkgs.nixlore.dev>
+References: <399253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399253
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399253/commits/93d2a0e824ce196b622cabf9c437c9de27d7ac18
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/je/jetbrains-toolbox/package.nix | 62 +++++++++----------
+ 1 file changed, 31 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399253
-base-commit: b8c6cc2cd54f6f7fe5d58c50b7bd7ecfcabc4333
+diff --git a/pkgs/by-name/je/jetbrains-toolbox/package.nix b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+index 618b19bf11cc..d52400feecd1 100644
+--- a/pkgs/by-name/je/jetbrains-toolbox/package.nix
++++ b/pkgs/by-name/je/jetbrains-toolbox/package.nix
+@@ -11,9 +11,9 @@
+ 
+ let
+   pname = "jetbrains-toolbox";
+-  version = "2.5.4.38621";
++  version = "2.6.1.40902";
+ 
+-  passthru.updateScript = ./update.sh;
++  updateScript = ./update.sh;
+ 
+   meta = {
+     description = "Jetbrains Toolbox";
+@@ -34,30 +34,26 @@ let
+     attrs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+ 
+   linux = appimageTools.wrapAppImage rec {
+-    inherit
+-      pname
+-      version
+-      passthru
+-      meta
+-      ;
++    inherit pname version meta;
++
++    source =
++      let
++        arch = selectSystem {
++          x86_64-linux = "";
++          aarch64-linux = "-arm64";
++        };
++      in
++      fetchzip {
++        url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}${arch}.tar.gz";
++        hash = selectSystem {
++          x86_64-linux = "sha256-P4kv6ca6mGtl334HKNkdo9Iib/Cgu3ROrbQKlQqxUj4=";
++          aarch64-linux = "sha256-mG8GAVPi2I0A13rKhXoXxiRIHK1QOWPv4gZxfm0+DKs=";
++        };
++      };
+ 
+     src = appimageTools.extractType2 {
+       inherit pname version;
+-      src =
+-        let
+-          arch = selectSystem {
+-            x86_64-linux = "";
+-            aarch64-linux = "-arm64";
+-          };
+-        in
+-        fetchzip {
+-          url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${version}${arch}.tar.gz";
+-          hash = selectSystem {
+-            x86_64-linux = "sha256-rq0Hn9g+/u9C8vbEVH2mv62c1dvxr+t9tBhf26swQgI=";
+-            aarch64-linux = "sha256-52wFejaKBSg/eeJu3NDGl1AdZLsJdi/838YeROD4Loc=";
+-          };
+-        }
+-        + "/jetbrains-toolbox";
++      src = source + "/jetbrains-toolbox";
+       postExtract = ''
+         patchelf --add-rpath ${lib.makeLibraryPath [ icu ]} $out/jetbrains-toolbox
+       '';
+@@ -71,15 +67,15 @@ let
+       wrapProgram $out/bin/jetbrains-toolbox \
+         --append-flags "--update-failed"
+     '';
++
++    passthru = {
++      src = source;
++      inherit updateScript;
++    };
+   };
+ 
+   darwin = stdenv.mkDerivation (finalAttrs: {
+-    inherit
+-      pname
+-      version
+-      passthru
+-      meta
+-      ;
++    inherit pname version meta;
+ 
+     src =
+       let
+@@ -91,8 +87,8 @@ let
+       fetchurl {
+         url = "https://download.jetbrains.com/toolbox/jetbrains-toolbox-${finalAttrs.version}${arch}.dmg";
+         hash = selectSystem {
+-          x86_64-darwin = "sha256-y0zXQEqY5lj/e440dRtyBfaw8CwqqgzO3Ujreb37Z/I=";
+-          aarch64-darwin = "sha256-9Bj5puG9NUHO53oXBRlB5DvX9jGTmrkDgjV2QPH9qg0=";
++          x86_64-darwin = "sha256-Dw1CqthgvKIlHrcQIoOpYbAG5c6uvq/UgzaO4n25YJY=";
++          aarch64-darwin = "sha256-b/z8Pq8h6n34junSMyxRS3Y/TQ3tu05Bh77xlvMvEtI=";
+         };
+       };
+ 
+@@ -109,6 +105,10 @@ let
+ 
+       runHook postInstall
+     '';
++
++    passthru = {
++      inherit updateScript;
++    };
+   });
+ in
+ if stdenv.hostPlatform.isDarwin then darwin else linux

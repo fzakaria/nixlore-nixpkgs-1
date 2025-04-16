@@ -1,22 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimb: explicit build against libsoup_3
-Date: Wed, 16 Apr 2025 13:10:25 +0000
-Message-ID: <399156.rc2046900790@nixpkgs.nixlore.dev>
-In-Reply-To: <399156.rc2046684276@nixpkgs.nixlore.dev>
-References: <399156@nixpkgs.nixlore.dev> <399156.rc2046684276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] yelp: CVE-2025-3155
+Date: Wed, 16 Apr 2025 13:18:05 +0000
+Message-ID: <399204.c2809565914@nixpkgs.nixlore.dev>
+In-Reply-To: <399204@nixpkgs.nixlore.dev>
+References: <399204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399156#discussion_r2046900790
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399204#issuecomment-2809565914
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vi/vimb-unwrapped/package.nix b/pkgs/by-name/vi/vimb-unwrapped/package.nix
-> @@ -3,7 +3,6 @@
->    stdenv,
->    fetchFromGitHub,
->    pkg-config,
-> -  libsoup_2_4,
-
-libsoup is propagated by webkitgtk so from the point of vimb, `libsoup_3` was present.
+@jtojnar

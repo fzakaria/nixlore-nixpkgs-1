@@ -1,22 +1,27 @@
-From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/headplane: init module, 0.6.1
-Date: Wed, 16 Apr 2025 15:27:47 +0000
-Message-ID: <398667.rc2047189492@nixpkgs.nixlore.dev>
-In-Reply-To: <398667@nixpkgs.nixlore.dev>
-References: <398667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
+Date: Wed, 16 Apr 2025 15:28:12 +0000
+Message-ID: <398813.rc2047190212@nixpkgs.nixlore.dev>
+In-Reply-To: <398813@nixpkgs.nixlore.dev>
+References: <398813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#discussion_r2047189492
-X-GitHub-Login: Pamplemousse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#discussion_r2047190212
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -3819,6 +3819,8 @@ with pkgs;
->      buildGoModule = buildGo123Module;
->    };
->  
-> +  hiera-eyaml = callPackage ../tools/system/hiera-eyaml { };
+> diff --git a/pkgs/applications/networking/geph5/default.nix b/pkgs/applications/networking/geph5/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +    wayland
+> +  ];
+> +
+> +  cargoBuildFlags = [
+> +    "--package"
+> +    "geph5-client"
+> +  ];
+> +  doCheck = false;
 
-Not sure if it's GitHub confused with the diff, or if this has been added by mistake.
+would should add a comment explaining why the checks are disabled

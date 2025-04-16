@@ -1,17 +1,27 @@
-From: "GGG-KILLER" <GGG-KILLER@users.noreply.github.com>
+From: "DataHearth" <DataHearth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] dotnet: implement autoPatchcilHook
-Date: Wed, 16 Apr 2025 12:27:22 +0000
-Message-ID: <373107.c2809426374@nixpkgs.nixlore.dev>
-In-Reply-To: <373107@nixpkgs.nixlore.dev>
-References: <373107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beatprints: init at 1.1.4
+Date: Wed, 16 Apr 2025 17:51:13 +0000
+Message-ID: <373546.c2810292540@nixpkgs.nixlore.dev>
+In-Reply-To: <373546@nixpkgs.nixlore.dev>
+References: <373546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#issuecomment-2809426374
-X-GitHub-Login: GGG-KILLER
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373546#issuecomment-2810292540
+X-GitHub-Login: DataHearth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I thought I'd attempt to backport this automatically, but I guess there's a conflict.  I'll leave it up to you if you think it's worth it.
+## `nixpkgs-review` result
 
-I'll open the backport PR soon, a few of my plans on changing how `nugetDeps` and `fetch-deps` work (including getting rid of `overrides.nix` and switch nuget packages to running `autoPatchcil` after fetching instead) hinge on this, so without it, those also cannot be backported and will probably prevent all affected packages from being backported as well.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373546`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- beatprints
+- beatprints.dist

@@ -1,115 +1,157 @@
 From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] odin: clean up apple_sdk stubs
-Date: Wed, 16 Apr 2025 02:01:49 +0000
-Message-ID: <399040.patch.84b5f48c2b66@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] bullet{,roboschool}: clean up apple_sdk stubs
+Date: Wed, 16 Apr 2025 02:01:50 +0000
+Message-ID: <399040.patch.a5cd73e594e6@nixpkgs.nixlore.dev>
 In-Reply-To: <399040@nixpkgs.nixlore.dev>
 References: <399040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040/commits/84b5f48c2b66d2a0f8219d5286917e56d360ff26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040/commits/a5cd73e594e634cb09819048cf826852c2df02ef
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, patched out all impure paths in the linker.cpp file for darwin.
-
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
- .../od/odin/darwin-remove-impure-links.patch  | 23 +++++++++++++++++++
- pkgs/by-name/od/odin/package.nix              | 21 +++--------------
- pkgs/top-level/all-packages.nix               |  2 --
- 3 files changed, 26 insertions(+), 20 deletions(-)
- create mode 100644 pkgs/by-name/od/odin/darwin-remove-impure-links.patch
+ pkgs/development/libraries/bullet/default.nix | 35 +++++--------------
+ .../libraries/bullet/roboschool-fork.nix      | 27 +++-----------
+ pkgs/top-level/all-packages.nix               |  8 ++---
+ 3 files changed, 16 insertions(+), 54 deletions(-)
 
-diff --git a/pkgs/by-name/od/odin/darwin-remove-impure-links.patch b/pkgs/by-name/od/odin/darwin-remove-impure-links.patch
-new file mode 100644
-index 000000000000..eb7fa04c415a
---- /dev/null
-+++ b/pkgs/by-name/od/odin/darwin-remove-impure-links.patch
-@@ -0,0 +1,23 @@
-+diff --git a/src/linker.cpp b/src/linker.cpp
-+index ec165ef7d..91a28b8fc 100644
-+--- a/src/linker.cpp
-++++ b/src/linker.cpp
-+@@ -769,18 +769,6 @@ try_cross_linking:;
-+ 			gbString platform_lib_str = gb_string_make(heap_allocator(), "");
-+ 			defer (gb_string_free(platform_lib_str));
-+ 			if (build_context.metrics.os == TargetOs_darwin) {
-+-				platform_lib_str = gb_string_appendc(platform_lib_str, "-Wl,-syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -L/usr/local/lib ");
-+-
-+-				// Homebrew's default library path, checking if it exists to avoid linking warnings.
-+-				if (gb_file_exists("/opt/homebrew/lib")) {
-+-					platform_lib_str = gb_string_appendc(platform_lib_str, "-L/opt/homebrew/lib ");
-+-				}
-+-
-+-				// MacPort's default library path, checking if it exists to avoid linking warnings.
-+-				if (gb_file_exists("/opt/local/lib")) {
-+-					platform_lib_str = gb_string_appendc(platform_lib_str, "-L/opt/local/lib ");
-+-				}
-+-
-+ 				// Only specify this flag if the user has given a minimum version to target.
-+ 				// This will cause warnings to show up for mismatched libraries.
-+ 				if (build_context.minimum_os_version_string_given) {
-diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
-index 8b8ce9205098..c30f50c52bda 100644
---- a/pkgs/by-name/od/odin/package.nix
-+++ b/pkgs/by-name/od/odin/package.nix
-@@ -1,12 +1,9 @@
- {
-   fetchFromGitHub,
-   lib,
--  libiconv,
-   llvmPackages,
--  MacOSX-SDK,
-   makeBinaryWrapper,
-   nix-update-script,
--  Security,
-   which,
+diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
+index 63be83763eb2..59a03c86bba0 100644
+--- a/pkgs/development/libraries/bullet/default.nix
++++ b/pkgs/development/libraries/bullet/default.nix
+@@ -6,8 +6,6 @@
+   libGLU,
+   libGL,
+   libglut,
+-  Cocoa,
+-  OpenGL,
  }:
  
-@@ -24,16 +21,9 @@ stdenv.mkDerivation {
-     hash = "sha256-GXea4+OIFyAhTqmDh2q+ewTUqI92ikOsa2s83UH2r58=";
+ stdenv.mkDerivation rec {
+@@ -22,26 +20,16 @@ stdenv.mkDerivation rec {
    };
  
--  postPatch =
--    lib.optionalString stdenv.hostPlatform.isDarwin ''
--      substituteInPlace src/linker.cpp \
--          --replace-fail '/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk' ${MacOSX-SDK}
--    ''
--    + ''
--      substituteInPlace build_odin.sh \
--          --replace-fail '-framework System' '-lSystem'
--      patchShebangs build_odin.sh
--    '';
-+  patches = [
-+    ./darwin-remove-impure-links.patch
+   nativeBuildInputs = [ cmake ];
+-  buildInputs =
+-    lib.optionals stdenv.hostPlatform.isLinux [
+-      libGLU
+-      libGL
+-      libglut
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      Cocoa
+-      OpenGL
+-    ];
++  buildInputs = [
++    libGLU
++    libGL
++    libglut
 +  ];
  
-   LLVM_CONFIG = "${llvmPackages.llvm.dev}/bin/llvm-config";
+-  postPatch =
+-    ''
+-      substituteInPlace examples/ThirdPartyLibs/Gwen/CMakeLists.txt \
+-        --replace "-DGLEW_STATIC" "-DGLEW_STATIC -Wno-narrowing"
+-    ''
+-    + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-      sed -i 's/FIND_PACKAGE(OpenGL)//' CMakeLists.txt
+-      sed -i 's/FIND_LIBRARY(COCOA_LIBRARY Cocoa)//' CMakeLists.txt
+-    '';
++  postPatch = ''
++    substituteInPlace examples/ThirdPartyLibs/Gwen/CMakeLists.txt \
++      --replace "-DGLEW_STATIC" "-DGLEW_STATIC -Wno-narrowing"
++  '';
  
-@@ -46,11 +36,6 @@ stdenv.mkDerivation {
-     which
-   ];
+   cmakeFlags =
+     [
+@@ -50,11 +38,6 @@ stdenv.mkDerivation rec {
+       "-DINSTALL_EXTRA_LIBS=ON"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      "-DOPENGL_FOUND=true"
+-      "-DOPENGL_LIBRARIES=${OpenGL}/Library/Frameworks/OpenGL.framework"
+-      "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks/OpenGL.framework"
+-      "-DOPENGL_gl_LIBRARY=${OpenGL}/Library/Frameworks/OpenGL.framework"
+-      "-DCOCOA_LIBRARY=${Cocoa}/Library/Frameworks/Cocoa.framework"
+       "-DBUILD_BULLET2_DEMOS=OFF"
+       "-DBUILD_UNIT_TESTS=OFF"
+       "-DBUILD_BULLET_ROBOTICS_GUI_EXTRA=OFF"
+diff --git a/pkgs/development/libraries/bullet/roboschool-fork.nix b/pkgs/development/libraries/bullet/roboschool-fork.nix
+index 94ce4a3f865d..53b296aa82f0 100644
+--- a/pkgs/development/libraries/bullet/roboschool-fork.nix
++++ b/pkgs/development/libraries/bullet/roboschool-fork.nix
+@@ -6,8 +6,6 @@
+   libGLU,
+   libGL,
+   libglut,
+-  Cocoa,
+-  OpenGL,
+ }:
  
--  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
--    libiconv
--    Security
--  ];
+ stdenv.mkDerivation {
+@@ -26,24 +24,14 @@ stdenv.mkDerivation {
+   };
+ 
+   nativeBuildInputs = [ cmake ];
+-  buildInputs =
+-    lib.optionals stdenv.hostPlatform.isLinux [
+-      libGLU
+-      libGL
+-      libglut
+-    ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      Cocoa
+-      OpenGL
+-    ];
++  buildInputs = [
++    libGLU
++    libGL
++    libglut
++  ];
+ 
+   patches = [ ./gwen-narrowing.patch ];
+ 
+-  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    sed -i 's/FIND_PACKAGE(OpenGL)//' CMakeLists.txt
+-    sed -i 's/FIND_LIBRARY(COCOA_LIBRARY Cocoa)//' CMakeLists.txt
+-  '';
 -
-   installPhase = ''
-     runHook preInstall
- 
+   cmakeFlags =
+     [
+       "-DBUILD_SHARED_LIBS=ON"
+@@ -51,11 +39,6 @@ stdenv.mkDerivation {
+       "-DINSTALL_EXTRA_LIBS=ON"
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      "-DOPENGL_FOUND=true"
+-      "-DOPENGL_LIBRARIES=${OpenGL}/Library/Frameworks/OpenGL.framework"
+-      "-DOPENGL_INCLUDE_DIR=${OpenGL}/Library/Frameworks/OpenGL.framework"
+-      "-DOPENGL_gl_LIBRARY=${OpenGL}/Library/Frameworks/OpenGL.framework"
+-      "-DCOCOA_LIBRARY=${Cocoa}/Library/Frameworks/Cocoa.framework"
+       "-DBUILD_BULLET2_DEMOS=OFF"
+       "-DBUILD_UNIT_TESTS=OFF"
+     ];
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c53dce2692c3..e26433b4fc85 100644
+index e26433b4fc85..fc8a6395f059 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -13109,8 +13109,6 @@ with pkgs;
-   };
+@@ -19295,13 +19295,9 @@ with pkgs;
  
-   odin = callPackage ../by-name/od/odin/package.nix {
--    inherit (pkgs.darwin.apple_sdk_11_0) MacOSX-SDK;
--    inherit (pkgs.darwin.apple_sdk_11_0.frameworks) Security;
-     llvmPackages = llvmPackages_18;
-   };
+   zncModules = recurseIntoAttrs (callPackage ../applications/networking/znc/modules.nix { });
+ 
+-  bullet = callPackage ../development/libraries/bullet {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL;
+-  };
++  bullet = callPackage ../development/libraries/bullet { };
+ 
+-  bullet-roboschool = callPackage ../development/libraries/bullet/roboschool-fork.nix {
+-    inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL;
+-  };
++  bullet-roboschool = callPackage ../development/libraries/bullet/roboschool-fork.nix { };
+ 
+   dart = callPackage ../development/compilers/dart { };
  

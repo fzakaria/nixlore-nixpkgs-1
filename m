@@ -1,29 +1,20 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usque: init at 1.4.1
-Date: Wed, 16 Apr 2025 05:34:08 +0000
-Message-ID: <399064.rc2046105591@nixpkgs.nixlore.dev>
-In-Reply-To: <399064.patch.80b321b88f9a@nixpkgs.nixlore.dev>
-References: <399064@nixpkgs.nixlore.dev> <399064.patch.80b321b88f9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] microsoft-edge: 134.0.3124.95 -> 135.0.3179.54
+Date: Wed, 16 Apr 2025 05:34:54 +0000
+Message-ID: <399073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399064#discussion_r2046105591
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399073
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/us/usque/package.nix b/pkgs/by-name/us/usque/package.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +    mainProgram = "usque";
-> +    maintainers = with lib.maintainers; [ xddxdd ];
-> +    description = "Open-source reimplementation of the Cloudflare WARP client's MASQUE protocol";
-> +    homepage = "https://github.com/Diniboy1123/usque";
-> +    license = lib.licenses.mit;
-> +    changelog = "https://github.com/Diniboy1123/usque/releases/tag/v${version}";
-> +  };
-> +}
+Bot-based backport to `release-24.11`, triggered by a label in #397385.
 
-```suggestion
-})
-```
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399073
+base-commit: 0957642700bd6b089770f2a83efaecde7881d89b

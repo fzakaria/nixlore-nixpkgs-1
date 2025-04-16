@@ -1,15 +1,19 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] polarity: latest-unstable-2025-04-06 -> latest-unstable-2025-04-14
-Date: Wed, 16 Apr 2025 15:07:20 +0000
-Message-ID: <399238.c2809891428@nixpkgs.nixlore.dev>
-In-Reply-To: <399238@nixpkgs.nixlore.dev>
-References: <399238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.memcached: migrate to runTest
+Date: Wed, 16 Apr 2025 15:07:54 +0000
+Message-ID: <399173.r2772895986@nixpkgs.nixlore.dev>
+In-Reply-To: <399173@nixpkgs.nixlore.dev>
+References: <399173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399238#issuecomment-2809891428
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399173#pullrequestreview-2772895986
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Thanks!
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

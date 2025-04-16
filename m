@@ -1,15 +1,27 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse-backup: 2.6.13 -> 2.6.15
-Date: Wed, 16 Apr 2025 01:23:16 +0000
-Message-ID: <398754.c2807939757@nixpkgs.nixlore.dev>
-In-Reply-To: <398754@nixpkgs.nixlore.dev>
-References: <398754@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
+Date: Wed, 16 Apr 2025 01:38:30 +0000
+Message-ID: <398994.rc2045838091@nixpkgs.nixlore.dev>
+In-Reply-To: <398994.patch.ded0f802e1bd@nixpkgs.nixlore.dev>
+References: <398994@nixpkgs.nixlore.dev> <398994.patch.ded0f802e1bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398754#issuecomment-2807939757
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#discussion_r2045838091
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+> diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+> @@ -40,13 +40,13 @@ python.pkgs.buildPythonApplication rec {
+> [...]
+> -  patches = [
+> -    # FIXME This shouldn't be necessary and probably has to do with some dependency mismatch.
+> -    ./cache.lock.patch
+> -  ];
+> +  # patches = [
+> +  #   # FIXME This shouldn't be necessary and probably has to do with some dependency mismatch.
+> +  #   ./cache.lock.patch
+> +  # ];
+
+TODO

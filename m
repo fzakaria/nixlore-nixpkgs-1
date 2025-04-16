@@ -1,15 +1,26 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gofumpt: use finalAttrs, versionCheckHook
-Date: Wed, 16 Apr 2025 19:18:51 +0000
-Message-ID: <397908.merged.1744831131@nixpkgs.nixlore.dev>
-In-Reply-To: <397908@nixpkgs.nixlore.dev>
-References: <397908@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fyne: 2.5.5 -> 2.6.0
+Date: Wed, 16 Apr 2025 19:51:20 +0000
+Message-ID: <397799.c2810605612@nixpkgs.nixlore.dev>
+In-Reply-To: <397799@nixpkgs.nixlore.dev>
+References: <397799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397908
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397799#issuecomment-2810605612
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f7beabd9369500a280443fe6e09fe997fc415859.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397799`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fyne

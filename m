@@ -1,44 +1,49 @@
 From: "emaryn" <197520219+emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/13] aws-c-cal: 0.8.0 -> 0.9.0
-Date: Wed, 16 Apr 2025 00:19:37 +0000
-Message-ID: <399024.patch.eac8b0bb2f76@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/13] aws-c-io: 0.15.3 -> 0.18.1
+Date: Wed, 16 Apr 2025 00:19:38 +0000
+Message-ID: <399024.patch.7a040e9fca9e@nixpkgs.nixlore.dev>
 In-Reply-To: <399024@nixpkgs.nixlore.dev>
 References: <399024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399024/commits/eac8b0bb2f76b73e1862deebf75d13fcc9baf3f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399024/commits/7a040e9fca9edb9b122c5e12aca31b86e29d28fb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/aws-c-cal/package.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ pkgs/by-name/aw/aws-c-io/package.nix | 24 +++++++++++-------------
+ 1 file changed, 11 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-c-cal/package.nix b/pkgs/by-name/aw/aws-c-cal/package.nix
-index eceed9985693..fb479839c8bd 100644
---- a/pkgs/by-name/aw/aws-c-cal/package.nix
-+++ b/pkgs/by-name/aw/aws-c-cal/package.nix
-@@ -11,13 +11,13 @@
- stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-c-cal";
+diff --git a/pkgs/by-name/aw/aws-c-io/package.nix b/pkgs/by-name/aw/aws-c-io/package.nix
+index ddf698b7bb54..07575562bc5b 100644
+--- a/pkgs/by-name/aw/aws-c-io/package.nix
++++ b/pkgs/by-name/aw/aws-c-io/package.nix
+@@ -9,16 +9,16 @@
+   s2n-tls,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "aws-c-io";
    # nixpkgs-update: no auto update
--  version = "0.8.0";
-+  version = "0.9.0";
+-  version = "0.15.3";
++  version = "0.18.1";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-cal";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-dYFUYdMQMT8CZFMrCrhQ8JPEhA4CVf+f7VLFt3JNmn8=";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-/pG/+MHAu/TYTtY/RQrr1U1ev2FZ1p/O8kIRUDDOcvQ=";
++    repo = "aws-c-io";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-5it5z759jCODr2JgHg9b8+ILPA0cJYkiuQY6jC5bSxo=";
++    hash = "sha256-Nw/rQHEoIMrpM08CB6810qnDDrkGARDne3h3AMkzr70=";
    };
  
-   patches = [
-@@ -32,19 +32,17 @@ stdenv.mkDerivation (finalAttrs: {
-     openssl
+   nativeBuildInputs = [ cmake ];
+@@ -29,19 +29,17 @@ stdenv.mkDerivation rec {
+     s2n-tls
    ];
  
 -  cmakeFlags = [
@@ -52,8 +57,8 @@ index eceed9985693..fb479839c8bd 100644
  
 -  meta = with lib; {
 +  meta = {
-     description = "AWS Crypto Abstraction Layer";
-     homepage = "https://github.com/awslabs/aws-c-cal";
+     description = "AWS SDK for C module for IO and TLS";
+     homepage = "https://github.com/awslabs/aws-c-io";
 -    license = licenses.asl20;
 -    platforms = platforms.unix;
 -    maintainers = with maintainers; [ orivej ];
@@ -61,4 +66,5 @@ index eceed9985693..fb479839c8bd 100644
 +    platforms = lib.platforms.unix;
 +    maintainers = with lib.maintainers; [ orivej ];
    };
- })
+-}
++})

@@ -1,29 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openbao-bin: init at 2.2.1
-Date: Wed, 16 Apr 2025 09:44:10 +0000
-Message-ID: <398935.rc2046538069@nixpkgs.nixlore.dev>
-In-Reply-To: <398935.patch.9b4cd908e0d6@nixpkgs.nixlore.dev>
-References: <398935@nixpkgs.nixlore.dev> <398935.patch.9b4cd908e0d6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opendrop: use writableTmpDirAsHomeHook
+Date: Wed, 16 Apr 2025 09:49:21 +0000
+Message-ID: <398901.c2809029897@nixpkgs.nixlore.dev>
+In-Reply-To: <398901@nixpkgs.nixlore.dev>
+References: <398901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398935#discussion_r2046538069
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398901#issuecomment-2809029897
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openbao-bin/package.nix b/pkgs/by-name/op/openbao-bin/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +  );
-> +
-> +  dontConfigure = true;
-> +  dontBuild = true;
-> +
-> +  nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-> +
-> +  # Tarball extracts directly no subdirectory
+## `nixpkgs-review` result
 
-```suggestion
-  # Tarball does not extract to a subdirectory
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398901`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- opendrop
+- opendrop.dist

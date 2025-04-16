@@ -1,22 +1,36 @@
-From: "nolith" <nolith@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudlog: fix QSL images, SSTV scans, and awards JSON files
-Date: Wed, 16 Apr 2025 16:25:20 +0000
-Message-ID: <399257.rc2047297830@nixpkgs.nixlore.dev>
-In-Reply-To: <399257.patch.c79c23b4ab3d@nixpkgs.nixlore.dev>
-References: <399257@nixpkgs.nixlore.dev> <399257.patch.c79c23b4ab3d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igsc: init at 0.9.6
+Date: Wed, 16 Apr 2025 16:25:56 +0000
+Message-ID: <399062.rc2047299295@nixpkgs.nixlore.dev>
+In-Reply-To: <399062.patch.567702bb43bd@nixpkgs.nixlore.dev>
+References: <399062@nixpkgs.nixlore.dev> <399062.patch.567702bb43bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399257#discussion_r2047297830
-X-GitHub-Login: nolith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399062#discussion_r2047299295
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/cloudlog.nix b/nixos/modules/services/web-apps/cloudlog.nix
-> @@ -507,8 +507,11 @@ in
->            "d ${cfg.dataDir}/uploads        0750 ${cfg.user} ${group} - -"
->            "d ${cfg.dataDir}/backup         0750 ${cfg.user} ${group} - -"
->            "d ${cfg.dataDir}/logbook        0750 ${cfg.user} ${group} - -"
-> +          "d ${cfg.dataDir}/assets         0750 ${cfg.user} ${group} - -"
+> diff --git a/pkgs/by-name/ig/igsc/package.nix b/pkgs/by-name/ig/igsc/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "igsc";
+> +  version = "0.9.5";
+> +  src = fetchFromGitHub {
+> +    owner = "intel";
+> +    repo = "igsc";
+> +    tag = "V${version}";
 
-I'm not familiar with `tmpfiles.d`, but I noticed that without this line the system generated only the `assets` folder and not the necessary nested folders on the following lines. With this extra line we have the desired outcome.
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+  pname = "igsc";
+  version = "0.9.5";
+  
+  src = fetchFromGitHub {
+    owner = "intel";
+    repo = "igsc";
+    tag = "V${finalAttrs.version}";
+```

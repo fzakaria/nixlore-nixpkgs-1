@@ -1,27 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrkflw: init at v0.3.0
-Date: Wed, 16 Apr 2025 21:24:11 +0000
-Message-ID: <399316.rc2047782292@nixpkgs.nixlore.dev>
-In-Reply-To: <399316.patch.f65abc7ce47c@nixpkgs.nixlore.dev>
-References: <399316@nixpkgs.nixlore.dev> <399316.patch.f65abc7ce47c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sane-airscan: 0.99.33 -> 0.99.34
+Date: Wed, 16 Apr 2025 21:24:12 +0000
+Message-ID: <399200.merged.1744838652@nixpkgs.nixlore.dev>
+In-Reply-To: <399200@nixpkgs.nixlore.dev>
+References: <399200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399316#discussion_r2047782292
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399200
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/wr/wrkflw/package.nix b/pkgs/by-name/wr/wrkflw/package.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "wrkflw";
-> +  version = "unstable-2024-01-19";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "bahdotsh";
-> +    repo = "wrkflw";
-> +    rev = "main";
-
-you should never use branch, please change this to the most recent commit hash.
+Merged into master as d1c67ad80cdd27caa27a1e7910475f868dcf141b.

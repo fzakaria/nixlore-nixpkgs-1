@@ -1,17 +1,23 @@
-From: "uku3lig" <uku3lig@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plutovg: init at 1.0.0
-Date: Wed, 16 Apr 2025 15:20:40 +0000
-Message-ID: <398966.r2772935224@nixpkgs.nixlore.dev>
-In-Reply-To: <398966@nixpkgs.nixlore.dev>
-References: <398966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] sooperlooper: unbreak, moderinize
+Date: Wed, 16 Apr 2025 15:20:54 +0000
+Message-ID: <398722.rc2047176377@nixpkgs.nixlore.dev>
+In-Reply-To: <398722.rc2046174388@nixpkgs.nixlore.dev>
+References: <398722@nixpkgs.nixlore.dev> <398722.rc2046174388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398966#pullrequestreview-2772935224
-X-GitHub-Login: uku3lig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398722#discussion_r2047176377
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/so/sooperlooper/package.nix b/pkgs/by-name/so/sooperlooper/package.nix
+> @@ -67,9 +67,12 @@ stdenv.mkDerivation rec {
+>      fftw
+>    ];
+>  
+> +  # see https://bugs.gentoo.org/925275
+> +  CPPFLAGS = "-fpermissive";
 
-Reviewed-by: uku3lig <uku3lig@users.noreply.github.com>
+doesn't fix this issue, but it does let me remove the patch

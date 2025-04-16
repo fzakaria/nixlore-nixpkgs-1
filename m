@@ -1,15 +1,50 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.gitlab: fix
-Date: Wed, 16 Apr 2025 09:09:44 +0000
-Message-ID: <398837.c2808914738@nixpkgs.nixlore.dev>
-In-Reply-To: <398837@nixpkgs.nixlore.dev>
-References: <398837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] juce: 8.0.6 -> 8.0.7
+Date: Wed, 16 Apr 2025 09:12:55 +0000
+Message-ID: <398891.c2808923136@nixpkgs.nixlore.dev>
+In-Reply-To: <398891@nixpkgs.nixlore.dev>
+References: <398891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398837#issuecomment-2808914738
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398891#issuecomment-2808923136
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I believe that was dropped intentionally because rebasing past this pull request.  (i.e. your commit would get an empty diff)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398891`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- airwin2rack
+- juce
+- ysfx
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- juce
+- ysfx
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- juce
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- juce

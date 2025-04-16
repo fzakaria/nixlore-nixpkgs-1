@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferrishot: init at 0.1.0
-Date: Wed, 16 Apr 2025 07:40:44 +0000
-Message-ID: <399006.c2808685093@nixpkgs.nixlore.dev>
-In-Reply-To: <399006@nixpkgs.nixlore.dev>
-References: <399006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.aioftp: 0.24.1 -> 0.25.1
+Date: Wed, 16 Apr 2025 07:43:11 +0000
+Message-ID: <398772.merged.1744789391@nixpkgs.nixlore.dev>
+In-Reply-To: <398772@nixpkgs.nixlore.dev>
+References: <398772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399006#issuecomment-2808685093
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398772
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nik-rev have you already built `ferrishot` on darwin through nix? Are you familiar with the error I mentioned above?
+Merged into master as 66eb933b36953dd9656f4df7cb680731cf6f234c.

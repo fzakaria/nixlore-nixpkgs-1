@@ -1,27 +1,28 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beatprints: init at 1.1.4
-Date: Tue, 15 Apr 2025 18:25:05 +0000
-Message-ID: <373546.rc2045220714@nixpkgs.nixlore.dev>
-In-Reply-To: <373546.rc2045219196@nixpkgs.nixlore.dev>
-References: <373546@nixpkgs.nixlore.dev> <373546.rc2045219196@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] dotnet: implement autoPatchcilHook
+Date: Wed, 16 Apr 2025 12:20:23 +0000
+Message-ID: <373107.c2809409656@nixpkgs.nixlore.dev>
+In-Reply-To: <373107@nixpkgs.nixlore.dev>
+References: <373107@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373546#discussion_r2045220714
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373107#issuecomment-2809409656
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/be/beatprints/package.nix b/pkgs/by-name/be/beatprints/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  };
-> +
-> +  build-system = with python3Packages; [
-> +    poetry-core
-> +  ];
-> +
-> +  pythonRelaxDeps = [
-> +    "Pillow"
+## `nixpkgs-review` result
 
-The [breaking changes in v14](https://github.com/Textualize/rich/releases/tag/v14.0.0) are not relevant to beatprints, I think.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 373107`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 3 packages built:
+
+- autoPatchcilHook (dotnetCorePackages.autoPatchcilHook)
+- nixpkgs-manual
+- patchcil

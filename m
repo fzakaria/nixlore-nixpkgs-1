@@ -1,91 +1,51 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brutespray: 1.8.1 -> 2.3.1
-Date: Wed, 16 Apr 2025 07:17:17 +0000
-Message-ID: <399090.patch.ae1b56080d8a@nixpkgs.nixlore.dev>
-In-Reply-To: <399090@nixpkgs.nixlore.dev>
-References: <399090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] geocode-glib: drop, geocode-glib_2: refactor
+Date: Wed, 16 Apr 2025 07:18:39 +0000
+Message-ID: <399091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399090/commits/ae1b56080d8aaa72a67f995c65f4d46fbc4d4773
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399091
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/br/brutespray/package.nix | 39 +++++++++-----------------
- 1 file changed, 13 insertions(+), 26 deletions(-)
+libsoup_3 support was added upstream in release 3.26.3 and and stabilized in 3.26.4, see upstream commit aab9d79aff2424ad5ee74a86c8b51166cb6dc4dd.
 
-diff --git a/pkgs/by-name/br/brutespray/package.nix b/pkgs/by-name/br/brutespray/package.nix
-index 910deace049e..3e94c0ed5fe7 100644
---- a/pkgs/by-name/br/brutespray/package.nix
-+++ b/pkgs/by-name/br/brutespray/package.nix
-@@ -1,47 +1,34 @@
- {
-   lib,
--  stdenv,
--  python3,
-+  buildGoModule,
-   fetchFromGitHub,
--  makeWrapper,
-+  makeBinaryWrapper,
-   medusa,
- }:
- 
--stdenv.mkDerivation rec {
-+buildGoModule (finalAttrs: {
-   pname = "brutespray";
--  version = "1.8.1";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "x90skysn3k";
-     repo = "brutespray";
--    rev = "brutespray-${version}";
--    sha256 = "sha256-O9HOsj0R6oHI7jjG4FBqbrSAQSVomgeD7tyPDNCNmIo=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-oH7Gun/nKScv2buLwM6faiz9/3sl9l4JzkKbdTnGz0Q=";
-   };
- 
--  postPatch = ''
--    substituteInPlace brutespray.py \
--      --replace "/usr/share/brutespray" "$out/share/brutespray"
--  '';
-+  vendorHash = "sha256-TBLjCXb1W5FHBrzxBI0/3NMuM9eCizLiz489jyZsEso=";
- 
--  dontBuild = true;
--  nativeBuildInputs = [
--    python3.pkgs.wrapPython
--    makeWrapper
--  ];
--  buildInputs = [ python3 ];
-+  nativeBuildInputs = [ makeBinaryWrapper ];
- 
--  installPhase = ''
--    install -Dm0755 brutespray.py $out/bin/brutespray
--    patchShebangs $out/bin
--    patchPythonScript $out/bin/brutespray
-+  postInstall = ''
-     wrapProgram $out/bin/brutespray \
-       --prefix PATH : ${lib.makeBinPath [ medusa ]}
--
-     mkdir -p $out/share/brutespray
--    cp -r wordlist/ $out/share/brutespray/wordlist
-+    cp -r wordlist $out/share/brutespray/wordlist
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/x90skysn3k/brutespray";
-     description = "Tool to do brute-forcing from Nmap output";
-     mainProgram = "brutespray";
-@@ -49,7 +36,7 @@ stdenv.mkDerivation rec {
-       This tool automatically attempts default credentials on found services
-       directly from Nmap output.
-     '';
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     maintainers = [ ];
-   };
--}
-+})
+The only dependent in nixpkgs already uses libsoup_3, see https://github.com/NixOS/nixpkgs/pull/388415.
+
+`geocode-glib` in tuner was unused and can be dropped.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399091
+base-commit: caea1cba7d888e70ffc85b041a5aef36febc50e4

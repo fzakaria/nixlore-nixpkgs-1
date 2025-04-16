@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cryptomator: 1.15.2 -> 1.15.3
-Date: Wed, 16 Apr 2025 17:59:02 +0000
-Message-ID: <399207.c2810313743@nixpkgs.nixlore.dev>
-In-Reply-To: <399207@nixpkgs.nixlore.dev>
-References: <399207@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langgraph-cli: 0.1.89 -> 0.2.3
+Date: Wed, 16 Apr 2025 18:06:09 +0000
+Message-ID: <399270.r2773407359@nixpkgs.nixlore.dev>
+In-Reply-To: <399270@nixpkgs.nixlore.dev>
+References: <399270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399207#issuecomment-2810313743
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399270#pullrequestreview-2773407359
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>

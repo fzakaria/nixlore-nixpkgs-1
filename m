@@ -1,46 +1,47 @@
-From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] python3Packages.jaxlib: clean up apple_sdk stubs
-Date: Wed, 16 Apr 2025 02:01:54 +0000
-Message-ID: <399040.patch.d1ee8a7901ed@nixpkgs.nixlore.dev>
-In-Reply-To: <399040@nixpkgs.nixlore.dev>
-References: <399040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yaziPlugins.piper: init at 25.4.8-unstable-2025-04-13
+Date: Wed, 16 Apr 2025 02:09:39 +0000
+Message-ID: <399023.c2808019301@nixpkgs.nixlore.dev>
+In-Reply-To: <399023@nixpkgs.nixlore.dev>
+References: <399023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040/commits/d1ee8a7901edf8540aac1c8a6142f0356b6f3b69
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399023#issuecomment-2808019301
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: jaxlib currently points to jaxlib-bin so this code is not utilized
-for regular jaxlib installations.
+## `nixpkgs-review` result
 
-Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399023`
+
 ---
- pkgs/development/python-modules/jaxlib/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+### `x86_64-linux`
 
-diff --git a/pkgs/development/python-modules/jaxlib/default.nix b/pkgs/development/python-modules/jaxlib/default.nix
-index 137d9b39e510..c2c06e7385bc 100644
---- a/pkgs/development/python-modules/jaxlib/default.nix
-+++ b/pkgs/development/python-modules/jaxlib/default.nix
-@@ -15,7 +15,6 @@
-   cython,
-   fetchFromGitHub,
-   git,
--  darwin,
-   jsoncpp,
-   nsync,
-   openssl,
-@@ -409,10 +408,8 @@ let
-       );
- 
-       # Note: we cannot do most of this patching at `patch` phase as the deps
--      # are not available yet. Framework search paths aren't added by bintools
--      # hook. See https://github.com/NixOS/nixpkgs/pull/41914.
-+      # are not available yet.
-       preBuild = lib.optionalString effectiveStdenv.hostPlatform.isDarwin ''
--        export NIX_LDFLAGS+=" -F${darwin.apple_sdk.frameworks.IOKit}/Library/Frameworks"
-         substituteInPlace ../output/external/rules_cc/cc/private/toolchain/osx_cc_wrapper.sh.tpl \
-           --replace "/usr/bin/install_name_tool" "${cctools}/bin/install_name_tool"
-         substituteInPlace ../output/external/rules_cc/cc/private/toolchain/unix_cc_configure.bzl \
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.piper
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.piper
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.piper
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- yaziPlugins.piper

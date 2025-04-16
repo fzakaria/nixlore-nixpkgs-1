@@ -1,30 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-ament-build: init at 0.1.9
-Date: Wed, 16 Apr 2025 15:51:54 +0000
-Message-ID: <398799.rc2047234932@nixpkgs.nixlore.dev>
-In-Reply-To: <398799.patch.aa31eb2b610e@nixpkgs.nixlore.dev>
-References: <398799@nixpkgs.nixlore.dev> <398799.patch.aa31eb2b610e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nomadnet: 0.6.1 -> 0.6.2, rns: 0.9.3 -> 0.9.4
+Date: Wed, 16 Apr 2025 15:57:49 +0000
+Message-ID: <398945.c2810029518@nixpkgs.nixlore.dev>
+In-Reply-To: <398945@nixpkgs.nixlore.dev>
+References: <398945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398799#discussion_r2047234932
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398945#issuecomment-2810029518
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ca/cargo-ament-build/package.nix b/pkgs/by-name/ca/cargo-ament-build/package.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "This cargo plugin is a wrapper around cargo build which installs build artifacts in a layout expected by ament and ROS 2 tools.";
-> +    homepage = "https://github.com/Guelakais/cargo-ament-build/tree/main";
+> Something to note for the maintainers, starting from the next release, the RNS https://github.com/markqvist/Reticulum/discussions/790#discussioncomment-12847897.
 
-this is the wrong homepage
-```suggestion
-    homepage = "https://github.com/ros2-rust/cargo-ament-build/";
-```
+Thanks

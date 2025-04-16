@@ -1,34 +1,34 @@
 From: "eymeric" <eymericdechelette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] hyperhdr: Fix dlopen path for alsa-lib
-Date: Wed, 16 Apr 2025 06:10:38 +0000
-Message-ID: <399079.patch.6b6a730201a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] hyperhdr: add eymeric as maintainer
+Date: Wed, 16 Apr 2025 06:10:39 +0000
+Message-ID: <399079.patch.650017cd9824@nixpkgs.nixlore.dev>
 In-Reply-To: <399079@nixpkgs.nixlore.dev>
 References: <399079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399079/commits/6b6a730201a7b5bc072b9dfb132a38c0296fc6fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399079/commits/650017cd982414f652b380e4e5b9da0d0a2061e6
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hy/hyperhdr/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/by-name/hy/hyperhdr/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/hy/hyperhdr/package.nix b/pkgs/by-name/hy/hyperhdr/package.nix
-index 0a9463febbf0..05c4437839f3 100644
+index 05c4437839f3..f1d593c06ffd 100644
 --- a/pkgs/by-name/hy/hyperhdr/package.nix
 +++ b/pkgs/by-name/hy/hyperhdr/package.nix
-@@ -50,6 +50,11 @@ stdenv.mkDerivation rec {
-     ./unvendor.patch
-   ];
- 
-+  postPatch = ''
-+    substituteInPlace sources/sound-capture/linux/SoundCaptureLinux.cpp \
-+      --replace-fail "libasound.so.2" "${lib.getLib alsa-lib}/lib/libasound.so.2"
-+  '';
-+
-   cmakeFlags = [
-     "-DPLATFORM=linux"
-     (cmakeBool "USE_SYSTEM_FLATBUFFERS_LIBS" true)
+@@ -90,7 +90,10 @@ stdenv.mkDerivation rec {
+     homepage = "https://github.com/awawa-dev/HyperHDR";
+     changelog = "https://github.com/awawa-dev/HyperHDR/blob/${src.rev}/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = with maintainers; [ hexa ];
++    maintainers = with maintainers; [
++      hexa
++      eymeric
++    ];
+     mainProgram = "hyperhdr";
+     platforms = platforms.linux;
+   };

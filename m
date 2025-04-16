@@ -1,8 +1,8 @@
 From: "juliuskreutz" <juliuskreutz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zoho-mail-desktop: init at 1.7.1
-Date: Wed, 16 Apr 2025 16:03:14 +0000
-Message-ID: <364133.closed.1744819394@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 16:14:48 +0000
+Message-ID: <364133.reopened.1744820088@nixpkgs.nixlore.dev>
 In-Reply-To: <364133@nixpkgs.nixlore.dev>
 References: <364133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

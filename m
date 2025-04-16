@@ -1,15 +1,24 @@
-From: "flacks" <flacks@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] citrix-workspace: 24.11.0.85 -> 25.03.0.66
-Date: Wed, 16 Apr 2025 16:46:36 +0000
-Message-ID: <398631.c2810151830@nixpkgs.nixlore.dev>
-In-Reply-To: <398631@nixpkgs.nixlore.dev>
-References: <398631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferrishot: init at 0.1.0
+Date: Wed, 16 Apr 2025 16:48:57 +0000
+Message-ID: <399006.rc2047342615@nixpkgs.nixlore.dev>
+In-Reply-To: <399006.patch.806ff157c6e2@nixpkgs.nixlore.dev>
+References: <399006@nixpkgs.nixlore.dev> <399006.patch.806ff157c6e2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398631#issuecomment-2810151830
-X-GitHub-Login: flacks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399006#discussion_r2047342615
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you. I see an error launching on my side, but that may just be my setup. Gonna test a few more things.
+> diff --git a/pkgs/by-name/fe/ferrishot/package.nix b/pkgs/by-name/fe/ferrishot/package.nix
+> @@ -0,0 +1,72 @@
+> +{
+> +  lib,
+> +  stdenv,
+> +  rustPlatform,
+> +  fetchFromGitHub,
+> +  makeWrapper,
+
+makeBinaryWrapper :)

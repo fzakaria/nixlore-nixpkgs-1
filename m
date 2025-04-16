@@ -1,92 +1,51 @@
-From: "oddlama" <oddlama@oddlama.org>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xnviewmp: init at 1.8.8
-Date: Wed, 16 Apr 2025 19:29:10 +0000
-Message-ID: <399297.patch.b3276c62ca31@nixpkgs.nixlore.dev>
-In-Reply-To: <399297@nixpkgs.nixlore.dev>
-References: <399297@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_ejabberd:_25.03_=E2=86=92_25.04?=
+Date: Wed, 16 Apr 2025 19:32:02 +0000
+Message-ID: <399298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399297/commits/b3276c62ca311c9a6107767a79336d6f0fc15ca0
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399298
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/xn/xnviewmp/package.nix | 67 ++++++++++++++++++++++++++++
- 1 file changed, 67 insertions(+)
- create mode 100644 pkgs/by-name/xn/xnviewmp/package.nix
+https://www.process-one.net/blog/ejabberd-25-04/#occupantid includes security fix for occupant-id
 
-diff --git a/pkgs/by-name/xn/xnviewmp/package.nix b/pkgs/by-name/xn/xnviewmp/package.nix
-new file mode 100644
-index 000000000000..d696aa854a81
---- /dev/null
-+++ b/pkgs/by-name/xn/xnviewmp/package.nix
-@@ -0,0 +1,67 @@
-+{
-+  appimageTools,
-+  fetchurl,
-+  runCommand,
-+  lib,
-+  makeDesktopItem,
-+  copyDesktopItems,
-+  imagemagick,
-+}:
-+let
-+  icon =
-+    runCommand "xnviewmp-icon.png"
-+      {
-+        nativeBuildInputs = [ imagemagick ];
-+        src = fetchurl {
-+          url = "https://www.xnview.com/img/app-xnsoft-360.webp";
-+          hash = "sha256-wIzF/WOsPcrYFYC/kGZi6FSJFuErci5EMONjrx1VCdQ=";
-+        };
-+      }
-+      ''
-+        convert $src $out
-+      '';
-+in
-+appimageTools.wrapType2 rec {
-+  pname = "xnviewmp";
-+  version = "1.8.8";
-+
-+  src = fetchurl {
-+    url = "https://download.xnview.com/old_versions/XnView_MP/XnView_MP-${version}.glibc2.17-x86_64.AppImage";
-+    hash = "sha256-zPlb2r+oKNq1iv8dAWE/wbXtKAf3A+XOsSOkciHM6OA=";
-+  };
-+
-+  nativeBuildInputs = [
-+    copyDesktopItems
-+  ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "xnviewmp";
-+      desktopName = "XnView MP";
-+      exec = "xnviewmp %F";
-+      icon = "xnviewmp";
-+      comment = "An efficient multimedia viewer, browser and converter";
-+      categories = [ "Graphics" ];
-+    })
-+  ];
-+
-+  extraPkgs = pkgs: [
-+    pkgs.qt5.qtbase
-+  ];
-+
-+  extraInstallCommands = ''
-+    install -m 444 -D ${icon} $out/share/icons/hicolor/512x512/apps/xnviewmp.png
-+  '';
-+
-+  meta = {
-+    description = "Efficient multimedia viewer, browser and converter";
-+    changelog = "https://www.xnview.com/mantisbt/changelog_page.php";
-+    homepage = "https://www.xnview.com/en/xnviewmp/";
-+    downloadPage = "https://download.xnview.com/old_versions/XnView_MP/";
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    license = lib.licenses.unfree;
-+    mainProgram = "xnviewmp";
-+    maintainers = with lib.maintainers; [ oddlama ];
-+    platforms = lib.platforms.linux;
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+[^1]
+
+[^1]: Please consider [giving up MS GitHub](https://sfconservancy.org/GiveUpGitHub/) or offering a non-proprietary, non-US-corporate-controlled mirror for this free software project. I wish to delete this Microsoft account in the future, but I need more projects like this to support alternative methods to send patches & contribute.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399298
+base-commit: c81648b875f518f19a6a9f065033b52054e8bb87

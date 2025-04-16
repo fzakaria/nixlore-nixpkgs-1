@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] knot-dns: fix darwin build by allowing local networking in the sandbox
-Date: Wed, 16 Apr 2025 15:25:06 +0000
-Message-ID: <399240.c2809940746@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 15:25:42 +0000
+Message-ID: <399240.merged.1744817142@nixpkgs.nixlore.dev>
 In-Reply-To: <399240@nixpkgs.nixlore.dev>
 References: <399240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399240#issuecomment-2809940746
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399240
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Seeing `knot-resolver` broken on master already due to `Reason: tried: '/usr/local/lib/libjemalloc.2.dylib' (no such file), '/usr/lib/libjemalloc.2.dylib' (no such file, not in dyld cache)`
+Merged into master as fe675164bb9272e8dbaffdcea01fd3c914776f01.

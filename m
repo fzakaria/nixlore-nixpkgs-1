@@ -1,15 +1,20 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ungoogled-chromium: 135.0.7049.84-1 -> 135.0.7049.95-1
-Date: Wed, 16 Apr 2025 23:57:57 +0000
-Message-ID: <399336.merged.1744847877@nixpkgs.nixlore.dev>
-In-Reply-To: <399336@nixpkgs.nixlore.dev>
-References: <399336@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] ungoogled-chromium: 135.0.7049.84-1 -> 135.0.7049.95-1
+Date: Wed, 16 Apr 2025 23:58:29 +0000
+Message-ID: <399340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399336
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399340
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c73deb76191a90e92ee415b8c37dce48d87cef7d.
+Bot-based backport to `release-24.11`, triggered by a label in #399336.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399340
+base-commit: f3e2ed0f69f3d944fd585ffcfd5e41ed0b9a992b

@@ -1,50 +1,99 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] treewide: Remove use of apple_sdk framework stub paths
-Date: Wed, 16 Apr 2025 02:01:44 +0000
-Message-ID: <399040@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] python3Packages.pyscard: clean up apple_sdk stubs
+Date: Wed, 16 Apr 2025 02:01:45 +0000
+Message-ID: <399040.patch.d4ef6cf4b970@nixpkgs.nixlore.dev>
+In-Reply-To: <399040@nixpkgs.nixlore.dev>
+References: <399040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040/commits/d4ef6cf4b970ff74a47b0fc08287b59542f28735
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This patch covers all packages that use stub paths in some way in their
-build instructions.
-
-(Except those listed in [this](https://github.com/NixOS/nixpkgs/pull/399040#issuecomment-2814334550) comment.)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
 ---
+ .../python-modules/pyscard/default.nix        | 31 +++++--------------
+ pkgs/top-level/python-packages.nix            |  4 +--
+ 2 files changed, 9 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399040
-base-commit: 060ba4dad706c0177fe4fde2817665ae38ed3485
+diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
+index 8186c89b7b27..859bd2d17b18 100644
+--- a/pkgs/development/python-modules/pyscard/default.nix
++++ b/pkgs/development/python-modules/pyscard/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  PCSC,
+   pcsclite,
+   pkg-config,
+   pytestCheckHook,
+@@ -11,11 +10,6 @@
+   swig,
+ }:
+ 
+-let
+-  # Package does not support configuring the pcsc library.
+-  withApplePCSC = stdenv.hostPlatform.isDarwin;
+-in
+-
+ buildPythonPackage rec {
+   pname = "pyscard";
+   version = "2.2.1";
+@@ -30,9 +24,9 @@ buildPythonPackage rec {
+ 
+   build-system = [ setuptools ];
+ 
+-  nativeBuildInputs = [ swig ] ++ lib.optionals (!withApplePCSC) [ pkg-config ];
++  nativeBuildInputs = [ swig ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ pkg-config ];
+ 
+-  buildInputs = if withApplePCSC then [ PCSC ] else [ pcsclite ];
++  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ pcsclite ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+@@ -41,21 +35,12 @@ buildPythonPackage rec {
+       substituteInPlace pyproject.toml \
+         --replace-fail 'requires = ["setuptools","swig"]' 'requires = ["setuptools"]'
+     ''
+-    + (
+-      if withApplePCSC then
+-        ''
+-          substituteInPlace src/smartcard/scard/winscarddll.c \
+-            --replace-fail "/System/Library/Frameworks/PCSC.framework/PCSC" \
+-                      "${PCSC}/Library/Frameworks/PCSC.framework/PCSC"
+-        ''
+-      else
+-        ''
+-          substituteInPlace setup.py --replace-fail "pkg-config" "$PKG_CONFIG"
+-          substituteInPlace src/smartcard/scard/winscarddll.c \
+-            --replace-fail "libpcsclite.so.1" \
+-                      "${lib.getLib pcsclite}/lib/libpcsclite${stdenv.hostPlatform.extensions.sharedLibrary}"
+-        ''
+-    );
++    + lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
++      substituteInPlace setup.py --replace-fail "pkg-config" "$PKG_CONFIG"
++      substituteInPlace src/smartcard/scard/winscarddll.c \
++        --replace-fail "libpcsclite.so.1" \
++                  "${lib.getLib pcsclite}/lib/libpcsclite${stdenv.hostPlatform.extensions.sharedLibrary}"
++    '';
+ 
+   meta = {
+     description = "Smartcard library for python";
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index dfb5f4b148d4..8249eb40d1f5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13200,9 +13200,7 @@ self: super: with self; {
+ 
+   pyscaffoldext-travis = callPackage ../development/python-modules/pyscaffoldext-travis { };
+ 
+-  pyscard = callPackage ../development/python-modules/pyscard {
+-    inherit (pkgs.darwin.apple_sdk.frameworks) PCSC;
+-  };
++  pyscard = callPackage ../development/python-modules/pyscard { };
+ 
+   pyscf = callPackage ../development/python-modules/pyscf { };
+ 

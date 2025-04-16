@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] brave: 1.77.95 -> 1.77.97
-Date: Wed, 16 Apr 2025 20:40:33 +0000
-Message-ID: <399001.merged.1744836033@nixpkgs.nixlore.dev>
-In-Reply-To: <399001@nixpkgs.nixlore.dev>
-References: <399001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wstunnel: 10.1.10 -> 10.1.11
+Date: Wed, 16 Apr 2025 20:41:27 +0000
+Message-ID: <398986.r2773795732@nixpkgs.nixlore.dev>
+In-Reply-To: <398986@nixpkgs.nixlore.dev>
+References: <398986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399001
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398986#pullrequestreview-2773795732
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as aaf37a7779bf66ac44942caf5f9ef02b5dd556b0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

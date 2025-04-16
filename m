@@ -1,55 +1,67 @@
 From: "Lan Tian" <xuyh0120@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] metee: init at 6.0.1
-Date: Wed, 16 Apr 2025 04:58:30 +0000
-Message-ID: <399062.patch.e30106c7f831@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] igsc: init at 0.9.6
+Date: Wed, 16 Apr 2025 04:58:31 +0000
+Message-ID: <399062.patch.567702bb43bd@nixpkgs.nixlore.dev>
 In-Reply-To: <399062@nixpkgs.nixlore.dev>
 References: <399062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399062/commits/e30106c7f831b14315655240dc1bbec03285d843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399062/commits/567702bb43bd4b62b54e498feb709c5e69e83eea
 X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/me/metee/package.nix | 30 ++++++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
- create mode 100644 pkgs/by-name/me/metee/package.nix
+ pkgs/by-name/ig/igsc/package.nix | 42 ++++++++++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/ig/igsc/package.nix
 
-diff --git a/pkgs/by-name/me/metee/package.nix b/pkgs/by-name/me/metee/package.nix
+diff --git a/pkgs/by-name/ig/igsc/package.nix b/pkgs/by-name/ig/igsc/package.nix
 new file mode 100644
-index 000000000000..4c4da94e18d3
+index 000000000000..aa5281d62be5
 --- /dev/null
-+++ b/pkgs/by-name/me/metee/package.nix
-@@ -0,0 +1,30 @@
++++ b/pkgs/by-name/ig/igsc/package.nix
+@@ -0,0 +1,42 @@
 +{
 +  fetchFromGitHub,
 +  lib,
 +  nix-update-script,
 +  stdenv,
 +  cmake,
++  metee,
++  udev,
 +}:
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "metee";
-+  version = "6.0.1";
++  pname = "igsc";
++  version = "0.9.6";
 +  src = fetchFromGitHub {
 +    owner = "intel";
-+    repo = "metee";
-+    tag = finalAttrs.version;
-+    hash = "sha256-PwIadjg1D7WumqVgkpfnXkdUzIOjzA+b3Jjk30epAE8=";
++    repo = "igsc";
++    tag = "V${finalAttrs.version}";
++    hash = "sha256-ecjcDYirbJC2s48+SOwFuJAJQ6eaabTrmgTjgb+dXrA=";
 +  };
 +
++  buildInputs = [
++    metee
++    udev
++  ];
 +  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [
++    "-DMETEE_LIB_PATH=${metee}/lib"
++    "-DMETEE_HEADER_PATH=${metee}/include"
++  ];
 +
 +  passthru.updateScript = nix-update-script { };
 +
 +  meta = {
++    mainProgram = "igsc";
 +    maintainers = with lib.maintainers; [ xddxdd ];
-+    description = "C library to access CSE/CSME/GSC firmware via a MEI interface";
-+    homepage = "https://github.com/intel/metee";
++    description = "Intel graphics system controller firmware update library";
++    homepage = "https://github.com/intel/igsc";
 +    license = lib.licenses.asl20;
-+    changelog = "https://github.com/intel/metee/releases/tag/${finalAttrs.version}";
++    changelog = "https://github.com/intel/igsc/releases/tag/V${finalAttrs.version}";
 +    platforms = lib.platforms.linux;
 +  };
 +})

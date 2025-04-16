@@ -1,116 +1,79 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/13] aws-crt-cpp: 0.29.4 -> 0.32.4
-Date: Wed, 16 Apr 2025 00:19:35 +0000
-Message-ID: <399024.patch.2faadb42e8c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/13] aws-sdk-cpp: 1.11.448 -> 1.11.547
+Date: Wed, 16 Apr 2025 00:19:36 +0000
+Message-ID: <399024.patch.f6bc26c7dd26@nixpkgs.nixlore.dev>
 In-Reply-To: <399024@nixpkgs.nixlore.dev>
 References: <399024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399024/commits/2faadb42e8c1a81d35d198f7ac34aaebdf2d0196
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399024/commits/f6bc26c7dd2670e7d5db94ace213b611cbf01172
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- ...ake-includedir-properly-overrideable.patch | 27 -------------------
- pkgs/by-name/aw/aws-crt-cpp/package.nix       | 24 ++++++++---------
- 2 files changed, 11 insertions(+), 40 deletions(-)
+ pkgs/by-name/aw/aws-sdk-cpp/package.nix | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-crt-cpp/0001-build-Make-includedir-properly-overrideable.patch b/pkgs/by-name/aw/aws-crt-cpp/0001-build-Make-includedir-properly-overrideable.patch
-index 34f2434dbf9d..85c2ece07757 100644
---- a/pkgs/by-name/aw/aws-crt-cpp/0001-build-Make-includedir-properly-overrideable.patch
-+++ b/pkgs/by-name/aw/aws-crt-cpp/0001-build-Make-includedir-properly-overrideable.patch
-@@ -34,32 +34,5 @@ index 9f062ca..b28f13c 100644
-  
-  aws_use_package(aws-c-http)
-  aws_use_package(aws-c-mqtt)
--@@ -346,16 +350,16 @@ aws_add_sanitizers(${PROJECT_NAME})
-- 
-- target_link_libraries(${PROJECT_NAME} PUBLIC ${DEP_AWS_LIBS})
-- 
---install(FILES ${AWS_CRT_HEADERS} DESTINATION "include/aws/crt" COMPONENT Development)
---install(FILES ${AWS_CRT_AUTH_HEADERS} DESTINATION "include/aws/crt/auth" COMPONENT Development)
---install(FILES ${AWS_CRT_CHECKSUM_HEADERS} DESTINATION "include/aws/crt/checksum" COMPONENT Development)
---install(FILES ${AWS_CRT_CRYPTO_HEADERS} DESTINATION "include/aws/crt/crypto" COMPONENT Development)
---install(FILES ${AWS_CRT_IO_HEADERS} DESTINATION "include/aws/crt/io" COMPONENT Development)
---install(FILES ${AWS_CRT_IOT_HEADERS} DESTINATION "include/aws/iot" COMPONENT Development)
---install(FILES ${AWS_CRT_MQTT_HEADERS} DESTINATION "include/aws/crt/mqtt" COMPONENT Development)
---install(FILES ${AWS_CRT_HTTP_HEADERS} DESTINATION "include/aws/crt/http" COMPONENT Development)
---install(FILES ${AWS_CRT_ENDPOINT_HEADERS} DESTINATION "include/aws/crt/endpoints" COMPONENT Development)
---install(FILES ${AWS_CRT_CBOR_HEADERS} DESTINATION "include/aws/crt/cbor" COMPONENT Development)
--+install(FILES ${AWS_CRT_HEADERS} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aws/crt" COMPONENT Development)
--+install(FILES ${AWS_CRT_AUTH_HEADERS} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aws/crt/auth" COMPONENT Development)
--+install(FILES ${AWS_CRT_CHECKSUM_HEADERS} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aws/crt/checksum" COMPONENT Development)
--+install(FILES ${AWS_CRT_CRYPTO_HEADERS} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aws/crt/crypto" COMPONENT Development)
--+install(FILES ${AWS_CRT_IO_HEADERS} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aws/crt/io" COMPONENT Development)
--+install(FILES ${AWS_CRT_IOT_HEADERS} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aws/iot" COMPONENT Development)
--+install(FILES ${AWS_CRT_MQTT_HEADERS} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aws/crt/mqtt" COMPONENT Development)
--+install(FILES ${AWS_CRT_HTTP_HEADERS} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aws/crt/http" COMPONENT Development)
--+install(FILES ${AWS_CRT_ENDPOINT_HEADERS} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aws/crt/endpoints" COMPONENT Development)
--+install(FILES ${AWS_CRT_CBOR_HEADERS} DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}/aws/crt/cbor" COMPONENT Development)
-- 
-- install(
--     TARGETS ${PROJECT_NAME}
- -- 
- 2.46.0
-diff --git a/pkgs/by-name/aw/aws-crt-cpp/package.nix b/pkgs/by-name/aw/aws-crt-cpp/package.nix
-index 3cf463a5fdf1..70e9a9280889 100644
---- a/pkgs/by-name/aw/aws-crt-cpp/package.nix
-+++ b/pkgs/by-name/aw/aws-crt-cpp/package.nix
-@@ -17,10 +17,10 @@
-   nix,
- }:
+diff --git a/pkgs/by-name/aw/aws-sdk-cpp/package.nix b/pkgs/by-name/aw/aws-sdk-cpp/package.nix
+index a0854db31509..3c164179956e 100644
+--- a/pkgs/by-name/aw/aws-sdk-cpp/package.nix
++++ b/pkgs/by-name/aw/aws-sdk-cpp/package.nix
+@@ -30,16 +30,16 @@ let
+       throw "Unknown host OS";
+ in
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-crt-cpp";
+   pname = "aws-sdk-cpp";
    # nixpkgs-update: no auto update
--  version = "0.29.4";
-+  version = "0.32.4";
+-  version = "1.11.448";
++  version = "1.11.547";
  
-   outputs = [
-     "out"
-@@ -30,8 +30,8 @@ stdenv.mkDerivation rec {
    src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-crt-cpp";
--    rev = "v${version}";
--    sha256 = "sha256-Uv1BHM39f9soq7kziedqRhHqQ/xwnqcz++1UM5nuo8g=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+j0VsnAe18o6d68AmipPjCrXdfW4yLaSlf4WDvKlT9U=";
+     owner = "aws";
+     repo = "aws-sdk-cpp";
+-    rev = version;
+-    hash = "sha256-K0UFs7vOeZeQIs3G5L4FfEWXDGTXT9ssr/vQwa1l2lw=";
++    tag = finalAttrs.version;
++    hash = "sha256-xC3+/4hieI19GA9rHm2xgiu/pGG8H96jZr5ssvM9SE8=";
    };
  
-   patches = [
-@@ -41,12 +41,10 @@ stdenv.mkDerivation rec {
-   ];
+   postPatch =
+@@ -48,14 +48,14 @@ stdenv.mkDerivation rec {
+       # having to pass `AWS_CORE_HEADER_FILE` explicitly to cmake configure
+       # when using find_package(AWSSDK CONFIG)
+       substituteInPlace cmake/AWSSDKConfig.cmake \
+-        --replace 'C:/AWSSDK/''${AWSSDK_INSTALL_INCLUDEDIR}/aws/core' \
++        --replace-fail 'C:/AWSSDK/''${AWSSDK_INSTALL_INCLUDEDIR}/aws/core' \
+           'C:/AWSSDK/''${AWSSDK_INSTALL_INCLUDEDIR}/aws/core"
+               "${placeholder "dev"}/include/aws/core'
  
-   postPatch = ''
--    substituteInPlace CMakeLists.txt --replace '-Werror' ""
-+    substituteInPlace CMakeLists.txt --replace-fail '-Werror' ""
-   '';
+       # Avoid blanket -Werror to evade build failures on less
+       # tested compilers.
+       substituteInPlace cmake/compiler_settings.cmake \
+-        --replace '"-Werror"' ' '
++        --replace-fail '"-Werror"' ' '
  
--  nativeBuildInputs = [
--    cmake
--  ];
-+  nativeBuildInputs = [ cmake ];
- 
-   propagatedBuildInputs = [
-     aws-c-auth
-@@ -76,11 +74,11 @@ stdenv.mkDerivation rec {
-     inherit nix;
+       # Flaky on Hydra
+       rm tests/aws-cpp-sdk-core-tests/aws/auth/AWSCredentialsProviderTest.cpp
+@@ -157,13 +157,13 @@ stdenv.mkDerivation rec {
+     };
    };
  
 -  meta = with lib; {
 +  meta = {
-     description = "C++ wrapper around the aws-c-* libraries";
-     homepage = "https://github.com/awslabs/aws-crt-cpp";
+     description = "C++ interface for Amazon Web Services";
+     homepage = "https://github.com/aws/aws-sdk-cpp";
 -    license = licenses.asl20;
 -    platforms = platforms.unix;
--    maintainers = with maintainers; [ r-burns ];
+-    maintainers = with maintainers; [ orivej ];
 +    license = lib.licenses.asl20;
 +    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ r-burns ];
++    maintainers = with lib.maintainers; [ orivej ];
+     # building ec2 runs out of memory: cc1plus: out of memory allocating 33554372 bytes after a total of 74424320 bytes
+     broken = stdenv.buildPlatform.is32bit && ((builtins.elem "ec2" apis) || (builtins.elem "*" apis));
    };
 -}
 +})

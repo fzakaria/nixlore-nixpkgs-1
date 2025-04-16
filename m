@@ -1,50 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tideways-daemon: 1.9.36 -> 1.9.38
-Date: Wed, 16 Apr 2025 11:01:47 +0000
-Message-ID: <399170.patch.b40c293929fd@nixpkgs.nixlore.dev>
-In-Reply-To: <399170@nixpkgs.nixlore.dev>
-References: <399170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimb: explicit build against libsoup_3
+Date: Wed, 16 Apr 2025 11:03:03 +0000
+Message-ID: <399156.rc2046684276@nixpkgs.nixlore.dev>
+In-Reply-To: <399156.patch.3a36d6284af8@nixpkgs.nixlore.dev>
+References: <399156@nixpkgs.nixlore.dev> <399156.patch.3a36d6284af8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399170/commits/b40c293929fd4f493981fc60cb47ce267afd1fc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399156#discussion_r2046684276
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tideways-daemon/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/vi/vimb-unwrapped/package.nix b/pkgs/by-name/vi/vimb-unwrapped/package.nix
+> @@ -3,7 +3,6 @@
+>    stdenv,
+>    fetchFromGitHub,
+>    pkg-config,
+> -  libsoup_2_4,
 
-diff --git a/pkgs/by-name/ti/tideways-daemon/package.nix b/pkgs/by-name/ti/tideways-daemon/package.nix
-index a7842e63dd2a..a54bc0e3ca65 100644
---- a/pkgs/by-name/ti/tideways-daemon/package.nix
-+++ b/pkgs/by-name/ti/tideways-daemon/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "tideways-daemon";
--  version = "1.9.36";
-+  version = "1.9.38";
- 
-   src =
-     finalAttrs.passthru.sources.${stdenvNoCC.hostPlatform.system}
-@@ -28,15 +28,15 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     sources = {
-       "x86_64-linux" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_amd64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-+EnXHjFAD23jmG8IucnppjWeGNKX6yzWJypICECy3do=";
-+        hash = "sha256-zQ8K0oHTZfQCEYAsnKsdgGaDTlRwEfCiJpd4lxy4Q5M=";
-       };
-       "aarch64-linux" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_linux_aarch64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-p5/wzvr7EyvELADfA1X/mo8VdAT47SbAXZlIWdGZVb4=";
-+        hash = "sha256-atRvSpc56z5Vxo5/YGz9QzCPEP79qjl2GN0vR3nkBAE=";
-       };
-       "aarch64-darwin" = fetchurl {
-         url = "https://tideways.s3.amazonaws.com/daemon/${finalAttrs.version}/tideways-daemon_macos_arm64-${finalAttrs.version}.tar.gz";
--        hash = "sha256-uI7qOO7nj32BXrNFMmQlX32omT4Kxruf/J7A63QQ62w=";
-+        hash = "sha256-+X+WbHtOFW4YGyRmj388bBH0jHezWnPfTBiiOw3LFFY=";
-       };
-     };
-     updateScript = "${
+`libsoup_3` is still an [explicit dependency](https://github.com/fanglingsu/vimb/blob/eade0be96e38674244866a25fcf90c7a08c48fe4/src/main.c#L26) so we generally prefer to include it explicitly, even though it is unlikely webkitgtk would stop propagating it.

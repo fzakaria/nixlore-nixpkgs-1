@@ -1,65 +1,47 @@
-From: "Arnout Engelen" <arnout@bzzt.net>
+From: "yodaldevoid" <yodaldevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] inkcut: 2.1.5 -> 2.1.6
-Date: Wed, 16 Apr 2025 13:39:22 +0000
-Message-ID: <399216.patch.b0eac382e2e1@nixpkgs.nixlore.dev>
-In-Reply-To: <399216@nixpkgs.nixlore.dev>
-References: <399216@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libyang: propagate pcre2 dependency
+Date: Wed, 16 Apr 2025 13:40:00 +0000
+Message-ID: <399217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399216/commits/b0eac382e2e168b1a5c59337f83d88d441ce5de4
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399217
+X-GitHub-Login: yodaldevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately this may make inkcut refuse to start if you have old stuff
-in you `~/.config/inkcut`, but that seems like an upstream problem,
-https://github.com/inkcut/inkcut/issues/398
----
- pkgs/by-name/in/inkcut/package.nix | 26 ++------------------------
- 1 file changed, 2 insertions(+), 24 deletions(-)
+pcre2.h is required at build-time for any dependents of libyang.
 
-diff --git a/pkgs/by-name/in/inkcut/package.nix b/pkgs/by-name/in/inkcut/package.nix
-index 8388db0abcc6..9fcc2c5dc567 100644
---- a/pkgs/by-name/in/inkcut/package.nix
-+++ b/pkgs/by-name/in/inkcut/package.nix
-@@ -9,37 +9,15 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "inkcut";
--  version = "2.1.5";
-+  version = "2.1.6";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     tag = "v${version}";
--    hash = "sha256-S5IrNWVoUp1w+P7DrKlOUOyY3Q16CHSct9ndZOB3UpU=";
-+    hash = "sha256-qfgzJTFr4VTV/x4PVnUKJzIndfjXB8z2jTWLXvadBuY=";
-   };
- 
--  patches = [
--    # fix opening the extension on inkscape 1.2
--    # https://github.com/inkcut/inkcut/pull/340
--    (fetchpatch {
--      url = "https://github.com/inkcut/inkcut/commit/d5d5d0ab3c588c576b668f4c7b07a10609ba2fd0.patch";
--      hash = "sha256-szfiOujuV7OOwYK/OU51m9FK6dzkbWds+h0cr5dGIg4=";
--    })
--    # fix loading a document from stdin (as used from the extension)
--    # https://github.com/inkcut/inkcut/issues/341
--    (fetchpatch {
--      url = "https://github.com/inkcut/inkcut/commit/748ab4157f87afec37dadd715094e87d02c9c739.patch";
--      hash = "sha256-ZGiwZru2bUYu749YSz5vxmGwLTAoYIAsafcX6PmdbYo=";
--      revert = true;
--    })
--    # fix distutils deprecation error
--    # https://github.com/inkcut/inkcut/pull/343
--    (fetchpatch {
--      url = "https://github.com/inkcut/inkcut/commit/9fb95204981bcc51401a1bc10caa02d1fae0d6cb.patch";
--      hash = "sha256-nriys7IWPGykZjVz+DIDsE9Tm40DewkHQlIUaxFwtzM=";
--    })
--  ];
--
-   postPatch = ''
-     substituteInPlace inkcut/device/transports/printer/plugin.py \
-       --replace ", 'lpr', " ", '${cups}/bin/lpr', "
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399217
+base-commit: 6c18fdbbaca6d4b4ae5efb757b1cc75e1fcdf52f

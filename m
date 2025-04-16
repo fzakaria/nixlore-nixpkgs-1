@@ -1,56 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nsc: 2.10.2 -> 2.11.0
-Date: Wed, 16 Apr 2025 19:25:52 +0000
-Message-ID: <399293.patch.614e47f58f79@nixpkgs.nixlore.dev>
-In-Reply-To: <399293@nixpkgs.nixlore.dev>
-References: <399293@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nix-du: 1.2.2 -> 1.2.3
+Date: Wed, 16 Apr 2025 19:26:48 +0000
+Message-ID: <399294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399293/commits/614e47f58f79dcde68acd22bf7e3885cf28eec99
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399294
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ns/nsc/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Diff: https://github.com/symphorien/nix-du/compare/refs/tags/v1.2.2...v1.2.3
 
-diff --git a/pkgs/by-name/ns/nsc/package.nix b/pkgs/by-name/ns/nsc/package.nix
-index c699118ca75e..3c8fe2fc3d2a 100644
---- a/pkgs/by-name/ns/nsc/package.nix
-+++ b/pkgs/by-name/ns/nsc/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "nsc";
--  version = "2.10.2";
-+  version = "2.11.0";
- 
-   src = fetchFromGitHub {
-     owner = "nats-io";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-F/9yAF1vXG4eWMmS6l/qWqlEV8YkS7nihHN2vK3JFbE=";
-+    hash = "sha256-/xfNl91cb82kV2IC/m56p94nb3WLDPU5O+1H+sTZnW4=";
-   };
- 
-   ldflags = [
-@@ -24,7 +24,7 @@ buildGoModule rec {
-     "-X main.builtBy=nixpkgs"
-   ];
- 
--  vendorHash = "sha256-MxkpK3CgQ+eoxGfLRqE3kudyZounDD0+cmzOoiPf1wc=";
-+  vendorHash = "sha256-Ms+chBbQCo3TGWPgIy4OSXNpxO5jpm1zxEe9upiPmnY=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
-@@ -47,7 +47,7 @@ buildGoModule rec {
-   # the test strips table formatting from the command output in a naive way
-   # that removes all the table characters, including '-'.
-   # The nix build directory looks something like:
--  # /private/tmp/nix-build-nsc-2.10.2.drv-0/nsc_test2000598938/keys
-+  # /private/tmp/nix-build-nsc-2.11.0.drv-0/nsc_test2000598938/keys
-   # Then the `-` are removed from the path unintentionally and the test fails.
-   # This should be fixed upstream to avoid mangling the path when
-   # removing the table decorations from the command output.
+Changelog: https://github.com/symphorien/nix-du/blob/v1.2.3/CHANGELOG.md
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399294
+base-commit: 673e19dd21f82850203ae726e4a120d9241b304a

@@ -1,15 +1,17 @@
-From: "sertel" <sertel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coqPackages.ssprove: fix
-Date: Wed, 16 Apr 2025 14:30:45 +0000
-Message-ID: <398555.c2809779779@nixpkgs.nixlore.dev>
-In-Reply-To: <398555@nixpkgs.nixlore.dev>
-References: <398555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rush: init module
+Date: Wed, 16 Apr 2025 14:37:08 +0000
+Message-ID: <398463.c2809799857@nixpkgs.nixlore.dev>
+In-Reply-To: <398463@nixpkgs.nixlore.dev>
+References: <398463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398555#issuecomment-2809779779
-X-GitHub-Login: sertel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398463#issuecomment-2809799857
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks a lot for the update.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5392

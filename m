@@ -1,15 +1,15 @@
-From: "Profpatsch" <Profpatsch@users.noreply.github.com>
+From: "sehe" <sehe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] datasette: Backport setuptools fix & disable broken test
-Date: Mon, 14 Apr 2025 11:52:29 +0000
-Message-ID: <385555.c2801457271@nixpkgs.nixlore.dev>
-In-Reply-To: <385555@nixpkgs.nixlore.dev>
-References: <385555@nixpkgs.nixlore.dev>
+Subject: Re: roon-server upstream switching versioning soon
+Date: Wed, 16 Apr 2025 21:54:28 +0000
+Message-ID: <385160.c2810900074@nixpkgs.nixlore.dev>
+In-Reply-To: <385160@nixpkgs.nixlore.dev>
+References: <385160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385555#issuecomment-2801457271
-X-GitHub-Login: Profpatsch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/385160#issuecomment-2810900074
+X-GitHub-Login: sehe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I know how to cherry pick.
+Thanks for the heads-up. Seeing that the new naming scheme has successfully been picked up, can this issue be closed?

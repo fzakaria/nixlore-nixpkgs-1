@@ -1,17 +1,27 @@
-From: "DavSanchez" <DavSanchez@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cotp: 1.9.2 -> 1.9.4
-Date: Wed, 16 Apr 2025 04:27:30 +0000
-Message-ID: <399039.r2770673873@nixpkgs.nixlore.dev>
-In-Reply-To: <399039@nixpkgs.nixlore.dev>
-References: <399039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] docs: add toolchains and llvm
+Date: Wed, 16 Apr 2025 04:39:22 +0000
+Message-ID: <398741.rc2046043858@nixpkgs.nixlore.dev>
+In-Reply-To: <398741.rc2043790670@nixpkgs.nixlore.dev>
+References: <398741@nixpkgs.nixlore.dev> <398741.rc2043790670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399039#pullrequestreview-2770673873
-X-GitHub-Login: DavSanchez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398741#discussion_r2046043858
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/toolchains/llvm.chapter.md b/doc/toolchains/llvm.chapter.md
+> @@ -0,0 +1,19 @@
+> [...]
+> +
+> +## Using LLVM {#sec-using-llvm}
+> +
+> +LLVM has two ways of being used. One is by using it across all of nixpkgs and the other is to compile and build other packages.
+> +
+> +### Building packages with LLVM {#sec-building-packages-with-llvm}
+> +
+> +To build a package with LLVM, the simplest way is to invoke it with `pkgsLLVM`. The simplest way is to run:
 
-Reviewed-by: DavSanchez <DavSanchez@users.noreply.github.com>
+Done

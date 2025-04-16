@@ -1,15 +1,15 @@
-From: "dmadisetti" <dmadisetti@users.noreply.github.com>
+From: "ImUrX" <ImUrX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.marimo: 0.12.2 -> 0.12.8
-Date: Wed, 16 Apr 2025 05:52:21 +0000
-Message-ID: <398373.c2808446461@nixpkgs.nixlore.dev>
-In-Reply-To: <398373@nixpkgs.nixlore.dev>
-References: <398373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimevr: 0.13.2 -> 0.14.1
+Date: Wed, 16 Apr 2025 06:01:57 +0000
+Message-ID: <398432.c2808464170@nixpkgs.nixlore.dev>
+In-Reply-To: <398432@nixpkgs.nixlore.dev>
+References: <398432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398373#issuecomment-2808446461
-X-GitHub-Login: dmadisetti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398432#issuecomment-2808464170
+X-GitHub-Login: ImUrX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-superseded by #398835
+0.14.1 got released

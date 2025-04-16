@@ -1,15 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.blacken-docs: 1.15.0 -> 1.19.1
-Date: Wed, 16 Apr 2025 17:07:21 +0000
-Message-ID: <399072.r2773255060@nixpkgs.nixlore.dev>
-In-Reply-To: <399072@nixpkgs.nixlore.dev>
-References: <399072@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gofumpt: 0.7.0 -> 0.8.0
+Date: Wed, 16 Apr 2025 17:10:13 +0000
+Message-ID: <399255.r2773262089@nixpkgs.nixlore.dev>
+In-Reply-To: <399255@nixpkgs.nixlore.dev>
+References: <399255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399072#pullrequestreview-2773255060
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399255#pullrequestreview-2773262089
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM, small nit. Thanks!
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

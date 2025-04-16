@@ -1,33 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tomcat9: 9.0.102 -> 9.0.104
-Date: Wed, 16 Apr 2025 02:32:18 +0000
-Message-ID: <399044.patch.4fd25226bc97@nixpkgs.nixlore.dev>
-In-Reply-To: <399044@nixpkgs.nixlore.dev>
-References: <399044@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] heroic: take NIXOS_OZONE_WL into account
+Date: Wed, 16 Apr 2025 02:37:14 +0000
+Message-ID: <398931.c2808062870@nixpkgs.nixlore.dev>
+In-Reply-To: <398931@nixpkgs.nixlore.dev>
+References: <398931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399044/commits/4fd25226bc970444d8e9ef976d97e58a14ab0b09
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398931#issuecomment-2808062870
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/http/tomcat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/servers/http/tomcat/default.nix b/pkgs/servers/http/tomcat/default.nix
-index 11b852f86af7..7a12273fc5db 100644
---- a/pkgs/servers/http/tomcat/default.nix
-+++ b/pkgs/servers/http/tomcat/default.nix
-@@ -60,8 +60,8 @@ let
- in
- {
-   tomcat9 = common {
--    version = "9.0.102";
--    hash = "sha256-I+CjsW1ToSHIyGsOpOaWfRpKtonM9kkM4J6uV6w5R4c=";
-+    version = "9.0.104";
-+    hash = "sha256-+hl1HI+BspTd40atk1F73thPQIhcRC4KcTDamCoiq64=";
-   };
- 
-   tomcat10 = common {
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-398931-to-release-24.11 origin/release-24.11
+cd .worktree/backport-398931-to-release-24.11
+git switch --create backport-398931-to-release-24.11
+git cherry-pick -x 62b317109d94f6b318cb498d432c5b7dd68b75c6
+```

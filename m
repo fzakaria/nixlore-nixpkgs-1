@@ -1,27 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: reformat nix code blocks using `nixfmt-rfc-style`
-Date: Wed, 16 Apr 2025 06:42:32 +0000
-Message-ID: <397142.rc2046194619@nixpkgs.nixlore.dev>
-In-Reply-To: <397142.rc2041134463@nixpkgs.nixlore.dev>
-References: <397142@nixpkgs.nixlore.dev> <397142.rc2041134463@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] element-{web,desktop}: 1.11.96 -> 1.11.97
+Date: Wed, 16 Apr 2025 07:08:13 +0000
+Message-ID: <397197.merged.1744787293@nixpkgs.nixlore.dev>
+In-Reply-To: <397197@nixpkgs.nixlore.dev>
+References: <397197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142#discussion_r2046194619
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397197
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/tests/check-nix-code-blocks.nix b/doc/tests/check-nix-code-blocks.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +      markdown-code-runner
-> +      nixfmt-rfc-style
-> +    ];
-> +  }
-> +  ''
-> +    set +e
-> +
-> +    mdcr --check --config ${./mdcr-config.toml} ${./..}
-
-What exactly doesn't work here?
+Merged into master as 088603e103524e61f09fa0b5077d8f3260f019c8.

@@ -1,15 +1,20 @@
-From: "arjan-s" <arjan-s@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] burp: 2.4.0 -> 3.1.4
-Date: Wed, 16 Apr 2025 15:10:39 +0000
-Message-ID: <399104.c2809900852@nixpkgs.nixlore.dev>
-In-Reply-To: <399104@nixpkgs.nixlore.dev>
-References: <399104@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] chromium,chromedriver: 135.0.7049.84 -> 135.0.7049.95
+Date: Wed, 16 Apr 2025 15:11:05 +0000
+Message-ID: <399241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399104#issuecomment-2809900852
-X-GitHub-Login: arjan-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399241
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Burp hasn't been actively developed/maintained for some time. The last release (3.1.4) is from Dec 3 2022 and was at that point still [not recommended](https://github.com/grke/burp/releases/tag/3.1.4). I don't know what the nixpkgs policy is around these kind of choices (recommended vs latest), which is why I haven't invested time into updating the package. Personally I'm fine with staying on the recommended stable version.
+Bot-based backport to `release-24.11`, triggered by a label in #399236.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399241
+base-commit: d68a147bcd8c3879914a400baa29dc62d991161a

@@ -1,19 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pycrdt-websocket: 0.15.4 -> 0.15.5
-Date: Wed, 16 Apr 2025 09:20:05 +0000
-Message-ID: <398912.r2771796780@nixpkgs.nixlore.dev>
-In-Reply-To: <398912@nixpkgs.nixlore.dev>
-References: <398912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xk6: 0.16.1 -> 0.18.0
+Date: Wed, 16 Apr 2025 09:23:24 +0000
+Message-ID: <398714.merged.1744795404@nixpkgs.nixlore.dev>
+In-Reply-To: <398714@nixpkgs.nixlore.dev>
+References: <398714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398912#pullrequestreview-2771796780
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398714
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>
+Merged into master as 275e7239578f2c0006d29afeb5d88b080f2a095c.

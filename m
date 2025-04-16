@@ -1,40 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "lopsided98" <lopsided98@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luakit: 2.3.3 -> 2.4.0, add maintainer
-Date: Sun, 13 Apr 2025 20:40:08 +0000
-Message-ID: <383092.c2800115326@nixpkgs.nixlore.dev>
-In-Reply-To: <383092@nixpkgs.nixlore.dev>
-References: <383092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] poco: 1.13.3 -> 1.14.1; fix build with new poco in dependent packages
+Date: Wed, 16 Apr 2025 22:50:29 +0000
+Message-ID: <383163.c2811024981@nixpkgs.nixlore.dev>
+In-Reply-To: <383163@nixpkgs.nixlore.dev>
+References: <383163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383092#issuecomment-2800115326
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383163#issuecomment-2811024981
+X-GitHub-Login: lopsided98
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looking into it some more, webrtc plug-in does not even start without libnice element being on `GST_PLUGIN_SYSTEM_PATH_1_0` so I think we can safely ignore stuff depending on `libsoup_2_4` only through `gst_all_1.gst-plugins-bad` without also having `libnice` in `buildInputs` (or propagated from one of the dependencies):
+utf8proc is an unconditional dependency of Poco Foundation and should be added to `propagatedBuildInputs`, see: https://github.com/pocoproject/poco/commit/b380b57d5d999444906e42754db13f87902a1794. Note how utf8proc is pulled in alongside pcre2 and zlib, which are both already propagated.
 
-```ShellSession
-$ GST_PLUGIN_SYSTEM_PATH_1_0= nix-shell -I nixpkgs=$PWD -p gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad --run 'gst-launch-1.0 webrtcbin'
-Setting pipeline to PAUSED ...
-ERROR: from element /GstPipeline:pipeline0/GstWebRTCBin:webrtcbin0: Your GStreamer installation is missing a plug-in.
-Additional debug info:
-../ext/webrtc/gstwebrtcbin.c(154): _have_nice_elements (): /GstPipeline:pipeline0/GstWebRTCBin:webrtcbin0:
-libnice elements are not available
-ERROR: pipeline doesn't want to preroll.
-Failed to set pipeline to PAUSED.
-Setting pipeline to NULL ...
-Freeing pipeline ...
-
-$ GST_PLUGIN_SYSTEM_PATH_1_0= nix-shell -I nixpkgs=$PWD -p gst_all_1.gstreamer gst_all_1.gst-plugins-base gst_all_1.gst-plugins-good gst_all_1.gst-plugins-bad libnice --run 'gst-launch-1.0 webrtcbin'
-Setting pipeline to PAUSED ...
-Pipeline is live and does not need PREROLL ...
-Pipeline is PREROLLED ...
-Setting pipeline to PLAYING ...
-New clock: GstSystemClock
-^Chandling interrupt.
-Interrupt: Stopping pipeline ...
-Execution ended after 0:00:05.766099953
-Setting pipeline to NULL ...
-Freeing pipeline ...
-```
+litebrowser only builds successfully because doesn't actually depend on Poco at all anymore, see: https://github.com/litehtml/litebrowser-linux/commit/374188250d6261ae9bbf7d8bec03d53e4e3f2245

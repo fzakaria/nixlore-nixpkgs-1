@@ -1,17 +1,19 @@
-From: "gale-explores" <gale-explores@users.noreply.github.com>
+From: "BatteredBunny" <BatteredBunny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] slimevr: 0.13.2 -> 0.14.1
-Date: Wed, 16 Apr 2025 15:33:45 +0000
-Message-ID: <398432.c2809965475@nixpkgs.nixlore.dev>
-In-Reply-To: <398432@nixpkgs.nixlore.dev>
-References: <398432@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.gekko: 1.2.1 -> 1.3.0
+Date: Wed, 16 Apr 2025 15:41:12 +0000
+Message-ID: <398158.r2772999503@nixpkgs.nixlore.dev>
+In-Reply-To: <398158@nixpkgs.nixlore.dev>
+References: <398158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398432#issuecomment-2809965475
-X-GitHub-Login: gale-explores
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398158#pullrequestreview-2772999503
+X-GitHub-Login: BatteredBunny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> 0.14.1 got released
+Approved.
 
-✅
+LGTM
+
+Reviewed-by: BatteredBunny <BatteredBunny@users.noreply.github.com>

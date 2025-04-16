@@ -1,17 +1,17 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] yelp: CVE-2025-3155
-Date: Wed, 16 Apr 2025 13:06:53 +0000
-Message-ID: <399204.r2772468074@nixpkgs.nixlore.dev>
-In-Reply-To: <399204@nixpkgs.nixlore.dev>
-References: <399204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yelp: CVE-2025-3155
+Date: Wed, 16 Apr 2025 13:07:33 +0000
+Message-ID: <399185.c2809536594@nixpkgs.nixlore.dev>
+In-Reply-To: <399185@nixpkgs.nixlore.dev>
+References: <399185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399204#pullrequestreview-2772468074
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399185#issuecomment-2809536594
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks. That turned out to be much much worse than when I first looked into it.
 
-Reviewed-by: aprilthepink <aprilthepink@users.noreply.github.com>
+ 25.05 did not branch off yet so it will be included automatically.

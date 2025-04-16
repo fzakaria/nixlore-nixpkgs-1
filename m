@@ -1,56 +1,32 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pybids: 0.18.1 -> 0.19.0
-Date: Wed, 16 Apr 2025 09:06:48 +0000
-Message-ID: <399143.patch.3199c64b4b87@nixpkgs.nixlore.dev>
-In-Reply-To: <399143@nixpkgs.nixlore.dev>
-References: <399143@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pyswitchbot: 0.59.0 -> 0.60.0
+Date: Wed, 16 Apr 2025 09:08:26 +0000
+Message-ID: <399118.c2808911384@nixpkgs.nixlore.dev>
+In-Reply-To: <399118@nixpkgs.nixlore.dev>
+References: <399118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399143/commits/3199c64b4b872458be28887b487643007ea5449f
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399118#issuecomment-2808911384
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pybids/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/pybids/default.nix b/pkgs/development/python-modules/pybids/default.nix
-index e7c8750ad8ee..0dbe1e1c884d 100644
---- a/pkgs/development/python-modules/pybids/default.nix
-+++ b/pkgs/development/python-modules/pybids/default.nix
-@@ -4,6 +4,7 @@
-   fetchFromGitHub,
-   setuptools,
-   formulaic,
-+  frozendict,
-   click,
-   num2words,
-   numpy,
-@@ -19,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "pybids";
--  version = "0.18.1";
-+  version = "0.19.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bids-standard";
-     repo = "pybids";
--    rev = version;
--    hash = "sha256-nSBc4vhkCdRo7CNBwvJreCiwoxJK6ztyI5gvcpzYZ/Y=";
-+    tag = version;
-+    hash = "sha256-x1OlqfuRZvfWwOt+WTR8lAtOPWcrsymQyXPfiEj4lk4=";
-   };
- 
-   postPatch = ''
-@@ -48,6 +49,7 @@ buildPythonPackage rec {
-     bids-validator
-     click
-     formulaic
-+    frozendict
-     nibabel
-     num2words
-     numpy
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399118`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 7 packages built:
+
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.shelly
+- home-assistant-component-tests.switchbot
+- python312Packages.pyswitchbot
+- python312Packages.pyswitchbot.dist
+- python313Packages.pyswitchbot
+- python313Packages.pyswitchbot.dist

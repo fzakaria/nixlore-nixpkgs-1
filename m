@@ -1,77 +1,81 @@
-From: "0x5a4" <1444@wienstroer.net>
+From: "tobiasBora" <tobiasBora@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gh-classroom: init at 0.1.14
-Date: Wed, 16 Apr 2025 12:51:00 +0000
-Message-ID: <399196.patch.1aa67c9db1d0@nixpkgs.nixlore.dev>
-In-Reply-To: <399196@nixpkgs.nixlore.dev>
-References: <399196@nixpkgs.nixlore.dev>
+Subject: kdenlive: upgrade gives "cannot find your MLT profile"
+Date: Wed, 16 Apr 2025 12:51:58 +0000
+Message-ID: <399197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399196/commits/1aa67c9db1d01fc35a262342d742652e5439024d
-X-GitHub-Login: einetuer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399197
+X-GitHub-Login: tobiasBora
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gh/gh-classroom/package.nix | 52 ++++++++++++++++++++++++
- 1 file changed, 52 insertions(+)
- create mode 100644 pkgs/by-name/gh/gh-classroom/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/gh/gh-classroom/package.nix b/pkgs/by-name/gh/gh-classroom/package.nix
-new file mode 100644
-index 000000000000..910e31d7f12f
---- /dev/null
-+++ b/pkgs/by-name/gh/gh-classroom/package.nix
-@@ -0,0 +1,52 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPackages,
-+  fetchFromGitHub,
-+  buildGoModule,
-+  nix-update-script,
-+  installShellFiles,
-+}:
-+buildGoModule (finalAttrs: {
-+  pname = "gh-classroom";
-+  version = "0.1.14";
-+
-+  src = fetchFromGitHub {
-+    owner = "github";
-+    repo = "gh-classroom";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-h9j8B/MGZ4JJOJRj41IIQ9trQJZ4oqvT6ee9lc0P4oo=";
-+  };
-+
-+  vendorHash = "sha256-UFV3KiRnefrdOwRsHQeo8mx8Z+sI1Rk5yu3jdZxUHxo=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X main.Version=${finalAttrs.version}"
-+  ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  postInstall = lib.optionalString (stdenv.hostPlatform.emulatorAvailable buildPackages) (
-+    let
-+      emulator = stdenv.hostPlatform.emulator buildPackages;
-+    in
-+    ''
-+      installShellCompletion --cmd gh-classroom \
-+        --bash <(${emulator} $out/bin/gh-classroom --bash-completion) \
-+        --fish <(${emulator} $out/bin/gh-classroom --fish-completion) \
-+        --zsh <(${emulator} $out/bin/gh-classroom --zsh-completion)
-+    ''
-+  );
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    homepage = "https://github.com/github/gh-classroom";
-+    description = "Extension for the GitHub CLI, that enhances it for educators using GitHub classroom";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ _0x5a4 ];
-+    mainProgram = "gh-classroom";
-+  };
-+})
+- Unstable (25.05)
+
+### Describe the bug
+
+After ugrapding my system, KDEnlive will not start. I would instead get an error "Cannot find the MLT profile, please give the path":
+
+![Image](https://github.com/user-attachments/assets/adcbc39e-9601-433f-bd0d-5c5326e26469)
+
+The **solution** is to click on "cancel". Then it will crash, so restart KDEnlive, then it will print something like "KDEnlive crashed, do you want to reset the configuration files". Then click yes. You may see this message again, if yes click "continue", and then kdenlive will restart correctly… but of course this is not a great experience for the user.
+
+### Steps to reproduce
+
+- upgrade KDEnlive from nixpkgs a73246e2eef4c6ed172979932bc80e1404ba2d56 to a73246e2eef4c6ed172979932bc80e1404ba2d56
+
+### Expected behaviour
+
+No error
+
+### Screenshots
+
+See above
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.23, NixOS, 25.05 (Warbler), 25.05.20250412.2631b0b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.1`
+ - nixpkgs: `/nix/store/5ds20jm3x2s4z7wn3581r6lc9ybmh45b-source`
+
+
+
+### Notify maintainers
+
+@ilya-fedin @K900 @LunNova @mjm @NickCao @SuperSandro2000 @ttuegel
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399197

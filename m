@@ -1,15 +1,33 @@
-From: "nikololiahim" <nikololiahim@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: multiple packages: crash on aarch64-linux
-Date: Wed, 16 Apr 2025 09:56:38 +0000
-Message-ID: <399133.reopened.1744797398@nixpkgs.nixlore.dev>
-In-Reply-To: <399133@nixpkgs.nixlore.dev>
-References: <399133@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pybids: 0.18.1 -> 0.19.0
+Date: Wed, 16 Apr 2025 09:58:39 +0000
+Message-ID: <399143.c2809053344@nixpkgs.nixlore.dev>
+In-Reply-To: <399143@nixpkgs.nixlore.dev>
+References: <399143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399133
-X-GitHub-Login: nikololiahim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399143#issuecomment-2809053344
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399143`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 8 packages built:
+
+- python312Packages.bids-validator
+- python312Packages.bids-validator.dist
+- python312Packages.bidsschematools
+- python312Packages.bidsschematools.dist
+- python313Packages.bids-validator
+- python313Packages.bids-validator.dist
+- python313Packages.bidsschematools
+- python313Packages.bidsschematools.dist

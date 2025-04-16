@@ -1,17 +1,19 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: init at 0.2.9
-Date: Wed, 16 Apr 2025 16:10:12 +0000
-Message-ID: <398406.r2773083812@nixpkgs.nixlore.dev>
-In-Reply-To: <398406@nixpkgs.nixlore.dev>
-References: <398406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qutebrowser: 3.4.0 -> 3.5.0
+Date: Wed, 16 Apr 2025 17:03:21 +0000
+Message-ID: <398471.r2773246561@nixpkgs.nixlore.dev>
+In-Reply-To: <398471@nixpkgs.nixlore.dev>
+References: <398471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398406#pullrequestreview-2773083812
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398471#pullrequestreview-2773246561
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+Built and tested briefly: looks good to me.
+
+Reviewed-by: rnhmjoj <rnhmjoj@users.noreply.github.com>

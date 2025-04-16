@@ -1,17 +1,27 @@
-From: "kylerisse" <kylerisse@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/ax25/{axports,axlisten}: init
-Date: Wed, 16 Apr 2025 16:00:39 +0000
-Message-ID: <399020.r2773053986@nixpkgs.nixlore.dev>
-In-Reply-To: <399020@nixpkgs.nixlore.dev>
-References: <399020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-ament-build: init at 0.1.9
+Date: Wed, 16 Apr 2025 16:00:41 +0000
+Message-ID: <398799.rc2047249996@nixpkgs.nixlore.dev>
+In-Reply-To: <398799.rc2047234932@nixpkgs.nixlore.dev>
+References: <398799@nixpkgs.nixlore.dev> <398799.rc2047234932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399020#pullrequestreview-2773053986
-X-GitHub-Login: kylerisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398799#discussion_r2047249996
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ca/cargo-ament-build/package.nix b/pkgs/by-name/ca/cargo-ament-build/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "This cargo plugin is a wrapper around cargo build which installs build artifacts in a layout expected by ament and ROS 2 tools.";
+> +    homepage = "https://github.com/Guelakais/cargo-ament-build/tree/main";
 
-Reviewed-by: kylerisse <kylerisse@users.noreply.github.com>
+done

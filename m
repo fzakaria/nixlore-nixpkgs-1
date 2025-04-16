@@ -1,15 +1,17 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell.packages.ghc92.haskell-language-server: remove at 2.10.0.0
-Date: Wed, 16 Apr 2025 17:44:21 +0000
-Message-ID: <398916.merged.1744825461@nixpkgs.nixlore.dev>
-In-Reply-To: <398916@nixpkgs.nixlore.dev>
-References: <398916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screen-pipe: Remove remaining darwin.apple_sdk_12_3 use
+Date: Wed, 16 Apr 2025 18:02:59 +0000
+Message-ID: <399032.r2773400033@nixpkgs.nixlore.dev>
+In-Reply-To: <399032@nixpkgs.nixlore.dev>
+References: <399032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398916
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399032#pullrequestreview-2773400033
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into haskell-updates as fa954c9e73a0e2bda14a26f02281a4f306a4d312.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

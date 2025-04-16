@@ -1,21 +1,30 @@
-From: "nik-rev" <nik-rev@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferrishot: init at 0.1.0
-Date: Wed, 16 Apr 2025 15:51:50 +0000
-Message-ID: <399006.c2810013896@nixpkgs.nixlore.dev>
-In-Reply-To: <399006@nixpkgs.nixlore.dev>
-References: <399006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-ament-build: init at 0.1.9
+Date: Wed, 16 Apr 2025 15:51:54 +0000
+Message-ID: <398799.rc2047234932@nixpkgs.nixlore.dev>
+In-Reply-To: <398799.patch.aa31eb2b610e@nixpkgs.nixlore.dev>
+References: <398799@nixpkgs.nixlore.dev> <398799.patch.aa31eb2b610e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399006#issuecomment-2810013896
-X-GitHub-Login: nik-rev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398799#discussion_r2047234932
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @nik-rev have you already built `ferrishot` on darwin through nix? Are you familiar with the error I mentioned above?
+> diff --git a/pkgs/by-name/ca/cargo-ament-build/package.nix b/pkgs/by-name/ca/cargo-ament-build/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +
+> +  nativeBuildInputs = [ pkg-config ];
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "This cargo plugin is a wrapper around cargo build which installs build artifacts in a layout expected by ament and ROS 2 tools.";
+> +    homepage = "https://github.com/Guelakais/cargo-ament-build/tree/main";
 
-Yes, I was able to build it in the github CI: https://github.com/nik-rev/ferrishot/actions/runs/14433549229/job/40471245304
-
-I tested it both on Windows and Linux and it works so I assume it works on MacOS too, although I haven't tested it since I don't have a mac.
-
-I have not built it with Nix on Darwin though.
+this is the wrong homepage
+```suggestion
+    homepage = "https://github.com/ros2-rust/cargo-ament-build/";
+```

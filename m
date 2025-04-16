@@ -1,20 +1,27 @@
 From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] imager: init at 4.4-01
-Date: Wed, 16 Apr 2025 11:46:29 +0000
-Message-ID: <367248.c2809326093@nixpkgs.nixlore.dev>
-In-Reply-To: <367248@nixpkgs.nixlore.dev>
-References: <367248@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 11:56:59 +0000
+Message-ID: <367248.rc2046768398@nixpkgs.nixlore.dev>
+In-Reply-To: <367248.rc1963909651@nixpkgs.nixlore.dev>
+References: <367248@nixpkgs.nixlore.dev> <367248.rc1963909651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#issuecomment-2809326093
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#discussion_r2046768398
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 367248` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/im/imager/package.nix b/pkgs/by-name/im/imager/package.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    ncurses
+> +  ];
+> +
+> +  patches =
+> +    [
+> +      ./python-ldflags.patch
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin ([
 
-  2 packages built:
-
-- gildas
-- imager
+Thanks for the explanation. Applying the patches unconditionally turned out to be easier than I would have thought. Done in 6f117aa.

@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] androidStudioPackages.beta: 2024.3.2.10 -> 2024.3.2.11
-Date: Wed, 16 Apr 2025 05:15:54 +0000
-Message-ID: <399042.merged.1744780554@nixpkgs.nixlore.dev>
-In-Reply-To: <399042@nixpkgs.nixlore.dev>
-References: <399042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
+Date: Wed, 16 Apr 2025 05:23:38 +0000
+Message-ID: <398994.rc2046095044@nixpkgs.nixlore.dev>
+In-Reply-To: <398994.rc2045838091@nixpkgs.nixlore.dev>
+References: <398994@nixpkgs.nixlore.dev> <398994.rc2045838091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399042
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#discussion_r2046095044
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1f78b14fc6bc476f7ee7dc19561e022fdc181bad.
+> diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+> @@ -40,13 +40,13 @@ python.pkgs.buildPythonApplication rec {
+> [...]
+> -  patches = [
+> -    # FIXME This shouldn't be necessary and probably has to do with some dependency mismatch.
+> -    ./cache.lock.patch
+> -  ];
+> +  # patches = [
+> +  #   # FIXME This shouldn't be necessary and probably has to do with some dependency mismatch.
+> +  #   ./cache.lock.patch
+> +  # ];
+
+What do you mean ? Removing the comment ?

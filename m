@@ -1,17 +1,27 @@
-From: "polygon" <polygon@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: sherlock
-Date: Wed, 16 Apr 2025 21:03:36 +0000
-Message-ID: <398816.c2810789912@nixpkgs.nixlore.dev>
-In-Reply-To: <398816@nixpkgs.nixlore.dev>
-References: <398816@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [nixos-24.11] portunus: 2.1.1 -> 2.1.2
+Date: Wed, 16 Apr 2025 21:12:50 +0000
+Message-ID: <398886.c2810808176@nixpkgs.nixlore.dev>
+In-Reply-To: <398886@nixpkgs.nixlore.dev>
+References: <398886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398816#issuecomment-2810789912
-X-GitHub-Login: polygon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398886#issuecomment-2810808176
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for opening an issue. Unfortunately, Nixpkgs is [no longer accepting package requests](https://github.com/NixOS/nixpkgs/pull/391926). That said, feel free to [contribute](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md) this package as a pull request yourself.
+## `nixpkgs-review` result
 
-Where exactly does the linked Pull Request specify that package requests are no longer accepted? It merely removes the template for them.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398886`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- go_1_24
+- portunus

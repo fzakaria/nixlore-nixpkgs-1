@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pta2002" <pta2002@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aioesphomeapi: 29.4.0 -> 29.9.0
-Date: Wed, 16 Apr 2025 08:30:50 +0000
-Message-ID: <396579.closed.1744792250@nixpkgs.nixlore.dev>
-In-Reply-To: <396579@nixpkgs.nixlore.dev>
-References: <396579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fleeting-plugin-aws: Switch from `rec` to `finalAttrs`. Run tests.
+Date: Wed, 16 Apr 2025 08:46:07 +0000
+Message-ID: <396977.r2771697712@nixpkgs.nixlore.dev>
+In-Reply-To: <396977@nixpkgs.nixlore.dev>
+References: <396977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396579
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396977#pullrequestreview-2771697712
+X-GitHub-Login: pta2002
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: pta2002 <pta2002@users.noreply.github.com>

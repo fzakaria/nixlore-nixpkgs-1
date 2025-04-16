@@ -1,15 +1,31 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cve-bin-tool: 3.3 -> 3.4
-Date: Tue, 15 Apr 2025 11:55:12 +0000
-Message-ID: <369188.merged.1744718112@nixpkgs.nixlore.dev>
-In-Reply-To: <369188@nixpkgs.nixlore.dev>
-References: <369188@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] font-{alias,util}, gccmakedep, libp{ciacces,threadstub}s: refactor and migrate to pkgs/by-name from xorg namespace
+Date: Wed, 16 Apr 2025 15:57:15 +0000
+Message-ID: <369520.rc2047244305@nixpkgs.nixlore.dev>
+In-Reply-To: <369520.rc2039033264@nixpkgs.nixlore.dev>
+References: <369520@nixpkgs.nixlore.dev> <369520.rc2039033264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369188
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/369520#discussion_r2047244305
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e3512577e5c6883527c4bd957f0a0c1cf53aba6.
+> diff --git a/pkgs/by-name/li/libpciaccess/package.nix b/pkgs/by-name/li/libpciaccess/package.nix
+> @@ -0,0 +1,82 @@
+> [...]
+> +    hash = "sha256-SvQ0RLOK21VF0O0cLORtlgjMR7McI4f8UYFlZ2Wm+nY=";
+> +  };
+> +
+> +  # not sure if needed
+> +  hardeningDisable = [
+> +    "bindnow"
+> +    "relro"
+> +  ];
+
+@thefloweringash viewing the git blame of `generate-expr-from-tarballs.pl`, i see that `hardeningDisable = ["bindnow" "relrow"];` comes from you through https://github.com/NixOS/nixpkgs/commit/9454f71fefcbe413fdfcb61b510256f1301c5f5c (#45328)
+
+What has hardening to do with overrideScope'?
+Why was it added to every xorg package?
+Can it safely be removed?

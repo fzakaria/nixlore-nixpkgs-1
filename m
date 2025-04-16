@@ -1,15 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.numcodecs: 0.15.0 -> 0.15.1
-Date: Wed, 16 Apr 2025 07:13:28 +0000
-Message-ID: <396492.merged.1744787608@nixpkgs.nixlore.dev>
-In-Reply-To: <396492@nixpkgs.nixlore.dev>
-References: <396492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zdns: 2.0.0 -> 2.0.3
+Date: Wed, 16 Apr 2025 07:45:29 +0000
+Message-ID: <396086.r2771510218@nixpkgs.nixlore.dev>
+In-Reply-To: <396086@nixpkgs.nixlore.dev>
+References: <396086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396492
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396086#pullrequestreview-2771510218
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3f640d6da93f11f16fb1fb6a4f3c98baff74f2d.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

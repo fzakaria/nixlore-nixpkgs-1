@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] files-cli: 2.13.266 -> 2.13.278
-Date: Wed, 16 Apr 2025 02:31:41 +0000
-Message-ID: <399036.c2808050178@nixpkgs.nixlore.dev>
-In-Reply-To: <399036@nixpkgs.nixlore.dev>
-References: <399036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] juce: 8.0.6 -> 8.0.7
+Date: Wed, 16 Apr 2025 02:31:44 +0000
+Message-ID: <398891.c2808050253@nixpkgs.nixlore.dev>
+In-Reply-To: <398891@nixpkgs.nixlore.dev>
+References: <398891@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399036#issuecomment-2808050178
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398891#issuecomment-2808050253
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+@NixOS/nixpkgs-merge-bot merge

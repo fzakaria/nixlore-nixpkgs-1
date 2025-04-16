@@ -1,15 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pycrdt-websocket: 0.15.4 -> 0.15.5
-Date: Wed, 16 Apr 2025 11:02:14 +0000
-Message-ID: <398912.merged.1744801334@nixpkgs.nixlore.dev>
-In-Reply-To: <398912@nixpkgs.nixlore.dev>
-References: <398912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python313Packages.devolo-plc-api: 1.4.1 -> 1.5.1
+Date: Wed, 16 Apr 2025 11:02:56 +0000
+Message-ID: <398685.c2809227105@nixpkgs.nixlore.dev>
+In-Reply-To: <398685@nixpkgs.nixlore.dev>
+References: <398685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398912
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398685#issuecomment-2809227105
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 545f9e1615f4f8d937da7ff4c12b5aca37184d59.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398685`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- home-assistant-component-tests.devolo_home_network
+- python312Packages.devolo-plc-api
+- python312Packages.devolo-plc-api.dist
+- python313Packages.devolo-plc-api
+- python313Packages.devolo-plc-api.dist

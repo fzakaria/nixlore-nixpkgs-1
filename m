@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.shiny: 1.3.0 -> 1.4.0
-Date: Wed, 16 Apr 2025 20:39:42 +0000
-Message-ID: <398930.merged.1744835982@nixpkgs.nixlore.dev>
-In-Reply-To: <398930@nixpkgs.nixlore.dev>
-References: <398930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minify: 2.22.4 -> 2.23.1
+Date: Wed, 16 Apr 2025 20:40:11 +0000
+Message-ID: <398929.r2773793041@nixpkgs.nixlore.dev>
+In-Reply-To: <398929@nixpkgs.nixlore.dev>
+References: <398929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398929#pullrequestreview-2773793041
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cb2381ab01d63b505829d885b94bead8cbd00a0.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

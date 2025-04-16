@@ -1,47 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] keepassxc: move to by-name, modernize, fix build on darwin
-Date: Wed, 16 Apr 2025 13:39:21 +0000
-Message-ID: <398600.c2809625768@nixpkgs.nixlore.dev>
-In-Reply-To: <398600@nixpkgs.nixlore.dev>
-References: <398600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] catboost: 1.2.7 -> 1.2.8
+Date: Wed, 16 Apr 2025 13:41:36 +0000
+Message-ID: <399028.c2809631930@nixpkgs.nixlore.dev>
+In-Reply-To: <399028@nixpkgs.nixlore.dev>
+References: <399028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398600#issuecomment-2809625768
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399028#issuecomment-2809631930
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> Maybe try to add `openssl` to `buildInputs`.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 398600`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- keepassxc
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- keepassxc
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- keepassxc
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- keepassxc
+It's already there.

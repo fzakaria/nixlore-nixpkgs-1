@@ -1,120 +1,48 @@
-From: "April John" <aprl@acab.dev>
+From: "sheepforce" <sheepforce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yelp-xsl: fix for CVE-2025-3155
-Date: Wed, 16 Apr 2025 12:28:37 +0000
-Message-ID: <399185.patch.6a51c95c3ad4@nixpkgs.nixlore.dev>
-In-Reply-To: <399185@nixpkgs.nixlore.dev>
-References: <399185@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] openmolcas: 24.10 -> 25.02
+Date: Wed, 16 Apr 2025 12:28:57 +0000
+Message-ID: <399186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399185/commits/6a51c95c3ad4daf06c3effa58eb4ff4a71d1a15d
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399186
+X-GitHub-Login: sheepforce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ye/yelp-xsl/cve-2025-3155.patch | 79 ++++++++++++++++++++
- pkgs/by-name/ye/yelp-xsl/package.nix         |  4 +
- 2 files changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/ye/yelp-xsl/cve-2025-3155.patch
+Updates OpenMolcas to the latest release.
+I've also taken the chance to clean up some of our BLAS/LAPACK handling here. Turns out you can run OpenMolcas just fine with generic BLAS and get rid of all the OpenBLAS/MKL specialities. This also helps with making QCMaquis more portable, which can also be forced to accept generic BLAS/LAPACK with a small patch. As QCMaquis now builds with all BLAS implementations, I've turned it back on by default. However, an additional small patch for NEVPT2 sources became necessary.
 
-diff --git a/pkgs/by-name/ye/yelp-xsl/cve-2025-3155.patch b/pkgs/by-name/ye/yelp-xsl/cve-2025-3155.patch
-new file mode 100644
-index 000000000000..36886d7c4a2a
---- /dev/null
-+++ b/pkgs/by-name/ye/yelp-xsl/cve-2025-3155.patch
-@@ -0,0 +1,79 @@
-+diff --git a/xslt/common/html.xsl b/xslt/common/html.xsl
-+index 77aed075..82832fb4 100644
-+--- a/xslt/common/html.xsl
-++++ b/xslt/common/html.xsl
-+@@ -266,6 +266,16 @@ certain tokens, and you can add your own with {html.sidebar.mode}. See
-+ -->
-+ <xsl:param name="html.sidebar.right" select="''"/>
-+ 
-++<!--@@==========================================================================
-++html.csp.nonce
-++An optional CSP nonce string to allow the execution of scripts and styles.
-++@revision[version=42.2 date=2025-02-22 status=final]
-++
-++This parameter takes a string value that will be added to the 'nonce' attribute
-++of all 'style' and 'script' tags in the generated HTML output. This paramter is used
-++to whitelist script and style tags that are allowed to be executed.
-++-->
-++<xsl:param name="html.csp.nonce" select="false()"/>
-+ 
-+ <!--**==========================================================================
-+ html.output
-+@@ -1124,6 +1134,11 @@ dimensions. All parameters can be automatically computed if not provided.
-+     </xsl:call-template>
-+   </xsl:param>
-+   <style type="text/css">
-++    <xsl:if test="$html.csp.nonce">
-++      <xsl:attribute name="nonce">
-++        <xsl:value-of select="$html.csp.nonce" />
-++      </xsl:attribute>
-++    </xsl:if>
-+     <xsl:call-template name="html.css.content">
-+       <xsl:with-param name="node" select="$node"/>
-+       <xsl:with-param name="direction" select="$direction"/>
-+@@ -1533,6 +1548,11 @@ copy, override this template and provide the necessary files.
-+   <xsl:param name="node" select="."/>
-+   <xsl:if test="$node//mml:*[1]">
-+     <script type="text/javascript">
-++      <xsl:if test="$html.csp.nonce">
-++        <xsl:attribute name="nonce">
-++          <xsl:value-of select="$html.csp.nonce" />
-++        </xsl:attribute>
-++      </xsl:if>
-+       <xsl:attribute name="src">
-+         <xsl:text>http://cdn.mathjax.org/mathjax/latest/MathJax.js?config=MML_HTMLorMML</xsl:text>
-+       </xsl:attribute>
-+@@ -1558,6 +1578,11 @@ result of {html.js.content} to that file.
-+ <xsl:template name="html.js.script">
-+   <xsl:param name="node" select="."/>
-+   <script type="text/javascript">
-++    <xsl:if test="$html.csp.nonce">
-++      <xsl:attribute name="nonce">
-++        <xsl:value-of select="$html.csp.nonce" />
-++      </xsl:attribute>
-++    </xsl:if>
-+     <xsl:call-template name="html.js.content">
-+       <xsl:with-param name="node" select="$node"/>
-+     </xsl:call-template>
-+@@ -2035,8 +2060,19 @@ on all `code` elements with `"syntax"` in the class value.
-+ <xsl:template name="html.js.syntax">
-+   <xsl:param name="node" select="."/>
-+   <xsl:if test="$html.syntax.highlight">
-+-  <script type="text/javascript" src="{$html.js.root}highlight.pack.js"></script>
-+-  <script><![CDATA[
-++    <script type="text/javascript" src="{$html.js.root}highlight.pack.js">
-++      <xsl:if test="$html.csp.nonce">
-++        <xsl:attribute name="nonce">
-++          <xsl:value-of select="$html.csp.nonce" />
-++        </xsl:attribute>
-++      </xsl:if>
-++    </script>
-++    <script>
-++    <xsl:if test="$html.csp.nonce">
-++      <xsl:attribute name="nonce">
-++        <xsl:value-of select="$html.csp.nonce" />
-++      </xsl:attribute>
-++    </xsl:if><![CDATA[
-+ document.addEventListener('DOMContentLoaded', function() {
-+   var matches = document.querySelectorAll('code.syntax')
-+   for (var i = 0; i < matches.length; i++) {
-diff --git a/pkgs/by-name/ye/yelp-xsl/package.nix b/pkgs/by-name/ye/yelp-xsl/package.nix
-index 613e12f0a561..9f776b03e013 100644
---- a/pkgs/by-name/ye/yelp-xsl/package.nix
-+++ b/pkgs/by-name/ye/yelp-xsl/package.nix
-@@ -29,6 +29,10 @@ stdenv.mkDerivation rec {
- 
-   doCheck = true;
- 
-+  patches = [
-+    ./cve-2025-3155.patch
-+  ];
-+
-   passthru = {
-     updateScript = gnome.updateScript {
-       packageName = "yelp-xsl";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399186
+base-commit: 8d74a87fa1fa962c8289b171c059d07ecb0848a0

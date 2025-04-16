@@ -1,29 +1,21 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ilyist" <ilyist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] moonlight: 1.3.9 -> 1.3.14; moonlight: improved stuff and fixed updating
-Date: Wed, 16 Apr 2025 08:54:23 +0000
-Message-ID: <389945.rc2046440791@nixpkgs.nixlore.dev>
-In-Reply-To: <389945.rc2042917661@nixpkgs.nixlore.dev>
-References: <389945@nixpkgs.nixlore.dev> <389945.rc2042917661@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 10:34:05 +0000
+Message-ID: <389945.c2809159570@nixpkgs.nixlore.dev>
+In-Reply-To: <389945@nixpkgs.nixlore.dev>
+References: <389945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389945#discussion_r2046440791
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389945#issuecomment-2809159570
+X-GitHub-Login: ilyist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/moonlight/package.nix b/pkgs/by-name/mo/moonlight/package.nix
-> @@ -1,34 +1,43 @@
-> [...]
-> +    hash = "sha256-4847SrchEPDB9CEZME64E41adIygA/pkoQyRGXNymq0=";
->    };
->  
-> -  nativeBuildInputs = [
-> -    nodejs
-> -    pnpm_9.configHook
-> -  ];
-> +  nativeBuildInputs = [ pnpm_10.configHook ];
-
-Maybe it is platform specific? I am on Linux x86_64.
-
-Yes, please always squash
+I tried updating moonlight to 1.3.14, but got this error below. It should be offline because the sandboxed nix build normally doesn't have internet access nor could I find a solution to this problem.
+```
+Configuring pnpm store
+ ERROR  GET https://registry.npmjs.org/pnpm: request to https://registry.npmjs.org/pnpm failed, reason: getaddrinfo EAI_AGAIN registry.npmjs.org
+For help, run: pnpm help config
+```
+[logs.txt](https://github.com/user-attachments/files/19775571/logs.txt)

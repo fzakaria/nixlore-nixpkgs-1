@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-rook-ceph: init at 0.9.3
-Date: Wed, 16 Apr 2025 20:33:51 +0000
-Message-ID: <398797.c2810702546@nixpkgs.nixlore.dev>
-In-Reply-To: <398797@nixpkgs.nixlore.dev>
-References: <398797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubeone: 1.9.2 -> 1.10.0
+Date: Wed, 16 Apr 2025 20:35:02 +0000
+Message-ID: <398959.r2773778143@nixpkgs.nixlore.dev>
+In-Reply-To: <398959@nixpkgs.nixlore.dev>
+References: <398959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398797#issuecomment-2810702546
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398959#pullrequestreview-2773778143
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2343
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,33 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python313Packages.python-homewizard-energy: 8.3.2 -> 9.0.0
-Date: Wed, 16 Apr 2025 09:18:58 +0000
-Message-ID: <399128.c2808939347@nixpkgs.nixlore.dev>
-In-Reply-To: <399128@nixpkgs.nixlore.dev>
-References: <399128@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpauth: drop unused libsoup dependency
+Date: Wed, 16 Apr 2025 09:20:57 +0000
+Message-ID: <399139.c2808945795@nixpkgs.nixlore.dev>
+In-Reply-To: <399139@nixpkgs.nixlore.dev>
+References: <399139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399128#issuecomment-2808939347
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399139#issuecomment-2808945795
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399128`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- home-assistant-component-tests.homewizard
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.python-homewizard-energy
-- python312Packages.python-homewizard-energy.dist
-- python313Packages.python-homewizard-energy
-- python313Packages.python-homewizard-energy.dist
+Yes, but we have various things depending on webkitgtk rust crate (basically all tauri apps), and none list libsoup explicitly. This shouldn't either - and *certainly* not the `2_4` version.

@@ -1,35 +1,47 @@
-From: "Xdavius" <Xdavius@users.noreply.github.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [BUG] Lutris : missing gettext and build Po files for traductions
-Date: Wed, 16 Apr 2025 03:19:45 +0000
-Message-ID: <399050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/pam: conditional enabling of services
+Date: Wed, 16 Apr 2025 03:23:02 +0000
+Message-ID: <399051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399050
-X-GitHub-Login: Xdavius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399051
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi maintainers,
+If the `*.enable = mkDefault config.*` stuff is a bridge too far, I'd be happy to restore that part to its previous state. The main goal here is being able to disable unneeded PAM stuff.
 
-As a french user, I normally use Lutris in French. But I encountered that my Lutris was still in English after lots of tests.
+## Things done
 
-After watching the code, I haven't see gettext in depends or makedepends.
-
-I have sent the code to IA because I'm not good in nix system and it send me this code to be added 
-
-```lutris-unwrapped.overrideAttrs (old: {
-  nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.gettext ];
-  postInstall = (old.postInstall or "") + ''
-    make -C po install DESTDIR=$out
-  '';
-})```
-
-On Archlinux, all the Lutris package is build and installed with meson so I don't know if the provided code above is good.
-
-Maybe someone can create a PR to fix the package to have traductions working ?
-
-Best regards
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/399050
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399051
+base-commit: d3e86096e23d93be6de1deb13f2213bb77f6c427

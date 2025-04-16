@@ -1,15 +1,47 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.meraki: 1.56.0 -> 2.0.1
-Date: Wed, 16 Apr 2025 23:40:07 +0000
-Message-ID: <398832.merged.1744846807@nixpkgs.nixlore.dev>
-In-Reply-To: <398832@nixpkgs.nixlore.dev>
-References: <398832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glance: 0.7.9 -> 0.7.12
+Date: Wed, 16 Apr 2025 23:42:08 +0000
+Message-ID: <398595.c2811138999@nixpkgs.nixlore.dev>
+In-Reply-To: <398595@nixpkgs.nixlore.dev>
+References: <398595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398595#issuecomment-2811138999
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 823290d7c1c7102aa573a5db4a7252b1f137894a.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398595`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glance
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- glance
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- glance
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- glance

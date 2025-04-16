@@ -1,26 +1,17 @@
-From: "jstncnnr" <jstncnnr@users.noreply.github.com>
+From: "iko-soy" <iko-soy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: 0.14.0 -> 0.15.0
-Date: Wed, 16 Apr 2025 20:07:34 +0000
-Message-ID: <399307.c2810644474@nixpkgs.nixlore.dev>
-In-Reply-To: <399307@nixpkgs.nixlore.dev>
-References: <399307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clickable: 8.3.0 -> 8.3.1
+Date: Wed, 16 Apr 2025 20:08:08 +0000
+Message-ID: <399275.r2773718529@nixpkgs.nixlore.dev>
+In-Reply-To: <399275@nixpkgs.nixlore.dev>
+References: <399275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399307#issuecomment-2810644474
-X-GitHub-Login: jstncnnr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399275#pullrequestreview-2773718529
+X-GitHub-Login: iko-soy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399307`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- bolt-launcher
+Reviewed-by: iko-soy <iko-soy@users.noreply.github.com>

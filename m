@@ -1,75 +1,68 @@
-From: "k-soomro" <k-soomro@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: btop: missing themes
-Date: Wed, 16 Apr 2025 15:36:25 +0000
-Message-ID: <399246@nixpkgs.nixlore.dev>
+Subject: Re: btop: missing themes
+Date: Wed, 16 Apr 2025 15:40:07 +0000
+Message-ID: <399246.c2809983081@nixpkgs.nixlore.dev>
+In-Reply-To: <399246@nixpkgs.nixlore.dev>
+References: <399246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399246
-X-GitHub-Login: k-soomro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399246#issuecomment-2809983081
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+Hmm... I see them in the derivation output and available from the application...
 
-- Unstable (25.05)
-
-### Describe the bug
-
-The `btop` package does not install themes from the btop repository. Is this intentional?
-
-### Steps to reproduce
-
-Install `btop`.
-
-### Expected behaviour
-
-Themes should be installed along with the binary.
-
-### Screenshots
-
-_No response_
-
-### Relevant log output
-
-```console
-
+```bash
+tree result/
+ result
+├──  bin
+│   └──  btop
+└──  share
+    ├──  applications
+    │   └──  btop.desktop
+    ├──  btop
+    │   └──  themes
+    │       ├──  adapta.theme
+    │       ├──  adwaita.theme
+    │       ├──  ayu.theme
+    │       ├──  dracula.theme
+    │       ├──  dusklight.theme
+    │       ├──  elementarish.theme
+    │       ├──  everforest-dark-hard.theme
+    │       ├──  everforest-dark-medium.theme
+    │       ├──  flat-remix-light.theme
+    │       ├──  flat-remix.theme
+    │       ├──  greyscale.theme
+    │       ├──  gruvbox_dark.theme
+    │       ├──  gruvbox_dark_v2.theme
+    │       ├──  gruvbox_light.theme
+    │       ├──  gruvbox_material_dark.theme
+    │       ├──  horizon.theme
+    │       ├──  HotPurpleTrafficLight.theme
+    │       ├──  kyli0x.theme
+    │       ├──  matcha-dark-sea.theme
+    │       ├──  monokai.theme
+    │       ├──  night-owl.theme
+    │       ├──  nord.theme
+    │       ├──  onedark.theme
+    │       ├──  paper.theme
+    │       ├──  phoenix-night.theme
+    │       ├──  solarized_dark.theme
+    │       ├──  solarized_light.theme
+    │       ├──  tokyo-night.theme
+    │       ├──  tokyo-storm.theme
+    │       ├──  tomorrow-night.theme
+    │       └──  whiteout.theme
+    └──  icons
+        └──  hicolor
+            ├──  48x48
+            │   └──  apps
+            │       └──  btop.png
+            └──  scalable
+                └──  apps
+                    └── 󰕙 btop.svg
 ```
 
-### Additional context
-
-_No response_
-
-### System metadata
-
-- system: `"aarch64-darwin"`
- - host os: `Darwin 24.4.0, macOS 15.4`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Determinate Nix 3.0.0) 2.26.3`
- - nixpkgs: `/nix/store/0d3h8gi2q46fb4l563h6pginjw2a90r4-source`
-
-### Notify maintainers
-
-@khaneliman @rmcgibbo
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/399246
+![Image](https://github.com/user-attachments/assets/274dabf6-91b3-4f8c-9e8e-70830ef3c4e4)

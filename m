@@ -1,104 +1,49 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cambalache: 0.90.4 -> 0.94.1
-Date: Wed, 16 Apr 2025 17:44:42 +0000
-Message-ID: <399271.patch.7e3ae9893da1@nixpkgs.nixlore.dev>
-In-Reply-To: <399271@nixpkgs.nixlore.dev>
-References: <399271@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pocket-id: 0.45.0 -> 0.47.0
+Date: Wed, 16 Apr 2025 17:49:00 +0000
+Message-ID: <399272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399271/commits/7e3ae9893da15a03e7369048ed09ccd774835846
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399272
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cambalache/package.nix | 35 ++++++++------------------
- 1 file changed, 11 insertions(+), 24 deletions(-)
+Releases:
+- https://github.com/pocket-id/pocket-id/releases/tag/v0.46.0
+- https://github.com/pocket-id/pocket-id/releases/tag/v0.47.0
 
-diff --git a/pkgs/by-name/ca/cambalache/package.nix b/pkgs/by-name/ca/cambalache/package.nix
-index f81709606017..0e10ba9b654e 100644
---- a/pkgs/by-name/ca/cambalache/package.nix
-+++ b/pkgs/by-name/ca/cambalache/package.nix
-@@ -18,21 +18,21 @@
-   webkitgtk_4_1,
-   webkitgtk_6_0,
-   nix-update-script,
-+  casilda,
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "cambalache";
--  version = "0.90.4";
--
--  format = "other";
-+  version = "0.94.1";
-+  pyproject = false;
- 
-   # Did not fetch submodule since it is only for tests we don't run.
-   src = fetchFromGitLab {
-     domain = "gitlab.gnome.org";
-     owner = "jpu";
-     repo = "cambalache";
--    rev = version;
--    hash = "sha256-XS6JBJuifmN2ElCGk5hITbotZ+fqEdjopL6VqmMP2y4=";
-+    tag = version;
-+    hash = "sha256-dX9YiBCBG/ALWX0W1CjvdUlOCQ6UulnQCiYUscRMKWk=";
-   };
- 
-   nativeBuildInputs = [
-@@ -60,6 +60,7 @@ python3.pkgs.buildPythonApplication rec {
-     # For extra widgets support.
-     libadwaita
-     libhandy
-+    casilda
-   ];
- 
-   # Prevent double wrapping.
-@@ -67,25 +68,11 @@ python3.pkgs.buildPythonApplication rec {
- 
-   postPatch = ''
-     patchShebangs postinstall.py
--    # those programs are used at runtime not build time
--    # https://gitlab.gnome.org/jpu/cambalache/-/blob/0.12.1/meson.build#L79-80
--    substituteInPlace ./meson.build \
--      --replace-fail "find_program('broadwayd', required: true)" "" \
--      --replace-fail "find_program('gtk4-broadwayd', required: true)" ""
-   '';
- 
-   preFixup = ''
-     # Let python wrapper use GNOME flags.
--    makeWrapperArgs+=(
--      # For broadway daemons
--      --prefix PATH : "${
--        lib.makeBinPath [
--          gtk3
--          gtk4
--        ]
--      }"
--      "''${gappsWrapperArgs[@]}"
--    )
-+    makeWrapperArgs+=("''${gappsWrapperArgs[@]}")
-   '';
- 
-   postFixup = ''
-@@ -97,15 +84,15 @@ python3.pkgs.buildPythonApplication rec {
-     updateScript = nix-update-script { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://gitlab.gnome.org/jpu/cambalache";
-     description = "RAD tool for GTK 4 and 3 with data model first philosophy";
-     mainProgram = "cambalache";
--    teams = [ teams.gnome ];
--    license = with licenses; [
-+    teams = [ lib.teams.gnome ];
-+    license = with lib.licenses; [
-       lgpl21Only # Cambalache
-       gpl2Only # tools
-     ];
--    platforms = platforms.unix;
-+    platforms = lib.platforms.unix;
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399272
+base-commit: f171cc962d2cde6d1e6165f31164023472c67bde

@@ -1,17 +1,27 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.40.10 -> 0.50.3
-Date: Wed, 16 Apr 2025 12:07:40 +0000
-Message-ID: <398938.r2772276434@nixpkgs.nixlore.dev>
-In-Reply-To: <398938@nixpkgs.nixlore.dev>
-References: <398938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] twitch-dl: use writableTmpDirAsHomeHook
+Date: Wed, 16 Apr 2025 12:13:15 +0000
+Message-ID: <398906.c2809392707@nixpkgs.nixlore.dev>
+In-Reply-To: <398906@nixpkgs.nixlore.dev>
+References: <398906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398938#pullrequestreview-2772276434
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398906#issuecomment-2809392707
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: dasJ <dasJ@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398906`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- twitch-dl
+- twitch-dl.dist

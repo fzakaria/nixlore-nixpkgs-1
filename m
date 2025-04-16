@@ -1,87 +1,33 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ISSUE_TEMPLATES: remove the package request template
-Date: Wed, 16 Apr 2025 21:43:29 +0000
-Message-ID: <391926.c2810882376@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 23:44:03 +0000
+Message-ID: <391926.c2811151085@nixpkgs.nixlore.dev>
 In-Reply-To: <391926@nixpkgs.nixlore.dev>
 References: <391926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391926#issuecomment-2810882376
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391926#issuecomment-2811151085
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@polygon I can't give you a direct link to the message, since i don't know how to get it :<
+Maintainers of packages are expected to understand the software they package well enough to keep it updated and in a working state, and handle user issue reports about it. This usually means that they should be users of those packages. That is of course not universally true, but generally it results in bad outcomes for people to package software they have no knowledge of or interest in – whether being unable to keep it in working order, being unable to judge whether it works correctly at all, or simply not having enough investment and letting the package go stale as a result. In some cases, we’ve had packages added to fill packaging requests that did not function at all. Users aren’t served by drive‐by package additions that get orphaned, packages that become outdated or insecure or broken, etc. They want functioning, up to date packages, and that’s why we have expectations for maintainers that are generally best fulfilled by people who use the packaged software.
 
-But here is a transcript of the conversation that originated the issue:
-```
-Sandro:
-I don't feel good about adding a more or less not that great maintained in the last 10 years load balancer written in C to the repo.
-Do we accept that?
-https://github.com/NixOS/nixpkgs/pull/383640
+If a contributor uses a piece of software, they don’t need a package request to have incentive to package and maintain it. It’s true that contributors may stumble upon valuable software from user requests and start using it, but in that case what is being done is not really tracking issues in Nixpkgs but participating in discussion about software with Nixpkgs users, so a forum like Discourse is the appropriate place for it.
 
-Are we doing checkbox driven development again
+If we considered it important to have a discussion forum that could be used directly on GitHub, we could use GitHub Discussions, but the project currently chooses to host free‐form discussions on a self‐hosted Discourse. Of course you’re free to make the decision to not use it as a result, but it doesn’t factor in to decisions about what we want on the development‐focused platform. Many packages requests get posted on Discourse anyway, as non‐developer users often dislike using GitHub, so bringing the template back would not reduce fragmentation.
 
-Sandro:
-I don't get what you want to say
-We remove software for that exact reason when it isn't building 🤷
+This PR was open for around two weeks before being merged, and had unanimously positive reactions for the period it was open with the community feedback label, including many active contributors and maintainers. Honestly, that’s more attention than many more impactful changes or even some RFCs get. If it was put to an RFC I would expect it to pass, but the reality is that this change simply does not seem controversial enough among contributors to warrant it.
 
-K900:
-I'm saying that we should not be adding software just because someone asked
+Ultimately, the Nixpkgs GitHub is there to aid in Nixpkgs development and serve the needs of Nixpkgs contributors. More than that, the project as a whole is driven by contributors, a fact explicitly enshrined in our constitution which grants voting rights automatically for active developers (with special approval from the election committee for non‐code contributors), and the Steering Committee they elect, which consists entirely of Nix and Nixpkgs contributors. That's not a special feature of Nixpkgs because we hate users or anything (or I wouldn't be responding now!), but the reality of any FOSS project that doesn't have corporate backing.
 
-Sandro:
-broken + unmaintained -> 🚮
+We don’t have a surplus of active maintainer capacity waiting for more packages to take care of. In fact, we have more packages than we can effectively maintain, and many in the tree are already outdated or broken. Nixpkgs is almost entirely a volunteer project; contributors are either scratching their own itch, or helping others because they find it rewarding. Those scratching their own itch wouldn’t fill package requests anyway, and people who want to support users will go where users go for support, so they will hear about desired packages anyway and can send PRs. The important thing is to not give the impression that the lack of a given piece of software is inherently a deficiency in Nixpkgs that should be corrected, or that we are hoping for contributors to go through ticking off the boxes of all package requests regardless of their personal interest in or knowledge about the software. Instead, such a contributor will be proposing and taking responsibility for a new package that will need justifying on its own merits, which produces much better incentives.
 
-Sandro: [^2]
-So you would 2nd to decline the software and close the PR and issue?
+Every package carries a cost: build time on Hydra that slows down channel updates for everyone, disk space on the cache from the compiled packages and on user machines from the Nixpkgs source tarball, and maintainer time from triaging issues and fixing packages when they break. Of course, we wouldn't have a distro without packages, which is why the cost is offset by bringing value to Nixpkgs by providing useful and desired software, and having an active maintainer involved. Both of those are important, but the latter is harder to come by; filling out a package request takes very little effort in comparison. Given the costs, not every piece of code is necessarily worth including in Nixpkgs, and having someone put in the effort to package and maintain it is part of how we filter things down.
 
-K900:
-Yes
+The asymmetry means that we will always have a constantly‐growing pile of package request issues that there aren’t the resources to add and maintain and that may not necessarily be a good idea to package even if there were. In general, we have to be able to say no for Nixpkgs to be sustainable, and it makes more sense to say no the whole category of things than to spend resources we don’t have individually triaging each request.
 
-emily:
-I am not sure having package request issues is such a great thing in general. having new packages added by people who don't know how the software is meant to work is a recipe for broken packages and later maintainer neglect (because nobody qualified to maintain the package cares about it)
+If you're disappointed by this mismatch in priorities with the project contributors, that's unfortunate, but I think better than Nixpkgs maintainers thinking one thing about what we should prioritize and what kinds of issues are useful while the GitHub templates communicating another. It’s not that it’s inappropriate for people to express that they want some software packaged; it’s just that we seemed to have strong agreement that generally GitHub issues aren’t the appropriate place for it, at least in the form it has generally taken up until now, and that it’s net harmful for the project’s development to encourage.
 
-mjm:
-i was honestly considering suggesting the same thing. would be in favor of getting rid of that particular issue template
-
-emily:
-I think it's okay to say you'd like to see some software packaged, but something like a Discourse post is a better venue because it makes it less like "a problem with Nixpkgs that someone ought to come fix" and more just "someone asking for something"
-
-it's also pretty open-ended. there's software that would be a bad idea to package but achieving consensus to close a package request on those grounds is pretty hard, so in practice we are just going to have more and more of them forever
-
-mjm:
-yeah i don't like the incentives created by having all these packaging request issues sitting around, prompting people to package them just to close the issue and not because it's something they actually want to maintain
-
-```
-(some time later)
-```
-
-Sandro:
-Yep. I would really love to move them into an extra repo.
-
-Ainz Ooal Gown:
-weird thing is that I am using a ssh key not a PAT
-
-Emily: [^2]
-I think if someone PRs removing the template we can just do that 
-
-no need to do anything about the existing ones immediately
-
-Sandro: [^1]
-Would you open that? I really don't have the time right now to participate in such a discussion 
-
-Emily:
-I think everyone is waiting for someone else to do it :P
-
-but it looks like we had 4–5 committers in favour and no objections here at least
-
-Sandro:
-I am at a mini conf the next 2 days :P
-
-Austin Horstman: [^2] 
-*spiderman pointing at each other meme*
-
-SigmaSquadron:
-by the nonexistent power invested in me as the issue templates maintainer, i hereby smite the package request template from existence: https://github.com/NixOS/nixpkgs/pull/391926
-```
+In the case of https://github.com/NixOS/nixpkgs/issues/398816 and https://github.com/NixOS/nixpkgs/issues/398404, those issues contain no more (or less) information than was in the package request template. I don’t know if I’d gloss it as “no longer accepting package requests”, but given the decision that we don’t want to encourage people to open issues from the template, I think closing them was reasonable. (Although there’s no reason to believe that the average old package request issue makes more sense than the average new one, so it might be a better use of time to decide what to do about those; closing ones that never received a comment or reaction might be a sensible proxy for package requests that are safe to close.)

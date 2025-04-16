@@ -1,53 +1,103 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Update beeper 4.0.623 and add zh4ngx as maintainer
-Date: Wed, 16 Apr 2025 00:31:01 +0000
-Message-ID: <395624.c2807860152@nixpkgs.nixlore.dev>
-In-Reply-To: <395624@nixpkgs.nixlore.dev>
-References: <395624@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 01:41:07 +0000
+Message-ID: <395624.rc2045841997@nixpkgs.nixlore.dev>
+In-Reply-To: <395624.patch.18130a4a5ba8@nixpkgs.nixlore.dev>
+References: <395624@nixpkgs.nixlore.dev> <395624.patch.18130a4a5ba8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395624#issuecomment-2807860152
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395624#discussion_r2045841997
+X-GitHub-Login: jshcmpbll
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jshcmpbll just updated and rebased
+> diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+> @@ -1,69 +1,57 @@
+> [...]
+>        text = ''
+>          set -o errexit
+> -        latestLinux="$(curl -s https://download.todesktop.com/2003241lzgn20jd/latest-linux.yml)"
+> -        version="$(echo "$latestLinux" | yq -r .version)"
+> -        update-source-version beeper "$version" "" "https://download.beeper.com/versions/$version/linux/appImage/x64" --source-key=src.src
+> +        latestLinux="$(curl --silent --output /dev/null --write-out "%{redirect_url}\n" https://api.beeper.com/desktop/download/linux/x64/stable/com.automattic.beeper.desktop)"
+> +        version="$(echo "$latestLinux" |  grep --only-matching --extended-regexp '[0-9]+\.[0-9]+\.[0-9]+')"
+> +        update-source-version beeper "$version" "" "https://beeper-desktop.download.beeper.com/builds/Beeper-$version.AppImage"
 
-> > @zh4ngx if you run this at the root of the repo in your working branch it should automatically fetch the new version and update the hash for you.
-> > ```
-> > nix-shell maintainers/scripts/update.nix --argstr package beeper
-> > ```
-> 
-> I'm getting an error when I try to run the script:
-> 
-> ```shell
-> nix-shell maintainers/scripts/update.nix --argstr package beeper
-> 
-> 
-> Going to be running update for following packages:
->  - beeper-4.0.584
-> 
-> Press Enter key to continue...
-> Running update for:
-> Enqueuing group of 1 packages
->  - beeper-4.0.584: UPDATING ...
->  - beeper-4.0.584: ERROR
-> 
-> --- SHOWING ERROR LOG FOR beeper-4.0.584 ----------------------
-> 
-> error: attribute 'src' missing
->        at «string»:1:142:
->             1| let pkgs = (let tree = import ./.; in if builtins.isFunction tree then tree {} else tree); in pkgs.beeper.src.src.drvAttrs.outputHashAlgo or pkgs.beeper.src.src.drvAttrs.outputHash
->              |                                                                                                                                              ^
-> error: attribute 'src' in selection path 'beeper.src.src.drvAttrs.outputHash' not found
-> update-source-version: error: Couldn't evaluate old source hash from 'beeper.src.src'!
-> 
-> 
-> --- SHOWING ERROR LOG FOR beeper-4.0.584 ----------------------
-> The update script for beeper-4.0.584 failed with exit code 1
-> ```
-> 
-> Do you think it has something to do with switching to `appimageTools.wrapAppImage`?
+Hi Andy, sorry for the delay. I’ve only set up the `updateScript` for a couple of packages, and this one had fallen outside of my experience. I spent some time this past weekend digging into it, but didn't have much success.
 
-Fixed the issue by following the appimageTools guide and switching to `wrapType2`.
+I tested your latest changes and noticed it still wasn’t working as expected, so I looked into `update-source-version` a bit more. Turns out, we only need to provide it with the version since the URL uses the version variable. It should look something like this:
+```bash
+update-source-version beeper "$version"
+```
+I tested this by adding a commit on top of your working branch. I manually reverted the version, ran the update script, and confirmed that it works. Here's the diff and output from the update:
+
+Click to expand diff and output
+```bash
+nixos/nixpkgs git --no-pager diff zh4ngx/389967-update-beeper
+diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+index a3cbbed7a2be..71894952cd94 100644
+--- a/pkgs/by-name/be/beeper/package.nix
++++ b/pkgs/by-name/be/beeper/package.nix
+@@ -9,10 +9,10 @@
+ }:
+ let
+   pname = "beeper";
+-  version = "4.0.623";
++  version = "4.0.604";
+   src = fetchurl {
+     url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}.AppImage";
+-    hash = "sha256-K043RQ5BoS1ysnmY+LpRixBmMx2XCbRzhWnWsxg26dg=";
++    hash = "sha256-60PBTfbgYf73bCY2Qxqy8I2vMCziHf5Nuw78cpbVi/8=";
+   };
+   appimageContents = appimageTools.extractType2 {
+     inherit version pname src;
+@@ -51,7 +51,7 @@ appimageTools.wrapType2 {
+         set -o errexit
+         latestLinux="$(curl --silent --output /dev/null --write-out "%{redirect_url}\n" https://api.beeper.com/desktop/download/linux/x64/stable/com.automattic.beeper.desktop)"
+         version="$(echo "$latestLinux" |  grep --only-matching --extended-regexp '[0-9]+\.[0-9]+\.[0-9]+')"
+-        update-source-version beeper "$version" "" "https://beeper-desktop.download.beeper.com/builds/Beeper-$version.AppImage"
++        update-source-version beeper "$version"
+       '';
+     });
+   };
+   
+   
+nixos/nixpkgs nix-shell maintainers/scripts/update.nix --argstr package beeper
+this derivation will be built:
+  /nix/store/krdy81wbbzffrcrhvg0pr2rs3cnsih2y-packages.json.drv
+building '/nix/store/krdy81wbbzffrcrhvg0pr2rs3cnsih2y-packages.json.drv'...
+
+Going to be running update for following packages:
+ - beeper-4.0.604
+
+Press Enter key to continue...
+
+Running update for:
+Enqueuing group of 1 packages
+ - beeper-4.0.604: UPDATING ...
+ - beeper-4.0.604: DONE.
+
+Packages updated!
+
+
+nixos/nixpkgs git --no-pager diff
+diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+index 71894952cd94..d7026fb45a8c 100644
+--- a/pkgs/by-name/be/beeper/package.nix
++++ b/pkgs/by-name/be/beeper/package.nix
+@@ -9,10 +9,10 @@
+ }:
+ let
+   pname = "beeper";
+-  version = "4.0.604";
++  version = "4.0.623";
+   src = fetchurl {
+     url = "https://beeper-desktop.download.beeper.com/builds/Beeper-${version}.AppImage";
+-    hash = "sha256-60PBTfbgYf73bCY2Qxqy8I2vMCziHf5Nuw78cpbVi/8=";
++    hash = "sha256-K043RQ5BoS1ysnmY+LpRixBmMx2XCbRzhWnWsxg26dg=";
+   };
+   appimageContents = appimageTools.extractType2 {
+     inherit version pname src;
+```
+Looks like it’s almost there. Sorry for the back and forth on the `updateScript` hopefully this clears things up!

@@ -1,15 +1,47 @@
 From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aerospace: 0.17.1-Beta -> 0.18.2-Beta
-Date: Wed, 16 Apr 2025 23:45:45 +0000
-Message-ID: <398427.merged.1744847145@nixpkgs.nixlore.dev>
-In-Reply-To: <398427@nixpkgs.nixlore.dev>
-References: <398427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotnet-ef: 9.0.3 -> 9.0.4
+Date: Wed, 16 Apr 2025 23:46:25 +0000
+Message-ID: <398307.c2811157476@nixpkgs.nixlore.dev>
+In-Reply-To: <398307@nixpkgs.nixlore.dev>
+References: <398307@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398427
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398307#issuecomment-2811157476
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77965228155ab13981f14d7d08433c807609f09f.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398307`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dotnet-ef
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dotnet-ef
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dotnet-ef
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- dotnet-ef

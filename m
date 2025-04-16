@@ -1,59 +1,54 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] aws-c-compression: 0.3.0 -> 0.3.1
-Date: Wed, 16 Apr 2025 00:19:28 +0000
-Message-ID: <399024.patch.c70f1ea55d4c@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] aws-c-event-stream: 0.5.0 -> 0.5.4
+Date: Wed, 16 Apr 2025 00:19:29 +0000
+Message-ID: <399024.patch.fe7324719528@nixpkgs.nixlore.dev>
 In-Reply-To: <399024@nixpkgs.nixlore.dev>
 References: <399024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399024/commits/c70f1ea55d4cff36245451164940690f53b01428
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399024/commits/fe732471952834f40d19cfd73d12afe5e462c081
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/aw/aws-c-compression/package.nix | 30 ++++++++-----------
- 1 file changed, 12 insertions(+), 18 deletions(-)
+ .../by-name/aw/aws-c-event-stream/package.nix | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/aw/aws-c-compression/package.nix b/pkgs/by-name/aw/aws-c-compression/package.nix
-index dfd3f53b2935..be9bd7cea067 100644
---- a/pkgs/by-name/aw/aws-c-compression/package.nix
-+++ b/pkgs/by-name/aw/aws-c-compression/package.nix
-@@ -7,39 +7,33 @@
-   nix,
+diff --git a/pkgs/by-name/aw/aws-c-event-stream/package.nix b/pkgs/by-name/aw/aws-c-event-stream/package.nix
+index 24ad66a12d85..d58a04938aa8 100644
+--- a/pkgs/by-name/aw/aws-c-event-stream/package.nix
++++ b/pkgs/by-name/aw/aws-c-event-stream/package.nix
+@@ -12,16 +12,16 @@
+   libexecinfo,
  }:
  
 -stdenv.mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "aws-c-compression";
+   pname = "aws-c-event-stream";
    # nixpkgs-update: no auto update
--  version = "0.3.0";
-+  version = "0.3.1";
+-  version = "0.5.0";
++  version = "0.5.4";
  
    src = fetchFromGitHub {
      owner = "awslabs";
-     repo = "aws-c-compression";
+     repo = "aws-c-event-stream";
 -    rev = "v${version}";
--    sha256 = "sha256-EjvOf2UMju6pycPdYckVxqQ34VOhrIIyvK+O3AVRED4=";
+-    hash = "sha256-lg1qS/u5Fi8nt/tv2ekd8dgQ7rlrF3DrRxqidAoEywY=";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-gpru+hnppgLHhcPfVBOaMdcT6e8wUjZmY7Caaa/KAW4=";
++    hash = "sha256-Y4vyoNlYdIQg/NggBoYtX4CPiCzG24a4mKG8VGTdqy8=";
    };
  
--  nativeBuildInputs = [
--    cmake
--  ];
-+  nativeBuildInputs = [ cmake ];
- 
--  buildInputs = [
--    aws-c-common
--  ];
-+  buildInputs = [ aws-c-common ];
+   nativeBuildInputs = [ cmake ];
+@@ -34,19 +34,17 @@ stdenv.mkDerivation rec {
+     s2n-tls
+   ] ++ lib.optional stdenv.hostPlatform.isMusl libexecinfo;
  
 -  cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=ON"
+-    "-DBUILD_SHARED_LIBS:BOOL=ON"
 -  ];
-+  cmakeFlags = [ "-DBUILD_SHARED_LIBS=ON" ];
++  cmakeFlags = [ "-DBUILD_SHARED_LIBS:BOOL=ON" ];
  
    passthru.tests = {
      inherit nix;
@@ -61,14 +56,14 @@ index dfd3f53b2935..be9bd7cea067 100644
  
 -  meta = with lib; {
 +  meta = {
-     description = "C99 implementation of huffman encoding/decoding";
-     homepage = "https://github.com/awslabs/aws-c-compression";
+     description = "C99 implementation of the vnd.amazon.eventstream content-type";
+     homepage = "https://github.com/awslabs/aws-c-event-stream";
 -    license = licenses.asl20;
 -    platforms = platforms.unix;
--    maintainers = with maintainers; [ r-burns ];
+-    maintainers = with maintainers; [ orivej ];
 +    license = lib.licenses.asl20;
 +    platforms = lib.platforms.unix;
-+    maintainers = with lib.maintainers; [ r-burns ];
++    maintainers = with lib.maintainers; [ orivej ];
    };
 -}
 +})

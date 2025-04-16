@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "faukah" <faukah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] portunus: 2.1.1 -> 2.1.2
-Date: Wed, 16 Apr 2025 11:46:00 +0000
-Message-ID: <398883.merged.1744803960@nixpkgs.nixlore.dev>
-In-Reply-To: <398883@nixpkgs.nixlore.dev>
-References: <398883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imagemagick: add complex text support via libraqm
+Date: Wed, 16 Apr 2025 11:51:55 +0000
+Message-ID: <398867.r2772236472@nixpkgs.nixlore.dev>
+In-Reply-To: <398867@nixpkgs.nixlore.dev>
+References: <398867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398883
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398867#pullrequestreview-2772236472
+X-GitHub-Login: faukah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 472b4108d146d56eafdedaa30bb9376c4d139f89.
+Approved.
+
+Looks fine. Thanks for the contribution!
+
+Reviewed-by: faukah <faukah@users.noreply.github.com>

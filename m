@@ -1,17 +1,26 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "tensor5" <tensor5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: rustdesk{,-flutter}
-Date: Tue, 15 Apr 2025 09:47:17 +0000
-Message-ID: <389638.c2804474092@nixpkgs.nixlore.dev>
-In-Reply-To: <389638@nixpkgs.nixlore.dev>
-References: <389638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitbox: 4.46.3 -> 4.47.2
+Date: Wed, 16 Apr 2025 07:56:08 +0000
+Message-ID: <389926.rc2046328274@nixpkgs.nixlore.dev>
+In-Reply-To: <389926.rc2041173286@nixpkgs.nixlore.dev>
+References: <389926@nixpkgs.nixlore.dev> <389926.rc2041173286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389638#issuecomment-2804474092
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389926#discussion_r2046328274
+X-GitHub-Login: tensor5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When nixos-unstable will be green here, rustdesk should work: https://nixpk.gs/pr-tracker.html?pr=390171
+> diff --git a/pkgs/by-name/bi/bitbox/package.nix b/pkgs/by-name/bi/bitbox/package.nix
+> @@ -2,28 +2,32 @@
+>    lib,
+>    stdenv,
+>    fetchFromGitHub,
+> +  runCommand,
+>    buildNpmPackage,
+>    clang,
+>    go,
+>    libsForQt5,
 
-Unfortunately it required a fix in staging, so it takes more days for it to hit nixos-unstable, but I believe it will be done in a few days or maybe hours.
+Same as below, `rcc` is not present in Qt6.

@@ -1,17 +1,16 @@
-From: "igor-ramazanov" <igor-ramazanov@users.noreply.github.com>
+From: "Pamplemousse" <Pamplemousse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/headplane: init module, 0.6.1
-Date: Wed, 16 Apr 2025 14:12:39 +0000
-Message-ID: <398667.c2809724840@nixpkgs.nixlore.dev>
+Date: Wed, 16 Apr 2025 14:17:28 +0000
+Message-ID: <398667.c2809740303@nixpkgs.nixlore.dev>
 In-Reply-To: <398667@nixpkgs.nixlore.dev>
 References: <398667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#issuecomment-2809724840
-X-GitHub-Login: igor-ramazanov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398667#issuecomment-2809740303
+X-GitHub-Login: Pamplemousse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pamplemousse It was actually me who added `nix` support there :sweat_smile:.
-
-I thought that it's better to add to the `nixpkgs` to provide more streamlined experience, but not sure too, since I am not that familiar with the `nixpkgs`.
+@igor-ramazanov, oh, gotcha, sorry. So the goal would be to move the package and module from the upstream repository to here?
+IMHO, this would indeed provide a nicer experience to `nix` users because we usual get things through `nixpkgs` :+1:

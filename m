@@ -1,47 +1,98 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.memcached: migrate to runTest
-Date: Wed, 16 Apr 2025 11:32:24 +0000
-Message-ID: <399173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.memcached: migrate to runTest
+Date: Wed, 16 Apr 2025 11:32:25 +0000
+Message-ID: <399173.patch.f4d6226cf700@nixpkgs.nixlore.dev>
+In-Reply-To: <399173@nixpkgs.nixlore.dev>
+References: <399173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399173/commits/f4d6226cf700711f759bf1f4fd523aca9d13f871
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |  2 +-
+ nixos/tests/memcached.nix | 58 +++++++++++++++++++--------------------
+ 2 files changed, 29 insertions(+), 31 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399173
-base-commit: c992eb42436406f7b278e71b331e55cd8e7e094a
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 8e83095a7ded..664d08a19e83 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -791,7 +791,7 @@ in
+   mediatomb = handleTest ./mediatomb.nix { };
+   mediawiki = handleTest ./mediawiki.nix { };
+   meilisearch = handleTest ./meilisearch.nix { };
+-  memcached = handleTest ./memcached.nix { };
++  memcached = runTest ./memcached.nix;
+   merecat = handleTest ./merecat.nix { };
+   metabase = handleTest ./metabase.nix { };
+   mihomo = handleTest ./mihomo.nix { };
+diff --git a/nixos/tests/memcached.nix b/nixos/tests/memcached.nix
+index c3f8734e320c..de2d7ab421b6 100644
+--- a/nixos/tests/memcached.nix
++++ b/nixos/tests/memcached.nix
+@@ -1,32 +1,30 @@
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  {
+-    name = "memcached";
++{ pkgs, ... }:
++{
++  name = "memcached";
+ 
+-    nodes.machine = {
+-      imports = [ ../modules/profiles/minimal.nix ];
+-      services.memcached.enable = true;
+-    };
++  nodes.machine = {
++    imports = [ ../modules/profiles/minimal.nix ];
++    services.memcached.enable = true;
++  };
+ 
+-    testScript =
+-      let
+-        testScript =
+-          pkgs.writers.writePython3 "test_memcache"
+-            {
+-              libraries = with pkgs.python3Packages; [ memcached ];
+-            }
+-            ''
+-              import memcache
+-              c = memcache.Client(['localhost:11211'])
+-              c.set('key', 'value')
+-              assert 'value' == c.get('key')
+-            '';
+-      in
+-      ''
+-        machine.start()
+-        machine.wait_for_unit("memcached.service")
+-        machine.wait_for_open_port(11211)
+-        machine.succeed("${testScript}")
+-      '';
+-  }
+-)
++  testScript =
++    let
++      testScript =
++        pkgs.writers.writePython3 "test_memcache"
++          {
++            libraries = [ pkgs.python3Packages.python-memcached ];
++          }
++          ''
++            import memcache
++            c = memcache.Client(['localhost:11211'])
++            c.set('key', 'value')
++            assert 'value' == c.get('key')
++          '';
++    in
++    ''
++      machine.start()
++      machine.wait_for_unit("memcached.service")
++      machine.wait_for_open_port(11211)
++      machine.succeed("${testScript}")
++    '';
++}

@@ -1,33 +1,27 @@
-From: "Matt Moriarity" <matt@mattmoriarity.com>
+From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rq: fix failing tests
-Date: Wed, 16 Apr 2025 05:20:30 +0000
-Message-ID: <399071.patch.7360962d5b93@nixpkgs.nixlore.dev>
-In-Reply-To: <399071@nixpkgs.nixlore.dev>
-References: <399071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] usque: init at 1.4.1
+Date: Wed, 16 Apr 2025 05:27:32 +0000
+Message-ID: <399064.rc2046098452@nixpkgs.nixlore.dev>
+In-Reply-To: <399064.patch.80b321b88f9a@nixpkgs.nixlore.dev>
+References: <399064@nixpkgs.nixlore.dev> <399064.patch.80b321b88f9a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399071/commits/7360962d5b9361e5be020554cb4898b0662523da
-X-GitHub-Login: mjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399064#discussion_r2046098452
+X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rq/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/us/usque/package.nix b/pkgs/by-name/us/usque/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  vendorHash = "sha256-njkwrzw/8m4Y1l8aGxaK+JrYbKo/7pCT/ck0bbdaNbU=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+> +  meta = {
 
-diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
-index a01dc958d179..a992a7675237 100644
---- a/pkgs/development/python-modules/rq/default.nix
-+++ b/pkgs/development/python-modules/rq/default.nix
-@@ -46,6 +46,10 @@ buildPythonPackage rec {
-     sentry-sdk
-   ];
- 
-+  preCheck = ''
-+    export PATH=$out/bin:$PATH
-+  '';
-+
-   __darwinAllowLocalNetworking = true;
- 
-   disabledTests = [
+Changelog is missing

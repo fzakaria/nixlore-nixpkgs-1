@@ -1,47 +1,55 @@
-From: "c4f3z1n" <c4f3z1n@users.noreply.github.com>
+From: =?utf-8?q?Jo=C3=A3o_Nogueira?= <22820003+c4f3z1n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nix-ld: 2.0.3 -> 2.0.4
-Date: Wed, 16 Apr 2025 23:25:09 +0000
-Message-ID: <399334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/nix-ld: update source repository
+Date: Wed, 16 Apr 2025 23:25:10 +0000
+Message-ID: <399334.patch.bf35e5f29372@nixpkgs.nixlore.dev>
+In-Reply-To: <399334@nixpkgs.nixlore.dev>
+References: <399334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399334/commits/bf35e5f293729f17298d213f6b1bbf3d2307422f
 X-GitHub-Login: c4f3z1n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated the repository owner, package version and meta (#371862).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This project was transferred from @Mic92 to @nix-community.
 ---
+ nixos/modules/programs/nix-ld.nix  | 2 +-
+ pkgs/by-name/ni/nix-ld/package.nix | 4 ++--
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399334
-base-commit: ef34634200515c0e19f0e5e488ff52eed7ffeba8
+diff --git a/nixos/modules/programs/nix-ld.nix b/nixos/modules/programs/nix-ld.nix
+index 84e17c65db82..e41742ac7e0d 100644
+--- a/nixos/modules/programs/nix-ld.nix
++++ b/nixos/modules/programs/nix-ld.nix
+@@ -22,7 +22,7 @@ in
+ {
+   meta.maintainers = [ lib.maintainers.mic92 ];
+   options.programs.nix-ld = {
+-    enable = lib.mkEnableOption ''nix-ld, Documentation: <https://github.com/Mic92/nix-ld>'';
++    enable = lib.mkEnableOption ''nix-ld, Documentation: <https://github.com/nix-community/nix-ld>'';
+     package = lib.mkPackageOption pkgs "nix-ld" { };
+     libraries = lib.mkOption {
+       type = lib.types.listOf lib.types.package;
+diff --git a/pkgs/by-name/ni/nix-ld/package.nix b/pkgs/by-name/ni/nix-ld/package.nix
+index b7b517f1976b..8e5463525dc8 100644
+--- a/pkgs/by-name/ni/nix-ld/package.nix
++++ b/pkgs/by-name/ni/nix-ld/package.nix
+@@ -11,7 +11,7 @@ rustPlatform.buildRustPackage rec {
+   version = "2.0.3";
+ 
+   src = fetchFromGitHub {
+-    owner = "mic92";
++    owner = "nix-community";
+     repo = "nix-ld";
+     rev = version;
+     hash = "sha256-NRkLjdMtVfC6dD1gEbYZWFEtbmC2xfD6ft1IP7l76Vw=";
+@@ -49,7 +49,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   meta = with lib; {
+     description = "Run unpatched dynamic binaries on NixOS";
+-    homepage = "https://github.com/Mic92/nix-ld";
++    homepage = "https://github.com/nix-community/nix-ld";
+     license = licenses.mit;
+     maintainers = with maintainers; [ mic92 ];
+     platforms = platforms.linux;

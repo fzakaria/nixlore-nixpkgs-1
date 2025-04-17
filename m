@@ -1,27 +1,15 @@
-From: "axelkar" <axelkar@users.noreply.github.com>
+From: "hexedsilicon" <hexedsilicon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jnitrace: init at 3.3.1
-Date: Thu, 17 Apr 2025 14:09:05 +0000
-Message-ID: <392738.rc2049042455@nixpkgs.nixlore.dev>
-In-Reply-To: <392738.rc2048502665@nixpkgs.nixlore.dev>
-References: <392738@nixpkgs.nixlore.dev> <392738.rc2048502665@nixpkgs.nixlore.dev>
+Subject: Re: evremap: input validation excludes valid options
+Date: Thu, 17 Apr 2025 20:19:56 +0000
+Message-ID: <392906.c2813939034@nixpkgs.nixlore.dev>
+In-Reply-To: <392906@nixpkgs.nixlore.dev>
+References: <392906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392738#discussion_r2049042455
-X-GitHub-Login: axelkar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392906#issuecomment-2813939034
+X-GitHub-Login: hexedsilicon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jn/jnitrace/package.nix b/pkgs/by-name/jn/jnitrace/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  version = "3.3.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-b8azmlYbNEFSUN3MjqpUqNlBTKT0JTLpCVBkk9Rx7+0=";
-> +  };
-> +
-> +  propagatedBuildInputs = with python3Packages; [
-
-Is this an alias? New thing in Nixpkgs?
+I was able to work around this issue by following [this post](https://discourse.nixos.org/t/services-evdevremapkeys-settings-and-yaml-in-configuration-nix/45889/2)

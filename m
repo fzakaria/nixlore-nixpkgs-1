@@ -1,15 +1,26 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eztrace: 1.1-11 -> 2.1.1
-Date: Thu, 17 Apr 2025 20:25:52 +0000
-Message-ID: <395939.c2813952675@nixpkgs.nixlore.dev>
-In-Reply-To: <395939@nixpkgs.nixlore.dev>
-References: <395939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] shipwright: 8.0.6 -> 9.0.2, update darwin dependencies and use applyPatches, include git build details, fix dev builds
+Date: Thu, 17 Apr 2025 21:20:24 +0000
+Message-ID: <395867.c2814048220@nixpkgs.nixlore.dev>
+In-Reply-To: <395867@nixpkgs.nixlore.dev>
+References: <395867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395939#issuecomment-2813952675
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395867#issuecomment-2814048220
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure when to use which. Broken, I suppose.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 395867`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- shipwright

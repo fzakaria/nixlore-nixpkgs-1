@@ -1,27 +1,28 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
-Date: Thu, 17 Apr 2025 02:06:26 +0000
-Message-ID: <398813.rc2048073043@nixpkgs.nixlore.dev>
-In-Reply-To: <398813.rc2048036256@nixpkgs.nixlore.dev>
-References: <398813@nixpkgs.nixlore.dev> <398813.rc2048036256@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-ament-build: init at 0.1.9
+Date: Thu, 17 Apr 2025 02:10:11 +0000
+Message-ID: <398799.rc2048076116@nixpkgs.nixlore.dev>
+In-Reply-To: <398799.patch.aa31eb2b610e@nixpkgs.nixlore.dev>
+References: <398799@nixpkgs.nixlore.dev> <398799.patch.aa31eb2b610e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#discussion_r2048073043
-X-GitHub-Login: MCSeekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398799#discussion_r2048076116
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/geph5/default.nix b/pkgs/applications/networking/geph5/default.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/by-name/ca/cargo-ament-build/package.nix b/pkgs/by-name/ca/cargo-ament-build/package.nix
+> @@ -0,0 +1,37 @@
 > [...]
+> +  passthru.updateScript = nix-update-script { };
 > +
 > +  meta = {
-> +    description = "Modular Internet censorship circumvention system designed specifically to deal with national filtering";
-> +    homepage = "https://github.com/geph-official/geph5";
-> +    changelog = "https://github.com/geph-official/geph5/releases/tag/geph5-client-v${finalAttrs.version}";
-> +    mainProgram = "geph5-client";
-> +    platforms = lib.platforms.linux;
-> +    license = lib.licenses.mpl20;
+> +    description = "Cargo plugin for use with colcon workspaces";
+> +    homepage = "https://github.com/ros2-rust/cargo-ament-build";
+> +    license = with lib.licenses; [ asl20 ];
+> +    maintainers = with lib.maintainers; [ guelakais ];
+> +    platforms = lib.platforms.all;
 
-After asking the author, it is fine to use the MPL2.0 license, so there should be no problem.
+```suggestion
+```

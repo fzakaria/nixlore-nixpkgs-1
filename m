@@ -1,15 +1,17 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-runner: 1.6.1 -> 1.8.0
-Date: Thu, 17 Apr 2025 00:17:57 +0000
-Message-ID: <398130.merged.1744849077@nixpkgs.nixlore.dev>
-In-Reply-To: <398130@nixpkgs.nixlore.dev>
-References: <398130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] focuswriter: fix build
+Date: Thu, 17 Apr 2025 01:35:26 +0000
+Message-ID: <398516.r2774308133@nixpkgs.nixlore.dev>
+In-Reply-To: <398516@nixpkgs.nixlore.dev>
+References: <398516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398130
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398516#pullrequestreview-2774308133
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 709421be37a0546663465b4be2cf6fe9edd11f91.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

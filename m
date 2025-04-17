@@ -1,15 +1,17 @@
 From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gpsd: set rundir deterministically for reproducible builds
-Date: Thu, 17 Apr 2025 14:28:05 +0000
-Message-ID: <394335.c2813127559@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 14:29:12 +0000
+Message-ID: <394335.r2775986224@nixpkgs.nixlore.dev>
 In-Reply-To: <394335@nixpkgs.nixlore.dev>
 References: <394335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394335#issuecomment-2813127559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394335#pullrequestreview-2775986224
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good point! Approved.
+Changes requested.
+
+Commit message is outdated.

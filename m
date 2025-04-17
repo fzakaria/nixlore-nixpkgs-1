@@ -1,26 +1,29 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gnome & nixos/gdm: migration out of x11
-Date: Mon, 14 Apr 2025 18:43:13 +0000
-Message-ID: <392804.rc2042725359@nixpkgs.nixlore.dev>
-In-Reply-To: <392804.rc2042712550@nixpkgs.nixlore.dev>
-References: <392804@nixpkgs.nixlore.dev> <392804.rc2042712550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jnitrace: init at 3.3.1
+Date: Thu, 17 Apr 2025 08:35:37 +0000
+Message-ID: <392738.rc2048502149@nixpkgs.nixlore.dev>
+In-Reply-To: <392738.patch.da3e442de894@nixpkgs.nixlore.dev>
+References: <392738@nixpkgs.nixlore.dev> <392738.patch.da3e442de894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392804#discussion_r2042725359
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392738#discussion_r2048502149
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/desktop-managers/gnome.nix b/nixos/modules/services/desktop-managers/gnome.nix
-> @@ -79,6 +79,42 @@ in
->  
->  {
->  
-> +  imports = [
-> +    (lib.mkRenamedOptionModule
-> +      [ "services" "xserver" "desktopManager" "gnome" "enable" ]
-> +      [ "services" "desktopManager" "gnome" "enable" ]
-> +    )
+> diff --git a/pkgs/by-name/jn/jnitrace/package.nix b/pkgs/by-name/jn/jnitrace/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    frida-python
+> +    colorama
+> +    hexdump
+> +    setuptools
+> +  ];
+> +
+> +  meta = {
+> +    description = "A Frida based tool that traces usage of the JNI API in Android apps";
 
-tysm for pointing on, but i think om my *current* level of skills probably would be better to let it as-is :D
+```suggestion
+    description = "Frida based tool that traces usage of the JNI API in Android apps";
+```

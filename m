@@ -1,42 +1,53 @@
 From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] ollama: remove versionCheckHook
-Date: Thu, 17 Apr 2025 20:53:35 +0000
-Message-ID: <399584.patch.c5c7b6913ba7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] az-pim-cli: switch to passthru version test
+Date: Thu, 17 Apr 2025 20:53:36 +0000
+Message-ID: <399584.patch.1ceddee80fc0@nixpkgs.nixlore.dev>
 In-Reply-To: <399584@nixpkgs.nixlore.dev>
 References: <399584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399584/commits/c5c7b6913ba7310b537b12f4d6c8eebcd7ab8805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399584/commits/1ceddee80fc0a44f0e4cd3c069d5e86166959277
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was failing with "panic: $HOME is not defined"
+--version requires $HOME to be set
 ---
- pkgs/by-name/ol/ollama/package.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/by-name/az/az-pim-cli/package.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/ol/ollama/package.nix b/pkgs/by-name/ol/ollama/package.nix
-index 005c476e3107..d1f9837372db 100644
---- a/pkgs/by-name/ol/ollama/package.nix
-+++ b/pkgs/by-name/ol/ollama/package.nix
-@@ -19,7 +19,6 @@
-   cudaArches ? cudaPackages.cudaFlags.realArches or [ ],
-   darwin,
-   autoAddDriverRunpath,
+diff --git a/pkgs/by-name/az/az-pim-cli/package.nix b/pkgs/by-name/az/az-pim-cli/package.nix
+index 8878135ed3e8..e595583cde3b 100644
+--- a/pkgs/by-name/az/az-pim-cli/package.nix
++++ b/pkgs/by-name/az/az-pim-cli/package.nix
+@@ -5,8 +5,9 @@
+   installShellFiles,
+   stdenv,
+   buildPackages,
 -  versionCheckHook,
+   nix-update-script,
++  testers,
++  az-pim-cli,
+ }:
+ buildGoModule (finalAttrs: {
+   pname = "az-pim-cli";
+@@ -37,11 +38,13 @@ buildGoModule (finalAttrs: {
+     ''
+   );
  
-   # passthru
-   nixosTests,
-@@ -247,10 +246,6 @@ goBuild {
- 
-   __darwinAllowLocalNetworking = true;
- 
--  nativeInstallCheck = [ versionCheckHook ];
--  versionCheckProgramArg = "--version";
 -  doInstallCheck = true;
+-  nativeInstallCheck = [ versionCheckHook ];
+-  versionCheckProgramArg = "version";
 -
-   passthru = {
-     tests =
-       {
+-  passthru.updateScript = nix-update-script { };
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion {
++      command = "HOME=$TMPDIR az-pim-cli --version";
++      package = az-pim-cli;
++    };
++  };
+ 
+   meta = {
+     description = "List and activate Azure Entra ID Privileged Identity Management roles from the CLI";

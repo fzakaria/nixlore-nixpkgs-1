@@ -1,15 +1,36 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/hardware/nvidia: relax conditions eager loading nvidia-uvm
-Date: Thu, 17 Apr 2025 17:02:03 +0000
-Message-ID: <398355.c2813565424@nixpkgs.nixlore.dev>
-In-Reply-To: <398355@nixpkgs.nixlore.dev>
-References: <398355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] SDL2_classic: 2.32.2 -> 2.32.4
+Date: Thu, 17 Apr 2025 18:50:50 +0000
+Message-ID: <398067.c2813772801@nixpkgs.nixlore.dev>
+In-Reply-To: <398067@nixpkgs.nixlore.dev>
+References: <398067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398355#issuecomment-2813565424
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398067#issuecomment-2813772801
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage now that we remembered https://github.com/NixOS/nixpkgs/pull/334340/files, could you please rewrite the commit message to cite the previous commit and to explain that we're making the decision to eager-load the module for all users of the open driver because otherwise we (evidently) still get confused by the error on headless configurations. If we encounter ordering issues again (loading nvidia-uvm too early) we follow up by rolling out a more granular solution. One way to achieve that might be to go forward refactoring `hardware.nvidia` and disentangling it from `services.xserver`
+> This doesn't need to go to staging anymore.
+
+Good point. Switched to `master`.
+
+> Also, CI complains about your formatting, please fix.
+
+Looking at the failure I thing the failure is unrelated to `SDL2_classic` changes but is related to something called `playwright`:
+
+```diff
+--- a/pkgs/development/web/playwright/webkit.nix
++++ b/pkgs/development/web/playwright/webkit.nix
+@@ -80,7 +80,7 @@ let
+         hash = "sha256-ME/mkaHhFeHajTbc7zhg9vtf/8XgkgSRu9I/mlQXnds=";
+       };
+       postPatch = "";
+-      patches = [];
++      patches = [ ];
+     }
+   );
+```
+
+Rebased against a newer merge base hoping it was fixed since.

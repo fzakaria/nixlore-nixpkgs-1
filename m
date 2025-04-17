@@ -1,39 +1,47 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.bsnes: 0-unstable-2025-04-04 -> 0-unstable-2025-04-11
-Date: Thu, 17 Apr 2025 20:51:15 +0000
-Message-ID: <399583.patch.0dba425c1792@nixpkgs.nixlore.dev>
-In-Reply-To: <399583@nixpkgs.nixlore.dev>
-References: <399583@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] treewide: fix versionCheckHook in nativeInstallCheck
+Date: Thu, 17 Apr 2025 20:53:33 +0000
+Message-ID: <399584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399583/commits/0dba425c17927280f8f7c88ec104cfda34743124
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399584
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/libretro/cores/bsnes.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Most if not all of these are due to my suggestions. Got this in my head b/c @GaetanLepage [suggested `nativeInstallCheck = [ versionCheckHook ];` on one of my prs](https://github.com/NixOS/nixpkgs/pull/390236#discussion_r2008939689)
 
-diff --git a/pkgs/applications/emulators/libretro/cores/bsnes.nix b/pkgs/applications/emulators/libretro/cores/bsnes.nix
-index 07f1f03b2148..846b6d9ddb0f 100644
---- a/pkgs/applications/emulators/libretro/cores/bsnes.nix
-+++ b/pkgs/applications/emulators/libretro/cores/bsnes.nix
-@@ -5,13 +5,13 @@
- }:
- mkLibretroCore {
-   core = "bsnes";
--  version = "0-unstable-2025-04-04";
-+  version = "0-unstable-2025-04-11";
- 
-   src = fetchFromGitHub {
-     owner = "libretro";
-     repo = "bsnes-libretro";
--    rev = "8d89089d35bedc257dc13bebd3790f70417311a5";
--    hash = "sha256-0n2N2Ks8MIy7dcuj2SESjDNxma7RRhAgOxQ5sC3XJTM=";
-+    rev = "b102d6d5817b25aa059b573cd3b7675f2e375fa4";
-+    hash = "sha256-a77SSoz0C189iNHUB2bcO3X76LPbA/V7pAZtUR03u48=";
-   };
- 
-   makefile = "Makefile";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399584
+base-commit: b024ced1aac25639f8ca8fdfc2f8c4fbd66c48ef

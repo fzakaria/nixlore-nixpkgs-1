@@ -1,15 +1,17 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tokyonight-gtk-theme: 0-unstable-2024-11-06 -> 0-unstable-2025-04-24
-Date: Thu, 17 Apr 2025 07:24:48 +0000
-Message-ID: <399405.c2812032352@nixpkgs.nixlore.dev>
-In-Reply-To: <399405@nixpkgs.nixlore.dev>
-References: <399405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: 7.35 -> 7.36
+Date: Thu, 17 Apr 2025 07:25:37 +0000
+Message-ID: <399222.r2774840536@nixpkgs.nixlore.dev>
+In-Reply-To: <399222@nixpkgs.nixlore.dev>
+References: <399222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399405#issuecomment-2812032352
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399222#pullrequestreview-2774840536
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Waiting for GNOME 48 in Nixpkgs...
+Approved.
+
+Reviewed-by: ghost <ghost@users.noreply.github.com>

@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fboundp" <fboundp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
-Date: Thu, 17 Apr 2025 21:57:41 +0000
-Message-ID: <398018.rc2049698843@nixpkgs.nixlore.dev>
-In-Reply-To: <398018.rc2048423735@nixpkgs.nixlore.dev>
-References: <398018@nixpkgs.nixlore.dev> <398018.rc2048423735@nixpkgs.nixlore.dev>
+Subject: Re: wezterm: toast notifications fail or crash on macOS
+Date: Thu, 17 Apr 2025 23:37:18 +0000
+Message-ID: <397866.c2814205530@nixpkgs.nixlore.dev>
+In-Reply-To: <397866@nixpkgs.nixlore.dev>
+References: <397866@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018#discussion_r2049698843
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397866#issuecomment-2814205530
+X-GitHub-Login: fboundp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
-> @@ -89,35 +84,20 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->  
-> -  doCheck = true;
-> -  checkPhase = ''
-> -    runHook preCheck
-> -    ./xmpp-vala-test
-> -    ./signal-protocol-vala-test
-> -    runHook postCheck
-> -  '';
-
-Need to set doCheck = true and then meson check is run.
+It is not a code signing issue. The WezTerm.app bundle is not valid due to the symlinks that point outside of it.

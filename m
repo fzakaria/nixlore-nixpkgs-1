@@ -1,15 +1,20 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "magnetophon" <magnetophon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpauth: drop unused libsoup dependency
-Date: Thu, 17 Apr 2025 17:20:15 +0000
-Message-ID: <399139.merged.1744910415@nixpkgs.nixlore.dev>
-In-Reply-To: <399139@nixpkgs.nixlore.dev>
-References: <399139@nixpkgs.nixlore.dev>
+Subject: Package request: Resonarium synth
+Date: Thu, 17 Apr 2025 17:23:27 +0000
+Message-ID: <399525@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399139
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399525
+X-GitHub-Login: magnetophon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ec237aaad5a720b39223fcce41676b0c40307372.
+https://github.com/gabrielsoule/resonarium
+
+Resonarium is a MPE-compatible expressive physical modeling synthesizer. It is designed to encourage abstract sound design, exploration, and open-ended play.
+
+https://youtu.be/SwqL1OHsCoc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399525

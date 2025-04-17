@@ -1,51 +1,61 @@
-From: "jokesper" <jokesper@users.noreply.github.com>
+From: "Joschua Kesper" <jokesper@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Implement Conditional imports
-Date: Thu, 17 Apr 2025 17:30:55 +0000
-Message-ID: <399527@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lib.modules: Properly handle `mkIf` on toplevel in modules
+Date: Thu, 17 Apr 2025 17:30:56 +0000
+Message-ID: <399527.patch.d0657ee642e0@nixpkgs.nixlore.dev>
+In-Reply-To: <399527@nixpkgs.nixlore.dev>
+References: <399527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399527
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399527/commits/d0657ee642e0b25793c1f20ef82406d91ba6f65e
 X-GitHub-Login: jokesper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Allow conditional imports, this is done by always importing and pushing any `mkIf` into the module.
+This wasn't broken, but we simply skipped the
 
-~~This also allows conditionally importing modules one didn't write. I.e. when using flake, you could toggle them via personal options~~
+  else if m._type == "if" || m._type == "override" then
 
-Certain design decisions are documented in the respective commit bodies.
+branch and did it instead in `unifyModuleSyntax`.
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Since we want to change the branch, we want to make sure
+it is always called correctly.
 ---
+ lib/modules.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399527
-base-commit: 39c42a6f6857d30d8d2f828ee00fc667b5927b3e
+diff --git a/lib/modules.nix b/lib/modules.nix
+index 290b9ce0b698..7134e4b9ebdf 100644
+--- a/lib/modules.nix
++++ b/lib/modules.nix
+@@ -25,6 +25,7 @@ let
+     isFunction
+     oldestSupportedReleaseIsAtLeast
+     isList
++    isPath
+     isString
+     length
+     mapAttrs
+@@ -375,7 +376,7 @@ let
+       loadModule =
+         args: fallbackFile: fallbackKey: m:
+         if isFunction m then
+-          unifyModuleSyntax fallbackFile fallbackKey (applyModuleArgs fallbackKey m args)
++          loadModule args fallbackFile fallbackKey (applyModuleArgs fallbackKey m args)
+         else if isAttrs m then
+           if m._type or "module" == "module" then
+             unifyModuleSyntax fallbackFile fallbackKey m
+@@ -400,10 +401,10 @@ let
+             ];
+           in
+           throw "Module imports can't be nested lists. Perhaps you meant to remove one level of lists? Definitions: ${showDefs defs}"
++        else if isPath m || isString m then
++          loadModule args (toString m) (toString m) (import m)
+         else
+-          unifyModuleSyntax (toString m) (toString m) (
+-            applyModuleArgsIfFunction (toString m) (import m) args
+-          );
++          throw "module ${fallbackFile} (${fallbackKey}) does not look like a module.";
+ 
+       checkModule =
+         if class != null then

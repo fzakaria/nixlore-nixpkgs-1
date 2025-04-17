@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gaw: unbreak on GCC 14
-Date: Thu, 17 Apr 2025 08:14:08 +0000
-Message-ID: <394438.c2812137407@nixpkgs.nixlore.dev>
-In-Reply-To: <394438@nixpkgs.nixlore.dev>
-References: <394438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsd: set rundir deterministically for reproducible builds
+Date: Thu, 17 Apr 2025 10:37:15 +0000
+Message-ID: <394335.c2812462544@nixpkgs.nixlore.dev>
+In-Reply-To: <394335@nixpkgs.nixlore.dev>
+References: <394335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394438#issuecomment-2812137407
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394335#issuecomment-2812462544
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The original URL is also three years out of date, so I'd rather not use it. Even if it starts working again.
+@bjornfor @SuperSandro2000 did you want to have another look before we merge?

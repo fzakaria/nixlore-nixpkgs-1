@@ -1,17 +1,15 @@
-From: "mikitsu" <mikitsu@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/users-groups: don't allocate coinciding subuid ranges with autoSubUidGidRange
-Date: Sun, 13 Apr 2025 19:08:14 +0000
-Message-ID: <386501.c2800081474@nixpkgs.nixlore.dev>
-In-Reply-To: <386501@nixpkgs.nixlore.dev>
-References: <386501@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_000/100]_GNOME:_47_=E2=86=92_48?=
+Date: Thu, 17 Apr 2025 10:46:56 +0000
+Message-ID: <386514.c2812482429@nixpkgs.nixlore.dev>
+In-Reply-To: <386514@nixpkgs.nixlore.dev>
+References: <386514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386501#issuecomment-2800081474
-X-GitHub-Login: mikitsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386514#issuecomment-2812482429
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've added the warning without the `system.stateVersion` gate, as it only triggers when a subuid range actually changes, which shouldn't happen on new systems (and exactly once on old systems).
-
-Are you OK with the text?
+Status?

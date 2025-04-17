@@ -1,15 +1,28 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferrishot: 0.1.0 -> 0.2.0
-Date: Thu, 17 Apr 2025 04:47:10 +0000
-Message-ID: <399321.merged.1744865230@nixpkgs.nixlore.dev>
-In-Reply-To: <399321@nixpkgs.nixlore.dev>
-References: <399321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] starship: refactor, move to by-name, etc
+Date: Thu, 17 Apr 2025 05:01:17 +0000
+Message-ID: <399355.c2811749141@nixpkgs.nixlore.dev>
+In-Reply-To: <399355@nixpkgs.nixlore.dev>
+References: <399355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399321
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399355#issuecomment-2811749141
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d6622d5e11b06bc0c9f02cff41074e078ef5b07.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 399355`
+
+Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14508181278
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- starship

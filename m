@@ -1,17 +1,24 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscodium: 1.99.22418 -> 1.99.32562
-Date: Thu, 17 Apr 2025 20:17:01 +0000
-Message-ID: <399526.r2776822150@nixpkgs.nixlore.dev>
-In-Reply-To: <399526@nixpkgs.nixlore.dev>
-References: <399526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlohmann_json: 3.11.3 -> 3.12.0
+Date: Thu, 17 Apr 2025 20:18:53 +0000
+Message-ID: <399385.c2813937366@nixpkgs.nixlore.dev>
+In-Reply-To: <399385@nixpkgs.nixlore.dev>
+References: <399385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399526#pullrequestreview-2776822150
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399385#issuecomment-2813937366
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+`nix` starts failing 2 tests:
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+```
+Summary of Failures:
+
+  3/194 libutil-tests / nix-util-tests                                      FAIL            0.24s   exit status 1
+  4/194 libstore-tests / nix-store-tests                                    FAIL            0.26s   exit status 1
+```
+
+Converting to draft.

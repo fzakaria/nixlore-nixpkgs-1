@@ -1,15 +1,15 @@
 From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/61] rPackages.EBSeq: fix build (#400630)
-Date: Thu, 17 Apr 2025 00:50:17 +0000
-Message-ID: <399350.patch.b45229cf20ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/61] rPackages.Rigraphlib: add sysdep (#401466)
+Date: Thu, 17 Apr 2025 00:50:18 +0000
+Message-ID: <399350.patch.5a6005090ab5@nixpkgs.nixlore.dev>
 In-Reply-To: <399350@nixpkgs.nixlore.dev>
 References: <399350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399350/commits/b45229cf20ac6484143a91bd50d4cbd36e429dcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399350/commits/5a6005090ab5412597341bfb2bc3b850e9b67062
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b45229cf20ac6484143a91bd50d4cbd36e429dcb is a merge and has no patch of its own.]
+[nixlore: commit 5a6005090ab5412597341bfb2bc3b850e9b67062 is a merge and has no patch of its own.]

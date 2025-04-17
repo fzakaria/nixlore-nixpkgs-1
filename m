@@ -1,15 +1,17 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gsignond: remove
-Date: Thu, 17 Apr 2025 19:55:59 +0000
-Message-ID: <399421.merged.1744919759@nixpkgs.nixlore.dev>
-In-Reply-To: <399421@nixpkgs.nixlore.dev>
-References: <399421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoekt: 3.7.2-2-unstable-2025-03-25 -> 3.7.2-2-unstable-2025-04-15
+Date: Thu, 17 Apr 2025 19:56:01 +0000
+Message-ID: <399249.r2776764342@nixpkgs.nixlore.dev>
+In-Reply-To: <399249@nixpkgs.nixlore.dev>
+References: <399249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399421
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399249#pullrequestreview-2776764342
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3e877c2f8664e8dee89b38eac7418c3aa8f9ff4.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

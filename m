@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cewler: 1.2.0 -> 1.3.1
-Date: Thu, 17 Apr 2025 21:06:51 +0000
-Message-ID: <399524.merged.1744924011@nixpkgs.nixlore.dev>
-In-Reply-To: <399524@nixpkgs.nixlore.dev>
-References: <399524@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-cli: use finalAttrs pattern
+Date: Thu, 17 Apr 2025 21:10:06 +0000
+Message-ID: <399553.rc2049653477@nixpkgs.nixlore.dev>
+In-Reply-To: <399553.rc2049595987@nixpkgs.nixlore.dev>
+References: <399553@nixpkgs.nixlore.dev> <399553.rc2049595987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399524
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399553#discussion_r2049653477
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44597de7dffec4fc3f0ad771bcb14cc290fe9ae5.
+> diff --git a/pkgs/by-name/en/ente-cli/package.nix b/pkgs/by-name/en/ente-cli/package.nix
+> @@ -50,27 +45,30 @@ buildGoModule {
+> [...]
+>      # > error setting password in keyring: exit status 195
+>      #
+> -    + lib.optionalString (stdenv.buildPlatform.isLinux && canExecute) ''
+> -      export ENTE_CLI_CONFIG_PATH=$TMP
+> -      export ENTE_CLI_SECRETS_PATH=$TMP/secrets
+> +    +
+> +      lib.optionalString
+> +        (stdenv.buildPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform)
+
+oki fine to keep it as is for this pr then.

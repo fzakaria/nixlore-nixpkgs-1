@@ -1,19 +1,27 @@
-From: "RossSmyth" <RossSmyth@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] hunspell: refactor, to by-name and add withDicts helper
-Date: Thu, 17 Apr 2025 21:01:46 +0000
-Message-ID: <397817.c2814015400@nixpkgs.nixlore.dev>
-In-Reply-To: <397817@nixpkgs.nixlore.dev>
-References: <397817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
+Date: Thu, 17 Apr 2025 21:57:41 +0000
+Message-ID: <398018.rc2049698843@nixpkgs.nixlore.dev>
+In-Reply-To: <398018.rc2048423735@nixpkgs.nixlore.dev>
+References: <398018@nixpkgs.nixlore.dev> <398018.rc2048423735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397817#issuecomment-2814015400
-X-GitHub-Login: RossSmyth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018#discussion_r2049698843
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/networking/instant-messengers/dino/default.nix b/pkgs/applications/networking/instant-messengers/dino/default.nix
+> @@ -89,35 +84,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+>  
+> -  doCheck = true;
+> -  checkPhase = ''
+> -    runHook preCheck
+> -    ./xmpp-vala-test
+> -    ./signal-protocol-vala-test
+> -    runHook postCheck
+> -  '';
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397817`
+Need to set doCheck = true and then meson check is run.

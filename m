@@ -1,27 +1,24 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dramforever" <dramforever@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] docs: add toolchains and llvm
-Date: Thu, 17 Apr 2025 05:53:23 +0000
-Message-ID: <398741.rc2048281622@nixpkgs.nixlore.dev>
-In-Reply-To: <398741.rc2048278597@nixpkgs.nixlore.dev>
-References: <398741@nixpkgs.nixlore.dev> <398741.rc2048278597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add basic x32 support
+Date: Thu, 17 Apr 2025 06:08:53 +0000
+Message-ID: <398802.rc2048298053@nixpkgs.nixlore.dev>
+In-Reply-To: <398802.rc2048276117@nixpkgs.nixlore.dev>
+References: <398802@nixpkgs.nixlore.dev> <398802.rc2048276117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398741#discussion_r2048281622
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398802#discussion_r2048298053
+X-GitHub-Login: dramforever
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/toolchains/llvm.chapter.md b/doc/toolchains/llvm.chapter.md
-> @@ -0,0 +1,31 @@
-> [...]
-> +  crossSystem = {
-> +    useLLVM = true;
-> +    linker = "lld";
-> +  };
-> +}
-> +```
-> +
-> +Note that we set `linker` to `lld`, this is because LLVM has its own linker called "lld". By setting it, we utilize Clang and lld within this new instance of nixpkgs. The other method which nixpkgs supports for building everything with LLVM is via `pkgsLLVM`. This is recommended to be used with `nix-build` (or `nix build`). An example of this is as simple as the following:
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -84,6 +84,9 @@ let
+>            ../../build-support/setup-hooks/set-source-date-epoch-to-latest.sh
+>            ../../build-support/setup-hooks/strip.sh
+>          ]
+> +        ++ lib.optionals hostPlatform.isX32 [
+> +          ../../build-support/setup-hooks/move-libx32.sh
+> +        ]
 
-Ok, I've changed it.
+It would, but it would also rebuild the world for something rather inconsequential. I wasn't sure which one to use, so I used the solution that would make it convenient for me to make this work.

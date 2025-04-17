@@ -1,47 +1,138 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cg3: 1.3.9 -> 1.5.1
-Date: Thu, 17 Apr 2025 23:05:12 +0000
-Message-ID: <399616@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cg3: 1.3.9 -> 1.5.1
+Date: Thu, 17 Apr 2025 23:05:13 +0000
+Message-ID: <399616.patch.7ddea363380b@nixpkgs.nixlore.dev>
+In-Reply-To: <399616@nixpkgs.nixlore.dev>
+References: <399616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399616/commits/7ddea363380b2e5bb4298504f1502ed94acd414b
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/GrammarSoft/cg3/compare/v1.3.9...v1.5.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cg/cg3/package.nix | 102 ++++++++++++++++----------------
+ 1 file changed, 51 insertions(+), 51 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399616
-base-commit: 3d28ca2fe258c386f206e553a28ec1e4ff8cd103
+diff --git a/pkgs/by-name/cg/cg3/package.nix b/pkgs/by-name/cg/cg3/package.nix
+index e4e142d641ee..6423db36f790 100644
+--- a/pkgs/by-name/cg/cg3/package.nix
++++ b/pkgs/by-name/cg/cg3/package.nix
+@@ -7,64 +7,64 @@
+   cmake,
+   icu,
+   boost,
++  pkg-config,
++  sqlite,
++  cg3,
+ }:
+ 
+-let
+-  cg3 = stdenv.mkDerivation rec {
+-    pname = "cg3";
+-    version = "1.3.9";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "cg3";
++  version = "1.5.1";
+ 
+-    src = fetchFromGitHub {
+-      owner = "GrammarSoft";
+-      repo = "cg3";
+-      rev = "v${version}";
+-      sha256 = "sha256-TiEhhk90w5GibGZ4yalIf+4qLA8NoU6+GIPN6QNTz2A=";
+-    };
+-
+-    nativeBuildInputs = [
+-      cmake
+-    ];
++  src = fetchFromGitHub {
++    owner = "GrammarSoft";
++    repo = "cg3";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-R3ePghkr4m6FmiHfhPVdLRAJaipIBhGLOX0Hz1nNPv4=";
++  };
+ 
+-    buildInputs = [
+-      icu
+-      boost
+-    ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++  ];
+ 
+-    doCheck = true;
++  buildInputs = [
++    icu
++    boost
++    sqlite
++  ];
+ 
+-    postFixup = ''
+-      substituteInPlace "$out"/lib/pkgconfig/cg3.pc \
+-        --replace '=''${prefix}//' '=/'
+-    '';
++  doCheck = true;
+ 
+-    passthru.tests.minimal =
+-      runCommand "${pname}-test"
+-        {
+-          buildInputs = [
+-            cg3
+-            dieHook
+-          ];
+-        }
+-        ''
+-          echo 'DELIMITERS = "."; ADD (tag) (*);' >grammar.cg3
+-          printf '"<a>"\n\t"a" tag\n\n' >want.txt
+-          printf '"<a>"\n\t"a"\n\n' | vislcg3 -g grammar.cg3 >got.txt
+-          diff -s want.txt got.txt || die "Grammar application did not produce expected parse"
+-          touch $out
+-        '';
++  postFixup = ''
++    substituteInPlace "$out"/lib/pkgconfig/cg3.pc \
++      --replace-fail '=''${prefix}//' '=/'
++  '';
+ 
+-    # TODO, consider optionals:
+-    # - Enable tcmalloc unless darwin?
+-    # - Enable python bindings?
++  passthru.tests.minimal =
++    runCommand "cg3-test"
++      {
++        buildInputs = [
++          cg3
++          dieHook
++        ];
++      }
++      ''
++        echo 'DELIMITERS = "."; ADD (tag) (*);' >grammar.cg3
++        printf '"<a>"\n\t"a" tag\n\n' >want.txt
++        printf '"<a>"\n\t"a"\n\n' | vislcg3 -g grammar.cg3 >got.txt
++        diff -s want.txt got.txt || die "Grammar application did not produce expected parse"
++        touch $out
++      '';
+ 
+-    meta = with lib; {
+-      homepage = "https://github.com/GrammarSoft/cg3";
+-      description = "Constraint Grammar interpreter, compiler and applicator vislcg3";
+-      maintainers = with maintainers; [ unhammer ];
+-      license = licenses.gpl3Plus;
+-      platforms = platforms.all;
+-    };
++  # TODO, consider optionals:
++  # - Enable tcmalloc unless darwin?
++  # - Enable python bindings?
++  meta = {
++    homepage = "https://github.com/GrammarSoft/cg3";
++    description = "Constraint Grammar interpreter, compiler and applicator vislcg3";
++    maintainers = with lib.maintainers; [ unhammer ];
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.all;
+   };
+-
+-in
+-cg3
++})

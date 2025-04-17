@@ -1,19 +1,34 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "honnip" <honnip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] nixos/draupnir: init
-Date: Thu, 17 Apr 2025 03:16:30 +0000
-Message-ID: <398457.c2811624185@nixpkgs.nixlore.dev>
-In-Reply-To: <398457@nixpkgs.nixlore.dev>
-References: <398457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.guillotine: 25 -> 26
+Date: Thu, 17 Apr 2025 03:35:11 +0000
+Message-ID: <398399.r2774493063@nixpkgs.nixlore.dev>
+In-Reply-To: <398399@nixpkgs.nixlore.dev>
+References: <398399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398457#issuecomment-2811624185
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398399#pullrequestreview-2774493063
+X-GitHub-Login: honnip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wow, not sure how that happened :confused: Sorry!
+Approved.
 
-Anyway, rebased version of this branch here https://github.com/mweinelt/nixpkgs/tree/draupnir.
+https://gitlab.com/ente76/guillotine/-/compare/v25...v26
 
-Please make sure not to open PRs from the master branch anymore.
+The diff is just a version bump
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398399`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- gnomeExtensions.guillotine
+
+Reviewed-by: honnip <honnip@users.noreply.github.com>

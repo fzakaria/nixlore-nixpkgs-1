@@ -1,39 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] urn-timer: 0-unstable-2025-02-07 -> 0-unstable-2025-04-17
-Date: Thu, 17 Apr 2025 16:50:30 +0000
-Message-ID: <399517.patch.af58e86d62cb@nixpkgs.nixlore.dev>
-In-Reply-To: <399517@nixpkgs.nixlore.dev>
-References: <399517@nixpkgs.nixlore.dev>
+Subject: fetchCargoVendor: creates separate vendor directory per hostPlatform
+Date: Thu, 17 Apr 2025 16:51:07 +0000
+Message-ID: <399518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399517/commits/af58e86d62cb63c69b1983d778c1aeeb8fef362c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399518
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ur/urn-timer/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/ur/urn-timer/package.nix b/pkgs/by-name/ur/urn-timer/package.nix
-index 53f4526ce2e7..8222cac03c2b 100644
---- a/pkgs/by-name/ur/urn-timer/package.nix
-+++ b/pkgs/by-name/ur/urn-timer/package.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation {
-   pname = "urn-timer";
--  version = "0-unstable-2025-02-07";
-+  version = "0-unstable-2025-04-17";
- 
-   src = fetchFromGitHub {
-     owner = "paoloose";
-     repo = "urn";
--    rev = "0486ff9af0a404e73d66ea3d8ad7f9107efff35f";
--    hash = "sha256-3fgKs0cWr972pYLTfIy6HLDP+GUdNog4FEQ70ACKYKI=";
-+    rev = "5eea3f9efb03758bfafcd029406797d34e4c875b";
-+    hash = "sha256-rlUFZiA2fMa5QkKqKBRkiM8o2nioD0MPn6eJTJSJq3M=";
-   };
- 
-   nativeBuildInputs = [
+- Unstable (25.05)
+
+### Describe the bug
+
+When building the same package for native and cross, two identical `${pname}-${version}-vendor` directories are created.
+They have the same contents according to `nix hash path`.
+Since they are based on the same FOD they should always be identical, right? So it should be possible to use the same for both?
+
+### Steps to reproduce
+
+Build `{,pkgsCross.aarch64-multiplatform.}python312Packages.symbolic`, or any other package using `rustPlatform.fetchCargoVendor` (I am not sure whether the issue affects `cargoHash =` uses).
+
+### Expected behaviour
+
+Only one vendor directory should be created.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+x64 Linux
+
+### Notify maintainers
+
+@TomaSajt 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399518

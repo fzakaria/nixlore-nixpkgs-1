@@ -1,22 +1,50 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "penalty1083" <penalty1083@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] twitch-dl: use writableTmpDirAsHomeHook
-Date: Thu, 17 Apr 2025 09:44:58 +0000
-Message-ID: <398906.rc2048613653@nixpkgs.nixlore.dev>
-In-Reply-To: <398906.rc2048533909@nixpkgs.nixlore.dev>
-References: <398906@nixpkgs.nixlore.dev> <398906.rc2048533909@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
+Date: Thu, 17 Apr 2025 09:45:28 +0000
+Message-ID: <398813.rc2048614490@nixpkgs.nixlore.dev>
+In-Reply-To: <398813@nixpkgs.nixlore.dev>
+References: <398813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398906#discussion_r2048613653
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#discussion_r2048614490
+X-GitHub-Login: penalty1083
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tw/twitch-dl/package.nix b/pkgs/by-name/tw/twitch-dl/package.nix
-> @@ -38,6 +39,7 @@ python3Packages.buildPythonApplication rec {
->  
->    nativeCheckInputs = [
->      python3Packages.pytestCheckHook
-> +    writableTmpDirAsHomeHook
+> diff --git a/pkgs/applications/networking/geph5/default.nix b/pkgs/applications/networking/geph5/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    "--package"
+> +    "geph5-client"
+> +  ];
+> +
+> +  env = {
+> +    OPENSSL_NO_VENDOR = true;
+> +  };
+> +
 
-Good point, but I just tried that and I get an error in `pythonImportsCheckPhase`.
+```suggestion
+
+  checkFlags = [
+    # Wrong test
+    "--skip=traffcount::tests::test_traffic_cleanup"
+    # Requires network
+    "--skip=dns::tests::resolve_google"
+    # Never finish
+    "--skip=tests::test_blind_sign"
+    "--skip=tests::test_generate_secret_key"
+  ];
+
+  postFixup = ''
+    # Add required but not explicitly requested libraries
+    patchelf --add-rpath '${
+      lib.makeLibraryPath [
+        wayland
+        libxkbcommon
+        vulkan-loader
+        libglvnd
+      ]
+    }' "$out/bin/geph5-client-gui"
+  '';
+```

@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "dywedir" <dywedir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jdk: 21.0.5+11 -> 21.0.7+6
-Date: Thu, 17 Apr 2025 06:54:17 +0000
-Message-ID: <399380.merged.1744872857@nixpkgs.nixlore.dev>
-In-Reply-To: <399380@nixpkgs.nixlore.dev>
-References: <399380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] broot: 1.45.1 -> 1.46.0
+Date: Thu, 17 Apr 2025 06:55:17 +0000
+Message-ID: <399352.merged.1744872917@nixpkgs.nixlore.dev>
+In-Reply-To: <399352@nixpkgs.nixlore.dev>
+References: <399352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399380
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399352
+X-GitHub-Login: dywedir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 92dda429edcbb17da2066d75bd57e133fce9cd69.
+Merged into master as 0eda95cc82f7eb23811b2c37a114cab422f0f2db.

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update to latest
-Date: Sun, 16 Feb 2025 13:48:40 +0000
-Message-ID: <353054.c2661440766@nixpkgs.nixlore.dev>
-In-Reply-To: <353054@nixpkgs.nixlore.dev>
-References: <353054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] uefi build support
+Date: Thu, 17 Apr 2025 23:07:13 +0000
+Message-ID: <353050.c2814179058@nixpkgs.nixlore.dev>
+In-Reply-To: <353050@nixpkgs.nixlore.dev>
+References: <353050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353054#issuecomment-2661440766
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/353050#issuecomment-2814179058
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated via #382557
+If this gets rebased to not have conflicts, I can take a look at this soon.

@@ -1,17 +1,18 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fix kmscon module
-Date: Thu, 17 Apr 2025 17:06:24 +0000
-Message-ID: <391574.c2813574483@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 18:16:59 +0000
+Message-ID: <391574.c2813711628@nixpkgs.nixlore.dev>
 In-Reply-To: <391574@nixpkgs.nixlore.dev>
 References: <391574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#issuecomment-2813574483
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391574#issuecomment-2813711628
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I couldn't use kmscon for a while because it broke SDDM and with this patch I found 2 issues immediately:
-- performance is pretty poor
-- different TTYs do not work correctly. eg when opening vim on 1 it also displays at 3 but also the login prompt at the same time
+Maybe that's why specifying a seat is necessary? Try specifying a seat as an extra argument.
+
+
+There is a bandaid fix so kmscon can free the GPU but that would require wrapping every single binary that will have to access the GPU (wrap Plasma, GNOME, Sway, Hyprland, etc.). Even then performance isn't guaranteed.

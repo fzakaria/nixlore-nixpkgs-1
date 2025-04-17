@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "xddxdd" <xddxdd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nix-ld: 2.0.3 -> 2.0.4
-Date: Thu, 17 Apr 2025 05:08:10 +0000
-Message-ID: <399334.c2811757105@nixpkgs.nixlore.dev>
-In-Reply-To: <399334@nixpkgs.nixlore.dev>
-References: <399334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igsc: init at 0.9.6
+Date: Thu, 17 Apr 2025 05:10:16 +0000
+Message-ID: <399062.rc2048242214@nixpkgs.nixlore.dev>
+In-Reply-To: <399062.rc2048218089@nixpkgs.nixlore.dev>
+References: <399062@nixpkgs.nixlore.dev> <399062.rc2048218089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399334#issuecomment-2811757105
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399062#discussion_r2048242214
+X-GitHub-Login: xddxdd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM
+> diff --git a/pkgs/by-name/ig/igsc/package.nix b/pkgs/by-name/ig/igsc/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  meta = {
+> +    mainProgram = "igsc";
+> +    maintainers = with lib.maintainers; [ xddxdd ];
+> +    description = "Intel graphics system controller firmware update library";
+> +    homepage = "https://github.com/intel/igsc";
+> +    license = lib.licenses.asl20;
+> +    changelog = "https://github.com/intel/igsc/releases/tag/V${version}";
+
+`igsc` can be compiled at least on `aarch64-linux`, and should work on any platform with a PCIe slot.

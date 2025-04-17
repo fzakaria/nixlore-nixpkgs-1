@@ -1,22 +1,70 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "peperunas" <peperunas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.jax[lib]: 0.5.3 -> 0.6.0
-Date: Thu, 17 Apr 2025 17:41:29 +0000
-Message-ID: <399406.rc2049404470@nixpkgs.nixlore.dev>
-In-Reply-To: <399406.patch.81d5c7c96a64@nixpkgs.nixlore.dev>
-References: <399406@nixpkgs.nixlore.dev> <399406.patch.81d5c7c96a64@nixpkgs.nixlore.dev>
+Subject: nixos/zoneminder: no support for`database.password` file
+Date: Thu, 17 Apr 2025 17:42:03 +0000
+Message-ID: <399528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399406#discussion_r2049404470
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399528
+X-GitHub-Login: peperunas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/waymax/default.nix b/pkgs/development/python-modules/waymax/default.nix
-> @@ -31,6 +31,20 @@ buildPythonPackage rec {
->      hash = "sha256-B1Rp5MATbEelp6G6K2wwV83QpINhOHgvAxb3mBN52Eg=";
->    };
->  
-> +  # AttributeError: jax.tree_map was removed in JAX v0.6.0: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+### Nixpkgs version
 
-This is fixed now internally and will be out in the next release.
+- Stable (24.11)
+
+### Describe the bug
+
+The current module stores the password in cleartext in the configuration. We should add support for `passwordFile` to avoid this from happening.
+
+### Steps to reproduce
+
+/
+
+### Expected behaviour
+
+/
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+/
+
+### Notify maintainers
+
+... no maintainers?
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399528

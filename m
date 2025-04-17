@@ -1,15 +1,24 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_gajim:_2.1.0_=E2=86=92_2.1.1?=
-Date: Thu, 17 Apr 2025 07:51:47 +0000
-Message-ID: <399407.merged.1744876307@nixpkgs.nixlore.dev>
-In-Reply-To: <399407@nixpkgs.nixlore.dev>
-References: <399407@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: add rsync to wrapper
+Date: Thu, 17 Apr 2025 07:52:15 +0000
+Message-ID: <399084.rc2048434574@nixpkgs.nixlore.dev>
+In-Reply-To: <399084.rc2048426055@nixpkgs.nixlore.dev>
+References: <399084@nixpkgs.nixlore.dev> <399084.rc2048426055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399407
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399084#discussion_r2048434574
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c472e48a9352584c876ea53d7033893f259ba310.
+> diff --git a/pkgs/by-name/gi/gitlab-ci-local/package.nix b/pkgs/by-name/gi/gitlab-ci-local/package.nix
+> @@ -5,6 +5,9 @@
+>    nix-update-script,
+>    gitlab-ci-local,
+>    testers,
+> +  makeWrapper,
+
+https://nixos.org/manual/nixpkgs/stable/#fun-makeWrapper
+
+> Using the makeBinaryWrapper implementation is usually preferred, as it creates a tiny compiled wrapper executable, that can be used as a shebang interpreter.

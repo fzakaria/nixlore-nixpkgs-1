@@ -1,29 +1,15 @@
-From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
-Date: Thu, 17 Apr 2025 02:19:49 +0000
-Message-ID: <398813.rc2048082172@nixpkgs.nixlore.dev>
-In-Reply-To: <398813.rc2048048360@nixpkgs.nixlore.dev>
-References: <398813@nixpkgs.nixlore.dev> <398813.rc2048048360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wiki-tui: Migrate wiki tui to by-name
+Date: Thu, 17 Apr 2025 02:20:43 +0000
+Message-ID: <399003.c2811562724@nixpkgs.nixlore.dev>
+In-Reply-To: <399003@nixpkgs.nixlore.dev>
+References: <399003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#discussion_r2048082172
-X-GitHub-Login: MCSeekeri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399003#issuecomment-2811562724
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/geph5/default.nix b/pkgs/applications/networking/geph5/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +    libxkbcommon
-> +    openssl
-> +    jemalloc
-> +    sqlite
-> +    vulkan-loader
-> +    wayland
-> +  ];
-> +
-
-> This package may require patch to ensure runtime dependencies (e.g., `ip` and `iptables` commands) are available in nix: https://github.com/geph-official/geph5/blob/d793aa89e862e11464c46f5cc0ab1b6011215f07/binaries/geph5-client/src/vpn/linux.rs#L33 https://github.com/geph-official/geph5/blob/d793aa89e862e11464c46f5cc0ab1b6011215f07/binaries/geph5-client/src/vpn/linux_routing_setup.sh#L1
-
-Can you give some examples? I'm not quite sure how it should be done.
+@ofborg build wiki-tui

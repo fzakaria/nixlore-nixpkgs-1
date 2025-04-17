@@ -1,15 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "Buer-Nahida" <Buer-Nahida@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: localstack
-Date: Tue, 15 Apr 2025 02:25:14 +0000
-Message-ID: <380828.closed.1744683914@nixpkgs.nixlore.dev>
-In-Reply-To: <380828@nixpkgs.nixlore.dev>
-References: <380828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zashboard: init at 1.62.1
+Date: Thu, 17 Apr 2025 14:07:45 +0000
+Message-ID: <380665.closed.1744898865@nixpkgs.nixlore.dev>
+In-Reply-To: <380665@nixpkgs.nixlore.dev>
+References: <380665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380828
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380665
+X-GitHub-Login: Buer-Nahida
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frigate: 0.15.0 -> 0.15.1
-Date: Thu, 17 Apr 2025 16:42:06 +0000
-Message-ID: <399382.merged.1744908126@nixpkgs.nixlore.dev>
-In-Reply-To: <399382@nixpkgs.nixlore.dev>
-References: <399382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icloudpd: 1.27.2 -> 1.27.4
+Date: Thu, 17 Apr 2025 16:43:03 +0000
+Message-ID: <399514.merged.1744908183@nixpkgs.nixlore.dev>
+In-Reply-To: <399514@nixpkgs.nixlore.dev>
+References: <399514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399382
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399514
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4cf24d6daf67a6d033b58a97e1569670d470ba0.
+Merged into master as 7328452e32ff8cc73b48298428726e1bf56fbe7b.

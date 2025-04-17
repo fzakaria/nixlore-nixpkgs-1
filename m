@@ -1,17 +1,25 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zsh-history: drop
-Date: Thu, 17 Apr 2025 14:42:09 +0000
-Message-ID: <399466.r2776027566@nixpkgs.nixlore.dev>
-In-Reply-To: <399466@nixpkgs.nixlore.dev>
-References: <399466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygame: mark as broken on darwin
+Date: Thu, 17 Apr 2025 14:43:06 +0000
+Message-ID: <399467.rc2049112868@nixpkgs.nixlore.dev>
+In-Reply-To: <399467.rc2049106174@nixpkgs.nixlore.dev>
+References: <399467@nixpkgs.nixlore.dev> <399467.rc2049106174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399466#pullrequestreview-2776027566
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399467#discussion_r2049112868
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/pygame/default.nix b/pkgs/development/python-modules/pygame/default.nix
+> @@ -122,5 +122,9 @@ buildPythonPackage rec {
+>      license = lib.licenses.lgpl21Plus;
+>      maintainers = with lib.maintainers; [ emilytrau ];
+>      platforms = lib.platforms.unix;
+> +    badPlatforms = [
+> +      # Several tests segfault
+> +      lib.systems.inspect.patterns.isDarwin
+> +    ];
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+What is the difference in error message?

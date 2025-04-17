@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] redis: 7.2.7 -> 7.4.2
-Date: Thu, 17 Apr 2025 14:46:01 +0000
-Message-ID: <399462.r2776038370@nixpkgs.nixlore.dev>
-In-Reply-To: <399462@nixpkgs.nixlore.dev>
-References: <399462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygame: mark as broken on darwin
+Date: Thu, 17 Apr 2025 14:47:28 +0000
+Message-ID: <399467.c2813191855@nixpkgs.nixlore.dev>
+In-Reply-To: <399467@nixpkgs.nixlore.dev>
+References: <399467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399462#pullrequestreview-2776038370
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399467#issuecomment-2813191855
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Needs an update of the license metadata, 7.4 seems to be using SSPL already, making the package unfree.
+You like how the message states that it is broken only for Darwin?

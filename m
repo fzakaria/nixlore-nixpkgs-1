@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freetds: 1.4.26 -> 1.4.27
-Date: Thu, 17 Apr 2025 02:11:24 +0000
-Message-ID: <399360.patch.25c01fb87ffc@nixpkgs.nixlore.dev>
-In-Reply-To: <399360@nixpkgs.nixlore.dev>
-References: <399360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] starship: refactor, move to by-name, etc
+Date: Thu, 17 Apr 2025 02:13:40 +0000
+Message-ID: <399355.rc2048078347@nixpkgs.nixlore.dev>
+In-Reply-To: <399355.rc2048070016@nixpkgs.nixlore.dev>
+References: <399355@nixpkgs.nixlore.dev> <399355.rc2048070016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399360/commits/25c01fb87ffc3c320765ff9eb32fd1f52896a5d4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399355#discussion_r2048078347
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freetds/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/st/starship/package.nix b/pkgs/by-name/st/starship/package.nix
+> @@ -28,17 +26,6 @@ rustPlatform.buildRustPackage rec {
+>      cmake
+>    ];
+>  
+> -  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
 
-diff --git a/pkgs/by-name/fr/freetds/package.nix b/pkgs/by-name/fr/freetds/package.nix
-index ccb6c6fbc87c..b8726b762384 100644
---- a/pkgs/by-name/fr/freetds/package.nix
-+++ b/pkgs/by-name/fr/freetds/package.nix
-@@ -15,11 +15,11 @@ assert odbcSupport -> unixODBC != null;
- 
- stdenv.mkDerivation rec {
-   pname = "freetds";
--  version = "1.4.26";
-+  version = "1.4.27";
- 
-   src = fetchurl {
-     url = "https://www.freetds.org/files/stable/${pname}-${version}.tar.bz2";
--    hash = "sha256-dGQaZswr+uMCwqZKSyaKPbj7DMc2TceXXETFfWXNjRw=";
-+    hash = "sha256-jAcexiW401UtI54kvtjdVfkJjg/Jk5fhySajwnpKMs0=";
-   };
- 
-   buildInputs = [
+https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-legacy-frameworks
+> You may see references to darwin.apple_sdk.frameworks. This is the legacy SDK pattern, and it is being phased out. All packages in darwin.apple_sdk, darwin.apple_sdk_11_0, and darwin.apple_sdk_12_3 are stubs that do nothing. If your derivation references them, you can delete them. The default SDK should be enough to build your package.

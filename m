@@ -1,28 +1,69 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forgejo-lts: 7.0.14 -> 11.0.0, forgejo: 10.0.3 -> 11.0.0
-Date: Thu, 17 Apr 2025 13:13:29 +0000
-Message-ID: <399322.rc2048916827@nixpkgs.nixlore.dev>
-In-Reply-To: <399322.rc2048874504@nixpkgs.nixlore.dev>
-References: <399322@nixpkgs.nixlore.dev> <399322.rc2048874504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] erlang_25: 25.3.2.19 -> 25.3.2.20, erlang_24: mark end of life
+Date: Thu, 17 Apr 2025 13:14:07 +0000
+Message-ID: <399349.c2812860237@nixpkgs.nixlore.dev>
+In-Reply-To: <399349@nixpkgs.nixlore.dev>
+References: <399349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399322#discussion_r2048916827
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399349#issuecomment-2812860237
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
-> @@ -128,6 +128,10 @@ buildGoModule rec {
->      in
->      [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
->  
-> +  preInstall = ''
-> +    mv "$GOPATH/bin/forgejo.org" "$GOPATH/bin/gitea"
+wget is failing on release-24.11, which is in the dependency chain for akkoma and pleroma.
 
-Upstream still uses `gitea` as binary name, as per https://codeberg.org/forgejo/forgejo/src/commit/9ebdc0993980ceddda103fa2e6dd82f18cd52f77/Makefile#L63
+## `nixpkgs-review` result
 
-In my out-of-tree variant I nonetheless opted to use `forgejo` as well and have `gitea` as a symlink.
-But I wouldn't do the same in nixpkgs just yet.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-But I don't think we would want `forgejo.org` as binary name either way, because this is not what the upstream docs reference and really just an implementation detail of our `go/module.nix` in nixpkgs, if that makes sense
+Command: `nixpkgs-review pr 399349`
+
+---
+### `x86_64-linux`
+
+  :x: 2 packages failed to build:
+
+- akkoma
+- pleroma
+
+  :white_check_mark: 37 packages built:
+
+- cl
+- couchdb3
+- ejabberd
+- elixir (elixir_1_17)
+- elixir-ls
+- elixir_1_10
+- elixir_1_11
+- elixir_1_12
+- elixir_1_13
+- elixir_1_14
+- elixir_1_15
+- elixir_1_16
+- elixir_1_18
+- elvis-erlang
+- erlang (erlang_25)
+- erlang-ls
+- erlang_nox
+- erlfmt
+- ex_doc
+- lexical
+- lfe (lfe_2_1)
+- livebook
+- mercury
+- mix2nix
+- mobilizon
+- notmuch-bower
+- plausible
+- protoc-gen-elixir
+- rabbitmq-server
+- rabbitmq-server.doc
+- rabbitmq-server.man
+- rebar
+- rebar3
+- sonic-pi
+- tsung
+- wings
+- yaws

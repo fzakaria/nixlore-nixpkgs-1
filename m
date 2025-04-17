@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] raycast: 1.95.0 -> 1.96.0
-Date: Thu, 17 Apr 2025 04:41:31 +0000
-Message-ID: <399332.merged.1744864891@nixpkgs.nixlore.dev>
-In-Reply-To: <399332@nixpkgs.nixlore.dev>
-References: <399332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] igsc: init at 0.9.6
+Date: Thu, 17 Apr 2025 04:41:37 +0000
+Message-ID: <399062.rc2048218089@nixpkgs.nixlore.dev>
+In-Reply-To: <399062.patch.567702bb43bd@nixpkgs.nixlore.dev>
+References: <399062@nixpkgs.nixlore.dev> <399062.patch.567702bb43bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399332
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399062#discussion_r2048218089
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as e85c4de8f4afc66e2ff5a7b25e4cdd0b2bdeeb7d.
+> diff --git a/pkgs/by-name/ig/igsc/package.nix b/pkgs/by-name/ig/igsc/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +
+> +  meta = {
+> +    mainProgram = "igsc";
+> +    maintainers = with lib.maintainers; [ xddxdd ];
+> +    description = "Intel graphics system controller firmware update library";
+> +    homepage = "https://github.com/intel/igsc";
+> +    license = lib.licenses.asl20;
+> +    changelog = "https://github.com/intel/igsc/releases/tag/V${version}";
+
+missing `platforms`

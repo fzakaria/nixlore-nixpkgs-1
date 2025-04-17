@@ -1,15 +1,28 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "oluceps" <oluceps@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Kodi packages/texturemaker
-Date: Thu, 17 Apr 2025 01:18:52 +0000
-Message-ID: <399019.merged.1744852732@nixpkgs.nixlore.dev>
-In-Reply-To: <399019@nixpkgs.nixlore.dev>
-References: <399019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
+Date: Thu, 17 Apr 2025 01:19:50 +0000
+Message-ID: <398813.rc2048036256@nixpkgs.nixlore.dev>
+In-Reply-To: <398813@nixpkgs.nixlore.dev>
+References: <398813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399019
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#discussion_r2048036256
+X-GitHub-Login: oluceps
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d032e30faf3dfc8594f6b2a8d8ee3acb34e9c1b5.
+> diff --git a/pkgs/applications/networking/geph5/default.nix b/pkgs/applications/networking/geph5/default.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +
+> +  meta = {
+> +    description = "Modular Internet censorship circumvention system designed specifically to deal with national filtering";
+> +    homepage = "https://github.com/geph-official/geph5";
+> +    changelog = "https://github.com/geph-official/geph5/releases/tag/geph5-client-v${finalAttrs.version}";
+> +    mainProgram = "geph5-client";
+> +    platforms = lib.platforms.linux;
+> +    license = lib.licenses.mpl20;
+
+Does this a typo?
+https://github.com/geph-official/geph5/blob/d793aa89e862e11464c46f5cc0ab1b6011215f07/Cargo.toml#L9

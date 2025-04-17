@@ -1,20 +1,15 @@
-From: "vacy" <vacy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/systemd-automounts: might cause orphaned mount units -> inhibiting switch generations
-Date: Thu, 17 Apr 2025 22:14:02 +0000
-Message-ID: <398523.c2814118087@nixpkgs.nixlore.dev>
-In-Reply-To: <398523@nixpkgs.nixlore.dev>
-References: <398523@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/hardware/nvidia: relax conditions eager loading nvidia-uvm
+Date: Thu, 17 Apr 2025 22:33:17 +0000
+Message-ID: <398355.c2814139674@nixpkgs.nixlore.dev>
+In-Reply-To: <398355@nixpkgs.nixlore.dev>
+References: <398355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398523#issuecomment-2814118087
-X-GitHub-Login: vacy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398355#issuecomment-2814139674
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have the same problem on another host, but with btrfs now:
-`restarting sysinit-reactivation.target
-Error: Failed to open unit file /nix/store/5i71hms3sayvqq9jkx4xm3xpc5sis6ix-nixos-system-nax-desktop-24.11.20250412.26d499f/etc/systemd/system/disks-0ssd-snapraid.mount
-
-Caused by:
-    No such file or directory (os error 2)`
+Done, feel free to suggest a better wording.

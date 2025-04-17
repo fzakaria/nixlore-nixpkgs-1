@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gce-images: drop
-Date: Thu, 17 Apr 2025 01:49:14 +0000
-Message-ID: <396780.merged.1744854554@nixpkgs.nixlore.dev>
-In-Reply-To: <396780@nixpkgs.nixlore.dev>
-References: <396780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] svix-server: 1.62.0 -> 1.64.1
+Date: Thu, 17 Apr 2025 02:40:31 +0000
+Message-ID: <396841.r2774368972@nixpkgs.nixlore.dev>
+In-Reply-To: <396841@nixpkgs.nixlore.dev>
+References: <396841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396780
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396841#pullrequestreview-2774368972
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af39bcec099fac4e44c90a021fb6d8cd646ec8a7.
+Approved.
+
+Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>

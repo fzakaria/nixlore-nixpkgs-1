@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcdio: include all official mirrors
-Date: Thu, 17 Apr 2025 20:02:32 +0000
-Message-ID: <396510.rc2049563448@nixpkgs.nixlore.dev>
-In-Reply-To: <396510.patch.df418dd32f45@nixpkgs.nixlore.dev>
-References: <396510@nixpkgs.nixlore.dev> <396510.patch.df418dd32f45@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 20:10:30 +0000
+Message-ID: <396510.rc2049581024@nixpkgs.nixlore.dev>
+In-Reply-To: <396510.rc2049563448@nixpkgs.nixlore.dev>
+References: <396510@nixpkgs.nixlore.dev> <396510.rc2049563448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396510#discussion_r2049563448
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396510#discussion_r2049581024
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +      "https://github.com/libcdio/libcdio/archive/refs/tags/${finalAttrs.version}.tar.gz"
 > +      "https://git.savannah.gnu.org/cgit/libcdio.git/snapshot/libcdio-${finalAttrs.version}.tar.gz"
 
-We cannot do that, as the auto generated tar ball is not guaranteed to be stable. You need to use an artifact from the downloads section which is not auto generated.
+If it isn’t “stable”, then why is the Nixpkgs fetcher literally using fetchzip with the same URL for public repos? https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgithub/default.nix#L143
+
+I have a hunch you are wrong.

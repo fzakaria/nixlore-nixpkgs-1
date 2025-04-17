@@ -1,15 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "mausch" <mausch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] redumper: init at build_657
-Date: Fri, 11 Apr 2025 13:47:23 +0000
-Message-ID: <364796.r2760403068@nixpkgs.nixlore.dev>
-In-Reply-To: <364796@nixpkgs.nixlore.dev>
-References: <364796@nixpkgs.nixlore.dev>
+Subject: Re: aider-chat crashes on start because of pillow dependency error
+Date: Thu, 17 Apr 2025 21:52:40 +0000
+Message-ID: <364944.c2814091896@nixpkgs.nixlore.dev>
+In-Reply-To: <364944@nixpkgs.nixlore.dev>
+References: <364944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/364796#pullrequestreview-2760403068
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/364944#issuecomment-2814091896
+X-GitHub-Login: mausch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM overall.
+Works for me with a recent unstable:
+
+`nix run github:nixos/nixpkgs/18dd725c29603f582cf1900e0d25f9f1063dbf11#aider-chat`
+
+I think this can be closed now.

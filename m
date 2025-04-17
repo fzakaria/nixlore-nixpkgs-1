@@ -1,29 +1,17 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "heitorPB" <heitorPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Init grist core at 1.5.1
-Date: Thu, 17 Apr 2025 12:17:06 +0000
-Message-ID: <376176.rc2048823803@nixpkgs.nixlore.dev>
-In-Reply-To: <376176.rc1995803927@nixpkgs.nixlore.dev>
-References: <376176@nixpkgs.nixlore.dev> <376176.rc1995803927@nixpkgs.nixlore.dev>
+Subject: Re: Package request: az ml (azure-cli-extension ml)
+Date: Thu, 17 Apr 2025 12:40:24 +0000
+Message-ID: <376459.c2812742549@nixpkgs.nixlore.dev>
+In-Reply-To: <376459@nixpkgs.nixlore.dev>
+References: <376459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/376176#discussion_r2048823803
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/376459#issuecomment-2812742549
+X-GitHub-Login: heitorPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/grist-core.nix b/nixos/modules/services/web-apps/grist-core.nix
-> @@ -0,0 +1,250 @@
-> [...]
-> +          six
-> +          sortedcontainers
-> +          stack-data
-> +          typing-extensions
-> +          unittest-xml-reporting
-> +          wrapt
-> +        ]);
-> +      '';
+This extension broke sometimes the `az` command due to dependency issues with `marshmallow`. Is this the error you got?
 
-If we keep this option, default should be `cfg.package.pythonEnv` instead.
-
-IMO we should use `cfg.package.pythonEnv` directly here. Users can still pass an overriden package with a customized pythonEnv. We don't need to offer that through the module system, when the package is already exposed in the module.
+See https://github.com/Azure/azure-sdk-for-python/issues/39039, https://github.com/Azure/azure-sdk-for-python/issues/40565 and https://github.com/Azure/azure-cli-extensions/issues/8667

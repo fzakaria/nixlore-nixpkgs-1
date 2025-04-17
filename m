@@ -1,23 +1,15 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mpi4py: fix tests in darwin sandbox
-Date: Thu, 17 Apr 2025 14:29:14 +0000
-Message-ID: <399454.rc2049088522@nixpkgs.nixlore.dev>
-In-Reply-To: <399454.rc2049024897@nixpkgs.nixlore.dev>
-References: <399454@nixpkgs.nixlore.dev> <399454.rc2049024897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markets: drop
+Date: Thu, 17 Apr 2025 14:33:26 +0000
+Message-ID: <399448.merged.1744900406@nixpkgs.nixlore.dev>
+In-Reply-To: <399448@nixpkgs.nixlore.dev>
+References: <399448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399454#discussion_r2049088522
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399448
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
-> @@ -49,6 +49,8 @@ buildPythonPackage rec {
->      "demo/futures/test_futures.py"
->    ];
->  
-> +  __darwinAllowLocalNetworking = true;
-
-My fault, I have sandbox disabled on darwin platform.
-enabled sandbox and setting __darwinAllowLocalNetworking = false; will fail the test.
+Merged into master as 19286d440966ed00115b69c91002932f3e349ee1.

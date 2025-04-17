@@ -1,15 +1,19 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glance: 0.7.9 -> 0.7.12
-Date: Wed, 16 Apr 2025 23:43:38 +0000
-Message-ID: <398595.merged.1744847018@nixpkgs.nixlore.dev>
-In-Reply-To: <398595@nixpkgs.nixlore.dev>
-References: <398595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] julia_111{,-bin}: 1.11.4 -> 1.11.5
+Date: Thu, 17 Apr 2025 00:10:24 +0000
+Message-ID: <398713.r2774179264@nixpkgs.nixlore.dev>
+In-Reply-To: <398713@nixpkgs.nixlore.dev>
+References: <398713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398595
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398713#pullrequestreview-2774179264
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bdcac41231d808d6ee111805f2faae13789ff92.
+Approved.
+
+Top 500 Julia packages work except for 2 GPU-related ones, LGTM!
+
+Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wilhelmines" <wilhelmines@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixosTests.mailhog: remove unsupported flags from sendmail & migrate to runTest
-Date: Thu, 17 Apr 2025 08:35:47 +0000
-Message-ID: <399113.merged.1744878947@nixpkgs.nixlore.dev>
-In-Reply-To: <399113@nixpkgs.nixlore.dev>
-References: <399113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] versatiles: 0.15.4 -> 0.15.5
+Date: Thu, 17 Apr 2025 08:36:25 +0000
+Message-ID: <399265.c2812186231@nixpkgs.nixlore.dev>
+In-Reply-To: <399265@nixpkgs.nixlore.dev>
+References: <399265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399113
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399265#issuecomment-2812186231
+X-GitHub-Login: wilhelmines
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3ae7778c7c3849a3f5da886a648e040a0d5a431.
+@NixOS/nixpkgs-merge-bot merge

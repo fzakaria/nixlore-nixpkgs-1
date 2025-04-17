@@ -1,19 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] julia_111{,-bin}: 1.11.4 -> 1.11.5
-Date: Thu, 17 Apr 2025 00:10:24 +0000
-Message-ID: <398713.r2774179264@nixpkgs.nixlore.dev>
-In-Reply-To: <398713@nixpkgs.nixlore.dev>
-References: <398713@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_00/11]_darwin.libcxx:_(=E2=95=AF=C2=B0=E2=96=A1?= =?utf-8?q?=C2=B0=EF=BC=89=E2=95=AF=EF=B8=B5_=E2=94=BB=E2=94=81=E2=94=BB?=
+Date: Thu, 17 Apr 2025 00:14:33 +0000
+Message-ID: <398727.c2811289674@nixpkgs.nixlore.dev>
+In-Reply-To: <398727@nixpkgs.nixlore.dev>
+References: <398727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398713#pullrequestreview-2774179264
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398727#issuecomment-2811289674
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Fixed the signatures. I think I’m going to need to look into Sequoia as a replacement for GnuPG ….
 
-Top 500 Julia packages work except for 2 GPU-related ones, LGTM!
-
-Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>
+Anyway, I confirmed that all of the packages changed in this PR build except for servo, which fails due to having `README.md` and `Readme.md` in one of its vendored crates (i.e., case-insensitive `/tmp` issues). I also confirmed that both Qt 5 and opencv4 build with their workarounds reverted from the last staging-next cycle.

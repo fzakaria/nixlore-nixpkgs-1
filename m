@@ -1,29 +1,49 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nlohmann_json: 3.11.3 -> 3.12.0
-Date: Thu, 17 Apr 2025 05:28:52 +0000
-Message-ID: <399385.c2811781425@nixpkgs.nixlore.dev>
-In-Reply-To: <399385@nixpkgs.nixlore.dev>
-References: <399385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mesa: 25.0.5 -> 25.1.1
+Date: Thu, 17 Apr 2025 05:30:03 +0000
+Message-ID: <399388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399385#issuecomment-2811781425
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399388
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needs a `.pc` file fix:
+- osmesa is no more
+- build asahi
+- build more layers
 
-```
-Running phase: fixupPhase
-@nix { "action": "setPhase", "phase": "fixupPhase" }
-shrinking RPATHs of ELF executables and libraries in /nix/store/qi72rhvgi2344r68vn5gdayd1097iik1-nlohmann_json-3.12.0
-checking for references to /build/ in /nix/store/qi72rhvgi2344r68vn5gdayd1097iik1-nlohmann_json-3.12.0...
-patching script interpreter paths in /nix/store/qi72rhvgi2344r68vn5gdayd1097iik1-nlohmann_json-3.12.0
-Broken paths found in a .pc file! /nix/store/qi72rhvgi2344r68vn5gdayd1097iik1-nlohmann_json-3.12.0/share/pkgconfig/nlohmann_json.pc
-The following lines have issues (specifically '//' in paths).
-2:includedir=${prefix}//nix/store/qi72rhvgi2344r68vn5gdayd1097iik1-nlohmann_json-3.12.0/include
-It is very likely that paths are being joined improperly.
-ex: "${prefix}/@CMAKE_INSTALL_LIBDIR@" should be "@CMAKE_INSTALL_FULL_LIBDIR@"
-Please see https://github.com/NixOS/nixpkgs/issues/144170 for more details.
-```
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399388
+base-commit: 1a2d8b0e7f0703914a791c37e06b95694f8c20bb

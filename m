@@ -1,15 +1,22 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "krauspe" <krauspe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_duckstation_0.1-6759_=E2=86=92_0.1-7294?=
-Date: Sat, 05 Apr 2025 21:28:56 +0000
-Message-ID: <335958.closed.1743888536@nixpkgs.nixlore.dev>
-In-Reply-To: <335958@nixpkgs.nixlore.dev>
-References: <335958@nixpkgs.nixlore.dev>
+Subject: Re: Open-WebUI: ffmpeg issue
+Date: Thu, 17 Apr 2025 16:24:00 +0000
+Message-ID: <335985.c2813481592@nixpkgs.nixlore.dev>
+In-Reply-To: <335985@nixpkgs.nixlore.dev>
+References: <335985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335958
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335985#issuecomment-2813481592
+X-GitHub-Login: krauspe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+I'm running open-webui using the following command to do local installation (as recommendet in the docs for that case):
+
+uvx --python 3.11 open-webui@latest serve
+
+I can't figure out how to pip install ffmpeg-downloader (or any other package) in the venv which has been secretly build somewhere "hidden" in the filesystem.
+(even after numerous google searches)
+
+Any help would be great.

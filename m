@@ -1,28 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
-Date: Thu, 17 Apr 2025 11:27:58 +0000
-Message-ID: <388735.rc2048753696@nixpkgs.nixlore.dev>
-In-Reply-To: <388735.rc2048600178@nixpkgs.nixlore.dev>
-References: <388735@nixpkgs.nixlore.dev> <388735.rc2048600178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/szurubooru: init at 2.5-unstable-2025-02-11
+Date: Thu, 17 Apr 2025 12:08:26 +0000
+Message-ID: <388710.c2812661650@nixpkgs.nixlore.dev>
+In-Reply-To: <388710@nixpkgs.nixlore.dev>
+References: <388710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2048753696
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388710#issuecomment-2812661650
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
-> @@ -0,0 +1,75 @@
-> [...]
-> +      withTransformers
-> +      accelerate
-> +      datasets
-> +      huggingface_hub
-> +      pandas
-> +      fire
-> +      tqdm
-> +    ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'm not sure adding `withTransformers` style flags is common for python packages.
-Just stick to add those dependencies to `optional-dependencies.transformers`.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5393

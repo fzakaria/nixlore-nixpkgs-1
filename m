@@ -1,19 +1,17 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dprint-plugins: fix updater with filling pname and version
-Date: Tue, 15 Apr 2025 10:05:19 +0000
-Message-ID: <395998.c2804522855@nixpkgs.nixlore.dev>
-In-Reply-To: <395998@nixpkgs.nixlore.dev>
-References: <395998@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] neovimUtils.wrapNeovimUnstable: support vim.o.exrc
+Date: Thu, 17 Apr 2025 14:57:50 +0000
+Message-ID: <395991.c2813219607@nixpkgs.nixlore.dev>
+In-Reply-To: <395991@nixpkgs.nixlore.dev>
+References: <395991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395998#issuecomment-2804522855
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395991#issuecomment-2813219607
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So @kachick name should be `${pname}-${version}.wasm`, the wasm extension is required. if we provide `pname` and `version` the `name` will be set as `${pname}-${version}` without the .wasm extension.
+I found docs that mentioned `-u`
 
-So now we need to append `@<sha256sum>` of the plugin file in the file path, dprint requires it. made that change in a follow up pr #398815
-
-Edit: doing `/nix/store/...-${pname}-${version}/plugin.wasm` instead
+The doc formatting check is failing, but its failing for Typst

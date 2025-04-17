@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] osm2pgsql: 2.1.0 -> 2.1.1
-Date: Thu, 17 Apr 2025 19:08:45 +0000
-Message-ID: <399458.c2813805901@nixpkgs.nixlore.dev>
-In-Reply-To: <399458@nixpkgs.nixlore.dev>
-References: <399458@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geocode-glib: drop, geocode-glib_2: refactor
+Date: Thu, 17 Apr 2025 19:09:47 +0000
+Message-ID: <399091.r2776682220@nixpkgs.nixlore.dev>
+In-Reply-To: <399091@nixpkgs.nixlore.dev>
+References: <399091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399458#issuecomment-2813805901
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399091#pullrequestreview-2776682220
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: nyabinary <nyabinary@users.noreply.github.com>

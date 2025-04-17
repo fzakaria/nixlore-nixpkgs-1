@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tfmigrate: init at 0.4.1
-Date: Thu, 17 Apr 2025 04:30:36 +0000
-Message-ID: <398546.merged.1744864236@nixpkgs.nixlore.dev>
-In-Reply-To: <398546@nixpkgs.nixlore.dev>
-References: <398546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 2.2.8 -> 2.2.10
+Date: Thu, 17 Apr 2025 04:31:20 +0000
+Message-ID: <398057.c2811710341@nixpkgs.nixlore.dev>
+In-Reply-To: <398057@nixpkgs.nixlore.dev>
+References: <398057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398546
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398057#issuecomment-2811710341
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98cf9d6602d603d842915aa0cd59d692cf09b46d.
+I don't have time to fix postPatch, can someone do this?

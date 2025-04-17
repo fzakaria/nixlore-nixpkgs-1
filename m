@@ -1,21 +1,16 @@
-From: "andre4ik3" <andre4ik3@users.noreply.github.com>
+From: "gabbieblue" <gabbieblue@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] age-plugin-se: init at 0.1.4
-Date: Wed, 16 Apr 2025 18:01:26 +0000
-Message-ID: <382902.c2810319984@nixpkgs.nixlore.dev>
-In-Reply-To: <382902@nixpkgs.nixlore.dev>
-References: <382902@nixpkgs.nixlore.dev>
+Subject: Re: prismlauncher: using software graphics instead of dedicated GPU
+Date: Thu, 17 Apr 2025 12:28:52 +0000
+Message-ID: <382971.c2812717166@nixpkgs.nixlore.dev>
+In-Reply-To: <382971@nixpkgs.nixlore.dev>
+References: <382971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382902#issuecomment-2810319984
-X-GitHub-Login: andre4ik3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382971#issuecomment-2812717166
+X-GitHub-Login: gabbieblue
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Would it be possible to add Linux support (e.g. by [repackaging with `swiftpm2nix`](https://nixos.org/manual/nixpkgs/stable/#ssec-swift-packaging-with-swiftpm))? Currently not having Linux support means it's not possible to rekey secrets for `age1se` identities on Linux (even though the plugin isn't used for authentication, it's still needed for rekeying).
-
-~~Also the [upstream Package.swift](https://github.com/remko/age-plugin-se/blob/aa80178bd1fbba9371141f3428460246888d1275/Package.swift#L10C1-L10C82) specifies `swift-crypto` should be *up to* version 3.0.0, meaning last version before 3.0.0, meaning 2.6.0, but in the derivation it's 3.7.1. It still compiles fine since the package only allows macOS, and on macOS the dependency isn't used, but you might want to change it if adding Linux support. (Maybe this is what was causing the manifest issue when compiling on Linux?)~~
-
-nevermind, upon further testing the manifest issue seems to be unrelated, and also `swift-crypto` 1.x, 2.x, and 3.x are all mostly API-compatible so that shouldn't be an issue. Good news though is that packaging with `swiftpm2nix` seems to solve the manifest issue and enable compilation on Linux :)
-
-Also-also, if it will remain macOS only, then maybe it would be possible to patch out the `swift-crypto` dependency altogether, since it isn't used?
+@ssoouurrggrraappeess 
+If you have a dGPU and iGPU in the same device, this could be intended behavior. Try setting the `DRI_PRIME` environment variable to `1` either system-wide or in PrismLauncher settings.

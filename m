@@ -1,26 +1,15 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] shipwright: 8.0.6 -> 9.0.2, update darwin dependencies and use applyPatches, include git build details, fix dev builds
-Date: Thu, 17 Apr 2025 21:20:24 +0000
-Message-ID: <395867.c2814048220@nixpkgs.nixlore.dev>
-In-Reply-To: <395867@nixpkgs.nixlore.dev>
-References: <395867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Update beeper 4.0.623 and add zh4ngx as maintainer
+Date: Thu, 17 Apr 2025 21:59:56 +0000
+Message-ID: <395624.c2814101157@nixpkgs.nixlore.dev>
+In-Reply-To: <395624@nixpkgs.nixlore.dev>
+References: <395624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395867#issuecomment-2814048220
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395624#issuecomment-2814101157
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 395867`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- shipwright
+One thing to note is this depends on #399356 - otherwise `postExtract` won't run.

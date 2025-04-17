@@ -1,67 +1,48 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wasmtime: cleanup
-Date: Thu, 17 Apr 2025 09:09:40 +0000
-Message-ID: <399424.patch.271061c86353@nixpkgs.nixlore.dev>
-In-Reply-To: <399424@nixpkgs.nixlore.dev>
-References: <399424@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.minari: 0.5.2 -> 0.5.3
+Date: Thu, 17 Apr 2025 09:13:02 +0000
+Message-ID: <399425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399424/commits/271061c86353be15b6bc5d380f36a3fd5dc602c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399425
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/wasmtime/package.nix | 22 +++++++++++++++++-----
- 1 file changed, 17 insertions(+), 5 deletions(-)
+## Things done
 
-diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
-index 13229df9d819..d8a2e04ab4a1 100644
---- a/pkgs/by-name/wa/wasmtime/package.nix
-+++ b/pkgs/by-name/wa/wasmtime/package.nix
-@@ -1,13 +1,12 @@
- {
-   lib,
-+  stdenv,
-   rustPlatform,
--  cmake,
-   fetchFromGitHub,
--  stdenv,
-+  cmake,
-+  versionCheckHook,
-+  nix-update-script,
- }:
--let
--  inherit (stdenv.targetPlatform.rust) cargoShortTarget;
--in
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "wasmtime";
-   version = "31.0.0";
-@@ -50,6 +49,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
-       !isAarch64;
- 
-   postInstall =
-+    let
-+      inherit (stdenv.targetPlatform.rust) cargoShortTarget;
-+    in
-     ''
-       # move libs from out to dev
-       install -d -m 0755 $dev/lib
-@@ -72,6 +74,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
-         $dev/lib/libwasmtime.dylib
-     '';
- 
-+  nativeInstallCheckInputs = [
-+    versionCheckHook
-+  ];
-+  versionCheckProgramArg = "--version";
-+  doInstallCheck = true;
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-   meta = {
-     description = "Standalone JIT-style runtime for WebAssembly, using Cranelift";
-     homepage = "https://wasmtime.dev/";
+Diff: https://github.com/Farama-Foundation/Minari/compare/refs/tags/v0.5.2...refs/tags/v0.5.3
+Changelog: https://github.com/Farama-Foundation/Minari/releases/tag/v0.5.3
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399425
+base-commit: 68d038e2cee6184252f3d7b78ef52bcc95cac113

@@ -1,28 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "fabianhjr" <fabianhjr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] starship: refactor, move to by-name, etc
-Date: Thu, 17 Apr 2025 04:40:08 +0000
-Message-ID: <399355.c2811720896@nixpkgs.nixlore.dev>
-In-Reply-To: <399355@nixpkgs.nixlore.dev>
-References: <399355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jdk: 21.0.5+11 -> 21.0.7+6
+Date: Thu, 17 Apr 2025 04:40:13 +0000
+Message-ID: <399380.r2774551567@nixpkgs.nixlore.dev>
+In-Reply-To: <399380@nixpkgs.nixlore.dev>
+References: <399380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399355#issuecomment-2811720896
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399380#pullrequestreview-2774551567
+X-GitHub-Login: fabianhjr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 399355`
-
-Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14508050680
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- starship
+Reviewed-by: fabianhjr <fabianhjr@users.noreply.github.com>

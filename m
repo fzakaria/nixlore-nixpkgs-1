@@ -1,27 +1,22 @@
-From: "blackheaven" <blackheaven@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust-streamdeck: init at 0.9.0
-Date: Tue, 15 Apr 2025 16:38:13 +0000
-Message-ID: <371284.rc2045045530@nixpkgs.nixlore.dev>
-In-Reply-To: <371284.rc1987192456@nixpkgs.nixlore.dev>
-References: <371284@nixpkgs.nixlore.dev> <371284.rc1987192456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] suspicious-package: init at 4.6
+Date: Thu, 17 Apr 2025 08:31:22 +0000
+Message-ID: <371292.rc2048495480@nixpkgs.nixlore.dev>
+In-Reply-To: <371292.rc1964584546@nixpkgs.nixlore.dev>
+References: <371292@nixpkgs.nixlore.dev> <371292.rc1964584546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371284#discussion_r2045045530
-X-GitHub-Login: blackheaven
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371292#discussion_r2048495480
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ru/rust-streamdeck/package.nix b/pkgs/by-name/ru/rust-streamdeck/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  };
-> +
-> +  postPatch = ''
-> +    ln -s ${./Cargo.lock} Cargo.lock
-> +  '';
-> +
-> +  cargoLock = {
-> +    lockFile = ./Cargo.lock;
+> diff --git a/pkgs/by-name/su/suspicious-package/package.nix b/pkgs/by-name/su/suspicious-package/package.nix
+> @@ -0,0 +1,45 @@
+> +{
+> +  lib,
+> +  fetchurl,
+> +  stdenv,
 
-done!
+They are trying to sort with alphabet order, which is ... not wrong

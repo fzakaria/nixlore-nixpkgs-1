@@ -1,19 +1,15 @@
-From: "nezia1" <nezia1@users.noreply.github.com>
+From: "NickHu" <NickHu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bolt-launcher: 0.14.0 -> 0.15.0
-Date: Thu, 17 Apr 2025 06:01:29 +0000
-Message-ID: <399307.r2774666401@nixpkgs.nixlore.dev>
-In-Reply-To: <399307@nixpkgs.nixlore.dev>
-References: <399307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oama: 0.14 -> 0.19.0
+Date: Thu, 17 Apr 2025 06:01:53 +0000
+Message-ID: <399231.c2811856464@nixpkgs.nixlore.dev>
+In-Reply-To: <399231@nixpkgs.nixlore.dev>
+References: <399231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399307#pullrequestreview-2774666401
-X-GitHub-Login: nezia1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399231#issuecomment-2811856464
+X-GitHub-Login: NickHu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: nezia1 <nezia1@users.noreply.github.com>
+If you look at https://cabal.readthedocs.io/en/stable/file-format-changelog.html, the only changes are that new license identifiers were added, and an `extra-files` directive, neither of which are used in oama.

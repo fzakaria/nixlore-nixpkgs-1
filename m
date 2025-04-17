@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_khal_0.11.3_=E2=86=92_0.11.4?=
-Date: Thu, 17 Apr 2025 13:50:40 +0000
-Message-ID: <397876.closed.1744897840@nixpkgs.nixlore.dev>
-In-Reply-To: <397876@nixpkgs.nixlore.dev>
-References: <397876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hunspell: refactor, to by-name and add withDicts helper
+Date: Thu, 17 Apr 2025 16:16:07 +0000
+Message-ID: <397817.c2813465138@nixpkgs.nixlore.dev>
+In-Reply-To: <397817@nixpkgs.nixlore.dev>
+References: <397817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397876
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397817#issuecomment-2813465138
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Conflicts due to #319218 hitting master

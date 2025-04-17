@@ -1,27 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] geocode-glib: drop, geocode-glib_2: refactor
-Date: Thu, 17 Apr 2025 16:05:38 +0000
-Message-ID: <399091.rc2049261969@nixpkgs.nixlore.dev>
-In-Reply-To: <399091.rc2049206076@nixpkgs.nixlore.dev>
-References: <399091@nixpkgs.nixlore.dev> <399091.rc2049206076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-source: rename to signal-desktop
+Date: Thu, 17 Apr 2025 16:09:26 +0000
+Message-ID: <399198.merged.1744906166@nixpkgs.nixlore.dev>
+In-Reply-To: <399198@nixpkgs.nixlore.dev>
+References: <399198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399091#discussion_r2049261969
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399198
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/geocode-glib_2/package.nix b/pkgs/by-name/ge/geocode-glib_2/package.nix
-> @@ -53,28 +53,30 @@ stdenv.mkDerivation rec {
-> [...]
-> +    "-Dsoup2=false"
->      "-Dinstalled_test_prefix=${placeholder "installedTests"}"
->    ];
->  
->    passthru = {
->      updateScript = gnome.updateScript {
-> -      packageName = pname;
-> +      packageName = finalAttrs.pname;
-
-checking recent changes it seems the pname things are indeed being replaced, though i don't actually understand why.
+Merged into master as 484bbc7e0128512e472ade6ef36d34f440a8e9dc.

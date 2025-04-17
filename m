@@ -1,45 +1,56 @@
-From: "Valodim" <Valodim@users.noreply.github.com>
+From: "Vincent Breitmoser" <look@my.amazin.horse>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] postfix-tlspol: init at v1.8.8
-Date: Thu, 17 Apr 2025 22:45:44 +0000
-Message-ID: <399613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] postfix-tlspol: init at v1.8.8
+Date: Thu, 17 Apr 2025 22:45:45 +0000
+Message-ID: <399613.patch.01bea94f3c9a@nixpkgs.nixlore.dev>
+In-Reply-To: <399613@nixpkgs.nixlore.dev>
+References: <399613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399613/commits/01bea94f3c9a8adf7c35f9ad7509703aa10a1620
 X-GitHub-Login: Valodim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/postfix-tlspol/package.nix | 31 ++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/po/postfix-tlspol/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399613
-base-commit: 9fb5d292ba54dc62fc2be194bb4a39b5ac3377cb
+diff --git a/pkgs/by-name/po/postfix-tlspol/package.nix b/pkgs/by-name/po/postfix-tlspol/package.nix
+new file mode 100644
+index 000000000000..26d58f9e297a
+--- /dev/null
++++ b/pkgs/by-name/po/postfix-tlspol/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++}:
++
++buildGoModule rec {
++  pname = "postfix-tlspol";
++  version = "1.8.8";
++
++  src = fetchFromGitHub {
++    owner = "Zuplu";
++    repo = "postfix-tlspol";
++    tag = "v${version}";
++    hash = "sha256-XEQ2SOITUPmqI/+R7/O9ST5m5lHJT5fcBoBQk7GoOZM=";
++  };
++
++  vendorHash = null;
++
++  # don't run tests, they perform checks via the network
++  doCheck = false;
++
++  ldflags = [ "-X main.Version=${version}" ];
++
++  meta = {
++    description = "Lightweight MTA-STS + DANE/TLSA resolver and TLS policy server for Postfix, prioritizing DANE.";
++    homepage = "https://github.com/Zuplu/postfix-tlspol";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ valodim ];
++  };
++}

@@ -1,31 +1,15 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jemalloc: cleanup
-Date: Thu, 17 Apr 2025 09:01:09 +0000
-Message-ID: <399420.patch.13c988611541@nixpkgs.nixlore.dev>
-In-Reply-To: <399420@nixpkgs.nixlore.dev>
-References: <399420@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: qt6.qtwebsockets, qt6.qtshadertools, qt6.qtsvg, qt6.qtbase, qt6.qtdeclarative, qt6.qtwebengine, qt6.qt5compat, ...
+Date: Thu, 17 Apr 2025 09:02:06 +0000
+Message-ID: <399261.c2812247013@nixpkgs.nixlore.dev>
+In-Reply-To: <399261@nixpkgs.nixlore.dev>
+References: <399261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399420/commits/13c9886115411d18d6e4b47b6ca14f148a516036
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399261#issuecomment-2812247013
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/jemalloc/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/jemalloc/default.nix b/pkgs/development/libraries/jemalloc/default.nix
-index 05a82ccffb13..a8c5bd9c3e92 100644
---- a/pkgs/development/libraries/jemalloc/default.nix
-+++ b/pkgs/development/libraries/jemalloc/default.nix
-@@ -50,8 +50,6 @@ stdenv.mkDerivation rec {
-     automake
-   ];
- 
--  preConfigure = "";
--
-   # TODO: switch to autoreconfHook when updating beyond 5.3.0
-   # https://github.com/jemalloc/jemalloc/issues/2346
-   configureScript = "./autogen.sh";
+Filed https://bugreports.qt.io/browse/QTBUG-136060 upstream

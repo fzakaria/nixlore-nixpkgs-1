@@ -1,49 +1,40 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "Andrei Lapshin" <alapshin@fastmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] Revert "changedetection-io: 0.49.4 -> 0.49.13"
-Date: Thu, 17 Apr 2025 19:47:01 +0000
-Message-ID: <399554@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] Revert "changedetection-io: 0.49.4 -> 0.49.13"
+Date: Thu, 17 Apr 2025 19:47:02 +0000
+Message-ID: <399554.patch.0ccf36ce6870@nixpkgs.nixlore.dev>
+In-Reply-To: <399554@nixpkgs.nixlore.dev>
+References: <399554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399554
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399554/commits/0ccf36ce6870b1ea4eef1cfa9ca4c08e2be9c91a
 X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #399552
-
-Revert automatic package update due to missing runtime dependencies
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This reverts commit 020d0ef7adf88caa0990ceb8b8de83ac55458124.
 ---
+ pkgs/by-name/ch/changedetection-io/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399554
-base-commit: 5cbf490eb7a05dd47cde56918a394a5b063161ea
+diff --git a/pkgs/by-name/ch/changedetection-io/package.nix b/pkgs/by-name/ch/changedetection-io/package.nix
+index d9184824de3f..93b6b9993991 100644
+--- a/pkgs/by-name/ch/changedetection-io/package.nix
++++ b/pkgs/by-name/ch/changedetection-io/package.nix
+@@ -6,14 +6,14 @@
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "changedetection-io";
+-  version = "0.49.13";
++  version = "0.49.4";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "dgtlmoon";
+     repo = "changedetection.io";
+     tag = version;
+-    hash = "sha256-X4MLqDSjp0zAs652G4CaRjeksagun+AlLXy4MxVyTJ8=";
++    hash = "sha256-EmtJ8XXPb75W4VPj4Si9fdzVLDKVfm+8P6UZZlMpMdI=";
+   };
+ 
+   pythonRelaxDeps = true;

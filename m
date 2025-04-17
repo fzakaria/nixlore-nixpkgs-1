@@ -1,29 +1,33 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] actual-server: 25.3.1 -> 25.4.0
-Date: Thu, 17 Apr 2025 15:11:04 +0000
-Message-ID: <396421.rc2049169650@nixpkgs.nixlore.dev>
-In-Reply-To: <396421.rc2029970510@nixpkgs.nixlore.dev>
-References: <396421@nixpkgs.nixlore.dev> <396421.rc2029970510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mslicer: init at 0.2.1
+Date: Thu, 17 Apr 2025 16:19:19 +0000
+Message-ID: <396518.rc2049280090@nixpkgs.nixlore.dev>
+In-Reply-To: <396518.rc2048411686@nixpkgs.nixlore.dev>
+References: <396518@nixpkgs.nixlore.dev> <396518.rc2048411686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396421#discussion_r2049169650
-X-GitHub-Login: oddlama
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396518#discussion_r2049280090
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
-> @@ -76,14 +95,57 @@ let
+> diff --git a/pkgs/by-name/ms/mslicer/package.nix b/pkgs/by-name/ms/mslicer/package.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> -        x86_64-linux = "sha256-me0v+RuoleOKFRyJ7iyLTKRnV2Cz2Q1MLc/SE2sSSH8=";
-> -      }
-> -      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-> +    outputHash = "sha256-Tac2gOkdc2tzNKB3ARMfJad1MkOphudvN74gI8bGMtY=";
-> +  };
 > +
-> +  webUi = stdenvNoCC.mkDerivation {
-> +    name = "actual-server-${version}-webui";
+> +  meta = {
+> +    description = "Experimental open source slicer for masked stereolithography (resin) printers";
+> +    homepage = "https://connorcode.com/projects/mslicer";
+> +    changelog = "https://github.com/connorslade/mslicer/releases/tag/${finalAttrs.version}";
+> +    license = lib.licenses.gpl3Plus;
+> +    maintainers = with lib.maintainers; [ colinsane ];
+> +    platforms = lib.platforms.linux;
 
-Not sure - why is the different naming scheme needed?
+the package provides 4 binaries:
+- goo_format
+- mslicer
+- remote_send
+- slicer
 
-I generally thought that packages should use pname + version instead of name whenever possible. If there's a reason for doing it differently I'd love to know, but as far as I can tell right now there doesn't seem to be any benefit to using `name` in this case. I'd personally stick to pname and version if possible since that is the standard practice, but I'm open to doing it differently if there's a technical reason.
+of these, i'd guess users are interested in `bin/mslicer` 85-90% of the time; is that enough that i should mark `mslicer` as the "main program"?

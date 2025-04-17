@@ -1,15 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.11.5 -> 4.12.0
-Date: Thu, 17 Apr 2025 11:18:43 +0000
-Message-ID: <396159.merged.1744888723@nixpkgs.nixlore.dev>
-In-Reply-To: <396159@nixpkgs.nixlore.dev>
-References: <396159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] actual-server: 25.3.1 -> 25.4.0
+Date: Thu, 17 Apr 2025 14:48:48 +0000
+Message-ID: <396421.rc2049122331@nixpkgs.nixlore.dev>
+In-Reply-To: <396421.rc2029970510@nixpkgs.nixlore.dev>
+References: <396421@nixpkgs.nixlore.dev> <396421.rc2029970510@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396159
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396421#discussion_r2049122331
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a463b2f603f3a4cb398e4c42b1ee8ee8f80f0613.
+> diff --git a/pkgs/by-name/ac/actual-server/package.nix b/pkgs/by-name/ac/actual-server/package.nix
+> @@ -76,14 +95,57 @@ let
+> [...]
+> -        x86_64-linux = "sha256-me0v+RuoleOKFRyJ7iyLTKRnV2Cz2Q1MLc/SE2sSSH8=";
+> -      }
+> -      .${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+> +    outputHash = "sha256-Tac2gOkdc2tzNKB3ARMfJad1MkOphudvN74gI8bGMtY=";
+> +  };
+> +
+> +  webUi = stdenvNoCC.mkDerivation {
+> +    name = "actual-server-${version}-webui";
+
+What do you think with my explanation?

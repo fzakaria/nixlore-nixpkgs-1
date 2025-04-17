@@ -1,15 +1,19 @@
-From: "sdht0" <sdht0@users.noreply.github.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jetbrains: 2024.3.1 -> 2024.3.7
-Date: Thu, 17 Apr 2025 01:25:05 +0000
-Message-ID: <397898.c2811439368@nixpkgs.nixlore.dev>
-In-Reply-To: <397898@nixpkgs.nixlore.dev>
-References: <397898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cosmic-notifications: refactor
+Date: Thu, 17 Apr 2025 03:32:44 +0000
+Message-ID: <397800.r2774488698@nixpkgs.nixlore.dev>
+In-Reply-To: <397800@nixpkgs.nixlore.dev>
+References: <397800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397898#issuecomment-2811439368
-X-GitHub-Login: sdht0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397800#pullrequestreview-2774488698
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://blog.jetbrains.com/clion/2025/04/clion-2025-1-release/ is out
+Approved.
+
+:shipit:
+
+Reviewed-by: thefossguy <thefossguy@users.noreply.github.com>

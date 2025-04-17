@@ -1,18 +1,15 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "raboof" <raboof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages: add script to sweep for unused overrides
-Date: Wed, 16 Apr 2025 20:08:37 +0000
-Message-ID: <384591.c2810646565@nixpkgs.nixlore.dev>
-In-Reply-To: <384591@nixpkgs.nixlore.dev>
-References: <384591@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: qt6.qtdeclarative
+Date: Thu, 17 Apr 2025 08:21:55 +0000
+Message-ID: <384761.c2812154438@nixpkgs.nixlore.dev>
+In-Reply-To: <384761@nixpkgs.nixlore.dev>
+References: <384761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384591#issuecomment-2810646565
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384761#issuecomment-2812154438
+X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-> Why do you use overrideAttrs for doCheck and patches? We normally also control these via overrideCabal within nixpkgs.
-
-I had overrideCabal at start then noticed that `doCheck` and `patches` being arguments to mkDerivation meant the mechanism could also be used for derivations that aren't cabal packages
+(qtdeclarative also suffers from #399261 but that is a separate issue)

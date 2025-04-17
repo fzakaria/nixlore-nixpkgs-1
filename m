@@ -1,20 +1,42 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.11] pnpm.fetchDeps: fix use for cross
-Date: Thu, 17 Apr 2025 15:53:56 +0000
-Message-ID: <399507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pnpm.fetchDeps: fix use for cross
+Date: Thu, 17 Apr 2025 15:53:57 +0000
+Message-ID: <399507.patch.c997e5218310@nixpkgs.nixlore.dev>
+In-Reply-To: <399507@nixpkgs.nixlore.dev>
+References: <399507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399507/commits/c997e52183109cb183356072e89f2dfb2f2b0a39
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.11`, triggered by a label in #398518.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 39fcc87a1b57bbb76b7a597347eb5d20cb98fe2b)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/399507
-base-commit: e03df76c3a8ac2119f45ff18c9b994513dbb7a4c
+ pkgs/development/tools/pnpm/generic.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/development/tools/pnpm/generic.nix b/pkgs/development/tools/pnpm/generic.nix
+index d1048a25da42..54f463b1990b 100644
+--- a/pkgs/development/tools/pnpm/generic.nix
++++ b/pkgs/development/tools/pnpm/generic.nix
+@@ -10,6 +10,7 @@
+   withNode ? true,
+   version,
+   hash,
++  buildPackages,
+ }:
+ let
+   majorVersion = lib.versions.major version;
+@@ -70,7 +71,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+ 
+   passthru =
+     let
+-      fetchDepsAttrs = callPackages ./fetch-deps { pnpm = finalAttrs.finalPackage; };
++      fetchDepsAttrs = callPackages ./fetch-deps {
++        pnpm = buildPackages."pnpm_${lib.versions.major version}";
++      };
+     in
+     {
+       inherit (fetchDepsAttrs) fetchDeps configHook;

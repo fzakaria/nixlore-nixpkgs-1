@@ -1,12 +1,12 @@
 From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] libcdio: include all official mirrors
-Date: Thu, 17 Apr 2025 20:10:30 +0000
-Message-ID: <396510.rc2049581024@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 20:13:53 +0000
+Message-ID: <396510.rc2049586947@nixpkgs.nixlore.dev>
 In-Reply-To: <396510.rc2049563448@nixpkgs.nixlore.dev>
 References: <396510@nixpkgs.nixlore.dev> <396510.rc2049563448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396510#discussion_r2049581024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396510#discussion_r2049586947
 X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      "https://github.com/libcdio/libcdio/archive/refs/tags/${finalAttrs.version}.tar.gz"
 > +      "https://git.savannah.gnu.org/cgit/libcdio.git/snapshot/libcdio-${finalAttrs.version}.tar.gz"
 
-If it isn’t “stable”, then why is the Nixpkgs fetcher literally using fetchzip with the same URL for public repos? https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/fetchgithub/default.nix#L143
-
-I have a hunch you are wrong.
+It’s just a big wrapper to handle private repos & extra less-used features. Any trade-off is not worth it since you lose the ability to have a mirror which is more important—especially since those extra features are not needed here.

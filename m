@@ -1,27 +1,19 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "brianmay" <brianmay@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ente-cli: use finalAttrs pattern
-Date: Thu, 17 Apr 2025 21:10:06 +0000
-Message-ID: <399553.rc2049653477@nixpkgs.nixlore.dev>
-In-Reply-To: <399553.rc2049595987@nixpkgs.nixlore.dev>
-References: <399553@nixpkgs.nixlore.dev> <399553.rc2049595987@nixpkgs.nixlore.dev>
+Subject: Re: openbao: build with UI
+Date: Thu, 17 Apr 2025 21:10:12 +0000
+Message-ID: <399473.c2814028535@nixpkgs.nixlore.dev>
+In-Reply-To: <399473@nixpkgs.nixlore.dev>
+References: <399473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399553#discussion_r2049653477
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399473#issuecomment-2814028535
+X-GitHub-Login: brianmay
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/ente-cli/package.nix b/pkgs/by-name/en/ente-cli/package.nix
-> @@ -50,27 +45,30 @@ buildGoModule {
-> [...]
->      # > error setting password in keyring: exit status 195
->      #
-> -    + lib.optionalString (stdenv.buildPlatform.isLinux && canExecute) ''
-> -      export ENTE_CLI_CONFIG_PATH=$TMP
-> -      export ENTE_CLI_SECRETS_PATH=$TMP/secrets
-> +    +
-> +      lib.optionalString
-> +        (stdenv.buildPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform)
+PR would be appreciated.
 
-oki fine to keep it as is for this pr then.
+I imagine the problem with making it an option, if the option affects the build, it is going to stop the build from being cached if you use the non-default option. Unless I have missed something here(?).
+
+However you can disable it at runtime if required, so I can't see any great need to disable it at compile time. Might be better to support enabling/disabling in the module config. See https://github.com/NixOS/nixpkgs/pull/394995 concerning an attempt to get the module in nixpkgs.

@@ -1,585 +1,146 @@
 From: "Yureka" <yureka@cyberchaos.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] yarn-berry: init fetcher infrastructure
-Date: Thu, 17 Apr 2025 07:06:24 +0000
-Message-ID: <399404.patch.208d7865152c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] hedgedoc: use fetchYarnBerryDeps
+Date: Thu, 17 Apr 2025 07:06:25 +0000
+Message-ID: <399404.patch.01643947df84@nixpkgs.nixlore.dev>
 In-Reply-To: <399404@nixpkgs.nixlore.dev>
 References: <399404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404/commits/208d7865152ce668efdc2c94589f746e1bbdb58b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399404/commits/01643947df84491110d4795650cd43bc8144cf6d
 X-GitHub-Login: yuyuyureka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../yarn-berry/fetcher/berry-3-offline.patch  | 85 +++++++++++++++++++
- .../yarn-berry/fetcher/berry-4-offline.patch  | 81 ++++++++++++++++++
- .../by-name/ya/yarn-berry/fetcher/default.nix | 77 +++++++++++++++++
- .../fetcher/fetch-yarn-berry-deps.nix         | 76 +++++++++++++++++
- .../fetcher/yarn-berry-config-hook.nix        | 24 ++++++
- .../fetcher/yarn-berry-config-hook.sh         | 85 +++++++++++++++++++
- .../yarn-berry/fetcher/yarn-berry-fetcher.nix | 50 +++++++++++
- pkgs/by-name/ya/yarn-berry/package.nix        | 13 +--
- 8 files changed, 486 insertions(+), 5 deletions(-)
- create mode 100644 pkgs/by-name/ya/yarn-berry/fetcher/berry-3-offline.patch
- create mode 100644 pkgs/by-name/ya/yarn-berry/fetcher/berry-4-offline.patch
- create mode 100644 pkgs/by-name/ya/yarn-berry/fetcher/default.nix
- create mode 100644 pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix
- create mode 100644 pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.nix
- create mode 100644 pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh
- create mode 100644 pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
+ pkgs/by-name/he/hedgedoc/missing-hashes.json | 27 +++++++++++
+ pkgs/by-name/he/hedgedoc/package.nix         | 47 +++++---------------
+ 2 files changed, 37 insertions(+), 37 deletions(-)
+ create mode 100644 pkgs/by-name/he/hedgedoc/missing-hashes.json
 
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/berry-3-offline.patch b/pkgs/by-name/ya/yarn-berry/fetcher/berry-3-offline.patch
+diff --git a/pkgs/by-name/he/hedgedoc/missing-hashes.json b/pkgs/by-name/he/hedgedoc/missing-hashes.json
 new file mode 100644
-index 000000000000..0470e213e663
+index 000000000000..a203ed4e54ca
 --- /dev/null
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/berry-3-offline.patch
-@@ -0,0 +1,85 @@
-+diff --git a/packages/plugin-essentials/sources/commands/install.ts b/packages/plugin-essentials/sources/commands/install.ts
-+index 9dcd02d..cf1765a 100644
-+--- a/packages/plugin-essentials/sources/commands/install.ts
-++++ b/packages/plugin-essentials/sources/commands/install.ts
-+@@ -254,6 +254,7 @@ export default class YarnCommand extends BaseCommand {
-+       // If migrating from a v1 install, we automatically enable the node-modules linker,
-+       // since that's likely what the author intended to do.
-+       if (content?.includes(`yarn lockfile v1`)) {
-++        throw new Error("Tried to use yarn-berry_3.yarnConfigHook (nixpkgs), but found a yarn v1 lockfile");
-+         const nmReport = await StreamReport.start({
-+           configuration,
-+           json: this.json,
-+diff --git a/packages/plugin-git/sources/GitFetcher.ts b/packages/plugin-git/sources/GitFetcher.ts
-+index fe2a4fc..bfa8272 100644
-+--- a/packages/plugin-git/sources/GitFetcher.ts
-++++ b/packages/plugin-git/sources/GitFetcher.ts
-+@@ -50,9 +50,14 @@ export class GitFetcher implements Fetcher {
-+   }
-+ 
-+   async cloneFromRemote(locator: Locator, opts: FetchOptions) {
-+-    const cloneTarget = await gitUtils.clone(locator.reference, opts.project.configuration);
-+-
-+     const repoUrlParts = gitUtils.splitRepoUrl(locator.reference);
-++
-++    if (repoUrlParts.treeish.protocol !== "commit") {
-++        throw new Error(`Missing source for git dependency ${locator.reference}`);
-++    };
-++
-++    const cloneTarget = opts.cache.checkoutPath(repoUrlParts.treeish.request);
-++
-+     const packagePath = ppath.join(cloneTarget, `package.tgz` as PortablePath);
-+ 
-+     await scriptUtils.prepareExternalProject(cloneTarget, packagePath, {
-+diff --git a/packages/plugin-npm/sources/NpmSemverFetcher.ts b/packages/plugin-npm/sources/NpmSemverFetcher.ts
-+index 0f69423..5b21462 100644
-+--- a/packages/plugin-npm/sources/NpmSemverFetcher.ts
-++++ b/packages/plugin-npm/sources/NpmSemverFetcher.ts
-+@@ -47,6 +47,7 @@ export class NpmSemverFetcher implements Fetcher {
-+   }
-+ 
-+   private async fetchFromNetwork(locator: Locator, opts: FetchOptions) {
-++    throw new Error(`Missing sources for ${structUtils.prettyLocator(opts.project.configuration, locator)}`);
-+     let sourceBuffer;
-+     try {
-+       sourceBuffer = await npmHttpUtils.get(NpmSemverFetcher.getLocatorUrl(locator), {
-+diff --git a/packages/yarnpkg-core/sources/Cache.ts b/packages/yarnpkg-core/sources/Cache.ts
-+index d5e6864..374b5d6 100644
-+--- a/packages/yarnpkg-core/sources/Cache.ts
-++++ b/packages/yarnpkg-core/sources/Cache.ts
-+@@ -158,6 +158,10 @@ export class Cache {
-+     }
-+   }
-+ 
-++  checkoutPath(commit: string): string {
-++    return ppath.join(ppath.join(this.cwd, "../checkouts"), commit);
-++  }
-++
-+   async fetchPackageFromCache(locator: Locator, expectedChecksum: string | null, {onHit, onMiss, loader, ...opts}: {onHit?: () => void, onMiss?: () => void, loader?: () => Promise<ZipFS> } & CacheOptions): Promise<[FakeFS<PortablePath>, () => void, string | null]> {
-+     const mirrorPath = this.getLocatorMirrorPath(locator);
-+ 
-+diff --git a/packages/yarnpkg-core/sources/scriptUtils.ts b/packages/yarnpkg-core/sources/scriptUtils.ts
-+index b3c2c59..6b9eb2f 100644
-+--- a/packages/yarnpkg-core/sources/scriptUtils.ts
-++++ b/packages/yarnpkg-core/sources/scriptUtils.ts
-+@@ -287,10 +287,6 @@ export async function prepareExternalProject(cwd: PortablePath, outputPath: Port
-+             // Run an install; we can't avoid it unless we inspect the
-+             // package.json, which I don't want to do to keep the codebase
-+             // clean (even if it has a slight perf cost when cloning v1 repos)
-+-            const install = await execUtils.pipevp(`yarn`, [`install`], {cwd, env, stdin, stdout, stderr, end: execUtils.EndStrategy.ErrorCode});
-+-            if (install.code !== 0)
-+-              return install.code;
-+-
-+             stdout.write(`\n`);
-+ 
-+             const pack = await execUtils.pipevp(`yarn`, [...workspaceCli, `pack`, `--filename`, npath.fromPortablePath(outputPath)], {cwd, env, stdin, stdout, stderr});
-+@@ -375,9 +371,6 @@ export async function prepareExternalProject(cwd: PortablePath, outputPath: Port
-+             // We can't use `npm ci` because some projects don't have npm
-+             // lockfiles that are up-to-date. Hopefully npm won't decide
-+             // to change the versions randomly.
-+-            const install = await execUtils.pipevp(`npm`, [`install`], {cwd, env, stdin, stdout, stderr, end: execUtils.EndStrategy.ErrorCode});
-+-            if (install.code !== 0)
-+-              return install.code;
-+ 
-+             const packStream = new PassThrough();
-+             const packPromise = miscUtils.bufferStream(packStream);
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/berry-4-offline.patch b/pkgs/by-name/ya/yarn-berry/fetcher/berry-4-offline.patch
-new file mode 100644
-index 000000000000..c4f87a57ab19
---- /dev/null
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/berry-4-offline.patch
-@@ -0,0 +1,81 @@
-+diff --git a/packages/plugin-essentials/sources/commands/install.ts b/packages/plugin-essentials/sources/commands/install.ts
-+index 90ba553..ef5368c 100644
-+--- a/packages/plugin-essentials/sources/commands/install.ts
-++++ b/packages/plugin-essentials/sources/commands/install.ts
-+@@ -302,6 +302,7 @@ export default class YarnCommand extends BaseCommand {
-+ 
-+         for (const rule of LOCKFILE_MIGRATION_RULES) {
-+           if (rule.selector(lockfileLastVersion) && typeof configuration.sources.get(rule.name) === `undefined`) {
-++            throw new Error(`Tried to use yarn-berry_4.yarnConfigHook (nixpkgs) which expects lockfile version 8, but found lockfile version ${lockfileLastVersion}`);
-+             configuration.use(`<compat>`, {[rule.name]: rule.value}, project.cwd, {overwrite: true});
-+             newSettings[rule.name] = rule.value;
-+           }
-+diff --git a/packages/plugin-git/sources/GitFetcher.ts b/packages/plugin-git/sources/GitFetcher.ts
-+index d9f8d85..4db9f90 100644
-+--- a/packages/plugin-git/sources/GitFetcher.ts
-++++ b/packages/plugin-git/sources/GitFetcher.ts
-+@@ -50,7 +50,11 @@ export class GitFetcher implements Fetcher {
-+   async cloneFromRemote(locator: Locator, opts: FetchOptions) {
-+     const repoUrlParts = gitUtils.splitRepoUrl(locator.reference);
-+ 
-+-    const cloneTarget = await gitUtils.clone(locator.reference, opts.project.configuration);
-++    if (repoUrlParts.treeish.protocol !== "commit") {
-++        throw new Error(`Missing source for git dependency ${locator.reference}`);
-++    };
-++
-++    const cloneTarget = opts.cache.checkoutPath(repoUrlParts.treeish.request);
-+     const projectPath = ppath.resolve(cloneTarget, repoUrlParts.extra.cwd ?? PortablePath.dot);
-+ 
-+     const packagePath = ppath.join(projectPath, `package.tgz`);
-+diff --git a/packages/plugin-npm/sources/NpmSemverFetcher.ts b/packages/plugin-npm/sources/NpmSemverFetcher.ts
-+index 7347859..ea5767f 100644
-+--- a/packages/plugin-npm/sources/NpmSemverFetcher.ts
-++++ b/packages/plugin-npm/sources/NpmSemverFetcher.ts
-+@@ -45,6 +45,7 @@ export class NpmSemverFetcher implements Fetcher {
-+   }
-+ 
-+   private async fetchFromNetwork(locator: Locator, opts: FetchOptions) {
-++    throw new Error(`Missing sources for ${structUtils.prettyLocator(opts.project.configuration, locator)}`);
-+     let sourceBuffer;
-+     try {
-+       sourceBuffer = await npmHttpUtils.get(NpmSemverFetcher.getLocatorUrl(locator), {
-+diff --git a/packages/yarnpkg-core/sources/Cache.ts b/packages/yarnpkg-core/sources/Cache.ts
-+index b712ecf..c7effbc 100644
-+--- a/packages/yarnpkg-core/sources/Cache.ts
-++++ b/packages/yarnpkg-core/sources/Cache.ts
-+@@ -225,6 +225,10 @@ export class Cache {
-+     }
-+   }
-+ 
-++  checkoutPath(commit: string): string {
-++    return ppath.join(ppath.join(this.cwd, "../checkouts"), commit);
-++  }
-++
-+   async fetchPackageFromCache(locator: Locator, expectedChecksum: string | null, {onHit, onMiss, loader, ...opts}: {onHit?: () => void, onMiss?: () => void, loader?: () => Promise<ZipFS>} & CacheOptions): Promise<[FakeFS<PortablePath>, () => void, string | null]> {
-+     const mirrorPath = this.getLocatorMirrorPath(locator);
-+ 
-+diff --git a/packages/yarnpkg-core/sources/scriptUtils.ts b/packages/yarnpkg-core/sources/scriptUtils.ts
-+index 2dcd7e5..fe40fbb 100644
-+--- a/packages/yarnpkg-core/sources/scriptUtils.ts
-++++ b/packages/yarnpkg-core/sources/scriptUtils.ts
-+@@ -287,10 +287,6 @@ export async function prepareExternalProject(cwd: PortablePath, outputPath: Port
-+             // Run an install; we can't avoid it unless we inspect the
-+             // package.json, which I don't want to do to keep the codebase
-+             // clean (even if it has a slight perf cost when cloning v1 repos)
-+-            const install = await execUtils.pipevp(`yarn`, [`install`], {cwd, env, stdin, stdout, stderr, end: execUtils.EndStrategy.ErrorCode});
-+-            if (install.code !== 0)
-+-              return install.code;
-+-
-+             stdout.write(`\n`);
-+ 
-+             const pack = await execUtils.pipevp(`yarn`, [...workspaceCli, `pack`, `--filename`, npath.fromPortablePath(outputPath)], {cwd, env, stdin, stdout, stderr});
-+@@ -375,9 +371,6 @@ export async function prepareExternalProject(cwd: PortablePath, outputPath: Port
-+             // We can't use `npm ci` because some projects don't have npm
-+             // lockfiles that are up-to-date. Hopefully npm won't decide
-+             // to change the versions randomly.
-+-            const install = await execUtils.pipevp(`npm`, [`install`, `--legacy-peer-deps`], {cwd, env, stdin, stdout, stderr, end: execUtils.EndStrategy.ErrorCode});
-+-            if (install.code !== 0)
-+-              return install.code;
-+ 
-+             const packStream = new PassThrough();
-+             const packPromise = miscUtils.bufferStream(packStream);
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/default.nix b/pkgs/by-name/ya/yarn-berry/fetcher/default.nix
-new file mode 100644
-index 000000000000..f5389311896d
---- /dev/null
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/default.nix
-@@ -0,0 +1,77 @@
++++ b/pkgs/by-name/he/hedgedoc/missing-hashes.json
+@@ -0,0 +1,27 @@
 +{
-+  lib,
-+  newScope,
-+  yarn-berry,
-+  libzip,
-+  zlib,
-+  zlib-ng,
-+}:
-+
-+let
-+  variantOverlays = {
-+    "3" = final: {
-+      berryCacheVersion = "8";
-+
-+      berryOfflinePatches = [ ./berry-3-offline.patch ];
-+
-+      # Known good version: 1.11.3
-+      libzip =
-+        (libzip.override {
-+          # Known good version: 1.3.1
-+          zlib = zlib;
-+        }).overrideAttrs
-+          (oA: {
-+            patches = (oA.patches or [ ]) ++ [
-+              (final.yarn-berry-fetcher.src + "/libzip-revert-to-old-versionneeded-behavior.patch")
-+            ];
-+          });
-+    };
-+    "4" = final: {
-+      berryCacheVersion = "10";
-+
-+      berryOfflinePatches = [ ./berry-4-offline.patch ];
-+
-+      # Known good version: 1.11.3
-+      libzip =
-+        (libzip.override {
-+          # Known good version: 2.2.4
-+          zlib = zlib-ng.override {
-+            withZlibCompat = true;
-+          };
-+        }).overrideAttrs
-+          (oA: {
-+            patches = (oA.patches or [ ]) ++ [
-+              (final.yarn-berry-fetcher.src + "/libzip-revert-to-old-versionneeded-behavior.patch")
-+            ];
-+          });
-+    };
-+  };
-+in
-+
-+lib.makeScope newScope (
-+  final:
-+  let
-+    berryVersion = lib.versions.major yarn-berry.version;
-+
-+    err = throw ''
-+      Berry version ${toString berryVersion} not supported by yarn-berry-fetcher.
-+      Supported versions: ${lib.concatStringsSep ", " (lib.attrNames variantOverlays)}
-+    '';
-+    variantOverlay = (variantOverlays.${berryVersion} or err) final;
-+  in
-+  (
-+    {
-+      inherit yarn-berry berryVersion;
-+
-+      yarn-berry-offline = final.yarn-berry.overrideAttrs (old: {
-+        pname = old.pname + "-offline";
-+        patches = (old.patches or [ ]) ++ final.berryOfflinePatches;
-+      });
-+
-+      yarn-berry-fetcher = final.callPackage ./yarn-berry-fetcher.nix { };
-+      fetchYarnBerryDeps = final.callPackage ./fetch-yarn-berry-deps.nix { };
-+      yarnBerryConfigHook = final.callPackage ./yarn-berry-config-hook.nix { };
-+    }
-+    // variantOverlay
-+  )
-+)
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix b/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix
-new file mode 100644
-index 000000000000..3fef9b87644a
---- /dev/null
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/fetch-yarn-berry-deps.nix
-@@ -0,0 +1,76 @@
-+{
-+  lib,
-+  stdenv,
-+  yarn-berry-fetcher,
-+  nix-prefetch-git,
-+  cacert,
-+  berryVersion,
-+}:
-+
-+{
-+  src ? null,
-+  hash ? "",
-+  sha256 ? "",
-+  ...
-+}@args:
-+
-+let
-+  hash_ =
-+    if hash != "" then
-+      {
-+        outputHashAlgo = null;
-+        outputHash = hash;
-+      }
-+    else if sha256 != "" then
-+      {
-+        outputHashAlgo = "sha256";
-+        outputHash = sha256;
-+      }
-+    else
-+      {
-+        outputHashAlgo = "sha256";
-+        outputHash = lib.fakeSha256;
-+      };
-+in
-+
-+stdenv.mkDerivation (
-+  {
-+    # The name is fixed as to not produce multiple store paths with the same content
-+    name = "offline";
-+
-+    dontUnpack = src == null;
-+    dontInstall = true;
-+
-+    nativeBuildInputs = [
-+      yarn-berry-fetcher
-+      nix-prefetch-git
-+      cacert
-+    ];
-+
-+    buildPhase = ''
-+      runHook preBuild
-+
-+      yarnLock=''${yarnLock:=$PWD/yarn.lock}
-+      yarn-berry-fetcher fetch $yarnLock $missingHashes
-+
-+      runHook postBuild
-+    '';
-+
-+    outputHashMode = "recursive";
-+
-+    passthru = {
-+      inherit berryVersion;
-+    };
-+  }
-+  // hash_
-+  // (removeAttrs args (
-+    [
-+      "name"
-+      "pname"
-+      "version"
-+      "hash"
-+      "sha256"
-+    ]
-+    ++ (lib.optional (src == null) "src")
-+  ))
-+)
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.nix
-new file mode 100644
-index 000000000000..f7999975258c
---- /dev/null
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.nix
-@@ -0,0 +1,24 @@
-+{
-+  makeSetupHook,
-+  yarn-berry-offline,
-+  srcOnly,
-+  nodejs,
-+  diffutils,
-+}:
-+
-+makeSetupHook {
-+  name = "yarn-berry-config-hook";
-+  substitutions = {
-+    # Specify `diff` by abspath to ensure that the user's build
-+    # inputs do not cause us to find the wrong binaries.
-+    diff = "${diffutils}/bin/diff";
-+
-+    yarn_offline = "${yarn-berry-offline}/bin/yarn";
-+
-+    nodeSrc = srcOnly nodejs;
-+    nodeGyp = "${nodejs}/lib/node_modules/npm/node_modules/node-gyp/bin/node-gyp.js";
-+  };
-+  meta = {
-+    description = "Install nodejs dependencies from an offline yarn cache produced by fetchYarnDeps";
-+  };
-+} ./yarn-berry-config-hook.sh
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh
-new file mode 100644
-index 000000000000..65c4e3e689ad
---- /dev/null
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-config-hook.sh
-@@ -0,0 +1,85 @@
-+yarnBerryConfigHook() {
-+    echo "Executing yarnBerryConfigHook"
-+
-+    # Use a constant HOME directory
-+    export HOME=$(mktemp -d)
-+    if [[ -n "$yarnOfflineCache" ]]; then
-+        offlineCache="$yarnOfflineCache"
-+    fi
-+    if [[ -z "$offlineCache" ]]; then
-+        echo yarnBerryConfigHook: No yarnOfflineCache or offlineCache were defined\! >&2
-+        exit 2
-+    fi
-+
-+    local -r cacheLockfile="$offlineCache/yarn.lock"
-+    local -r srcLockfile="$PWD/yarn.lock"
-+
-+    echo "Validating consistency between $srcLockfile and $cacheLockfile"
-+
-+    if ! @diff@ "$srcLockfile" "$cacheLockfile"; then
-+      # If the diff failed, first double-check that the file exists, so we can
-+      # give a friendlier error msg.
-+      if ! [ -e "$srcLockfile" ]; then
-+        echo
-+        echo "ERROR: Missing yarn.lock from src. Expected to find it at: $srcLockfile"
-+        echo "Hint: You can copy a vendored yarn.lock file via postPatch."
-+        echo
-+
-+        exit 1
-+      fi
-+
-+      if ! [ -e "$cacheLockfile" ]; then
-+        echo
-+        echo "ERROR: Missing lockfile from cache. Expected to find it at: $cacheLockfile"
-+        echo
-+
-+        exit 1
-+      fi
-+
-+      echo
-+      echo "ERROR: fetchYarnDeps hash is out of date"
-+      echo
-+      echo "The yarn.lock in src is not the same as the in $offlineCache."
-+      echo
-+      echo "To fix the issue:"
-+      echo '1. Use `lib.fakeHash` as the fetchYarnBerryDeps hash value'
-+      echo "2. Build the derivation and wait for it to fail with a hash mismatch"
-+      echo "3. Copy the 'got: sha256-' value back into the fetchYarnBerryDeps hash field"
-+      echo
-+
-+      exit 1
-+    fi
-+
-+    if [[ -n "$missingHashes" ]] || [[ -f "$offlineCache/missing-hashes.json" ]]; then
-+      echo "Validating consistency of missing-hashes.json"
-+      if [[ -z "$missingHashes" ]]; then
-+        echo "You must specify missingHashes in your derivation"
-+        exit 1
-+      fi
-+      if ! @diff@ "$missingHashes" "$offlineCache/missing-hashes.json"; then
-+        exit 1
-+      fi
-+    fi
-+
-+    YARN_IGNORE_PATH=1 @yarn_offline@ config set enableTelemetry false
-+    YARN_IGNORE_PATH=1 @yarn_offline@ config set enableGlobalCache false
-+
-+    # The cache needs to be writable in case yarn needs to re-pack any patch: or git dependencies
-+    rm -rf ./.yarn/cache
-+    mkdir -p ./.yarn
-+    cp -r --reflink=auto $offlineCache/cache ./.yarn/cache
-+    chmod u+w -R ./.yarn/cache
-+    [ -d $offlineCache/checkouts ] && cp -r --reflink=auto $offlineCache/checkouts ./.yarn/checkouts
-+    [ -d $offlineCache/checkouts ] && chmod u+w -R ./.yarn/checkouts
-+
-+    export npm_config_nodedir="@nodeSrc@"
-+    export npm_config_node_gyp="@nodeGyp@"
-+
-+    YARN_IGNORE_PATH=1 @yarn_offline@ install --inline-builds
-+
-+    echo "finished yarnBerryConfigHook"
++  "@esbuild/aix-ppc64@npm:0.25.2": "3b5ee5599a8446074bd6aad732c5f2833a4b77e8af62cfcdee7508ded661daa054c481c2fa69f5341e65cc8846a2b3f026ffca12934cb24d76df93e4800e2979",
++  "@esbuild/android-arm64@npm:0.25.2": "556d958ea6f33073669a8a41645b0e51cecb2c0788ece8827a8752e666fd178ae28b2f9749b8a968f1e9c66b09dab7933be8d8b53e391ea9eca7bddf3f53b26a",
++  "@esbuild/android-arm@npm:0.25.2": "0ce9f260216520a4d53c2736b60e8e55b8c6569b944555cb7840fbe2ff16278d4e6591aedcbc38b3f69a6d98167367f36bba1d35b41d725e4d68a67f942e2a28",
++  "@esbuild/android-x64@npm:0.25.2": "57d0c438a3bcc25db5aa89c9d9b60827d3ee6d9553234d95a16f52f8a7780778e5e7a9975374e4d37a81e600d2b8f32bd46d5633bb83bcd958ee2f5162d1359b",
++  "@esbuild/darwin-arm64@npm:0.25.2": "e148927428c0c5d69e681ee8d4b47e0bcc5116296c47c41ed44068d686a0568b23dc493dc47b4d103e7b21894fafbaf5c2d64bf2420a5d6b6b22f71bf6c2fb08",
++  "@esbuild/darwin-x64@npm:0.25.2": "2bc37a902d7828f3973d28f486bcf26da13f6f421122348fc510551a4674bc706eb8e6f692ccd3d887523c373580b3228797f2fd73d641b2e106a6d44e3f20c7",
++  "@esbuild/freebsd-arm64@npm:0.25.2": "431ddf98e7c0b7c6a7d1a689454ab449df8eaacca242442153a4f149017d6bd03e16b7fda01e9fe26316d135176d74f5de09e9a21357648c320a3211a1c862a2",
++  "@esbuild/freebsd-x64@npm:0.25.2": "21545ec11969db7ed091819b63c88a9c4490edce8a98d64718f79352a5001927d1d85e6261170562850afdb5a7a2182ccf3d936eab0db615e51188ab6f95789b",
++  "@esbuild/linux-arm64@npm:0.25.2": "332ba0533f2a2bba21dfb3c9130f9a1cef5b420da29f67116e7fbff4cfd12039d06646b4a636952b873b22129a4e5c6ea6ea9b57286949980add7bab5d6684c1",
++  "@esbuild/linux-arm@npm:0.25.2": "a89613faa8ce9f307eea4c2b4ada8cdb56e378716d5250fc163674032bfbdda8b8aacc730c6b5fa05b5e5bff04a9a11dd02934d69b2233ecf0ff58af4ef5bb45",
++  "@esbuild/linux-ia32@npm:0.25.2": "5907824945c067f092bb28807080a2617b5208583ef71b2091d57b6039df182735ba62ee0142e993260d80df3a5b7ae88c0fff28f2e4efd8254dd34de2f4ad95",
++  "@esbuild/linux-loong64@npm:0.25.2": "ed521bfa81db13fc628455fc0feec4e75150ed2248013baaf8fa7d6d278295d3a2b09196c79169b7331e50e6d3abf86ee5773ad28f8d5914bbe4034758a424c2",
++  "@esbuild/linux-mips64el@npm:0.25.2": "9961d5853e7ff048ae2cb3997136f96ca5180dcc483e88e2ae0d34ca8ec097af3cc7d7c8ac6303a3cf2582eadbe905fa97a38dd9b402f82b9e104a0070f04b79",
++  "@esbuild/linux-ppc64@npm:0.25.2": "9ee2360fa976e7c0e16b09fd551fba232e19ede65a326544d16bcae0c399e2937b853eab5649a52589e483c77dbc4ab5e082177ee70e6fd2de53c421314ea458",
++  "@esbuild/linux-riscv64@npm:0.25.2": "e6bff41e76d44a8d6f27a53b2aeb98c771f6215590d411a1b6b682aa41c96cc9ed8baa6d17412d09419b10778dc40ca75b6cfe71dc8e24f1bf5c1e7793e2c560",
++  "@esbuild/linux-s390x@npm:0.25.2": "34ca97c2506f1a1e646bc74f7cfff7bc7990052c3a2ade963c010c6bff6ae6135b9788f7972af2fb47e1a5380b26b8ca1b7a6c3f2bc9eaa7c9e7fdf227e38ab0",
++  "@esbuild/linux-x64@npm:0.25.2": "ac2c60f9dcbf9c55f66aef618b2a3218ddde92aad764aa6645b94b50c8c6242f1f97a0af956759738bca97686918dd71a0cfc82c73eadb0ab921918c9927a627",
++  "@esbuild/netbsd-arm64@npm:0.25.2": "6d820e86cbf10d305520ed7dbf4358bd4d75d333de39c100156dcc5619446916b4d5a1c1e07b838d22f6013aaf57bdd93187f2e97b1357a426e94e91b485e0e1",
++  "@esbuild/netbsd-x64@npm:0.25.2": "89153d1753254cd88f12b9e088a79398dcee11c0a1349a0886b54dd2db0ae2faf64ac0e364494f0cbd64163320cff94f02fc1fe827ff950daa0a27e50ef84a27",
++  "@esbuild/openbsd-arm64@npm:0.25.2": "71ede4e8f1086bece4e6d528b46ee3a493e0d33d749d5ac9050afd5471465badce7f36f1d04c1edddec75fde49e1229adb0f7758bcd508219a7598086b9a3c5c",
++  "@esbuild/openbsd-x64@npm:0.25.2": "95d90426c96d27980340d29c6d83f79ea2a22008041a5366c81820275ce36ba95ad0bf5e89ee199747a5921953587e7dcdc2e5a97368dec4efbcfc83ab5be4ee",
++  "@esbuild/sunos-x64@npm:0.25.2": "da59382e27897f98ee7261651eff1bcf42b1d659b078e500f664ef18137d70298f0bc0a50cf5af2311931e5b0454c6d3756a0ff9e560ab0a754ea56b0f04768c",
++  "@esbuild/win32-arm64@npm:0.25.2": "39f9a30d00a788ef168d7186f366397f7c471f1db3328efc0b9ff0861475f8a4484723b60ab6ab04c3bb27ebcdc8632e4883c28b5fa93b0606dd9f85f7904043",
++  "@esbuild/win32-ia32@npm:0.25.2": "74a7726d21a347faa1debdcd540e77fa5af9f96d5e0d625f2752d24a1616ac0fdea6582a0499935d9d964ee4c7a57ad8f30c6fe355089af2095bd0e41b70ea49",
++  "@esbuild/win32-x64@npm:0.25.2": "1e3f44cc53acaff9d45e2cded9811c750b7eb946f7b76d1fec66b862a89da800f9291269607d7cbb8d7e6068504571904d93a0813692e74fbae1fc321fe46440"
 +}
-+
-+if [[ -z "${dontYarnBerryInstallDeps-}" ]]; then
-+    postConfigureHooks+=(yarnBerryConfigHook)
-+fi
-diff --git a/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-new file mode 100644
-index 000000000000..75e0b9240c46
---- /dev/null
-+++ b/pkgs/by-name/ya/yarn-berry/fetcher/yarn-berry-fetcher.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitLab,
-+
-+  libzip,
-+  openssl,
-+  pkg-config,
-+
-+  berryVersion,
-+  berryCacheVersion,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "yarn-berry-${toString berryVersion}-fetcher";
-+  version = "1.0.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "cyberchaos.dev";
-+    owner = "yuka";
-+    repo = "yarn-berry-fetcher";
-+    tag = "1.0.0";
-+    hash = "sha256-iMU/SadzrNv8pZSgp2fBwWVgrgZsnyPRsvs0ugvwyks=";
-+  };
-+
-+  useFetchCargoVendor = true;
-+  cargoHash = "sha256-ETFaCu+6Ar7tEeRCbTbesEqx9BdztSvPXB7Dc5KGIx0=";
-+
-+  env.YARN_ZIP_SUPPORTED_CACHE_VERSION = berryCacheVersion;
-+  env.LIBZIP_SYS_USE_PKG_CONFIG = 1;
-+
-+  nativeBuildInputs = [
-+    rustPlatform.bindgenHook
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    libzip
-+    openssl
-+  ];
-+
-+  meta = {
-+    homepage = "https://cyberchaos.dev/yuka/yarn-berry-fetcher";
-+    license = lib.licenses.mit;
-+    mainProgram = "yarn-berry-fetcher";
-+    maintainers = with lib.maintainers; [
-+      yuka
-+      flokli
-+    ];
-+  };
-+})
-diff --git a/pkgs/by-name/ya/yarn-berry/package.nix b/pkgs/by-name/ya/yarn-berry/package.nix
-index b9a125ad7120..1152e50477cb 100644
---- a/pkgs/by-name/ya/yarn-berry/package.nix
-+++ b/pkgs/by-name/ya/yarn-berry/package.nix
-@@ -5,6 +5,7 @@
-   stdenv,
-   testers,
-   yarn,
-+  callPackage,
-   berryVersion ? 4,
+diff --git a/pkgs/by-name/he/hedgedoc/package.nix b/pkgs/by-name/he/hedgedoc/package.nix
+index 8091974a7f06..eae02d40d918 100644
+--- a/pkgs/by-name/he/hedgedoc/package.nix
++++ b/pkgs/by-name/he/hedgedoc/package.nix
+@@ -4,11 +4,11 @@
+   fetchFromGitHub,
+   gitMinimal,
+   cacert,
+-  yarn,
+   makeBinaryWrapper,
+   nodejs,
+   python3,
+   nixosTests,
++  yarn-berry_4,
+   writableTmpDirAsHomeHook,
  }:
  
-@@ -48,13 +49,15 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
+@@ -21,58 +21,32 @@ let
+     tag = version;
+     hash = "sha256-hXcPcGj+efvRVt3cHQc9KttE0/DOD9Bul6f3cY4ofgs=";
+   };
+-
+-  # we cannot use fetchYarnDeps because that doesn't support yarn 2/berry lockfiles
+-  offlineCache = stdenv.mkDerivation {
+-    name = "hedgedoc-${version}-offline-cache";
+-    inherit src;
+-
+-    nativeBuildInputs = [
+-      cacert # needed for git
+-      gitMinimal # needed to download git dependencies
+-      nodejs # needed for npm to download git dependencies
+-      yarn
+-      writableTmpDirAsHomeHook
+-    ];
+-
+-    buildPhase = ''
+-      yarn config set enableTelemetry 0
+-      yarn config set cacheFolder $out
+-      yarn config set --json supportedArchitectures.os '[ "linux" ]'
+-      yarn config set --json supportedArchitectures.cpu '["arm", "arm64", "ia32", "x64"]'
+-      yarn
+-    '';
+-
+-    outputHashMode = "recursive";
+-    outputHash = "sha256-KTUj1O2AA1qTQOqTbGBPLHAgiG5sG832Na8qLvEccmc=";
+-  };
++  missingHashes = ./missing-hashes.json;
+ 
+ in
+ stdenv.mkDerivation {
+   pname = "hedgedoc";
+-  inherit version src;
++  inherit version src missingHashes;
++
++  offlineCache = yarn-berry_4.fetchYarnBerryDeps {
++    inherit src missingHashes;
++    hash = "sha256-V7ptquAohv0t5oA+3iTvlQOZoEtY5xWyhSoJP8jwYI8=";
++  };
+ 
+   nativeBuildInputs = [
+     makeBinaryWrapper
+     (python3.withPackages (ps: with ps; [ setuptools ])) # required to build sqlite3 bindings
+-    yarn
+-    writableTmpDirAsHomeHook # A writable home directory is required for yarn
++    yarn-berry_4
++    yarn-berry_4.yarnBerryConfigHook
+   ];
+ 
+   buildInputs = [
+     nodejs # for shebangs
+   ];
+ 
+-  dontConfigure = true;
+-
+   buildPhase = ''
+     runHook preBuild
+ 
+-    yarn config set enableTelemetry 0
+-    yarn config set cacheFolder ${offlineCache}
+-    export npm_config_nodedir=${nodejs} # prevent node-gyp from downloading headers
+-
+-    yarn --immutable-cache
+     yarn run build
+ 
+     # Delete scripts that are not useful for NixOS
+@@ -102,7 +76,6 @@ stdenv.mkDerivation {
    '';
  
--  passthru.updateScript = ./update.sh;
-+  passthru = {
-+    updateScript = ./update.sh;
+   passthru = {
+-    inherit offlineCache;
+     tests = { inherit (nixosTests) hedgedoc; };
+   };
  
--  passthru.tests = {
--    version = testers.testVersion {
--      package = finalAttrs.finalPackage;
-+    tests = {
-+      version = testers.testVersion {
-+        package = finalAttrs.finalPackage;
-+      };
-     };
--  };
-+  } // (callPackage ./fetcher { yarn-berry = finalAttrs; });
- 
-   meta = with lib; {
-     homepage = "https://yarnpkg.com/";

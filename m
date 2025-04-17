@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] docs: add toolchains and llvm
-Date: Thu, 17 Apr 2025 05:50:41 +0000
-Message-ID: <398741.rc2048278597@nixpkgs.nixlore.dev>
-In-Reply-To: <398741.patch.7005bac8be02@nixpkgs.nixlore.dev>
-References: <398741@nixpkgs.nixlore.dev> <398741.patch.7005bac8be02@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 05:53:23 +0000
+Message-ID: <398741.rc2048281622@nixpkgs.nixlore.dev>
+In-Reply-To: <398741.rc2048278597@nixpkgs.nixlore.dev>
+References: <398741@nixpkgs.nixlore.dev> <398741.rc2048278597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398741#discussion_r2048278597
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398741#discussion_r2048281622
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +Note that we set `linker` to `lld`, this is because LLVM has its own linker called "lld". By setting it, we utilize Clang and lld within this new instance of nixpkgs. The other method which nixpkgs supports for building everything with LLVM is via `pkgsLLVM`. This is recommended to be used with `nix-build` (or `nix build`). An example of this is as simple as the following:
 
-I'm not sure I would describe pkgsLLVM as another method, since it's the same thing. Calling it a shorthand would be better.  I think "easier to use" would be better than "recommended to be used also".
+Ok, I've changed it.

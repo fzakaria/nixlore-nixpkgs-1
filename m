@@ -1,22 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-ci-local: add rsync to wrapper
-Date: Thu, 17 Apr 2025 07:51:20 +0000
-Message-ID: <399084.rc2048433135@nixpkgs.nixlore.dev>
-In-Reply-To: <399084.rc2048426055@nixpkgs.nixlore.dev>
-References: <399084@nixpkgs.nixlore.dev> <399084.rc2048426055@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_gajim:_2.1.0_=E2=86=92_2.1.1?=
+Date: Thu, 17 Apr 2025 07:51:47 +0000
+Message-ID: <399407.merged.1744876307@nixpkgs.nixlore.dev>
+In-Reply-To: <399407@nixpkgs.nixlore.dev>
+References: <399407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399084#discussion_r2048433135
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399407
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab-ci-local/package.nix b/pkgs/by-name/gi/gitlab-ci-local/package.nix
-> @@ -5,6 +5,9 @@
->    nix-update-script,
->    gitlab-ci-local,
->    testers,
-> +  makeWrapper,
-
-Yes, let me find it...
+Merged into master as c472e48a9352584c876ea53d7033893f259ba310.

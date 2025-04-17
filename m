@@ -1,13 +1,13 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python313Packages.wandb: 0.19.8 -> 0.19.10
-Date: Thu, 17 Apr 2025 19:18:06 +0000
-Message-ID: <398221.rc2049515865@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 19:19:57 +0000
+Message-ID: <398221.rc2049517786@nixpkgs.nixlore.dev>
 In-Reply-To: <398221.rc2049509623@nixpkgs.nixlore.dev>
 References: <398221@nixpkgs.nixlore.dev> <398221.rc2049509623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398221#discussion_r2049515865
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398221#discussion_r2049517786
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      in
 > +      [ "-skip=^${lib.concatStringsSep "$|^" skippedTests}$" ];
 
-Last time I asked (~2024-05) that was the recommended pattern.
+Gotcha, works for me

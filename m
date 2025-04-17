@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "hustlerone" <hustlerone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jnitrace: init at 3.3.1
-Date: Thu, 17 Apr 2025 08:35:57 +0000
-Message-ID: <392738.rc2048502665@nixpkgs.nixlore.dev>
-In-Reply-To: <392738.patch.da3e442de894@nixpkgs.nixlore.dev>
-References: <392738@nixpkgs.nixlore.dev> <392738.patch.da3e442de894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factorio: allow the use of a token file
+Date: Thu, 17 Apr 2025 09:45:09 +0000
+Message-ID: <392769.c2812348229@nixpkgs.nixlore.dev>
+In-Reply-To: <392769@nixpkgs.nixlore.dev>
+References: <392769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392738#discussion_r2048502665
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769#issuecomment-2812348229
+X-GitHub-Login: hustlerone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jn/jnitrace/package.nix b/pkgs/by-name/jn/jnitrace/package.nix
-> @@ -0,0 +1,30 @@
-> [...]
-> +  version = "3.3.1";
-> +
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    hash = "sha256-b8azmlYbNEFSUN3MjqpUqNlBTKT0JTLpCVBkk9Rx7+0=";
-> +  };
-> +
-> +  propagatedBuildInputs = with python3Packages; [
-
-```suggestion
-  dependencies = with python3Packages; [
-```
+Oh, and how do you test for purity exactly? On the nixpkgs tree that I have with the changes I was able to build fine from any path. I assume that's purely evaluated correct?

@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harbor-cli: 0.0.4 -> 0.0.5
-Date: Thu, 17 Apr 2025 21:11:03 +0000
-Message-ID: <399591.patch.dcc9b1ce4e31@nixpkgs.nixlore.dev>
-In-Reply-To: <399591@nixpkgs.nixlore.dev>
-References: <399591@nixpkgs.nixlore.dev>
+Subject: Re: android-studio-full: Installing android-studio-full with manual allowUnfreePredicate
+Date: Thu, 17 Apr 2025 21:13:54 +0000
+Message-ID: <399567.c2814034959@nixpkgs.nixlore.dev>
+In-Reply-To: <399567@nixpkgs.nixlore.dev>
+References: <399567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399591/commits/dcc9b1ce4e311cbf995c59f5edb35387e47ef959
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399567#issuecomment-2814034959
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/harbor-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+You can use the following predicate to allow the installation of unfree packages whose names start with a particular prefix:
 
-diff --git a/pkgs/by-name/ha/harbor-cli/package.nix b/pkgs/by-name/ha/harbor-cli/package.nix
-index ac28476af6ac..dc7254268dae 100644
---- a/pkgs/by-name/ha/harbor-cli/package.nix
-+++ b/pkgs/by-name/ha/harbor-cli/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "harbor-cli";
--  version = "0.0.4";
-+  version = "0.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "goharbor";
-     repo = "harbor-cli";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-E385kRj46HKzAbfLhsfcoTPDqX/GlsNi/GRMfv1GTFg=";
-+    hash = "sha256-oTZhwF4DOTMAHzCide795Q+djPTzyn5Zj0Ov/3P4lAQ=";
-   };
- 
--  vendorHash = "sha256-X4bjV0c9yKe73oqC4I8Stao7+jWWbEWmi73LOFHrVyc=";
-+  vendorHash = "sha256-rGWGRPahJg9AtGXCmCbKTzrhIIP6ejyoMryyV7jSUZw=";
- 
-   excludedPackages = [
-     "dagger"
+```
+allowUnfreePredicate =
+    pkg:
+    let
+      name = lib.getName pkg;
+      prefixes = [
+        "idea"
+        "datagrip"
+        "androidsdk"
+        "android-sdk"
+        "android-studio"
+      ];
+    in
+    builtins.any (prefix: lib.strings.hasPrefix prefix name) prefixes;
+```

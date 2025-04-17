@@ -1,15 +1,33 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] forgejo-lts: 7.0.14 -> 11.0.0, forgejo: 10.0.3 -> 11.0.0
-Date: Thu, 17 Apr 2025 08:46:11 +0000
-Message-ID: <399322.c2812208071@nixpkgs.nixlore.dev>
-In-Reply-To: <399322@nixpkgs.nixlore.dev>
-References: <399322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.mpd: migrate to runTest
+Date: Thu, 17 Apr 2025 08:53:27 +0000
+Message-ID: <399174.c2812225812@nixpkgs.nixlore.dev>
+In-Reply-To: <399174@nixpkgs.nixlore.dev>
+References: <399174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399322#issuecomment-2812208071
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399174#issuecomment-2812225812
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test forgejo
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399174 --package nixosTests.mpd`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.mpd
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.mpd

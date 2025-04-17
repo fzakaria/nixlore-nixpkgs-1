@@ -1,17 +1,27 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nagy" <nagy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] trayscale: 0.14.2 -> 0.14.3
-Date: Thu, 17 Apr 2025 20:36:53 +0000
-Message-ID: <399483.r2776873862@nixpkgs.nixlore.dev>
-In-Reply-To: <399483@nixpkgs.nixlore.dev>
-References: <399483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ente-cli: use finalAttrs pattern
+Date: Thu, 17 Apr 2025 20:48:33 +0000
+Message-ID: <399553.rc2049627646@nixpkgs.nixlore.dev>
+In-Reply-To: <399553.rc2049595987@nixpkgs.nixlore.dev>
+References: <399553@nixpkgs.nixlore.dev> <399553.rc2049595987@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399483#pullrequestreview-2776873862
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399553#discussion_r2049627646
+X-GitHub-Login: nagy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/en/ente-cli/package.nix b/pkgs/by-name/en/ente-cli/package.nix
+> @@ -50,27 +45,30 @@ buildGoModule {
+> [...]
+>      # > error setting password in keyring: exit status 195
+>      #
+> -    + lib.optionalString (stdenv.buildPlatform.isLinux && canExecute) ''
+> -      export ENTE_CLI_CONFIG_PATH=$TMP
+> -      export ENTE_CLI_SECRETS_PATH=$TMP/secrets
+> +    +
+> +      lib.optionalString
+> +        (stdenv.buildPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform)
 
-Reviewed-by: sikmir <sikmir@users.noreply.github.com>
+I just moved the variable down from above. I did not want to change that part, as I cannot test it.

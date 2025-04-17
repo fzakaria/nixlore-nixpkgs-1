@@ -1,89 +1,49 @@
-From: "Anton Mosich" <anton@mosich.at>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] centerim: drop
-Date: Thu, 17 Apr 2025 22:27:51 +0000
-Message-ID: <399608.patch.66abe18da1f6@nixpkgs.nixlore.dev>
-In-Reply-To: <399608@nixpkgs.nixlore.dev>
-References: <399608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vengi-tools: fix build on darwin
+Date: Thu, 17 Apr 2025 22:33:21 +0000
+Message-ID: <399609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399608/commits/66abe18da1f6092969db5d69ce7ea98a9641a206
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399609
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The last time centerim was manually touched was in
-72699348c8739ae47dc773243712143e006cebc5 when it was updated to 5.0.1 in
-2017. Since then the linked homepage no longer has any mention of the
-software and the build has been failing since December after gcc was
-moved to version 14.
----
- pkgs/by-name/ce/centerim/package.nix | 46 ----------------------------
- pkgs/top-level/aliases.nix           |  1 +
- 2 files changed, 1 insertion(+), 46 deletions(-)
- delete mode 100644 pkgs/by-name/ce/centerim/package.nix
+Also, move *.app bundles under /Applications/ directory.
 
-diff --git a/pkgs/by-name/ce/centerim/package.nix b/pkgs/by-name/ce/centerim/package.nix
-deleted file mode 100644
-index 44abb6a12e6a..000000000000
---- a/pkgs/by-name/ce/centerim/package.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  gnused,
--  openssl,
--  curl,
--  ncurses,
--  libjpeg,
--  withGpg ? true,
--  gpgme ? null,
--}:
--
--stdenv.mkDerivation rec {
--  version = "5.0.1";
--  pname = "centerim5";
--
--  src = fetchurl {
--    url = "http://centerim.org/download/cim5/${pname}-${version}.tar.gz";
--    sha256 = "0viz86jflp684vfginhl6aaw4gh2qvalc25anlwljjl3kkmibklk";
--  };
--
--  CXXFLAGS = "-std=gnu++98";
--
--  buildInputs = [
--    openssl
--    curl
--    ncurses
--    libjpeg
--  ] ++ lib.optional withGpg gpgme;
--
--  preConfigure = ''
--    ${gnused}/bin/sed -i '1,1i#include <stdio.h>' libicq2000/libicq2000/sigslot.h
--  '';
--
--  configureFlags = [
--    "--with-openssl=${openssl.dev}"
--  ];
--
--  meta = {
--    homepage = "https://www.centerim.org/";
--    description = "Fork of CenterICQ, a curses instant messaging program";
--    license = lib.licenses.gpl2Plus;
--    platforms = with lib.platforms; linux;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index be6e15e7baeb..62df923bebf4 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -392,6 +392,7 @@ mapAliases {
-   cargo-inspect = throw "'cargo-inspect' has been removed due to lack of upstream maintenance. Upstream recommends cargo-expand."; # Added 2025-01-26
-   cargo-web = throw "'cargo-web' has been removed due to lack of upstream maintenance"; # Added 2025-01-26
-   cawbird = throw "cawbird has been abandoned upstream and is broken anyways due to Twitter closing its API";
-+  centerim = throw "centerim has been removed due to upstream disappearing"; # Added 2025-04-18
-   certmgr-selfsigned = certmgr; # Added 2023-11-30
-   cgal_4 = throw "cgal_4 has been removed as it is obsolete use cgal instead"; # Added 2024-12-30
-   cgal_5 = cgal; # Added 2024-12-30
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399609
+base-commit: b4b9c47c101749edc19efa95f28276f2fecd2bda

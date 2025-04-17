@@ -1,27 +1,27 @@
-From: "tetov" <tetov@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] liblzf: init at 3.6
-Date: Tue, 15 Apr 2025 08:52:29 +0000
-Message-ID: <385666.rc2044017963@nixpkgs.nixlore.dev>
-In-Reply-To: <385666.rc2041869579@nixpkgs.nixlore.dev>
-References: <385666@nixpkgs.nixlore.dev> <385666.rc2041869579@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.hawkmoth: init at version 0.21.0
+Date: Thu, 17 Apr 2025 09:09:12 +0000
+Message-ID: <385824.rc2048556022@nixpkgs.nixlore.dev>
+In-Reply-To: <385824.rc1976465080@nixpkgs.nixlore.dev>
+References: <385824@nixpkgs.nixlore.dev> <385824.rc1976465080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385666#discussion_r2044017963
-X-GitHub-Login: tetov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/385824#discussion_r2048556022
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/liblzf/package.nix b/pkgs/by-name/li/liblzf/package.nix
-> @@ -0,0 +1,139 @@
+> diff --git a/pkgs/development/python-modules/hawkmoth/default.nix b/pkgs/development/python-modules/hawkmoth/default.nix
+> @@ -0,0 +1,39 @@
 > [...]
-> +}:
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "liblzf";
-> +  version = "3.6";
-> +  shlib_version = "1:0:0"; # for libtool
 > +
-> +  # used for changelog
-> +  cvsTag = "rel-${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}";
+> +  build-system = [ hatchling ];
+> +
+> +  dependencies = [
+> +    sphinx
+> +    libclang
+> +  ];
+> +
 
-Resolved in 05221c935ab2ade0d6c328caed2032bc6d8e09d0 :)
+Updated to 0.20.0 thus patches are removed now.

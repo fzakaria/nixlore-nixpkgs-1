@@ -1,162 +1,676 @@
-From: "three" <three@users.noreply.github.com>
+From: "Eric Roberts" <eric@ericroberts.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] hoarder: rename to karakeep, nixos/karakeep: init module
-Date: Thu, 17 Apr 2025 21:42:51 +0000
-Message-ID: <399603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] hoarder: 0.23.0 -> 0.23.2, rename to karakeep
+Date: Thu, 17 Apr 2025 21:42:52 +0000
+Message-ID: <399603.patch.0b36722ae125@nixpkgs.nixlore.dev>
+In-Reply-To: <399603@nixpkgs.nixlore.dev>
+References: <399603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399603/commits/0b36722ae125f234f63295a6e55afa7521c2feb0
 X-GitHub-Login: three
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The work in this PR is split up into two commits.
-
-**First, we upgrade Hoarder (now Karakeep)** from `v0.23.0` to `v0.23.2`. Here is [the changelog](https://github.com/karakeep-app/karakeep/releases/tag/v0.23.1) for this release[^1]. During this upgrade Hoarder has been renamed to Karakeep, so this commit also changes all references from Hoarder to Karakeep. I have not made an effort to keep the changes backwards compatible. At the very least, if someone was using the `hoarder-cli` command that is now `karakeep`.
-
-[^1]: `v0.23.1` is the real release and is the exact same code as `v0.23.2`
-
-**Second a NixOS module has been initialized** for Karakeep. The module by default will create Karakeep web, workers and browser services which together provides all the basic functionality of Karakeep. The vast majority of things a user might want to configure are configurable, however this first version of the module does not enumerate every option.
-
-I am not affiliated with the Karakeep project.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## Known Limitations
-
-These should be fixed but I think for a v1 can wait for another time,
-
-- In my [original Hoarder pr](https://github.com/NixOS/nixpkgs/pull/374312) I mentioned an issue where caching errors appear in the logs (I included the logs in the PR description). This is still an issue, but doesn't seem to effect functionality.
-- I include `yt-dlp` and `monolith` in the worker service's path. Either of these packages may not be necessary depending on how Karakeep has been configured.
-- For ease of use the data paths, NextJS secret and Meillisearch secret are setup automatically. However there is no easy way to override this behavior.
-- Karakeep and NextJS (the framework Karakeep uses) together have *many* knobs that can be set via environment variables. I have not enumerated these options and users will have to read the relevant documentation.
-
-## Testing
-
-Example Configuration and Video
-I have been testing this on my homelab, with a configuration that looks roughly like this,
-```nix
-    services.karakeep = {
-      enable = true;
-      browser.port = 9223;
-      extraEnvironment = {
-        PORT = "3002";
-        NEXTAUTH_URL = "https://karakeep.eample.com";
-        DISABLE_NEW_RELEASE_CHECK = "true";
-        CRAWLER_HEADLESS_BROWSER = "true";
-        CRAWLER_STORE_SCREENSHOT = "true";
-        CRAWLER_FULL_PAGE_SCREENSHOT = "true";
-        CRAWLER_FULL_PAGE_ARCHIVE = "true";
-        CRAWLER_VIDEO_DOWNLOAD = "true";
-        CRAWLER_VIDEO_DOWNLOAD_MAX_SIZE = "-1";
-      };
-      extraShell = ''
-        export OPENAI_API_KEY="$(</etc/secrets/openai_api_key)"
-      '';
-    };
-```
-Here is a video demonstrating the functionality. Note because the video download is slow I need to refresh the page to see the downloaded video.
-
-https://github.com/user-attachments/assets/581ac45b-a2f4-4fa8-a6a8-44b2549f5205
-
-Virtual Machine Testbench
-While on my mac I used the following to quickly start up a virtual machine with the karakeep service running. Admittedly I should learn and use the NixOS tooling for testing stuff in virtual machines. But, regardless, if you run `nix build . && ./result/bin/run-nixos-vim` Karakeep should start running forwarded to port 3000.
-```nix
-{
-  description = "Testbed";
-
-  inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    nixpkgsTest.url = "github:three/nixpkgs/karakeep";
-    flake-utils.url = "github:numtide/flake-utils";
-  };
-
-  outputs = { self, nixpkgs, nixpkgsTest, flake-utils }:
-    flake-utils.lib.eachDefaultSystem (system:
-      let
-        pkgs = nixpkgs.legacyPackages.${system};
-        pkgsTest = import nixpkgsTest { system = "x86_64-linux"; };
-
-        nixosConfig = pkgsTest.nixos {
-          system.stateVersion = "25.05";
-          imports = [
-            "${nixpkgsTest}/nixos/modules/installer/netboot/netboot.nix"
-            "${nixpkgsTest}/nixos/modules/profiles/base.nix"
-          ];
-          networking = {
-            firewall.enable = false;
-            nftables.enable = false;
-          };
-          services.xserver.enable = false;
-          services.getty.autologinUser = "nixos";
-          security.sudo = {
-            enable = true;
-            wheelNeedsPassword = false;
-          };
-          users.users.nixos = {
-            isNormalUser = true;
-            extraGroups = [ "wheel" ];
-          };
-          environment.systemPackages = with pkgsTest; [
-            bash htop neovim
-          ];
-
-          services.karakeep.enable = true;
-        };
-
-        netboot = nixosConfig.config.system.build.kexecTree;
-        vmScript = pkgs.writeScriptBin "run-nixos-vm" ''
-          #!${pkgs.bash}/bin/bash
-          ${pkgs.qemu}/bin/qemu-system-x86_64 \
-            -cpu max \
-            -m 8192 \
-            -kernel ${netboot}/bzImage \
-            -initrd ${netboot}/initrd.gz \
-            -append "init=${nixosConfig.config.system.build.toplevel}/init ${toString nixosConfig.config.boot.kernelParams}" \
-            -netdev user,id=net0,hostfwd=tcp::3000-:3000 -device e1000,netdev=net0
-          '';
-
-      in {
-        packages.default = pkgs.symlinkJoin {
-          name = "hoarder-testbed-tools";
-          paths = [
-            pkgs.qemu
-            vmScript
-            netboot
-          ];
-        };
-      }
-    );
-}
-```
 ---
+ pkgs/by-name/ho/hoarder/helpers/hoarder-cli   |   5 -
+ pkgs/by-name/ho/hoarder/helpers/migrate       |  10 --
+ pkgs/by-name/ho/hoarder/helpers/start-web     |  11 --
+ pkgs/by-name/ho/hoarder/helpers/start-workers |  11 --
+ pkgs/by-name/ho/hoarder/package.nix           | 136 ------------------
+ .../patches/dont-lock-pnpm-version.patch      |  24 ----
+ .../hoarder/patches/fix-migrations-path.patch |  15 --
+ .../ho/hoarder/patches/use-local-font.patch   |  47 ------
+ pkgs/by-name/ka/karakeep/helpers/karakeep     |   5 +
+ pkgs/by-name/ka/karakeep/helpers/migrate      |  10 ++
+ pkgs/by-name/ka/karakeep/helpers/start-web    |  11 ++
+ .../by-name/ka/karakeep/helpers/start-workers |  11 ++
+ pkgs/by-name/ka/karakeep/package.nix          | 136 ++++++++++++++++++
+ .../patches/dont-lock-pnpm-version.patch      |  24 ++++
+ .../patches/fix-migrations-path.patch         |  15 ++
+ .../ka/karakeep/patches/use-local-font.patch  |  47 ++++++
+ pkgs/top-level/aliases.nix                    |   1 +
+ 17 files changed, 260 insertions(+), 259 deletions(-)
+ delete mode 100755 pkgs/by-name/ho/hoarder/helpers/hoarder-cli
+ delete mode 100755 pkgs/by-name/ho/hoarder/helpers/migrate
+ delete mode 100755 pkgs/by-name/ho/hoarder/helpers/start-web
+ delete mode 100755 pkgs/by-name/ho/hoarder/helpers/start-workers
+ delete mode 100644 pkgs/by-name/ho/hoarder/package.nix
+ delete mode 100644 pkgs/by-name/ho/hoarder/patches/dont-lock-pnpm-version.patch
+ delete mode 100644 pkgs/by-name/ho/hoarder/patches/fix-migrations-path.patch
+ delete mode 100644 pkgs/by-name/ho/hoarder/patches/use-local-font.patch
+ create mode 100755 pkgs/by-name/ka/karakeep/helpers/karakeep
+ create mode 100755 pkgs/by-name/ka/karakeep/helpers/migrate
+ create mode 100755 pkgs/by-name/ka/karakeep/helpers/start-web
+ create mode 100755 pkgs/by-name/ka/karakeep/helpers/start-workers
+ create mode 100644 pkgs/by-name/ka/karakeep/package.nix
+ create mode 100644 pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
+ create mode 100644 pkgs/by-name/ka/karakeep/patches/fix-migrations-path.patch
+ create mode 100644 pkgs/by-name/ka/karakeep/patches/use-local-font.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399603
-base-commit: c23026638018f4f2f84e66e9e276fb33d4d9e40d
+diff --git a/pkgs/by-name/ho/hoarder/helpers/hoarder-cli b/pkgs/by-name/ho/hoarder/helpers/hoarder-cli
+deleted file mode 100755
+index 0a957eacaad9..000000000000
+--- a/pkgs/by-name/ho/hoarder/helpers/hoarder-cli
++++ /dev/null
+@@ -1,5 +0,0 @@
+-#!/usr/bin/env bash
+-set -eu -o pipefail
+-HOARDER_LIB_PATH=
+-NODEJS=
+-exec "$NODEJS/bin/node" "$HOARDER_LIB_PATH/apps/cli/dist/index.mjs" "$@"
+diff --git a/pkgs/by-name/ho/hoarder/helpers/migrate b/pkgs/by-name/ho/hoarder/helpers/migrate
+deleted file mode 100755
+index e11a50542340..000000000000
+--- a/pkgs/by-name/ho/hoarder/helpers/migrate
++++ /dev/null
+@@ -1,10 +0,0 @@
+-#!/usr/bin/env bash
+-set -eu -o pipefail
+-HOARDER_LIB_PATH=
+-RELEASE=
+-NODE_ENV=production
+-
+-[[ -d "$DATA_DIR" ]]	# Ensure DATA_DIR is defined and exists
+-
+-export RELEASE NODE_ENV
+-exec "$HOARDER_LIB_PATH/node_modules/.bin/tsx" "$HOARDER_LIB_PATH/packages/db/migrate.ts" "$@"
+diff --git a/pkgs/by-name/ho/hoarder/helpers/start-web b/pkgs/by-name/ho/hoarder/helpers/start-web
+deleted file mode 100755
+index 93c920f07a55..000000000000
+--- a/pkgs/by-name/ho/hoarder/helpers/start-web
++++ /dev/null
+@@ -1,11 +0,0 @@
+-#!/usr/bin/env bash
+-set -eu -o pipefail
+-HOARDER_LIB_PATH=
+-RELEASE=
+-NODEJS=
+-NODE_ENV=production
+-
+-[[ -d "$DATA_DIR" ]]	# Ensure DATA_DIR is defined and exists
+-
+-export RELEASE NODE_ENV
+-exec "$NODEJS/bin/node" "$HOARDER_LIB_PATH/apps/web/.next/standalone/apps/web/server.js"
+diff --git a/pkgs/by-name/ho/hoarder/helpers/start-workers b/pkgs/by-name/ho/hoarder/helpers/start-workers
+deleted file mode 100755
+index 5af794341bb5..000000000000
+--- a/pkgs/by-name/ho/hoarder/helpers/start-workers
++++ /dev/null
+@@ -1,11 +0,0 @@
+-#!/usr/bin/env bash
+-set -eu -o pipefail
+-HOARDER_LIB_PATH=
+-RELEASE=
+-NODE_ENV=production
+-NODE_PATH="$HOARDER_LIB_PATH/apps/workers"
+-
+-[[ -d "$DATA_DIR" ]]	# Ensure DATA_DIR is defined and exists
+-
+-export RELEASE NODE_ENV NODE_PATH
+-exec "$HOARDER_LIB_PATH/node_modules/.bin/tsx" "$HOARDER_LIB_PATH/apps/workers/index.ts"
+diff --git a/pkgs/by-name/ho/hoarder/package.nix b/pkgs/by-name/ho/hoarder/package.nix
+deleted file mode 100644
+index bd8dd0a2862d..000000000000
+--- a/pkgs/by-name/ho/hoarder/package.nix
++++ /dev/null
+@@ -1,136 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  fetchFromGitHub,
+-  nodejs,
+-  node-gyp,
+-  inter,
+-  python3,
+-  srcOnly,
+-  removeReferencesTo,
+-  pnpm_9,
+-}:
+-let
+-  pnpm = pnpm_9;
+-in
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "hoarder";
+-  version = "0.23.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "hoarder-app";
+-    repo = "hoarder";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-ro2+jXfp83JfQ9HQr0imy7aohSFbH5J6Wx5bxhMT5TM=";
+-  };
+-
+-  patches = [
+-    ./patches/use-local-font.patch
+-    ./patches/fix-migrations-path.patch
+-    ./patches/dont-lock-pnpm-version.patch
+-  ];
+-  postPatch = ''
+-    ln -s ${inter}/share/fonts/truetype ./apps/landing/app/fonts
+-    ln -s ${inter}/share/fonts/truetype ./apps/web/app/fonts
+-  '';
+-
+-  nativeBuildInputs = [
+-    python3
+-    nodejs
+-    node-gyp
+-    pnpm.configHook
+-  ];
+-  pnpmDeps = pnpm.fetchDeps {
+-    inherit (finalAttrs) pname version;
+-
+-    # We need to pass the patched source code, so pnpm sees the patched version
+-    src = stdenv.mkDerivation {
+-      name = "${finalAttrs.pname}-patched-source";
+-      inherit (finalAttrs) src patches;
+-      installPhase = ''
+-        cp -pr --reflink=auto -- . $out
+-      '';
+-    };
+-
+-    hash = "sha256-FzQPBIwe7OQ1KHaMtWaFe+RI+pXko5Ly11/jOmYSuFA=";
+-  };
+-  buildPhase = ''
+-    runHook preBuild
+-
+-    # Based on matrix-appservice-discord
+-    pushd node_modules/better-sqlite3
+-    npm run build-release --offline "--nodedir=${srcOnly nodejs}"
+-    find build -type f -exec ${removeReferencesTo}/bin/remove-references-to -t "${srcOnly nodejs}" {} \;
+-    popd
+-
+-    export CI=true
+-
+-    echo "Compiling apps/web..."
+-    pushd apps/web
+-    pnpm run build
+-    popd
+-
+-    echo "Building apps/cli"
+-    pushd apps/cli
+-    pnpm run build
+-    popd
+-
+-    runHook postBuild
+-  '';
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    mkdir -p $out/share/doc/hoarder
+-    cp README.md LICENSE $out/share/doc/hoarder
+-
+-    # Copy necessary files into lib/hoarder while keeping the directory structure
+-    LIB_TO_COPY="node_modules apps/web/.next/standalone apps/cli/dist apps/workers packages/db packages/shared packages/trpc"
+-    HOARDER_LIB_PATH="$out/lib/hoarder"
+-    for DIR in $LIB_TO_COPY; do
+-      mkdir -p "$HOARDER_LIB_PATH/$DIR"
+-      cp -a $DIR/{.,}* "$HOARDER_LIB_PATH/$DIR"
+-      chmod -R u+w "$HOARDER_LIB_PATH/$DIR"
+-    done
+-
+-    # NextJS requires static files are copied in a specific way
+-    # https://nextjs.org/docs/pages/api-reference/config/next-config-js/output#automatically-copying-traced-files
+-    cp -r ./apps/web/public "$HOARDER_LIB_PATH/apps/web/.next/standalone/apps/web/"
+-    cp -r ./apps/web/.next/static "$HOARDER_LIB_PATH/apps/web/.next/standalone/apps/web/.next/"
+-
+-    # Copy and patch helper scripts
+-    for HELPER_SCRIPT in ${./helpers}/*; do
+-      HELPER_SCRIPT_NAME="$(basename "$HELPER_SCRIPT")"
+-      cp "$HELPER_SCRIPT" "$HOARDER_LIB_PATH/"
+-      substituteInPlace "$HOARDER_LIB_PATH/$HELPER_SCRIPT_NAME" \
+-        --replace-warn "HOARDER_LIB_PATH=" "HOARDER_LIB_PATH=$HOARDER_LIB_PATH" \
+-        --replace-warn "RELEASE=" "RELEASE=${finalAttrs.version}" \
+-        --replace-warn "NODEJS=" "NODEJS=${nodejs}"
+-      chmod +x "$HOARDER_LIB_PATH/$HELPER_SCRIPT_NAME"
+-      patchShebangs "$HOARDER_LIB_PATH/$HELPER_SCRIPT_NAME"
+-    done
+-
+-    # The cli should be in bin/
+-    mkdir -p $out/bin
+-    mv "$HOARDER_LIB_PATH/hoarder-cli" $out/bin/
+-
+-    runHook postInstall
+-  '';
+-
+-  postFixup = ''
+-    # Remove large dependencies that are not necessary during runtime
+-    rm -rf $out/lib/hoarder/node_modules/{@next,next,@swc,react-native,monaco-editor,faker,@typescript-eslint,@microsoft,@typescript-eslint,pdfjs-dist}
+-
+-    # Remove broken symlinks
+-    find $out -type l ! -exec test -e {} \; -delete
+-  '';
+-
+-  meta = {
+-    homepage = "https://github.com/hoarder-app/hoarder";
+-    description = "Self-hostable bookmark-everything app with a touch of AI for the data hoarders out there";
+-    license = lib.licenses.agpl3Only;
+-    maintainers = [ lib.maintainers.three ];
+-    mainProgram = "hoarder-cli";
+-    platforms = lib.platforms.linux;
+-  };
+-})
+diff --git a/pkgs/by-name/ho/hoarder/patches/dont-lock-pnpm-version.patch b/pkgs/by-name/ho/hoarder/patches/dont-lock-pnpm-version.patch
+deleted file mode 100644
+index 5f56dff81d35..000000000000
+--- a/pkgs/by-name/ho/hoarder/patches/dont-lock-pnpm-version.patch
++++ /dev/null
+@@ -1,24 +0,0 @@
+-The Hoarder project uses a very specific version of pnpm (9.0.0-alpha.8) and
+-will fail to build with other pnpm versions. Instead of adding this pnpm
+-version to nixpkgs, we override this requirement and use the latest v9 release.
+-
+----
+---- a/package.json
+-+++ b/package.json
+-@@ -33,7 +33,7 @@
+-     "turbo": "^2.1.2"
+-   },
+-   "prettier": "@hoarder/prettier-config",
+--  "packageManager": "pnpm@9.0.0-alpha.8+sha256.a433a59569b00389a951352956faf25d1fdf43b568213fbde591c36274d4bc30",
+-+  "packageManager": "pnpm",
+-   "pnpm": {
+-     "patchedDependencies": {
+-       "xcode@3.0.1": "patches/xcode@3.0.1.patch"
+---- a/pnpm-lock.yaml
+-+++ b/pnpm-lock.yaml
+-@@ -1,4 +1,4 @@
+--lockfileVersion: '7.0'
+-+lockfileVersion: '9.0'
+- 
+- settings:
+-   autoInstallPeers: true
+diff --git a/pkgs/by-name/ho/hoarder/patches/fix-migrations-path.patch b/pkgs/by-name/ho/hoarder/patches/fix-migrations-path.patch
+deleted file mode 100644
+index dfc49380b64d..000000000000
+--- a/pkgs/by-name/ho/hoarder/patches/fix-migrations-path.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-Without this change the migrations script will fail if the working directory
+-isn't the same directory this file is located in. To improve usability we
+-specify the migrations folder relative to __dirname, which doesn't depend on the
+-working directory.
+-
+----
+---- a/packages/db/migrate.ts
+-+++ b/packages/db/migrate.ts
+-@@ -1,4 +1,5 @@
+- import { db } from "./drizzle";
+- import { migrate } from "drizzle-orm/better-sqlite3/migrator";
+-+import path from "path";
+-
+--migrate(db, { migrationsFolder: "./drizzle" });
+-+migrate(db, { migrationsFolder: path.join(__dirname, "./drizzle") });
+diff --git a/pkgs/by-name/ho/hoarder/patches/use-local-font.patch b/pkgs/by-name/ho/hoarder/patches/use-local-font.patch
+deleted file mode 100644
+index e1092cba3ac7..000000000000
+--- a/pkgs/by-name/ho/hoarder/patches/use-local-font.patch
++++ /dev/null
+@@ -1,47 +0,0 @@
+-Prevents NextJS from attempting to download fonts during build. The fonts
+-directory will be created in the derivation script.
+-
+-See similar patches:
+- pkgs/by-name/cr/crabfit-frontend/01-localfont.patch
+- pkgs/by-name/al/alcom/use-local-fonts.patch
+- pkgs/by-name/ne/nextjs-ollama-llm-ui/0002-use-local-google-fonts.patch
+-
+----
+---- a/apps/landing/app/layout.tsx
+-+++ b/apps/landing/app/layout.tsx
+-@@ -1,11 +1,14 @@
+- import type { Metadata } from "next";
+--import { Inter } from "next/font/google";
+-+import localFont from 'next/font/local';
+-
+- import "@hoarder/tailwind-config/globals.css";
+-
+- import React from "react";
+-
+--const inter = Inter({ subsets: ["latin"] });
+-+const inter = localFont({
+-+  subsets: ["latin"],
+-+  src: "./fonts/InterVariable.ttf",
+-+});
+-
+- export const metadata: Metadata = {
+-   title: "Hoarder",
+---- a/apps/web/app/layout.tsx
+-+++ b/apps/web/app/layout.tsx
+-@@ -1,5 +1,5 @@
+- import type { Metadata } from "next";
+--import { Inter } from "next/font/google";
+-+import localFont from 'next/font/local';
+-
+- import "@hoarder/tailwind-config/globals.css";
+-
+-@@ -13,7 +13,8 @@
+-
+- import { clientConfig } from "@hoarder/shared/config";
+-
+--const inter = Inter({
+-+const inter = localFont({
+-+  src: "./fonts/InterVariable.ttf",
+-   subsets: ["latin"],
+-   fallback: ["sans-serif"],
+- });
+diff --git a/pkgs/by-name/ka/karakeep/helpers/karakeep b/pkgs/by-name/ka/karakeep/helpers/karakeep
+new file mode 100755
+index 000000000000..a749bbdd0b1f
+--- /dev/null
++++ b/pkgs/by-name/ka/karakeep/helpers/karakeep
+@@ -0,0 +1,5 @@
++#!/usr/bin/env bash
++set -eu -o pipefail
++KARAKEEP_LIB_PATH=
++NODEJS=
++exec "$NODEJS/bin/node" "$KARAKEEP_LIB_PATH/apps/cli/dist/index.mjs" "$@"
+diff --git a/pkgs/by-name/ka/karakeep/helpers/migrate b/pkgs/by-name/ka/karakeep/helpers/migrate
+new file mode 100755
+index 000000000000..92f4705e5cd7
+--- /dev/null
++++ b/pkgs/by-name/ka/karakeep/helpers/migrate
+@@ -0,0 +1,10 @@
++#!/usr/bin/env bash
++set -eu -o pipefail
++KARAKEEP_LIB_PATH=
++RELEASE=
++NODE_ENV=production
++
++[[ -d "$DATA_DIR" ]]	# Ensure DATA_DIR is defined and exists
++
++export RELEASE NODE_ENV
++exec "$KARAKEEP_LIB_PATH/node_modules/.bin/tsx" "$KARAKEEP_LIB_PATH/packages/db/migrate.ts" "$@"
+diff --git a/pkgs/by-name/ka/karakeep/helpers/start-web b/pkgs/by-name/ka/karakeep/helpers/start-web
+new file mode 100755
+index 000000000000..daa6a93167b3
+--- /dev/null
++++ b/pkgs/by-name/ka/karakeep/helpers/start-web
+@@ -0,0 +1,11 @@
++#!/usr/bin/env bash
++set -eu -o pipefail
++KARAKEEP_LIB_PATH=
++RELEASE=
++NODEJS=
++NODE_ENV=production
++
++[[ -d "$DATA_DIR" ]]	# Ensure DATA_DIR is defined and exists
++
++export RELEASE NODE_ENV
++exec "$NODEJS/bin/node" "$KARAKEEP_LIB_PATH/apps/web/.next/standalone/apps/web/server.js"
+diff --git a/pkgs/by-name/ka/karakeep/helpers/start-workers b/pkgs/by-name/ka/karakeep/helpers/start-workers
+new file mode 100755
+index 000000000000..9bb764f6ed3c
+--- /dev/null
++++ b/pkgs/by-name/ka/karakeep/helpers/start-workers
+@@ -0,0 +1,11 @@
++#!/usr/bin/env bash
++set -eu -o pipefail
++KARAKEEP_LIB_PATH=
++RELEASE=
++NODE_ENV=production
++NODE_PATH="$KARAKEEP_LIB_PATH/apps/workers"
++
++[[ -d "$DATA_DIR" ]]	# Ensure DATA_DIR is defined and exists
++
++export RELEASE NODE_ENV NODE_PATH
++exec "$KARAKEEP_LIB_PATH/node_modules/.bin/tsx" "$KARAKEEP_LIB_PATH/apps/workers/index.ts"
+diff --git a/pkgs/by-name/ka/karakeep/package.nix b/pkgs/by-name/ka/karakeep/package.nix
+new file mode 100644
+index 000000000000..bb9df1978dbd
+--- /dev/null
++++ b/pkgs/by-name/ka/karakeep/package.nix
+@@ -0,0 +1,136 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  nodejs,
++  node-gyp,
++  inter,
++  python3,
++  srcOnly,
++  removeReferencesTo,
++  pnpm_9,
++}:
++let
++  pnpm = pnpm_9;
++in
++stdenv.mkDerivation (finalAttrs: {
++  pname = "karakeep";
++  version = "0.23.2";
++
++  src = fetchFromGitHub {
++    owner = "karakeep-app";
++    repo = "karakeep";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-Cm6e1XEmMHzQ3vODxa9+Yuwt+9zLvQ9S7jmwAozjA/k=";
++  };
++
++  patches = [
++    ./patches/use-local-font.patch
++    ./patches/fix-migrations-path.patch
++    ./patches/dont-lock-pnpm-version.patch
++  ];
++  postPatch = ''
++    ln -s ${inter}/share/fonts/truetype ./apps/landing/app/fonts
++    ln -s ${inter}/share/fonts/truetype ./apps/web/app/fonts
++  '';
++
++  nativeBuildInputs = [
++    python3
++    nodejs
++    node-gyp
++    pnpm.configHook
++  ];
++  pnpmDeps = pnpm.fetchDeps {
++    inherit (finalAttrs) pname version;
++
++    # We need to pass the patched source code, so pnpm sees the patched version
++    src = stdenv.mkDerivation {
++      name = "${finalAttrs.pname}-patched-source";
++      inherit (finalAttrs) src patches;
++      installPhase = ''
++        cp -pr --reflink=auto -- . $out
++      '';
++    };
++
++    hash = "sha256-HZb11CAbnlGSmP/Gxyjncd/RuIWkPv3GvwYs9QZ12Ss=";
++  };
++  buildPhase = ''
++    runHook preBuild
++
++    # Based on matrix-appservice-discord
++    pushd node_modules/better-sqlite3
++    npm run build-release --offline "--nodedir=${srcOnly nodejs}"
++    find build -type f -exec ${removeReferencesTo}/bin/remove-references-to -t "${srcOnly nodejs}" {} \;
++    popd
++
++    export CI=true
++
++    echo "Compiling apps/web..."
++    pushd apps/web
++    pnpm run build
++    popd
++
++    echo "Building apps/cli"
++    pushd apps/cli
++    pnpm run build
++    popd
++
++    runHook postBuild
++  '';
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/share/doc/karakeep
++    cp README.md LICENSE $out/share/doc/karakeep
++
++    # Copy necessary files into lib/karakeep while keeping the directory structure
++    LIB_TO_COPY="node_modules apps/web/.next/standalone apps/cli/dist apps/workers packages/db packages/shared packages/trpc"
++    KARAKEEP_LIB_PATH="$out/lib/karakeep"
++    for DIR in $LIB_TO_COPY; do
++      mkdir -p "$KARAKEEP_LIB_PATH/$DIR"
++      cp -a $DIR/{.,}* "$KARAKEEP_LIB_PATH/$DIR"
++      chmod -R u+w "$KARAKEEP_LIB_PATH/$DIR"
++    done
++
++    # NextJS requires static files are copied in a specific way
++    # https://nextjs.org/docs/pages/api-reference/config/next-config-js/output#automatically-copying-traced-files
++    cp -r ./apps/web/public "$KARAKEEP_LIB_PATH/apps/web/.next/standalone/apps/web/"
++    cp -r ./apps/web/.next/static "$KARAKEEP_LIB_PATH/apps/web/.next/standalone/apps/web/.next/"
++
++    # Copy and patch helper scripts
++    for HELPER_SCRIPT in ${./helpers}/*; do
++      HELPER_SCRIPT_NAME="$(basename "$HELPER_SCRIPT")"
++      cp "$HELPER_SCRIPT" "$KARAKEEP_LIB_PATH/"
++      substituteInPlace "$KARAKEEP_LIB_PATH/$HELPER_SCRIPT_NAME" \
++        --replace-warn "KARAKEEP_LIB_PATH=" "KARAKEEP_LIB_PATH=$KARAKEEP_LIB_PATH" \
++        --replace-warn "RELEASE=" "RELEASE=${finalAttrs.version}" \
++        --replace-warn "NODEJS=" "NODEJS=${nodejs}"
++      chmod +x "$KARAKEEP_LIB_PATH/$HELPER_SCRIPT_NAME"
++      patchShebangs "$KARAKEEP_LIB_PATH/$HELPER_SCRIPT_NAME"
++    done
++
++    # The cli should be in bin/
++    mkdir -p $out/bin
++    mv "$KARAKEEP_LIB_PATH/karakeep" $out/bin/
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    # Remove large dependencies that are not necessary during runtime
++    rm -rf $out/lib/karakeep/node_modules/{@next,next,@swc,react-native,monaco-editor,faker,@typescript-eslint,@microsoft,@typescript-eslint,pdfjs-dist}
++
++    # Remove broken symlinks
++    find $out -type l ! -exec test -e {} \; -delete
++  '';
++
++  meta = {
++    homepage = "https://karakeep.app/";
++    description = "Self-hostable bookmark-everything app (links, notes and images) with AI-based automatic tagging and full text search";
++    license = lib.licenses.agpl3Only;
++    maintainers = [ lib.maintainers.three ];
++    mainProgram = "karakeep";
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch b/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
+new file mode 100644
+index 000000000000..5f56dff81d35
+--- /dev/null
++++ b/pkgs/by-name/ka/karakeep/patches/dont-lock-pnpm-version.patch
+@@ -0,0 +1,24 @@
++The Hoarder project uses a very specific version of pnpm (9.0.0-alpha.8) and
++will fail to build with other pnpm versions. Instead of adding this pnpm
++version to nixpkgs, we override this requirement and use the latest v9 release.
++
++---
++--- a/package.json
+++++ b/package.json
++@@ -33,7 +33,7 @@
++     "turbo": "^2.1.2"
++   },
++   "prettier": "@hoarder/prettier-config",
++-  "packageManager": "pnpm@9.0.0-alpha.8+sha256.a433a59569b00389a951352956faf25d1fdf43b568213fbde591c36274d4bc30",
+++  "packageManager": "pnpm",
++   "pnpm": {
++     "patchedDependencies": {
++       "xcode@3.0.1": "patches/xcode@3.0.1.patch"
++--- a/pnpm-lock.yaml
+++++ b/pnpm-lock.yaml
++@@ -1,4 +1,4 @@
++-lockfileVersion: '7.0'
+++lockfileVersion: '9.0'
++ 
++ settings:
++   autoInstallPeers: true
+diff --git a/pkgs/by-name/ka/karakeep/patches/fix-migrations-path.patch b/pkgs/by-name/ka/karakeep/patches/fix-migrations-path.patch
+new file mode 100644
+index 000000000000..dfc49380b64d
+--- /dev/null
++++ b/pkgs/by-name/ka/karakeep/patches/fix-migrations-path.patch
+@@ -0,0 +1,15 @@
++Without this change the migrations script will fail if the working directory
++isn't the same directory this file is located in. To improve usability we
++specify the migrations folder relative to __dirname, which doesn't depend on the
++working directory.
++
++---
++--- a/packages/db/migrate.ts
+++++ b/packages/db/migrate.ts
++@@ -1,4 +1,5 @@
++ import { db } from "./drizzle";
++ import { migrate } from "drizzle-orm/better-sqlite3/migrator";
+++import path from "path";
++
++-migrate(db, { migrationsFolder: "./drizzle" });
+++migrate(db, { migrationsFolder: path.join(__dirname, "./drizzle") });
+diff --git a/pkgs/by-name/ka/karakeep/patches/use-local-font.patch b/pkgs/by-name/ka/karakeep/patches/use-local-font.patch
+new file mode 100644
+index 000000000000..e1092cba3ac7
+--- /dev/null
++++ b/pkgs/by-name/ka/karakeep/patches/use-local-font.patch
+@@ -0,0 +1,47 @@
++Prevents NextJS from attempting to download fonts during build. The fonts
++directory will be created in the derivation script.
++
++See similar patches:
++ pkgs/by-name/cr/crabfit-frontend/01-localfont.patch
++ pkgs/by-name/al/alcom/use-local-fonts.patch
++ pkgs/by-name/ne/nextjs-ollama-llm-ui/0002-use-local-google-fonts.patch
++
++---
++--- a/apps/landing/app/layout.tsx
+++++ b/apps/landing/app/layout.tsx
++@@ -1,11 +1,14 @@
++ import type { Metadata } from "next";
++-import { Inter } from "next/font/google";
+++import localFont from 'next/font/local';
++
++ import "@hoarder/tailwind-config/globals.css";
++
++ import React from "react";
++
++-const inter = Inter({ subsets: ["latin"] });
+++const inter = localFont({
+++  subsets: ["latin"],
+++  src: "./fonts/InterVariable.ttf",
+++});
++
++ export const metadata: Metadata = {
++   title: "Hoarder",
++--- a/apps/web/app/layout.tsx
+++++ b/apps/web/app/layout.tsx
++@@ -1,5 +1,5 @@
++ import type { Metadata } from "next";
++-import { Inter } from "next/font/google";
+++import localFont from 'next/font/local';
++
++ import "@hoarder/tailwind-config/globals.css";
++
++@@ -13,7 +13,8 @@
++
++ import { clientConfig } from "@hoarder/shared/config";
++
++-const inter = Inter({
+++const inter = localFont({
+++  src: "./fonts/InterVariable.ttf",
++   subsets: ["latin"],
++   fallback: ["sans-serif"],
++ });
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a9a43e5d8bb9..9d430d8994c8 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -812,6 +812,7 @@ mapAliases {
+   haven-cli = throw "'haven-cli' has been removed due to the official announcement of the project closure. Read more at https://havenprotocol.org/2024/12/12/project-closure-announcement"; # Added 2025-02-25
+   HentaiAtHome = hentai-at-home; # Added 2024-06-12
+   hll2390dw-cups = throw "The hll2390dw-cups package was dropped since it was unmaintained."; # Added 2024-06-21
++  hoarder = throw "'hoarder' has been renamed to 'karakeep'"; # Added 2025-04-21
+   hop-cli = throw "hop-cli has been removed as the service has been shut-down"; # Added 2024-08-13
+   hpp-fcl = coal; # Added 2024-11-15
+   ht-rust = throw "'ht-rust' has been renamed to/replaced by 'xh'"; # Converted to throw 2024-10-17

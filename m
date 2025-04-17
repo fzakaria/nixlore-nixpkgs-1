@@ -1,27 +1,24 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-rook-ceph: init at 0.9.3
-Date: Thu, 17 Apr 2025 05:18:40 +0000
-Message-ID: <398797.rc2048248235@nixpkgs.nixlore.dev>
-In-Reply-To: <398797.rc2048064179@nixpkgs.nixlore.dev>
-References: <398797@nixpkgs.nixlore.dev> <398797.rc2048064179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add basic x32 support
+Date: Thu, 17 Apr 2025 05:48:22 +0000
+Message-ID: <398802.rc2048276117@nixpkgs.nixlore.dev>
+In-Reply-To: <398802.patch.de8d183aaa1c@nixpkgs.nixlore.dev>
+References: <398802@nixpkgs.nixlore.dev> <398802.patch.de8d183aaa1c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398797#discussion_r2048248235
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398802#discussion_r2048276117
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kubectl-rook-ceph/package.nix b/pkgs/by-name/ku/kubectl-rook-ceph/package.nix
-> @@ -0,0 +1,52 @@
-> [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-stWuRej3ogGETLzVabMRfakoK358lJbK56/hjBh2k2M=";
-> +  };
-> +
-> +  vendorHash = "sha256-fB3S946nv1uH9blek6w2EmmYYcdnBcEbmYELfPH9A04=";
-> +
-> +  postInstall = ''
-> +    ln -s $out/bin/cmd $out/bin/kubectl-rook-ceph
+> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
+> @@ -84,6 +84,9 @@ let
+>            ../../build-support/setup-hooks/set-source-date-epoch-to-latest.sh
+>            ../../build-support/setup-hooks/strip.sh
+>          ]
+> +        ++ lib.optionals hostPlatform.isX32 [
+> +          ../../build-support/setup-hooks/move-libx32.sh
+> +        ]
 
-Thanks, fixed!
+Would it not be better to combine this with the existing move-lib64 hook, since they do basically the same thing?

@@ -1,17 +1,27 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "gjhenrique" <gjhenrique@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fyne: 2.5.5 -> 2.6.0
-Date: Thu, 17 Apr 2025 16:59:22 +0000
-Message-ID: <397799.r2776413281@nixpkgs.nixlore.dev>
-In-Reply-To: <397799@nixpkgs.nixlore.dev>
-References: <397799@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add onelogin and onelogin-aws-assume-role python libraries
+Date: Thu, 17 Apr 2025 17:46:14 +0000
+Message-ID: <397946.rc2049410053@nixpkgs.nixlore.dev>
+In-Reply-To: <397946.rc2040728239@nixpkgs.nixlore.dev>
+References: <397946@nixpkgs.nixlore.dev> <397946.rc2040728239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397799#pullrequestreview-2776413281
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397946#discussion_r2049410053
+X-GitHub-Login: gjhenrique
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/onelogin/default.nix b/pkgs/development/python-modules/onelogin/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +    urllib3
+> +  ];
+> +
+> +  pytestCheckHook = ''
+> +    runHook preCheck
+> +    python -m unittest
+> +    runHook postCheck
+> +  '';
 
-Reviewed-by: greg-hellings <greg-hellings@users.noreply.github.com>
+Done

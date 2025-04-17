@@ -1,32 +1,29 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nginxMainline: 1.27.4 -> 1.27.5
-Date: Thu, 17 Apr 2025 05:26:58 +0000
-Message-ID: <399387.patch.d6c19d6f5ef0@nixpkgs.nixlore.dev>
-In-Reply-To: <399387@nixpkgs.nixlore.dev>
-References: <399387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nlohmann_json: 3.11.3 -> 3.12.0
+Date: Thu, 17 Apr 2025 05:28:52 +0000
+Message-ID: <399385.c2811781425@nixpkgs.nixlore.dev>
+In-Reply-To: <399385@nixpkgs.nixlore.dev>
+References: <399385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399387/commits/d6c19d6f5ef0b387b260e16f2fa0ff1c1cfa5bca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399385#issuecomment-2811781425
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/nginx/nginx/releases/tag/release-1.27.5
----
- pkgs/servers/http/nginx/mainline.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Needs a `.pc` file fix:
 
-diff --git a/pkgs/servers/http/nginx/mainline.nix b/pkgs/servers/http/nginx/mainline.nix
-index 0060f6de1791..e4ece30ec374 100644
---- a/pkgs/servers/http/nginx/mainline.nix
-+++ b/pkgs/servers/http/nginx/mainline.nix
-@@ -1,6 +1,6 @@
- { callPackage, ... }@args:
- 
- callPackage ./generic.nix args {
--  version = "1.27.4";
--  hash = "sha256-KUgW+HmzAOYh+k7dU1PdHsALrbBWOZ7Osw3n22S3U7I=";
-+  version = "1.27.5";
-+  hash = "sha256-6WrOu5wqbbigAMPdGzLsuhuBDwzVhiMtTZIeN2Z03Q4=";
- }
+```
+Running phase: fixupPhase
+@nix { "action": "setPhase", "phase": "fixupPhase" }
+shrinking RPATHs of ELF executables and libraries in /nix/store/qi72rhvgi2344r68vn5gdayd1097iik1-nlohmann_json-3.12.0
+checking for references to /build/ in /nix/store/qi72rhvgi2344r68vn5gdayd1097iik1-nlohmann_json-3.12.0...
+patching script interpreter paths in /nix/store/qi72rhvgi2344r68vn5gdayd1097iik1-nlohmann_json-3.12.0
+Broken paths found in a .pc file! /nix/store/qi72rhvgi2344r68vn5gdayd1097iik1-nlohmann_json-3.12.0/share/pkgconfig/nlohmann_json.pc
+The following lines have issues (specifically '//' in paths).
+2:includedir=${prefix}//nix/store/qi72rhvgi2344r68vn5gdayd1097iik1-nlohmann_json-3.12.0/include
+It is very likely that paths are being joined improperly.
+ex: "${prefix}/@CMAKE_INSTALL_LIBDIR@" should be "@CMAKE_INSTALL_FULL_LIBDIR@"
+Please see https://github.com/NixOS/nixpkgs/issues/144170 for more details.
+```

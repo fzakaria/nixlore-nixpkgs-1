@@ -1,17 +1,22 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ejabberd:_25.03_=E2=86=92_25.04?=
-Date: Thu, 17 Apr 2025 14:03:40 +0000
-Message-ID: <399298.r2775864802@nixpkgs.nixlore.dev>
-In-Reply-To: <399298@nixpkgs.nixlore.dev>
-References: <399298@nixpkgs.nixlore.dev>
+Subject: openbao: build with UI
+Date: Thu, 17 Apr 2025 14:06:09 +0000
+Message-ID: <399473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399298#pullrequestreview-2775864802
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399473
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+OpenBao v2.2.0 comes with webUI but it's not built by default. The [derivation](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/op/openbao/package.nix) must be updated according to https://openbao.org/docs/contributing/packaging/#ui-release
 
-Reviewed-by: qbit <qbit@users.noreply.github.com>
+The question is whether to include it by default or make it an option.
+
+I'll try to come up with a PR soon :tm: but no promises at this point so if anyone wants to have a go, go ahead.
+
+fyi @brianmay
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399473

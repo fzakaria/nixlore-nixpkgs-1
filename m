@@ -1,33 +1,15 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/61] rPackages.rix: 0.15.7 -> 0.16.0
-Date: Thu, 17 Apr 2025 00:50:31 +0000
-Message-ID: <399350.patch.366e3d0428b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/61] rPackages.SynExtend: fix build (#401696)
+Date: Thu, 17 Apr 2025 00:50:32 +0000
+Message-ID: <399350.patch.fc1c6dc84ed1@nixpkgs.nixlore.dev>
 In-Reply-To: <399350@nixpkgs.nixlore.dev>
 References: <399350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399350/commits/366e3d0428b6ab4350bfb181210bc7d625ae728b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399350/commits/fc1c6dc84ed103f154f6d030f89354f6a5071837
 X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/cran-packages.json | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/r-modules/cran-packages.json b/pkgs/development/r-modules/cran-packages.json
-index 5223966008f8..26e9078bdf49 100644
---- a/pkgs/development/r-modules/cran-packages.json
-+++ b/pkgs/development/r-modules/cran-packages.json
-@@ -110157,8 +110157,8 @@
-     },
-     "rix": {
-       "name": "rix",
--      "version": "0.15.7",
--      "sha256": "0pnmgabwpa7kmj8m6ddl2kc48hligy5g1lvf1v4k3778nmjzsilh",
-+      "version": "0.16.0",
-+      "sha256": "0amzdmmmg4b5w8w55dqxidrjbzhciyrj7bsf6fnjchrl790b655l",
-       "depends": ["codetools", "curl", "jsonlite", "sys"]
-     },
-     "rjade": {
+[nixlore: commit fc1c6dc84ed103f154f6d030f89354f6a5071837 is a merge and has no patch of its own.]

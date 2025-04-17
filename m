@@ -1,30 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gftp: modernize
-Date: Thu, 17 Apr 2025 20:57:23 +0000
-Message-ID: <396891.rc2049637869@nixpkgs.nixlore.dev>
-In-Reply-To: <396891.patch.0b2d1c35b187@nixpkgs.nixlore.dev>
-References: <396891@nixpkgs.nixlore.dev> <396891.patch.0b2d1c35b187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ipxe: 1.21.1-unstable-2025-03-27 -> 1.21.1-unstable-2025-04-25
+Date: Thu, 17 Apr 2025 22:33:06 +0000
+Message-ID: <396952.c2814139499@nixpkgs.nixlore.dev>
+In-Reply-To: <396952@nixpkgs.nixlore.dev>
+References: <396952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396891#discussion_r2049637869
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396952#issuecomment-2814139499
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gf/gftp/package.nix b/pkgs/by-name/gf/gftp/package.nix
-> @@ -35,24 +37,32 @@ stdenv.mkDerivation rec {
-> [...]
->      ./autogen.sh
->    '';
->  
->    hardeningDisable = [ "format" ];
->  
-> -  meta = with lib; {
-> +  doInstallCheck = true;
-> +  nativeInstallCheck = [ versionCheckHook ];
-
-#399584
-```suggestion
-  nativeInstallCheckInputs = [ versionCheckHook ];
-```
+qemu_xen failing to build is a bit concerning ._.

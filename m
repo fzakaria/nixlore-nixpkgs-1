@@ -1,60 +1,30 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] frescobaldi: 3.3.0 -> 4.0.0
-Date: Thu, 17 Apr 2025 18:38:21 +0000
-Message-ID: <395139.c2813750635@nixpkgs.nixlore.dev>
-In-Reply-To: <395139@nixpkgs.nixlore.dev>
-References: <395139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sh4d0wup: init at 0.11.0
+Date: Thu, 17 Apr 2025 20:57:47 +0000
+Message-ID: <395433.rc2049638206@nixpkgs.nixlore.dev>
+In-Reply-To: <395433.patch.68f90f4481c4@nixpkgs.nixlore.dev>
+References: <395433@nixpkgs.nixlore.dev> <395433.patch.68f90f4481c4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395139#issuecomment-2813750635
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395433#discussion_r2049638206
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is a further error when opening some sections of the preferences:
+> diff --git a/pkgs/by-name/sh/sh4d0wup/package.nix b/pkgs/by-name/sh/sh4d0wup/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  checkInputs = [ sequoia-sq ];
+> +  preCheck = ''
+> +    export XDG_DATA_DIRS=$XDG_DATA_DIRS:${shared-mime-info}/share
+> +  '';
+> +
+> +  doInstallCheck = true;
+> +  nativeInstallCheck = [ versionCheckHook ];
 
-```
-Traceback (most recent call last):
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/userguide/page.py", line 49, in load
-    doc, attrs = read.document(name)
-                 ^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/userguide/read.py", line 57, in document
-    with open(filename, 'rb') as f:
-         ^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/userguide/prefs_lilydoc.md'
-
-During handling of the above exception, another exception occurred:
-
-Traceback (most recent call last):
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/preferences/__init__.py", line 163, in slotCurrentItemChanged
-    item.activate()
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/preferences/__init__.py", line 181, in activate
-    w = self._widget = self.widget(dlg)
-                       ^^^^^^^^^^^^^^^^
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/preferences/__init__.py", line 263, in widget
-    return documentation.Documentation(dlg)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/preferences/documentation.py", line 48, in __init__
-    layout.addWidget(Paths(self))
-                     ^^^^^^^^^^^
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/preferences/documentation.py", line 64, in __init__
-    app.translateUI(self)
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/app.py", line 202, in translateUI
-    obj.translateUI()
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/preferences/documentation.py", line 70, in translateUI
-    self.paths.setWhatsThis(userguide.html("prefs_lilydoc"))
-                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/userguide/__init__.py", line 68, in html
-    return page.Page(name).body()
-           ^^^^^^^^^^^^^^^
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/userguide/page.py", line 43, in __init__
-    self.load(name)
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/userguide/page.py", line 51, in load
-    doc, attrs = read.document('404')
-                 ^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/userguide/read.py", line 57, in document
-    with open(filename, 'rb') as f:
-         ^^^^^^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/nix/store/l432zgy749bsfqimqqgfc4ibaj1vkn9w-frescobaldi-4.0.0/lib/python3.12/site-packages/frescobaldi/userguide/404.md'
+#399584
+```suggestion
+  nativeInstallCheckInputs = [ versionCheckHook ];
 ```

@@ -1,37 +1,17 @@
-From: "FraGag" <FraGag@users.noreply.github.com>
+From: "viperML" <viperML@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vgmstream: Various improvements
-Date: Thu, 17 Apr 2025 07:39:14 +0000
-Message-ID: <399389.c2812063144@nixpkgs.nixlore.dev>
-In-Reply-To: <399389@nixpkgs.nixlore.dev>
-References: <399389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gitlab-ci-local: add rsync to wrapper
+Date: Thu, 17 Apr 2025 07:42:42 +0000
+Message-ID: <399084.c2812070795@nixpkgs.nixlore.dev>
+In-Reply-To: <399084@nixpkgs.nixlore.dev>
+References: <399084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399389#issuecomment-2812063144
-X-GitHub-Login: FraGag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399084#issuecomment-2812070795
+X-GitHub-Login: viperML
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I'd say this is just a "best effort solution" as we find missing deps. The case for rsync is that it is included in `environment.defaultPackages`. I have that option empty, while the original package author probably had it at default, such that they had rsync installed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- gjay
-
-  :white_check_mark: 4 packages built:
-
-- audacious
-- audacious-plugins
-- vgmstream
-- vgmstream.audacious
-
----
-
-NOTE: The error with gjay also occurs on master.
+I guess it could be possible to also add some basic tests to the Nix package, but I'd say that's outside the scope of this PR.

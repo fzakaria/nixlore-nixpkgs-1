@@ -1,28 +1,17 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clash-rs: 0.7.5 -> 0.7.7
-Date: Thu, 17 Apr 2025 09:59:36 +0000
-Message-ID: <396317.c2812381753@nixpkgs.nixlore.dev>
-In-Reply-To: <396317@nixpkgs.nixlore.dev>
-References: <396317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plexamp: 4.11.5 -> 4.12.0
+Date: Thu, 17 Apr 2025 11:13:38 +0000
+Message-ID: <396159.r2775388034@nixpkgs.nixlore.dev>
+In-Reply-To: <396159@nixpkgs.nixlore.dev>
+References: <396159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396317#issuecomment-2812381753
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396159#pullrequestreview-2775388034
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 396317`
-
-Logs: https://github.com/Prince213/nixpkgs-review-gha/actions/runs/14512968964
-
----
-### `x86_64-linux`
-
-  :x: 1 package failed to build:
-
-- clash-rs
+Reviewed-by: gador <gador@users.noreply.github.com>

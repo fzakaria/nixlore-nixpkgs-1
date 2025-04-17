@@ -1,35 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pan93412" <pan93412@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fflogs: 8.16.31 -> 8.16.56
-Date: Thu, 17 Apr 2025 14:34:18 +0000
-Message-ID: <399480.patch.a91413279a72@nixpkgs.nixlore.dev>
-In-Reply-To: <399480@nixpkgs.nixlore.dev>
-References: <399480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bun: 1.2.8 -> 1.2.10
+Date: Thu, 17 Apr 2025 14:35:33 +0000
+Message-ID: <399411.c2813148493@nixpkgs.nixlore.dev>
+In-Reply-To: <399411@nixpkgs.nixlore.dev>
+References: <399411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399480/commits/a91413279a72fbf21775ece5b14965089ab9fa5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399411#issuecomment-2813148493
+X-GitHub-Login: pan93412
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ff/fflogs/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Hey it just seems like none of us maintainers had time to review this yet (including the previous PR). I hope I can make up some time soon. If you want to help get updates processed more quickly, you may want to consider joining this package as a maintainer, that'd be great. :)
 
-diff --git a/pkgs/by-name/ff/fflogs/package.nix b/pkgs/by-name/ff/fflogs/package.nix
-index 66c57b296a66..5f460dff6adf 100644
---- a/pkgs/by-name/ff/fflogs/package.nix
-+++ b/pkgs/by-name/ff/fflogs/package.nix
-@@ -6,10 +6,10 @@
- 
- let
-   pname = "fflogs";
--  version = "8.16.31";
-+  version = "8.16.56";
-   src = fetchurl {
-     url = "https://github.com/RPGLogs/Uploaders-fflogs/releases/download/v${version}/fflogs-v${version}.AppImage";
--    hash = "sha256-E/obhD5AwgF81oj4UXEjOmTGElHITxPalUrhbnN6IYs=";
-+    hash = "sha256-ahStMcNvtvOVK3K9W73gSuymmicuYRWZdpfeFQ5uNCI=";
-   };
-   extracted = appimageTools.extractType2 { inherit pname version src; };
- in
+Are there any specific requirements to become a maintainer? Also, since the Bun package is derived from the official distribution, what challenges might we face in merging such PR?

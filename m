@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cobang: 0.15.0 -> 1.6.1
-Date: Thu, 17 Apr 2025 01:38:57 +0000
-Message-ID: <389151.merged.1744853937@nixpkgs.nixlore.dev>
-In-Reply-To: <389151@nixpkgs.nixlore.dev>
-References: <389151@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargoSetupHook: set cargo target linker via env
+Date: Thu, 17 Apr 2025 05:49:05 +0000
+Message-ID: <389204.c2811831688@nixpkgs.nixlore.dev>
+In-Reply-To: <389204@nixpkgs.nixlore.dev>
+References: <389204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389151
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389204#issuecomment-2811831688
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c9e16f23cd37b7baf159c4570b1f1e1ba7bab04.
+> Also is there any reason why we're trying to configure `linker` and `rustflags` through `.cargo/config.toml` instead of env vars?
+
+Nobody changed them yet.

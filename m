@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] drawterm: migrate to by-name; add darwin platform
-Date: Thu, 17 Apr 2025 07:45:21 +0000
-Message-ID: <397996.r2774887435@nixpkgs.nixlore.dev>
-In-Reply-To: <397996@nixpkgs.nixlore.dev>
-References: <397996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost188: init at 1.88.0
+Date: Thu, 17 Apr 2025 08:22:24 +0000
+Message-ID: <397759.merged.1744878144@nixpkgs.nixlore.dev>
+In-Reply-To: <397759@nixpkgs.nixlore.dev>
+References: <397759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397996#pullrequestreview-2774887435
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397759
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>
+Merged into master as 691bf65d5405b877cbcd303f4ead2cf8ca7dc124.

@@ -1,15 +1,27 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "vinylen" <vinylen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ghidra, ghidra-bin: 11.3.1 -> 11.3.2
-Date: Thu, 17 Apr 2025 04:46:11 +0000
-Message-ID: <399004.merged.1744865171@nixpkgs.nixlore.dev>
-In-Reply-To: <399004@nixpkgs.nixlore.dev>
-References: <399004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-rook-ceph: init at 0.9.3
+Date: Thu, 17 Apr 2025 05:18:40 +0000
+Message-ID: <398797.rc2048248235@nixpkgs.nixlore.dev>
+In-Reply-To: <398797.rc2048064179@nixpkgs.nixlore.dev>
+References: <398797@nixpkgs.nixlore.dev> <398797.rc2048064179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399004
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398797#discussion_r2048248235
+X-GitHub-Login: vinylen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09a54e2ee79775b139c7439a24ba2606d6c8fdf2.
+> diff --git a/pkgs/by-name/ku/kubectl-rook-ceph/package.nix b/pkgs/by-name/ku/kubectl-rook-ceph/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-stWuRej3ogGETLzVabMRfakoK358lJbK56/hjBh2k2M=";
+> +  };
+> +
+> +  vendorHash = "sha256-fB3S946nv1uH9blek6w2EmmYYcdnBcEbmYELfPH9A04=";
+> +
+> +  postInstall = ''
+> +    ln -s $out/bin/cmd $out/bin/kubectl-rook-ceph
+
+Thanks, fixed!

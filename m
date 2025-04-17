@@ -1,44 +1,27 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rPackages.fio: fixed build
-Date: Thu, 17 Apr 2025 11:51:33 +0000
-Message-ID: <399450.patch.bd5144b6ff7e@nixpkgs.nixlore.dev>
-In-Reply-To: <399450@nixpkgs.nixlore.dev>
-References: <399450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wasmtime: move to by-name, cleanup
+Date: Thu, 17 Apr 2025 11:55:11 +0000
+Message-ID: <399424.rc2048793400@nixpkgs.nixlore.dev>
+In-Reply-To: <399424.patch.271061c86353@nixpkgs.nixlore.dev>
+References: <399424@nixpkgs.nixlore.dev> <399424.patch.271061c86353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399450/commits/bd5144b6ff7e3eaf9e497448d4c48a7b5bfe42ac
-X-GitHub-Login: b-rodrigues
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399424#discussion_r2048793400
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/r-modules/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+> diff --git a/pkgs/by-name/wa/wasmtime/package.nix b/pkgs/by-name/wa/wasmtime/package.nix
+> @@ -74,6 +74,16 @@ rustPlatform.buildRustPackage (finalAttrs: {
+> [...]
+> +  nativeInstallCheckInputs = [
+> +    versionCheckHook
+> +  ];
+> +  versionCheckProgramArg = "--version";
+> +  doInstallCheck = true;
+> +
+> +  passthru = {
+> +    updateScript = nix-update-script { };
 
-diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-index 07f6d034f795..b477517fd01b 100644
---- a/pkgs/development/r-modules/default.nix
-+++ b/pkgs/development/r-modules/default.nix
-@@ -787,6 +787,10 @@ let
-       libtiff
-       curl
-     ];
-+    fio = with pkgs; [
-+      cargo
-+      rustc
-+    ];
-     strawr = with pkgs; [ curl.dev ];
-     string2path = [ pkgs.cargo ];
-     terra = with pkgs; [
-@@ -1733,6 +1737,10 @@ let
-       '';
-     });
- 
-+    fio = old.fio.overrideAttrs (attrs: {
-+      postPatch = "patchShebangs configure";
-+    });
-+
-     alcyon = old.alcyon.overrideAttrs (attrs: {
-       configureFlags = [
-         "--enable-force-openmp"
+Neat! Thanks for this!

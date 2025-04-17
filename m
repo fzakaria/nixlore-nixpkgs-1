@@ -1,32 +1,17 @@
-From: "Adam C. Stephens" <adam@valkor.net>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] erlang_24: mark end of life
-Date: Thu, 17 Apr 2025 00:42:15 +0000
-Message-ID: <399349.patch.84c1ad19431a@nixpkgs.nixlore.dev>
-In-Reply-To: <399349@nixpkgs.nixlore.dev>
-References: <399349@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/61] R: 4.4.3 -> 4.5.0
+Date: Thu, 17 Apr 2025 00:49:50 +0000
+Message-ID: <399350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399349/commits/84c1ad19431ad55fbfb5383e344a7ff142661599
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399350
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/erlang/24.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+Usual routine, bumping R and package tree.
 
-diff --git a/pkgs/development/interpreters/erlang/24.nix b/pkgs/development/interpreters/erlang/24.nix
-index d2a841900802..f2268d0503ab 100644
---- a/pkgs/development/interpreters/erlang/24.nix
-+++ b/pkgs/development/interpreters/erlang/24.nix
-@@ -3,4 +3,9 @@
- mkDerivation {
-   version = "24.3.4.17";
-   sha256 = "sha256-V26pZEyFo+c+ztDDkjDNFK6LTw5xzF8gQYepWGNlGKg=";
-+  meta.knownVulnerabilities = [
-+    ''
-+      Erlang OTP 24 is end of life and no longer maintained.
-+    ''
-+  ];
- }
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399350
+base-commit: 709421be37a0546663465b4be2cf6fe9edd11f91

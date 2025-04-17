@@ -1,17 +1,22 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gitlab-ci-local: add rsync to wrapper
-Date: Thu, 17 Apr 2025 07:51:05 +0000
-Message-ID: <399084.r2774901755@nixpkgs.nixlore.dev>
-In-Reply-To: <399084@nixpkgs.nixlore.dev>
-References: <399084@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 07:51:20 +0000
+Message-ID: <399084.rc2048433135@nixpkgs.nixlore.dev>
+In-Reply-To: <399084.rc2048426055@nixpkgs.nixlore.dev>
+References: <399084@nixpkgs.nixlore.dev> <399084.rc2048426055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399084#pullrequestreview-2774901755
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399084#discussion_r2048433135
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gi/gitlab-ci-local/package.nix b/pkgs/by-name/gi/gitlab-ci-local/package.nix
+> @@ -5,6 +5,9 @@
+>    nix-update-script,
+>    gitlab-ci-local,
+>    testers,
+> +  makeWrapper,
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Yes, let me find it...

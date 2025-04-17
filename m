@@ -1,15 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cargo-lambda: 1.8.1 -> 1.8.3
-Date: Thu, 17 Apr 2025 18:59:23 +0000
-Message-ID: <396992.c2813788271@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 18:59:29 +0000
+Message-ID: <396992.c2813788454@nixpkgs.nixlore.dev>
 In-Reply-To: <396992@nixpkgs.nixlore.dev>
 References: <396992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396992#issuecomment-2813788271
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396992#issuecomment-2813788454
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.

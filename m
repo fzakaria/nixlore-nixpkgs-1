@@ -1,20 +1,15 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cook-cli: init module
-Date: Thu, 17 Apr 2025 10:48:54 +0000
-Message-ID: <399226.c2812486371@nixpkgs.nixlore.dev>
-In-Reply-To: <399226@nixpkgs.nixlore.dev>
-References: <399226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: 2.2-unstable-2024-05-14 -> 2.2.3
+Date: Thu, 17 Apr 2025 10:49:25 +0000
+Message-ID: <399386.r2775335301@nixpkgs.nixlore.dev>
+In-Reply-To: <399386@nixpkgs.nixlore.dev>
+References: <399386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399226#issuecomment-2812486371
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399386#pullrequestreview-2775335301
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nice!
-
-> Let me know if you are aware of a better way of testing nixos modules, like there is `nixpkgs-review` for testing packages.
-
-Not that I’m aware of. I just added the module from my local nixpkgs on my imports = [];, so
-it isn’t great either.
+The commit message (and PR title) should be `espanso: 2.2-unstable-2024-05-14 -> 2.2.3`

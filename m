@@ -1,12 +1,12 @@
 From: "weriomat" <engel@weriomat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] checkmk-agent: init at 2.5.0
-Date: Thu, 17 Apr 2025 13:18:03 +0000
-Message-ID: <399463.patch.69d08a0fa725@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/cmk-agent: init module
+Date: Thu, 17 Apr 2025 13:18:04 +0000
+Message-ID: <399463.patch.08879391448e@nixpkgs.nixlore.dev>
 In-Reply-To: <399463@nixpkgs.nixlore.dev>
 References: <399463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463/commits/69d08a0fa725eccfc61d5652dc6f91edfb7dfa29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399463/commits/08879391448eda38a24d8ee13ead1a6810ae5ef8
 X-GitHub-Login: weriomat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,307 +14,97 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Chaostheorie <cobalt@cobalt.rocks>
 ---
- pkgs/by-name/ch/checkmk-agent/package.nix | 294 ++++++++++++++++++++++
- 1 file changed, 294 insertions(+)
- create mode 100644 pkgs/by-name/ch/checkmk-agent/package.nix
+ .../manual/release-notes/rl-2611.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/monitoring/checkmk-agent.nix     | 57 +++++++++++++++++++
+ 3 files changed, 60 insertions(+)
+ create mode 100644 nixos/modules/services/monitoring/checkmk-agent.nix
 
-diff --git a/pkgs/by-name/ch/checkmk-agent/package.nix b/pkgs/by-name/ch/checkmk-agent/package.nix
+diff --git a/nixos/doc/manual/release-notes/rl-2611.section.md b/nixos/doc/manual/release-notes/rl-2611.section.md
+index ca0762676bc6..04ee261e225a 100644
+--- a/nixos/doc/manual/release-notes/rl-2611.section.md
++++ b/nixos/doc/manual/release-notes/rl-2611.section.md
+@@ -46,6 +46,8 @@
+ 
+ - [feishin](https://github.com/jeffvli/feishin), a modern self-hosted music player. Available as [services.feishin](#opt-services.feishin.enable).
+ 
++- [Checkmk agent](https://checkmk.com), the Checkmk agent to monitor *nix style systems. Available as [services.checkmk-agent](#opt-services.checkmk-agent.enable).
++
+ - [CastSponsorSkip](https://github.com/gabe565/CastSponsorSkip/), skips YouTube sponsorships (and sometimes ads) on all local Google Cast devices.
+ 
+ - [Stump](https://www.stumpapp.dev/), a free and open source comics, manga and digital book server with OPDS support. Available as [services.stump](#opt-services.stump.enable).
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 7a7d54a9c6dd..37a415e566a7 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1033,6 +1033,7 @@
+   ./services/monitoring/beszel-hub.nix
+   ./services/monitoring/cadvisor.nix
+   ./services/monitoring/certspotter.nix
++  ./services/monitoring/checkmk-agent.nix
+   ./services/monitoring/cockpit.nix
+   ./services/monitoring/collectd.nix
+   ./services/monitoring/das_watchdog.nix
+diff --git a/nixos/modules/services/monitoring/checkmk-agent.nix b/nixos/modules/services/monitoring/checkmk-agent.nix
 new file mode 100644
-index 000000000000..64f1261acc78
+index 000000000000..d31e6c79c3fd
 --- /dev/null
-+++ b/pkgs/by-name/ch/checkmk-agent/package.nix
-@@ -0,0 +1,294 @@
++++ b/nixos/modules/services/monitoring/checkmk-agent.nix
+@@ -0,0 +1,57 @@
 +{
-+  stdenv,
++  config,
++  pkgs,
 +  lib,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  callPackage,
-+
-+  # Derivations for `plugins`:
-+  # All executables in PLUGINSDIR will simply be executed and their
-+  # output appended to the output of the agent. Plugins define their own
-+  # sections and must output headers with '<<<' and '>>>'
-+  plugins ? [ ],
-+
-+  # Derivations for `local`:
-+  # All executables in LOCALDIR will by executables and their
-+  # output inserted into the section <<<local>>>. Please
-+  # refer to online documentation for details about local checks.
-+  local ? [ ],
-+
-+  bash,
-+  systemd,
-+  procps,
-+  util-linux,
-+  gnugrep,
-+  perl,
-+  coreutils,
-+  findutils,
-+  iproute2,
-+  lnxSupport ? true,
-+  ethtool,
-+  multipathSupport ? false,
-+  multipath-tools,
-+  gnused,
-+  python3,
-+  encryptionSupport ? true,
-+  openssl,
-+  gawk,
-+  zfsSupport ? false,
-+  zfs,
-+  lvmSupport ? false,
-+  lvm2,
-+  ovsSupport ? false,
-+  openvswitch,
-+  chronySupport ? false,
-+  chrony,
-+  ipmiSupport ? false,
-+  ipmitool,
-+  freeipmi,
-+  dmraidSupport ? false,
-+  dmraid,
-+  megaraidSupport ? false,
-+  storcli,
-+  megacli,
-+  postfixSupport ? true,
-+  postfix,
-+  varnishSupport ? false,
-+  varnish,
-+  ntpdSupport ? false,
-+  ntp,
++  ...
 +}:
 +let
-+  version = "2.5.0p4";
-+  src = fetchFromGitHub {
-+    owner = "Checkmk";
-+    repo = "checkmk";
-+    tag = "v${version}";
-+    hash = "sha256-mjyBwiuEboglxFi8OSBl0hw4ZnwDOtYO73APGm54zQI=";
-+  };
-+
-+  # Generate commands to symlink all binaries from `packages` (toplevel as well as ones located in `bin`) into `out`
-+  linkBinaries =
-+    packages: out:
-+    lib.strings.concatMapStringsSep "\n" (
-+      p: ''ln -s ${lib.attrsets.getBin p}/bin/* "${out}"''
-+    ) packages;
-+
-+  # Equivalent of packages plugins/local scripts
-+  lib_dir = stdenv.mkDerivation {
-+    pname = "checkmk-agent-lib";
-+    inherit version;
-+
-+    dontUnpack = true;
-+    dontBuild = true;
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p "$out/plugins" "$out/local"
-+      ${linkBinaries plugins "$out/plugins"}
-+      ${linkBinaries local "$out/local"}
-+
-+      runHook postInstall
-+    '';
-+  };
-+
-+  cmk-agent-ctl = callPackage (
-+    {
-+      lib,
-+      rustPlatform,
-+      pkg-config,
-+      perl,
-+      openssl,
-+      ...
-+    }:
-+    rustPlatform.buildRustPackage (finalAttrs: rec {
-+      pname = "cmk-agent-ctl";
-+      inherit version src;
-+
-+      strictDeps = true;
-+      __structuredAttrs = true;
-+
-+      sourceRoot = "${src.name}/requirements/rust/host";
-+
-+      cargoHash = "sha256-BHRRp2ZVvD/+9ldaSyibDHn3Yxhco5ZgWpGaRjHSgOQ=";
-+
-+      nativeBuildInputs = [
-+        pkg-config
-+        perl
-+        rustPlatform.bindgenHook
-+      ];
-+
-+      buildInputs = [ openssl ];
-+
-+      doCheck = false;
-+
-+      env = {
-+        OPENSSL_DIR = "${openssl.dev}";
-+        OPENSSL_LIB_DIR = "${openssl.out}/lib";
-+        OPENSSL_INCLUDE_DIR = "${openssl.dev}/include";
-+        PKG_CONFIG_ALLOW_CROSS = "1";
-+      };
-+
-+      meta = {
-+        description = "Checkmk - Best-in-class infrastructure & application monitoring";
-+        homepage = "https://github.com/Checkmk/checkmk";
-+        changelog = "https://github.com/Checkmk/checkmk/blob/${finalAttrs.src.rev}/CHANGES";
-+        license = lib.licenses.gpl2;
-+        platforms = lib.platforms.linux;
-+        maintainers = with lib.maintainers; [ weriomat ];
-+        mainProgram = "cmk-agent-ctl";
-+      };
-+    })
-+  ) { };
-+
-+  waitmax = callPackage (
-+    { stdenv, ... }:
-+    stdenv.mkDerivation {
-+      pname = "waitmax";
-+      inherit version src;
-+
-+      strictDeps = true;
-+      __structuredAttrs = true;
-+
-+      buildPhase = ''
-+        runHook preBuild
-+
-+        $CC -s -Wall -Wextra -O3 -o waitmax agents/waitmax.c
-+
-+        runHook postBuild
-+      '';
-+
-+      installPhase = ''
-+        runHook preInstall
-+
-+        mkdir -p $out/bin
-+        install -D -m 0555 waitmax $out/bin
-+
-+        runHook postInstall
-+      '';
-+
-+      meta = {
-+        mainProgram = "waitmax";
-+
-+        inherit (cmk-agent-ctl.meta)
-+          description
-+          platforms
-+          homepage
-+          changelog
-+          license
-+          maintainers
-+          ;
-+      };
-+    }
-+  ) { };
++  cfg = config.services.checkmk-agent;
 +in
-+stdenv.mkDerivation {
-+  pname = "checkmk-agent";
-+  inherit version src;
++{
++  options.services.checkmk-agent = {
++    enable = lib.mkEnableOption "checkmk agent";
++    package = lib.mkPackageOption pkgs "checkmk-agent" { };
++  };
 +
-+  strictDeps = true;
-+  __structuredAttrs = true;
++  config = lib.mkIf cfg.enable {
++    users.users.cmk-agent = {
++      packages = [ cfg.package ];
++      isSystemUser = true;
++      home = "/var/lib/check_mk_agent";
++      group = "cmk-agent";
++    };
++    users.groups.cmk-agent = { };
 +
-+  nativeBuildInputs = [ makeWrapper ];
++    systemd.packages = [ cfg.package ];
 +
-+  buildInputs = [ bash ];
++    systemd.tmpfiles.settings."10-checkmk" =
++      let
++        cfg = {
++          group = "cmk-agent";
++          user = "cmk-agent";
++          mode = "700";
++        };
++      in
++      {
++        "/var/lib/check_mk_agent".d = cfg;
++        "/var/lib/check_mk_agent/spool".d = cfg;
++        "/etc/check_mk".d = cfg;
++      };
 +
-+  dontBuild = true;
++    systemd = {
++      services = {
++        "check-mk-agent@".enable = true;
++        cmk-agent-ctl-daemon = {
++          enable = true;
++          wantedBy = [ "multi-user.target" ];
++        };
++      };
++      sockets.check-mk-agent = {
++        enable = true;
++        wantedBy = [ "multi-user.target" ];
++      };
++    };
++  };
 +
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin $out/lib/systemd/system
-+
-+    for bin in agents/{*.linux,mk-job}; do
-+      install -D -m 0555 "$bin" "$out/bin/$(basename $bin .linux)"
-+    done
-+
-+    install -D -m 0555 ${lib.getExe cmk-agent-ctl} "$out/bin"
-+    install -D -m 0555 ${lib.getExe waitmax} "$out/bin"
-+
-+    ${lib.strings.optionalString postfixSupport ''
-+      substituteInPlace "$out/bin/check_mk_agent" --replace-fail /usr/sbin/ssmtp ${postfix}
-+    ''}
-+
-+    for cfg in agents/scripts/super-server/0_systemd/*.{service,socket,fallback}; do
-+      substitute "$cfg" "$out/lib/systemd/system/$(basename $cfg)" \
-+        --replace-quiet /usr/bin/waitmax $out/bin/waitmax \
-+        --replace-quiet /usr/bin/check_mk_agent $out/bin/check_mk_agent \
-+        --replace-quiet /usr/bin/check_mk_caching_agent $out/bin/check_mk_caching_agent \
-+        --replace-quiet /usr/bin/cmk-agent-ctl $out/bin/cmk-agent-ctl \
-+        --replace-quiet /usr/bin/mk-job $out/bin/mk-job
-+    done
-+
-+    wrapProgram $out/bin/cmk-agent-ctl \
-+      --set PATH $out/bin \
-+      --set MK_TMPDIR /tmp \
-+      --set MK_VARDIR /var/lib/check_mk_agent \
-+      --set MK_CONFDIR /etc/check_mk
-+
-+    wrapProgram $out/bin/mk-job \
-+      --set PATH ${
-+        lib.makeBinPath [
-+          coreutils
-+          gnugrep
-+          procps
-+        ]
-+      }:$out/bin
-+
-+    wrapProgram $out/bin/check_mk_caching_agent \
-+      --set PATH ${
-+        lib.makeBinPath [
-+          coreutils
-+          util-linux
-+        ]
-+      }:$out/bin
-+
-+    wrapProgram $out/bin/check_mk_agent \
-+      --set MK_LIBDIR ${toString lib_dir} \
-+      --set MK_BIN $out \
-+      --set MK_CONFDIR /etc/check_mk \
-+      --set MK_VARDIR /var/lib/check_mk_agent \
-+      --set MK_TMPDIR /tmp \
-+      --set PATH ${
-+        lib.makeBinPath (
-+          [
-+            procps
-+            coreutils
-+            findutils
-+            perl
-+            systemd
-+            python3
-+            gnugrep
-+            gawk
-+            gnused
-+            util-linux
-+            iproute2
-+          ]
-+          ++ lib.optional encryptionSupport openssl
-+          ++ lib.optionals ipmiSupport [
-+            ipmitool
-+            freeipmi
-+          ]
-+          ++ lib.optional ovsSupport openvswitch
-+          ++ lib.optional varnishSupport varnish
-+          ++ lib.optional postfixSupport postfix
-+          ++ lib.optionals megaraidSupport [
-+            megacli
-+            storcli
-+          ]
-+          ++ lib.optional ntpdSupport ntp
-+          ++ lib.optional dmraidSupport dmraid
-+          ++ lib.optional lnxSupport ethtool
-+          ++ lib.optional lvmSupport lvm2
-+          ++ lib.optional chronySupport chrony
-+          ++ lib.optional multipathSupport multipath-tools
-+          ++ lib.optional zfsSupport zfs
-+        )
-+      }:$out/bin
-+
-+    runHook postInstall
-+  '';
-+
-+  inherit (cmk-agent-ctl) meta;
++  meta.maintainers = with lib.maintainers; [ weriomat ];
 +}

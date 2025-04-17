@@ -1,15 +1,17 @@
 From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] microfetch: 0.4.6 -> 0.4.7
-Date: Thu, 17 Apr 2025 22:10:29 +0000
-Message-ID: <399605.c2814114016@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 22:10:34 +0000
+Message-ID: <399605.r2777040629@nixpkgs.nixlore.dev>
 In-Reply-To: <399605@nixpkgs.nixlore.dev>
 References: <399605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399605#issuecomment-2814114016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399605#pullrequestreview-2777040629
 X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Awesome
+Approved.
+
+Reviewed-by: NotAShelf <NotAShelf@users.noreply.github.com>

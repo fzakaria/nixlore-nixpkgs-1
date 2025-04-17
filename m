@@ -1,30 +1,40 @@
-From: "Alexander Linder" <seine@eloque.nz>
+From: "gabdst" <gabdst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] televido: add missing gstreamer plugins for livestreams
-Date: Thu, 17 Apr 2025 20:26:37 +0000
-Message-ID: <399571.patch.e7db5c4d2c5a@nixpkgs.nixlore.dev>
-In-Reply-To: <399571@nixpkgs.nixlore.dev>
-References: <399571@nixpkgs.nixlore.dev>
+Subject: tailscaled-autoconnect.service fails with two words extraUpFlags
+Date: Thu, 17 Apr 2025 20:27:03 +0000
+Message-ID: <399572@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399571/commits/e7db5c4d2c5aaca588cd3870873881670f6a679f
-X-GitHub-Login: SeineEloquenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399572
+X-GitHub-Login: gabdst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/televido/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+`tailscaled-autoconnect.service` fails with extraUpFlags  `--login-server string`
 
-diff --git a/pkgs/by-name/te/televido/package.nix b/pkgs/by-name/te/televido/package.nix
-index 1a3e5ce4658c..1da3458e257a 100644
---- a/pkgs/by-name/te/televido/package.nix
-+++ b/pkgs/by-name/te/televido/package.nix
-@@ -53,6 +53,7 @@ stdenv.mkDerivation rec {
-     gst_all_1.gstreamer
-     gst_all_1.gst-plugins-base
-     gst_all_1.gst-libav
-+    gst_all_1.gst-plugins-bad
-   ];
- 
-   meta = {
+Tested on  24.11 nixos channel
+
+```
+services.tailscale= {
+	enable=true;
+	openFirewall=true;
+	authKeyFile = "/run/secrets/tailscale_key";
+	extraUpFlags= ["--login-server https://example.com"];
+};
+```
+
+`journalctl -xeu tailscaled-autoconnect.service` output:
+```
+Apr 17 21:52:41 nixos systemd[1]: Starting tailscaled-autoconnect.service...
+...
+Apr 17 21:52:41 nixos tailscaled-autoconnect-start[2821]: flag provided but not defined: -login-server https://example.com
+...
+Apr 17 21:52:41 nixos systemd[1]: Failed to start tailscaled-autoconnect.service.
+```
+
+`extraUpFlags` are added at https://github.com/NixOS/nixpkgs/blob/3237a7086f26ee5978feae35d06fb1eae25dd19c/nixos/modules/services/networking/tailscale.nix#L197
+
+Same error is expected with other two words flags such as `--hostname string`, `--exit-node string`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399572

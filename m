@@ -1,15 +1,28 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update matrix for toastal
-Date: Thu, 17 Apr 2025 02:19:41 +0000
-Message-ID: <399282.merged.1744856381@nixpkgs.nixlore.dev>
-In-Reply-To: <399282@nixpkgs.nixlore.dev>
-References: <399282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] starship: refactor, move to by-name, etc
+Date: Thu, 17 Apr 2025 02:23:21 +0000
+Message-ID: <399355.c2811565744@nixpkgs.nixlore.dev>
+In-Reply-To: <399355@nixpkgs.nixlore.dev>
+References: <399355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399282
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399355#issuecomment-2811565744
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 95caf501c98fe2d0044bec1a70a1ade39aff3c2e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 399355`
+
+Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14506542234
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- starship

@@ -1,15 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "Skythrew" <Skythrew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nix-ld: 2.0.3 -> 2.0.4
-Date: Thu, 17 Apr 2025 07:37:25 +0000
-Message-ID: <399334.c2812059087@nixpkgs.nixlore.dev>
-In-Reply-To: <399334@nixpkgs.nixlore.dev>
-References: <399334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.11] heroic: take NIXOS_OZONE_WL into account
+Date: Thu, 17 Apr 2025 07:37:39 +0000
+Message-ID: <399138.rc2048412619@nixpkgs.nixlore.dev>
+In-Reply-To: <399138.rc2047760239@nixpkgs.nixlore.dev>
+References: <399138@nixpkgs.nixlore.dev> <399138.rc2047760239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399334#issuecomment-2812059087
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399138#discussion_r2048412619
+X-GitHub-Login: Skythrew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test nix-ld
+> diff --git a/pkgs/games/heroic/default.nix b/pkgs/games/heroic/default.nix
+> @@ -86,11 +86,10 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -      --replace-fail "Exec=heroic-run" "Exec=heroic"
+> -    mkdir -p "$out/share/applications" "$out/share/icons/hicolor/scalable/apps"
+> -    ln -s "$out/share/heroic/flatpak/com.heroicgameslauncher.hgl.desktop" "$out/share/applications"
+> -    ln -s "$out/share/heroic/src/frontend/assets/heroic-icon.svg" "$out/share/icons/hicolor/scalable/apps/com.heroicgameslauncher.hgl.svg"
+> +    install -D "flatpak/com.heroicgameslauncher.hgl.desktop" "$out/share/applications/com.heroicgameslauncher.hgl.desktop"
+> +    install -D "src/frontend/assets/heroic-icon.svg" "$out/share/icons/hicolor/scalable/apps/com.heroicgameslauncher.hgl.svg"
+> +    substituteInPlace "$out/share/applications/com.heroicgameslauncher.hgl.desktop" \
+> +      --replace-fail "Exec=heroic-run --ozone-platform-hint=auto" "Exec=heroic"
+
+Done :+1: Indeed it's actually more logical to only merge the fix :smile:

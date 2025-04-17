@@ -1,47 +1,49 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ISSUE_TEMPLATES: Remove note about forks from the Update Request form
-Date: Thu, 17 Apr 2025 22:01:49 +0000
-Message-ID: <399606@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ISSUE_TEMPLATES: Remove note about forks from the Update Request form
+Date: Thu, 17 Apr 2025 22:01:50 +0000
+Message-ID: <399606.patch.8405b2bf6219@nixpkgs.nixlore.dev>
+In-Reply-To: <399606@nixpkgs.nixlore.dev>
+References: <399606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399606
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399606/commits/8405b2bf621971b7c9d5f9610c710d5f774462ba
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Package Request form no longer exists, (#391926) so it makes no sense to mention it. We used to direct update requests to forks there, instead, users can now mention forks in the Additional Context section added in this commit.
+The Package Request form no longer exists, so it makes no sense to mention it. We used to direct update requests to forks there, instead, users can now mention forks in the Additional Context section added in this commit.
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ .github/ISSUE_TEMPLATE/05_update_request.yml | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399606
-base-commit: 027936ea189e8178f4c0ff869354eff864c5717d
+diff --git a/.github/ISSUE_TEMPLATE/05_update_request.yml b/.github/ISSUE_TEMPLATE/05_update_request.yml
+index 4b29a2af0126..91944dbd9cf5 100644
+--- a/.github/ISSUE_TEMPLATE/05_update_request.yml
++++ b/.github/ISSUE_TEMPLATE/05_update_request.yml
+@@ -22,9 +22,6 @@ body:
+         > For instance, if you were filing a request against the out of date `hello` package, where the current version in Nixpkgs is 1.0.0, but the latest version upstream is 1.0.1, your title would be as follows:
+         > `Update Request: hello 1.0.0 → 1.0.1`
+ 
+-        > [!NOTE]
+-        > If you are filing an update request to change a package's source to a fork, please file a new package request instead. Even if the original upstream is outdated, the fork should be considered a new package.
+-
+         ---
+   - type: "dropdown"
+     id: "version"
+@@ -74,6 +71,13 @@ body:
+       description: "If applicable, please link the upstream changelog for the latest version."
+     validations:
+       required: false
++  - type: "textarea"
++    id: "additional-context"
++    attributes:
++      label: "Additional context"
++      description: "Add any other context about the update here."
++    validations:
++      required: false
+   - type: "textarea"
+     id: "maintainers"
+     attributes:

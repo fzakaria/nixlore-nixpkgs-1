@@ -1,19 +1,17 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: fetchCargoVendor: creates separate vendor directory per hostPlatform
-Date: Thu, 17 Apr 2025 20:05:00 +0000
-Message-ID: <399518.c2813904444@nixpkgs.nixlore.dev>
-In-Reply-To: <399518@nixpkgs.nixlore.dev>
-References: <399518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pluto: 5.21.3 -> 5.21.4
+Date: Thu, 17 Apr 2025 20:07:53 +0000
+Message-ID: <399367.r2776790191@nixpkgs.nixlore.dev>
+In-Reply-To: <399367@nixpkgs.nixlore.dev>
+References: <399367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399518#issuecomment-2813904444
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399367#pullrequestreview-2776790191
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps, but still: I don't know if we're supposed to use `pkgsBuildBuild.cargo`.
+Approved.
 
-It might work but it would still just be a band-aid fix.
-
-The best thing would be if we asked the actual rust maintainers.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

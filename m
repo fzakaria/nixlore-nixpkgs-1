@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] versatiles: 0.15.4 -> 0.15.5
-Date: Thu, 17 Apr 2025 08:36:47 +0000
-Message-ID: <399265.c2812187028@nixpkgs.nixlore.dev>
-In-Reply-To: <399265@nixpkgs.nixlore.dev>
-References: <399265@nixpkgs.nixlore.dev>
+Subject: Re: Let the CI check for proper file permissions (specifically the execute bit)
+Date: Thu, 17 Apr 2025 08:39:37 +0000
+Message-ID: <399344.c2812193416@nixpkgs.nixlore.dev>
+In-Reply-To: <399344@nixpkgs.nixlore.dev>
+References: <399344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399265#issuecomment-2812187028
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399344#issuecomment-2812193416
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+I don't think CI currently checks. Ideally it would be added to one of the existing CI runs, maybe the EditorConfig workflow?

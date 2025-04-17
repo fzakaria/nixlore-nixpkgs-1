@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: 1.8.1 -> 1.8.3
-Date: Thu, 17 Apr 2025 18:59:29 +0000
-Message-ID: <396992.c2813788454@nixpkgs.nixlore.dev>
-In-Reply-To: <396992@nixpkgs.nixlore.dev>
-References: <396992@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_ocamlPackages.qcheck:_0.24_=E2=86=92_0.25?=
+Date: Thu, 17 Apr 2025 19:04:49 +0000
+Message-ID: <397022.merged.1744916689@nixpkgs.nixlore.dev>
+In-Reply-To: <397022@nixpkgs.nixlore.dev>
+References: <397022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396992#issuecomment-2813788454
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397022
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, I will retry this after they complete. Darwin checks can be ignored.
+Merged into master as 064ca4757418b16061a4e4c1c3eee75296f6ad35.

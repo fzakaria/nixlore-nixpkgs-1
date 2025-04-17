@@ -1,78 +1,49 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flac: don't depend on pandoc for riscv64
-Date: Thu, 17 Apr 2025 11:39:40 +0000
-Message-ID: <399447.patch.4624b24efb1c@nixpkgs.nixlore.dev>
-In-Reply-To: <399447@nixpkgs.nixlore.dev>
-References: <399447@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] markets: drop
+Date: Thu, 17 Apr 2025 11:43:57 +0000
+Message-ID: <399448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399447/commits/4624b24efb1c82740818662472bcfefc3b1f4208
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399448
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flac/package.nix | 30 +++++++++++++++++++-----------
- 1 file changed, 19 insertions(+), 11 deletions(-)
+Upstream was archived, and the release we had in nixpkgs is outdated. It also uses various outdated libraries i'd rather have gone from nixpkgs.
 
-diff --git a/pkgs/by-name/fl/flac/package.nix b/pkgs/by-name/fl/flac/package.nix
-index 7c5bd5c6fc44..972dfe2f97c5 100644
---- a/pkgs/by-name/fl/flac/package.nix
-+++ b/pkgs/by-name/fl/flac/package.nix
-@@ -10,8 +10,8 @@
-   pkg-config,
-   stdenv,
-   versionCheckHook,
-+  enableManpages ? !stdenv.buildPlatform.isRiscV64 && !stdenv.buildPlatform.isLoongArch64,
- }:
--
- stdenv.mkDerivation (finalAttrs: {
-   pname = "flac";
-   version = "1.5.0";
-@@ -27,13 +27,18 @@ stdenv.mkDerivation (finalAttrs: {
-     cmake
-     doxygen
-     graphviz
--    pandoc
-     pkg-config
--  ];
-+  ] ++ lib.optional enableManpages pandoc;
- 
-   buildInputs = [ libogg ];
- 
--  cmakeFlags = lib.optionals (!stdenv.hostPlatform.isStatic) [ "-DBUILD_SHARED_LIBS=ON" ];
-+  cmakeFlags =
-+    lib.optionals (!stdenv.hostPlatform.isStatic) [
-+      "-DBUILD_SHARED_LIBS=ON"
-+    ]
-+    ++ lib.optionals (!enableManpages) [
-+      "-DINSTALL_MANPAGES=OFF"
-+    ];
- 
-   CFLAGS = [
-     "-O3"
-@@ -44,13 +49,16 @@ stdenv.mkDerivation (finalAttrs: {
-   patches = [ ./package.patch ];
-   doCheck = true;
- 
--  outputs = [
--    "bin"
--    "dev"
--    "doc"
--    "man"
--    "out"
--  ];
-+  outputs =
-+    [
-+      "bin"
-+      "dev"
-+      "doc"
-+      "out"
-+    ]
-+    ++ lib.optionals enableManpages [
-+      "man"
-+    ];
- 
-   nativeInstallCheckInputs = [ versionCheckHook ];
-   doInstallCheck = true;
+https://github.com/tomasz-oponowicz/markets/tags
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399448
+base-commit: 5a16fab0b2616379358872776d4346159fe51010

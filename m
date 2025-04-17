@@ -1,26 +1,15 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ed-odyssey-materials-helper: init at 2.156
-Date: Thu, 17 Apr 2025 20:49:52 +0000
-Message-ID: <389035.c2813994871@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 20:51:07 +0000
+Message-ID: <389035.merged.1744923067@nixpkgs.nixlore.dev>
 In-Reply-To: <389035@nixpkgs.nixlore.dev>
 References: <389035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389035#issuecomment-2813994871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389035
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 389035`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ed-odyssey-materials-helper
+Merged into master as 5fcf18572bf41436f14afdb1a4815833e89baf3a.

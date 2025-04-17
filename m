@@ -1,45 +1,154 @@
-From: "felixsinger" <felixsinger@users.noreply.github.com>
+From: "Felix Singer" <felixsinger@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kexec-tools: passthru kexec tests and migrate to runTest
-Date: Thu, 17 Apr 2025 18:23:38 +0000
-Message-ID: <399539@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixosTests.kexec: migrate to runTest
+Date: Thu, 17 Apr 2025 18:23:39 +0000
+Message-ID: <399539.patch.56a14faedb27@nixpkgs.nixlore.dev>
+In-Reply-To: <399539@nixpkgs.nixlore.dev>
+References: <399539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399539/commits/56a14faedb27bc45d2efda0ed939e6ab944f45af
 X-GitHub-Login: felixsinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Felix Singer <felixsinger@posteo.net>
 ---
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/kexec.nix     | 110 +++++++++++++++++++-------------------
+ 2 files changed, 55 insertions(+), 57 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399539
-base-commit: c8998682da0b3fd2fa22cffdfa50f1f8bc75d5bd
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 8c38bdb081f5..ba0d016396a5 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -697,7 +697,7 @@ in
+   kernel-latest-ath-user-regd = handleTest ./kernel-latest-ath-user-regd.nix { };
+   kernel-rust = handleTest ./kernel-rust.nix { };
+   keter = handleTest ./keter.nix { };
+-  kexec = handleTest ./kexec.nix { };
++  kexec = runTest ./kexec.nix;
+   keycloak = discoverTests (import ./keycloak.nix);
+   keyd = handleTest ./keyd.nix { };
+   keymap = handleTest ./keymap.nix { };
+diff --git a/nixos/tests/kexec.nix b/nixos/tests/kexec.nix
+index 06bd65405f6f..e06d39a8d826 100644
+--- a/nixos/tests/kexec.nix
++++ b/nixos/tests/kexec.nix
+@@ -1,62 +1,60 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
+-  {
+-    name = "kexec";
+-    meta = with lib.maintainers; {
+-      maintainers = [
+-        flokli
+-        lassulus
+-      ];
+-    };
++{ pkgs, lib, ... }:
++{
++  name = "kexec";
++  meta = with lib.maintainers; {
++    maintainers = [
++      flokli
++      lassulus
++    ];
++  };
+ 
+-    nodes = {
+-      node1 =
+-        { ... }:
+-        {
+-          virtualisation.vlans = [ ];
+-          virtualisation.memorySize = 4 * 1024;
+-        };
++  nodes = {
++    node1 =
++      { ... }:
++      {
++        virtualisation.vlans = [ ];
++        virtualisation.memorySize = 4 * 1024;
++      };
+ 
+-      node2 =
+-        { modulesPath, ... }:
+-        {
+-          virtualisation.vlans = [ ];
+-          environment.systemPackages = [ pkgs.hello ];
+-          imports = [
+-            "${modulesPath}/installer/netboot/netboot-minimal.nix"
+-            "${modulesPath}/testing/test-instrumentation.nix"
+-            "${modulesPath}/profiles/qemu-guest.nix"
+-          ];
+-        };
+-    };
++    node2 =
++      { modulesPath, ... }:
++      {
++        virtualisation.vlans = [ ];
++        environment.systemPackages = [ pkgs.hello ];
++        imports = [
++          "${modulesPath}/installer/netboot/netboot-minimal.nix"
++          "${modulesPath}/testing/test-instrumentation.nix"
++          "${modulesPath}/profiles/qemu-guest.nix"
++        ];
++      };
++  };
+ 
+-    testScript =
+-      { nodes, ... }:
+-      ''
+-        # Test whether reboot via kexec works.
+-        node1.wait_for_unit("multi-user.target")
+-        node1.succeed('kexec --load /run/current-system/kernel --initrd /run/current-system/initrd --command-line "$(</proc/cmdline)"')
+-        node1.execute("systemctl kexec >&2 &", check_return=False)
+-        node1.connected = False
+-        node1.connect()
+-        node1.wait_for_unit("multi-user.target")
++  testScript =
++    { nodes, ... }:
++    ''
++      # Test whether reboot via kexec works.
++      node1.wait_for_unit("multi-user.target")
++      node1.succeed('kexec --load /run/current-system/kernel --initrd /run/current-system/initrd --command-line "$(</proc/cmdline)"')
++      node1.execute("systemctl kexec >&2 &", check_return=False)
++      node1.connected = False
++      node1.connect()
++      node1.wait_for_unit("multi-user.target")
+ 
+-        # Check if the machine with netboot-minimal.nix profile boots up
+-        node2.wait_for_unit("multi-user.target")
+-        node2.shutdown()
++      # Check if the machine with netboot-minimal.nix profile boots up
++      node2.wait_for_unit("multi-user.target")
++      node2.shutdown()
+ 
+-        # Kexec node1 to the toplevel of node2 via the kexec-boot script
+-        node1.succeed('touch /run/foo')
+-        node1.fail('hello')
+-        node1.execute('${nodes.node2.system.build.kexecTree}/kexec-boot', check_output=False)
+-        node1.connected = False
+-        node1.connect()
+-        node1.wait_for_unit("multi-user.target")
+-        node1.succeed('! test -e /run/foo')
+-        node1.succeed('hello')
+-        node1.succeed('[ "$(hostname)" = "node2" ]')
++      # Kexec node1 to the toplevel of node2 via the kexec-boot script
++      node1.succeed('touch /run/foo')
++      node1.fail('hello')
++      node1.execute('${nodes.node2.system.build.kexecTree}/kexec-boot', check_output=False)
++      node1.connected = False
++      node1.connect()
++      node1.wait_for_unit("multi-user.target")
++      node1.succeed('! test -e /run/foo')
++      node1.succeed('hello')
++      node1.succeed('[ "$(hostname)" = "node2" ]')
+ 
+-        node1.shutdown()
+-      '';
+-  }
+-)
++      node1.shutdown()
++    '';
++}

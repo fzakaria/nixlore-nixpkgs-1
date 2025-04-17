@@ -1,30 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ergogen: init at 4.1.0
-Date: Thu, 17 Apr 2025 20:58:29 +0000
-Message-ID: <393730.rc2049638947@nixpkgs.nixlore.dev>
-In-Reply-To: <393730.patch.4f5e15251434@nixpkgs.nixlore.dev>
-References: <393730@nixpkgs.nixlore.dev> <393730.patch.4f5e15251434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nixos/chromium: simple option to install chromium system-wide
+Date: Thu, 17 Apr 2025 22:12:55 +0000
+Message-ID: <394028.c2814116685@nixpkgs.nixlore.dev>
+In-Reply-To: <394028@nixpkgs.nixlore.dev>
+References: <394028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393730#discussion_r2049638947
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394028#issuecomment-2814116685
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/er/ergogen/package.nix b/pkgs/by-name/er/ergogen/package.nix
-> @@ -0,0 +1,41 @@
-> [...]
-> +
-> +  makeCacheWritable = true;
-> +  dontNpmBuild = true;
-> +  npmPackFlags = [ "--ignore-scripts" ];
-> +  NODE_OPTIONS = "--openssl-legacy-provider";
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheck = [ versionCheckHook ];
-
-#399584
-```suggestion
-  nativeInstallCheckInputs = [ versionCheckHook ];
-```
+@networkException nothing will break if `mkRenamedOptionModuleWith` is used, which is why I requested the change.

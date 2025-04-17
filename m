@@ -1,30 +1,20 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "vacy" <vacy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitget: init at 0.0.2
-Date: Thu, 17 Apr 2025 20:56:36 +0000
-Message-ID: <398168.rc2049637107@nixpkgs.nixlore.dev>
-In-Reply-To: <398168.patch.65405354df65@nixpkgs.nixlore.dev>
-References: <398168@nixpkgs.nixlore.dev> <398168.patch.65405354df65@nixpkgs.nixlore.dev>
+Subject: Re: nixos/systemd-automounts: might cause orphaned mount units -> inhibiting switch generations
+Date: Thu, 17 Apr 2025 22:14:02 +0000
+Message-ID: <398523.c2814118087@nixpkgs.nixlore.dev>
+In-Reply-To: <398523@nixpkgs.nixlore.dev>
+References: <398523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398168#discussion_r2049637107
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398523#issuecomment-2814118087
+X-GitHub-Login: vacy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ki/kitget/package.nix b/pkgs/by-name/ki/kitget/package.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  doCheck = false;
-> +  cargoHash = "sha256-RT2sl5p3d4FixtkpuUDLeMmFLN7kceoR3GCD5DW91mY=";
-> +
-> +  nativeBuildInputs = [ pkg-config ];
-> +  buildInputs = [ openssl ];
-> +
-> +  doInstallCheck = true;
-> +  nativeInstallCheck = [ versionCheckHook ];
+I have the same problem on another host, but with btrfs now:
+`restarting sysinit-reactivation.target
+Error: Failed to open unit file /nix/store/5i71hms3sayvqq9jkx4xm3xpc5sis6ix-nixos-system-nax-desktop-24.11.20250412.26d499f/etc/systemd/system/disks-0ssd-snapraid.mount
 
-#399584
-```suggestion
-  nativeInstallCheckInputs = [ versionCheckHook ];
-```
+Caused by:
+    No such file or directory (os error 2)`

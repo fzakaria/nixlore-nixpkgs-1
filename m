@@ -1,15 +1,27 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] {tor,mullvad}-browser: 14.0.9 -> 14.5
-Date: Thu, 17 Apr 2025 16:04:26 +0000
-Message-ID: <399417.merged.1744905866@nixpkgs.nixlore.dev>
-In-Reply-To: <399417@nixpkgs.nixlore.dev>
-References: <399417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geocode-glib: drop, geocode-glib_2: refactor
+Date: Thu, 17 Apr 2025 16:05:38 +0000
+Message-ID: <399091.rc2049261969@nixpkgs.nixlore.dev>
+In-Reply-To: <399091.rc2049206076@nixpkgs.nixlore.dev>
+References: <399091@nixpkgs.nixlore.dev> <399091.rc2049206076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399417
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399091#discussion_r2049261969
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 51459ecc2ea8d113bde97fc5003156dbc0f9cef9.
+> diff --git a/pkgs/by-name/ge/geocode-glib_2/package.nix b/pkgs/by-name/ge/geocode-glib_2/package.nix
+> @@ -53,28 +53,30 @@ stdenv.mkDerivation rec {
+> [...]
+> +    "-Dsoup2=false"
+>      "-Dinstalled_test_prefix=${placeholder "installedTests"}"
+>    ];
+>  
+>    passthru = {
+>      updateScript = gnome.updateScript {
+> -      packageName = pname;
+> +      packageName = finalAttrs.pname;
+
+checking recent changes it seems the pname things are indeed being replaced, though i don't actually understand why.

@@ -1,15 +1,17 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-vet: 0.8.0 -> 0.10.1
-Date: Thu, 17 Apr 2025 16:34:24 +0000
-Message-ID: <399274.merged.1744907664@nixpkgs.nixlore.dev>
-In-Reply-To: <399274@nixpkgs.nixlore.dev>
-References: <399274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] oterm: 0.9.3 -> 0.11.1
+Date: Thu, 17 Apr 2025 16:38:06 +0000
+Message-ID: <399491.r2776358938@nixpkgs.nixlore.dev>
+In-Reply-To: <399491@nixpkgs.nixlore.dev>
+References: <399491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399274
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399491#pullrequestreview-2776358938
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aceee00a17f4e2b7d81af534f040632caa7c3e68.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

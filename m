@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gensio: 2.8.12 -> 2.8.14
-Date: Thu, 17 Apr 2025 18:16:16 +0000
-Message-ID: <397635.merged.1744913776@nixpkgs.nixlore.dev>
-In-Reply-To: <397635@nixpkgs.nixlore.dev>
-References: <397635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: 1.0.61 -> 1.0.62
+Date: Thu, 17 Apr 2025 19:47:25 +0000
+Message-ID: <397718.c2813872176@nixpkgs.nixlore.dev>
+In-Reply-To: <397718@nixpkgs.nixlore.dev>
+References: <397718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397635
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397718#issuecomment-2813872176
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c8998682da0b3fd2fa22cffdfa50f1f8bc75d5bd.
+Superseded by https://github.com/NixOS/nixpkgs/pull/399453

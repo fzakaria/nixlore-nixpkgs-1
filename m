@@ -1,67 +1,50 @@
-From: "Shelvacu" <git@shelvacu.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sm64coopdx: 1.2.1 -> 1.3.0
-Date: Thu, 17 Apr 2025 08:28:51 +0000
-Message-ID: <399415.patch.cf10b7d08942@nixpkgs.nixlore.dev>
-In-Reply-To: <399415@nixpkgs.nixlore.dev>
-References: <399415@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grisbi: 2.0.5 -> 3.0.4, refactor
+Date: Thu, 17 Apr 2025 08:32:32 +0000
+Message-ID: <399416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399415/commits/cf10b7d08942a3a80d1e13e96e1a56469ffcffd1
-X-GitHub-Login: shelvacu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399416
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No breaking changes
+grisbi moved development from sourceforge to github.
+The repo is now found at https://github.com/grisbi/grisbi.
 
-https://github.com/coop-deluxe/sm64coopdx/releases/tag/v1.3
+Part of https://github.com/NixOS/nixpkgs/issues/360897, the old grisbi unnecessarily depended on libsoup_2_4.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/sm/sm64coopdx/package.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sm/sm64coopdx/package.nix b/pkgs/by-name/sm/sm64coopdx/package.nix
-index 4727d240eed7..cc5a4cafa36a 100644
---- a/pkgs/by-name/sm/sm64coopdx/package.nix
-+++ b/pkgs/by-name/sm/sm64coopdx/package.nix
-@@ -10,6 +10,7 @@
-   SDL2,
-   stdenv,
-   zlib,
-+  libGL,
- 
-   sm64baserom,
-   enableCoopNet ? true,
-@@ -36,13 +37,13 @@ in
- # note: there is a generic builder in pkgs/games/sm64ex/generic.nix that is meant to help build sm64ex and its forks; however sm64coopdx has departed significantly enough in its build that it doesn't make sense to use that other than the baseRom derivation
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sm64coopdx";
--  version = "1.2.1";
-+  version = "1.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "coop-deluxe";
-     repo = "sm64coopdx";
--    rev = "v${finalAttrs.version}";
--    hash = "sha256-QWxhu7wGIjOIJyqjqakUzhhF+WxQslZdX3aEWYdDZbw=";
-+    rev = "v1.3"; # it seems coopdx has taken on some stylistic versioning...
-+    hash = "sha256-ssbvNnBBxahzJRIX5Vhze+Nfh3ADoy+NrUIF2RZHye8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
-@@ -54,6 +55,7 @@ stdenv.mkDerivation (finalAttrs: {
-     python3
-     SDL2
-     zlib
-+    libGL
-   ];
- 
-   enableParallelBuilding = true;
-@@ -114,7 +116,7 @@ stdenv.mkDerivation (finalAttrs: {
-     maintainers = [ lib.maintainers.shelvacu ];
-     mainProgram = "sm64coopdx";
-     homepage = "https://sm64coopdx.com/";
--    changelog = "https://github.com/coop-deluxe/sm64coopdx/releases/tag/v${finalAttrs.version}";
-+    changelog = "https://github.com/coop-deluxe/sm64coopdx/releases/tag/v1.3";
-     sourceProvenance = with lib.sourceTypes; [
-       fromSource
-       # The lua engine, discord sdk, and coopnet library are vendored pre-built. See https://github.com/coop-deluxe/sm64coopdx/tree/v1.0.3/lib
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399416
+base-commit: d97535d5722b517fc20949d5949ebfe5b142fcbb

@@ -1,70 +1,63 @@
 From: "Joschua Kesper" <jokesper@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] lib.modules: Fix conditional imports if `mkIf` is at top-level.
-Date: Thu, 17 Apr 2025 17:30:57 +0000
-Message-ID: <399527.patch.658b5ca6d099@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] lib.modules: Allow `imports = mkIf [ ... ]`
+Date: Thu, 17 Apr 2025 17:30:58 +0000
+Message-ID: <399527.patch.bacdf6c72122@nixpkgs.nixlore.dev>
 In-Reply-To: <399527@nixpkgs.nixlore.dev>
 References: <399527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399527/commits/658b5ca6d099bcf0b000902e893d10c415dea81f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399527/commits/bacdf6c7212251f44b6a0039502593030a2eea39
 X-GitHub-Login: jokesper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Technically conditional imports are already implemented,
-since you could write modules inline into `imports`.
-
-I.e. code like:
-
-  {
-    imports = [
-      (lib.mkIf some-condition some-module-config)
-    ];
-  }
-
-was already allowed. Just not paths instead of `some-module-config`.
-
-Furthermore the new implementation also allows
-any other option and just includes them unconditionally.
-In practice this means that meta information, option definitions and
-disabledModules are always included.
-It could be argued that this is unintuitiv, but the extra
-cost of implementing this "correctly" (including nested `mkIf`s)
-and the problem of effectivly turning of those features
-in submodules as well is an even bigger negative,
-so this is the solution I went with.
-
-Additionally, since we don't force the config values
-into a `config`, having a `lib.mkIf ... { config = ...; }`
-also works just fine.
+This is needed (apart from completeness) if modules, which are
+conditionally included, include other modules.
 ---
- lib/modules.nix | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ lib/modules.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
 diff --git a/lib/modules.nix b/lib/modules.nix
-index 7134e4b9ebdf..19d260f2337d 100644
+index 19d260f2337d..39c655798502 100644
 --- a/lib/modules.nix
 +++ b/lib/modules.nix
-@@ -381,7 +381,20 @@ let
-           if m._type or "module" == "module" then
-             unifyModuleSyntax fallbackFile fallbackKey m
-           else if m._type == "if" || m._type == "override" then
--            loadModule args fallbackFile fallbackKey { config = m; }
-+            let
-+              inner = loadModule args fallbackFile fallbackKey m.content;
-+            in
-+            inner
-+            // {
-+              # We only push down into `imports` and `config`.
-+              # It doesn't make any sense for the others.
-+              imports = m // {
-+                content = inner.imports;
-+              };
-+              config = m // {
-+                content = inner.config;
-+              };
-+            }
-           else
-             throw (
-               messages.not_a_module {
+@@ -474,7 +474,8 @@ let
+             n: x:
+             let
+               module = checkModule (loadModule args parentFile "${parentKey}:anon-${toString n}" x);
+-              collectedImports = collectStructuredModules module._file module.key module.imports args;
++              imports = concatLists (pushDownProperties module.imports);
++              collectedImports = collectStructuredModules module._file module.key imports args;
+             in
+             {
+               key = module.key;
+@@ -1162,6 +1163,16 @@ let
+     optionalValue = if isDefined then { value = mergedValue; } else { };
+   };
+ 
++  # map elements of list or attribute set
++  mapAny =
++    f: x:
++    if isAttrs x then
++      mapAttrs (n: f) x
++    else if isList x then
++      map f x
++    else
++      throw "Cannot map over ${x} using `mapAny`.";
++
+   /**
+     Given a config set, expand mkMerge properties, and push down the
+     other properties into the children.  The result is a list of
+@@ -1189,9 +1200,9 @@ let
+     if cfg._type or "" == "merge" then
+       concatMap pushDownProperties cfg.contents
+     else if cfg._type or "" == "if" then
+-      map (mapAttrs (n: v: mkIf cfg.condition v)) (pushDownProperties cfg.content)
++      map (mapAny (v: mkIf cfg.condition v)) (pushDownProperties cfg.content)
+     else if cfg._type or "" == "override" then
+-      map (mapAttrs (n: v: mkOverride cfg.priority v)) (pushDownProperties cfg.content)
++      map (mapAny (v: mkOverride cfg.priority v)) (pushDownProperties cfg.content)
+     # FIXME: handle mkOrder?
+     else
+       [ cfg ];

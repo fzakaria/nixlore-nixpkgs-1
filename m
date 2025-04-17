@@ -1,19 +1,47 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microfetch: 0.4.6 -> 0.4.7
-Date: Thu, 17 Apr 2025 23:13:33 +0000
-Message-ID: <399605.r2777113611@nixpkgs.nixlore.dev>
-In-Reply-To: <399605@nixpkgs.nixlore.dev>
-References: <399605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rq: cleanup
+Date: Thu, 17 Apr 2025 23:15:05 +0000
+Message-ID: <399615.c2814186203@nixpkgs.nixlore.dev>
+In-Reply-To: <399615@nixpkgs.nixlore.dev>
+References: <399615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399605#pullrequestreview-2777113611
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399615#issuecomment-2814186203
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-@NotAShelf microfetch --version still returns 0.4.6, that's fine though, right?
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Command: `nixpkgs-review pr 399615`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rq
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- rq
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rq
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- rq

@@ -1,10 +1,12 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vengi-tools: fix build on darwin
-Date: Thu, 17 Apr 2025 22:33:21 +0000
-Message-ID: <399609@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vengi-tools: fix build on darwin
+Date: Thu, 17 Apr 2025 22:33:22 +0000
+Message-ID: <399609.patch.3a2b22a99123@nixpkgs.nixlore.dev>
+In-Reply-To: <399609@nixpkgs.nixlore.dev>
+References: <399609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399609
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399609/commits/3a2b22a9912335c15130405ad7c4987be89e32e6
 X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,112 @@ Content-Transfer-Encoding: 8bit
 Also, move *.app bundles under /Applications/ directory.
 
 Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/vengi-tools/default.nix          | 49 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  4 +-
+ 2 files changed, 28 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399609
-base-commit: b4b9c47c101749edc19efa95f28276f2fecd2bda
+diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
+index 4457c9b88c79..a9f318fb8740 100644
+--- a/pkgs/applications/graphics/vengi-tools/default.nix
++++ b/pkgs/applications/graphics/vengi-tools/default.nix
+@@ -27,9 +27,6 @@
+   SDL2,
+   SDL2_mixer,
+   wayland-protocols,
+-  Carbon,
+-  CoreServices,
+-  OpenCL,
+ 
+   callPackage,
+   nixosTests,
+@@ -46,6 +43,15 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-8rGnW+VtqNJYqUqQDp0yOVIQd7w+cq7PIpqqIQPhkbE=";
+   };
+ 
++  prePatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    # Disable code signing on macOS
++    substituteInPlace cmake/macros.cmake --replace-fail "codesign" "true"
++    substituteInPlace cmake/system/apple.cmake --replace-fail "if(APPLE)" "if(false)"
++
++    # calls otool -L on /usr/lib/libSystem.B.dylib and fails because it doesn't exist
++    substituteInPlace cmake/applebundle.cmake --replace-fail 'fixup_bundle("''${TARGET_BUNDLE_DIR}" "" "")' ""
++  '';
++
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -73,15 +79,8 @@ stdenv.mkDerivation (finalAttrs: {
+       SDL2_mixer
+     ]
+     ++ lib.optional stdenv.hostPlatform.isLinux wayland-protocols
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      Carbon
+-      CoreServices
+-      OpenCL
+-    ]
+     ++ lib.optional (!stdenv.hostPlatform.isDarwin) opencl-headers;
+ 
+-  cmakeFlags = lib.optional stdenv.hostPlatform.isDarwin "-DCORESERVICES_LIB=${CoreServices}";
+-
+   # error: "The plain signature for target_link_libraries has already been used"
+   doCheck = false;
+ 
+@@ -89,17 +88,24 @@ stdenv.mkDerivation (finalAttrs: {
+     gtest
+   ];
+ 
+-  # Set the data directory for each executable. We cannot set it at build time
+-  # with the PKGDATADIR cmake variable because each executable needs a specific
+-  # one.
+-  # This is not needed on darwin, since on that platform data files are saved
+-  # in *.app/Contents/Resources/ too, and are picked up automatically.
+-  postInstall = lib.optionalString (!stdenv.hostPlatform.isDarwin) ''
+-    for prog in $out/bin/*; do
+-      wrapProgram "$prog" \
+-        --set CORE_PATH $out/share/$(basename "$prog")/
+-    done
+-  '';
++  postInstall =
++    if stdenv.hostPlatform.isDarwin then
++      ''
++        mkdir -p $out/Applications
++        mv $out/*.app $out/Applications/
++      ''
++    else
++      # Set the data directory for each executable. We cannot set it at build time
++      # with the PKGDATADIR cmake variable because each executable needs a specific
++      # one.
++      # This is not needed on darwin, since on that platform data files are saved
++      # in *.app/Contents/Resources/ too, and are picked up automatically.
++      ''
++        for prog in $out/bin/*; do
++          wrapProgram "$prog" \
++            --set CORE_PATH $out/share/$(basename "$prog")/
++        done
++      '';
+ 
+   passthru.tests = {
+     voxconvert-roundtrip = callPackage ./test-voxconvert-roundtrip.nix { };
+@@ -124,6 +130,5 @@ stdenv.mkDerivation (finalAttrs: {
+     ];
+     maintainers = with maintainers; [ fgaz ];
+     platforms = platforms.all;
+-    broken = stdenv.hostPlatform.isDarwin;
+   };
+ })
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff9041c61f98..b604db81edb4 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16453,9 +16453,7 @@ with pkgs;
+ 
+   vdirsyncer = with python3Packages; toPythonApplication vdirsyncer;
+ 
+-  vengi-tools = darwin.apple_sdk_11_0.callPackage ../applications/graphics/vengi-tools {
+-    inherit (darwin.apple_sdk_11_0.frameworks) Carbon CoreServices OpenCL;
+-  };
++  vengi-tools = callPackage ../applications/graphics/vengi-tools { };
+ 
+   veusz = libsForQt5.callPackage ../applications/graphics/veusz { };
+ 

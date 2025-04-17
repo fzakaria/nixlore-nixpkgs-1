@@ -1,24 +1,27 @@
-From: "dramforever" <dramforever@users.noreply.github.com>
+From: "Guelakais" <Guelakais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add basic x32 support
-Date: Thu, 17 Apr 2025 06:37:30 +0000
-Message-ID: <398802.rc2048332057@nixpkgs.nixlore.dev>
-In-Reply-To: <398802.rc2048276117@nixpkgs.nixlore.dev>
-References: <398802@nixpkgs.nixlore.dev> <398802.rc2048276117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-ament-build: init at 0.1.9
+Date: Thu, 17 Apr 2025 06:38:00 +0000
+Message-ID: <398799.rc2048332656@nixpkgs.nixlore.dev>
+In-Reply-To: <398799.rc2048076116@nixpkgs.nixlore.dev>
+References: <398799@nixpkgs.nixlore.dev> <398799.rc2048076116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398802#discussion_r2048332057
-X-GitHub-Login: dramforever
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398799#discussion_r2048332656
+X-GitHub-Login: Guelakais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/default.nix b/pkgs/stdenv/generic/default.nix
-> @@ -84,6 +84,9 @@ let
->            ../../build-support/setup-hooks/set-source-date-epoch-to-latest.sh
->            ../../build-support/setup-hooks/strip.sh
->          ]
-> +        ++ lib.optionals hostPlatform.isX32 [
-> +          ../../build-support/setup-hooks/move-libx32.sh
-> +        ]
+> diff --git a/pkgs/by-name/ca/cargo-ament-build/package.nix b/pkgs/by-name/ca/cargo-ament-build/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    description = "Cargo plugin for use with colcon workspaces";
+> +    homepage = "https://github.com/ros2-rust/cargo-ament-build";
+> +    license = with lib.licenses; [ asl20 ];
+> +    maintainers = with lib.maintainers; [ guelakais ];
+> +    platforms = lib.platforms.all;
 
-I would be okay with making this PR into a draft for development for now, if it would make more sense to merge only the "final form" into nixpkgs
+This is simply harassment

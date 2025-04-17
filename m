@@ -1,15 +1,45 @@
-From: "pan93412" <pan93412@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bun: 1.2.8 -> 1.2.10
-Date: Thu, 17 Apr 2025 10:13:27 +0000
-Message-ID: <399411.c2812412876@nixpkgs.nixlore.dev>
-In-Reply-To: <399411@nixpkgs.nixlore.dev>
-References: <399411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.minari: 0.5.2 -> 0.5.3
+Date: Thu, 17 Apr 2025 10:15:18 +0000
+Message-ID: <399425.c2812416733@nixpkgs.nixlore.dev>
+In-Reply-To: <399425@nixpkgs.nixlore.dev>
+References: <399425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399411#issuecomment-2812412876
-X-GitHub-Login: pan93412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399425#issuecomment-2812416733
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-also tested locally on aarch64-darwin, can confirm it is working :)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399425`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- minari (python312Packages.minari)
+- minari.dist (python312Packages.minari.dist)
+- python313Packages.minari
+- python313Packages.minari.dist

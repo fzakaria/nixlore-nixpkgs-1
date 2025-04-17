@@ -1,23 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkLLVMPackages: expose in toplevel
-Date: Thu, 17 Apr 2025 19:49:25 +0000
-Message-ID: <399550.rc2049550008@nixpkgs.nixlore.dev>
-In-Reply-To: <399550.patch.e89e3f344f91@nixpkgs.nixlore.dev>
-References: <399550@nixpkgs.nixlore.dev> <399550.patch.e89e3f344f91@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sentry-native: 0.8.3 -> 0.8.4
+Date: Thu, 17 Apr 2025 19:49:26 +0000
+Message-ID: <399288.r2776753355@nixpkgs.nixlore.dev>
+In-Reply-To: <399288@nixpkgs.nixlore.dev>
+References: <399288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399550#discussion_r2049550008
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399288#pullrequestreview-2776753355
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -6766,6 +6766,8 @@ with pkgs;
->        lldb_20 = llvmPackages_20.lldb;
->        llvm_20 = llvmPackages_20.llvm;
->        bolt_20 = llvmPackages_20.bolt;
-> +
-> +      llvmMkPackages = llvmPackagesSet.mkPackage;
+Approved.
 
-I think it should be called `mkLLVMPackages`
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

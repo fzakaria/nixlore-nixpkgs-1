@@ -1,15 +1,27 @@
-From: "elfenermarcell" <elfenermarcell@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ed-odyssey-materials-helper: init at 2.156
-Date: Thu, 17 Apr 2025 09:07:53 +0000
-Message-ID: <389035.c2812260981@nixpkgs.nixlore.dev>
-In-Reply-To: <389035@nixpkgs.nixlore.dev>
-References: <389035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Thu, 17 Apr 2025 09:36:37 +0000
+Message-ID: <388735.rc2048600178@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.patch.ac3441361a9d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389035#issuecomment-2812260981
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2048600178
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated and made change so that the binary doesn't get wrapped twice.
+> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+> @@ -0,0 +1,75 @@
+> [...]
+> +      withTransformers
+> +      accelerate
+> +      datasets
+> +      huggingface_hub
+> +      pandas
+> +      fire
+> +      tqdm
+> +    ];
+
+Shouldn't this be under the `optional-dependencies` attr ?

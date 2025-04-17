@@ -1,27 +1,31 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] nixos/firewalld: init
-Date: Thu, 17 Apr 2025 01:44:08 +0000
-Message-ID: <398587.rc2048057807@nixpkgs.nixlore.dev>
-In-Reply-To: <398587.rc2044881969@nixpkgs.nixlore.dev>
-References: <398587@nixpkgs.nixlore.dev> <398587.rc2044881969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubectl-rook-ceph: init at 0.9.3
+Date: Thu, 17 Apr 2025 01:53:49 +0000
+Message-ID: <398797.rc2048064179@nixpkgs.nixlore.dev>
+In-Reply-To: <398797.patch.b7e9eb8362d8@nixpkgs.nixlore.dev>
+References: <398797@nixpkgs.nixlore.dev> <398797.patch.b7e9eb8362d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398587#discussion_r2048057807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398797#discussion_r2048064179
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/firewalld/zone.nix b/nixos/modules/services/networking/firewalld/zone.nix
-> @@ -0,0 +1,261 @@
+> diff --git a/pkgs/by-name/ku/kubectl-rook-ceph/package.nix b/pkgs/by-name/ku/kubectl-rook-ceph/package.nix
+> @@ -0,0 +1,52 @@
 > [...]
-> +          default = [ ];
-> +        };
-> +      };
-> +    });
+> +    tag = "v${finalAttrs.version}";
+> +    hash = "sha256-stWuRej3ogGETLzVabMRfakoK358lJbK56/hjBh2k2M=";
 > +  };
 > +
-> +  config = lib.mkIf cfg.enable {
-> +    services.firewalld.zones = {
+> +  vendorHash = "sha256-fB3S946nv1uH9blek6w2EmmYYcdnBcEbmYELfPH9A04=";
+> +
+> +  postInstall = ''
+> +    ln -s $out/bin/cmd $out/bin/kubectl-rook-ceph
 
-I think trusted, block and drop zone can be there by default, but others can left to be defined by users. We can add them to example config, also showing how to create zones on top of nixos-fw-default.
+```suggestion
+    mv $out/bin/cmd $out/bin/kubectl-rook-ceph
+```
+
+If `cmd` is not needed.

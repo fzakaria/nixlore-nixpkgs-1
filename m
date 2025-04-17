@@ -1,12 +1,12 @@
 From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] nextcloud30: 30.0.9 -> 30.0.10
-Date: Thu, 17 Apr 2025 13:19:08 +0000
-Message-ID: <399464.patch.b8d5f9fd62f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nextcloud31: 31.0.3 -> 31.0.4
+Date: Thu, 17 Apr 2025 13:19:09 +0000
+Message-ID: <399464.patch.bfe741b81317@nixpkgs.nixlore.dev>
 In-Reply-To: <399464@nixpkgs.nixlore.dev>
 References: <399464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399464/commits/b8d5f9fd62f8a7c05c37c7f176adcafc20b22bfa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399464/commits/bfe741b81317202bb00549532f2c4018be616bc7
 X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,28 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/servers/nextcloud/default.nix      |  4 ++--
- pkgs/servers/nextcloud/packages/30.json | 26 ++++++++++++-------------
+ pkgs/servers/nextcloud/packages/31.json | 26 ++++++++++++-------------
  2 files changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index a399cd15db15..d39162e9dd36 100644
+index d39162e9dd36..f3ed67b07248 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -60,8 +60,8 @@ in
+@@ -66,8 +66,8 @@ in
    };
  
-   nextcloud30 = generic {
--    version = "30.0.9";
--    hash = "sha256-gkWL1whsCCqHrR8UldkjuJ4jMRCajZXosA5jm70OHxY=";
-+    version = "30.0.10";
-+    hash = "sha256-40ldF8X1yRZFQtk/Y21pasyPOLYL7HDPGtLnnHbZlbo=";
-     packages = nextcloud30Packages;
+   nextcloud31 = generic {
+-    version = "31.0.3";
+-    hash = "sha256-koOuvY/aWtc5zaVvfKuqg1zDv5j3lTbDbczXMJ4rMFo=";
++    version = "31.0.4";
++    hash = "sha256-pHVBVm1casb2Pk9hfifaKVFW2kfaos0i7uNAD9KtElE=";
+     packages = nextcloud31Packages;
    };
  
-diff --git a/pkgs/servers/nextcloud/packages/30.json b/pkgs/servers/nextcloud/packages/30.json
-index 98b5701a119c..f9af7efcd5a3 100644
---- a/pkgs/servers/nextcloud/packages/30.json
-+++ b/pkgs/servers/nextcloud/packages/30.json
+diff --git a/pkgs/servers/nextcloud/packages/31.json b/pkgs/servers/nextcloud/packages/31.json
+index f006317c2fb7..de6056cfc19a 100644
+--- a/pkgs/servers/nextcloud/packages/31.json
++++ b/pkgs/servers/nextcloud/packages/31.json
 @@ -40,9 +40,9 @@
      ]
    },
@@ -62,7 +62,7 @@ index 98b5701a119c..f9af7efcd5a3 100644
      "description": "**💌 A mail app for Nextcloud**\n\n- **🚀 Integration with other Nextcloud apps!** Currently Contacts, Calendar & Files – more to come.\n- **📥 Multiple mail accounts!** Personal and company account? No problem, and a nice unified inbox. Connect any IMAP account.\n- **🔒 Send & receive encrypted mails!** Using the great [Mailvelope](https://mailvelope.com) browser extension.\n- **🙈 We’re not reinventing the wheel!** Based on the great [Horde](https://horde.org) libraries.\n- **📬 Want to host your own mail server?** We do not have to reimplement this as you could set up [Mail-in-a-Box](https://mailinabox.email)!\n\n## Ethical AI Rating\n\n### Priority Inbox\n\nPositive:\n* The software for training and inferencing of this model is open source.\n* The model is created and trained on-premises based on the user's own data.\n* The training data is accessible to the user, making it possible to check or correct for bias or optimise the performance and CO2 usage.\n\n### Thread Summaries (opt-in)\n\n**Rating:** 🟢/🟡/🟠/🔴\n\nThe rating depends on the installed text processing backend. See [the rating overview](https://docs.nextcloud.com/server/latest/admin_manual/ai/index.html) for details.\n\nLearn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).",
      "homepage": "https://github.com/nextcloud/mail#readme",
      "licenses": [
-@@ -240,10 +240,10 @@
+@@ -230,10 +230,10 @@
      ]
    },
    "notes": {
@@ -77,7 +77,7 @@ index 98b5701a119c..f9af7efcd5a3 100644
      "homepage": "https://github.com/nextcloud/notes",
      "licenses": [
        "agpl"
-@@ -340,9 +340,9 @@
+@@ -330,9 +330,9 @@
      ]
    },
    "sociallogin": {

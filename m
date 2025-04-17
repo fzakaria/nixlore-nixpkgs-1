@@ -1,86 +1,129 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python3Packages.sdflit: init at 0.2.6
-Date: Thu, 17 Apr 2025 08:19:54 +0000
-Message-ID: <399413.patch.71e5dc4dd96b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python3Packages.imagecodecs: init at 2025.3.30
+Date: Thu, 17 Apr 2025 08:19:55 +0000
+Message-ID: <399413.patch.c1d3a123a444@nixpkgs.nixlore.dev>
 In-Reply-To: <399413@nixpkgs.nixlore.dev>
 References: <399413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399413/commits/71e5dc4dd96b187579761063bece54d07d9c6411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399413/commits/c1d3a123a4440b2e365eea94aa01c6acfdd88953
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sdflit/default.nix         | 47 +++++++++++++++++++
+ .../python-modules/imagecodecs/default.nix    | 90 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/development/python-modules/sdflit/default.nix
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/python-modules/imagecodecs/default.nix
 
-diff --git a/pkgs/development/python-modules/sdflit/default.nix b/pkgs/development/python-modules/sdflit/default.nix
+diff --git a/pkgs/development/python-modules/imagecodecs/default.nix b/pkgs/development/python-modules/imagecodecs/default.nix
 new file mode 100644
-index 000000000000..fbb48e9bb131
+index 000000000000..30dfe4dc7de7
 --- /dev/null
-+++ b/pkgs/development/python-modules/sdflit/default.nix
-@@ -0,0 +1,47 @@
++++ b/pkgs/development/python-modules/imagecodecs/default.nix
+@@ -0,0 +1,90 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildPythonPackage,
-+  cargo,
-+  rustPlatform,
-+  rustc,
++  fetchFromGitHub,
++  cython,
++  numpy,
++  setuptools,
++  pkgs,
++  jxrlib,
++  lcms2,
++  lerc,
++  libdeflate,
++  libpng,
++  libtiff,
++  libwebp,
++  openjpeg,
++  xz,
++  zlib,
++  zstd,
++  pytest,
 +}:
 +
 +let
-+  version = "0.2.6";
-+
-+  src = fetchFromGitHub {
-+    owner = "yzx9";
-+    repo = "sdflit";
-+    tag = "v${version}";
-+    hash = "sha256-Ze3J5Dp+TskhIiGP6kMK3AIHLnhVBuEaKJokccIr+SM=";
-+  };
++  version = "2025.3.30";
 +in
 +buildPythonPackage {
-+  pname = "sdflit";
-+  inherit version src;
++  pname = "imagecodecs";
++  inherit version;
 +  pyproject = true;
 +
-+  cargoDeps = rustPlatform.fetchCargoVendor {
-+    inherit src;
-+    hash = "sha256-CrMe5DuO9sQZZ50Hy+av4nF4gbOe296zSWJfJ8th7zs=";
++  src = fetchFromGitHub {
++    owner = "cgohlke";
++    repo = "imagecodecs";
++    tag = "v${version}";
++    hash = "sha256-KtrQNABQOr3mNiWOfaZBcFceSCixPGV8Hte2uPKn1+k=";
 +  };
 +
 +  build-system = [
-+    cargo
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
-+    rustc
++    cython
++    numpy
++    setuptools
++  ];
++
++  nativeBuildInputs = [
++    pkgs.lz4.dev # lz4 was hidden by python3Packages.lz4
++    lcms2.dev
++    openjpeg.dev
++  ];
++
++  buildInputs = [
++    pkgs.lz4
++    jxrlib
++    lcms2
++    lerc
++    libdeflate
++    libpng
++    libtiff
++    libwebp
++    openjpeg
++    xz # liblzma
++    zlib
++    zstd
++  ];
++
++  dependencies = [
++    numpy
++  ];
++
++  prePatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "/usr/include/openjpeg" "${openjpeg.dev}/include/openjpeg" \
++      --replace-fail "/usr/include/jxrlib" "${jxrlib}/include/jxrlib"
++  '';
++
++  nativeCheckInputs = [
++    pytest
 +  ];
 +
 +  pythonImportsCheck = [
-+    "sdflit"
++    "imagecodecs"
 +  ];
 +
 +  meta = {
-+    description = "Fast and Robust Signed Distance Function Library";
-+    homepage = "https://github.com/yzx9/sdflit";
-+    license = lib.licenses.asl20;
++    description = "Image transformation, compression, and decompression codecs";
++    homepage = "https://github.com/cgohlke/imagecodecs";
++    changelog = "https://github.com/cgohlke/imagecodecs/blob/v${version}/CHANGES.rst";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ yzx9 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 488efa43c9bf..da56c50d4fac 100644
+index da56c50d4fac..f2d7e44aa04f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15469,6 +15469,8 @@ self: super: with self; {
+@@ -6572,6 +6572,8 @@ self: super: with self; {
  
-   sdds = callPackage ../development/python-modules/sdds { };
+   image-go-nord = callPackage ../development/python-modules/image-go-nord { };
  
-+  sdflit = callPackage ../development/python-modules/sdflit { };
++  imagecodecs = callPackage ../development/python-modules/imagecodecs { };
 +
-   sdjson = callPackage ../development/python-modules/sdjson { };
+   imagecodecs-lite = callPackage ../development/python-modules/imagecodecs-lite { };
  
-   sdkmanager = callPackage ../development/python-modules/sdkmanager { };
+   imagecorruptions = callPackage ../development/python-modules/imagecorruptions { };

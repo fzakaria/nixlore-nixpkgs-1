@@ -1,15 +1,26 @@
-From: "brianmay" <brianmay@users.noreply.github.com>
+From: "mikansoro" <mikansoro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Backport_to_Stable:_openbao_none_=E2=86=92_2.2.0?=
-Date: Thu, 17 Apr 2025 21:12:06 +0000
-Message-ID: <399478.c2814031931@nixpkgs.nixlore.dev>
-In-Reply-To: <399478@nixpkgs.nixlore.dev>
-References: <399478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kubectl-slice: init at 1.4.2
+Date: Thu, 17 Apr 2025 21:18:06 +0000
+Message-ID: <399375.c2814042462@nixpkgs.nixlore.dev>
+In-Reply-To: <399375@nixpkgs.nixlore.dev>
+References: <399375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399478#issuecomment-2814031931
-X-GitHub-Login: brianmay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399375#issuecomment-2814042462
+X-GitHub-Login: mikansoro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PR appreciated :-)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399375`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- kubectl-slice

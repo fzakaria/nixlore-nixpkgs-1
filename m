@@ -1,17 +1,15 @@
-From: "illustris" <illustris@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] etcd: 3.5.16 -> 3.5.19
-Date: Wed, 16 Apr 2025 18:37:41 +0000
-Message-ID: <390981.r2773479203@nixpkgs.nixlore.dev>
-In-Reply-To: <390981@nixpkgs.nixlore.dev>
-References: <390981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/test-driver: improve error reporting and assertions
+Date: Thu, 17 Apr 2025 07:44:21 +0000
+Message-ID: <390996.c2812074166@nixpkgs.nixlore.dev>
+In-Reply-To: <390996@nixpkgs.nixlore.dev>
+References: <390996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390981#pullrequestreview-2773479203
-X-GitHub-Login: illustris
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/390996#issuecomment-2812074166
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: illustris <illustris@users.noreply.github.com>
+@tfc would you mind taking another look? Would be kinda interested in having the non-controversial part in 25.05 at least :grin:

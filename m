@@ -1,42 +1,54 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] python312Packages.dm-haiku: adapt to jax 0.6.0 API changes
-Date: Thu, 17 Apr 2025 07:37:49 +0000
-Message-ID: <399406.patch.b4ec483f5b7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] python312Packages.waymax: adapt to jax 0.6.0 new API changes
+Date: Thu, 17 Apr 2025 07:37:50 +0000
+Message-ID: <399406.patch.f696ae5b9a18@nixpkgs.nixlore.dev>
 In-Reply-To: <399406@nixpkgs.nixlore.dev>
 References: <399406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399406/commits/b4ec483f5b7b9730d25b5ce081d99d299ee6a2ac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399406/commits/f696ae5b9a18f0e1d625f34f6b9b408bfc9c1c31
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://docs.jax.dev/en/latest/jax.extend.html
-https://github.com/google-deepmind/dm-haiku/commit/cfe8480d253a93100bf5e2d24c40435a95399c96
+https://github.com/waymo-research/waymax/pull/77
 ---
- pkgs/development/python-modules/dm-haiku/default.nix | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/waymax/default.nix           | 17 ++++++++++++++++-
+ 1 file changed, 16 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/dm-haiku/default.nix b/pkgs/development/python-modules/dm-haiku/default.nix
-index 5ea929f8570e..0a818b0b8f36 100644
---- a/pkgs/development/python-modules/dm-haiku/default.nix
-+++ b/pkgs/development/python-modules/dm-haiku/default.nix
-@@ -58,6 +58,17 @@ let
-       })
-     ];
+diff --git a/pkgs/development/python-modules/waymax/default.nix b/pkgs/development/python-modules/waymax/default.nix
+index 1e499b92f03a..9ece18dacaee 100644
+--- a/pkgs/development/python-modules/waymax/default.nix
++++ b/pkgs/development/python-modules/waymax/default.nix
+@@ -19,7 +19,7 @@
+   tqdm,
+ }:
  
-+    # AttributeError: jax.core.Var was removed in JAX v0.6.0. Use jax.extend.core.Var instead, and
-+    # see https://docs.jax.dev/en/latest/jax.extend.html for details.
-+    # Alrady on master: https://github.com/google-deepmind/dm-haiku/commit/cfe8480d253a93100bf5e2d24c40435a95399c96
-+    # TODO: remove at the next release
-+    postPatch = ''
-+      substituteInPlace haiku/_src/jaxpr_info.py \
-+        --replace-fail "jax.core.JaxprEqn" "jax.extend.core.JaxprEqn" \
-+        --replace-fail "jax.core.Var" "jax.extend.core.Var" \
-+        --replace-fail "jax.core.Jaxpr" "jax.extend.core.Jaxpr"
-+    '';
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "waymax";
+   version = "0-unstable-2025-03-25";
+   pyproject = true;
+@@ -31,6 +31,21 @@ buildPythonPackage rec {
+     hash = "sha256-B1Rp5MATbEelp6G6K2wwV83QpINhOHgvAxb3mBN52Eg=";
+   };
+ 
++  # AttributeError: jax.tree_map was removed in JAX v0.6.0: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
++  # https://github.com/waymo-research/waymax/pull/77
++  postPatch = ''
++    substituteInPlace \
++      waymax/agents/expert.py \
++      waymax/agents/waypoint_following_agent.py \
++      waymax/agents/waypoint_following_agent_test.py \
++      waymax/dynamics/abstract_dynamics_test.py \
++      waymax/dynamics/state_dynamics_test.py \
++      waymax/env/base_environment_test.py \
++      waymax/env/rollout_test.py \
++      waymax/env/wrappers/brax_wrapper_test.py \
++      --replace-fail "jax.tree_map" "jax.tree_util.tree_map"
++  '';
 +
-     build-system = [ setuptools ];
+   build-system = [ setuptools ];
  
-     dependencies = [
+   dependencies = [

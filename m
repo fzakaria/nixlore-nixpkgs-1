@@ -1,29 +1,17 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "sarahec" <sarahec@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oci-cli: 3.54.0 -> 3.54.2
-Date: Thu, 17 Apr 2025 17:43:53 +0000
-Message-ID: <397391.c2813649818@nixpkgs.nixlore.dev>
-In-Reply-To: <397391@nixpkgs.nixlore.dev>
-References: <397391@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] windsurf: 1.6.2 -> 1.6.3
+Date: Thu, 17 Apr 2025 17:48:42 +0000
+Message-ID: <397389.r2776527138@nixpkgs.nixlore.dev>
+In-Reply-To: <397389@nixpkgs.nixlore.dev>
+References: <397389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397391#issuecomment-2813649818
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397389#pullrequestreview-2776527138
+X-GitHub-Login: sarahec
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397391`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- oci-cli
-- oci-cli.dist
-
-Tested basic functionality as well and seems to work
+Reviewed-by: sarahec <sarahec@users.noreply.github.com>

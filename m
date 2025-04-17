@@ -1,22 +1,22 @@
-From: "jficz" <jficz@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: openbao: build with UI
-Date: Thu, 17 Apr 2025 14:06:09 +0000
-Message-ID: <399473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mpi4py: fix tests in darwin sandbox
+Date: Thu, 17 Apr 2025 14:13:18 +0000
+Message-ID: <399454.rc2049058237@nixpkgs.nixlore.dev>
+In-Reply-To: <399454.rc2049024897@nixpkgs.nixlore.dev>
+References: <399454@nixpkgs.nixlore.dev> <399454.rc2049024897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399473
-X-GitHub-Login: jficz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399454#discussion_r2049058237
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OpenBao v2.2.0 comes with webUI but it's not built by default. The [derivation](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/by-name/op/openbao/package.nix) must be updated according to https://openbao.org/docs/contributing/packaging/#ui-release
+> diff --git a/pkgs/development/python-modules/mpi4py/default.nix b/pkgs/development/python-modules/mpi4py/default.nix
+> @@ -49,6 +49,8 @@ buildPythonPackage rec {
+>      "demo/futures/test_futures.py"
+>    ];
+>  
+> +  __darwinAllowLocalNetworking = true;
 
-The question is whether to include it by default or make it an option.
-
-I'll try to come up with a PR soon :tm: but no promises at this point so if anyone wants to have a go, go ahead.
-
-fyi @brianmay
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/399473
+Maybe he simply built it with the sandbox disabled?

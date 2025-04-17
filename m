@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/greetd: move to submodules for multiple VTs
-Date: Thu, 17 Apr 2025 08:06:25 +0000
-Message-ID: <399218.c2812120582@nixpkgs.nixlore.dev>
-In-Reply-To: <399218@nixpkgs.nixlore.dev>
-References: <399218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goxlr-utility: 1.1.4 -> 1.2.2
+Date: Thu, 17 Apr 2025 08:07:18 +0000
+Message-ID: <399309.c2812122386@nixpkgs.nixlore.dev>
+In-Reply-To: <399309@nixpkgs.nixlore.dev>
+References: <399309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399218#issuecomment-2812120582
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399309#issuecomment-2812122386
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please don't assign people to issues. Just mention them.
+@Sporesirius @Zombiefleischer If possible could one of you check that the package works and give an approval :) That likely would move this forward faster

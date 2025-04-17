@@ -1,28 +1,17 @@
-From: "pineapplehunter" <pineapplehunter@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gitlab-ci-local: remove unused dependencies
-Date: Thu, 17 Apr 2025 02:51:04 +0000
-Message-ID: <397276.rc2048102755@nixpkgs.nixlore.dev>
-In-Reply-To: <397276.rc2044413621@nixpkgs.nixlore.dev>
-References: <397276@nixpkgs.nixlore.dev> <397276.rc2044413621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: reformat nix code blocks using `nixfmt-rfc-style`
+Date: Thu, 17 Apr 2025 04:46:12 +0000
+Message-ID: <397142.c2811727338@nixpkgs.nixlore.dev>
+In-Reply-To: <397142@nixpkgs.nixlore.dev>
+References: <397142@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397276#discussion_r2048102755
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397142#issuecomment-2811727338
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/gitlab-ci-local/package.nix b/pkgs/by-name/gi/gitlab-ci-local/package.nix
-> @@ -26,6 +26,33 @@ buildNpmPackage rec {
-> [...]
-> +    #
-> +    # This does not affect the behavior. On npm `re2` does not ship
-> +    # the build directory and downloads a prebuilt version of the
-> +    # `re2.node` binary. This method produces the same result.
-> +    cp $NODE_MODULES/re2/build/Release/re2.node re2.node
-> +    strip -x re2.node
-> +    rm -rf $NODE_MODULES/re2/build
-> +    install -Dt $NODE_MODULES/re2/build/Release re2.node
+@fricklerhandwerk thanks!
 
-Done.
-I had to use the `-path` option because two files had identical names.
+Should we backport this?

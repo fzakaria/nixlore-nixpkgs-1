@@ -1,15 +1,27 @@
-From: "hustlerone" <hustlerone@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] factorio: allow the use of a token file
-Date: Thu, 17 Apr 2025 09:55:52 +0000
-Message-ID: <392769.c2812372812@nixpkgs.nixlore.dev>
-In-Reply-To: <392769@nixpkgs.nixlore.dev>
-References: <392769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jnitrace: init at 3.3.1
+Date: Thu, 17 Apr 2025 14:09:05 +0000
+Message-ID: <392738.rc2049042455@nixpkgs.nixlore.dev>
+In-Reply-To: <392738.rc2048502665@nixpkgs.nixlore.dev>
+References: <392738@nixpkgs.nixlore.dev> <392738.rc2048502665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392769#issuecomment-2812372812
-X-GitHub-Login: hustlerone
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392738#discussion_r2049042455
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you test it locally in your machine? I have some doubts on how I'm doing it (it seems to work just fine and I don't know if it's because it's done right or I'm testing it wrong)
+> diff --git a/pkgs/by-name/jn/jnitrace/package.nix b/pkgs/by-name/jn/jnitrace/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  version = "3.3.1";
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-b8azmlYbNEFSUN3MjqpUqNlBTKT0JTLpCVBkk9Rx7+0=";
+> +  };
+> +
+> +  propagatedBuildInputs = with python3Packages; [
+
+Is this an alias? New thing in Nixpkgs?

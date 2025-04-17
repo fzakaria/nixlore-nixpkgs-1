@@ -1,17 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "liberodark" <liberodark@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] khal: 0.11.3 -> 0.13.0
-Date: Thu, 17 Apr 2025 12:45:19 +0000
-Message-ID: <397896.c2812753356@nixpkgs.nixlore.dev>
-In-Reply-To: <397896@nixpkgs.nixlore.dev>
-References: <397896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skyemu: init at 3.0.0
+Date: Thu, 17 Apr 2025 12:56:57 +0000
+Message-ID: <397942.c2812779485@nixpkgs.nixlore.dev>
+In-Reply-To: <397942@nixpkgs.nixlore.dev>
+References: <397942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397896#issuecomment-2812753356
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397942#issuecomment-2812779485
+X-GitHub-Login: liberodark
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Diff LGTM, but is it better to pass `python3` or `python3Packages` ?
+## `nixpkgs-review` result
 
-`python3Packages`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397942`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- skyemu

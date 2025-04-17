@@ -1,47 +1,57 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] kdePackages: Gear 24.12 -> 25.04, assorted cleanups
-Date: Thu, 17 Apr 2025 11:38:33 +0000
-Message-ID: <399446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] kdePackages: update dependency info
+Date: Thu, 17 Apr 2025 11:38:34 +0000
+Message-ID: <399446.patch.4a8143c4b489@nixpkgs.nixlore.dev>
+In-Reply-To: <399446@nixpkgs.nixlore.dev>
+References: <399446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399446/commits/4a8143c4b48965416038649b8e1189d306a08aa4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://kde.org/announcements/gear/25.04.0/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/kde/generated/dependencies.json | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399446
-base-commit: c1a146cca109347679e641e9e00dd001d1ca5654
+diff --git a/pkgs/kde/generated/dependencies.json b/pkgs/kde/generated/dependencies.json
+index 5fa3cd9a6b26..cadebb1f0d8c 100644
+--- a/pkgs/kde/generated/dependencies.json
++++ b/pkgs/kde/generated/dependencies.json
+@@ -1147,7 +1147,9 @@
+       "kirigami",
+       "kirigami-addons",
+       "kquickimageeditor",
+-      "prison"
++      "kwindowsystem",
++      "prison",
++      "qxmpp"
+     ],
+     "kajongg": [
+       "extra-cmake-modules",
+@@ -2769,7 +2771,6 @@
+       "kitemmodels",
+       "kmailtransport",
+       "kmime",
+-      "kstatusnotifieritem",
+       "kwidgetsaddons",
+       "kwindowsystem",
+       "kxmlgui",
+@@ -3929,6 +3930,7 @@
+       "kcoreaddons",
+       "ki18n",
+       "kio",
++      "ktextwidgets",
+       "qtkeychain",
+       "sonnet",
+       "syntax-highlighting"
+@@ -6332,5 +6334,5 @@
+       "kwindowsystem"
+     ]
+   },
+-  "version": "7e4e118f"
++  "version": "f0a9ee94"
+ }
+\ No newline at end of file

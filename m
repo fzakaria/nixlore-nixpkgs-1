@@ -1,40 +1,19 @@
-From: "Felix Singer" <felixsinger@posteo.net>
+From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kexec-tools: passthru kexec tests
-Date: Thu, 17 Apr 2025 18:23:40 +0000
-Message-ID: <399539.patch.403b07900fbd@nixpkgs.nixlore.dev>
-In-Reply-To: <399539@nixpkgs.nixlore.dev>
-References: <399539@nixpkgs.nixlore.dev>
+Subject: Re: puredata: fails to launch on aarch64-linux - segmentation fault in TCL/TK code
+Date: Thu, 17 Apr 2025 18:28:47 +0000
+Message-ID: <399533.c2813732833@nixpkgs.nixlore.dev>
+In-Reply-To: <399533@nixpkgs.nixlore.dev>
+References: <399533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399539/commits/403b07900fbd3faf48e75190462bafc583434c11
-X-GitHub-Login: felixsinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399533#issuecomment-2813732833
+X-GitHub-Login: mitchmindtree
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Felix Singer <felixsinger@posteo.net>
----
- pkgs/by-name/ke/kexec-tools/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+It looks like this issue might be related:
+- https://github.com/pure-data/pure-data/issues/2274
 
-diff --git a/pkgs/by-name/ke/kexec-tools/package.nix b/pkgs/by-name/ke/kexec-tools/package.nix
-index 5eef5475390e..f546ac0e3747 100644
---- a/pkgs/by-name/ke/kexec-tools/package.nix
-+++ b/pkgs/by-name/ke/kexec-tools/package.nix
-@@ -4,6 +4,7 @@
-   buildPackages,
-   fetchurl,
-   fetchpatch,
-+  nixosTests,
-   zlib,
- }:
- 
-@@ -46,6 +47,8 @@ stdenv.mkDerivation rec {
- 
-   enableParallelBuilding = true;
- 
-+  passthru.tests.kexec = nixosTests.kexec;
-+
-   meta = with lib; {
-     homepage = "http://horms.net/projects/kexec/kexec-tools";
-     description = "Tools related to the kexec Linux feature";
+I'll have a go at trying the linked patch that supposedly closed the issue:
+- https://github.com/pure-data/pure-data/commit/c8376262caa462444aaccbd09d648d440e17ba6f

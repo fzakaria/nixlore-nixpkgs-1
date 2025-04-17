@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codipack: 2.3.1 -> 2.3.2
-Date: Thu, 17 Apr 2025 19:53:18 +0000
-Message-ID: <399276.merged.1744919598@nixpkgs.nixlore.dev>
-In-Reply-To: <399276@nixpkgs.nixlore.dev>
-References: <399276@nixpkgs.nixlore.dev>
+Subject: Re: fetchCargoVendor: creates separate vendor directory per hostPlatform
+Date: Thu, 17 Apr 2025 19:54:09 +0000
+Message-ID: <399518.c2813884099@nixpkgs.nixlore.dev>
+In-Reply-To: <399518@nixpkgs.nixlore.dev>
+References: <399518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399276
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399518#issuecomment-2813884099
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bdc759e160d6118d0b2ce5d9eeab5515da47782.
+I think as a quick fix we could use `pkgsBuildBuild.*` for the second part:
+
+https://github.com/NixOS/nixpkgs/blob/e9990fa464f543173c66c08bf2e1465f6537a4e4/pkgs/build-support/rust/fetch-cargo-vendor.nix#L92-L103

@@ -1,28 +1,28 @@
 From: "Zexin Yuan" <git@yzx9.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.imagecodecs: init at 2025.3.30
-Date: Thu, 17 Apr 2025 08:19:55 +0000
-Message-ID: <399413.patch.c1d3a123a444@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.swcgeom: init at 0.19.3
+Date: Thu, 17 Apr 2025 08:19:56 +0000
+Message-ID: <399413.patch.dab405553079@nixpkgs.nixlore.dev>
 In-Reply-To: <399413@nixpkgs.nixlore.dev>
 References: <399413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399413/commits/c1d3a123a4440b2e365eea94aa01c6acfdd88953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399413/commits/dab4055530793b8753e3990a109138839c5c4b09
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/imagecodecs/default.nix    | 90 +++++++++++++++++++
+ .../python-modules/swcgeom/default.nix        | 90 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 92 insertions(+)
- create mode 100644 pkgs/development/python-modules/imagecodecs/default.nix
+ create mode 100644 pkgs/development/python-modules/swcgeom/default.nix
 
-diff --git a/pkgs/development/python-modules/imagecodecs/default.nix b/pkgs/development/python-modules/imagecodecs/default.nix
+diff --git a/pkgs/development/python-modules/swcgeom/default.nix b/pkgs/development/python-modules/swcgeom/default.nix
 new file mode 100644
-index 000000000000..30dfe4dc7de7
+index 000000000000..7de34846241a
 --- /dev/null
-+++ b/pkgs/development/python-modules/imagecodecs/default.nix
++++ b/pkgs/development/python-modules/swcgeom/default.nix
 @@ -0,0 +1,90 @@
 +{
 +  lib,
@@ -31,99 +31,99 @@ index 000000000000..30dfe4dc7de7
 +  cython,
 +  numpy,
 +  setuptools,
-+  pkgs,
-+  jxrlib,
-+  lcms2,
-+  lerc,
-+  libdeflate,
-+  libpng,
-+  libtiff,
-+  libwebp,
-+  openjpeg,
-+  xz,
-+  zlib,
-+  zstd,
++  wheel,
++  imagecodecs,
++  matplotlib,
++  pandas,
++  pynrrd,
++  scipy,
++  sdflit,
++  seaborn,
++  tifffile,
++  tqdm,
++  typing-extensions,
++  beautifulsoup4,
++  certifi,
++  chardet,
++  lmdb,
++  requests,
++  urllib3,
 +  pytest,
 +}:
 +
 +let
-+  version = "2025.3.30";
++  version = "0.19.3";
 +in
 +buildPythonPackage {
-+  pname = "imagecodecs";
++  pname = "swcgeom";
 +  inherit version;
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "cgohlke";
-+    repo = "imagecodecs";
++    owner = "yzx9";
++    repo = "swcgeom";
 +    tag = "v${version}";
-+    hash = "sha256-KtrQNABQOr3mNiWOfaZBcFceSCixPGV8Hte2uPKn1+k=";
++    hash = "sha256-mpp8Dw0XcU59fYt7vjswAnXCmrRP3mhbgTDG+J4UwzI=";
 +  };
 +
 +  build-system = [
 +    cython
 +    numpy
 +    setuptools
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkgs.lz4.dev # lz4 was hidden by python3Packages.lz4
-+    lcms2.dev
-+    openjpeg.dev
-+  ];
-+
-+  buildInputs = [
-+    pkgs.lz4
-+    jxrlib
-+    lcms2
-+    lerc
-+    libdeflate
-+    libpng
-+    libtiff
-+    libwebp
-+    openjpeg
-+    xz # liblzma
-+    zlib
-+    zstd
++    wheel
 +  ];
 +
 +  dependencies = [
++    imagecodecs
++    matplotlib
 +    numpy
++    pandas
++    pynrrd
++    scipy
++    sdflit
++    seaborn
++    tifffile
++    tqdm
++    typing-extensions
 +  ];
 +
-+  prePatch = ''
-+    substituteInPlace setup.py \
-+      --replace-fail "/usr/include/openjpeg" "${openjpeg.dev}/include/openjpeg" \
-+      --replace-fail "/usr/include/jxrlib" "${jxrlib}/include/jxrlib"
-+  '';
++  optional-dependencies = {
++    all = [
++      beautifulsoup4
++      certifi
++      chardet
++      lmdb
++      requests
++      urllib3
++    ];
++  };
 +
 +  nativeCheckInputs = [
 +    pytest
 +  ];
 +
 +  pythonImportsCheck = [
-+    "imagecodecs"
++    "swcgeom"
 +  ];
 +
 +  meta = {
-+    description = "Image transformation, compression, and decompression codecs";
-+    homepage = "https://github.com/cgohlke/imagecodecs";
-+    changelog = "https://github.com/cgohlke/imagecodecs/blob/v${version}/CHANGES.rst";
-+    license = lib.licenses.bsd3;
++    description = "Neuron geometry library for swc format";
++    homepage = "https://github.com/yzx9/swcgeom";
++    changelog = "https://github.com/yzx9/swcgeom/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ yzx9 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da56c50d4fac..f2d7e44aa04f 100644
+index f2d7e44aa04f..873534a5a8bc 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6572,6 +6572,8 @@ self: super: with self; {
+@@ -16765,6 +16765,8 @@ self: super: with self; {
  
-   image-go-nord = callPackage ../development/python-modules/image-go-nord { };
+   swagger-ui-bundle = callPackage ../development/python-modules/swagger-ui-bundle { };
  
-+  imagecodecs = callPackage ../development/python-modules/imagecodecs { };
++  swcgeom = callPackage ../development/python-modules/swcgeom { };
 +
-   imagecodecs-lite = callPackage ../development/python-modules/imagecodecs-lite { };
+   swh-auth = callPackage ../development/python-modules/swh-auth { };
  
-   imagecorruptions = callPackage ../development/python-modules/imagecorruptions { };
+   swh-core = callPackage ../development/python-modules/swh-core { };

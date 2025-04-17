@@ -1,116 +1,49 @@
-From: "Daniel Nagy" <danielnagy@posteo.de>
+From: "alapshin" <alapshin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ente-cli: use finalAttrs pattern
-Date: Thu, 17 Apr 2025 19:46:12 +0000
-Message-ID: <399553.patch.ec76c85c1130@nixpkgs.nixlore.dev>
-In-Reply-To: <399553@nixpkgs.nixlore.dev>
-References: <399553@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Revert "changedetection-io: 0.49.4 -> 0.49.13"
+Date: Thu, 17 Apr 2025 19:47:01 +0000
+Message-ID: <399554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399553/commits/ec76c85c1130402a6b3199fd3afb0036463f1d68
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399554
+X-GitHub-Login: alapshin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/en/ente-cli/package.nix | 40 +++++++++++++---------------
- 1 file changed, 19 insertions(+), 21 deletions(-)
+Fixes #399552
 
-diff --git a/pkgs/by-name/en/ente-cli/package.nix b/pkgs/by-name/en/ente-cli/package.nix
-index 0f89c077239b..05d8ea33570c 100644
---- a/pkgs/by-name/en/ente-cli/package.nix
-+++ b/pkgs/by-name/en/ente-cli/package.nix
-@@ -1,26 +1,21 @@
- {
-   lib,
-   buildGoModule,
--  ente-cli,
-   fetchFromGitHub,
-   installShellFiles,
-   nix-update-script,
-   stdenv,
-   testers,
- }:
--let
--  version = "0.2.3";
- 
--  canExecute = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
--in
--buildGoModule {
-+buildGoModule (finalAttrs: {
-   pname = "ente-cli";
--  inherit version;
-+  version = "0.2.3";
- 
-   src = fetchFromGitHub {
-     owner = "ente-io";
-     repo = "ente";
--    tag = "cli-v${version}";
-+    tag = "cli-v${finalAttrs.version}";
-     hash = "sha256-qKMFoNtD5gH0Y+asD0LR5d3mxGpr2qVWXIUzJTSezeI=";
-     sparseCheckout = [ "cli" ];
-   };
-@@ -34,7 +29,7 @@ buildGoModule {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X main.AppVersion=cli-v${version}"
-+    "-X main.AppVersion=cli-v${finalAttrs.version}"
-   ];
- 
-   nativeBuildInputs = [ installShellFiles ];
-@@ -50,27 +45,30 @@ buildGoModule {
-     # also guarding with `isLinux` because ENTE_CLI_SECRETS_PATH doesn't help on darwin:
-     # > error setting password in keyring: exit status 195
-     #
--    + lib.optionalString (stdenv.buildPlatform.isLinux && canExecute) ''
--      export ENTE_CLI_CONFIG_PATH=$TMP
--      export ENTE_CLI_SECRETS_PATH=$TMP/secrets
-+    +
-+      lib.optionalString
-+        (stdenv.buildPlatform.isLinux && stdenv.buildPlatform.canExecute stdenv.hostPlatform)
-+        ''
-+          export ENTE_CLI_CONFIG_PATH=$TMP
-+          export ENTE_CLI_SECRETS_PATH=$TMP/secrets
- 
--      installShellCompletion --cmd ente \
--        --bash <($out/bin/ente completion bash) \
--        --fish <($out/bin/ente completion fish) \
--        --zsh <($out/bin/ente completion zsh)
--    '';
-+          installShellCompletion --cmd ente \
-+            --bash <($out/bin/ente completion bash) \
-+            --fish <($out/bin/ente completion fish) \
-+            --zsh <($out/bin/ente completion zsh)
-+        '';
- 
-   passthru = {
-     # only works on linux, see comment above about ENTE_CLI_SECRETS_PATH on darwin
-     tests.version = lib.optionalAttrs stdenv.hostPlatform.isLinux (
-       testers.testVersion {
--        package = ente-cli;
-+        package = finalAttrs.finalPackage;
-         command = ''
-           env ENTE_CLI_CONFIG_PATH=$TMP \
-               ENTE_CLI_SECRETS_PATH=$TMP/secrets \
-               ente version
-         '';
--        version = "Version cli-v${ente-cli.version}";
-+        version = "Version cli-v${finalAttrs.version}";
-       }
-     );
-     updateScript = nix-update-script {
-@@ -87,11 +85,11 @@ buildGoModule {
-       The Ente CLI is a Command Line Utility for exporting data from Ente. It also does a few more things, for example, you can use it to decrypting the export from Ente Auth.
-     '';
-     homepage = "https://github.com/ente-io/ente/tree/main/cli#readme";
--    changelog = "https://github.com/ente-io/ente/releases/tag/cli-v${version}";
-+    changelog = "https://github.com/ente-io/ente/releases/tag/cli-v${finalAttrs.version}";
-     license = lib.licenses.agpl3Only;
-     maintainers = [
-       lib.maintainers.zi3m5f
-     ];
-     mainProgram = "ente";
-   };
--}
-+})
+Revert automatic package update due to missing runtime dependencies
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399554
+base-commit: 5cbf490eb7a05dd47cde56918a394a5b063161ea

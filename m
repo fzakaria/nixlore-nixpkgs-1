@@ -1,53 +1,48 @@
-From: "Michael Rowland" <michael@mikansystems.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kubectl-slice: init at 1.4.2
-Date: Thu, 17 Apr 2025 04:05:43 +0000
-Message-ID: <399375.patch.aad059a6f6b9@nixpkgs.nixlore.dev>
-In-Reply-To: <399375@nixpkgs.nixlore.dev>
-References: <399375@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] clapper-unwrapped: separated from clapper; clapper-enhancers: init at 0.8.2
+Date: Thu, 17 Apr 2025 04:06:47 +0000
+Message-ID: <399376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399375/commits/aad059a6f6b96727c412db49aecc8c6298d0e781
-X-GitHub-Login: mikansoro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399376
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubectl-slice/package.nix | 28 +++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/ku/kubectl-slice/package.nix
+Closes #397044
+Supersedes #398226
 
-diff --git a/pkgs/by-name/ku/kubectl-slice/package.nix b/pkgs/by-name/ku/kubectl-slice/package.nix
-new file mode 100644
-index 000000000000..68d4ef60b9b9
---- /dev/null
-+++ b/pkgs/by-name/ku/kubectl-slice/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  buildGo124Module,
-+  fetchFromGitHub,
-+}:
-+
-+buildGo124Module rec {
-+  pname = "kubectl-slice";
-+  version = "1.4.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "patrickdappollonio";
-+    repo = pname;
-+    tag = "v${version}";
-+    hash = "sha256-C9YxMP9MCKJXh3wQ1JoilpzI3nIH3LnsTeVPMzri5h8=";
-+  };
-+
-+  vendorHash = "sha256-Lly8gGLkpBAT+h1TJNkt39b5CCrn7xuVqrOjl7RWX7w=";
-+
-+  meta = {
-+    description = "Split multiple Kubernetes files into smaller files with ease.";
-+    mainProgram = "kubectl-slice";
-+    homepage = "https://github.com/patrickdappollonio/kubectl-slice";
-+    changelog = "https://github.com/patrickdappollonio/kubectl-slice/releases/tag/v${version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mikansoro ];
-+  };
-+}
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399376
+base-commit: 41334b01b3cd014d8d5c6cfa6afea2b6d0d20ba6

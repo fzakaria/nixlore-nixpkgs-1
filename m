@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "arximboldi" <arximboldi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.azure-mgmt-storage: 21.2.1 -> 22.0.0
-Date: Wed, 16 Apr 2025 16:04:32 +0000
-Message-ID: <380343.closed.1744819472@nixpkgs.nixlore.dev>
-In-Reply-To: <380343@nixpkgs.nixlore.dev>
-References: <380343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] emscripten: 3.1.73 -> 4.0.8
+Date: Thu, 17 Apr 2025 11:59:46 +0000
+Message-ID: <380263.c2812643165@nixpkgs.nixlore.dev>
+In-Reply-To: <380263@nixpkgs.nixlore.dev>
+References: <380263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380343
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380263#issuecomment-2812643165
+X-GitHub-Login: arximboldi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I'm trying this branch as I'm very interested in the emscripten update. I'm having the same `binaryen` build issues on x86 Linux.

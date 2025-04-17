@@ -1,23 +1,20 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] starship: refactor, move to by-name, etc
-Date: Thu, 17 Apr 2025 02:13:40 +0000
-Message-ID: <399355.rc2048078347@nixpkgs.nixlore.dev>
-In-Reply-To: <399355.rc2048070016@nixpkgs.nixlore.dev>
-References: <399355@nixpkgs.nixlore.dev> <399355.rc2048070016@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] exercise-timer: init at 1.8.1
+Date: Thu, 17 Apr 2025 02:13:51 +0000
+Message-ID: <399361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399355#discussion_r2048078347
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399361
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/starship/package.nix b/pkgs/by-name/st/starship/package.nix
-> @@ -28,17 +26,6 @@ rustPlatform.buildRustPackage rec {
->      cmake
->    ];
->  
-> -  buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [
+Bot-based backport to `release-24.11`, triggered by a label in #395438.
 
-https://nixos.org/manual/nixpkgs/unstable/#sec-darwin-legacy-frameworks
-> You may see references to darwin.apple_sdk.frameworks. This is the legacy SDK pattern, and it is being phased out. All packages in darwin.apple_sdk, darwin.apple_sdk_11_0, and darwin.apple_sdk_12_3 are stubs that do nothing. If your derivation references them, you can delete them. The default SDK should be enough to build your package.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399361
+base-commit: f3e2ed0f69f3d944fd585ffcfd5e41ed0b9a992b

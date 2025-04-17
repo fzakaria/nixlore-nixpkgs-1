@@ -1,31 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MCSeekeri" <MCSeekeri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubectl-rook-ceph: init at 0.9.3
-Date: Thu, 17 Apr 2025 01:53:49 +0000
-Message-ID: <398797.rc2048064179@nixpkgs.nixlore.dev>
-In-Reply-To: <398797.patch.b7e9eb8362d8@nixpkgs.nixlore.dev>
-References: <398797@nixpkgs.nixlore.dev> <398797.patch.b7e9eb8362d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] geph -> geph5 : 4.99.16 -> 0.2.61
+Date: Thu, 17 Apr 2025 02:06:26 +0000
+Message-ID: <398813.rc2048073043@nixpkgs.nixlore.dev>
+In-Reply-To: <398813.rc2048036256@nixpkgs.nixlore.dev>
+References: <398813@nixpkgs.nixlore.dev> <398813.rc2048036256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398797#discussion_r2048064179
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398813#discussion_r2048073043
+X-GitHub-Login: MCSeekeri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kubectl-rook-ceph/package.nix b/pkgs/by-name/ku/kubectl-rook-ceph/package.nix
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/applications/networking/geph5/default.nix b/pkgs/applications/networking/geph5/default.nix
+> @@ -0,0 +1,56 @@
 > [...]
-> +    tag = "v${finalAttrs.version}";
-> +    hash = "sha256-stWuRej3ogGETLzVabMRfakoK358lJbK56/hjBh2k2M=";
-> +  };
 > +
-> +  vendorHash = "sha256-fB3S946nv1uH9blek6w2EmmYYcdnBcEbmYELfPH9A04=";
-> +
-> +  postInstall = ''
-> +    ln -s $out/bin/cmd $out/bin/kubectl-rook-ceph
+> +  meta = {
+> +    description = "Modular Internet censorship circumvention system designed specifically to deal with national filtering";
+> +    homepage = "https://github.com/geph-official/geph5";
+> +    changelog = "https://github.com/geph-official/geph5/releases/tag/geph5-client-v${finalAttrs.version}";
+> +    mainProgram = "geph5-client";
+> +    platforms = lib.platforms.linux;
+> +    license = lib.licenses.mpl20;
 
-```suggestion
-    mv $out/bin/cmd $out/bin/kubectl-rook-ceph
-```
-
-If `cmd` is not needed.
+After asking the author, it is fine to use the MPL2.0 license, so there should be no problem.

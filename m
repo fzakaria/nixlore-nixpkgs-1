@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "kachick" <kachick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hardinfo: drop
-Date: Thu, 17 Apr 2025 09:53:50 +0000
-Message-ID: <399428.r2775211058@nixpkgs.nixlore.dev>
-In-Reply-To: <399428@nixpkgs.nixlore.dev>
-References: <399428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinact: 2.2.0 -> 3.0.4-0
+Date: Thu, 17 Apr 2025 10:06:08 +0000
+Message-ID: <399412.c2812396761@nixpkgs.nixlore.dev>
+In-Reply-To: <399412@nixpkgs.nixlore.dev>
+References: <399412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399428#pullrequestreview-2775211058
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399412#issuecomment-2812396761
+X-GitHub-Login: kachick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+`-0` This is a `Pre-release` version.

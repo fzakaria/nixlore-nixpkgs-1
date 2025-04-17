@@ -1,31 +1,19 @@
 From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] autoPatchPkgConfigHook: init
-Date: Thu, 17 Apr 2025 20:12:04 +0000
-Message-ID: <394610.rc2049583793@nixpkgs.nixlore.dev>
-In-Reply-To: <394610.r2776764202@nixpkgs.nixlore.dev>
-References: <394610@nixpkgs.nixlore.dev> <394610.r2776764202@nixpkgs.nixlore.dev>
+Date: Thu, 17 Apr 2025 20:18:27 +0000
+Message-ID: <394610.r2776764202@nixpkgs.nixlore.dev>
+In-Reply-To: <394610@nixpkgs.nixlore.dev>
+References: <394610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#discussion_r2049583793
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#pullrequestreview-2776764202
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-pc.py b/pkgs/build-support/setup-hooks/patch-pc.py
-> @@ -0,0 +1,52 @@
-> [...]
-> +        return s.replace("#", "\\#")
-> +
-> +    [name, *version_spec] = dep_spec.split(" ")
-> +    return " ".join(escape(s) for s in [get_path(name), *version_spec])
-> +
-> +
-> +def print_requires(file: str, private: bool):
-> +    requires = (transform_dep_spec(dep) for dep in list_requires(file, private))
+Some more documentation and explanation would be nice.
 
-Stylistic nit (feel free to ignore):
-```suggestion
-    requires = map(transform_dep_spec, list_requires(file, private))
-```
-We do functional programming in nix, a `map` might be more appropriate than list comprehension, but i am happy with either.
+The changes themselves look fine honestly - so far nothing uses this, but this is quite compact and certainly more maintainable than the C proposal you had.
+
+Feel free to ignore my python nits, my coding style in py is a bit peculiar. But figured i'd bring those up, even if they end up ignored. Your code is very clean. Noone stops learning, discussing the best way to do things can be nice. But i also don't want to turn this to bike shedding hell, so if that ends up too annoying just close those comments please!

@@ -1,13 +1,13 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/0] redis: 7.2.7 -> 7.4.2
-Date: Fri, 18 Apr 2025 06:10:20 +0000
-Message-ID: <399462.rc2050108275@nixpkgs.nixlore.dev>
-In-Reply-To: <399462@nixpkgs.nixlore.dev>
-References: <399462@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 06:14:06 +0000
+Message-ID: <399462.rc2050112427@nixpkgs.nixlore.dev>
+In-Reply-To: <399462.rc2050108275@nixpkgs.nixlore.dev>
+References: <399462@nixpkgs.nixlore.dev> <399462.rc2050108275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399462#discussion_r2050108275
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399462#discussion_r2050112427
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,5 @@ Content-Transfer-Encoding: 8bit
 > +    license = with lib.licenses; [
 > +      bsd3
 
-AFAIU bsd3 was _replaced_ with sspl(&rsal): https://redis.io/blog/redis-adopts-dual-source-available-licensing/
+there is no rsal
+https://github.com/NixOS/nixpkgs/blob/7850571d67c4ccfb0a34598480cc002276b3c72e/lib/licenses.nix

@@ -1,53 +1,102 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release 24.11] forgejo: 10.0.3 -> 11.0.0
-Date: Fri, 18 Apr 2025 20:30:53 +0000
-Message-ID: <399846@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] forgejo: 10.0.3 -> 11.0.0
+Date: Fri, 18 Apr 2025 20:30:54 +0000
+Message-ID: <399846.patch.df2a272d4198@nixpkgs.nixlore.dev>
+In-Reply-To: <399846@nixpkgs.nixlore.dev>
+References: <399846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399846
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399846/commits/df2a272d41983ebb4014345a3183029538723ece
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Partial backport of #399322.
-Cherry-pick CI check is expected to fail.
-
-~~~bash
-# nix-build -A forgejo.tests -A forgejo-lts.tests --system x86_64-linux
-/nix/store/v2rs5jw3iscjimak2p1s22328xw8lckm-vm-test-run-forgejo-mysql
-/nix/store/8gzrhk4rbwh2s5k2kbss5v8f5wf7qgfm-vm-test-run-forgejo-postgres
-/nix/store/5p6yl2jvd1ywk8r1aq8x688yg7633hjx-vm-test-run-forgejo-sqlite3
-/nix/store/66jh63gvgnbr96gw6mnhzqwd8sn02v0x-vm-test-run-forgejo-mysql
-/nix/store/04fnffy9wn8a259vxlhw07b8ybgz7bs9-vm-test-run-forgejo-postgres
-/nix/store/c4sa8r9fgnp6a0gvrdwn99g6dy51szcf-vm-test-run-forgejo-sqlite3
-~~~
-
 Release-Notes: https://codeberg.org/forgejo/forgejo/milestone/9323
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit bc1b7b43e06b8cf0ab23c71df89a5af7f16c9ff2)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/399846
-base-commit: 9f72c698491f135c898b8c5978a35d1126017dcb
+ pkgs/by-name/fo/forgejo/generic.nix                  | 10 +++++++---
+ .../fo/forgejo/package-json-npm-build-frontend.patch | 12 ------------
+ pkgs/by-name/fo/forgejo/package.nix                  |  8 ++++----
+ pkgs/top-level/all-packages.nix                      |  4 ++++
+ 4 files changed, 15 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/by-name/fo/forgejo/package-json-npm-build-frontend.patch
+
+diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
+index 1d3b9d5cda17..9e9bc0e5ba76 100644
+--- a/pkgs/by-name/fo/forgejo/generic.nix
++++ b/pkgs/by-name/fo/forgejo/generic.nix
+@@ -40,9 +40,9 @@ let
+     pname = "forgejo-frontend";
+     inherit src version npmDepsHash;
+ 
+-    patches = [
+-      ./package-json-npm-build-frontend.patch
+-    ];
++    buildPhase = ''
++      ./node_modules/.bin/webpack
++    '';
+ 
+     # override npmInstallHook
+     installPhase = ''
+@@ -128,6 +128,10 @@ buildGoModule rec {
+     in
+     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
+ 
++  preInstall = lib.optionalString (lib.versionAtLeast version "11") ''
++    mv "$GOPATH/bin/forgejo.org" "$GOPATH/bin/gitea"
++  '';
++
+   postInstall = ''
+     mkdir $data
+     cp -R ./{templates,options} ${frontend}/public $data
+diff --git a/pkgs/by-name/fo/forgejo/package-json-npm-build-frontend.patch b/pkgs/by-name/fo/forgejo/package-json-npm-build-frontend.patch
+deleted file mode 100644
+index f04634fc1844..000000000000
+--- a/pkgs/by-name/fo/forgejo/package-json-npm-build-frontend.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/package.json b/package.json
+-index 0abf6fe8b9..9d6ae0fdff 100644
+---- a/package.json
+-+++ b/package.json
+-@@ -1,4 +1,7 @@
+- {
+-+  "scripts": {
+-+    "build": "node_modules/.bin/webpack"
+-+  },
+-   "type": "module",
+-   "engines": {
+-     "node": ">= 18.0.0"
+diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
+index f2cc87fe1fe3..d9b00bc3b22b 100644
+--- a/pkgs/by-name/fo/forgejo/package.nix
++++ b/pkgs/by-name/fo/forgejo/package.nix
+@@ -1,8 +1,8 @@
+ import ./generic.nix {
+-  version = "10.0.3";
+-  hash = "sha256-bt1lgp6UiZeiZiIN3vZZbUygHVX1lEE5uOkPXrjk68o=";
+-  npmDepsHash = "sha256-e3SE6cu1xCBdoMRqp2Gcjcay/EwjF+bTdPOlpL1STvw=";
+-  vendorHash = "sha256-b3+zxsKRylgfdW0Yiz0QryObMKdtiMCt0hB3DtAGFrQ=";
++  version = "11.0.0";
++  hash = "sha256-j/SmfWFfYDApqGXcH/gRF6c7gUCTkLYFTglgtdq9u/U=";
++  npmDepsHash = "sha256-laHHXq59/7+rJSYTD1Aq/AvFcio6vsnWkeV8enq3yTg=";
++  vendorHash = "sha256-REHrSuvAB5fbJ1WR+rggGZUSMy0FWnAkQQbTIqN2K2E=";
+   lts = false;
+   nixUpdateExtraArgs = [
+     "--override-filename"
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2623ebca90e1..31225e1f2eb9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1372,6 +1372,10 @@ with pkgs;
+ 
+   datalad-gooey = with python3Packages; toPythonApplication datalad-gooey;
+ 
++  forgejo = callPackage ../by-name/fo/forgejo/package.nix {
++    buildGoModule = buildGo124Module;
++  };
++
+   forgejo-lts = callPackage ../by-name/fo/forgejo/lts.nix { };
+ 
+   gfold = callPackage ../applications/version-management/gfold { };

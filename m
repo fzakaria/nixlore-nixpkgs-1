@@ -1,15 +1,17 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixpkgs CI is failling with "429 (Too Many Requests)."
-Date: Thu, 17 Apr 2025 18:17:42 +0000
-Message-ID: <329980.c2813712867@nixpkgs.nixlore.dev>
-In-Reply-To: <329980@nixpkgs.nixlore.dev>
-References: <329980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libunwind: add fake libgcc
+Date: Fri, 18 Apr 2025 04:38:32 +0000
+Message-ID: <330037.c2814518605@nixpkgs.nixlore.dev>
+In-Reply-To: <330037@nixpkgs.nixlore.dev>
+References: <330037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329980#issuecomment-2813712867
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#issuecomment-2814518605
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Happened again here](https://github.com/NixOS/nixpkgs/actions/runs/14522091553/job/40745286719?pr=399529)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5395

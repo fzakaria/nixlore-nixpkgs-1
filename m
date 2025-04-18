@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "computerdane" <computerdane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pettingzoo: 1.24.3 -> 1.25.1
-Date: Fri, 18 Apr 2025 22:39:34 +0000
-Message-ID: <399853.r2779568488@nixpkgs.nixlore.dev>
-In-Reply-To: <399853@nixpkgs.nixlore.dev>
-References: <399853@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: atf
+Date: Fri, 18 Apr 2025 22:45:23 +0000
+Message-ID: <399767.closed.1745016323@nixpkgs.nixlore.dev>
+In-Reply-To: <399767@nixpkgs.nixlore.dev>
+References: <399767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399853#pullrequestreview-2779568488
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399767
+X-GitHub-Login: computerdane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+Closed.

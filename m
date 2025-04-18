@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] valgrind: fix building with llvm
-Date: Fri, 18 Apr 2025 04:38:33 +0000
-Message-ID: <329995.c2814518615@nixpkgs.nixlore.dev>
-In-Reply-To: <329995@nixpkgs.nixlore.dev>
-References: <329995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages.libunwind: add fake libgcc
+Date: Fri, 18 Apr 2025 07:01:34 +0000
+Message-ID: <330037.c2814715848@nixpkgs.nixlore.dev>
+In-Reply-To: <330037@nixpkgs.nixlore.dev>
+References: <330037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329995#issuecomment-2814518615
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#issuecomment-2814715848
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5395
+I would like this to be addressed more systemically, not just for Rust, as discussed in https://github.com/NixOS/nixpkgs/pull/330037#discussion_r2036610344.

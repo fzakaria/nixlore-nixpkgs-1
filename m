@@ -1,17 +1,33 @@
-From: "srounce" <srounce@users.noreply.github.com>
+From: "jpds" <jpds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freecad: add support for PCL
-Date: Fri, 18 Apr 2025 06:40:05 +0000
-Message-ID: <398393.r2777765086@nixpkgs.nixlore.dev>
-In-Reply-To: <398393@nixpkgs.nixlore.dev>
-References: <398393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebook: init at 0.2.9
+Date: Fri, 18 Apr 2025 06:49:50 +0000
+Message-ID: <398406.rc2050170196@nixpkgs.nixlore.dev>
+In-Reply-To: <398406.rc2048403608@nixpkgs.nixlore.dev>
+References: <398406@nixpkgs.nixlore.dev> <398406.rc2048403608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398393#pullrequestreview-2777765086
-X-GitHub-Login: srounce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398406#discussion_r2050170196
+X-GitHub-Login: jpds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/co/codebook/package.nix b/pkgs/by-name/co/codebook/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +  };
+> +
+> +  buildAndTestSubdir = "crates/codebook-lsp";
+> +  useFetchCargoVendor = true;
+> +  cargoHash = "sha256-mrC3fj6BJIpQRHVbMet7J0Vu9qowXJvm6D47YNK5eMg=";
+> +
+> +  nativeBuildInputs = [
+> +    perl
 
-Great stuff but I'm not sure it should be merged as-is, I think it would be preferable to keep 1.0.0 available. Ideally this PR would be exposed as another package such as `freecad-with-PCL` (or something along those lines) with a package override option to build `withPCL` support being exposed on the main package.
+Still fails without it:
+
+```
+warning: openssl-sys@0.9.106: configuring OpenSSL build: Command 'perl' not found. Is perl installed?
+warning: openssl-sys@0.9.106: openssl-src: failed to build OpenSSL from source
+error: failed to run custom build command for `openssl-sys v0.9.106`
+```

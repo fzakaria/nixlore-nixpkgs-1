@@ -1,19 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.torchio: 0.20.4 -> 0.20.6
-Date: Fri, 18 Apr 2025 21:58:46 +0000
-Message-ID: <397592.c2816259242@nixpkgs.nixlore.dev>
-In-Reply-To: <397592@nixpkgs.nixlore.dev>
-References: <397592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcard: 0.16.1 -> 1.0.0
+Date: Fri, 18 Apr 2025 21:59:19 +0000
+Message-ID: <397614.r2779507978@nixpkgs.nixlore.dev>
+In-Reply-To: <397614@nixpkgs.nixlore.dev>
+References: <397614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397592#issuecomment-2816259242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397614#pullrequestreview-2779507978
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397592`
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,46 +1,49 @@
-From: "r-vdp" <ramses@well-founded.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] waybar: make the systemd target that pulls in waybar configurable
-Date: Fri, 18 Apr 2025 08:28:05 +0000
-Message-ID: <399673.patch.5737bd989d6d@nixpkgs.nixlore.dev>
-In-Reply-To: <399673@nixpkgs.nixlore.dev>
-References: <399673@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.tls-parser: 2.0.1 -> 2.0.2
+Date: Fri, 18 Apr 2025 08:32:39 +0000
+Message-ID: <399674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399673/commits/5737bd989d6dc024a4a9b33e0bb71f7880c1e8ac
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399674
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is useful for instance when you only want one WM to pull in waybar,
-and not all of them.
----
- nixos/modules/programs/wayland/waybar.nix | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+Diff: https://github.com/nabla-c0d3/tls_parser/compare/refs/tags/2.0.1...refs/tags/2.0.2
 
-diff --git a/nixos/modules/programs/wayland/waybar.nix b/nixos/modules/programs/wayland/waybar.nix
-index 074537ea9ed3..6e7199dbf425 100644
---- a/nixos/modules/programs/wayland/waybar.nix
-+++ b/nixos/modules/programs/wayland/waybar.nix
-@@ -16,13 +16,20 @@ in
-       // lib.mkOption {
-         apply = pkg: pkg.override { systemdSupport = true; };
-       };
-+    systemd.target = lib.mkOption {
-+      type = lib.types.str;
-+      description = ''
-+        The systemd target that will automatically start the Waybar service.
-+      '';
-+      default = "graphical-session.target";
-+    };
-   };
- 
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
-     systemd = {
-       packages = [ cfg.package ];
--      user.services.waybar.wantedBy = [ "graphical-session.target" ];
-+      user.services.waybar.wantedBy = [ cfg.systemd.target ];
-     };
-   };
- 
+Changelog: https://github.com/nabla-c0d3/tls_parser/releases/tag/2.0.2
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399674
+base-commit: 5c08ca5328168151cd678c779ad93525fcc42746

@@ -1,17 +1,29 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "phodina" <phodina@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix stage1 gettext build (with gcc14)
-Date: Fri, 18 Apr 2025 10:31:07 +0000
-Message-ID: <399694.r2778282648@nixpkgs.nixlore.dev>
-In-Reply-To: <399694@nixpkgs.nixlore.dev>
-References: <399694@nixpkgs.nixlore.dev>
+Subject: Re: kernel: Support for Snapdragon X Elite based devices
+Date: Fri, 18 Apr 2025 10:31:37 +0000
+Message-ID: <399704.c2815204240@nixpkgs.nixlore.dev>
+In-Reply-To: <399704@nixpkgs.nixlore.dev>
+References: <399704@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399694#pullrequestreview-2778282648
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399704#issuecomment-2815204240
+X-GitHub-Login: phodina
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks @Aleksanaa , will give it a try. 
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+> It actually has a standard UEFI, which is really great.
+
+Unfortunately, there's not a simple way to specify the dtb.
+
+https://github.com/NixOS/nixpkgs/pull/396334
+
+That's great and the bootloader works. Issue is that the ISO is not 
+
+However, I managed to get working system. Required some additional options to be setup for the ISO.
+
+https://github.com/NixOS/nixos-hardware/pull/1444
+
+So the reason is to streamline this for everyone in a maintainable way.

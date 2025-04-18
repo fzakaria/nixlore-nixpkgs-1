@@ -1,39 +1,43 @@
-From: "Moraxyc" <i@qaq.li>
+From: "NobbZ" <NobbZ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] bark-server: add updateScript
-Date: Fri, 18 Apr 2025 19:24:09 +0000
-Message-ID: <399828.patch.4fb1894f574a@nixpkgs.nixlore.dev>
-In-Reply-To: <399828@nixpkgs.nixlore.dev>
-References: <399828@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib/strings:_Zero=E2=80=90pad_hex_digits_in_esc?= =?utf-8?q?apeC?=
+Date: Fri, 18 Apr 2025 19:24:21 +0000
+Message-ID: <399722.c2816062024@nixpkgs.nixlore.dev>
+In-Reply-To: <399722@nixpkgs.nixlore.dev>
+References: <399722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399828/commits/4fb1894f574a4c8aec17bc0e6a085fa42a21d5c3
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399722#issuecomment-2816062024
+X-GitHub-Login: NobbZ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ba/bark-server/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ba/bark-server/package.nix b/pkgs/by-name/ba/bark-server/package.nix
-index f0ce135c70eb..d0d416423bdd 100644
---- a/pkgs/by-name/ba/bark-server/package.nix
-+++ b/pkgs/by-name/ba/bark-server/package.nix
-@@ -3,6 +3,7 @@
-   buildGoModule,
-   fetchFromGitHub,
-   versionCheckHook,
-+  nix-update-script,
- }:
- 
- buildGoModule (finalAttrs: {
-@@ -50,6 +51,8 @@ buildGoModule (finalAttrs: {
-     versionCheckHook
-   ];
- 
-+  passthru.updateScript = nix-update-script { };
-+
-   meta = {
-     description = "Backend of Bark, an iOS App which allows you to push customed notifications to your iPhone";
-     homepage = "https://github.com/Finb/bark-server";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399722`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 1 package built:
+
+- nixpkgs-manual

@@ -1,48 +1,91 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nginx-language-server: 0.8.0 -> 0.9.0
-Date: Fri, 18 Apr 2025 13:11:25 +0000
-Message-ID: <399741@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nginx-language-server: 0.8.0 -> 0.9.0
+Date: Fri, 18 Apr 2025 13:11:26 +0000
+Message-ID: <399741.patch.d985d3024016@nixpkgs.nixlore.dev>
+In-Reply-To: <399741@nixpkgs.nixlore.dev>
+References: <399741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399741
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399741/commits/d985d30240167ec578c12d3760cd22aa858a7029
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
 Diff: https://github.com/pappasam/nginx-language-server/compare/refs/tags/v0.8.0...refs/tags/v0.9.0
+
 Changelog: https://github.com/pappasam/nginx-language-server/blob/refs/tags/v0.9.0/CHANGELOG.md
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ng/nginx-language-server/package.nix      | 30 +++++++++++++------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399741
-base-commit: 5ab6fb906b65b4defefa377a72628ce2feb08336
+diff --git a/pkgs/by-name/ng/nginx-language-server/package.nix b/pkgs/by-name/ng/nginx-language-server/package.nix
+index d9e19b79f7b6..cb7aee0da561 100644
+--- a/pkgs/by-name/ng/nginx-language-server/package.nix
++++ b/pkgs/by-name/ng/nginx-language-server/package.nix
+@@ -1,22 +1,24 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
++  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "nginx-language-server";
+-  version = "0.8.0";
++  version = "0.9.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "pappasam";
+     repo = "nginx-language-server";
+     tag = "v${version}";
+-    hash = "sha256-AXWrNt4f3jkAbidE1goDgFicu4sSBv08f/Igyh2bRII=";
++    hash = "sha256-v9+Y8NBvN8HvTdNrK9D9YQuqDB3olIu5LfYapjlVlAM=";
+   };
+ 
+-  build-system = with python3.pkgs; [
++  build-system = with python3Packages; [
+     poetry-core
+   ];
+ 
+@@ -24,21 +26,31 @@ python3.pkgs.buildPythonApplication rec {
+     "pydantic"
+   ];
+ 
+-  dependencies = with python3.pkgs; [
++  dependencies = with python3Packages; [
+     crossplane
+     lsprotocol
+     pydantic
+     pygls
++    typing-extensions
+   ];
+ 
+   pythonImportsCheck = [ "nginx_language_server" ];
+ 
+-  meta = with lib; {
++  nativeCheckInputs = [
++    versionCheckHook
++  ];
++  versionCheckProgramArg = "--version";
++
++  passthru = {
++    updateScript = nix-update-script { };
++  };
++
++  meta = {
+     description = "Language server for nginx.conf";
+     homepage = "https://github.com/pappasam/nginx-language-server";
+     changelog = "https://github.com/pappasam/nginx-language-server/blob/${src.rev}/CHANGELOG.md";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ GaetanLepage ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
+     mainProgram = "nginx-language-server";
+   };
+ }

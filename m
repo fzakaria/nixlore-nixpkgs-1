@@ -1,19 +1,27 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] f3d: 3.0.0 -> 3.1.0
-Date: Fri, 18 Apr 2025 21:59:36 +0000
-Message-ID: <399844.r2779508429@nixpkgs.nixlore.dev>
-In-Reply-To: <399844@nixpkgs.nixlore.dev>
-References: <399844@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 22:00:25 +0000
+Message-ID: <399627.rc2051169594@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2051155855@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2051155855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399844#pullrequestreview-2779508429
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051169594
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +    package = lib.mkPackageOption pkgs "livekit" { };
+> +
+> +    keyFile = lib.mkOption {
+> +      type = lib.types.path;
+> +      description = ''
+> +        LiveKit key file, with syntax `APIkey: secret`.
+> +        The key and secret are used by other clients or services to connect to your Livekit instance.
+> +      '';
 
-LGTM, thanks.
-
-Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>
+generate-keys doesn't output the same syntax though, so how should the user know what to put?

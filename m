@@ -1,34 +1,72 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cc-wrapper: use lto plugin
-Date: Fri, 18 Apr 2025 05:15:25 +0000
-Message-ID: <399656.patch.e195a6368962@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cc-wrapper: wrap gcc-nm
+Date: Fri, 18 Apr 2025 05:15:26 +0000
+Message-ID: <399656.patch.7af4ba8b8e07@nixpkgs.nixlore.dev>
 In-Reply-To: <399656@nixpkgs.nixlore.dev>
 References: <399656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399656/commits/e195a6368962a837ab08f83ea382943877efffc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399656/commits/7af4ba8b8e07dbd31b44ff7bea0dde08c7bd0a0b
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/cc-wrapper/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ lib/systems/examples.nix                          | 9 +++++++++
+ pkgs/build-support/cc-wrapper/bintools-wrapper.sh | 9 +++++++++
+ pkgs/build-support/cc-wrapper/default.nix         | 5 +++++
+ 3 files changed, 23 insertions(+)
+ create mode 100644 pkgs/build-support/cc-wrapper/bintools-wrapper.sh
 
+diff --git a/lib/systems/examples.nix b/lib/systems/examples.nix
+index de33fce3e8eb..826c5c5ffa1c 100644
+--- a/lib/systems/examples.nix
++++ b/lib/systems/examples.nix
+@@ -84,6 +84,15 @@ rec {
+     useLLVM = true;
+   };
+ 
++  aarch64-linux-gnu-neoverse-n1 = {
++    config = "aarch64-unknown-linux-gnu";
++    gcc = {
++      arch = "armv8-a";
++      tune = "neoverse-n1";
++    };
++    useLLVM = true;
++  };
++
+   pogoplug4 = {
+     config = "armv5tel-unknown-linux-gnueabi";
+   } // platforms.pogoplug4;
+diff --git a/pkgs/build-support/cc-wrapper/bintools-wrapper.sh b/pkgs/build-support/cc-wrapper/bintools-wrapper.sh
+new file mode 100644
+index 000000000000..c41a861c379c
+--- /dev/null
++++ b/pkgs/build-support/cc-wrapper/bintools-wrapper.sh
+@@ -0,0 +1,9 @@
++#! @shell@
++set -eu -o pipefail +o posix
++shopt -s nullglob
++
++if (( "${NIX_DEBUG:-0}" >= 7 )); then
++    set -x
++fi
++
++exec @prog@ --plugin @plugin@ $@
 diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index c6e3cb0dc147..c87be97dc9a7 100644
+index c87be97dc9a7..96c572c3dcc1 100644
 --- a/pkgs/build-support/cc-wrapper/default.nix
 +++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -854,6 +854,11 @@ stdenvNoCC.mkDerivation {
-       echo " -flto -fuse-linker-plugin" >> $out/nix-support/cc-ldflags
+@@ -490,6 +490,11 @@ stdenvNoCC.mkDerivation {
+       elif [ -e $ccPath/cpp ]; then
+         wrap ${targetPrefix}cpp $wrapper $ccPath/cpp
+       fi
++
++      if [ -e $ccPath/${targetPrefix}gcc-nm ]; then
++        export plugin="${cc}/libexec/gcc/${targetPlatform.config}/14.2.1/liblto_plugin.so"
++        wrap ${targetPrefix}gcc-nm ${./bintools-wrapper.sh} $ccPath/${targetPrefix}gcc-nm
++      fi
      ''
  
-+    + optionalString (targetPlatform.useLTO && isGNU) ''
-+      echo " -fuse-linker-plugin -Wl,--plugin=${cc}/libexec/gcc/${targetPlatform.config}/14.2.1/liblto_plugin.so" >> $out/nix-support/cc-cflags
-+      echo " -fuse-linker-plugin --plugin=${cc}/libexec/gcc/${targetPlatform.config}/14.2.1/liblto_plugin.so" >> $out/nix-support/cc-ldflags
-+    ''
-+
-     ##
-     ## Extra custom steps
-     ##
+     # No need to wrap gnat, gnatkr, gnatname or gnatprep; we can just symlink them in

@@ -1,15 +1,29 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_cagebreak_2.3.1_=E2=86=92_2.4.0?=
-Date: Fri, 18 Apr 2025 21:28:14 +0000
-Message-ID: <397720.closed.1745011694@nixpkgs.nixlore.dev>
-In-Reply-To: <397720@nixpkgs.nixlore.dev>
-References: <397720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vcard: 0.16.1 -> 1.0.0
+Date: Fri, 18 Apr 2025 21:54:38 +0000
+Message-ID: <397614.c2816251007@nixpkgs.nixlore.dev>
+In-Reply-To: <397614@nixpkgs.nixlore.dev>
+References: <397614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397720
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397614#issuecomment-2816251007
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397614`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- vcard (python312Packages.vcard)
+- vcard.dist (python312Packages.vcard.dist)
+- python313Packages.vcard
+- python313Packages.vcard.dist

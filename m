@@ -1,40 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jellyfin-ffmpeg: 7.0.2-9 -> 7.1.1-1
-Date: Fri, 18 Apr 2025 19:57:54 +0000
-Message-ID: <399839.patch.a9346ff1b2f6@nixpkgs.nixlore.dev>
-In-Reply-To: <399839@nixpkgs.nixlore.dev>
-References: <399839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immersed: add option to open firewall ports and libraries for hardware encoding support
+Date: Fri, 18 Apr 2025 19:58:30 +0000
+Message-ID: <399766.rc2051060402@nixpkgs.nixlore.dev>
+In-Reply-To: <399766.patch.aa2ccac11498@nixpkgs.nixlore.dev>
+References: <399766@nixpkgs.nixlore.dev> <399766.patch.aa2ccac11498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399839/commits/a9346ff1b2f65497c1146a1cc64b31a522d8b903
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399766#discussion_r2051060402
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/je/jellyfin-ffmpeg/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/programs/immersed.nix b/nixos/modules/programs/immersed.nix
+> @@ -43,6 +49,14 @@ in
+>      };
+>  
+>      environment.systemPackages = [ cfg.package ];
+> +
+> +    networking.firewall = lib.mkIf cfg.openPorts {
 
-diff --git a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-index 005a35d26f03..d419d6b38f42 100644
---- a/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-+++ b/pkgs/by-name/je/jellyfin-ffmpeg/package.nix
-@@ -5,7 +5,7 @@
- }:
- 
- let
--  version = "7.0.2-9";
-+  version = "7.1.1-1";
- in
- 
- (ffmpeg_7-full.override {
-@@ -14,7 +14,7 @@ in
-     owner = "jellyfin";
-     repo = "jellyfin-ffmpeg";
-     rev = "v${version}";
--    hash = "sha256-zaBu/hhFIMjneb7yUzToaJJAaSptxLld8zOvfGckHLY=";
-+    hash = "sha256-gu6+fOCcrGIZiR2hMl9tk97OmCmewOVJibz52DNpL1Q=";
-   };
- }).overrideAttrs
-   (old: {
+Might be helpful to add a comment linking to the following docs:
+
+```suggestion
+    # https://immersed.helpscoutdocs.com/article/23-connection-troubleshooting-linux
+    networking.firewall = lib.mkIf cfg.openPorts {
+```

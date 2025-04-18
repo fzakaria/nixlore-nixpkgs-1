@@ -1,1101 +1,355 @@
 From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] kdePackages: Gear 24.12 -> 25.04, assorted cleanups
-Date: Fri, 18 Apr 2025 07:35:26 +0000
-Message-ID: <399446.c2814822067@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 07:47:24 +0000
+Message-ID: <399446.c2814847839@nixpkgs.nixlore.dev>
 In-Reply-To: <399446@nixpkgs.nixlore.dev>
 References: <399446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399446#issuecomment-2814822067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399446#issuecomment-2814847839
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Logs for `messagelib`:
+```log
+Running phase: qtPreHook
+@nix { "action": "setPhase", "phase": "qtPreHook" }
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/d17qrzkmwxppgslw4q3qsqdivjfa150n-messagelib-25.04.0.tar.xz
+source root is messagelib-25.04.0
+setting SOURCE_DATE_EPOCH to timestamp 1743996535 of file "messagelib-25.04.0/webengineviewer/src/widgets/zoomactionmenu.h"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+cmake flags: -GNinja -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/doc/Messagelib -DCMAKE_INSTALL_INFODIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/k2bp7k9mjs8f03f1x29inld9kwwkp4b2-messagelib-25.04.0-dev/include -DCMAKE_INSTALL_SBINDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/f0m6caffiykyvsjim9376a3hx2yj2ghj-gcc-wrapper-14.2.1.20250322/bin/strip -DCMAKE_RANLIB=/nix/store/f0m6caffiykyvsjim9376a3hx2yj2ghj-gcc-wrapper-14.2.1.20250322/bin/ranlib -DCMAKE_AR=/nix/store/f0m6caffiykyvsjim9376a3hx2yj2ghj-gcc-wrapper-14.2.1.20250322/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0 -DQT_MAJOR_VERSION=6 -DKDE_INSTALL_EXECROOTDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0 -DKDE_INSTALL_BINDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/bin -DKDE_INSTALL_SBINDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/sbin -DKDE_INSTALL_LIBDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/lib -DKDE_INSTALL_LIBEXECDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/libexec -DKDE_INSTALL_CMAKEPACKAGEDIR=/nix/store/k2bp7k9mjs8f03f1x29inld9kwwkp4b2-messagelib-25.04.0-dev/lib/cmake -DKDE_INSTALL_QTPLUGINDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/lib/qt-6/plugins -DKDE_INSTALL_PLUGINDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/lib/qt-6/plugins -DKDE_INSTALL_QMLDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/lib/qt-6/qml -DKDE_INSTALL_INCLUDEDIR=/nix/store/k2bp7k9mjs8f03f1x29inld9kwwkp4b2-messagelib-25.04.0-dev/include -DKDE_INSTALL_LOCALSTATEDIR=/var -DKDE_INSTALL_SHAREDSTATEDIR=/com -DKDE_INSTALL_DATAROOTDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share -DKDE_INSTALL_DATADIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share -DKDE_INSTALL_DOCBUNDLEDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/doc/HTML -DKDE_INSTALL_KCFGDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/config.kcfg -DKDE_INSTALL_KCONFUPDATEDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/kconf_update -DKDE_INSTALL_KAPPTEMPLATESDIR=/nix/store/k2bp7k9mjs8f03f1x29inld9kwwkp4b2-messagelib-25.04.0-dev/share/kdevappwizard/templates -DKDE_INSTALL_KFILETEMPLATESDIR=/nix/store/k2bp7k9mjs8f03f1x29inld9kwwkp4b2-messagelib-25.04.0-dev/share/kdevfiletemplates/templates -DKDE_INSTALL_KXMLGUIDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/kxmlgui5 -DKDE_INSTALL_KNOTIFYRCDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/knotifications6 -DKDE_INSTALL_ICONDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/icons -DKDE_INSTALL_LOCALEDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/locale -DKDE_INSTALL_SOUNDDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/sounds -DKDE_INSTALL_TEMPLATEDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/templates -DKDE_INSTALL_WALLPAPERDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/wallpapers -DKDE_INSTALL_APPDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/applications -DKDE_INSTALL_DESKTOPDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/desktop-directories -DKDE_INSTALL_MIMEDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/mime/packages -DKDE_INSTALL_METAINFODIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/appdata -DKDE_INSTALL_QTQCHDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/doc/qch -DKDE_INSTALL_QCHDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/doc/qch -DKDE_INSTALL_MANDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/man -DKDE_INSTALL_INFODIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/info -DKDE_INSTALL_DBUSDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/dbus-1 -DKDE_INSTALL_DBUSINTERFACEDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/dbus-1/interfaces -DKDE_INSTALL_DBUSSERVICEDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/dbus-1/services -DKDE_INSTALL_DBUSSYSTEMSERVICEDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/dbus-1/system-services -DKDE_INSTALL_SYSCONFDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/etc -DKDE_INSTALL_CONFDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/etc/xdg -DKDE_INSTALL_AUTOSTARTDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/etc/xdg/autostart -DKDE_INSTALL_LOGGINGCATEGORIESDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/qlogging-categories6 -DKDE_INSTALL_SYSTEMDUNITDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/lib/systemd -DKDE_INSTALL_SYSTEMDUSERUNITDIR=/nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0/share/systemd/user -DPROTOC_EXE=/nix/store/s0521fkq7z9lycdgal6y7g726vz5d6zk-protobuf-29.4/bin/protoc -DProtobuf_PROTOC_EXE=/nix/store/s0521fkq7z9lycdgal6y7g726vz5d6zk-protobuf-29.4/bin/protoc -DProtobuf_PROTOC_EXECUTABLE=/nix/store/s0521fkq7z9lycdgal6y7g726vz5d6zk-protobuf-29.4/bin/protoc
+-- The C compiler identification is GNU 14.2.1
+-- The CXX compiler identification is GNU 14.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/f0m6caffiykyvsjim9376a3hx2yj2ghj-gcc-wrapper-14.2.1.20250322/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/f0m6caffiykyvsjim9376a3hx2yj2ghj-gcc-wrapper-14.2.1.20250322/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Installing in /nix/store/z9cm1izx6rg9wd01hg3bg2p0w7z9kmpd-messagelib-25.04.0. Run /build/messagelib-25.04.0/build/prefix.sh to set the environment for Messagelib.
+-- Looking for __GLIBC__
+-- Looking for __GLIBC__ - found
+-- Performing Test _OFFT_IS_64BIT
+-- Performing Test _OFFT_IS_64BIT - Success
+-- Performing Test HAVE_DATE_TIME
+-- Performing Test HAVE_DATE_TIME - Success
+CMake Warning (dev) at /nix/store/1sqmw2yb1m5cxy5dd6hg92yrq2jvi1xv-extra-cmake-modules-6.13.0/share/ECM/kde-modules/KDEClangFormat.cmake:109 (add_custom_command):
+  Exactly one of PRE_BUILD, PRE_LINK, or POST_BUILD must be given.  Assuming
+  POST_BUILD to preserve backward compatibility.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+  Policy CMP0175 is not set: add_custom_command() rejects invalid arguments.
+  Run "cmake --help-policy CMP0175" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  CMakeLists.txt:65 (kde_clang_format)
+This warning is for project developers.  Use -Wno-dev to suppress it.
 
-Command: `nixpkgs-review pr 399446`
+-- Found Python3: /nix/store/fqm9bqqlmaqqr02qbalm1bazp810qfiw-python3-3.12.9/bin/python3.12 (found version "3.12.9") found components: Interpreter
+-- Could NOT find ReuseTool (missing: REUSETOOL_EXECUTABLE) 
+CMake Warning at /nix/store/1sqmw2yb1m5cxy5dd6hg92yrq2jvi1xv-extra-cmake-modules-6.13.0/share/ECM/modules/ECMCheckOutboundLicense.cmake:86 (message):
+  Reuse tool not found, skipping test generation
+Call Stack (most recent call first):
+  CMakeLists.txt:73 (include)
 
----
-### `x86_64-linux`
 
-  :fast_forward: 44 packages marked as broken and skipped:
+-- Skipping execution of outbound license tests.
+-- Found OpenGL: /nix/store/sq50878z0rdxwdyjw3fvbgf6wkpcnpcp-libglvnd-1.7.0/lib/libOpenGL.so
+-- Found WrapOpenGL: TRUE
+-- Found WrapVulkanHeaders: /nix/store/xwhkngnns6ax8fgl7igdd6pqwkav9n5b-vulkan-headers-1.4.309.0/include
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+-- Found Cups: /nix/store/y7gsczfhb18x1pvzhzzz9hw89vdqncck-cups-2.4.11-lib/lib/libcups.so (found version "2.4.11")
+-- Found Gettext: /nix/store/c8d2fyykvq7pyjh6mmwvpfwyx7i6amx5-gettext-0.22.5/bin/msgmerge (found version "0.22.5")
+-- Found X11: /nix/store/i8nr187cpkkhfbm386ixx7s6qfwv16w1-xorgproto-2024.1/include
+-- Looking for XOpenDisplay in /nix/store/05jknh3ia462qj4n4b556gkw3vmbg2lj-libX11-1.8.12/lib/libX11.so;/nix/store/6rp66dkklz0avp2a56frplj5bf1vqaa3-libXext-1.3.6/lib/libXext.so
+-- Looking for XOpenDisplay in /nix/store/05jknh3ia462qj4n4b556gkw3vmbg2lj-libX11-1.8.12/lib/libX11.so;/nix/store/6rp66dkklz0avp2a56frplj5bf1vqaa3-libXext-1.3.6/lib/libXext.so - found
+-- Looking for gethostbyname
+-- Looking for gethostbyname - found
+-- Looking for connect
+-- Looking for connect - found
+-- Looking for remove
+-- Looking for remove - found
+-- Looking for shmat
+-- Looking for shmat - found
+-- Found OpenSSL: /nix/store/yss7dszbr0pz3zqym0kf167rh71l870m-openssl-3.4.1/lib/libcrypto.so (found suitable version "3.4.1", minimum required is "3.0.0")
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+-- The following OPTIONAL packages have been found:
 
-- kdePackages.artikulate
-- kdePackages.artikulate.debug
-- kdePackages.artikulate.dev
-- kdePackages.artikulate.devtools
-- kdePackages.cervisia
-- kdePackages.cervisia.debug
-- kdePackages.cervisia.dev
-- kdePackages.cervisia.devtools
-- kdePackages.itinerary
-- kdePackages.itinerary.debug
-- kdePackages.itinerary.dev
-- kdePackages.itinerary.devtools
-- kdePackages.kajongg
-- kdePackages.kajongg.debug
-- kdePackages.kajongg.dev
-- kdePackages.kajongg.devtools
-- kdePackages.kamoso
-- kdePackages.kamoso.debug
-- kdePackages.kamoso.dev
-- kdePackages.kamoso.devtools
-- kdePackages.kig
-- kdePackages.kig.debug
-- kdePackages.kig.dev
-- kdePackages.kig.devtools
-- kdePackages.kqtquickcharts
-- kdePackages.kqtquickcharts.debug
-- kdePackages.kqtquickcharts.dev
-- kdePackages.kqtquickcharts.devtools
-- kdePackages.ktouch
-- kdePackages.ktouch.debug
-- kdePackages.ktouch.dev
-- kdePackages.ktouch.devtools
-- kdePackages.neochat
-- kdePackages.neochat.debug
-- kdePackages.neochat.dev
-- kdePackages.neochat.devtools
-- kdePackages.rocs
-- kdePackages.rocs.debug
-- kdePackages.rocs.dev
-- kdePackages.rocs.devtools
-- kdePackages.umbrello
-- kdePackages.umbrello.debug
-- kdePackages.umbrello.dev
-- kdePackages.umbrello.devtools
+ * Python3
+   Required to run tests of module ECMCheckOutboundLicense
+ * OpenGL
+ * Qt6Test (required version >= 6.7.0)
+ * Cups
+ * Qt6PrintSupport (required version >= 6.7.0)
+ * Qt6WebEngineCoreTools (required version >= 6.9.0)
+ * Qt6QuickTools (required version >= 6.9.0)
+ * Qt6WebEngineWidgets (required version >= 6.7.0)
+ * Qt6QmlTools (required version >= 6.9.0)
+ * Qt6DBusTools (required version >= 6.9.0)
+ * WrapVulkanHeaders
+ * Qt6CoreTools (required version >= 6.9.0)
+ * Qt6GuiTools (required version >= 6.9.0)
+ * Qt6WidgetsTools (required version >= 6.9.0)
+ * Inotify
+   Filesystem alteration notifications using inotify
 
-  :x: 89 packages failed to build:
+-- The following REQUIRED packages have been found:
 
-- digikam
-- kdePackages.akonadi-calendar
-- kdePackages.akonadi-calendar-tools
-- kdePackages.akonadi-calendar-tools.debug
-- kdePackages.akonadi-calendar-tools.dev
-- kdePackages.akonadi-calendar-tools.devtools
-- kdePackages.akonadi-calendar.debug
-- kdePackages.akonadi-calendar.dev
-- kdePackages.akonadi-calendar.devtools
-- kdePackages.akonadi-import-wizard
-- kdePackages.akonadi-import-wizard.debug
-- kdePackages.akonadi-import-wizard.dev
-- kdePackages.akonadi-import-wizard.devtools
-- kdePackages.akonadiconsole
-- kdePackages.akonadiconsole.debug
-- kdePackages.akonadiconsole.dev
-- kdePackages.akonadiconsole.devtools
-- kdePackages.akregator
-- kdePackages.akregator.debug
-- kdePackages.akregator.dev
-- kdePackages.akregator.devtools
-- kdePackages.calendarsupport
-- kdePackages.calendarsupport.debug
-- kdePackages.calendarsupport.dev
-- kdePackages.calendarsupport.devtools
-- kdePackages.eventviews
-- kdePackages.eventviews.debug
-- kdePackages.eventviews.dev
-- kdePackages.eventviews.devtools
-- kdePackages.grantlee-editor
-- kdePackages.grantlee-editor.debug
-- kdePackages.grantlee-editor.dev
-- kdePackages.grantlee-editor.devtools
-- kdePackages.incidenceeditor
-- kdePackages.incidenceeditor.debug
-- kdePackages.incidenceeditor.dev
-- kdePackages.incidenceeditor.devtools
-- kdePackages.kdepim-addons
-- kdePackages.kdepim-addons.debug
-- kdePackages.kdepim-addons.dev
-- kdePackages.kdepim-addons.devtools
-- kdePackages.kdepim-runtime
-- kdePackages.kdepim-runtime.debug
-- kdePackages.kdepim-runtime.dev
-- kdePackages.kdepim-runtime.devtools
-- kdePackages.kleopatra
-- kdePackages.kleopatra.debug
-- kdePackages.kleopatra.dev
-- kdePackages.kleopatra.devtools
-- kdePackages.kmail
-- kdePackages.kmail.debug
-- kdePackages.kmail.dev
-- kdePackages.kmail.devtools
-- kdePackages.kontact
-- kdePackages.kontact.debug
-- kdePackages.kontact.dev
-- kdePackages.kontact.devtools
-- kdePackages.korganizer
-- kdePackages.korganizer.debug
-- kdePackages.korganizer.dev
-- kdePackages.korganizer.devtools
-- kdePackages.mailcommon
-- kdePackages.mailcommon.debug
-- kdePackages.mailcommon.dev
-- kdePackages.mailcommon.devtools
-- kdePackages.mbox-importer
-- kdePackages.mbox-importer.debug
-- kdePackages.mbox-importer.dev
-- kdePackages.mbox-importer.devtools
-- kdePackages.merkuro
-- kdePackages.merkuro.debug
-- kdePackages.merkuro.dev
-- kdePackages.merkuro.devtools
-- kdePackages.messagelib
-- kdePackages.messagelib.debug
-- kdePackages.messagelib.dev
-- kdePackages.messagelib.devtools
-- kdePackages.mimetreeparser
-- kdePackages.mimetreeparser.debug
-- kdePackages.mimetreeparser.dev
-- kdePackages.mimetreeparser.devtools
-- kdePackages.pim-data-exporter
-- kdePackages.pim-data-exporter.debug
-- kdePackages.pim-data-exporter.dev
-- kdePackages.pim-data-exporter.devtools
-- kdePackages.zanshin
-- kdePackages.zanshin.debug
-- kdePackages.zanshin.dev
-- kdePackages.zanshin.devtools
+ * Qt6 (required version >= 6.7.0)
+ * KF6NewStuff (required version >= 6.9.0)
+ * KF6Archive (required version >= 6.9.0)
+ * Gettext
+ * KF6I18n (required version >= 6.13.0)
+ * KF6IconThemes (required version >= 6.9.0)
+ * KF6Completion (required version >= 6.13.0)
+ * KF6ItemViews (required version >= 6.13.0)
+ * KF6JobWidgets (required version >= 6.13.0)
+ * KF6Service (required version >= 6.9.0)
+ * KF6Sonnet (required version >= 6.13.0)
+ * KF6TextWidgets (required version >= 6.9.0)
+ * KF6WidgetsAddons (required version >= 6.9.0)
+ * KF6SyntaxHighlighting (required version >= 6.9.0)
+ * KF6GuiAddons (required version >= 6.9.0)
+ * KF6Notifications (required version >= 6.9.0)
+ * KF6ColorScheme (required version >= 6.9.0)
+ * ECM (required version >= 6.9.0)
+ * KF6Config (required version >= 6.9.0)
+ * KF6CoreAddons (required version >= 6.9.0)
+ * KF6XmlGui (required version >= 6.9.0)
+ * Qt6Gui (required version >= 6.7.0)
+ * Qt6Network (required version >= 6.7.0)
+ * Qt6Widgets (required version >= 6.7.0)
+ * KPim6Akonadi (required version >= 6.4.0)
+ * KF6Contacts (required version >= 6.9.0)
+ * KF6TextTemplate
+ * KPim6GrantleeTheme (required version >= 6.4.0)
+ * KPim6Gravatar (required version >= 6.4.0)
+ * KPim6IdentityManagementWidgets (required version >= 6.4.0)
+ * Gpgmepp (required version >= 1.23.2)
+ * QGpgmeQt6 (required version >= 1.23.2)
+ * KPim6Libkleo (required version >= 6.4.0)
+ * KPim6MailTransport (required version >= 6.4.0)
+ * KPim6Mbox (required version >= 6.4.0)
+ * KF6Codecs (required version >= 6.9.0)
+ * KPim6AkonadiContactWidgets (required version >= 6.4.0)
+ * KF6KIO (required version >= 6.9.0)
+ * KPim6Mime (required version >= 6.4.0)
+ * KPim6PimCommonAkonadi (required version >= 6.4.0)
+ * KPim6TextEdit (required version >= 6.4.0)
+ * KPim6Libkdepim (required version >= 6.4.0)
+ * KF6TextEditTextToSpeech (required version >= 1.5.4)
+ * KF6TextAutoCorrectionWidgets (required version >= 1.5.4)
+ * KF6TextUtils (required version >= 1.5.4)
+ * KF6TextCustomEditor (required version >= 1.5.4)
+ * KF6TextAddonsWidgets (required version >= 1.5.4)
+ * KPim6AkonadiMime (required version >= 6.4.0)
+ * KF6CalendarCore (required version >= 6.9.0)
+ * KPim6AkonadiSearch (required version >= 6.4.0), The Akonadi Search libraries, <https://invent.kde.org/pim/akonadi-search>
+   Provides search capabilities in KMail and Akonadi
+ * OpenSSL (required version >= 3.0.0)
 
-  :white_check_mark: 937 packages built:
+-- The following features have been disabled:
 
-- firezone-gui-client
-- haruna
-- heroic
-- kdePackages.accessibility-inspector
-- kdePackages.accessibility-inspector.debug
-- kdePackages.accessibility-inspector.dev
-- kdePackages.accessibility-inspector.devtools
-- kdePackages.akonadi
-- kdePackages.akonadi-contacts
-- kdePackages.akonadi-contacts.debug
-- kdePackages.akonadi-contacts.dev
-- kdePackages.akonadi-contacts.devtools
-- kdePackages.akonadi-mime
-- kdePackages.akonadi-mime.debug
-- kdePackages.akonadi-mime.dev
-- kdePackages.akonadi-mime.devtools
-- kdePackages.akonadi-search
-- kdePackages.akonadi-search.debug
-- kdePackages.akonadi-search.dev
-- kdePackages.akonadi-search.devtools
-- kdePackages.akonadi.debug
-- kdePackages.akonadi.dev
-- kdePackages.akonadi.devtools
-- kdePackages.alligator
-- kdePackages.alligator.debug
-- kdePackages.alligator.dev
-- kdePackages.alligator.devtools
-- kdePackages.analitza
-- kdePackages.analitza.debug
-- kdePackages.analitza.dev
-- kdePackages.analitza.devtools
-- kdePackages.angelfish
-- kdePackages.angelfish.debug
-- kdePackages.angelfish.dev
-- kdePackages.angelfish.devtools
-- kdePackages.arianna
-- kdePackages.arianna.debug
-- kdePackages.arianna.dev
-- kdePackages.arianna.devtools
-- kdePackages.ark
-- kdePackages.ark.debug
-- kdePackages.ark.dev
-- kdePackages.ark.devtools
-- kdePackages.audex
-- kdePackages.audex.debug
-- kdePackages.audex.dev
-- kdePackages.audex.devtools
-- kdePackages.audiocd-kio
-- kdePackages.audiocd-kio.debug
-- kdePackages.audiocd-kio.dev
-- kdePackages.audiocd-kio.devtools
-- kdePackages.audiotube
-- kdePackages.audiotube.debug
-- kdePackages.audiotube.dev
-- kdePackages.audiotube.devtools
-- kdePackages.baloo
-- kdePackages.baloo-widgets
-- kdePackages.baloo-widgets.debug
-- kdePackages.baloo-widgets.dev
-- kdePackages.baloo-widgets.devtools
-- kdePackages.baloo.debug
-- kdePackages.baloo.dev
-- kdePackages.baloo.devtools
-- kdePackages.blinken
-- kdePackages.blinken.debug
-- kdePackages.blinken.dev
-- kdePackages.blinken.devtools
-- kdePackages.bomber
-- kdePackages.bomber.debug
-- kdePackages.bomber.dev
-- kdePackages.bomber.devtools
-- kdePackages.bovo
-- kdePackages.bovo.debug
-- kdePackages.bovo.dev
-- kdePackages.bovo.devtools
-- kdePackages.calindori
-- kdePackages.calindori.debug
-- kdePackages.calindori.dev
-- kdePackages.calindori.devtools
-- kdePackages.calligra
-- kdePackages.calligra.debug
-- kdePackages.calligra.dev
-- kdePackages.calligra.devtools
-- kdePackages.cantor
-- kdePackages.cantor.debug
-- kdePackages.cantor.dev
-- kdePackages.cantor.devtools
-- kdePackages.colord-kde
-- kdePackages.colord-kde.debug
-- kdePackages.colord-kde.dev
-- kdePackages.colord-kde.devtools
-- kdePackages.discover
-- kdePackages.discover.debug
-- kdePackages.discover.dev
-- kdePackages.discover.devtools
-- kdePackages.dolphin
-- kdePackages.dolphin-plugins
-- kdePackages.dolphin-plugins.debug
-- kdePackages.dolphin-plugins.dev
-- kdePackages.dolphin-plugins.devtools
-- kdePackages.dolphin.debug
-- kdePackages.dolphin.dev
-- kdePackages.dolphin.devtools
-- kdePackages.dragon
-- kdePackages.dragon.debug
-- kdePackages.dragon.dev
-- kdePackages.dragon.devtools
-- kdePackages.elisa
-- kdePackages.elisa.debug
-- kdePackages.elisa.dev
-- kdePackages.elisa.devtools
-- kdePackages.falkon
-- kdePackages.falkon.debug
-- kdePackages.falkon.dev
-- kdePackages.falkon.devtools
-- kdePackages.ffmpegthumbs
-- kdePackages.ffmpegthumbs.debug
-- kdePackages.ffmpegthumbs.dev
-- kdePackages.ffmpegthumbs.devtools
-- kdePackages.filelight
-- kdePackages.filelight.debug
-- kdePackages.filelight.dev
-- kdePackages.filelight.devtools
-- kdePackages.francis
-- kdePackages.francis.debug
-- kdePackages.francis.dev
-- kdePackages.francis.devtools
-- kdePackages.ghostwriter
-- kdePackages.ghostwriter.debug
-- kdePackages.ghostwriter.dev
-- kdePackages.ghostwriter.devtools
-- kdePackages.granatier
-- kdePackages.granatier.debug
-- kdePackages.granatier.dev
-- kdePackages.granatier.devtools
-- kdePackages.grantleetheme
-- kdePackages.grantleetheme.debug
-- kdePackages.grantleetheme.dev
-- kdePackages.grantleetheme.devtools
-- kdePackages.gwenview
-- kdePackages.gwenview.debug
-- kdePackages.gwenview.dev
-- kdePackages.gwenview.devtools
-- kdePackages.isoimagewriter
-- kdePackages.isoimagewriter.debug
-- kdePackages.isoimagewriter.dev
-- kdePackages.isoimagewriter.devtools
-- kdePackages.juk
-- kdePackages.juk.debug
-- kdePackages.juk.dev
-- kdePackages.juk.devtools
-- kdePackages.k3b
-- kdePackages.k3b.debug
-- kdePackages.k3b.dev
-- kdePackages.k3b.devtools
-- kdePackages.kaccounts-integration
-- kdePackages.kaccounts-integration.debug
-- kdePackages.kaccounts-integration.dev
-- kdePackages.kaccounts-integration.devtools
-- kdePackages.kaccounts-providers
-- kdePackages.kaccounts-providers.debug
-- kdePackages.kaccounts-providers.dev
-- kdePackages.kaccounts-providers.devtools
-- kdePackages.kaddressbook
-- kdePackages.kaddressbook.debug
-- kdePackages.kaddressbook.dev
-- kdePackages.kaddressbook.devtools
-- kdePackages.kalarm
-- kdePackages.kalarm.debug
-- kdePackages.kalarm.dev
-- kdePackages.kalarm.devtools
-- kdePackages.kalgebra
-- kdePackages.kalgebra.debug
-- kdePackages.kalgebra.dev
-- kdePackages.kalgebra.devtools
-- kdePackages.kalk
-- kdePackages.kalk.debug
-- kdePackages.kalk.dev
-- kdePackages.kalk.devtools
-- kdePackages.kalm
-- kdePackages.kalm.debug
-- kdePackages.kalm.dev
-- kdePackages.kalm.devtools
-- kdePackages.kalzium
-- kdePackages.kalzium.debug
-- kdePackages.kalzium.dev
-- kdePackages.kalzium.devtools
-- kdePackages.kamera
-- kdePackages.kamera.debug
-- kdePackages.kamera.dev
-- kdePackages.kamera.devtools
-- kdePackages.kanagram
-- kdePackages.kanagram.debug
-- kdePackages.kanagram.dev
-- kdePackages.kanagram.devtools
-- kdePackages.kapman
-- kdePackages.kapman.debug
-- kdePackages.kapman.dev
-- kdePackages.kapman.devtools
-- kdePackages.kapptemplate
-- kdePackages.kapptemplate.debug
-- kdePackages.kapptemplate.dev
-- kdePackages.kapptemplate.devtools
-- kdePackages.kasts
-- kdePackages.kasts.debug
-- kdePackages.kasts.dev
-- kdePackages.kasts.devtools
-- kdePackages.kate
-- kdePackages.kate.debug
-- kdePackages.kate.dev
-- kdePackages.kate.devtools
-- kdePackages.katomic
-- kdePackages.katomic.debug
-- kdePackages.katomic.dev
-- kdePackages.katomic.devtools
-- kdePackages.kbackup
-- kdePackages.kbackup.debug
-- kdePackages.kbackup.dev
-- kdePackages.kbackup.devtools
-- kdePackages.kblackbox
-- kdePackages.kblackbox.debug
-- kdePackages.kblackbox.dev
-- kdePackages.kblackbox.devtools
-- kdePackages.kblocks
-- kdePackages.kblocks.debug
-- kdePackages.kblocks.dev
-- kdePackages.kblocks.devtools
-- kdePackages.kbounce
-- kdePackages.kbounce.debug
-- kdePackages.kbounce.dev
-- kdePackages.kbounce.devtools
-- kdePackages.kbreakout
-- kdePackages.kbreakout.debug
-- kdePackages.kbreakout.dev
-- kdePackages.kbreakout.devtools
-- kdePackages.kbruch
-- kdePackages.kbruch.debug
-- kdePackages.kbruch.dev
-- kdePackages.kbruch.devtools
-- kdePackages.kcachegrind
-- kdePackages.kcachegrind.debug
-- kdePackages.kcachegrind.dev
-- kdePackages.kcachegrind.devtools
-- kdePackages.kcalc
-- kdePackages.kcalc.debug
-- kdePackages.kcalc.dev
-- kdePackages.kcalc.devtools
-- kdePackages.kcalutils
-- kdePackages.kcalutils.debug
-- kdePackages.kcalutils.dev
-- kdePackages.kcalutils.devtools
-- kdePackages.kcharselect
-- kdePackages.kcharselect.debug
-- kdePackages.kcharselect.dev
-- kdePackages.kcharselect.devtools
-- kdePackages.kclock
-- kdePackages.kclock.debug
-- kdePackages.kclock.dev
-- kdePackages.kclock.devtools
-- kdePackages.kcolorchooser
-- kdePackages.kcolorchooser.debug
-- kdePackages.kcolorchooser.dev
-- kdePackages.kcolorchooser.devtools
-- kdePackages.kcron
-- kdePackages.kcron.debug
-- kdePackages.kcron.dev
-- kdePackages.kcron.devtools
-- kdePackages.kde-dev-scripts
-- kdePackages.kde-dev-scripts.debug
-- kdePackages.kde-dev-scripts.dev
-- kdePackages.kde-dev-scripts.devtools
-- kdePackages.kde-dev-utils
-- kdePackages.kde-dev-utils.debug
-- kdePackages.kde-dev-utils.dev
-- kdePackages.kde-dev-utils.devtools
-- kdePackages.kde-inotify-survey
-- kdePackages.kde-inotify-survey.debug
-- kdePackages.kde-inotify-survey.dev
-- kdePackages.kde-inotify-survey.devtools
-- kdePackages.kdebugsettings
-- kdePackages.kdebugsettings.debug
-- kdePackages.kdebugsettings.dev
-- kdePackages.kdebugsettings.devtools
-- kdePackages.kdeconnect-kde
-- kdePackages.kdeconnect-kde.debug
-- kdePackages.kdeconnect-kde.dev
-- kdePackages.kdeconnect-kde.devtools
-- kdePackages.kdeedu-data
-- kdePackages.kdeedu-data.debug
-- kdePackages.kdeedu-data.dev
-- kdePackages.kdeedu-data.devtools
-- kdePackages.kdegraphics-mobipocket
-- kdePackages.kdegraphics-mobipocket.debug
-- kdePackages.kdegraphics-mobipocket.dev
-- kdePackages.kdegraphics-mobipocket.devtools
-- kdePackages.kdegraphics-thumbnailers
-- kdePackages.kdegraphics-thumbnailers.debug
-- kdePackages.kdegraphics-thumbnailers.dev
-- kdePackages.kdegraphics-thumbnailers.devtools
-- kdePackages.kdenetwork-filesharing
-- kdePackages.kdenetwork-filesharing.debug
-- kdePackages.kdenetwork-filesharing.dev
-- kdePackages.kdenetwork-filesharing.devtools
-- kdePackages.kdenlive
-- kdePackages.kdenlive.debug
-- kdePackages.kdenlive.dev
-- kdePackages.kdenlive.devtools
-- kdePackages.kdeplasma-addons
-- kdePackages.kdeplasma-addons.debug
-- kdePackages.kdeplasma-addons.dev
-- kdePackages.kdeplasma-addons.devtools
-- kdePackages.kdesdk-kio
-- kdePackages.kdesdk-kio.debug
-- kdePackages.kdesdk-kio.dev
-- kdePackages.kdesdk-kio.devtools
-- kdePackages.kdesdk-thumbnailers
-- kdePackages.kdesdk-thumbnailers.debug
-- kdePackages.kdesdk-thumbnailers.dev
-- kdePackages.kdesdk-thumbnailers.devtools
-- kdePackages.kdev-php
-- kdePackages.kdev-php.debug
-- kdePackages.kdev-php.dev
-- kdePackages.kdev-php.devtools
-- kdePackages.kdev-python
-- kdePackages.kdev-python.debug
-- kdePackages.kdev-python.dev
-- kdePackages.kdev-python.devtools
-- kdePackages.kdevelop
-- kdePackages.kdevelop.debug
-- kdePackages.kdevelop.dev
-- kdePackages.kdevelop.devtools
-- kdePackages.kdf
-- kdePackages.kdf.debug
-- kdePackages.kdf.dev
-- kdePackages.kdf.devtools
-- kdePackages.kdialog
-- kdePackages.kdialog.debug
-- kdePackages.kdialog.dev
-- kdePackages.kdialog.devtools
-- kdePackages.kdiamond
-- kdePackages.kdiamond.debug
-- kdePackages.kdiamond.dev
-- kdePackages.kdiamond.devtools
-- kdePackages.keditbookmarks
-- kdePackages.keditbookmarks.debug
-- kdePackages.keditbookmarks.dev
-- kdePackages.keditbookmarks.devtools
-- kdePackages.keysmith
-- kdePackages.keysmith.debug
-- kdePackages.keysmith.dev
-- kdePackages.keysmith.devtools
-- kdePackages.kfilemetadata
-- kdePackages.kfilemetadata.debug
-- kdePackages.kfilemetadata.dev
-- kdePackages.kfilemetadata.devtools
-- kdePackages.kfind
-- kdePackages.kfind.debug
-- kdePackages.kfind.dev
-- kdePackages.kfind.devtools
-- kdePackages.kfourinline
-- kdePackages.kfourinline.debug
-- kdePackages.kfourinline.dev
-- kdePackages.kfourinline.devtools
-- kdePackages.kgeography
-- kdePackages.kgeography.debug
-- kdePackages.kgeography.dev
-- kdePackages.kgeography.devtools
-- kdePackages.kget
-- kdePackages.kget.debug
-- kdePackages.kget.dev
-- kdePackages.kget.devtools
-- kdePackages.kgoldrunner
-- kdePackages.kgoldrunner.debug
-- kdePackages.kgoldrunner.dev
-- kdePackages.kgoldrunner.devtools
-- kdePackages.kgpg
-- kdePackages.kgpg.debug
-- kdePackages.kgpg.dev
-- kdePackages.kgpg.devtools
-- kdePackages.kgraphviewer
-- kdePackages.kgraphviewer.debug
-- kdePackages.kgraphviewer.dev
-- kdePackages.kgraphviewer.devtools
-- kdePackages.khangman
-- kdePackages.khangman.debug
-- kdePackages.khangman.dev
-- kdePackages.khangman.devtools
-- kdePackages.khealthcertificate
-- kdePackages.khealthcertificate.debug
-- kdePackages.khealthcertificate.dev
-- kdePackages.khealthcertificate.devtools
-- kdePackages.khelpcenter
-- kdePackages.khelpcenter.debug
-- kdePackages.khelpcenter.dev
-- kdePackages.khelpcenter.devtools
-- kdePackages.kidentitymanagement
-- kdePackages.kidentitymanagement.debug
-- kdePackages.kidentitymanagement.dev
-- kdePackages.kidentitymanagement.devtools
-- kdePackages.kigo
-- kdePackages.kigo.debug
-- kdePackages.kigo.dev
-- kdePackages.kigo.devtools
-- kdePackages.killbots
-- kdePackages.killbots.debug
-- kdePackages.killbots.dev
-- kdePackages.killbots.devtools
-- kdePackages.kimagemapeditor
-- kdePackages.kimagemapeditor.debug
-- kdePackages.kimagemapeditor.dev
-- kdePackages.kimagemapeditor.devtools
-- kdePackages.kimap
-- kdePackages.kimap.debug
-- kdePackages.kimap.dev
-- kdePackages.kimap.devtools
-- kdePackages.kio-admin
-- kdePackages.kio-admin.debug
-- kdePackages.kio-admin.dev
-- kdePackages.kio-admin.devtools
-- kdePackages.kio-extras
-- kdePackages.kio-extras.debug
-- kdePackages.kio-extras.dev
-- kdePackages.kio-extras.devtools
-- kdePackages.kio-gdrive
-- kdePackages.kio-gdrive.debug
-- kdePackages.kio-gdrive.dev
-- kdePackages.kio-gdrive.devtools
-- kdePackages.kio-zeroconf
-- kdePackages.kio-zeroconf.debug
-- kdePackages.kio-zeroconf.dev
-- kdePackages.kio-zeroconf.devtools
-- kdePackages.kirigami-gallery
-- kdePackages.kirigami-gallery.debug
-- kdePackages.kirigami-gallery.dev
-- kdePackages.kirigami-gallery.devtools
-- kdePackages.kiriki
-- kdePackages.kiriki.debug
-- kdePackages.kiriki.dev
-- kdePackages.kiriki.devtools
-- kdePackages.kiten
-- kdePackages.kiten.debug
-- kdePackages.kiten.dev
-- kdePackages.kiten.devtools
-- kdePackages.kitinerary
-- kdePackages.kitinerary.debug
-- kdePackages.kitinerary.dev
-- kdePackages.kitinerary.devtools
-- kdePackages.kjournald
-- kdePackages.kjournald.debug
-- kdePackages.kjournald.dev
-- kdePackages.kjournald.devtools
-- kdePackages.kjumpingcube
-- kdePackages.kjumpingcube.debug
-- kdePackages.kjumpingcube.dev
-- kdePackages.kjumpingcube.devtools
-- kdePackages.kldap
-- kdePackages.kldap.debug
-- kdePackages.kldap.dev
-- kdePackages.kldap.devtools
-- kdePackages.klettres
-- kdePackages.klettres.debug
-- kdePackages.klettres.dev
-- kdePackages.klettres.devtools
-- kdePackages.klickety
-- kdePackages.klickety.debug
-- kdePackages.klickety.dev
-- kdePackages.klickety.devtools
-- kdePackages.klines
-- kdePackages.klines.debug
-- kdePackages.klines.dev
-- kdePackages.klines.devtools
-- kdePackages.kmag
-- kdePackages.kmag.debug
-- kdePackages.kmag.dev
-- kdePackages.kmag.devtools
-- kdePackages.kmahjongg
-- kdePackages.kmahjongg.debug
-- kdePackages.kmahjongg.dev
-- kdePackages.kmahjongg.devtools
-- kdePackages.kmail-account-wizard
-- kdePackages.kmail-account-wizard.debug
-- kdePackages.kmail-account-wizard.dev
-- kdePackages.kmail-account-wizard.devtools
-- kdePackages.kmailtransport
-- kdePackages.kmailtransport.debug
-- kdePackages.kmailtransport.dev
-- kdePackages.kmailtransport.devtools
-- kdePackages.kmbox
-- kdePackages.kmbox.debug
-- kdePackages.kmbox.dev
-- kdePackages.kmbox.devtools
-- kdePackages.kmime
-- kdePackages.kmime.debug
-- kdePackages.kmime.dev
-- kdePackages.kmime.devtools
-- kdePackages.kmines
-- kdePackages.kmines.debug
-- kdePackages.kmines.dev
-- kdePackages.kmines.devtools
-- kdePackages.kmix
-- kdePackages.kmix.debug
-- kdePackages.kmix.dev
-- kdePackages.kmix.devtools
-- kdePackages.kmousetool
-- kdePackages.kmousetool.debug
-- kdePackages.kmousetool.dev
-- kdePackages.kmousetool.devtools
-- kdePackages.kmouth
-- kdePackages.kmouth.debug
-- kdePackages.kmouth.dev
-- kdePackages.kmouth.devtools
-- kdePackages.kmplot
-- kdePackages.kmplot.debug
-- kdePackages.kmplot.dev
-- kdePackages.kmplot.devtools
-- kdePackages.knavalbattle
-- kdePackages.knavalbattle.debug
-- kdePackages.knavalbattle.dev
-- kdePackages.knavalbattle.devtools
-- kdePackages.knetwalk
-- kdePackages.knetwalk.debug
-- kdePackages.knetwalk.dev
-- kdePackages.knetwalk.devtools
-- kdePackages.knights
-- kdePackages.knights.debug
-- kdePackages.knights.dev
-- kdePackages.knights.devtools
-- kdePackages.koko
-- kdePackages.koko.debug
-- kdePackages.koko.dev
-- kdePackages.koko.devtools
-- kdePackages.kolf
-- kdePackages.kolf.debug
-- kdePackages.kolf.dev
-- kdePackages.kolf.devtools
-- kdePackages.kollision
-- kdePackages.kollision.debug
-- kdePackages.kollision.dev
-- kdePackages.kollision.devtools
-- kdePackages.kolourpaint
-- kdePackages.kolourpaint.debug
-- kdePackages.kolourpaint.dev
-- kdePackages.kolourpaint.devtools
-- kdePackages.kompare
-- kdePackages.kompare.debug
-- kdePackages.kompare.dev
-- kdePackages.kompare.devtools
-- kdePackages.kongress
-- kdePackages.kongress.debug
-- kdePackages.kongress.dev
-- kdePackages.kongress.devtools
-- kdePackages.konqueror
-- kdePackages.konqueror.debug
-- kdePackages.konqueror.dev
-- kdePackages.konqueror.devtools
-- kdePackages.konquest
-- kdePackages.konquest.debug
-- kdePackages.konquest.dev
-- kdePackages.konquest.devtools
-- kdePackages.konsole
-- kdePackages.konsole.debug
-- kdePackages.konsole.dev
-- kdePackages.konsole.devtools
-- kdePackages.kontactinterface
-- kdePackages.kontactinterface.debug
-- kdePackages.kontactinterface.dev
-- kdePackages.kontactinterface.devtools
-- kdePackages.kontrast
-- kdePackages.kontrast.debug
-- kdePackages.kontrast.dev
-- kdePackages.kontrast.devtools
-- kdePackages.konversation
-- kdePackages.konversation.debug
-- kdePackages.konversation.dev
-- kdePackages.konversation.devtools
-- kdePackages.kopeninghours
-- kdePackages.kopeninghours.debug
-- kdePackages.kopeninghours.dev
-- kdePackages.kopeninghours.devtools
-- kdePackages.kosmindoormap
-- kdePackages.kosmindoormap.debug
-- kdePackages.kosmindoormap.dev
-- kdePackages.kosmindoormap.devtools
-- kdePackages.kpat
-- kdePackages.kpat.debug
-- kdePackages.kpat.dev
-- kdePackages.kpat.devtools
-- kdePackages.kpimtextedit
-- kdePackages.kpimtextedit.debug
-- kdePackages.kpimtextedit.dev
-- kdePackages.kpimtextedit.devtools
-- kdePackages.kpkpass
-- kdePackages.kpkpass.debug
-- kdePackages.kpkpass.dev
-- kdePackages.kpkpass.devtools
-- kdePackages.kpmcore
-- kdePackages.kpmcore.debug
-- kdePackages.kpmcore.dev
-- kdePackages.kpmcore.devtools
-- kdePackages.kpublictransport
-- kdePackages.kpublictransport.debug
-- kdePackages.kpublictransport.dev
-- kdePackages.kpublictransport.devtools
-- kdePackages.krdc
-- kdePackages.krdc.debug
-- kdePackages.krdc.dev
-- kdePackages.krdc.devtools
-- kdePackages.krecorder
-- kdePackages.krecorder.debug
-- kdePackages.krecorder.dev
-- kdePackages.krecorder.devtools
-- kdePackages.kreversi
-- kdePackages.kreversi.debug
-- kdePackages.kreversi.dev
-- kdePackages.kreversi.devtools
-- kdePackages.krfb
-- kdePackages.krfb.debug
-- kdePackages.krfb.dev
-- kdePackages.krfb.devtools
-- kdePackages.kruler
-- kdePackages.kruler.debug
-- kdePackages.kruler.dev
-- kdePackages.kruler.devtools
-- kdePackages.ksanecore
-- kdePackages.ksanecore.debug
-- kdePackages.ksanecore.dev
-- kdePackages.ksanecore.devtools
-- kdePackages.kshisen
-- kdePackages.kshisen.debug
-- kdePackages.kshisen.dev
-- kdePackages.kshisen.devtools
-- kdePackages.ksirk
-- kdePackages.ksirk.debug
-- kdePackages.ksirk.dev
-- kdePackages.ksirk.devtools
-- kdePackages.ksmtp
-- kdePackages.ksmtp.debug
-- kdePackages.ksmtp.dev
-- kdePackages.ksmtp.devtools
-- kdePackages.ksnakeduel
-- kdePackages.ksnakeduel.debug
-- kdePackages.ksnakeduel.dev
-- kdePackages.ksnakeduel.devtools
-- kdePackages.kspaceduel
-- kdePackages.kspaceduel.debug
-- kdePackages.kspaceduel.dev
-- kdePackages.kspaceduel.devtools
-- kdePackages.ksquares
-- kdePackages.ksquares.debug
-- kdePackages.ksquares.dev
-- kdePackages.ksquares.devtools
-- kdePackages.ksudoku
-- kdePackages.ksudoku.debug
-- kdePackages.ksudoku.dev
-- kdePackages.ksudoku.devtools
-- kdePackages.ksystemlog
-- kdePackages.ksystemlog.debug
-- kdePackages.ksystemlog.dev
-- kdePackages.ksystemlog.devtools
-- kdePackages.ksystemstats
-- kdePackages.ksystemstats.debug
-- kdePackages.ksystemstats.dev
-- kdePackages.ksystemstats.devtools
-- kdePackages.kteatime
-- kdePackages.kteatime.debug
-- kdePackages.kteatime.dev
-- kdePackages.kteatime.devtools
-- kdePackages.ktextaddons
-- kdePackages.ktextaddons.debug
-- kdePackages.ktextaddons.dev
-- kdePackages.ktextaddons.devtools
-- kdePackages.ktimer
-- kdePackages.ktimer.debug
-- kdePackages.ktimer.dev
-- kdePackages.ktimer.devtools
-- kdePackages.ktnef
-- kdePackages.ktnef.debug
-- kdePackages.ktnef.dev
-- kdePackages.ktnef.devtools
-- kdePackages.ktorrent
-- kdePackages.ktorrent.debug
-- kdePackages.ktorrent.dev
-- kdePackages.ktorrent.devtools
-- kdePackages.ktrip
-- kdePackages.ktrip.debug
-- kdePackages.ktrip.dev
-- kdePackages.ktrip.devtools
-- kdePackages.ktuberling
-- kdePackages.ktuberling.debug
-- kdePackages.ktuberling.dev
-- kdePackages.ktuberling.devtools
-- kdePackages.kturtle
-- kdePackages.kturtle.debug
-- kdePackages.kturtle.dev
-- kdePackages.kturtle.devtools
-- kdePackages.kubrick
-- kdePackages.kubrick.debug
-- kdePackages.kubrick.dev
-- kdePackages.kubrick.devtools
-- kdePackages.kunifiedpush
-- kdePackages.kunifiedpush.debug
-- kdePackages.kunifiedpush.dev
-- kdePackages.kunifiedpush.devtools
-- kdePackages.kwalletmanager
-- kdePackages.kwalletmanager.debug
-- kdePackages.kwalletmanager.dev
-- kdePackages.kwalletmanager.devtools
-- kdePackages.kwave
-- kdePackages.kwave.debug
-- kdePackages.kwave.dev
-- kdePackages.kwave.devtools
-- kdePackages.kweather
-- kdePackages.kweather.debug
-- kdePackages.kweather.dev
-- kdePackages.kweather.devtools
-- kdePackages.kweathercore
-- kdePackages.kweathercore.debug
-- kdePackages.kweathercore.dev
-- kdePackages.kweathercore.devtools
-- kdePackages.kwordquiz
-- kdePackages.kwordquiz.debug
-- kdePackages.kwordquiz.dev
-- kdePackages.kwordquiz.devtools
-- kdePackages.libgravatar
-- kdePackages.libgravatar.debug
-- kdePackages.libgravatar.dev
-- kdePackages.libgravatar.devtools
-- kdePackages.libkcddb
-- kdePackages.libkcddb.debug
-- kdePackages.libkcddb.dev
-- kdePackages.libkcddb.devtools
-- kdePackages.libkcompactdisc
-- kdePackages.libkcompactdisc.debug
-- kdePackages.libkcompactdisc.dev
-- kdePackages.libkcompactdisc.devtools
-- kdePackages.libkdcraw
-- kdePackages.libkdcraw.debug
-- kdePackages.libkdcraw.dev
-- kdePackages.libkdcraw.devtools
-- kdePackages.libkdegames
-- kdePackages.libkdegames.debug
-- kdePackages.libkdegames.dev
-- kdePackages.libkdegames.devtools
-- kdePackages.libkdepim
-- kdePackages.libkdepim.debug
-- kdePackages.libkdepim.dev
-- kdePackages.libkdepim.devtools
-- kdePackages.libkeduvocdocument
-- kdePackages.libkeduvocdocument.debug
-- kdePackages.libkeduvocdocument.dev
-- kdePackages.libkeduvocdocument.devtools
-- kdePackages.libkexiv2
-- kdePackages.libkexiv2.debug
-- kdePackages.libkexiv2.dev
-- kdePackages.libkexiv2.devtools
-- kdePackages.libkgapi
-- kdePackages.libkgapi.debug
-- kdePackages.libkgapi.dev
-- kdePackages.libkgapi.devtools
-- kdePackages.libkleo
-- kdePackages.libkleo.debug
-- kdePackages.libkleo.dev
-- kdePackages.libkleo.devtools
-- kdePackages.libkmahjongg
-- kdePackages.libkmahjongg.debug
-- kdePackages.libkmahjongg.dev
-- kdePackages.libkmahjongg.devtools
-- kdePackages.libkomparediff2
-- kdePackages.libkomparediff2.debug
-- kdePackages.libkomparediff2.dev
-- kdePackages.libkomparediff2.devtools
-- kdePackages.libksane
-- kdePackages.libksane.debug
-- kdePackages.libksane.dev
-- kdePackages.libksane.devtools
-- kdePackages.libksieve
-- kdePackages.libksieve.debug
-- kdePackages.libksieve.dev
-- kdePackages.libksieve.devtools
-- kdePackages.libktorrent
-- kdePackages.libktorrent.debug
-- kdePackages.libktorrent.dev
-- kdePackages.libktorrent.devtools
-- kdePackages.lokalize
-- kdePackages.lokalize.debug
-- kdePackages.lokalize.dev
-- kdePackages.lokalize.devtools
-- kdePackages.lskat
-- kdePackages.lskat.debug
-- kdePackages.lskat.dev
-- kdePackages.lskat.devtools
-- kdePackages.mailimporter
-- kdePackages.mailimporter.debug
-- kdePackages.mailimporter.dev
-- kdePackages.mailimporter.devtools
-- kdePackages.marble
-- kdePackages.marble.debug
-- kdePackages.marble.dev
-- kdePackages.marble.devtools
-- kdePackages.markdownpart
-- kdePackages.markdownpart.debug
-- kdePackages.markdownpart.dev
-- kdePackages.markdownpart.devtools
-- kdePackages.marknote
-- kdePackages.marknote.debug
-- kdePackages.marknote.dev
-- kdePackages.marknote.devtools
-- kdePackages.massif-visualizer
-- kdePackages.massif-visualizer.debug
-- kdePackages.massif-visualizer.dev
-- kdePackages.massif-visualizer.devtools
-- kdePackages.minuet
-- kdePackages.minuet.debug
-- kdePackages.minuet.dev
-- kdePackages.minuet.devtools
-- kdePackages.okular
-- kdePackages.okular.debug
-- kdePackages.okular.dev
-- kdePackages.okular.devtools
-- kdePackages.palapeli
-- kdePackages.palapeli.debug
-- kdePackages.palapeli.dev
-- kdePackages.palapeli.devtools
-- kdePackages.parley
-- kdePackages.parley.debug
-- kdePackages.parley.dev
-- kdePackages.parley.devtools
-- kdePackages.partitionmanager
-- kdePackages.partitionmanager.debug
-- kdePackages.partitionmanager.dev
-- kdePackages.partitionmanager.devtools
-- kdePackages.picmi
-- kdePackages.picmi.debug
-- kdePackages.picmi.dev
-- kdePackages.picmi.devtools
-- kdePackages.pim-sieve-editor
-- kdePackages.pim-sieve-editor.debug
-- kdePackages.pim-sieve-editor.dev
-- kdePackages.pim-sieve-editor.devtools
-- kdePackages.pimcommon
-- kdePackages.pimcommon.debug
-- kdePackages.pimcommon.dev
-- kdePackages.pimcommon.devtools
-- kdePackages.plasma-browser-integration
-- kdePackages.plasma-browser-integration.debug
-- kdePackages.plasma-browser-integration.dev
-- kdePackages.plasma-browser-integration.devtools
-- kdePackages.plasma-desktop
-- kdePackages.plasma-desktop.debug
-- kdePackages.plasma-desktop.dev
-- kdePackages.plasma-desktop.devtools
-- kdePackages.plasma-mobile
-- kdePackages.plasma-mobile.debug
-- kdePackages.plasma-mobile.dev
-- kdePackages.plasma-mobile.devtools
-- kdePackages.plasma-pa
-- kdePackages.plasma-pa.debug
-- kdePackages.plasma-pa.dev
-- kdePackages.plasma-pa.devtools
-- kdePackages.plasma-workspace
-- kdePackages.plasma-workspace.debug
-- kdePackages.plasma-workspace.dev
-- kdePackages.plasma-workspace.devtools
-- kdePackages.plasmatube
-- kdePackages.plasmatube.debug
-- kdePackages.plasmatube.dev
-- kdePackages.plasmatube.devtools
-- kdePackages.powerdevil
-- kdePackages.powerdevil.debug
-- kdePackages.powerdevil.dev
-- kdePackages.powerdevil.devtools
-- kdePackages.poxml
-- kdePackages.poxml.debug
-- kdePackages.poxml.dev
-- kdePackages.poxml.devtools
-- kdePackages.purpose
-- kdePackages.purpose.debug
-- kdePackages.purpose.dev
-- kdePackages.purpose.devtools
-- kdePackages.qmlkonsole
-- kdePackages.qmlkonsole.debug
-- kdePackages.qmlkonsole.dev
-- kdePackages.qmlkonsole.devtools
-- kdePackages.qrca
-- kdePackages.qrca.debug
-- kdePackages.qrca.dev
-- kdePackages.qrca.devtools
-- kdePackages.signon-kwallet-extension
-- kdePackages.signon-kwallet-extension.debug
-- kdePackages.signon-kwallet-extension.dev
-- kdePackages.signon-kwallet-extension.devtools
-- kdePackages.skanlite
-- kdePackages.skanlite.debug
-- kdePackages.skanlite.dev
-- kdePackages.skanlite.devtools
-- kdePackages.skanpage
-- kdePackages.skanpage.debug
-- kdePackages.skanpage.dev
-- kdePackages.skanpage.devtools
-- kdePackages.skladnik
-- kdePackages.skladnik.debug
-- kdePackages.skladnik.dev
-- kdePackages.skladnik.devtools
-- kdePackages.spectacle
-- kdePackages.spectacle.debug
-- kdePackages.spectacle.dev
-- kdePackages.spectacle.devtools
-- kdePackages.step
-- kdePackages.step.debug
-- kdePackages.step.dev
-- kdePackages.step.devtools
-- kdePackages.svgpart
-- kdePackages.svgpart.debug
-- kdePackages.svgpart.dev
-- kdePackages.svgpart.devtools
-- kdePackages.sweeper
-- kdePackages.sweeper.debug
-- kdePackages.sweeper.dev
-- kdePackages.sweeper.devtools
-- kdePackages.telly-skout
-- kdePackages.telly-skout.debug
-- kdePackages.telly-skout.dev
-- kdePackages.telly-skout.devtools
-- kdePackages.tokodon
-- kdePackages.tokodon.debug
-- kdePackages.tokodon.dev
-- kdePackages.tokodon.devtools
-- kdePackages.yakuake
-- kdePackages.yakuake.debug
-- kdePackages.yakuake.dev
-- kdePackages.yakuake.devtools
-- kile
-- kphotoalbum
-- open-timeline-io
-- plasma-panel-colorizer
-- plasma-panel-spacer-extended
-- utterly-nord-plasma
+ * SPDX_LICENSE_TESTING, Automatic license testing based on SPDX definitions (requires reuse tool)
+ * QCH, API documentation in QCH format (for e.g. Qt Assistant, Qt Creator & KDevelop)
+
+-- The following OPTIONAL packages have not been found:
+
+ * ReuseTool
+   Required to run tests of module ECMCheckOutboundLicense
+
+-- Configuring done (9.8s)
+CMake Error at messageviewer/src/CMakeLists.txt:396 (target_link_libraries):
+  Target "KPim6MessageViewer" links to:
+
+    KPim6::Mbox
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+
+
+-- Generating done (0.2s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+    PROTOC_EXE
+    Protobuf_PROTOC_EXE
+    Protobuf_PROTOC_EXECUTABLE
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+
+```
+Logs for `mimetreeparser`:
+```log
+Running phase: qtPreHook
+@nix { "action": "setPhase", "phase": "qtPreHook" }
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/n0spqqn24khzhfm85fxvxdi4jp5zykqc-mimetreeparser-25.04.0.tar.xz
+source root is mimetreeparser-25.04.0
+setting SOURCE_DATE_EPOCH to timestamp 1743996541 of file "mimetreeparser-25.04.0/src/widgets/messageviewerwindow.h"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+Running phase: configurePhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+cmake flags: -GNinja -DCMAKE_FIND_USE_SYSTEM_PACKAGE_REGISTRY=OFF -DCMAKE_FIND_USE_PACKAGE_REGISTRY=OFF -DCMAKE_EXPORT_NO_PACKAGE_REGISTRY=ON -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=OFF -DCMAKE_INSTALL_LOCALEDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/locale -DCMAKE_INSTALL_LIBEXECDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/libexec -DCMAKE_INSTALL_LIBDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/lib -DCMAKE_INSTALL_DOCDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/doc/MimeTreeParserNG -DCMAKE_INSTALL_INFODIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/info -DCMAKE_INSTALL_MANDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/man -DCMAKE_INSTALL_INCLUDEDIR=/nix/store/k5yx5yaih5a3y6ivbvhjz1f5gxnbrkyb-mimetreeparser-25.04.0-dev/include -DCMAKE_INSTALL_SBINDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/sbin -DCMAKE_INSTALL_BINDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/bin -DCMAKE_INSTALL_NAME_DIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/lib -DCMAKE_POLICY_DEFAULT_CMP0025=NEW -DCMAKE_FIND_FRAMEWORK=LAST -DCMAKE_STRIP=/nix/store/f0m6caffiykyvsjim9376a3hx2yj2ghj-gcc-wrapper-14.2.1.20250322/bin/strip -DCMAKE_RANLIB=/nix/store/f0m6caffiykyvsjim9376a3hx2yj2ghj-gcc-wrapper-14.2.1.20250322/bin/ranlib -DCMAKE_AR=/nix/store/f0m6caffiykyvsjim9376a3hx2yj2ghj-gcc-wrapper-14.2.1.20250322/bin/ar -DCMAKE_C_COMPILER=gcc -DCMAKE_CXX_COMPILER=g++ -DCMAKE_INSTALL_PREFIX=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0 -DQT_MAJOR_VERSION=6 -DKDE_INSTALL_EXECROOTDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0 -DKDE_INSTALL_BINDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/bin -DKDE_INSTALL_SBINDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/sbin -DKDE_INSTALL_LIBDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/lib -DKDE_INSTALL_LIBEXECDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/libexec -DKDE_INSTALL_CMAKEPACKAGEDIR=/nix/store/k5yx5yaih5a3y6ivbvhjz1f5gxnbrkyb-mimetreeparser-25.04.0-dev/lib/cmake -DKDE_INSTALL_QTPLUGINDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/lib/qt-6/plugins -DKDE_INSTALL_PLUGINDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/lib/qt-6/plugins -DKDE_INSTALL_QMLDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/lib/qt-6/qml -DKDE_INSTALL_INCLUDEDIR=/nix/store/k5yx5yaih5a3y6ivbvhjz1f5gxnbrkyb-mimetreeparser-25.04.0-dev/include -DKDE_INSTALL_LOCALSTATEDIR=/var -DKDE_INSTALL_SHAREDSTATEDIR=/com -DKDE_INSTALL_DATAROOTDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share -DKDE_INSTALL_DATADIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share -DKDE_INSTALL_DOCBUNDLEDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/doc/HTML -DKDE_INSTALL_KCFGDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/config.kcfg -DKDE_INSTALL_KCONFUPDATEDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/kconf_update -DKDE_INSTALL_KAPPTEMPLATESDIR=/nix/store/k5yx5yaih5a3y6ivbvhjz1f5gxnbrkyb-mimetreeparser-25.04.0-dev/share/kdevappwizard/templates -DKDE_INSTALL_KFILETEMPLATESDIR=/nix/store/k5yx5yaih5a3y6ivbvhjz1f5gxnbrkyb-mimetreeparser-25.04.0-dev/share/kdevfiletemplates/templates -DKDE_INSTALL_KXMLGUIDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/kxmlgui5 -DKDE_INSTALL_KNOTIFYRCDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/knotifications6 -DKDE_INSTALL_ICONDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/icons -DKDE_INSTALL_LOCALEDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/locale -DKDE_INSTALL_SOUNDDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/sounds -DKDE_INSTALL_TEMPLATEDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/templates -DKDE_INSTALL_WALLPAPERDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/wallpapers -DKDE_INSTALL_APPDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/applications -DKDE_INSTALL_DESKTOPDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/desktop-directories -DKDE_INSTALL_MIMEDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/mime/packages -DKDE_INSTALL_METAINFODIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/appdata -DKDE_INSTALL_QTQCHDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/doc/qch -DKDE_INSTALL_QCHDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/doc/qch -DKDE_INSTALL_MANDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/man -DKDE_INSTALL_INFODIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/info -DKDE_INSTALL_DBUSDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/dbus-1 -DKDE_INSTALL_DBUSINTERFACEDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/dbus-1/interfaces -DKDE_INSTALL_DBUSSERVICEDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/dbus-1/services -DKDE_INSTALL_DBUSSYSTEMSERVICEDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/dbus-1/system-services -DKDE_INSTALL_SYSCONFDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/etc -DKDE_INSTALL_CONFDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/etc/xdg -DKDE_INSTALL_AUTOSTARTDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/etc/xdg/autostart -DKDE_INSTALL_LOGGINGCATEGORIESDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/qlogging-categories6 -DKDE_INSTALL_SYSTEMDUNITDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/lib/systemd -DKDE_INSTALL_SYSTEMDUSERUNITDIR=/nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0/share/systemd/user
+-- The C compiler identification is GNU 14.2.1
+-- The CXX compiler identification is GNU 14.2.1
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /nix/store/f0m6caffiykyvsjim9376a3hx2yj2ghj-gcc-wrapper-14.2.1.20250322/bin/gcc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /nix/store/f0m6caffiykyvsjim9376a3hx2yj2ghj-gcc-wrapper-14.2.1.20250322/bin/g++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+Installing in /nix/store/jyynpnxqq8i01vdjagk20hspxmksp0y9-mimetreeparser-25.04.0. Run /build/mimetreeparser-25.04.0/build/prefix.sh to set the environment for MimeTreeParserNG.
+-- Looking for __GLIBC__
+-- Looking for __GLIBC__ - found
+-- Performing Test _OFFT_IS_64BIT
+-- Performing Test _OFFT_IS_64BIT - Success
+-- Performing Test HAVE_DATE_TIME
+-- Performing Test HAVE_DATE_TIME - Success
+-- Performing Test HAVE_STDATOMIC
+-- Performing Test HAVE_STDATOMIC - Success
+-- Found WrapAtomic: TRUE
+CMake Warning (dev) at /nix/store/1sqmw2yb1m5cxy5dd6hg92yrq2jvi1xv-extra-cmake-modules-6.13.0/share/ECM/kde-modules/KDEClangFormat.cmake:109 (add_custom_command):
+  Exactly one of PRE_BUILD, PRE_LINK, or POST_BUILD must be given.  Assuming
+  POST_BUILD to preserve backward compatibility.
+
+  Policy CMP0175 is not set: add_custom_command() rejects invalid arguments.
+  Run "cmake --help-policy CMP0175" for policy details.  Use the cmake_policy
+  command to set the policy and suppress this warning.
+Call Stack (most recent call first):
+  CMakeLists.txt:39 (kde_clang_format)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Found Python3: /nix/store/fqm9bqqlmaqqr02qbalm1bazp810qfiw-python3-3.12.9/bin/python3.12 (found version "3.12.9") found components: Interpreter
+-- Could NOT find ReuseTool (missing: REUSETOOL_EXECUTABLE) 
+CMake Warning at /nix/store/1sqmw2yb1m5cxy5dd6hg92yrq2jvi1xv-extra-cmake-modules-6.13.0/share/ECM/modules/ECMCheckOutboundLicense.cmake:86 (message):
+  Reuse tool not found, skipping test generation
+Call Stack (most recent call first):
+  CMakeLists.txt:47 (include)
+
+
+-- Skipping execution of outbound license tests.
+-- Found OpenGL: /nix/store/sq50878z0rdxwdyjw3fvbgf6wkpcnpcp-libglvnd-1.7.0/lib/libOpenGL.so
+-- Found WrapOpenGL: TRUE
+-- Found WrapVulkanHeaders: /nix/store/xwhkngnns6ax8fgl7igdd6pqwkav9n5b-vulkan-headers-1.4.309.0/include
+-- Found Cups: /nix/store/y7gsczfhb18x1pvzhzzz9hw89vdqncck-cups-2.4.11-lib/lib/libcups.so (found version "2.4.11")
+-- Found Gettext: /nix/store/c8d2fyykvq7pyjh6mmwvpfwyx7i6amx5-gettext-0.22.5/bin/msgmerge (found version "0.22.5")
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY
+-- Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY - Success
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR
+-- Performing Test COMPILER_HAS_DEPRECATED_ATTR - Success
+CMake Warning (dev) at /nix/store/cp30fin83aimfljxb5988bkn2micgi04-qtbase-6.9.0/lib/cmake/Qt6Core/Qt6CoreMacros.cmake:3392 (message):
+  Qt policy QTP0004 is not set: You need qmldir files for each extra
+  directory that contains .qml files for your module.  Check
+  https://doc.qt.io/qt-6/qt-cmake-policy-qtp0004.html for policy details.
+  Use the qt_policy command to set the policy and suppress this warning.
+
+Call Stack (most recent call first):
+  /nix/store/k051a6s5x63nln5yif7rkr1rjk1cd1x4-qtdeclarative-6.9.0/lib/cmake/Qt6Qml/Qt6QmlMacros.cmake:3503 (__qt_internal_setup_policy)
+  /nix/store/1sqmw2yb1m5cxy5dd6hg92yrq2jvi1xv-extra-cmake-modules-6.13.0/share/ECM/modules/ECMQmlModule6.cmake:149 (qt6_target_qml_sources)
+  src/quick/CMakeLists.txt:25 (ecm_target_qml_sources)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- The following OPTIONAL packages have been found:
+
+ * Qt6Qml
+ * Python3
+   Required to run tests of module ECMCheckOutboundLicense
+ * OpenGL
+ * Qt6DBusTools (required version >= 6.9.0)
+ * Cups
+ * KF6WidgetsAddons (required version >= 6.9.0)
+ * Qt6QmlTools (required version >= 6.9.0)
+ * Qt6QuickTools (required version >= 6.9.0)
+ * WrapVulkanHeaders
+ * Qt6Quick (required version >= 6.7.0)
+ * Qt6CoreTools (required version >= 6.9.0)
+ * Qt6GuiTools (required version >= 6.9.0)
+ * Qt6WidgetsTools (required version >= 6.9.0)
+ * Qt6Widgets (required version >= 6.7.0)
+
+-- The following REQUIRED packages have been found:
+
+ * ECM (required version >= 6.9.0)
+ * Qt6PrintSupport (required version >= 6.7.0)
+ * Gettext
+ * KF6I18n (required version >= 6.9.0)
+ * Qt6Gui (required version >= 6.6.0)
+ * KF6CalendarCore (required version >= 6.9.0)
+ * Qt6Core (required version >= 6.7.0)
+ * KPim6Mime (required version >= 6.4.0)
+ * KPim6Mbox (required version >= 6.4.0)
+ * KPim6Libkleo (required version >= 6.4.0)
+ * Gpgmepp (required version >= 1.23.2)
+
+-- The following features have been disabled:
+
+ * SPDX_LICENSE_TESTING, Automatic license testing based on SPDX definitions (requires reuse tool)
+ * QCH, API documentation in QCH format (for e.g. Qt Assistant, Qt Creator & KDevelop)
+
+-- The following OPTIONAL packages have not been found:
+
+ * ReuseTool
+   Required to run tests of module ECMCheckOutboundLicense
+
+-- Configuring done (4.6s)
+CMake Error at src/core/CMakeLists.txt:68 (target_link_libraries):
+  Target "KPim6MimeTreeParserCore" links to:
+
+    KPim6::Mbox
+
+  but the target was not found.  Possible reasons include:
+
+    * There is a typo in the target name.
+    * A find_package call is missing for an IMPORTED target.
+    * An ALIAS target is missing.
+
+
+
+-- Generating done (0.1s)
+CMake Warning:
+  Manually-specified variables were not used by the project:
+
+    CMAKE_EXPORT_NO_PACKAGE_REGISTRY
+
+
+CMake Generate step failed.  Build files cannot be regenerated correctly.
+
+```
+`digikam` also failed, but it takes 50 minutes to fail and I accidentally deleted the build logs when I tried to rebuild it :/

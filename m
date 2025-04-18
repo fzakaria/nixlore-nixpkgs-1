@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bosh-cli: 7.9.4 -> 7.9.5
-Date: Fri, 18 Apr 2025 19:08:01 +0000
-Message-ID: <399577.merged.1745003281@nixpkgs.nixlore.dev>
-In-Reply-To: <399577@nixpkgs.nixlore.dev>
-References: <399577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] osu-lazer{,-bin}: 2025.321.0 -> 2025.418.1
+Date: Fri, 18 Apr 2025 19:08:03 +0000
+Message-ID: <399811.c2816042083@nixpkgs.nixlore.dev>
+In-Reply-To: <399811@nixpkgs.nixlore.dev>
+References: <399811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399577
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399811#issuecomment-2816042083
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bda6bc979dbbb74ee7e5af82821fbe5984cce0ea.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399811`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- osu-lazer
+- osu-lazer-bin

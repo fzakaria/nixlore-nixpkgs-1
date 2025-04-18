@@ -1,22 +1,19 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "Koschi13" <Koschi13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.jax[lib]: 0.5.3 -> 0.6.0
-Date: Fri, 18 Apr 2025 18:30:03 +0000
-Message-ID: <399406.rc2050972353@nixpkgs.nixlore.dev>
-In-Reply-To: <399406.rc2049404470@nixpkgs.nixlore.dev>
-References: <399406@nixpkgs.nixlore.dev> <399406.rc2049404470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker-german: 2.3.2 -> 2.3.3
+Date: Fri, 18 Apr 2025 18:37:20 +0000
+Message-ID: <399459.c2815998056@nixpkgs.nixlore.dev>
+In-Reply-To: <399459@nixpkgs.nixlore.dev>
+References: <399459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399406#discussion_r2050972353
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399459#issuecomment-2815998056
+X-GitHub-Login: Koschi13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/waymax/default.nix b/pkgs/development/python-modules/waymax/default.nix
-> @@ -31,6 +31,20 @@ buildPythonPackage rec {
->      hash = "sha256-B1Rp5MATbEelp6G6K2wwV83QpINhOHgvAxb3mBN52Eg=";
->    };
->  
-> +  # AttributeError: jax.tree_map was removed in JAX v0.6.0: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+Thanks @NickCao 
 
-In waymax
+Would you mind pointing me to the resources to understand the process better and what I need to do next time?
+
+What does it mean to have a package under `pkgs/by-name` or better, why would I only have the rights for this directory?

@@ -1,40 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.ollama: 0.4.7 -> 0.4.8
-Date: Fri, 18 Apr 2025 07:46:57 +0000
-Message-ID: <399665.patch.8322fbcc9ddb@nixpkgs.nixlore.dev>
-In-Reply-To: <399665@nixpkgs.nixlore.dev>
-References: <399665@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iv: drop
+Date: Fri, 18 Apr 2025 07:47:15 +0000
+Message-ID: <399622.rc2050290687@nixpkgs.nixlore.dev>
+In-Reply-To: <399622.rc2049813571@nixpkgs.nixlore.dev>
+References: <399622@nixpkgs.nixlore.dev> <399622.rc2049813571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399665/commits/8322fbcc9ddbd5006eb930e9f378868c842b0d70
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399622#discussion_r2050290687
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ollama/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -848,6 +848,7 @@ mapAliases {
+>    isl_0_17 = throw "isl_0_17 has been removed from Nixpkgs, as it is unmaintained and obsolete"; # Added 2024-11-20
+>    iso-flags-png-320x420 = lib.warnOnInstantiate "iso-flags-png-320x420 has been renamed to iso-flags-png-320x240" iso-flags-png-320x240; # Added 2024-07-17
+>    itktcl = tclPackages.itktcl; # Added 2024-10-02
+> +  iv = throw "iv has been removed as it was no longer required for neuron and broken";
 
-diff --git a/pkgs/development/python-modules/ollama/default.nix b/pkgs/development/python-modules/ollama/default.nix
-index e05f10a352bd..0a3b6c857cdf 100644
---- a/pkgs/development/python-modules/ollama/default.nix
-+++ b/pkgs/development/python-modules/ollama/default.nix
-@@ -14,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "ollama";
--  version = "0.4.7";
-+  version = "0.4.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "ollama";
-     repo = "ollama-python";
-     tag = "v${version}";
--    hash = "sha256-+iinQIVbL0f4kNc9aaS0H4Ua2K5w5uapFAIkpyoMj+E=";
-+    hash = "sha256-ZhSbd7Um3+jG3yL3FwCm0lUdi5EQXVjJk0UMLRKeLOQ=";
-   };
- 
-   postPatch = ''
+Thanks!

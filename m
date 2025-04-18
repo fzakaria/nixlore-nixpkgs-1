@@ -1,13 +1,13 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
-Date: Fri, 18 Apr 2025 20:33:24 +0000
-Message-ID: <398653.rc2051090731@nixpkgs.nixlore.dev>
-In-Reply-To: <398653.patch.1d2a98cee9a4@nixpkgs.nixlore.dev>
-References: <398653@nixpkgs.nixlore.dev> <398653.patch.1d2a98cee9a4@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 20:40:07 +0000
+Message-ID: <398653.rc2051096678@nixpkgs.nixlore.dev>
+In-Reply-To: <398653.rc2051090731@nixpkgs.nixlore.dev>
+References: <398653@nixpkgs.nixlore.dev> <398653.rc2051090731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#discussion_r2051090731
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#discussion_r2051096678
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  '';
 > +  clangWrapped =
 
-Who do we need this entire hack, doesn't cc-wrapper work?
+I dont know, but this is required otherwise the pocl compiler can not compile the code.

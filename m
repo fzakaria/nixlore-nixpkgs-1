@@ -1,15 +1,15 @@
-From: "div72" <div72@users.noreply.github.com>
+From: "spk" <spk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gridcoin-research: add package options for `withGui` `withQrencode` `withUpnp`, and enable `doCheck`
-Date: Fri, 18 Apr 2025 12:14:50 +0000
-Message-ID: <386599.r2778421710@nixpkgs.nixlore.dev>
-In-Reply-To: <386599@nixpkgs.nixlore.dev>
-References: <386599@nixpkgs.nixlore.dev>
+Subject: Re: ruby-lsp: fails to run on x86_64-linux
+Date: Fri, 18 Apr 2025 12:24:30 +0000
+Message-ID: <386606.closed.1744979070@nixpkgs.nixlore.dev>
+In-Reply-To: <386606@nixpkgs.nixlore.dev>
+References: <386606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386599#pullrequestreview-2778421710
-X-GitHub-Login: div72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/386606
+X-GitHub-Login: spk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Closed.

@@ -1,12 +1,12 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dprint-plugins: getPluginList helper
-Date: Fri, 18 Apr 2025 07:31:34 +0000
-Message-ID: <398815.rc2050258985@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 07:33:41 +0000
+Message-ID: <398815.rc2050264051@nixpkgs.nixlore.dev>
 In-Reply-To: <398815.rc2050244842@nixpkgs.nixlore.dev>
 References: <398815@nixpkgs.nixlore.dev> <398815.rc2050244842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2050258985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398815#discussion_r2050264051
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +  # cb arg: can pass a callback to filter out plugins from nixpkgs or a list of plugins
 > +  withPlugins = cb: iterPlugins (if builtins.isFunction cb then cb plugins else cb);
 
-Or we call this function something else so it's not confused how we use `withPlugins` in other cases.
+Because this injecting configuration, maybe we can have `withConfig` function that would allow to generate the toml file that it expects and this function would also to pass in a plugins argument. The wrapper would than do `exec dprint --config ${config}`.

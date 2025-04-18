@@ -1,13 +1,13 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "Enzime" <Enzime@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] {gpredict, goocanvas3}: modernize, gpredict-unstable: init at 2.4.0-unstable-2024-09-17
-Date: Fri, 18 Apr 2025 09:22:10 +0000
-Message-ID: <374429.rc2050402794@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 09:30:02 +0000
+Message-ID: <374429.rc2050413302@nixpkgs.nixlore.dev>
 In-Reply-To: <374429.rc2050281092@nixpkgs.nixlore.dev>
 References: <374429@nixpkgs.nixlore.dev> <374429.rc2050281092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374429#discussion_r2050402794
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/374429#discussion_r2050413302
+X-GitHub-Login: Enzime
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://gitlab.gnome.org/Archive/goocanvas/-/commit/d025d0eeae1c5266063bdc1476dbdff121bcfa57.patch";
 
-Ah, did anubis break this? It might be worth modifying fetchurl to solve anubis challenges.
+I think so

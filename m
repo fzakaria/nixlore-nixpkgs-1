@@ -1,16 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] linux_xanmod, linux_xanmod_latest: 2025-04-10
-Date: Thu, 17 Apr 2025 10:30:41 +0000
-Message-ID: <397468.c2812448981@nixpkgs.nixlore.dev>
-In-Reply-To: <397468@nixpkgs.nixlore.dev>
-References: <397468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nebula-sans: init at 1.010
+Date: Fri, 18 Apr 2025 18:47:51 +0000
+Message-ID: <397471.c2816015736@nixpkgs.nixlore.dev>
+In-Reply-To: <397471@nixpkgs.nixlore.dev>
+References: <397471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397468#issuecomment-2812448981
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397471#issuecomment-2816015736
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #399437
+Thanks @ilarvne! All fixed up, per your suggestions.

@@ -1,27 +1,17 @@
-From: "albertlarsan68" <albertlarsan68@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jami: 20241031.0 -> 20250523.0
-Date: Fri, 18 Apr 2025 18:08:35 +0000
-Message-ID: <399234.rc2050953421@nixpkgs.nixlore.dev>
-In-Reply-To: <399234.rc2050885079@nixpkgs.nixlore.dev>
-References: <399234@nixpkgs.nixlore.dev> <399234.rc2050885079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.pdoc: 15.0.1 -> 15.0.2
+Date: Fri, 18 Apr 2025 18:16:35 +0000
+Message-ID: <399496.r2779162644@nixpkgs.nixlore.dev>
+In-Reply-To: <399496@nixpkgs.nixlore.dev>
+References: <399496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399234#discussion_r2050953421
-X-GitHub-Login: albertlarsan68
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399496#pullrequestreview-2779162644
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
-> @@ -20,15 +20,15 @@
-> [...]
->  
->    src = fetchFromGitHub {
->      owner = "savoirfairelinux";
->      repo = "opendht";
-> -    rev = "5237f0a3b3eb8965f294de706ad73596569ae1dd";
-> -    hash = "sha256-qErVKyZQR/asJ8qr0sRDaXZ8jUV7RaSLnJka5baWa7Q=";
-> +    rev = "2c26030108ede63e74efcc2d9c23ad47fdc8372e";
-> +    hash = "sha256-sjcjKj5veWIsO8JR6v17YyHZNB0K60ZAVqNBpin6HfI=";
+Approved.
 
-The new commit builds on my machine, thanks!
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

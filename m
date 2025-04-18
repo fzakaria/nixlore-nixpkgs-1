@@ -1,39 +1,39 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/12] ocamlPackages.eigen: get libc++ headers on Darwin from stdenv.cc.libcxx
-Date: Fri, 18 Apr 2025 23:16:20 +0000
-Message-ID: <399882.patch.89dc517577cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/12] python3Packages.datatable: get libc++ headers on Darwin from stdenv.cc.libcxx
+Date: Fri, 18 Apr 2025 23:16:21 +0000
+Message-ID: <399882.patch.6dde6fff27a0@nixpkgs.nixlore.dev>
 In-Reply-To: <399882@nixpkgs.nixlore.dev>
 References: <399882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399882/commits/89dc517577cfc237b0c55a640b15294f0ab9900e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399882/commits/6dde6fff27a0f097b1de1ac1e43b169d1be003e1
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/ocaml-modules/eigen/default.nix | 3 +--
+ pkgs/development/python-modules/datatable/default.nix | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/development/ocaml-modules/eigen/default.nix b/pkgs/development/ocaml-modules/eigen/default.nix
-index 3dbe6315d5cd..73fd08fa6981 100644
---- a/pkgs/development/ocaml-modules/eigen/default.nix
-+++ b/pkgs/development/ocaml-modules/eigen/default.nix
-@@ -4,7 +4,6 @@
-   buildDunePackage,
-   fetchFromGitHub,
-   ctypes,
+diff --git a/pkgs/development/python-modules/datatable/default.nix b/pkgs/development/python-modules/datatable/default.nix
+index 1608ec12e8f2..27b0050763c3 100644
+--- a/pkgs/development/python-modules/datatable/default.nix
++++ b/pkgs/development/python-modules/datatable/default.nix
+@@ -6,7 +6,6 @@
+   pipInstallHook,
+   blessed,
+   docutils,
 -  libcxx,
- }:
+   llvm,
+   pytestCheckHook,
+   typesentry,
+@@ -53,7 +52,7 @@ buildPythonPackage rec {
+   ];
  
- buildDunePackage rec {
-@@ -22,7 +21,7 @@ buildDunePackage rec {
+   LLVM = llvm;
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-isystem ${lib.getDev libcxx}/include/c++/v1";
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-isystem ${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
  
-   minimalOCamlVersion = "4.02";
- 
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-I${lib.getDev libcxx}/include/c++/v1";
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
- 
-   propagatedBuildInputs = [ ctypes ];
- 
+   # test suite is very cpu intensive, only run small subset to ensure package is working as expected
+   pytestFlagsArray = [ "tests/test-sets.py" ];

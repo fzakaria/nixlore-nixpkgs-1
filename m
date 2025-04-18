@@ -1,17 +1,49 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] supermodel: 0-unstable-2024-11-07 -> 0-unstable-2025-04-17, fix libGL
-Date: Fri, 18 Apr 2025 21:41:13 +0000
-Message-ID: <399861.r2779483800@nixpkgs.nixlore.dev>
-In-Reply-To: <399861@nixpkgs.nixlore.dev>
-References: <399861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] calaos_installer: modernize, move to by-name
+Date: Fri, 18 Apr 2025 21:41:18 +0000
+Message-ID: <399863.c2816238035@nixpkgs.nixlore.dev>
+In-Reply-To: <399863@nixpkgs.nixlore.dev>
+References: <399863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399861#pullrequestreview-2779483800
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399863#issuecomment-2816238035
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 399863`
+
+Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14542088839
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- calaos_installer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- calaos_installer
+
+---
+### `x86_64-darwin`
+
+  :x: 1 package failed to build:
+
+- calaos_installer
+
+---
+### `aarch64-darwin`
+
+  :x: 1 package failed to build:
+
+- calaos_installer

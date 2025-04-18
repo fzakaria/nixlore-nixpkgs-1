@@ -1,15 +1,27 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] rapid-photo-downloader: 0.9.34 -> 0.9.36
-Date: Fri, 18 Apr 2025 15:57:07 +0000
-Message-ID: <399667.c2815693154@nixpkgs.nixlore.dev>
-In-Reply-To: <399667@nixpkgs.nixlore.dev>
-References: <399667@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 15:57:49 +0000
+Message-ID: <399627.rc2050805427@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2049800930@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2049800930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399667#issuecomment-2815693154
-X-GitHub-Login: PhiliPdB
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2050805427
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Didn't think about this at first, but I can do that I think. Will add myself.
+> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +              rtc = {
+> +                port_range_start = cfg.rtc.portRangeStart;
+> +                port_range_end = cfg.rtc.portRangeEnd;
+> +                use_external_ip = cfg.useExternalIP;
+> +              };
+> +            }
+> +          )
+> +        }";
+
+Okay, I'll work on this tonight.

@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.11.5 -> 4.12.1
-Date: Fri, 18 Apr 2025 11:18:33 +0000
-Message-ID: <399370.c2815272382@nixpkgs.nixlore.dev>
-In-Reply-To: <399370@nixpkgs.nixlore.dev>
-References: <399370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nginxMainline: 1.27.4 -> 1.27.5
+Date: Fri, 18 Apr 2025 11:18:38 +0000
+Message-ID: <399387.c2815272447@nixpkgs.nixlore.dev>
+In-Reply-To: <399387@nixpkgs.nixlore.dev>
+References: <399387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399370#issuecomment-2815272382
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399387#issuecomment-2815272447
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,11 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 399370`
+Command: `nixpkgs-review pr 399387`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 4 packages built:
 
-- plexamp
+- nginxMainline
+- nginxMainline.doc
+- nginxQuic
+- nginxQuic.doc

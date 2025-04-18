@@ -1,15 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ha-mqtt-discoverable: 0.18.0 -> 0.19.1
-Date: Fri, 18 Apr 2025 12:30:35 +0000
-Message-ID: <399696.merged.1744979435@nixpkgs.nixlore.dev>
-In-Reply-To: <399696@nixpkgs.nixlore.dev>
-References: <399696@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] ed-odyssey-materials-helper: init at 2.156
+Date: Fri, 18 Apr 2025 12:30:54 +0000
+Message-ID: <399728@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399696
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399728
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0840af42a5dddfd9212ef95bc390257f252b0ec.
+Bot-based backport to `release-24.11`, triggered by a label in #389035.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399728
+base-commit: 1eae3268880484be84199bdb77941c09bb4a97ba

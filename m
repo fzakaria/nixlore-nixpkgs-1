@@ -1,30 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] open-policy-agent: skip tests that require network, enable __darwinAllowLocalNetworking
-Date: Fri, 18 Apr 2025 14:12:24 +0000
-Message-ID: <394921.rc2050689284@nixpkgs.nixlore.dev>
-In-Reply-To: <394921.patch.3baf3c4c6a51@nixpkgs.nixlore.dev>
-References: <394921@nixpkgs.nixlore.dev> <394921.patch.3baf3c4c6a51@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] olivetin: init at 2025.4.22
+Date: Fri, 18 Apr 2025 14:23:19 +0000
+Message-ID: <395047.rc2050703762@nixpkgs.nixlore.dev>
+In-Reply-To: <395047.patch.965558108f67@nixpkgs.nixlore.dev>
+References: <395047@nixpkgs.nixlore.dev> <395047.patch.965558108f67@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394921#discussion_r2050689284
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395047#discussion_r2050703762
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/open-policy-agent/package.nix b/pkgs/by-name/op/open-policy-agent/package.nix
-> @@ -12,14 +12,14 @@ assert
+> diff --git a/nixos/modules/services/web-apps/olivetin.nix b/nixos/modules/services/web-apps/olivetin.nix
+> @@ -0,0 +1,152 @@
 > [...]
->    pname = "open-policy-agent";
->    version = "1.3.0";
->  
->    src = fetchFromGitHub {
->      owner = "open-policy-agent";
->      repo = "opa";
-> -    rev = "v${version}";
-> +    rev = "v${finalAttrs.version}";
+> +        See <https://docs.olivetin.app/config.html> for more information.
+> +      '';
+> +    };
+> +  };
+> +
+> +  config = lib.mkIf cfg.enable {
+> +    services.olivetin = {
+> +      path = with pkgs; [ bash ];
 
-nit
-```suggestion
-    tag = "v${finalAttrs.version}";
-```
+Is this not the default?

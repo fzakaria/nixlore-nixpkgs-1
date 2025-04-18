@@ -1,55 +1,78 @@
 From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] anytype: 0.45.3 -> 0.46.4
-Date: Fri, 18 Apr 2025 11:03:50 +0000
-Message-ID: <399709.patch.07ee7aabd7e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] anytype: Disable auto checking for updates and updating manually
+Date: Fri, 18 Apr 2025 11:03:51 +0000
+Message-ID: <399709.patch.387f7ec950a3@nixpkgs.nixlore.dev>
 In-Reply-To: <399709@nixpkgs.nixlore.dev>
 References: <399709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399709/commits/07ee7aabd7e3d8616fa973e40d1941e5a79ca022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399709/commits/387f7ec950a3d9171cc972708c15c401b538b796
 X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anytype/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ ...ng-for-updates-and-updating-manually.patch | 37 +++++++++++++++++++
+ pkgs/by-name/an/anytype/package.nix           |  4 ++
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/an/anytype/0001-feat-update-Disable-auto-checking-for-updates-and-updating-manually.patch
 
+diff --git a/pkgs/by-name/an/anytype/0001-feat-update-Disable-auto-checking-for-updates-and-updating-manually.patch b/pkgs/by-name/an/anytype/0001-feat-update-Disable-auto-checking-for-updates-and-updating-manually.patch
+new file mode 100644
+index 000000000000..7931ec439968
+--- /dev/null
++++ b/pkgs/by-name/an/anytype/0001-feat-update-Disable-auto-checking-for-updates-and-updating-manually.patch
+@@ -0,0 +1,37 @@
++From d236396b1da80a7233168e01e8164256e7f69cc1 Mon Sep 17 00:00:00 2001
++From: =?UTF-8?q?David=20Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
++Date: Fri, 25 Apr 2025 12:29:37 +0200
++Subject: [PATCH] feat(update): Disable auto checking for updates and updating
++ manually
++
++---
++ electron/js/update.js | 6 +++++-
++ 1 file changed, 5 insertions(+), 1 deletion(-)
++
++diff --git a/electron/js/update.js b/electron/js/update.js
++index 0e34efa..9386c90 100644
++--- a/electron/js/update.js
+++++ b/electron/js/update.js
++@@ -29,7 +29,8 @@ class UpdateManager {
++ 		autoUpdater.autoInstallOnAppQuit = false;
++ 		autoUpdater.channel = channel;
++ 
++-		this.setTimeout();
+++		// PATCH(update): Never check for updates on a timer timeout.
+++		// this.setTimeout();
++ 
++ 		autoUpdater.on('checking-for-update', () => {
++ 			Util.log('info', 'Checking for update');
++@@ -93,6 +94,9 @@ class UpdateManager {
++ 	};
++ 
++ 	isAllowed () {
+++		// PATCH(update): Always disallow update check, even when requested by the user manually or when Anytype starts.
+++		return false;
+++
++ 		const { config } = ConfigManager;
++ 
++ 		if (config.updateDisabled) {
++-- 
++2.49.0
++
 diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
-index d6a5bea3143e..a923faacf42b 100644
+index a923faacf42b..64cc2625f221 100644
 --- a/pkgs/by-name/an/anytype/package.nix
 +++ b/pkgs/by-name/an/anytype/package.nix
-@@ -15,27 +15,27 @@
+@@ -52,6 +52,10 @@ buildNpmPackage {
+     "--nodedir=${electron.headers}"
+   ];
  
- let
-   pname = "anytype";
--  version = "0.45.3";
-+  version = "0.46.4";
++  patches = [
++    ./0001-feat-update-Disable-auto-checking-for-updates-and-updating-manually.patch
++  ];
++
+   buildPhase = ''
+     runHook preBuild
  
-   src = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "anytype-ts";
-     tag = "v${version}";
--    hash = "sha256-fwfxmNca75xAAHKeT2nddz+XZexDomzHbw188LXxZqA=";
-+    hash = "sha256-JA8DHOPRLPoc8/GXkHfktVy3sZ5BpSFmgn71Xt15iLE=";
-   };
-   description = "P2P note-taking tool";
- 
-   locales = fetchFromGitHub {
-     owner = "anyproto";
-     repo = "l10n-anytype-ts";
--    rev = "687106c4e37297f86fab79f77ef83599b61ab65c";
--    hash = "sha256-Y0irD0jzqYobnjtD2M1+hTDRUUYnuygUx9+tE1gUoTw=";
-+    rev = "07eed415b0eec409dcdfedf848936d41f190c7ec";
-+    hash = "sha256-PgDZkL/tg7/uZhLLenRjkb5NB1hQjUJflaAce2TlDRE=";
-   };
- in
- buildNpmPackage {
-   inherit pname version src;
- 
--  npmDepsHash = "sha256-9BI+rXzTYonlMhcH8uiWyyF18JGv8GL1U9hZ9Z6X3As=";
-+  npmDepsHash = "sha256-4pMYKmQ7+f8BKztLF4Jfe89tuh+DiQNnS3ulL0i6Gw0=";
- 
-   env = {
-     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";

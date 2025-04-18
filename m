@@ -1,47 +1,112 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.fancontrol: migrate to runTest
-Date: Fri, 18 Apr 2025 19:29:54 +0000
-Message-ID: <399832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.fancontrol: migrate to runTest
+Date: Fri, 18 Apr 2025 19:29:55 +0000
+Message-ID: <399832.patch.610021f4b6cb@nixpkgs.nixlore.dev>
+In-Reply-To: <399832@nixpkgs.nixlore.dev>
+References: <399832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399832/commits/610021f4b6cb098fbe12c374a2ef5f1c779a5e13
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix  |  2 +-
+ nixos/tests/fancontrol.nix | 72 ++++++++++++++++++--------------------
+ 2 files changed, 36 insertions(+), 38 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399832
-base-commit: cb3ecd1c382bd9749066c6aea7f8e9bc1c5a0ca0
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 2f650f36bb0e..0633c06be44b 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -460,7 +460,7 @@ in
+   evcc = runTest ./evcc.nix;
+   fail2ban = runTest ./fail2ban.nix;
+   fakeroute = handleTest ./fakeroute.nix { };
+-  fancontrol = handleTest ./fancontrol.nix { };
++  fancontrol = runTest ./fancontrol.nix;
+   fanout = handleTest ./fanout.nix { };
+   fcitx5 = handleTest ./fcitx5 { };
+   fedimintd = runTest ./fedimintd.nix;
+diff --git a/nixos/tests/fancontrol.nix b/nixos/tests/fancontrol.nix
+index da2d5fbd8405..5bfd4b2bd37e 100644
+--- a/nixos/tests/fancontrol.nix
++++ b/nixos/tests/fancontrol.nix
+@@ -1,39 +1,37 @@
+-import ./make-test-python.nix (
+-  { pkgs, ... }:
+-  {
+-    name = "fancontrol";
+-    meta = with pkgs.lib.maintainers; {
+-      maintainers = [ evils ];
+-    };
++{ pkgs, ... }:
++{
++  name = "fancontrol";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ evils ];
++  };
+ 
+-    nodes.machine =
+-      { ... }:
+-      {
+-        imports = [ ../modules/profiles/minimal.nix ];
+-        hardware.fancontrol.enable = true;
+-        hardware.fancontrol.config = ''
+-          INTERVAL=42
+-          DEVPATH=hwmon1=devices/platform/dummy
+-          DEVNAME=hwmon1=dummy
+-          FCTEMPS=hwmon1/device/pwm1=hwmon1/device/temp1_input
+-          FCFANS=hwmon1/device/pwm1=hwmon1/device/fan1_input
+-          MINTEMP=hwmon1/device/pwm1=25
+-          MAXTEMP=hwmon1/device/pwm1=65
+-          MINSTART=hwmon1/device/pwm1=150
+-          MINSTOP=hwmon1/device/pwm1=0
+-        '';
+-      };
++  nodes.machine =
++    { ... }:
++    {
++      imports = [ ../modules/profiles/minimal.nix ];
++      hardware.fancontrol.enable = true;
++      hardware.fancontrol.config = ''
++        INTERVAL=42
++        DEVPATH=hwmon1=devices/platform/dummy
++        DEVNAME=hwmon1=dummy
++        FCTEMPS=hwmon1/device/pwm1=hwmon1/device/temp1_input
++        FCFANS=hwmon1/device/pwm1=hwmon1/device/fan1_input
++        MINTEMP=hwmon1/device/pwm1=25
++        MAXTEMP=hwmon1/device/pwm1=65
++        MINSTART=hwmon1/device/pwm1=150
++        MINSTOP=hwmon1/device/pwm1=0
++      '';
++    };
+ 
+-    # This configuration cannot be valid for the test VM, so it's expected to get an 'outdated' error.
+-    testScript = ''
+-      start_all()
+-      # can't wait for unit fancontrol.service because it doesn't become active due to invalid config
+-      # fancontrol.service is WantedBy multi-user.target
+-      machine.wait_for_unit("multi-user.target")
+-      machine.succeed(
+-          "journalctl -eu fancontrol | tee /dev/stderr | grep 'Configuration appears to be outdated'"
+-      )
+-      machine.shutdown()
+-    '';
+-  }
+-)
++  # This configuration cannot be valid for the test VM, so it's expected to get an 'outdated' error.
++  testScript = ''
++    start_all()
++    # can't wait for unit fancontrol.service because it doesn't become active due to invalid config
++    # fancontrol.service is WantedBy multi-user.target
++    machine.wait_for_unit("multi-user.target")
++    machine.succeed(
++        "journalctl -eu fancontrol | tee /dev/stderr | grep 'Configuration appears to be outdated'"
++    )
++    machine.shutdown()
++  '';
++}

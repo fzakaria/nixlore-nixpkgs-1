@@ -1,12 +1,12 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 15:58:06 +0000
-Message-ID: <399627.rc2050806230@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 15:59:05 +0000
+Message-ID: <399627.rc2050808080@nixpkgs.nixlore.dev>
 In-Reply-To: <399627.rc2049799792@nixpkgs.nixlore.dev>
 References: <399627@nixpkgs.nixlore.dev> <399627.rc2049799792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2050806230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2050808080
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        description = ''
 > +          Path to a file showing LiveKit keys, where you must declare some of: `LIVEKIT_KEY`, `LIVEKIT_SECRET`, `LIVEKIT_KEY_FROM_FILE`, `LIVEKIT_SECRET_FROM_FILE`, and/or `LIVEKIT_KEY_FILE`.
 
-I'm using agenix with this environmentFile
+Changed to `environmentFile`.

@@ -1,17 +1,21 @@
-From: "sarahec" <sarahec@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] langgraph-cli: 0.2.3 -> 0.2.5
-Date: Fri, 18 Apr 2025 18:42:18 +0000
-Message-ID: <399683.r2779210429@nixpkgs.nixlore.dev>
-In-Reply-To: <399683@nixpkgs.nixlore.dev>
-References: <399683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 18:45:26 +0000
+Message-ID: <399627.r2779107064@nixpkgs.nixlore.dev>
+In-Reply-To: <399627@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399683#pullrequestreview-2779210429
-X-GitHub-Login: sarahec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#pullrequestreview-2779107064
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: sarahec <sarahec@users.noreply.github.com>
+Second pass.
+
+Looks like you created broken references when refactoring the module. Are you using a language server? I will recommend `nil` just in case.
+
+I'm now pretty confident about the livekit configuration: We pass in both the configuration and a dedicated keys file.

@@ -1,47 +1,52 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/virtualization: add boolean option isVmVariant
-Date: Fri, 18 Apr 2025 23:21:58 +0000
-Message-ID: <399883@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/virtualization: add bool option isVmVariant
+Date: Fri, 18 Apr 2025 23:21:59 +0000
+Message-ID: <399883.patch.4f514098d8c6@nixpkgs.nixlore.dev>
+In-Reply-To: <399883@nixpkgs.nixlore.dev>
+References: <399883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399883/commits/4f514098d8c611fec7fa1ad5efdc094b88eeed71
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://discourse.nixos.org/t/nixos-configuration-conditional-on-the-vmvariant/38804
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/virtualisation/build-vm.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399883
-base-commit: 9c6d45c71493154d6af4e6318a8653154676d83c
+diff --git a/nixos/modules/virtualisation/build-vm.nix b/nixos/modules/virtualisation/build-vm.nix
+index 76b9c1b6227a..5012703c47f4 100644
+--- a/nixos/modules/virtualisation/build-vm.nix
++++ b/nixos/modules/virtualisation/build-vm.nix
+@@ -31,6 +31,17 @@ in
+ {
+   options = {
+ 
++    virtualisation.isVmVariant = mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        This option is `true` if the machine configurations was produced by `nixos-rebuild build-vm`.
++        Unlike {option}`virtualisation.vmVariant`, where you can set definitions that are only for the
++        VM, this option can be read from to make definitions conditional in the context being _not_ the VM variant.
++        Example: `lib.mkIf (!config.virtualisation.isVmVariant) { ... }`.
++      '';
++    };
++
+     virtualisation.vmVariant = mkOption {
+       description = ''
+         Machine configuration to be added for the vm script produced by `nixos-rebuild build-vm`.
+@@ -68,6 +79,10 @@ in
+             _: throw "virtualisation.vmVariant*.virtualisation.vmVariantWithBootloader is not supported";
+         };
+       };
++      config = {
++        # `lib.mkOverride 0` to match `isSpecialisation` behavior
++        virtualisation.isVmVariant = lib.mkOverride 0 true;
++      };
+     };
+ 
+   };

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "danielbarter" <danielbarter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tika: bump jdk to 17, add option to disable GUI and use minimal jdk
-Date: Fri, 18 Apr 2025 16:49:45 +0000
-Message-ID: <396927.merged.1744994985@nixpkgs.nixlore.dev>
-In-Reply-To: <396927@nixpkgs.nixlore.dev>
-References: <396927@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: cross git
+Date: Fri, 18 Apr 2025 18:15:01 +0000
+Message-ID: <396701.c2815963488@nixpkgs.nixlore.dev>
+In-Reply-To: <396701@nixpkgs.nixlore.dev>
+References: <396701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396927
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396701#issuecomment-2815963488
+X-GitHub-Login: danielbarter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c791f0351d14629177bfda4955a97953ac5081cb.
+The problematic file is `Documentation/git.xml`. It looks quite different when comparing the native build to the cross build. So seems like something is going wrong when those xml files are generated in the cross build.

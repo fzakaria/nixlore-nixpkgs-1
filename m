@@ -1,17 +1,15 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] deno: 2.2.8 -> 2.2.10
-Date: Fri, 18 Apr 2025 08:53:11 +0000
-Message-ID: <399505.r2778121077@nixpkgs.nixlore.dev>
-In-Reply-To: <399505@nixpkgs.nixlore.dev>
-References: <399505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.publicsuffixlist: 1.0.2.20250412 -> 1.0.2.20250417
+Date: Fri, 18 Apr 2025 08:59:20 +0000
+Message-ID: <399396.merged.1744966760@nixpkgs.nixlore.dev>
+In-Reply-To: <399396@nixpkgs.nixlore.dev>
+References: <399396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399505#pullrequestreview-2778121077
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399396
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ofalvai <ofalvai@users.noreply.github.com>
+Merged into master as 79b9620e8201a6f99b9a65a7f7c132e6b79e3553.

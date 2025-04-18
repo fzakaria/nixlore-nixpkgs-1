@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lttng-ust: Migrate to by-name
-Date: Fri, 18 Apr 2025 15:07:29 +0000
-Message-ID: <396360.merged.1744988849@nixpkgs.nixlore.dev>
-In-Reply-To: <396360@nixpkgs.nixlore.dev>
-References: <396360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tunefish: unstable-2020-08-13 -> 0-unstable-2021-12-19
+Date: Fri, 18 Apr 2025 15:10:14 +0000
+Message-ID: <396532.merged.1744989014@nixpkgs.nixlore.dev>
+In-Reply-To: <396532@nixpkgs.nixlore.dev>
+References: <396532@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396532
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7a091923db262378891ca51a25cb21f0705eb0cb.
+Merged into master as dba7688e8e4a7ba0328ffc0061afdec6157216c2.

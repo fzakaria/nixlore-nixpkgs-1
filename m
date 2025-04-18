@@ -1,15 +1,15 @@
-From: "Moraxyc" <Moraxyc@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nezha: 1.10.8 -> 1.12.0
-Date: Fri, 18 Apr 2025 19:33:37 +0000
-Message-ID: <399089.c2816081616@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 19:33:56 +0000
+Message-ID: <399089.merged.1745004836@nixpkgs.nixlore.dev>
 In-Reply-To: <399089@nixpkgs.nixlore.dev>
 References: <399089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399089#issuecomment-2816081616
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399089
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as e6dedda7e18a71e7494e1f7ebe83001d32fe9bd5.

@@ -1,42 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.3.99 -> 0.3.106
-Date: Fri, 18 Apr 2025 18:21:57 +0000
-Message-ID: <399813.patch.f8722af08c77@nixpkgs.nixlore.dev>
-In-Reply-To: <399813@nixpkgs.nixlore.dev>
-References: <399813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 18:23:36 +0000
+Message-ID: <399627.rc2050966108@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.patch.6c7756d92437@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.patch.6c7756d92437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399813/commits/f8722af08c770a36f4f4154c59c24a00796099a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2050966108
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fl/flyctl/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +  meta.maintainers = [ lib.maintainers.quadradical ];
+> +  options.services.lk-jwt-service = {
+> +    enable = lib.mkEnableOption "Enable lk-jwt-service";
+> +    package = lib.mkPackageOption pkgs "lk-jwt-service" { };
+> +
+> +    livekit = {
+> +      url = lib.mkOption {
+> +        type = lib.types.str;
 
-diff --git a/pkgs/by-name/fl/flyctl/package.nix b/pkgs/by-name/fl/flyctl/package.nix
-index 7a09a25b604e..f2b675d11c61 100644
---- a/pkgs/by-name/fl/flyctl/package.nix
-+++ b/pkgs/by-name/fl/flyctl/package.nix
-@@ -9,16 +9,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.3.99";
-+  version = "0.3.106";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-vmmInlco4uxiFFTxSqxpaJCUbLbUWN3Iw4SDaRYaaOI=";
-+    hash = "sha256-RGpf9R5tEss5gD/WfZ/wWRNPGJiFpUvcTX7H+cfjPzg=";
-   };
- 
--  vendorHash = "sha256-iJdZDQaoaAf56wbE3v3apr6Zme4ZrY9PtfxAMncDM+Y=";
-+  vendorHash = "sha256-QaCBeSCaA5MyagpAG5SC46YefhQD1UgFqK5jo0UqnUo=";
- 
-   subPackages = [ "." ];
- 
+```suggestion
+        type = lib.types.strMatching "^wss?://.*";
+```
+
+We can validate the proto like this.

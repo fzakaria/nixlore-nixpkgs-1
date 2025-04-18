@@ -1,39 +1,56 @@
-From: "FliegendeWurst" <arne.keller@posteo.de>
+From: "ComputeDragon" <ComputeDragon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.ansible-compat: fix dependency specification
-Date: Fri, 18 Apr 2025 13:16:14 +0000
-Message-ID: <399743.patch.c01da45bf574@nixpkgs.nixlore.dev>
-In-Reply-To: <399743@nixpkgs.nixlore.dev>
-References: <399743@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_Request:_zsh-fzf-history-search_2023-03-08_=E2=86=92_202?= =?utf-8?q?4-05-16?=
+Date: Fri, 18 Apr 2025 13:16:54 +0000
+Message-ID: <399744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399743/commits/c01da45bf57407d0d13a80a13e70b3892183d909
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399744
+X-GitHub-Login: ComputeDragon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ansible-compat/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/python-modules/ansible-compat/default.nix b/pkgs/development/python-modules/ansible-compat/default.nix
-index 4098fa11b845..8e112f540454 100644
---- a/pkgs/development/python-modules/ansible-compat/default.nix
-+++ b/pkgs/development/python-modules/ansible-compat/default.nix
-@@ -38,6 +38,7 @@ buildPythonPackage rec {
-   ];
- 
-   dependencies = [
-+    ansible-core
-     pyyaml
-     subprocess-tee
-   ];
-@@ -49,7 +50,7 @@ buildPythonPackage rec {
-   '';
- 
-   nativeCheckInputs = [
--    ansible-core
-+    ansible-core # ansible-config
-     flaky
-     pytest-mock
-     pytest-instafail
+- Unstable (25.05)
+
+### Package name
+
+zsh-fzf-history-search
+
+### Upstream version
+
+2024-05-16
+
+### Nixpkgs version
+
+2631b0b7abcea6e640ce31cd78ea58910d31e650
+
+### Changelog
+
+_No response_
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this package update does not yet exist in an [open pull request](https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+package+%28update%29%22) or in [Nixpkgs Unstable](https://search.nixos.org/packages?channel=unstable).
+- [x] I assert that this is not a [duplicate of any known issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%229.needs%3A+package+%28update%29%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399744

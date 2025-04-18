@@ -1,17 +1,34 @@
-From: "aduh95" <aduh95@users.noreply.github.com>
+From: "jokesper" <jokesper@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_18: drop due to upstream EOL
-Date: Fri, 18 Apr 2025 13:03:33 +0000
-Message-ID: <399426.c2815412543@nixpkgs.nixlore.dev>
-In-Reply-To: <399426@nixpkgs.nixlore.dev>
-References: <399426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Implement Conditional imports
+Date: Fri, 18 Apr 2025 13:03:34 +0000
+Message-ID: <399527.c2815412627@nixpkgs.nixlore.dev>
+In-Reply-To: <399527@nixpkgs.nixlore.dev>
+References: <399527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399426#issuecomment-2815412543
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399527#issuecomment-2815412627
+X-GitHub-Login: jokesper
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I think considering the rather low amount of rebuilds this could also point at master.
+> The file is still loaded, leading to a false sense of laziness. Loading the file is only avoidable with fixpoint iteration but that seems unacceptable.
 
-Pointing to staging has the upside of delaying when this change is going to end up in unstable, which IMO is an upside given that Node.js 18.x is not yet EOL – no strong feelings though, if it makes reviewing harder I can try to do the dance to change the base branch.
+does it? `mkIf` is explicitly designed to push down into the definitions.
+I would say this includes modules.
+
+`nixos/doc/manual/development/option-def.section.md`:
+
+> The special function `mkIf` causes the evaluation of the conditional to
+> be "pushed down" into the individual definitions, as if you had written:
+
+
+> `options` can have `config`-like effects due to option declaration merging. The conditional module is not entirely disabled.
+
+> What about `disabledModules`?
+
+My implementation would still keep everything except `config` and other `imports` unconditional.
+this includes `disabledModules` and `options`.
+
+Pushing into `disabledModules` would require interleaving evaluation and exclusion of modules.
+It is probably a better idea to error on such cases.

@@ -1,22 +1,27 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
-Date: Fri, 18 Apr 2025 20:42:20 +0000
-Message-ID: <398653.rc2051098502@nixpkgs.nixlore.dev>
-In-Reply-To: <398653.rc2051089001@nixpkgs.nixlore.dev>
-References: <398653@nixpkgs.nixlore.dev> <398653.rc2051089001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
+Date: Fri, 18 Apr 2025 20:55:10 +0000
+Message-ID: <398994.rc2051112305@nixpkgs.nixlore.dev>
+In-Reply-To: <398994.rc2050662921@nixpkgs.nixlore.dev>
+References: <398994@nixpkgs.nixlore.dev> <398994.rc2050662921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#discussion_r2051098502
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#discussion_r2051112305
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pocl/setup-hook.sh b/pkgs/by-name/po/pocl/setup-hook.sh
-> @@ -0,0 +1,7 @@
-> +preCheckHooks+=('setupOpenclCheck')
-> +preInstallCheckHooks+=('setupOpenclCheck')
+> diff --git a/pkgs/development/python-modules/disposable-email-domains/default.nix b/pkgs/development/python-modules/disposable-email-domains/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  nativeCheckInputs = [ pytestCheckHook ];
 > +
-> +setupOpenclCheck () {
+> +  meta = {
+> +    description = "Set of disposable email domains";
+> +    homepage = "https://github.com/disposable-email-domains/disposable-email-domains";
+> +    # The GitHub mentions CC-0 (https://github.com/disposable-email-domains/disposable-email-domains/blob/main/LICENSE.txt),
+> +    # but Pypi advertises MIT.
+> +    license = lib.licenses.mit;
 
-setupPoclCheck is better. Once there are alternative opencl backends, i would like to create a standalone openclCheckPhaseHook.
+Makes sense, done!

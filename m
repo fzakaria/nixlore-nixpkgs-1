@@ -1,27 +1,27 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 20:17:02 +0000
-Message-ID: <399627.rc2051075812@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.rc2050928255@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.rc2050928255@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 20:17:08 +0000
+Message-ID: <399627.rc2051075874@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2050934645@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2050934645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051075812
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051075874
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
-> @@ -0,0 +1,84 @@
+> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
+> @@ -0,0 +1,130 @@
 > [...]
-> +    package = lib.mkPackageOption pkgs "lk-jwt-service" { };
+> +          rtc = {
+> +            portRangeStart = lib.mkOption {
+> +              type = lib.types.int;
+> +              default = 50000;
+> +              description = "Start of UDP port range for WebRTC";
+> +            };
 > +
-> +    livekit = {
-> +      url = lib.mkOption {
-> +        type = lib.types.str;
-> +        description = ''
-> +          The URL that livekit runs on, prefixed with `ws://` or `wss://` (recommended).
-> +          For example, `wss://example.com/livekit/sfu`
+> +            portRangeEnd = lib.mkOption {
 
 Fixed.

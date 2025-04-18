@@ -1,17 +1,31 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "albertlarsan68" <albertlarsan68@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64coopdx: 1.2.1 -> 1.3.0
-Date: Fri, 18 Apr 2025 17:03:41 +0000
-Message-ID: <399415.r2779026376@nixpkgs.nixlore.dev>
-In-Reply-To: <399415@nixpkgs.nixlore.dev>
-References: <399415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jami: 20241031.0 -> 20250523.0
+Date: Fri, 18 Apr 2025 17:11:52 +0000
+Message-ID: <399234.rc2050885079@nixpkgs.nixlore.dev>
+In-Reply-To: <399234@nixpkgs.nixlore.dev>
+References: <399234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399415#pullrequestreview-2779026376
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399234#discussion_r2050885079
+X-GitHub-Login: albertlarsan68
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
+> @@ -20,15 +20,15 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "savoirfairelinux";
+>      repo = "opendht";
+> -    rev = "5237f0a3b3eb8965f294de706ad73596569ae1dd";
+> -    hash = "sha256-qErVKyZQR/asJ8qr0sRDaXZ8jUV7RaSLnJka5baWa7Q=";
+> +    rev = "2c26030108ede63e74efcc2d9c23ad47fdc8372e";
+> +    hash = "sha256-sjcjKj5veWIsO8JR6v17YyHZNB0K60ZAVqNBpin6HfI=";
 
-Reviewed-by: uninsane <uninsane@users.noreply.github.com>
+This hash doesn't work, here is the correct one (according to the CI):
+
+```suggestion
+    hash = "sha256-xATRoZg18ZIKqT3TUDdcJXl5jFHz8Xo7NY7K1c39uRg=";
+```

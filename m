@@ -1,17 +1,26 @@
-From: "linsui" <linsui@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firefox: allow wrapping extra prefs and policies by relative paths
-Date: Fri, 18 Apr 2025 19:32:27 +0000
-Message-ID: <397970.r2779289977@nixpkgs.nixlore.dev>
-In-Reply-To: <397970@nixpkgs.nixlore.dev>
-References: <397970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cagebreak: 2.3.1 -> 2.4.0
+Date: Fri, 18 Apr 2025 21:27:21 +0000
+Message-ID: <397785.c2816218979@nixpkgs.nixlore.dev>
+In-Reply-To: <397785@nixpkgs.nixlore.dev>
+References: <397785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397970#pullrequestreview-2779289977
-X-GitHub-Login: linsui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397785#issuecomment-2816218979
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: linsui <linsui@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397785`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cagebreak

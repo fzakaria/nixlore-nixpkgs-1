@@ -1,13 +1,13 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libAppleWM: fix build failure due to missing xorg-macros
-Date: Thu, 17 Apr 2025 23:57:44 +0000
-Message-ID: <399600.c2814221234@nixpkgs.nixlore.dev>
-In-Reply-To: <399600@nixpkgs.nixlore.dev>
-References: <399600@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.esphome-dashboard-api: 1.2.3 -> 1.3.0
+Date: Fri, 18 Apr 2025 00:05:11 +0000
+Message-ID: <399619.c2814227274@nixpkgs.nixlore.dev>
+In-Reply-To: <399619@nixpkgs.nixlore.dev>
+References: <399619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399600#issuecomment-2814221234
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399619#issuecomment-2814227274
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,64 +16,60 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 399600`
+Command: `nixpkgs-review pr 399619`
 
 ---
-### `x86_64-darwin`
+### `x86_64-linux`
 
-  :fast_forward: 16 packages marked as broken and skipped:
+  :white_check_mark: 50 packages built:
 
-- perl538Packages.OpenGL
-- perl538Packages.OpenGL.devdoc
-- perl540Packages.OpenGL
-- perl540Packages.OpenGL.devdoc
-- xdummy
-- xorg.xf86inputjoystick
-- xorg.xf86inputmouse
-- xorg.xf86inputvoid
-- xorg.xf86videodummy
-- xorg.xf86videoglide
-- xorg.xf86videonewport
-- xorg.xf86videosuncg6
-- xorg.xf86videosunffb
-- xorg.xf86videosunleo
-- xorg.xf86videov4l
-- xorg.xf86videowsfb
-
-  :white_check_mark: 5 packages built:
-
-- quartz-wm
-- xorg.libAppleWM
-- xorg.xinit
-- xorg.xorgserver
-- xquartz
-
----
-### `aarch64-darwin`
-
-  :fast_forward: 16 packages marked as broken and skipped:
-
-- perl538Packages.OpenGL
-- perl538Packages.OpenGL.devdoc
-- perl540Packages.OpenGL
-- perl540Packages.OpenGL.devdoc
-- xdummy
-- xorg.xf86inputjoystick
-- xorg.xf86inputmouse
-- xorg.xf86inputvoid
-- xorg.xf86videodummy
-- xorg.xf86videoglide
-- xorg.xf86videonewport
-- xorg.xf86videosuncg6
-- xorg.xf86videosunffb
-- xorg.xf86videosunleo
-- xorg.xf86videov4l
-- xorg.xf86videowsfb
-
-  :white_check_mark: 5 packages built:
-
-- quartz-wm
-- xorg.libAppleWM
-- xorg.xinit
-- xorg.xorgserver
-- xquartz
+- home-assistant-component-tests.acaia
+- home-assistant-component-tests.airthings_ble
+- home-assistant-component-tests.aranet
+- home-assistant-component-tests.bluemaestro
+- home-assistant-component-tests.bluetooth_adapters
+- home-assistant-component-tests.bluetooth_le_tracker
+- home-assistant-component-tests.bthome
+- home-assistant-component-tests.dormakaba_dkey
+- home-assistant-component-tests.eq3btsmart
+- home-assistant-component-tests.esphome
+- home-assistant-component-tests.eufylife_ble
+- home-assistant-component-tests.fjaraskupan
+- home-assistant-component-tests.gardena_bluetooth
+- home-assistant-component-tests.govee_ble
+- home-assistant-component-tests.homekit_controller
+- home-assistant-component-tests.husqvarna_automower_ble
+- home-assistant-component-tests.ibeacon
+- home-assistant-component-tests.idasen_desk
+- home-assistant-component-tests.improv_ble
+- home-assistant-component-tests.inkbird
+- home-assistant-component-tests.iron_os
+- home-assistant-component-tests.kegtron
+- home-assistant-component-tests.keymitt_ble
+- home-assistant-component-tests.lamarzocco
+- home-assistant-component-tests.ld2410_ble
+- home-assistant-component-tests.leaone
+- home-assistant-component-tests.led_ble
+- home-assistant-component-tests.melnor
+- home-assistant-component-tests.moat
+- home-assistant-component-tests.mopeka
+- home-assistant-component-tests.motionblinds_ble
+- home-assistant-component-tests.oralb
+- home-assistant-component-tests.private_ble_device
+- home-assistant-component-tests.qingping
+- home-assistant-component-tests.rapt_ble
+- home-assistant-component-tests.ruuvitag_ble
+- home-assistant-component-tests.sensirion_ble
+- home-assistant-component-tests.sensorpro
+- home-assistant-component-tests.sensorpush
+- home-assistant-component-tests.snooz
+- home-assistant-component-tests.switchbot
+- home-assistant-component-tests.thermobeacon
+- home-assistant-component-tests.thermopro
+- home-assistant-component-tests.tilt_ble
+- home-assistant-component-tests.xiaomi_ble
+- home-assistant-component-tests.yalexs_ble
+- python312Packages.esphome-dashboard-api
+- python312Packages.esphome-dashboard-api.dist
+- python313Packages.esphome-dashboard-api
+- python313Packages.esphome-dashboard-api.dist

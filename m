@@ -1,41 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option
-Date: Fri, 18 Apr 2025 15:03:14 +0000
-Message-ID: <398717.rc2050747200@nixpkgs.nixlore.dev>
-In-Reply-To: <398717.rc2043364369@nixpkgs.nixlore.dev>
-References: <398717@nixpkgs.nixlore.dev> <398717.rc2043364369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mate.libmateweather: build against libsoup_3
+Date: Fri, 18 Apr 2025 15:03:27 +0000
+Message-ID: <398828.c2815607143@nixpkgs.nixlore.dev>
+In-Reply-To: <398828@nixpkgs.nixlore.dev>
+References: <398828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398717#discussion_r2050747200
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398828#issuecomment-2815607143
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
-> @@ -119,18 +142,19 @@ in
-> [...]
-> +            rm -rf "$out/share/fish"
->            '';
->          })
->        ];
->  
-> -      variables = {
-> -        DIRENV_CONFIG = "/etc/direnv";
-> -        DIRENV_LOG_FORMAT = lib.mkIf cfg.silent "";
+> The problems with setting locations was fixed by disabling location compression.
 
-`DIRENV_LOG_FORMAT` is not necessary nor useful.
+Thanks for the pointer, so I guess the actual cause is we do not build libxml2 with legacy support: https://github.com/GNOME/libxml2/commit/f7f14537727bf6845d0eea08cd1fdc30accc2a53.
 
-```
-$ unset DIRENV_LOG_FORMAT
-
-$ z lix                  
-
-$ direnv status
-direnv exec path /nix/store/7hhiy9awcws07p6bi6hfdb3vln1ws118-direnv-2.36.0/bin/direnv
-DIRENV_CONFIG /etc/direnv
-bash_path /nix/store/cvlbhhrvzfkjl2hrrzhq3vr5gzan1r60-bash-interactive-5.2p37/bin/bash
-disable_stdin false
-warn_timeout 0s
-[snip...]
-```
+Can we probably target this PR to master? (I want the second commit land faster)

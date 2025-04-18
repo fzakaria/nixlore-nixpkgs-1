@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxMainline: 1.27.4 -> 1.27.5
-Date: Fri, 18 Apr 2025 11:19:45 +0000
-Message-ID: <399387.c2815273496@nixpkgs.nixlore.dev>
-In-Reply-To: <399387@nixpkgs.nixlore.dev>
-References: <399387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.99.22418 -> 1.99.32562
+Date: Fri, 18 Apr 2025 11:21:55 +0000
+Message-ID: <399526.c2815275715@nixpkgs.nixlore.dev>
+In-Reply-To: <399526@nixpkgs.nixlore.dev>
+References: <399526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399387#issuecomment-2815273496
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399526#issuecomment-2815275715
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 399387`
+Command: `nixpkgs-review pr 399526`
 
 ---
-### `x86_64-linux`
+### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- nginxMainline
-- nginxMainline.doc
-- nginxQuic
-- nginxQuic.doc
+- vscode-langservers-extracted
+- vscodium

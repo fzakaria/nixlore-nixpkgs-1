@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "cyplo" <cyplo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] profiles/hardened: deprecate profile
-Date: Tue, 15 Apr 2025 13:35:42 +0000
-Message-ID: <383438.c2805083090@nixpkgs.nixlore.dev>
-In-Reply-To: <383438@nixpkgs.nixlore.dev>
-References: <383438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/syncthing: define and handle encryptionPassword option
+Date: Fri, 18 Apr 2025 15:18:39 +0000
+Message-ID: <383442.r2778812038@nixpkgs.nixlore.dev>
+In-Reply-To: <383442@nixpkgs.nixlore.dev>
+References: <383442@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383438#issuecomment-2805083090
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383442#pullrequestreview-2778812038
+X-GitHub-Login: cyplo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/proposal-to-deprecate-the-hardened-profile/63081/1
+love it
+
+Reviewed-by: cyplo <cyplo@users.noreply.github.com>

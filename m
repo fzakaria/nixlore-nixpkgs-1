@@ -1,12 +1,12 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] vcard: 0.16.1 -> 1.0.0
-Date: Fri, 18 Apr 2025 21:54:38 +0000
-Message-ID: <397614.c2816251007@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 21:55:17 +0000
+Message-ID: <397614.c2816252194@nixpkgs.nixlore.dev>
 In-Reply-To: <397614@nixpkgs.nixlore.dev>
 References: <397614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397614#issuecomment-2816251007
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397614#issuecomment-2816252194
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 397614`
 
 ---
-### `x86_64-linux`
+### `aarch64-linux`
 
   :white_check_mark: 4 packages built:
 

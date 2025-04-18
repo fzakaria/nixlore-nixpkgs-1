@@ -1,49 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calaos_installer: modernize, move to by-name
-Date: Fri, 18 Apr 2025 21:41:18 +0000
-Message-ID: <399863.c2816238035@nixpkgs.nixlore.dev>
-In-Reply-To: <399863@nixpkgs.nixlore.dev>
-References: <399863@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 21:41:21 +0000
+Message-ID: <399627.rc2051156499@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.patch.6c7756d92437@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.patch.6c7756d92437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399863#issuecomment-2816238035
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051156499
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    };
+> +
+> +    keyFile = lib.mkOption {
+> +      type = lib.types.path;
+> +      description = ''
+> +        Path to your LiveKit key file, with syntax `APIkey: secret`.
+> +        For more information, see <https://github.com/element-hq/lk-jwt-service#configuration>.
+> +      '';
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 399863`
-
-Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14542088839
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- calaos_installer
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- calaos_installer
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- calaos_installer
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- calaos_installer
+The syntax part here is also unclear. This requires the same keyfile as generated for Livekit itself, correct?

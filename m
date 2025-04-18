@@ -1,15 +1,15 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mate.libmateweather: build against libsoup_3
-Date: Fri, 18 Apr 2025 10:50:55 +0000
-Message-ID: <398828.c2815240565@nixpkgs.nixlore.dev>
-In-Reply-To: <398828@nixpkgs.nixlore.dev>
-References: <398828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minio-client: 2025-03-12T17-29-24Z -> 2025-04-08T15-39-49Z
+Date: Fri, 18 Apr 2025 10:55:47 +0000
+Message-ID: <398827.merged.1744973747@nixpkgs.nixlore.dev>
+In-Reply-To: <398827@nixpkgs.nixlore.dev>
+References: <398827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398828#issuecomment-2815240565
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398827
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The Locations files are searched via [`MATEWEATHER_XML_LOCATION_DIR`](https://github.com/search?q=repo%3Amate-desktop%2Flibmateweather+MATEWEATHER_XML_LOCATION_DIR&type=code), which is `pkgdatadir`. I did try patching libmateweather to print its value and I don't expect this incorrect, unfortunately I don't really use this applet and don't know when exactly this starts to break. I can only say [it works in 2023](https://github.com/NixOS/nixpkgs/pull/262496#issuecomment-1773757049) :upside_down_face:
+Merged into master as 04f8f6dd9424cd2bf6b2e18e38a7aa6d9b4c495a.

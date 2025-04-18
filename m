@@ -1,27 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 17:06:43 +0000
-Message-ID: <399627.rc2050879850@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.rc2049800930@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.rc2049800930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyblu: 2.0.0 -> 2.0.1
+Date: Fri, 18 Apr 2025 17:06:46 +0000
+Message-ID: <399677.merged.1744996006@nixpkgs.nixlore.dev>
+In-Reply-To: <399677@nixpkgs.nixlore.dev>
+References: <399677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2050879850
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399677
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
-> @@ -0,0 +1,128 @@
-> [...]
-> +              rtc = {
-> +                port_range_start = cfg.rtc.portRangeStart;
-> +                port_range_end = cfg.rtc.portRangeEnd;
-> +                use_external_ip = cfg.useExternalIP;
-> +              };
-> +            }
-> +          )
-> +        }";
-
-Done.
+Merged into master as 863284cf0516a1b5b66605ba3272aae2dccbfb22.

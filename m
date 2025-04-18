@@ -1,49 +1,15 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/12] solana-cli: get libc++ headers on Darwin from stdenv.cc.libcxx
-Date: Fri, 18 Apr 2025 23:16:28 +0000
-Message-ID: <399882.patch.1c83a06c53ed@nixpkgs.nixlore.dev>
-In-Reply-To: <399882@nixpkgs.nixlore.dev>
-References: <399882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.digitalocean: 2.50.0 -> 2.51.0
+Date: Fri, 18 Apr 2025 23:18:57 +0000
+Message-ID: <399865.merged.1745018337@nixpkgs.nixlore.dev>
+In-Reply-To: <399865@nixpkgs.nixlore.dev>
+References: <399865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399882/commits/1c83a06c53edfa065b8b96d2b08cb068ba4418e1
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399865
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/solana-cli/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
-index c1faaafceb28..5535c8796580 100644
---- a/pkgs/by-name/so/solana-cli/package.nix
-+++ b/pkgs/by-name/so/solana-cli/package.nix
-@@ -6,7 +6,6 @@
-   darwin,
-   udev,
-   protobuf,
--  libcxx,
-   rocksdb_8_3,
-   installShellFiles,
-   pkg-config,
-@@ -99,7 +98,6 @@ rustPlatform.buildRustPackage rec {
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      libcxx
-       IOKit
-       Security
-       AppKit
-@@ -133,8 +131,8 @@ rustPlatform.buildRustPackage rec {
- 
-   # Require this on darwin otherwise the compiler starts rambling about missing
-   # cmath functions
--  CPPFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-isystem ${lib.getDev libcxx}/include/c++/v1";
--  LDFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-L${lib.getLib libcxx}/lib";
-+  CPPFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-isystem ${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
-+  LDFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-L${lib.getLib stdenv.cc.libcxx}/lib";
- 
-   # If set, always finds OpenSSL in the system, even if the vendored feature is enabled.
-   OPENSSL_NO_VENDOR = 1;
+Merged into master as 982b5fcc4d3b8af2655ad9d57d0f5017c762fe44.

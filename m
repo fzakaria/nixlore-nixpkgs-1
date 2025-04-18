@@ -1,15 +1,15 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.taichi: init at 1.7.3
-Date: Mon, 14 Apr 2025 23:02:58 +0000
-Message-ID: <370780.c2803258623@nixpkgs.nixlore.dev>
-In-Reply-To: <370780@nixpkgs.nixlore.dev>
-References: <370780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yandex-browser: 24.7.1.1120-1 -> 24.12.1.712-1
+Date: Fri, 18 Apr 2025 18:41:20 +0000
+Message-ID: <370847.c2816003189@nixpkgs.nixlore.dev>
+In-Reply-To: <370847@nixpkgs.nixlore.dev>
+References: <370847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370780#issuecomment-2803258623
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/370847#issuecomment-2816003189
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could you mark #143181 in the pr description so that the issue is automatically closed when this gets merged?
+Closing since `yandex-browser` has since been removed from nixpkgs in #399492.

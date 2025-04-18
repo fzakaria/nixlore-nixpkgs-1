@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.fancontrol: migrate to runTest
-Date: Fri, 18 Apr 2025 20:08:03 +0000
-Message-ID: <399832.merged.1745006883@nixpkgs.nixlore.dev>
-In-Reply-To: <399832@nixpkgs.nixlore.dev>
-References: <399832@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 20:08:51 +0000
+Message-ID: <399627.rc2051068374@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2050928255@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2050928255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399832
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051068374
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7050a95124c3f14fc268650c31c72accbe909868.
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    package = lib.mkPackageOption pkgs "lk-jwt-service" { };
+> +
+> +    livekit = {
+> +      url = lib.mkOption {
+> +        type = lib.types.str;
+> +        description = ''
+> +          The URL that livekit runs on, prefixed with `ws://` or `wss://` (recommended).
+> +          For example, `wss://example.com/livekit/sfu`
+
+It should be behind a reverse proxy, yes. It's not technichally required though.

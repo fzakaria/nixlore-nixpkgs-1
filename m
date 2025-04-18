@@ -1,15 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k9s: 0.40.10 -> 0.50.3
-Date: Fri, 18 Apr 2025 20:59:24 +0000
-Message-ID: <398938.merged.1745009964@nixpkgs.nixlore.dev>
-In-Reply-To: <398938@nixpkgs.nixlore.dev>
-References: <398938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
+Date: Fri, 18 Apr 2025 21:49:06 +0000
+Message-ID: <398653.rc2051160871@nixpkgs.nixlore.dev>
+In-Reply-To: <398653.rc2051090731@nixpkgs.nixlore.dev>
+References: <398653@nixpkgs.nixlore.dev> <398653.rc2051090731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398938
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#discussion_r2051160871
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3422842f566a6efd4a8fc8b940b0e527c8950c2e.
+> diff --git a/pkgs/by-name/po/pocl/package.nix b/pkgs/by-name/po/pocl/package.nix
+> @@ -23,18 +23,22 @@ let
+> [...]
+> -      BASENAME=$(basename "$F")
+> -      rm -f $out/bin/$BASENAME
+> -      makeWrapper ${clang}/bin/$BASENAME $out/bin/$BASENAME \
+> -        --add-flags "-L$LIBGCC_DIR" \
+> -        --add-flags "-L${lib.getLib stdenv.cc.cc}/lib"
+> -    done
+> -  '';
+> +  clangWrapped =
+
+I investigated a bit: pocl calls libclang directly, not through cc wrapper, that's why it's not working. There is an envvar `POCL_ARGS_CLANG` that can be used to prepend additional flags, but parsing of this envvar appears to be broken.

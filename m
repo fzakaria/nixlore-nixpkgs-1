@@ -1,65 +1,30 @@
-From: "ComputeDragon" <ComputeDragon@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: s3backer: build with nbd support
-Date: Fri, 18 Apr 2025 13:00:37 +0000
-Message-ID: <397936.c2815406552@nixpkgs.nixlore.dev>
-In-Reply-To: <397936@nixpkgs.nixlore.dev>
-References: <397936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cagebreak: 2.3.1 -> 2.4.0
+Date: Fri, 18 Apr 2025 14:26:04 +0000
+Message-ID: <397785.rc2050706540@nixpkgs.nixlore.dev>
+In-Reply-To: <397785.patch.35a51b5e9234@nixpkgs.nixlore.dev>
+References: <397785@nixpkgs.nixlore.dev> <397785.patch.35a51b5e9234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397936#issuecomment-2815406552
-X-GitHub-Login: ComputeDragon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397785#discussion_r2050706540
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```nix
-{
-	inputs
-}:
-{
-  modifications = final:prev: {
-    # Compile s3backer with nbd support
-    s3backer-nbd = prev.s3backer.overrideAttrs (oldAttrs: {
-      nativeBuildInputs =
-        oldAttrs.nativeBuildInputs
-        ++ (with prev; [
-          nbdkit
-          nbd
-        ]);
-      preConfigure = ''
-        # Set this to prevent copying the dynamic libraries over to nbdkit
-        export NBDKIT_PLUGINDIR="$out/lib"
-      '';
-    });
+> diff --git a/pkgs/by-name/ca/cagebreak/package.nix b/pkgs/by-name/ca/cagebreak/package.nix
+> @@ -23,18 +23,18 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "project-repo";
+> -    repo = pname;
+> -    rev = version;
+> -    hash = "sha256-GAANZIEUtuONPBpk0E3fErgOZtm3wB+gWJNwfO6VOTo=";
+> +    repo = "cagebreak";
+> +    rev = finalAttrs.version;
 
-    nbdkit-wrapped = prev.nbdkit.overrideAttrs (oldAttrs: {
-      nativeBuildInputs = (oldAttrs.nativeBuildInputs or [ ]) ++ [
-        # Use libtoool to copy dynamic libs
-        prev.libtool
-      ];
-      buildInputs = (oldAttrs.buildInputs or [ ]) ++ [
-        final.s3backer-nbd
-      ];
-      postInstall = ''
-        libtool --mode=install cp ${final.s3backer-nbd}/lib/nbdkit-s3backer-plugin.so $out/lib/nbdkit/plugins
-        cp ${final.s3backer-nbd}/lib/nbdkit-s3backer-plugin.la $out/lib/nbdkit/plugins
-      '';
-    });
-
-    s3backer-wrapped = prev.s3backer.overrideAttrs (oldAttrs: {
-      buildInputs = oldAttrs.buildInputs ++ [
-        # Rewrap s3backer with the updated nbdkit
-        final.nbdkit-wrapped
-        prev.nbd
-      ];
-      preConfigure = ''
-        export NBDKIT_PLUGINDIR="$out/lib"
-      '';
-    });
-  }		
-}
+```suggestion
+    tag = finalAttrs.version;
 ```
-
-Got it done, as an overlay for now. The first part `s3backer-nbd` is easy to merge. But I'm not so sure about the next two. Is this the best way to deal with cyclic dependencies?
-
-cc nbdkit maintainer @lukts30
+Not blocking, but let's use the opportunity when touching the file already

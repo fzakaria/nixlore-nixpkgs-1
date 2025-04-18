@@ -1,27 +1,17 @@
-From: "moul" <moul@users.noreply.github.com>
+From: "srounce" <srounce@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] setup-hooks: add fix-darwin-duplicate-lc-rpaths
-Date: Fri, 18 Apr 2025 06:02:29 +0000
-Message-ID: <398156.rc2050099647@nixpkgs.nixlore.dev>
-In-Reply-To: <398156.patch.6db84d1cc562@nixpkgs.nixlore.dev>
-References: <398156@nixpkgs.nixlore.dev> <398156.patch.6db84d1cc562@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] freecad: add support for PCL
+Date: Fri, 18 Apr 2025 06:40:05 +0000
+Message-ID: <398393.r2777765086@nixpkgs.nixlore.dev>
+In-Reply-To: <398393@nixpkgs.nixlore.dev>
+References: <398393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398156#discussion_r2050099647
-X-GitHub-Login: moul
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398393#pullrequestreview-2777765086
+X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-> @@ -150,6 +151,7 @@ let
->        fetchpatch
->        fetchurl
->        flex
-> +      fixDarwinDylibDuplicateLcRpaths
+Changes requested.
 
-```suggestion
-      fixDarwinDylibDuplicateLcRpaths
-      flex
-```
-
-(nit: alphabetically sorted)
+Great stuff but I'm not sure it should be merged as-is, I think it would be preferable to keep 1.0.0 available. Ideally this PR would be exposed as another package such as `freecad-with-PCL` (or something along those lines) with a package override option to build `withPCL` support being exposed on the main package.

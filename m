@@ -1,24 +1,39 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.jax[lib]: 0.5.3 -> 0.6.0
-Date: Fri, 18 Apr 2025 20:22:03 +0000
-Message-ID: <399406.rc2051080289@nixpkgs.nixlore.dev>
-In-Reply-To: <399406.rc2049404470@nixpkgs.nixlore.dev>
-References: <399406@nixpkgs.nixlore.dev> <399406.rc2049404470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.granian: 2.2.4 -> 2.2.5
+Date: Fri, 18 Apr 2025 20:23:47 +0000
+Message-ID: <399472.c2816136088@nixpkgs.nixlore.dev>
+In-Reply-To: <399472@nixpkgs.nixlore.dev>
+References: <399472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399406#discussion_r2051080289
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399472#issuecomment-2816136088
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/waymax/default.nix b/pkgs/development/python-modules/waymax/default.nix
-> @@ -31,6 +31,20 @@ buildPythonPackage rec {
->      hash = "sha256-B1Rp5MATbEelp6G6K2wwV83QpINhOHgvAxb3mBN52Eg=";
->    };
->  
-> +  # AttributeError: jax.tree_map was removed in JAX v0.6.0: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+## `nixpkgs-review` result
 
-The version of `waymax` we currently have in `nixpkgs` corresponds to the latest commit of the `waymo-research/waymax` repo:
-- https://github.com/waymo-research/waymax/commits/main/
-- https://github.com/NixOS/nixpkgs/blob/7050a95124c3f14fc268650c31c72accbe909868/pkgs/development/python-modules/waymax/default.nix#L30
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399472`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 14 packages built:
+
+- granian (python312Packages.granian)
+- granian.dist (python312Packages.granian.dist)
+- paperless-ngx
+- paperless-ngx.dist
+- python312Packages.reflex
+- python312Packages.reflex-chakra
+- python312Packages.reflex-chakra.dist
+- python312Packages.reflex.dist
+- python313Packages.granian
+- python313Packages.granian.dist
+- python313Packages.reflex
+- python313Packages.reflex-chakra
+- python313Packages.reflex-chakra.dist
+- python313Packages.reflex.dist

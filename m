@@ -1,27 +1,59 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DamienCassou" <DamienCassou@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codebook: init at 0.2.9
-Date: Fri, 18 Apr 2025 15:07:45 +0000
-Message-ID: <398406.rc2050751280@nixpkgs.nixlore.dev>
-In-Reply-To: <398406.rc2048403608@nixpkgs.nixlore.dev>
-References: <398406@nixpkgs.nixlore.dev> <398406.rc2048403608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.38.3 -> 0.39
+Date: Fri, 18 Apr 2025 15:32:12 +0000
+Message-ID: <398524.c2815652039@nixpkgs.nixlore.dev>
+In-Reply-To: <398524@nixpkgs.nixlore.dev>
+References: <398524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398406#discussion_r2050751280
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398524#issuecomment-2815652039
+X-GitHub-Login: DamienCassou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codebook/package.nix b/pkgs/by-name/co/codebook/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  };
-> +
-> +  buildAndTestSubdir = "crates/codebook-lsp";
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-mrC3fj6BJIpQRHVbMet7J0Vu9qowXJvm6D47YNK5eMg=";
-> +
-> +  nativeBuildInputs = [
-> +    perl
+## `nixpkgs-review` result
 
-Try adding `env.OPENSSL_NO_VENDOR = 1;`
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398524`
+
+---
+### `aarch64-darwin`
+
+  :x: 30 packages failed to build:
+
+- aerc
+- afew
+- afew.dist
+- afew.doc
+- afew.man
+- haskellPackages.notmuch
+- haskellPackages.notmuch.doc
+- lieer
+- lieer.dist
+- muchsync
+- mujmap
+- neomutt
+- notifymuch
+- notifymuch.dist
+- notmuch
+- notmuch-addrlookup
+- notmuch-mailmover
+- notmuch.bindingconfig
+- notmuch.emacs
+- notmuch.info
+- notmuch.man
+- notmuch.vim (vimPlugins.notmuch-vim, vimPlugins.notmuch-vim.bindingconfig, vimPlugins.notmuch-vim.emacs, vimPlugins.notmuch-vim.info, vimPlugins.notmuch-vim.man, vimPlugins.notmuch-vim.vim)
+- python312Packages.notmuch
+- python312Packages.notmuch.dist
+- python312Packages.notmuch2
+- python312Packages.notmuch2.dist
+- python313Packages.notmuch
+- python313Packages.notmuch.dist
+- python313Packages.notmuch2
+- python313Packages.notmuch2.dist
+
+  :white_check_mark: 1 package built:
+
+- notmuch-mutt

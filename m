@@ -1,26 +1,21 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "stephen-huan" <stephen-huan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] go-blueprint: 0.10.5 -> 0.10.6
-Date: Fri, 18 Apr 2025 14:31:59 +0000
-Message-ID: <399753.c2815560799@nixpkgs.nixlore.dev>
-In-Reply-To: <399753@nixpkgs.nixlore.dev>
-References: <399753@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sioyek: 2.0.0-unstable-2025-04-08 -> 2.0.0-unstable-2025-05-13
+Date: Fri, 18 Apr 2025 14:32:02 +0000
+Message-ID: <399670.r2778722053@nixpkgs.nixlore.dev>
+In-Reply-To: <399670@nixpkgs.nixlore.dev>
+References: <399670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399753#issuecomment-2815560799
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399670#pullrequestreview-2778722053
+X-GitHub-Login: stephen-huan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+Tested and works for me.
 
-Command: `nixpkgs-review pr 399753`
+Note for reviewers: please hold off on merging, I have the ability to merge this (with the merge bot), but I will wait ~a week--two weeks to give time for other maintainers to review.
 
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- go-blueprint
+Reviewed-by: stephen-huan <stephen-huan@users.noreply.github.com>

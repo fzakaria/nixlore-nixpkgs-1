@@ -1,17 +1,29 @@
-From: "wucke13" <wucke13@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] edgetx: 2.7.2 -> 2.11.0-rc3, expand build for all targets
-Date: Fri, 18 Apr 2025 14:52:24 +0000
-Message-ID: <398715.c2815590857@nixpkgs.nixlore.dev>
-In-Reply-To: <398715@nixpkgs.nixlore.dev>
-References: <398715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option
+Date: Fri, 18 Apr 2025 14:52:57 +0000
+Message-ID: <398717.rc2050736231@nixpkgs.nixlore.dev>
+In-Reply-To: <398717.patch.482863a71ad6@nixpkgs.nixlore.dev>
+References: <398717@nixpkgs.nixlore.dev> <398717.patch.482863a71ad6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398715#issuecomment-2815590857
-X-GitHub-Login: wucke13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398717#discussion_r2050736231
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this is a common pattern around the model RC boss community, there is a lot of cruft both in how the firmwares but also configuration tools are built. I hope upstream is willing to work with us. My most recent experience with the ELRS folks was rather positive.
+> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
+> @@ -72,11 +72,34 @@ in
+> [...]
+> +          global = {
+> +            log_format = "-";
+> +            log_filter = "^$";
+> +          };
+> +        }
+> +      '';
+> +      description = ''
+> +        Direnv configuration. Refer to man page direnv.toml(1)
 
-@xokdvium thank you for doing this!
+```suggestion
+        Direnv configuration. Refer to {manpage}`direnv.toml(1)`.
+```

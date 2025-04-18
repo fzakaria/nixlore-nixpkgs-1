@@ -1,17 +1,15 @@
 From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nextpnr: 0.7.0 -> 0.8.0
-Date: Fri, 18 Apr 2025 19:02:30 +0000
-Message-ID: <399630.r2779239224@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 19:02:54 +0000
+Message-ID: <399630.c2816034432@nixpkgs.nixlore.dev>
 In-Reply-To: <399630@nixpkgs.nixlore.dev>
 References: <399630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399630#pullrequestreview-2779239224
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399630#issuecomment-2816034432
 X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>
+LGTM, but what was the build failure for glasgow about?

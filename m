@@ -1,51 +1,72 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cc-wrapper: add lto support
-Date: Fri, 18 Apr 2025 05:15:22 +0000
-Message-ID: <399656.patch.2e408c24554b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] pkgsBolt: init
+Date: Fri, 18 Apr 2025 05:15:23 +0000
+Message-ID: <399656.patch.7eb0ba93dce7@nixpkgs.nixlore.dev>
 In-Reply-To: <399656@nixpkgs.nixlore.dev>
 References: <399656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399656/commits/2e408c24554bd41025b26f00be32e1d1a311db9d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399656/commits/7eb0ba93dce7a41903e65405d0e0f30b64e5bf4d
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/systems/default.nix                   | 1 +
- pkgs/build-support/cc-wrapper/default.nix | 9 +++++++++
- 2 files changed, 10 insertions(+)
+ pkgs/top-level/release-attrpaths-superset.nix |  1 +
+ pkgs/top-level/release.nix                    |  4 ++++
+ pkgs/top-level/stage.nix                      | 14 ++++++++++++++
+ 3 files changed, 19 insertions(+)
 
-diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-index a19972326195..4fe1954f7114 100644
---- a/lib/systems/default.nix
-+++ b/lib/systems/default.nix
-@@ -103,6 +103,7 @@ let
-             throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
-           # Derived meta-data
-           useLLVM = final.isFreeBSD || final.isOpenBSD;
-+          useLTO = false;
+diff --git a/pkgs/top-level/release-attrpaths-superset.nix b/pkgs/top-level/release-attrpaths-superset.nix
+index 09cdc734c78d..b013a3f7bea9 100644
+--- a/pkgs/top-level/release-attrpaths-superset.nix
++++ b/pkgs/top-level/release-attrpaths-superset.nix
+@@ -57,6 +57,7 @@ let
+     pkgsx86_64Darwin = true;
+     pkgsi686Linux = true;
+     pkgsLinux = true;
++    pkgsLTO = true;
+     pkgsExtraHardening = true;
+   };
  
-           libc =
-             if final.isDarwin then
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 3138498e3682..c6e3cb0dc147 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -845,6 +845,15 @@ stdenvNoCC.mkDerivation {
-       substituteAll ${./add-clang-cc-cflags-before.sh} $out/nix-support/add-local-cc-cflags-before.sh
-     ''
+diff --git a/pkgs/top-level/release.nix b/pkgs/top-level/release.nix
+index daa687f8ed9d..d0022c73be16 100644
+--- a/pkgs/top-level/release.nix
++++ b/pkgs/top-level/release.nix
+@@ -398,6 +398,10 @@ let
+           "x86_64-linux"
+           "aarch64-linux"
+         ];
++        pkgsLTO.stdenv = [
++          "x86_64-linux"
++          "aarch64-linux"
++        ];
  
-+    ###
-+    ### LTO support
-+    ###
+         tests = packagePlatforms pkgs.tests;
+ 
+diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
+index d953741b4579..503c1d187822 100644
+--- a/pkgs/top-level/stage.nix
++++ b/pkgs/top-level/stage.nix
+@@ -410,6 +410,20 @@ let
+       };
+     });
+ 
++    pkgsLTO = nixpkgsFun {
++      overlays = [
++        (self': super': {
++          pkgsLTO = super';
++        })
++      ] ++ overlays;
++      # Bootstrap a cross stdenv with LTO.
++      # This is currently not possible when compiling natively,
++      # so we don't need to check hostPlatform != buildPlatform.
++      crossSystem = stdenv.hostPlatform // {
++        useLTO = true;
++      };
++    };
 +
-+    + optionalString (targetPlatform.useLTO) ''
-+      echo " -flto -fuse-linker-plugin" >> $out/nix-support/cc-cflags
-+      echo " -flto -fuse-linker-plugin" >> $out/nix-support/cc-ldflags
-+    ''
-+
-     ##
-     ## Extra custom steps
-     ##
+     pkgsExtraHardening = nixpkgsFun {
+       overlays = [
+         (

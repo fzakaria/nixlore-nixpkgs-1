@@ -1,15 +1,26 @@
-From: "sudoforge" <sudoforge@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iwd: move General.UseDefaultInterface to DriverQuirks.DefaultInterface
-Date: Thu, 17 Apr 2025 19:32:54 +0000
-Message-ID: <397001.c2813847943@nixpkgs.nixlore.dev>
-In-Reply-To: <397001@nixpkgs.nixlore.dev>
-References: <397001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-lambda: 1.8.1 -> 1.8.3
+Date: Fri, 18 Apr 2025 22:02:16 +0000
+Message-ID: <396992.c2816263084@nixpkgs.nixlore.dev>
+In-Reply-To: <396992@nixpkgs.nixlore.dev>
+References: <396992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397001#issuecomment-2813847943
-X-GitHub-Login: sudoforge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396992#issuecomment-2816263084
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rebased on top of `71329e03df9c14ac27774c68536b6b7418a59a9b`. primarily because there was a [stalled ofborg pipeline](https://logs.ofborg.org/?key=nixos/nixpkgs.397001)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396992`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cargo-lambda

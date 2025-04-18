@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] treewide: sync gnome circle team packages with upstream
-Date: Fri, 18 Apr 2025 11:31:48 +0000
-Message-ID: <395376.merged.1744975908@nixpkgs.nixlore.dev>
-In-Reply-To: <395376@nixpkgs.nixlore.dev>
-References: <395376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ut: 2.3.0 -> 2.3.1
+Date: Fri, 18 Apr 2025 12:37:32 +0000
+Message-ID: <395548.r2778475799@nixpkgs.nixlore.dev>
+In-Reply-To: <395548@nixpkgs.nixlore.dev>
+References: <395548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395376
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395548#pullrequestreview-2778475799
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9540ebdc6424c5a569c65dd6cf8e12c837e5de28.
+Approved.
+
+Reviewed-by: MatthewCroughan <MatthewCroughan@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "jocampbell-exelixis" <jocampbell-exelixis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] garnet: 1.0.61 -> 1.0.62
-Date: Thu, 17 Apr 2025 19:47:25 +0000
-Message-ID: <397718.closed.1744919245@nixpkgs.nixlore.dev>
-In-Reply-To: <397718@nixpkgs.nixlore.dev>
-References: <397718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] zig: drop 0.11, use ninja
+Date: Fri, 18 Apr 2025 07:20:46 +0000
+Message-ID: <397597.r2777896946@nixpkgs.nixlore.dev>
+In-Reply-To: <397597@nixpkgs.nixlore.dev>
+References: <397597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397718
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397597#pullrequestreview-2777896946
+X-GitHub-Login: jocampbell-exelixis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Changes LGTM! I successfully built Cyber. I can build/validate the rest tomorrow when I have solar power :sun_with_face:
+
+Reviewed-by: jocampbell-exelixis <jocampbell-exelixis@users.noreply.github.com>

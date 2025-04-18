@@ -1,36 +1,34 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wipeout-rewrite: 0-unstable-2024-11-09 -> 0-unstable-2025-04-17
-Date: Fri, 18 Apr 2025 11:40:45 +0000
-Message-ID: <399628.r2778384457@nixpkgs.nixlore.dev>
-In-Reply-To: <399628@nixpkgs.nixlore.dev>
-References: <399628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ast-grep: 0.36.2 -> 0.37.0
+Date: Fri, 18 Apr 2025 11:40:53 +0000
+Message-ID: <399669.c2815296233@nixpkgs.nixlore.dev>
+In-Reply-To: <399669@nixpkgs.nixlore.dev>
+References: <399669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399628#pullrequestreview-2778384457
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399669#issuecomment-2815296233
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-Approved.
-
-Building & playing normally.
-
-Only concern is getting this at launch: `Failed to load gamecontrollerdb.txt`
-
-I see it is optional [according to the readme](https://github.com/phoboslab/wipeout-rewrite#running), but I think it should probably be included. (All my controllers are working fine, but trying to think of others). https://github.com/NixOS/nixpkgs/pull/348358 would be handy here.
 
 ## `nixpkgs-review` result
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 399628`
+Command: `nixpkgs-review pr 399669`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :white_check_mark: 9 packages built:
 
-- wipeout-rewrite
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+- ast-grep
+- lipo-go
+- lua51Packages.grug-far-nvim
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.grug-far-nvim
+- lua54Packages.grug-far-nvim
+- luajitPackages.grug-far-nvim
+- serpl
+- vimPlugins.grug-far-nvim

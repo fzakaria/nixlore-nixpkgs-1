@@ -1,17 +1,22 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_18: drop due to upstream EOL
-Date: Fri, 18 Apr 2025 13:11:48 +0000
-Message-ID: <399426.c2815425372@nixpkgs.nixlore.dev>
-In-Reply-To: <399426@nixpkgs.nixlore.dev>
-References: <399426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.jax[lib]: 0.5.3 -> 0.6.0
+Date: Fri, 18 Apr 2025 13:13:27 +0000
+Message-ID: <399406.rc2050612952@nixpkgs.nixlore.dev>
+In-Reply-To: <399406.rc2049404470@nixpkgs.nixlore.dev>
+References: <399406@nixpkgs.nixlore.dev> <399406.rc2049404470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399426#issuecomment-2815425372
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399406#discussion_r2050612952
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Pointing to staging has the upside of delaying when this change is going to end up in unstable, which IMO is an upside given that Node.js 18.x is not yet EOL – no strong feelings though, if it makes reviewing harder I can try to do the dance to change the base branch.
+> diff --git a/pkgs/development/python-modules/waymax/default.nix b/pkgs/development/python-modules/waymax/default.nix
+> @@ -31,6 +31,20 @@ buildPythonPackage rec {
+>      hash = "sha256-B1Rp5MATbEelp6G6K2wwV83QpINhOHgvAxb3mBN52Eg=";
+>    };
+>  
+> +  # AttributeError: jax.tree_map was removed in JAX v0.6.0: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
 
-My counter argument for that is that delaying this change means it will take even longer for people to realise that something broke and it needs to be fixed, so IMO this is better to go to the `master` branch instead of `staging`.
+In waymax or in jax?

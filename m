@@ -1,12 +1,12 @@
 From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.garth: 0.5.4 -> 0.5.6
-Date: Fri, 18 Apr 2025 11:47:12 +0000
-Message-ID: <399697.c2815303069@nixpkgs.nixlore.dev>
-In-Reply-To: <399697@nixpkgs.nixlore.dev>
-References: <399697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytenable: 1.7.4 -> 1.7.5
+Date: Fri, 18 Apr 2025 11:47:47 +0000
+Message-ID: <399690.c2815303959@nixpkgs.nixlore.dev>
+In-Reply-To: <399690@nixpkgs.nixlore.dev>
+References: <399690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399697#issuecomment-2815303069
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399690#issuecomment-2815303959
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,24 +16,18 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 399697`
+Command: `nixpkgs-review pr 399690`
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 14 packages built:
+  :white_check_mark: 8 packages built:
 
-- garmindb
-- garmindb.dist
-- python312Packages.garminconnect
-- python312Packages.garminconnect.dist
-- python312Packages.garth
-- python312Packages.garth.dist
-- python312Packages.withings-sync
-- python312Packages.withings-sync.dist
-- python313Packages.garminconnect
-- python313Packages.garminconnect.dist
-- python313Packages.garth
-- python313Packages.garth.dist
-- python313Packages.withings-sync
-- python313Packages.withings-sync.dist
+- audiness
+- audiness.dist
+- faraday-agent-dispatcher
+- faraday-agent-dispatcher.dist
+- python312Packages.pytenable
+- python312Packages.pytenable.dist
+- python313Packages.pytenable
+- python313Packages.pytenable.dist

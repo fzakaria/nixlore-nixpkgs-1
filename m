@@ -1,17 +1,15 @@
-From: "alapshin" <alapshin@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: noto-fonts-color-emoji: TTF file is broken / incompatible with some apps
-Date: Fri, 18 Apr 2025 11:45:25 +0000
-Message-ID: <396793.c2815301008@nixpkgs.nixlore.dev>
-In-Reply-To: <396793@nixpkgs.nixlore.dev>
-References: <396793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] warp-terminal: 0.2025.03.26.08.10.stable_02 -> 0.2025.04.02.08.11.stable_03
+Date: Fri, 18 Apr 2025 15:11:00 +0000
+Message-ID: <396577.merged.1744989060@nixpkgs.nixlore.dev>
+In-Reply-To: <396577@nixpkgs.nixlore.dev>
+References: <396577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396793#issuecomment-2815301008
-X-GitHub-Login: alapshin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396577
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same, I started seeing the same problem a couple of weeks ago.
-For example, GitHub reactions emojis doesn't work in Firefox, but work in Chromium.
-However different emoji font for example`noto-fonts-emoji-blob-bin` works just fine in Firefox.
+Merged into master as e96844a7d7d7ce0a419bca9cb30406ddc6682544.

@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sauerbraten: fix installPhase symlink source
-Date: Fri, 18 Apr 2025 11:28:06 +0000
-Message-ID: <395606.merged.1744975686@nixpkgs.nixlore.dev>
-In-Reply-To: <395606@nixpkgs.nixlore.dev>
-References: <395606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/security: init lsm option
+Date: Fri, 18 Apr 2025 14:12:07 +0000
+Message-ID: <395855.merged.1744985527@nixpkgs.nixlore.dev>
+In-Reply-To: <395855@nixpkgs.nixlore.dev>
+References: <395855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395606
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395855
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16a16bf2ddad9aef3fe94493b391891d5f391de5.
+Merged into master as b2f0ccb56b1dcec195d6c82f9d4f4d5644d1f96e.

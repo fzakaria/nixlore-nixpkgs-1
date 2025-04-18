@@ -1,15 +1,15 @@
-From: "Sk7Str1p3" <Sk7Str1p3@users.noreply.github.com>
+From: "4Lost" <4Lost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tmpfiles: properly escape argument option
-Date: Fri, 18 Apr 2025 08:38:44 +0000
-Message-ID: <391318.c2814932679@nixpkgs.nixlore.dev>
-In-Reply-To: <391318@nixpkgs.nixlore.dev>
-References: <391318@nixpkgs.nixlore.dev>
+Subject: Re: oranchelo-icon-theme: noBrokenSymlinks error thrown in version 0.9.0
+Date: Fri, 18 Apr 2025 09:02:19 +0000
+Message-ID: <391218.c2814967980@nixpkgs.nixlore.dev>
+In-Reply-To: <391218@nixpkgs.nixlore.dev>
+References: <391218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391318#issuecomment-2814932679
-X-GitHub-Login: Sk7Str1p3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/391218#issuecomment-2814967980
+X-GitHub-Login: 4Lost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@illdefined this commit make writing multiline files fail. Check #399306
+I am still getting the same error, building today.

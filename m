@@ -1,15 +1,25 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rPackages.fio: fixed build
-Date: Fri, 18 Apr 2025 07:02:31 +0000
-Message-ID: <399450.merged.1744959751@nixpkgs.nixlore.dev>
-In-Reply-To: <399450@nixpkgs.nixlore.dev>
-References: <399450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] kdePackages: Gear 24.12 -> 25.04, assorted cleanups
+Date: Fri, 18 Apr 2025 07:26:54 +0000
+Message-ID: <399446.rc2050245624@nixpkgs.nixlore.dev>
+In-Reply-To: <399446.rc2049934945@nixpkgs.nixlore.dev>
+References: <399446@nixpkgs.nixlore.dev> <399446.rc2049934945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399450
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399446#discussion_r2050245624
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into r-updates as 50cee22c418b8a69f30b1e2fff9f39936096df42.
+> diff --git a/pkgs/kde/gear/falkon/default.nix b/pkgs/kde/gear/falkon/default.nix
+> @@ -9,11 +9,6 @@
+>  mkKdeDerivation {
+>    pname = "falkon";
+>  
+> -  # Fix build with PySide 6.9
+> -  # Submitted upstream: https://invent.kde.org/network/falkon/-/merge_requests/128
+> -  # FIXME: remove when merged
+> -  patches = [ ./qt-6.9.patch ];
+
+Good catch, removed it.

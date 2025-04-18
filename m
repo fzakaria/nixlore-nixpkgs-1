@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vi-mongo: 0.1.23 -> 0.1.24
-Date: Fri, 18 Apr 2025 19:33:44 +0000
-Message-ID: <399659.r2779291230@nixpkgs.nixlore.dev>
-In-Reply-To: <399659@nixpkgs.nixlore.dev>
-References: <399659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] steel: 0.6.0-unstable-2025-04-08 -> 0.6.0-unstable-2025-04-17
+Date: Fri, 18 Apr 2025 19:33:48 +0000
+Message-ID: <399804.merged.1745004828@nixpkgs.nixlore.dev>
+In-Reply-To: <399804@nixpkgs.nixlore.dev>
+References: <399804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399659#pullrequestreview-2779291230
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399804
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 3b2d4115a5b54afc2251766d14eef6de23829902.

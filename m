@@ -1,26 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] osu-lazer{,-bin}: 2025.321.0 -> 2025.418.1
-Date: Fri, 18 Apr 2025 19:06:35 +0000
-Message-ID: <399811.c2816039935@nixpkgs.nixlore.dev>
-In-Reply-To: <399811@nixpkgs.nixlore.dev>
-References: <399811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chuck: 1.4.2.0 -> 1.5.5.0
+Date: Fri, 18 Apr 2025 19:06:51 +0000
+Message-ID: <399810.closed.1745003211@nixpkgs.nixlore.dev>
+In-Reply-To: <399810@nixpkgs.nixlore.dev>
+References: <399810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399811#issuecomment-2816039935
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399810
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399811`
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- osu-lazer-bin
+Closed without merging.

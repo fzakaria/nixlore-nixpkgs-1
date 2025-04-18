@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] iv: drop
-Date: Fri, 18 Apr 2025 09:54:46 +0000
-Message-ID: <399622.merged.1744970086@nixpkgs.nixlore.dev>
-In-Reply-To: <399622@nixpkgs.nixlore.dev>
-References: <399622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] treewide: fix versionCheckHook in nativeInstallCheck
+Date: Fri, 18 Apr 2025 09:57:13 +0000
+Message-ID: <399584.c2815112308@nixpkgs.nixlore.dev>
+In-Reply-To: <399584@nixpkgs.nixlore.dev>
+References: <399584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399622
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399584#issuecomment-2815112308
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9fa9c1573f6e646173f328418769261cd9eee5e2.
+> I think `chatd` simply needs `__darwinAllowLocalNetworking = true;`.
+
+Actually, this is something else and is completely unrelated.

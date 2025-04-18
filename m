@@ -1,22 +1,15 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "DrVoidest" <DrVoidest@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: Remove use of apple_sdk framework stub paths
-Date: Fri, 18 Apr 2025 01:53:14 +0000
-Message-ID: <399040.c2814334550@nixpkgs.nixlore.dev>
-In-Reply-To: <399040@nixpkgs.nixlore.dev>
-References: <399040@nixpkgs.nixlore.dev>
+Subject: Re: vmware-workstation: network not working due to vmnet module failing to load
+Date: Fri, 18 Apr 2025 02:18:38 +0000
+Message-ID: <398956.c2814366878@nixpkgs.nixlore.dev>
+In-Reply-To: <398956@nixpkgs.nixlore.dev>
+References: <398956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040#issuecomment-2814334550
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398956#issuecomment-2814366878
+X-GitHub-Login: DrVoidest
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I separated each package into a separate commit. I also split out more elaborate pieces out into individual PRs:
-
-- https://github.com/NixOS/nixpkgs/pull/399630
-- https://github.com/NixOS/nixpkgs/pull/399609
-- https://github.com/NixOS/nixpkgs/pull/399602
-- https://github.com/NixOS/nixpkgs/pull/399600 (to fix build of a dependency for `xorg.xorgserver`)
-
-With these merged, we should have no packages using old apple_sdk stub paths in-tree.
+I am also running into this issue. However, maybe the original package can be changed to the new VMware download to fix it and then apply the patches it does? https://softwareupdate-dev.broadcom.com/cds/vmw-desktop/ws/17.6.3/24583834/linux/core/VMware-Workstation-17.6.3-24583834.x86_64.bundle.tar

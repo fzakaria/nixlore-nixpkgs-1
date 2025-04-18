@@ -1,15 +1,15 @@
-From: "danielbarter" <danielbarter@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cross git
-Date: Fri, 18 Apr 2025 19:07:09 +0000
-Message-ID: <396701.c2816040650@nixpkgs.nixlore.dev>
-In-Reply-To: <396701@nixpkgs.nixlore.dev>
-References: <396701@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.89 -> 0.0.91
+Date: Fri, 18 Apr 2025 22:45:43 +0000
+Message-ID: <396731.merged.1745016343@nixpkgs.nixlore.dev>
+In-Reply-To: <396731@nixpkgs.nixlore.dev>
+References: <396731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396701#issuecomment-2816040650
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396731
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/399824
+Merged into master as 52c2d786407e7dd0f063d9743eac4d3a49d13505.

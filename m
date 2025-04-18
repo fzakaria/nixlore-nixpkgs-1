@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/40] vscode-extensions.github.copilot: 1.297.0 -> 1.303.0
-Date: Fri, 18 Apr 2025 15:28:25 +0000
-Message-ID: <399772.patch.a2741a8265fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/40] vscode-extensions.gitlab.gitlab-workflow: 6.7.1 -> 6.11.0
+Date: Fri, 18 Apr 2025 15:28:26 +0000
+Message-ID: <399772.patch.63fc75ca1d52@nixpkgs.nixlore.dev>
 In-Reply-To: <399772@nixpkgs.nixlore.dev>
 References: <399772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399772/commits/a2741a8265fa98a88c098534d11708f5935ac566
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399772/commits/63fc75ca1d5200380038bf82b4cd4ea8d0ab7888
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index b00ea83c6b40..2b5b912caced 100644
+index 2b5b912caced..42ca9b38daca 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2109,8 +2109,8 @@ let
-           publisher = "github";
-           name = "copilot";
-           # Verify which version is available with nix run nixpkgs#vsce -- show github.copilot --json
--          version = "1.297.0";
--          hash = "sha256-UVL0Yf8MSY7ETOxmEK+dljrOQL9ctUWVhbYdr0v00b0=";
-+          version = "1.303.0";
-+          hash = "sha256-xh1jdosoSdIdLbmKQJjIwqwC5aF6Ko7y+GC3Y+gBazI=";
+@@ -2187,8 +2187,8 @@ let
+         mktplcRef = {
+           name = "gitlab-workflow";
+           publisher = "gitlab";
+-          version = "6.7.1";
+-          hash = "sha256-qNOjbDdGrab53YYO4TCqxk8v2pmvjElgeXYU525/6Eg=";
++          version = "6.11.0";
++          hash = "sha256-4fzjJKj4RGzqD+ionUA2Al7UGv5aJNCo8O1JOnS+nqY=";
          };
- 
          meta = {
+           description = "GitLab extension for Visual Studio Code";

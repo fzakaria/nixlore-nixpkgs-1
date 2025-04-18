@@ -1,17 +1,17 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: Remove use of apple_sdk framework stub paths
-Date: Fri, 18 Apr 2025 13:56:22 +0000
-Message-ID: <399040.c2815496759@nixpkgs.nixlore.dev>
-In-Reply-To: <399040@nixpkgs.nixlore.dev>
-References: <399040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
+Date: Fri, 18 Apr 2025 13:57:38 +0000
+Message-ID: <398994.r2778637674@nixpkgs.nixlore.dev>
+In-Reply-To: <398994@nixpkgs.nixlore.dev>
+References: <398994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040#issuecomment-2815496759
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#pullrequestreview-2778637674
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> How come this is being removed? I remember the odin package requiring these inputs to compile on macos, has there been a recent change so that is not required anymore?
+Approved.
 
-Yes, the Darwin SDK has been fully reworked in #346043. The old-style SDKs were just no-op placeholders now.
+Reviewed-by: erictapen <erictapen@users.noreply.github.com>

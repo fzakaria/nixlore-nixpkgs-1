@@ -1,13 +1,13 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] z-library-desktop: init at 3.1.0
-Date: Fri, 18 Apr 2025 16:58:34 +0000
-Message-ID: <399610.rc2050872973@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 17:00:08 +0000
+Message-ID: <399610.rc2050874104@nixpkgs.nixlore.dev>
 In-Reply-To: <399610.rc2050871741@nixpkgs.nixlore.dev>
 References: <399610@nixpkgs.nixlore.dev> <399610.rc2050871741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399610#discussion_r2050872973
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399610#discussion_r2050874104
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  stdenv = stdenvNoCC;
 > +  libraries =
 
-The variable `libraries` is used twice. I would have to write the long list twice if it is inline.
+oh oops didn't notice that

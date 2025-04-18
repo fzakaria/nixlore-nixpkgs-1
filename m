@@ -1,17 +1,47 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pulumi-bin: 3.162.0 -> 3.163.0
-Date: Fri, 18 Apr 2025 19:32:14 +0000
-Message-ID: <399671.r2779289767@nixpkgs.nixlore.dev>
-In-Reply-To: <399671@nixpkgs.nixlore.dev>
-References: <399671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bark-server: 2.1.9 -> 2.2.0; migrate to finalAttrs; add updateScript;
+Date: Fri, 18 Apr 2025 19:32:16 +0000
+Message-ID: <399828.c2816078030@nixpkgs.nixlore.dev>
+In-Reply-To: <399828@nixpkgs.nixlore.dev>
+References: <399828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399671#pullrequestreview-2779289767
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399828#issuecomment-2816078030
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399828`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bark-server
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- bark-server
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bark-server
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- bark-server

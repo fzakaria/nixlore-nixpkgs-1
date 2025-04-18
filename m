@@ -1,17 +1,27 @@
-From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.82.0 -> 1.82.5
-Date: Fri, 18 Apr 2025 21:39:39 +0000
-Message-ID: <399849.r2779482347@nixpkgs.nixlore.dev>
-In-Reply-To: <399849@nixpkgs.nixlore.dev>
-References: <399849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 21:40:09 +0000
+Message-ID: <399627.rc2051155855@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.patch.d237673ba4c2@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.patch.d237673ba4c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399849#pullrequestreview-2779482347
-X-GitHub-Login: R1kaB3rN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051155855
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +    package = lib.mkPackageOption pkgs "livekit" { };
+> +
+> +    keyFile = lib.mkOption {
+> +      type = lib.types.path;
+> +      description = ''
+> +        LiveKit key file, with syntax `APIkey: secret`.
+> +        The key and secret are used by other clients or services to connect to your Livekit instance.
+> +      '';
 
-Reviewed-by: R1kaB3rN <R1kaB3rN@users.noreply.github.com>
+The syntax part is hard to understand. Just point users to `livekit-server generate-keys` instead.

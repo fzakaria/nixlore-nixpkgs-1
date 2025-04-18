@@ -1,26 +1,29 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] taxi: 2.0.2 -> 2.0.2-unstable-2024-12-26
-Date: Fri, 18 Apr 2025 14:54:07 +0000
-Message-ID: <399582.c2815593467@nixpkgs.nixlore.dev>
-In-Reply-To: <399582@nixpkgs.nixlore.dev>
-References: <399582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vengi-tools: fix build on darwin
+Date: Fri, 18 Apr 2025 14:57:05 +0000
+Message-ID: <399609.rc2050740799@nixpkgs.nixlore.dev>
+In-Reply-To: <399609.patch.236a54dd8480@nixpkgs.nixlore.dev>
+References: <399609@nixpkgs.nixlore.dev> <399609.patch.236a54dd8480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399582#issuecomment-2815593467
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399609#discussion_r2050740799
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/applications/graphics/vengi-tools/default.nix b/pkgs/applications/graphics/vengi-tools/default.nix
+> @@ -73,33 +79,35 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -  '';
+> +  postInstall =
+> +    if stdenv.hostPlatform.isDarwin then
+> +      ''
+> +        mkdir -p $out/Applications
+> +        for app in $out/*.app; do
+> +          mv "$app" $out/Applications/
+> +        done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399582`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- taxi
+```suggestion
+        mv $out/*.app $out/Applications/
+```

@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.nicegui: 2.13.0 -> 2.15.0
-Date: Fri, 18 Apr 2025 08:34:56 +0000
-Message-ID: <399414.merged.1744965296@nixpkgs.nixlore.dev>
-In-Reply-To: <399414@nixpkgs.nixlore.dev>
-References: <399414@nixpkgs.nixlore.dev>
+Subject: Re: nixos/tmpfiles: escape errors
+Date: Fri, 18 Apr 2025 08:47:48 +0000
+Message-ID: <399306.c2814945077@nixpkgs.nixlore.dev>
+In-Reply-To: <399306@nixpkgs.nixlore.dev>
+References: <399306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399414
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399306#issuecomment-2814945077
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 051603ca11ba981785455ba5291a7d338c091400.
+I'll look into this as soon as possible.

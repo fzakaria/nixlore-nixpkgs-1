@@ -1,28 +1,26 @@
-From: "fboundp" <fboundp@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wezterm: toast notifications fail or crash on macOS
-Date: Thu, 17 Apr 2025 23:50:28 +0000
-Message-ID: <397866.c2814215889@nixpkgs.nixlore.dev>
-In-Reply-To: <397866@nixpkgs.nixlore.dev>
-References: <397866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
+Date: Fri, 18 Apr 2025 06:51:41 +0000
+Message-ID: <398018.c2814697325@nixpkgs.nixlore.dev>
+In-Reply-To: <398018@nixpkgs.nixlore.dev>
+References: <398018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/397866#issuecomment-2814215889
-X-GitHub-Login: fboundp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018#issuecomment-2814697325
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fix like so
+## `nixpkgs-review` result
 
-```
-@@ -112,7 +114,8 @@ rustPlatform.buildRustPackage rec {
-       cp -r assets/macos/WezTerm.app "$OUT_APP"
-       rm $OUT_APP/*.dylib
-       cp -r assets/shell-integration/* "$OUT_APP"
--      ln -s $out/bin/{wezterm,wezterm-mux-server,wezterm-gui,strip-ansi-escapes} "$OUT_APP"
-+      mv $out/bin/{wezterm,wezterm-mux-server,wezterm-gui,strip-ansi-escapes} "$OUT_APP"
-+      ln -s "$OUT_APP"/{wezterm,wezterm-mux-server,wezterm-gui,strip-ansi-escapes} "$out/bin"
-     '';
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-   passthru = {
-```
+Command: `nixpkgs-review pr 398018`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- dino

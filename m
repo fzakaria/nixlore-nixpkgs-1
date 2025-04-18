@@ -1,27 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 21:39:28 +0000
-Message-ID: <399627.rc2051155419@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.patch.6c7756d92437@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.patch.6c7756d92437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailscale: 1.82.0 -> 1.82.5
+Date: Fri, 18 Apr 2025 21:39:39 +0000
+Message-ID: <399849.r2779482347@nixpkgs.nixlore.dev>
+In-Reply-To: <399849@nixpkgs.nixlore.dev>
+References: <399849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051155419
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399849#pullrequestreview-2779482347
+X-GitHub-Login: R1kaB3rN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +        SystemCallArchitectures = "native";
-> +        SystemCallFilter = [
-> +          "@system-service"
-> +          "~@privileged"
-> +          "~@resources"
-> +        ];
-> +        LoadCredential = [ "livekit-secrets:${cfg.keyFile}" ];
-> +        ExecStart = lib.getExe cfg.package;
+Approved.
 
-The ordering of these seems weird. They're better kept at the top, because they're the plumbing, while the rest is hardening.
+Reviewed-by: R1kaB3rN <R1kaB3rN@users.noreply.github.com>

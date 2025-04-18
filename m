@@ -1,15 +1,15 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unreproducible Package: procmail
-Date: Thu, 17 Apr 2025 10:38:53 +0000
-Message-ID: <384714.closed.1744886333@nixpkgs.nixlore.dev>
-In-Reply-To: <384714@nixpkgs.nixlore.dev>
-References: <384714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rclip: 1.11.0 -> 2.0.3
+Date: Fri, 18 Apr 2025 10:10:49 +0000
+Message-ID: <384677.c2815135675@nixpkgs.nixlore.dev>
+In-Reply-To: <384677@nixpkgs.nixlore.dev>
+References: <384677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384714
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384677#issuecomment-2815135675
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Superceded by #399314

@@ -1,15 +1,47 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnsproxy: 0.75.2 -> 0.75.3
-Date: Fri, 18 Apr 2025 22:16:30 +0000
-Message-ID: <399569.c2816276467@nixpkgs.nixlore.dev>
-In-Reply-To: <399569@nixpkgs.nixlore.dev>
-References: <399569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: 1.3.1 -> 1.3.2
+Date: Fri, 18 Apr 2025 22:21:30 +0000
+Message-ID: <399850.c2816282135@nixpkgs.nixlore.dev>
+In-Reply-To: <399850@nixpkgs.nixlore.dev>
+References: <399850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399569#issuecomment-2816276467
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399850#issuecomment-2816282135
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399850`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- restate
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- restate

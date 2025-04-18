@@ -1,18 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs_18: drop due to upstream EOL
-Date: Fri, 18 Apr 2025 14:15:05 +0000
-Message-ID: <399426.c2815533453@nixpkgs.nixlore.dev>
-In-Reply-To: <399426@nixpkgs.nixlore.dev>
-References: <399426@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clorinde: 0.14.3 -> 0.14.4
+Date: Fri, 18 Apr 2025 14:29:12 +0000
+Message-ID: <399335.merged.1744986552@nixpkgs.nixlore.dev>
+In-Reply-To: <399335@nixpkgs.nixlore.dev>
+References: <399335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399426#issuecomment-2815533453
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399335
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pinging current maintainers of the to-be-broken packages, that haven't been pinged via comments on PRs yet:
-
-- fx-cast-bridge: @Bot-wxt1221 
-- mealie: @litchipi @anoadragon453
+Merged into master as b48db2e702e1590265fc1594e3761bcf01cdc8aa.

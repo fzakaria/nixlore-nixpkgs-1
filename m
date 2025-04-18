@@ -1,15 +1,26 @@
-From: "Thatoo" <Thatoo@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_naps2_7.5.3_=E2=86=92_8.1.2?=
-Date: Fri, 18 Apr 2025 10:47:41 +0000
-Message-ID: <394814.c2815236521@nixpkgs.nixlore.dev>
-In-Reply-To: <394814@nixpkgs.nixlore.dev>
-References: <394814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quickwit: 0.8.2 -> 0.8.2-unstable-2025-04-14
+Date: Fri, 18 Apr 2025 12:00:41 +0000
+Message-ID: <394720.c2815318260@nixpkgs.nixlore.dev>
+In-Reply-To: <394720@nixpkgs.nixlore.dev>
+References: <394720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/394814#issuecomment-2815236521
-X-GitHub-Login: Thatoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394720#issuecomment-2815318260
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@elfenermarcell I changed the title after https://github.com/NixOS/nixpkgs/pull/378332 got merged.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 394720`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- quickwit

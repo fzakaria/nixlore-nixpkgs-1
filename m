@@ -1,18 +1,23 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: fix stage1 gettext build (with gcc14)
-Date: Fri, 18 Apr 2025 09:39:58 +0000
-Message-ID: <399694@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: fix stage1 gettext build (with gcc14)
+Date: Fri, 18 Apr 2025 09:39:59 +0000
+Message-ID: <399694.patch.1da19c60108a@nixpkgs.nixlore.dev>
+In-Reply-To: <399694@nixpkgs.nixlore.dev>
+References: <399694@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399694/commits/1da19c60108a01ca716d244f00bb051b500f5915
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add the same trick for gettext as for libunistring below, skipping "checking for working iconv" which requires locales and gconv modules (and other stuff we don't have in bootstrapTools?)
+Add the same trick for gettext as for libunistring below, skipping
+"checking for working iconv" which requires locales and gconv modules
+(and other stuff we don't have in bootstrapTools?)
 
 It tries to run the following check in `iconv.m4` which fails:
+
 ```c
 #include <iconv.h>
 #include <string.h>
@@ -51,25 +56,42 @@ int result = 0;
   return 0;
 }
 ```
-Then it assumes iconv is not there and tries to use some built-in iconv function? idk
+
+Then it assumes iconv is not there and tries to use some built-in iconv
+function? idk
 
 Resulting in following error:
+
 ```
-iconv-ostream.c:311:3: error: initialization of 'void (*)(struct any_ostream_representation *, ostream_flush_scope_t)' from incompatible pointer type 'void (*)(struct any_ostream_representation *)' []
+iconv-ostream.c:311:3: error: initialization of 'void (*)(struct
+any_ostream_representation *, ostream_flush_scope_t)' from incompatible
+pointer type 'void (*)(struct any_ostream_representation *)' []
 ```
-This isn't causing a build failure in other architectures because we haven't updated bootstrapTools to gcc14, so the error isn't noticeable, but it's there. Check https://hydra.nixos.org/build/294707390/nixlog/10
 
-I think maybe update the bootstrap files of other platforms at the same time? Or I just add a condition here and we can remove it when we update bootstrap files next time?
-
-This is required to make https://github.com/NixOS/nixpkgs/pull/399167 really work.
-
+This isn't causing a build failure in other architectures because we
+haven't updated bootstrapTools to gcc14, so the error isn't noticeable,
+but it's there. Check https://hydra.nixos.org/build/294707390/nixlog/10
 ---
+ pkgs/stdenv/linux/default.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399694
-base-commit: 032ce947b29f4c295d909e663877dee8a9e66afc
+diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
+index 44ce43beff50..cea12c5e8840 100644
+--- a/pkgs/stdenv/linux/default.nix
++++ b/pkgs/stdenv/linux/default.nix
+@@ -348,6 +348,15 @@ assert bootstrapTools.passthru.isFromBootstrapFiles or false; # sanity check
+           enableThreading = false;
+           enableCrypt = false;
+         };
++
++        # Let gettext "checking for working iconv" success without trying
++        # to convert between UTF-8 and EUC-JP which doesn't work here
++        # because of missing locale and gconv, same for libunistring below
++        gettext = super.gettext.overrideAttrs (attrs: {
++          env = attrs.env or { } // {
++            am_cv_func_iconv_works = "yes";
++          };
++        });
+       };
+ 
+       # `gettext` comes with obsolete config.sub/config.guess that don't recognize LoongArch64.

@@ -1,35 +1,27 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opensurge: init at 0.6.1.2, surgescript: init at 0.6.1
-Date: Fri, 18 Apr 2025 16:56:35 +0000
-Message-ID: <399784.c2815846118@nixpkgs.nixlore.dev>
-In-Reply-To: <399784@nixpkgs.nixlore.dev>
-References: <399784@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z-library-desktop: init at 3.1.0
+Date: Fri, 18 Apr 2025 16:57:00 +0000
+Message-ID: <399610.rc2050871741@nixpkgs.nixlore.dev>
+In-Reply-To: <399610@nixpkgs.nixlore.dev>
+References: <399610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399784#issuecomment-2815846118
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399610#discussion_r2050871741
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/zl/zlibrary-desktop/package.nix b/pkgs/by-name/zl/zlibrary-desktop/package.nix
+> @@ -0,0 +1,198 @@
+> [...]
+> +  pciutils,
+> +  libGLX,
+> +  zstd,
+> +}:
+> +
+> +let
+> +  stdenv = stdenvNoCC;
+> +  libraries =
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opensurge
-- surgescript
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- opensurge
-- surgescript
+I would inline this, but it doesn't really matter, up to you.

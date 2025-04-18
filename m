@@ -1,21 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 18:45:26 +0000
-Message-ID: <399627.r2779107064@nixpkgs.nixlore.dev>
-In-Reply-To: <399627@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensurge: init at 0.6.1.2, surgescript: init at 0.6.1
+Date: Fri, 18 Apr 2025 18:47:30 +0000
+Message-ID: <399784.r2779217901@nixpkgs.nixlore.dev>
+In-Reply-To: <399784@nixpkgs.nixlore.dev>
+References: <399784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#pullrequestreview-2779107064
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399784#pullrequestreview-2779217901
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
 
-Second pass.
-
-Looks like you created broken references when refactoring the module. Are you using a language server? I will recommend `nil` just in case.
-
-I'm now pretty confident about the livekit configuration: We pass in both the configuration and a dedicated keys file.
+Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>

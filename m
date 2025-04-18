@@ -1,12 +1,12 @@
 From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tencentcloud-sdk-python: 3.0.1361 -> 3.0.1362
-Date: Fri, 18 Apr 2025 11:47:05 +0000
-Message-ID: <399700.c2815302917@nixpkgs.nixlore.dev>
-In-Reply-To: <399700@nixpkgs.nixlore.dev>
-References: <399700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.garth: 0.5.4 -> 0.5.6
+Date: Fri, 18 Apr 2025 11:47:12 +0000
+Message-ID: <399697.c2815303069@nixpkgs.nixlore.dev>
+In-Reply-To: <399697@nixpkgs.nixlore.dev>
+References: <399697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399700#issuecomment-2815302917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399697#issuecomment-2815303069
 X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,19 +16,24 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 399700`
+Command: `nixpkgs-review pr 399697`
 
 ---
 ### `aarch64-darwin`
 
-  :fast_forward: 2 packages marked as broken and skipped:
+  :white_check_mark: 14 packages built:
 
-- open-webui
-- open-webui.dist
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
-- python313Packages.tencentcloud-sdk-python
-- python313Packages.tencentcloud-sdk-python.dist
+- garmindb
+- garmindb.dist
+- python312Packages.garminconnect
+- python312Packages.garminconnect.dist
+- python312Packages.garth
+- python312Packages.garth.dist
+- python312Packages.withings-sync
+- python312Packages.withings-sync.dist
+- python313Packages.garminconnect
+- python313Packages.garminconnect.dist
+- python313Packages.garth
+- python313Packages.garth.dist
+- python313Packages.withings-sync
+- python313Packages.withings-sync.dist

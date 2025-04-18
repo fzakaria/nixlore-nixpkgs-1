@@ -1,48 +1,28 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option
-Date: Fri, 18 Apr 2025 15:11:40 +0000
-Message-ID: <398717.rc2050755554@nixpkgs.nixlore.dev>
-In-Reply-To: <398717.rc2043364369@nixpkgs.nixlore.dev>
-References: <398717@nixpkgs.nixlore.dev> <398717.rc2043364369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: Remove use of apple_sdk framework stub paths
+Date: Fri, 18 Apr 2025 15:21:41 +0000
+Message-ID: <399040.rc2050765991@nixpkgs.nixlore.dev>
+In-Reply-To: <399040.patch.84b5f48c2b66@nixpkgs.nixlore.dev>
+References: <399040@nixpkgs.nixlore.dev> <399040.patch.84b5f48c2b66@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398717#discussion_r2050755554
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040#discussion_r2050765991
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
-> @@ -119,18 +142,19 @@ in
-> [...]
-> +            rm -rf "$out/share/fish"
->            '';
->          })
->        ];
+> diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
+> @@ -24,17 +21,6 @@ stdenv.mkDerivation {
+>      hash = "sha256-GXea4+OIFyAhTqmDh2q+ewTUqI92ikOsa2s83UH2r58=";
+>    };
 >  
-> -      variables = {
-> -        DIRENV_CONFIG = "/etc/direnv";
-> -        DIRENV_LOG_FORMAT = lib.mkIf cfg.silent "";
+> -  postPatch =
+> -    lib.optionalString stdenv.hostPlatform.isDarwin ''
+> -      substituteInPlace src/linker.cpp \
+> -          --replace-fail '/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk' ${MacOSX-SDK}
+> -    ''
 
-> `DIRENV_LOG_FORMAT` is not necessary nor useful.
-> 
-> ```
-> $ unset DIRENV_LOG_FORMAT
-> 
-> $ z lix                  
-> 
-> $ direnv status
-> direnv exec path /nix/store/7hhiy9awcws07p6bi6hfdb3vln1ws118-direnv-2.36.0/bin/direnv
-> DIRENV_CONFIG /etc/direnv
-> bash_path /nix/store/cvlbhhrvzfkjl2hrrzhq3vr5gzan1r60-bash-interactive-5.2p37/bin/bash
-> disable_stdin false
-> warn_timeout 0s
-> [snip...]
-> ```
+Here’s the relevant piece of code: https://github.com/odin-lang/Odin/blob/4374685007fbf0398edfc8c94c39a8470572d9d0/src/linker.cpp#L772-L782.
 
-Well, multiple machines here and with some other users, it was required in our usage. I also don't see a change when just unsetting the variable and then calling direnv. It's only after reboot.
-
-Granted, I'm using HM module and not nixos module so maybe it behaves differently there. 
-
-
-EDIT: Actually, I found out what it was... there's a bug in `nix-direnv` when the variable is missing. https://github.com/nix-community/nix-direnv/pull/560
+This patching does currently have an effect; it replaces the `/Library/Developer/CommandLineTools/SDKs/MacOSX.sdk` reference (problematic for building packages in Nix from a purity perspective) with an inert stub. However, the mentions of `/usr/local`, `/opt/homebrew`, and `/opt/local` seem comparably problematic. I suppose it is okay to leave the former unpatched since the latter already create impurities and the only Odin package we have in tree is `ols`, but I would personally be tempted to patch those lines out entirely.

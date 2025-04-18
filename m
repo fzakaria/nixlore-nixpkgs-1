@@ -1,39 +1,39 @@
-From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
+From: "Moraxyc" <i@qaq.li>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] osu-lazer: 2025.420.0 -> 2025.424.0
+Subject: [PATCH 3/3] bark-server: add updateScript
 Date: Fri, 18 Apr 2025 19:24:09 +0000
-Message-ID: <399827.patch.416da07bfeba@nixpkgs.nixlore.dev>
-In-Reply-To: <399827@nixpkgs.nixlore.dev>
-References: <399827@nixpkgs.nixlore.dev>
+Message-ID: <399828.patch.4fb1894f574a@nixpkgs.nixlore.dev>
+In-Reply-To: <399828@nixpkgs.nixlore.dev>
+References: <399828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399827/commits/416da07bfeba4445c3d29a227c638c5fbc19516d
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399828/commits/4fb1894f574a4c8aec17bc0e6a085fa42a21d5c3
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 77feea38546f531f412ad0d6c8dc34fcf139fab1)
 ---
- pkgs/by-name/os/osu-lazer/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ba/bark-server/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
-index e4ca7f559171..f24e49e6ca3e 100644
---- a/pkgs/by-name/os/osu-lazer/package.nix
-+++ b/pkgs/by-name/os/osu-lazer/package.nix
-@@ -22,13 +22,13 @@
+diff --git a/pkgs/by-name/ba/bark-server/package.nix b/pkgs/by-name/ba/bark-server/package.nix
+index f0ce135c70eb..d0d416423bdd 100644
+--- a/pkgs/by-name/ba/bark-server/package.nix
++++ b/pkgs/by-name/ba/bark-server/package.nix
+@@ -3,6 +3,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   versionCheckHook,
++  nix-update-script,
+ }:
  
- buildDotnetModule rec {
-   pname = "osu-lazer";
--  version = "2025.420.0";
-+  version = "2025.424.0";
+ buildGoModule (finalAttrs: {
+@@ -50,6 +51,8 @@ buildGoModule (finalAttrs: {
+     versionCheckHook
+   ];
  
-   src = fetchFromGitHub {
-     owner = "ppy";
-     repo = "osu";
-     tag = version;
--    hash = "sha256-yDWU4mQYR6a9eKTEEsxZ2UASvMuQzWi+HZbDmanhalA=";
-+    hash = "sha256-+r7YeaNrUkoYoMzGqhqT+bqdO1UohvJRlAcAskF7vn4=";
-   };
- 
-   projectFile = "osu.Desktop/osu.Desktop.csproj";
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Backend of Bark, an iOS App which allows you to push customed notifications to your iPhone";
+     homepage = "https://github.com/Finb/bark-server";

@@ -1,16 +1,15 @@
-From: "gabbieblue" <gabbieblue@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prismlauncher: using software graphics instead of dedicated GPU
-Date: Thu, 17 Apr 2025 12:28:52 +0000
-Message-ID: <382971.c2812717166@nixpkgs.nixlore.dev>
-In-Reply-To: <382971@nixpkgs.nixlore.dev>
-References: <382971@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfortran: fix compiling with llvm
+Date: Fri, 18 Apr 2025 02:12:40 +0000
+Message-ID: <382889.c2814358474@nixpkgs.nixlore.dev>
+In-Reply-To: <382889@nixpkgs.nixlore.dev>
+References: <382889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382971#issuecomment-2812717166
-X-GitHub-Login: gabbieblue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382889#issuecomment-2814358474
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ssoouurrggrraappeess 
-If you have a dGPU and iGPU in the same device, this could be intended behavior. Try setting the `DRI_PRIME` environment variable to `1` either system-wide or in PrismLauncher settings.
+I'm experiencing this problem when using CPU model optimizations as well as `pkgsLLVM`.

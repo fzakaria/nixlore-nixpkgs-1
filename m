@@ -1,45 +1,83 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cliscord: modernize, migrate to by-name
-Date: Fri, 18 Apr 2025 04:15:32 +0000
-Message-ID: <399643@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cliscord: modernize
+Date: Fri, 18 Apr 2025 04:15:33 +0000
+Message-ID: <399643.patch.a8c3a293c743@nixpkgs.nixlore.dev>
+In-Reply-To: <399643@nixpkgs.nixlore.dev>
+References: <399643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399643/commits/a8c3a293c7430eb9991e93174ec2213ec8342961
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/cliscord/default.nix  | 19 ++++++++-----------
+ pkgs/top-level/all-packages.nix |  4 +---
+ 2 files changed, 9 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399643
-base-commit: 0ecb42dcec5ca1dcc4f332b3043bbebcaf943758
+diff --git a/pkgs/misc/cliscord/default.nix b/pkgs/misc/cliscord/default.nix
+index 5531b8c9805e..41f2f38e74ee 100644
+--- a/pkgs/misc/cliscord/default.nix
++++ b/pkgs/misc/cliscord/default.nix
+@@ -1,36 +1,33 @@
+ {
+   lib,
+-  stdenv,
+   rustPlatform,
++  fetchFromGitHub,
+   openssl,
+   pkg-config,
+-  fetchFromGitHub,
+-  Security,
+ }:
+ 
+-rustPlatform.buildRustPackage rec {
++rustPlatform.buildRustPackage {
+   pname = "cliscord";
+-  version = "unstable-2022-10-07";
++  version = "0-unstable-2022-10-07";
+ 
+   src = fetchFromGitHub {
+     owner = "somebody1234";
+-    repo = pname;
++    repo = "cliscord";
+     rev = "d62317d55c07ece8c9d042dcd74b62e58c9bfaeb";
+     hash = "sha256-dmR49yyErahOUxR9pGW1oYy8Wq5SWOprK317u+JPBv4=";
+   };
+ 
+-  buildInputs = [ openssl ] ++ lib.optional stdenv.hostPlatform.isDarwin Security;
++  buildInputs = [ openssl ];
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  useFetchCargoVendor = true;
+   cargoHash = "sha256-bJA+vqbhXeygIAg9HWom3xSuPpJgJY5FLb8UMBjrh7U=";
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Simple command-line tool to send text and files to discord";
+     homepage = "https://github.com/somebody1234/cliscord";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ lom ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ lom ];
+     mainProgram = "cliscord";
+   };
+ }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff9041c61f98..385cd3a03903 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7292,9 +7292,7 @@ with pkgs;
+     jdk = graalvmPackages.graalvm-ce;
+   };
+ 
+-  cliscord = callPackage ../misc/cliscord {
+-    inherit (darwin.apple_sdk.frameworks) Security;
+-  };
++  cliscord = callPackage ../misc/cliscord { };
+ 
+   clojupyter = callPackage ../applications/editors/jupyter-kernels/clojupyter {
+     jre = jre8;

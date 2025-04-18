@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bemenu: add darwin platform
-Date: Fri, 18 Apr 2025 11:26:45 +0000
-Message-ID: <397591.merged.1744975605@nixpkgs.nixlore.dev>
-In-Reply-To: <397591@nixpkgs.nixlore.dev>
-References: <397591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soapysdr: 0.8.1 -> 0.8.1-unstable-2025-03-30
+Date: Fri, 18 Apr 2025 11:45:18 +0000
+Message-ID: <397688.r2778389284@nixpkgs.nixlore.dev>
+In-Reply-To: <397688@nixpkgs.nixlore.dev>
+References: <397688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397591
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397688#pullrequestreview-2778389284
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6cddb7535fcb83535ece8ed0621154fbefa3eb22.
+Approved.
+
+soapysdr had its last release in 2021. Switching to unstable is thus justified here.
+
+Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>

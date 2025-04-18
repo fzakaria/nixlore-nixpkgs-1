@@ -1,19 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "codingcoffee" <codingcoffee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openvdb_11: fix clang template erros
-Date: Fri, 18 Apr 2025 04:44:30 +0000
-Message-ID: <399141.c2814523484@nixpkgs.nixlore.dev>
-In-Reply-To: <399141@nixpkgs.nixlore.dev>
-References: <399141@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] espanso: 2.2-unstable-2024-05-14 -> 2.2.3
+Date: Fri, 18 Apr 2025 05:20:35 +0000
+Message-ID: <399386.c2814566819@nixpkgs.nixlore.dev>
+In-Reply-To: <399386@nixpkgs.nixlore.dev>
+References: <399386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399141#issuecomment-2814523484
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399386#issuecomment-2814566819
+X-GitHub-Login: codingcoffee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399141`
+Hey @Aleksanaa, made the requested changes

@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
-Date: Fri, 18 Apr 2025 13:25:43 +0000
-Message-ID: <398994.rc2050625106@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 13:33:41 +0000
+Message-ID: <398994.rc2050635062@nixpkgs.nixlore.dev>
 In-Reply-To: <398994.rc2046899325@nixpkgs.nixlore.dev>
 References: <398994@nixpkgs.nixlore.dev> <398994.rc2046899325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#discussion_r2050625106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#discussion_r2050635062
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    # FIXME This shouldn't be necessary and probably has to do with some dependency mismatch.
 > -    ./cache.lock.patch
 
-The patch had something to do with this?
+Indeed, the nixos test works fine with the patch. I have enabled it back.

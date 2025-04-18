@@ -1,17 +1,17 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: 2120.2 -> 2120.3
-Date: Fri, 18 Apr 2025 19:01:12 +0000
-Message-ID: <399809.r2779236909@nixpkgs.nixlore.dev>
-In-Reply-To: <399809@nixpkgs.nixlore.dev>
-References: <399809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nextpnr: 0.7.0 -> 0.8.0
+Date: Fri, 18 Apr 2025 19:02:30 +0000
+Message-ID: <399630.r2779239224@nixpkgs.nixlore.dev>
+In-Reply-To: <399630@nixpkgs.nixlore.dev>
+References: <399630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399809#pullrequestreview-2779236909
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399630#pullrequestreview-2779239224
+X-GitHub-Login: thoughtpolice
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: antonmosich <antonmosich@users.noreply.github.com>
+Reviewed-by: thoughtpolice <thoughtpolice@users.noreply.github.com>

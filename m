@@ -1,39 +1,39 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] fh: get libc++ headers on Darwin from stdenv.cc.libcxx
-Date: Fri, 18 Apr 2025 23:16:18 +0000
-Message-ID: <399882.patch.31518f253b3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] moltenvk: get libc++ headers on Darwin from stdenv.cc.libcxx
+Date: Fri, 18 Apr 2025 23:16:19 +0000
+Message-ID: <399882.patch.2767d98d38b4@nixpkgs.nixlore.dev>
 In-Reply-To: <399882@nixpkgs.nixlore.dev>
 References: <399882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399882/commits/31518f253b3aef70d1cf902e6683d45ce36a0b55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399882/commits/2767d98d38b4efadeb4b93c8531620f398a1c1a3
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fh/fh/package.nix | 3 +--
+ pkgs/by-name/mo/moltenvk/package.nix | 3 +--
  1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fh/fh/package.nix b/pkgs/by-name/fh/fh/package.nix
-index d8126f791aa7..282565012423 100644
---- a/pkgs/by-name/fh/fh/package.nix
-+++ b/pkgs/by-name/fh/fh/package.nix
+diff --git a/pkgs/by-name/mo/moltenvk/package.nix b/pkgs/by-name/mo/moltenvk/package.nix
+index d758e2915773..6651f2298a2d 100644
+--- a/pkgs/by-name/mo/moltenvk/package.nix
++++ b/pkgs/by-name/mo/moltenvk/package.nix
 @@ -6,7 +6,6 @@
-   stdenv,
-   darwin,
-   gcc,
+   gitUpdater,
+   apple-sdk_15,
+   cereal,
 -  libcxx,
-   cacert,
- }:
+   glslang,
+   spirv-cross,
+   spirv-headers,
+@@ -103,7 +102,7 @@ stdenv.mkDerivation (finalAttrs: {
  
-@@ -38,7 +37,7 @@ rustPlatform.buildRustPackage rec {
-   ];
+   env.NIX_CFLAGS_COMPILE = toString (
+     [
+-      "-isystem ${lib.getDev libcxx}/include/c++/v1"
++      "-isystem ${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
+       "-I${lib.getDev spirv-cross}/include/spirv_cross"
+       "-I${lib.getDev spirv-headers}/include/spirv/unified1"
  
-   env = lib.optionalAttrs stdenv.hostPlatform.isDarwin {
--    NIX_CFLAGS_COMPILE = "-I${lib.getDev libcxx}/include/c++/v1";
-+    NIX_CFLAGS_COMPILE = "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
-   };
- 
-   postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''

@@ -1,15 +1,27 @@
-From: "computerdane" <computerdane@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: atf
-Date: Fri, 18 Apr 2025 22:46:02 +0000
-Message-ID: <399767.c2816314247@nixpkgs.nixlore.dev>
-In-Reply-To: <399767@nixpkgs.nixlore.dev>
-References: <399767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 22:47:39 +0000
+Message-ID: <399627.rc2051216142@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2051155855@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2051155855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399767#issuecomment-2816314247
-X-GitHub-Login: computerdane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051216142
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-was an issue on my end. sorry
+> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +    package = lib.mkPackageOption pkgs "livekit" { };
+> +
+> +    keyFile = lib.mkOption {
+> +      type = lib.types.path;
+> +      description = ''
+> +        LiveKit key file, with syntax `APIkey: secret`.
+> +        The key and secret are used by other clients or services to connect to your Livekit instance.
+> +      '';
+
+No, you choose both APIKey and secret, neither are set. It's just `<thing>: <thing at least 30 chars long>`

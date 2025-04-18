@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2025-03-12T18-04-18Z -> 2025-04-22T22-12-26Z
-Date: Fri, 18 Apr 2025 10:56:31 +0000
-Message-ID: <398660.c2815247716@nixpkgs.nixlore.dev>
-In-Reply-To: <398660@nixpkgs.nixlore.dev>
-References: <398660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.77.7 -> 0.77.14
+Date: Fri, 18 Apr 2025 10:59:37 +0000
+Message-ID: <398617.r2778330897@nixpkgs.nixlore.dev>
+In-Reply-To: <398617@nixpkgs.nixlore.dev>
+References: <398617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398660#issuecomment-2815247716
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398617#pullrequestreview-2778330897
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We can probably wait with this for the stating cycle to get the new go version
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

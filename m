@@ -1,15 +1,15 @@
-From: "tohmais" <tohmais@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: decky-loader
-Date: Wed, 16 Apr 2025 01:21:20 +0000
-Message-ID: <392514.c2807937383@nixpkgs.nixlore.dev>
-In-Reply-To: <392514@nixpkgs.nixlore.dev>
-References: <392514@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] treewide: drop copumpkin from maintainers
+Date: Fri, 18 Apr 2025 11:00:51 +0000
+Message-ID: <392486.merged.1744974051@nixpkgs.nixlore.dev>
+In-Reply-To: <392486@nixpkgs.nixlore.dev>
+References: <392486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392514#issuecomment-2807937383
-X-GitHub-Login: tohmais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392486
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anyone looking to package/make a module for decky loader, it might be worth looking at https://github.com/Jovian-Experiments/Jovian-NixOS for inspiration (with proper approval by the original author of course), as this packages and has a module for Decky Loader already.
+Merged into master as 64f024b81ed9325fdabcc72be5feecf7a68fe4ee.

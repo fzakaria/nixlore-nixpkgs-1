@@ -1,27 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 21:40:09 +0000
-Message-ID: <399627.rc2051155855@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.patch.d237673ba4c2@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.patch.d237673ba4c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rocmPackages_6.hipblas-common: fix and enable strictDeps
+Date: Fri, 18 Apr 2025 21:40:17 +0000
+Message-ID: <399731.c2816236817@nixpkgs.nixlore.dev>
+In-Reply-To: <399731@nixpkgs.nixlore.dev>
+References: <399731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051155855
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399731#issuecomment-2816236817
+X-GitHub-Login: FliegendeWurst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +    package = lib.mkPackageOption pkgs "livekit" { };
-> +
-> +    keyFile = lib.mkOption {
-> +      type = lib.types.path;
-> +      description = ''
-> +        LiveKit key file, with syntax `APIkey: secret`.
-> +        The key and secret are used by other clients or services to connect to your Livekit instance.
-> +      '';
-
-The syntax part is hard to understand. Just point users to `livekit-server generate-keys` instead.
+It's not needed at runtime ($out will not depend on it), but it needs to be in buildInputs so CMake finds it correctly.
+Alternatively I could put a setupHook in rocm-cmake that takes care of registering it.

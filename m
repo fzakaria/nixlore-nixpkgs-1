@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] llvmPackages.libunwind: add fake libgcc
-Date: Fri, 18 Apr 2025 04:38:32 +0000
-Message-ID: <330037.c2814518605@nixpkgs.nixlore.dev>
-In-Reply-To: <330037@nixpkgs.nixlore.dev>
-References: <330037@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] valgrind: fix building with llvm
+Date: Fri, 18 Apr 2025 04:38:33 +0000
+Message-ID: <329995.c2814518615@nixpkgs.nixlore.dev>
+In-Reply-To: <329995@nixpkgs.nixlore.dev>
+References: <329995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330037#issuecomment-2814518605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329995#issuecomment-2814518615
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,15 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] smartgit: tiny fixes
-Date: Fri, 18 Apr 2025 21:55:59 +0000
-Message-ID: <398798.merged.1745013359@nixpkgs.nixlore.dev>
-In-Reply-To: <398798@nixpkgs.nixlore.dev>
-References: <398798@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terragrunt: 0.77.7 -> 0.77.14
+Date: Fri, 18 Apr 2025 22:20:25 +0000
+Message-ID: <398617.c2816281227@nixpkgs.nixlore.dev>
+In-Reply-To: <398617@nixpkgs.nixlore.dev>
+References: <398617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398798
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398617#issuecomment-2816281227
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f6054052b84a56c175764ee1e00db0f7970dc6b4.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398617`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- terragrunt

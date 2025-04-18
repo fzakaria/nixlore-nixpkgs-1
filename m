@@ -1,15 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monit: 5.34.4 -> 5.35.0
-Date: Fri, 18 Apr 2025 20:07:07 +0000
-Message-ID: <397537.merged.1745006827@nixpkgs.nixlore.dev>
-In-Reply-To: <397537@nixpkgs.nixlore.dev>
-References: <397537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] factoriolab: 3.12.1 -> 3.13.2
+Date: Fri, 18 Apr 2025 21:54:27 +0000
+Message-ID: <397465.c2816250734@nixpkgs.nixlore.dev>
+In-Reply-To: <397465@nixpkgs.nixlore.dev>
+References: <397465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397537
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397465#issuecomment-2816250734
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b42186c005a8b286f2d9b21db97e2996177f331e.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397465`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- factoriolab

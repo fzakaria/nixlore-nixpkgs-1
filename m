@@ -1,13 +1,13 @@
-From: "AchmadFathoni" <AchmadFathoni@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plasma-nm: patch IPsec strongswan binary path
-Date: Fri, 18 Apr 2025 10:17:17 +0000
-Message-ID: <337447.rc2050454488@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 10:23:09 +0000
+Message-ID: <337447.rc2050458881@nixpkgs.nixlore.dev>
 In-Reply-To: <337447.rc2036707752@nixpkgs.nixlore.dev>
 References: <337447@nixpkgs.nixlore.dev> <337447.rc2036707752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337447#discussion_r2050454488
-X-GitHub-Login: AchmadFathoni
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/337447#discussion_r2050458881
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (replaceVars ./0000-binary-path.patch {
 > +      inherit openvpn strongswan;
 
-Sorry, I don't follow. Do you mean it should use sed to patch the path directly?
+Look at how it's handled in `postFixup` in other packages.

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.beta: 570.86.16 -> 575.51.02
-Date: Fri, 18 Apr 2025 18:28:50 +0000
-Message-ID: <399515.merged.1745000930@nixpkgs.nixlore.dev>
-In-Reply-To: <399515@nixpkgs.nixlore.dev>
-References: <399515@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: remove `--commit` from update script
+Date: Fri, 18 Apr 2025 18:29:11 +0000
+Message-ID: <399511.r2779182589@nixpkgs.nixlore.dev>
+In-Reply-To: <399511@nixpkgs.nixlore.dev>
+References: <399511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399515
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399511#pullrequestreview-2779182589
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a20e088e4ce9da63c65d04454da8725a59ce754a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

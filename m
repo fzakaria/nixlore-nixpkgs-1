@@ -1,27 +1,27 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] python312Packages.pyopencl: doCheck with pocl
-Date: Fri, 18 Apr 2025 13:22:44 +0000
-Message-ID: <398653.rc2050620864@nixpkgs.nixlore.dev>
-In-Reply-To: <398653.rc2048579122@nixpkgs.nixlore.dev>
-References: <398653@nixpkgs.nixlore.dev> <398653.rc2048579122@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
+Date: Fri, 18 Apr 2025 13:25:43 +0000
+Message-ID: <398994.rc2050625106@nixpkgs.nixlore.dev>
+In-Reply-To: <398994.rc2046899325@nixpkgs.nixlore.dev>
+References: <398994@nixpkgs.nixlore.dev> <398994.rc2046899325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398653#discussion_r2050620864
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994#discussion_r2050625106
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/po/pocl/package.nix b/pkgs/by-name/po/pocl/package.nix
-> @@ -45,18 +51,28 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+> @@ -40,14 +40,9 @@ python.pkgs.buildPythonApplication rec {
 > [...]
-> +      "Dev.getInfo<CL_DEVICE_GLOBAL_MEM_SIZE>()" \
-> +      "static_cast<size_t>(Dev.getInfo<CL_DEVICE_GLOBAL_MEM_SIZE>())"
-> +  '';
-> +
-> +  cmakeFlags =
-> +    [
-> +      # avoid the runtime linker pulling in a different llvm e.g. from graphics drivers
-> +      "-DSTATIC_LLVM=ON"
+>      tag = "weblate-${version}";
+> -    hash = "sha256-ReODTMaKMkvbaR8JETSeOrXxQIsL1Vy1pjKYWo5mw+A=";
+> +    hash = "sha256-A1XnXr97DhAZpDlttsMTBjOgdSO/bEN5jfOgZrzcxQo=";
+>    };
+>  
+> -  patches = [
+> -    # FIXME This shouldn't be necessary and probably has to do with some dependency mismatch.
+> -    ./cache.lock.patch
 
-I guess that this is the last thing to change now. Otherwise LGTM!
+The patch had something to do with this?

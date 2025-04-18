@@ -1,19 +1,17 @@
-From: "fugidev" <fugidev@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] naps2: 7.4.3 -> 7.5.3 and use non-EOL dotnet
-Date: Thu, 17 Apr 2025 15:53:44 +0000
-Message-ID: <378332.r2776248559@nixpkgs.nixlore.dev>
-In-Reply-To: <378332@nixpkgs.nixlore.dev>
-References: <378332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] uboot: make buildUBoot stdenv overridable
+Date: Fri, 18 Apr 2025 04:38:32 +0000
+Message-ID: <378405.c2814518591@nixpkgs.nixlore.dev>
+In-Reply-To: <378405@nixpkgs.nixlore.dev>
+References: <378405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378332#pullrequestreview-2776248559
-X-GitHub-Login: fugidev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/378405#issuecomment-2814518591
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-works on aarch64 too :+1:
-
-Reviewed-by: fugidev <fugidev@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5395

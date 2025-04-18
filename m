@@ -1,47 +1,61 @@
-From: "PhiliPdB" <PhiliPdB@users.noreply.github.com>
+From: "PhiliPdB" <phlpdbrn@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vscode: 1.99.2 -> 1.99.3
-Date: Fri, 18 Apr 2025 08:54:33 +0000
-Message-ID: <399680@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vscode: 1.99.2 -> 1.99.3
+Date: Fri, 18 Apr 2025 08:54:34 +0000
+Message-ID: <399680.patch.5ad654ce310a@nixpkgs.nixlore.dev>
+In-Reply-To: <399680@nixpkgs.nixlore.dev>
+References: <399680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399680/commits/5ad654ce310ac58990cad8a958b2bb6a285f141a
 X-GitHub-Login: PhiliPdB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrades vscode from version 1.99.2 to 1.99.3.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vscode/vscode.nix | 16 ++++++++--------
+ 1 file changed, 8 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399680
-base-commit: 6ac85d252afdd70548d32acebaa5e10ed103795e
+diff --git a/pkgs/applications/editors/vscode/vscode.nix b/pkgs/applications/editors/vscode/vscode.nix
+index 437bce33e321..cb09ee43180c 100644
+--- a/pkgs/applications/editors/vscode/vscode.nix
++++ b/pkgs/applications/editors/vscode/vscode.nix
+@@ -36,22 +36,22 @@ let
+ 
+   sha256 =
+     {
+-      x86_64-linux = "0hb1rmrrd7zjihrl080h7jf4dprpr7mvm3ykv13mg0xmmv0d7pww";
+-      x86_64-darwin = "0bf69y7xxn499r35zxliqx0jvhyd11b46p5a87w62g90q4kcald8";
+-      aarch64-linux = "05zjk3l05lxh21anxxds6fn98fxlkrak37sz79jg50cxrpn5jvxg";
+-      aarch64-darwin = "1sjvj4d0d3mcjczb1sjia6gl34vkr91z7jxbyqbf5c88j3zybvw5";
+-      armv7l-linux = "1m7g179hlz2kri0pqsaigdyfnkkv4xwaxmxrbdpxh0sjb2imv8x2";
++      x86_64-linux = "0d9qfifxslwkyv9v42y2h7nbqndq5w16z08qar4vly1hnjnmzzxl";
++      x86_64-darwin = "1yyfkgif0nyhgb28wn1wmdq9wyzxybgdfp8j9nknh0nmvmf1r9w6";
++      aarch64-linux = "05xj9fswgf24l9mx98hcapzq90820dwwp9mskbbzai3kxy915yqx";
++      aarch64-darwin = "0a41szz9gljf31pq5czqwiyrxms5cf1x1058rsacaihvx8vn38ya";
++      armv7l-linux = "0iq3y8vj4gm20bxkcrsrnb3g0nf5lg5mpb1bxrg2cy4dgaxjl170";
+     }
+     .${system} or throwSystem;
+ in
+ callPackage ./generic.nix rec {
+   # Please backport all compatible updates to the stable release.
+   # This is important for the extension ecosystem.
+-  version = "1.99.2";
++  version = "1.99.3";
+   pname = "vscode" + lib.optionalString isInsiders "-insiders";
+ 
+   # This is used for VS Code - Remote SSH test
+-  rev = "4949701c880d4bdb949e3c0e6b400288da7f474b";
++  rev = "17baf841131aa23349f217ca7c570c76ee87b957";
+ 
+   executableName = "code" + lib.optionalString isInsiders "-insiders";
+   longName = "Visual Studio Code" + lib.optionalString isInsiders " - Insiders";
+@@ -75,7 +75,7 @@ callPackage ./generic.nix rec {
+     src = fetchurl {
+       name = "vscode-server-${rev}.tar.gz";
+       url = "https://update.code.visualstudio.com/commit:${rev}/server-linux-x64/stable";
+-      sha256 = "0rd5j7n0cc3srn8rcm3ia1knp6zwwjvbjw4067xv0nvb8ilalssw";
++      sha256 = "02b2hbdhambi4viyxsxsdayj294g45i49n5yj828nwigw71asysv";
+     };
+     stdenv = stdenvNoCC;
+   };

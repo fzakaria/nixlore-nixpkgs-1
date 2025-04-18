@@ -1,46 +1,131 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "Henry-Hiles" <henry@henryhiles.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 00:34:33 +0000
-Message-ID: <399627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 00:34:34 +0000
+Message-ID: <399627.patch.6c7756d92437@nixpkgs.nixlore.dev>
+In-Reply-To: <399627@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627/commits/6c7756d92437c7432bb656c3738ba6846f9e12bb
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-Added a module for lk-jwt-service, and livekit, needed for running element-call (already packaged). For a usage example, see here: https://git.henryhiles.com/Henry-Hiles/nixos/src/branch/main/clients/quadraticserver/element-call.nix
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/matrix/lk-jwt-service.nix        | 93 +++++++++++++++++++
+ 2 files changed, 94 insertions(+)
+ create mode 100644 nixos/modules/services/matrix/lk-jwt-service.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399627
-base-commit: ffa0bb043c25cfc79ff3bc20ba2e44c3724499b1
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 8ecdc692ef5d..5dd000bb15d5 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -750,6 +750,7 @@
+   ./services/matrix/dendrite.nix
+   ./services/matrix/hebbot.nix
+   ./services/matrix/hookshot.nix
++  ./services/matrix/lk-jwt-service.nix
+   ./services/matrix/matrix-alertmanager.nix
+   ./services/matrix/maubot.nix
+   ./services/matrix/mautrix-meta.nix
+diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+new file mode 100644
+index 000000000000..9092b68a58bf
+--- /dev/null
++++ b/nixos/modules/services/matrix/lk-jwt-service.nix
+@@ -0,0 +1,93 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++let
++  cfg = config.services.lk-jwt-service;
++in
++{
++  meta.maintainers = [ lib.maintainers.quadradical ];
++  options.services.lk-jwt-service = {
++    enable = lib.mkEnableOption "Enable lk-jwt-service";
++    package = lib.mkPackageOption pkgs "lk-jwt-service" { };
++
++    livekitUrl = lib.mkOption {
++      type = lib.types.strMatching "^wss?://.*";
++      example = "wss://example.com/livekit/sfu";
++      description = ''
++        The public websocket URL for livekit.
++        The proto needs to be either  `wss://` (recommended) or `ws://` (insecure).
++      '';
++    };
++
++    keyFile = lib.mkOption {
++      type = lib.types.path;
++      description = ''
++        Path to a file containing the credential mapping (`<keyname>: <secret>`) to access LiveKit.
++
++        Example:
++        ```
++          lk-jwt-service: f6lQGaHtM5HfgZjIcec3cOCRfiDqIine4CpZZnqdT5cE
++        ```
++
++        For more information, see <https://github.com/element-hq/lk-jwt-service#configuration>.
++      '';
++    };
++
++    port = lib.mkOption {
++      type = lib.types.port;
++      default = 8080;
++      description = "Port that lk-jwt-service should listen on.";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    systemd.services.lk-jwt-service = {
++      description = "Minimal service to issue LiveKit JWTs for MatrixRTC";
++      documentation = [ "https://github.com/element-hq/lk-jwt-service" ];
++      wantedBy = [ "multi-user.target" ];
++      wants = [ "network-online.target" ];
++      after = [ "network-online.target" ];
++      environment = {
++        LIVEKIT_URL = cfg.livekitUrl;
++        LIVEKIT_JWT_PORT = toString cfg.port;
++        LIVEKIT_KEY_FILE = "/run/credentials/lk-jwt-service.service/livekit-secrets";
++      };
++
++      serviceConfig = {
++        LoadCredential = [ "livekit-secrets:${cfg.keyFile}" ];
++        ExecStart = lib.getExe cfg.package;
++        DynamicUser = true;
++        LockPersonality = true;
++        MemoryDenyWriteExecute = true;
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        PrivateDevices = true;
++        PrivateMounts = true;
++        PrivateUsers = true;
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        ProtectHome = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "@system-service"
++          "~@privileged"
++          "~@resources"
++        ];
++        Restart = "on-failure";
++        RestartSec = 5;
++        UMask = "077";
++      };
++    };
++  };
++}

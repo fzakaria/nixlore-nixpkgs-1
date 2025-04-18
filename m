@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] treewide: fix versionCheckHook in nativeInstallCheck
-Date: Fri, 18 Apr 2025 08:13:42 +0000
-Message-ID: <399584.c2814888583@nixpkgs.nixlore.dev>
-In-Reply-To: <399584@nixpkgs.nixlore.dev>
-References: <399584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus-engines.libpinyin: 1.16.1 -> 1.16.2
+Date: Fri, 18 Apr 2025 08:16:49 +0000
+Message-ID: <399664.c2814892856@nixpkgs.nixlore.dev>
+In-Reply-To: <399664@nixpkgs.nixlore.dev>
+References: <399664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399584#issuecomment-2814888583
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399664#issuecomment-2814892856
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think `chatd` simply needs `__darwinAllowLocalNetworking = true;`.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,27 +1,44 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: Remove use of apple_sdk framework stub paths
-Date: Fri, 18 Apr 2025 15:24:19 +0000
-Message-ID: <399040.rc2050768780@nixpkgs.nixlore.dev>
-In-Reply-To: <399040.patch.7ad1b2838bd3@nixpkgs.nixlore.dev>
-References: <399040@nixpkgs.nixlore.dev> <399040.patch.7ad1b2838bd3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option
+Date: Fri, 18 Apr 2025 15:27:40 +0000
+Message-ID: <398717.rc2050772265@nixpkgs.nixlore.dev>
+In-Reply-To: <398717.rc2043364369@nixpkgs.nixlore.dev>
+References: <398717@nixpkgs.nixlore.dev> <398717.rc2043364369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040#discussion_r2050768780
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398717#discussion_r2050772265
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/opensc/package.nix b/pkgs/by-name/op/opensc/package.nix
-> @@ -35,43 +34,36 @@ stdenv.mkDerivation rec {
+> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
+> @@ -119,18 +142,19 @@ in
 > [...]
-> +    ]
-> +    ++ lib.optional (!withApplePCSC)
-> +      "--with-pcsc-provider=${lib.getLib pcsclite}/lib/libpcsclite${stdenv.hostPlatform.extensions.sharedLibrary}";
+> +            rm -rf "$out/share/fish"
+>            '';
+>          })
+>        ];
 >  
->    PCSC_CFLAGS = lib.concatStringsSep " " (
->      lib.optionals withApplePCSC [
-> -      "-I${darwin.apple_sdk.frameworks.PCSC}/Library/Frameworks/PCSC.framework/Headers"
->        "-I${lib.getDev pcsclite}/include/PCSC"
+> -      variables = {
+> -        DIRENV_CONFIG = "/etc/direnv";
+> -        DIRENV_LOG_FORMAT = lib.mkIf cfg.silent "";
 
-Uh, do we really want to be using `pcsclite` headers when using Apple’s PCSC rather than `pcsclite`? I find this highly dubious; does it fail without?
+For pure direnv, that codepath only gets followed if the toml config doesn't already exist.
+https://github.com/direnv/direnv/blob/v2.36.0/internal/cmd/config.go#L138
+
+```go
+	if config.TomlPath != "" {
+                // snip...
+
+		format, ok := env["DIRENV_LOG_FORMAT"]
+		if ok {
+			config.LogFormat = format
+		} else if global.LogFormat != "" {
+			config.LogFormat = global.LogFormat
+		}
+```
+
+We're explicitly setting the conf dir here, and placing a file there, so the envvar won't do anything. (Although it's unclear to me why the envvar didn't work even with the file not-present.)
+
+For nix-direnv, I don't really understand the linked PR, I'm using nix-direnv and don't see any errors.

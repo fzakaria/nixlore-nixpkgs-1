@@ -1,38 +1,41 @@
 From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] gleam: remove with lib
-Date: Fri, 18 Apr 2025 02:32:19 +0000
-Message-ID: <399635.patch.cea55be347ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] gleam: remove useFetchCargoVendor
+Date: Fri, 18 Apr 2025 02:32:20 +0000
+Message-ID: <399635.patch.d07349bcfd8e@nixpkgs.nixlore.dev>
 In-Reply-To: <399635@nixpkgs.nixlore.dev>
 References: <399635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399635/commits/cea55be347ea5c226d9d4071a2fa5a96a40b19d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399635/commits/d07349bcfd8e8f8195bcd1faf7ed168086d6a535
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/compilers/gleam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/gleam/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/compilers/gleam/default.nix b/pkgs/development/compilers/gleam/default.nix
-index 9ceef8854914..61653aef31eb 100644
+index 61653aef31eb..efdd12a997d4 100644
 --- a/pkgs/development/compilers/gleam/default.nix
 +++ b/pkgs/development/compilers/gleam/default.nix
-@@ -44,12 +44,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
- 
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Statically typed language for the Erlang VM";
-     mainProgram = "gleam";
-     homepage = "https://gleam.run/";
--    license = licenses.asl20;
--    maintainers = teams.beam.members ++ [ lib.maintainers.philtaken ];
-     changelog = "https://github.com/gleam-lang/gleam/blob/v${finalAttrs.version}/CHANGELOG.md";
-+    license = lib.licenses.asl20;
-+    maintainers = lib.teams.beam.members ++ [ lib.maintainers.philtaken ];
+@@ -23,6 +23,8 @@ rustPlatform.buildRustPackage (finalAttrs: {
+     hash = "sha256-0qK9dWkKnoXbIIBMN3p5noPEke/bgC8Bjtmf6lwtyr4=";
    };
- })
+ 
++  cargoHash = "sha256-EoRu8p6cUe1li54nVUkf+3qywIsDXh4ptIVLluJ3eFs=";
++
+   nativeBuildInputs = [
+     git
+     pkg-config
+@@ -34,9 +36,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
+ 
+   buildInputs = [ openssl ];
+ 
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-EoRu8p6cUe1li54nVUkf+3qywIsDXh4ptIVLluJ3eFs=";
+-
+   checkFlags = [
+     # Makes a network request
+     "--skip=tests::echo::echo_dict"

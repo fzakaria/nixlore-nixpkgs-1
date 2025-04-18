@@ -1,27 +1,26 @@
-From: "bengsparks" <bengsparks@users.noreply.github.com>
+From: "qbit" <qbit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.colcon-parallel-executor: init at 0.3.0
-Date: Fri, 18 Apr 2025 00:42:58 +0000
-Message-ID: <398423.rc2049796744@nixpkgs.nixlore.dev>
-In-Reply-To: <398423.rc2041189435@nixpkgs.nixlore.dev>
-References: <398423@nixpkgs.nixlore.dev> <398423.rc2041189435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/restic-rest-server: add htpasswd-file setting
+Date: Fri, 18 Apr 2025 01:03:35 +0000
+Message-ID: <398536.c2814280819@nixpkgs.nixlore.dev>
+In-Reply-To: <398536@nixpkgs.nixlore.dev>
+References: <398536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398423#discussion_r2049796744
-X-GitHub-Login: bengsparks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398536#issuecomment-2814280819
+X-GitHub-Login: qbit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/colcon-parallel-executor/default.nix b/pkgs/development/python-modules/colcon-parallel-executor/default.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  nativeCheckInputs = [
-> +    pytestCheckHook
-> +  ];
-> +
-> +  pythonImportsCheck = [
-> +    "colcon_parallel_executor"
-> +  ];
-> +  pytestFlagsArray = [
+This fails by default because null can't be a string:
 
-I think @ethancedwards8 is referring to the same advice given to you at https://github.com/NixOS/nixpkgs/pull/396754#discussion_r2030712374.
+```
+       … while evaluating a path segment
+         at /nix/store/kps87y43klgpw96y33i05aacmg7pqyj0-source/nixos/modules/services/backup/restic-rest-server.nix:93:27:
+           92|           --path ${cfg.dataDir} \
+           93|           --htpasswd-file ${cfg.htpasswd-file} \
+             |                           ^
+           94|           ${lib.optionalString cfg.appendOnly "--append-only"} \
+
+       error: cannot coerce null to a string: null
+```

@@ -1,15 +1,27 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lyto: init at 0.2.2
-Date: Thu, 17 Apr 2025 08:15:02 +0000
-Message-ID: <389520.merged.1744877702@nixpkgs.nixlore.dev>
-In-Reply-To: <389520@nixpkgs.nixlore.dev>
-References: <389520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers/scripts: add maintainer activity script
+Date: Fri, 18 Apr 2025 16:58:25 +0000
+Message-ID: <389099.rc2050872868@nixpkgs.nixlore.dev>
+In-Reply-To: <389099.patch.b6e9aad23686@nixpkgs.nixlore.dev>
+References: <389099@nixpkgs.nixlore.dev> <389099.patch.b6e9aad23686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389520
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389099#discussion_r2050872868
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5af06a339e364f1dc44ac8b76fd6fd933452b89.
+> diff --git a/maintainers/scripts/inactive-maintainers/get-maintainer-activity.mjs b/maintainers/scripts/inactive-maintainers/get-maintainer-activity.mjs
+> @@ -0,0 +1,104 @@
+> [...]
+> +let jobs = 0;
+> +
+> +async function waitForJob() {
+> +    while (true) {
+> +        if (jobs < 4) {
+> +            return;
+> +        }
+> +        await new Promise(resolve => setTimeout(resolve), 50);
+
+nit: you could use https://google.github.io/zx/api#sleep

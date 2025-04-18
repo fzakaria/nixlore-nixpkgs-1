@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] steel: 0.6.0-unstable-2025-04-08 -> 0.6.0-unstable-2025-04-17
-Date: Fri, 18 Apr 2025 19:33:21 +0000
-Message-ID: <399804.r2779290856@nixpkgs.nixlore.dev>
-In-Reply-To: <399804@nixpkgs.nixlore.dev>
-References: <399804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.types-greenlet: 3.1.0.20250401 -> 3.2.0.20250417
+Date: Fri, 18 Apr 2025 19:33:22 +0000
+Message-ID: <399660.merged.1745004802@nixpkgs.nixlore.dev>
+In-Reply-To: <399660@nixpkgs.nixlore.dev>
+References: <399660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399804#pullrequestreview-2779290856
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399660
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: HeitorAugustoLN <HeitorAugustoLN@users.noreply.github.com>
+Merged into master as e11644b1b3155caf36f9d8f0a8fcec15983c22d2.

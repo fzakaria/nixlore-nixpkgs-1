@@ -1,113 +1,47 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cliscord: migrate to by-name
-Date: Fri, 18 Apr 2025 04:15:34 +0000
-Message-ID: <399643.patch.1c89974d74b0@nixpkgs.nixlore.dev>
-In-Reply-To: <399643@nixpkgs.nixlore.dev>
-References: <399643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zluda: provide fallback CMAKE_BUILD_TYPE
+Date: Fri, 18 Apr 2025 04:19:29 +0000
+Message-ID: <399644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399643/commits/1c89974d74b0b499630625383a44767552484ead
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399644
+X-GitHub-Login: GZGavinZhao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cl/cliscord/package.nix | 33 ++++++++++++++++++++++++++++
- pkgs/misc/cliscord/default.nix       | 33 ----------------------------
- pkgs/top-level/all-packages.nix      |  2 --
- 3 files changed, 33 insertions(+), 35 deletions(-)
- create mode 100644 pkgs/by-name/cl/cliscord/package.nix
- delete mode 100644 pkgs/misc/cliscord/default.nix
+Fixes #390469.
 
-diff --git a/pkgs/by-name/cl/cliscord/package.nix b/pkgs/by-name/cl/cliscord/package.nix
-new file mode 100644
-index 000000000000..41f2f38e74ee
---- /dev/null
-+++ b/pkgs/by-name/cl/cliscord/package.nix
-@@ -0,0 +1,33 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  openssl,
-+  pkg-config,
-+}:
-+
-+rustPlatform.buildRustPackage {
-+  pname = "cliscord";
-+  version = "0-unstable-2022-10-07";
-+
-+  src = fetchFromGitHub {
-+    owner = "somebody1234";
-+    repo = "cliscord";
-+    rev = "d62317d55c07ece8c9d042dcd74b62e58c9bfaeb";
-+    hash = "sha256-dmR49yyErahOUxR9pGW1oYy8Wq5SWOprK317u+JPBv4=";
-+  };
-+
-+  buildInputs = [ openssl ];
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  cargoHash = "sha256-bJA+vqbhXeygIAg9HWom3xSuPpJgJY5FLb8UMBjrh7U=";
-+
-+  meta = {
-+    description = "Simple command-line tool to send text and files to discord";
-+    homepage = "https://github.com/somebody1234/cliscord";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ lom ];
-+    mainProgram = "cliscord";
-+  };
-+}
-diff --git a/pkgs/misc/cliscord/default.nix b/pkgs/misc/cliscord/default.nix
-deleted file mode 100644
-index 41f2f38e74ee..000000000000
---- a/pkgs/misc/cliscord/default.nix
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{
--  lib,
--  rustPlatform,
--  fetchFromGitHub,
--  openssl,
--  pkg-config,
--}:
--
--rustPlatform.buildRustPackage {
--  pname = "cliscord";
--  version = "0-unstable-2022-10-07";
--
--  src = fetchFromGitHub {
--    owner = "somebody1234";
--    repo = "cliscord";
--    rev = "d62317d55c07ece8c9d042dcd74b62e58c9bfaeb";
--    hash = "sha256-dmR49yyErahOUxR9pGW1oYy8Wq5SWOprK317u+JPBv4=";
--  };
--
--  buildInputs = [ openssl ];
--
--  nativeBuildInputs = [ pkg-config ];
--
--  cargoHash = "sha256-bJA+vqbhXeygIAg9HWom3xSuPpJgJY5FLb8UMBjrh7U=";
--
--  meta = {
--    description = "Simple command-line tool to send text and files to discord";
--    homepage = "https://github.com/somebody1234/cliscord";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [ lom ];
--    mainProgram = "cliscord";
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 385cd3a03903..2f5ebe9966ed 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7292,8 +7292,6 @@ with pkgs;
-     jdk = graalvmPackages.graalvm-ce;
-   };
- 
--  cliscord = callPackage ../misc/cliscord { };
--
-   clojupyter = callPackage ../applications/editors/jupyter-kernels/clojupyter {
-     jre = jre8;
-   };
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399644
+base-commit: 0ecb42dcec5ca1dcc4f332b3043bbebcaf943758

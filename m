@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chirp: 0.4.0-unstable-2025-04-01 -> 0.4.0-unstable-2025-04-17
-Date: Fri, 18 Apr 2025 21:58:00 +0000
-Message-ID: <399869.patch.d163b9f727f7@nixpkgs.nixlore.dev>
-In-Reply-To: <399869@nixpkgs.nixlore.dev>
-References: <399869@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] f3d: 3.0.0 -> 3.1.0
+Date: Fri, 18 Apr 2025 21:58:54 +0000
+Message-ID: <399844.c2816259347@nixpkgs.nixlore.dev>
+In-Reply-To: <399844@nixpkgs.nixlore.dev>
+References: <399844@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399869/commits/d163b9f727f7ca074715ec0a1151ec46e630a210
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399844#issuecomment-2816259347
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ch/chirp/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ch/chirp/package.nix b/pkgs/by-name/ch/chirp/package.nix
-index d9b47b9cad69..a53dc8e88c08 100644
---- a/pkgs/by-name/ch/chirp/package.nix
-+++ b/pkgs/by-name/ch/chirp/package.nix
-@@ -11,14 +11,14 @@
- 
- python3Packages.buildPythonApplication {
-   pname = "chirp";
--  version = "0.4.0-unstable-2025-04-01";
-+  version = "0.4.0-unstable-2025-04-17";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kk7ds";
-     repo = "chirp";
--    rev = "bc27f6653aa804a5c55a3a1b2244ee43a174854b";
--    hash = "sha256-zYNJJvg7ZWDcPAZpahW9tlVuSsvbRGr2PQYOB2Tx1JY=";
-+    rev = "a96c6df2617034673ebb30ffe2c2206d7b42efbd";
-+    hash = "sha256-FBRUrpHTp/SaJ6aR9dQ+dcdhU2++n6R2h7rFVRiXH/U=";
-   };
- 
-   nativeBuildInputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399844`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 13 packages built:
+
+- exhibit
+- f3d
+- f3d.man
+- f3d_egl
+- f3d_egl.man
+- python312Packages.f3d
+- python312Packages.f3d.man
+- python312Packages.f3d_egl
+- python312Packages.f3d_egl.man
+- python313Packages.f3d
+- python313Packages.f3d.man
+- python313Packages.f3d_egl
+- python313Packages.f3d_egl.man

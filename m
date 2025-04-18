@@ -1,56 +1,45 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "arthsmn" <arthsmn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 18:04:53 +0000
-Message-ID: <399627.rc2050950118@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.patch.d237673ba4c2@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.patch.d237673ba4c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azahar: 2120.2 -> 2120.3
+Date: Fri, 18 Apr 2025 18:07:21 +0000
+Message-ID: <399809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2050950118
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399809
+X-GitHub-Login: arthsmn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +
-> +    environmentFile = lib.mkOption {
-> +      type = lib.types.path;
-> +      description = ''
-> +        LiveKit key file, with syntax `LIVEKIT_KEYS=\"key: secret\"`
-> +        The key and secret are used by other clients or services to connect to your Livekit instance.
-> +      '';
-> +    };
+## Things done
 
-```suggestion
-    environmentFile = lib.mkOption {
-      type = with lib.types; nullOr path;
-      description = ''
-        Path to a file with environment variables passed to the livekit-server process.
-      '';
-    };
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-We should use the `--key-file` parameter instead to pass the dedicated secret file in and change this option to become an escape hatch.
+---
 
-We should then use the `LoadCredential=` interface of systemd to safely provide the secret file to the systemd unit.
+Add a :+1: [reaction] to [pull requests you find important].
 
-```nix
-  LoadCredential = [ "livekit-secrets:${cfg.keyFile}" ];
-  ExecStart = utils.escapeSystemdExecArgs ([
-    # abbreviated.
-    "--keys-file=/run/credentials/livekit.service/livekit-secrets"
-  ] ...);
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Normally we would use `$CREDENTIALS_DIRECTORY`, but `escapeSystemdExecArgs` escapes that, so we are using the path directly like that.
-
-The option description should reflect how to generate the key file, namely:
-
-```shell
-$ livekit-server generate-keys
-API Key:  APIvVUvhaMt8y7m
-API Secret:  Fsk5UzbapJgbqej3evrjoVZl7Xor1ZiAXi2sTxpCS7o
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399809
+base-commit: a295a09efb6ea441df2244727f44cb6434d33aaa

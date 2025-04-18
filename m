@@ -1,49 +1,69 @@
-From: "georgyo" <georgyo@users.noreply.github.com>
+From: "George Shammas" <george@shamm.as>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] phpExtensions.luasandbox: init at 4.1.2
-Date: Fri, 18 Apr 2025 22:38:02 +0000
-Message-ID: <399876@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] phpExtensions.luasandbox: init at 4.1.2
+Date: Fri, 18 Apr 2025 22:38:03 +0000
+Message-ID: <399876.patch.a0a5d1272d60@nixpkgs.nixlore.dev>
+In-Reply-To: <399876@nixpkgs.nixlore.dev>
+References: <399876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399876
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399876/commits/a0a5d1272d60076dd6169a4f8b96ff53373f03bc
 X-GitHub-Login: georgyo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> LuaSandbox is an extension for PHP 7 and PHP 8 to allow safely running untrusted Lua 5.1 code from within PHP, which will generally be faster than shelling out to a Lua binary and using inter-process communication.
-
-https://www.mediawiki.org/wiki/LuaSandbox
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../php-packages/luasandbox/default.nix       | 30 +++++++++++++++++++
+ pkgs/top-level/php-packages.nix               |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/php-packages/luasandbox/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399876
-base-commit: 0e5c5c1a4149541ad377f1278c7d59ad816a1a25
+diff --git a/pkgs/development/php-packages/luasandbox/default.nix b/pkgs/development/php-packages/luasandbox/default.nix
+new file mode 100644
+index 000000000000..e15101c474d7
+--- /dev/null
++++ b/pkgs/development/php-packages/luasandbox/default.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  buildPecl,
++  fetchFromGitHub,
++  pkg-config,
++  lua51Packages,
++}:
++
++buildPecl rec {
++  pname = "luasandbox";
++  version = "4.1.2";
++
++  src = fetchFromGitHub {
++    owner = "wikimedia";
++    repo = "mediawiki-php-luasandbox";
++    tag = version;
++    hash = "sha256-HWObytoHBvxF9+QC62yJfi6MuHOOXFbSNkhuz5zWPCY=";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ lua51Packages.lua ];
++
++  meta = {
++    description = "extension for PHP 7 and PHP 8 to allow safely running untrusted Lua 5.1 code from within PHP";
++    license = lib.licenses.mit;
++    homepage = "https://www.mediawiki.org/wiki/LuaSandbox";
++    maintainers = with lib.maintainers; [ georgyo ];
++    platforms = lib.platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/php-packages.nix b/pkgs/top-level/php-packages.nix
+index ea7031d03df8..8f2751660bdb 100644
+--- a/pkgs/top-level/php-packages.nix
++++ b/pkgs/top-level/php-packages.nix
+@@ -312,6 +312,8 @@ lib.makeScope pkgs.newScope (
+ 
+         ioncube-loader = callPackage ../development/php-packages/ioncube-loader { };
+ 
++        luasandbox = callPackage ../development/php-packages/luasandbox { };
++
+         mailparse = callPackage ../development/php-packages/mailparse { };
+ 
+         maxminddb = callPackage ../development/php-packages/maxminddb { };

@@ -1,38 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] scipopt-scip: 9.2.1 -> 922
-Date: Fri, 18 Apr 2025 23:42:07 +0000
-Message-ID: <399887.patch.b970a7148861@nixpkgs.nixlore.dev>
-In-Reply-To: <399887@nixpkgs.nixlore.dev>
-References: <399887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 23:42:53 +0000
+Message-ID: <399627.rc2051250433@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2051156499@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2051156499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399887/commits/b970a7148861f9957cd44b63f9e28715ef0da495
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051250433
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/scipopt-scip/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +    };
+> +
+> +    keyFile = lib.mkOption {
+> +      type = lib.types.path;
+> +      description = ''
+> +        Path to your LiveKit key file, with syntax `APIkey: secret`.
+> +        For more information, see <https://github.com/element-hq/lk-jwt-service#configuration>.
+> +      '';
 
-diff --git a/pkgs/by-name/sc/scipopt-scip/package.nix b/pkgs/by-name/sc/scipopt-scip/package.nix
-index c4939120ae08..bded001989dc 100644
---- a/pkgs/by-name/sc/scipopt-scip/package.nix
-+++ b/pkgs/by-name/sc/scipopt-scip/package.nix
-@@ -20,13 +20,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "scipopt-scip";
--  version = "9.2.1";
-+  version = "922";
- 
-   src = fetchFromGitHub {
-     owner = "scipopt";
-     repo = "scip";
-     tag = "v${lib.replaceStrings [ "." ] [ "" ] version}";
--    hash = "sha256-xYxbMZYYqFNInlct8Ju0SrksfJlwV9Q+AHjxq7xhfAs=";
-+    hash = "sha256-gxR308XrlmuUym/ujwGcD9a7Z+Z7vQNHaK4zO/PWPBQ=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+And the key file here would be
+
+```
+lk-jwt-service: duKefEuPv5FKQVq73JXjJin1CmXEbD0G
+```

@@ -1,32 +1,29 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 22:48:48 +0000
-Message-ID: <399627.rc2051216725@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.rc2051156499@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.rc2051156499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] langgraph-cli: 0.2.3 -> 0.2.5
+Date: Fri, 18 Apr 2025 22:52:04 +0000
+Message-ID: <399683.c2816318638@nixpkgs.nixlore.dev>
+In-Reply-To: <399683@nixpkgs.nixlore.dev>
+References: <399683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051216725
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399683#issuecomment-2816318638
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +    };
-> +
-> +    keyFile = lib.mkOption {
-> +      type = lib.types.path;
-> +      description = ''
-> +        Path to your LiveKit key file, with syntax `APIkey: secret`.
-> +        For more information, see <https://github.com/element-hq/lk-jwt-service#configuration>.
-> +      '';
+## `nixpkgs-review` result
 
-Since lk-jwt-service will most likely be deployed next to livekit often, we could do something like
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```nix
-  default = config.services.livekit.keyFile;
-  defaultText = literalExpression "config.services.livekit.keyFile";
-```
+Command: `nixpkgs-review pr 399683`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- langgraph-cli (python312Packages.langgraph-cli)
+- langgraph-cli.dist (python312Packages.langgraph-cli.dist)
+- python313Packages.langgraph-cli
+- python313Packages.langgraph-cli.dist

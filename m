@@ -1,47 +1,107 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/12] tree-wide: use `stdenv.cc.libcxx` instead of `libcxx` on Darwin
-Date: Fri, 18 Apr 2025 23:16:16 +0000
-Message-ID: <399882@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/12] bazel_{5,6,7}: get libc++ headers on Darwin from stdenv.cc.libcxx
+Date: Fri, 18 Apr 2025 23:16:17 +0000
+Message-ID: <399882.patch.5d09f1a60c3e@nixpkgs.nixlore.dev>
+In-Reply-To: <399882@nixpkgs.nixlore.dev>
+References: <399882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399882
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399882/commits/5d09f1a60c3ea2f0e99b76eed8774313ef5be3c6
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was split off from https://github.com/NixOS/nixpkgs/pull/398727. It is primarily targeted at workarounds for the issue where Clang is invoked as `clang`, and it doesn’t include the C++ headers. These changes shouldn’t cause any rebuilds.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/build-managers/bazel/bazel_5/default.nix            | 4 +---
+ .../tools/build-managers/bazel/bazel_6/default.nix            | 4 +---
+ .../tools/build-managers/bazel/bazel_7/default.nix            | 4 +---
+ 3 files changed, 3 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399882
-base-commit: f49675705431dea4b3b835c66d14d7188fc5c362
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+index 882d7891a4f0..e63331148b6e 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_5/default.nix
+@@ -28,7 +28,6 @@
+   writeScript,
+   # Apple dependencies
+   cctools,
+-  libcxx,
+   sigtool,
+   # Allow to independently override the jdks used to build and run respectively
+   buildJdk,
+@@ -451,7 +450,7 @@ stdenv.mkDerivation rec {
+ 
+         # libcxx includes aren't added by libcxx hook
+         # https://github.com/NixOS/nixpkgs/pull/41589
+-        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libcxx}/include/c++/v1"
++        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
+         # for CLang 16 compatibility in external/{absl,upb} dependencies and in execlog
+         export NIX_CFLAGS_COMPILE+=" -Wno-deprecated-builtins -Wno-gnu-offsetof-extensions -Wno-implicit-function-declaration"
+ 
+@@ -622,7 +621,6 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+       cctools
+-      libcxx
+     ];
+ 
+   # Bazel makes extensive use of symlinks in the WORKSPACE.
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
+index d1d1ca10abae..81bdd88b2e03 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_6/default.nix
+@@ -31,7 +31,6 @@
+   writeScript,
+   # Apple dependencies
+   cctools,
+-  libcxx,
+   sigtool,
+   # Allow to independently override the jdks used to build and run respectively
+   buildJdk,
+@@ -521,7 +520,7 @@ stdenv.mkDerivation rec {
+ 
+         # libcxx includes aren't added by libcxx hook
+         # https://github.com/NixOS/nixpkgs/pull/41589
+-        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libcxx}/include/c++/v1"
++        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
+         # for CLang 16 compatibility in external/{absl,upb} dependencies
+         export NIX_CFLAGS_COMPILE+=" -Wno-deprecated-builtins -Wno-gnu-offsetof-extensions"
+ 
+@@ -690,7 +689,6 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+       cctools
+-      libcxx
+       sigtool
+     ];
+ 
+diff --git a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+index 613f04f84c91..6c4820d9894e 100644
+--- a/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
++++ b/pkgs/development/tools/build-managers/bazel/bazel_7/default.nix
+@@ -34,7 +34,6 @@
+   python3,
+   # Apple dependencies
+   cctools,
+-  libcxx,
+   libtool,
+   sigtool,
+   # Allow to independently override the jdks used to build and run respectively
+@@ -406,7 +405,7 @@ stdenv.mkDerivation rec {
+ 
+         # libcxx includes aren't added by libcxx hook
+         # https://github.com/NixOS/nixpkgs/pull/41589
+-        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getDev libcxx}/include/c++/v1"
++        export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE -isystem ${lib.getInclude stdenv.cc.libcxx}/include/c++/v1"
+         # for CLang 16 compatibility in external/upb dependency
+         export NIX_CFLAGS_COMPILE+=" -Wno-gnu-offsetof-extensions"
+ 
+@@ -554,7 +553,6 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optionals (stdenv.hostPlatform.isDarwin) [
+       cctools
+-      libcxx
+     ];
+ 
+   # Bazel makes extensive use of symlinks in the WORKSPACE.

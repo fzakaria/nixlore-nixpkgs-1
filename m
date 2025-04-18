@@ -1,15 +1,35 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/tmpfiles: escape errors
-Date: Fri, 18 Apr 2025 08:47:48 +0000
-Message-ID: <399306.c2814945077@nixpkgs.nixlore.dev>
-In-Reply-To: <399306@nixpkgs.nixlore.dev>
-References: <399306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deno: 2.2.8 -> 2.2.10
+Date: Fri, 18 Apr 2025 08:51:13 +0000
+Message-ID: <399505.c2814949698@nixpkgs.nixlore.dev>
+In-Reply-To: <399505@nixpkgs.nixlore.dev>
+References: <399505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399306#issuecomment-2814945077
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399505#issuecomment-2814949698
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll look into this as soon as possible.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399505`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 10 packages built:
+
+- deno
+- era
+- gleam
+- quarto
+- quartoMinimal
+- rstudio
+- rstudio-server
+- rstudioServerWrapper
+- rstudioWrapper
+- silverbullet

@@ -1,15 +1,15 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "dtomvan" <dtomvan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] check-meta: add a teams attribute
-Date: Fri, 18 Apr 2025 06:51:53 +0000
-Message-ID: <394797.c2814697532@nixpkgs.nixlore.dev>
-In-Reply-To: <394797@nixpkgs.nixlore.dev>
-References: <394797@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] slint-viewer: init at 1.10.0
+Date: Fri, 18 Apr 2025 07:47:16 +0000
+Message-ID: <394944.c2814847661@nixpkgs.nixlore.dev>
+In-Reply-To: <394944@nixpkgs.nixlore.dev>
+References: <394944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394797#issuecomment-2814697532
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394944#issuecomment-2814847661
+X-GitHub-Login: dtomvan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Aha, ty.
+Just did a buildtest, versionCheckHook seems to be doing its job here. Thanks for cleaning that up :+1:.

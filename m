@@ -1,38 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lemminx: 0.30.0 -> 0.30.1
-Date: Fri, 18 Apr 2025 21:18:12 +0000
-Message-ID: <399860.patch.f4c29e0be9c2@nixpkgs.nixlore.dev>
-In-Reply-To: <399860@nixpkgs.nixlore.dev>
-References: <399860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pettingzoo: 1.24.3 -> 1.25.1
+Date: Fri, 18 Apr 2025 21:19:32 +0000
+Message-ID: <399853.c2816210378@nixpkgs.nixlore.dev>
+In-Reply-To: <399853@nixpkgs.nixlore.dev>
+References: <399853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399860/commits/f4c29e0be9c2bfab18e8959846dbcfe1ecceffa9
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399853#issuecomment-2816210378
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lemminx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/le/lemminx/package.nix b/pkgs/by-name/le/lemminx/package.nix
-index 3ad399a88725..74ec6ee81028 100644
---- a/pkgs/by-name/le/lemminx/package.nix
-+++ b/pkgs/by-name/le/lemminx/package.nix
-@@ -25,13 +25,13 @@ let
- in
- maven.buildMavenPackage rec {
-   pname = "lemminx";
--  version = "0.30.0";
-+  version = "0.30.1";
- 
-   src = fetchFromGitHub {
-     owner = "eclipse";
-     repo = "lemminx";
-     rev = version;
--    hash = "sha256-xGC3ZGQ1dA0485/IPHsmX2NO1QOPp/nHMLBZvcC4Om8=";
-+    hash = "sha256-DkJaSEWmQV1vkC+knJNIDzVPyAYtf2lFZUpGhDTJXLE=";
-     # Lemminx reads this git information at runtime from a git.properties
-     # file on the classpath
-     leaveDotGit = true;
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399853`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 6 packages built:
+
+- python312Packages.pettingzoo
+- python312Packages.pettingzoo.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.tianshou
+- python312Packages.tianshou.dist

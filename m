@@ -1,28 +1,26 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] immersed: add option to open firewall ports and libraries for hardware encoding support
-Date: Fri, 18 Apr 2025 19:58:30 +0000
-Message-ID: <399766.rc2051060402@nixpkgs.nixlore.dev>
-In-Reply-To: <399766.patch.aa2ccac11498@nixpkgs.nixlore.dev>
-References: <399766@nixpkgs.nixlore.dev> <399766.patch.aa2ccac11498@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests.fancontrol: migrate to runTest
+Date: Fri, 18 Apr 2025 20:05:29 +0000
+Message-ID: <399832.c2816116391@nixpkgs.nixlore.dev>
+In-Reply-To: <399832@nixpkgs.nixlore.dev>
+References: <399832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399766#discussion_r2051060402
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399832#issuecomment-2816116391
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/immersed.nix b/nixos/modules/programs/immersed.nix
-> @@ -43,6 +49,14 @@ in
->      };
->  
->      environment.systemPackages = [ cfg.package ];
-> +
-> +    networking.firewall = lib.mkIf cfg.openPorts {
+## `nixpkgs-review` result
 
-Might be helpful to add a comment linking to the following docs:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-    # https://immersed.helpscoutdocs.com/article/23-connection-troubleshooting-linux
-    networking.firewall = lib.mkIf cfg.openPorts {
-```
+Command: `nixpkgs-review pr 399832 --package nixosTests.fancontrol`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.fancontrol

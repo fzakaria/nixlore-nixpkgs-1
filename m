@@ -1,38 +1,34 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ghidra-extensions.kaiju: 250220 -> 250417
-Date: Fri, 18 Apr 2025 19:55:54 +0000
-Message-ID: <399838.patch.6e2bb33274a3@nixpkgs.nixlore.dev>
-In-Reply-To: <399838@nixpkgs.nixlore.dev>
-References: <399838@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] immersed: add option to open firewall ports and libraries for hardware encoding support
+Date: Fri, 18 Apr 2025 19:56:09 +0000
+Message-ID: <399766.rc2051057937@nixpkgs.nixlore.dev>
+In-Reply-To: <399766.patch.2db0455735ed@nixpkgs.nixlore.dev>
+References: <399766@nixpkgs.nixlore.dev> <399766.patch.2db0455735ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399838/commits/6e2bb33274a361e085bd71f6a2aa42a5e986b193
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399766#discussion_r2051057937
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/ghidra/extensions/kaiju/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/im/immersed/linux.nix b/pkgs/by-name/im/immersed/linux.nix
+> @@ -25,6 +25,8 @@ appimageTools.wrapAppImage {
+>  
+>    extraPkgs =
+>      pkgs: with pkgs; [
+> +      libva
+> +      intel-media-driver
 
-diff --git a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-index 54f45aaecf9b..4987ec30c898 100644
---- a/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-+++ b/pkgs/tools/security/ghidra/extensions/kaiju/default.nix
-@@ -26,13 +26,13 @@ let
- 
-   self = buildGhidraExtension rec {
-     pname = "kaiju";
--    version = "250220";
-+    version = "250417";
- 
-     src = fetchFromGitHub {
-       owner = "CERTCC";
-       repo = "kaiju";
-       rev = version;
--      hash = "sha256-o9VAmZl0dJfap5WccDXUWS4PSKvb/DYmeZotKZ1v/ps=";
-+      hash = "sha256-SSvCb3xnOh0mb3H24RJTi11UmN2ARgFgsiiKlZXyufM=";
-     };
- 
-     buildInputs = [
+Might as well add all the other common VAAPI backends.
+
+```suggestion
+      # VAAPI backends
+      intel-media-driver
+      intel-vaapi-driver
+      nvidia-vaapi-driver
+      mesa
+      # Other dependencies
+```
+
+See https://wiki.archlinux.org/title/Hardware_video_acceleration for a description of the various backends. I'm not quite confident that `mesa` will work to add AMD vaapi support, but we'll see.

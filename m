@@ -1,49 +1,51 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cc-wrapper: add lto support
-Date: Fri, 18 Apr 2025 05:15:21 +0000
-Message-ID: <399656@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cc-wrapper: add lto support
+Date: Fri, 18 Apr 2025 05:15:22 +0000
+Message-ID: <399656.patch.2e408c24554b@nixpkgs.nixlore.dev>
+In-Reply-To: <399656@nixpkgs.nixlore.dev>
+References: <399656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399656
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399656/commits/2e408c24554bd41025b26f00be32e1d1a311db9d
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Adds the ability to use LTO.
-
-Can be used via setting `useLTO = true` in `crossSystem` when importing nixpkgs.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/systems/default.nix                   | 1 +
+ pkgs/build-support/cc-wrapper/default.nix | 9 +++++++++
+ 2 files changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399656
-base-commit: 1d6d2b9e41e496e27392a8ab7e6bb570270b1bba
+diff --git a/lib/systems/default.nix b/lib/systems/default.nix
+index a19972326195..4fe1954f7114 100644
+--- a/lib/systems/default.nix
++++ b/lib/systems/default.nix
+@@ -103,6 +103,7 @@ let
+             throw "2022-05-23: isCompatible has been removed in favor of canExecute, refer to the 22.11 changelog for details";
+           # Derived meta-data
+           useLLVM = final.isFreeBSD || final.isOpenBSD;
++          useLTO = false;
+ 
+           libc =
+             if final.isDarwin then
+diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
+index 3138498e3682..c6e3cb0dc147 100644
+--- a/pkgs/build-support/cc-wrapper/default.nix
++++ b/pkgs/build-support/cc-wrapper/default.nix
+@@ -845,6 +845,15 @@ stdenvNoCC.mkDerivation {
+       substituteAll ${./add-clang-cc-cflags-before.sh} $out/nix-support/add-local-cc-cflags-before.sh
+     ''
+ 
++    ###
++    ### LTO support
++    ###
++
++    + optionalString (targetPlatform.useLTO) ''
++      echo " -flto -fuse-linker-plugin" >> $out/nix-support/cc-cflags
++      echo " -flto -fuse-linker-plugin" >> $out/nix-support/cc-ldflags
++    ''
++
+     ##
+     ## Extra custom steps
+     ##

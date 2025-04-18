@@ -1,15 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imager: init at 4.4-01
-Date: Thu, 17 Apr 2025 02:16:55 +0000
-Message-ID: <367248.c2811558434@nixpkgs.nixlore.dev>
-In-Reply-To: <367248@nixpkgs.nixlore.dev>
-References: <367248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] gpu-screen-recorder{,-gtk}: add passthru.updateScript, update
+Date: Fri, 18 Apr 2025 01:12:41 +0000
+Message-ID: <367552.r2777199344@nixpkgs.nixlore.dev>
+In-Reply-To: <367552@nixpkgs.nixlore.dev>
+References: <367552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367248#issuecomment-2811558434
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367552#pullrequestreview-2777199344
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build gildas
+Approved.
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 367552`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- gpu-screen-recorder
+- gpu-screen-recorder-gtk
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

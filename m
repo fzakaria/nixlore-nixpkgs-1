@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option
-Date: Fri, 18 Apr 2025 18:39:37 +0000
-Message-ID: <398717.merged.1745001577@nixpkgs.nixlore.dev>
-In-Reply-To: <398717@nixpkgs.nixlore.dev>
-References: <398717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gdal: 3.10.2 -> 3.10.3
+Date: Fri, 18 Apr 2025 19:28:29 +0000
+Message-ID: <398947.merged.1745004509@nixpkgs.nixlore.dev>
+In-Reply-To: <398947@nixpkgs.nixlore.dev>
+References: <398947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398717
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398947
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70f338c6625956d8f90b6069db9fa01291711aa5.
+Merged into master as 381885553ef525b223cd443036fed74d19a802b7.

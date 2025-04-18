@@ -1,19 +1,19 @@
-From: "2hexed" <2hexed@users.noreply.github.com>
+From: "3pleX-dev" <3pleX-dev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nixos/chromium: simple option to install chromium system-wide
-Date: Fri, 18 Apr 2025 11:10:45 +0000
-Message-ID: <394028.c2815264207@nixpkgs.nixlore.dev>
-In-Reply-To: <394028@nixpkgs.nixlore.dev>
-References: <394028@nixpkgs.nixlore.dev>
+Subject: Re: Unreproducible Package: libsForQt5.qtwebengine.out
+Date: Fri, 18 Apr 2025 12:35:30 +0000
+Message-ID: <393832.c2815368407@nixpkgs.nixlore.dev>
+In-Reply-To: <393832@nixpkgs.nixlore.dev>
+References: <393832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394028#issuecomment-2815264207
-X-GitHub-Login: 2hexed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393832#issuecomment-2815368407
+X-GitHub-Login: 3pleX-dev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This isn't up for discussion. We aren't breaking existing functionality and people's config like this.
+> > Thanks for digging into this — that definitely rules out the "let’s just migrate to Qt 6" shortcut 😅
 > 
-> If you don't _want_ to understand home-manager and the issues I brought up then this won't progress. I don't have the time to work on this myself at the moment nor for endless discussions
+> Yeah - it would still be _good_ to update calamares to qt6, but it won't help much with reproduciblity (except not having to rebuild 2 versions of this beast of a library ;) )
 
-I myself have been having a hard time with life lately which is why I've been inactive with this PR, and what you're saying is completely understandable, Take your time off until you're ready to work again, in the meantime we all are here to help! Sending positive vibes to you :DD!
+Yeah! I had a quick look at the project to see the possibility of migrating but from what I see, it looks like is still pretty tightly coupled to Qt 5. Migrating to Qt 6 might not be straightforward — though it could be a fun challenge to experiment with at some point 😄

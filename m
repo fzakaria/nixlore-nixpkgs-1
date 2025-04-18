@@ -1,34 +1,19 @@
-From: "jokesper" <jokesper@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Implement Conditional imports
-Date: Fri, 18 Apr 2025 13:03:34 +0000
-Message-ID: <399527.c2815412627@nixpkgs.nixlore.dev>
-In-Reply-To: <399527@nixpkgs.nixlore.dev>
-References: <399527@nixpkgs.nixlore.dev>
+Subject: Re: yabridgectl: could not find yabridge-host.exe
+Date: Fri, 18 Apr 2025 13:06:28 +0000
+Message-ID: <399465.c2815416974@nixpkgs.nixlore.dev>
+In-Reply-To: <399465@nixpkgs.nixlore.dev>
+References: <399465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399527#issuecomment-2815412627
-X-GitHub-Login: jokesper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399465#issuecomment-2815416974
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The file is still loaded, leading to a false sense of laziness. Loading the file is only avoidable with fixpoint iteration but that seems unacceptable.
+Hi @mapperfr! It looks like the wayland variant of wine is having issues initializing the display. As far as I know, wayland isn't supported in yabridge.
 
-does it? `mkIf` is explicitly designed to push down into the definitions.
-I would say this includes modules.
+Since people kept running into problems with staging updates, I recently submitted a change to pin wine to a known working version: #396982. 
 
-`nixos/doc/manual/development/option-def.section.md`:
-
-> The special function `mkIf` causes the evaluation of the conditional to
-> be "pushed down" into the individual definitions, as if you had written:
-
-
-> `options` can have `config`-like effects due to option declaration merging. The conditional module is not entirely disabled.
-
-> What about `disabledModules`?
-
-My implementation would still keep everything except `config` and other `imports` unconditional.
-this includes `disabledModules` and `options`.
-
-Pushing into `disabledModules` would require interleaving evaluation and exclusion of modules.
-It is probably a better idea to error on such cases.
+I'd recommend that you remove the override on `yabridge` & `yabridgectl` and update the nixpkgs input (since It looks like your current version (42a1c966be226125b48c384171c44c651c236c22) doesn't include #396982).

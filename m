@@ -1,50 +1,54 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "Keenan Weaver" <keenanweaver@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] supermodel: 0-unstable-2024-11-07 -> 0-unstable-2025-04-17, fix libGL
-Date: Fri, 18 Apr 2025 21:20:51 +0000
-Message-ID: <399861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] supermodel: 0-unstable-2024-11-07 -> 0-unstable-2025-04-17, fix libGL
+Date: Fri, 18 Apr 2025 21:20:52 +0000
+Message-ID: <399861.patch.745c8b4cd3e2@nixpkgs.nixlore.dev>
+In-Reply-To: <399861@nixpkgs.nixlore.dev>
+References: <399861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399861/commits/745c8b4cd3e22cced785fe192b691b26e8fb988a
 X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Bumps to latest
-- Adds libGL back after change in https://github.com/NixOS/nixpkgs/pull/393386. Resolves https://github.com/NixOS/nixpkgs/issues/399792
-
-![Screenshot_20250418_161915](https://github.com/user-attachments/assets/8db858c3-e83d-43a6-b265-b65ef75c24c9)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adds libGL back after change in https://github.com/NixOS/nixpkgs/pull/393386
 ---
+ pkgs/by-name/su/supermodel/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399861
-base-commit: 3fce1195d189840d9b0cbf057dbaaf96c762b95e
+diff --git a/pkgs/by-name/su/supermodel/package.nix b/pkgs/by-name/su/supermodel/package.nix
+index 15702e89aad8..f78444742fe2 100644
+--- a/pkgs/by-name/su/supermodel/package.nix
++++ b/pkgs/by-name/su/supermodel/package.nix
+@@ -4,25 +4,27 @@
+   libGLU,
+   SDL2,
+   SDL2_net,
++  xorg,
+   stdenv,
+   zlib,
+ }:
+ 
+ stdenv.mkDerivation {
+   pname = "supermodel";
+-  version = "0-unstable-2024-11-07";
++  version = "0-unstable-2025-04-17";
+ 
+   src = fetchFromGitHub {
+     owner = "trzy";
+     repo = "supermodel";
+-    rev = "4e7356ab2c077aa3bc3d75fb6e164a1c943fe4c1";
+-    hash = "sha256-ajRbgs6oMFF+dYHPsKM7FU16vuZcSovaNk2thdsUWtk=";
++    rev = "2272893a0511c0b3b50f6dda64addb7014717dd3";
++    hash = "sha256-3FdLBGxmi4Xj7ao2nvjLleJSTXvKQrhUWvnQr8DK/RY=";
+   };
+ 
+   buildInputs = [
+     libGLU
+     SDL2
+     SDL2_net
++    xorg.libX11
+     zlib
+   ];
+ 

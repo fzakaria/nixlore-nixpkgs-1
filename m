@@ -1,15 +1,17 @@
-From: "qvalentin" <qvalentin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
-Date: Fri, 18 Apr 2025 15:25:47 +0000
-Message-ID: <394621.c2815641231@nixpkgs.nixlore.dev>
-In-Reply-To: <394621@nixpkgs.nixlore.dev>
-References: <394621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solana-agave: init at 2.1.21
+Date: Fri, 18 Apr 2025 16:29:21 +0000
+Message-ID: <394782.r2778957220@nixpkgs.nixlore.dev>
+In-Reply-To: <394782@nixpkgs.nixlore.dev>
+References: <394782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#issuecomment-2815641231
-X-GitHub-Login: qvalentin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394782#pullrequestreview-2778957220
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @Sigmanificient could you take another look? There are only some small things missing till we could merge this.
+Changes requested.
+
+Have you had a look at the contributing guide to learn how to properly format the PR title and the commit message?

@@ -1,32 +1,22 @@
-From: "aleksana" <me@aleksana.moe>
+From: "aduh95" <aduh95@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] coreutils: skip ls with acl test
-Date: Fri, 18 Apr 2025 13:46:41 +0000
-Message-ID: <399751.patch.f7e896cdd472@nixpkgs.nixlore.dev>
-In-Reply-To: <399751@nixpkgs.nixlore.dev>
-References: <399751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upgrade nodejs_18 dependents in prevision for upcoming EOL
+Date: Fri, 18 Apr 2025 13:47:52 +0000
+Message-ID: <399749.rc2050652855@nixpkgs.nixlore.dev>
+In-Reply-To: <399749.patch.dc8397c07bca@nixpkgs.nixlore.dev>
+References: <399749@nixpkgs.nixlore.dev> <399749.patch.dc8397c07bca@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399751/commits/f7e896cdd47210773fc2e3e8b8d638e50bb0a447
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399749#discussion_r2050652855
+X-GitHub-Login: aduh95
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/coreutils/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+> diff --git a/pkgs/by-name/pu/pulsar/update.mjs b/pkgs/by-name/pu/pulsar/update.mjs
+> @@ -1,6 +1,6 @@
+>  #!/usr/bin/env nix-shell
+>  /*
+> -#!nix-shell -i node -p nodejs_18
+> +#!nix-shell -i node -p nodejs
 
-diff --git a/pkgs/tools/misc/coreutils/default.nix b/pkgs/tools/misc/coreutils/default.nix
-index f87f92363eee..6028fd85e42b 100644
---- a/pkgs/tools/misc/coreutils/default.nix
-+++ b/pkgs/tools/misc/coreutils/default.nix
-@@ -97,6 +97,9 @@ stdenv.mkDerivation rec {
- 
-       # intermittent failures on builders, unknown reason
-       sed '2i echo Skipping du basic test && exit 77' -i ./tests/du/basic.sh
-+
-+      # fails when syscalls related to acl not being available, e.g. in sandboxed environment
-+      sed '2i echo Skipping ls -al with acl test && exit 77' -i ./tests/ls/acl.sh
-     ''
-     + (optionalString (stdenv.hostPlatform.libc == "musl") (
-       concatStringsSep "\n" [
+I decided to go straight to 22.x because there's nothing in this script that's not using very stable Node.js features, I suspect nodejs_18 was picked because it was the LTS at the time of https://github.com/NixOS/nixpkgs/commit/aa4cf231c4d1d062dd5e91d5d7807da4442c4f5f, so to lower maintenance burden when nodejs_20 gets retired, let's make it target latest LTS instead.

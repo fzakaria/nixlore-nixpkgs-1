@@ -1,17 +1,17 @@
-From: "Lykos153" <Lykos153@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.curl-cffi: 0.7.4 -> 0.10.0
-Date: Fri, 18 Apr 2025 13:36:59 +0000
-Message-ID: <395466.r2778598707@nixpkgs.nixlore.dev>
-In-Reply-To: <395466@nixpkgs.nixlore.dev>
-References: <395466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] loco: 0.14.0 -> 0.15.0
+Date: Fri, 18 Apr 2025 18:11:10 +0000
+Message-ID: <395249.c2815958016@nixpkgs.nixlore.dev>
+In-Reply-To: <395249@nixpkgs.nixlore.dev>
+References: <395249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395466#pullrequestreview-2778598707
-X-GitHub-Login: Lykos153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395249#issuecomment-2815958016
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: Lykos153 <Lykos153@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-ready-for-review/3032/5399

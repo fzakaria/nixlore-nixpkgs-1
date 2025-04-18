@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wipeout-rewrite: 0-unstable-2024-11-09 -> 0-unstable-2025-04-17
-Date: Fri, 18 Apr 2025 01:09:38 +0000
-Message-ID: <399628.patch.805ab2266496@nixpkgs.nixlore.dev>
-In-Reply-To: <399628@nixpkgs.nixlore.dev>
-References: <399628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 01:12:59 +0000
+Message-ID: <399627.rc2049809844@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2049798790@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2049798790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399628/commits/805ab2266496a19e8918b5f73dc69858857b01cb
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2049809844
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wi/wipeout-rewrite/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
+> @@ -0,0 +1,128 @@
+> [...]
+> +  meta.maintainers = with lib.maintainers; [ quadradical ];
+> +  options.services.livekit = {
+> +    enable = lib.mkEnableOption "Enable the livekit server";
+> +    package = lib.mkPackageOption pkgs "livekit" { };
+> +
+> +    keyFile = lib.mkOption {
+> +      type = lib.types.path;
+> +      description = "LiveKit key file, with syntax `LIVEKIT_KEYS=\"key: secret\"`;";
 
-diff --git a/pkgs/by-name/wi/wipeout-rewrite/package.nix b/pkgs/by-name/wi/wipeout-rewrite/package.nix
-index 17f70e0ac692..99d3fed378fc 100644
---- a/pkgs/by-name/wi/wipeout-rewrite/package.nix
-+++ b/pkgs/by-name/wi/wipeout-rewrite/package.nix
-@@ -25,13 +25,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "wipeout-rewrite";
--  version = "0-unstable-2024-11-09";
-+  version = "0-unstable-2025-04-17";
- 
-   src = fetchFromGitHub {
-     owner = "phoboslab";
-     repo = "wipeout-rewrite";
--    rev = "05e9c2d3a1272e631e256a76b89aca235b92e4a9";
--    hash = "sha256-rzwh4JZNea5Wu/BEWGWpfxyPjY0GLrUPynPTbUC9Mak=";
-+    rev = "c2b7f2cbac2bc6ce9d56876765a2351d1b1a3401";
-+    hash = "sha256-Z2AOXzpcBMSpM/zU4spIcoLBW59AHU1wQmOY9nT5mdc=";
-   };
- 
-   enableParallelBuilding = true;
+I'll expand upon this, but I'm not able to find good documentation. This is the only area where I can see it documented: https://docs.livekit.io/home/self-hosting/local/

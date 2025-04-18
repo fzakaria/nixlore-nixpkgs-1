@@ -1,17 +1,15 @@
-From: "vbrandl" <vbrandl@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psst: 0-unstable-2025-02-22 -> 0-unstable-2025-04-18
-Date: Fri, 18 Apr 2025 16:41:55 +0000
-Message-ID: <399777.r2778990130@nixpkgs.nixlore.dev>
-In-Reply-To: <399777@nixpkgs.nixlore.dev>
-References: <399777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] opensurge: init at 0.6.1.2, surgescript: init at 0.6.1
+Date: Fri, 18 Apr 2025 16:45:21 +0000
+Message-ID: <399784.c2815830031@nixpkgs.nixlore.dev>
+In-Reply-To: <399784@nixpkgs.nixlore.dev>
+References: <399784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399777#pullrequestreview-2778990130
-X-GitHub-Login: vbrandl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399784#issuecomment-2815830031
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: vbrandl <vbrandl@users.noreply.github.com>
+part of #380688

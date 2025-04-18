@@ -1,80 +1,24 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] charliecloud: 0.24 -> 0.38
-Date: Fri, 18 Apr 2025 02:12:41 +0000
-Message-ID: <399633.patch.ef0f60d4b915@nixpkgs.nixlore.dev>
-In-Reply-To: <399633@nixpkgs.nixlore.dev>
-References: <399633@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] centerim: drop
+Date: Fri, 18 Apr 2025 02:15:05 +0000
+Message-ID: <399608.rc2049908994@nixpkgs.nixlore.dev>
+In-Reply-To: <399608.patch.66abe18da1f6@nixpkgs.nixlore.dev>
+References: <399608@nixpkgs.nixlore.dev> <399608.patch.66abe18da1f6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399633/commits/ef0f60d4b915645860d98704cf6f5465bd60405d
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399608#discussion_r2049908994
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/hpc/charliecloud/compare/v0.24...v0.38
----
- pkgs/by-name/ch/charliecloud/package.nix | 20 ++++++++++++--------
- 1 file changed, 12 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -392,6 +392,7 @@ mapAliases {
+>    cargo-inspect = throw "'cargo-inspect' has been removed due to lack of upstream maintenance. Upstream recommends cargo-expand."; # Added 2025-01-26
+>    cargo-web = throw "'cargo-web' has been removed due to lack of upstream maintenance"; # Added 2025-01-26
+>    cawbird = throw "cawbird has been abandoned upstream and is broken anyways due to Twitter closing its API";
+> +  centerim = throw "centerim has been removed due to upstream disappearing";
 
-diff --git a/pkgs/by-name/ch/charliecloud/package.nix b/pkgs/by-name/ch/charliecloud/package.nix
-index dd831bd34ebd..f14227833d94 100644
---- a/pkgs/by-name/ch/charliecloud/package.nix
-+++ b/pkgs/by-name/ch/charliecloud/package.nix
-@@ -13,26 +13,30 @@
-   findutils,
-   sudo,
-   nixosTests,
-+  pkg-config,
-+  fuse3,
- }:
- 
--stdenv.mkDerivation rec {
--
--  version = "0.24";
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "charliecloud";
-+  version = "0.38";
- 
-   src = fetchFromGitHub {
-     owner = "hpc";
-     repo = "charliecloud";
--    rev = "v${version}";
--    sha256 = "sha256-kdaVlwE3vdCxsmJTOUwx8J+9UcBuXbKDwS2MHX2ZPPM=";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-Mr2Qa1PRTarJ0I8nkH/Xsq8QN3OxOfL8tpl1lL1WV0c=";
-   };
- 
-   nativeBuildInputs = [
-     autoreconfHook
-     makeWrapper
-+    pkg-config
-   ];
-+
-   buildInputs = [
-     docker
-+    fuse3
-     (python3.withPackages (ps: [
-       ps.lark
-       ps.requests
-@@ -48,11 +52,12 @@ stdenv.mkDerivation rec {
-     in
-     [
-       "--with-python=${pythonEnv}/bin/python3"
-+      "-disable-bundled-lark"
-     ];
- 
-   preConfigure = ''
-     patchShebangs test/
--    substituteInPlace configure.ac --replace "/usr/bin/env" "${coreutils}/bin/env"
-+    substituteInPlace configure.ac --replace-fail "/usr/bin/env" "${coreutils}/bin/env"
-   '';
- 
-   makeFlags = [
-@@ -94,5 +99,4 @@ stdenv.mkDerivation rec {
-     maintainers = [ lib.maintainers.bzizou ];
-     platforms = lib.platforms.linux;
-   };
--
--}
-+})
+```suggestion
+  centerim = throw "centerim has been removed due to upstream disappearing"; # Added 2025-04-17
+```

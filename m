@@ -1,26 +1,24 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2025-04-17 -> 2025-04-18
-Date: Fri, 18 Apr 2025 09:13:21 +0000
-Message-ID: <399685.c2815012330@nixpkgs.nixlore.dev>
-In-Reply-To: <399685@nixpkgs.nixlore.dev>
-References: <399685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: S3: Rename autocreate (a no-op) to verify_bucket_exists
+Date: Fri, 18 Apr 2025 09:19:16 +0000
+Message-ID: <399629.rc2050399795@nixpkgs.nixlore.dev>
+In-Reply-To: <399629.rc2050069480@nixpkgs.nixlore.dev>
+References: <399629@nixpkgs.nixlore.dev> <399629.rc2050069480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399685#issuecomment-2815012330
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399629#discussion_r2050399795
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/services/web-apps/nextcloud.nix b/nixos/modules/services/web-apps/nextcloud.nix
+> @@ -654,7 +658,7 @@ in
+>                The name of the S3 bucket.
+>              '';
+>            };
+> -          autocreate = mkOption {
+> +          verify_bucket_exists = mkOption {
+>              type = types.bool;
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399685`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- exploitdb
+I was thinking about that but wasn't totally convinced to do so as i'm not really sure wheter this actually is a sensible default. I've changed it now. Probably better to have the nextcloud default and forcing people to decide by not setting a default (as it stood) is probably also unnecessary.

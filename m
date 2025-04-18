@@ -1,15 +1,21 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] weblate: 5.10.4 -> 5.11
-Date: Fri, 18 Apr 2025 22:27:22 +0000
-Message-ID: <398994.merged.1745015242@nixpkgs.nixlore.dev>
-In-Reply-To: <398994@nixpkgs.nixlore.dev>
-References: <398994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: Remove use of apple_sdk framework stub paths
+Date: Fri, 18 Apr 2025 22:39:51 +0000
+Message-ID: <399040.rc2051208370@nixpkgs.nixlore.dev>
+In-Reply-To: <399040.rc2050773124@nixpkgs.nixlore.dev>
+References: <399040@nixpkgs.nixlore.dev> <399040.rc2050773124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398994
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040#discussion_r2051208370
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47bba9f90800bd61751b109bcb62a41256a382b2.
+> diff --git a/pkgs/development/libraries/bullet/default.nix b/pkgs/development/libraries/bullet/default.nix
+> @@ -51,10 +39,6 @@ stdenv.mkDerivation rec {
+>      ]
+>      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+>        "-DOPENGL_FOUND=true"
+
+There are some build issues (missing symbols etc.) for each of the rest of the declarations. I will remove the OPENGL_FOUND= one. 👍

@@ -1,49 +1,51 @@
-From: "Occhioverde" <Occhioverde@users.noreply.github.com>
+From: "Riccardo Sacchetto" <rsacchetto@nexxontech.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] immersed: add option to open firewall ports and libraries for hardware encoding support
-Date: Fri, 18 Apr 2025 15:09:53 +0000
-Message-ID: <399766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/immersed: add option to open firewall ports
+Date: Fri, 18 Apr 2025 15:09:54 +0000
+Message-ID: <399766.patch.aa2ccac11498@nixpkgs.nixlore.dev>
+In-Reply-To: <399766@nixpkgs.nixlore.dev>
+References: <399766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399766/commits/aa2ccac114986608f365207a587ed122dde5b4e0
 X-GitHub-Login: Occhioverde
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This Pull Request updates Immersed NixOS Module and Package to:
-- Add an option to open the firewall [ports used by the application](https://medium.com/immersedteam/linux-connection-troubleshooting-6e7cf0f35c74)
-- Include the libraries needed to support hardware encoding with Intel, Nvidia and AMD GPUs (`libva`, `intel-media-driver`, `intel-vaapi-driver`, `nvidia-vaapi-driver` and `mesa`)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/programs/immersed.nix | 15 +++++++++++++++
+ 1 file changed, 15 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399766
-base-commit: b02941673183e7bc3ca04d411aceaff61cd1688b
+diff --git a/nixos/modules/programs/immersed.nix b/nixos/modules/programs/immersed.nix
+index 0fb217b91d54..53c984c74c9f 100644
+--- a/nixos/modules/programs/immersed.nix
++++ b/nixos/modules/programs/immersed.nix
+@@ -26,6 +26,12 @@ in
+     programs.immersed = {
+       enable = lib.mkEnableOption "immersed";
+ 
++      openPorts = lib.mkOption {
++        type = lib.types.bool;
++        default = false;
++        description = "Whether to open firewall ports for Immersed";
++      };
++
+       package = lib.mkPackageOption pkgs "immersed" { };
+     };
+   };
+@@ -43,6 +49,15 @@ in
+     };
+ 
+     environment.systemPackages = [ cfg.package ];
++
++    # https://immersed.helpscoutdocs.com/article/23-connection-troubleshooting-linux
++    networking.firewall = lib.mkIf cfg.openPorts {
++      allowedTCPPorts = [ 21000 ];
++      allowedUDPPorts = [
++        21000
++        21010
++      ];
++    };
+   };
+ 
+   meta.maintainers = pkgs.immersed.meta.maintainers;

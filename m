@@ -1,45 +1,52 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] chunkfs: 0.7 -> 0.8
-Date: Fri, 18 Apr 2025 23:02:26 +0000
-Message-ID: <399880@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] chunkfs: 0.7 -> 0.8
+Date: Fri, 18 Apr 2025 23:02:27 +0000
+Message-ID: <399880.patch.14126b336b21@nixpkgs.nixlore.dev>
+In-Reply-To: <399880@nixpkgs.nixlore.dev>
+References: <399880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399880
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399880/commits/14126b336b217f7bd528a40910b894d950e3b7d0
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/chunkfs/package.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399880
-base-commit: 9af85d1d35fdc065c0f24f07bdc694980c35f6eb
+diff --git a/pkgs/by-name/ch/chunkfs/package.nix b/pkgs/by-name/ch/chunkfs/package.nix
+index 60efcdf47667..5b7dd92b1745 100644
+--- a/pkgs/by-name/ch/chunkfs/package.nix
++++ b/pkgs/by-name/ch/chunkfs/package.nix
+@@ -6,13 +6,13 @@
+   fuse,
+ }:
+ 
+-stdenv.mkDerivation rec {
+-  version = "0.7";
++stdenv.mkDerivation (finalAttrs: {
+   pname = "chunkfs";
++  version = "0.8";
+ 
+   src = fetchurl {
+-    url = "https://chunkfs.florz.de/chunkfs_${version}.tar.gz";
+-    sha256 = "4c168fc2b265a6ba34afc565707ea738f34375325763c0596f2cfa1c9b8d40f1";
++    url = "https://chunkfs.florz.de/chunkfs_${finalAttrs.version}.tar.xz";
++    hash = "sha256-HFv51ta2eNW9Qt9CUp2oTTlC8Lpwc1XKR/uYzMDfd88=";
+   };
+ 
+   buildInputs = [
+@@ -32,8 +32,8 @@ stdenv.mkDerivation rec {
+ 
+   meta = {
+     description = "FUSE filesystems for viewing chunksync-style directory trees as a block device and vice versa";
+-    homepage = "http://chunkfs.florz.de/";
++    homepage = "http://chunkfs.florz.de";
+     license = lib.licenses.gpl2Plus;
+-    platforms = with lib.platforms; linux;
++    platforms = lib.platforms.linux;
+   };
+-}
++})

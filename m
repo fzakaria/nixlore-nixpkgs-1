@@ -1,27 +1,32 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 22:47:39 +0000
-Message-ID: <399627.rc2051216142@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.rc2051155855@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.rc2051155855@nixpkgs.nixlore.dev>
+Date: Fri, 18 Apr 2025 22:48:48 +0000
+Message-ID: <399627.rc2051216725@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2051156499@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2051156499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051216142
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051216725
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
-> @@ -0,0 +1,135 @@
+> diff --git a/nixos/modules/services/matrix/lk-jwt-service.nix b/nixos/modules/services/matrix/lk-jwt-service.nix
+> @@ -0,0 +1,87 @@
 > [...]
-> +    package = lib.mkPackageOption pkgs "livekit" { };
+> +    };
 > +
 > +    keyFile = lib.mkOption {
 > +      type = lib.types.path;
 > +      description = ''
-> +        LiveKit key file, with syntax `APIkey: secret`.
-> +        The key and secret are used by other clients or services to connect to your Livekit instance.
+> +        Path to your LiveKit key file, with syntax `APIkey: secret`.
+> +        For more information, see <https://github.com/element-hq/lk-jwt-service#configuration>.
 > +      '';
 
-No, you choose both APIKey and secret, neither are set. It's just `<thing>: <thing at least 30 chars long>`
+Since lk-jwt-service will most likely be deployed next to livekit often, we could do something like
+
+```nix
+  default = config.services.livekit.keyFile;
+  defaultText = literalExpression "config.services.livekit.keyFile";
+```

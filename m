@@ -1,78 +1,53 @@
-From: "JeanCASPAR" <55629512+JeanCASPAR@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] vscode-extensions.tecosaur.latex-utilities: init at 0.4.14
-Date: Fri, 18 Apr 2025 20:28:58 +0000
-Message-ID: <399845.patch.4f5f74421fb6@nixpkgs.nixlore.dev>
-In-Reply-To: <399845@nixpkgs.nixlore.dev>
-References: <399845@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release 24.11] forgejo: 10.0.3 -> 11.0.0
+Date: Fri, 18 Apr 2025 20:30:53 +0000
+Message-ID: <399846@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399845/commits/4f5f74421fb6853f879200f5d6437efbac8dcdb0
-X-GitHub-Login: JeanCASPAR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399846
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Release: https://github.com/tecosaur/LaTeX-Utilities/releases/tag/v0.4.14
----
- .../editors/vscode/extensions/default.nix     |  2 +
- .../tecosaur.latex-utilities/default.nix      | 38 +++++++++++++++++++
- 2 files changed, 40 insertions(+)
- create mode 100644 pkgs/applications/editors/vscode/extensions/tecosaur.latex-utilities/default.nix
+Partial backport of #399322.
+Cherry-pick CI check is expected to fail.
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index b616f280edfd..bc105bc15090 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -4870,6 +4870,8 @@ let
-         };
-       };
- 
-+      tecosaur.latex-utilities = callPackage ./tecosaur.latex-utilities { };
-+
-       tekumara.typos-vscode = callPackage ./tekumara.typos-vscode { };
- 
-       theangryepicbanana.language-pascal = buildVscodeMarketplaceExtension {
-diff --git a/pkgs/applications/editors/vscode/extensions/tecosaur.latex-utilities/default.nix b/pkgs/applications/editors/vscode/extensions/tecosaur.latex-utilities/default.nix
-new file mode 100644
-index 000000000000..61a582529ba2
---- /dev/null
-+++ b/pkgs/applications/editors/vscode/extensions/tecosaur.latex-utilities/default.nix
-@@ -0,0 +1,38 @@
-+{
-+  lib,
-+  vscode-utils,
-+  jq,
-+  moreutils,
-+  texlivePackages,
-+}:
-+
-+vscode-utils.buildVscodeMarketplaceExtension (finalAttrs: {
-+  mktplcRef = {
-+    name = "latex-utilities";
-+    publisher = "tecosaur";
-+    version = "0.4.14";
-+    hash = "sha256-GsbHzFcN56UbcaqFN9s+6u/KjUBn8tmks2ihK0pg3Ds=";
-+  };
-+
-+  nativeBuildInputs = [
-+    jq
-+    moreutils
-+  ];
-+
-+  buildInputs = [ texlivePackages.texcount ];
-+
-+  postInstall = ''
-+    cd "$out/$installPrefix"
-+    echo -n ${finalAttrs.version} > VERSION
-+    jq '.contributes.configuration.properties."latex-utilities.countWord.path".default = "${texlivePackages.texcount}/bin/texcount"' package.json | sponge package.json
-+  '';
-+
-+  meta = {
-+    description = "Add-on to the Visual Studio Code extension LaTeX Workshop";
-+    downloadPage = "https://marketplace.visualstudio.com/items?itemName=tecosaur.latex-utilities";
-+    homepage = "https://github.com/tecosaur/LaTeX-Utilities";
-+    changelog = "https://marketplace.visualstudio.com/items/tecosaur.latex-utilities/changelog";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ jeancaspar ];
-+  };
-+})
+~~~bash
+# nix-build -A forgejo.tests -A forgejo-lts.tests --system x86_64-linux
+/nix/store/v2rs5jw3iscjimak2p1s22328xw8lckm-vm-test-run-forgejo-mysql
+/nix/store/8gzrhk4rbwh2s5k2kbss5v8f5wf7qgfm-vm-test-run-forgejo-postgres
+/nix/store/5p6yl2jvd1ywk8r1aq8x688yg7633hjx-vm-test-run-forgejo-sqlite3
+/nix/store/66jh63gvgnbr96gw6mnhzqwd8sn02v0x-vm-test-run-forgejo-mysql
+/nix/store/04fnffy9wn8a259vxlhw07b8ybgz7bs9-vm-test-run-forgejo-postgres
+/nix/store/c4sa8r9fgnp6a0gvrdwn99g6dy51szcf-vm-test-run-forgejo-sqlite3
+~~~
+
+Release-Notes: https://codeberg.org/forgejo/forgejo/milestone/9323
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399846
+base-commit: 9f72c698491f135c898b8c5978a35d1126017dcb

@@ -1,12 +1,12 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/40] vscode-extensions.matangover.mypy: 0.4.1 -> 0.4.2
-Date: Fri, 18 Apr 2025 15:28:33 +0000
-Message-ID: <399772.patch.f614e262fb3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/40] vscode-extensions.ms-azuretools.vscode-docker: 1.29.4 -> 1.29.5
+Date: Fri, 18 Apr 2025 15:28:34 +0000
+Message-ID: <399772.patch.5de906eaa67e@nixpkgs.nixlore.dev>
 In-Reply-To: <399772@nixpkgs.nixlore.dev>
 References: <399772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399772/commits/f614e262fb3cb671824b44eb3448cb39efad6c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399772/commits/5de906eaa67e792dc9d4ef758a8f94707afe50b7
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index d0a77db1428f..9642999df8d6 100644
+index 9642999df8d6..1808f980f527 100644
 --- a/pkgs/applications/editors/vscode/extensions/default.nix
 +++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -3139,8 +3139,8 @@ let
+@@ -3337,8 +3337,8 @@ let
          mktplcRef = {
-           publisher = "matangover";
-           name = "mypy";
--          version = "0.4.1";
--          hash = "sha256-hCgOclEnjhWTLMZPXJkoxgFN4pqZ1MKTzmRtjeHbLeU=";
-+          version = "0.4.2";
-+          hash = "sha256-T0H2JGr1WgSgXbf3aLvjKK0OOh9O+eg9YLs/ydblb9U=";
+           publisher = "ms-azuretools";
+           name = "vscode-docker";
+-          version = "1.29.4";
+-          hash = "sha256-j2ACz2Ww5hddoDLHGdxnuQIqerP5ogZ80/wS+Aa5Gdo=";
++          version = "1.29.5";
++          hash = "sha256-WQiVqC/+qJkEHpYTRbg5NbzQG1+jtifvjF/wbQJfQeY=";
          };
-         meta.license = lib.licenses.mit;
-       };
+         meta = {
+           description = "Docker Extension for Visual Studio Code";

@@ -1,47 +1,139 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "Arnout Engelen" <arnout@bzzt.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] calamares: update to qt6
-Date: Fri, 18 Apr 2025 08:01:40 +0000
-Message-ID: <399668@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] calamares: update to qt6
+Date: Fri, 18 Apr 2025 08:01:41 +0000
+Message-ID: <399668.patch.5167c0b8c041@nixpkgs.nixlore.dev>
+In-Reply-To: <399668@nixpkgs.nixlore.dev>
+References: <399668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399668
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399668/commits/5167c0b8c041235ced6c83f52d80e596a5209618
 X-GitHub-Login: raboof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-calamares is the only remaining dependency on qt5.qtwebengine in the graphical installer
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+calamares is the only remaining dependency on qt5.qtwebengine
+in the graphical installer
 ---
+ ...4-Adds-unfree-qml-to-packagechooserq.patch |  8 ++---
+ pkgs/tools/misc/calamares/default.nix         | 36 ++++++++-----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 3 files changed, 19 insertions(+), 27 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399668
-base-commit: 7bfbc77d8201ebed7f3962cec8e54c48f01bf2cf
+diff --git a/pkgs/tools/misc/calamares/0004-Adds-unfree-qml-to-packagechooserq.patch b/pkgs/tools/misc/calamares/0004-Adds-unfree-qml-to-packagechooserq.patch
+index 97961c265b10..9dd9d36d5014 100644
+--- a/pkgs/tools/misc/calamares/0004-Adds-unfree-qml-to-packagechooserq.patch
++++ b/pkgs/tools/misc/calamares/0004-Adds-unfree-qml-to-packagechooserq.patch
+@@ -4,17 +4,17 @@ Date: Thu, 1 Aug 2024 16:00:43 -0400
+ Subject: [PATCH] Adds unfree qml to packagechooserq
+ 
+ ---
+- .../packagechooserq/packagechooserq.qrc       |  1 +
++ .../packagechooserq/packagechooserq-qt6.qrc   |  1 +
+  .../packagechooserq@unfree.qml                | 75 +++++++++++++++++++
+  src/modules/packagechooserq/unfree.conf       | 11 +++
+  3 files changed, 87 insertions(+)
+  create mode 100644 src/modules/packagechooserq/packagechooserq@unfree.qml
+  create mode 100644 src/modules/packagechooserq/unfree.conf
+ 
+-diff --git a/src/modules/packagechooserq/packagechooserq.qrc b/src/modules/packagechooserq/packagechooserq.qrc
++diff --git a/src/modules/packagechooserq/packagechooserq-qt6.qrc b/src/modules/packagechooserq/packagechooserq-qt6.qrc
+ index 1b892dce1..ee80a934b 100644
+---- a/src/modules/packagechooserq/packagechooserq.qrc
+-+++ b/src/modules/packagechooserq/packagechooserq.qrc
++--- a/src/modules/packagechooserq/packagechooserq-qt6.qrc
+++++ b/src/modules/packagechooserq/packagechooserq-qt6.qrc
+ @@ -4,5 +4,6 @@
+          <file>images/libreoffice.jpg</file>
+          <file>images/no-selection.png</file>
+diff --git a/pkgs/tools/misc/calamares/default.nix b/pkgs/tools/misc/calamares/default.nix
+index ecab0d9c0fab..f9b4ccc59d00 100644
+--- a/pkgs/tools/misc/calamares/default.nix
++++ b/pkgs/tools/misc/calamares/default.nix
+@@ -4,33 +4,25 @@
+   boost,
+   cmake,
+   extra-cmake-modules,
+-  kparts,
+-  kpmcore,
+-  kirigami2,
+-  kservice,
++  kdePackages,
+   libatasmart,
+   libxcb,
+   yaml-cpp,
+   libpwquality,
+   parted,
+-  polkit-qt,
+   python3,
+-  qtbase,
+-  qtquickcontrols,
+-  qtsvg,
+-  qttools,
+-  qtwebengine,
++  qt6,
++  stdenv,
+   util-linux,
+   tzdata,
+   ckbcomp,
+   xkeyboard_config,
+-  mkDerivation,
+   nixos-extensions ? false,
+   # passthru.tests
+   calamares-nixos,
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation rec {
+   pname = "calamares";
+   version = "3.3.13";
+ 
+@@ -60,25 +52,25 @@ mkDerivation rec {
+   nativeBuildInputs = [
+     cmake
+     extra-cmake-modules
++    qt6.wrapQtAppsHook
+   ];
+   buildInputs = [
+     boost
+-    kparts.dev
+-    kpmcore.out
+-    kservice.dev
+-    kirigami2
++    kdePackages.kparts.dev
++    kdePackages.kpmcore.dev
++    kdePackages.kservice.dev
++    kdePackages.kirigami
+     libatasmart
+     libxcb
+     yaml-cpp
+     libpwquality
+     parted
+-    polkit-qt
++    kdePackages.polkit-qt-1
+     python3
+-    qtbase
+-    qtquickcontrols
+-    qtsvg
+-    qttools
+-    qtwebengine.dev
++    qt6.qtbase
++    qt6.qtsvg
++    qt6.qttools
++    qt6.qtwebengine.dev
+     util-linux
+   ];
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 9b4db4c33be0..6244f1d6d76b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -1992,7 +1992,7 @@ with pkgs;
+       '';
+     });
+ 
+-  calamares = libsForQt5.callPackage ../tools/misc/calamares {
++  calamares = callPackage ../tools/misc/calamares {
+     boost = boost.override {
+       enablePython = true;
+       python = python3;

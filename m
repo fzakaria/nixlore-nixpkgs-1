@@ -1,46 +1,55 @@
 From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] anytype-heart: 0.39.11 -> 0.40.19
-Date: Fri, 18 Apr 2025 11:03:49 +0000
-Message-ID: <399709.patch.e88e8830e00e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] anytype: 0.45.3 -> 0.46.4
+Date: Fri, 18 Apr 2025 11:03:50 +0000
+Message-ID: <399709.patch.07ee7aabd7e3@nixpkgs.nixlore.dev>
 In-Reply-To: <399709@nixpkgs.nixlore.dev>
 References: <399709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399709/commits/e88e8830e00eaac9bc7d4e2a80be01cd15d46ef3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399709/commits/07ee7aabd7e3d8616fa973e40d1941e5a79ca022
 X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/an/anytype-heart/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/an/anytype/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/an/anytype-heart/package.nix b/pkgs/by-name/an/anytype-heart/package.nix
-index 6b2f2472a473..787c9dc93826 100644
---- a/pkgs/by-name/an/anytype-heart/package.nix
-+++ b/pkgs/by-name/an/anytype-heart/package.nix
-@@ -11,12 +11,12 @@
+diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+index d6a5bea3143e..a923faacf42b 100644
+--- a/pkgs/by-name/an/anytype/package.nix
++++ b/pkgs/by-name/an/anytype/package.nix
+@@ -15,27 +15,27 @@
  
  let
-   pname = "anytype-heart";
--  version = "0.39.11";
-+  version = "0.40.19";
+   pname = "anytype";
+-  version = "0.45.3";
++  version = "0.46.4";
+ 
    src = fetchFromGitHub {
      owner = "anyproto";
-     repo = "anytype-heart";
+     repo = "anytype-ts";
      tag = "v${version}";
--    hash = "sha256-+H63bc4aJPERfclzKh4E3uYEEwNycLfe0BCPSlilqCc=";
-+    hash = "sha256-BUQZmZ7jKWdbBcWtx7rbbeEJbo5FncYHmp/5FVd0vdI=";
+-    hash = "sha256-fwfxmNca75xAAHKeT2nddz+XZexDomzHbw188LXxZqA=";
++    hash = "sha256-JA8DHOPRLPoc8/GXkHfktVy3sZ5BpSFmgn71Xt15iLE=";
    };
+   description = "P2P note-taking tool";
  
-   arch =
-@@ -34,7 +34,7 @@ in
- buildGoModule {
+   locales = fetchFromGitHub {
+     owner = "anyproto";
+     repo = "l10n-anytype-ts";
+-    rev = "687106c4e37297f86fab79f77ef83599b61ab65c";
+-    hash = "sha256-Y0irD0jzqYobnjtD2M1+hTDRUUYnuygUx9+tE1gUoTw=";
++    rev = "07eed415b0eec409dcdfedf848936d41f190c7ec";
++    hash = "sha256-PgDZkL/tg7/uZhLLenRjkb5NB1hQjUJflaAce2TlDRE=";
+   };
+ in
+ buildNpmPackage {
    inherit pname version src;
  
--  vendorHash = "sha256-fbZ1DiRcD9dnS8e7BMrKPYApqZmQbaH6DsSSO1knDmo=";
-+  vendorHash = "sha256-xsxgeoS1wIi0/LNGmZZyWKWzhkMJUnCEslXcIz+Dw8U=";
+-  npmDepsHash = "sha256-9BI+rXzTYonlMhcH8uiWyyF18JGv8GL1U9hZ9Z6X3As=";
++  npmDepsHash = "sha256-4pMYKmQ7+f8BKztLF4Jfe89tuh+DiQNnS3ulL0i6Gw0=";
  
-   subPackages = [ "cmd/grpcserver" ];
-   tags = [
+   env = {
+     ELECTRON_SKIP_BINARY_DOWNLOAD = "1";

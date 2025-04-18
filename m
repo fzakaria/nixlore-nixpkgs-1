@@ -1,19 +1,63 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "khaneliman" <khaneliman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flclash: 0.8.80 -> 0.8.82
-Date: Fri, 18 Apr 2025 14:20:43 +0000
-Message-ID: <397179.r2778701724@nixpkgs.nixlore.dev>
-In-Reply-To: <397179@nixpkgs.nixlore.dev>
-References: <397179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixd: 2.6.2 -> 2.6.3
+Date: Fri, 18 Apr 2025 14:22:32 +0000
+Message-ID: <397454.c2815545743@nixpkgs.nixlore.dev>
+In-Reply-To: <397454@nixpkgs.nixlore.dev>
+References: <397454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397179#pullrequestreview-2778701724
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397454#issuecomment-2815545743
+X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Briefly tested on x86_64-linux.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Command: `nixpkgs-review pr 397454`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nixd
+- nixf
+- nixf.dev
+- nixt
+- nixt.dev
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 5 packages built:
+
+- nixd
+- nixf
+- nixf.dev
+- nixt
+- nixt.dev
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- nixd
+- nixf
+- nixf.dev
+- nixt
+- nixt.dev
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 5 packages built:
+
+- nixd
+- nixf
+- nixf.dev
+- nixt
+- nixt.dev

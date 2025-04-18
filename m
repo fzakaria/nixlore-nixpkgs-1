@@ -1,17 +1,27 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "dvn0" <dvn0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sh4d0wup: init at 0.11.0
-Date: Thu, 17 Apr 2025 21:56:37 +0000
-Message-ID: <395433.r2777014823@nixpkgs.nixlore.dev>
-In-Reply-To: <395433@nixpkgs.nixlore.dev>
-References: <395433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vors: init at 3.1.0
+Date: Fri, 18 Apr 2025 03:46:52 +0000
+Message-ID: <395233.rc2049978324@nixpkgs.nixlore.dev>
+In-Reply-To: <395233.rc2029837085@nixpkgs.nixlore.dev>
+References: <395233@nixpkgs.nixlore.dev> <395233.rc2029837085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395433#pullrequestreview-2777014823
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395233#discussion_r2049978324
+X-GitHub-Login: dvn0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/vo/vors/package.nix b/pkgs/by-name/vo/vors/package.nix
+> @@ -0,0 +1,108 @@
+> [...]
+> +    runHook postBuild
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +    mkdir -p "$out"/bin
+> +    cp -f bin/* "$out"/bin
+> +    chmod 755 "$out"/bin/*
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+True. Was replicating what upstream does here.

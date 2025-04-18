@@ -1,31 +1,26 @@
-From: "Daniel Barter" <danielbarter@gmail.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: disable building documentation when perlSupport is false
-Date: Fri, 18 Apr 2025 19:06:24 +0000
-Message-ID: <399824.patch.0a7f2a2e11f5@nixpkgs.nixlore.dev>
-In-Reply-To: <399824@nixpkgs.nixlore.dev>
-References: <399824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] osu-lazer{,-bin}: 2025.321.0 -> 2025.418.1
+Date: Fri, 18 Apr 2025 19:06:35 +0000
+Message-ID: <399811.c2816039935@nixpkgs.nixlore.dev>
+In-Reply-To: <399811@nixpkgs.nixlore.dev>
+References: <399811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399824/commits/0a7f2a2e11f5cf799f11e9ec3d89e7bfa369674f
-X-GitHub-Login: danielbarter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399811#issuecomment-2816039935
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index 974d878f264b..c768bbcc4c04 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -37,7 +37,7 @@
-   nlsSupport ? true,
-   osxkeychainSupport ? stdenv.hostPlatform.isDarwin,
-   guiSupport ? false,
--  withManual ? true,
-+  withManual ? perlSupport,
-   pythonSupport ? true,
-   withpcre2 ? true,
-   sendEmailSupport ? perlSupport,
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399811`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- osu-lazer-bin

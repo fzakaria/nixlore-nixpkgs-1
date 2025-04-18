@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "Prince213" <Prince213@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.99.2 -> 1.99.3
-Date: Fri, 18 Apr 2025 10:10:30 +0000
-Message-ID: <399680.merged.1744971030@nixpkgs.nixlore.dev>
-In-Reply-To: <399680@nixpkgs.nixlore.dev>
-References: <399680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sops: 3.10.1 -> 3.10.2
+Date: Fri, 18 Apr 2025 10:10:37 +0000
+Message-ID: <399580.r2778254080@nixpkgs.nixlore.dev>
+In-Reply-To: <399580@nixpkgs.nixlore.dev>
+References: <399580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399680
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399580#pullrequestreview-2778254080
+X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d5c9f4887b9f03cb425047e46893d7c83e5e2d07.
+Approved.
+
+Tested encryption and decryption on x86_64-linux.
+
+Reviewed-by: Prince213 <Prince213@users.noreply.github.com>

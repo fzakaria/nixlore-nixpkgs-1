@@ -1,90 +1,45 @@
-From: =?utf-8?q?Federico_Dami=C3=A1n_Schonborn?= <federicoschonborn@disroot.org>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] opensurge: init at 0.6.1.2
-Date: Fri, 18 Apr 2025 16:17:38 +0000
-Message-ID: <399784.patch.ba28a10b1a5b@nixpkgs.nixlore.dev>
-In-Reply-To: <399784@nixpkgs.nixlore.dev>
-References: <399784@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] tts, python3Packages.encodec: replace torch{,audio}-bin with torch{,audio}
+Date: Fri, 18 Apr 2025 16:19:21 +0000
+Message-ID: <399785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399784/commits/ba28a10b1a5bf09ea2df70c1becb52627d66cc7c
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399785
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Federico Damián Schonborn <federicoschonborn@disroot.org>
----
- pkgs/by-name/op/opensurge/package.nix | 64 +++++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/op/opensurge/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/op/opensurge/package.nix b/pkgs/by-name/op/opensurge/package.nix
-new file mode 100644
-index 000000000000..566a189e706c
---- /dev/null
-+++ b/pkgs/by-name/op/opensurge/package.nix
-@@ -0,0 +1,64 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  ninja,
-+  allegro5,
-+  libglvnd,
-+  surgescript,
-+  physfs,
-+  xorg,
-+  versionCheckHook,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "opensurge";
-+  version = "0.6.1.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "alemart";
-+    repo = "opensurge";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-HvpKZ62mYy7XkZOnIn7QRA2rFVREFnKO1NO83aCR76k=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  buildInputs = [
-+    allegro5
-+    libglvnd
-+    physfs
-+    surgescript
-+    xorg.libX11
-+  ];
-+
-+  cmakeFlags = [
-+    "-DGAME_BINDIR=${placeholder "out"}/bin"
-+    "-DDESKTOP_ICON_PATH=${placeholder "out"}/share/pixmaps"
-+    "-DDESKTOP_METAINFO_PATH=${placeholder "out"}/share/metainfo"
-+    "-DDESKTOP_ENTRY_PATH=${placeholder "out"}/share/applications"
-+    "-DWANT_BUILD_DATE=OFF"
-+  ];
-+
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+  # Darwin fails with "Critical error: required built-in appearance SystemAppearance not found"
-+  doInstallCheck = !stdenv.hostPlatform.isDarwin;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    mainProgram = "opensurge";
-+    description = "Fun 2D retro platformer inspired by Sonic games and a game creation system";
-+    homepage = "https://opensurge2d.org/";
-+    downloadPage = "https://github.com/alemart/opensurge";
-+    changelog = "https://github.com/alemart/opensurge/blob/v${finalAttrs.version}/CHANGES.md";
-+    license = lib.licenses.gpl3Only;
-+    platforms = lib.platforms.all;
-+    maintainers = with lib.maintainers; [ federicoschonborn ];
-+  };
-+})
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399785
+base-commit: b4b9c47c101749edc19efa95f28276f2fecd2bda

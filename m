@@ -1,19 +1,17 @@
-From: "jokesper" <jokesper@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Implement Conditional imports
-Date: Fri, 18 Apr 2025 13:40:32 +0000
-Message-ID: <399527.c2815471927@nixpkgs.nixlore.dev>
-In-Reply-To: <399527@nixpkgs.nixlore.dev>
-References: <399527@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_18: drop due to upstream EOL
+Date: Fri, 18 Apr 2025 14:03:54 +0000
+Message-ID: <399426.c2815509619@nixpkgs.nixlore.dev>
+In-Reply-To: <399426@nixpkgs.nixlore.dev>
+References: <399426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399527#issuecomment-2815471927
-X-GitHub-Login: jokesper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399426#issuecomment-2815509619
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Pushing into disabledModules would require interleaving evaluation and exclusion of modules.
+> Not sure how to deal with the broken ones, if they can't be fixed before the release freeze, should we mark them as broken or give up on this PR?
 
-Or does it? We could take a `disabledModules = [mkIf a b]` make `b` into a conditional module with the condition `!a`.
-
-For full functionallity we would also require conditional options. Though I would need to do some investigation into what would be required
+Yes, in general if upstream is not being up-to-date with the latest Node versions it means we don't need to care either, so marking as broken is fine.

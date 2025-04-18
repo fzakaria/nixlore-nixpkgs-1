@@ -1,27 +1,20 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 20:49:29 +0000
-Message-ID: <399627.rc2051103722@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.rc2050941388@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.rc2050941388@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: supermodel
+Date: Fri, 18 Apr 2025 20:49:36 +0000
+Message-ID: <399792.c2816173674@nixpkgs.nixlore.dev>
+In-Reply-To: <399792@nixpkgs.nixlore.dev>
+References: <399792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051103722
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399792#issuecomment-2816173674
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
-> @@ -0,0 +1,130 @@
-> [...]
-> +        ProtectHome = true;
-> +        SystemCallArchitectures = "native";
-> +        SystemCallFilter = [
-> +          "@system-service"
-> +          "~@privileged"
-> +          "~@resources"
-> +        ];
-> +        ExecStart = "${lib.getExe cfg.package} --config ${format.generate "livekit.json" cfg.settings}";
-
-Fixed.
+Workaround for now. `libX11` needs to be added to the buildInputs:
+``` nix
+(supermodel.overrideAttrs (oldAttrs: {
+  buildInputs = oldAttrs.buildInputs ++ [ xorg.libX11 ];
+}))
+```

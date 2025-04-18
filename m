@@ -1,42 +1,49 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] servo: get libc++ headers on Darwin from stdenv.cc.libcxx
-Date: Fri, 18 Apr 2025 23:16:27 +0000
-Message-ID: <399882.patch.61cc68706137@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] solana-cli: get libc++ headers on Darwin from stdenv.cc.libcxx
+Date: Fri, 18 Apr 2025 23:16:28 +0000
+Message-ID: <399882.patch.1c83a06c53ed@nixpkgs.nixlore.dev>
 In-Reply-To: <399882@nixpkgs.nixlore.dev>
 References: <399882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399882/commits/61cc687061379e24633a6379569d6874c678b290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399882/commits/1c83a06c53edfa065b8b96d2b08cb068ba4418e1
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/se/servo/package.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/by-name/so/solana-cli/package.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/se/servo/package.nix b/pkgs/by-name/se/servo/package.nix
-index 0dba3011bc0a..ab204aae1f91 100644
---- a/pkgs/by-name/se/servo/package.nix
-+++ b/pkgs/by-name/se/servo/package.nix
-@@ -28,7 +28,6 @@
-   freetype,
-   gst_all_1,
-   harfbuzz,
+diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
+index c1faaafceb28..5535c8796580 100644
+--- a/pkgs/by-name/so/solana-cli/package.nix
++++ b/pkgs/by-name/so/solana-cli/package.nix
+@@ -6,7 +6,6 @@
+   darwin,
+   udev,
+   protobuf,
 -  libcxx,
-   libGL,
-   libunwind,
-   libxkbcommon,
-@@ -131,10 +130,9 @@ rustPlatform.buildRustPackage {
+   rocksdb_8_3,
+   installShellFiles,
+   pkg-config,
+@@ -99,7 +98,6 @@ rustPlatform.buildRustPackage rec {
      ]
+     ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ]
      ++ lib.optionals stdenv.hostPlatform.isDarwin [
-       apple-sdk_14
 -      libcxx
-     ];
+       IOKit
+       Security
+       AppKit
+@@ -133,8 +131,8 @@ rustPlatform.buildRustPackage rec {
  
--  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-I${lib.getDev libcxx}/include/c++/v1";
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-I${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
+   # Require this on darwin otherwise the compiler starts rambling about missing
+   # cmath functions
+-  CPPFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-isystem ${lib.getDev libcxx}/include/c++/v1";
+-  LDFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-L${lib.getLib libcxx}/lib";
++  CPPFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-isystem ${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
++  LDFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-L${lib.getLib stdenv.cc.libcxx}/lib";
  
-   # copy resources into `$out` to be used during runtime
-   # link runtime libraries
+   # If set, always finds OpenSSL in the system, even if the vendored feature is enabled.
+   OPENSSL_NO_VENDOR = 1;

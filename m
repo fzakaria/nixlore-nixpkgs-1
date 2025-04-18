@@ -1,27 +1,15 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] espanso: 2.2-unstable-2024-05-14 -> 2.2.3
-Date: Fri, 18 Apr 2025 13:28:30 +0000
-Message-ID: <399386.c2815452726@nixpkgs.nixlore.dev>
-In-Reply-To: <399386@nixpkgs.nixlore.dev>
-References: <399386@nixpkgs.nixlore.dev>
+Subject: Re: btop: missing themes
+Date: Fri, 18 Apr 2025 13:30:11 +0000
+Message-ID: <399246.c2815455531@nixpkgs.nixlore.dev>
+In-Reply-To: <399246@nixpkgs.nixlore.dev>
+References: <399246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399386#issuecomment-2815452726
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399246#issuecomment-2815455531
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399386`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 2 packages built:
-
-- espanso
-- espanso-wayland
+Perhaps you meant `${btop}/share/btop/themes`?

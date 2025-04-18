@@ -2,14 +2,14 @@ From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rclip: 1.11.0 -> 2.0.3
 Date: Fri, 18 Apr 2025 10:10:49 +0000
-Message-ID: <384677.c2815135675@nixpkgs.nixlore.dev>
+Message-ID: <384677.closed.1744971049@nixpkgs.nixlore.dev>
 In-Reply-To: <384677@nixpkgs.nixlore.dev>
 References: <384677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384677#issuecomment-2815135675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384677
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Superceded by #399314
+Closed without merging.

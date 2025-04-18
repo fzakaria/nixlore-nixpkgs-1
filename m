@@ -1,15 +1,17 @@
-From: "Julia-Roman" <Julia-Roman@users.noreply.github.com>
+From: "nadir-ishiguro" <nadir-ishiguro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: chatterino2
-Date: Fri, 18 Apr 2025 16:15:46 +0000
-Message-ID: <399779.c2815748523@nixpkgs.nixlore.dev>
-In-Reply-To: <399779@nixpkgs.nixlore.dev>
-References: <399779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jrnl: fix build
+Date: Fri, 18 Apr 2025 16:15:52 +0000
+Message-ID: <399763.r2778924797@nixpkgs.nixlore.dev>
+In-Reply-To: <399763@nixpkgs.nixlore.dev>
+References: <399763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399779#issuecomment-2815748523
-X-GitHub-Login: Julia-Roman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399763#pullrequestreview-2778924797
+X-GitHub-Login: nadir-ishiguro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This should be fixed by updating to chatterino 2.5.3 (#398690)
+Approved.
+
+Reviewed-by: nadir-ishiguro <nadir-ishiguro@users.noreply.github.com>

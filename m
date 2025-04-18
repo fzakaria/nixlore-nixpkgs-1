@@ -1,49 +1,39 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "qubitnano" <146656568+qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] sm64ex: 0-unstable-2024-07-04 -> 0-unstable-2024-12-17, add missing libGL
-Date: Fri, 18 Apr 2025 20:50:19 +0000
-Message-ID: <399852@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] sm64ex: 0-unstable-2024-07-04 -> 0-unstable-2024-12-17
+Date: Fri, 18 Apr 2025 20:50:20 +0000
+Message-ID: <399852.patch.88d358d74dbd@nixpkgs.nixlore.dev>
+In-Reply-To: <399852@nixpkgs.nixlore.dev>
+References: <399852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399852
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399852/commits/88d358d74dbd4ac0f62fcfeb06f64c4bfcfb6042
 X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes https://github.com/NixOS/nixpkgs/issues/399793
-- Update to latest commit
-- Add libGL back due to https://github.com/NixOS/nixpkgs/pull/393386
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sm/sm64ex/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399852
-base-commit: 5647936f9f1d602e50489954c85c67844070e86a
+diff --git a/pkgs/by-name/sm/sm64ex/package.nix b/pkgs/by-name/sm/sm64ex/package.nix
+index 7a2ea046d59a..2f9ab588451f 100644
+--- a/pkgs/by-name/sm/sm64ex/package.nix
++++ b/pkgs/by-name/sm/sm64ex/package.nix
+@@ -18,13 +18,13 @@ in
+ stdenv.mkDerivation (finalAttrs: {
+ 
+   pname = "sm64ex";
+-  version = "0-unstable-2024-07-04";
++  version = "0-unstable-2024-12-17";
+ 
+   src = fetchFromGitHub {
+     owner = "sm64pc";
+     repo = "sm64ex";
+-    rev = "20bb444562aa1dba79cf6adcb5da632ba580eec3";
+-    hash = "sha256-nw+F0upTetLqib5r5QxmcOauSJccpTydV3soXz9CHLQ=";
++    rev = "d7ca2c04364a6dd0dac58b47151e04e26887e6f0";
++    hash = "sha256-n3ecY97UB/fdTZpy78CB4DxyHyjK+L6AAuNpvnmVoss=";
+   };
+ 
+   patches = lib.optionals _60fps [

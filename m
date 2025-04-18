@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lxd-ui: 0.16 -> 0.18
-Date: Fri, 18 Apr 2025 18:50:28 +0000
-Message-ID: <399821.patch.fbdfbc653c4b@nixpkgs.nixlore.dev>
-In-Reply-To: <399821@nixpkgs.nixlore.dev>
-References: <399821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sops: 3.10.1 -> 3.10.2
+Date: Fri, 18 Apr 2025 18:51:11 +0000
+Message-ID: <399580.merged.1745002271@nixpkgs.nixlore.dev>
+In-Reply-To: <399580@nixpkgs.nixlore.dev>
+References: <399580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399821/commits/fbdfbc653c4b4951b20c82c8be5c58261666be10
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399580
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/lx/lxd-ui/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/by-name/lx/lxd-ui/package.nix b/pkgs/by-name/lx/lxd-ui/package.nix
-index d7ef2ec7c328..563dae5bb3b5 100644
---- a/pkgs/by-name/lx/lxd-ui/package.nix
-+++ b/pkgs/by-name/lx/lxd-ui/package.nix
-@@ -12,18 +12,18 @@
- 
- stdenv.mkDerivation rec {
-   pname = "lxd-ui";
--  version = "0.16";
-+  version = "0.18";
- 
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = "lxd-ui";
-     tag = version;
--    hash = "sha256-JVozXgAu0rTjO9aNzKMzzoGYL09lRzNI5qcjDfRaMnE=";
-+    hash = "sha256-jlMymRR9bQ7xjXNXnebsq+5l0xox53w6e32NRYztXlM=";
-   };
- 
-   offlineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-Z/C0QgqxBWob6KIWuU8PACkTKuAhTrJzod9WNXTO8Zs=";
-+    hash = "sha256-2xC4YjLdzfqRuLrZmO/4GBlTutwMTuti4VSxIPi5BEQ=";
-   };
- 
-   nativeBuildInputs = [
+Merged into master as 3fac68244216e3dd344a1d62098a8cf7081a9b34.

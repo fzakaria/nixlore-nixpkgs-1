@@ -1,24 +1,26 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sops: 3.10.1 -> 3.10.2
-Date: Fri, 18 Apr 2025 18:51:43 +0000
-Message-ID: <399580.c2816020568@nixpkgs.nixlore.dev>
-In-Reply-To: <399580@nixpkgs.nixlore.dev>
-References: <399580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdown-code-runner: 0-unstable-2025-04-13 -> 0-unstable-2025-04-18
+Date: Fri, 18 Apr 2025 18:54:06 +0000
+Message-ID: <399770.c2816023463@nixpkgs.nixlore.dev>
+In-Reply-To: <399770@nixpkgs.nixlore.dev>
+References: <399770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399580#issuecomment-2816020568
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399770#issuecomment-2816023463
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+## `nixpkgs-review` result
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-399580-to-release-24.11 origin/release-24.11
-cd .worktree/backport-399580-to-release-24.11
-git switch --create backport-399580-to-release-24.11
-git cherry-pick -x e54791e9186528274edc5264c8d8cfe580d0ea68
-```
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399770`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- markdown-code-runner

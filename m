@@ -1,27 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Fri, 18 Apr 2025 22:02:10 +0000
-Message-ID: <399627.rc2051170338@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.rc2051157901@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.rc2051157901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.wagtail[-modeladmin]: fix
+Date: Fri, 18 Apr 2025 22:02:17 +0000
+Message-ID: <399723.merged.1745013737@nixpkgs.nixlore.dev>
+In-Reply-To: <399723@nixpkgs.nixlore.dev>
+References: <399723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051170338
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399723
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +            };
-> +
-> +            use_external_ip = lib.mkOption {
-> +              type = lib.types.bool;
-> +              default = false;
-> +              description = ''
-> +                When set to true, attempts to discover the host's public IP via STUN.
-> +                This is useful for cloud environments such as AWS & Google where hosts have an internal IP that maps to an external one
-
-Fixed.
+Merged into master as e07696946afbbb410eacfee7701647d5c1ab0362.

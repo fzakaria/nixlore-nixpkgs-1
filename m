@@ -1,60 +1,39 @@
-From: "Moraxyc" <i@qaq.li>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] bark-server: migrate to finalAttrs
-Date: Fri, 18 Apr 2025 19:24:08 +0000
-Message-ID: <399828.patch.c81db5475dd7@nixpkgs.nixlore.dev>
-In-Reply-To: <399828@nixpkgs.nixlore.dev>
-References: <399828@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/10] osu-lazer: 2025.420.0 -> 2025.424.0
+Date: Fri, 18 Apr 2025 19:24:09 +0000
+Message-ID: <399827.patch.416da07bfeba@nixpkgs.nixlore.dev>
+In-Reply-To: <399827@nixpkgs.nixlore.dev>
+References: <399827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399828/commits/c81db5475dd71278e99d9cf4a587b1e6d1c64ff3
-X-GitHub-Login: Moraxyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399827/commits/416da07bfeba4445c3d29a227c638c5fbc19516d
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 77feea38546f531f412ad0d6c8dc34fcf139fab1)
 ---
- pkgs/by-name/ba/bark-server/package.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/by-name/os/osu-lazer/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ba/bark-server/package.nix b/pkgs/by-name/ba/bark-server/package.nix
-index 8022dc1851fb..f0ce135c70eb 100644
---- a/pkgs/by-name/ba/bark-server/package.nix
-+++ b/pkgs/by-name/ba/bark-server/package.nix
-@@ -5,14 +5,14 @@
-   versionCheckHook,
- }:
+diff --git a/pkgs/by-name/os/osu-lazer/package.nix b/pkgs/by-name/os/osu-lazer/package.nix
+index e4ca7f559171..f24e49e6ca3e 100644
+--- a/pkgs/by-name/os/osu-lazer/package.nix
++++ b/pkgs/by-name/os/osu-lazer/package.nix
+@@ -22,13 +22,13 @@
  
--buildGoModule rec {
-+buildGoModule (finalAttrs: {
-   pname = "bark-server";
-   version = "2.2.0";
+ buildDotnetModule rec {
+   pname = "osu-lazer";
+-  version = "2025.420.0";
++  version = "2025.424.0";
  
    src = fetchFromGitHub {
-     owner = "Finb";
-     repo = "bark-server";
--    tag = "v${version}";
-+    tag = "v${finalAttrs.version}";
-     hash = "sha256-c3kMGD4JuLAP/Ms2dJBAl85urvranGGIicTmx4gIhNM=";
-     # populate values that require us to use git. By doing this in postFetch we
-     # can delete .git afterwards and maintain better reproducibility of the src.
-@@ -31,7 +31,7 @@ buildGoModule rec {
-   ldflags = [
-     "-s"
-     "-w"
--    "-X main.version=${version}"
-+    "-X main.version=${finalAttrs.version}"
-   ];
- 
-   preBuild = ''
-@@ -53,9 +53,9 @@ buildGoModule rec {
-   meta = {
-     description = "Backend of Bark, an iOS App which allows you to push customed notifications to your iPhone";
-     homepage = "https://github.com/Finb/bark-server";
--    changelog = "https://github.com/Finb/bark-server/releases/tag/v${version}";
-+    changelog = "https://github.com/Finb/bark-server/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ moraxyc ];
-     mainProgram = "bark-server";
+     owner = "ppy";
+     repo = "osu";
+     tag = version;
+-    hash = "sha256-yDWU4mQYR6a9eKTEEsxZ2UASvMuQzWi+HZbDmanhalA=";
++    hash = "sha256-+r7YeaNrUkoYoMzGqhqT+bqdO1UohvJRlAcAskF7vn4=";
    };
--}
-+})
+ 
+   projectFile = "osu.Desktop/osu.Desktop.csproj";

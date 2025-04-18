@@ -1,15 +1,27 @@
-From: "dinckelman" <dinckelman@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: openloco
-Date: Fri, 18 Apr 2025 18:14:06 +0000
-Message-ID: <399794.c2815962493@nixpkgs.nixlore.dev>
-In-Reply-To: <399794@nixpkgs.nixlore.dev>
-References: <399794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Fri, 18 Apr 2025 18:15:19 +0000
+Message-ID: <399627.rc2050959006@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.patch.d237673ba4c2@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.patch.d237673ba4c2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399794#issuecomment-2815962493
-X-GitHub-Login: dinckelman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2050959006
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Experiencing the same exact build error, but with mupen64plus. Underlying SDL2 needs a patch, it seems
+> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
+> @@ -0,0 +1,130 @@
+> [...]
+> +        The key and secret are used by other clients or services to connect to your Livekit instance.
+> +      '';
+> +    };
+> +
+> +    openFirewall = lib.mkOption {
+> +      type = lib.types.bool;
+> +      default = false;
+> +      description = "Opens ports 50000 to 51000 on the firewall.";
+
+These should refer to the range options in the configuration instead.

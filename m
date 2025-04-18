@@ -1,62 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wordpress: 6.7.2 -> 6.8
-Date: Fri, 18 Apr 2025 12:16:23 +0000
-Message-ID: <399726.patch.33730e48b8dc@nixpkgs.nixlore.dev>
-In-Reply-To: <399726@nixpkgs.nixlore.dev>
-References: <399726@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-search-tv: update description
+Date: Fri, 18 Apr 2025 12:18:45 +0000
+Message-ID: <399725.r2778428907@nixpkgs.nixlore.dev>
+In-Reply-To: <399725@nixpkgs.nixlore.dev>
+References: <399725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399726/commits/33730e48b8dc9466da323fac7c1d968446fcf134
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399725#pullrequestreview-2778428907
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/wordpress.nix                   | 1 +
- pkgs/servers/web-apps/wordpress/default.nix | 6 +++++-
- pkgs/top-level/all-packages.nix             | 1 +
- 3 files changed, 7 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/nixos/tests/wordpress.nix b/nixos/tests/wordpress.nix
-index d639b3d6dfa2..0d789a4ac425 100644
---- a/nixos/tests/wordpress.nix
-+++ b/nixos/tests/wordpress.nix
-@@ -89,6 +89,7 @@ rec {
-       { }
-       [
-         "6_7"
-+        "6_8"
-       ];
- 
-   testScript = ''
-diff --git a/pkgs/servers/web-apps/wordpress/default.nix b/pkgs/servers/web-apps/wordpress/default.nix
-index cb8cce6a97a7..0b275d67b683 100644
---- a/pkgs/servers/web-apps/wordpress/default.nix
-+++ b/pkgs/servers/web-apps/wordpress/default.nix
-@@ -1,8 +1,12 @@
- { callPackage }:
- builtins.mapAttrs (_: callPackage ./generic.nix) rec {
--  wordpress = wordpress_6_7;
-+  wordpress = wordpress_6_8;
-   wordpress_6_7 = {
-     version = "6.7.2";
-     hash = "sha256-z9nIPPqd2gNRiY6ptz9YmVyBeZSlQkvhh3f4PohqPPY=";
-   };
-+  wordpress_6_8 = {
-+    version = "6.8";
-+    hash = "sha256-99vtxCPds/Lz6Y6RQPFyC/1tSo9Ic8hdouYvageN4Qo=";
-+  };
- }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 2c61658d858f..44ec2590ad42 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18997,6 +18997,7 @@ with pkgs;
-   inherit (callPackage ../servers/web-apps/wordpress { })
-     wordpress
-     wordpress_6_7
-+    wordpress_6_8
-     ;
- 
-   wordpressPackages = recurseIntoAttrs (
+Reviewed-by: drupol <drupol@users.noreply.github.com>

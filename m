@@ -1,35 +1,49 @@
-From: "Gavin Zhao" <git@gzgz.dev>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zluda: provide fallback CMAKE_BUILD_TYPE
-Date: Fri, 18 Apr 2025 04:19:30 +0000
-Message-ID: <399644.patch.409d7cdfa9e8@nixpkgs.nixlore.dev>
-In-Reply-To: <399644@nixpkgs.nixlore.dev>
-References: <399644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cliscord: modernize, migrate to by-name
+Date: Fri, 18 Apr 2025 04:26:30 +0000
+Message-ID: <399643.c2814509029@nixpkgs.nixlore.dev>
+In-Reply-To: <399643@nixpkgs.nixlore.dev>
+References: <399643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399644/commits/409d7cdfa9e855bc24868e69c4dde06447f7ebcd
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399643#issuecomment-2814509029
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Gavin Zhao <git@gzgz.dev>
----
- pkgs/by-name/zl/zluda/package.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/zl/zluda/package.nix b/pkgs/by-name/zl/zluda/package.nix
-index c13e0440e4f9..7ffb292133af 100644
---- a/pkgs/by-name/zl/zluda/package.nix
-+++ b/pkgs/by-name/zl/zluda/package.nix
-@@ -55,6 +55,11 @@ rustPlatform.buildRustPackage rec {
- 
-   # xtask doesn't support passing --target, but nix hooks expect the folder structure from when it's set
-   env.CARGO_BUILD_TARGET = stdenv.hostPlatform.rust.cargoShortTarget;
-+  # Future packagers:
-+  # This is a fix for https://github.com/NixOS/nixpkgs/issues/390469. Ideally
-+  # ZLUDA should configure this automatically. Therefore, on every new update,
-+  # please try removing this line and see if ZLUDA builds.
-+  env.CMAKE_BUILD_TYPE = "Release";
- 
-   preConfigure = ''
-     # disable test written for windows only: https://github.com/vosen/ZLUDA/blob/774f4bcb37c39f876caf80ae0d39420fa4bc1c8b/zluda_inject/tests/inject.rs#L55
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 399643`
+
+Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14529532397
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cliscord
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- cliscord
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cliscord
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- cliscord

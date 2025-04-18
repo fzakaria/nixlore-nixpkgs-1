@@ -1,29 +1,23 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cook-cli: init module
-Date: Fri, 18 Apr 2025 10:27:35 +0000
-Message-ID: <399226.rc2050462171@nixpkgs.nixlore.dev>
-In-Reply-To: <399226.patch.7fbf79c4aca9@nixpkgs.nixlore.dev>
-References: <399226@nixpkgs.nixlore.dev> <399226.patch.7fbf79c4aca9@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodejs_18: drop due to upstream EOL
+Date: Fri, 18 Apr 2025 10:47:34 +0000
+Message-ID: <399426.rc2050479722@nixpkgs.nixlore.dev>
+In-Reply-To: <399426@nixpkgs.nixlore.dev>
+References: <399426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399226#discussion_r2050462171
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399426#discussion_r2050479722
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/cook-cli.nix b/nixos/modules/services/web-apps/cook-cli.nix
-> @@ -0,0 +1,113 @@
-> [...]
-> +        type = lib.types.port;
-> +        default = 9080;
-> +        description = ''
-> +          Which port cook-cli server will use.
-> +        '';
-> +      };
-> +
-> +      base-path = lib.mkOption {
+> diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+> @@ -1253,8 +1253,6 @@ mapAliases {
+>  
+>    nixosTest = testers.nixosTest; # Added 2022-05-05
+>    nmap-unfree = throw "'nmap-unfree' has been renamed to/replaced by 'nmap'"; # Converted to throw 2024-10-17
+> -  nodejs-18_x = nodejs_18; # Added 2022-11-06
+> -  nodejs-slim-18_x = nodejs-slim_18; # Added 2022-11-06
 
-```suggestion
-      basePath = lib.mkOption {
-```
+Keep those 2 alias, please add a `throw` for `nodejs_18`, `nodejs-slim_18` and `corepack_18`.

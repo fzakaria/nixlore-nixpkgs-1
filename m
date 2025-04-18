@@ -1,16 +1,48 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libxml2: 2.13.6 -> 2.13.8
+Subject: [PATCH 1/1] libxml2: 2.13.6 -> 2.13.8
 Date: Fri, 18 Apr 2025 20:07:55 +0000
-Message-ID: <399595.c2816118875@nixpkgs.nixlore.dev>
-In-Reply-To: <399595@nixpkgs.nixlore.dev>
-References: <399595@nixpkgs.nixlore.dev>
+Message-ID: <399841.patch.974416c22e8a@nixpkgs.nixlore.dev>
+In-Reply-To: <399841@nixpkgs.nixlore.dev>
+References: <399841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399595#issuecomment-2816118875
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399841/commits/974416c22e8af1ac646e88bbd098202a3043d034
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `staging-24.11`:
-- #399841
+Fixes CVE-2025-32415 [1] and CVE-2025-32414 [2]
+
+Release notes: https://gitlab.gnome.org/GNOME/libxml2/-/releases/v2.13.8
+
+[1] https://gitlab.gnome.org/GNOME/libxml2/-/issues/890
+[2] https://gitlab.gnome.org/GNOME/libxml2/-/issues/889
+
+(cherry picked from commit 038d842673811aee12b57893d168c32121235c5b)
+---
+ pkgs/development/libraries/libxml2/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/libxml2/default.nix b/pkgs/development/libraries/libxml2/default.nix
+index 021d30a84346..b1a5772ea9b0 100644
+--- a/pkgs/development/libraries/libxml2/default.nix
++++ b/pkgs/development/libraries/libxml2/default.nix
+@@ -31,7 +31,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libxml2";
+-  version = "2.13.6";
++  version = "2.13.8";
+ 
+   outputs =
+     [
+@@ -46,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   src = fetchurl {
+     url = "mirror://gnome/sources/libxml2/${lib.versions.majorMinor finalAttrs.version}/libxml2-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-9FNIAwdSSWj3oE7GXmTyqDqCWXO80mCi52kb6CrnDJY=";
++    hash = "sha256-J3KUyzMRmrcbK8gfL0Rem8lDW4k60VuyzSsOhZoO6Eo=";
+   };
+ 
+   strictDeps = true;

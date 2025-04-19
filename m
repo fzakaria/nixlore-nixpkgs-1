@@ -1,15 +1,15 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] re-isearch: unstable-2022-03-24 -> 2.20220925.4.0a-unstable-2025-03-16
-Date: Fri, 18 Apr 2025 22:37:43 +0000
-Message-ID: <393952.merged.1745015863@nixpkgs.nixlore.dev>
-In-Reply-To: <393952@nixpkgs.nixlore.dev>
-References: <393952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blender: move openUsdSupport from let-in to attrs
+Date: Sat, 19 Apr 2025 14:22:38 +0000
+Message-ID: <394035.merged.1745072558@nixpkgs.nixlore.dev>
+In-Reply-To: <394035@nixpkgs.nixlore.dev>
+References: <394035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393952
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394035
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1379c3144f6203990f68f73e57542ea00156fd95.
+Merged into master as c3bac0228e7ff521ce3f66369415f8304c67fdbc.

@@ -1,15 +1,15 @@
-From: "toastal" <toastal@users.noreply.github.com>
+From: "tomjnixon" <tomjnixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/ejabberd: Unable to load plugin: xep_0363
-Date: Sat, 19 Apr 2025 16:37:56 +0000
-Message-ID: <400109.c2816775997@nixpkgs.nixlore.dev>
-In-Reply-To: <400109@nixpkgs.nixlore.dev>
-References: <400109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencamlib: init at 2023.01.11, and use in freecad
+Date: Sat, 19 Apr 2025 16:45:24 +0000
+Message-ID: <400063.c2816778292@nixpkgs.nixlore.dev>
+In-Reply-To: <400063@nixpkgs.nixlore.dev>
+References: <400063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400109#issuecomment-2816775997
-X-GitHub-Login: toastal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400063#issuecomment-2816778292
+X-GitHub-Login: tomjnixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Client’s `slixmpp` maintainer ping: @fabaff
+sorted, it just took a while to build and test. sorry about the noise.

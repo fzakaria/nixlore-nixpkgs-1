@@ -1,15 +1,15 @@
-From: "JimJ92120" <JimJ92120@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Keyboard not working when prompted for LUKS password
-Date: Sat, 12 Apr 2025 11:32:01 +0000
-Message-ID: <297538.c2798795303@nixpkgs.nixlore.dev>
-In-Reply-To: <297538@nixpkgs.nixlore.dev>
-References: <297538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] scaphandre: 0.5.0 -> 1.0.0
+Date: Sat, 19 Apr 2025 20:43:17 +0000
+Message-ID: <297444.c2816859971@nixpkgs.nixlore.dev>
+In-Reply-To: <297444@nixpkgs.nixlore.dev>
+References: <297444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297538#issuecomment-2798795303
-X-GitHub-Login: JimJ92120
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297444#issuecomment-2816859971
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be related to that issue? https://discourse.nixos.org/t/can-nixos-set-keyboard-for-grub-luks-password/29623/9?u=jimj92120
+Done in #384467.

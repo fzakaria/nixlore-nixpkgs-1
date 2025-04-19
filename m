@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] peertube: 6.3.3 -> 7.0.1
-Date: Thu, 10 Apr 2025 08:33:45 +0000
-Message-ID: <377362.merged.1744274025@nixpkgs.nixlore.dev>
-In-Reply-To: <377362@nixpkgs.nixlore.dev>
-References: <377362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.bincopy: 20.0.0 -> 20.1.0
+Date: Sat, 19 Apr 2025 22:02:09 +0000
+Message-ID: <377528.c2816882653@nixpkgs.nixlore.dev>
+In-Reply-To: <377528@nixpkgs.nixlore.dev>
+References: <377528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377362
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377528#issuecomment-2816882653
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 85926420045caec63de6e6d5f95a3e0cf82844ea.
+Done in https://github.com/NixOS/nixpkgs/commit/01317f9c6906c53cb6ec2ef5bb6bf74325ef1898.

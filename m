@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imapdedup: 1.1 -> 1.2
-Date: Sat, 19 Apr 2025 00:55:45 +0000
-Message-ID: <392609.merged.1745024145@nixpkgs.nixlore.dev>
-In-Reply-To: <392609@nixpkgs.nixlore.dev>
-References: <392609@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: linuxPackages_testing.broadcom-sta
+Date: Sat, 19 Apr 2025 06:44:01 +0000
+Message-ID: <392949.c2816573679@nixpkgs.nixlore.dev>
+In-Reply-To: <392949@nixpkgs.nixlore.dev>
+References: <392949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392609
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392949#issuecomment-2816573679
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b103834ae6bedad741a66361bf3ea7d8f743aa81.
+Unfortunately it's broken again in 6.15 due to `typedefs.h`.

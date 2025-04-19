@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: patool: Missing shell completion
-Date: Wed, 26 Mar 2025 12:44:07 +0000
-Message-ID: <334457.closed.1742993047@nixpkgs.nixlore.dev>
-In-Reply-To: <334457@nixpkgs.nixlore.dev>
-References: <334457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] calibre-web: 0.6.22 -> 0.6.23
+Date: Sat, 19 Apr 2025 20:46:05 +0000
+Message-ID: <334204.c2816860721@nixpkgs.nixlore.dev>
+In-Reply-To: <334204@nixpkgs.nixlore.dev>
+References: <334204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334457
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334204#issuecomment-2816860721
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in #356882.

@@ -1,47 +1,67 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python313Packages.tlslite-ng: 0.8.0b1-unstable-2024-06-24 -> 0.8.2
-Date: Sat, 19 Apr 2025 10:48:26 +0000
-Message-ID: <400043@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python313Packages.tlslite-ng: 0.8.0b1-unstable-2024-06-24 -> 0.8.2
+Date: Sat, 19 Apr 2025 10:48:27 +0000
+Message-ID: <400043.patch.9ea2c46d73ae@nixpkgs.nixlore.dev>
+In-Reply-To: <400043@nixpkgs.nixlore.dev>
+References: <400043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400043
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400043/commits/9ea2c46d73ae6c27718f3d6d51bb0d057ec8a993
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changelog: https://github.com/tlsfuzzer/tlslite-ng/releases/tag/v0.8.2
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/tlslite-ng/default.nix      | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400043
-base-commit: 1f84e10240dece7769a6abb14115b471c15d622b
+diff --git a/pkgs/development/python-modules/tlslite-ng/default.nix b/pkgs/development/python-modules/tlslite-ng/default.nix
+index 1d715c6758f7..de05af7f786c 100644
+--- a/pkgs/development/python-modules/tlslite-ng/default.nix
++++ b/pkgs/development/python-modules/tlslite-ng/default.nix
+@@ -1,24 +1,24 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+-  setuptools,
+   ecdsa,
++  fetchFromGitHub,
+   hypothesis,
+-  pythonAtLeast,
+   pytestCheckHook,
++  pythonAtLeast,
++  setuptools,
+ }:
+ 
+-buildPythonPackage {
++buildPythonPackage rec {
+   pname = "tlslite-ng";
+-  version = "0.8.0b1-unstable-2024-06-24";
++  version = "0.8.2";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "tlsfuzzer";
+     repo = "tlslite-ng";
+-    rev = "4d2c6b8fc8d14bb5c90c8360bdb6f617e8e38591";
+-    hash = "sha256-VCQjxZIs4rzlFrIakXI7YeLz7Ws9WRf8zGPcSryO9Ko=";
++    tag = "v${version}";
++    hash = "sha256-lKSFPJ4Dm8o1zUgvXjUUpStV5M+xf7s6wOg2ceYbpbw=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -36,9 +36,9 @@ buildPythonPackage {
+   ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/tlsfuzzer/tlslite-ng/releases/tag/v${version}";
+-    description = "Pure python implementation of SSL and TLS";
++    description = "Implementation of SSL and TLS";
+     homepage = "https://github.com/tlsfuzzer/tlslite-ng";
++    changelog = "https://github.com/tlsfuzzer/tlslite-ng/releases/tag/${src.tag}";
+     license = licenses.lgpl21Only;
+     maintainers = [ ];
+   };

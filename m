@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.caio: 0.9.21 -> 0.9.22
-Date: Sat, 19 Apr 2025 11:43:52 +0000
-Message-ID: <400042.c2816671223@nixpkgs.nixlore.dev>
-In-Reply-To: <400042@nixpkgs.nixlore.dev>
-References: <400042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.tlslite-ng: 0.8.0b1-unstable-2024-06-24 -> 0.8.2
+Date: Sat, 19 Apr 2025 11:44:39 +0000
+Message-ID: <400043.c2816671445@nixpkgs.nixlore.dev>
+In-Reply-To: <400043@nixpkgs.nixlore.dev>
+References: <400043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400042#issuecomment-2816671223
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400043#issuecomment-2816671445
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,31 +16,14 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 400042`
+Command: `nixpkgs-review pr 400043`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 21 packages built:
+  :white_check_mark: 4 packages built:
 
-- home-assistant-component-tests.velbus
-- python312Packages.aiofile
-- python312Packages.aiofile.dist
-- python312Packages.caio
-- python312Packages.caio.dist
-- python312Packages.nixpkgs-updaters-library
-- python312Packages.nixpkgs-updaters-library.dist
-- python312Packages.nonbloat-db
-- python312Packages.nonbloat-db.dist
-- python312Packages.velbus-aio
-- python312Packages.velbus-aio.dist
-- python313Packages.aiofile
-- python313Packages.aiofile.dist
-- python313Packages.caio
-- python313Packages.caio.dist
-- python313Packages.nixpkgs-updaters-library
-- python313Packages.nixpkgs-updaters-library.dist
-- python313Packages.nonbloat-db
-- python313Packages.nonbloat-db.dist
-- python313Packages.velbus-aio
-- python313Packages.velbus-aio.dist
+- python312Packages.tlslite-ng
+- python312Packages.tlslite-ng.dist
+- python313Packages.tlslite-ng
+- python313Packages.tlslite-ng.dist

@@ -1,31 +1,36 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] haskell.packages.ghc9122.hpack: 0.37.0 -> 0.38.0
-Date: Sat, 19 Apr 2025 20:59:22 +0000
-Message-ID: <400177.patch.c3857c6972cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] haskellPackages.cabal2nix-unstable: 2025-04-22 -> 2025-04-23
+Date: Sat, 19 Apr 2025 20:59:23 +0000
+Message-ID: <400177.patch.a7ab1a41e9e6@nixpkgs.nixlore.dev>
 In-Reply-To: <400177@nixpkgs.nixlore.dev>
 References: <400177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400177/commits/c3857c6972cff6a9c4026e53788ff4b29d4c07f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400177/commits/a7ab1a41e9e602d2a507c0a87d08d206752bfe3c
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Comes with a jailbreak for Cabal 3.14.
 ---
- pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/haskell-modules/cabal2nix-unstable.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-index 9d6674c5c4ae..f758eb0d53c4 100644
---- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-+++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-@@ -211,4 +211,7 @@ with haskellLib;
-       }
-     )
-   );
-+
-+  # Allow Cabal 3.14
-+  hpack = doDistribute self.hpack_0_38_0;
- }
+diff --git a/pkgs/development/haskell-modules/cabal2nix-unstable.nix b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+index 4a212e7f76d9..e9bd6d1518d0 100644
+--- a/pkgs/development/haskell-modules/cabal2nix-unstable.nix
++++ b/pkgs/development/haskell-modules/cabal2nix-unstable.nix
+@@ -35,10 +35,10 @@
+ }:
+ mkDerivation {
+   pname = "cabal2nix";
+-  version = "unstable-2025-04-22";
++  version = "unstable-2025-04-23";
+   src = fetchzip {
+-    url = "https://github.com/NixOS/cabal2nix/archive/e6ed81965def7775aabdda7456d0c13f626295ee.tar.gz";
+-    sha256 = "1fh428r4wfrqjj77dxy1l3d9scm4ywz89rp7dhp07y3bq5yr7hs4";
++    url = "https://github.com/NixOS/cabal2nix/archive/43fbd58ec8ef82c4fa627c89218d215442bcc3ac.tar.gz";
++    sha256 = "1620iaxs99rjq15v01xhqjzalvdbk7d69w7bz1ih782g7jqhkqsq";
+   };
+   postUnpack = "sourceRoot+=/cabal2nix; echo source root reset to $sourceRoot";
+   isLibrary = true;

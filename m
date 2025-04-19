@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "myypo" <myypo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.authlib: 1.5.1 -> 1.5.2
-Date: Sat, 19 Apr 2025 15:15:17 +0000
-Message-ID: <395671.c2816747525@nixpkgs.nixlore.dev>
-In-Reply-To: <395671@nixpkgs.nixlore.dev>
-References: <395671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgres-lsp: 0-unstable-2024-03-24 -> 0.5.0
+Date: Sat, 19 Apr 2025 16:01:33 +0000
+Message-ID: <395576.c2816764233@nixpkgs.nixlore.dev>
+In-Reply-To: <395576@nixpkgs.nixlore.dev>
+References: <395576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395671#issuecomment-2816747525
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395576#issuecomment-2816764233
+X-GitHub-Login: myypo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@azmeuk  I don't have the capacity to get the Canaille bump to 0.0.72 fully working, and deal with all the other packages that also regress with the bump in this PR. I'll leave this up to you ;-)
+> If you still do the rename in here, it would be good to do that rename in a separate commit, so that we're not seeing one file removed, one file added, but just a rename here.
+
+Thanks. I agree with you that the naming is currently rather confusing. I am personally fine with leaving the current name for now. Maybe @psteinroe could add something to the conversation.

@@ -1,15 +1,26 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "HiImKobeAnd" <HiImKobeAnd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vector: 0.46.0 -> 0.46.1
-Date: Sat, 19 Apr 2025 11:10:49 +0000
-Message-ID: <399946.merged.1745061049@nixpkgs.nixlore.dev>
-In-Reply-To: <399946@nixpkgs.nixlore.dev>
-References: <399946@nixpkgs.nixlore.dev>
+Subject: Re: Readeck: Service fails when trying to open config file
+Date: Sat, 19 Apr 2025 11:12:35 +0000
+Message-ID: <400044.c2816662439@nixpkgs.nixlore.dev>
+In-Reply-To: <400044@nixpkgs.nixlore.dev>
+References: <400044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399946
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400044#issuecomment-2816662439
+X-GitHub-Login: HiImKobeAnd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a996b66f4b8af2b6f595de708ea9197b89062c3.
+> Can I see your config ? I think the problem here is that `readeck` needs READECK_SECRET_KEY to be set. If not, it will generate it itself and try to write it in the config file, which is not possible.
+
+I have not set READECK_SECRET_KEY sounds like that's it.
+
+`
+services.readeck = {
+  enable = true;
+  settings = {
+    server.port = 8160;
+  };
+};
+`

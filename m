@@ -1,47 +1,42 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "Austin Horstman" <khaneliman12@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildMozillaMach: apple-sdk_14 -> apple-sdk_15 starting with version 138
-Date: Sat, 19 Apr 2025 20:10:15 +0000
-Message-ID: <400163@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildMozillaMach: apple-sdk_14 -> apple-sdk_15 starting with version 138
+Date: Sat, 19 Apr 2025 20:10:16 +0000
+Message-ID: <400163.patch.236773740bb9@nixpkgs.nixlore.dev>
+In-Reply-To: <400163@nixpkgs.nixlore.dev>
+References: <400163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400163
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400163/commits/236773740bb9220227bec1d1d2995b99e561c49f
 X-GitHub-Login: khaneliman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0:01.18 ERROR: SDK version "14.4" is too old. Please upgrade to at least 15.2. Try updating your system Xcode.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+0:01.18 ERROR: SDK version "14.4" is too old. Please upgrade to at
+least 15.2. Try updating your system Xcode. Newer versions of firefox
+require apple-sdk_15.
 ---
+ pkgs/applications/networking/browsers/firefox/common.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400163
-base-commit: 8f77f3600f1ee775b85dc2c72fd842768e486ec9
+diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
+index ff8cfa3e8240..22ee7f028828 100644
+--- a/pkgs/applications/networking/browsers/firefox/common.nix
++++ b/pkgs/applications/networking/browsers/firefox/common.nix
+@@ -98,6 +98,7 @@ in
+ 
+   # Darwin
+   apple-sdk_14,
++  apple-sdk_15,
+   cups,
+   rsync, # used when preparing .app directory
+ 
+@@ -578,7 +579,7 @@ buildStdenv.mkDerivation {
+       zip
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      apple-sdk_14
++      (if lib.versionAtLeast version "138" then apple-sdk_15 else apple-sdk_14)
+       cups
+     ]
+     ++ (lib.optionals (!stdenv.hostPlatform.isDarwin) (

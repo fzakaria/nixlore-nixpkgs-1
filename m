@@ -1,13 +1,13 @@
-From: "biodranik" <biodranik@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/54] cmake: 3.31.7 -> 4.1.1
-Date: Sat, 19 Apr 2025 07:03:52 +0000
-Message-ID: <394444.rc2051416308@nixpkgs.nixlore.dev>
-In-Reply-To: <394444.patch.3a2fd9a3e2d9@nixpkgs.nixlore.dev>
-References: <394444@nixpkgs.nixlore.dev> <394444.patch.3a2fd9a3e2d9@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 07:24:15 +0000
+Message-ID: <394444.rc2051419274@nixpkgs.nixlore.dev>
+In-Reply-To: <394444.rc2051416308@nixpkgs.nixlore.dev>
+References: <394444@nixpkgs.nixlore.dev> <394444.rc2051416308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444#discussion_r2051416308
-X-GitHub-Login: biodranik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394444#discussion_r2051419274
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,5 @@ Content-Transfer-Encoding: 8bit
 > -    hash = "sha256-ZTQn8PUBR1Cq//InJ/sqpgxscyypGAjPt4ziLd2eVfA=";
 > +    hash = lib.fakeHash;
 
-1. What are the ways to calculate the updated hash here?
-2. What is the right command to check this change locally?
+typically: put an empty (or fake) hash, see how it crashes, replace.
+You might be able to do some tricks with `nix-prefetch-url https://cmake.org/files/v4.0/cmake-4.0.0.tar.gz`, but iirc that only returns the old hash format, and i don't know how to convert.

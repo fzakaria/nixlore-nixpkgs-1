@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: 2120.2 -> 2120.3
-Date: Sat, 19 Apr 2025 15:22:59 +0000
-Message-ID: <399809.c2816751320@nixpkgs.nixlore.dev>
-In-Reply-To: <399809@nixpkgs.nixlore.dev>
-References: <399809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codesnap: 0.10.7 -> 0.10.8
+Date: Sat, 19 Apr 2025 15:25:36 +0000
+Message-ID: <399881.c2816752159@nixpkgs.nixlore.dev>
+In-Reply-To: <399881@nixpkgs.nixlore.dev>
+References: <399881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399809#issuecomment-2816751320
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399881#issuecomment-2816752159
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2347
+@NixOS/nixpkgs-merge-bot merge

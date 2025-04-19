@@ -1,19 +1,30 @@
-From: "lukegb" <lukegb@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] mysql80: 8.0.41 -> 8.0.42, mysql84: 8.4.4 -> 8.4.5
-Date: Sat, 19 Apr 2025 18:58:45 +0000
-Message-ID: <400127.r2780073519@nixpkgs.nixlore.dev>
-In-Reply-To: <400127@nixpkgs.nixlore.dev>
-References: <400127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] traefik: 3.3.4 -> 3.3.6
+Date: Sat, 19 Apr 2025 18:58:54 +0000
+Message-ID: <400112.c2816826685@nixpkgs.nixlore.dev>
+In-Reply-To: <400112@nixpkgs.nixlore.dev>
+References: <400112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400127#pullrequestreview-2780073519
-X-GitHub-Login: lukegb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400112#issuecomment-2816826685
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Approved automatically following the successful run of `nixpkgs-review`.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Reviewed-by: lukegb <lukegb@users.noreply.github.com>
+Command: `nixpkgs-review pr 400112 --package nixosTests.traefik --package traefik`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 test built:
+
+- nixosTests.traefik
+
+  :white_check_mark: 1 package built:
+
+- traefik

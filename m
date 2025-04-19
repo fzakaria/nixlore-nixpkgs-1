@@ -1,47 +1,75 @@
-From: "tobifroe" <tobifroe@users.noreply.github.com>
+From: "tobifroe" <froeltob@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gefyra: init at 2.3.1
-Date: Sat, 19 Apr 2025 15:54:18 +0000
-Message-ID: <400103@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gefyra: init at 2.3.1
+Date: Sat, 19 Apr 2025 15:54:19 +0000
+Message-ID: <400103.patch.b3383412b09e@nixpkgs.nixlore.dev>
+In-Reply-To: <400103@nixpkgs.nixlore.dev>
+References: <400103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400103
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400103/commits/b3383412b09e7f1371eb55b7fc36187e7e80015a
 X-GitHub-Login: tobifroe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This adds [gefyra](https://gefyra.dev), a cli tool to connect locally running containers to (remote) kubernetes clusters.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ge/gefyra/package.nix | 50 ++++++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/ge/gefyra/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400103
-base-commit: 2081733c234dbd505ae8a42962d2d5f6568fbcc7
+diff --git a/pkgs/by-name/ge/gefyra/package.nix b/pkgs/by-name/ge/gefyra/package.nix
+new file mode 100644
+index 000000000000..1f3125f822a9
+--- /dev/null
++++ b/pkgs/by-name/ge/gefyra/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  makeWrapper,
++  docker,
++  kubectl,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gefyra";
++  version = "2.3.1";
++
++  src = fetchzip {
++    url = "https://github.com/gefyrahq/gefyra/releases/download/${finalAttrs.version}/gefyra-${finalAttrs.version}-linux-amd64.zip";
++    hash = "sha256-piF/h2g9NeLbSVC5YjfcN1Hq+LWXe+Ib3LolA/vOZdw=";
++    stripRoot = false;
++  };
++
++  nativeBuildInputs = [ makeWrapper ];
++
++  installPhase = ''
++    runHook preInstall
++    install -Dm755 gefyra "$out/bin/gefyra"
++    runHook postInstall
++  '';
++
++  postInstall = ''
++    wrapProgram $out/bin/gefyra \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          docker
++          kubectl
++        ]
++      }
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Tool to connect local containers to kubernetes clusters";
++    homepage = "https://gefyra.dev";
++    downloadPage = "https://github.com/gefyrahq/gefyra";
++    mainProgram = "gefyra";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ tobifroe ];
++    platforms = lib.platforms.linux;
++  };
++})

@@ -1,46 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] super-productivity: 12.0.3 -> 12.0.5
-Date: Sat, 19 Apr 2025 17:01:04 +0000
-Message-ID: <400125.patch.462796e678c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] pixelflasher: 7.11.3.0 -> 7.11.4.0
+Date: Sat, 19 Apr 2025 17:01:05 +0000
+Message-ID: <400125.patch.fe6c30a2e1a4@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/462796e678c15b2dfb6c86cfa6ad8f7515a0ca0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/fe6c30a2e1a4a606729342871334c2683d89ef20
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/super-productivity/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/pi/pixelflasher/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/su/super-productivity/package.nix b/pkgs/by-name/su/super-productivity/package.nix
-index 0f8eb12068dc..78fe7df51084 100644
---- a/pkgs/by-name/su/super-productivity/package.nix
-+++ b/pkgs/by-name/su/super-productivity/package.nix
-@@ -13,20 +13,20 @@
- 
- buildNpmPackage rec {
-   pname = "super-productivity";
--  version = "12.0.3";
-+  version = "12.0.5";
+diff --git a/pkgs/by-name/pi/pixelflasher/package.nix b/pkgs/by-name/pi/pixelflasher/package.nix
+index e9adadbc9728..5b20e7213998 100644
+--- a/pkgs/by-name/pi/pixelflasher/package.nix
++++ b/pkgs/by-name/pi/pixelflasher/package.nix
+@@ -10,14 +10,14 @@
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "pixelflasher";
+-  version = "7.11.3.0";
++  version = "7.11.4.0";
+   format = "other";
  
    src = fetchFromGitHub {
-     owner = "johannesjo";
-     repo = "super-productivity";
+     owner = "badabing2005";
+     repo = "PixelFlasher";
      tag = "v${version}";
--    hash = "sha256-6IR4oxucmbmAjAYl+QMEreyTp6aFn8lGzNxA3kNuJOs=";
-+    hash = "sha256-+Xw1WZXvZUOdA/ZpLdLCQAy8cmQ9QTiSDRMgj5+jeNw=";
- 
-     postFetch = ''
-       ${lib.getExe npm-lockfile-fix} -r $out/package-lock.json
-     '';
+-    hash = "sha256-8ZtzOUoD2f25oYFQ+Q3uwG1w1o768361efh3K8L4ZGM=";
++    hash = "sha256-TFvMxYGiRNpuwQyDmSqnksQ31azucZzXq9mZHvl/C4U=";
    };
  
--  npmDepsHash = "sha256-42DK/03nxYq4iYVNwyFUXuE0lX7TJbdg0EUMKW1juhY=";
-+  npmDepsHash = "sha256-SAmSvdPlJFDE6TQCr932MfPzlwDtGcm4YdHesVA6j8c=";
-   npmFlags = [ "--legacy-peer-deps" ];
-   makeCacheWritable = true;
- 
+   desktopItems = [

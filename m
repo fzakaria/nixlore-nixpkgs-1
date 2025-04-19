@@ -1,38 +1,43 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] vulkan-caps-viewer: 4.00 -> 4.01
-Date: Sat, 19 Apr 2025 17:01:25 +0000
-Message-ID: <400125.patch.dc5faf04937e@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] automatic-timezoned: 2.0.72 -> 2.0.73
+Date: Sat, 19 Apr 2025 17:01:26 +0000
+Message-ID: <400125.patch.8d1889f1c5af@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/dc5faf04937e87df3a890ec98750db90db99fb56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/8d1889f1c5af06b5e74633629600a6f9ddddec3a
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/graphics/vulkan-caps-viewer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-index 649071755e98..0148b127e73a 100644
---- a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-+++ b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
-@@ -12,13 +12,13 @@
+diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
+index 5aa617445dd0..8cf4136e3816 100644
+--- a/pkgs/by-name/au/automatic-timezoned/package.nix
++++ b/pkgs/by-name/au/automatic-timezoned/package.nix
+@@ -6,17 +6,17 @@
  
- stdenv.mkDerivation rec {
-   pname = "vulkan-caps-viewer";
--  version = "4.00";
-+  version = "4.01";
+ rustPlatform.buildRustPackage rec {
+   pname = "automatic-timezoned";
+-  version = "2.0.72";
++  version = "2.0.73";
  
    src = fetchFromGitHub {
-     owner = "SaschaWillems";
-     repo = "VulkanCapsViewer";
-     rev = version;
--    hash = "sha256-fliiNeZPEP4uNMRDgG093fvU01ZTxwv08YLGwBooOLA=";
-+    hash = "sha256-A3JM5rqrXk4Qi2SIdA9GP0Knh/bwI8BXaotPQPQi8yo=";
-     # Note: this derivation strictly requires vulkan-header to be the same it was developed against.
-     # To help us, they've put it in a git-submodule.
-     # The result will work with any vulkan-loader version.
+     owner = "maxbrunet";
+     repo = "automatic-timezoned";
+     rev = "v${version}";
+-    sha256 = "sha256-q4Z4NcgHWcl+w7+7e1QWwGsxrQVbyHGUuJxWfzEm5bM=";
++    sha256 = "sha256-QVWfdeGYMW/BKzgQD191vmEaRZLWi2QOtuOdDyQgwf8=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-lTn4UCBuGc0eJ5CgRdpDSGmPxzRQ4wHQ1oseKRjRKR8=";
++  cargoHash = "sha256-E3qnOMiyPGMXCldmRQVEQVssx7aRHddVPQzt5B+i4Ko=";
+ 
+   meta = with lib; {
+     description = "Automatically update system timezone based on location";

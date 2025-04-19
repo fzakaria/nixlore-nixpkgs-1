@@ -1,21 +1,27 @@
 From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Sat, 19 Apr 2025 03:28:31 +0000
-Message-ID: <399627.c2816497062@nixpkgs.nixlore.dev>
-In-Reply-To: <399627@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 03:30:39 +0000
+Message-ID: <399627.rc2051367914@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2051155855@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2051155855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#issuecomment-2816497062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051367914
 X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Third pass, a bit smaller because we're slowly getting there.
-> 
-> What I would like next, as previously announced, is a NixOS test. I'm not sure about the scope, whether one for LiveKit itself makes sense or one for the Element Call stack would be more appropriate.
-> 
-> Now we most likely won't place calls on that test, but it should demonstrate the integration of these options with each other and provide some guarantees, that it keeps working.
+> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +    package = lib.mkPackageOption pkgs "livekit" { };
+> +
+> +    keyFile = lib.mkOption {
+> +      type = lib.types.path;
+> +      description = ''
+> +        LiveKit key file, with syntax `APIkey: secret`.
+> +        The key and secret are used by other clients or services to connect to your Livekit instance.
+> +      '';
 
-Hi, I'd prefer not to bother writing a test, as I have no idea how to do so. Could either you write one or this could be merged and a test could be added later? Thanks.
+Done.

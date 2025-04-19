@@ -1,30 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] animeko: init at 4.8.2
-Date: Sat, 19 Apr 2025 15:12:13 +0000
-Message-ID: <395941.c2816746419@nixpkgs.nixlore.dev>
-In-Reply-To: <395941@nixpkgs.nixlore.dev>
-References: <395941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.authlib: 1.5.1 -> 1.5.2
+Date: Sat, 19 Apr 2025 15:15:17 +0000
+Message-ID: <395671.c2816747525@nixpkgs.nixlore.dev>
+In-Reply-To: <395671@nixpkgs.nixlore.dev>
+References: <395671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395941#issuecomment-2816746419
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395671#issuecomment-2816747525
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-2025-04-19 23:10:26,562 [ERROR] EpisodeCollectionRepository: Failed to get episode collection infos for subject 504678
-io.ktor.client.plugins.ClientRequestException: Client request(GET https://api.bgm.tv/v0/episodes?subject_id=504678&limit=100&offset=0) invalid: 403 . Text: "{"title":"Forbidden","details":{"path":"/v0/episodes","method":"GET","query_string":"subject_id=504678&limit=100&offset=0"},"request_id":"932d54252b4a2aa1-LHR","description":"Animeko version 4.8.1 and earlier contain a bug that causes continuous infinite requests.Please update to version 4.8.2 or later to resolve this issue."}
-"
-	at io.ktor.client.plugins.DefaultResponseValidationKt$addDefaultResponseValidation$1$1.invokeSuspend(DefaultResponseValidation.kt:54)
-	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
-	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
-	at kotlinx.coroutines.internal.LimitedDispatcher$Worker.run(LimitedDispatcher.kt:113)
-	at kotlinx.coroutines.scheduling.TaskImpl.run(Tasks.kt:89)
-	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:586)
-	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:820)
-	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:717)
-	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:704)
-```
-
-Please update
+@azmeuk  I don't have the capacity to get the Canaille bump to 0.0.72 fully working, and deal with all the other packages that also regress with the bump in this PR. I'll leave this up to you ;-)

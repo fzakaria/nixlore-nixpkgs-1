@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] ptcollab: 0.6.4.8 -> 0.6.4.9
-Date: Sat, 19 Apr 2025 17:00:46 +0000
-Message-ID: <400125.patch.aa92dc8a29f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] eigenmath: 338-unstable-2025-04-03 -> 338-unstable-2025-04-18
+Date: Sat, 19 Apr 2025 17:00:47 +0000
+Message-ID: <400125.patch.80bb6b16aff7@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/aa92dc8a29f64a8ad6087fc61c520f5611da751a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/80bb6b16aff7d4fa7a67a3a75b897dfff628aa1e
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pt/ptcollab/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ei/eigenmath/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/pt/ptcollab/package.nix b/pkgs/by-name/pt/ptcollab/package.nix
-index 67eeddb61681..372da09be9db 100644
---- a/pkgs/by-name/pt/ptcollab/package.nix
-+++ b/pkgs/by-name/pt/ptcollab/package.nix
-@@ -11,13 +11,13 @@
+diff --git a/pkgs/by-name/ei/eigenmath/package.nix b/pkgs/by-name/ei/eigenmath/package.nix
+index ac943176d96a..02f72b00d352 100644
+--- a/pkgs/by-name/ei/eigenmath/package.nix
++++ b/pkgs/by-name/ei/eigenmath/package.nix
+@@ -8,13 +8,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "ptcollab";
--  version = "0.6.4.8";
-+  version = "0.6.4.9";
+ stdenv.mkDerivation rec {
+   pname = "eigenmath";
+-  version = "338-unstable-2025-04-03";
++  version = "338-unstable-2025-04-18";
  
    src = fetchFromGitHub {
-     owner = "yuxshao";
-     repo = "ptcollab";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-9u2K79QJRfYKL66e1lsRrQMEqmKTWbK+ucal3/u4rP4=";
-+    hash = "sha256-1fVhimwBAYtC+HnuxA7ywfEnVlqHnlzwfKT9+H/ZG0k=";
+     owner = "georgeweigt";
+     repo = pname;
+-    rev = "d12a72a9d6a01d0eaf84a8a9bfe255674b9ef1d3";
+-    hash = "sha256-rmIxgLTXWN0lrtmdMp4morAjHbmhKiHv2WW6yGg8C7Q=";
++    rev = "2e11a03c19d9f8194a14b8578bcffc3d76d3b113";
++    hash = "sha256-Clsch47VfLqGi6RaQF8T+6cSRpsZjjJDMUYTK3tSidg=";
    };
  
-   nativeBuildInputs =
+   checkPhase =

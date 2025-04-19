@@ -1,26 +1,15 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.logrotate: migrate to runTest
-Date: Sat, 19 Apr 2025 21:05:52 +0000
-Message-ID: <400176.c2816866517@nixpkgs.nixlore.dev>
-In-Reply-To: <400176@nixpkgs.nixlore.dev>
-References: <400176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightlight: init
+Date: Sat, 19 Apr 2025 21:06:28 +0000
+Message-ID: <400178.c2816866688@nixpkgs.nixlore.dev>
+In-Reply-To: <400178@nixpkgs.nixlore.dev>
+References: <400178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400176#issuecomment-2816866517
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400178#issuecomment-2816866688
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400176 --package nixosTests.logrotate`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.logrotate
+@sarahec sorry for ping, but do you know how to find a cargoHash sha256 for this package??

@@ -1,33 +1,38 @@
-From: "K900" <me@0upti.me>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] linux_6_12: 6.12.23 -> 6.12.24
-Date: Sat, 19 Apr 2025 17:01:54 +0000
-Message-ID: <400125.patch.f9019b4535a9@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] mieru: 3.13.1 -> 3.14.0
+Date: Sat, 19 Apr 2025 17:01:55 +0000
+Message-ID: <400125.patch.40daedbed925@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/f9019b4535a98dd0d970e35777d3b9e4e28a283c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/40daedbed92502f15dddfb1992a7fff636cd9919
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ pkgs/by-name/mi/mieru/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 5bc4795b0fb5..b584538eb42e 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -24,8 +24,8 @@
-         "hash": "sha256:1iks6msk4cajyy0khyhrwsdl123hr81n67xzdnhlgg6dvb1famw9"
-     },
-     "6.12": {
--        "version": "6.12.23",
--        "hash": "sha256:0jbps9sr4bpg4ym6vjib33lfjqjh09azh39ck7v7zsyyz0259nfq"
-+        "version": "6.12.24",
-+        "hash": "sha256:078c2gs7f4gzxhc1jr42bfwrfi4yq5f84l7r2bfn05crnp0l4cb4"
-     },
-     "6.13": {
-         "version": "6.13.12",
+diff --git a/pkgs/by-name/mi/mieru/package.nix b/pkgs/by-name/mi/mieru/package.nix
+index 393045e5ff2b..716c85a71644 100644
+--- a/pkgs/by-name/mi/mieru/package.nix
++++ b/pkgs/by-name/mi/mieru/package.nix
+@@ -6,13 +6,13 @@
+ 
+ buildGoModule rec {
+   pname = "mieru";
+-  version = "3.13.1";
++  version = "3.14.0";
+ 
+   src = fetchFromGitHub {
+     owner = "enfein";
+     repo = "mieru";
+     rev = "v${version}";
+-    hash = "sha256-jZvF0vagzQRhw2vPhY61/ayki/gneG66e2MPBaqwlyk=";
++    hash = "sha256-kQ8VwUYfNnnBPJTLsN2/VZyHZ4KReD7yJiL3ukA96o0=";
+   };
+ 
+   vendorHash = "sha256-pKcdvP38fZ2KFYNDx6I4TfmnnvWKzFDvz80xMkUojqM=";

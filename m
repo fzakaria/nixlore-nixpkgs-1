@@ -1,39 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] linuxPackages.hid-tmff2: 0.82-unstable-2025-02-03 -> 0-unstable-2025-04-12
-Date: Sat, 19 Apr 2025 17:00:43 +0000
-Message-ID: <400125.patch.3b083aa30ecb@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] python312Packages.tskit: 0.6.1 -> 0.6.2
+Date: Sat, 19 Apr 2025 17:00:44 +0000
+Message-ID: <400125.patch.f3caa6d66754@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/3b083aa30ecb28d08d5095f0fbfdcd4d12d1118e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/f3caa6d6675494baf4f7b3439194f228f96bf781
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/hid-tmff2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/tskit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/hid-tmff2/default.nix b/pkgs/os-specific/linux/hid-tmff2/default.nix
-index 8db5d7575b30..eff9fbef2251 100644
---- a/pkgs/os-specific/linux/hid-tmff2/default.nix
-+++ b/pkgs/os-specific/linux/hid-tmff2/default.nix
-@@ -9,13 +9,13 @@
- stdenv.mkDerivation {
-   pname = "hid-tmff2";
-   # https://github.com/Kimplul/hid-tmff2/blob/ca168637fbfb085ebc9ade0c47fa0653dac5d25b/dkms/dkms-install.sh#L12
--  version = "0.82-unstable-2025-02-03";
-+  version = "0-unstable-2025-04-12";
+diff --git a/pkgs/development/python-modules/tskit/default.nix b/pkgs/development/python-modules/tskit/default.nix
+index c76552cdcdf5..743870988c46 100644
+--- a/pkgs/development/python-modules/tskit/default.nix
++++ b/pkgs/development/python-modules/tskit/default.nix
+@@ -11,14 +11,14 @@
  
-   src = fetchFromGitHub {
-     owner = "Kimplul";
-     repo = "hid-tmff2";
--    rev = "a9312ead5720922e1c06b541ea48b6db3f289d36";
--    hash = "sha256-38G0PrYmHg4OLpZvEes5Y2/sQSfUJBCIvqSQderjwAM=";
-+    rev = "2661098c3ddaa327b0db8029689f7dfb6e85d1e9";
-+    hash = "sha256-dkPniXEHC0xcLQhDmnqgyFnICaooBOGlHVx0jqK0mGc=";
-     # For hid-tminit. Source: https://github.com/scarburato/hid-tminit
-     fetchSubmodules = true;
+ buildPythonPackage rec {
+   pname = "tskit";
+-  version = "0.6.1";
++  version = "0.6.2";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-IrrI3AQx53mdbrZ9o0zN7C2XDVD8iLgOrWDV9At0tR0=";
++    hash = "sha256-2ME+czMbliqdPDUsF2jlK6Ymh7YxZwXs7GoEVY1XVYE=";
    };
+ 
+   postPatch = ''

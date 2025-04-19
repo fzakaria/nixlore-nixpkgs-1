@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] coroot: 1.9.10 -> 1.10.1
-Date: Sat, 19 Apr 2025 17:01:10 +0000
-Message-ID: <400125.patch.f47604854ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python312Packages.pyoverkiz: 1.16.5 -> 1.17.0
+Date: Sat, 19 Apr 2025 17:01:11 +0000
+Message-ID: <400125.patch.8481a7cb3c11@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/f47604854ab9b8688768c7f48d9bda1697e760ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/8481a7cb3c1146a7eff8fae28928e7c5a4e2c888
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/coroot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/co/coroot/package.nix b/pkgs/by-name/co/coroot/package.nix
-index dc170735861e..4f210041fac1 100644
---- a/pkgs/by-name/co/coroot/package.nix
-+++ b/pkgs/by-name/co/coroot/package.nix
-@@ -11,16 +11,16 @@
+diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
+index 70ebe0dff7ad..44c1beab99bc 100644
+--- a/pkgs/development/python-modules/pyoverkiz/default.nix
++++ b/pkgs/development/python-modules/pyoverkiz/default.nix
+@@ -17,7 +17,7 @@
  
- buildGoModule rec {
-   pname = "coroot";
--  version = "1.9.10";
-+  version = "1.10.1";
+ buildPythonPackage rec {
+   pname = "pyoverkiz";
+-  version = "1.16.5";
++  version = "1.17.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "coroot";
-     repo = "coroot";
-     rev = "v${version}";
--    hash = "sha256-7ylShJhf1ZUK3JM8yV0WlSdJ3b/IOq4iq5+4pjdIGOw=";
-+    hash = "sha256-3HSILiqgmEm/ZzyvhNspnAuHGw/CyyeYd9f561bZjF4=";
+   disabled = pythonOlder "3.10";
+@@ -26,7 +26,7 @@ buildPythonPackage rec {
+     owner = "iMicknl";
+     repo = "python-overkiz-api";
+     tag = "v${version}";
+-    hash = "sha256-uqpR3rGXIsdrVD2vjbSXHjFbFmyLSw/3MFcvX3HhQT8=";
++    hash = "sha256-z7d6tQZX0F39O0hC7QuGBx3mKsL3Ga+2QaBVYdRkwNo=";
    };
  
--  vendorHash = "sha256-wyxNT8g5TUCjlxauL7NmCf4HZ91V2nD64L1L/rYH864=";
-+  vendorHash = "sha256-1yKb8CuNcwpHWC0eDIs2Ml3H7xGYaTCGxyrtuyLvd8c=";
-   npmDeps = fetchNpmDeps {
-     src = "${src}/front";
-     hash = "sha256-inZV+iv837+7ntBae/oLSNLxpzoqEcJNPNdBE+osJHQ=";
+   build-system = [ poetry-core ];

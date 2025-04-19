@@ -1,15 +1,26 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] foot: 1.21.0 -> 1.22.0
-Date: Sat, 19 Apr 2025 18:47:33 +0000
-Message-ID: <400108.merged.1745088453@nixpkgs.nixlore.dev>
-In-Reply-To: <400108@nixpkgs.nixlore.dev>
-References: <400108@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spider: 2.36.34 -> 2.36.73
+Date: Sat, 19 Apr 2025 18:51:58 +0000
+Message-ID: <400058.c2816824456@nixpkgs.nixlore.dev>
+In-Reply-To: <400058@nixpkgs.nixlore.dev>
+References: <400058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400108
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400058#issuecomment-2816824456
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ae0c0ebf757121ee44bb98e70a71212a9961055d.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400058`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- spider

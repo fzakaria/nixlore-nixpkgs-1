@@ -1,49 +1,33 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "Matt Moriarity" <matt@mattmoriarity.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] solana-cli: get libc++ headers on Darwin from stdenv.cc.libcxx
-Date: Sat, 19 Apr 2025 17:01:49 +0000
-Message-ID: <400125.patch.103c781a315e@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] python3Packages.rq: fix failing tests
+Date: Sat, 19 Apr 2025 17:01:50 +0000
+Message-ID: <400125.patch.f46996f09930@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/103c781a315ec83914c1b3c256cbb89479120e5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/f46996f0993011c57b87fce1825000ac0d39bd97
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/so/solana-cli/package.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/rq/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
-index c1faaafceb28..5535c8796580 100644
---- a/pkgs/by-name/so/solana-cli/package.nix
-+++ b/pkgs/by-name/so/solana-cli/package.nix
-@@ -6,7 +6,6 @@
-   darwin,
-   udev,
-   protobuf,
--  libcxx,
-   rocksdb_8_3,
-   installShellFiles,
-   pkg-config,
-@@ -99,7 +98,6 @@ rustPlatform.buildRustPackage rec {
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isLinux [ udev ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
--      libcxx
-       IOKit
-       Security
-       AppKit
-@@ -133,8 +131,8 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
+index 36bdeab9fe76..5577c6104813 100644
+--- a/pkgs/development/python-modules/rq/default.nix
++++ b/pkgs/development/python-modules/rq/default.nix
+@@ -49,6 +49,10 @@ buildPythonPackage rec {
+   ];
+   versionCheckProgramArg = "--version";
  
-   # Require this on darwin otherwise the compiler starts rambling about missing
-   # cmath functions
--  CPPFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-isystem ${lib.getDev libcxx}/include/c++/v1";
--  LDFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-L${lib.getLib libcxx}/lib";
-+  CPPFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-isystem ${lib.getInclude stdenv.cc.libcxx}/include/c++/v1";
-+  LDFLAGS = lib.optionals stdenv.hostPlatform.isDarwin "-L${lib.getLib stdenv.cc.libcxx}/lib";
++  preCheck = ''
++    export PATH=$out/bin:$PATH
++  '';
++
+   __darwinAllowLocalNetworking = true;
  
-   # If set, always finds OpenSSL in the system, even if the vendored feature is enabled.
-   OPENSSL_NO_VENDOR = 1;
+   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [

@@ -1,29 +1,17 @@
-From: "Acid Bong" <acidbong@tilde.club>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] rustup: set `meta.mainProgram = "rustup"`
-Date: Sat, 19 Apr 2025 10:02:11 +0000
-Message-ID: <400028.patch.c244ac2560dd@nixpkgs.nixlore.dev>
-In-Reply-To: <400028@nixpkgs.nixlore.dev>
-References: <400028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ray: fix `optional-dependencies.all` eval
+Date: Sat, 19 Apr 2025 10:05:19 +0000
+Message-ID: <399997.c2816639908@nixpkgs.nixlore.dev>
+In-Reply-To: <399997@nixpkgs.nixlore.dev>
+References: <399997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400028/commits/c244ac2560dda2572370adf5cdaea74d93a718cd
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399997#issuecomment-2816639908
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/rustup/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> That would require manual attribute listing for `all =`, no? At which point it should not matter if it's `rec` or `fix`.
 
-diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-index 3d33a608dac3..089a4a728c24 100644
---- a/pkgs/development/tools/rust/rustup/default.nix
-+++ b/pkgs/development/tools/rust/rustup/default.nix
-@@ -163,5 +163,6 @@ rustPlatform.buildRustPackage (finalAttrs: {
-     maintainers = with lib.maintainers; [
-       mic92
-     ];
-+    mainProgram = "rustup";
-   };
- })
+My hope is that you could still use `attrValues` to define it implicitly, but `lib.fix` would not infinitely recurse.

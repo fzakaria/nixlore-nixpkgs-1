@@ -1,15 +1,15 @@
-From: "tomjnixon" <tomjnixon@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencamlib: init at 2023.01.11, and use in freecad
-Date: Sat, 19 Apr 2025 16:45:24 +0000
-Message-ID: <400063.c2816778292@nixpkgs.nixlore.dev>
-In-Reply-To: <400063@nixpkgs.nixlore.dev>
-References: <400063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsinfo: 0.1.45 -> 0.1.47
+Date: Sat, 19 Apr 2025 17:11:47 +0000
+Message-ID: <400072.c2816786736@nixpkgs.nixlore.dev>
+In-Reply-To: <400072@nixpkgs.nixlore.dev>
+References: <400072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400063#issuecomment-2816778292
-X-GitHub-Login: tomjnixon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400072#issuecomment-2816786736
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-sorted, it just took a while to build and test. sorry about the noise.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,15 +1,17 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] pantheon.appcenter: Do not use compressed appstream metadata
-Date: Sat, 19 Apr 2025 13:01:44 +0000
-Message-ID: <400070.merged.1745067704@nixpkgs.nixlore.dev>
-In-Reply-To: <400070@nixpkgs.nixlore.dev>
-References: <400070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pmtiles: 1.27.1 -> 1.27.2
+Date: Sat, 19 Apr 2025 13:02:14 +0000
+Message-ID: <400056.r2779958337@nixpkgs.nixlore.dev>
+In-Reply-To: <400056@nixpkgs.nixlore.dev>
+References: <400056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400070
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400056#pullrequestreview-2779958337
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 800a97b9c0b7d7d261de5bea4c00548f532e211d.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

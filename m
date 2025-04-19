@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubevpn: 2.6.0 -> 2.7.1
-Date: Sat, 19 Apr 2025 08:56:20 +0000
-Message-ID: <400005.patch.13db11753daa@nixpkgs.nixlore.dev>
-In-Reply-To: <400005@nixpkgs.nixlore.dev>
-References: <400005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jack2: Don't use special libs for NetJack
+Date: Sat, 19 Apr 2025 08:57:11 +0000
+Message-ID: <400004.c2816617960@nixpkgs.nixlore.dev>
+In-Reply-To: <400004@nixpkgs.nixlore.dev>
+References: <400004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400005/commits/13db11753daac94b7db5d08e93e95bec14070224
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400004#issuecomment-2816617960
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kubevpn/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ku/kubevpn/package.nix b/pkgs/by-name/ku/kubevpn/package.nix
-index 52ae0876068f..2bd3f32dc84b 100644
---- a/pkgs/by-name/ku/kubevpn/package.nix
-+++ b/pkgs/by-name/ku/kubevpn/package.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "kubevpn";
--  version = "2.6.0";
-+  version = "2.7.1";
- 
-   src = fetchFromGitHub {
-     owner = "KubeNetworks";
-     repo = "kubevpn";
-     rev = "v${version}";
--    hash = "sha256-P01hjVAA3h/TBPl8q9KuZoE5xWAhmJ5E2nFSuvfWIIg=";
-+    hash = "sha256-Og84vFDPGpvQwmS3xL3HBxk/vSnvZbbLvDEyvMbj+GU=";
-   };
- 
-   vendorHash = null;
+Pinged getchoo and jopejoe as they seem somewhat familiar with the audiostack around here, they maintain libopus. jack2 has no maintainers.

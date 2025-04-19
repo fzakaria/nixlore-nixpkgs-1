@@ -1,24 +1,27 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nightlight: init
-Date: Sat, 19 Apr 2025 22:03:35 +0000
-Message-ID: <400178.c2816883060@nixpkgs.nixlore.dev>
-In-Reply-To: <400178@nixpkgs.nixlore.dev>
-References: <400178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc: cleanup
+Date: Sat, 19 Apr 2025 22:04:41 +0000
+Message-ID: <400164.rc2051589235@nixpkgs.nixlore.dev>
+In-Reply-To: <400164.rc2051587626@nixpkgs.nixlore.dev>
+References: <400164@nixpkgs.nixlore.dev> <400164.rc2051587626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400178#issuecomment-2816883060
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400164#discussion_r2051589235
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks like upstream's Cargo.lock is *extremely* old, and the fetcher is unable to parse it because it lacks the `checksum` field found in newer Rust projects. You can ask upstream to update their lockfile, or generate a patch yourself.
-> 
-> 
-> 
-> Are you sure you want to add a project that's been unmaintained for over 4 years to Nixpkgs? Are there really no replacements for this?
+> diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
+> @@ -502,11 +530,11 @@ We will modify the derivation above to add a symlink to our repository so that i
+> [...]
+>  }:
+> -# pick a repository derivation, here we will use buildMaven
+>  let
+> +  # pick a repository derivation, here we will use buildMaven
+>    repository = callPackage ./build-maven-repository.nix { };
+>  in
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
 
-Hm. That's actually a good point. 
-
-Well, I would like to have it upstream in nixpkgs because I want toggle feature in sketchybar.
-I'm sure it will benefit others until something else is developed. I'll ask smudge to update the lockfile.
+Fixed, thanks !

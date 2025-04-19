@@ -1,47 +1,99 @@
-From: "muscaln" <muscaln@users.noreply.github.com>
+From: =?utf-8?q?Mustafa_=C3=87al=C4=B1=C5=9Fkan?= <muscaln@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fritzing: fix build with qt >= 6.9
-Date: Sat, 19 Apr 2025 09:42:34 +0000
-Message-ID: <400019@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fritzing: fix build with qt >= 6.9
+Date: Sat, 19 Apr 2025 09:42:35 +0000
+Message-ID: <400019.patch.82a21d314841@nixpkgs.nixlore.dev>
+In-Reply-To: <400019@nixpkgs.nixlore.dev>
+References: <400019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400019/commits/82a21d314841023f1547302f1a5781bf6c8037cb
 X-GitHub-Login: muscaln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-Fix build with Qt 6.9
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../science/electronics/fritzing/default.nix  |  5 ++
+ .../fritzing/fix-stricter-types.patch         | 57 +++++++++++++++++++
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/applications/science/electronics/fritzing/fix-stricter-types.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400019
-base-commit: a3172da7722556cc613c90c9ec5e2ca29378b9a9
+diff --git a/pkgs/applications/science/electronics/fritzing/default.nix b/pkgs/applications/science/electronics/fritzing/default.nix
+index ab0395d14b85..8b0fd62a5564 100644
+--- a/pkgs/applications/science/electronics/fritzing/default.nix
++++ b/pkgs/applications/science/electronics/fritzing/default.nix
+@@ -50,6 +50,11 @@ stdenv.mkDerivation {
+     hash = "sha256-a/bWAUeDPj3g8BECOlXuqyCi4JgGLLs1605m380Drt0=";
+   };
+ 
++  patches = [
++    # Fix build with Qt >= 6.9
++    ./fix-stricter-types.patch
++  ];
++
+   nativeBuildInputs = [
+     qmake
+     pkg-config
+diff --git a/pkgs/applications/science/electronics/fritzing/fix-stricter-types.patch b/pkgs/applications/science/electronics/fritzing/fix-stricter-types.patch
+new file mode 100644
+index 000000000000..49843e220535
+--- /dev/null
++++ b/pkgs/applications/science/electronics/fritzing/fix-stricter-types.patch
+@@ -0,0 +1,57 @@
++diff --git a/src/items/paletteitembase.cpp b/src/items/paletteitembase.cpp
++index 49db343e..8760ba55 100644
++--- a/src/items/paletteitembase.cpp
+++++ b/src/items/paletteitembase.cpp
++@@ -626,7 +626,7 @@ QString PaletteItemBase::retrieveSvg(ViewLayer::ViewLayerID viewLayerID, QHash<Q
++ 
++ 	//DebugDialog::debug(QString("path: %1").arg(path));
++ 
++-	QString svg = svgHash.value(path + xmlName + QString(QChar(m_viewLayerPlacement)), "");
+++	QString svg = svgHash.value(path + xmlName + QString(QChar(static_cast<ushort>(m_viewLayerPlacement))), "");
++ 	if (!svg.isEmpty()) return svg;
++ 
++ 	SvgFileSplitter splitter;
++@@ -657,7 +657,7 @@ QString PaletteItemBase::retrieveSvg(ViewLayer::ViewLayerID viewLayerID, QHash<Q
++ 		return "";
++ 	}
++ 	svg = splitter.elementString(xmlName);
++-	svgHash.insert(path + xmlName + QString(QChar(m_viewLayerPlacement)), svg);
+++	svgHash.insert(path + xmlName + QString(QChar(static_cast<ushort>(m_viewLayerPlacement))), svg);
++ 	return svg;
++ }
++ 
++diff --git a/src/items/resistor.cpp b/src/items/resistor.cpp
++index e2a23fd8..3fb4c669 100644
++--- a/src/items/resistor.cpp
+++++ b/src/items/resistor.cpp
++@@ -260,7 +260,7 @@ bool Resistor::collectExtraInfo(QWidget * parent, const QString & family, const
++ 		validator->setSymbol(OhmSymbol);
++ 		validator->setConverter(TextUtils::convertFromPowerPrefix);
++ 		validator->setBounds(MIN_RESISTANCE, MAX_RESISTANCE);
++-		validator->setRegularExpression(QRegularExpression(QString("((\\d{1,10})|(\\d{1,10}\\.)|(\\d{1,10}\\.\\d{1,5}))[\\x%1umkMG]{0,1}[\\x03A9]{0,1}").arg(TextUtils::MicroSymbolCode, 4, 16, QChar('0'))));
+++		validator->setRegularExpression(QRegularExpression(QString("((\\d{1,10})|(\\d{1,10}\\.)|(\\d{1,10}\\.\\d{1,5}))[\\x%1umkMG]{0,1}[\\x03A9]{0,1}").arg(static_cast<int>(TextUtils::MicroSymbolCode), 4, 16, QChar('0'))));
++ 		focusOutComboBox->setValidator(validator);
++ 		connect(focusOutComboBox->validator(), SIGNAL(sendState(QValidator::State)), this, SLOT(textModified(QValidator::State)));
++ 		connect(focusOutComboBox, SIGNAL(currentIndexChanged(int)), this, SLOT(resistanceEntry(int)));
++diff --git a/src/utils/textutils.cpp b/src/utils/textutils.cpp
++index a1a28d51..3d3aa8e0 100644
++--- a/src/utils/textutils.cpp
+++++ b/src/utils/textutils.cpp
++@@ -79,7 +79,7 @@ const QString TextUtils::AdobeIllustratorIdentifier = "Generator: Adobe Illustra
++ 
++ QList<QString> PowerPrefixes;
++ QList<double> PowerPrefixValues;
++-const QString TextUtils::PowerPrefixesString = QString("pnmkMGTu\\x%1").arg(MicroSymbolCode, 4, 16, QChar('0'));
+++const QString TextUtils::PowerPrefixesString = QString("pnmkMGTu\\x%1").arg(static_cast<int>(MicroSymbolCode), 4, 16, QChar('0'));
++ 
++ typedef QHash<QString /*brokenFont*/, QString /*replacementFont*/> FixedFontsHash;
++ 
++@@ -763,7 +763,7 @@ QString TextUtils::convertExtendedChars(const QString & str)
++ 			result.append(c);
++ 		}
++ 		else {
++-			result.append(QString("&#x%1;").arg(c.unicode(), 0, 16));
+++			result.append("&#x" + QString::number(c.unicode(), 16) + ";");
++ 		}
++ 	}
++ 

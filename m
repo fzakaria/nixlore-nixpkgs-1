@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic-rest-server: add htpasswd-file setting
-Date: Sat, 19 Apr 2025 18:44:12 +0000
-Message-ID: <398536.rc2051557724@nixpkgs.nixlore.dev>
-In-Reply-To: <398536.patch.b87080e2ab44@nixpkgs.nixlore.dev>
-References: <398536@nixpkgs.nixlore.dev> <398536.patch.b87080e2ab44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.11] tests.importCargoLock: various fixes
+Date: Sat, 19 Apr 2025 19:06:24 +0000
+Message-ID: <398278.r2780074630@nixpkgs.nixlore.dev>
+In-Reply-To: <398278@nixpkgs.nixlore.dev>
+References: <398278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398536#discussion_r2051557724
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398278#pullrequestreview-2780074630
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic-rest-server.nix b/nixos/modules/services/backup/restic-rest-server.nix
-> @@ -36,6 +36,12 @@ in
->        '';
->      };
->  
-> +    htpasswd-file = lib.mkOption {
-> +      default = null;
-> +      type = lib.types.nullOr lib.types.path;
-> +      description = "The path to the servers .htpasswd file. Defaults to {dataDir}/htpasswd.";
+Approved.
 
-```suggestion
-      description = "The path to the servers .htpasswd file. Defaults to `\${dataDir}/.htpasswd`.";
-```
+Reviewed-by: winterqt <winterqt@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tenacity does not recognise ffmpeg included
-Date: Sat, 19 Apr 2025 02:15:31 +0000
-Message-ID: <365138.closed.1745028931@nixpkgs.nixlore.dev>
-In-Reply-To: <365138@nixpkgs.nixlore.dev>
-References: <365138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ldc: 1.39.0 -> 1.40.0
+Date: Sat, 19 Apr 2025 21:18:57 +0000
+Message-ID: <365462.c2816870055@nixpkgs.nixlore.dev>
+In-Reply-To: <365462@nixpkgs.nixlore.dev>
+References: <365462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/365138
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/365462#issuecomment-2816870055
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Done in #392211.

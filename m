@@ -1,39 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] python312Packages.tskit: 0.6.1 -> 0.6.2
-Date: Sat, 19 Apr 2025 17:00:44 +0000
-Message-ID: <400125.patch.f3caa6d66754@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] chirp: 0.4.0-unstable-2025-04-01 -> 0.4.0-unstable-2025-04-17
+Date: Sat, 19 Apr 2025 17:00:45 +0000
+Message-ID: <400125.patch.77dd253a1cc5@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/f3caa6d6675494baf4f7b3439194f228f96bf781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/77dd253a1cc5ace2afc354749181b8e880c410d4
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tskit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ch/chirp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tskit/default.nix b/pkgs/development/python-modules/tskit/default.nix
-index c76552cdcdf5..743870988c46 100644
---- a/pkgs/development/python-modules/tskit/default.nix
-+++ b/pkgs/development/python-modules/tskit/default.nix
+diff --git a/pkgs/by-name/ch/chirp/package.nix b/pkgs/by-name/ch/chirp/package.nix
+index d9b47b9cad69..a53dc8e88c08 100644
+--- a/pkgs/by-name/ch/chirp/package.nix
++++ b/pkgs/by-name/ch/chirp/package.nix
 @@ -11,14 +11,14 @@
  
- buildPythonPackage rec {
-   pname = "tskit";
--  version = "0.6.1";
-+  version = "0.6.2";
+ python3Packages.buildPythonApplication {
+   pname = "chirp";
+-  version = "0.4.0-unstable-2025-04-01";
++  version = "0.4.0-unstable-2025-04-17";
    pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-IrrI3AQx53mdbrZ9o0zN7C2XDVD8iLgOrWDV9At0tR0=";
-+    hash = "sha256-2ME+czMbliqdPDUsF2jlK6Ymh7YxZwXs7GoEVY1XVYE=";
+   src = fetchFromGitHub {
+     owner = "kk7ds";
+     repo = "chirp";
+-    rev = "bc27f6653aa804a5c55a3a1b2244ee43a174854b";
+-    hash = "sha256-zYNJJvg7ZWDcPAZpahW9tlVuSsvbRGr2PQYOB2Tx1JY=";
++    rev = "a96c6df2617034673ebb30ffe2c2206d7b42efbd";
++    hash = "sha256-FBRUrpHTp/SaJ6aR9dQ+dcdhU2++n6R2h7rFVRiXH/U=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [

@@ -1,15 +1,29 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tile-downloader: init at 0.1.0
-Date: Sat, 19 Apr 2025 21:45:16 +0000
-Message-ID: <400095.c2816877788@nixpkgs.nixlore.dev>
-In-Reply-To: <400095@nixpkgs.nixlore.dev>
-References: <400095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chasemapper: init at 1.5.3
+Date: Sat, 19 Apr 2025 21:45:37 +0000
+Message-ID: <400088.rc2051586439@nixpkgs.nixlore.dev>
+In-Reply-To: <400088.patch.3cdb4eceaaa8@nixpkgs.nixlore.dev>
+References: <400088@nixpkgs.nixlore.dev> <400088.patch.3cdb4eceaaa8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400095#issuecomment-2816877788
-X-GitHub-Login: scd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2051586439
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@awwpotato ty (: feedback has been addressed
+> diff --git a/pkgs/by-name/cu/cusf-predictor-wrapper/package.nix b/pkgs/by-name/cu/cusf-predictor-wrapper/package.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  fetchFromGitHub,
+> +  cmake,
+> +  pkg-config,
+> +  glib,
+> +}:
+> +stdenv.mkDerivation rec {
+> +  pname = "chasemapper";
+> +  version = "0.0.1";
+
+```suggestion
+  version = "0-unstable-2025-03-04";
+```

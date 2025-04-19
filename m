@@ -1,49 +1,91 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "Sizhe Zhao" <prc.zhao@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ibus: 1.5.31 -> 1.5.32
-Date: Sat, 19 Apr 2025 04:17:58 +0000
-Message-ID: <399949@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ibus: 1.5.31 -> 1.5.32
+Date: Sat, 19 Apr 2025 04:17:59 +0000
+Message-ID: <399949.patch.4344578f9d2d@nixpkgs.nixlore.dev>
+In-Reply-To: <399949@nixpkgs.nixlore.dev>
+References: <399949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399949
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399949/commits/4344578f9d2d3dd542b495d0264920c80efa906b
 X-GitHub-Login: Prince213
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/ibus/ibus/releases/tag/1.5.32
-
-Resolves #398292.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/inputmethods/ibus/default.nix | 37 ++++++++++++++----------
+ 1 file changed, 22 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399949
-base-commit: bcb880ef3c962e4379d4ae086fc5c49c1b0e47c8
+diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+index 8e2f0bfbbc80..f951be91af29 100644
+--- a/pkgs/tools/inputmethods/ibus/default.nix
++++ b/pkgs/tools/inputmethods/ibus/default.nix
+@@ -31,6 +31,8 @@
+   withWayland ? true,
+   libxkbcommon,
+   wayland,
++  wayland-protocols,
++  wayland-scanner,
+   buildPackages,
+   runtimeShell,
+   nixosTests,
+@@ -61,13 +63,13 @@ in
+ 
+ stdenv.mkDerivation rec {
+   pname = "ibus";
+-  version = "1.5.31";
++  version = "1.5.32";
+ 
+   src = fetchFromGitHub {
+     owner = "ibus";
+     repo = "ibus";
+-    rev = version;
+-    sha256 = "sha256-YMCtLIK/9iUdS37Oiow7WMhFFPKhomNXvzWbLzlUkdQ=";
++    tag = version;
++    hash = "sha256-Rp2Aw2C2LXMBp8++pnZtPHiPoFDERpkDsKd0E//twuY=";
+   };
+ 
+   patches = [
+@@ -136,18 +138,22 @@ stdenv.mkDerivation rec {
+     pkg-config
+   ];
+ 
+-  nativeBuildInputs = [
+-    autoreconfHook
+-    gtk-doc
+-    gettext
+-    makeWrapper
+-    pkg-config
+-    python3BuildEnv
+-    vala
+-    wrapGAppsHook3
+-    dbus-launch
+-    gobject-introspection
+-  ];
++  nativeBuildInputs =
++    [
++      autoreconfHook
++      gtk-doc
++      gettext
++      makeWrapper
++      pkg-config
++      python3BuildEnv
++      vala
++      wrapGAppsHook3
++      dbus-launch
++      gobject-introspection
++    ]
++    ++ lib.optionals withWayland [
++      wayland-scanner
++    ];
+ 
+   propagatedBuildInputs = [
+     glib
+@@ -171,6 +177,7 @@ stdenv.mkDerivation rec {
+     ++ lib.optionals withWayland [
+       libxkbcommon
+       wayland
++      wayland-protocols
+     ];
+ 
+   enableParallelBuilding = true;

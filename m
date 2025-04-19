@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] folly: 2025.04.21.00 -> 2025.06.16.00
-Date: Wed, 09 Apr 2025 14:55:47 +0000
-Message-ID: <302140.c2790019883@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 02:34:22 +0000
+Message-ID: <302140.c2816477529@nixpkgs.nixlore.dev>
 In-Reply-To: <302140@nixpkgs.nixlore.dev>
 References: <302140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302140#issuecomment-2790019883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302140#issuecomment-2816477529
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -33,15 +33,15 @@ meta.homepage for folly is: https://github.com/facebook/folly
 
 > [!CAUTION]
 > A test defined in `passthru.tests` did not pass.
-- found 2025.04.07.00 in filename of file in /nix/store/jrgwd5s6xf835aslhpyq9abkwam64zvc-folly-2025.04.07.00
+- found 2025.04.14.00 in filename of file in /nix/store/75gaglb7zqhdflkp8lvf3b282lcgc82v-folly-2025.04.14.00
 
 ---
 
 **Rebuild report** (if merged into master) (click to expand)
 ```
-3132 total rebuild path(s)
+3137 total rebuild path(s)
 
-3132 package rebuild(s)
+3137 package rebuild(s)
 
 First fifty rebuilds by attrpath
 
@@ -100,7 +100,7 @@ devpi-client
 
 Either **download from the cache**:
 ```
-nix-store -r /nix/store/jrgwd5s6xf835aslhpyq9abkwam64zvc-folly-2025.04.07.00 \
+nix-store -r /nix/store/75gaglb7zqhdflkp8lvf3b282lcgc82v-folly-2025.04.14.00 \
   --option binary-caches 'https://cache.nixos.org/ https://nixpkgs-update-cache.nix-community.org/' \
   --option trusted-public-keys '
   nixpkgs-update-cache.nix-community.org-1:U8d6wiQecHUPJFSqHN9GSSmNkmdiFW7GW7WNAnHW0SM=
@@ -112,16 +112,16 @@ For the cached download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A folly https://github.com/r-ryantm/nixpkgs/archive/122d6a2537bef78286eb6cb53746aa4991c33839.tar.gz
+nix-build -A folly https://github.com/r-ryantm/nixpkgs/archive/940a94dc7c644d8d85dc478257e390af53b950dd.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/122d6a2537bef78286eb6cb53746aa4991c33839#folly
+nix build github:r-ryantm/nixpkgs/940a94dc7c644d8d85dc478257e390af53b950dd#folly
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/jrgwd5s6xf835aslhpyq9abkwam64zvc-folly-2025.04.07.00
-ls -la /nix/store/jrgwd5s6xf835aslhpyq9abkwam64zvc-folly-2025.04.07.00/bin
+ls -la /nix/store/75gaglb7zqhdflkp8lvf3b282lcgc82v-folly-2025.04.14.00
+ls -la /nix/store/75gaglb7zqhdflkp8lvf3b282lcgc82v-folly-2025.04.14.00/bin
 ```
 ---
 

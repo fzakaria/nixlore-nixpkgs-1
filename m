@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_gnat-bootstrap_12_=E2=86=92_13?=
-Date: Sat, 05 Apr 2025 21:24:30 +0000
-Message-ID: <328900.c2781099407@nixpkgs.nixlore.dev>
-In-Reply-To: <328900@nixpkgs.nixlore.dev>
-References: <328900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/espanso: fix wayland problems due to missing capabilities
+Date: Sat, 19 Apr 2025 12:35:10 +0000
+Message-ID: <328890.c2816690866@nixpkgs.nixlore.dev>
+In-Reply-To: <328890@nixpkgs.nixlore.dev>
+References: <328890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328900#issuecomment-2781099407
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890#issuecomment-2816690866
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Does [gnat-bootstrap13](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=gnat-bootstrap) solve your needs?
+I don't know anything about `xdg-desktop-portal`, but it looks like there's discussion of moving to use it vs capabilities, which I presume would have relevance to this PR: https://github.com/espanso/espanso/issues/2275

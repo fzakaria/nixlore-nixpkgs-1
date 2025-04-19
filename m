@@ -1,27 +1,17 @@
 From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] dleyna: 0.7.0 -> 0.8.3
-Date: Sat, 19 Apr 2025 21:10:31 +0000
-Message-ID: <400157.rc2051580424@nixpkgs.nixlore.dev>
-In-Reply-To: <400157.patch.562172f0bad1@nixpkgs.nixlore.dev>
-References: <400157@nixpkgs.nixlore.dev> <400157.patch.562172f0bad1@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 21:10:38 +0000
+Message-ID: <400157.r2780092961@nixpkgs.nixlore.dev>
+In-Reply-To: <400157@nixpkgs.nixlore.dev>
+References: <400157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157#discussion_r2051580424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157#pullrequestreview-2780092961
 X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dl/dleyna/package.nix b/pkgs/by-name/dl/dleyna/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +  pkg-config,
-> +  gupnp_1_6,
-> +  gupnp-av,
-> +  gupnp-dlna,
-> +  sphinx,
-> +}:
-> +
-> +stdenv.mkDerivation rec {
+Changes requested.
 
-Please consider using `finalAttrs` :P
+:p

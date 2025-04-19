@@ -1,42 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ray: fix `optional-dependencies.all` eval
-Date: Sat, 19 Apr 2025 14:57:38 +0000
-Message-ID: <399997.c2816739697@nixpkgs.nixlore.dev>
-In-Reply-To: <399997@nixpkgs.nixlore.dev>
-References: <399997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] notmuch: 0.38.3 -> 0.39
+Date: Sat, 19 Apr 2025 14:59:51 +0000
+Message-ID: <400017.c2816740684@nixpkgs.nixlore.dev>
+In-Reply-To: <400017@nixpkgs.nixlore.dev>
+References: <400017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399997#issuecomment-2816739697
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400017#issuecomment-2816740684
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To make `lib.fix` terminate it requires that self-recursive value would be lazy and throw-away on it's recursive value. For example this fails:
+> While `python3Packages.notmuch` would still be buildable as the sources still linger in another directory upstream, I decided it would be best to drop it, as it has only 2 dependents: one package which hasn't been touched in 10 years and another which has been working on migrating to the successor, `python3Packages.notmuch2` for some time.
 
-```
-nix-repl> :p lib.fix (self: { a = [ 1 ]; b = [ 2 ];  all = lib.flatten (builtins.attrValues self);})
-{
-  a = [ 1 ];
-  all = «error: infinite recursion encountered»;
-  b = [ 2 ];
-}
-```
-
-While this works:
-
-```
-nix-repl> :p lib.fix (self: { a = [ 1 ]; b = [ 2 ]; all = lib.flatten (builtins.attrValues (builtins.removeAttrs self ["all"]));})  
-{
-  a = [ 1 ];
-  all = [
-    1
-    2
-  ];
-  b = [ 2 ];
-}
-```
-
-You need to filter `all` out explicitly (or not introduce it in the first place) to avoid recursion.
-
-What form should I use?
+Please update `python3Packages.notmuch` to point to the new location instead of simply breaking `afew`. I'm using that package and would prefer it not to be broken.

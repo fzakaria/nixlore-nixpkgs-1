@@ -1,29 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "ejiektpobehuk" <ejiektpobehuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-formatter: init at 1.1.0
-Date: Sat, 19 Apr 2025 12:19:25 +0000
-Message-ID: <400011.rc2051465045@nixpkgs.nixlore.dev>
-In-Reply-To: <400011.patch.d5edf193f545@nixpkgs.nixlore.dev>
-References: <400011@nixpkgs.nixlore.dev> <400011.patch.d5edf193f545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anakron: 0.3.1 -> 0.3.3
+Date: Sat, 19 Apr 2025 12:29:50 +0000
+Message-ID: <400023.r2779953105@nixpkgs.nixlore.dev>
+In-Reply-To: <400023@nixpkgs.nixlore.dev>
+References: <400023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400011#discussion_r2051465045
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400023#pullrequestreview-2779953105
+X-GitHub-Login: ejiektpobehuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ju/just-formatter/package.nix b/pkgs/by-name/ju/just-formatter/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    inherit pname version;
-> +    hash = "sha256-HTv55WquFieWmkEKX5sbBOVyYxzjcB/NrMkxbQsff90=";
-> +  };
-> +
-> +  useFetchCargoVendor = true;
-> +  cargoHash = "sha256-pJVvA2uzZzU5Rvh20gosYeasgCB6GAUjaWwqGWvLqAc=";
-> +
-> +  doCheck = false;
+Approved.
 
-```suggestion
-  doCheck = false; # reason
-```
+Reviewed-by: ejiektpobehuk <ejiektpobehuk@users.noreply.github.com>

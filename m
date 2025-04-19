@@ -1,44 +1,45 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "FliegendeWurst" <arne.keller@posteo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] opkssh: 0.3.0 -> 0.5.1
-Date: Sat, 19 Apr 2025 17:02:03 +0000
-Message-ID: <400125.patch.9aa331b8756e@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python312Packages.mkdocs: fix cross build
+Date: Sat, 19 Apr 2025 17:02:04 +0000
+Message-ID: <400125.patch.63215eb4dd79@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/9aa331b8756e64e919a9fb159e3433ea017725b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/63215eb4dd792e9ec908d2152bfe778be9d3640e
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+setuptools is required unconditionally as tool.hatch.build.hooks.custom
 ---
- pkgs/by-name/op/opkssh/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mkdocs/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/op/opkssh/package.nix b/pkgs/by-name/op/opkssh/package.nix
-index 88d348e32f1a..ae866f2ed639 100644
---- a/pkgs/by-name/op/opkssh/package.nix
-+++ b/pkgs/by-name/op/opkssh/package.nix
-@@ -8,18 +8,18 @@
- 
- buildGoModule (finalAttrs: {
-   pname = "opkssh";
--  version = "0.3.0";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "openpubkey";
-     repo = "opkssh";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-RtTo/wj4v+jtJ4xZJD0YunKtxT7zZ1esgJOSEtxnLOg=";
-+    hash = "sha256-93GtevOnJD7CJlKTR9IMlrausBA0ipveunOUZbowRDQ=";
+diff --git a/pkgs/development/python-modules/mkdocs/default.nix b/pkgs/development/python-modules/mkdocs/default.nix
+index 58b92815d1c7..2a2a49fd9b91 100644
+--- a/pkgs/development/python-modules/mkdocs/default.nix
++++ b/pkgs/development/python-modules/mkdocs/default.nix
+@@ -48,7 +48,11 @@ buildPythonPackage rec {
+     hash = "sha256-JQSOgV12iYE6FubxdoJpWy9EHKFxyKoxrm/7arCn9Ak=";
    };
  
-   ldflags = [ "-X main.Version=${finalAttrs.version}" ];
+-  build-system = [ hatchling ];
++  build-system = [
++    hatchling
++    # babel, setuptools required as "build hooks"
++    babel
++  ] ++ lib.optionals (pythonAtLeast "3.12") [ setuptools ];
  
--  vendorHash = "sha256-MK7lEBKMVZv4jbYY2Vf0zYjw7YV+13tB0HkO3tCqzEI=";
-+  vendorHash = "sha256-CQYeRN//mEA5vUj9rtIxZQSE3t3sl/kY6F3ICEIrZao=";
+   dependencies = [
+     click
+@@ -67,7 +71,7 @@ buildPythonPackage rec {
+   ] ++ lib.optionals (pythonOlder "3.10") [ importlib-metadata ];
  
-   nativeInstallCheckInputs = [
-     versionCheckHook
+   optional-dependencies = {
+-    i18n = [ babel ] ++ lib.optionals (pythonAtLeast "3.12") [ setuptools ];
++    i18n = [ babel ];
+   };
+ 
+   nativeCheckInputs = [

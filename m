@@ -1,15 +1,31 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] monado: 24.0.0 -> 25.0.0
-Date: Sat, 19 Apr 2025 10:59:37 +0000
-Message-ID: <400040.merged.1745060377@nixpkgs.nixlore.dev>
-In-Reply-To: <400040@nixpkgs.nixlore.dev>
-References: <400040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: 1.5.31 -> 1.5.32
+Date: Sat, 19 Apr 2025 10:59:52 +0000
+Message-ID: <399949.rc2051453396@nixpkgs.nixlore.dev>
+In-Reply-To: <399949.patch.4344578f9d2d@nixpkgs.nixlore.dev>
+References: <399949@nixpkgs.nixlore.dev> <399949.patch.4344578f9d2d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400040
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399949#discussion_r2051453396
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as 694266a82c73fb3a43b844008a6109e726452891.
+> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
+> @@ -61,13 +61,13 @@ in
+> [...]
+>    pname = "ibus";
+> -  version = "1.5.31";
+> +  version = "1.5.32";
+>  
+>    src = fetchFromGitHub {
+>      owner = "ibus";
+>      repo = "ibus";
+>      rev = version;
+
+Would be nice to also modernize this:
+
+```suggestion
+    tag = version;
+```

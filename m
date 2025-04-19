@@ -1,26 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nartsisss" <nartsisss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] azahar: 2120.2 -> 2120.3
-Date: Sat, 19 Apr 2025 15:22:30 +0000
-Message-ID: <399809.c2816751137@nixpkgs.nixlore.dev>
-In-Reply-To: <399809@nixpkgs.nixlore.dev>
-References: <399809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codesnap: 0.10.7 -> 0.10.8
+Date: Sat, 19 Apr 2025 15:22:43 +0000
+Message-ID: <399881.r2780003475@nixpkgs.nixlore.dev>
+In-Reply-To: <399881@nixpkgs.nixlore.dev>
+References: <399881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399809#issuecomment-2816751137
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399881#pullrequestreview-2780003475
+X-GitHub-Login: nartsisss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399809`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- azahar
+Reviewed-by: nartsisss <nartsisss@users.noreply.github.com>

@@ -1,36 +1,57 @@
 From: "Reuben Gardos Reid" <5456207+ReubenJ@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add ReubenJ
-Date: Sat, 19 Apr 2025 07:26:55 +0000
-Message-ID: <399988.patch.fae52962a069@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] juliaup: init at v1.17.13
+Date: Sat, 19 Apr 2025 07:26:56 +0000
+Message-ID: <399988.patch.03fbcc26eda4@nixpkgs.nixlore.dev>
 In-Reply-To: <399988@nixpkgs.nixlore.dev>
 References: <399988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399988/commits/fae52962a0696dc52b302ba44d36a09b76146711
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399988/commits/03fbcc26eda461193386a0807e483e9eed0b154f
 X-GitHub-Login: ReubenJ
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/ju/juliaup/package.nix | 32 +++++++++++++++++++++++++++++
+ 1 file changed, 32 insertions(+)
+ create mode 100644 pkgs/by-name/ju/juliaup/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 04a1e3c0b6d3..9984add64bd4 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21330,6 +21330,13 @@
-     githubId = 255667;
-     name = "Linus Karl";
-   };
-+  reubenj = {
-+    name = "Reuben Gardos Reid";
-+    email = "reuben@reuben.gr.com";
-+    github = "reubenj";
-+    githubId = 5456207;
-+    keys = [ { fingerprint = "15F6 C0B6 3BFD 555A 6C7F  B50D CA2B 4722 79C4 937B"; } ];
+diff --git a/pkgs/by-name/ju/juliaup/package.nix b/pkgs/by-name/ju/juliaup/package.nix
+new file mode 100644
+index 000000000000..a86084612157
+--- /dev/null
++++ b/pkgs/by-name/ju/juliaup/package.nix
+@@ -0,0 +1,32 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++}:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "juliaup";
++  version = "1.17.13";
++
++  src = fetchFromGitHub {
++    owner = "JuliaLang";
++    repo = "juliaup";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-a1TNWvkEV5mb7Tuy8OqPrQoPwuhrjAzn2wP1vD+IhJo=";
 +  };
-   revol-xut = {
-     email = "revol-xut@protonmail.com";
-     name = "Tassilo Tanneberger";
++
++  cargoHash = "sha256-GMu3PVy647TMTg/AYSxkfgFqSvluH/sBSvwbPrNVKe0=";
++
++  checkFlags = [
++    # fail due to the filesystem being read-only
++    "--skip=command_gc"
++    "--skip=command_remove"
++  ];
++
++  meta = {
++    description = "Julia installer and version multiplexer";
++    homepage = "https://github.com/JuliaLang/juliaup";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ reubenj ];
++    mainProgram = "juliaup";
++  };
++})

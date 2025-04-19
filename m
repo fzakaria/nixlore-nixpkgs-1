@@ -1,40 +1,42 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] python312Packages.pyoverkiz: 1.16.5 -> 1.17.0
-Date: Sat, 19 Apr 2025 17:01:11 +0000
-Message-ID: <400125.patch.8481a7cb3c11@nixpkgs.nixlore.dev>
+Subject: [PATCH 036/100] updatecli: 0.97.0 -> 0.98.0
+Date: Sat, 19 Apr 2025 17:01:12 +0000
+Message-ID: <400125.patch.75305ea59556@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/8481a7cb3c1146a7eff8fae28928e7c5a4e2c888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/75305ea5955694730481bb2803a12c6e001b14df
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyoverkiz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/up/updatecli/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
-index 70ebe0dff7ad..44c1beab99bc 100644
---- a/pkgs/development/python-modules/pyoverkiz/default.nix
-+++ b/pkgs/development/python-modules/pyoverkiz/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/by-name/up/updatecli/package.nix b/pkgs/by-name/up/updatecli/package.nix
+index 6fc2ca44b045..de140577146a 100644
+--- a/pkgs/by-name/up/updatecli/package.nix
++++ b/pkgs/by-name/up/updatecli/package.nix
+@@ -11,16 +11,16 @@
  
- buildPythonPackage rec {
-   pname = "pyoverkiz";
--  version = "1.16.5";
-+  version = "1.17.0";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "updatecli";
+-  version = "0.97.0";
++  version = "0.98.0";
  
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "iMicknl";
-     repo = "python-overkiz-api";
-     tag = "v${version}";
--    hash = "sha256-uqpR3rGXIsdrVD2vjbSXHjFbFmyLSw/3MFcvX3HhQT8=";
-+    hash = "sha256-z7d6tQZX0F39O0hC7QuGBx3mKsL3Ga+2QaBVYdRkwNo=";
+   src = fetchFromGitHub {
+     owner = "updatecli";
+     repo = "updatecli";
+     rev = "v${version}";
+-    hash = "sha256-3I7SRtbMKPm/j8bdIvVHkRy/5Jq8goZ0hyREsfsM5OU=";
++    hash = "sha256-yxVIYr/lQeiPRCG06jAjWMlIzRJ9nAkh7YvXtgxBkeQ=";
    };
  
-   build-system = [ poetry-core ];
+-  vendorHash = "sha256-LUc73GyBj72kwQXUEnwkkGPmkIXhAhiKJiLcc1IiAps=";
++  vendorHash = "sha256-A4+KcKxePtYqbBr2F4AArOsSkde6G5jy0Oljrok87ec=";
+ 
+   # tests require network access
+   doCheck = false;

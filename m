@@ -1,91 +1,56 @@
-From: "neilg" <neilg@users.noreply.github.com>
+From: "tomjnixon" <tomjnixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python312Packages.pymediainfo
-Date: Sat, 19 Apr 2025 12:34:31 +0000
-Message-ID: <400062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] opencamlib: init at 2023.01.11, and use in freecad
+Date: Sat, 19 Apr 2025 12:35:31 +0000
+Message-ID: <400063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400062
-X-GitHub-Login: neilg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400063
+X-GitHub-Login: tomjnixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+[opencamlib](https://github.com/aewallin/opencamlib) is an open-source library of CAM (computer aided manufacturing) algorithms. It can be optionally used by FreeCAD to enable some advanced CAM features.
 
-- Unstable (25.05)
+It is included in the FreeCAD appimage releases, is only imported [when explicitly enabled](https://wiki.freecad.org/CAM_experimental), and is quick to build, so this should be a low-impact change.
 
-### Steps to reproduce
+The only really weird bit about this is the version number:
 
-`nix build github:NixOS/nixpkgs#python312Packages.pymediainfo`
+- Conda releases say they are version `2023.01.11`, in the conda metadata, but contain `opencamlib-2022.12.18.dist-info` (from an outdated version number in pyproject.toml).
+- pypi releases say they are version `2023.1.11`, but also contain `opencamlib-2022.12.18.dist-info`.
 
-### Can Hydra reproduce this build failure?
+I chose to align the nixpkgs and python package version numbers with the git tag, which is `2023.01.11`. Unfortunately this is normalised by python to `2023.1.11`, which really shouldn't matter, but is annoying.
 
-Yes, Hydra can reproduce this build failure.
+## Things done
 
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/295044586
-
-### Relevant log output
-
-```console
-Sourcing python-remove-tests-dir-hook
-Sourcing python-catch-conflicts-hook.sh
-Sourcing python-remove-bin-bytecode-hook.sh
-Sourcing setuptools-build-hook
-Using setuptoolsBuildPhase
-Sourcing pypa-install-hook
-Using pypaInstallPhase
-Sourcing python-imports-check-hook.sh
-Using pythonImportsCheckPhase
-Sourcing python-namespaces-hook
-Sourcing python-catch-conflicts-hook.sh
-Running phase: unpackPhase
-@nix { "action": "setPhase", "phase": "unpackPhase" }
-unpacking source archive /nix/store/83hw038pawixig1bcjv8jshh8vd2gb4k-pymediainfo-7.0.1.tar.gz
-source root is pymediainfo-7.0.1
-setting SOURCE_DATE_EPOCH to timestamp 1739370740 of file "pymediainfo-7.0.1/pyproject.toml"
-Running phase: patchPhase
-@nix { "action": "setPhase", "phase": "patchPhase" }
-substitute(): ERROR: file 'pymediainfo/__init__.py' does not exist
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"x86_64-linux"`
- - host os: `Linux 6.14.2, NixOS, 25.05 (Warbler), 25.05.20250412.2631b0b`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.28.1`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/store/5ds20jm3x2s4z7wn3581r6lc9ybmh45b-source`
-
-
-### Notify maintainers
-
-
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage) (checked on `x86_64-linux`, build  tested on `aarch64-linux`)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/400062
+GitHub: https://github.com/NixOS/nixpkgs/pull/400063
+base-commit: 90383537b8de3798fc4c09ccae8b8f58dc102946

@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitlab-ci-ls: 1.0.3 -> 1.0.4
-Date: Sat, 19 Apr 2025 01:16:07 +0000
-Message-ID: <399912.patch.0be8ba454bd0@nixpkgs.nixlore.dev>
-In-Reply-To: <399912@nixpkgs.nixlore.dev>
-References: <399912@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Sat, 19 Apr 2025 01:18:07 +0000
+Message-ID: <399627.rc2051302733@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2051155855@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2051155855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399912/commits/0be8ba454bd0afa31e7eddddcd62008155acb56d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051302733
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitlab-ci-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +    package = lib.mkPackageOption pkgs "livekit" { };
+> +
+> +    keyFile = lib.mkOption {
+> +      type = lib.types.path;
+> +      description = ''
+> +        LiveKit key file, with syntax `APIkey: secret`.
+> +        The key and secret are used by other clients or services to connect to your Livekit instance.
+> +      '';
 
-diff --git a/pkgs/by-name/gi/gitlab-ci-ls/package.nix b/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-index 83ef36cce08d..3441413c7135 100644
---- a/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-+++ b/pkgs/by-name/gi/gitlab-ci-ls/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitlab-ci-ls";
--  version = "1.0.3";
-+  version = "1.0.4";
-   src = fetchFromGitHub {
-     owner = "alesbrelih";
-     repo = "gitlab-ci-ls";
-     rev = "${version}";
--    hash = "sha256-SVsQnY/TrFQXgvT5goXQqb5MYxU7untDq361EY7KRDQ=";
-+    hash = "sha256-rgdrbPqpdQlIVcQMLAi2rtTPpeWj+azbm6FaqUBHIIw=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-7qZN198hqAmAd3WH8g+ceSGvQuZ0EheHeMwmvBd9if4=";
-+  cargoHash = "sha256-WjTfIKWu5fivPXmlGXduHWA5dKmKz2620tprtuoJbD4=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs =
+```suggestion
+      description = ''
+        LiveKit key file holding one or multiple application secrets. Use `livekit-server generate-keys` to generate a random key name and secret.
+        
+        The file should have the following format:
+        ```
+        # <keyname>: <secret>
+        lk-jwt-service: CorrectHorseBatteryStaple
+        ```
+        
+        Individual key/secret pairs need to be passed to clients to connect to this instance.
+      '';
+```

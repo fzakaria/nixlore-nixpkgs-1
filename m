@@ -1,15 +1,17 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] palemoon-bin: 33.6.1 -> 33.7.0
-Date: Sat, 19 Apr 2025 09:53:55 +0000
-Message-ID: <398175.merged.1745056435@nixpkgs.nixlore.dev>
-In-Reply-To: <398175@nixpkgs.nixlore.dev>
-References: <398175@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hidapitester: init at 0.5
+Date: Sat, 19 Apr 2025 12:04:49 +0000
+Message-ID: <398429.r2779948969@nixpkgs.nixlore.dev>
+In-Reply-To: <398429@nixpkgs.nixlore.dev>
+References: <398429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398175
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398429#pullrequestreview-2779948969
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as f3beefc14f22d0e1ce7825f1a67c5f4f7cfee8e1.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

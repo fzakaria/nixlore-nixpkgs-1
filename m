@@ -1,26 +1,31 @@
 From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] z-library-desktop: init at 3.1.0
-Date: Sat, 19 Apr 2025 00:11:27 +0000
-Message-ID: <399610.c2816382239@nixpkgs.nixlore.dev>
-In-Reply-To: <399610@nixpkgs.nixlore.dev>
-References: <399610@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 00:11:46 +0000
+Message-ID: <399610.rc2051269100@nixpkgs.nixlore.dev>
+In-Reply-To: <399610.r2779659643@nixpkgs.nixlore.dev>
+References: <399610@nixpkgs.nixlore.dev> <399610.r2779659643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399610#issuecomment-2816382239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399610#discussion_r2051269100
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/zl/zlibrary-desktop/package.nix b/pkgs/by-name/zl/zlibrary-desktop/package.nix
+> @@ -0,0 +1,198 @@
+> [...]
+> +      cp -r * ${phome}
+> +      makeWrapper "${phome}/z-library" $out/bin/z-library \
+> +        --chdir "${phome}" \
+> +        --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath libraries}
+> +
+> +      runHook postInstall
+> +    '';
+> +
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+```suggestion
 
-Command: `nixpkgs-review pr 399610`
+  passthru.updateScript = nix-update-script { };
 
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- zlibrary-desktop
+```

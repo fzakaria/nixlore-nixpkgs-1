@@ -1,49 +1,110 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kahip: init at 3.18
-Date: Sat, 19 Apr 2025 17:39:32 +0000
-Message-ID: <400133@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kahip: init at 3.18
+Date: Sat, 19 Apr 2025 17:39:33 +0000
+Message-ID: <400133.patch.9c1b7551e61a@nixpkgs.nixlore.dev>
+In-Reply-To: <400133@nixpkgs.nixlore.dev>
+References: <400133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400133
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400133/commits/9c1b7551e61a397f5b9066061e5dae248b9583e1
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-kahip is a graph partioner used by fenics-dolfinx.
-
-Once this package and also adios2 are merge into nixpkgs. I am ready to Open a new pr for fenics-dolfinx that have been tested in my private repo github:qbisi/nur-fem.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/kahip/package.nix  | 66 ++++++++++++++++++++++++++++++
+ pkgs/top-level/python-packages.nix |  7 ++++
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/ka/kahip/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400133
-base-commit: 4d2ab0c3fddc2dc04372fbfa86fad8414d2d56ee
+diff --git a/pkgs/by-name/ka/kahip/package.nix b/pkgs/by-name/ka/kahip/package.nix
+new file mode 100644
+index 000000000000..19b79ba4ac33
+--- /dev/null
++++ b/pkgs/by-name/ka/kahip/package.nix
+@@ -0,0 +1,66 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch2,
++  cmake,
++  mpi,
++  metis,
++  python3Packages,
++  pythonSupport ? false,
++  isILP64 ? false,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "kahip";
++  version = "3.18";
++
++  src = fetchFromGitHub {
++    owner = "KaHIP";
++    repo = "KaHIP";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-l8DhVb2G6pQQcH3Wq4NsKw30cSK3sG+gCYRdpibw4ZI=";
++  };
++
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/KaHIP/KaHIP/commit/9d4978c7540a1ccbc9807367d6e3852114e86567.patch?full_index=1";
++      hash = "sha256-nIJL0YmVp9+JUhzEXjoabD1qNEnhtrBnjMWnitYt0eU=";
++    })
++  ];
++
++  nativeBuildInputs =
++    [ cmake ]
++    ++ lib.optionals pythonSupport [
++      python3Packages.python
++      python3Packages.pybind11
++    ];
++
++  buildInputs = [
++    mpi
++    metis
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "64BITMODE" isILP64)
++    (lib.cmakeBool "BUILDPYTHONMODULE" pythonSupport)
++    (lib.cmakeFeature "CMAKE_INSTALL_PYTHONDIR" python3Packages.python.sitePackages)
++  ];
++
++  doInstallCheck = pythonSupport;
++
++  nativeInstallCheckInputs = lib.optionals pythonSupport [
++    python3Packages.pythonImportsCheckHook
++  ];
++
++  pythonImportsCheck = [ "kahip" ];
++
++  meta = {
++    homepage = "https://kahip.github.io/";
++    downloadPage = "https://github.com/KaHIP/KaHIP/";
++    changelog = "https://github.com/KaHIP/KaHIP/releases/tag/v${finalAttrs.version}";
++    description = "Karlsruhe HIGH Quality Partitioning";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ qbisi ];
++  };
++})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6a6a77d1ea23..09101e8f6d0b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7282,6 +7282,13 @@ self: super: with self; {
+ 
+   kaggle = callPackage ../development/python-modules/kaggle { };
+ 
++  kahip = toPythonModule (
++    pkgs.kahip.override {
++      pythonSupport = true;
++      python3Packages = self;
++    }
++  );
++
+   kaitaistruct = callPackage ../development/python-modules/kaitaistruct { };
+ 
+   kajiki = callPackage ../development/python-modules/kajiki { };

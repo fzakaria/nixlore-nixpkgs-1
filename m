@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.bincopy: 20.0.0 -> 20.1.0
-Date: Sat, 19 Apr 2025 22:02:09 +0000
-Message-ID: <377528.closed.1745100129@nixpkgs.nixlore.dev>
-In-Reply-To: <377528@nixpkgs.nixlore.dev>
-References: <377528@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.rapidocr-onnxruntime: 1.4.1 -> 1.4.4
+Date: Sat, 19 Apr 2025 22:03:43 +0000
+Message-ID: <377242.c2816883100@nixpkgs.nixlore.dev>
+In-Reply-To: <377242@nixpkgs.nixlore.dev>
+References: <377242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377528
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377242#issuecomment-2816883100
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/025ada7b755dd46cc774195bad087df8b14c0b4e.

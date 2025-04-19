@@ -1,40 +1,53 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python312Packages.gymnasium: skip failing tests
-Date: Sat, 19 Apr 2025 17:02:10 +0000
-Message-ID: <400125.patch.d33dda632786@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python312Packages.rlax: fetch patches to fix broken tests
+Date: Sat, 19 Apr 2025 17:02:11 +0000
+Message-ID: <400125.patch.ad81e252f64a@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/d33dda63278614cde44eb75ab90c94f4b4f68365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/ad81e252f64acf92e84c200922e07994ae90bac3
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Farama-Foundation/Gymnasium/issues/1360
-https://github.com/Farama-Foundation/Gymnasium/pull/1361
 ---
- pkgs/development/python-modules/gymnasium/default.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ .../development/python-modules/rlax/default.nix | 17 +++++++++++++++++
+ 1 file changed, 17 insertions(+)
 
-diff --git a/pkgs/development/python-modules/gymnasium/default.nix b/pkgs/development/python-modules/gymnasium/default.nix
-index a87833f8bb63..c98c3d7cb119 100644
---- a/pkgs/development/python-modules/gymnasium/default.nix
-+++ b/pkgs/development/python-modules/gymnasium/default.nix
-@@ -90,6 +90,15 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
+index c74c35c76ed9..7d800cc5e62f 100644
+--- a/pkgs/development/python-modules/rlax/default.nix
++++ b/pkgs/development/python-modules/rlax/default.nix
+@@ -36,6 +36,7 @@ buildPythonPackage rec {
+     hash = "sha256-v2Lbzya+E9d7tlUVlQQa4fuPp2q3E309Qvyt70mcdb0=";
+   };
+ 
++  # TODO: remove these patches at the next release (already on master)
+   patches = [
+     (fetchpatch {
+       # Follow chex API change (https://github.com/google-deepmind/chex/pull/52)
+@@ -43,6 +44,22 @@ buildPythonPackage rec {
+       url = "https://github.com/google-deepmind/rlax/commit/30e7913a1102667137654d6e652a6c4b9e9ba1f4.patch";
+       hash = "sha256-OPnuTKEtwZ28hzR1660v3DcktxTYjhR1xYvFbQvOhgs=";
+     })
++    (fetchpatch {
++      name = "remove-deprecation-warning";
++      url = "https://github.com/google-deepmind/rlax/commit/dea6eb479ffc32156aefe73015387a762c6b4562.patch";
++      hash = "sha256-htDyDRJW0eQx7AmrS3Fl7Lbh2VAmoYiDgHSePsQUaWs=";
++    })
++    (fetchpatch {
++      name = "fix-deprecation-warnings";
++      url = "https://github.com/google-deepmind/rlax/commit/605e0ef8ad8f9a06e88d4aabbb7d50e086d0cf3a.patch";
++      hash = "sha256-GZ/nGMXne6Lv6yDm/29NVTWxLBVSzaPYKAfQOLHY4UI=";
++    })
++    # https://github.com/google-deepmind/rlax/pull/135
++    (fetchpatch {
++      name = "fix-jax-0.6.0-compat";
++      url = "https://github.com/google-deepmind/rlax/commit/461b4cf9b4239d6b1b83aad6e5946f68d8402b93.patch";
++      hash = "sha256-uPMpm4IcoBWJwnyuIRjQEfo0F9HIW/lrwecxGW/Yw38=";
++    })
    ];
  
-   disabledTests = [
-+    # Fails since jax 0.6.0
-+    # Fixed on master https://github.com/Farama-Foundation/Gymnasium/commit/94019feee1a0f945b9569cddf62780f4e1a224a5
-+    # TODO: un-skip at the next release
-+    "test_all_env_api"
-+    "test_env_determinism_rollout"
-+    "test_jax_to_numpy_wrapper"
-+    "test_pickle_env"
-+    "test_roundtripping"
-+
-     # Succeeds for most environments but `test_render_modes[Reacher-v4]` fails because it requires
-     # OpenGL access which is not possible inside the sandbox.
-     "test_render_mode"
+   build-system = [

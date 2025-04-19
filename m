@@ -1,22 +1,45 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.jax[lib]: 0.5.3 -> 0.6.0
-Date: Sat, 19 Apr 2025 06:27:36 +0000
-Message-ID: <399406.rc2051409538@nixpkgs.nixlore.dev>
-In-Reply-To: <399406.rc2049404470@nixpkgs.nixlore.dev>
-References: <399406@nixpkgs.nixlore.dev> <399406.rc2049404470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.xsdata: 24.12 -> 25.4
+Date: Sat, 19 Apr 2025 06:53:47 +0000
+Message-ID: <399522.c2816576443@nixpkgs.nixlore.dev>
+In-Reply-To: <399522@nixpkgs.nixlore.dev>
+References: <399522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399406#discussion_r2051409538
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399522#issuecomment-2816576443
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/waymax/default.nix b/pkgs/development/python-modules/waymax/default.nix
-> @@ -31,6 +31,20 @@ buildPythonPackage rec {
->      hash = "sha256-B1Rp5MATbEelp6G6K2wwV83QpINhOHgvAxb3mBN52Eg=";
->    };
->  
-> +  # AttributeError: jax.tree_map was removed in JAX v0.6.0: use jax.tree.map (jax v0.4.25 or newer) or jax.tree_util.tree_map (any JAX version).
+## `nixpkgs-review` result
 
-Ok thanks!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399522`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 20 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- maigret
+- maigret.dist
+- python312Packages.ifcopenshell
+- python312Packages.pyhanko
+- python312Packages.pyhanko.dist
+- python312Packages.xhtml2pdf
+- python312Packages.xhtml2pdf.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- python313Packages.ifcopenshell
+- python313Packages.pyhanko
+- python313Packages.pyhanko.dist
+- python313Packages.xhtml2pdf
+- python313Packages.xhtml2pdf.dist
+- python313Packages.xsdata
+- python313Packages.xsdata.dist
+- vunnel
+- vunnel.dist

@@ -1,50 +1,58 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] xapian, xapian-omega, python3Packages.xapian: 1.4.27 -> 1.4.28
-Date: Sat, 19 Apr 2025 16:15:58 +0000
-Message-ID: <400106@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] {xapian,xapian-omega,python3Packages.xapian}: 1.4.27 -> 1.4.28
+Date: Sat, 19 Apr 2025 16:15:59 +0000
+Message-ID: <400106.patch.73c64fd70ff8@nixpkgs.nixlore.dev>
+In-Reply-To: <400106@nixpkgs.nixlore.dev>
+References: <400106@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400106/commits/73c64fd70ff8022a8c63789e314c5baa3dbf8484
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4dd46ae687516a2d380e178e7b5c57c476b50076)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
-
-Closes https://github.com/NixOS/nixpkgs/pull/399739
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/xapian/default.nix             | 2 +-
+ pkgs/development/libraries/xapian/tools/omega/default.nix | 2 +-
+ pkgs/development/python-modules/xapian/default.nix        | 2 +-
+ 3 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400106
-base-commit: 1bc93cba2307d05e7da19e56cbcfe157cdbef5ef
+diff --git a/pkgs/development/libraries/xapian/default.nix b/pkgs/development/libraries/xapian/default.nix
+index cc6d0f9b21d4..5952b0299230 100644
+--- a/pkgs/development/libraries/xapian/default.nix
++++ b/pkgs/development/libraries/xapian/default.nix
+@@ -77,5 +77,5 @@ in
+   # Don't forget to change the hashes in xapian-omega and
+   # python3Packages.xapian. They inherit the version from this package, and
+   # should always be built with the equivalent xapian version.
+-  xapian_1_4 = generic "1.4.27" "sha256-vLyZz78WCAEZwlcfwpZ5T1Ob1ULKOSbxfCmZYAgwq2E=";
++  xapian_1_4 = generic "1.4.28" "sha256-PQl24UIhfBurpIv4m0BeZ0Qi5+REiuUBb2f+DdSdqgc=";
+ }
+diff --git a/pkgs/development/libraries/xapian/tools/omega/default.nix b/pkgs/development/libraries/xapian/tools/omega/default.nix
+index 7c0c26ed90ba..432042030ce1 100644
+--- a/pkgs/development/libraries/xapian/tools/omega/default.nix
++++ b/pkgs/development/libraries/xapian/tools/omega/default.nix
+@@ -16,7 +16,7 @@ stdenv.mkDerivation rec {
+ 
+   src = fetchurl {
+     url = "https://oligarchy.co.uk/xapian/${version}/xapian-omega-${version}.tar.xz";
+-    hash = "sha256-HRk7MoXsFQVXJXsEnuHYyUxAvN6QbOC6fxo4oamlpcE=";
++    hash = "sha256-hw0vLX+fC8ZzN6pQX9wT9n+EzOTZO35cgscxAibw0wo=";
+   };
+ 
+   buildInputs = [
+diff --git a/pkgs/development/python-modules/xapian/default.nix b/pkgs/development/python-modules/xapian/default.nix
+index 6f2a5020418d..e3b1c65b0cff 100644
+--- a/pkgs/development/python-modules/xapian/default.nix
++++ b/pkgs/development/python-modules/xapian/default.nix
+@@ -17,7 +17,7 @@ buildPythonPackage rec {
+ 
+   src = fetchurl {
+     url = "https://oligarchy.co.uk/xapian/${version}/xapian-bindings-${version}.tar.xz";
+-    hash = "sha256-ujteEICeV5rNEb0WV3nOP9KaiQTqN5aO9bV62Xw2GLo=";
++    hash = "sha256-Y0CYHFsFz4tOGywKEXyD3vvxAHV3z02cX/yqGTJV12E=";
+   };
+ 
+   configureFlags = [

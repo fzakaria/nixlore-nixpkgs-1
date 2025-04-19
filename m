@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] traefik: 3.3.4 -> 3.3.6
-Date: Sat, 19 Apr 2025 20:24:10 +0000
-Message-ID: <400112.merged.1745094250@nixpkgs.nixlore.dev>
-In-Reply-To: <400112@nixpkgs.nixlore.dev>
-References: <400112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dleyna: 0.7.0 -> 0.8.3
+Date: Sat, 19 Apr 2025 20:26:07 +0000
+Message-ID: <400157.c2816854538@nixpkgs.nixlore.dev>
+In-Reply-To: <400157@nixpkgs.nixlore.dev>
+References: <400157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400112
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157#issuecomment-2816854538
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5fa3af9cf30ec1e13bbc46c8065a5926a53b212b.
+I tried listing dbus services in a gnome VM with:
+```
+$ dbus-send --system --dest=org.freedesktop.DBus --type=method_call --print-reply /org/freedesktop/DBus org.freedesktop.DBus.ListNames
+$ dbus-send --session --dest=org.freedesktop.DBus --type=method_call --print-reply /org/freedesktop/DBus org.freedesktop.DBus.ListNames
+```
+~~However, neither before nor after my updates did this list anything dylena-related. What am i doing wrong?~~
+Nvm, found my error!

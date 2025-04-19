@@ -1,15 +1,15 @@
-From: "niklaskorz" <niklaskorz@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Zed Editor package can't use language servers
-Date: Sat, 05 Apr 2025 10:53:53 +0000
-Message-ID: <309662.closed.1743850433@nixpkgs.nixlore.dev>
-In-Reply-To: <309662@nixpkgs.nixlore.dev>
-References: <309662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdotool: 0.2.1 -> 0.2.2-pre
+Date: Sat, 19 Apr 2025 23:30:19 +0000
+Message-ID: <309707.closed.1745105419@nixpkgs.nixlore.dev>
+In-Reply-To: <309707@nixpkgs.nixlore.dev>
+References: <309707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309662
-X-GitHub-Login: niklaskorz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309707
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

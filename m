@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nix-owners" <nix-owners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] graphw00f: 1.1.19 -> 1.2.1
-Date: Sat, 19 Apr 2025 04:06:30 +0000
-Message-ID: <399948.patch.296eb79f262c@nixpkgs.nixlore.dev>
-In-Reply-To: <399948@nixpkgs.nixlore.dev>
-References: <399948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sentry-sdk_2: disable more flaky tests
+Date: Sat, 19 Apr 2025 04:07:55 +0000
+Message-ID: <399947.c2816511135@nixpkgs.nixlore.dev>
+In-Reply-To: <399947@nixpkgs.nixlore.dev>
+References: <399947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399948/commits/296eb79f262cd59f9c3c0e33dcb6720ba4515213
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399947#issuecomment-2816511135
+X-GitHub-Login: nix-owners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gr/graphw00f/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/gr/graphw00f/package.nix b/pkgs/by-name/gr/graphw00f/package.nix
-index f77d33c1540e..35560b8b7149 100644
---- a/pkgs/by-name/gr/graphw00f/package.nix
-+++ b/pkgs/by-name/gr/graphw00f/package.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "graphw00f";
--  version = "1.1.19";
-+  version = "1.2.1";
-   format = "other";
- 
-   src = fetchFromGitHub {
-     owner = "dolevf";
-     repo = "graphw00f";
-     tag = version;
--    hash = "sha256-w2iVgs3WnEYCiCfwxB/HcwNRoWTlLfVJIzfp1VbrQXA=";
-+    hash = "sha256-8fOvcc//UdDawgGMAhbYQ/O5kd1l2skWGDlFNYocNY8=";
-   };
- 
-   dependencies = with python3.pkgs; [ requests ];
+The PR's base branch is set to master, but 22 commits from the staging branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
+- If the changes should go to the staging branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to staging
+- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
+  ```bash
+  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
+  git rebase --onto 3457f544d1ef850c743f8902aabb400c34431161 e6ddbb6271183c5602f3df59eab5fe29f43ba3c7
+  git push --force-with-lease
+  ```

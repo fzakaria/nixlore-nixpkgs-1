@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] perl: filter out reference to `apple-sdk` package
-Date: Fri, 18 Apr 2025 16:16:43 +0000
-Message-ID: <386700.merged.1744993003@nixpkgs.nixlore.dev>
-In-Reply-To: <386700@nixpkgs.nixlore.dev>
-References: <386700@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.libtmux: 0.40.1 -> 0.46.1; tmuxp: 1.50.1 -> 1.55.0
+Date: Sat, 19 Apr 2025 18:20:38 +0000
+Message-ID: <386576.c2816814001@nixpkgs.nixlore.dev>
+In-Reply-To: <386576@nixpkgs.nixlore.dev>
+References: <386576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386700
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386576#issuecomment-2816814001
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0fbbdaa9e0eefe8cff206add0efb1842a76f1282.
+Is it possible for it to send the fix for the build error as well, so it can go all together?

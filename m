@@ -1,16 +1,49 @@
-From: "andrew-isakov" <andrew-isakov@users.noreply.github.com>
+From: "josh" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python39 bpython sphinx
-Date: Sat, 19 Apr 2025 17:02:32 +0000
-Message-ID: <400126.c2816783922@nixpkgs.nixlore.dev>
-In-Reply-To: <400126@nixpkgs.nixlore.dev>
-References: <400126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.llm-gemini: 0.17 -> 0.18.1
+Date: Sat, 19 Apr 2025 17:08:55 +0000
+Message-ID: <400120.c2816785950@nixpkgs.nixlore.dev>
+In-Reply-To: <400120@nixpkgs.nixlore.dev>
+References: <400120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400126#issuecomment-2816783922
-X-GitHub-Login: andrew-isakov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400120#issuecomment-2816785950
+X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I would be quite satisfied with the option to disable the doc (sphinx) build for python 3.9 (<3.10) packages. :)
-We read the documentation on the Internet anyway...
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400120`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 4 packages built:
+
+- python312Packages.llm-gemini
+- python312Packages.llm-gemini.dist
+- python313Packages.llm-gemini
+- python313Packages.llm-gemini.dist

@@ -1,15 +1,27 @@
-From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nightlight: init
-Date: Sat, 19 Apr 2025 21:06:28 +0000
-Message-ID: <400178.c2816866688@nixpkgs.nixlore.dev>
-In-Reply-To: <400178@nixpkgs.nixlore.dev>
-References: <400178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dleyna: 0.7.0 -> 0.8.3
+Date: Sat, 19 Apr 2025 21:10:31 +0000
+Message-ID: <400157.rc2051580424@nixpkgs.nixlore.dev>
+In-Reply-To: <400157.patch.562172f0bad1@nixpkgs.nixlore.dev>
+References: <400157@nixpkgs.nixlore.dev> <400157.patch.562172f0bad1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400178#issuecomment-2816866688
-X-GitHub-Login: aspauldingcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157#discussion_r2051580424
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sarahec sorry for ping, but do you know how to find a cargoHash sha256 for this package??
+> diff --git a/pkgs/by-name/dl/dleyna/package.nix b/pkgs/by-name/dl/dleyna/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +  pkg-config,
+> +  gupnp_1_6,
+> +  gupnp-av,
+> +  gupnp-dlna,
+> +  sphinx,
+> +}:
+> +
+> +stdenv.mkDerivation rec {
+
+Please consider using `finalAttrs` :P

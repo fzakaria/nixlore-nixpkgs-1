@@ -1,17 +1,31 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nightlight: init
-Date: Sat, 19 Apr 2025 21:33:41 +0000
-Message-ID: <400178.c2816874309@nixpkgs.nixlore.dev>
-In-Reply-To: <400178@nixpkgs.nixlore.dev>
-References: <400178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kahip: init at 3.18
+Date: Sat, 19 Apr 2025 21:34:03 +0000
+Message-ID: <400133.rc2051583946@nixpkgs.nixlore.dev>
+In-Reply-To: <400133.patch.9c1b7551e61a@nixpkgs.nixlore.dev>
+References: <400133@nixpkgs.nixlore.dev> <400133.patch.9c1b7551e61a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400178#issuecomment-2816874309
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400133#discussion_r2051583946
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like upstream's Cargo.lock is *extremely* old, and the fetcher is unable to parse it because it lacks the `checksum` field found in newer Rust projects. You can ask upstream to update their lockfile, or generate a patch yourself.
+> diff --git a/pkgs/by-name/ka/kahip/package.nix b/pkgs/by-name/ka/kahip/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +
+> +  cmakeFlags = [
+> +    (lib.cmakeBool "BUILDPYTHONMODULE" pythonSupport)
+> +    (lib.cmakeBool "64BITMODE" isILP64)
+> +  ];
+> +
+> +  meta = {
+> +    homepage = "https://kahip.github.io/";
 
-Are you sure you want to add a project that's been unmaintained for over 4 years to Nixpkgs? Are there really no replacements for this?
+```suggestion
+    homepage = "https://kahip.github.io/";
+    downloadPage = "https://github.com/KaHIP/KaHIP/";
+    changelog = "https://github.com/KaHIP/KaHIP/releases/tag/v${finalAttrs.version}";
+```

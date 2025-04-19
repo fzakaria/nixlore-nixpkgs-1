@@ -1,26 +1,20 @@
-From: "FKouhai" <FKouhai@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] base16-schemes: unstable-2024-11-12 -> unstable-2025-04-18
-Date: Sat, 19 Apr 2025 22:15:44 +0000
-Message-ID: <400186.c2816886213@nixpkgs.nixlore.dev>
-In-Reply-To: <400186@nixpkgs.nixlore.dev>
-References: <400186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mautrix-*: add package option
+Date: Sat, 19 Apr 2025 22:16:50 +0000
+Message-ID: <400113.c2816886540@nixpkgs.nixlore.dev>
+In-Reply-To: <400113@nixpkgs.nixlore.dev>
+References: <400113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400186#issuecomment-2816886213
-X-GitHub-Login: FKouhai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400113#issuecomment-2816886540
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Noone was selected as reviewer, so I'll ping the maintainers instead.
+I don't know, whether (or how) I could add people as reviewer.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400186`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- base16-schemes
+mautrix-signal: @niklaskorz @frederictobiasc
+mautrix-telegram: @pacien @vskilet
+mautrix-whatsapp: @frederictobiasc

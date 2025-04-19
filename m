@@ -1,54 +1,173 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] dleyna: 0.7.0 -> 0.8.3
-Date: Sat, 19 Apr 2025 19:30:29 +0000
-Message-ID: <400157@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] dleyna-core: 0.7.0 -> 0.8.3
+Date: Sat, 19 Apr 2025 19:30:30 +0000
+Message-ID: <400157.patch.562172f0bad1@nixpkgs.nixlore.dev>
+In-Reply-To: <400157@nixpkgs.nixlore.dev>
+References: <400157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157/commits/562172f0bad1130dcb380330ec3697c36401a843
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dleyna` moved from github to https://gitlab.gnome.org/World/dLeyna.
-
-Most importantly, the project has been unified into one repository and one meson build. This means the package no longer needs to be split apart. Similar is valid for the dbus service and therefore nixos modules.
-
-To not break things that depend on dleyna outside nixpkgs, i added aliases to the old (split) names, these all point to the same (unified) dleyna package.
-
-Closes https://github.com/NixOS/nixpkgs/issues/399076
-Part of https://github.com/NixOS/nixpkgs/issues/360897
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+closes #399076
 ---
+ pkgs/by-name/dl/dleyna-core/package.nix   | 53 ---------------------
+ pkgs/by-name/dl/dleyna-core/setup-hook.sh |  8 ----
+ pkgs/by-name/dl/dleyna/package.nix        | 57 +++++++++++++++++++++++
+ pkgs/top-level/aliases.nix                |  1 +
+ 4 files changed, 58 insertions(+), 61 deletions(-)
+ delete mode 100644 pkgs/by-name/dl/dleyna-core/package.nix
+ delete mode 100644 pkgs/by-name/dl/dleyna-core/setup-hook.sh
+ create mode 100644 pkgs/by-name/dl/dleyna/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400157
-base-commit: d1e61a9c582ec2f701b36d4600ae19b8099c5211
+diff --git a/pkgs/by-name/dl/dleyna-core/package.nix b/pkgs/by-name/dl/dleyna-core/package.nix
+deleted file mode 100644
+index 92f021ae594a..000000000000
+--- a/pkgs/by-name/dl/dleyna-core/package.nix
++++ /dev/null
+@@ -1,53 +0,0 @@
+-{
+-  stdenv,
+-  lib,
+-  fetchFromGitHub,
+-  meson,
+-  ninja,
+-  pkg-config,
+-  gupnp,
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "dleyna-core";
+-  version = "0.7.0";
+-
+-  outputs = [
+-    "out"
+-    "dev"
+-  ];
+-
+-  setupHook = ./setup-hook.sh;
+-
+-  src = fetchFromGitHub {
+-    owner = "phako";
+-    repo = "dleyna-core";
+-    rev = "v${version}";
+-    sha256 = "i4L9+iyAdBNtgImbD54jkjYL5hvzeZ2OaAyFrcFmuG0=";
+-  };
+-
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-  ];
+-
+-  propagatedBuildInputs = [
+-    gupnp
+-  ];
+-
+-  env.NIX_CFLAGS_COMPILE = toString (
+-    lib.optionals stdenv.cc.isClang [
+-      "-Wno-error=implicit-function-declaration"
+-      "-Wno-error=int-conversion"
+-    ]
+-  );
+-
+-  meta = with lib; {
+-    description = "Library of utility functions that are used by the higher level dLeyna";
+-    homepage = "https://github.com/phako/dleyna-core";
+-    maintainers = with maintainers; [ jtojnar ];
+-    platforms = platforms.unix;
+-    license = licenses.lgpl21Only;
+-  };
+-}
+diff --git a/pkgs/by-name/dl/dleyna-core/setup-hook.sh b/pkgs/by-name/dl/dleyna-core/setup-hook.sh
+deleted file mode 100644
+index 287ad4dc1897..000000000000
+--- a/pkgs/by-name/dl/dleyna-core/setup-hook.sh
++++ /dev/null
+@@ -1,8 +0,0 @@
+-addDleynaConnectorPath () {
+-    if test -d "$1/lib/dleyna-1.0/connectors"
+-    then
+-        export DLEYNA_CONNECTOR_PATH="${DLEYNA_CONNECTOR_PATH-}${DLEYNA_CONNECTOR_PATH:+:}$1/lib/dleyna-1.0/connectors"
+-    fi
+-}
+-
+-addEnvHooks "$targetOffset" addDleynaConnectorPath
+diff --git a/pkgs/by-name/dl/dleyna/package.nix b/pkgs/by-name/dl/dleyna/package.nix
+new file mode 100644
+index 000000000000..d40c9b89bbcd
+--- /dev/null
++++ b/pkgs/by-name/dl/dleyna/package.nix
+@@ -0,0 +1,57 @@
++{
++  stdenv,
++  lib,
++  docutils,
++  fetchFromGitLab,
++  meson,
++  ninja,
++  pkg-config,
++  gupnp_1_6,
++  gupnp-av,
++  gupnp-dlna,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "dleyna";
++  version = "0.8.3";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchFromGitLab {
++    domain = "gitlab.gnome.org";
++    owner = "World";
++    repo = "dLeyna";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-ti4yF8sALpWyrdQTt/jVrMKQ4PLhakEi620fJNMxT0c=";
++  };
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    docutils
++    pkg-config
++  ];
++
++  buildInputs = [
++    gupnp_1_6
++    gupnp-dlna
++    gupnp-av
++    gupnp-dlna
++  ];
++
++  mesonFlags = [
++    # Sphinx docs not installed, do not depend on sphinx
++    "-Ddocs=false"
++  ];
++
++  meta = {
++    description = "Library of utility functions that are used by the higher level dLeyna";
++    homepage = "https://gitlab.gnome.org/World/dLeyna";
++    maintainers = with lib.maintainers; [ jtojnar ];
++    platforms = lib.platforms.unix;
++    license = lib.licenses.lgpl21Only;
++  };
++})
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index fa635a073dd7..d7ce048a9e9c 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -500,6 +500,7 @@ mapAliases {
+   dibbler = throw "dibbler was removed because it is not maintained anymore"; # Added 2024-05-14
+   dillong = throw "'dillong' has been removed, as upstream is abandoned since 2021-12-13. Use either 'dillo' or 'dillo-plus'. The latter integrates features from dillong."; # Added 2024-10-07
+   diskonaut = throw "'diskonaut' was removed due to lack of upstream maintenance"; # Added 2025-01-25
++  dleyna-core = dleyna; # Added 2025-04-19
+   dnnl = throw "'dnnl' has been renamed to/replaced by 'oneDNN'"; # Converted to throw 2024-10-17
+   dnscrypt-wrapper = throw "dnscrypt-wrapper was removed because it has been effectively unmaintained since 2018. Use DNSCcrypt support in dnsdist instead"; # Added 2024-09-14
+   docear = throw "Docear was removed because it was unmaintained upstream. JabRef, Zotero, or Mendeley are potential replacements."; # Added 2024-11-02

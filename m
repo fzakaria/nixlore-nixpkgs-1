@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] coredns: 1.11.3 -> 1.12.1
-Date: Sat, 19 Apr 2025 21:39:31 +0000
-Message-ID: <400104.r2780097287@nixpkgs.nixlore.dev>
-In-Reply-To: <400104@nixpkgs.nixlore.dev>
-References: <400104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chasemapper: init at 1.5.3
+Date: Sat, 19 Apr 2025 21:40:11 +0000
+Message-ID: <400088.rc2051585627@nixpkgs.nixlore.dev>
+In-Reply-To: <400088.rc2051493979@nixpkgs.nixlore.dev>
+References: <400088@nixpkgs.nixlore.dev> <400088.rc2051493979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400104#pullrequestreview-2780097287
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2051585627
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you get rid of `with lib;` in `meta` please?
+> diff --git a/pkgs/by-name/ch/chasemapper/package.nix b/pkgs/by-name/ch/chasemapper/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  };
+> +
+> +  postPatch = ''
+> +    substituteInPlace horusmapper.py \
+> +      --replace-fail '#!/usr/bin/env python2.7' '#!${customPython}/bin/python3'
+> +  '';
+> +
+> +  installPhase = ''
+
+using install and installBin here would be better

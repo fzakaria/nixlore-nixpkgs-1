@@ -1,13 +1,13 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-of-theseus: init at unstable-2023-11-25
-Date: Sat, 19 Apr 2025 13:33:43 +0000
-Message-ID: <386169.rc2051482783@nixpkgs.nixlore.dev>
-In-Reply-To: <386169.rc2001988505@nixpkgs.nixlore.dev>
-References: <386169@nixpkgs.nixlore.dev> <386169.rc2001988505@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 15:02:41 +0000
+Message-ID: <386169.rc2051499735@nixpkgs.nixlore.dev>
+In-Reply-To: <386169.patch.e41382f92d99@nixpkgs.nixlore.dev>
+References: <386169@nixpkgs.nixlore.dev> <386169.patch.e41382f92d99@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386169#discussion_r2051482783
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386169#discussion_r2051499735
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +}:
 > +python3Packages.buildPythonApplication {
 > +  pname = "git-of-theseus";
-> +  version = "0.3.4";
+> +  version = "unstable-2023-11-25";
 
-The version must start with a digit as can be read in [`pkgs/README.md`](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#versioning), the common pattern in this case being 0.3.4-unstable-2023-11-25
+This is missing the last releases version before it. When there was none I think we use 0- instead

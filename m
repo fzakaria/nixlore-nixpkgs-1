@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argocd: 2.14.7 -> 2.14.9
-Date: Sat, 19 Apr 2025 20:22:13 +0000
-Message-ID: <395445.merged.1745094133@nixpkgs.nixlore.dev>
-In-Reply-To: <395445@nixpkgs.nixlore.dev>
-References: <395445@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-mgmt-compute: 34.0.0 -> 34.1.0
+Date: Sat, 19 Apr 2025 23:08:05 +0000
+Message-ID: <395309.c2816899014@nixpkgs.nixlore.dev>
+In-Reply-To: <395309@nixpkgs.nixlore.dev>
+References: <395309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395445
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395309#issuecomment-2816899014
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f0b5c760613e64fa861ffdc062a06c528c254c91.
+Done in #394267.

@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hobbits: enable on darwin
-Date: Sat, 19 Apr 2025 13:04:47 +0000
-Message-ID: <399324.merged.1745067887@nixpkgs.nixlore.dev>
-In-Reply-To: <399324@nixpkgs.nixlore.dev>
-References: <399324@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ejabberd:_25.03_=E2=86=92_25.04?=
+Date: Sat, 19 Apr 2025 13:13:26 +0000
+Message-ID: <399298.c2816702542@nixpkgs.nixlore.dev>
+In-Reply-To: <399298@nixpkgs.nixlore.dev>
+References: <399298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399324
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399298#issuecomment-2816702542
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2cc76d7c002ef6e579c098ba3c1b6b089423f9a5.
+Thanks, looks good. Though I can only review so much, as the ejabberd nixos test is broken (even before this PR). Can you take a look and possibly fix it in a followup?
+
+ I wonder whether this (and possibly more) should be backported to current stable (24.11), I assume it's affected too.

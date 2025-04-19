@@ -1,79 +1,45 @@
-From: "Rebecca Kelly" <bk@ancilla.ca>
+From: "sund3RRR" <sund3RRR@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] crossfire-gridarta: init at 2025-04
-Date: Sat, 19 Apr 2025 15:37:25 +0000
-Message-ID: <400098.patch.2386aba1fdc4@nixpkgs.nixlore.dev>
-In-Reply-To: <400098@nixpkgs.nixlore.dev>
-References: <400098@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] amnezia-vpn: 4.8.5.0 -> 4.8.6.0
+Date: Sat, 19 Apr 2025 15:39:09 +0000
+Message-ID: <400099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400098/commits/2386aba1fdc41f1c3047e7b176127fa47e2efae7
-X-GitHub-Login: ToxicFrog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400099
+X-GitHub-Login: sund3RRR
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is the editor for Crossfire map and archetype data.
----
- .../by-name/cr/crossfire-gridarta/package.nix | 53 +++++++++++++++++++
- 1 file changed, 53 insertions(+)
- create mode 100644 pkgs/by-name/cr/crossfire-gridarta/package.nix
+## Things done
 
-diff --git a/pkgs/by-name/cr/crossfire-gridarta/package.nix b/pkgs/by-name/cr/crossfire-gridarta/package.nix
-new file mode 100644
-index 000000000000..59d274d9774b
---- /dev/null
-+++ b/pkgs/by-name/cr/crossfire-gridarta/package.nix
-@@ -0,0 +1,53 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchgit,
-+  makeWrapper,
-+  jre,
-+  gradle,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  name = "crossfire-gridarta";
-+  version = "2025-04";
-+
-+  src = fetchgit {
-+    url = "https://git.code.sf.net/p/gridarta/gridarta";
-+    rev = "9ff39a63071fc76141117eac97a27c07d312cfb5";
-+    hash = "sha256-UotvRJey0SXhKjyKo0L7MiDtqvsBOUcT0315fkAKwb0=";
-+  };
-+
-+  nativeBuildInputs = [
-+    jre
-+    gradle
-+    makeWrapper
-+  ];
-+
-+  buildPhase = ''
-+    runHook preBuild
-+    gradle :src:crossfire:createEditorJar
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -pv $out/share/java $out/bin
-+    cp src/crossfire/build/libs/CrossfireEditor.jar $out/share/java/
-+
-+    makeWrapper ${jre}/bin/java $out/bin/crossfire-gridarta \
-+      --add-flags "-jar $out/share/java/CrossfireEditor.jar" \
-+      --set _JAVA_OPTIONS '-Dawt.useSystemAAFontSettings=on' \
-+      --set _JAVA_AWT_WM_NONREPARENTING 1
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = with lib; {
-+    description = "Map and archetype editor for the Crossfire free MMORPG";
-+    homepage = "http://crossfire.real-time.com/";
-+    license = licenses.gpl2Plus;
-+    platforms = platforms.linux;
-+    maintainers = with maintainers; [ ToxicFrog ];
-+  };
-+}
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400099
+base-commit: f2310ab2655ccf75edb25ddc2ceb617f75df887f

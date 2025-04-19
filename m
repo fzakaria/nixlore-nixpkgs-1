@@ -1,15 +1,26 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tenacity: 1.3.3 -> 1.3.4
-Date: Sat, 19 Apr 2025 02:15:29 +0000
-Message-ID: <396551.merged.1745028929@nixpkgs.nixlore.dev>
-In-Reply-To: <396551@nixpkgs.nixlore.dev>
-References: <396551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hopper: 5.5.3 -> 5.18.0
+Date: Sat, 19 Apr 2025 02:15:51 +0000
+Message-ID: <396436.c2816468378@nixpkgs.nixlore.dev>
+In-Reply-To: <396436@nixpkgs.nixlore.dev>
+References: <396436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396551
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396436#issuecomment-2816468378
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c33e7a7e47906a1cea40814751c7e50bc4c5350.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 396436`
+
+---
+### `x86_64-linux`
+
+  :x: 1 package failed to build:
+
+- hopper

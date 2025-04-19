@@ -1,13 +1,13 @@
-From: "zmberber" <zmberber@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.simplicial: init at 1.0.1
-Date: Mon, 17 Mar 2025 15:14:16 +0000
-Message-ID: <297719.closed.1742224456@nixpkgs.nixlore.dev>
-In-Reply-To: <297719@nixpkgs.nixlore.dev>
-References: <297719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pykaleidescape: 1.0.1 -> 2022.2.3
+Date: Sat, 19 Apr 2025 20:42:30 +0000
+Message-ID: <297781.closed.1745095350@nixpkgs.nixlore.dev>
+In-Reply-To: <297781@nixpkgs.nixlore.dev>
+References: <297781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297719
-X-GitHub-Login: zmberber
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297781
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

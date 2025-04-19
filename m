@@ -1,67 +1,44 @@
 From: "Stefan Wiehler" <me@sephalon.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] home-assistant-custom-components.benqprojector: init at 0.1.3
-Date: Sat, 19 Apr 2025 15:14:24 +0000
-Message-ID: <400094.patch.27eab49a9e75@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/home-assistant: add custom components to used components query
+Date: Sat, 19 Apr 2025 15:14:25 +0000
+Message-ID: <400094.patch.44dd157b6fdd@nixpkgs.nixlore.dev>
 In-Reply-To: <400094@nixpkgs.nixlore.dev>
 References: <400094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094/commits/27eab49a9e7538ba33dbab889d6860f5b917c6ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094/commits/44dd157b6fdd1923e5471e691403ead6d989a608
 X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+There should be no need to add custom components without YAML configuration to
+extraComponents for systemd service modifications to become effective (e.g.
+serial access).
 ---
- .../home-automation/home-assistant.nix        |  1 +
- .../benqprojector/package.nix                 | 29 +++++++++++++++++++
- 2 files changed, 30 insertions(+)
- create mode 100644 pkgs/servers/home-assistant/custom-components/benqprojector/package.nix
+ nixos/modules/services/home-automation/home-assistant.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-index eda79e890193..ad98e75cfbea 100644
+index ad98e75cfbea..2887e5754173 100644
 --- a/nixos/modules/services/home-automation/home-assistant.nix
 +++ b/nixos/modules/services/home-automation/home-assistant.nix
-@@ -842,6 +842,7 @@ in
+@@ -20,6 +20,7 @@ let
+     filter
+     filterAttrsRecursive
+     flatten
++    getAttr
+     hasAttrByPath
+     isAttrs
+     isDerivation
+@@ -111,7 +112,9 @@ let
+     hasAttrByPath (splitString "." component) cfg.config
+     || useComponentPlatform component
+     || useExplicitComponent component
+-    || builtins.elem component (cfg.extraComponents ++ cfg.defaultIntegrations);
++    || builtins.elem component (
++      cfg.extraComponents ++ cfg.defaultIntegrations ++ map (getAttr "domain") cfg.customComponents
++    );
  
-             # Custom components, maintained manually.
-             "amshan"
-+            "benqprojector"
-           ];
-         in
-         {
-diff --git a/pkgs/servers/home-assistant/custom-components/benqprojector/package.nix b/pkgs/servers/home-assistant/custom-components/benqprojector/package.nix
-new file mode 100644
-index 000000000000..2ae968131d14
---- /dev/null
-+++ b/pkgs/servers/home-assistant/custom-components/benqprojector/package.nix
-@@ -0,0 +1,29 @@
-+{
-+  lib,
-+  buildHomeAssistantComponent,
-+  fetchFromGitHub,
-+  benqprojector,
-+}:
-+
-+buildHomeAssistantComponent rec {
-+  owner = "rrooggiieerr";
-+  domain = "benqprojector";
-+  version = "0.1.3";
-+
-+  src = fetchFromGitHub {
-+    inherit owner;
-+    repo = "homeassistant-benqprojector";
-+    tag = version;
-+    hash = "sha256-iAFmXL10QqudECsS9u9w7KBETzu9aWCg1EBbFR1ff+o=";
-+  };
-+
-+  dependencies = [ benqprojector ];
-+
-+  meta = rec {
-+    description = "Home Assistant integration for BenQ projectors";
-+    homepage = "https://github.com/rrooggiieerr/homeassistant-benqprojector";
-+    changelog = "${homepage}/releases/tag/${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ sephalon ];
-+  };
-+}
+   # Final list of components passed into the package to include required dependencies
+   extraComponents = filter useComponent availableComponents;

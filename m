@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] anytype: Remove pointless update script from the main package
-Date: Sat, 19 Apr 2025 15:22:49 +0000
-Message-ID: <398618.rc2051507040@nixpkgs.nixlore.dev>
-In-Reply-To: <398618.patch.1d8647a28ca6@nixpkgs.nixlore.dev>
-References: <398618@nixpkgs.nixlore.dev> <398618.patch.1d8647a28ca6@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 15:34:20 +0000
+Message-ID: <398618.rc2051509261@nixpkgs.nixlore.dev>
+In-Reply-To: <398618.rc2051507040@nixpkgs.nixlore.dev>
+References: <398618@nixpkgs.nixlore.dev> <398618.rc2051507040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398618#discussion_r2051507040
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398618#discussion_r2051509261
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -  passthru.updateScript = nix-update-script {
 
-Please also remove unused variable in input field
+Good catch. Forgot about that. Thanks. Done.

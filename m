@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphw00f: 1.1.19 -> 1.2.1
-Date: Sat, 19 Apr 2025 10:17:24 +0000
-Message-ID: <399948.merged.1745057844@nixpkgs.nixlore.dev>
-In-Reply-To: <399948@nixpkgs.nixlore.dev>
-References: <399948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] rustup: refactor
+Date: Sat, 19 Apr 2025 10:19:47 +0000
+Message-ID: <400028.rc2051447204@nixpkgs.nixlore.dev>
+In-Reply-To: <400028.rc2051445851@nixpkgs.nixlore.dev>
+References: <400028@nixpkgs.nixlore.dev> <400028.rc2051445851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399948
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400028#discussion_r2051447204
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ddde6e523711dc2d229967e67a0ce266cbe9bf4.
+> diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
+> @@ -128,7 +140,7 @@ rustPlatform.buildRustPackage rec {
+>      chmod +x $out/nix-support/ld-wrapper.sh
+>    '';
+>  
+> -  env = lib.optionalAttrs (pname == "rustup") {
+> +  env = lib.optionalAttrs (finalAttrs.pname == "rustup") {
+
+@dianqk what's the point of that check? Why not just 
+```suggestion
+  env = {
+```
+?

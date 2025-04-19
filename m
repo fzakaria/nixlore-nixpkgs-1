@@ -1,39 +1,48 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python312Packages.langfuse: 2.60.2 -> 2.60.3
-Date: Sat, 19 Apr 2025 17:01:00 +0000
-Message-ID: <400125.patch.ff5f7f2cffd9@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python312Packages.art: 6.4 -> 6.5
+Date: Sat, 19 Apr 2025 17:01:01 +0000
+Message-ID: <400125.patch.76bbf69c645f@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/ff5f7f2cffd95b9b0b134d16d4728a333e905895
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/76bbf69c645fb3089ac98d9884388727c1c8c62d
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/langfuse/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/art/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
-index 9a184c75ec1c..092b82ad29be 100644
---- a/pkgs/development/python-modules/langfuse/default.nix
-+++ b/pkgs/development/python-modules/langfuse/default.nix
-@@ -18,14 +18,14 @@
+diff --git a/pkgs/development/python-modules/art/default.nix b/pkgs/development/python-modules/art/default.nix
+index 10fcac6e5961..095ecc918f5a 100644
+--- a/pkgs/development/python-modules/art/default.nix
++++ b/pkgs/development/python-modules/art/default.nix
+@@ -7,14 +7,14 @@
  
  buildPythonPackage rec {
-   pname = "langfuse";
--  version = "2.60.2";
-+  version = "2.60.3";
+   pname = "art";
+-  version = "6.4";
++  version = "6.5";
    pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "langfuse";
-     repo = "langfuse-python";
+     owner = "sepandhaghighi";
+     repo = "art";
      tag = "v${version}";
--    hash = "sha256-ipiEd03X2uyxHlcwAGL55NmF0dle4/be96MQsSt/Vvg=";
-+    hash = "sha256-B1WpBv3nWfCM4eU6e9yon5fMMWLOIHCYT/+q7u/q7fg=";
+-    hash = "sha256-qA1fhqNJbhSOvsPSgbnuRTs40OJsn7tYHWzujN2RVK8=";
++    hash = "sha256-ub+hvxYRZznql/GZjA6QXrdHUbM+QCVEYiQfQ6IOJKE=";
    };
  
-   build-system = [ poetry-core ];
+   build-system = [ setuptools ];
+@@ -36,7 +36,7 @@ buildPythonPackage rec {
+     description = "ASCII art library for Python";
+     mainProgram = "art";
+     homepage = "https://github.com/sepandhaghighi/art";
+-    changelog = "https://github.com/sepandhaghighi/art/blob/${src.rev}/CHANGELOG.md";
++    changelog = "https://github.com/sepandhaghighi/art/blob/${src.tag}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = with maintainers; [ figsoda ];
+   };

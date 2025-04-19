@@ -1,13 +1,13 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] doc: reformat nix code blocks using `nixfmt-rfc-style`
-Date: Sat, 19 Apr 2025 14:24:29 +0000
-Message-ID: <399540.c2816727633@nixpkgs.nixlore.dev>
-In-Reply-To: <399540@nixpkgs.nixlore.dev>
-References: <399540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unsure: init at 0.4.0-unstable-2025-04-15
+Date: Sat, 19 Apr 2025 14:37:49 +0000
+Message-ID: <399529.c2816732192@nixpkgs.nixlore.dev>
+In-Reply-To: <399529@nixpkgs.nixlore.dev>
+References: <399529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399540#issuecomment-2816727633
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399529#issuecomment-2816732192
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,12 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 399540`
+Command: `nixpkgs-review pr 399529`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 2 packages built:
+  :x: 2 packages failed to build:
 
-- markdown-code-runner
-- nixpkgs-manual
+- unsure
+- unsure.pubcache

@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.torch[-bin]: 2.5.1 -> 2.6.0
-Date: Thu, 17 Apr 2025 08:27:28 +0000
-Message-ID: <377785.c2812166569@nixpkgs.nixlore.dev>
-In-Reply-To: <377785@nixpkgs.nixlore.dev>
-References: <377785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.awkward-cpp: 43 -> 44
+Date: Sat, 19 Apr 2025 22:07:52 +0000
+Message-ID: <377983.c2816884310@nixpkgs.nixlore.dev>
+In-Reply-To: <377983@nixpkgs.nixlore.dev>
+References: <377983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377785#issuecomment-2812166569
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/377983#issuecomment-2816884310
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging @flokli.
-
-Massive thank you to @prusnak for helping me tremendously on this challenging torch bump!
+Done in https://github.com/NixOS/nixpkgs/commit/a6615dccd466d30afaa2a6dc8b2a7b19b70649cf.

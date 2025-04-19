@@ -1,15 +1,23 @@
-From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kimai: 2.31.0 -> 2.32.0
-Date: Sat, 19 Apr 2025 16:27:48 +0000
-Message-ID: <396666.closed.1745080068@nixpkgs.nixlore.dev>
-In-Reply-To: <396666@nixpkgs.nixlore.dev>
-References: <396666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lixPackageSets.stable.nix-fast-build: init
+Date: Sat, 19 Apr 2025 22:32:52 +0000
+Message-ID: <396601.rc2051592913@nixpkgs.nixlore.dev>
+In-Reply-To: <396601.patch.0fe518aabd59@nixpkgs.nixlore.dev>
+References: <396601@nixpkgs.nixlore.dev> <396601.patch.0fe518aabd59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396666
-X-GitHub-Login: peat-psuwit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396601#discussion_r2051592913
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
+> @@ -85,6 +85,8 @@ let
+>          nix-eval-jobs = self.callPackage (callPackage ./common-nix-eval-jobs.nix nix-eval-jobs-args) {
+>            stdenv = lixStdenv;
+>          };
+> +
+> +        nix-fast-build = self.callPackage ../../../../pkgs/by-name/ni/nix-fast-build/package.nix { };
+
+Is it possible to override with a new scope rather than do the `../../` dance?

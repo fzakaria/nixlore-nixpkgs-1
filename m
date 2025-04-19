@@ -1,38 +1,42 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] mieru: 3.13.1 -> 3.14.0
-Date: Sat, 19 Apr 2025 17:01:55 +0000
-Message-ID: <400125.patch.40daedbed925@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] igvm-tooling: fix update script
+Date: Sat, 19 Apr 2025 17:01:56 +0000
+Message-ID: <400125.patch.6ca8515e7f3a@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/40daedbed92502f15dddfb1992a7fff636cd9919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/6ca8515e7f3a6f42894c7b44a7f6111de7a744b2
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mi/mieru/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ig/igvm-tooling/package.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/mi/mieru/package.nix b/pkgs/by-name/mi/mieru/package.nix
-index 393045e5ff2b..716c85a71644 100644
---- a/pkgs/by-name/mi/mieru/package.nix
-+++ b/pkgs/by-name/mi/mieru/package.nix
-@@ -6,13 +6,13 @@
+diff --git a/pkgs/by-name/ig/igvm-tooling/package.nix b/pkgs/by-name/ig/igvm-tooling/package.nix
+index 557bcee8aa0d..05629f538466 100644
+--- a/pkgs/by-name/ig/igvm-tooling/package.nix
++++ b/pkgs/by-name/ig/igvm-tooling/package.nix
+@@ -5,7 +5,7 @@
+   fetchpatch,
+   which,
+   acpica-tools,
+-  nix-update-script,
++  unstableGitUpdater,
+ }:
  
- buildGoModule rec {
-   pname = "mieru";
--  version = "3.13.1";
-+  version = "3.14.0";
+ python3.pkgs.buildPythonApplication rec {
+@@ -62,7 +62,9 @@ python3.pkgs.buildPythonApplication rec {
+     find $out/share/igvm-tooling/acpi -name "*.dsl" -exec iasl -f {} \;
+   '';
  
-   src = fetchFromGitHub {
-     owner = "enfein";
-     repo = "mieru";
-     rev = "v${version}";
--    hash = "sha256-jZvF0vagzQRhw2vPhY61/ayki/gneG66e2MPBaqwlyk=";
-+    hash = "sha256-kQ8VwUYfNnnBPJTLsN2/VZyHZ4KReD7yJiL3ukA96o0=";
-   };
+-  passthru.updateScript = nix-update-script { };
++  passthru.updateScript = unstableGitUpdater {
++    tagPrefix = "igvm-";
++  };
  
-   vendorHash = "sha256-pKcdvP38fZ2KFYNDx6I4TfmnnvWKzFDvz80xMkUojqM=";
+   meta = {
+     description = "IGVM Image Generator";

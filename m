@@ -1,52 +1,46 @@
 From: "Michal Sojka" <michal.sojka@cvut.cz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libtracefs: 1.8.1 -> 1.8.2
-Date: Sat, 19 Apr 2025 06:43:58 +0000
-Message-ID: <399980.patch.89b23a598bde@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trace-cmd: 3.3.1 -> 3.3.2
+Date: Sat, 19 Apr 2025 06:43:59 +0000
+Message-ID: <399980.patch.0d5155881c3f@nixpkgs.nixlore.dev>
 In-Reply-To: <399980@nixpkgs.nixlore.dev>
 References: <399980@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399980/commits/89b23a598bdebba6a049dc6a40c6667b49fc735d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399980/commits/0d5155881c3f3d12ab81955392ee2ae271ada2fc
 X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/tag/?h=libtracefs-1.8.2
+Changelog: https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/tag/?h=trace-cmd-v3.3.2
 ---
- pkgs/by-name/li/libtracefs/package.nix | 13 ++-----------
- 1 file changed, 2 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/trace-cmd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/li/libtracefs/package.nix b/pkgs/by-name/li/libtracefs/package.nix
-index d60221e81afd..0dd3bda9726b 100644
---- a/pkgs/by-name/li/libtracefs/package.nix
-+++ b/pkgs/by-name/li/libtracefs/package.nix
-@@ -16,26 +16,17 @@
-   ninja,
-   cunit,
-   gitUpdater,
--  fetchpatch,
+diff --git a/pkgs/os-specific/linux/trace-cmd/default.nix b/pkgs/os-specific/linux/trace-cmd/default.nix
+index 6557063373e7..1768aa98e226 100644
+--- a/pkgs/os-specific/linux/trace-cmd/default.nix
++++ b/pkgs/os-specific/linux/trace-cmd/default.nix
+@@ -16,11 +16,11 @@
  }:
- 
  stdenv.mkDerivation rec {
-   pname = "libtracefs";
--  version = "1.8.1";
-+  version = "1.8.2";
+   pname = "trace-cmd";
+-  version = "3.3.1";
++  version = "3.3.2";
  
    src = fetchzip {
-     url = "https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/snapshot/libtracefs-libtracefs-${version}.tar.gz";
--    hash = "sha256-2UiEgY4mQRLpWah+2rVfPiiUYBSSzRAy5gOv4YELQFQ=";
-+    hash = "sha256-rpZUa34HMnDMSsGGwtOriEEHDfnW8emRSHZxzRkY3c4=";
+     url = "https://git.kernel.org/pub/scm/utils/trace-cmd/trace-cmd.git/snapshot/trace-cmd-v${version}.tar.gz";
+-    hash = "sha256-kEji3qDqQsSK0tL8Fx2ycSd2lTXBXOHHTvsb6XDNSa8=";
++    hash = "sha256-35BEzuevGiRQFqvWOQK1m20juhSd5101a8bBsNtM8Eo=";
    };
  
--  patches = [
--    (fetchpatch {
--      name = "add-missing-documentation-to-meson-build.patch";
--      url = "https://git.kernel.org/pub/scm/libs/libtrace/libtracefs.git/patch/?id=4cbebed79b1fe933367e298ea7ddef694b9f98d0";
--      hash = "sha256-tSaR0wpxrm50IyMgMoUCcHBB9r8lQQZZYGru6Znre50=";
--    })
--  ];
--
-   postPatch = ''
-     chmod +x samples/extract-example.sh
-     patchShebangs --build check-manpages.sh samples/extract-example.sh Documentation/install-docs.sh.in
+   # Don't build and install html documentation
+@@ -83,7 +83,7 @@ stdenv.mkDerivation rec {
+     "libdir=${placeholder "lib"}/lib"
+     "pkgconfig_dir=${placeholder "dev"}/lib/pkgconfig"
+     "includedir=${placeholder "dev"}/include"
+-    "BASH_COMPLETE_DIR=${placeholder "out"}/share/bash-completion/completions"
++    "completion_dir=${placeholder "out"}/share/bash-completion/completions"
+   ];
+ 
+   passthru.updateScript = gitUpdater {

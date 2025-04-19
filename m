@@ -1,48 +1,82 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catcli: drop
-Date: Sat, 19 Apr 2025 01:37:57 +0000
-Message-ID: <399917@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catcli: drop
+Date: Sat, 19 Apr 2025 01:37:58 +0000
+Message-ID: <399917.patch.7c7410ff6af4@nixpkgs.nixlore.dev>
+In-Reply-To: <399917@nixpkgs.nixlore.dev>
+References: <399917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399917
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399917/commits/7c7410ff6af4bbc3323e93dc54ad52f176a66d00
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pr drops catcli which https://github.com/NixOS/nixpkgs/pull/387284 notes has been archived on github in favor of gocatcli.
-I assume there is going to be breaking behavior for the users considering the language switch. so i propose keeping catcli around for 25.05 and dropping it by 25.11.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/catcli/package.nix | 44 ------------------------------
+ pkgs/top-level/aliases.nix         |  1 +
+ 2 files changed, 1 insertion(+), 44 deletions(-)
+ delete mode 100644 pkgs/by-name/ca/catcli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399917
-base-commit: a059c97f744ef56f4e24c0e210cd6e6d4bfb891e
+diff --git a/pkgs/by-name/ca/catcli/package.nix b/pkgs/by-name/ca/catcli/package.nix
+deleted file mode 100644
+index 2e330b671508..000000000000
+--- a/pkgs/by-name/ca/catcli/package.nix
++++ /dev/null
+@@ -1,44 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitHub,
+-  python3,
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "catcli";
+-  version = "1.0";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "deadc0de6";
+-    repo = pname;
+-    tag = "v${version}";
+-    hash = "sha256-dAt9NysH3q5YC+vO9XTnapBxFZmC4vWwJ8SxT9CzCQE=";
+-  };
+-
+-  postPatch = "patchShebangs . ";
+-
+-  propagatedBuildInputs = with python3.pkgs; [
+-    anytree
+-    docopt
+-    fusepy
+-    pyfzf
+-    types-docopt
+-    cmd2
+-    natsort
+-  ];
+-
+-  nativeCheckInputs = with python3.pkgs; [
+-    pytestCheckHook
+-  ];
+-
+-  meta = with lib; {
+-    description = "Command line catalog tool for your offline data";
+-    mainProgram = "catcli";
+-    homepage = "https://github.com/deadc0de6/catcli";
+-    changelog = "https://github.com/deadc0de6/catcli/releases/tag/v${version}";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ petersjt014 ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index ebd3a2b31f29..7769eeb5b1e7 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -393,6 +393,7 @@ mapAliases {
+   callPackage_i686 = pkgsi686Linux.callPackage;
+   cargo-asm = throw "'cargo-asm' has been removed due to lack of upstream maintenance. Consider 'cargo-show-asm' as an alternative.";
+   cask = emacs.pkgs.cask; # Added 2022-11-12
++  catcli = throw "catcli has been superseded by gocatcli"; # Added 2025-04-19
+   canonicalize-jars-hook = stripJavaArchivesHook; # Added 2024-03-17
+   cargo-deps = throw "cargo-deps has been removed as the repository is deleted"; # Added 2024-04-09
+   cargo-espflash = espflash;

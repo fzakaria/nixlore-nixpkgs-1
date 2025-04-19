@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kexec-tools: passthru kexec tests and migrate to runTest
-Date: Sat, 19 Apr 2025 10:14:49 +0000
-Message-ID: <399539.merged.1745057689@nixpkgs.nixlore.dev>
-In-Reply-To: <399539@nixpkgs.nixlore.dev>
-References: <399539@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.11] heroic: take NIXOS_OZONE_WL into account
+Date: Sat, 19 Apr 2025 12:07:50 +0000
+Message-ID: <399138.r2779949512@nixpkgs.nixlore.dev>
+In-Reply-To: <399138@nixpkgs.nixlore.dev>
+References: <399138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399539
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399138#pullrequestreview-2779949512
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ad61b022be636cc91ab14e89842bdb9a8a1a9d0.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

@@ -1,15 +1,41 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vgmstream: disable CELT support on non-x86_64
-Date: Sat, 19 Apr 2025 11:25:22 +0000
-Message-ID: <399984.c2816666382@nixpkgs.nixlore.dev>
-In-Reply-To: <399984@nixpkgs.nixlore.dev>
-References: <399984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylddwrap: set `pyproject = true`, fix flaky build
+Date: Sat, 19 Apr 2025 11:27:01 +0000
+Message-ID: <400032.c2816666766@nixpkgs.nixlore.dev>
+In-Reply-To: <400032@nixpkgs.nixlore.dev>
+References: <400032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399984#issuecomment-2816666382
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400032#issuecomment-2816666766
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build vgmstream
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400032`
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- python312Packages.deal
+- python312Packages.deal-solver
+- python312Packages.deal-solver.dist
+- python312Packages.deal.dist
+- python312Packages.icontract
+- python312Packages.icontract.dist
+- python312Packages.pylddwrap
+- python312Packages.pylddwrap.dist
+- python313Packages.deal
+- python313Packages.deal-solver
+- python313Packages.deal-solver.dist
+- python313Packages.deal.dist
+- python313Packages.icontract
+- python313Packages.icontract.dist
+- python313Packages.pylddwrap
+- python313Packages.pylddwrap.dist

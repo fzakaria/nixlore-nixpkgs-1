@@ -1,37 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] glamoroustoolkit: 1.1.19 -> 1.1.21
-Date: Sat, 19 Apr 2025 17:01:27 +0000
-Message-ID: <400125.patch.dff5f92cf611@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] daisydisk: 4.30 -> 4.31
+Date: Sat, 19 Apr 2025 17:01:28 +0000
+Message-ID: <400125.patch.1318ca48c287@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/dff5f92cf611162402640192b173c9d40e2ed9e8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/1318ca48c287665efb8ea077acc5cfbdc114c8bf
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gl/glamoroustoolkit/package.nix | 4 ++--
+ pkgs/by-name/da/daisydisk/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gl/glamoroustoolkit/package.nix b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-index e850fcda9fe2..141e85552bf6 100644
---- a/pkgs/by-name/gl/glamoroustoolkit/package.nix
-+++ b/pkgs/by-name/gl/glamoroustoolkit/package.nix
-@@ -27,12 +27,12 @@
+diff --git a/pkgs/by-name/da/daisydisk/package.nix b/pkgs/by-name/da/daisydisk/package.nix
+index 9ee74970ce10..c6309a84d5c0 100644
+--- a/pkgs/by-name/da/daisydisk/package.nix
++++ b/pkgs/by-name/da/daisydisk/package.nix
+@@ -11,11 +11,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "glamoroustoolkit";
--  version = "1.1.19";
-+  version = "1.1.21";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "daisydisk";
+-  version = "4.30";
++  version = "4.31";
  
    src = fetchzip {
-     url = "https://github.com/feenkcom/gtoolkit-vm/releases/download/v${finalAttrs.version}/GlamorousToolkit-x86_64-unknown-linux-gnu.zip";
+     url = "https://daisydiskapp.com/download/DaisyDisk.zip";
+-    hash = "sha256-4nVD5FXj0Ol+QQ7NYUxGH3DzkXEpTawJoZpUgdIUNVY=";
++    hash = "sha256-z0F1sHihmXR5hN/AwrxLr9ZxfcCN+OSeWvWBe+qwWMU=";
      stripRoot = false;
--    hash = "sha256-rfn3IC3N6b7w40H7I7GmPv7xjCa+Ackh5GQ3lWbcdZY=";
-+    hash = "sha256-KQOTCB34zxy34y5gq+xUjBiBO5zKSZHRDtQY/DnRkdo=";
    };
  
-   nativeBuildInputs = [

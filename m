@@ -1,22 +1,15 @@
-From: "MichaelXavier" <MichaelXavier@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic-rest-server: add htpasswd-file setting
-Date: Sat, 19 Apr 2025 21:42:24 +0000
-Message-ID: <398536.rc2051586065@nixpkgs.nixlore.dev>
-In-Reply-To: <398536.patch.b87080e2ab44@nixpkgs.nixlore.dev>
-References: <398536@nixpkgs.nixlore.dev> <398536.patch.b87080e2ab44@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyvex: 9.2.148 -> 9.2.149
+Date: Sat, 19 Apr 2025 22:55:24 +0000
+Message-ID: <398343.c2816895450@nixpkgs.nixlore.dev>
+In-Reply-To: <398343@nixpkgs.nixlore.dev>
+References: <398343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398536#discussion_r2051586065
-X-GitHub-Login: MichaelXavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398343#issuecomment-2816895450
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic-rest-server.nix b/nixos/modules/services/backup/restic-rest-server.nix
-> @@ -84,6 +90,7 @@ in
->          ExecStart = ''
->            ${cfg.package}/bin/rest-server \
->            --path ${cfg.dataDir} \
-> +          --htpasswd-file ${cfg.htpasswd-file} \
-
-@gabevenberg I think this fails if htpasswd-file is null because it will try to convert it to a string.
+Done in #398997.

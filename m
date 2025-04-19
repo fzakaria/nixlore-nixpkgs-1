@@ -1,15 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: yandex-browser: URL field does not display the address when entered
-Date: Thu, 17 Apr 2025 17:54:57 +0000
-Message-ID: <371225.closed.1744912497@nixpkgs.nixlore.dev>
-In-Reply-To: <371225@nixpkgs.nixlore.dev>
-References: <371225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] {simple64,inochi-session,inochi-creator}: use patchelf instead of LD_LIBRARY_PATH
+Date: Sat, 19 Apr 2025 01:54:01 +0000
+Message-ID: <371154.merged.1745027641@nixpkgs.nixlore.dev>
+In-Reply-To: <371154@nixpkgs.nixlore.dev>
+References: <371154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/371225
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/371154
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+Merged into master as 429764b18edaaeef66b704bc8eb65990764de879.

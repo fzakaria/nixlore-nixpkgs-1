@@ -1,15 +1,15 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "antonmosich" <antonmosich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/tzupdate: make enabled module actually be enabled
-Date: Fri, 18 Apr 2025 06:57:54 +0000
-Message-ID: <361373.c2814707489@nixpkgs.nixlore.dev>
-In-Reply-To: <361373@nixpkgs.nixlore.dev>
-References: <361373@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: deltachat-desktop
+Date: Sat, 19 Apr 2025 15:28:22 +0000
+Message-ID: <361410.closed.1745076502@nixpkgs.nixlore.dev>
+In-Reply-To: <361410@nixpkgs.nixlore.dev>
+References: <361410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/361373#issuecomment-2814707489
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/361410
+X-GitHub-Login: antonmosich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks, done
+Closed.

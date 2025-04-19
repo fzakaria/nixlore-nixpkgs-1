@@ -1,59 +1,17 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "TomMD" <TomMD@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] olivetin: init at 2025.4.22
-Date: Fri, 18 Apr 2025 23:53:25 +0000
-Message-ID: <395047.c2816365480@nixpkgs.nixlore.dev>
-In-Reply-To: <395047@nixpkgs.nixlore.dev>
-References: <395047@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] solana-agave: init at 2.1.21
+Date: Sat, 19 Apr 2025 01:06:59 +0000
+Message-ID: <394782.c2816424699@nixpkgs.nixlore.dev>
+In-Reply-To: <394782@nixpkgs.nixlore.dev>
+References: <394782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395047#issuecomment-2816365480
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394782#issuecomment-2816424699
+X-GitHub-Login: TomMD
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+CC @0xnetfox @happysalada and @aikooo7 .
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 395047`
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14543344797
-
----
-### `x86_64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- olivetin
-
----
-### `aarch64-linux`
-
-  :fast_forward: 2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
-
-  :white_check_mark: 1 package built:
-
-- olivetin
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- olivetin
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- olivetin
+You are maintainers of the "solana-cli" package, but that package is based on a source repository that is deprecated after having been folded into the agave repository (which is packaged here in this PR as solana-agave). This is merely an FYI and I'm not asking for anything but seems appropriate you should get a FYI ping.

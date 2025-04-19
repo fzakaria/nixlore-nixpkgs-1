@@ -1,36 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] terraform-providers.tencentcloud: 1.81.181 -> 1.81.183
-Date: Sat, 19 Apr 2025 17:00:58 +0000
-Message-ID: <400125.patch.70a8a08dce22@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] docker-credential-gcr: 2.1.27 -> 2.1.28
+Date: Sat, 19 Apr 2025 17:00:59 +0000
+Message-ID: <400125.patch.2319accda4ca@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/70a8a08dce22372aad2c8ed7cf9cb445501845c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/2319accda4ca88afc10b4f942f751c17498bcee5
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../networking/cluster/terraform-providers/providers.json     | 4 ++--
+ pkgs/by-name/do/docker-credential-gcr/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/terraform-providers/providers.json b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-index 40beb3a57549..3960fe6da969 100644
---- a/pkgs/applications/networking/cluster/terraform-providers/providers.json
-+++ b/pkgs/applications/networking/cluster/terraform-providers/providers.json
-@@ -1309,11 +1309,11 @@
-     "vendorHash": "sha256-IKoDnClkmcCDFyt9QqWp10vZjfQpWByoUArY+hkXkVE="
-   },
-   "tencentcloud": {
--    "hash": "sha256-ZLjCtxR9CPYCcEIlm+cTN1lLhLu8D+BAGEvjzKbQhH8=",
-+    "hash": "sha256-GhIdOdS098ko1o1HMdu6EGqNaSQmodhY8mu3hyhMiew=",
-     "homepage": "https://registry.terraform.io/providers/tencentcloudstack/tencentcloud",
-     "owner": "tencentcloudstack",
-     "repo": "terraform-provider-tencentcloud",
--    "rev": "v1.81.181",
-+    "rev": "v1.81.183",
-     "spdx": "MPL-2.0",
-     "vendorHash": null
-   },
+diff --git a/pkgs/by-name/do/docker-credential-gcr/package.nix b/pkgs/by-name/do/docker-credential-gcr/package.nix
+index 18a0f7a1580d..fca6d9a8c079 100644
+--- a/pkgs/by-name/do/docker-credential-gcr/package.nix
++++ b/pkgs/by-name/do/docker-credential-gcr/package.nix
+@@ -9,13 +9,13 @@
+ 
+ buildGoModule rec {
+   pname = "docker-credential-gcr";
+-  version = "2.1.27";
++  version = "2.1.28";
+ 
+   src = fetchFromGitHub {
+     owner = "GoogleCloudPlatform";
+     repo = "docker-credential-gcr";
+     tag = "v${version}";
+-    hash = "sha256-WoTbqqbFoIS525uytYAYmzrFbRYBi1C65Z5EDwzu6GI=";
++    hash = "sha256-8aFkafSsn8BZz6tB3wh2OqQA6E10NyY3J1XqNgelk+A=";
+   };
+ 
+   postPatch = ''

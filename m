@@ -1,19 +1,15 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbspy: 0.32.0 -> 0.33.0
-Date: Sat, 19 Apr 2025 07:50:21 +0000
-Message-ID: <399925.r2779903355@nixpkgs.nixlore.dev>
-In-Reply-To: <399925@nixpkgs.nixlore.dev>
-References: <399925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restate: 1.3.1 -> 1.3.2
+Date: Sat, 19 Apr 2025 07:50:31 +0000
+Message-ID: <399850.merged.1745049031@nixpkgs.nixlore.dev>
+In-Reply-To: <399850@nixpkgs.nixlore.dev>
+References: <399850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399925#pullrequestreview-2779903355
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399850
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-waiting for CI, but seems ok
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+Merged into master as 72927d5ca7bdbf7853781d252ef7fef333400103.

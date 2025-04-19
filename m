@@ -1,15 +1,17 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpack: allow building on all platforms
-Date: Sat, 19 Apr 2025 21:25:59 +0000
-Message-ID: <400100.merged.1745097959@nixpkgs.nixlore.dev>
-In-Reply-To: <400100@nixpkgs.nixlore.dev>
-References: <400100@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qlog: 0.43.0 -> 0.43.1
+Date: Sat, 19 Apr 2025 21:26:08 +0000
+Message-ID: <400076.r2780094958@nixpkgs.nixlore.dev>
+In-Reply-To: <400076@nixpkgs.nixlore.dev>
+References: <400076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400100
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400076#pullrequestreview-2780094958
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3c060a0647fc253cdbf56297e613e898460c1d8.
+Approved.
+
+Reviewed-by: sikmir <sikmir@users.noreply.github.com>

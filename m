@@ -1,49 +1,43 @@
 From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] xpaWithNvenc: move to by-name
-Date: Sat, 19 Apr 2025 03:41:07 +0000
-Message-ID: <399942.patch.8f0204a3196e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] libfakeXinerama: cleanup
+Date: Sat, 19 Apr 2025 03:41:08 +0000
+Message-ID: <399942.patch.661f5b3de817@nixpkgs.nixlore.dev>
 In-Reply-To: <399942@nixpkgs.nixlore.dev>
 References: <399942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399942/commits/8f0204a3196e22eb163700c41fb4430d677c0ea0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399942/commits/661f5b3de817ceebaeb33589cb0050c72bf5a0f4
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/xp/xpaWithNvenc/package.nix | 8 ++++++++
- pkgs/top-level/all-packages.nix          | 4 ----
- 2 files changed, 8 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/by-name/xp/xpaWithNvenc/package.nix
+ pkgs/tools/X11/xpra/libfakeXinerama.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/xp/xpaWithNvenc/package.nix b/pkgs/by-name/xp/xpaWithNvenc/package.nix
-new file mode 100644
-index 000000000000..169c3a657a19
---- /dev/null
-+++ b/pkgs/by-name/xp/xpaWithNvenc/package.nix
-@@ -0,0 +1,8 @@
-+{
-+  xpra,
-+  linuxPackages,
-+}:
-+xpra.override {
-+  withNvenc = true;
-+  nvidia_x11 = linuxPackages.nvidia_x11.override { libsOnly = true; };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index e02b83ccb7c4..7a48a2772667 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16819,10 +16819,6 @@ with pkgs;
-   libxpdf = callPackage ../applications/misc/xpdf/libxpdf.nix { };
+diff --git a/pkgs/tools/X11/xpra/libfakeXinerama.nix b/pkgs/tools/X11/xpra/libfakeXinerama.nix
+index 2b533c1aacca..51f16727c4ec 100644
+--- a/pkgs/tools/X11/xpra/libfakeXinerama.nix
++++ b/pkgs/tools/X11/xpra/libfakeXinerama.nix
+@@ -6,12 +6,12 @@
+   libXinerama,
+ }:
  
-   xpra = callPackage ../tools/X11/xpra { };
--  xpraWithNvenc = callPackage ../tools/X11/xpra {
--    withNvenc = true;
--    nvidia_x11 = linuxPackages.nvidia_x11.override { libsOnly = true; };
--  };
-   libfakeXinerama = callPackage ../tools/X11/xpra/libfakeXinerama.nix { };
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libfakeXinerama";
+   version = "0.1.0";
  
-   xmp = callPackage ../applications/audio/xmp {
+   src = fetchurl {
+-    url = "https://www.xpra.org/src/${pname}-${version}.tar.bz2";
++    url = "https://www.xpra.org/src/libfakeXinerama-${finalAttrs.version}.tar.bz2";
+     sha256 = "0gxb8jska2anbb3c1m8asbglgnwylgdr44x9lr8yh91hjxsqadkx";
+   };
+ 
+@@ -46,4 +46,4 @@ stdenv.mkDerivation rec {
+     maintainers = [ lib.maintainers.nickcao ];
+     license = lib.licenses.mit;
+   };
+-}
++})

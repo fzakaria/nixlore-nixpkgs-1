@@ -1,49 +1,109 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pocket-id: make overridable
-Date: Sat, 19 Apr 2025 08:31:47 +0000
-Message-ID: <399999@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pocket-id: make overridable
+Date: Sat, 19 Apr 2025 08:31:48 +0000
+Message-ID: <399999.patch.c07b1a9fed64@nixpkgs.nixlore.dev>
+In-Reply-To: <399999@nixpkgs.nixlore.dev>
+References: <399999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399999
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399999/commits/c07b1a9fed64e6bd5a25fd148de98e024ca3641b
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Depends on https://github.com/NixOS/nixpkgs/pull/399817~~
-
-See https://github.com/NixOS/nixpkgs/pull/399817#discussion_r2051172414 as a use case
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/po/pocket-id/package.nix | 36 +++++++++++----------------
+ 1 file changed, 14 insertions(+), 22 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399999
-base-commit: c2d7322efd624f2d073a0ced715b80a5569442fe
+diff --git a/pkgs/by-name/po/pocket-id/package.nix b/pkgs/by-name/po/pocket-id/package.nix
+index f7b9f42dda51..f5cafcae0af3 100644
+--- a/pkgs/by-name/po/pocket-id/package.nix
++++ b/pkgs/by-name/po/pocket-id/package.nix
+@@ -10,20 +10,22 @@
+   nix-update-script,
+ }:
+ 
+-let
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "pocket-id";
+   version = "0.48.0";
++
+   src = fetchFromGitHub {
+     owner = "pocket-id";
+     repo = "pocket-id";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-ax5E3e3GUrQLVsQREUhjmORjXQgKrEBVa9ySJr5ZLUY=";
+   };
+ 
+   backend = buildGoModule {
+     pname = "pocket-id-backend";
+-    inherit version src;
++    inherit (finalAttrs) version src;
+ 
+-    sourceRoot = "${src.name}/backend";
++    sourceRoot = "${finalAttrs.src.name}/backend";
+ 
+     vendorHash = "sha256-0LAlltXd7YNQu7ymdjUSy75hMBz6MpvmUtgct43BU7M=";
+ 
+@@ -32,11 +34,11 @@ let
+     '';
+   };
+ 
+-  frontend = buildNpmPackage (finalAttrs: {
++  frontend = buildNpmPackage {
+     pname = "pocket-id-frontend";
+-    inherit version src;
++    inherit (finalAttrs) version src;
+ 
+-    sourceRoot = "${src.name}/frontend";
++    sourceRoot = "${finalAttrs.src.name}/frontend";
+ 
+     npmDepsHash = "sha256-CKxa0uL7pBQJiA2LPDA/HQvRk8sjphZ9nur8jb7BnU8=";
+     npmFlags = [ "--legacy-peer-deps" ];
+@@ -66,17 +68,7 @@ let
+ 
+       runHook postInstall
+     '';
+-  });
+-
+-in
+-stdenvNoCC.mkDerivation {
+-  pname = "pocket-id";
+-  inherit
+-    version
+-    src
+-    backend
+-    frontend
+-    ;
++  };
+ 
+   dontUnpack = true;
+ 
+@@ -84,8 +76,8 @@ stdenvNoCC.mkDerivation {
+     runHook preInstall
+ 
+     mkdir -p $out/bin
+-    ln -s ${backend}/bin/pocket-id-backend $out/bin/pocket-id-backend
+-    ln -s ${frontend}/bin/pocket-id-frontend $out/bin/pocket-id-frontend
++    ln -s ${finalAttrs.backend}/bin/pocket-id-backend $out/bin/pocket-id-backend
++    ln -s ${finalAttrs.frontend}/bin/pocket-id-frontend $out/bin/pocket-id-frontend
+ 
+     runHook postInstall
+   '';
+@@ -107,7 +99,7 @@ stdenvNoCC.mkDerivation {
+   meta = {
+     description = "OIDC provider with passkeys support";
+     homepage = "https://pocket-id.org";
+-    changelog = "https://github.com/pocket-id/pocket-id/releases/tag/v${version}";
++    changelog = "https://github.com/pocket-id/pocket-id/releases/tag/v${finalAttrs.version}";
+     license = lib.licenses.bsd2;
+     maintainers = with lib.maintainers; [
+       gepbird
+@@ -116,4 +108,4 @@ stdenvNoCC.mkDerivation {
+     ];
+     platforms = lib.platforms.unix;
+   };
+-}
++})

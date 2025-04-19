@@ -1,21 +1,15 @@
-From: "phaer" <phaer@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale-auth: restart on-failure and wait for tailscaled
-Date: Fri, 18 Apr 2025 22:27:56 +0000
-Message-ID: <393038.r2779536352@nixpkgs.nixlore.dev>
-In-Reply-To: <393038@nixpkgs.nixlore.dev>
-References: <393038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imapdedup: 1.1 -> 1.2
+Date: Sat, 19 Apr 2025 00:55:45 +0000
+Message-ID: <392609.merged.1745024145@nixpkgs.nixlore.dev>
+In-Reply-To: <392609@nixpkgs.nixlore.dev>
+References: <392609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393038#pullrequestreview-2779536352
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392609
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Agreed - a local tailscale daemon is required anyways.
-
-Thanks for fixing @bouk, and for the ping @06kellyjac
-
-Reviewed-by: phaer <phaer@users.noreply.github.com>
+Merged into master as b103834ae6bedad741a66361bf3ea7d8f743aa81.

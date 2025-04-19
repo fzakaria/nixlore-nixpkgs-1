@@ -1,53 +1,49 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "eymeric" <eymericdechelette@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kalker: fix build by patching cargo lock
-Date: Sat, 19 Apr 2025 12:50:20 +0000
-Message-ID: <400068@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kalker: fix build by patching cargo lock
+Date: Sat, 19 Apr 2025 12:50:21 +0000
+Message-ID: <400068.patch.88c60571f5cf@nixpkgs.nixlore.dev>
+In-Reply-To: <400068@nixpkgs.nixlore.dev>
+References: <400068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400068
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400068/commits/88c60571f5cf28f43d463beda8b1440f82d26687
 X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fix kalker build
-
-## Things done
-
-Patch cargo.lock in kalker.
-Just ran a `cargo update` to be able to build using the latest rust.
-The error it solve :
-```
-error: older versions of the `wasm-bindgen` crate are incompatible with current versions of Rust; please update to `wasm-bindgen` v0.2.88
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ka/kalker/package.nix | 13 ++++++++++++-
+ 1 file changed, 12 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400068
-base-commit: d5d34fcd779e3c6bfdf081a637d603dac8df6d5e
+diff --git a/pkgs/by-name/ka/kalker/package.nix b/pkgs/by-name/ka/kalker/package.nix
+index 62d73f96b129..be92531e950c 100644
+--- a/pkgs/by-name/ka/kalker/package.nix
++++ b/pkgs/by-name/ka/kalker/package.nix
+@@ -2,6 +2,7 @@
+   lib,
+   rustPlatform,
+   fetchFromGitHub,
++  fetchpatch,
+   gmp,
+   mpfr,
+   libmpc,
+@@ -19,7 +20,17 @@ rustPlatform.buildRustPackage rec {
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-IYxgh6ni3BFnocHGKwKUqgSC2xUjn0b/4pBqRC5iY8U=";
++  cargoHash = "sha256-LEP2ebthwtpPSRmJt0BW/T/lB6EE+tylyVv+PDt8UoQ=";
++
++  cargoPatches = [
++    # Fixes build issue by just running cargo update
++    # Can be removed on next release
++    (fetchpatch {
++      name = "bump_cargo_deps.patch";
++      url = "https://github.com/PaddiM8/kalker/commit/81bf66950a9dfeca4ab5fdd12774c93e40021eb1.patch";
++      hash = "sha256-XT8jXTMIMOFw8OieoQM7IkUqw3SDi1c9eE1cD15BI9I=";
++    })
++  ];
+ 
+   buildInputs = [
+     gmp

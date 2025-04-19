@@ -1,47 +1,244 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "Piotr Kwiecinski" <2151333+piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixosTests.man: migrate to runTest
-Date: Sat, 19 Apr 2025 20:22:12 +0000
-Message-ID: <400169@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixosTests.man: migrate to runTest
+Date: Sat, 19 Apr 2025 20:22:13 +0000
+Message-ID: <400169.patch.193857d5823e@nixpkgs.nixlore.dev>
+In-Reply-To: <400169@nixpkgs.nixlore.dev>
+References: <400169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400169
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400169/commits/193857d5823ed65199a7296a524de72d2967838a
 X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Part of #386873
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/tests/all-tests.nix |   2 +-
+ nixos/tests/man.nix       | 192 +++++++++++++++++++-------------------
+ 2 files changed, 96 insertions(+), 98 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400169
-base-commit: 36f8429400612d05a21cacf515d8c76051260389
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 0e460313dc69..27cda8ba09f2 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -770,7 +770,7 @@ in
+   mailhog = runTest ./mailhog.nix;
+   mailpit = runTest ./mailpit.nix;
+   mailman = runTest ./mailman.nix;
+-  man = handleTest ./man.nix { };
++  man = runTest ./man.nix;
+   mariadb-galera = handleTest ./mysql/mariadb-galera.nix { };
+   marytts = handleTest ./marytts.nix { };
+   mastodon = pkgs.recurseIntoAttrs (handleTest ./web-apps/mastodon { inherit handleTestOn; });
+diff --git a/nixos/tests/man.nix b/nixos/tests/man.nix
+index 510a46a46ec9..5155fcbe055a 100644
+--- a/nixos/tests/man.nix
++++ b/nixos/tests/man.nix
+@@ -1,111 +1,109 @@
+-import ./make-test-python.nix (
+-  { pkgs, lib, ... }:
+-  let
+-    manImplementations = [
+-      "mandoc"
+-      "man-db"
+-    ];
++{ pkgs, lib, ... }:
++let
++  manImplementations = [
++    "mandoc"
++    "man-db"
++  ];
+ 
+-    machineNames = builtins.map machineSafe manImplementations;
++  machineNames = builtins.map machineSafe manImplementations;
+ 
+-    makeConfig = useImpl: {
+-      # Note: mandoc currently can't index symlinked section directories.
+-      # So if a man section comes from one package exclusively (e. g.
+-      # 1p from man-pages-posix and 2 from man-pages), it isn't searchable.
+-      environment.systemPackages = [
+-        pkgs.man-pages
+-        pkgs.openssl
+-        pkgs.libunwind
+-      ];
++  makeConfig = useImpl: {
++    # Note: mandoc currently can't index symlinked section directories.
++    # So if a man section comes from one package exclusively (e. g.
++    # 1p from man-pages-posix and 2 from man-pages), it isn't searchable.
++    environment.systemPackages = [
++      pkgs.man-pages
++      pkgs.openssl
++      pkgs.libunwind
++    ];
+ 
+-      documentation = {
+-        enable = true;
+-        nixos.enable = lib.mkForce true;
+-        dev.enable = true;
+-        man =
+-          {
+-            enable = true;
+-            generateCaches = true;
+-          }
+-          // lib.listToAttrs (
+-            builtins.map (impl: {
+-              name = impl;
+-              value = {
+-                enable = useImpl == impl;
+-              };
+-            }) manImplementations
+-          );
+-      };
++    documentation = {
++      enable = true;
++      nixos.enable = lib.mkForce true;
++      dev.enable = true;
++      man =
++        {
++          enable = true;
++          generateCaches = true;
++        }
++        // lib.listToAttrs (
++          builtins.map (impl: {
++            name = impl;
++            value = {
++              enable = useImpl == impl;
++            };
++          }) manImplementations
++        );
+     };
++  };
+ 
+-    machineSafe = builtins.replaceStrings [ "-" ] [ "_" ];
+-  in
+-  {
+-    name = "man";
+-    meta.maintainers = [ lib.maintainers.sternenseemann ];
++  machineSafe = builtins.replaceStrings [ "-" ] [ "_" ];
++in
++{
++  name = "man";
++  meta.maintainers = [ lib.maintainers.sternenseemann ];
+ 
+-    nodes = lib.listToAttrs (
+-      builtins.map (i: {
+-        name = machineSafe i;
+-        value = makeConfig i;
+-      }) manImplementations
+-    );
++  nodes = lib.listToAttrs (
++    builtins.map (i: {
++      name = machineSafe i;
++      value = makeConfig i;
++    }) manImplementations
++  );
+ 
+-    testScript =
+-      ''
+-        import re
+-        start_all()
++  testScript =
++    ''
++      import re
++      start_all()
+ 
+-        def match_man_k(page, section, haystack):
+-          """
+-          Check if the man page {page}({section}) occurs in
+-          the output of `man -k` given as haystack. Note:
+-          This is not super reliable, e. g. it can't deal
+-          with man pages that are in multiple sections.
+-          """
++      def match_man_k(page, section, haystack):
++        """
++        Check if the man page {page}({section}) occurs in
++        the output of `man -k` given as haystack. Note:
++        This is not super reliable, e. g. it can't deal
++        with man pages that are in multiple sections.
++        """
+ 
+-          for line in haystack.split("\n"):
+-            # man -k can look like this:
+-            # page(3) - bla
+-            # page (3) - bla
+-            # pagea, pageb (3, 3P) - foo
+-            # pagea, pageb, pagec(3) - bar
+-            pages = line.split("(")[0]
+-            sections = re.search("\\([a-zA-Z1-9, ]+\\)", line)
+-            if sections is None:
+-              continue
+-            else:
+-              sections = sections.group(0)[1:-1]
++        for line in haystack.split("\n"):
++          # man -k can look like this:
++          # page(3) - bla
++          # page (3) - bla
++          # pagea, pageb (3, 3P) - foo
++          # pagea, pageb, pagec(3) - bar
++          pages = line.split("(")[0]
++          sections = re.search("\\([a-zA-Z1-9, ]+\\)", line)
++          if sections is None:
++            continue
++          else:
++            sections = sections.group(0)[1:-1]
+ 
+-            if page in pages and f'{section}' in sections:
+-              return True
++          if page in pages and f'{section}' in sections:
++            return True
+ 
+-          return False
++        return False
+ 
+-      ''
+-      + lib.concatMapStrings (machine: ''
+-        with subtest("Test direct man page lookups in ${machine}"):
+-          # man works
+-          ${machine}.succeed("man man > /dev/null")
+-          # devman works
+-          ${machine}.succeed("man 3 libunwind > /dev/null")
+-          # NixOS configuration man page is installed
+-          ${machine}.succeed("man configuration.nix > /dev/null")
++    ''
++    + lib.concatMapStrings (machine: ''
++      with subtest("Test direct man page lookups in ${machine}"):
++        # man works
++        ${machine}.succeed("man man > /dev/null")
++        # devman works
++        ${machine}.succeed("man 3 libunwind > /dev/null")
++        # NixOS configuration man page is installed
++        ${machine}.succeed("man configuration.nix > /dev/null")
+ 
+-        with subtest("Test generateCaches via man -k in ${machine}"):
+-          expected = [
+-            ("openssl", "ssl", 3),
+-            ("unwind", "libunwind", 3),
+-            ("user", "useradd", 8),
+-            ("user", "userdel", 8),
+-            ("mem", "free", 3),
+-            ("mem", "free", 1),
+-          ]
++      with subtest("Test generateCaches via man -k in ${machine}"):
++        expected = [
++          ("openssl", "ssl", 3),
++          ("unwind", "libunwind", 3),
++          ("user", "useradd", 8),
++          ("user", "userdel", 8),
++          ("mem", "free", 3),
++          ("mem", "free", 1),
++        ]
+ 
+-          for (keyword, page, section) in expected:
+-            matches = ${machine}.succeed(f"man -k {keyword}")
+-            if not match_man_k(page, section, matches):
+-              raise Exception(f"{page}({section}) missing in matches: {matches}")
+-      '') machineNames;
+-  }
+-)
++        for (keyword, page, section) in expected:
++          matches = ${machine}.succeed(f"man -k {keyword}")
++          if not match_man_k(page, section, matches):
++            raise Exception(f"{page}({section}) missing in matches: {matches}")
++    '') machineNames;
++}

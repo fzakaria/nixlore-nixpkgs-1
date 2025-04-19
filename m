@@ -1,15 +1,49 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] hypseus-singe: init at 2.11.3
-Date: Sat, 19 Apr 2025 00:11:21 +0000
-Message-ID: <301821.c2816382173@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 00:39:41 +0000
+Message-ID: <301821.r2779689300@nixpkgs.nixlore.dev>
 In-Reply-To: <301821@nixpkgs.nixlore.dev>
 References: <301821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301821#issuecomment-2816382173
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301821#pullrequestreview-2779689300
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The build worked on `x86_64-darwin`, hopefully it's magically fixed.
+Approved.
+
+```
+[version] Hypseus Singe: v2.11.3
+[console] Setting alternate home dir: /home/keenan/.daphne
+[console] Setting sound buffer size to 2048
+2025-04-18 19:38:50.718 INFO  [959805] [reset_logfile@343] Version v2.11.3
+2025-04-18 19:38:50.718 INFO  [959805] [reset_logfile@347] Command line: /nix/store/r45f0j06iq1r0d7rr72cbmwjvflkg0yl-hypseus-singe-2.11.3/bin/hypseus.bin singe vldp -framefile /home/keenan/.daphne/singe/johnnyrock/johnnyrock.txt -script /home/keenan/.daphne/singe/johnnyrock/johnnyrock.singe -homedir /home/keenan/.daphne -datadir /home/keenan/.daphne -fullscreen -sound_buffer 2048 -volume_nonvldp 5 -volume_vldp 20
+2025-04-18 19:38:50.718 INFO  [959805] [reset_logfile@348] CPU : AMD || Mem : 63872 megs
+2025-04-18 19:38:50.722 INFO  [959805] [reset_logfile@349] OS : Linux 6.14 || Video : Advanced Micro Devices, Inc. [AMD/ATI] Navi 31 [Radeon RX 7900 XT/7900 XTX/790
+2025-04-18 19:38:51.104 INFO  [959805] [reset_logfile@350] RGB2YUV Function: C
+2025-04-18 19:38:51.104 INFO  [959805] [reset_logfile@356] Line Blending Function: C
+2025-04-18 19:38:51.104 INFO  [959805] [reset_logfile@363] Audio Mixing Function: C
+2025-04-18 19:38:51.674 INFO  [959805] [SDL_input_init@543] No joysticks detected
+2025-04-18 19:38:51.676 WARN  [959805] [CFG_Keys@354] hypinput.ini not found, using defaults
+2025-04-18 19:38:54.544 INFO  [959805] [video::notify_stats@2191] Viewport Stats:|w:640x480|v:640x480|o:320x240|l:2560x1440|o
+2025-04-18 19:38:55.544 INFO  [959805] [ldp_vldp::read_frame_conversions@1030] Framefile parse succeeded. Video/Audio directory is: /home/keenan/.daphne/singe/johnnyrock/./
+2025-04-18 19:38:55.565 INFO  [959805] [printline@95] Starting Singe version 1.90
+2025-04-18 19:38:55.617 INFO  [959805] [printline@95] SINGE: Singe version compatible with ratio adjustment.
+2025-04-18 19:38:55.828 INFO  [959805] [video::notify_stats@2191] Viewport Stats:|w:640x480|v:720x480|o:360x240|l:2560x1440|o
+```
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 301821`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hypseus-singe
+
+Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>

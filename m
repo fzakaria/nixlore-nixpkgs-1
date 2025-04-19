@@ -1,19 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] podman-desktop: 1.17.2 -> 1.18.0
-Date: Sat, 19 Apr 2025 13:07:29 +0000
-Message-ID: <399934.c2816700706@nixpkgs.nixlore.dev>
-In-Reply-To: <399934@nixpkgs.nixlore.dev>
-References: <399934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beeper: fix desktop entry copy
+Date: Sat, 19 Apr 2025 13:07:30 +0000
+Message-ID: <399879.rc2051472594@nixpkgs.nixlore.dev>
+In-Reply-To: <399879.patch.9b5e54fa653a@nixpkgs.nixlore.dev>
+References: <399879@nixpkgs.nixlore.dev> <399879.patch.9b5e54fa653a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399934#issuecomment-2816700706
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399879#discussion_r2051472594
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I merged it because it was successfully built on 2 different machines: Ryan and Prince213.
+> diff --git a/pkgs/by-name/be/beeper/package.nix b/pkgs/by-name/be/beeper/package.nix
+> @@ -27,7 +31,6 @@ appimageTools.wrapType2 {
+>      # disable creating a desktop file and icon in the home folder during runtime
+>      linuxConfigFilename=$out/resources/app/build/main/linux-*.mjs
+>      echo "export function registerLinuxConfig() {}" > $linuxConfigFilename
+> -    substituteInPlace $out/beepertexts.desktop --replace-fail "AppRun" "beeper"
 
-Also, after a couple of years doing this, I start to recognize what are the stable packages that I can trust are working fine, this is indeed the case for podman.
-
-But ok, I heard you, I'll try to slow down a bit.
+I don't get it, why you can't just substitute it in `extraInstallCommands`?

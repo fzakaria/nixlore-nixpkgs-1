@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kulala-fmt: 1.4.0 -> 2.9.0
-Date: Sat, 19 Apr 2025 11:41:07 +0000
-Message-ID: <400052.patch.0007aafce2f8@nixpkgs.nixlore.dev>
-In-Reply-To: <400052@nixpkgs.nixlore.dev>
-References: <400052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: 1.5.31 -> 1.5.32
+Date: Sat, 19 Apr 2025 11:43:14 +0000
+Message-ID: <399949.rc2051459880@nixpkgs.nixlore.dev>
+In-Reply-To: <399949.rc2051454382@nixpkgs.nixlore.dev>
+References: <399949@nixpkgs.nixlore.dev> <399949.rc2051454382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400052/commits/0007aafce2f8263f2909df671478bd3942b42b25
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399949#discussion_r2051459880
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kulala-fmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/inputmethods/ibus/dont-build-input-method-unstable-v1.patch b/pkgs/tools/inputmethods/ibus/dont-build-input-method-unstable-v1.patch
+> @@ -0,0 +1,19 @@
+> [...]
+> +@@ -80,11 +80,11 @@
+> + # for multiple protocols.
+> + wayland_text_protocoldir = $(WAYLAND_PRTCLS_DIR)/$(WAYLAND_TEXT_PRTCL_SUBDIR)
+> +
+> +-input-method-unstable-v1-client-protocol.h: $(wayland_protocoldir)/input-method-unstable-v1.xml
+> +-	$(AM_V_GEN)$(wayland_scanner) client-header $< $@
+> ++input-method-unstable-v1-client-protocol.h:
+> ++	touch $@
 
-diff --git a/pkgs/by-name/ku/kulala-fmt/package.nix b/pkgs/by-name/ku/kulala-fmt/package.nix
-index 1644e7900e98..a37f8907b753 100644
---- a/pkgs/by-name/ku/kulala-fmt/package.nix
-+++ b/pkgs/by-name/ku/kulala-fmt/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "kulala-fmt";
--  version = "1.4.0";
-+  version = "2.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "mistweaverco";
-     repo = "kulala-fmt";
-     rev = "v${version}";
--    hash = "sha256-yq7DMrt+g5wM/tynI7Cf6MBJs/d+fP3IppndKnTJMTw=";
-+    hash = "sha256-El/licqCHh/0i17GAM9qieWvTjoO7EssQCTRvgPwby4=";
-   };
- 
--  vendorHash = "sha256-GazDEm/qv0nh8vYT+Tf0n4QDGHlcYtbMIj5rlZBvpKo=";
-+  vendorHash = null;
- 
-   env.CGO_ENABLED = 0;
- 
+Looks like the missing part is `wayland-scanner` in `nativeBuildInputs` (which contains the `wayland-scanner.m4`). With that, the build succeeds even without the patch.

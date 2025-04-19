@@ -1,71 +1,63 @@
-From: "Stephen D" <webmaster@scd31.com>
+From: "alexandrutocar" <alexandrutocar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tile-downloader: init at 0.1.0
-Date: Sat, 19 Apr 2025 15:17:37 +0000
-Message-ID: <400095.patch.418d384d9482@nixpkgs.nixlore.dev>
-In-Reply-To: <400095@nixpkgs.nixlore.dev>
-References: <400095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig.hook: do not print empty lines in build output
+Date: Sat, 19 Apr 2025 15:22:24 +0000
+Message-ID: <400090.c2816751099@nixpkgs.nixlore.dev>
+In-Reply-To: <400090@nixpkgs.nixlore.dev>
+References: <400090@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400095/commits/418d384d94821cb8423b37be409a0743f0807367
-X-GitHub-Login: scd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400090#issuecomment-2816751099
+X-GitHub-Login: alexandrutocar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ti/tile-downloader/package.nix | 46 +++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/ti/tile-downloader/package.nix
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ti/tile-downloader/package.nix b/pkgs/by-name/ti/tile-downloader/package.nix
-new file mode 100644
-index 000000000000..6bd03ea45222
---- /dev/null
-+++ b/pkgs/by-name/ti/tile-downloader/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitLab,
-+  nix-update-script,
-+  openssl,
-+  pkg-config,
-+  versionCheckHook,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "tile-downloader";
-+  version = "0.1.0";
-+
-+  src = fetchFromGitLab {
-+    domain = "gitlab.scd31.com";
-+    owner = "stephen";
-+    repo = "tile-downloader";
-+    tag = "v${finalAttrs.version}";
-+    hash = "sha256-+FnLGMUGyuaN7uPRvuounDKwF6pV9NKv3r/ajdKtdCE=";
-+  };
-+
-+  cargoHash = "sha256-jKNp+YJKZ3qpaDzwi3DvFaZAipRhm1+sTtKBtQEj7qI=";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+  ];
-+  buildInputs = [
-+    openssl
-+  ];
-+
-+  doInstallCheck = true;
-+  nativeInstallCheckInputs = [ versionCheckHook ];
-+
-+  meta = {
-+    description = "Multi-threaded raster tile downloader, primarily designed for downloading OSM tiles for usage offline";
-+    mainProgram = "tile-downloader";
-+    homepage = "https://gitlab.scd31.com/stephen/tile-downloader";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ scd31 ];
-+  };
-+})
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400090`
+
+---
+### `x86_64-linux`
+
+  :x: 6 packages failed to build:
+
+- backlight-auto
+- blackshades
+- cyber
+- dt
+- findup
+- zon2nix
+
+  :white_check_mark: 29 packages built:
+
+- arocc (aroccPackages.latest)
+- aroccPackages.latest-unwrapped
+- aroccStdenv
+- clipbuzz
+- colorstorm
+- creek
+- flow-control
+- ghostty
+- ghostty.man
+- ghostty.shell_integration
+- ghostty.terminfo
+- ghostty.vim
+- glsl_analyzer
+- hevi
+- linuxwave
+- ly
+- mepo
+- minizign
+- ncdu
+- poop
+- river
+- river.man
+- rivercarro
+- superhtml
+- waylock
+- wayprompt
+- zf
+- zls
+- ztags

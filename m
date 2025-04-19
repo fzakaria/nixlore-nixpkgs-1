@@ -1,25 +1,23 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "ncfavier" <ncfavier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makeBinaryWrapper: --add-flags arguments now properly escaped
-Date: Sat, 19 Apr 2025 13:07:22 +0000
-Message-ID: <397604.rc2051472569@nixpkgs.nixlore.dev>
-In-Reply-To: <397604.patch.e21c23dd0b27@nixpkgs.nixlore.dev>
-References: <397604@nixpkgs.nixlore.dev> <397604.patch.e21c23dd0b27@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 15:08:46 +0000
+Message-ID: <397604.r2779994961@nixpkgs.nixlore.dev>
+In-Reply-To: <397604@nixpkgs.nixlore.dev>
+References: <397604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397604#discussion_r2051472569
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397604#pullrequestreview-2779994961
+X-GitHub-Login: ncfavier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
-> @@ -215,8 +215,8 @@ addFlags() {
->          reenableGlob=1
->      fi
->      set -o noglob
-> -    # shellcheck disable=SC2086
-> -    before=($1) after=($2)
-> +    eval "before=($1)"
-> +    eval "after=($2)"
+Changes requested.
 
-The use of `eval` here introduces the "ability" to use `$variables` inside the arguments. Or even other bash syntax. I think this is something that we **don't** want, though.
+This change goes in the wrong direction: see my previous comment here https://github.com/NixOS/nixpkgs/pull/255208#pullrequestreview-1630054255
+
+It is unreasonable to expect `makeBinaryWrapper` to be a drop-in replacement for `makeShellWrapper`, because shell wrappers can use shell features at runtime, e.g. make use of variable expansion to use environment variables that are only defined at runtime, whereas a binary wrapper would have to essentially reimplement a shell to get this functionality, which I don't think is desirable.
+
+The correct interface for a binary wrapper, which would also allow arguments with whitespace, is to have an `--add-flag` (and corresponding `--append-flag`) flag that adds a *single* *verbatim* flag to the wrapper's command line. One can then do things like `makeBinaryWrapper --add-flag --cmd --add-flag 'lua somestuff'`.
+
+(Making this a new, separate flag seems more realistic than changing `--add-flags`'s behaviour, given how breaking of a change this is.)

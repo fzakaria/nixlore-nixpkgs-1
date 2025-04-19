@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] texinfo7: 7.1.1 -> 7.2
-Date: Thu, 17 Apr 2025 03:48:37 +0000
-Message-ID: <368000.c2811663526@nixpkgs.nixlore.dev>
-In-Reply-To: <368000@nixpkgs.nixlore.dev>
-References: <368000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] rocmPackages: 6.0.2 -> 6.3.3, and various ROCm build fixes and new packages
+Date: Sat, 19 Apr 2025 14:15:42 +0000
+Message-ID: <367695.c2816724592@nixpkgs.nixlore.dev>
+In-Reply-To: <367695@nixpkgs.nixlore.dev>
+References: <367695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/368000#issuecomment-2811663526
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/367695#issuecomment-2816724592
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/2344
+According to [nixpk.gs](https://nixpk.gs/pr-tracker.html?pr=367695), it should be available on `nixos-unstable` now!

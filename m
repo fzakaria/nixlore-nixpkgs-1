@@ -1,15 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "icewind1991" <icewind1991@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spider: 2.36.34 -> 2.36.73
-Date: Sat, 19 Apr 2025 18:53:19 +0000
-Message-ID: <400058.merged.1745088799@nixpkgs.nixlore.dev>
-In-Reply-To: <400058@nixpkgs.nixlore.dev>
-References: <400058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tile-downloader: init at 0.1.0
+Date: Sat, 19 Apr 2025 18:54:26 +0000
+Message-ID: <400095.r2780072930@nixpkgs.nixlore.dev>
+In-Reply-To: <400095@nixpkgs.nixlore.dev>
+References: <400095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400058
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400095#pullrequestreview-2780072930
+X-GitHub-Login: icewind1991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 59dc9d17f112e4a70aac354f92756984674e8a09.
+Approved.
+
+Builds correctly and binaries work as expected
+
+Reviewed-by: icewind1991 <icewind1991@users.noreply.github.com>

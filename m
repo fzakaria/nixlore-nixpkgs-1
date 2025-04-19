@@ -1,13 +1,13 @@
-From: "zh4ngx" <zh4ngx@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_beeper_3.110.1_=E2=86=92_4.0.623?=
-Date: Thu, 17 Apr 2025 21:55:55 +0000
-Message-ID: <389967.closed.1744926955@nixpkgs.nixlore.dev>
-In-Reply-To: <389967@nixpkgs.nixlore.dev>
-References: <389967@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: rustdesk{,-flutter}
+Date: Sat, 19 Apr 2025 00:25:35 +0000
+Message-ID: <389638.closed.1745022335@nixpkgs.nixlore.dev>
+In-Reply-To: <389638@nixpkgs.nixlore.dev>
+References: <389638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389967
-X-GitHub-Login: zh4ngx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389638
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

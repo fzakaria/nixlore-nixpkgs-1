@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "huantianad" <huantianad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fiddler-everywhere: 6.3.0 -> 6.4.0
-Date: Sat, 19 Apr 2025 21:37:09 +0000
-Message-ID: <400050.c2816875569@nixpkgs.nixlore.dev>
-In-Reply-To: <400050@nixpkgs.nixlore.dev>
-References: <400050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] r2modman: 3.1.57 -> 3.1.58
+Date: Sat, 19 Apr 2025 22:24:13 +0000
+Message-ID: <399986.r2780102613@nixpkgs.nixlore.dev>
+In-Reply-To: <399986@nixpkgs.nixlore.dev>
+References: <399986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400050#issuecomment-2816875569
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399986#pullrequestreview-2780102613
+X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: huantianad <huantianad@users.noreply.github.com>

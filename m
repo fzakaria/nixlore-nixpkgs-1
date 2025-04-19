@@ -1,16 +1,22 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solana-agave: init at 2.1.21
-Date: Sat, 19 Apr 2025 11:18:08 +0000
-Message-ID: <394782.c2816664648@nixpkgs.nixlore.dev>
-In-Reply-To: <394782@nixpkgs.nixlore.dev>
-References: <394782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] autoPatchPkgConfigHook: init
+Date: Sat, 19 Apr 2025 13:01:34 +0000
+Message-ID: <394610.rc2051471874@nixpkgs.nixlore.dev>
+In-Reply-To: <394610.rc2049556732@nixpkgs.nixlore.dev>
+References: <394610@nixpkgs.nixlore.dev> <394610.rc2049556732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394782#issuecomment-2816664648
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#discussion_r2051471874
+X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey, thank you for the info !
-We should probably add a throw alias for those consuming solana-cli as agave doesnt look like a drop in replacement. Do you know how to do that ? If you search for throw there should be examples. Otherwise im happy to do that in a separate pr when i have a moment.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1004,6 +1004,36 @@ with pkgs;
+>      ];
+>    } ../build-support/setup-hooks/validate-pkg-config.sh;
+>  
+> +  autoPatchPcHook =
+
+Done

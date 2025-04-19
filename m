@@ -1,56 +1,17 @@
-From: "aleksana" <me@aleksana.moe>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] go: add loongarch64 cpu support
-Date: Sat, 19 Apr 2025 08:06:27 +0000
-Message-ID: <399995.patch.4720a507e97a@nixpkgs.nixlore.dev>
-In-Reply-To: <399995@nixpkgs.nixlore.dev>
-References: <399995@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pet: add bash and fish shell completions
+Date: Sat, 19 Apr 2025 08:07:16 +0000
+Message-ID: <399954.c2816601203@nixpkgs.nixlore.dev>
+In-Reply-To: <399954@nixpkgs.nixlore.dev>
+References: <399954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399995/commits/4720a507e97a8f042861e582cc43cb32f77b493b
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399954#issuecomment-2816601203
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/go/1.23.nix   | 1 +
- pkgs/development/compilers/go/1.24.nix   | 1 +
- pkgs/development/compilers/go/binary.nix | 1 +
- 3 files changed, 3 insertions(+)
+> > Nixpkgs manual has an example of using cross env when it's possible: https://nixos.org/manual/nixpkgs/unstable/#installshellfiles-installshellcompletion-exampleusage-guarded. Maybe use that?
 
-diff --git a/pkgs/development/compilers/go/1.23.nix b/pkgs/development/compilers/go/1.23.nix
-index 75109597048f..9fb366bf4f42 100644
---- a/pkgs/development/compilers/go/1.23.nix
-+++ b/pkgs/development/compilers/go/1.23.nix
-@@ -28,6 +28,7 @@ let
-       "armv6l" = "arm";
-       "armv7l" = "arm";
-       "i686" = "386";
-+      "loongarch64" = "loong64";
-       "mips" = "mips";
-       "mips64el" = "mips64le";
-       "mipsel" = "mipsle";
-diff --git a/pkgs/development/compilers/go/1.24.nix b/pkgs/development/compilers/go/1.24.nix
-index f952054a5f6f..97f4fc14851d 100644
---- a/pkgs/development/compilers/go/1.24.nix
-+++ b/pkgs/development/compilers/go/1.24.nix
-@@ -28,6 +28,7 @@ let
-       "armv6l" = "arm";
-       "armv7l" = "arm";
-       "i686" = "386";
-+      "loongarch64" = "loong64";
-       "mips" = "mips";
-       "mips64el" = "mips64le";
-       "mipsel" = "mipsle";
-diff --git a/pkgs/development/compilers/go/binary.nix b/pkgs/development/compilers/go/binary.nix
-index aa993542249f..7fd361f5e4f8 100644
---- a/pkgs/development/compilers/go/binary.nix
-+++ b/pkgs/development/compilers/go/binary.nix
-@@ -18,6 +18,7 @@ let
-       "armv7l" = "armv6l";
-       "powerpc64le" = "ppc64le";
-       "riscv64" = "riscv64";
-+      "loongarch64" = "loong64";
-     }
-     .${platform.parsed.cpu.name} or (throw "Unsupported CPU ${platform.parsed.cpu.name}");
- 
+Yes, this is precisely what I was looking for. When using this, there's no need to have a condition (`lib.optionalString`). If you could implement that preferred solution, it would be great.

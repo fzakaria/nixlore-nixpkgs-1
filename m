@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lavat: 2.1.0 -> 2.2.0
-Date: Sat, 19 Apr 2025 17:00:08 +0000
-Message-ID: <399916.c2816783109@nixpkgs.nixlore.dev>
-In-Reply-To: <399916@nixpkgs.nixlore.dev>
-References: <399916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mysql80: 8.0.41 -> 8.0.42, mysql84: 8.4.4 -> 8.4.5
+Date: Sat, 19 Apr 2025 17:12:03 +0000
+Message-ID: <399588.r2780038518@nixpkgs.nixlore.dev>
+In-Reply-To: <399588@nixpkgs.nixlore.dev>
+References: <399588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399916#issuecomment-2816783109
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399588#pullrequestreview-2780038518
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

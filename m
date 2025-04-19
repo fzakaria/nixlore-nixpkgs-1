@@ -1,31 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages.libc: fix infinite recursion
-Date: Sat, 19 Apr 2025 15:01:38 +0000
-Message-ID: <375330.c2816741418@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 15:05:54 +0000
+Message-ID: <375330.c2816743123@nixpkgs.nixlore.dev>
 In-Reply-To: <375330@nixpkgs.nixlore.dev>
 References: <375330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375330#issuecomment-2816741418
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/375330#issuecomment-2816743123
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @NixOS/llvm so the rest of the LLVM team looks at this.
+> > Why does it not imply everything `pkgsLLVM` does already?
+> 
+> This is something @alyssais and I agreed upon. We shouldn't be conflating a libc and a toolchain.
 
-> There is no description in the commit message, no comments. It's not possible to tell why removing the `isGnu` condition for openssl is not a problem for other things. The only thing that I can tell is, that the current state of this PR fixes the rebuild script. Is that enough, though? Will random failures pop up again, because the underlying problem has not been solved?
+I can see how you don't want to conflate those in settings like `useLLVM` etc. - fully agree.
 
-Random failures are not likely to come up. The problems are mostly regarding the build dependencies, like expat and CMake. I could try finding a better solution but this is what I was able to come up with.
+But at the "top-level package set" level? It really makes no sense to expose something that is not useful to many. Those package sets don't enable any functionality, they are just a shorthand for those who don't (want to) know about the details.
 
-> IIUC, the breakage has been caused by adding the `pkgsLLVMLibc` package set to `stage.nix`, which is something that should be easily revertable until this is fixed properly? We might not want to ship `pkgsLLVMLibc` in 25.05 if it has the potential for that breakage.
+> Yes and no. It's very useful for trying to see how an LLVM libc stdenv works.
 
-Yeah though I don't want to remove `pkgsLLVMLibc` if we're able to fix it.
+You could still achieve the same with a manual override for `crossSystem` right? Which seems good enough if you're not using this regularly.
 
-> Is `pkgsLLVMLibc` alone actually useful?
-
-Yes and no. It's very useful for trying to see how an LLVM libc stdenv works.
-
-> Why does it not imply everything `pkgsLLVM` does already?
-
-This is something @alyssais and I agreed upon. We shouldn't be conflating a libc and a toolchain.
+Edit: Additionally, there comes a certain degree of "support" with defining a top-level package set. The support level is **tiny**, of course, but making this a top-level package set at least indicates, that someone cared about making this thing work in principle at some point in time. Which seems not to be the case for an "experiment" like this, where the actual goal (IIUC) is to make `pkgsLLVM.pkgsLLVMLibc` work.

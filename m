@@ -1,22 +1,27 @@
-From: "nix-owners" <nix-owners@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sentry-sdk_2: disable more flaky tests
-Date: Sat, 19 Apr 2025 04:07:55 +0000
-Message-ID: <399947.c2816511135@nixpkgs.nixlore.dev>
-In-Reply-To: <399947@nixpkgs.nixlore.dev>
-References: <399947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ouch: 0.5.1 -> 0.6.1
+Date: Sat, 19 Apr 2025 04:13:36 +0000
+Message-ID: <399938.rc2051375639@nixpkgs.nixlore.dev>
+In-Reply-To: <399938.patch.5187ecc76d79@nixpkgs.nixlore.dev>
+References: <399938@nixpkgs.nixlore.dev> <399938.patch.5187ecc76d79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399947#issuecomment-2816511135
-X-GitHub-Login: nix-owners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399938#discussion_r2051375639
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The PR's base branch is set to master, but 22 commits from the staging branch are included. Make sure you know the [right base branch for your changes](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#branch-conventions), then:
-- If the changes should go to the staging branch, [change the base branch](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/changing-the-base-branch-of-a-pull-request) to staging
-- If the changes should go to the master branch, rebase your PR onto the merge base with the master branch:
-  ```bash
-  # git rebase --onto $(git merge-base upstream/master HEAD) $(git merge-base upstream/staging HEAD)
-  git rebase --onto 3457f544d1ef850c743f8902aabb400c34431161 e6ddbb6271183c5602f3df59eab5fe29f43ba3c7
-  git push --force-with-lease
-  ```
+> diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
+> @@ -5,43 +5,48 @@
+> [...]
+>  
+>    buildFeatures = [ "zstd/pkg-config" ];
+>  
+> -  preCheck = ''
+> -    substituteInPlace tests/ui.rs \
+> -      --replace 'format!(r"/private{path}")' 'path.to_string()'
+> -  '';
+> +  LIBCLANG_PATH="${libclang.lib}/lib";
+
+hi here, note the format

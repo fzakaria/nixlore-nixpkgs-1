@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ethtool: 6.11 -> 6.14
-Date: Sat, 19 Apr 2025 12:21:04 +0000
-Message-ID: <397871.merged.1745065264@nixpkgs.nixlore.dev>
-In-Reply-To: <397871@nixpkgs.nixlore.dev>
-References: <397871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/television: init module
+Date: Sat, 19 Apr 2025 12:29:41 +0000
+Message-ID: <397872.c2816689209@nixpkgs.nixlore.dev>
+In-Reply-To: <397872@nixpkgs.nixlore.dev>
+References: <397872@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397871
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397872#issuecomment-2816689209
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 96b9460ee446d60d311cc53312cc9d93894b3a77.
+Thank you, @thiagokokada!

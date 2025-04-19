@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kernel 6.x: Hardware Acceleration fails on Wayland on Electron apps and Chromium browsers
-Date: Thu, 17 Apr 2025 12:42:27 +0000
-Message-ID: <382612.c2812747081@nixpkgs.nixlore.dev>
-In-Reply-To: <382612@nixpkgs.nixlore.dev>
-References: <382612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.deid: 0.3.25 -> 0.4.0; unbreak
+Date: Sat, 19 Apr 2025 01:46:31 +0000
+Message-ID: <382720.c2816453589@nixpkgs.nixlore.dev>
+In-Reply-To: <382720@nixpkgs.nixlore.dev>
+References: <382720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/382612#issuecomment-2812747081
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382720#issuecomment-2816453589
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a CVE fix, so it's likely been backported to any actively maintained LTS release.
+It seems such a bump is already merged https://github.com/NixOS/nixpkgs/commit/efbeabd3cc08989430b5235151f9a961f1cd9693, but this also fixes `disabled` and `changelog`, so i'll merge it

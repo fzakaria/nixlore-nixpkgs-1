@@ -1,18 +1,40 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "james-atkins" <james-atkins@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quickwit: 0.8.2 -> 0.8.2-unstable-2025-04-14
-Date: Sat, 19 Apr 2025 16:31:15 +0000
-Message-ID: <394720.c2816773822@nixpkgs.nixlore.dev>
-In-Reply-To: <394720@nixpkgs.nixlore.dev>
-References: <394720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] spliit: init at 1.19.1
+Date: Sat, 19 Apr 2025 19:44:46 +0000
+Message-ID: <394621.rc2051566639@nixpkgs.nixlore.dev>
+In-Reply-To: <394621.rc2020182675@nixpkgs.nixlore.dev>
+References: <394621@nixpkgs.nixlore.dev> <394621.rc2020182675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394720#issuecomment-2816773822
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394621#discussion_r2051566639
+X-GitHub-Login: james-atkins
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I cannot fix the checkPhase myself as mentioned before.
-If any one of you wants to invest the time into fixing it: don't use nixpkgs-review, but clone my branch and try to find which tests need to be disabled.
+> diff --git a/pkgs/by-name/sp/spliit/package.nix b/pkgs/by-name/sp/spliit/package.nix
+> @@ -0,0 +1,58 @@
+> [...]
+> +    repo = pname;
+> +    rev = toString version;
+> +    hash = "sha256-rFnaYmS0IA2Bh6+aOUVsJRYlBHzMPDTJzdCyPhBD8LA=";
+> +  };
+> +
+> +  preBuild = ''
+> +    prisma generate
+> +    cp ./scripts/build.env .env
 
-If you have a working build, send in the diffs and I'll apply them.
+I think it is neater to avoid the .env file and just pass environment variables directly. In my local pkg I have something like this:
+
+```nix
+    PRISMA_QUERY_ENGINE_BINARY = "${prisma-engines}/bin/query-engine";
+    PRISMA_SCHEMA_ENGINE_BINARY = "${prisma-engines}/bin/schema-engine";
+    PRISMA_QUERY_ENGINE_LIBRARY = "${prisma-engines}/lib/libquery_engine.node";
+
+    NEXT_TELEMETRY_DISABLED = 1;
+
+    # Mock values for build
+    POSTGRES_PRISMA_URL = "postgresql://postgres:1234@db";
+    POSTGRES_URL_NON_POOLING = "postgresql://postgres:1234@db";
+
+```

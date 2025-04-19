@@ -1,51 +1,50 @@
 From: "Ratchanan Srirattanamet" <peathot@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nixos/kimai: fix upgrading to Kimai 2.32 by clearing cache earlier
-Date: Sat, 19 Apr 2025 16:27:23 +0000
-Message-ID: <400114.patch.da8dc37bdbe7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] kimai: 2.31.0 -> 2.33.0
+Date: Sat, 19 Apr 2025 16:27:24 +0000
+Message-ID: <400114.patch.656f7875850d@nixpkgs.nixlore.dev>
 In-Reply-To: <400114@nixpkgs.nixlore.dev>
 References: <400114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400114/commits/da8dc37bdbe7b5ac5672314dedfdb638fa90b12d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400114/commits/656f7875850dd2ca69c1c58305c756d6addba165
 X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-During testing of Kimai 2.32, it's been found that fixes done in PR
-371917 [^1] is not enough to prevent error in the case of upgrading from
-2.31 to 2.32.
-
-Hinted by an upstream issue [^2], make sure that the cache is cleared
-before running `kimai:install`, not after. This fixes upgrading from
-2.31 to 2.32, and should prevent similar issue from popping up again.
-
-[^1]: https://github.com/NixOS/nixpkgs/pull/371917
-[^2]: https://github.com/kimai/kimai/issues/5437
+Changelog available at:
+- https://github.com/kimai/kimai/releases/tag/2.32.0
+- https://github.com/kimai/kimai/releases/tag/2.33.0
 ---
- nixos/modules/services/web-apps/kimai.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
+ pkgs/by-name/ki/kimai/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/web-apps/kimai.nix b/nixos/modules/services/web-apps/kimai.nix
-index 47e1dfc20981..4ca464489b47 100644
---- a/nixos/modules/services/web-apps/kimai.nix
-+++ b/nixos/modules/services/web-apps/kimai.nix
-@@ -324,12 +324,14 @@ in
-                 ${pkg hostName cfg}/bin/console lint:yaml --parse-tags \
-                   ${pkg hostName cfg}/share/php/kimai/config
+diff --git a/pkgs/by-name/ki/kimai/package.nix b/pkgs/by-name/ki/kimai/package.nix
+index b4bde00978dc..a5eb7fd6948b 100644
+--- a/pkgs/by-name/ki/kimai/package.nix
++++ b/pkgs/by-name/ki/kimai/package.nix
+@@ -7,13 +7,13 @@
  
--                # Run kimai:install to ensure database is created or updated.
-+                # Before running any further console commands, clear cache. This
-+                # avoids errors due to old cache getting used with new version
-+                # of Kimai.
-+                ${pkg hostName cfg}/bin/console cache:clear --env=prod
-+                # Then, run kimai:install to ensure database is created or updated.
-                 # Note that kimai:update is an alias to kimai:install.
-                 ${pkg hostName cfg}/bin/console kimai:install --no-cache
--                # Clear cache and warmup cache separately, to avoid "Cannot declare
--                # class App\Entity\Timesheet" error on first init after upgrade.
--                ${pkg hostName cfg}/bin/console cache:clear --env=prod
-+                # Finally, warm up cache.
-                 ${pkg hostName cfg}/bin/console cache:warmup --env=prod
-               '';
+ php.buildComposerProject2 (finalAttrs: {
+   pname = "kimai";
+-  version = "2.31.0";
++  version = "2.33.0";
  
+   src = fetchFromGitHub {
+     owner = "kimai";
+     repo = "kimai";
+     tag = finalAttrs.version;
+-    hash = "sha256-aVRqek8nMgos1V247ZmJenVFfAmqEpNGtYWScWHD/gg=";
++    hash = "sha256-YkACx0xl+6yN8pgH56WPdEoNAZxAxHIPLay28V1S5WQ=";
+   };
+ 
+   php = php.buildEnv {
+@@ -38,7 +38,7 @@ php.buildComposerProject2 (finalAttrs: {
+     '';
+   };
+ 
+-  vendorHash = "sha256-uPIP3g8oJb+JnW/WnAdW/ZSLAQwyXI9X006rrA7pnKI=";
++  vendorHash = "sha256-smDAz4RnVEgPcGjsQmN0NC8kWgLw78YFuef9gbajAeQ=";
+ 
+   composerNoPlugins = false;
+   composerNoScripts = false;

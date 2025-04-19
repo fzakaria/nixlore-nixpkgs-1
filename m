@@ -1,56 +1,31 @@
 From: "Davis Schirmer" <git@djds.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] coredns: remove meta lib inheritance
-Date: Sat, 19 Apr 2025 16:04:51 +0000
-Message-ID: <400104.patch.344a70543861@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] coredns: replach sha256 with hash
+Date: Sat, 19 Apr 2025 16:04:52 +0000
+Message-ID: <400104.patch.0b5a1045c958@nixpkgs.nixlore.dev>
 In-Reply-To: <400104@nixpkgs.nixlore.dev>
 References: <400104@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400104/commits/344a705438612721f37a3313b8235ed859731ed7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400104/commits/0b5a1045c9582fd698db292bed826afa0d00a146
 X-GitHub-Login: djds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/coredns/package.nix | 29 +++++++++++------------------
- 1 file changed, 11 insertions(+), 18 deletions(-)
+ pkgs/by-name/co/coredns/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/co/coredns/package.nix b/pkgs/by-name/co/coredns/package.nix
-index 4a1ebd4c5343..0116209d58b1 100644
+index 0116209d58b1..25fcdf77075e 100644
 --- a/pkgs/by-name/co/coredns/package.nix
 +++ b/pkgs/by-name/co/coredns/package.nix
-@@ -104,22 +104,15 @@ buildGoModule (finalAttrs: {
-     kubernetes-multi-node = nixosTests.kubernetes.dns-multi-node;
+@@ -39,7 +39,7 @@ buildGoModule (finalAttrs: {
+     owner = "coredns";
+     repo = "coredns";
+     tag = "v${finalAttrs.version}";
+-    sha256 = "sha256-ALGQWUUvSGXbsOoLW5e62lPv3JU5WvJMeZYkEWiRhu4=";
++    hash = "sha256-ALGQWUUvSGXbsOoLW5e62lPv3JU5WvJMeZYkEWiRhu4=";
    };
  
--  meta =
--    let
--      inherit (lib)
--        licenses
--        maintainers
--        ;
--    in
--    {
--      homepage = "https://coredns.io";
--      description = "DNS server that runs middleware";
--      mainProgram = "coredns";
--      license = licenses.asl20;
--      maintainers = with maintainers; [
--        rushmorem
--        rtreffer
--        deltaevo
--      ];
--    };
-+  meta = {
-+    homepage = "https://coredns.io";
-+    description = "DNS server that runs middleware";
-+    mainProgram = "coredns";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [
-+      rushmorem
-+      rtreffer
-+      deltaevo
-+    ];
-+  };
- })
+   inherit vendorHash;

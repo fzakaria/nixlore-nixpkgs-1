@@ -1,36 +1,31 @@
 From: "Wolfgang Walther" <walther@technowledgy.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] haskell.packages.ghc9122.interpolate: disable tests due to GHC bug
-Date: Sat, 19 Apr 2025 20:59:21 +0000
-Message-ID: <400177.patch.861a5305c0cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] haskell.packages.ghc9122.hpack: 0.37.0 -> 0.38.0
+Date: Sat, 19 Apr 2025 20:59:22 +0000
+Message-ID: <400177.patch.c3857c6972cf@nixpkgs.nixlore.dev>
 In-Reply-To: <400177@nixpkgs.nixlore.dev>
 References: <400177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400177/commits/861a5305c0cc62d737ec03e46539d2bfe02ce317
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400177/commits/c3857c6972cff6a9c4026e53788ff4b29d4c07f8
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Comes with a jailbreak for Cabal 3.14.
 ---
- .../haskell-modules/configuration-ghc-9.12.x.nix           | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
 diff --git a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-index e2d5923607c1..9d6674c5c4ae 100644
+index 9d6674c5c4ae..f758eb0d53c4 100644
 --- a/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
 +++ b/pkgs/development/haskell-modules/configuration-ghc-9.12.x.nix
-@@ -173,6 +173,13 @@ with haskellLib;
-   # https://github.com/sjakobi/newtype-generics/pull/28/files
-   newtype-generics = warnAfterVersion "0.6.2" (doJailbreak super.newtype-generics);
- 
-+  # Test failure because of GHC bug:
-+  #   https://gitlab.haskell.org/ghc/ghc/-/issues/25937
-+  #   https://github.com/sol/interpolate/issues/20
-+  interpolate =
-+    assert super.ghc.version == "9.12.2";
-+    dontCheck super.interpolate;
+@@ -211,4 +211,7 @@ with haskellLib;
+       }
+     )
+   );
 +
-   #
-   # Multiple issues
-   #
++  # Allow Cabal 3.14
++  hpack = doDistribute self.hpack_0_38_0;
+ }

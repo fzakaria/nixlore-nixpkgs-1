@@ -1,19 +1,15 @@
-From: "Prince213" <Prince213@users.noreply.github.com>
+From: "xofyarg" <xofyarg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bumblebee: move to by-name
-Date: Sat, 19 Apr 2025 04:48:11 +0000
-Message-ID: <399940.r2779854686@nixpkgs.nixlore.dev>
-In-Reply-To: <399940@nixpkgs.nixlore.dev>
-References: <399940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ibus: 1.5.31 -> 1.5.32
+Date: Sat, 19 Apr 2025 04:51:27 +0000
+Message-ID: <399949.c2816531538@nixpkgs.nixlore.dev>
+In-Reply-To: <399949@nixpkgs.nixlore.dev>
+References: <399949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399940#pullrequestreview-2779854686
-X-GitHub-Login: Prince213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399949#issuecomment-2816531538
+X-GitHub-Login: xofyarg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Diff LGTM
-
-Reviewed-by: Prince213 <Prince213@users.noreply.github.com>
+Had a brief test under sway 1.10, and it works for me. Thanks, @Prince213 !

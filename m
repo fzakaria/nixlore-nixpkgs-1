@@ -1,30 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "guylamar2006" <guylamar2006@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/draupnir: init, nixosTests.draupnir: init
-Date: Sat, 19 Apr 2025 23:19:22 +0000
-Message-ID: <400194.rc2051598538@nixpkgs.nixlore.dev>
-In-Reply-To: <400194.patch.d6413ba43682@nixpkgs.nixlore.dev>
-References: <400194@nixpkgs.nixlore.dev> <400194.patch.d6413ba43682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python3Packages.xgi: init at 0.10
+Date: Sat, 19 Apr 2025 23:21:48 +0000
+Message-ID: <400191.rc2051598865@nixpkgs.nixlore.dev>
+In-Reply-To: <400191.patch.c26204cc5291@nixpkgs.nixlore.dev>
+References: <400191@nixpkgs.nixlore.dev> <400191.patch.c26204cc5291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400194#discussion_r2051598538
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400191#discussion_r2051598865
+X-GitHub-Login: guylamar2006
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
-> @@ -411,6 +411,7 @@ in
->    domination = handleTest ./domination.nix { };
->    dovecot = handleTest ./dovecot.nix { };
->    drawterm = discoverTests (import ./drawterm.nix);
-> +  draupnir = runTest ./matrix/draupnir.nix;
+> diff --git a/pkgs/development/python-modules/xgi/default.nix b/pkgs/development/python-modules/xgi/default.nix
+> @@ -0,0 +1,65 @@
+> [...]
+> +  # set to false because of the issues with freetype versioning,
+> +  # propogating from matplotlib. see matplotlib/default.nix.
+> +  doCheck = false;
+> +
+> +  pythonImportsCheck = ["xgi"];
+> +
+> +  meta = with lib; {
+> +    changelog = "https://github.com/xgi-org/xgi/blob/main/CHANGELOG.md#${builtins.replaceStrings ["."] [""] version}";
 
 ```suggestion
-  draupnir = runTest ./matrix/draupnir.nix;
-  draupnir-with-pantalaimon = runTest {
-    imports = [ ./matrix/draupnir.nix };
-    _module.args.withPantalaimon = true;
-  };
+    changelog = "https://github.com/xgi-org/xgi/blob/main/CHANGELOG.md#${
+      builtins.replaceStrings [ "." ] [ "" ] version
 ```
-
-That way we can provide a variant for both scenarios.

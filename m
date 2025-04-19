@@ -1,38 +1,39 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 023/100] docker-credential-gcr: 2.1.27 -> 2.1.28
-Date: Sat, 19 Apr 2025 17:00:59 +0000
-Message-ID: <400125.patch.2319accda4ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 024/100] python312Packages.langfuse: 2.60.2 -> 2.60.3
+Date: Sat, 19 Apr 2025 17:01:00 +0000
+Message-ID: <400125.patch.ff5f7f2cffd9@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/2319accda4ca88afc10b4f942f751c17498bcee5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/ff5f7f2cffd95b9b0b134d16d4728a333e905895
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/do/docker-credential-gcr/package.nix | 4 ++--
+ pkgs/development/python-modules/langfuse/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/do/docker-credential-gcr/package.nix b/pkgs/by-name/do/docker-credential-gcr/package.nix
-index 18a0f7a1580d..fca6d9a8c079 100644
---- a/pkgs/by-name/do/docker-credential-gcr/package.nix
-+++ b/pkgs/by-name/do/docker-credential-gcr/package.nix
-@@ -9,13 +9,13 @@
+diff --git a/pkgs/development/python-modules/langfuse/default.nix b/pkgs/development/python-modules/langfuse/default.nix
+index 9a184c75ec1c..092b82ad29be 100644
+--- a/pkgs/development/python-modules/langfuse/default.nix
++++ b/pkgs/development/python-modules/langfuse/default.nix
+@@ -18,14 +18,14 @@
  
- buildGoModule rec {
-   pname = "docker-credential-gcr";
--  version = "2.1.27";
-+  version = "2.1.28";
+ buildPythonPackage rec {
+   pname = "langfuse";
+-  version = "2.60.2";
++  version = "2.60.3";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "GoogleCloudPlatform";
-     repo = "docker-credential-gcr";
+     owner = "langfuse";
+     repo = "langfuse-python";
      tag = "v${version}";
--    hash = "sha256-WoTbqqbFoIS525uytYAYmzrFbRYBi1C65Z5EDwzu6GI=";
-+    hash = "sha256-8aFkafSsn8BZz6tB3wh2OqQA6E10NyY3J1XqNgelk+A=";
+-    hash = "sha256-ipiEd03X2uyxHlcwAGL55NmF0dle4/be96MQsSt/Vvg=";
++    hash = "sha256-B1WpBv3nWfCM4eU6e9yon5fMMWLOIHCYT/+q7u/q7fg=";
    };
  
-   postPatch = ''
+   build-system = [ poetry-core ];

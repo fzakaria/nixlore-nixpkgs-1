@@ -1,48 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.art: 6.4 -> 6.5
-Date: Sat, 19 Apr 2025 03:34:42 +0000
-Message-ID: <399941.patch.f6c0e884e37b@nixpkgs.nixlore.dev>
-In-Reply-To: <399941@nixpkgs.nixlore.dev>
-References: <399941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bumblebee: move to by-name
+Date: Sat, 19 Apr 2025 03:38:47 +0000
+Message-ID: <399940.c2816500644@nixpkgs.nixlore.dev>
+In-Reply-To: <399940@nixpkgs.nixlore.dev>
+References: <399940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399941/commits/f6c0e884e37b375442f7fd82591d6d191cac33b7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399940#issuecomment-2816500644
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/art/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/python-modules/art/default.nix b/pkgs/development/python-modules/art/default.nix
-index 10fcac6e5961..095ecc918f5a 100644
---- a/pkgs/development/python-modules/art/default.nix
-+++ b/pkgs/development/python-modules/art/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "art";
--  version = "6.4";
-+  version = "6.5";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sepandhaghighi";
-     repo = "art";
-     tag = "v${version}";
--    hash = "sha256-qA1fhqNJbhSOvsPSgbnuRTs40OJsn7tYHWzujN2RVK8=";
-+    hash = "sha256-ub+hvxYRZznql/GZjA6QXrdHUbM+QCVEYiQfQ6IOJKE=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -36,7 +36,7 @@ buildPythonPackage rec {
-     description = "ASCII art library for Python";
-     mainProgram = "art";
-     homepage = "https://github.com/sepandhaghighi/art";
--    changelog = "https://github.com/sepandhaghighi/art/blob/${src.rev}/CHANGELOG.md";
-+    changelog = "https://github.com/sepandhaghighi/art/blob/${src.tag}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = with maintainers; [ figsoda ];
-   };
+Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+
+Command: `nixpkgs-review pr 399940`
+
+Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14545295230

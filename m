@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.google-ai-generativelanguage: 0.6.15 -> 0.6.17
-Date: Sat, 19 Apr 2025 21:55:35 +0000
-Message-ID: <391779.closed.1745099735@nixpkgs.nixlore.dev>
-In-Reply-To: <391779@nixpkgs.nixlore.dev>
-References: <391779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.azure-multiapi-storage: 1.3.0 -> 1.4.0
+Date: Sat, 19 Apr 2025 23:02:15 +0000
+Message-ID: <392021.c2816897246@nixpkgs.nixlore.dev>
+In-Reply-To: <392021@nixpkgs.nixlore.dev>
+References: <392021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/391779
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392021#issuecomment-2816897246
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/2e0c384c45603051e69f0eba71e5590d6c620f4a.

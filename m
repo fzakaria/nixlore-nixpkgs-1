@@ -1,17 +1,19 @@
-From: "linuxissuper" <linuxissuper@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sirikali
-Date: Sat, 19 Apr 2025 16:12:23 +0000
-Message-ID: <399786.c2816767868@nixpkgs.nixlore.dev>
-In-Reply-To: <399786@nixpkgs.nixlore.dev>
-References: <399786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xapian: 1.4.27 -> 1.4.31
+Date: Sat, 19 Apr 2025 16:13:07 +0000
+Message-ID: <399739.r2780019572@nixpkgs.nixlore.dev>
+In-Reply-To: <399739@nixpkgs.nixlore.dev>
+References: <399739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399786#issuecomment-2816767868
-X-GitHub-Login: linuxissuper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399739#pullrequestreview-2780019572
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Will be fixed with the next release   
-  
-see https://github.com/mhogomchungu/sirikali/issues/295
+Changes requested.
+
+Other xapian packages have to be updated as well, which the bot is unable to do.
+
+Filing a PR in a few minutes.

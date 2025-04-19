@@ -1,12 +1,12 @@
 From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gapless: 4.3.1 -> 4.4
-Date: Sat, 19 Apr 2025 14:54:39 +0000
-Message-ID: <400075.r2779986248@nixpkgs.nixlore.dev>
-In-Reply-To: <400075@nixpkgs.nixlore.dev>
-References: <400075@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsinfo: 0.1.45 -> 0.1.47
+Date: Sat, 19 Apr 2025 14:56:28 +0000
+Message-ID: <400072.r2779986484@nixpkgs.nixlore.dev>
+In-Reply-To: <400072@nixpkgs.nixlore.dev>
+References: <400072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400075#pullrequestreview-2779986248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400072#pullrequestreview-2779986484
 X-GitHub-Login: ddogfoodd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

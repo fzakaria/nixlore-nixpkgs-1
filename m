@@ -1,43 +1,34 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] weechat-unwrapped: 4.5.1 -> 4.6.2
-Date: Sat, 19 Apr 2025 23:59:47 +0000
-Message-ID: <400201.patch.755c426d2694@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] weechat-unwrapped: fix changelog url
+Date: Sat, 19 Apr 2025 23:59:48 +0000
+Message-ID: <400201.patch.b91177860594@nixpkgs.nixlore.dev>
 In-Reply-To: <400201@nixpkgs.nixlore.dev>
 References: <400201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400201/commits/755c426d2694feaa1ac216ffc856b450983741a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400201/commits/b911778605949c28a3b35004bf96448c24c0be3c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/weechat/weechat/releases/tag/v4.5.2
-https://github.com/weechat/weechat/releases/tag/v4.6.0
-https://github.com/weechat/weechat/releases/tag/v4.6.1
-https://github.com/weechat/weechat/releases/tag/v4.6.2
+The changelog on the homepage cannot be computed since it contains the
+release date now. The GitHub releases contain the same information, so
+we're good.
 ---
- pkgs/applications/networking/irc/weechat/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/networking/irc/weechat/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index b7c1cf74a0b1..af9d0de67b40 100644
+index af9d0de67b40..1682d7d0a36c 100644
 --- a/pkgs/applications/networking/irc/weechat/default.nix
 +++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -101,14 +101,14 @@ let
- in
- assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
- stdenv.mkDerivation rec {
--  version = "4.5.1";
-+  version = "4.6.2";
-   pname = "weechat";
+@@ -188,7 +188,7 @@ stdenv.mkDerivation rec {
  
-   hardeningEnable = [ "pie" ];
- 
-   src = fetchurl {
-     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
--    hash = "sha256-Z8FDx7xw5om56obfZ0yan/PPRMzJzf8hvmpWHV6vxSg=";
-+    hash = "sha256-D6AkKhgRb+J/dG27giEhgF2mu129QHUNQsYzBuSJZig=";
-   };
- 
-   # Why is this needed? https://github.com/weechat/weechat/issues/2031
+   meta = {
+     homepage = "https://weechat.org/";
+-    changelog = "https://weechat.org/files/doc/weechat/ChangeLog-${version}.html";
++    changelog = "https://github.com/weechat/weechat/releases/tag/v${version}";
+     description = "Fast, light and extensible chat client";
+     longDescription = ''
+       You can find more documentation as to how to customize this package

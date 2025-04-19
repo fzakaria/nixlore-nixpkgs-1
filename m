@@ -1,42 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] helm-ls: 0.2.0 -> 0.2.1
-Date: Sat, 19 Apr 2025 17:00:39 +0000
-Message-ID: <400125.patch.113592467ab9@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] minimap2: 2.28 -> 2.29
+Date: Sat, 19 Apr 2025 17:00:40 +0000
+Message-ID: <400125.patch.b5a4ef3b4145@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/113592467ab9ef1b0e049812763130f3899e2e2e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/b5a4ef3b4145453b7cf260e4652ed20999399f3b
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/he/helm-ls/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mi/minimap2/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/he/helm-ls/package.nix b/pkgs/by-name/he/helm-ls/package.nix
-index 3ffedc478a9c..b64a74de60c5 100644
---- a/pkgs/by-name/he/helm-ls/package.nix
-+++ b/pkgs/by-name/he/helm-ls/package.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/by-name/mi/minimap2/package.nix b/pkgs/by-name/mi/minimap2/package.nix
+index 8808db4374f7..1d5c8aa0513a 100644
+--- a/pkgs/by-name/mi/minimap2/package.nix
++++ b/pkgs/by-name/mi/minimap2/package.nix
+@@ -7,13 +7,13 @@
  
- buildGoModule rec {
-   pname = "helm-ls";
--  version = "0.2.0";
-+  version = "0.2.1";
+ stdenv.mkDerivation rec {
+   pname = "minimap2";
+-  version = "2.28";
++  version = "2.29";
  
    src = fetchFromGitHub {
-     owner = "mrjosh";
-     repo = "helm-ls";
+     repo = "minimap2";
+     owner = "lh3";
      rev = "v${version}";
--    hash = "sha256-k/JJoLRykIY/ZmjqG+ZzXuMPQRcoumqisPKrD9PPyd0=";
-+    hash = "sha256-+OS4B85Eu5iVFrXYOxMia5WE+GTAnvQpSdZv81scDTA=";
+-    sha256 = "sha256-cBl2BKgPCP/xHZW6fTH51cY9/lV/1HVLsN7a1R1Blv4=";
++    sha256 = "sha256-AIcxlEDHZOZgUOUZLRwmm5yuuzKHNz21rrSXAWGJEHk=";
    };
  
--  vendorHash = "sha256-VAxmMDZIbbcGHoRL06oqWkDnWZBuweKyoCLSqItWHyg=";
-+  vendorHash = "sha256-1BO/0Ous4mclainPV+nqk5K+tHKgRnaxMtsI4xAhZF4=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+   buildInputs = [ zlib ];

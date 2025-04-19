@@ -1,13 +1,13 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.tlslite-ng: 0.8.0b1-unstable-2024-06-24 -> 0.8.2
-Date: Sat, 19 Apr 2025 11:44:39 +0000
-Message-ID: <400043.c2816671445@nixpkgs.nixlore.dev>
-In-Reply-To: <400043@nixpkgs.nixlore.dev>
-References: <400043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylddwrap: set `pyproject = true`, fix flaky build
+Date: Sat, 19 Apr 2025 11:47:39 +0000
+Message-ID: <400032.c2816672282@nixpkgs.nixlore.dev>
+In-Reply-To: <400032@nixpkgs.nixlore.dev>
+References: <400032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400043#issuecomment-2816671445
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400032#issuecomment-2816672282
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,14 +16,22 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 400043`
+Command: `nixpkgs-review pr 400032`
 
 ---
-### `x86_64-linux`
+### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 12 packages built:
 
-- python312Packages.tlslite-ng
-- python312Packages.tlslite-ng.dist
-- python313Packages.tlslite-ng
-- python313Packages.tlslite-ng.dist
+- python312Packages.deal
+- python312Packages.deal-solver
+- python312Packages.deal-solver.dist
+- python312Packages.deal.dist
+- python312Packages.icontract
+- python312Packages.icontract.dist
+- python313Packages.deal
+- python313Packages.deal-solver
+- python313Packages.deal-solver.dist
+- python313Packages.deal.dist
+- python313Packages.icontract
+- python313Packages.icontract.dist

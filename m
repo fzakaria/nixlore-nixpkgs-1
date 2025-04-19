@@ -1,15 +1,15 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gcc-arm-embedded-13: Python in gdb is broken, `import subprocess` fails
-Date: Sat, 12 Apr 2025 18:29:39 +0000
-Message-ID: <303651.closed.1744482579@nixpkgs.nixlore.dev>
-In-Reply-To: <303651@nixpkgs.nixlore.dev>
-References: <303651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: avoid double wrapping with python3Packages and wrapGAppsHook
+Date: Sat, 19 Apr 2025 15:25:54 +0000
+Message-ID: <303848.closed.1745076354@nixpkgs.nixlore.dev>
+In-Reply-To: <303848@nixpkgs.nixlore.dev>
+References: <303848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303651
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303848
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Closed without merging.

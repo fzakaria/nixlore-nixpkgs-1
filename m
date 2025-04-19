@@ -1,13 +1,13 @@
-From: "trueNAHO" <trueNAHO@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.buildLua: fix buildLua's runtime-dependencies argument
-Date: Fri, 18 Apr 2025 23:56:31 +0000
-Message-ID: <399888.c2816367384@nixpkgs.nixlore.dev>
-In-Reply-To: <399888@nixpkgs.nixlore.dev>
-References: <399888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] z-library-desktop: init at 3.1.0
+Date: Sat, 19 Apr 2025 00:11:27 +0000
+Message-ID: <399610.c2816382239@nixpkgs.nixlore.dev>
+In-Reply-To: <399610@nixpkgs.nixlore.dev>
+References: <399610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399888#issuecomment-2816367384
-X-GitHub-Login: trueNAHO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399610#issuecomment-2816382239
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,4 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 399888`
+Command: `nixpkgs-review pr 399610`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- zlibrary-desktop

@@ -1,15 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aspauldingcode" <aspauldingcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-lsp: init at 0.2.0
-Date: Sat, 19 Apr 2025 21:59:22 +0000
-Message-ID: <400185.merged.1745099962@nixpkgs.nixlore.dev>
-In-Reply-To: <400185@nixpkgs.nixlore.dev>
-References: <400185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nightlight: init
+Date: Sat, 19 Apr 2025 22:03:35 +0000
+Message-ID: <400178.c2816883060@nixpkgs.nixlore.dev>
+In-Reply-To: <400178@nixpkgs.nixlore.dev>
+References: <400178@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400185
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400178#issuecomment-2816883060
+X-GitHub-Login: aspauldingcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 477baac2f18008a35ef3f53f59eceda1fcda7a1a.
+> Looks like upstream's Cargo.lock is *extremely* old, and the fetcher is unable to parse it because it lacks the `checksum` field found in newer Rust projects. You can ask upstream to update their lockfile, or generate a patch yourself.
+> 
+> 
+> 
+> Are you sure you want to add a project that's been unmaintained for over 4 years to Nixpkgs? Are there really no replacements for this?
+
+Hm. That's actually a good point. 
+
+Well, I would like to have it upstream in nixpkgs because I want toggle feature in sketchybar.
+I'm sure it will benefit others until something else is developed. I'll ask smudge to update the lockfile.

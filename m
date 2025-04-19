@@ -1,37 +1,40 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ihar Hrachyshka" <ihar.hrachyshka@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] monkeysAudio: 11.05 -> 11.08
-Date: Sat, 19 Apr 2025 17:02:13 +0000
-Message-ID: <400125.patch.a45070afeacc@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] fpc: add apple-sdk SDKROOT to default library paths
+Date: Sat, 19 Apr 2025 17:02:14 +0000
+Message-ID: <400125.patch.41da1ea693a1@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/a45070afeacc71e406ea53730aca385158438368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/41da1ea693a19389cdfeecc1732fb62fbdcf0137
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/monkeysAudio/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This fixes darwin build for xidel, among other things.
 
-diff --git a/pkgs/by-name/mo/monkeysAudio/package.nix b/pkgs/by-name/mo/monkeysAudio/package.nix
-index 9b6dfc19cde8..bfa87faf91f7 100644
---- a/pkgs/by-name/mo/monkeysAudio/package.nix
-+++ b/pkgs/by-name/mo/monkeysAudio/package.nix
-@@ -6,12 +6,12 @@
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
--  version = "11.05";
-+  version = "11.08";
-   pname = "monkeys-audio";
- 
-   src = fetchzip {
-     url = "https://monkeysaudio.com/files/MAC_${builtins.concatStringsSep "" (lib.strings.splitString "." finalAttrs.version)}_SDK.zip";
--    hash = "sha256-CHOkP5L5FITV2ZpeYjSL9r8K6eeG/p4ZBrUztRvnIU4=";
-+    hash = "sha256-iy/WFFRv3/ZJoGCAKH2+rYnyIdvaO+kgxaH/XeKWtbs=";
-     stripRoot = false;
-   };
- 
+Note: there are some impurities in the package where xcode and other
+paths may be injected into build environment. These are left out of
+scope for this patch, to be dealt by other interested parties.
+
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
+---
+ pkgs/development/compilers/fpc/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
+
+diff --git a/pkgs/development/compilers/fpc/default.nix b/pkgs/development/compilers/fpc/default.nix
+index d5167b52a700..63a6102a0ece 100644
+--- a/pkgs/development/compilers/fpc/default.nix
++++ b/pkgs/development/compilers/fpc/default.nix
+@@ -56,6 +56,10 @@ stdenv.mkDerivation rec {
+     # substitute the markers set by the mark-paths patch
+     substituteInPlace fpcsrc/compiler/systems/t_linux.pas --subst-var-by dynlinker-prefix "${glibc}"
+     substituteInPlace fpcsrc/compiler/systems/t_linux.pas --subst-var-by syslibpath "${glibc}/lib"
++
++    substituteInPlace fpcsrc/compiler/systems/t_darwin.pas \
++      --replace-fail "LibrarySearchPath.AddLibraryPath(sysrootpath,'=/usr/lib',true)" "LibrarySearchPath.AddLibraryPath(sysrootpath,'$SDKROOT/usr/lib',true)"
++
+     # Replace the `codesign --remove-signature` command with a custom script, since `codesign` is not available
+     # in nixpkgs
+     # Remove the -no_uuid strip flag which does not work on llvm-strip, only

@@ -1,70 +1,53 @@
-From: =?utf-8?q?Marcell_T=C3=B3th?= <elfenermarcell@gmail.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] doc, nixos/doc: include roboto font
-Date: Sat, 19 Apr 2025 09:15:09 +0000
-Message-ID: <400012.patch.83f511e1b318@nixpkgs.nixlore.dev>
-In-Reply-To: <400012@nixpkgs.nixlore.dev>
-References: <400012@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.pyfakefs: remove unused 'undefined' dependency
+Date: Sat, 19 Apr 2025 09:15:50 +0000
+Message-ID: <400013@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400012/commits/83f511e1b31831b80fd1eb8fa79797d19b4a6fe6
-X-GitHub-Login: elfenermarcell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400013
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Roboto was already set as the font for the manuals,
-but without a way to get it, so people who didn't
-happen to have it installed saw their default font
----
- doc/doc-support/package.nix  | 3 +++
- doc/style.css                | 5 +++++
- nixos/doc/manual/default.nix | 2 ++
- 3 files changed, 10 insertions(+)
+This was a dependency used only in check phase.
+It was removed upstream [1] to reduce closure size. This change is helpful for nix, as `pyfakefs` is used in our distutils too.
 
-diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
-index dfe7a3c4cc9b..c2cf596fd09a 100644
---- a/doc/doc-support/package.nix
-+++ b/doc/doc-support/package.nix
-@@ -13,6 +13,7 @@
-   writeShellScriptBin,
-   nixpkgs ? { },
-   markdown-code-runner,
-+  roboto,
- }:
- 
- stdenvNoCC.mkDerivation (
-@@ -92,6 +93,8 @@ stdenvNoCC.mkDerivation (
-       mv out "$dest"
-       mv "$dest/index.html" "$dest/manual.html"
- 
-+      cp ${roboto.src}/web/Roboto\[ital\,wdth\,wght\].ttf "$dest/Roboto.ttf"
-+
-       cp ${epub} "$dest/nixpkgs-manual.epub"
- 
-       mkdir -p $out/nix-support/
-diff --git a/doc/style.css b/doc/style.css
-index ed8c453472fb..4ba76cc39114 100644
---- a/doc/style.css
-+++ b/doc/style.css
-@@ -486,3 +486,8 @@ div.appendix .variablelist .term {
-         font-weight: 400;
-     }
- }
-+
-+@font-face {
-+    font-family: Roboto;
-+    src: url(Roboto.ttf);
-+}
-diff --git a/nixos/doc/manual/default.nix b/nixos/doc/manual/default.nix
-index 824b5eabb965..fd9f6761ac17 100644
---- a/nixos/doc/manual/default.nix
-+++ b/nixos/doc/manual/default.nix
-@@ -160,6 +160,8 @@ rec {
-           ./manual.md \
-           $dst/${common.indexPath}
- 
-+        cp ${pkgs.roboto.src}/web/Roboto\[ital\,wdth\,wght\].ttf "$dst/Roboto.ttf"
-+
-         mkdir -p $out/nix-support
-         echo "nix-build out $out" >> $out/nix-support/hydra-build-products
-         echo "doc manual $dst" >> $out/nix-support/hydra-build-products
+The first release containing this change was 5.4.0. There previously was a discussion [2] about this change upstream.
+
+[1] https://github.com/pytest-dev/pyfakefs/commit/c3a1cc8d43ec17630404deb33c641b2012e652ac
+[2] https://github.com/pytest-dev/pyfakefs/discussions/981
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400013
+base-commit: 3bf758e9a85e44bd4b06c5f030ed5f277196f88b

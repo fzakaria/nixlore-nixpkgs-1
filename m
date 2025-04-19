@@ -1,15 +1,40 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.unearth: 0.17.3 -> 0.17.5
-Date: Sat, 19 Apr 2025 22:52:35 +0000
-Message-ID: <397646.closed.1745103155@nixpkgs.nixlore.dev>
-In-Reply-To: <397646@nixpkgs.nixlore.dev>
-References: <397646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: --add-flags arguments now properly escaped
+Date: Sat, 19 Apr 2025 23:01:04 +0000
+Message-ID: <397604.rc2051596827@nixpkgs.nixlore.dev>
+In-Reply-To: <397604.rc2051472569@nixpkgs.nixlore.dev>
+References: <397604@nixpkgs.nixlore.dev> <397604.rc2051472569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397646
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397604#discussion_r2051596827
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh b/pkgs/by-name/ma/makeBinaryWrapper/make-binary-wrapper.sh
+> @@ -215,8 +215,8 @@ addFlags() {
+>          reenableGlob=1
+>      fi
+>      set -o noglob
+> -    # shellcheck disable=SC2086
+> -    before=($1) after=($2)
+> +    eval "before=($1)"
+> +    eval "after=($2)"
+
+I agree, you are correct.
+
+```bash
+    before=()
+    eval "$(printf "%s" "${1//$'\n'/\\n}" | xargs -n 1 printf 'before+=(%q);')"
+    after=()
+    eval "$(printf "%s" "${2//$'\n'/\\n}" | xargs -n 1 printf 'after+=(%q);')"
+```
+
+Are we allowed to use xargs?
+
+This also works if we can? I don't think we are though...
+
+Its in the stdenv though on my machine it seems?
+
+Maybe I can find another way to replicate this.

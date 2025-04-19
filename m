@@ -1,33 +1,32 @@
-From: "Matt Moriarity" <matt@mattmoriarity.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] python3Packages.rq: fix failing tests
-Date: Sat, 19 Apr 2025 17:01:50 +0000
-Message-ID: <400125.patch.f46996f09930@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] linux_testing: 6.15-rc1 -> 6.15-rc2
+Date: Sat, 19 Apr 2025 17:01:51 +0000
+Message-ID: <400125.patch.7437a831075f@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/f46996f0993011c57b87fce1825000ac0d39bd97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/7437a831075fc021b891328bbbb74f4bc948d673
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/rq/default.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/rq/default.nix b/pkgs/development/python-modules/rq/default.nix
-index 36bdeab9fe76..5577c6104813 100644
---- a/pkgs/development/python-modules/rq/default.nix
-+++ b/pkgs/development/python-modules/rq/default.nix
-@@ -49,6 +49,10 @@ buildPythonPackage rec {
-   ];
-   versionCheckProgramArg = "--version";
- 
-+  preCheck = ''
-+    export PATH=$out/bin:$PATH
-+  '';
-+
-   __darwinAllowLocalNetworking = true;
- 
-   disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
+diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
+index 5aee6d9bad4f..ace98bf6c9fe 100644
+--- a/pkgs/os-specific/linux/kernel/kernels-org.json
++++ b/pkgs/os-specific/linux/kernel/kernels-org.json
+@@ -1,7 +1,7 @@
+ {
+     "testing": {
+-        "version": "6.15-rc1",
+-        "hash": "sha256:0kp35q86jihknj5y6f1zspfkhqx0c0npkk3is8p0gf2r3y302cp9"
++        "version": "6.15-rc2",
++        "hash": "sha256:0ldqjmafisf8dx5xhak9y7glwlrk07hppfpi27w2nb5845bqdwfz"
+     },
+     "6.1": {
+         "version": "6.1.134",

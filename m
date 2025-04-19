@@ -1,15 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "k-soomro" <k-soomro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hydra: 0-unstable-2025-04-07 -> 0-unstable-2025-04-16
-Date: Fri, 18 Apr 2025 23:39:57 +0000
-Message-ID: <399490.merged.1745019597@nixpkgs.nixlore.dev>
-In-Reply-To: <399490@nixpkgs.nixlore.dev>
-References: <399490@nixpkgs.nixlore.dev>
+Subject: Re: btop: missing themes
+Date: Sat, 19 Apr 2025 00:50:52 +0000
+Message-ID: <399246.c2816414447@nixpkgs.nixlore.dev>
+In-Reply-To: <399246@nixpkgs.nixlore.dev>
+References: <399246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399490
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399246#issuecomment-2816414447
+X-GitHub-Login: k-soomro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3457f544d1ef850c743f8902aabb400c34431161.
+Ok found them. Thanks.

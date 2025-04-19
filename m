@@ -1,27 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32cubemx: fix broken package updates
-Date: Sat, 19 Apr 2025 14:30:28 +0000
-Message-ID: <394337.rc2051494051@nixpkgs.nixlore.dev>
-In-Reply-To: <394337.patch.61319af6a41a@nixpkgs.nixlore.dev>
-References: <394337@nixpkgs.nixlore.dev> <394337.patch.61319af6a41a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] finamp: 0.9.14-beta -> 0.9.15-beta
+Date: Sat, 19 Apr 2025 14:33:17 +0000
+Message-ID: <394314.c2816730614@nixpkgs.nixlore.dev>
+In-Reply-To: <394314@nixpkgs.nixlore.dev>
+References: <394314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394337#discussion_r2051494051
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394314#issuecomment-2816730614
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/st/stm32cubemx/package.nix b/pkgs/by-name/st/stm32cubemx/package.nix
-> @@ -52,6 +52,11 @@ let
-> 
->        cat << EOF > $out/bin/${pname}
->        #!${stdenvNoCC.shell}
-> +      updater_xml="\$HOME/.stm32cubemx/thirdparties/db/updaterThirdParties.xml"
-> +      if [ -e "\$updater_xml" ] && [ ! -w "\$updater_xml" ]; then
-> +        echo "Warning: Unwritable \$updater_xml prevents CubeMX software packages from working correctly. Fixing that."
-> +        chmod u+w "\$updater_xml"
-
-```suggestion
-        (set -x; chmod u+w "\$updater_xml")
-```
+Could you please mark it broken on that platform with a comment linking to the issue?

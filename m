@@ -1,197 +1,91 @@
-From: "Maxim Schuwalow" <maxim.schuwalow@gmail.com>
+From: "neilg" <neilg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] RelaGit: init at 0.16.11
-Date: Sat, 19 Apr 2025 12:30:56 +0000
-Message-ID: <400061.patch.b90dc7f635ea@nixpkgs.nixlore.dev>
-In-Reply-To: <400061@nixpkgs.nixlore.dev>
-References: <400061@nixpkgs.nixlore.dev>
+Subject: Build failure: python312Packages.pymediainfo
+Date: Sat, 19 Apr 2025 12:34:31 +0000
+Message-ID: <400062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400061/commits/b90dc7f635ea17deede65e870cde163ec0adfade
-X-GitHub-Login: mschuwalow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400062
+X-GitHub-Login: neilg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/re/relagit/package.nix | 172 ++++++++++++++++++++++++++++
- 1 file changed, 172 insertions(+)
- create mode 100644 pkgs/by-name/re/relagit/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/re/relagit/package.nix b/pkgs/by-name/re/relagit/package.nix
-new file mode 100644
-index 000000000000..c9ec2bf6bda0
---- /dev/null
-+++ b/pkgs/by-name/re/relagit/package.nix
-@@ -0,0 +1,172 @@
-+{
-+  copyDesktopItems,
-+  darwin,
-+  electron,
-+  fetchFromGitHub,
-+  git,
-+  imagemagick,
-+  lib,
-+  makeDesktopItem,
-+  makeWrapper,
-+  nix-update-script,
-+  nodejs,
-+  fetchPnpmDeps,
-+  pnpmConfigHook,
-+  pnpm,
-+  python3,
-+  stdenv,
-+}:
-+
-+let
-+  targetSpecificBuildArgs =
-+    {
-+      "aarch64-darwin" = "--mac --arm64";
-+      "x86_64-darwin" = "--mac --x64";
-+      "x86_64-linux" = "--linux --x64";
-+    }
-+    ."${stdenv.hostPlatform.system}"
-+      or (throw "relagit: arch ${stdenv.hostPlatform.system} not supported");
-+
-+  runtimePath = lib.makeBinPath [ git ];
-+in
-+
-+stdenv.mkDerivation (finalAttrs: rec {
-+  pname = "relagit";
-+  version = "0.16.11";
-+
-+  __structuredAttrs = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "relagit";
-+    repo = "relagit";
-+    tag = "v${version}";
-+    hash = "sha256-sNbhRLFgoTZogzTgfFANBNKzannHBwlFWdi08xCac4I=";
-+    leaveDotGit = true;
-+    postFetch = ''
-+      git -C $out rev-parse HEAD > $out/COMMIT
-+      find "$out" -name .git -print0 | xargs -0 rm -rf
-+    '';
-+  };
-+
-+  strictDeps = true;
-+
-+  nativeBuildInputs = [
-+    git
-+    nodejs
-+    pnpmConfigHook
-+    pnpm
-+    python3
-+    makeWrapper
-+    imagemagick
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+    darwin.autoSignDarwinBinariesHook
-+  ]
-+  ++ lib.optionals stdenv.hostPlatform.isLinux [
-+    copyDesktopItems
-+  ];
-+
-+  pnpmDeps = fetchPnpmDeps {
-+    inherit (finalAttrs) pname version src;
-+    fetcherVersion = 3;
-+    hash = "sha256-dtFQp5EFe3gQ7sUk8a6sXWYf3uTDz19GsIVLmTeyZNU=";
-+  };
-+
-+  env = {
-+    ELECTRON_SKIP_BINARY_DOWNLOAD = true;
-+  };
-+
-+  preBuild = ''
-+    substituteInPlace ./electron.vite.config.ts \
-+        --replace-fail \
-+            "'git rev-parse HEAD'" \
-+            "'cat COMMIT'"
-+
-+    substituteInPlace ./builder.cjs \
-+        --replace-fail \
-+            "codesign --force --deep -s - ./out/mac-arm64/RelaGit.app" \
-+            ":" \
-+        --replace-fail \
-+            "codesign --force --deep -s - ./out/mac/RelaGit.app" \
-+            ":"
-+  '';
-+
-+  buildPhase = ''
-+    runHook preBuild
-+
-+    # electronDist needs to be modifiable on Darwin
-+    cp -r ${electron.dist} electron-dist
-+    chmod -R u+w electron-dist
-+
-+    pnpm --offline electron-vite build
-+    pnpm --offline electron-builder \
-+      --dir \
-+      ${targetSpecificBuildArgs} \
-+      --config builder.cjs \
-+      -c.electronDist=electron-dist \
-+      -c.electronVersion=${electron.version}
-+
-+    runHook postBuild
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    ${
-+      if stdenv.hostPlatform.isDarwin then
-+        ''
-+          mkdir -p $out/Applications
-+          cp -r out/mac*/RelaGit.app $out/Applications
-+          wrapProgram $out/Applications/RelaGit.app/Contents/MacOS/RelaGit \
-+              --prefix PATH : ${runtimePath}
-+        ''
-+      else
-+        ''
-+          mkdir -p $out/share/relagit
-+          cp -r out/linux-unpacked/{locales,resources{,.pak}} $out/share/relagit
-+
-+          mkdir -p $out/share/icons/hicolor/256x256/apps
-+          magick convert build/icon.png -resize 256x256 $out/share/icons/hicolor/256x256/apps/relagit.png
-+
-+          makeWrapper ${lib.getExe electron} $out/bin/relagit \
-+              --chdir $out/share/relagit/resources \
-+              --add-flags $out/share/relagit/resources/app \
-+              --set ELECTRON_FORCE_IS_PACKAGED 1 \
-+              --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
-+              --prefix PATH : ${runtimePath} \
-+              --inherit-argv0
-+        ''
-+    }
-+
-+    runHook postInstall
-+  '';
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "relagit";
-+      exec = "relagit";
-+      icon = "relagit";
-+      desktopName = "RelaGit";
-+      comment = meta.description;
-+      categories = [
-+        "Development"
-+        "RevisionControl"
-+      ];
-+    })
-+  ];
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Elegant solution to graphical version control";
-+    homepage = "https://rela.dev/";
-+    changelog = "https://github.com/relagit/relagit/releases/tag/${finalAttrs.src.tag}";
-+    license = lib.licenses.lgpl3;
-+    maintainers = with lib.maintainers; [ mschuwalow ];
-+    platforms = [
-+      "aarch64-darwin"
-+      "x86_64-darwin"
-+      "x86_64-linux"
-+    ];
-+  };
-+})
+- Unstable (25.05)
+
+### Steps to reproduce
+
+`nix build github:NixOS/nixpkgs#python312Packages.pymediainfo`
+
+### Can Hydra reproduce this build failure?
+
+Yes, Hydra can reproduce this build failure.
+
+### Link to Hydra build job
+
+https://hydra.nixos.org/build/295044586
+
+### Relevant log output
+
+```console
+Sourcing python-remove-tests-dir-hook
+Sourcing python-catch-conflicts-hook.sh
+Sourcing python-remove-bin-bytecode-hook.sh
+Sourcing setuptools-build-hook
+Using setuptoolsBuildPhase
+Sourcing pypa-install-hook
+Using pypaInstallPhase
+Sourcing python-imports-check-hook.sh
+Using pythonImportsCheckPhase
+Sourcing python-namespaces-hook
+Sourcing python-catch-conflicts-hook.sh
+Running phase: unpackPhase
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking source archive /nix/store/83hw038pawixig1bcjv8jshh8vd2gb4k-pymediainfo-7.0.1.tar.gz
+source root is pymediainfo-7.0.1
+setting SOURCE_DATE_EPOCH to timestamp 1739370740 of file "pymediainfo-7.0.1/pyproject.toml"
+Running phase: patchPhase
+@nix { "action": "setPhase", "phase": "patchPhase" }
+substitute(): ERROR: file 'pymediainfo/__init__.py' does not exist
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.14.2, NixOS, 25.05 (Warbler), 25.05.20250412.2631b0b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.1`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/5ds20jm3x2s4z7wn3581r6lc9ybmh45b-source`
+
+
+### Notify maintainers
+
+
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/400062

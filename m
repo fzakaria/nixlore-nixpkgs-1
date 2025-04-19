@@ -1,30 +1,20 @@
-From: "krovuxdev" <62192487+krovuxdev@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] maintainers: add krovuxdev
-Date: Sat, 19 Apr 2025 03:28:30 +0000
-Message-ID: <399938.patch.5187ecc76d79@nixpkgs.nixlore.dev>
-In-Reply-To: <399938@nixpkgs.nixlore.dev>
-References: <399938@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] grafanaPlugin.victoriametrics-metrics-datasource: 0.13.1 -> 0.14.0
+Date: Sat, 19 Apr 2025 03:28:51 +0000
+Message-ID: <399939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399938/commits/5187ecc76d79495b0ee8657c6b64616815b6d61b
-X-GitHub-Login: krovuxdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399939
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ou/ouch/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.11`, triggered by a label in #388716.
 
-diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
-index 8cfa783c001d..9044782ea4d4 100644
---- a/pkgs/by-name/ou/ouch/package.nix
-+++ b/pkgs/by-name/ou/ouch/package.nix
-@@ -61,6 +61,7 @@ rustPlatform.buildRustPackage rec {
-     maintainers = with maintainers; [
-       figsoda
-       psibi
-+      krovuxdev
-     ];
-     mainProgram = "ouch";
-   };
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/399939
+base-commit: dfd83efcdef5cae4e515b193ecd4011c733c24f9

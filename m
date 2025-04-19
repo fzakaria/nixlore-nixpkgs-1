@@ -1,18 +1,15 @@
-From: "JasmineLowen" <JasmineLowen@users.noreply.github.com>
+From: "sengmann" <sengmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bevy_cli: init at v0.1.0
-Date: Sat, 19 Apr 2025 18:55:08 +0000
-Message-ID: <380472.c2816825367@nixpkgs.nixlore.dev>
-In-Reply-To: <380472@nixpkgs.nixlore.dev>
-References: <380472@nixpkgs.nixlore.dev>
+Subject: Re: calibre-web: forced location of appData
+Date: Sat, 19 Apr 2025 19:37:37 +0000
+Message-ID: <380421.c2816839555@nixpkgs.nixlore.dev>
+In-Reply-To: <380421@nixpkgs.nixlore.dev>
+References: <380421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/380472#issuecomment-2816825367
-X-GitHub-Login: JasmineLowen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/380421#issuecomment-2816839555
+X-GitHub-Login: sengmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nope
-
-1. `bevy_lint` still uses the nightly toolchain which makes the process harder. Not impossible, but I don't have time to figure it out
-2. also `bevy_cli` hasn't seen a release yet so we can't package it either
+@hanckmann I think your problem might be fixed. Using an absolute path should work, see https://github.com/NixOS/nixpkgs/blob/11a695488ef387dc652cce4cf88f0c467bc0e34b/nixos/modules/services/web-apps/calibre-web.nix#L10

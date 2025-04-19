@@ -1,38 +1,38 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] enzyme: 0.0.173 -> 0.0.174
-Date: Sat, 19 Apr 2025 17:01:24 +0000
-Message-ID: <400125.patch.75c118e6b25c@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] vulkan-caps-viewer: 4.00 -> 4.01
+Date: Sat, 19 Apr 2025 17:01:25 +0000
+Message-ID: <400125.patch.dc5faf04937e@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/75c118e6b25c76f7e078976af2d2ea50d87586b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/dc5faf04937e87df3a890ec98750db90db99fb56
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/en/enzyme/package.nix | 4 ++--
+ pkgs/tools/graphics/vulkan-caps-viewer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/en/enzyme/package.nix b/pkgs/by-name/en/enzyme/package.nix
-index 7155cda71398..61c3e00d8e0a 100644
---- a/pkgs/by-name/en/enzyme/package.nix
-+++ b/pkgs/by-name/en/enzyme/package.nix
-@@ -7,13 +7,13 @@
- }:
- llvmPackages.stdenv.mkDerivation rec {
-   pname = "enzyme";
--  version = "0.0.173";
-+  version = "0.0.174";
+diff --git a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
+index 649071755e98..0148b127e73a 100644
+--- a/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
++++ b/pkgs/tools/graphics/vulkan-caps-viewer/default.nix
+@@ -12,13 +12,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "vulkan-caps-viewer";
+-  version = "4.00";
++  version = "4.01";
  
    src = fetchFromGitHub {
-     owner = "EnzymeAD";
-     repo = "Enzyme";
-     rev = "v${version}";
--    hash = "sha256-Yyn0yWcOWb379rzaA+KW0KiLVg0nbIwJJQ8NhQAsuN8=";
-+    hash = "sha256-L+h9ASl1LOJLaXAsxr6nxzai3MGOpjOTZ6uhb2rkeaQ=";
-   };
- 
-   postPatch = ''
+     owner = "SaschaWillems";
+     repo = "VulkanCapsViewer";
+     rev = version;
+-    hash = "sha256-fliiNeZPEP4uNMRDgG093fvU01ZTxwv08YLGwBooOLA=";
++    hash = "sha256-A3JM5rqrXk4Qi2SIdA9GP0Knh/bwI8BXaotPQPQi8yo=";
+     # Note: this derivation strictly requires vulkan-header to be the same it was developed against.
+     # To help us, they've put it in a git-submodule.
+     # The result will work with any vulkan-loader version.

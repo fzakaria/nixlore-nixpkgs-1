@@ -1,19 +1,22 @@
-From: "jerith666" <jerith666@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: update to webkitgtk_4_1 where possible
-Date: Sat, 19 Apr 2025 15:15:35 +0000
-Message-ID: <398999.r2779996006@nixpkgs.nixlore.dev>
-In-Reply-To: <398999@nixpkgs.nixlore.dev>
-References: <398999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: Remove pointless update script from the main package
+Date: Sat, 19 Apr 2025 15:22:49 +0000
+Message-ID: <398618.rc2051507040@nixpkgs.nixlore.dev>
+In-Reply-To: <398618.patch.1d8647a28ca6@nixpkgs.nixlore.dev>
+References: <398618@nixpkgs.nixlore.dev> <398618.patch.1d8647a28ca6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398999#pullrequestreview-2779996006
-X-GitHub-Login: jerith666
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398618#discussion_r2051507040
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+> @@ -113,17 +113,6 @@ buildNpmPackage {
+>      })
+>    ];
+>  
+> -  passthru.updateScript = nix-update-script {
 
-Okay, sounds good to me.  The eclipse derivation doesn't build from source, so testing basic functionality is definitely warranted there, but it seems fine -- thanks for checking!
-
-Reviewed-by: jerith666 <jerith666@users.noreply.github.com>
+Please also remove unused variable in input field

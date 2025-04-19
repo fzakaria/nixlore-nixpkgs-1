@@ -1,26 +1,16 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-of-theseus: init at unstable-2023-11-25
-Date: Sat, 19 Apr 2025 15:02:41 +0000
-Message-ID: <386169.rc2051499735@nixpkgs.nixlore.dev>
-In-Reply-To: <386169.patch.e41382f92d99@nixpkgs.nixlore.dev>
-References: <386169@nixpkgs.nixlore.dev> <386169.patch.e41382f92d99@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 22:08:16 +0000
+Message-ID: <386169.c2816884426@nixpkgs.nixlore.dev>
+In-Reply-To: <386169@nixpkgs.nixlore.dev>
+References: <386169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386169#discussion_r2051499735
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386169#issuecomment-2816884426
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-of-theseus/package.nix b/pkgs/by-name/gi/git-of-theseus/package.nix
-> @@ -0,0 +1,39 @@
-> +{
-> +  lib,
-> +  python3Packages,
-> +  fetchFromGitHub,
-> +}:
-> +python3Packages.buildPythonApplication {
-> +  pname = "git-of-theseus";
-> +  version = "unstable-2023-11-25";
-
-This is missing the last releases version before it. When there was none I think we use 0- instead
+I wonder whether it makes sense to package this or https://github.com/src-d/hercules
+neither one is maintained upstream, sadly. Though personally i'd want to choose whichever is faster...

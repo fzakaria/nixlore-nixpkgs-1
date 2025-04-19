@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lingva: 5.0.5 -> 5.0.6
-Date: Sat, 19 Apr 2025 10:31:17 +0000
-Message-ID: <399699.merged.1745058677@nixpkgs.nixlore.dev>
-In-Reply-To: <399699@nixpkgs.nixlore.dev>
-References: <399699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] monado: 24.0.0 -> 25.0.0
+Date: Sat, 19 Apr 2025 10:43:26 +0000
+Message-ID: <399868.merged.1745059406@nixpkgs.nixlore.dev>
+In-Reply-To: <399868@nixpkgs.nixlore.dev>
+References: <399868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399699
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399868
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dda88ef7866925e0c4c3f66224c22332eae5b6fb.
+Merged into master as 1f84e10240dece7769a6abb14115b471c15d622b.

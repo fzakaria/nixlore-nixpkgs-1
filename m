@@ -1,45 +1,113 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] doc: cleanup
-Date: Sat, 19 Apr 2025 20:14:46 +0000
-Message-ID: <400164@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] doc: use `writableTmpDirAsHomeHook`
+Date: Sat, 19 Apr 2025 20:14:47 +0000
+Message-ID: <400164.patch.540ddbcf2ff3@nixpkgs.nixlore.dev>
+In-Reply-To: <400164@nixpkgs.nixlore.dev>
+References: <400164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400164/commits/540ddbcf2ff3d194d190bab59ecadf14b1532681
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/bower.section.md      | 5 ++++-
+ doc/languages-frameworks/emscripten.section.md | 2 +-
+ doc/languages-frameworks/javascript.section.md | 5 ++++-
+ doc/languages-frameworks/python.section.md     | 5 +++--
+ doc/languages-frameworks/texlive.section.md    | 2 +-
+ 5 files changed, 13 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400164
-base-commit: b362e0e3eaa24fd0616ca8973550157eb421c2e1
+diff --git a/doc/languages-frameworks/bower.section.md b/doc/languages-frameworks/bower.section.md
+index 9e12afc68273..c22fa2febaf2 100644
+--- a/doc/languages-frameworks/bower.section.md
++++ b/doc/languages-frameworks/bower.section.md
+@@ -105,9 +105,12 @@ pkgs.stdenv.mkDerivation {
+     src = myWebApp;
+   };
+ 
++  nativeBuildInputs = [
++    writableTmpDirAsHomeHook # note 3
++  ];
++
+   buildPhase = ''
+     cp --reflink=auto --no-preserve=mode -R $bowerComponents/bower_components . # note 2
+-    export HOME=$PWD # note 3
+     ${pkgs.nodePackages.gulp}/bin/gulp build # note 4
+   '';
+ 
+diff --git a/doc/languages-frameworks/emscripten.section.md b/doc/languages-frameworks/emscripten.section.md
+index ce0956c51b02..ea9ddf5c6d71 100644
+--- a/doc/languages-frameworks/emscripten.section.md
++++ b/doc/languages-frameworks/emscripten.section.md
+@@ -118,6 +118,7 @@ pkgs.buildEmscriptenPackage rec {
+   ];
+   nativeBuildInputs = [
+     pkg-config
++    writableTmpDirAsHomeHook
+     zlib
+   ];
+ 
+@@ -140,7 +141,6 @@ pkgs.buildEmscriptenPackage rec {
+   '';
+ 
+   buildPhase = ''
+-    HOME=$TMPDIR
+     make -f Makefile.emEnv
+   '';
+ 
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index 440e8c62adaa..31bb51d0dde9 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -646,8 +646,11 @@ It's important to use the `--offline` flag. For example if you script is `"build
+ 
+ ```nix
+ {
++  nativeBuildInputs = [
++    writableTmpDirAsHomeHook
++  ];
++
+   buildPhase = ''
+-    export HOME=$(mktemp -d)
+     yarn --offline build
+   '';
+ }
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 119e19f71877..6594254a0387 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -2135,8 +2135,9 @@ Occasionally packages don't make use of a common test framework, which may then
+ 
+ #### Common issues {#common-issues}
+ 
+-* Tests that attempt to access `$HOME` can be fixed by using the following
+-  work-around before running tests (e.g. `preCheck`): `export HOME=$(mktemp -d)`
++* Tests that attempt to access `$HOME` can be fixed by using `writableTmpDirAsHomeHook` in
++  `nativeCheckInputs`, which sets up a writable temporary directory as the home directory. Alternatively,
++  you can achieve the same effect manually (e.g. in `preCheck`) with: `export HOME=$(mktemp -d)`.
+ * Compiling with Cython causes tests to fail with a `ModuleNotLoadedError`.
+   This can be fixed with two changes in the derivation: 1) replacing `pytest` with
+   `pytestCheckHook` and 2) adding a `preCheck` containing `cd $out` to run
+diff --git a/doc/languages-frameworks/texlive.section.md b/doc/languages-frameworks/texlive.section.md
+index 9256c9c38ce7..2a945827a487 100644
+--- a/doc/languages-frameworks/texlive.section.md
++++ b/doc/languages-frameworks/texlive.section.md
+@@ -173,6 +173,7 @@ let
+       (writeShellScript "force-tex-output.sh" ''
+         out="''${tex-}"
+       '')
++      writableTmpDirAsHomeHook # Need a writable $HOME for latexmk
+     ];
+ 
+     dontConfigure = true;
+@@ -184,7 +185,6 @@ let
+       latex foiltex.ins
+ 
+       # Generate the documentation
+-      export HOME=.
+       latexmk -pdf foiltex.dtx
+ 
+       runHook postBuild

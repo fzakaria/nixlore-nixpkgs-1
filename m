@@ -1,15 +1,26 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "arunoruto" <arunoruto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgmatic: 1.9.14 -> 2.0.2
-Date: Sat, 19 Apr 2025 12:20:06 +0000
-Message-ID: <398201.merged.1745065206@nixpkgs.nixlore.dev>
-In-Reply-To: <398201@nixpkgs.nixlore.dev>
-References: <398201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codebook: init at 0.2.9
+Date: Sat, 19 Apr 2025 14:20:20 +0000
+Message-ID: <398406.c2816726161@nixpkgs.nixlore.dev>
+In-Reply-To: <398406@nixpkgs.nixlore.dev>
+References: <398406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398201
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398406#issuecomment-2816726161
+X-GitHub-Login: arunoruto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 182508e6f918d7aad1764fb37d25905cf719a025.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398406`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- codebook

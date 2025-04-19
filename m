@@ -1,57 +1,27 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] just-lsp: init at 0.2.0
-Date: Sat, 19 Apr 2025 21:46:41 +0000
-Message-ID: <400185.patch.dc87faa0b2ed@nixpkgs.nixlore.dev>
-In-Reply-To: <400185@nixpkgs.nixlore.dev>
-References: <400185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] doc: cleanup
+Date: Sat, 19 Apr 2025 21:51:52 +0000
+Message-ID: <400164.rc2051587626@nixpkgs.nixlore.dev>
+In-Reply-To: <400164.patch.3218a4204f02@nixpkgs.nixlore.dev>
+References: <400164@nixpkgs.nixlore.dev> <400164.patch.3218a4204f02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400185/commits/dc87faa0b2ed7c846b2be0f441a5c973c279b2e3
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400164#discussion_r2051587626
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ju/just-lsp/package.nix | 32 ++++++++++++++++++++++++++++
- 1 file changed, 32 insertions(+)
- create mode 100644 pkgs/by-name/ju/just-lsp/package.nix
+> diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
+> @@ -502,11 +530,11 @@ We will modify the derivation above to add a symlink to our repository so that i
+> [...]
+>  }:
+> -# pick a repository derivation, here we will use buildMaven
+>  let
+> +  # pick a repository derivation, here we will use buildMaven
+>    repository = callPackage ./build-maven-repository.nix { };
+>  in
+> -stdenv.mkDerivation rec {
+> +stdenv.mkDerivation (finalAttrs: {
 
-diff --git a/pkgs/by-name/ju/just-lsp/package.nix b/pkgs/by-name/ju/just-lsp/package.nix
-new file mode 100644
-index 000000000000..d41b255d3b6a
---- /dev/null
-+++ b/pkgs/by-name/ju/just-lsp/package.nix
-@@ -0,0 +1,32 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  nix-update-script,
-+}:
-+
-+rustPlatform.buildRustPackage (finalAttrs: {
-+  pname = "just-lsp";
-+  version = "0.2.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "terror";
-+    repo = "just-lsp";
-+    tag = finalAttrs.version;
-+    hash = "sha256-c/fdj4lEmID4u97fGPXnPLULS7Rxe6P8icmsfjGjT+w=";
-+  };
-+
-+  cargoHash = "sha256-qPMtYaCvSAnLXrLX20QKbgXo9L1HYxJW4uZIzXhpD/A=";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+  };
-+
-+  meta = {
-+    description = "Language server for just";
-+    homepage = "https://github.com/terror/just-lsp";
-+    license = lib.licenses.cc0;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-+    mainProgram = "just-lsp";
-+  };
-+})
+the body of this package needs to be updated

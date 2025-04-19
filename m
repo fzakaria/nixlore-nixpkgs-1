@@ -1,70 +1,51 @@
-From: "jonboh" <jon.bosque.hernando@gmail.com>
+From: "herbetom" <herbetom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-logs-drilldown: init at 1.0.10
-Date: Sat, 19 Apr 2025 23:12:16 +0000
-Message-ID: <400195.patch.a8f4d8ecf4f9@nixpkgs.nixlore.dev>
-In-Reply-To: <400195@nixpkgs.nixlore.dev>
-References: <400195@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] borgbackup: 1.4.0 -> 1.4.1
+Date: Sat, 19 Apr 2025 23:13:20 +0000
+Message-ID: <400196@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400195/commits/a8f4d8ecf4f949d1f1366157aa04cc1d83f00748
-X-GitHub-Login: jonboh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400196
+X-GitHub-Login: herbetom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../grafana-logs-drilldown/default.nix        | 32 +++++++++++++++++++
- .../monitoring/grafana/plugins/plugins.nix    |  1 +
- 2 files changed, 33 insertions(+)
- create mode 100644 pkgs/servers/monitoring/grafana/plugins/grafana-logs-drilldown/default.nix
+Changelog: https://github.com/borgbackup/borg/blob/1.4.1/docs/changes.rst#version-141-2025-04-19
 
-diff --git a/pkgs/servers/monitoring/grafana/plugins/grafana-logs-drilldown/default.nix b/pkgs/servers/monitoring/grafana/plugins/grafana-logs-drilldown/default.nix
-new file mode 100644
-index 000000000000..56e2b81968c4
---- /dev/null
-+++ b/pkgs/servers/monitoring/grafana/plugins/grafana-logs-drilldown/default.nix
-@@ -0,0 +1,32 @@
-+{
-+  grafanaPlugin,
-+  fetchurl,
-+  lib,
-+}:
-+let
-+  zipHash = "sha256-1+5xil0XmcLCDKpObuxpnoMnQZaT1I62zL6xatlyKc4=";
-+in
-+(grafanaPlugin {
-+  pname = "grafana-logs-drilldown";
-+  version = "1.0.10";
-+  inherit zipHash;
-+  meta = with lib; {
-+    description = "Loki log exploration app.";
-+    license = licenses.agpl3Only;
-+    maintainers = [ lib.maintainers.jonboh ];
-+    platforms = platforms.unix;
-+  };
-+}).overrideAttrs
-+  (
-+    prev: final:
-+    let
-+      pluginName = "grafana-lokiexplore-app";
-+    in
-+    {
-+      src = fetchurl {
-+        name = "${pluginName}-${prev.version}.zip";
-+        hash = zipHash;
-+        url = "https://grafana.com/api/plugins/${pluginName}/versions/${prev.version}/download";
-+      };
-+    }
-+  )
-diff --git a/pkgs/servers/monitoring/grafana/plugins/plugins.nix b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-index dd1eb386cbcf..0299d82a514e 100644
---- a/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-+++ b/pkgs/servers/monitoring/grafana/plugins/plugins.nix
-@@ -14,6 +14,7 @@
-   grafana-discourse-datasource = callPackage ./grafana-discourse-datasource { };
-   grafana-github-datasource = callPackage ./grafana-github-datasource { };
-   grafana-googlesheets-datasource = callPackage ./grafana-googlesheets-datasource { };
-+  grafana-logs-drilldown = callPackage ./grafana-logs-drilldown { };
-   grafana-mqtt-datasource = callPackage ./grafana-mqtt-datasource { };
-   grafana-oncall-app = callPackage ./grafana-oncall-app { };
-   grafana-opensearch-datasource = callPackage ./grafana-opensearch-datasource { };
+Had to add a [`preInstallSphinx`](https://github.com/NixOS/nixpkgs/blob/9c6d45c71493154d6af4e6318a8653154676d83c/pkgs/development/interpreters/python/hooks/sphinx-hook.sh#L51) hook to get rid of some files which shouldn't be there and which also made the build fail.
+I've openend an issue upstream: https://github.com/borgbackup/borg/issues/8777
+I'm not shure if the hook is the best way to deal with that. But at least it seems to do the job. :shrug: :see_no_evil:
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400196
+base-commit: 90060b300254a114294e5178e817b555fda76780

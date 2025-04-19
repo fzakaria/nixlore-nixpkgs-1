@@ -1,61 +1,17 @@
-From: "guylamar2006" <guylamar2006@users.noreply.github.com>
+From: "sternenseemann" <sternenseemann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python3Packages.xgi: init at 0.10
-Date: Sat, 19 Apr 2025 23:47:15 +0000
-Message-ID: <400191.c2816908253@nixpkgs.nixlore.dev>
-In-Reply-To: <400191@nixpkgs.nixlore.dev>
-References: <400191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.packages.ghc9122.cabal2nix-unstable: fix build
+Date: Sat, 19 Apr 2025 23:48:38 +0000
+Message-ID: <400177.c2816908542@nixpkgs.nixlore.dev>
+In-Reply-To: <400177@nixpkgs.nixlore.dev>
+References: <400177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400191#issuecomment-2816908253
-X-GitHub-Login: guylamar2006
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400177#issuecomment-2816908542
+X-GitHub-Login: sternenseemann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I personally don't really think it's worth / urgent working around these test suite problem?! I'd rather wait for 9.12.3 or look into it in the next cycle.
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
-
-Command: `nixpkgs-review pr 400191`
-
-Logs: https://github.com/guylamar2006/nixpkgs-review-gha/actions/runs/14553918906
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.xgi
-- python312Packages.xgi.dist
-- python313Packages.xgi
-- python313Packages.xgi.dist
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.xgi
-- python312Packages.xgi.dist
-- python313Packages.xgi
-- python313Packages.xgi.dist
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.xgi
-- python312Packages.xgi.dist
-- python313Packages.xgi
-- python313Packages.xgi.dist
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 4 packages built:
-
-- python312Packages.xgi
-- python312Packages.xgi.dist
-- python313Packages.xgi
-- python313Packages.xgi.dist
+The cabal2nix failure is a good shout, need to get on compat with the new Cabal in the next days.

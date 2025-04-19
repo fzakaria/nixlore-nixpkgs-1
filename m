@@ -1,41 +1,40 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Pavel Sobolev" <contact@paveloom.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] python313Packages.identify: 2.6.9 -> 2.6.10
-Date: Sat, 19 Apr 2025 17:01:32 +0000
-Message-ID: <400125.patch.7eedf05419f8@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] streamrip: relax all dependencies
+Date: Sat, 19 Apr 2025 17:01:33 +0000
+Message-ID: <400125.patch.2a5b96ed6687@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/7eedf05419f8b8aaea893568821ad3b6dd69bcd3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/2a5b96ed6687e18b98aaa1a9708d0f50dee406b3
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pre-commit/identify/compare/refs/tags/v2.6.9...refs/tags/v2.6.10
 ---
- pkgs/development/python-modules/identify/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/st/streamrip/package.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/identify/default.nix b/pkgs/development/python-modules/identify/default.nix
-index ca09331286b1..2de77a776357 100644
---- a/pkgs/development/python-modules/identify/default.nix
-+++ b/pkgs/development/python-modules/identify/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/by-name/st/streamrip/package.nix b/pkgs/by-name/st/streamrip/package.nix
+index 4b84727083bd..9fa90e8b6603 100644
+--- a/pkgs/by-name/st/streamrip/package.nix
++++ b/pkgs/by-name/st/streamrip/package.nix
+@@ -52,15 +52,9 @@ python3Packages.buildPythonApplication rec {
+     pytestCheckHook
+   ];
  
- buildPythonPackage rec {
-   pname = "identify";
--  version = "2.6.9";
-+  version = "2.6.10";
-   pyproject = true;
+-  prePatch = ''
+-    sed -i 's#aiofiles = ".*"#aiofiles = "*"#' pyproject.toml
+-    sed -i 's#deezer-py = ".*"#deezer-py = "*"#' pyproject.toml
+-    sed -i 's#m3u8 = ".*"#m3u8 = "*"#' pyproject.toml
+-    sed -i 's#pathvalidate = ".*"#pathvalidate = "*"#' pyproject.toml
+-    sed -i 's#Pillow = ".*"#Pillow = "*"#' pyproject.toml
+-    sed -i 's#pytest-asyncio = ".*"#pytest-asyncio = "*"#' pyproject.toml
+-    sed -i 's#tomlkit = ".*"#tomlkit = "*"#' pyproject.toml
++  pythonRelaxDeps = true;
  
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "pre-commit";
-     repo = "identify";
-     tag = "v${version}";
--    hash = "sha256-5MirPDgV5+dq+2Hr1sxpbDiQ2h+BxO5axtf2ntbFsMg=";
-+    hash = "sha256-PI7EDA6CZs6nGcggCt008LaQtJLlkAHj0Pnx44plggY=";
-   };
++  prePatch = ''
+     sed -i 's#"ffmpeg"#"${lib.getBin ffmpeg}/bin/ffmpeg"#g' streamrip/client/downloadable.py
+   '';
  
-   build-system = [ setuptools ];

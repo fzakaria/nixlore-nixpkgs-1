@@ -1,15 +1,15 @@
-From: "Redhawk18" <Redhawk18@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plexamp: 4.11.5 -> 4.12.1
-Date: Sat, 19 Apr 2025 17:17:21 +0000
-Message-ID: <399370.closed.1745083041@nixpkgs.nixlore.dev>
-In-Reply-To: <399370@nixpkgs.nixlore.dev>
-References: <399370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mpi4py: convert dependency mpi to python module
+Date: Sat, 19 Apr 2025 17:30:57 +0000
+Message-ID: <399291.merged.1745083857@nixpkgs.nixlore.dev>
+In-Reply-To: <399291@nixpkgs.nixlore.dev>
+References: <399291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399370
-X-GitHub-Login: Redhawk18
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399291
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 77b5bffd0fdac31fe85276c33d307f7f41c1be39.

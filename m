@@ -1,16 +1,15 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] zed-editor: 0.176.2 -> 0.176.3
-Date: Sat, 19 Apr 2025 21:06:42 +0000
-Message-ID: <387808.c2816866749@nixpkgs.nixlore.dev>
-In-Reply-To: <387808@nixpkgs.nixlore.dev>
-References: <387808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.zeroconf: 0.145.1 -> 0.146.1
+Date: Sat, 19 Apr 2025 22:41:20 +0000
+Message-ID: <387557.c2816892424@nixpkgs.nixlore.dev>
+In-Reply-To: <387557@nixpkgs.nixlore.dev>
+References: <387557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387808#issuecomment-2816866749
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387557#issuecomment-2816892424
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Meanwhile proposed the workaround as:
-- https://github.com/NixOS/nixpkgs/pull/400179
+Done in https://github.com/NixOS/nixpkgs/commit/d3721caef2c9f3160d480133a6dcf81432fae6e7.

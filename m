@@ -1,27 +1,23 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "hlad" <hlad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] rustup: refactor
-Date: Sat, 19 Apr 2025 10:19:47 +0000
-Message-ID: <400028.rc2051447204@nixpkgs.nixlore.dev>
-In-Reply-To: <400028.rc2051445851@nixpkgs.nixlore.dev>
-References: <400028@nixpkgs.nixlore.dev> <400028.rc2051445851@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] errbot: add hlad as maintainer
+Date: Sat, 19 Apr 2025 10:23:13 +0000
+Message-ID: <400030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400028#discussion_r2051447204
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400030
+X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-> @@ -128,7 +140,7 @@ rustPlatform.buildRustPackage rec {
->      chmod +x $out/nix-support/ld-wrapper.sh
->    '';
->  
-> -  env = lib.optionalAttrs (pname == "rustup") {
-> +  env = lib.optionalAttrs (finalAttrs.pname == "rustup") {
+there is no maintainer at the moment
 
-@dianqk what's the point of that check? Why not just 
-```suggestion
-  env = {
-```
-?
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400030
+base-commit: 1ddde6e523711dc2d229967e67a0ce266cbe9bf4

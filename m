@@ -1,45 +1,65 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bitwarden-directory-connector: fix segfault at startup
-Date: Sat, 19 Apr 2025 00:55:06 +0000
-Message-ID: <399905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bitwarden-directory-connector: fix segfault at startup
+Date: Sat, 19 Apr 2025 00:55:07 +0000
+Message-ID: <399905.patch.895ed0db9d5d@nixpkgs.nixlore.dev>
+In-Reply-To: <399905@nixpkgs.nixlore.dev>
+References: <399905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399905/commits/895ed0db9d5df305ef1d3ad2bae8e6ab4fd691f3
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../bitwarden-directory-connector/default.nix        | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399905
-base-commit: b8d7097244638652964bb1bd3fb9e68b8811ab35
+diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
+index f7ee00e9eb87..ecdbed31a272 100644
+--- a/pkgs/tools/security/bitwarden-directory-connector/default.nix
++++ b/pkgs/tools/security/bitwarden-directory-connector/default.nix
+@@ -1,13 +1,13 @@
+ {
+   lib,
+   buildNpmPackage,
+-  electron,
++  electron_33,
+   fetchFromGitHub,
+   buildPackages,
+   python3,
+   pkg-config,
+   libsecret,
+-  nodejs_22,
++  nodejs_20,
+ }:
+ 
+ let
+@@ -20,7 +20,7 @@ let
+     buildNpmPackage rec {
+       pname = name;
+       version = "2025.4.0";
+-      nodejs = nodejs_22;
++      nodejs = nodejs_20;
+ 
+       src = fetchFromGitHub {
+         owner = "bitwarden";
+@@ -76,14 +76,14 @@ in
+ 
+       npm exec electron-builder -- \
+         --dir \
+-        -c.electronDist=${electron.dist} \
+-        -c.electronVersion=${electron.version} \
++        -c.electronDist=${electron_33.dist} \
++        -c.electronVersion=${electron_33.version} \
+         -c.npmRebuild=false
+ 
+       mkdir -p $out/share/bitwarden-directory-connector $out/bin
+       cp -r dist/*-unpacked/{locales,resources{,.pak}} $out/share/bitwarden-directory-connector
+ 
+-      makeWrapper ${lib.getExe electron} $out/bin/bitwarden-directory-connector \
++      makeWrapper ${lib.getExe electron_33} $out/bin/bitwarden-directory-connector \
+         --add-flags $out/share/bitwarden-directory-connector/resources/app.asar \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations --enable-wayland-ime=true}}" \
+         --set-default ELECTRON_IS_DEV 0 \

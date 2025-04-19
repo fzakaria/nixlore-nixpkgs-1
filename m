@@ -1,20 +1,17 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mautrix-*: add package option
-Date: Sat, 19 Apr 2025 22:16:50 +0000
-Message-ID: <400113.c2816886540@nixpkgs.nixlore.dev>
-In-Reply-To: <400113@nixpkgs.nixlore.dev>
-References: <400113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor.tests: fix the eval
+Date: Sat, 19 Apr 2025 22:17:49 +0000
+Message-ID: <400179.r2780101878@nixpkgs.nixlore.dev>
+In-Reply-To: <400179@nixpkgs.nixlore.dev>
+References: <400179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400113#issuecomment-2816886540
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400179#pullrequestreview-2780101878
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noone was selected as reviewer, so I'll ping the maintainers instead.
-I don't know, whether (or how) I could add people as reviewer.
+Approved.
 
-mautrix-signal: @niklaskorz @frederictobiasc
-mautrix-telegram: @pacien @vskilet
-mautrix-whatsapp: @frederictobiasc
+Reviewed-by: drupol <drupol@users.noreply.github.com>

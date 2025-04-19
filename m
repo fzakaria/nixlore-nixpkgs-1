@@ -1,15 +1,27 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] OCaml: default to version 5.3
-Date: Fri, 18 Apr 2025 23:20:44 +0000
-Message-ID: <397478.merged.1745018444@nixpkgs.nixlore.dev>
-In-Reply-To: <397478@nixpkgs.nixlore.dev>
-References: <397478@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitwig-studio: 5.3.2 -> 5.3.5
+Date: Sat, 19 Apr 2025 02:08:52 +0000
+Message-ID: <397486.c2816466052@nixpkgs.nixlore.dev>
+In-Reply-To: <397486@nixpkgs.nixlore.dev>
+References: <397486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397478
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397486#issuecomment-2816466052
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c444dfac5c171540b472b6039b5364303357f9f0.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397486`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 2 packages built:
+
+- bitwig-studio (bitwig-studio5)
+- bitwig-studio5-unwrapped

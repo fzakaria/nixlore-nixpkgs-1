@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Sat, 19 Apr 2025 14:53:29 +0000
-Message-ID: <323144.c2816738328@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libfilezilla: 0.47.0 -> 0.48.0
+Date: Sat, 19 Apr 2025 20:45:14 +0000
+Message-ID: <323361.c2816860480@nixpkgs.nixlore.dev>
+In-Reply-To: <323361@nixpkgs.nixlore.dev>
+References: <323361@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2816738328
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323361#issuecomment-2816860480
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@pasqui23, invited. Welcome to the team!
+Done in #355203.

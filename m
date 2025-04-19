@@ -1,15 +1,17 @@
-From: "MidAutumnMoon" <MidAutumnMoon@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option
-Date: Sat, 19 Apr 2025 05:48:51 +0000
-Message-ID: <398717.c2816554943@nixpkgs.nixlore.dev>
-In-Reply-To: <398717@nixpkgs.nixlore.dev>
-References: <398717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] appimagekit: drop
+Date: Sat, 19 Apr 2025 06:56:21 +0000
+Message-ID: <398731.c2816577231@nixpkgs.nixlore.dev>
+In-Reply-To: <398731@nixpkgs.nixlore.dev>
+References: <398731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398717#issuecomment-2816554943
-X-GitHub-Login: MidAutumnMoon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398731#issuecomment-2816577231
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the evaluation of nixos. PR to suggest a fix https://github.com/NixOS/nixpkgs/pull/399966
+This is an old version from 5 years ago, with all kinds of weird dependencies. You should consider the upstream notice: https://github.com/AppImage/AppImageKit/releases/tag/13
+
+The replacement can be found at https://github.com/AppImage/appimagetool

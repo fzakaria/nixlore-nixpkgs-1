@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] transcode: drop
-Date: Sat, 29 Mar 2025 11:26:16 +0000
-Message-ID: <358364.merged.1743247576@nixpkgs.nixlore.dev>
-In-Reply-To: <358364@nixpkgs.nixlore.dev>
-References: <358364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docbook2x: fix strictDeps
+Date: Sat, 19 Apr 2025 16:36:42 +0000
+Message-ID: <358347.rc2051523047@nixpkgs.nixlore.dev>
+In-Reply-To: <358347.patch.52cdd2a1dd6f@nixpkgs.nixlore.dev>
+References: <358347@nixpkgs.nixlore.dev> <358347.patch.52cdd2a1dd6f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358364
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358347#discussion_r2051523047
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 43ab99c268c77493131d00c6825e2c1f92ebd86d.
+> diff --git a/pkgs/by-name/do/docbook2x/package.nix b/pkgs/by-name/do/docbook2x/package.nix
+> @@ -16,8 +16,9 @@ stdenv.mkDerivation rec {
+>    # writes its output to stdout instead of creating a file.
+>    patches = [ ./db2x_texixml-to-stdout.patch ];
+>  
+> -  nativeBuildInputs = [ makeWrapper perlPackages.perl texinfo libxslt ];
+> -  buildInputs = [ groff libxml2 opensp libiconv iconv bash ]
+> +  strictDpes = true;
+
+`strictDeps = true;`
+
+There is a typo there!

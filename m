@@ -1,68 +1,61 @@
-From: "SchweGELBin" <abramjannikmichael06@gmail.com>
+From: "peat-psuwit" <peat-psuwit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/mautrix-telegram: add package
-Date: Sat, 19 Apr 2025 16:27:01 +0000
-Message-ID: <400113.patch.a933752eca5a@nixpkgs.nixlore.dev>
-In-Reply-To: <400113@nixpkgs.nixlore.dev>
-References: <400113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] kimai, nixos/kimai: 2.31.0 -> 2.32.0, fix upgrading by clearing cache earlier
+Date: Sat, 19 Apr 2025 16:27:22 +0000
+Message-ID: <400114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400113/commits/a933752eca5a2310bb4aff6d4f68ac174393740d
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400114
+X-GitHub-Login: peat-psuwit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/matrix/mautrix-telegram.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
+This PR supersedes auto-upgrade PR [^1].
 
-diff --git a/nixos/modules/services/matrix/mautrix-telegram.nix b/nixos/modules/services/matrix/mautrix-telegram.nix
-index f3adbc26ab58..74f18923d790 100644
---- a/nixos/modules/services/matrix/mautrix-telegram.nix
-+++ b/nixos/modules/services/matrix/mautrix-telegram.nix
-@@ -18,6 +18,8 @@ in
-     services.mautrix-telegram = {
-       enable = lib.mkEnableOption "Mautrix-Telegram, a Matrix-Telegram hybrid puppeting/relaybot bridge";
- 
-+      package = lib.mkPackageOption pkgs "mautrix-telegram" { };
-+
-       settings = lib.mkOption rec {
-         apply = lib.recursiveUpdate default;
-         inherit (settingsFormat) type;
-@@ -201,7 +203,7 @@ in
- 
-           # generate the appservice's registration file if absent
-           if [ ! -f '${registrationFile}' ]; then
--            ${pkgs.mautrix-telegram}/bin/mautrix-telegram \
-+            ${cfg.package}/bin/mautrix-telegram \
-               --generate-registration \
-               --config='${settingsFile}' \
-               --registration='${registrationFile}'
-@@ -220,9 +222,9 @@ in
- 
-           umask $old_umask
-         ''
--        + lib.optionalString (pkgs.mautrix-telegram ? alembic) ''
-+        + lib.optionalString (cfg.package ? alembic) ''
-           # run automatic database init and migration scripts
--          ${pkgs.mautrix-telegram.alembic}/bin/alembic -x config='${settingsFile}' upgrade head
-+          ${cfg.package.alembic}/bin/alembic -x config='${settingsFile}' upgrade head
-         '';
- 
-       serviceConfig = {
-@@ -238,13 +240,13 @@ in
-         ProtectControlGroups = true;
- 
-         PrivateTmp = true;
--        WorkingDirectory = pkgs.mautrix-telegram; # necessary for the database migration scripts to be found
-+        WorkingDirectory = cfg.package; # necessary for the database migration scripts to be found
-         StateDirectory = baseNameOf dataDir;
-         UMask = "0027";
-         EnvironmentFile = cfg.environmentFile;
- 
-         ExecStart = ''
--          ${pkgs.mautrix-telegram}/bin/mautrix-telegram \
-+          ${cfg.package}/bin/mautrix-telegram \
-             --config='${settingsFile}'
-         '';
-       };
+Changelog available at:
+- https://github.com/kimai/kimai/releases/tag/2.32.0
+- https://github.com/kimai/kimai/releases/tag/2.33.0
+
+During testing, it's been found that fixes done in PR 371917 [^2] is not enough to prevent error in the case of upgrading from 2.31 to 2.32.
+
+Hinted by an upstream issue [^3], make sure that the cache is cleared
+before running `kimai:install`, not after. This fixes upgrading from
+2.31 to 2.32, and should prevent similar issue from popping up again.
+
+[^1]: https://github.com/NixOS/nixpkgs/pull/396666
+[^2]: https://github.com/NixOS/nixpkgs/pull/371917
+[^3]: https://github.com/kimai/kimai/issues/5437
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400114
+base-commit: ca8f72123a8c987316c4aa8dcca7b631932fbde3

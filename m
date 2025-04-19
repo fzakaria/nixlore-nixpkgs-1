@@ -1,16 +1,17 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "Green-Sky" <Green-Sky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: 0.0.89 -> 0.0.91
-Date: Sat, 19 Apr 2025 12:28:46 +0000
-Message-ID: <396731.c2816688925@nixpkgs.nixlore.dev>
-In-Reply-To: <396731@nixpkgs.nixlore.dev>
-References: <396731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [Backport release-24.11] sdl3-image: init at 3.2.4
+Date: Sat, 19 Apr 2025 12:54:21 +0000
+Message-ID: <396924.r2779956987@nixpkgs.nixlore.dev>
+In-Reply-To: <396924@nixpkgs.nixlore.dev>
+References: <396924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396731#issuecomment-2816688925
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396924#pullrequestreview-2779956987
+X-GitHub-Login: Green-Sky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.11`:
-- #400060
+Approved.
+
+Reviewed-by: Green-Sky <Green-Sky@users.noreply.github.com>

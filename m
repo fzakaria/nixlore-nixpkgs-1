@@ -1,23 +1,17 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] doc: cleanup
-Date: Sat, 19 Apr 2025 21:53:32 +0000
-Message-ID: <400164.rc2051587854@nixpkgs.nixlore.dev>
-In-Reply-To: <400164.patch.3218a4204f02@nixpkgs.nixlore.dev>
-References: <400164@nixpkgs.nixlore.dev> <400164.patch.3218a4204f02@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: init at 0.2.0
+Date: Sat, 19 Apr 2025 21:53:47 +0000
+Message-ID: <400185.r2780099294@nixpkgs.nixlore.dev>
+In-Reply-To: <400185@nixpkgs.nixlore.dev>
+References: <400185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400164#discussion_r2051587854
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400185#pullrequestreview-2780099294
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
-> @@ -421,7 +441,7 @@ We make sure to provide this classpath to the `makeWrapper`.
->  let
->    repository = callPackage ./build-maven-repository.nix { };
->  in
-> -stdenv.mkDerivation rec {
-> +stdenv.mkDerivation (finalAttrs: {
+Approved.
 
-the body of this package needs to be updated
+Reviewed-by: drupol <drupol@users.noreply.github.com>

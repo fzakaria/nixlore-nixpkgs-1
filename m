@@ -1,15 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pwndbg: use pwntools beta version
-Date: Mon, 07 Apr 2025 07:23:10 +0000
-Message-ID: <354749.closed.1744010590@nixpkgs.nixlore.dev>
-In-Reply-To: <354749@nixpkgs.nixlore.dev>
-References: <354749@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dukpy: 0.4.0 -> 0.5.0
+Date: Sat, 19 Apr 2025 20:58:42 +0000
+Message-ID: <354595.c2816864287@nixpkgs.nixlore.dev>
+In-Reply-To: <354595@nixpkgs.nixlore.dev>
+References: <354595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354749
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/354595#issuecomment-2816864287
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done in https://github.com/NixOS/nixpkgs/commit/3f01958810aaba093a85e27f53b3d5e0da5400b3.

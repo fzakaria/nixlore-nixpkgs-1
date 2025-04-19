@@ -1,15 +1,15 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_wpsoffice(-cn)_11.1.0.11723_=E2=86=92_12.1.?= =?utf-8?q?0.17885?=
-Date: Sat, 05 Apr 2025 21:34:20 +0000
-Message-ID: <349441.closed.1743888860@nixpkgs.nixlore.dev>
-In-Reply-To: <349441@nixpkgs.nixlore.dev>
-References: <349441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclonedx-python-lib: 7.6.2 -> 8.0.0
+Date: Sat, 19 Apr 2025 20:56:06 +0000
+Message-ID: <349381.c2816863540@nixpkgs.nixlore.dev>
+In-Reply-To: <349381@nixpkgs.nixlore.dev>
+References: <349381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/349441
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/349381#issuecomment-2816863540
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as a duplicate.
+Done in https://github.com/NixOS/nixpkgs/commit/038ccc9fbc0c85020f09721bb546384f02ebce96.

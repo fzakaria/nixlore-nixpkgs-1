@@ -1,27 +1,27 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] autoPatchPkgConfigHook: init
-Date: Sat, 19 Apr 2025 13:11:26 +0000
-Message-ID: <394610.rc2051473243@nixpkgs.nixlore.dev>
-In-Reply-To: <394610.rc2049583793@nixpkgs.nixlore.dev>
-References: <394610@nixpkgs.nixlore.dev> <394610.rc2049583793@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 15:00:46 +0000
+Message-ID: <394610.rc2051499431@nixpkgs.nixlore.dev>
+In-Reply-To: <394610.rc2049560863@nixpkgs.nixlore.dev>
+References: <394610@nixpkgs.nixlore.dev> <394610.rc2049560863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#discussion_r2051473243
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394610#discussion_r2051499431
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/patch-pc.py b/pkgs/build-support/setup-hooks/patch-pc.py
-> @@ -0,0 +1,52 @@
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1004,6 +1004,36 @@ with pkgs;
 > [...]
-> +        return s.replace("#", "\\#")
+> +      }
+> +      (
+> +        writeScript "patch-pc.sh" ''
+> +          fixupOutputHooks+=(autoPatchPcHook)
 > +
-> +    [name, *version_spec] = dep_spec.split(" ")
-> +    return " ".join(escape(s) for s in [get_path(name), *version_spec])
-> +
-> +
-> +def print_requires(file: str, private: bool):
-> +    requires = (transform_dep_spec(dep) for dep in list_requires(file, private))
+> +          autoPatchPcHook() (
+> +              # Some packages list their own libraries as deps, they should be searched first in case of cyclic deps
+> +              export PKG_CONFIG_PATH_${pkgconf.suffixSalt}="$prefix/lib/pkgconfig:$prefix/share/pkgconfig:$PKG_CONFIG_PATH"
 
-I don't write a lot of Python but my understanding is that list comprehensions are considered more pythonic than the functional equivalents, e.g., see [here](https://www.artima.com/weblogs/viewpost.jsp?thread=98196).
+Alright then, disregard - i thought i read something like that, sorry

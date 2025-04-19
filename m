@@ -1,21 +1,30 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: addAttrsToDerivation seems broken
-Date: Tue, 25 Mar 2025 00:12:28 +0000
-Message-ID: <306953.c2749702830@nixpkgs.nixlore.dev>
-In-Reply-To: <306953@nixpkgs.nixlore.dev>
-References: <306953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] perfect_dark: init at 0-unstable-2025-08-25
+Date: Sat, 19 Apr 2025 19:28:57 +0000
+Message-ID: <306767.rc2051564489@nixpkgs.nixlore.dev>
+In-Reply-To: <306767.patch.cad17194fe73@nixpkgs.nixlore.dev>
+References: <306767@nixpkgs.nixlore.dev> <306767.patch.cad17194fe73@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306953#issuecomment-2749702830
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306767#discussion_r2051564489
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> is taken from the docs
+> diff --git a/pkgs/by-name/pe/perfect_dark/package.nix b/pkgs/by-name/pe/perfect_dark/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  romID ? "ntsc-final",
+> +
+> +  lib,
+> +
+> +  fetchFromGitHub,
+> +  stdenv,
+> +
+> +  SDL2,
 
-Ah, I see. I read the comment too quickly. Well, we know exactly what the error is and what the solution needs to do; if you have time consider sending a PR updating `withCFlags` to account for derivations that set attribute outside `env`
-
->  `impureUseNativeOptimizations`
-
-NB for people passing by: `-march=native` is virtually always a bad idea, just set the exact platform instead
+```suggestion
+  libGL,
+  SDL2,
+```

@@ -1,17 +1,15 @@
-From: "tomjnixon" <tomjnixon@users.noreply.github.com>
+From: "lukegb" <lukegb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencamlib: init at 2023.01.11, and use in freecad
-Date: Sat, 19 Apr 2025 20:25:04 +0000
-Message-ID: <400063.c2816854250@nixpkgs.nixlore.dev>
-In-Reply-To: <400063@nixpkgs.nixlore.dev>
-References: <400063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mpack: allow building on all platforms
+Date: Sat, 19 Apr 2025 20:30:16 +0000
+Message-ID: <400100.c2816856010@nixpkgs.nixlore.dev>
+In-Reply-To: <400100@nixpkgs.nixlore.dev>
+References: <400100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400063#issuecomment-2816854250
-X-GitHub-Login: tomjnixon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400100#issuecomment-2816856010
+X-GitHub-Login: lukegb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks.
-
-`freecad-qt6` builds and tests fine for me on `x86_64-linux` though -- do you have any logs available? particularly for darwin (which i can't test) and aarch64 (which will take a while to build).
+Works for me on `aarch64-darwin` and (using Rosetta 2) `x86_64-darwin`.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbclPackages.cl-project: add skeleton.asd to output
-Date: Sun, 13 Apr 2025 07:01:38 +0000
-Message-ID: <363325.c2799831944@nixpkgs.nixlore.dev>
-In-Reply-To: <363325@nixpkgs.nixlore.dev>
-References: <363325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.std-uritemplate: 2.0.1 -> 2.0.3
+Date: Sat, 19 Apr 2025 21:15:26 +0000
+Message-ID: <363129.c2816868970@nixpkgs.nixlore.dev>
+In-Reply-To: <363129@nixpkgs.nixlore.dev>
+References: <363129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363325#issuecomment-2799831944
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/363129#issuecomment-2816868970
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/5380
+Done in https://github.com/NixOS/nixpkgs/commit/bb8dc91fb620bdced4a1be8e32c6948744e49567.

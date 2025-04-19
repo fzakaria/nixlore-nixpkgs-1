@@ -1,17 +1,15 @@
-From: "marcin-serwin" <marcin-serwin@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] signal-desktop-{bin,source}: fix icon in KDE Task switcher
-Date: Sat, 19 Apr 2025 10:12:46 +0000
-Message-ID: <399903.c2816642151@nixpkgs.nixlore.dev>
-In-Reply-To: <399903@nixpkgs.nixlore.dev>
-References: <399903@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libzim: 9.2.3 -> 9.3.0
+Date: Sat, 19 Apr 2025 10:15:07 +0000
+Message-ID: <399687.merged.1745057707@nixpkgs.nixlore.dev>
+In-Reply-To: <399687@nixpkgs.nixlore.dev>
+References: <399687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399903#issuecomment-2816642151
-X-GitHub-Login: marcin-serwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399687
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Different from upstream? Could you explain a bit what you mean because I don't see that change in this PR.
-
-The official `.deb` file which is unpacked in the `signal-desktop-bin` contains the file `signal-desktop.desktop`, this PR installs it as `signal.desktop`.
+Merged into master as 4db94768bb031a9a755b2ff89f33e99900813e9e.

@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] adminer: 5.1.1 -> 5.2.1
-Date: Sat, 19 Apr 2025 12:12:51 +0000
-Message-ID: <398662.merged.1745064771@nixpkgs.nixlore.dev>
-In-Reply-To: <398662@nixpkgs.nixlore.dev>
-References: <398662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liburcu: 0.15.1 -> 0.15.2
+Date: Sat, 19 Apr 2025 12:13:17 +0000
+Message-ID: <398767.r2779950431@nixpkgs.nixlore.dev>
+In-Reply-To: <398767@nixpkgs.nixlore.dev>
+References: <398767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398662
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398767#pullrequestreview-2779950431
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b0476696b46707cb2f001517ae2905104a795330.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

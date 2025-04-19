@@ -1,13 +1,13 @@
-From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] dleyna: 0.7.0 -> 0.8.3
-Date: Sat, 19 Apr 2025 19:56:41 +0000
-Message-ID: <400157.c2816845801@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 19:56:54 +0000
+Message-ID: <400157.c2816845853@nixpkgs.nixlore.dev>
 In-Reply-To: <400157@nixpkgs.nixlore.dev>
 References: <400157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157#issuecomment-2816845801
-X-GitHub-Login: grimmauld-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157#issuecomment-2816845853
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,7 +19,7 @@ Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 Command: `nixpkgs-review pr 400157`
 
 ---
-### `aarch64-linux`
+### `x86_64-linux`
 
   :fast_forward: 2 packages blacklisted:
 

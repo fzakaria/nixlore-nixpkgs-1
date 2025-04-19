@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scite: 5.5.5 -> 5.5.6
-Date: Sat, 19 Apr 2025 20:16:02 +0000
-Message-ID: <395484.merged.1745093762@nixpkgs.nixlore.dev>
-In-Reply-To: <395484@nixpkgs.nixlore.dev>
-References: <395484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] argocd: 2.14.7 -> 2.14.9
+Date: Sat, 19 Apr 2025 20:22:13 +0000
+Message-ID: <395445.merged.1745094133@nixpkgs.nixlore.dev>
+In-Reply-To: <395445@nixpkgs.nixlore.dev>
+References: <395445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395484
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395445
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 36f8429400612d05a21cacf515d8c76051260389.
+Merged into master as f0b5c760613e64fa861ffdc062a06c528c254c91.

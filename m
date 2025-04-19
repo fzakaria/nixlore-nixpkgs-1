@@ -1,31 +1,51 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ibus: 1.5.31 -> 1.5.32
-Date: Sat, 19 Apr 2025 10:59:52 +0000
-Message-ID: <399949.rc2051453396@nixpkgs.nixlore.dev>
-In-Reply-To: <399949.patch.4344578f9d2d@nixpkgs.nixlore.dev>
-References: <399949@nixpkgs.nixlore.dev> <399949.patch.4344578f9d2d@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python313Packages.aniso8601: 10.0.0 -> 10.0.1
+Date: Sat, 19 Apr 2025 11:01:50 +0000
+Message-ID: <400035.c2816659368@nixpkgs.nixlore.dev>
+In-Reply-To: <400035@nixpkgs.nixlore.dev>
+References: <400035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399949#discussion_r2051453396
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400035#issuecomment-2816659368
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/inputmethods/ibus/default.nix b/pkgs/tools/inputmethods/ibus/default.nix
-> @@ -61,13 +61,13 @@ in
-> [...]
->    pname = "ibus";
-> -  version = "1.5.31";
-> +  version = "1.5.32";
->  
->    src = fetchFromGitHub {
->      owner = "ibus";
->      repo = "ibus";
->      rev = version;
+## `nixpkgs-review` result
 
-Would be nice to also modernize this:
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-```suggestion
-    tag = version;
-```
+Command: `nixpkgs-review pr 400035`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 26 packages built:
+
+- changedetection-io
+- changedetection-io.dist
+- flexget
+- flexget.dist
+- lacus
+- lacus.dist
+- mealie
+- mealie.dist
+- python312Packages.aniso8601
+- python312Packages.aniso8601.dist
+- python312Packages.flask-restful
+- python312Packages.flask-restful.dist
+- python312Packages.flask-restx
+- python312Packages.flask-restx.dist
+- python312Packages.wsme
+- python312Packages.wsme.dist
+- python313Packages.aniso8601
+- python313Packages.aniso8601.dist
+- python313Packages.flask-restful
+- python313Packages.flask-restful.dist
+- python313Packages.flask-restx
+- python313Packages.flask-restx.dist
+- python313Packages.wsme
+- python313Packages.wsme.dist
+- recon-ng
+- recon-ng.dist

@@ -1,23 +1,71 @@
-From: "ncfavier" <ncfavier@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeBinaryWrapper: --add-flags arguments now properly escaped
-Date: Sat, 19 Apr 2025 15:08:46 +0000
-Message-ID: <397604.r2779994961@nixpkgs.nixlore.dev>
-In-Reply-To: <397604@nixpkgs.nixlore.dev>
-References: <397604@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] zig: drop 0.11, use ninja
+Date: Sat, 19 Apr 2025 18:03:30 +0000
+Message-ID: <397597.c2816808162@nixpkgs.nixlore.dev>
+In-Reply-To: <397597@nixpkgs.nixlore.dev>
+References: <397597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397604#pullrequestreview-2779994961
-X-GitHub-Login: ncfavier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397597#issuecomment-2816808162
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## `nixpkgs-review` result
 
-This change goes in the wrong direction: see my previous comment here https://github.com/NixOS/nixpkgs/pull/255208#pullrequestreview-1630054255
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-It is unreasonable to expect `makeBinaryWrapper` to be a drop-in replacement for `makeShellWrapper`, because shell wrappers can use shell features at runtime, e.g. make use of variable expansion to use environment variables that are only defined at runtime, whereas a binary wrapper would have to essentially reimplement a shell to get this functionality, which I don't think is desirable.
+Command: `nixpkgs-review pr 397597`
 
-The correct interface for a binary wrapper, which would also allow arguments with whitespace, is to have an `--add-flag` (and corresponding `--append-flag`) flag that adds a *single* *verbatim* flag to the wrapper's command line. One can then do things like `makeBinaryWrapper --add-flag --cmd --add-flag 'lua somestuff'`.
+---
+### `aarch64-linux`
 
-(Making this a new, separate flag seems more realistic than changing `--add-flags`'s behaviour, given how breaking of a change this is.)
+  :fast_forward: 2 packages marked as broken and skipped:
+
+- backlight-auto
+- findup
+
+  :white_check_mark: 41 packages built:
+
+- arocc (aroccPackages.latest)
+- aroccPackages.latest-unwrapped
+- aroccStdenv
+- blackshades
+- cargo-lambda
+- cargo-zigbuild
+- clipbuzz
+- colorstorm
+- creek
+- cyber
+- dt
+- flow-control
+- ghostty
+- ghostty.man
+- ghostty.shell_integration
+- ghostty.terminfo
+- ghostty.vim
+- glsl_analyzer
+- linuxwave
+- ly
+- mepo
+- minizign
+- ncdu
+- poop
+- river
+- river.man
+- rivercarro
+- superhtml
+- waylock
+- wayprompt
+- zf
+- zig (zig_0_14)
+- zig.doc (zig_0_14.doc)
+- zigStdenv
+- zig_0_12
+- zig_0_12.doc
+- zig_0_13
+- zig_0_13.doc
+- zls
+- zon2nix
+- ztags

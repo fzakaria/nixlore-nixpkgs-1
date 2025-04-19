@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nitrokey-udev-rules: 1.0.0 -> 1.1.0
-Date: Sat, 19 Apr 2025 01:51:39 +0000
-Message-ID: <373884.rc2051340629@nixpkgs.nixlore.dev>
-In-Reply-To: <373884.patch.e3a0319fea63@nixpkgs.nixlore.dev>
-References: <373884@nixpkgs.nixlore.dev> <373884.patch.e3a0319fea63@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 01:52:15 +0000
+Message-ID: <373884.rc2051341640@nixpkgs.nixlore.dev>
+In-Reply-To: <373884.rc2051340629@nixpkgs.nixlore.dev>
+References: <373884@nixpkgs.nixlore.dev> <373884.rc2051340629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373884#discussion_r2051340629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/373884#discussion_r2051341640
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  # re-generate them.
 > +  dontBuild = true;
 
-If you want to use the prebuilt artifacts then please set  `meta.sourceProvenance` to reflect this
+personally i think it is better to regenerate it

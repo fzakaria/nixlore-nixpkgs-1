@@ -1,384 +1,155 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] doc: remove useless `rec`
-Date: Sat, 19 Apr 2025 20:14:50 +0000
-Message-ID: <400164.patch.30eb01e120bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] doc: replace `rev` with `tag`
+Date: Sat, 19 Apr 2025 20:14:51 +0000
+Message-ID: <400164.patch.ac04a5c492f7@nixpkgs.nixlore.dev>
 In-Reply-To: <400164@nixpkgs.nixlore.dev>
 References: <400164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400164/commits/30eb01e120bfa3180542bf6fade9b35c970913f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400164/commits/ac04a5c492f7668882e99c0b5075aaa81a434713
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../emscripten.section.md                     |   7 +-
- doc/packages/emacs.section.md                 | 147 ++++++++--------
- doc/using/configuration.chapter.md            | 160 +++++++++---------
- 3 files changed, 156 insertions(+), 158 deletions(-)
+ doc/languages-frameworks/dart.section.md       | 2 +-
+ doc/languages-frameworks/dlang.section.md      | 2 +-
+ doc/languages-frameworks/go.section.md         | 2 +-
+ doc/languages-frameworks/javascript.section.md | 2 +-
+ doc/languages-frameworks/lisp.section.md       | 5 ++---
+ doc/languages-frameworks/maven.section.md      | 2 +-
+ doc/languages-frameworks/ocaml.section.md      | 2 +-
+ doc/languages-frameworks/rust.section.md       | 4 ++--
+ 8 files changed, 10 insertions(+), 11 deletions(-)
 
-diff --git a/doc/languages-frameworks/emscripten.section.md b/doc/languages-frameworks/emscripten.section.md
-index c538067005aa..0fca82f70aed 100644
---- a/doc/languages-frameworks/emscripten.section.md
-+++ b/doc/languages-frameworks/emscripten.section.md
-@@ -41,7 +41,7 @@ One advantage is that when `pkgs.zlib` is updated, it will automatically update
- (pkgs.zlib.override {
-   stdenv = pkgs.emscriptenStdenv;
- }).overrideAttrs
--  (old: rec {
-+  (old: {
-     buildInputs = old.buildInputs ++ [ pkg-config ];
-     # we need to reset this setting!
-     env = (old.env or { }) // {
-@@ -119,8 +119,9 @@ One advantage is that when `pkgs.zlib` is updated, it will automatically update
- This `xmlmirror` example features an Emscripten package that is defined completely from this context and no `pkgs.zlib.override` is used.
+diff --git a/doc/languages-frameworks/dart.section.md b/doc/languages-frameworks/dart.section.md
+index 3855cca89987..62ffb93cd6c3 100644
+--- a/doc/languages-frameworks/dart.section.md
++++ b/doc/languages-frameworks/dart.section.md
+@@ -43,7 +43,7 @@ buildDartApplication rec {
+   src = fetchFromGitHub {
+     owner = "sass";
+     repo = pname;
+-    rev = version;
++    tag = version;
+     hash = "sha256-U6enz8yJcc4Wf8m54eYIAnVg/jsGi247Wy8lp1r1wg4=";
+   };
  
- ```nix
--pkgs.buildEmscriptenPackage rec {
--  name = "xmlmirror";
-+pkgs.buildEmscriptenPackage {
-+  pname = "xmlmirror";
-+  version = "1.2.3";
+diff --git a/doc/languages-frameworks/dlang.section.md b/doc/languages-frameworks/dlang.section.md
+index 6e9edefc5e0f..fa211dc6a43d 100644
+--- a/doc/languages-frameworks/dlang.section.md
++++ b/doc/languages-frameworks/dlang.section.md
+@@ -22,7 +22,7 @@ buildDubPackage rec {
+   src = fetchFromGitHub {
+     owner = "CyberShadow";
+     repo = "btdu";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-3sSZq+5UJH02IO0Y1yL3BLHDb4lk8k6awb5ZysBQciE=";
+   };
  
-   buildInputs = [
-     pkg-config
-diff --git a/doc/packages/emacs.section.md b/doc/packages/emacs.section.md
-index 7d02a9389099..322ece4a348f 100644
---- a/doc/packages/emacs.section.md
-+++ b/doc/packages/emacs.section.md
-@@ -28,80 +28,79 @@ You can install it like any other packages via `nix-env -iA myEmacs`. However, t
- 
- ```nix
- {
--  packageOverrides =
--    pkgs: with pkgs; rec {
--      myEmacsConfig = writeText "default.el" ''
--        (eval-when-compile
--          (require 'use-package))
--
--        ;; load some packages
--
--        (use-package company
--          :bind ("<C-tab>" . company-complete)
--          :diminish company-mode
--          :commands (company-mode global-company-mode)
--          :defer 1
--          :config
--          (global-company-mode))
--
--        (use-package counsel
--          :commands (counsel-descbinds)
--          :bind (([remap execute-extended-command] . counsel-M-x)
--                 ("C-x C-f" . counsel-find-file)
--                 ("C-c g" . counsel-git)
--                 ("C-c j" . counsel-git-grep)
--                 ("C-c k" . counsel-ag)
--                 ("C-x l" . counsel-locate)
--                 ("M-y" . counsel-yank-pop)))
--
--        (use-package flycheck
--          :defer 2
--          :config (global-flycheck-mode))
--
--        (use-package ivy
--          :defer 1
--          :bind (("C-c C-r" . ivy-resume)
--                 ("C-x C-b" . ivy-switch-buffer)
--                 :map ivy-minibuffer-map
--                 ("C-j" . ivy-call))
--          :diminish ivy-mode
--          :commands ivy-mode
--          :config
--          (ivy-mode 1))
--
--        (use-package magit
--          :defer
--          :if (executable-find "git")
--          :bind (("C-x g" . magit-status)
--                 ("C-x G" . magit-dispatch-popup))
--          :init
--          (setq magit-completing-read-function 'ivy-completing-read))
--
--        (use-package projectile
--          :commands projectile-mode
--          :bind-keymap ("C-c p" . projectile-command-map)
--          :defer 5
--          :config
--          (projectile-global-mode))
--      '';
--
--      myEmacs = emacs.pkgs.withPackages (
--        epkgs:
--        (with epkgs.melpaStablePackages; [
--          (runCommand "default.el" { } ''
--            mkdir -p $out/share/emacs/site-lisp
--            cp ${myEmacsConfig} $out/share/emacs/site-lisp/default.el
--          '')
--          company
--          counsel
--          flycheck
--          ivy
--          magit
--          projectile
--          use-package
--        ])
--      );
--    };
-+  packageOverrides = pkgs: {
-+    myEmacsConfig = pkgs.writeText "default.el" ''
-+      (eval-when-compile
-+        (require 'use-package))
-+
-+      ;; load some packages
-+
-+      (use-package company
-+        :bind ("<C-tab>" . company-complete)
-+        :diminish company-mode
-+        :commands (company-mode global-company-mode)
-+        :defer 1
-+        :config
-+        (global-company-mode))
-+
-+      (use-package counsel
-+        :commands (counsel-descbinds)
-+        :bind (([remap execute-extended-command] . counsel-M-x)
-+               ("C-x C-f" . counsel-find-file)
-+               ("C-c g" . counsel-git)
-+               ("C-c j" . counsel-git-grep)
-+               ("C-c k" . counsel-ag)
-+               ("C-x l" . counsel-locate)
-+               ("M-y" . counsel-yank-pop)))
-+
-+      (use-package flycheck
-+        :defer 2
-+        :config (global-flycheck-mode))
-+
-+      (use-package ivy
-+        :defer 1
-+        :bind (("C-c C-r" . ivy-resume)
-+               ("C-x C-b" . ivy-switch-buffer)
-+               :map ivy-minibuffer-map
-+               ("C-j" . ivy-call))
-+        :diminish ivy-mode
-+        :commands ivy-mode
-+        :config
-+        (ivy-mode 1))
-+
-+      (use-package magit
-+        :defer
-+        :if (executable-find "git")
-+        :bind (("C-x g" . magit-status)
-+               ("C-x G" . magit-dispatch-popup))
-+        :init
-+        (setq magit-completing-read-function 'ivy-completing-read))
-+
-+      (use-package projectile
-+        :commands projectile-mode
-+        :bind-keymap ("C-c p" . projectile-command-map)
-+        :defer 5
-+        :config
-+        (projectile-global-mode))
-+    '';
-+
-+    myEmacs = emacs.pkgs.withPackages (
-+      epkgs:
-+      (with epkgs.melpaStablePackages; [
-+        (runCommand "default.el" { } ''
-+          mkdir -p $out/share/emacs/site-lisp
-+          cp ${myEmacsConfig} $out/share/emacs/site-lisp/default.el
-+        '')
-+        company
-+        counsel
-+        flycheck
-+        ivy
-+        magit
-+        projectile
-+        use-package
-+      ])
-+    );
-+  };
- }
- ```
- 
-diff --git a/doc/using/configuration.chapter.md b/doc/using/configuration.chapter.md
-index 850465377a54..3467021715e6 100644
---- a/doc/using/configuration.chapter.md
-+++ b/doc/using/configuration.chapter.md
-@@ -300,42 +300,41 @@ This provides us with some useful documentation for using our packages.  However
- 
- ```nix
- {
--  packageOverrides =
--    pkgs: with pkgs; rec {
--      myProfile = writeText "my-profile" ''
--        export PATH=$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/sbin:/bin:/usr/sbin:/usr/bin
--        export MANPATH=$HOME/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man:/usr/share/man
--      '';
--      myPackages = pkgs.buildEnv {
--        name = "my-packages";
--        paths = [
--          (runCommand "profile" { } ''
--            mkdir -p $out/etc/profile.d
--            cp ${myProfile} $out/etc/profile.d/my-profile.sh
--          '')
--          aspell
--          bc
--          coreutils
--          ffmpeg
--          man
--          nix
--          emscripten
--          jq
--          nox
--          silver-searcher
--        ];
--        pathsToLink = [
--          "/share/man"
--          "/share/doc"
--          "/bin"
--          "/etc"
--        ];
--        extraOutputsToInstall = [
--          "man"
--          "doc"
--        ];
--      };
-+  packageOverrides = pkgs: {
-+    myProfile = pkgs.writeText "my-profile" ''
-+      export PATH=$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/sbin:/bin:/usr/sbin:/usr/bin
-+      export MANPATH=$HOME/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man:/usr/share/man
-+    '';
-+    myPackages = pkgs.buildEnv {
-+      name = "my-packages";
-+      paths = with pkgs; [
-+        (runCommand "profile" { } ''
-+          mkdir -p $out/etc/profile.d
-+          cp ${myProfile} $out/etc/profile.d/my-profile.sh
-+        '')
-+        aspell
-+        bc
-+        coreutils
-+        ffmpeg
-+        man
-+        nix
-+        emscripten
-+        jq
-+        nox
-+        silver-searcher
-+      ];
-+      pathsToLink = [
-+        "/share/man"
-+        "/share/doc"
-+        "/bin"
-+        "/etc"
-+      ];
-+      extraOutputsToInstall = [
-+        "man"
-+        "doc"
-+      ];
+diff --git a/doc/languages-frameworks/go.section.md b/doc/languages-frameworks/go.section.md
+index a4f9de176f70..c23dba3d0cc1 100644
+--- a/doc/languages-frameworks/go.section.md
++++ b/doc/languages-frameworks/go.section.md
+@@ -20,7 +20,7 @@ The following is an example expression using `buildGoModule`:
+     src = fetchFromGitHub {
+       owner = "knqyf263";
+       repo = "pet";
+-      rev = "v${finalAttrs.version}";
++      tag = "v${finalAttrs.version}";
+       hash = "sha256-Gjw1dRrgM8D3G7v6WIM2+50r4HmTXvx0Xxme2fH9TlQ=";
      };
-+  };
- }
- ```
  
-@@ -360,54 +359,53 @@ Configuring GNU info is a little bit trickier than man pages. To work correctly,
+diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
+index f976f02a5457..282a71e7c5f1 100644
+--- a/doc/languages-frameworks/javascript.section.md
++++ b/doc/languages-frameworks/javascript.section.md
+@@ -205,7 +205,7 @@ buildNpmPackage (finalAttrs: {
+   src = fetchFromGitHub {
+     owner = "jesec";
+     repo = pname;
+-    rev = "v${finalAttrs.version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-BR+ZGkBBfd0dSQqAvujsbgsEPFYw/ThrylxUbOksYxM=";
+   };
  
- ```nix
- {
--  packageOverrides =
--    pkgs: with pkgs; rec {
--      myProfile = writeText "my-profile" ''
--        export PATH=$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/sbin:/bin:/usr/sbin:/usr/bin
--        export MANPATH=$HOME/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man:/usr/share/man
--        export INFOPATH=$HOME/.nix-profile/share/info:/nix/var/nix/profiles/default/share/info:/usr/share/info
-+  packageOverrides = pkgs: {
-+    myProfile = pkgs.writeText "my-profile" ''
-+      export PATH=$HOME/.nix-profile/bin:/nix/var/nix/profiles/default/bin:/sbin:/bin:/usr/sbin:/usr/bin
-+      export MANPATH=$HOME/.nix-profile/share/man:/nix/var/nix/profiles/default/share/man:/usr/share/man
-+      export INFOPATH=$HOME/.nix-profile/share/info:/nix/var/nix/profiles/default/share/info:/usr/share/info
-+    '';
-+    myPackages = pkgs.buildEnv {
-+      name = "my-packages";
-+      paths = with pkgs; [
-+        (runCommand "profile" { } ''
-+          mkdir -p $out/etc/profile.d
-+          cp ${myProfile} $out/etc/profile.d/my-profile.sh
-+        '')
-+        aspell
-+        bc
-+        coreutils
-+        ffmpeg
-+        man
-+        nix
-+        emscripten
-+        jq
-+        nox
-+        silver-searcher
-+        texinfoInteractive
-+      ];
-+      pathsToLink = [
-+        "/share/man"
-+        "/share/doc"
-+        "/share/info"
-+        "/bin"
-+        "/etc"
-+      ];
-+      extraOutputsToInstall = [
-+        "man"
-+        "doc"
-+        "info"
-+      ];
-+      postBuild = ''
-+        if [ -x $out/bin/install-info -a -w $out/share/info ]; then
-+          shopt -s nullglob
-+          for i in $out/share/info/*.info $out/share/info/*.info.gz; do
-+              $out/bin/install-info $i $out/share/info/dir
-+          done
-+        fi
-       '';
--      myPackages = pkgs.buildEnv {
--        name = "my-packages";
--        paths = [
--          (runCommand "profile" { } ''
--            mkdir -p $out/etc/profile.d
--            cp ${myProfile} $out/etc/profile.d/my-profile.sh
--          '')
--          aspell
--          bc
--          coreutils
--          ffmpeg
--          man
--          nix
--          emscripten
--          jq
--          nox
--          silver-searcher
--          texinfoInteractive
--        ];
--        pathsToLink = [
--          "/share/man"
--          "/share/doc"
--          "/share/info"
--          "/bin"
--          "/etc"
--        ];
--        extraOutputsToInstall = [
--          "man"
--          "doc"
--          "info"
--        ];
--        postBuild = ''
--          if [ -x $out/bin/install-info -a -w $out/share/info ]; then
--            shopt -s nullglob
--            for i in $out/share/info/*.info $out/share/info/*.info.gz; do
--                $out/bin/install-info $i $out/share/info/dir
--            done
--          fi
--        '';
--      };
+diff --git a/doc/languages-frameworks/lisp.section.md b/doc/languages-frameworks/lisp.section.md
+index 6682137121ee..7f6fe99419bd 100644
+--- a/doc/languages-frameworks/lisp.section.md
++++ b/doc/languages-frameworks/lisp.section.md
+@@ -135,7 +135,6 @@ During Quicklisp import:
+ - names starting with a number have a `_` prepended (`3d-vectors`->`_3d-vectors`)
+ - `_` in names is converted to `__` for reversibility
+ 
+-
+ ## Defining packages manually inside Nixpkgs {#lisp-defining-packages-inside}
+ 
+ Packages that for some reason are not in Quicklisp, and so cannot be
+@@ -185,7 +184,7 @@ let
+       domain = "gitlab.common-lisp.net";
+       owner = "alexandria";
+       repo = "alexandria";
+-      rev = "v${version}";
++      tag = "v${version}";
+       hash = "sha256-1Hzxt65dZvgOFIljjjlSGgKYkj+YBLwJCACi5DZsKmQ=";
      };
-+  };
- }
- ```
+   };
+@@ -212,7 +211,7 @@ sbcl.pkgs.alexandria.overrideLispAttrs (oldAttrs: rec {
+     domain = "gitlab.common-lisp.net";
+     owner = "alexandria";
+     repo = "alexandria";
+-    rev = "v${version}";
++    tag = "v${version}";
+     hash = "sha256-1Hzxt65dZvgOFIljjjlSGgKYkj+YBLwJCACi5DZsKmQ=";
+   };
+ })
+diff --git a/doc/languages-frameworks/maven.section.md b/doc/languages-frameworks/maven.section.md
+index ee0fecbcc893..4b46cb80c999 100644
+--- a/doc/languages-frameworks/maven.section.md
++++ b/doc/languages-frameworks/maven.section.md
+@@ -24,7 +24,7 @@ maven.buildMavenPackage rec {
+   src = fetchFromGitHub {
+     owner = "intoolswetrust";
+     repo = pname;
+-    rev = "${pname}-${version}";
++    tag = "jd-cli-${version}";
+     hash = "sha256-rRttA5H0A0c44loBzbKH7Waoted3IsOgxGCD2VM0U/Q=";
+   };
+ 
+diff --git a/doc/languages-frameworks/ocaml.section.md b/doc/languages-frameworks/ocaml.section.md
+index 496583d40261..9f41ec332201 100644
+--- a/doc/languages-frameworks/ocaml.section.md
++++ b/doc/languages-frameworks/ocaml.section.md
+@@ -84,7 +84,7 @@ buildDunePackage rec {
+   src = fetchFromGitHub {
+     owner = "inhabitedtype";
+     repo = pname;
+-    rev = version;
++    tag = version;
+     hash = "sha256-MK8o+iPGANEhrrTc1Kz9LBilx2bDPQt7Pp5P2libucI=";
+   };
+ 
+diff --git a/doc/languages-frameworks/rust.section.md b/doc/languages-frameworks/rust.section.md
+index 988add74a0ca..83e56f6f22b6 100644
+--- a/doc/languages-frameworks/rust.section.md
++++ b/doc/languages-frameworks/rust.section.md
+@@ -576,7 +576,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "huggingface";
+     repo = pname;
+-    rev = "python-v${version}";
++    tag = "python-v${version}";
+     hash = "sha256-rQ2hRV52naEf6PvRsWVCTN7B1oXAQGmnpJw4iIdhamw=";
+   };
+ 
+@@ -665,7 +665,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "Qiskit";
+     repo = "retworkx";
+-    rev = version;
++    tag = version;
+     hash = "sha256-11n30ldg3y3y6qxg3hbj837pnbwjkqw3nxq6frds647mmmprrd20=";
+   };
  

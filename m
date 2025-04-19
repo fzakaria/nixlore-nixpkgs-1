@@ -1,31 +1,33 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/etc: remove rogue continue
-Date: Sat, 19 Apr 2025 01:25:00 +0000
-Message-ID: <399915.patch.484b00be2055@nixpkgs.nixlore.dev>
-In-Reply-To: <399915@nixpkgs.nixlore.dev>
-References: <399915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hedgemodmanager: init at 8.0.0-beta4
+Date: Sat, 19 Apr 2025 01:26:07 +0000
+Message-ID: <399897.c2816437065@nixpkgs.nixlore.dev>
+In-Reply-To: <399897@nixpkgs.nixlore.dev>
+References: <399897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399915/commits/484b00be2055decb393ce6dd6d95316bb4e3261d
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399897#issuecomment-2816437065
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/system/etc/etc.nix | 2 --
- 1 file changed, 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/nixos/modules/system/etc/etc.nix b/nixos/modules/system/etc/etc.nix
-index 9fbfda5814d5..f4fce11c3484 100644
---- a/nixos/modules/system/etc/etc.nix
-+++ b/nixos/modules/system/etc/etc.nix
-@@ -41,8 +41,6 @@ let
-               if [ "$(readlink "$out/etc/$target")" != "$src" ]; then
-                 echo "mismatched duplicate entry $(readlink "$out/etc/$target") <-> $src"
-                 ret=1
--
--                continue
-               fi
-             fi
- 
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hedgemodmanager
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 1 package built:
+
+- hedgemodmanager

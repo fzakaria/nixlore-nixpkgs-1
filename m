@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lavat: 2.1.0 -> 2.2.0
-Date: Sat, 19 Apr 2025 01:28:37 +0000
-Message-ID: <399916.patch.94542df81d1f@nixpkgs.nixlore.dev>
-In-Reply-To: <399916@nixpkgs.nixlore.dev>
-References: <399916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Sat, 19 Apr 2025 01:32:19 +0000
+Message-ID: <399627.rc2051328583@nixpkgs.nixlore.dev>
+In-Reply-To: <399627.rc2051155855@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev> <399627.rc2051155855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399916/commits/94542df81d1fde555953e02e30f42ad04cae1208
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051328583
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/la/lavat/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
+> @@ -0,0 +1,135 @@
+> [...]
+> +    package = lib.mkPackageOption pkgs "livekit" { };
+> +
+> +    keyFile = lib.mkOption {
+> +      type = lib.types.path;
+> +      description = ''
+> +        LiveKit key file, with syntax `APIkey: secret`.
+> +        The key and secret are used by other clients or services to connect to your Livekit instance.
+> +      '';
 
-diff --git a/pkgs/by-name/la/lavat/package.nix b/pkgs/by-name/la/lavat/package.nix
-index 12beae650e52..8cd735a692c5 100644
---- a/pkgs/by-name/la/lavat/package.nix
-+++ b/pkgs/by-name/la/lavat/package.nix
-@@ -4,7 +4,7 @@
-   fetchFromGitHub,
- }:
- let
--  version = "2.1.0";
-+  version = "2.2.0";
- in
- stdenv.mkDerivation {
-   pname = "lavat";
-@@ -14,7 +14,7 @@ stdenv.mkDerivation {
-     owner = "AngelJumbo";
-     repo = "lavat";
-     rev = "v${version}";
--    hash = "sha256-wGtuYgZS03gXYgdNdugGu/UlROQTrQ3C1inJ/aTUBKk=";
-+    hash = "sha256-SNRhel2RmaAPqoYpcq7F9e/FcbCJ0E3VJN/G9Ya4TeY=";
-   };
- 
-   installPhase = ''
+Hi, I'll do this tomorrow.

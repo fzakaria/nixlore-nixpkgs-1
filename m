@@ -1,15 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: add loongarch64-linux platforms
-Date: Sat, 19 Apr 2025 12:07:42 +0000
-Message-ID: <399972.merged.1745064462@nixpkgs.nixlore.dev>
-In-Reply-To: <399972@nixpkgs.nixlore.dev>
-References: <399972@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: init at 0.2.0
+Date: Sat, 19 Apr 2025 12:17:10 +0000
+Message-ID: <400009.rc2051464814@nixpkgs.nixlore.dev>
+In-Reply-To: <400009.patch.6bb2e73ec98f@nixpkgs.nixlore.dev>
+References: <400009@nixpkgs.nixlore.dev> <400009.patch.6bb2e73ec98f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399972
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400009#discussion_r2051464814
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b90cd8e52125b3ba20240dd3553642877813a3e4.
+> diff --git a/pkgs/by-name/ju/just-lsp/package.nix b/pkgs/by-name/ju/just-lsp/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +  version = "0.2.0";
+> +
+> +  src = fetchCrate {
+> +    inherit pname version;
+> +    hash = "sha256-k8wb2A5f9LaE2mt/E+XugaWYuR9xFsWBhPw9guuYjbU=";
+> +  };
+> +
+> +  useFetchCargoVendor = true;
+
+```suggestion
+```
+
+update your local nixpkgs checkout

@@ -1,60 +1,78 @@
-From: "krovuxdev" <krovuxdev@users.noreply.github.com>
+From: "krovuxdev" <62192487+krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ouch: 0.5.1 -> 0.6.1
-Date: Sat, 19 Apr 2025 03:28:28 +0000
-Message-ID: <399938@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ouch: 0.5.1 -> 0.6.1
+Date: Sat, 19 Apr 2025 03:28:29 +0000
+Message-ID: <399938.patch.6f5a8cefa81f@nixpkgs.nixlore.dev>
+In-Reply-To: <399938@nixpkgs.nixlore.dev>
+References: <399938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399938/commits/6f5a8cefa81f6953ec4f75d51773a4f73d6c8638
 X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[here](https://github.com/ouch-org/ouch/releases/tag/0.6.1)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 399938`
-
 ---
-### `x86_64-linux`
+ pkgs/by-name/ou/ouch/package.nix | 19 +++++++++++--------
+ 1 file changed, 11 insertions(+), 8 deletions(-)
 
-  :white_check_mark: 1 package built:
-
-- ouch
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/399938
-base-commit: 870d3d52999244ad14908ac30d89c9a32fb0dbd5
+diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
+index 86267edd9f50..8cfa783c001d 100644
+--- a/pkgs/by-name/ou/ouch/package.nix
++++ b/pkgs/by-name/ou/ouch/package.nix
+@@ -5,32 +5,40 @@
+   installShellFiles,
+   pkg-config,
+   bzip2,
++  bzip3,
+   xz,
++  git,
+   zlib,
+   zstd,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "ouch";
+-  version = "0.5.1";
++  version = "0.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "ouch-org";
+     repo = "ouch";
+     rev = version;
+-    hash = "sha256-WO1fetu39fcLGcrbzFh+toHpnyxWuDVHtmjuH203hzQ=";
++    hash = "sha256-vNeOJOyQsjDUzScA1a/W+SI1Z67HTLiHjwWZZpr1Paw=";
+   };
+ 
+   useFetchCargoVendor = true;
+-  cargoHash = "sha256-LBigtb8kYAgPb4X+L0a/mzPLPEUk5aEHigZuI4Y8N+k=";
++  cargoHash = "sha256-mMoYJ3dLpb1Y3Ocdyxg1brE7xYeZBbtUg0J/2HTK0hE=";
+ 
+   nativeBuildInputs = [
+     installShellFiles
+     pkg-config
++    rustPlatform.bindgenHook
++  ];
++
++  nativeCheckInputs = [
++    git
+   ];
+ 
+   buildInputs = [
+     bzip2
++    bzip3
+     xz
+     zlib
+     zstd
+@@ -38,11 +46,6 @@ rustPlatform.buildRustPackage rec {
+ 
+   buildFeatures = [ "zstd/pkg-config" ];
+ 
+-  preCheck = ''
+-    substituteInPlace tests/ui.rs \
+-      --replace 'format!(r"/private{path}")' 'path.to_string()'
+-  '';
+-
+   postInstall = ''
+     installManPage artifacts/*.1
+     installShellCompletion artifacts/ouch.{bash,fish} --zsh artifacts/_ouch

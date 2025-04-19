@@ -1,15 +1,18 @@
-From: "dinckelman" <dinckelman@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupen64plus: Patch src to remove unused mupen64plus-core headers, erroneously requiring libX11
-Date: Sat, 19 Apr 2025 19:17:41 +0000
-Message-ID: <400155.c2816832598@nixpkgs.nixlore.dev>
-In-Reply-To: <400155@nixpkgs.nixlore.dev>
-References: <400155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] traefik: 3.3.4 -> 3.3.6
+Date: Sat, 19 Apr 2025 19:19:09 +0000
+Message-ID: <400112.c2816833017@nixpkgs.nixlore.dev>
+In-Reply-To: <400112@nixpkgs.nixlore.dev>
+References: <400112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400155#issuecomment-2816832598
-X-GitHub-Login: dinckelman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400112#issuecomment-2816833017
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes #400154
+@djds you should be able to merge the change using merge bot. Just add a comment as you are a maitainer:
+```
+@NixOS/nixpkgs-merge-bot merge
+```

@@ -1,15 +1,21 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loco: 0.14.0 -> 0.15.0
-Date: Sat, 19 Apr 2025 02:01:58 +0000
-Message-ID: <395249.merged.1745028118@nixpkgs.nixlore.dev>
-In-Reply-To: <395249@nixpkgs.nixlore.dev>
-References: <395249@nixpkgs.nixlore.dev>
+Subject: Re: gamescope: doesn't work with prism
+Date: Sat, 19 Apr 2025 10:14:50 +0000
+Message-ID: <395288.c2816644874@nixpkgs.nixlore.dev>
+In-Reply-To: <395288@nixpkgs.nixlore.dev>
+References: <395288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395249
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395288#issuecomment-2816644874
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2122a08c049bd727a06247320a289f7e4c1f2828.
+now with updated flake on unstable, i found a workaround to this by launching prism itself in gamescope using 
+
+```
+gamescope -- prismlauncher
+```
+
+in terminal and launching an instance from there, however a handful of issues arise such as `--force-grab-cursor` not working at all and gamescope's keybinds also being nonfunctional

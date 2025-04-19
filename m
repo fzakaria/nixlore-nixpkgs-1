@@ -1,15 +1,15 @@
-From: "NyCodeGHG" <NyCodeGHG@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] systemd: make systemd-ssh-generator work
-Date: Tue, 15 Apr 2025 15:19:36 +0000
-Message-ID: <372979.c2806130164@nixpkgs.nixlore.dev>
-In-Reply-To: <372979@nixpkgs.nixlore.dev>
-References: <372979@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] why3: 1.7.2 -> 1.8.0
+Date: Sat, 19 Apr 2025 21:33:51 +0000
+Message-ID: <372928.c2816874354@nixpkgs.nixlore.dev>
+In-Reply-To: <372928@nixpkgs.nixlore.dev>
+References: <372928@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372979#issuecomment-2806130164
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/372928#issuecomment-2816874354
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@sternenseemann thanks for noticing! I've had a quick look with a few ripgreps and the only test which looked like it could have been affected was `nixosTests.xxh`, but that one passes.
+Done in https://github.com/NixOS/nixpkgs/pull/375341.

@@ -1,24 +1,15 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_ejabberd:_25.03_=E2=86=92_25.04?=
-Date: Sat, 19 Apr 2025 13:14:07 +0000
-Message-ID: <399298.c2816702721@nixpkgs.nixlore.dev>
-In-Reply-To: <399298@nixpkgs.nixlore.dev>
-References: <399298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] crudini: 0.9.5 -> 0.9.6
+Date: Sat, 19 Apr 2025 13:51:44 +0000
+Message-ID: <399536.merged.1745070704@nixpkgs.nixlore.dev>
+In-Reply-To: <399536@nixpkgs.nixlore.dev>
+References: <399536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399298#issuecomment-2816702721
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399536
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-399298-to-release-24.11 origin/release-24.11
-cd .worktree/backport-399298-to-release-24.11
-git switch --create backport-399298-to-release-24.11
-git cherry-pick -x 86d6f144bb676c21537582ccc3891cead900293d
-```
+Merged into master as 3cd61cfc04fff72fc1246adc5f39b4a23b8d7b2e.

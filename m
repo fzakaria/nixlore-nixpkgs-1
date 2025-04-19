@@ -1,34 +1,84 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] weechat-unwrapped: fix changelog url
-Date: Sat, 19 Apr 2025 23:59:48 +0000
-Message-ID: <400201.patch.b91177860594@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] weechat-unwrapped: refactor
+Date: Sat, 19 Apr 2025 23:59:49 +0000
+Message-ID: <400201.patch.26d396ad8d5c@nixpkgs.nixlore.dev>
 In-Reply-To: <400201@nixpkgs.nixlore.dev>
 References: <400201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400201/commits/b911778605949c28a3b35004bf96448c24c0be3c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400201/commits/26d396ad8d5ced0df73736b74dcb65c78bb06967
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The changelog on the homepage cannot be computed since it contains the
-release date now. The GitHub releases contain the same information, so
-we're good.
 ---
- pkgs/applications/networking/irc/weechat/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ .../networking/irc/weechat/default.nix        | 24 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
-index af9d0de67b40..1682d7d0a36c 100644
+index 1682d7d0a36c..1d79561fc235 100644
 --- a/pkgs/applications/networking/irc/weechat/default.nix
 +++ b/pkgs/applications/networking/irc/weechat/default.nix
-@@ -188,7 +188,7 @@ stdenv.mkDerivation rec {
+@@ -99,12 +99,12 @@ let
+   enabledPlugins = builtins.filter (p: p.enabled) plugins;
  
-   meta = {
-     homepage = "https://weechat.org/";
--    changelog = "https://weechat.org/files/doc/weechat/ChangeLog-${version}.html";
-+    changelog = "https://github.com/weechat/weechat/releases/tag/v${version}";
-     description = "Fast, light and extensible chat client";
-     longDescription = ''
-       You can find more documentation as to how to customize this package
+ in
++
+ assert lib.all (p: p.enabled -> !(builtins.elem null p.buildInputs)) plugins;
++
+ stdenv.mkDerivation rec {
+-  version = "4.6.2";
+   pname = "weechat";
+-
+-  hardeningEnable = [ "pie" ];
++  version = "4.6.2";
+ 
+   src = fetchurl {
+     url = "https://weechat.org/files/src/weechat-${version}.tar.xz";
+@@ -121,19 +121,22 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags =
+     [
+-      "-DENABLE_MAN=ON"
+-      "-DENABLE_DOC=ON"
+-      "-DENABLE_DOC_INCOMPLETE=ON"
+-      "-DENABLE_TESTS=${if enableTests then "ON" else "OFF"}"
++      (lib.cmakeBool "ENABLE_MAN" true)
++      (lib.cmakeBool "ENABLE_DOC" true)
++      (lib.cmakeBool "ENABLE_DOC_INCOMPLETE" true)
++      (lib.cmakeBool "ENABLE_TESTS" enableTests)
+     ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [ "-DICONV_LIBRARY=${libiconv}/lib/libiconv.dylib" ]
+-    ++ map (p: "-D${p.cmakeFlag}=" + (if p.enabled then "ON" else "OFF")) plugins;
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      (lib.cmakeFeature "ICONV_LIBRARY" "${libiconv}/lib/libiconv.dylib")
++    ]
++    ++ map (p: lib.cmakeBool p.cmakeFlag p.enabled) plugins;
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+     asciidoctor
+   ] ++ lib.optional enableTests cpputest;
++
+   buildInputs =
+     [
+       ncurses
+@@ -153,6 +156,8 @@ stdenv.mkDerivation rec {
+     ++ lib.concatMap (p: p.buildInputs) enabledPlugins
+     ++ extraBuildInputs;
+ 
++  hardeningEnable = [ "pie" ];
++
+   env.NIX_CFLAGS_COMPILE =
+     "-I${python}/include/${python.libPrefix}"
+     # Fix '_res_9_init: undefined symbol' error
+@@ -168,6 +173,7 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   doInstallCheck = true;
++
+   installCheckPhase = ''
+     $out/bin/weechat --version
+   '';

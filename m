@@ -1,32 +1,27 @@
-From: "Colin" <colin@uninsane.org>
+From: "krovuxdev" <krovuxdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: fix cross compilation
-Date: Sat, 19 Apr 2025 05:07:31 +0000
-Message-ID: <399955.patch.c8bae4f381ed@nixpkgs.nixlore.dev>
-In-Reply-To: <399955@nixpkgs.nixlore.dev>
-References: <399955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ouch: 0.5.1 -> 0.6.1
+Date: Sat, 19 Apr 2025 05:07:55 +0000
+Message-ID: <399938.rc2051391440@nixpkgs.nixlore.dev>
+In-Reply-To: <399938.rc2051375639@nixpkgs.nixlore.dev>
+References: <399938@nixpkgs.nixlore.dev> <399938.rc2051375639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399955/commits/c8bae4f381edc9cafcdd4d1e520babdb91bdeb0e
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399938#discussion_r2051391440
+X-GitHub-Login: krovuxdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-without perlSupport, a build-platform perl is still required to build Documentation
----
- pkgs/applications/version-management/git/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
+> @@ -5,43 +5,48 @@
+> [...]
+>  
+>    buildFeatures = [ "zstd/pkg-config" ];
+>  
+> -  preCheck = ''
+> -    substituteInPlace tests/ui.rs \
+> -      --replace 'format!(r"/private{path}")' 'path.to_string()'
+> -  '';
+> +  LIBCLANG_PATH="${libclang.lib}/lib";
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index 974d878f264b..34b9cd70e951 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -238,7 +238,7 @@ stdenv.mkDerivation (finalAttrs: {
-       # Need to build the main Git documentation before building the
-       # contrib/subtree documentation, as the latter depends on the
-       # asciidoc.conf file created by the former.
--      make -C Documentation "''${flagsArray[@]}"
-+      make -C Documentation PERL_PATH=${lib.getExe buildPackages.perlPackages.perl} "''${flagsArray[@]}"
-     ''
-     + ''
-       make -C contrib/subtree "''${flagsArray[@]}" all ${lib.optionalString withManual "doc"}
+@yzx9 What do you mean? If you're referring to the removed lines, it's probably because the code between [0.5.1](https://github.com/ouch-org/ouch/blob/796a03a41d1412dbd0f1cf973ca88c59a4614cc8/tests/ui.rs#L43-L54) -> [0.6.0](https://github.com/ouch-org/ouch/blob/739dfa9507d4c0d913e5b0203da0cecb4ce58bdc/tests/ui.rs#L40-L46)  changed, and `substituteInPlace` is no longer needed.

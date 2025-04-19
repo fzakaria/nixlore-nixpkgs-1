@@ -1,15 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.advanced-camera-card: 7.6.1 -> 7.6.5
-Date: Sat, 19 Apr 2025 10:15:12 +0000
-Message-ID: <400029.merged.1745057712@nixpkgs.nixlore.dev>
-In-Reply-To: <400029@nixpkgs.nixlore.dev>
-References: <400029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] graphw00f: 1.1.19 -> 1.2.1
+Date: Sat, 19 Apr 2025 10:17:17 +0000
+Message-ID: <399948.r2779932733@nixpkgs.nixlore.dev>
+In-Reply-To: <399948@nixpkgs.nixlore.dev>
+References: <399948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400029
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399948#pullrequestreview-2779932733
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4c99ceaf19eb99d1562bdd71df53c3b4c67795a9.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

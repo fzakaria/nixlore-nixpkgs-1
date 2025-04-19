@@ -1,15 +1,42 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "grimmauld-bot" <grimmauld-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] traefik: 3.3.4 -> 3.3.6
-Date: Sat, 19 Apr 2025 19:50:19 +0000
-Message-ID: <400112.c2816843865@nixpkgs.nixlore.dev>
-In-Reply-To: <400112@nixpkgs.nixlore.dev>
-References: <400112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] dleyna: 0.7.0 -> 0.8.3
+Date: Sat, 19 Apr 2025 19:56:41 +0000
+Message-ID: <400157.c2816845801@nixpkgs.nixlore.dev>
+In-Reply-To: <400157@nixpkgs.nixlore.dev>
+References: <400157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400112#issuecomment-2816843865
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400157#issuecomment-2816845801
+X-GitHub-Login: grimmauld-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right. It only works if PR is created by r-ryantm as part of automatic update..
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400157`
+
+---
+### `aarch64-linux`
+
+  :fast_forward: 2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  :white_check_mark: 12 packages built:
+
+- budgie-control-center
+- budgie-control-center.debug
+- cheese
+- cheese.devdoc
+- cheese.man
+- dleyna
+- dleyna.dev
+- gnome-music
+- gnome-photos
+- gnome-photos.installedTests
+- grilo-plugins
+- totem

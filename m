@@ -1,84 +1,67 @@
 From: "Stefan Wiehler" <me@sephalon.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python313Packages.benqprojector: init at 0.1.6
-Date: Sat, 19 Apr 2025 15:14:23 +0000
-Message-ID: <400094.patch.fc2e71670085@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] home-assistant-custom-components.benqprojector: init at 0.1.3
+Date: Sat, 19 Apr 2025 15:14:24 +0000
+Message-ID: <400094.patch.27eab49a9e75@nixpkgs.nixlore.dev>
 In-Reply-To: <400094@nixpkgs.nixlore.dev>
 References: <400094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094/commits/fc2e71670085393fc85dab6676d16458e1b61dd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094/commits/27eab49a9e7538ba33dbab889d6860f5b917c6ab
 X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/benqprojector/default.nix  | 45 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/benqprojector/default.nix
+ .../home-automation/home-assistant.nix        |  1 +
+ .../benqprojector/package.nix                 | 29 +++++++++++++++++++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/servers/home-assistant/custom-components/benqprojector/package.nix
 
-diff --git a/pkgs/development/python-modules/benqprojector/default.nix b/pkgs/development/python-modules/benqprojector/default.nix
+diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+index eda79e890193..ad98e75cfbea 100644
+--- a/nixos/modules/services/home-automation/home-assistant.nix
++++ b/nixos/modules/services/home-automation/home-assistant.nix
+@@ -842,6 +842,7 @@ in
+ 
+             # Custom components, maintained manually.
+             "amshan"
++            "benqprojector"
+           ];
+         in
+         {
+diff --git a/pkgs/servers/home-assistant/custom-components/benqprojector/package.nix b/pkgs/servers/home-assistant/custom-components/benqprojector/package.nix
 new file mode 100644
-index 000000000000..4dd1e9c0fea8
+index 000000000000..2ae968131d14
 --- /dev/null
-+++ b/pkgs/development/python-modules/benqprojector/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/servers/home-assistant/custom-components/benqprojector/package.nix
+@@ -0,0 +1,29 @@
 +{
 +  lib,
-+  buildPythonPackage,
++  buildHomeAssistantComponent,
 +  fetchFromGitHub,
-+  hatchling,
-+  hatch-vcs,
-+  pyserial,
-+  pyserial-asyncio-fast,
++  benqprojector,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "benqprojector";
-+  version = "0.1.6";
-+  pyproject = true;
++buildHomeAssistantComponent rec {
++  owner = "rrooggiieerr";
++  domain = "benqprojector";
++  version = "0.1.3";
 +
 +  src = fetchFromGitHub {
-+    owner = "rrooggiieerr";
-+    repo = "benqprojector.py";
++    inherit owner;
++    repo = "homeassistant-benqprojector";
 +    tag = version;
-+    hash = "sha256-Ys2C44kr5gd6tXO51OFRx4YVKVRGLfFPCYDFGt+gN0c=";
++    hash = "sha256-iAFmXL10QqudECsS9u9w7KBETzu9aWCg1EBbFR1ff+o=";
 +  };
 +
-+  build-system = [
-+    hatchling
-+    hatch-vcs
-+  ];
-+
-+  dependencies = [
-+    pyserial
-+    pyserial-asyncio-fast
-+  ];
-+
-+  # Test cases require an actual serial/telnet connection to a projector
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "benqprojector" ];
++  dependencies = [ benqprojector ];
 +
 +  meta = rec {
-+    description = "Python library to control BenQ projectors";
-+    homepage = "https://github.com/rrooggiieerr/benqprojector.py";
++    description = "Home Assistant integration for BenQ projectors";
++    homepage = "https://github.com/rrooggiieerr/homeassistant-benqprojector";
 +    changelog = "${homepage}/releases/tag/${version}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ sephalon ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6ab1d23a3b94..e20385f97800 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -1748,6 +1748,8 @@ self: super: with self; {
- 
-   beniget = callPackage ../development/python-modules/beniget { };
- 
-+  benqprojector = callPackage ../development/python-modules/benqprojector { };
-+
-   bentoml = callPackage ../development/python-modules/bentoml { };
- 
-   berkeleydb = callPackage ../development/python-modules/berkeleydb { };

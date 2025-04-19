@@ -1,43 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 050/100] automatic-timezoned: 2.0.72 -> 2.0.73
-Date: Sat, 19 Apr 2025 17:01:26 +0000
-Message-ID: <400125.patch.8d1889f1c5af@nixpkgs.nixlore.dev>
+Subject: [PATCH 051/100] glamoroustoolkit: 1.1.19 -> 1.1.21
+Date: Sat, 19 Apr 2025 17:01:27 +0000
+Message-ID: <400125.patch.dff5f92cf611@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/8d1889f1c5af06b5e74633629600a6f9ddddec3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/dff5f92cf611162402640192b173c9d40e2ed9e8
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/gl/glamoroustoolkit/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
-index 5aa617445dd0..8cf4136e3816 100644
---- a/pkgs/by-name/au/automatic-timezoned/package.nix
-+++ b/pkgs/by-name/au/automatic-timezoned/package.nix
-@@ -6,17 +6,17 @@
+diff --git a/pkgs/by-name/gl/glamoroustoolkit/package.nix b/pkgs/by-name/gl/glamoroustoolkit/package.nix
+index e850fcda9fe2..141e85552bf6 100644
+--- a/pkgs/by-name/gl/glamoroustoolkit/package.nix
++++ b/pkgs/by-name/gl/glamoroustoolkit/package.nix
+@@ -27,12 +27,12 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "automatic-timezoned";
--  version = "2.0.72";
-+  version = "2.0.73";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "glamoroustoolkit";
+-  version = "1.1.19";
++  version = "1.1.21";
  
-   src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = "automatic-timezoned";
-     rev = "v${version}";
--    sha256 = "sha256-q4Z4NcgHWcl+w7+7e1QWwGsxrQVbyHGUuJxWfzEm5bM=";
-+    sha256 = "sha256-QVWfdeGYMW/BKzgQD191vmEaRZLWi2QOtuOdDyQgwf8=";
+   src = fetchzip {
+     url = "https://github.com/feenkcom/gtoolkit-vm/releases/download/v${finalAttrs.version}/GlamorousToolkit-x86_64-unknown-linux-gnu.zip";
+     stripRoot = false;
+-    hash = "sha256-rfn3IC3N6b7w40H7I7GmPv7xjCa+Ackh5GQ3lWbcdZY=";
++    hash = "sha256-KQOTCB34zxy34y5gq+xUjBiBO5zKSZHRDtQY/DnRkdo=";
    };
  
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-lTn4UCBuGc0eJ5CgRdpDSGmPxzRQ4wHQ1oseKRjRKR8=";
-+  cargoHash = "sha256-E3qnOMiyPGMXCldmRQVEQVssx7aRHddVPQzt5B+i4Ko=";
- 
-   meta = with lib; {
-     description = "Automatically update system timezone based on location";
+   nativeBuildInputs = [

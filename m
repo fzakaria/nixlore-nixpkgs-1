@@ -1,43 +1,50 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Zeor-Xain" <Zeor-Xain@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framework-tool: 0.2.1 -> 0.3.0
-Date: Sat, 19 Apr 2025 01:11:20 +0000
-Message-ID: <399910.patch.255230afd03c@nixpkgs.nixlore.dev>
-In-Reply-To: <399910@nixpkgs.nixlore.dev>
-References: <399910@nixpkgs.nixlore.dev>
+Subject: Qgis: pyqt5 with QtPositioning
+Date: Sat, 19 Apr 2025 01:11:33 +0000
+Message-ID: <399911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399910/commits/255230afd03c2795fa977249398da49496e23d66
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399911
+X-GitHub-Login: Zeor-Xain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/framework-tool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+cc: @svanderburg
 
-diff --git a/pkgs/by-name/fr/framework-tool/package.nix b/pkgs/by-name/fr/framework-tool/package.nix
-index e57a58ab5b28..081fd718e95e 100644
---- a/pkgs/by-name/fr/framework-tool/package.nix
-+++ b/pkgs/by-name/fr/framework-tool/package.nix
-@@ -8,17 +8,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "framework-tool";
--  version = "0.2.1";
-+  version = "0.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "FrameworkComputer";
-     repo = "framework-system";
-     tag = "v${version}";
--    hash = "sha256-wWattGkBn8WD3vfThlQnotQB4Q/C00AZT1BesoHcCyg=";
-+    hash = "sha256-5rcmi1mnEMZnxVJ9rJ6rBNqweLBbCX9J3tbjD0VrSBk=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-kmrgtYXo2Xh4mBk64VE83UJdITHgA/y3VeBRE8gDUTY=";
-+  cargoHash = "sha256-vaNel+IUX+ALgkpv7sRRp3fHn/NjxsWuctU0WMOS/44=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ udev ];
+Request to add a new package for `PyQt5`: QtPositioning
+
+[python312Packages.pyqt5](https://search.nixos.org/packages?channel=24.11&show=python312Packages.pyqt5&from=0&size=50&sort=relevance&type=packages&query=python312+pyqt5) includes some Qt add-ons, but QtPositioning is currently missing.
+
+The PyQt5 documentation lists the [QtPositioning module](https://www.riverbankcomputing.com/static/Docs/PyQt5/module_index.html#ref-module-index) as a top-level module under `PyQt5`.
+
+The `PyQt5.QtPositioning` module is required in the following context, which currently raises the error `ModuleNotFoundError: No module named 'PyQt5.QtPositioning'`.
+
+```nix
+# shell.nix
+let
+  pkgs = import (fetchTarball {
+    url = "https://releases.nixos.org/nixos/24.11/nixos-24.11.712091.3ffbbdbac056/nixexprs.tar.xz";
+    sha256 = "sha256-aLs1i0qO0l42LDEXgWNwJ9zHGTp6y3wtYNeW+G7MOME=";
+  }) {};
+
+in pkgs.mkShell {
+  packages = [
+    pkgs.python312
+    pkgs.python312Packages.pyqt5
+    pkgs.qgis-ltr
+  ];
+
+  shellHook = ''
+    export PYTHONPATH="${pkgs.qgis-ltr}/share/qgis/python:$PYTHONPATH"
+  '';
+}
+```
+
+To execute:
+```
+$ nix-shell shell.nix --run 'python -c "import qgis.core"'
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/399911

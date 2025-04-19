@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mpi4py: convert dependency mpi to python module
-Date: Sat, 19 Apr 2025 17:30:57 +0000
-Message-ID: <399291.merged.1745083857@nixpkgs.nixlore.dev>
-In-Reply-To: <399291@nixpkgs.nixlore.dev>
-References: <399291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] taskflow: fix cross build
+Date: Sat, 19 Apr 2025 17:47:28 +0000
+Message-ID: <399081.r2780059003@nixpkgs.nixlore.dev>
+In-Reply-To: <399081@nixpkgs.nixlore.dev>
+References: <399081@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399291
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399081#pullrequestreview-2780059003
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 77b5bffd0fdac31fe85276c33d307f7f41c1be39.
+Approved.
+
+Reviewed-by: uninsane <uninsane@users.noreply.github.com>

@@ -1,15 +1,15 @@
-From: "antonmosich" <antonmosich@users.noreply.github.com>
+From: "bbjubjub2494" <bbjubjub2494@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notmuch: 0.38.3 -> 0.39
-Date: Sat, 19 Apr 2025 09:39:04 +0000
-Message-ID: <398524.closed.1745055544@nixpkgs.nixlore.dev>
-In-Reply-To: <398524@nixpkgs.nixlore.dev>
-References: <398524@nixpkgs.nixlore.dev>
+Subject: Re: electrum-ltc: Build Failure
+Date: Sat, 19 Apr 2025 09:40:10 +0000
+Message-ID: <398237.c2816632389@nixpkgs.nixlore.dev>
+In-Reply-To: <398237@nixpkgs.nixlore.dev>
+References: <398237@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398524
-X-GitHub-Login: antonmosich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/398237#issuecomment-2816632389
+X-GitHub-Login: bbjubjub2494
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Thanks for the report! See https://github.com/NixOS/nixpkgs/pull/400016

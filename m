@@ -1,30 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] offat: relax rich
-Date: Sat, 19 Apr 2025 11:51:55 +0000
-Message-ID: <400054.patch.70744696dbcd@nixpkgs.nixlore.dev>
-In-Reply-To: <400054@nixpkgs.nixlore.dev>
-References: <400054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pylddwrap: set `pyproject = true`, fix flaky build
+Date: Sat, 19 Apr 2025 11:51:59 +0000
+Message-ID: <400032.c2816673507@nixpkgs.nixlore.dev>
+In-Reply-To: <400032@nixpkgs.nixlore.dev>
+References: <400032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400054/commits/70744696dbcdbdedddbcc6b24e7efe611d093e59
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400032#issuecomment-2816673507
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/of/offat/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Ok, finally this seems to be building reliably.
 
-diff --git a/pkgs/by-name/of/offat/package.nix b/pkgs/by-name/of/offat/package.nix
-index af338a75adb4..2f784f559e62 100644
---- a/pkgs/by-name/of/offat/package.nix
-+++ b/pkgs/by-name/of/offat/package.nix
-@@ -19,6 +19,7 @@ python3.pkgs.buildPythonApplication rec {
-   sourceRoot = "${src.name}/src";
- 
-   pythonRelaxDeps = [
-+    "rich"
-     "setuptools"
-     "tenacity"
-   ];
+CC @gador for review.

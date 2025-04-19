@@ -1,27 +1,30 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] treewide: Remove use of apple_sdk framework stub paths
-Date: Sat, 19 Apr 2025 00:07:41 +0000
-Message-ID: <399040.rc2051267795@nixpkgs.nixlore.dev>
-In-Reply-To: <399040.patch.84b5f48c2b66@nixpkgs.nixlore.dev>
-References: <399040@nixpkgs.nixlore.dev> <399040.patch.84b5f48c2b66@nixpkgs.nixlore.dev>
+Date: Sat, 19 Apr 2025 00:08:46 +0000
+Message-ID: <399040.rc2051268063@nixpkgs.nixlore.dev>
+In-Reply-To: <399040.patch.d4ef6cf4b970@nixpkgs.nixlore.dev>
+References: <399040@nixpkgs.nixlore.dev> <399040.patch.d4ef6cf4b970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040#discussion_r2051267795
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399040#discussion_r2051268063
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
-> @@ -24,16 +21,12 @@ stdenv.mkDerivation {
-> [...]
-> -          --replace-fail '-framework System' '-lSystem'
-> -      patchShebangs build_odin.sh
-> -    '';
-> +  postPatch = lib.optionalString stdenv.hostPlatform.isDarwin ''
-> +    substituteInPlace src/linker.cpp \
-> +        --replace-fail '-Wl,-syslibroot /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk -L/usr/local/lib ' "" \
-> +        --replace-fail '-L/opt/homebrew/lib ' "" \
-> +        --replace-fail '-L/opt/local/lib ' ""
+> diff --git a/pkgs/development/python-modules/pyscard/default.nix b/pkgs/development/python-modules/pyscard/default.nix
+> @@ -30,9 +24,9 @@ buildPythonPackage rec {
+>  
+>    build-system = [ setuptools ];
+>  
+> -  nativeBuildInputs = [ swig ] ++ lib.optionals (!withApplePCSC) [ pkg-config ];
+> +  nativeBuildInputs = [ swig ] ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ pkg-config ];
+>  
+> -  buildInputs = if withApplePCSC then [ PCSC ] else [ pcsclite ];
+> +  buildInputs = lib.optional (!stdenv.hostPlatform.isDarwin) pcsclite;
 
-nit: I would prefer a proper `.patch` that removes these lines entirely, to not have pointless runtime checks left in and to catch it at build time if they think of even more system paths to add.
+nit:
+```suggestion
+  buildInputs = lib.optionals (!stdenv.hostPlatform.isDarwin) [ pcsclite ];
+```
+for consistency (and because `lib.optional` is a slight footgun).

@@ -1,47 +1,112 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "Stephen D" <webmaster@scd31.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] chasemapper: init at 1.5.3
-Date: Sat, 19 Apr 2025 14:29:05 +0000
-Message-ID: <400088@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cusfpredict: init at 0.2.1
+Date: Sat, 19 Apr 2025 14:29:06 +0000
+Message-ID: <400088.patch.1927f4bc63aa@nixpkgs.nixlore.dev>
+In-Reply-To: <400088@nixpkgs.nixlore.dev>
+References: <400088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088/commits/1927f4bc63aa3d26128786bcf094bf2d172bf60b
 X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add chasemapper, which is a web-app for tracking high-altitude balloons.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ch/chasemapper/package.nix       | 27 +++++++++++++
+ .../python-modules/cusfpredict/default.nix    | 38 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 67 insertions(+)
+ create mode 100644 pkgs/by-name/ch/chasemapper/package.nix
+ create mode 100644 pkgs/development/python-modules/cusfpredict/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400088
-base-commit: d35f5a88184fefd8442c3b00594289b8a6190365
+diff --git a/pkgs/by-name/ch/chasemapper/package.nix b/pkgs/by-name/ch/chasemapper/package.nix
+new file mode 100644
+index 000000000000..7874097a1c9c
+--- /dev/null
++++ b/pkgs/by-name/ch/chasemapper/package.nix
+@@ -0,0 +1,27 @@
++{
++  lib,
++  fetchFromGitHub,
++  python3
++}:
++
++python3.pkgs.buildPythonPackage rec {
++  pname = "chasemapper";
++  version = "1.5.3";
++
++  src = fetchFromGithub {
++    owner = "projecthorus";
++    repo = "chasemapper";
++    rev = "v${version}";
++    hash = "";
++  };
++
++  vendorHash = "";
++
++  meta = {
++    description = "Browser-based HAB chase map";
++    homepage = "https://github.com/projecthorus/chasemapper";
++    license = lib.licenses.gpl3;
++    mainProgram = "chasemapper";
++    maintainers = with lib.maintainers; [ scd31 ];
++  };
++}
+diff --git a/pkgs/development/python-modules/cusfpredict/default.nix b/pkgs/development/python-modules/cusfpredict/default.nix
+new file mode 100644
+index 000000000000..202be4d7371c
+--- /dev/null
++++ b/pkgs/development/python-modules/cusfpredict/default.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  deprecated,
++  hopcroftkarp,
++  joblib,
++  matplotlib,
++  numpy,
++  scikit-learn,
++  scipy,
++  pytestCheckHook,
++  pythonAtLeast,
++  pythonOlder,
++}:
++buildPythonPackage rec {
++  pname = "cusfpredict";
++  version = "0.2.1";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "darksidelemm";
++    repo = "cusf_predictor_wrapper";
++    rev = "f4352834a037e3e2bf01a3fd7d5a25aa482e27c6";
++    hash = "sha256-C8/5x8tim6s0hWgCC7LpN1hesdVME5kpQFqDTEyXHtg=";
++  };
++
++  doCheck = false; # No tests available
++
++  pythonImportsCheck = [ "cusfpredict" ];
++
++  meta = {
++    description = "CUSF standalone predictor - Python wrapper";
++    homepage = "https://github.com/darksidelemm/cusf_predictor_wrapper";
++    license = lib.licenses.gpl3;
++    maintainers = with lib.maintainers; [ scd31 ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 725886628211..49a2efe02bd0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3038,6 +3038,8 @@ self: super: with self; {
+ 
+   curvefitgui = callPackage ../development/python-modules/curvefitgui { };
+ 
++  cusfpredict = callPackage ../development/python-modules/cusfpredict { };
++
+   customtkinter = callPackage ../development/python-modules/customtkinter { };
+ 
+   cvelib = callPackage ../development/python-modules/cvelib { };

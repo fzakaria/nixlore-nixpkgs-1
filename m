@@ -1,27 +1,15 @@
-From: "JuliusFreudenberger" <JuliusFreudenberger@users.noreply.github.com>
+From: "fxzzi" <fxzzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jd-diff-patch: modernize and update
-Date: Sat, 19 Apr 2025 07:29:56 +0000
-Message-ID: <396797.rc2051421048@nixpkgs.nixlore.dev>
-In-Reply-To: <396797.rc2051346824@nixpkgs.nixlore.dev>
-References: <396797@nixpkgs.nixlore.dev> <396797.rc2051346824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/xone: enable xpad-noone by default
+Date: Sat, 19 Apr 2025 10:52:55 +0000
+Message-ID: <396794.c2816656827@nixpkgs.nixlore.dev>
+In-Reply-To: <396794@nixpkgs.nixlore.dev>
+References: <396794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396797#discussion_r2051421048
-X-GitHub-Login: JuliusFreudenberger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396794#issuecomment-2816656827
+X-GitHub-Login: fxzzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/jd/jd-diff-patch/package.nix b/pkgs/by-name/jd/jd-diff-patch/package.nix
-> @@ -6,22 +6,24 @@
-> [...]
-> +  src =
-> +    fetchFromGitHub {
-> +      owner = "josephburnett";
-> +      repo = "jd";
-> +      rev = "v${finalAttrs.version}";
-> +      sha256 = "sha256-sA3NzCl9dR6cZnZNFa7Sqb1KUPSWA1h8ReZqR+SRjgk";
-> +    }
-> +    + "/v2";
-
-I focused so much on the Go part of the nixpkgs manual, that I didn't find this option. Thank you for the hint!
+I think this makes sense. Considering xpad is normally enabled, and enabling xone disables it, its behaviour the end user does not expect - why did enabling xone mess with their other controllers?

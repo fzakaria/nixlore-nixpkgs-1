@@ -1,49 +1,77 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uiua-unstable: 0.15.1 -> 0.16.0-dev.1
-Date: Sat, 19 Apr 2025 14:06:03 +0000
-Message-ID: <400069.c2816721350@nixpkgs.nixlore.dev>
-In-Reply-To: <400069@nixpkgs.nixlore.dev>
-References: <400069@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-limiter: fix building with latest rich
+Date: Sat, 19 Apr 2025 14:06:44 +0000
+Message-ID: <400080.c2816721564@nixpkgs.nixlore.dev>
+In-Reply-To: <400080@nixpkgs.nixlore.dev>
+References: <400080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400069#issuecomment-2816721350
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400080#issuecomment-2816721564
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## `nixpkgs-review` result
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 400069`
-
-Logs: https://github.com/Defelo/nixpkgs-review-gha/actions/runs/14549751482
+Command: `nixpkgs-review pr 400080`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 6 packages marked as broken and skipped:
 
-- uiua-unstable
+- apache-airflow
+- apache-airflow.dist
+- python312Packages.flask-appbuilder
+- python312Packages.flask-appbuilder.dist
+- python313Packages.flask-appbuilder
+- python313Packages.flask-appbuilder.dist
 
----
-### `aarch64-linux`
+  :white_check_mark: 14 packages built:
 
-  :white_check_mark: 1 package built:
-
-- uiua-unstable
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- uiua-unstable
+- calibre-web
+- calibre-web.dist
+- fittrackee
+- fittrackee.dist
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- octoprint
+- octoprint.dist
+- python312Packages.flask-limiter
+- python312Packages.flask-limiter.dist
+- python313Packages.flask-limiter
+- python313Packages.flask-limiter.dist
+- python313Packages.libretranslate
+- python313Packages.libretranslate.dist
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 1 package built:
+  :fast_forward: 8 packages marked as broken and skipped:
 
-- uiua-unstable
+- apache-airflow
+- apache-airflow.dist
+- fittrackee
+- fittrackee.dist
+- python312Packages.flask-appbuilder
+- python312Packages.flask-appbuilder.dist
+- python313Packages.flask-appbuilder
+- python313Packages.flask-appbuilder.dist
+
+  :white_check_mark: 12 packages built:
+
+- calibre-web
+- calibre-web.dist
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- octoprint
+- octoprint.dist
+- python312Packages.flask-limiter
+- python312Packages.flask-limiter.dist
+- python313Packages.flask-limiter
+- python313Packages.flask-limiter.dist
+- python313Packages.libretranslate
+- python313Packages.libretranslate.dist

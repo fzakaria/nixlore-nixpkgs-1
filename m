@@ -1,36 +1,42 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] fcitx5-pinyin-zhwiki: 20240909 -> 20250415
-Date: Sat, 19 Apr 2025 17:01:30 +0000
-Message-ID: <400125.patch.960657883abc@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] prometheus-zfs-exporter: 2.3.6 -> 2.3.8
+Date: Sat, 19 Apr 2025 17:01:31 +0000
+Message-ID: <400125.patch.bace23910f5d@nixpkgs.nixlore.dev>
 In-Reply-To: <400125@nixpkgs.nixlore.dev>
 References: <400125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/960657883abc64736272aafaada6c8c5181cc13a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400125/commits/bace23910f5d55aad453f756b2238bf698b424e0
 X-GitHub-Login: khabdrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fc/fcitx5-pinyin-zhwiki/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/monitoring/prometheus/zfs-exporter.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/fc/fcitx5-pinyin-zhwiki/package.nix b/pkgs/by-name/fc/fcitx5-pinyin-zhwiki/package.nix
-index 7c82ebddaa9d..69329bff762f 100644
---- a/pkgs/by-name/fc/fcitx5-pinyin-zhwiki/package.nix
-+++ b/pkgs/by-name/fc/fcitx5-pinyin-zhwiki/package.nix
-@@ -6,11 +6,11 @@
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "fcitx5-pinyin-zhwiki";
-   version = "0.2.5";
--  date = "20240909";
-+  date = "20250415";
+diff --git a/pkgs/servers/monitoring/prometheus/zfs-exporter.nix b/pkgs/servers/monitoring/prometheus/zfs-exporter.nix
+index 10ee71c20832..ce2db8415c34 100644
+--- a/pkgs/servers/monitoring/prometheus/zfs-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/zfs-exporter.nix
+@@ -6,16 +6,16 @@
  
-   src = fetchurl {
-     url = "https://github.com/felixonmars/fcitx5-pinyin-zhwiki/releases/download/${finalAttrs.version}/zhwiki-${finalAttrs.date}.dict";
--    hash = "sha256-djXrwl1MmiAf0U5Xvm4S7Fk2fKNRm5jtc94KUYIrcm8=";
-+    hash = "sha256-8dFBoP3UcYCl6EYojn14Bp7aYe/Z9cf4drSmeheHbLw=";
+ buildGoModule rec {
+   pname = "zfs_exporter";
+-  version = "2.3.6";
++  version = "2.3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "pdf";
+     repo = pname;
+     rev = "v" + version;
+-    hash = "sha256-en30/vKZDlqRvQW3n5yeMwLrukObw0d+NfzmdWvfXZE=";
++    hash = "sha256-bFS4JdmtHdRPNSZP2YZQEl8y9AC6aKpxgN1D0W4dIwc=";
    };
  
-   dontUnpack = true;
+-  vendorHash = "sha256-fhodh5EcvAX2fruwv0e9VNAti2jKa7kEDQCVSDFl48A=";
++  vendorHash = "sha256-P0KqKHQsocM/mrOUDJb4iNaFxJILF4toHPf7DIwMzBw=";
+ 
+   ldflags = [
+     "-s"

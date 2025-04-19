@@ -1,38 +1,58 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Green-Sky" <Green-Sky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jwx: 2.1.4 -> 2.1.5
-Date: Sat, 19 Apr 2025 13:14:54 +0000
-Message-ID: <400073.patch.c4e27aa61705@nixpkgs.nixlore.dev>
-In-Reply-To: <400073@nixpkgs.nixlore.dev>
-References: <400073@nixpkgs.nixlore.dev>
+Subject: sdl3-image: disable STBI for more security and performance
+Date: Sat, 19 Apr 2025 13:26:45 +0000
+Message-ID: <400074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400073/commits/c4e27aa61705ba634ca902cb6b734aa82a9413c5
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400074
+X-GitHub-Login: Green-Sky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/jw/jwx/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/by-name/jw/jwx/package.nix b/pkgs/by-name/jw/jwx/package.nix
-index 2350f9673073..a6bb653c9b65 100644
---- a/pkgs/by-name/jw/jwx/package.nix
-+++ b/pkgs/by-name/jw/jwx/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "jwx";
--  version = "2.1.4";
-+  version = "2.1.5";
- 
-   src = fetchFromGitHub {
-     owner = "lestrrat-go";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-UXiF3X1jLk4dCGKmZlx9V08hzNJV+s/K2Wei9i+A6dg=";
-+    hash = "sha256-JDv1lqfhE16v3hJhf9OD2P2IS1KeLyewHxNlS7Ci2bk=";
-   };
- 
-   vendorHash = "sha256-ZS7xliFymXTE8hlc3GEMNonP5sJTZGirw5YQNzPCl3Y=";
+- Unstable (25.05)
+
+### Describe the bug
+
+Currently, sdl3-image uses [stb_image](https://github.com/nothings/stb) for `png` and `jpeg` image loading.
+stbi is nice for getting up fast on a new platform, or when you are in control of all of your files/assets.
+But as they say themselfs:
+> This project discusses security-relevant bugs in public in Github Issues and Pull Requests, and it may take significant time for security fixes to be implemented or merged. If this poses an unreasonable risk to your project, do not use stb libraries.
+
+Not only that, but stbi is also slower at loading images and supports generally less features.
+
+This should be easy to fix. Just add `-DSDLIMAGE_BACKEND_STB=OFF` and the `libpng` and `libjpeg` dependencies.
+
+xref: https://github.com/NixOS/nixpkgs/pull/384531
+
+### Expected behaviour
+
+Use system libpng and libjpeg.
+
+
+### Notify maintainers
+
+@evysgarden 
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/400074

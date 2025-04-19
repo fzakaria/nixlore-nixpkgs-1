@@ -1,52 +1,83 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jack2: Don't use special libs for NetJack
-Date: Sat, 19 Apr 2025 08:47:14 +0000
-Message-ID: <400004@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jack2: Don't use special libs for NetJack
+Date: Sat, 19 Apr 2025 08:47:15 +0000
+Message-ID: <400004.patch.71837b51e71f@nixpkgs.nixlore.dev>
+In-Reply-To: <400004@nixpkgs.nixlore.dev>
+References: <400004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400004/commits/71837b51e71f7799f8a27902859dc7a18a0a0694
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-NetJack is little used and basically unmaintained. libopus [1] and celt [2] are only used for NetJack.
+NetJack is little used and basically unmaintained.
+libopus [1] and celt [2] are only used for NetJack.
 
-NetJack also supports an in-house implementation, which is sample-based. This means dropping celt and opus should not actually affect any users.
+NetJack also supports an in-house implementation, which is sample-based.
+This means dropping celt and opus should not actually affect any users.
 
 [1] https://github.com/search?q=repo%3Ajackaudio%2Fjack2+opus+NOT+path%3Acommon%2FJackNet*&type=code
 [2] https://github.com/search?q=repo%3Ajackaudio%2Fjack2+celt+NOT+path%3Acommon%2FJackNet*&type=code
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/jackaudio/default.nix | 5 -----
+ pkgs/top-level/all-packages.nix | 4 +---
+ 2 files changed, 1 insertion(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400004
-base-commit: 859bfb501874ab559a645c00a03a1af69abd7ac1
+diff --git a/pkgs/misc/jackaudio/default.nix b/pkgs/misc/jackaudio/default.nix
+index 6098c9a5d419..774185941a9b 100644
+--- a/pkgs/misc/jackaudio/default.nix
++++ b/pkgs/misc/jackaudio/default.nix
+@@ -7,7 +7,6 @@
+   python3Packages,
+   makeWrapper,
+   libsamplerate,
+-  celt,
+   wafHook,
+   # Darwin Dependencies
+   aften,
+@@ -19,7 +18,6 @@
+   dbus ? null,
+   libffado ? null,
+   alsa-lib ? null,
+-  libopus ? null,
+ 
+   # Extra options
+   prefix ? "",
+@@ -38,7 +36,6 @@ let
+   optPythonDBus = if libOnly then null else shouldUsePkg dbus-python;
+   optLibffado = if libOnly then null else shouldUsePkg libffado;
+   optAlsaLib = if libOnly then null else shouldUsePkg alsa-lib;
+-  optLibopus = shouldUsePkg libopus;
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "${prefix}jack2";
+@@ -64,12 +61,10 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs =
+     [
+       libsamplerate
+-      celt
+       optDbus
+       optPythonDBus
+       optLibffado
+       optAlsaLib
+-      optLibopus
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       aften
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 7ffb27bcd75e..d9d1705a1ec8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15989,9 +15989,7 @@ with pkgs;
+   # using the new configuration style proposal which is unstable
+   jack1 = callPackage ../misc/jackaudio/jack1.nix { };
+ 
+-  jack2 = callPackage ../misc/jackaudio {
+-    libopus = libopus.override { withCustomModes = true; };
+-  };
++  jack2 = callPackage ../misc/jackaudio { };
+ 
+   libjack2 = jack2.override { prefix = "lib"; };
+ 

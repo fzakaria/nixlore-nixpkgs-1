@@ -1,21 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gamescope: doesn't work with prism
-Date: Sat, 19 Apr 2025 10:14:50 +0000
-Message-ID: <395288.c2816644874@nixpkgs.nixlore.dev>
-In-Reply-To: <395288@nixpkgs.nixlore.dev>
-References: <395288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sh4d0wup: init at 0.11.0
+Date: Sat, 19 Apr 2025 12:23:32 +0000
+Message-ID: <395433.merged.1745065412@nixpkgs.nixlore.dev>
+In-Reply-To: <395433@nixpkgs.nixlore.dev>
+References: <395433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/395288#issuecomment-2816644874
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395433
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-now with updated flake on unstable, i found a workaround to this by launching prism itself in gamescope using 
-
-```
-gamescope -- prismlauncher
-```
-
-in terminal and launching an instance from there, however a handful of issues arise such as `--force-grab-cursor` not working at all and gamescope's keybinds also being nonfunctional
+Merged into master as 43d4853acd25302a539117f51b3d1b47664333b4.

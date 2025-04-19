@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.mypy-boto3-*: updates
-Date: Sat, 19 Apr 2025 11:02:42 +0000
-Message-ID: <400036.c2816659625@nixpkgs.nixlore.dev>
-In-Reply-To: <400036@nixpkgs.nixlore.dev>
-References: <400036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] exploitdb: 2025-04-18 -> 2025-04-19
+Date: Sat, 19 Apr 2025 11:03:04 +0000
+Message-ID: <400037.c2816659754@nixpkgs.nixlore.dev>
+In-Reply-To: <400037@nixpkgs.nixlore.dev>
+References: <400037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400036#issuecomment-2816659625
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400037#issuecomment-2816659754
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,32 +16,11 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 400036`
+Command: `nixpkgs-review pr 400037`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 22 packages built:
+  :white_check_mark: 1 package built:
 
-- aws-sam-cli
-- aws-sam-cli.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.mypy-boto3-sagemaker
-- python312Packages.mypy-boto3-sagemaker.dist
-- python312Packages.mypy-boto3-service-quotas
-- python312Packages.mypy-boto3-service-quotas.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
-- python313Packages.boto3-stubs
-- python313Packages.boto3-stubs.dist
-- python313Packages.botocore-stubs
-- python313Packages.botocore-stubs.dist
-- python313Packages.mypy-boto3-sagemaker
-- python313Packages.mypy-boto3-sagemaker.dist
-- python313Packages.mypy-boto3-service-quotas
-- python313Packages.mypy-boto3-service-quotas.dist
-- python313Packages.types-aiobotocore
-- python313Packages.types-aiobotocore.dist
+- exploitdb

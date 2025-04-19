@@ -1,27 +1,15 @@
-From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
-Date: Sat, 19 Apr 2025 03:30:39 +0000
-Message-ID: <399627.rc2051367914@nixpkgs.nixlore.dev>
-In-Reply-To: <399627.rc2051155855@nixpkgs.nixlore.dev>
-References: <399627@nixpkgs.nixlore.dev> <399627.rc2051155855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] taxi: 2.0.2 -> 2.0.2-unstable-2024-12-26
+Date: Sat, 19 Apr 2025 03:39:19 +0000
+Message-ID: <399582.merged.1745033959@nixpkgs.nixlore.dev>
+In-Reply-To: <399582@nixpkgs.nixlore.dev>
+References: <399582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#discussion_r2051367914
-X-GitHub-Login: Henry-Hiles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399582
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/livekit.nix b/nixos/modules/services/networking/livekit.nix
-> @@ -0,0 +1,135 @@
-> [...]
-> +    package = lib.mkPackageOption pkgs "livekit" { };
-> +
-> +    keyFile = lib.mkOption {
-> +      type = lib.types.path;
-> +      description = ''
-> +        LiveKit key file, with syntax `APIkey: secret`.
-> +        The key and secret are used by other clients or services to connect to your Livekit instance.
-> +      '';
-
-Done.
+Merged into master as 7a5ae347ca45bc9259b0292f4a5623ad710ea228.

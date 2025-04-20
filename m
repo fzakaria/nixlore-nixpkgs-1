@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fufexan" <fufexan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-lovelace-modules.universal-remote-card: 4.3.12 -> 4.4.0
-Date: Sun, 20 Apr 2025 13:30:39 +0000
-Message-ID: <400312.merged.1745155839@nixpkgs.nixlore.dev>
-In-Reply-To: <400312@nixpkgs.nixlore.dev>
-References: <400312@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_nixos/hyprland:_bump_of_nixpkgs_causes_`error:_=E2=80=98mkI?= =?utf-8?q?f=E2=80=99_called_with_a_non-Boolean_condition`?=
+Date: Sun, 20 Apr 2025 13:33:42 +0000
+Message-ID: <400287.c2817172387@nixpkgs.nixlore.dev>
+In-Reply-To: <400287@nixpkgs.nixlore.dev>
+References: <400287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400312
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400287#issuecomment-2817172387
+X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 170e85c55fbbd881208c935a3c64dadcb8d45f63.
+Not sure what's wrong. Do you have your config posted somewhere?
+
+Worst case scenario, if nothing else changed, you may have to bisect.

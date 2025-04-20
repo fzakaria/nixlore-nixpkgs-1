@@ -1,72 +1,78 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/24] CuboCore.libcsys: 4.5.0 -> 5.0.0
-Date: Sun, 20 Apr 2025 01:21:49 +0000
-Message-ID: <400220.patch.7ec155af1c02@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/24] CuboCore.corearchiver: 4.5.0 -> 5.0.0
+Date: Sun, 20 Apr 2025 01:21:50 +0000
+Message-ID: <400220.patch.fd4d979e7101@nixpkgs.nixlore.dev>
 In-Reply-To: <400220@nixpkgs.nixlore.dev>
 References: <400220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400220/commits/7ec155af1c02e23c65bbbfb52139bc1699174bba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400220/commits/fd4d979e7101d1c12fad9323e67e61ac6b041025
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/cubocore/libcsys/-/compare/v4.5.0...v5.0.0
+Diff: https://gitlab.com/cubocore/coreapps/corearchiver/-/compare/v4.5.0...v5.0.0
 ---
- .../cubocore-packages/libcsys/default.nix     | 28 ++++++++++---------
+ .../corearchiver/default.nix                  | 27 ++++++++++---------
  pkgs/top-level/cubocore-packages.nix          |  2 +-
- 2 files changed, 16 insertions(+), 14 deletions(-)
+ 2 files changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/misc/cubocore-packages/libcsys/default.nix b/pkgs/applications/misc/cubocore-packages/libcsys/default.nix
-index ba9162ed33c8..d48596c9c78f 100644
---- a/pkgs/applications/misc/cubocore-packages/libcsys/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/libcsys/default.nix
-@@ -1,22 +1,22 @@
+diff --git a/pkgs/applications/misc/cubocore-packages/corearchiver/default.nix b/pkgs/applications/misc/cubocore-packages/corearchiver/default.nix
+index d06bea646dc7..c78878dc72c7 100644
+--- a/pkgs/applications/misc/cubocore-packages/corearchiver/default.nix
++++ b/pkgs/applications/misc/cubocore-packages/corearchiver/default.nix
+@@ -1,8 +1,8 @@
  {
 -  mkDerivation,
    lib,
 +  stdenv,
    fetchFromGitLab,
-   udisks2,
 -  qtbase,
 +  qt6,
+   libarchive,
+   libarchive-qt,
    cmake,
-   ninja,
+@@ -11,36 +11,37 @@
+   libcsys,
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "libcsys";
+   pname = "corearchiver";
 -  version = "4.5.0";
 +  version = "5.0.0";
  
    src = fetchFromGitLab {
-     owner = "cubocore";
+     owner = "cubocore/coreapps";
 -    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-1MHyx01w+dCeAeumcSXRBStgAec2yu1rLwaZaCXRgTc=";
-+    repo = "libcsys";
+-    hash = "sha256-TKBr/CFY4ixQnJuaN+wJB88s6g4lvQz4rwq9YsccRYk=";
++    repo = "corearchiver";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-53vneIR2uy3VtbnOlEHl1anj3nXA3MU2KQt1PWm7KGI=";
++    hash = "sha256-+XaBe1fNpAQf3cqXV+A1cZ1tPck3bCpgEDmFeF536q4=";
    };
  
    nativeBuildInputs = [
-@@ -25,15 +25,17 @@ mkDerivation rec {
+     cmake
+     ninja
++    qt6.wrapQtAppsHook
    ];
  
    buildInputs = [
 -    qtbase
 +    qt6.qtbase
-     udisks2
+     libarchive-qt
+     libarchive
+     libcprime
+     libcsys
    ];
  
 -  meta = with lib; {
-+  dontWrapQtApps = true;
-+
 +  meta = {
-     description = "Library for managing drive and getting system resource information in real time";
-     homepage = "https://gitlab.com/cubocore/libcsys";
+     description = "Archiver from the C Suite to create and extract archives";
+     mainProgram = "corearchiver";
+     homepage = "https://gitlab.com/cubocore/coreapps/corearchiver";
 -    license = licenses.gpl3Plus;
 -    maintainers = with maintainers; [ dan4ik605743 ];
 -    platforms = platforms.linux;
@@ -77,15 +83,15 @@ index ba9162ed33c8..d48596c9c78f 100644
 -}
 +})
 diff --git a/pkgs/top-level/cubocore-packages.nix b/pkgs/top-level/cubocore-packages.nix
-index d237d7b91be0..7f345d79e5c7 100644
+index 7f345d79e5c7..79397e844dc8 100644
 --- a/pkgs/top-level/cubocore-packages.nix
 +++ b/pkgs/top-level/cubocore-packages.nix
-@@ -12,7 +12,7 @@ let
-       # Libs
-       libcprime = callPackage ../applications/misc/cubocore-packages/libcprime { };
+@@ -19,7 +19,7 @@ let
+         inherit libcprime libcsys;
+       };
  
--      libcsys = libsForQt5.callPackage ../applications/misc/cubocore-packages/libcsys { };
-+      libcsys = callPackage ../applications/misc/cubocore-packages/libcsys { };
+-      corearchiver = libsForQt5.callPackage ../applications/misc/cubocore-packages/corearchiver {
++      corearchiver = callPackage ../applications/misc/cubocore-packages/corearchiver {
+         inherit libcprime libcsys;
+       };
  
-       # Apps
-       coreaction = callPackage ../applications/misc/cubocore-packages/coreaction {

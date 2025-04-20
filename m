@@ -1,19 +1,18 @@
-From: "BonusPlay" <BonusPlay@users.noreply.github.com>
+From: "evysgarden" <evysgarden@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mautrix-slack: 0.2.0 -> 0.2.1
-Date: Sun, 20 Apr 2025 17:32:12 +0000
-Message-ID: <400089.r2780297766@nixpkgs.nixlore.dev>
-In-Reply-To: <400089@nixpkgs.nixlore.dev>
-References: <400089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] sdl3-image: add option to disable stb and modernize
+Date: Sun, 20 Apr 2025 17:47:41 +0000
+Message-ID: <400078.c2817271653@nixpkgs.nixlore.dev>
+In-Reply-To: <400078@nixpkgs.nixlore.dev>
+References: <400078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400089#pullrequestreview-2780297766
-X-GitHub-Login: BonusPlay
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400078#issuecomment-2817271653
+X-GitHub-Login: evysgarden
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks ok, but for some reason `nixpkgs-review` doesn't build the package for me.
-
-Reviewed-by: BonusPlay <BonusPlay@users.noreply.github.com>
+thx @marcin-serwin. am pretty busy rn. so this is gonna wait till tmrw or later this evening.
+I'll change this to draft and add the follwing changes:
++ add updatescript
++ remove usage of `with` (in maintainers)

@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apycula: 0.16 -> 0.17
-Date: Sat, 19 Apr 2025 23:05:52 +0000
-Message-ID: <394716.closed.1745103952@nixpkgs.nixlore.dev>
-In-Reply-To: <394716@nixpkgs.nixlore.dev>
-References: <394716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jamin: unbreak on GCC 14, modernize
+Date: Sun, 20 Apr 2025 00:28:03 +0000
+Message-ID: <394693.merged.1745108883@nixpkgs.nixlore.dev>
+In-Reply-To: <394693@nixpkgs.nixlore.dev>
+References: <394693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394716
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/394693
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 299132cf3cbd4011daa0b7f1a3bf9adbca03edb0.

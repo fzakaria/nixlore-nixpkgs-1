@@ -1,15 +1,26 @@
-From: "Ekleog" <Ekleog@users.noreply.github.com>
+From: "juliadin" <juliadin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-bolero: 0.13.1 -> 0.13.2
-Date: Sun, 20 Apr 2025 06:29:19 +0000
-Message-ID: <400002.merged.1745130559@nixpkgs.nixlore.dev>
-In-Reply-To: <400002@nixpkgs.nixlore.dev>
-References: <400002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x2gokdriveclient: init at 0.0.0.1-unstable-2025-09-10
+Date: Sun, 20 Apr 2025 06:38:28 +0000
+Message-ID: <400046.c2817025282@nixpkgs.nixlore.dev>
+In-Reply-To: <400046@nixpkgs.nixlore.dev>
+References: <400046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400002
-X-GitHub-Login: Ekleog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400046#issuecomment-2817025282
+X-GitHub-Login: juliadin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b60fc969f4ec7adee83bac5664c4025606e7023c.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400046`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- x2gokdriveclient

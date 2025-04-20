@@ -1,19 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pixelflasher: 7.11.3.0 -> 7.11.4.0
-Date: Sun, 20 Apr 2025 01:28:57 +0000
-Message-ID: <400015.c2816936936@nixpkgs.nixlore.dev>
-In-Reply-To: <400015@nixpkgs.nixlore.dev>
-References: <400015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: add loongarch64 cpu support
+Date: Sun, 20 Apr 2025 01:30:56 +0000
+Message-ID: <399995.merged.1745112656@nixpkgs.nixlore.dev>
+In-Reply-To: <399995@nixpkgs.nixlore.dev>
+References: <399995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400015#issuecomment-2816936936
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399995
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-GitHub API error (#371492):
-@cything merge failed:
-```
-405 Method Not Allowed: {"message":"Base branch was modified. Review and try the merge again.","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"405"}
-```
+Merged into master as f3d3ffe8e160ab13dc02e6a3ab9f4620b08eca9e.

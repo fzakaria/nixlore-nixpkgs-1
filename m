@@ -1,39 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] pretix: drop geoip2 override
-Date: Sun, 20 Apr 2025 21:25:28 +0000
-Message-ID: <400392.patch.7e5ce7491779@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python313Packages.proton-vpn-network-manager: mark broken
+Date: Sun, 20 Apr 2025 21:25:29 +0000
+Message-ID: <400392.patch.84faa614a525@nixpkgs.nixlore.dev>
 In-Reply-To: <400392@nixpkgs.nixlore.dev>
 References: <400392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400392/commits/7e5ce7491779a041107131080090aafc11d0db9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400392/commits/84faa614a5256a84e3dd4e445053ff76f4c0a5d4
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/pretix/package.nix | 10 ----------
- 1 file changed, 10 deletions(-)
+ .../python-modules/proton-vpn-network-manager/default.nix        | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index e107b60f95be..d417a13e161e 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -25,16 +25,6 @@ let
-         };
-       });
+diff --git a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+index 937c54b5c103..da9b102da053 100644
+--- a/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
++++ b/pkgs/development/python-modules/proton-vpn-network-manager/default.nix
+@@ -77,6 +77,7 @@ buildPythonPackage rec {
+   '';
  
--      geoip2 = super.geoip2.overridePythonAttrs rec {
--        version = "5.0.1";
--
--        src = fetchPypi {
--          pname = "geoip2";
--          inherit version;
--          hash = "sha256-kK+LbTaH877yUfJwitAXsw1ifRFEwAQOq8TJAXqAfYY=";
--        };
--      };
--
-       stripe = super.stripe.overridePythonAttrs rec {
-         version = "7.9.0";
- 
+   meta = {
++    broken = true; # ModuleNotFoundError: No module named 'proton.vpn.local_agent'
+     description = "Provides the necessary functionality for other ProtonVPN components to interact with NetworkManager";
+     homepage = "https://github.com/ProtonVPN/python-proton-vpn-network-manager";
+     license = lib.licenses.gpl3Only;

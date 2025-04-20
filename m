@@ -1,24 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.benqprojector: init at 0.1.3
-Date: Sun, 20 Apr 2025 14:50:10 +0000
-Message-ID: <400094.rc2051740609@nixpkgs.nixlore.dev>
-In-Reply-To: <400094.patch.44dd157b6fdd@nixpkgs.nixlore.dev>
-References: <400094@nixpkgs.nixlore.dev> <400094.patch.44dd157b6fdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencamlib: init at 2023.01.11, and use in freecad
+Date: Sun, 20 Apr 2025 14:56:13 +0000
+Message-ID: <400063.rc2051741884@nixpkgs.nixlore.dev>
+In-Reply-To: <400063.patch.b3c14f245671@nixpkgs.nixlore.dev>
+References: <400063@nixpkgs.nixlore.dev> <400063.patch.b3c14f245671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094#discussion_r2051740609
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400063#discussion_r2051741884
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
-> @@ -111,7 +111,9 @@ let
->      hasAttrByPath (splitString "." component) cfg.config
->      || useComponentPlatform component
->      || useExplicitComponent component
-> -    || builtins.elem component (cfg.extraComponents ++ cfg.defaultIntegrations);
-> +    || builtins.elem component (
-> +      cfg.extraComponents ++ cfg.defaultIntegrations ++ map (getAttr "domain") cfg.customComponents
+> diff --git a/pkgs/development/python-modules/opencamlib/default.nix b/pkgs/development/python-modules/opencamlib/default.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +    tag = version;
+> +    hash = "sha256-pUj71PdWo902dqF9O6SLnpvFooFU2OfLBv8hAVsH/iA=";
+> +  };
+> +
+> +  build-system = [
+> +    scikit-build-core
+> +    cmake
+> +    ninja
 
-inherit getAttr from lib in L23.
+`cmake` and `ninja` should be in `nativeBuildInputs`.

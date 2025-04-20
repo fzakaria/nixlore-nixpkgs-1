@@ -1,12 +1,12 @@
 From: "Samuel Rounce" <me@samuelrounce.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/15] linux_testing: 6.15-rc1 -> 6.15-rc2
-Date: Sun, 20 Apr 2025 09:39:01 +0000
-Message-ID: <400305.patch.ac1cd7254ff7@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/15] linux_6_14: 6.14.2 -> 6.14.3
+Date: Sun, 20 Apr 2025 09:39:02 +0000
+Message-ID: <400305.patch.481aa50c00c5@nixpkgs.nixlore.dev>
 In-Reply-To: <400305@nixpkgs.nixlore.dev>
 References: <400305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400305/commits/ac1cd7254ff78539959cc56863ab3eba7ee254db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400305/commits/481aa50c00c53db05bc5732ec90573ed43ac8360
 X-GitHub-Login: srounce
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 5aee6d9bad4f..ace98bf6c9fe 100644
+index ace98bf6c9fe..21053551fb8a 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.15-rc1",
--        "hash": "sha256:0kp35q86jihknj5y6f1zspfkhqx0c0npkk3is8p0gf2r3y302cp9"
-+        "version": "6.15-rc2",
-+        "hash": "sha256:0ldqjmafisf8dx5xhak9y7glwlrk07hppfpi27w2nb5845bqdwfz"
+@@ -32,7 +32,7 @@
+         "hash": "sha256:08gcms4gvh8i30wj9vk27rb7d4yrndprxk1m72dhr1f7lywz2azn"
      },
-     "6.1": {
-         "version": "6.1.134",
+     "6.14": {
+-        "version": "6.14.2",
+-        "hash": "sha256:06rfg9bnn48his9km0nf38i3fp4ylws7v9apjc9r0cgaajiq5in5"
++        "version": "6.14.3",
++        "hash": "sha256:0ak5av0ykf8m65dmbihlcx9ahb1p8rgx6bm04acz0s15qcic7ili"
+     }
+ }

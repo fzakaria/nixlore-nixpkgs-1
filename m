@@ -1,26 +1,22 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] your_spotify: 1.12.0 -> 1.13.0
-Date: Sun, 20 Apr 2025 02:09:23 +0000
-Message-ID: <400008.c2816947260@nixpkgs.nixlore.dev>
-In-Reply-To: <400008@nixpkgs.nixlore.dev>
-References: <400008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ouch: 0.5.1 -> 0.6.1
+Date: Sun, 20 Apr 2025 02:09:37 +0000
+Message-ID: <399938.rc2051616759@nixpkgs.nixlore.dev>
+In-Reply-To: <399938.patch.5187ecc76d79@nixpkgs.nixlore.dev>
+References: <399938@nixpkgs.nixlore.dev> <399938.patch.5187ecc76d79@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400008#issuecomment-2816947260
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399938#discussion_r2051616759
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
+> @@ -58,6 +63,7 @@ rustPlatform.buildRustPackage rec {
+>      maintainers = with maintainers; [
+>        figsoda
+>        psibi
+> +      krovuxdev
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400008`
-
----
-### `aarch64-darwin`
-
-  :x: 1 package failed to build:
-
-- your_spotify
+You should add yourself as a maintainer in a separate commit (same pull request is fine) as per https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions.

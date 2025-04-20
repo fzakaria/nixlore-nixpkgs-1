@@ -1,104 +1,56 @@
-From: "Grimmauld" <Grimmauld@grimmauld.de>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] telepathy-gabble: drop
-Date: Sun, 20 Apr 2025 10:36:09 +0000
-Message-ID: <400308.patch.468c8e580c60@nixpkgs.nixlore.dev>
-In-Reply-To: <400308@nixpkgs.nixlore.dev>
-References: <400308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libofa: fix patch application
+Date: Sun, 20 Apr 2025 10:39:28 +0000
+Message-ID: <400309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400308/commits/468c8e580c605d6e0c6e55fe50d3826e114eb29b
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400309
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Part of #398783
-Part of #371265
----
- pkgs/by-name/te/telepathy-gabble/package.nix | 64 --------------------
- pkgs/top-level/aliases.nix                   |  1 +
- 2 files changed, 1 insertion(+), 64 deletions(-)
- delete mode 100644 pkgs/by-name/te/telepathy-gabble/package.nix
+Without the change patches fail to apply as `$patches` contain compressed tarball:
 
-diff --git a/pkgs/by-name/te/telepathy-gabble/package.nix b/pkgs/by-name/te/telepathy-gabble/package.nix
-deleted file mode 100644
-index 560d83c604bb..000000000000
---- a/pkgs/by-name/te/telepathy-gabble/package.nix
-+++ /dev/null
-@@ -1,64 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  pkg-config,
--  libxslt,
--  telepathy-glib,
--  python3,
--  libxml2,
--  dbus-glib,
--  dbus,
--  sqlite,
--  libsoup_2_4,
--  libnice,
--  gnutls,
--  fetchpatch,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "telepathy-gabble";
--  version = "0.18.4";
--
--  src = fetchurl {
--    url = "https://telepathy.freedesktop.org/releases/telepathy-gabble/telepathy-gabble-${version}.tar.gz";
--    sha256 = "174nlkqm055vrhv11gy73m20jbsggcb0ddi51c7s9m3j5ibr2p0i";
--  };
--
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/archlinux/svntogit-packages/raw/edcf78c831894000f2fbfd3e5818e363911c746a/trunk/telepathy-gabble-0.18.4-python3.patch";
--      hash = "sha256-bvcZW6gbCNogqwPDaXHTbohe7c2GAYjXeHGyBEDVsB4=";
--    })
--  ];
--
--  nativeBuildInputs = [
--    pkg-config
--    libxslt
--    python3
--  ];
--  buildInputs = [
--    libxml2
--    dbus-glib
--    sqlite
--    libsoup_2_4
--    libnice
--    telepathy-glib
--    gnutls
--  ];
--
--  nativeCheckInputs = [ dbus ];
--
--  configureFlags = [ "--with-ca-certificates=/etc/ssl/certs/ca-certificates.crt" ];
--
--  enableParallelBuilding = true;
--  doCheck = true;
--
--  meta = with lib; {
--    description = "Jabber/XMPP connection manager for the Telepathy framework";
--    mainProgram = "telepathy-gabble-xmpp-console";
--    homepage = "https://telepathy.freedesktop.org/components/telepathy-gabble/";
--    license = licenses.lgpl21Plus;
--    platforms = lib.platforms.unix;
--  };
--}
-diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
-index aa0766c69c8d..87b13b54012c 100644
---- a/pkgs/top-level/aliases.nix
-+++ b/pkgs/top-level/aliases.nix
-@@ -1705,6 +1705,7 @@ mapAliases {
-   teamspeak_client = teamspeak3; # Added 2024-11-07
-   teamspeak5_client = teamspeak6-client; # Added 2025-01-29
-   teck-programmer = throw "teck-programmer was removed because it was broken and unmaintained"; # added 2024-08-23
-+  telepathy-gabble = throw "'telepathy-gabble' has been removed as it was unmaintained, unused, broken and used outdated libraries"; # Added 2025-04-20
-   telepathy-logger = throw "'telepathy-logger' has been removed as it was unmaintained, unused and broken"; # Added 2025-04-20
-   teleport_13 = throw "teleport 13 has been removed as it is EOL. Please upgrade to Teleport 14 or later"; # Added 2024-05-26
-   teleport_14 = throw "teleport 14 has been removed as it is EOL. Please upgrade to Teleport 15 or later"; # Added 2024-10-18
+    applying patch /nix/store/yrl3bq4ag3787yq32zawxnd6nsyk4a8r-libofa_0.9.3-5.debian.tar.gz
+    (Stripping trailing CRs from patch; use --binary to disable.)
+    patching file lib/signal_op.cpp
+    (Stripping trailing CRs from patch; use --binary to disable.)
+    patching file examples/example.cpp
+    (Stripping trailing CRs from patch; use --binary to disable.)
+
+With `patch-2.8` it will become an error.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400309
+base-commit: 935c7fa85093e20417b7874cd0ce53e8f9fda9a8

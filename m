@@ -1,30 +1,31 @@
-From: "qubitnano" <qubitnano@users.noreply.github.com>
+From: "h-banii" <h-banii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mupen64plus: Patch src to remove unused mupen64plus-core headers, erroneously requiring libX11
-Date: Sun, 20 Apr 2025 18:39:15 +0000
-Message-ID: <400155.r2780308295@nixpkgs.nixlore.dev>
-In-Reply-To: <400155@nixpkgs.nixlore.dev>
-References: <400155@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] youtube-music: fix MPRIS's DesktopEntry property
+Date: Sun, 20 Apr 2025 18:40:20 +0000
+Message-ID: <400277.c2817289030@nixpkgs.nixlore.dev>
+In-Reply-To: <400277@nixpkgs.nixlore.dev>
+References: <400277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400155#pullrequestreview-2780308295
-X-GitHub-Login: qubitnano
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400277#issuecomment-2817289030
+X-GitHub-Login: h-banii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> If by any chance that discussion lead to a fix, our custom patch can be removed?
 
-## `nixpkgs-review` result
+Yes, if there's a naming agreement upstream, the patch can be removed.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+> If that's true, then I would update the comment in the nix file mentioning the upstream issue.
 
-Command: `nixpkgs-review pr 400155`
+Ops, sorry I was sleeping, it already got merged.
 
----
-### `x86_64-linux`
+But if upstream decide to change it, they'll **have** to update MPRIS's DesktopEntry as well, so the patch will fail to be applied and the package won't build.
 
-  :white_check_mark: 1 package built:
+So, in a way, that also serves as a reminder to remove the patch.
 
-- mupen64plus
+<hr>
 
-Reviewed-by: qubitnano <qubitnano@users.noreply.github.com>
+> And the desktop file name needs to match the window class resource 😅🤣
+
+Yes... it's an absolute mess.

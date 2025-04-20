@@ -1,13 +1,13 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] makeBinaryWrapper: --add-flags arguments now properly escaped
-Date: Sun, 20 Apr 2025 02:21:05 +0000
-Message-ID: <397604.rc2051617956@nixpkgs.nixlore.dev>
+Date: Sun, 20 Apr 2025 02:29:29 +0000
+Message-ID: <397604.rc2051619043@nixpkgs.nixlore.dev>
 In-Reply-To: <397604.rc2051472569@nixpkgs.nixlore.dev>
 References: <397604@nixpkgs.nixlore.dev> <397604.rc2051472569@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397604#discussion_r2051617956
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397604#discussion_r2051619043
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -22,4 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    eval "before=($1)"
 > +    eval "after=($2)"
 
-You shouldn't need to ‘come up with’ anything. I gave you code that works.
+The eval is necessary because otherwise you cant keep them separated after the %q, you run into all the same issues again, but the printf %q makes it so that they pass unchanged through the eval.
+
+Unfortunately now, it doesnt quite treat newlines correctly. So, back to the drawing board for now.

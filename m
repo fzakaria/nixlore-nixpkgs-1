@@ -1,24 +1,25 @@
-From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skeditor: 2.8.5 -> 2.8.6
-Date: Sun, 20 Apr 2025 09:53:15 +0000
-Message-ID: <398757.c2817092643@nixpkgs.nixlore.dev>
-In-Reply-To: <398757@nixpkgs.nixlore.dev>
-References: <398757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option
+Date: Sun, 20 Apr 2025 10:44:05 +0000
+Message-ID: <398717.c2817109989@nixpkgs.nixlore.dev>
+In-Reply-To: <398717@nixpkgs.nixlore.dev>
+References: <398717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398757#issuecomment-2817092643
-X-GitHub-Login: nixpkgs-ci
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398717#issuecomment-2817109989
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
+What do you mean by that? `cfg.silent` is in the check already.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.11
-git worktree add -d .worktree/backport-398757-to-release-24.11 origin/release-24.11
-cd .worktree/backport-398757-to-release-24.11
-git switch --create backport-398757-to-release-24.11
-git cherry-pick -x f75e9b00b9cc3158b3565823c9b9138ea693a9e6
+```nix
+    programs = {
+      direnv.settings = lib.mkIf cfg.silent {
+        global = {
+          log_format = lib.mkDefault "-";
+          log_filter = lib.mkDefault "^$";
+        };
+      };
 ```

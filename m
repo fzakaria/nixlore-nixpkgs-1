@@ -1,15 +1,27 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3-image: add option to disable stb and modernize
-Date: Sun, 20 Apr 2025 12:43:25 +0000
-Message-ID: <400078.c2817153820@nixpkgs.nixlore.dev>
-In-Reply-To: <400078@nixpkgs.nixlore.dev>
-References: <400078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalker: fix build by patching cargo lock
+Date: Sun, 20 Apr 2025 12:58:17 +0000
+Message-ID: <400068.rc2051719070@nixpkgs.nixlore.dev>
+In-Reply-To: <400068.rc2051471754@nixpkgs.nixlore.dev>
+References: <400068@nixpkgs.nixlore.dev> <400068.rc2051471754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400078#issuecomment-2817153820
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400068#discussion_r2051719070
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I disagree with the "more security" take here: `libpng` and `libjpeg` are notorious for having security issues themselves. `sdl3` and its "plugins" are surprisingly well-maintained upstream, and i'd *guess* any potential discovered vuln will be fixed quite quickly. I'd approve an option to do just that, but i'd agree with marcin it should not be the default.
+> diff --git a/pkgs/by-name/ka/kalker/package.nix b/pkgs/by-name/ka/kalker/package.nix
+> @@ -19,7 +19,17 @@ rustPlatform.buildRustPackage rec {
+> [...]
+> +    # Fixes build issue by just running cargo update
+> +    # Can be removed when this is merged and a new release is published
+> +    (fetchpatch {
+> +      name = "bump_cargo_deps";
+> +      url = "https://github.com/PaddiM8/kalker/pull/167.patch";
+> +      sha256 = "sha256-XT8jXTMIMOFw8OieoQM7IkUqw3SDi1c9eE1cD15BI9I=";
+> +    })
+> +  ];
+
+Yes, sorry

@@ -1,145 +1,45 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python313Packages.sentry-sdk: 1.45.1 -> 2.25.0
-Date: Sun, 20 Apr 2025 23:59:02 +0000
-Message-ID: <400392.c2817396072@nixpkgs.nixlore.dev>
-In-Reply-To: <400392@nixpkgs.nixlore.dev>
-References: <400392@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.mlxtend: drop unused argument
+Date: Sun, 20 Apr 2025 23:59:07 +0000
+Message-ID: <400423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400392#issuecomment-2817396072
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400423
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+## Things done
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400392`
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :fast_forward: 8 packages marked as broken and skipped:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- cura
-- netbox_3_7
-- protonvpn-gui
-- protonvpn-gui.dist
-- python312Packages.proton-vpn-network-manager
-- python312Packages.proton-vpn-network-manager.dist
-- python313Packages.proton-vpn-network-manager
-- python313Packages.proton-vpn-network-manager.dist
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-  :white_check_mark: 109 packages built:
-
-- alerta-server
-- alerta-server.dist
-- canaille
-- canaille.dist
-- glitchtip
-- gns3-gui
-- gns3-gui.dist
-- gns3-server
-- gns3-server.dist
-- home-assistant-component-tests.sentry
-- kdePackages.drkonqi
-- kdePackages.drkonqi.debug
-- kdePackages.drkonqi.dev
-- kdePackages.drkonqi.devtools
-- ledfx
-- ledfx.dist
-- litellm
-- litellm.dist
-- matrix-synapse
-- matrix-synapse-plugins.matrix-synapse-ldap3
-- matrix-synapse-plugins.matrix-synapse-ldap3.dist
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
-- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
-- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
-- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
-- matrix-synapse-plugins.synapse-http-antispam
-- matrix-synapse-plugins.synapse-http-antispam.dist
-- matrix-synapse-unwrapped
-- matrix-synapse-unwrapped.dist
-- moodle-dl
-- moodle-dl.dist
-- mozphab
-- mozphab.dist
-- netbox (netbox_4_2)
-- netbox_4_1
-- notus-scanner (python312Packages.notus-scanner)
-- notus-scanner.dist (python312Packages.notus-scanner.dist)
-- octoprint
-- octoprint.dist
-- ospd-openvas
-- ospd-openvas.dist
-- peering-manager
-- python312Packages.django-rq
-- python312Packages.django-rq.dist
-- python312Packages.netbox-attachments
-- python312Packages.netbox-attachments.dist
-- python312Packages.netbox-bgp
-- python312Packages.netbox-bgp.dist
-- python312Packages.netbox-contract
-- python312Packages.netbox-contract.dist
-- python312Packages.netbox-documents
-- python312Packages.netbox-documents.dist
-- python312Packages.netbox-floorplan-plugin
-- python312Packages.netbox-floorplan-plugin.dist
-- python312Packages.netbox-interface-synchronization
-- python312Packages.netbox-interface-synchronization.dist
-- python312Packages.netbox-napalm-plugin
-- python312Packages.netbox-napalm-plugin.dist
-- python312Packages.netbox-plugin-prometheus-sd
-- python312Packages.netbox-plugin-prometheus-sd.dist
-- python312Packages.netbox-qrcode
-- python312Packages.netbox-qrcode.dist
-- python312Packages.netbox-reorder-rack
-- python312Packages.netbox-reorder-rack.dist
-- python312Packages.netbox-routing
-- python312Packages.netbox-routing.dist
-- python312Packages.netbox-topology-views
-- python312Packages.netbox-topology-views.dist
-- python312Packages.proton-vpn-api-core
-- python312Packages.proton-vpn-api-core.dist
-- python312Packages.rq
-- python312Packages.rq.dist
-- python312Packages.sentry-sdk
-- python312Packages.sentry-sdk.dist
-- python312Packages.wagtail-localize
-- python312Packages.wagtail-localize.dist
-- python313Packages.django-rq
-- python313Packages.django-rq.dist
-- python313Packages.netbox-bgp
-- python313Packages.netbox-bgp.dist
-- python313Packages.netbox-documents
-- python313Packages.netbox-documents.dist
-- python313Packages.netbox-interface-synchronization
-- python313Packages.netbox-interface-synchronization.dist
-- python313Packages.netbox-plugin-prometheus-sd
-- python313Packages.netbox-plugin-prometheus-sd.dist
-- python313Packages.netbox-qrcode
-- python313Packages.netbox-qrcode.dist
-- python313Packages.netbox-reorder-rack
-- python313Packages.netbox-reorder-rack.dist
-- python313Packages.netbox-routing
-- python313Packages.netbox-routing.dist
-- python313Packages.notus-scanner
-- python313Packages.notus-scanner.dist
-- python313Packages.proton-vpn-api-core
-- python313Packages.proton-vpn-api-core.dist
-- python313Packages.rq
-- python313Packages.rq.dist
-- python313Packages.sentry-sdk
-- python313Packages.sentry-sdk.dist
-- python313Packages.wagtail-localize
-- python313Packages.wagtail-localize.dist
-- recon-ng
-- recon-ng.dist
-- skytemple
-- skytemple.dist
-- tribler
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400423
+base-commit: ae4bc47f1f3d6b625b541daf6f2ac9dd9e47e986

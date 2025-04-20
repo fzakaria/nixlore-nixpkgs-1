@@ -1,15 +1,16 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nezia1" <nezia1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openrefine: 3.9.2 -> 3.9.3
-Date: Sun, 20 Apr 2025 19:17:25 +0000
-Message-ID: <400252.merged.1745176645@nixpkgs.nixlore.dev>
-In-Reply-To: <400252@nixpkgs.nixlore.dev>
-References: <400252@nixpkgs.nixlore.dev>
+Subject: nixos/documentation: add an option to enable the nixpkgs manual locally
+Date: Sun, 20 Apr 2025 19:19:21 +0000
+Message-ID: <400374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400252
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400374
+X-GitHub-Login: nezia1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a79236b74f10f162b91f95cbb5bfab1ec6f3a00.
+As this is already the case for the NixOS manual, which creates a desktop entry and allows accessing the manual locally, I suggest doing the same for the nixpkgs manual. It could go under `documentation.nixpkgs.enable` or similar. It would also create a `nixpkgs-manual` command, achieving the same behavior as `nixos-manual`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/400374

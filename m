@@ -1,40 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "booxter" <booxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rc-9front: 0-unstable-2025-01-19 -> 0-unstable-2025-04-12
-Date: Sun, 20 Apr 2025 03:51:22 +0000
-Message-ID: <400247.patch.1a934f304c4f@nixpkgs.nixlore.dev>
-In-Reply-To: <400247@nixpkgs.nixlore.dev>
-References: <400247@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fpc: add apple-sdk SDKROOT to default library paths
+Date: Sun, 20 Apr 2025 03:52:17 +0000
+Message-ID: <400248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400247/commits/1a934f304c4fc05c32173fa78751c72c0788f84e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400248
+X-GitHub-Login: booxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rc-9front/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This fixes darwin build for xidel, among other things.
 
-diff --git a/pkgs/by-name/rc/rc-9front/package.nix b/pkgs/by-name/rc/rc-9front/package.nix
-index a88159cf72a6..df50742c1d5b 100644
---- a/pkgs/by-name/rc/rc-9front/package.nix
-+++ b/pkgs/by-name/rc/rc-9front/package.nix
-@@ -14,14 +14,14 @@
- 
- stdenv.mkDerivation {
-   pname = "rc-9front";
--  version = "0-unstable-2025-01-19";
-+  version = "0-unstable-2025-04-12";
- 
-   src = fetchFrom9Front {
-     domain = "shithub.us";
-     owner = "cinap_lenrek";
-     repo = "rc";
--    rev = "a827beee910cb143f916cf3657c45c29d904800c";
--    hash = "sha256-FPHKGuJn1xs6yex64knplr6hteFy2xVsUOAgMxQbGXs=";
-+    rev = "ab2af6895d0e66aa9e5a94f77c2ba132c08f28d8";
-+    hash = "sha256-hpBZsZ+I2dS79bS6lkXOgx+KPri7vQftTLwuPEnomhc=";
-   };
- 
-   strictDeps = true;
+Note: there are some impurities in the package where xcode and other
+paths may be injected into build environment. These are left out of
+scope for this patch, to be dealt by other interested parties.
+
+Signed-off-by: Ihar Hrachyshka <ihar.hrachyshka@gmail.com>
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400248
+base-commit: 9bb2f0704c403b6b2fbc30a07b5cc7ad7ed29622

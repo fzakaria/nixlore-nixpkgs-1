@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libyang: propagate pcre2 dependency
-Date: Sun, 20 Apr 2025 01:49:47 +0000
-Message-ID: <399217.c2816942378@nixpkgs.nixlore.dev>
-In-Reply-To: <399217@nixpkgs.nixlore.dev>
-References: <399217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pychess: use writableTmpDirAsHomeHook
+Date: Sun, 20 Apr 2025 02:17:36 +0000
+Message-ID: <399555.c2816952210@nixpkgs.nixlore.dev>
+In-Reply-To: <399555@nixpkgs.nixlore.dev>
+References: <399555@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399217#issuecomment-2816942378
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399555#issuecomment-2816952210
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The headers are needed at build time but not at runtime, please split libyang into multiple outputs. The propagatedBuildInputs will automatically go into `dev`
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399555`

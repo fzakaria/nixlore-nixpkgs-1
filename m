@@ -1,15 +1,17 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.weasyprint: 65.0 -> 65.1
-Date: Sun, 20 Apr 2025 09:28:27 +0000
-Message-ID: <400292.merged.1745141307@nixpkgs.nixlore.dev>
-In-Reply-To: <400292@nixpkgs.nixlore.dev>
-References: <400292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] haskell.packages.ghc9122.cabal2nix-unstable: fix build
+Date: Sun, 20 Apr 2025 09:31:26 +0000
+Message-ID: <400177.c2817084827@nixpkgs.nixlore.dev>
+In-Reply-To: <400177@nixpkgs.nixlore.dev>
+References: <400177@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400292
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400177#issuecomment-2817084827
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ebcd36a55ca4502b6f71380a14a5a507704eb0b.
+> I personally don't really think it's worth / urgent working around these test suite problem?! I'd rather wait for 9.12.3 or look into it in the next cycle.
+
+Yeah, no objection. I just wanted to get cabal2nix to build, but as long as it's failing we don't need to merge these fixes either.

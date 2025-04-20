@@ -1,31 +1,43 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] libtpms: disable strictflexarrays3 hardening flag
-Date: Sun, 20 Apr 2025 22:25:16 +0000
-Message-ID: <400408.patch.185f5f70bc3c@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] libgcrypt: disable strictflexarrays3 hardening flag
+Date: Sun, 20 Apr 2025 22:25:17 +0000
+Message-ID: <400408.patch.6e7b7ac6ecd0@nixpkgs.nixlore.dev>
 In-Reply-To: <400408@nixpkgs.nixlore.dev>
 References: <400408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408/commits/185f5f70bc3c3e2cd98befd03139983cc3e6ae99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408/commits/6e7b7ac6ecd04f38d42969ea8aa4be32a44422e9
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libtpms/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/li/libgcrypt/package.nix | 14 ++++++++++----
+ 1 file changed, 10 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/li/libtpms/package.nix b/pkgs/by-name/li/libtpms/package.nix
-index 4deb7b7e261e..744277555714 100644
---- a/pkgs/by-name/li/libtpms/package.nix
-+++ b/pkgs/by-name/li/libtpms/package.nix
-@@ -19,6 +19,8 @@ stdenv.mkDerivation rec {
-     sha256 = "sha256-YKs/XYJ8UItOtSinl28/G9XFVzobFd4ZDKtClQDLXFk=";
-   };
+diff --git a/pkgs/by-name/li/libgcrypt/package.nix b/pkgs/by-name/li/libgcrypt/package.nix
+index 4ac7d48213e2..040fba50592b 100644
+--- a/pkgs/by-name/li/libgcrypt/package.nix
++++ b/pkgs/by-name/li/libgcrypt/package.nix
+@@ -32,10 +32,16 @@ stdenv.mkDerivation rec {
+     "out"
+   ];
  
-+  hardeningDisable = [ "strictflexarrays3" ];
-+
-   nativeBuildInputs = [
-     autoreconfHook
-     pkg-config
+-  # The CPU Jitter random number generator must not be compiled with
+-  # optimizations and the optimize -O0 pragma only works for gcc.
+-  # The build enables -O2 by default for everything else.
+-  hardeningDisable = lib.optional stdenv.cc.isClang "fortify";
++  hardeningDisable =
++    [
++      "strictflexarrays3"
++    ]
++    ++ lib.optionals stdenv.cc.isClang [
++      # The CPU Jitter random number generator must not be compiled with
++      # optimizations and the optimize -O0 pragma only works for gcc.
++      # The build enables -O2 by default for everything else.
++      "fortify"
++    ];
+ 
+   depsBuildBuild = [ buildPackages.stdenv.cc ];
+ 

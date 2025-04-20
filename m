@@ -1,15 +1,16 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] drawterm: migrate to by-name; add darwin platform
-Date: Sun, 20 Apr 2025 01:59:40 +0000
-Message-ID: <397996.merged.1745114380@nixpkgs.nixlore.dev>
-In-Reply-To: <397996@nixpkgs.nixlore.dev>
-References: <397996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qmmp: 2.1.8 -> 2.2.5, move to by-name
+Date: Sun, 20 Apr 2025 07:42:42 +0000
+Message-ID: <397854.c2817045515@nixpkgs.nixlore.dev>
+In-Reply-To: <397854@nixpkgs.nixlore.dev>
+References: <397854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397996
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397854#issuecomment-2817045515
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1583907755dac8d68b98b37e2f38b2e855ace9d1.
+* About the `qmmp: 2.1.8 -> 2.2.4 ` commit, can you please separate the non-bump changes into its own git commit?
+* We can probably avoid rebuilding soxr by using similar tricks as found in `git grep -- "-D.*getDev .*include"`.

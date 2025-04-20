@@ -1,111 +1,245 @@
 From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.fenics-ffcx: init at 0.9.0
-Date: Sun, 20 Apr 2025 17:02:12 +0000
-Message-ID: <400358.patch.f40f30666a6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.fenics-dolfinx: init at 0.9.0.post1
+Date: Sun, 20 Apr 2025 17:02:13 +0000
+Message-ID: <400358.patch.0d62158ef8af@nixpkgs.nixlore.dev>
 In-Reply-To: <400358@nixpkgs.nixlore.dev>
 References: <400358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400358/commits/f40f30666a6b33c616ad9a4a78d4e49713bb8de5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400358/commits/0d62158ef8afddc245cdecfba753a4b266ae9d9c
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/fenics-ffcx/default.nix    | 72 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/fenics-ffcx/default.nix
+ .../python-modules/fenics-dolfinx/default.nix | 206 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 208 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fenics-dolfinx/default.nix
 
-diff --git a/pkgs/development/python-modules/fenics-ffcx/default.nix b/pkgs/development/python-modules/fenics-ffcx/default.nix
+diff --git a/pkgs/development/python-modules/fenics-dolfinx/default.nix b/pkgs/development/python-modules/fenics-dolfinx/default.nix
 new file mode 100644
-index 000000000000..e731b94fc00b
+index 000000000000..d7cc45619013
 --- /dev/null
-+++ b/pkgs/development/python-modules/fenics-ffcx/default.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/development/python-modules/fenics-dolfinx/default.nix
+@@ -0,0 +1,206 @@
 +{
 +  lib,
 +  stdenv,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
++  buildPythonPackage,
++
++  # build-system
++  scikit-build-core,
++  nanobind,
++
++  # nativeBuildInputs
++  cmake,
++  ninja,
++  pkg-config,
++
++  # buildInputs
++  spdlog,
++  pugixml,
++  boost,
++
++  # dependency
 +  numpy,
 +  cffi,
-+  fenics-ufl,
++  setuptools,
++  mpi4py,
++  petsc4py,
++  slepc4py,
++  adios2,
++  kahip,
++  fenics-ffcx,
 +  fenics-basix,
-+  sympy,
-+  numba,
-+  pytestCheckHook,
-+}:
++  fenics-ufl,
 +
++  # nativeCheckInputs
++  scipy,
++  matplotlib,
++  pytest-xdist,
++  pytestCheckHook,
++  writableTmpDirAsHomeHook,
++  mpiCheckPhaseHook,
++  withParmetis ? false,
++
++  # passthru.tests
++  fenics-dolfinx,
++  mpich,
++}:
++assert petsc4py.mpiSupport;
++let
++  fenicsPackages = petsc4py.petscPackages.overrideScope (
++    final: prev: {
++      mpi4py = mpi4py.override { inherit (final) mpi; };
++      slepc = final.callPackage slepc4py.override { };
++      adios2 = final.callPackage adios2.override { hdf5-mpi = final.hdf5; };
++      kahip = final.callPackage kahip.override { };
++    }
++  );
++  dolfinx = stdenv.mkDerivation (finalAttrs: {
++    version = "0.9.0.post1";
++    pname = "dolfinx";
++
++    src = fetchFromGitHub {
++      owner = "fenics";
++      repo = "dolfinx";
++      tag = "v${finalAttrs.version}";
++      hash = "sha256-4IIx7vUZeDwOGVdyC2PBvfhVjrmGZeVQKAwgDYScbY0=";
++    };
++
++    preConfigure = "cd cpp";
++
++    nativeBuildInputs = [
++      cmake
++      pkg-config
++    ];
++
++    buildInputs = [
++      spdlog
++      pugixml
++      boost
++      fenics-basix
++      fenics-ffcx
++      petsc4py
++      fenicsPackages.mpi
++      fenicsPackages.scotch
++      fenicsPackages.hdf5
++      fenicsPackages.slepc
++      fenicsPackages.kahip
++      fenicsPackages.adios2
++    ] ++ lib.optional withParmetis fenicsPackages.parmetis;
++
++    cmakeFlags = [
++      (lib.cmakeBool "DOLFINX_ENABLE_ADIOS2" true)
++      (lib.cmakeBool "DOLFINX_ENABLE_PETSC" true)
++      (lib.cmakeBool "DOLFIN_ENABLE_PARMETIS" withParmetis)
++      (lib.cmakeBool "DOLFINX_ENABLE_SCOTCH" true)
++      (lib.cmakeBool "DOLFINX_ENABLE_SLEPC" true)
++      (lib.cmakeBool "DOLFINX_ENABLE_KAHIP" true)
++      (lib.cmakeFeature "CMAKE_INSTALL_BINDIR" "bin")
++      (lib.cmakeFeature "CMAKE_INSTALL_LIBDIR" "lib")
++      (lib.cmakeFeature "CMAKE_INSTALL_INCLUDEDIR" "include")
++    ];
++
++    meta = {
++      homepage = "https://fenicsproject.org";
++      downloadPage = "https://github.com/fenics/dolfinx";
++      description = "Computational environment of FEniCSx and implements the FEniCS Problem Solving Environment in C++ and Python";
++      changelog = "https://github.com/fenics/dolfinx/releases/tag/${finalAttrs.src.tag}";
++      license = with lib.licenses; [
++        bsd2
++        lgpl3Plus
++      ];
++      platforms = lib.platforms.unix;
++      maintainers = with lib.maintainers; [ qbisi ];
++    };
++  });
++in
 +buildPythonPackage rec {
-+  pname = "fenics-ffcx";
-+  version = "0.9.0";
++  inherit (dolfinx)
++    version
++    src
++    meta
++    ;
++  pname = "fenics-dolfinx";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "fenics";
-+    repo = "ffcx";
-+    tag = "v${version}";
-+    hash = "sha256-eAV//RLbrxyhqgbZ2DiR7qML7xfgPn0/Seh+2no0x8w=";
-+  };
-+
 +  pythonRelaxDeps = [
++    "cffi"
 +    "fenics-ufl"
 +  ];
 +
++  preConfigure = "cd python";
++
++  dontUseCmakeConfigure = true;
++
 +  build-system = [
-+    setuptools
++    scikit-build-core
++    nanobind
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++    fenicsPackages.mpi
++  ];
++
++  buildInputs = [
++    dolfinx
++    spdlog
++    pugixml
++    boost
++    fenicsPackages.hdf5
 +  ];
 +
 +  dependencies = [
 +    numpy
 +    cffi
 +    setuptools
-+    fenics-ufl
 +    fenics-basix
++    fenics-ffcx
++    fenics-ufl
++    petsc4py
++    fenicsPackages.mpi4py
++    fenicsPackages.slepc
++    fenicsPackages.adios2
++    fenicsPackages.kahip
 +  ];
 +
-+  pythonImportsCheck = [
-+    "ffcx"
++  doCheck = true;
++
++  nativeCheckInputs = [
++    scipy
++    matplotlib
++    pytest-xdist
++    pytestCheckHook
++    writableTmpDirAsHomeHook
++    mpiCheckPhaseHook
 +  ];
 +
 +  preCheck = ''
-+    export PATH=$out/bin:$PATH
++    rm -rf dolfinx
 +  '';
 +
-+  nativeCheckInputs = [
-+    sympy
-+    numba
-+    pytestCheckHook
++  pythonImportsCheck = [
++    "dolfinx"
 +  ];
 +
-+  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.hostPlatform.isDarwin "-Wno-error=unused-command-line-argument";
++  disabledTests = [
++    # require legacy cffi
++    "test_cffi_expression"
++    "test_hexahedron_mesh"
++  ];
 +
-+  meta = {
-+    homepage = "https://fenicsproject.org";
-+    downloadPage = "https://github.com/fenics/ffcx";
-+    description = "FEniCSx Form Compiler";
-+    changelog = "https://github.com/fenics/ffcx/releases/tag/${src.tag}";
-+    mainProgram = "ffcx";
-+    license = with lib.licenses; [
-+      unlicense
-+      lgpl3Plus
-+    ];
-+    maintainers = with lib.maintainers; [ qbisi ];
++  passthru = {
++    tests =
++      {
++        complex = fenics-dolfinx.override {
++          petsc4py = petsc4py.override { scalarType = "complex"; };
++        };
++      }
++      // lib.optionalAttrs stdenv.hostPlatform.isLinux {
++        mpich = fenics-dolfinx.override {
++          petsc4py = petsc4py.override { mpi = mpich; };
++        };
++      };
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1c6b53fd74df..0e298b80750c 100644
+index 0e298b80750c..5ff3d573135f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -4857,6 +4857,8 @@ self: super: with self; {
  
    fenics-basix = callPackage ../development/python-modules/fenics-basix { };
  
-+  fenics-ffcx = callPackage ../development/python-modules/fenics-ffcx { };
++  fenics-dolfinx = callPackage ../development/python-modules/fenics-dolfinx { };
 +
-   fenics-ufl = callPackage ../development/python-modules/fenics-ufl { };
+   fenics-ffcx = callPackage ../development/python-modules/fenics-ffcx { };
  
-   ffcv = callPackage ../development/python-modules/ffcv { };
+   fenics-ufl = callPackage ../development/python-modules/fenics-ufl { };

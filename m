@@ -1,15 +1,27 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gefyra: init at 2.3.1
-Date: Sun, 20 Apr 2025 02:03:30 +0000
-Message-ID: <400103.r2780127036@nixpkgs.nixlore.dev>
-In-Reply-To: <400103@nixpkgs.nixlore.dev>
-References: <400103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] chasemapper: init at 1.5.3
+Date: Sun, 20 Apr 2025 02:06:08 +0000
+Message-ID: <400088.rc2051616385@nixpkgs.nixlore.dev>
+In-Reply-To: <400088.rc2051585992@nixpkgs.nixlore.dev>
+References: <400088@nixpkgs.nixlore.dev> <400088.rc2051585992@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400103#pullrequestreview-2780127036
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400088#discussion_r2051616385
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ch/chasemapper/package.nix b/pkgs/by-name/ch/chasemapper/package.nix
+> @@ -0,0 +1,56 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace horusmapper.py \
+> +      --replace-fail '#!/usr/bin/env python2.7' '#!${customPython}/bin/python3'
+> +  '';
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp horusmapper.py $out/bin/chasemapper.py
+
+I believe I addressed all feedback other than this

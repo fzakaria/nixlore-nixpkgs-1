@@ -1,84 +1,17 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fpc: add apple-sdk SDKROOT to default library paths
-Date: Sun, 20 Apr 2025 14:02:17 +0000
-Message-ID: <400248.c2817183188@nixpkgs.nixlore.dev>
-In-Reply-To: <400248@nixpkgs.nixlore.dev>
-References: <400248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.tfe: 0.64.0 -> 0.65.1
+Date: Sun, 20 Apr 2025 14:02:49 +0000
+Message-ID: <400111.r2780253521@nixpkgs.nixlore.dev>
+In-Reply-To: <400111@nixpkgs.nixlore.dev>
+References: <400111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400248#issuecomment-2817183188
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400111#pullrequestreview-2780253521
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`deskew` failed on aarch64-darwin before, with the same missing `-lc` issue that this PR addresses. With the PR, it still fails, now with:
+Approved.
 
-```
-Linking Bin/deskew
-ld: warning: option '-no_dead_strip_inits_and_terms' is obsolete, use '-dead_strip' instead
--macosx_version_min has been renamed to -macos_version_min
-ld: warning: -multiply_defined is obsolete
-Undefined symbols for architecture arm64:
-  "_TIFFClientOpen", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFClose", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFDefaultStripSize", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFGetField", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFGetFieldDefaulted", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      ...
-  "_TIFFGetVersion", referenced from:
-      _LIBTIFFDYNLIB_$$_ISVERSION4$$BOOLEAN in LibTiffDynLib.o
-  "_TIFFNumberOfDirectories", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFReadRGBAImageOriented", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFReadScanline", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFScanlineSize", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFSetDirectory", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFSetErrorHandler", referenced from:
-      _LIBTIFFDYNLIB_$$_SETINTERNALMESSAGEHANDLERS$TIFFERRORHANDLER$TIFFERRORHANDLER in LibTiffDynLib.o
-  "_TIFFSetField", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-      ...
-  "_TIFFSetFileno", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_LOADDATA$POINTER$TDYNIMAGEDATAARRAY$BOOLEAN$$BOOLEAN in ImagingTiffLib.o
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFSetWarningHandler", referenced from:
-      _LIBTIFFDYNLIB_$$_SETINTERNALMESSAGEHANDLERS$TIFFERRORHANDLER$TIFFERRORHANDLER in LibTiffDynLib.o
-  "_TIFFWriteDirectory", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-  "_TIFFWriteScanline", referenced from:
-      _IMAGINGTIFFLIB$_$TTIFFLIBFILEFORMAT_$__$$_SAVEDATA$POINTER$TDYNIMAGEDATAARRAY$LONGINT$$BOOLEAN in ImagingTiffLib.o
-ld: symbol(s) not found for architecture arm64
-```
-
-But at least it made some progress. As for x86_64-darwin, `fpc` is broken already, so all dependencies failed too. No regression here either.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

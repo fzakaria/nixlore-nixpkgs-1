@@ -1,45 +1,141 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] slint-lsp: modernize
-Date: Sun, 20 Apr 2025 05:30:41 +0000
-Message-ID: <400263@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] slint-lsp: modernize
+Date: Sun, 20 Apr 2025 05:30:42 +0000
+Message-ID: <400263.patch.0b8c148bd2d7@nixpkgs.nixlore.dev>
+In-Reply-To: <400263@nixpkgs.nixlore.dev>
+References: <400263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400263
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400263/commits/0b8c148bd2d7e2460f296bd16e301854dd3a7b6a
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sl/slint-lsp/package.nix | 64 +++++++++++----------------
+ pkgs/top-level/all-packages.nix       | 11 -----
+ 2 files changed, 25 insertions(+), 50 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400263
-base-commit: b362e0e3eaa24fd0616ca8973550157eb421c2e1
+diff --git a/pkgs/by-name/sl/slint-lsp/package.nix b/pkgs/by-name/sl/slint-lsp/package.nix
+index 001996294a8d..e9796901dbf4 100644
+--- a/pkgs/by-name/sl/slint-lsp/package.nix
++++ b/pkgs/by-name/sl/slint-lsp/package.nix
+@@ -10,17 +10,20 @@
+   xorg,
+   libxkbcommon,
+   wayland,
+-  # Darwin Frameworks
+-  AppKit,
+-  CoreGraphics,
+-  CoreServices,
+-  CoreText,
+-  Foundation,
+-  libiconv,
+-  OpenGL,
++  versionCheckHook,
++  nix-update-script,
+ }:
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "slint-lsp";
++  version = "1.10.0";
++
++  src = fetchCrate {
++    inherit (finalAttrs) pname version;
++    hash = "sha256-5LDEjJx+PC6pOem06DKFkPcjpIkF20gbxi/PAVZT1ns=";
++  };
++
++  cargoHash = "sha256-1/4dOlhByJDpduExu9ZOjb7JYFKehnLiLCboWUnmfp8=";
+ 
+-let
+   rpathLibs =
+     [
+       fontconfig
+@@ -34,52 +37,35 @@ let
+       libxkbcommon
+       wayland
+     ];
+-in
+-rustPlatform.buildRustPackage rec {
+-  pname = "slint-lsp";
+-  version = "1.10.0";
+-
+-  src = fetchCrate {
+-    inherit pname version;
+-    hash = "sha256-5LDEjJx+PC6pOem06DKFkPcjpIkF20gbxi/PAVZT1ns=";
+-  };
+-
+-  useFetchCargoVendor = true;
+-  cargoHash = "sha256-1/4dOlhByJDpduExu9ZOjb7JYFKehnLiLCboWUnmfp8=";
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+     fontconfig
+   ];
+-  buildInputs =
+-    rpathLibs
+-    ++ [ xorg.libxcb.dev ]
+-    ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-      AppKit
+-      CoreGraphics
+-      CoreServices
+-      CoreText
+-      Foundation
+-      libiconv
+-      OpenGL
+-    ];
++  buildInputs = finalAttrs.rpathLibs ++ [ xorg.libxcb.dev ];
+ 
+   # Tests requires `i_slint_backend_testing` which is only a dev dependency
+   doCheck = false;
+ 
+   postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    patchelf --set-rpath ${lib.makeLibraryPath rpathLibs} $out/bin/slint-lsp
++    patchelf --set-rpath ${lib.makeLibraryPath finalAttrs.rpathLibs} $out/bin/slint-lsp
+   '';
+ 
+   dontPatchELF = true;
+ 
+-  meta = with lib; {
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
+     description = "Language Server Protocol (LSP) for Slint UI language";
+     mainProgram = "slint-lsp";
+     homepage = "https://slint-ui.com/";
+-    changelog = "https://github.com/slint-ui/slint/blob/v${version}/CHANGELOG.md";
+-    license = with licenses; [ gpl3Plus ];
+-    maintainers = with maintainers; [ xgroleau ];
++    downloadPage = "https://github.com/slint-ui/slint/";
++    changelog = "https://github.com/slint-ui/slint/blob/v${finalAttrs.version}/CHANGELOG.md";
++    license = with lib.licenses; [ gpl3Plus ];
++    maintainers = with lib.maintainers; [ xgroleau ];
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index e695a90ed900..2a92cc5a5e46 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8712,17 +8712,6 @@ with pkgs;
+   # pandoc takes long to build and documentation isn't needed for just running the cli
+   shellcheck-minimal = haskell.lib.compose.justStaticExecutables shellcheck.unwrapped;
+ 
+-  slint-lsp = callPackage ../by-name/sl/slint-lsp/package.nix {
+-    inherit (darwin.apple_sdk_11_0.frameworks)
+-      AppKit
+-      CoreGraphics
+-      CoreServices
+-      CoreText
+-      Foundation
+-      OpenGL
+-      ;
+-  };
+-
+   sloc = nodePackages.sloc;
+ 
+   slurm = callPackage ../by-name/sl/slurm/package.nix {

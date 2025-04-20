@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python313Packages.aiomisc: 17.6.3 -> 17.7.3
-Date: Sat, 19 Apr 2025 22:42:37 +0000
-Message-ID: <387213.closed.1745102557@nixpkgs.nixlore.dev>
-In-Reply-To: <387213@nixpkgs.nixlore.dev>
-References: <387213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib/types: check paths in pathWith with hasStorePathPrefix
+Date: Sun, 20 Apr 2025 12:11:29 +0000
+Message-ID: <387304.c2817141974@nixpkgs.nixlore.dev>
+In-Reply-To: <387304@nixpkgs.nixlore.dev>
+References: <387304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387213
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387304#issuecomment-2817141974
+X-GitHub-Login: pillowtrucker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+@robeth @infinisil @hsjobeki unless there are issues with the style, could someone please OK this? I've built several generations of a full desktop system with this and it seems fine.

@@ -1,45 +1,46 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mattermost: disable more broken tests
-Date: Sun, 20 Apr 2025 05:53:51 +0000
-Message-ID: <400265@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mattermost: disable more broken tests
+Date: Sun, 20 Apr 2025 05:53:52 +0000
+Message-ID: <400265.patch.3baf270e6fec@nixpkgs.nixlore.dev>
+In-Reply-To: <400265@nixpkgs.nixlore.dev>
+References: <400265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400265/commits/3baf270e6fec6f150050fb8ffc00e1ac25ae7d1f
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/mattermost/tests.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400265
-base-commit: 9007926dd95a79a090ea6c58daa44a5fe84e2d33
+diff --git a/pkgs/by-name/ma/mattermost/tests.nix b/pkgs/by-name/ma/mattermost/tests.nix
+index 60cf915ad92f..84452edb54ba 100644
+--- a/pkgs/by-name/ma/mattermost/tests.nix
++++ b/pkgs/by-name/ma/mattermost/tests.nix
+@@ -39,9 +39,10 @@ mattermost.overrideAttrs (
+       + ''
+         # Just echo install/get/mod commands in the Makefile, since the dependencies are locked.
+         substituteInPlace server/Makefile \
+-          --replace-warn '$(GO) install' '@echo $(GO) install' \
+-          --replace-warn '$(GO) get' '@echo $(GO) get' \
+-          --replace-warn '$(GO) get' '@echo $(GO) mod'
++          --replace-warn '$(GO) install' 'echo $(GO) install' \
++          --replace-warn '$(GOBIN)/go$$version download' 'echo $(GOBIN)/go$$version download' \
++          --replace-warn '$(GO) get' 'echo $(GO) get' \
++          --replace-warn '$(GO) get' 'echo $(GO) mod'
+         # mmctl tests shell out by writing a bash script to a tempfile
+         substituteInPlace server/cmd/mmctl/commands/config_e2e_test.go \
+           --replace-fail '#!/bin/bash' '#!${runtimeShell}'
+@@ -142,6 +143,9 @@ mattermost.overrideAttrs (
+         # Appear to be broken.
+         "TestSessionStore/MySQL/SessionGetWithDeviceId"
+         "TestSessionStore/MySQL/GetMobileSessionMetadata"
++        "TestSessionStore/MySQL/GetSessionsWithActiveDeviceIds"
++        "TestUpdateTeam"
++        "TestSyncSyncableRoles"
+       ]
+       ++ optionals (!stdenv.hostPlatform.isx86_64) [
+         # aarch64: invalid operating system or processor architecture

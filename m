@@ -1,27 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.flask-limiter: fix building with latest rich
-Date: Sun, 20 Apr 2025 13:57:02 +0000
-Message-ID: <400080.rc2051730712@nixpkgs.nixlore.dev>
-In-Reply-To: <400080.patch.2e87eb6c8fff@nixpkgs.nixlore.dev>
-References: <400080@nixpkgs.nixlore.dev> <400080.patch.2e87eb6c8fff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyoverkiz: 1.16.5 -> 1.17.0
+Date: Sun, 20 Apr 2025 13:58:41 +0000
+Message-ID: <400065.r2780252596@nixpkgs.nixlore.dev>
+In-Reply-To: <400065@nixpkgs.nixlore.dev>
+References: <400065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400080#discussion_r2051730712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400065#pullrequestreview-2780252596
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/flask-limiter/default.nix b/pkgs/development/python-modules/flask-limiter/default.nix
-> @@ -33,6 +34,14 @@ buildPythonPackage rec {
-> [...]
-> +  patches = [
-> +    # permit use of rich < 15 -- remove when updating past 3.12
-> +    (fetchpatch {
-> +      url = "https://github.com/alisaifee/flask-limiter/commit/008a5c89f249e18e5375f16d79efc3ac518e9bcc.patch";
-> +      hash = "sha256-dvTPVnuPs7xCRfUBBA1bgeWGuevFUZ+Kgl9MBHdgfKU=";
-> +    })
-> +  ];
-> +
+Approved.
 
-Try `pythonRelaxDeps = [ "rich" ];`
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

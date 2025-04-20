@@ -1,69 +1,63 @@
 From: "Marcin Serwin" <marcin@serwin.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] SDL2_image: add option to build without STB backend
-Date: Sun, 20 Apr 2025 14:03:40 +0000
-Message-ID: <400338.patch.3e2fd0eb8a03@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] pygame{,-ce}: use latest version of SDL2_image
+Date: Sun, 20 Apr 2025 14:03:41 +0000
+Message-ID: <400338.patch.1435e1ed87da@nixpkgs.nixlore.dev>
 In-Reply-To: <400338@nixpkgs.nixlore.dev>
 References: <400338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400338/commits/3e2fd0eb8a0342d1b3587d0dc7a40ae6662a8a1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400338/commits/1435e1ed87dafaac0a9fc832d03caf272a47eb7a
 X-GitHub-Login: marcin-serwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sd/SDL2_image/package.nix | 26 ++++++++++++++++----------
- 1 file changed, 16 insertions(+), 10 deletions(-)
+ pkgs/development/python-modules/pygame-ce/default.nix | 2 +-
+ pkgs/development/python-modules/pygame/default.nix    | 2 +-
+ pkgs/top-level/python-packages.nix                    | 3 +--
+ 3 files changed, 3 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sd/SDL2_image/package.nix b/pkgs/by-name/sd/SDL2_image/package.nix
-index 2672f76d3f8b..ba907e6a93d5 100644
---- a/pkgs/by-name/sd/SDL2_image/package.nix
-+++ b/pkgs/by-name/sd/SDL2_image/package.nix
-@@ -14,6 +14,7 @@
-   stdenv,
-   zlib,
-   # Boolean flags
-+  enableSTB ? true,
-   ## Darwin headless will hang when trying to run the SDL test program
-   enableSdltest ? (!stdenv.hostPlatform.isDarwin),
- }:
-@@ -36,16 +37,20 @@ stdenv.mkDerivation (finalAttrs: {
-     pkg-config
+diff --git a/pkgs/development/python-modules/pygame-ce/default.nix b/pkgs/development/python-modules/pygame-ce/default.nix
+index fb3b91d55d42..3f0c7e30b98c 100644
+--- a/pkgs/development/python-modules/pygame-ce/default.nix
++++ b/pkgs/development/python-modules/pygame-ce/default.nix
+@@ -100,7 +100,7 @@ buildPythonPackage rec {
+     libpng
+     portmidi
+     SDL2_classic
+-    SDL2_image
++    (SDL2_image.override { enableSTB = false; })
+     SDL2_mixer
+     SDL2_ttf
+   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ AppKit ];
+diff --git a/pkgs/development/python-modules/pygame/default.nix b/pkgs/development/python-modules/pygame/default.nix
+index f549bffc1d3b..bb595909e5c9 100644
+--- a/pkgs/development/python-modules/pygame/default.nix
++++ b/pkgs/development/python-modules/pygame/default.nix
+@@ -87,7 +87,7 @@ buildPythonPackage rec {
+     libX11
+     portmidi
+     SDL2_classic
+-    SDL2_image
++    (SDL2_image.override { enableSTB = false; })
+     SDL2_mixer
+     SDL2_ttf
    ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 6ab1d23a3b94..04431477502c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12263,11 +12263,10 @@ self: super: with self; {
  
--  buildInputs = [
--    SDL2
--    giflib
--    libXpm
--    libjpeg
--    libpng
--    libtiff
--    libwebp
--    zlib
--  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Foundation ];
-+  buildInputs =
-+    [
-+      SDL2
-+      giflib
-+      libXpm
-+      libtiff
-+      libwebp
-+      zlib
-+    ]
-+    ++ lib.optionals (!enableSTB) [
-+      libjpeg
-+      libpng
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Foundation ];
+   pygal = callPackage ../development/python-modules/pygal { };
  
-   configureFlags =
-     [
-@@ -54,6 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
-       (lib.enableFeature false "png-shared")
-       (lib.enableFeature false "tif-shared")
-       (lib.enableFeature false "webp-shared")
-+      (lib.enableFeature enableSTB "stb-image")
-       (lib.enableFeature enableSdltest "sdltest")
-     ]
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-  pygame = callPackage ../development/python-modules/pygame { SDL2_image = pkgs.SDL2_image_2_0; };
++  pygame = callPackage ../development/python-modules/pygame { };
+ 
+   pygame-ce = callPackage ../development/python-modules/pygame-ce {
+     inherit (pkgs.darwin.apple_sdk.frameworks) AppKit;
+-    SDL2_image = pkgs.SDL2_image_2_0;
+     SDL2_mixer = pkgs.SDL2_mixer_2_0;
+   };
+ 

@@ -1,15 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] apptainer, singularity: deprecate workarounds for vendorHash overriding
-Date: Mon, 31 Mar 2025 13:16:46 +0000
-Message-ID: <352756.merged.1743427006@nixpkgs.nixlore.dev>
-In-Reply-To: <352756@nixpkgs.nixlore.dev>
-References: <352756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yopass-ng: init at 0.0.22
+Date: Sun, 20 Apr 2025 16:50:54 +0000
+Message-ID: <352574.closed.1745167854@nixpkgs.nixlore.dev>
+In-Reply-To: <352574@nixpkgs.nixlore.dev>
+References: <352574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352756
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/352574
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70b4b9383f2c5018b4e796524cbbd7a049b170bb.
+Closed without merging.

@@ -1,38 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lief: 0.16.4 -> 0.16.5
-Date: Sun, 20 Apr 2025 01:54:27 +0000
-Message-ID: <400225.patch.e890c4a4ca0a@nixpkgs.nixlore.dev>
-In-Reply-To: <400225@nixpkgs.nixlore.dev>
-References: <400225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enzyme: 0.0.173 -> 0.0.174
+Date: Sun, 20 Apr 2025 01:57:52 +0000
+Message-ID: <400219.c2816944253@nixpkgs.nixlore.dev>
+In-Reply-To: <400219@nixpkgs.nixlore.dev>
+References: <400219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400225/commits/e890c4a4ca0a11a43ee4d4eeaf811c8efff41e1f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400219#issuecomment-2816944253
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lief/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/development/libraries/lief/default.nix b/pkgs/development/libraries/lief/default.nix
-index da7ea8898fc7..05db3605c36d 100644
---- a/pkgs/development/libraries/lief/default.nix
-+++ b/pkgs/development/libraries/lief/default.nix
-@@ -17,13 +17,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lief";
--  version = "0.16.4";
-+  version = "0.16.5";
- 
-   src = fetchFromGitHub {
-     owner = "lief-project";
-     repo = "LIEF";
-     tag = finalAttrs.version;
--    hash = "sha256-3rLnT/zs7YrAYNc8I2EJevl98LHGcXFf7bVlJJfxqRc=";
-+    hash = "sha256-X1hkEOgU7AaQDeVlrFM4VDqweElADdColRffbV8/BfM=";
-   };
- 
-   outputs = [
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400219`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- enzyme

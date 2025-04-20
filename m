@@ -1,40 +1,145 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.cmp-async-path: 0-unstable-2024-10-21 -> 0-unstable-2025-04-13
-Date: Sun, 20 Apr 2025 23:58:43 +0000
-Message-ID: <400422.patch.67d9e12dacd9@nixpkgs.nixlore.dev>
-In-Reply-To: <400422@nixpkgs.nixlore.dev>
-References: <400422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python313Packages.sentry-sdk: 1.45.1 -> 2.25.0
+Date: Sun, 20 Apr 2025 23:59:02 +0000
+Message-ID: <400392.c2817396072@nixpkgs.nixlore.dev>
+In-Reply-To: <400392@nixpkgs.nixlore.dev>
+References: <400392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400422/commits/67d9e12dacd91806b8603af19d252c40c6951fed
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400392#issuecomment-2817396072
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../vim/plugins/non-generated/cmp-async-path/default.nix    | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix b/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
-index 2f5c42d5af2b..89a6d7e91767 100644
---- a/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
-+++ b/pkgs/applications/editors/vim/plugins/non-generated/cmp-async-path/default.nix
-@@ -7,14 +7,14 @@
- }:
- vimUtils.buildVimPlugin {
-   pname = "cmp-async-path";
--  version = "0-unstable-2024-10-21";
-+  version = "0-unstable-2025-04-13";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "FelipeLema";
-     repo = "cmp-async-path";
--    rev = "d6d1ffa2075039632a2d71e8fa139818e15ac757";
--    hash = "sha256-MZFpNPtSDMZNkfoz+3ZcDxLb8PvDtm9nb1dE0CbYIPQ=";
-+    rev = "0ed1492f59e730c366d261a5ad822fa37e44c325";
-+    hash = "sha256-J1Iw7yNfvWq7Jul25Eyx4qk9lSiLpZt4TRvTYi1DXtk=";
-   };
- 
-   checkInputs = [ vimPlugins.nvim-cmp ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400392`
+
+---
+### `x86_64-linux`
+
+  :fast_forward: 8 packages marked as broken and skipped:
+
+- cura
+- netbox_3_7
+- protonvpn-gui
+- protonvpn-gui.dist
+- python312Packages.proton-vpn-network-manager
+- python312Packages.proton-vpn-network-manager.dist
+- python313Packages.proton-vpn-network-manager
+- python313Packages.proton-vpn-network-manager.dist
+
+  :white_check_mark: 109 packages built:
+
+- alerta-server
+- alerta-server.dist
+- canaille
+- canaille.dist
+- glitchtip
+- gns3-gui
+- gns3-gui.dist
+- gns3-server
+- gns3-server.dist
+- home-assistant-component-tests.sentry
+- kdePackages.drkonqi
+- kdePackages.drkonqi.debug
+- kdePackages.drkonqi.dev
+- kdePackages.drkonqi.devtools
+- ledfx
+- ledfx.dist
+- litellm
+- litellm.dist
+- matrix-synapse
+- matrix-synapse-plugins.matrix-synapse-ldap3
+- matrix-synapse-plugins.matrix-synapse-ldap3.dist
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam
+- matrix-synapse-plugins.matrix-synapse-mjolnir-antispam.dist
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider
+- matrix-synapse-plugins.matrix-synapse-s3-storage-provider.dist
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth
+- matrix-synapse-plugins.matrix-synapse-shared-secret-auth.dist
+- matrix-synapse-plugins.synapse-http-antispam
+- matrix-synapse-plugins.synapse-http-antispam.dist
+- matrix-synapse-unwrapped
+- matrix-synapse-unwrapped.dist
+- moodle-dl
+- moodle-dl.dist
+- mozphab
+- mozphab.dist
+- netbox (netbox_4_2)
+- netbox_4_1
+- notus-scanner (python312Packages.notus-scanner)
+- notus-scanner.dist (python312Packages.notus-scanner.dist)
+- octoprint
+- octoprint.dist
+- ospd-openvas
+- ospd-openvas.dist
+- peering-manager
+- python312Packages.django-rq
+- python312Packages.django-rq.dist
+- python312Packages.netbox-attachments
+- python312Packages.netbox-attachments.dist
+- python312Packages.netbox-bgp
+- python312Packages.netbox-bgp.dist
+- python312Packages.netbox-contract
+- python312Packages.netbox-contract.dist
+- python312Packages.netbox-documents
+- python312Packages.netbox-documents.dist
+- python312Packages.netbox-floorplan-plugin
+- python312Packages.netbox-floorplan-plugin.dist
+- python312Packages.netbox-interface-synchronization
+- python312Packages.netbox-interface-synchronization.dist
+- python312Packages.netbox-napalm-plugin
+- python312Packages.netbox-napalm-plugin.dist
+- python312Packages.netbox-plugin-prometheus-sd
+- python312Packages.netbox-plugin-prometheus-sd.dist
+- python312Packages.netbox-qrcode
+- python312Packages.netbox-qrcode.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-routing
+- python312Packages.netbox-routing.dist
+- python312Packages.netbox-topology-views
+- python312Packages.netbox-topology-views.dist
+- python312Packages.proton-vpn-api-core
+- python312Packages.proton-vpn-api-core.dist
+- python312Packages.rq
+- python312Packages.rq.dist
+- python312Packages.sentry-sdk
+- python312Packages.sentry-sdk.dist
+- python312Packages.wagtail-localize
+- python312Packages.wagtail-localize.dist
+- python313Packages.django-rq
+- python313Packages.django-rq.dist
+- python313Packages.netbox-bgp
+- python313Packages.netbox-bgp.dist
+- python313Packages.netbox-documents
+- python313Packages.netbox-documents.dist
+- python313Packages.netbox-interface-synchronization
+- python313Packages.netbox-interface-synchronization.dist
+- python313Packages.netbox-plugin-prometheus-sd
+- python313Packages.netbox-plugin-prometheus-sd.dist
+- python313Packages.netbox-qrcode
+- python313Packages.netbox-qrcode.dist
+- python313Packages.netbox-reorder-rack
+- python313Packages.netbox-reorder-rack.dist
+- python313Packages.netbox-routing
+- python313Packages.netbox-routing.dist
+- python313Packages.notus-scanner
+- python313Packages.notus-scanner.dist
+- python313Packages.proton-vpn-api-core
+- python313Packages.proton-vpn-api-core.dist
+- python313Packages.rq
+- python313Packages.rq.dist
+- python313Packages.sentry-sdk
+- python313Packages.sentry-sdk.dist
+- python313Packages.wagtail-localize
+- python313Packages.wagtail-localize.dist
+- recon-ng
+- recon-ng.dist
+- skytemple
+- skytemple.dist
+- tribler

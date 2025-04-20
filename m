@@ -1,15 +1,20 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] telepathy-{logger, gabble}: drop
-Date: Sun, 20 Apr 2025 12:33:10 +0000
-Message-ID: <400308.merged.1745152390@nixpkgs.nixlore.dev>
-In-Reply-To: <400308@nixpkgs.nixlore.dev>
-References: <400308@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.11] mautrix-signal: 0.8.1 -> 0.8.2
+Date: Sun, 20 Apr 2025 12:33:35 +0000
+Message-ID: <400325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400308
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400325
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bed93fa102b3a5c1dab905722c2cd1226ba9e48.
+Bot-based backport to `release-24.11`, triggered by a label in #400087.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400325
+base-commit: 8b772536af270a10df3926933c693df2f38c8d7d

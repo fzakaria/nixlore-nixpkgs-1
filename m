@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "paepckehh" <paepckehh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.rq: fix failing tests
-Date: Sun, 20 Apr 2025 15:20:16 +0000
-Message-ID: <399071.merged.1745162416@nixpkgs.nixlore.dev>
-In-Reply-To: <399071@nixpkgs.nixlore.dev>
-References: <399071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-resolved: add RFC6762 (MuilticastDNS) support
+Date: Sun, 20 Apr 2025 16:04:07 +0000
+Message-ID: <399101.c2817235070@nixpkgs.nixlore.dev>
+In-Reply-To: <399101@nixpkgs.nixlore.dev>
+References: <399101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399071
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399101#issuecomment-2817235070
+X-GitHub-Login: paepckehh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 83727f2c7866a6a71990ff3ba931c0f0b12a47b5.
+Ok, when its so easy - perfect, im happy to cancel here and prep a new PR asap.

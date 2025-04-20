@@ -1,15 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-resolved: add RFC6762 (MuilticastDNS) support
-Date: Sun, 20 Apr 2025 01:29:45 +0000
-Message-ID: <399101.r2780123786@nixpkgs.nixlore.dev>
-In-Reply-To: <399101@nixpkgs.nixlore.dev>
-References: <399101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] python312Packages.jax[lib]: 0.5.3 -> 0.6.0
+Date: Sun, 20 Apr 2025 01:42:27 +0000
+Message-ID: <399406.rc2051614037@nixpkgs.nixlore.dev>
+In-Reply-To: <399406.patch.8873b3f1d711@nixpkgs.nixlore.dev>
+References: <399406@nixpkgs.nixlore.dev> <399406.patch.8873b3f1d711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399101#pullrequestreview-2780123786
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399406#discussion_r2051614037
+X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IMO hand picking options like this that we bless with dedicated nixos options when `extraConfig` is right there is confusing and misleading. I do not think it's good that we have done that for other `resolved.conf` settings already, and I think it's especially bad that we've done that to an absurd degree with our `networkd` configs. I would much rather see the `resolved.conf` settings done in [an RFC 42 style freeform option](https://github.com/NixOS/rfcs/blob/master/rfcs/0042-config-option.md) like we usually do nowadays. Especially since that doesn't require us to duplicate systemd documentation and doesn't require us to be exhaustive about the option type even though acceptable values may change in the future.
+> diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
+> @@ -36,14 +36,35 @@ buildPythonPackage rec {
+> [...]
+> +      url = "https://github.com/google-deepmind/rlax/commit/461b4cf9b4239d6b1b83aad6e5946f68d8402b93.patch";
+> +      hash = "sha256-uPMpm4IcoBWJwnyuIRjQEfo0F9HIW/lrwecxGW/Yw38=";
+> +    })
+>    ];
+> +  # postPatch = ''
+> +  #   substituteInPlace rlax/_src/tree_util.py \
+> +  #     --replace-fail "jax.tree_flatten(" "jax.tree.flatten("
+> +  # '';
+
+looks like this can be removed?

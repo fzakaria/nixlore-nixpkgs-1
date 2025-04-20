@@ -1,26 +1,17 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sing-box: 1.11.7 -> 1.11.8
-Date: Sun, 20 Apr 2025 06:53:23 +0000
-Message-ID: <400025.c2817029612@nixpkgs.nixlore.dev>
-In-Reply-To: <400025@nixpkgs.nixlore.dev>
-References: <400025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just-lsp: init at 0.2.0
+Date: Sun, 20 Apr 2025 06:57:50 +0000
+Message-ID: <400009.c2817030862@nixpkgs.nixlore.dev>
+In-Reply-To: <400009@nixpkgs.nixlore.dev>
+References: <400009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400025#issuecomment-2817029612
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400009#issuecomment-2817030862
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Never mind, when someone with merge rights who wants to maintain a package so much they right lane others contributions I see no point in being added as a second maintainer.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400025`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- sing-box
+At least I learned about `useFetchCargoVendor` being default now, in the process.

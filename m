@@ -1,19 +1,15 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tile-downloader: init at 0.1.0
-Date: Sun, 20 Apr 2025 01:50:09 +0000
-Message-ID: <400095.r2780125966@nixpkgs.nixlore.dev>
-In-Reply-To: <400095@nixpkgs.nixlore.dev>
-References: <400095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] elvis: unbreak darwin
+Date: Sun, 20 Apr 2025 02:00:12 +0000
+Message-ID: <400092.c2816944823@nixpkgs.nixlore.dev>
+In-Reply-To: <400092@nixpkgs.nixlore.dev>
+References: <400092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400095#pullrequestreview-2780125966
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400092#issuecomment-2816944823
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-otherwise lgtm
-
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+Tested on x86_64-linux and aarch64-darwin

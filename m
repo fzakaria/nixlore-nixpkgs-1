@@ -1,15 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "e1mo" <e1mo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sm64coopdx: 1.2.1 -> 1.3.0
-Date: Sun, 20 Apr 2025 08:23:34 +0000
-Message-ID: <399415.merged.1745137414@nixpkgs.nixlore.dev>
-In-Reply-To: <399415@nixpkgs.nixlore.dev>
-References: <399415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zammad: 6.4.1 -> 6.5.0
+Date: Sun, 20 Apr 2025 08:28:28 +0000
+Message-ID: <399278.r2780183734@nixpkgs.nixlore.dev>
+In-Reply-To: <399278@nixpkgs.nixlore.dev>
+References: <399278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399415
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399278#pullrequestreview-2780183734
+X-GitHub-Login: e1mo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8ab6a03ef15ec274d130af9e2aa061f66e9c473.
+Approved.
+
+`nixosTests.zammad` passes for me
+
+Reviewed-by: e1mo <e1mo@users.noreply.github.com>

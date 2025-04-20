@@ -1,24 +1,39 @@
-From: "Yeshey" <Yeshey@users.noreply.github.com>
+From: "06kellyjac" <06kellyjac@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: luanti: null context when constructing CivetServer
-Date: Sat, 19 Apr 2025 22:45:29 +0000
-Message-ID: <383670.c2816893255@nixpkgs.nixlore.dev>
+Date: Sun, 20 Apr 2025 09:32:50 +0000
+Message-ID: <383670.c2817085347@nixpkgs.nixlore.dev>
 In-Reply-To: <383670@nixpkgs.nixlore.dev>
 References: <383670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383670#issuecomment-2816893255
-X-GitHub-Login: Yeshey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/383670#issuecomment-2817085347
+X-GitHub-Login: 06kellyjac
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ahaha, thanks for the comprehensive review! Maybe I was a little harsh on nixos modules,
-You are right about nginx, i ended up going another way at the time, maybe it was better that the module dissuaded me from running multiple instances.
-For minecraft I have used the module from [this flake](https://github.com/Infinidoge/nix-minecraft) witch does have support for multiple instances, witch I think makes sense, the one in nixpkgs seems a little antiquated (it literally has a `declarative` option, witch doesn't make sense to me, wouldn't it check for if options were set itself instead of requiring the user to set `declarative` to true or false manually?)
+> thanks for the comprehensive review!
 
-In the case of minetest/luanti I also think it would make sense to allow several instances. 
-Also I noticed it is creating a new user to run the minetest server, but according to the comment [here](https://github.com/NixOS/nixpkgs/blob/master/nixos/modules/misc/ids.nix) we should be using the DynamicUser option in the systemd service instead
+No problem at all 🙂 I was happy to take a look and some good points were raised.
 
-@06kellyjac If I made a PR to add support for multiple instances in minetest/luanti server module do you think it could be accepted? However it would probably go with a change to the build of minetest to have `ENABLE_PROMETHEUS` always set to false. Otherwise users setting multiple instances would get this problem. Or I could try to get your suggested option `prometheus_listener_address` to work, but then we'd probably have to ask the users to set that port for each instance as well. I think I would prefer keeping `ENABLE_PROMETHEUS` set to false in the build as it is also the default in the official build process of luanti.
+> we should be using the `DynamicUser` option in the systemd service instead
 
-I also have scraped together in my side something to make it possible to download mods with the module as well, given the link to the mod's repository, witch I could revise and try to add in the PR (or would that have to be several PRs?)
+It'd be good if you can experiment with enabling `DynamicUser`. Some programs do strongly rely upon having a system wide permanent user but if we can do without one `DynamicUser` is preferred yes
+
+> the one in nixpkgs seems a little antiquated (it literally has a declarative option, witch doesn't make sense to me, wouldn't it check for if options were set itself instead of requiring the user to set declarative to true or false manually?)
+
+At first glance that does seem a bit redundant. I could see this being done if there were default values in the exposed module settings meaning they couldn't check the settings were just `{}` but it looks like that is all empty.
+
+> If I made a PR to add support for multiple instances in minetest/luanti server module do you think it could be accepted?
+
+Yeah I could see it being accepted. Worst case, after review we'd have a very polished alternative module you could put in a separate repo as a flake (and non-flake module) like the `nix-minecraft` one you linked.
+
+> However it would probably go with a change to the build of minetest to have ENABLE_PROMETHEUS always set to false.
+
+I like prometheus metrics but if upstream don't have it enabled in the default releases we should probably match that by default. My guess is most people don't use it and people who would are advanced to do an override if we put an `enablePrometheus ? false,` param on the build.
+(I probably wouldn't add a `-prometheus` or `-full` pre-built version of every package since `luanti` already has base `-client` and `-server`)
+This would avoid the footgun of not knowing about the port if running multiple instances or if something else already holds the port.
+
+> I also have scraped together in my side something to make it possible to download mods with the module as well, given the link to the mod's repository, witch I could revise and try to add in the PR (or would that have to be several PRs?)
+
+That sounds very interesting but I'd expect that to be a topic of heavy discussion and have security consequences so best to come in it's own PR.

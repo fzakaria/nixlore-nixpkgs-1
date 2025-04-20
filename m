@@ -1,36 +1,35 @@
-From: "booxter" <booxter@users.noreply.github.com>
+From: "marie-bnl" <marie-bnl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] firefox-bin: enable for darwin
-Date: Sun, 20 Apr 2025 04:08:26 +0000
-Message-ID: <400246.rc2051629810@nixpkgs.nixlore.dev>
-In-Reply-To: <400246.rc2051629659@nixpkgs.nixlore.dev>
-References: <400246@nixpkgs.nixlore.dev> <400246.rc2051629659@nixpkgs.nixlore.dev>
+Subject: librewolf: cannot override default policies
+Date: Sun, 20 Apr 2025 04:09:48 +0000
+Message-ID: <400250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400246#discussion_r2051629810
-X-GitHub-Login: booxter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400250
+X-GitHub-Login: marie-bnl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/browsers/firefox-bin/default.nix b/pkgs/applications/networking/browsers/firefox-bin/default.nix
-> @@ -39,6 +40,7 @@ let
->      i686-linux = "linux-i686";
->      x86_64-linux = "linux-x86_64";
->      aarch64-linux = "linux-aarch64";
-> +    aarch64-darwin = "mac";
+~~Currently, the `firefox` package has an `extraPolicies` option which allows one to change the policies. With `librewolf` however, there is no way to do so. Adding the same option to `librewolf` might allow us to solve https://github.com/nix-community/home-manager/issues/6852.~~ It looks like I've misunderstood the issue. I have mistaken `librewolf-unwrapped` for `librewolf`.
 
-Yes! I will update. I will also check what's with the `devedition`. Marking as draft for now.
+So the `librewolf` package uses the same wrapper as `firefox` and does provide the `extraPolicies` option.
 
+However, for `librewolf`, the generated `policies.json` has a lot of options already defined in it (even with no changes to `extraPolicies`), contrary to `firefox` which has only one. And those options are impossible to override. So referring to the package as:
+
+```nix
+(librewolf.override {
+  extraPolicies = {
+    "NoDefaultBookmarks" = false;
+    "Test" = "Test value";
+  };
+})
 ```
-$ otool -L result/Applications/Firefox.app/Contents/MacOS/.firefox-old
-result/Applications/Firefox.app/Contents/MacOS/.firefox-old (architecture x86_64):
-	@rpath/libmozglue.dylib (compatibility version 1.0.0, current version 1.0.0)
-	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 2420.0.0)
-	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1700.255.0)
-	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1345.100.2)
-result/Applications/Firefox.app/Contents/MacOS/.firefox-old (architecture arm64):
-	@rpath/libmozglue.dylib (compatibility version 1.0.0, current version 1.0.0)
-	/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation (compatibility version 150.0.0, current version 2420.0.0)
-	/usr/lib/libc++.1.dylib (compatibility version 1.0.0, current version 1700.255.0)
-	/usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1345.100.2)
-```
+
+will result in a [`policies.json`](https://github.com/user-attachments/files/19823906/policies.json) which has `NoDefaultBookmarks` set to `true` (as per LibreWolf's defaults, ignoring my override) but does have `Test` set to `"Test value"`.
+
+It still holds that solving this issue might allow us to fix https://github.com/nix-community/home-manager/issues/6852.
+
+@squalus @DominicWrege @fpletz
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/400250

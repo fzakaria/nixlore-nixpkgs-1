@@ -1,25 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/direnv: fix silent option
-Date: Sun, 20 Apr 2025 10:44:05 +0000
-Message-ID: <398717.c2817109989@nixpkgs.nixlore.dev>
-In-Reply-To: <398717@nixpkgs.nixlore.dev>
-References: <398717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: drop uses of `libsoup_2_4` where possible
+Date: Sun, 20 Apr 2025 10:51:08 +0000
+Message-ID: <398783.c2817112529@nixpkgs.nixlore.dev>
+In-Reply-To: <398783@nixpkgs.nixlore.dev>
+References: <398783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398717#issuecomment-2817109989
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398783#issuecomment-2817112529
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-What do you mean by that? `cfg.silent` is in the check already.
-
-```nix
-    programs = {
-      direnv.settings = lib.mkIf cfg.silent {
-        global = {
-          log_format = lib.mkDefault "-";
-          log_filter = lib.mkDefault "^$";
-        };
-      };
-```
+Alright, i just checked.
+`cinny-desktop` does still work.
+**ALL** of the libsoup collisions here were present *before* this change. We really should be good.

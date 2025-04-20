@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.clarifai-grpc: 11.3.1 -> 11.3.2
-Date: Sun, 20 Apr 2025 14:15:58 +0000
-Message-ID: <400241.merged.1745158558@nixpkgs.nixlore.dev>
-In-Reply-To: <400241@nixpkgs.nixlore.dev>
-References: <400241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] SDL2_image_2_0: drop
+Date: Sun, 20 Apr 2025 14:16:27 +0000
+Message-ID: <400338.rc2051734213@nixpkgs.nixlore.dev>
+In-Reply-To: <400338.patch.8a6d7844ef50@nixpkgs.nixlore.dev>
+References: <400338@nixpkgs.nixlore.dev> <400338.patch.8a6d7844ef50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400241
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400338#discussion_r2051734213
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5ecc892ba58fd86a142eedf8a232d3df18b1da1d.
+> diff --git a/pkgs/by-name/sd/SDL2_image/package.nix b/pkgs/by-name/sd/SDL2_image/package.nix
+> @@ -36,16 +37,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> +      libwebp
+> +      zlib
+> +    ]
+> +    ++ lib.optionals (!enableSTB) [
+> +      libjpeg
+> +      libpng
+> +    ]
+> +    ++ lib.optionals stdenv.hostPlatform.isDarwin [ Foundation ];
+
+`Foundation` can be dropped, see also https://github.com/NixOS/nixpkgs/pull/398707

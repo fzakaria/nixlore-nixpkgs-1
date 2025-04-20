@@ -1,26 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] SDL2_image_2_0: drop
-Date: Sun, 20 Apr 2025 14:15:13 +0000
-Message-ID: <400338.rc2051733946@nixpkgs.nixlore.dev>
-In-Reply-To: <400338.patch.8a6d7844ef50@nixpkgs.nixlore.dev>
-References: <400338@nixpkgs.nixlore.dev> <400338.patch.8a6d7844ef50@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] terraform-providers.equinix: 3.5.0 -> 3.6.0
+Date: Sun, 20 Apr 2025 14:15:31 +0000
+Message-ID: <400245.r2780256174@nixpkgs.nixlore.dev>
+In-Reply-To: <400245@nixpkgs.nixlore.dev>
+References: <400245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400338#discussion_r2051733946
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400245#pullrequestreview-2780256174
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/SDL2_image/package.nix b/pkgs/by-name/sd/SDL2_image/package.nix
-> @@ -15,6 +15,7 @@
->    zlib,
->    # Boolean flags
->    ## Darwin headless will hang when trying to run the SDL test program
-> +  enableSTB ? true,
+Approved.
 
-```suggestion
-  enableSTB ? true,
-    ## Darwin headless will hang when trying to run the SDL test program
-```
-This is confusing ordering
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

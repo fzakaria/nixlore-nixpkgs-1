@@ -1,81 +1,43 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/24] CuboCore.libcprime: 4.5.0 -> 5.0.0
-Date: Sun, 20 Apr 2025 01:21:48 +0000
-Message-ID: <400220.patch.16bdb03f0888@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/24] CuboCore.libcsys: 4.5.0 -> 5.0.0
+Date: Sun, 20 Apr 2025 01:21:49 +0000
+Message-ID: <400220.patch.7ec155af1c02@nixpkgs.nixlore.dev>
 In-Reply-To: <400220@nixpkgs.nixlore.dev>
 References: <400220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400220/commits/16bdb03f0888d526d6e08511a3491c996c7b006e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400220/commits/7ec155af1c02e23c65bbbfb52139bc1699174bba
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/cubocore/libcprime/-/compare/v4.5.0...v5.0.0
+Diff: https://gitlab.com/cubocore/libcsys/-/compare/v4.5.0...v5.0.0
 ---
- .../libcprime/0001-fix-application-dirs.patch | 22 ++++++-------
- .../cubocore-packages/libcprime/default.nix   | 33 ++++++++++---------
+ .../cubocore-packages/libcsys/default.nix     | 28 ++++++++++---------
  pkgs/top-level/cubocore-packages.nix          |  2 +-
- 3 files changed, 29 insertions(+), 28 deletions(-)
+ 2 files changed, 16 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/misc/cubocore-packages/libcprime/0001-fix-application-dirs.patch b/pkgs/applications/misc/cubocore-packages/libcprime/0001-fix-application-dirs.patch
-index 08214c30a887..832e27cc9528 100644
---- a/pkgs/applications/misc/cubocore-packages/libcprime/0001-fix-application-dirs.patch
-+++ b/pkgs/applications/misc/cubocore-packages/libcprime/0001-fix-application-dirs.patch
-@@ -11,20 +11,20 @@ diff --git a/cprime/systemxdg.cpp b/cprime/systemxdg.cpp
- index 4c40d4c..5dbb6ff 100644
- --- a/cprime/systemxdg.cpp
- +++ b/cprime/systemxdg.cpp
--@@ -372,9 +372,10 @@ void SystemXdgMime::setApplicationAsDefault(QString appFileName, QString mimetyp
-- 
-+@@ -343,9 +343,10 @@
-+
-  SystemXdgMime::SystemXdgMime()
-  {
---    appsDirs << QDir::home().filePath(".local/share/applications/");
---    appsDirs << QDir::root().filePath("usr/local/share/applications/") << QDir::root().filePath("usr/share/applications/");
---    appsDirs << QDir::root().filePath("usr/share/applications/kde4/") << QDir::root().filePath("usr/share/gnome/applications/");
--+    appsDirs << QDir::home().filePath(".nix-profile/share/applications/");
--+    appsDirs << "/run/current-system/sw/share/applications/";
--+    appsDirs << "/run/current-system/sw/share/applications/kde4/";
--+    appsDirs << "/run/current-system/sw/share/gnome/applications/";
-+-	appsDirs << QDir::home().filePath(".local/share/applications/");
-+-	appsDirs << QDir::root().filePath("usr/local/share/applications/") << QDir::root().filePath("usr/share/applications/");
-+-	appsDirs << QDir::root().filePath("usr/share/applications/kde4/") << QDir::root().filePath("usr/share/gnome/applications/");
-++	appsDirs << QDir::home().filePath(".nix-profile/share/applications/");
-++	appsDirs << "/run/current-system/sw/share/applications/";
-++	appsDirs << "/run/current-system/sw/share/applications/kde4/";
-++	appsDirs << "/run/current-system/sw/share/gnome/applications/";
-  }
-- 
-- 
-+
-+
- -- 
- 2.39.0
- 
-diff --git a/pkgs/applications/misc/cubocore-packages/libcprime/default.nix b/pkgs/applications/misc/cubocore-packages/libcprime/default.nix
-index 353128b091af..f190c303eae2 100644
---- a/pkgs/applications/misc/cubocore-packages/libcprime/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/libcprime/default.nix
-@@ -1,23 +1,22 @@
+diff --git a/pkgs/applications/misc/cubocore-packages/libcsys/default.nix b/pkgs/applications/misc/cubocore-packages/libcsys/default.nix
+index ba9162ed33c8..d48596c9c78f 100644
+--- a/pkgs/applications/misc/cubocore-packages/libcsys/default.nix
++++ b/pkgs/applications/misc/cubocore-packages/libcsys/default.nix
+@@ -1,22 +1,22 @@
  {
 -  mkDerivation,
    lib,
 +  stdenv,
    fetchFromGitLab,
-   libnotify,
+   udisks2,
+-  qtbase,
++  qt6,
    cmake,
    ninja,
--  qtbase,
--  qtconnectivity,
-+  qt6,
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "libcprime";
+   pname = "libcsys";
 -  version = "4.5.0";
 +  version = "5.0.0";
  
@@ -83,34 +45,31 @@ index 353128b091af..f190c303eae2 100644
      owner = "cubocore";
 -    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-j6WFLcjDMkYl+9HCmhMRttwtjNX05oP5mfdOsoLC7og=";
-+    repo = "libcprime";
+-    hash = "sha256-1MHyx01w+dCeAeumcSXRBStgAec2yu1rLwaZaCXRgTc=";
++    repo = "libcsys";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-3tAbF4CoZJf92Z2/M/Cq7ruPew34Hl5Ojks7fI6kPbU=";
++    hash = "sha256-53vneIR2uy3VtbnOlEHl1anj3nXA3MU2KQt1PWm7KGI=";
    };
  
-   patches = [
-@@ -30,16 +29,18 @@ mkDerivation rec {
+   nativeBuildInputs = [
+@@ -25,15 +25,17 @@ mkDerivation rec {
    ];
  
    buildInputs = [
 -    qtbase
--    qtconnectivity
 +    qt6.qtbase
-+    qt6.qtconnectivity
-     libnotify
+     udisks2
    ];
  
 -  meta = with lib; {
 +  dontWrapQtApps = true;
 +
 +  meta = {
-     description = "Library for bookmarking, saving recent activites, managing settings of C-Suite";
--    homepage = "https://gitlab.com/cubocore/coreapps/libcprime";
+     description = "Library for managing drive and getting system resource information in real time";
+     homepage = "https://gitlab.com/cubocore/libcsys";
 -    license = licenses.gpl3Plus;
 -    maintainers = with maintainers; [ dan4ik605743 ];
 -    platforms = platforms.linux;
-+    homepage = "https://gitlab.com/cubocore/libcprime";
 +    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ dan4ik605743 ];
 +    platforms = lib.platforms.linux;
@@ -118,15 +77,15 @@ index 353128b091af..f190c303eae2 100644
 -}
 +})
 diff --git a/pkgs/top-level/cubocore-packages.nix b/pkgs/top-level/cubocore-packages.nix
-index b7cd723e245b..d237d7b91be0 100644
+index d237d7b91be0..7f345d79e5c7 100644
 --- a/pkgs/top-level/cubocore-packages.nix
 +++ b/pkgs/top-level/cubocore-packages.nix
-@@ -10,7 +10,7 @@ let
-     self: with self; {
- 
+@@ -12,7 +12,7 @@ let
        # Libs
--      libcprime = libsForQt5.callPackage ../applications/misc/cubocore-packages/libcprime { };
-+      libcprime = callPackage ../applications/misc/cubocore-packages/libcprime { };
+       libcprime = callPackage ../applications/misc/cubocore-packages/libcprime { };
  
-       libcsys = libsForQt5.callPackage ../applications/misc/cubocore-packages/libcsys { };
+-      libcsys = libsForQt5.callPackage ../applications/misc/cubocore-packages/libcsys { };
++      libcsys = callPackage ../applications/misc/cubocore-packages/libcsys { };
  
+       # Apps
+       coreaction = callPackage ../applications/misc/cubocore-packages/coreaction {

@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyee: 12.1.1 -> 13.0.0
-Date: Sat, 19 Apr 2025 23:04:13 +0000
-Message-ID: <393915.closed.1745103853@nixpkgs.nixlore.dev>
-In-Reply-To: <393915@nixpkgs.nixlore.dev>
-References: <393915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lmstudio: 0.3.14.3 -> 0.3.14-5
+Date: Sun, 20 Apr 2025 04:24:22 +0000
+Message-ID: <393911.r2780142534@nixpkgs.nixlore.dev>
+In-Reply-To: <393911@nixpkgs.nixlore.dev>
+References: <393911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393915
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393911#pullrequestreview-2780142534
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: numinit <numinit@users.noreply.github.com>

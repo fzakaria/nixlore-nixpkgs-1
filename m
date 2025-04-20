@@ -1,34 +1,22 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ultrastardx: 2025.3.0 -> 2025.4.0
-Date: Sun, 20 Apr 2025 17:33:45 +0000
-Message-ID: <397369.r2780298052@nixpkgs.nixlore.dev>
-In-Reply-To: <397369@nixpkgs.nixlore.dev>
-References: <397369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pythonPackages.linien-common: fix build
+Date: Sun, 20 Apr 2025 18:11:29 +0000
+Message-ID: <397157.rc2051780190@nixpkgs.nixlore.dev>
+In-Reply-To: <397157.patch.90636fedeea6@nixpkgs.nixlore.dev>
+References: <397157@nixpkgs.nixlore.dev> <397157.patch.90636fedeea6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397369#pullrequestreview-2780298052
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397157#discussion_r2051780190
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/scipy/default.nix b/pkgs/development/python-modules/scipy/default.nix
+> @@ -101,6 +105,7 @@ buildPythonPackage {
+>        pythran
+>        pkg-config
+>        setuptools
+> +      numpy
 
-Tested locally, seems to be working fine
-
-Additionally, I propose myself as maintainer for this package: #400361
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 397369`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- ultrastardx
-
-Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>
+The rebuilds are because you added `numpy` here.

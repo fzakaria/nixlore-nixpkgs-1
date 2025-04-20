@@ -1,47 +1,55 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Supermarcel10" <Supermarcel10@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.haproxy: migrate to runTest
-Date: Sun, 20 Apr 2025 09:18:03 +0000
-Message-ID: <400184.c2817080156@nixpkgs.nixlore.dev>
-In-Reply-To: <400184@nixpkgs.nixlore.dev>
-References: <400184@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] bitwuzla: fix `kissat not compiled in` error
+Date: Sun, 20 Apr 2025 09:18:51 +0000
+Message-ID: <400299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400184#issuecomment-2817080156
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400299
+X-GitHub-Login: Supermarcel10
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Invooking `bitwuzla -S kissat` with the current build produces an error:
+```
+[error] invalid configuration for option --sat-solver, Kissat not compiled in
+```
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+This is a solution to compile kissat in for bitwuzla.
+Tested and working, against an smt2 file.
 
-Command: `nixpkgs-review pr 400184 --package nixosTests.haproxy`
+This PR also alters kissat to provide a pkgconfig.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-### `x86_64-linux`
 
-  :white_check_mark: 1 test built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- nixosTests.haproxy
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.haproxy
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-### `x86_64-darwin`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.haproxy
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 test built:
-
-- nixosTests.haproxy
+GitHub: https://github.com/NixOS/nixpkgs/pull/400299
+base-commit: 6c7f89912b2def36ab931c681cc3a56132a10261

@@ -1,19 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] SDL2_image_2_0: drop
-Date: Sun, 20 Apr 2025 14:18:27 +0000
-Message-ID: <400338.rc2051734525@nixpkgs.nixlore.dev>
-In-Reply-To: <400338.patch.837546493395@nixpkgs.nixlore.dev>
-References: <400338@nixpkgs.nixlore.dev> <400338.patch.837546493395@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] enzyme: 0.0.173 -> 0.0.174
+Date: Sun, 20 Apr 2025 14:19:05 +0000
+Message-ID: <400219.merged.1745158745@nixpkgs.nixlore.dev>
+In-Reply-To: <400219@nixpkgs.nixlore.dev>
+References: <400219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400338#discussion_r2051734525
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400219
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sd/SDL2_image_2_0/package.nix b/pkgs/by-name/sd/SDL2_image_2_0/package.nix
-> @@ -1,17 +0,0 @@
-> -# Dependency of pygame, toppler
-
-Thanks for dropping this! This should however get an entry in `pkgs/top-level/aliases.nix`
+Merged into master as dac61f7881edcd1b4636381f921500991f23d313.

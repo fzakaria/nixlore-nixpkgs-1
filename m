@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-zfs-exporter: 2.3.6 -> 2.3.8
-Date: Sun, 20 Apr 2025 13:09:54 +0000
-Message-ID: <400330.patch.6b9bdb632915@nixpkgs.nixlore.dev>
-In-Reply-To: <400330@nixpkgs.nixlore.dev>
-References: <400330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] bitwuzla: fix `kissat not compiled in` error
+Date: Sun, 20 Apr 2025 13:13:24 +0000
+Message-ID: <400299.rc2051722161@nixpkgs.nixlore.dev>
+In-Reply-To: <400299.patch.fbede79b9a6b@nixpkgs.nixlore.dev>
+References: <400299@nixpkgs.nixlore.dev> <400299.patch.fbede79b9a6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400330/commits/6b9bdb632915c000ce9fb55ebb80477237633182
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400299#discussion_r2051722161
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/prometheus/zfs-exporter.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/bi/bitwuzla/package.nix b/pkgs/by-name/bi/bitwuzla/package.nix
+> @@ -12,11 +12,40 @@
+> [...]
+> +  kissat,
+>    zlib,
+>    pkg-config,
+>    cmake,
+>  }:
+>  
+> +let
+> +  kissatPkgConfig = stdenv.mkDerivation {
 
-diff --git a/pkgs/servers/monitoring/prometheus/zfs-exporter.nix b/pkgs/servers/monitoring/prometheus/zfs-exporter.nix
-index 10ee71c20832..ce2db8415c34 100644
---- a/pkgs/servers/monitoring/prometheus/zfs-exporter.nix
-+++ b/pkgs/servers/monitoring/prometheus/zfs-exporter.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "zfs_exporter";
--  version = "2.3.6";
-+  version = "2.3.8";
- 
-   src = fetchFromGitHub {
-     owner = "pdf";
-     repo = pname;
-     rev = "v" + version;
--    hash = "sha256-en30/vKZDlqRvQW3n5yeMwLrukObw0d+NfzmdWvfXZE=";
-+    hash = "sha256-bFS4JdmtHdRPNSZP2YZQEl8y9AC6aKpxgN1D0W4dIwc=";
-   };
- 
--  vendorHash = "sha256-fhodh5EcvAX2fruwv0e9VNAti2jKa7kEDQCVSDFl48A=";
-+  vendorHash = "sha256-P0KqKHQsocM/mrOUDJb4iNaFxJILF4toHPf7DIwMzBw=";
- 
-   ldflags = [
-     "-s"
+Just put this in kissat derivation?

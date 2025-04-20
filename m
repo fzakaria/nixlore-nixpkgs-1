@@ -1,47 +1,107 @@
-From: "gileri" <gileri@users.noreply.github.com>
+From: "gileri" <e+pgp9225@linuxw.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cortex-command-community-project: init at 6.2.2
-Date: Sun, 20 Apr 2025 22:06:14 +0000
-Message-ID: <400403@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cortex-command-community-project: init at 6.2.2
+Date: Sun, 20 Apr 2025 22:06:15 +0000
+Message-ID: <400403.patch.617b982c46a1@nixpkgs.nixlore.dev>
+In-Reply-To: <400403@nixpkgs.nixlore.dev>
+References: <400403@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400403
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400403/commits/617b982c46a149754cd3d415458118cbdbfd5259
 X-GitHub-Login: gileri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add [Cortex Command Community Project](https://cortex-command-community.github.io/).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../package.nix                               | 82 +++++++++++++++++++
+ 1 file changed, 82 insertions(+)
+ create mode 100644 pkgs/by-name/co/cortex-command-community-project/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400403
-base-commit: 5fe27e69db7718ddddd815eb19707802a073ed28
+diff --git a/pkgs/by-name/co/cortex-command-community-project/package.nix b/pkgs/by-name/co/cortex-command-community-project/package.nix
+new file mode 100644
+index 000000000000..ec2f85a455bf
+--- /dev/null
++++ b/pkgs/by-name/co/cortex-command-community-project/package.nix
+@@ -0,0 +1,82 @@
++{
++  stdenv,
++  fetchFromGitHub,
++  fetchpatch,
++  flac,
++  lib,
++  libGL,
++  libpng,
++  libpulseaudio,
++  lz4,
++  luajit,
++  meson,
++  minizip,
++  ninja,
++  nix-update-script,
++  pkg-config,
++  SDL2,
++  SDL2_image,
++  tbb,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "cortex-command-community-project";
++  version = "6.2.2";
++
++  src = fetchFromGitHub {
++    owner = "cortex-command-community";
++    repo = "Cortex-Command-Community-Project";
++    tag = "v${version}";
++    hash = "sha256-srbV6Nh+ecyV0dkY835vhzpMSzmnvANym453L72cmGI=";
++  };
++
++  patches = [
++    (fetchpatch {
++      name = "runner.patch";
++      url = "https://github.com/cortex-command-community/Cortex-Command-Community-Project/commit/0aa22156567d48cb12ac39e31aec8aeb0ea7fb83.patch";
++      hash = "sha256-2rpJtKjRebjVOjj3wlNfFBQjbn9UdEcIBWCkyZgzd+8=";
++    })
++  ];
++
++  postFixup = ''
++    patchelf --set-rpath ${lib.makeLibraryPath [ libpulseaudio ]} $out/lib/CortexCommand/libfmod.so*
++  '';
++
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++  ];
++
++  buildInputs = [
++    SDL2
++    flac
++    libpng
++    libpulseaudio
++    libGL
++    lz4
++    luajit
++    minizip
++    SDL2_image
++    tbb
++  ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Cortex Command Community Project";
++    longDescription = ''
++      The Cortex Command Community Project is Free/Libre and Open Source under GNU AGPL v3.
++      This is a community-driven effort to continue the development of Cortex Command.
++    '';
++    homepage = "https://cortex-command-community.github.io/";
++    changelog = "https://github.com/cortex-command-community/Cortex-Command-Community-Project/blob/v${version}/CHANGELOG.md";
++    license = with lib.licenses; [
++      agpl3Only # Cortex Command Community Project
++      unfreeRedistributable # fmod
++    ];
++    maintainers = with lib.maintainers; [ gileri ];
++    mainProgram = "CortexCommand";
++    platforms = [ "x86_64-linux" ];
++  };
++}

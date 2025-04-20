@@ -1,46 +1,102 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] trdl: refactor
-Date: Sun, 20 Apr 2025 20:47:35 +0000
-Message-ID: <400388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] trdl: refactor
+Date: Sun, 20 Apr 2025 20:47:36 +0000
+Message-ID: <400388.patch.969349175a87@nixpkgs.nixlore.dev>
+In-Reply-To: <400388@nixpkgs.nixlore.dev>
+References: <400388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400388/commits/969349175a875cf08dc1a4d89225e5d4036b3acc
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/tr/trdl-client/package.nix | 41 +++++++++----------------
+ 1 file changed, 15 insertions(+), 26 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400388
-base-commit: 0033a237b5d97f4d4d63dfcb39ddcca2b8df3ae2
+diff --git a/pkgs/by-name/tr/trdl-client/package.nix b/pkgs/by-name/tr/trdl-client/package.nix
+index fddde874d76c..b02807e16e66 100644
+--- a/pkgs/by-name/tr/trdl-client/package.nix
++++ b/pkgs/by-name/tr/trdl-client/package.nix
+@@ -2,33 +2,29 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-  testers,
+-  trdl-client,
++  versionCheckHook,
+ }:
+-
+-buildGoModule rec {
++buildGoModule (finalAttrs: {
+   pname = "trdl-client";
+   version = "0.10.0";
+ 
+   src = fetchFromGitHub {
+     owner = "werf";
+     repo = "trdl";
+-    rev = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-0Q0qs7lzLnJChhT3LGVCHIz1ruci/PGGLJdR9FO1RyE=";
+   };
+ 
+-  sourceRoot = "${src.name}/client";
++  sourceRoot = "${finalAttrs.src.name}/client";
+ 
+   vendorHash = "sha256-veSgWyk1ytHRNHuuZJBV+1rqGDsdEb01CImm+EexFCk=";
+ 
+   subPackages = [ "cmd/trdl" ];
+ 
+-  env.CGO_ENABLED = 0;
+-
+   ldflags = [
+     "-s"
+     "-w"
+-    "-X github.com/werf/trdl/client/pkg/trdl.Version=${src.rev}"
++    "-X github.com/werf/trdl/client/pkg/trdl.Version=${finalAttrs.src.rev}"
+   ];
+ 
+   tags = [
+@@ -36,20 +32,13 @@ buildGoModule rec {
+     "dfssh"
+   ];
+ 
+-  # There are no tests for cmd/trdl.
+-  doCheck = false;
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++  versionCheckProgram = "${placeholder "out"}/bin/trdl";
++  versionCheckProgramArg = "version";
+ 
+-  passthru.tests.version = testers.testVersion {
+-    package = trdl-client;
+-    command = "trdl version";
+-    version = "v${version}";
+-  };
+-
+-  meta = with lib; {
+-    description = ''
+-      The universal solution for delivering your software updates securely from
+-      a trusted The Update Framework (TUF) repository
+-    '';
++  meta = {
++    description = "Universal solution for delivering your software updates";
+     longDescription = ''
+       trdl is an Open Source solution providing a secure channel for delivering
+       updates from the Git repository to the end user.
+@@ -63,9 +52,9 @@ buildGoModule rec {
+       software version from the TUF repository, and uses it.
+     '';
+     homepage = "https://trdl.dev";
+-    changelog = "https://github.com/werf/trdl/releases/tag/${src.rev}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ azahi ];
++    changelog = "https://github.com/werf/trdl/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = [ lib.maintainers.azahi ];
+     mainProgram = "trdl";
+   };
+-}
++})

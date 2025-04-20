@@ -1,594 +1,383 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] darwin.swift-corelibs-foundation: drop
-Date: Sun, 20 Apr 2025 22:21:00 +0000
-Message-ID: <400406.patch.4c6d3b07249b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] darwin.{checkReexportsHook,print-reexports,rewrite-tbd}: drop
+Date: Sun, 20 Apr 2025 22:21:01 +0000
+Message-ID: <400406.patch.330feae34f22@nixpkgs.nixlore.dev>
 In-Reply-To: <400406@nixpkgs.nixlore.dev>
 References: <400406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400406/commits/4c6d3b07249b9d835fe99cad2b7ae85b0dd4476c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400406/commits/330feae34f2278ffdd3ed9b4c503f5f75077bdee
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Broken since at least 24.11, stuck on a version from 2018, and no
-longer relevant with the new SDK pattern. A newer version is packaged
-separately for the Swift compiler, so maybe it could be revived there
-if people clamour for a source‐built CoreFoundation in the future.
+Eternal shoutouts to thefloweringash, saviour of Darwin 💜
 ---
- .../compilers/swift/foundation/default.nix    |   5 -
- .../0001-Add-missing-TARGET_OS_-defines.patch |  30 -----
- .../0002-Add-missing-launchd-header.patch     |  11 --
- ...-Fix-incompatible-pointer-conversion.patch |  25 ----
- .../0004-Fix-Darwin-cmake-build.patch         |  66 ----------
- ...0005-Fix-framework-installation-path.patch |  23 ----
- ...06-System-CF-framework-compatibility.patch |  84 -------------
- .../swift-corelibs/0007-Use-nixpkgs-icu.patch |  31 -----
- .../0008-Dont-link-libcurl.patch              |  46 -------
- .../darwin/swift-corelibs/corefoundation.nix  | 114 ------------------
- .../darwin/swift-corelibs/libdispatch.nix     |  20 ---
- pkgs/top-level/darwin-aliases.nix             |   1 +
- pkgs/top-level/darwin-packages.nix            |   6 -
- 13 files changed, 1 insertion(+), 461 deletions(-)
- delete mode 100644 pkgs/os-specific/darwin/swift-corelibs/0001-Add-missing-TARGET_OS_-defines.patch
- delete mode 100644 pkgs/os-specific/darwin/swift-corelibs/0002-Add-missing-launchd-header.patch
- delete mode 100644 pkgs/os-specific/darwin/swift-corelibs/0003-Fix-incompatible-pointer-conversion.patch
- delete mode 100644 pkgs/os-specific/darwin/swift-corelibs/0004-Fix-Darwin-cmake-build.patch
- delete mode 100644 pkgs/os-specific/darwin/swift-corelibs/0005-Fix-framework-installation-path.patch
- delete mode 100644 pkgs/os-specific/darwin/swift-corelibs/0006-System-CF-framework-compatibility.patch
- delete mode 100644 pkgs/os-specific/darwin/swift-corelibs/0007-Use-nixpkgs-icu.patch
- delete mode 100644 pkgs/os-specific/darwin/swift-corelibs/0008-Dont-link-libcurl.patch
- delete mode 100644 pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
- delete mode 100644 pkgs/os-specific/darwin/swift-corelibs/libdispatch.nix
+ .../darwin/print-reexports/default.nix        |  22 --
+ .../os-specific/darwin/print-reexports/main.c | 213 ------------------
+ .../darwin/print-reexports/setup-hook.sh      |  19 --
+ .../darwin/rewrite-tbd/default.nix            |  41 ----
+ pkgs/top-level/darwin-aliases.nix             |   5 +
+ pkgs/top-level/darwin-packages.nix            |   9 -
+ 6 files changed, 5 insertions(+), 304 deletions(-)
+ delete mode 100644 pkgs/os-specific/darwin/print-reexports/default.nix
+ delete mode 100644 pkgs/os-specific/darwin/print-reexports/main.c
+ delete mode 100644 pkgs/os-specific/darwin/print-reexports/setup-hook.sh
+ delete mode 100644 pkgs/os-specific/darwin/rewrite-tbd/default.nix
 
-diff --git a/pkgs/development/compilers/swift/foundation/default.nix b/pkgs/development/compilers/swift/foundation/default.nix
-index c1836607eb11..0f2c6b14908b 100644
---- a/pkgs/development/compilers/swift/foundation/default.nix
-+++ b/pkgs/development/compilers/swift/foundation/default.nix
-@@ -1,8 +1,3 @@
--# TODO: We already package the CoreFoundation component of Foundation in:
--#   pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
--# This is separate because the CF build is completely different and part of
--# stdenv. Merging the two was kept outside of the scope of Swift work.
--
- {
-   lib,
-   stdenv,
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/0001-Add-missing-TARGET_OS_-defines.patch b/pkgs/os-specific/darwin/swift-corelibs/0001-Add-missing-TARGET_OS_-defines.patch
+diff --git a/pkgs/os-specific/darwin/print-reexports/default.nix b/pkgs/os-specific/darwin/print-reexports/default.nix
 deleted file mode 100644
-index db17c517c720..000000000000
---- a/pkgs/os-specific/darwin/swift-corelibs/0001-Add-missing-TARGET_OS_-defines.patch
+index 88d8d8532cec..000000000000
+--- a/pkgs/os-specific/darwin/print-reexports/default.nix
 +++ /dev/null
-@@ -1,30 +0,0 @@
--From 549160574ee44656d50997b27ef83736e0848201 Mon Sep 17 00:00:00 2001
--From: toonn <toonn@toonn.io>
--Date: Mon, 26 Apr 2021 20:51:05 +0200
--Subject: [PATCH] Add missing TARGET_OS_* defines
--
-----
-- .../Base.subproj/SwiftRuntime/TargetConditionals.h         | 7 +++++++
-- 1 file changed, 7 insertions(+)
--
--diff --git a/CoreFoundation/Base.subproj/SwiftRuntime/TargetConditionals.h b/CoreFoundation/Base.subproj/SwiftRuntime/TargetConditionals.h
--index 6d42b873..abf746c9 100644
----- a/CoreFoundation/Base.subproj/SwiftRuntime/TargetConditionals.h
--+++ b/CoreFoundation/Base.subproj/SwiftRuntime/TargetConditionals.h
--@@ -118,6 +118,13 @@
-- 
-- #define TARGET_OS_WIN32        TARGET_OS_WINDOWS
-- #define TARGET_OS_MAC          TARGET_OS_DARWIN
--+#define TARGET_OS_OSX          TARGET_OS_DARWIN
--+
--+#define TARGET_OS_IPHONE       0
--+#define TARGET_OS_WATCH        0
--+#define TARGET_OS_TV           0
--+#define TARGET_OS_EMBEDDED     0
--+
-- 
-- #if __x86_64__
-- #define TARGET_CPU_PPC          0
---- 
--2.17.2 (Apple Git-113)
--
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/0002-Add-missing-launchd-header.patch b/pkgs/os-specific/darwin/swift-corelibs/0002-Add-missing-launchd-header.patch
-deleted file mode 100644
-index b1187c56587e..000000000000
---- a/pkgs/os-specific/darwin/swift-corelibs/0002-Add-missing-launchd-header.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/CoreFoundation/RunLoop.subproj/CFMessagePort.c	1969-12-31 19:00:01.000000000 -0500
--+++ b/CoreFoundation/RunLoop.subproj/CFMessagePort.c	2023-06-09 20:25:28.599209755 -0400
--@@ -28,6 +28,8 @@
-- #endif
-- #endif
-- 
--+#include <bootstrap.h>
--+
-- extern pid_t getpid(void);
-- 
-- #define __kCFMessagePortMaxNameLengthMax 255
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/0003-Fix-incompatible-pointer-conversion.patch b/pkgs/os-specific/darwin/swift-corelibs/0003-Fix-incompatible-pointer-conversion.patch
-deleted file mode 100644
-index 910b622ed3ce..000000000000
---- a/pkgs/os-specific/darwin/swift-corelibs/0003-Fix-incompatible-pointer-conversion.patch
-+++ /dev/null
-@@ -1,25 +0,0 @@
--diff -u a/CoreFoundation/URL.subproj/CFURLComponents.c b/CoreFoundation/URL.subproj/CFURLComponents.c
----- a/CoreFoundation/URL.subproj/CFURLComponents.c	1969-12-31 19:00:01.000000000 -0500
--+++ b/CoreFoundation/URL.subproj/CFURLComponents.c	2023-06-09 20:36:52.995514573 -0400
--@@ -66,7 +66,8 @@
--     return CFRetain(CFSTR("A really nice CFURLComponents object"));
-- }
-- 
---CF_CROSS_PLATFORM_EXPORT void __CFURLComponentsDeallocate(CFURLComponentsRef instance) {
--+CF_CROSS_PLATFORM_EXPORT void __CFURLComponentsDeallocate(CFTypeRef cf) {
--+    CFURLComponentsRef instance = (CFURLComponentsRef)cf;
--     __CFGenericValidateType(instance, _CFURLComponentsGetTypeID());
--     
--     if (instance->_urlString) CFRelease(instance->_urlString);
--diff -u a/CoreFoundation/URL.subproj/CFURLComponents.h b/CoreFoundation/URL.subproj/CFURLComponents.h
----- a/CoreFoundation/URL.subproj/CFURLComponents.h	1969-12-31 19:00:01.000000000 -0500
--+++ b/CoreFoundation/URL.subproj/CFURLComponents.h	2023-06-09 20:39:36.967857713 -0400
--@@ -38,7 +38,7 @@
-- 
-- CF_EXPORT CFTypeID _CFURLComponentsGetTypeID(void);
-- 
---CF_CROSS_PLATFORM_EXPORT void __CFURLComponentsDeallocate(CFURLComponentsRef);
--+CF_CROSS_PLATFORM_EXPORT void __CFURLComponentsDeallocate(CFTypeRef);
-- 
-- // URLComponents are always mutable.
-- CF_EXPORT _Nullable CFURLComponentsRef _CFURLComponentsCreate(CFAllocatorRef alloc);
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/0004-Fix-Darwin-cmake-build.patch b/pkgs/os-specific/darwin/swift-corelibs/0004-Fix-Darwin-cmake-build.patch
-deleted file mode 100644
-index afffa1abc8e0..000000000000
---- a/pkgs/os-specific/darwin/swift-corelibs/0004-Fix-Darwin-cmake-build.patch
-+++ /dev/null
-@@ -1,66 +0,0 @@
----- a/CoreFoundation/CMakeLists.txt	1969-12-31 19:00:01.000000000 -0500
--+++ b/CoreFoundation/CMakeLists.txt	2023-06-29 18:52:49.096019700 -0400
--@@ -129,7 +129,7 @@
--                 Base.subproj/CFByteOrder.h
--                 Base.subproj/CFUUID.h
--                 Base.subproj/CFUtilities.h
---                Base.subproj/SwiftRuntime/CoreFoundation.h
--+                Base.subproj/CoreFoundation.h  # The SwiftRuntime version of this file causes linker errors and is not correct for standalone CF.
--                 Base.subproj/SwiftRuntime/TargetConditionals.h
--                 # Collections
--                 Collections.subproj/CFArray.h
--@@ -245,6 +245,8 @@
--                 # RunLoop
--                 RunLoop.subproj/CFRunLoop.c
--                 RunLoop.subproj/CFSocket.c
--+                RunLoop.subproj/CFMachPort.c   # These files are missing from the upstream `CMakeLists.txt` but required to build on Darwin.
--+                RunLoop.subproj/CFMessagePort.c
--                 # Stream
--                 Stream.subproj/CFConcreteStreams.c
--                 Stream.subproj/CFSocketStream.c
--@@ -336,6 +338,11 @@
--   target_include_directories(CoreFoundation
--                              PRIVATE
--                                ${CURL_INCLUDE_DIRS})
--+elseif(CMAKE_SYSTEM_NAME STREQUAL Darwin)
--+  find_package(CURL REQUIRED)
--+  target_include_directories(CoreFoundation PRIVATE ${CURL_INCLUDE_DIRS})
--+  find_package(LibXml2 REQUIRED)
--+  target_include_directories(CoreFoundation PRIVATE ${LIBXML2_INCLUDE_DIR})
-- else()
--   target_include_directories(CoreFoundation
--                              PRIVATE
--@@ -365,6 +372,10 @@
--                         PRIVATE
--                           ${CURL_LIBRARIES}
--                           ${LIBXML2_LIBRARIES})
--+elseif(CMAKE_SYSTEM_NAME STREQUAL Darwin)
--+  target_link_libraries(CoreFoundation PRIVATE
--+    ${CURL_LIBRARIES}
--+    ${LIBXML2_LIBRARIES})
-- else()
--   target_link_libraries(CoreFoundation
--                         PRIVATE
--@@ -398,9 +400,19 @@
--   target_link_libraries(CoreFoundation
--                         PRIVATE
--                           icucore)
---  set_target_properties(CoreFoundation
---                        PROPERTIES LINK_FLAGS
---                          -Xlinker;-alias_list;-Xlinker;Base.subproj/DarwinSymbolAliases;-twolevel_namespace;-sectcreate;__UNICODE;__csbitmaps;CharacterSets/CFCharacterSetBitmaps.bitmap;-sectcreate;__UNICODE;__properties;CharacterSets/CFUniCharPropertyDatabase.data;-sectcreate;__UNICODE;__data;CharacterSets/CFUnicodeData-L.mapping;-segprot;__UNICODE;r;r)
--+  target_link_options(CoreFoundation
--+                      PUBLIC
--+                      "LINKER:-alias_list,../Base.subproj/DarwinSymbolAliases"
--+                      "LINKER:-twolevel_namespace"
--+                      "LINKER:-sectcreate,__UNICODE,__csbitmaps,../CharacterSets/CFCharacterSetBitmaps.bitmap"
--+                      "LINKER:-sectcreate,__UNICODE,__properties,../CharacterSets/CFUniCharPropertyDatabase.data"
--+                      "LINKER:-sectcreate,__UNICODE,__data,../CharacterSets/CFUnicodeData-L.mapping"
--+                      "LINKER:-segprot,__UNICODE,r,r"
--+                      "LINKER:-current_version,1454.90.0"
--+                      "LINKER:-compatibility_version,150.0.0"
--+                      "LINKER:-init,___CFInitialize")
--+  set(CMAKE_SHARED_LIBRARY_PREFIX "")
--+  set(CMAKE_SHARED_LIBRARY_SUFFIX "")
-- endif()
-- 
-- install(TARGETS
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/0005-Fix-framework-installation-path.patch b/pkgs/os-specific/darwin/swift-corelibs/0005-Fix-framework-installation-path.patch
-deleted file mode 100644
-index e771ab3c66f2..000000000000
---- a/pkgs/os-specific/darwin/swift-corelibs/0005-Fix-framework-installation-path.patch
-+++ /dev/null
-@@ -1,23 +0,0 @@
--diff -u aa/CoreFoundation/CMakeLists.txt b/CoreFoundation/CMakeLists.txt
----- a/CoreFoundation/CMakeLists.txt	1969-12-31 19:00:01.000000000 -0500
--+++ b/CoreFoundation/CMakeLists.txt	2023-06-29 18:59:19.492601179 -0400
--
--@@ -424,16 +424,11 @@
--   set(CMAKE_SHARED_LIBRARY_SUFFIX "")
-- endif()
-- 
---install(TARGETS
---          CoreFoundation
---        DESTINATION
---          "${CMAKE_INSTALL_FULL_LIBDIR}")
-- install(DIRECTORY
--           ${CoreFoundation_FRAMEWORK_DIRECTORY}
--         DESTINATION
---          ${CMAKE_INSTALL_PREFIX}/System/Library/Frameworks
---        USE_SOURCE_PERMISSIONS
---        PATTERN PrivateHeaders EXCLUDE)
--+          ${CMAKE_INSTALL_PREFIX}/Library/Frameworks
--+        USE_SOURCE_PERMISSIONS)
-- 
-- 
-- # TODO(compnerd) formalize this
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/0006-System-CF-framework-compatibility.patch b/pkgs/os-specific/darwin/swift-corelibs/0006-System-CF-framework-compatibility.patch
-deleted file mode 100644
-index 248cb5f60037..000000000000
---- a/pkgs/os-specific/darwin/swift-corelibs/0006-System-CF-framework-compatibility.patch
-+++ /dev/null
-@@ -1,84 +0,0 @@
--diff -u a/CoreFoundation/CMakeLists.txt b/CoreFoundation/CMakeLists.txt
----- a/CoreFoundation/CMakeLists.txt	1969-12-31 19:00:01.000000000 -0500
--+++ b/CoreFoundation/CMakeLists.txt	2023-06-29 18:59:08.659632504 -0400
--@@ -1,5 +1,5 @@
-- 
---cmake_minimum_required(VERSION 3.4.3)
--+cmake_minimum_required(VERSION 3.14)
-- list(APPEND CMAKE_MODULE_PATH
--      "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules")
-- 
--@@ -45,6 +45,8 @@
--                 ${FRAMEWORK_LIBRARY_TYPE}
--               FRAMEWORK_DIRECTORY
--                 CoreFoundation_FRAMEWORK_DIRECTORY
--+              VERSION
--+                A
--               MODULE_MAP
--                 Base.subproj/module.modulemap
--               PRIVATE_HEADERS
--diff -u a/CoreFoundation/cmake/modules/CoreFoundationAddFramework.cmake b/CoreFoundation/cmake/modules/CoreFoundationAddFramework.cmake
----- a/CoreFoundation/cmake/modules/CoreFoundationAddFramework.cmake	1969-12-31 19:00:01.000000000 -0500
--+++ b/CoreFoundation/cmake/modules/CoreFoundationAddFramework.cmake	2023-06-29 18:57:55.792860996 -0400
--@@ -3,7 +3,7 @@
-- 
-- function(add_framework NAME)
--   set(options STATIC SHARED)
---  set(single_value_args MODULE_MAP FRAMEWORK_DIRECTORY)
--+  set(single_value_args MODULE_MAP FRAMEWORK_DIRECTORY VERSION)
--   set(multiple_value_args PRIVATE_HEADERS PUBLIC_HEADERS SOURCES)
--   cmake_parse_arguments(AF "${options}" "${single_value_args}" "${multiple_value_args}" ${ARGN})
-- 
--@@ -14,26 +14,32 @@
--     set(AF_TYPE SHARED)
--   endif()
-- 
--+  file(MAKE_DIRECTORY ${CMAKE_BINARY_DIR}/${NAME}.framework/Versions/${AF_VERSION})
--+  file(CREATE_LINK ${AF_VERSION} ${CMAKE_BINARY_DIR}/${NAME}.framework/Versions/Current SYMBOLIC)
--+
--   if(AF_MODULE_MAP)
--     file(COPY
--            ${AF_MODULE_MAP}
--          DESTINATION
---           ${CMAKE_BINARY_DIR}/${NAME}.framework/Modules
--+           ${CMAKE_BINARY_DIR}/${NAME}.framework/Versions/Current/Modules
--          NO_SOURCE_PERMISSIONS)
--+    file(CREATE_LINK Versions/Current/Modules ${CMAKE_BINARY_DIR}/${NAME}.framework/Modules SYMBOLIC)
--   endif()
--   if(AF_PUBLIC_HEADERS)
--     file(COPY
--            ${AF_PUBLIC_HEADERS}
--          DESTINATION
---           ${CMAKE_BINARY_DIR}/${NAME}.framework/Headers
--+           ${CMAKE_BINARY_DIR}/${NAME}.framework/Versions/Current/Headers
--          NO_SOURCE_PERMISSIONS)
--+    file(CREATE_LINK Versions/Current/Headers ${CMAKE_BINARY_DIR}/${NAME}.framework/Headers SYMBOLIC)
--   endif()
--   if(AF_PRIVATE_HEADERS)
--     file(COPY
--            ${AF_PRIVATE_HEADERS}
--          DESTINATION
---           ${CMAKE_BINARY_DIR}/${NAME}.framework/PrivateHeaders
--+           ${CMAKE_BINARY_DIR}/${NAME}.framework/Versions/Current/PrivateHeaders
--          NO_SOURCE_PERMISSIONS)
--+    file(CREATE_LINK Versions/Current/PrivateHeaders ${CMAKE_BINARY_DIR}/${NAME}.framework/PrivateHeaders SYMBOLIC)
--   endif()
--   add_custom_target(${NAME}_POPULATE_HEADERS
--                     DEPENDS
--@@ -51,13 +57,15 @@
--   set_target_properties(${NAME}
--                         PROPERTIES
--                           LIBRARY_OUTPUT_DIRECTORY
---                              ${CMAKE_BINARY_DIR}/${NAME}.framework)
--+                              ${CMAKE_BINARY_DIR}/${NAME}.framework/Versions/Current)
--   target_compile_options(${NAME}
--                          PRIVATE
--                            -F;${CMAKE_BINARY_DIR}
--                            -I;${CMAKE_BINARY_DIR}/${NAME}.framework/PrivateHeaders)
--   add_dependencies(${NAME} ${NAME}_POPULATE_HEADERS)
-- 
--+  file(CREATE_LINK Versions/Current/${NAME} ${CMAKE_BINARY_DIR}/${NAME}.framework/${NAME} SYMBOLIC)
--+
--   if(AF_FRAMEWORK_DIRECTORY)
--     set(${AF_FRAMEWORK_DIRECTORY} ${CMAKE_BINARY_DIR}/${NAME}.framework PARENT_SCOPE)
--   endif()
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/0007-Use-nixpkgs-icu.patch b/pkgs/os-specific/darwin/swift-corelibs/0007-Use-nixpkgs-icu.patch
-deleted file mode 100644
-index 78fa517ce76d..000000000000
---- a/pkgs/os-specific/darwin/swift-corelibs/0007-Use-nixpkgs-icu.patch
-+++ /dev/null
-@@ -1,31 +0,0 @@
--diff -ur d/CoreFoundation/CMakeLists.txt e/CoreFoundation/CMakeLists.txt
----- d/CoreFoundation/CMakeLists.txt	1969-12-31 19:00:01.000000000 -0500
--+++ e/CoreFoundation/CMakeLists.txt	2023-06-29 19:13:15.561253229 -0400
--@@ -343,6 +343,7 @@
-- elseif(CMAKE_SYSTEM_NAME STREQUAL Darwin)
--   find_package(CURL REQUIRED)
--   target_include_directories(CoreFoundation PRIVATE ${CURL_INCLUDE_DIRS})
--+  find_package(ICU COMPONENTS uc i18n data REQUIRED)
--   find_package(LibXml2 REQUIRED)
--   target_include_directories(CoreFoundation PRIVATE ${LIBXML2_INCLUDE_DIR})
-- else()
--@@ -377,6 +378,9 @@
-- elseif(CMAKE_SYSTEM_NAME STREQUAL Darwin)
--   target_link_libraries(CoreFoundation PRIVATE
--     ${CURL_LIBRARIES}
--+    ICU::uc
--+    ICU::i18n
--+    ICU::data
--     ${LIBXML2_LIBRARIES})
-- else()
--   target_link_libraries(CoreFoundation
--@@ -408,9 +412,6 @@
--                         PROPERTIES LINK_FLAGS
--                           -Xlinker;@${CMAKE_SOURCE_DIR}/linux.ld;-Bsymbolic)
-- elseif(CMAKE_SYSTEM_NAME STREQUAL Darwin)
---  target_link_libraries(CoreFoundation
---                        PRIVATE
---                          icucore)
--   target_link_options(CoreFoundation
--                       PUBLIC
--                       "LINKER:-alias_list,../Base.subproj/DarwinSymbolAliases"
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/0008-Dont-link-libcurl.patch b/pkgs/os-specific/darwin/swift-corelibs/0008-Dont-link-libcurl.patch
-deleted file mode 100644
-index 4207bf1a82f5..000000000000
---- a/pkgs/os-specific/darwin/swift-corelibs/0008-Dont-link-libcurl.patch
-+++ /dev/null
-@@ -1,46 +0,0 @@
--diff -u a/CoreFoundation/CMakeLists.txt b/CoreFoundation/CMakeLists.txt
----- a/CoreFoundation/CMakeLists.txt	1969-12-31 19:00:01.000000000 -0500
--+++ b/CoreFoundation/CMakeLists.txt	2023-06-29 19:39:30.074449222 -0400
--@@ -104,7 +104,6 @@
--                 # URL
--                 URL.subproj/CFURL.inc.h
--                 URL.subproj/CFURLPriv.h
---                URL.subproj/CFURLSessionInterface.h
--               PUBLIC_HEADERS
--                 # FIXME: PrivateHeaders referenced by public headers
--                 Base.subproj/CFKnownLocations.h
--@@ -120,7 +119,6 @@
--                 String.subproj/CFRegularExpression.h
--                 String.subproj/CFRunArray.h
--                 URL.subproj/CFURLPriv.h
---                URL.subproj/CFURLSessionInterface.h
-- 
--                 # AppServices
--                 AppServices.subproj/CFNotificationCenter.h
--@@ -280,8 +278,7 @@
--                 URL.subproj/CFURL.c
--                 URL.subproj/CFURLAccess.c
--                 URL.subproj/CFURLComponents.c
---                URL.subproj/CFURLComponents_URIParser.c
---                URL.subproj/CFURLSessionInterface.c)
--+                URL.subproj/CFURLComponents_URIParser.c)
-- if(CMAKE_SYSTEM_NAME STREQUAL Linux OR CMAKE_SYSTEM_NAME STREQUAL Android)
--   target_compile_definitions(CoreFoundation
--                              PRIVATE
--@@ -341,8 +338,6 @@
--                              PRIVATE
--                                ${CURL_INCLUDE_DIRS})
-- elseif(CMAKE_SYSTEM_NAME STREQUAL Darwin)
---  find_package(CURL REQUIRED)
---  target_include_directories(CoreFoundation PRIVATE ${CURL_INCLUDE_DIRS})
--   find_package(ICU COMPONENTS uc i18n data REQUIRED)
--   find_package(LibXml2 REQUIRED)
--   target_include_directories(CoreFoundation PRIVATE ${LIBXML2_INCLUDE_DIR})
--@@ -377,7 +372,6 @@
--                           ${LIBXML2_LIBRARIES})
-- elseif(CMAKE_SYSTEM_NAME STREQUAL Darwin)
--   target_link_libraries(CoreFoundation PRIVATE
---    ${CURL_LIBRARIES}
--     ICU::uc
--     ICU::i18n
--     ICU::data
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix b/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-deleted file mode 100644
-index 96339ac47457..000000000000
---- a/pkgs/os-specific/darwin/swift-corelibs/corefoundation.nix
-+++ /dev/null
-@@ -1,114 +0,0 @@
+@@ -1,22 +0,0 @@
 -{
 -  lib,
 -  stdenv,
--  fetchFromGitHub,
--  fetchurl,
--  makeSetupHook,
--  cmake,
--  pkg-config,
--  launchd,
--  libdispatch,
--  python3Minimal,
--  libxml2,
--  objc4,
--  icu,
+-  libyaml,
 -}:
--
--let
--  # 10.12 adds a new sysdir.h that our version of CF in the main derivation depends on, but
--  # isn't available publicly, so instead we grab an older version of the same file that did
--  # not use sysdir.h, but provided the same functionality. Luckily it's simple :) hack hack
--  sysdir-free-system-directories = fetchurl {
--    url = "https://raw.githubusercontent.com/apple/swift-corelibs-foundation/9a5d8420f7793e63a8d5ec1ede516c4ebec939f0/CoreFoundation/Base.subproj/CFSystemDirectories.c";
--    sha256 = "0krfyghj4f096arvvpf884ra5czqlmbrgf8yyc0b3avqmb613pcc";
--  };
--in
 -
 -stdenv.mkDerivation {
--  pname = "swift-corefoundation";
--  version = "unstable-2018-09-14";
+-  name = "print-reexports";
+-  src = lib.sourceFilesBySuffices ./. [ ".c" ];
 -
--  src = fetchFromGitHub {
--    owner = "apple";
--    repo = "swift-corelibs-foundation";
--    rev = "71aaba20e1450a82c516af1342fe23268e15de0a";
--    sha256 = "17kpql0f27xxz4jjw84vpas5f5sn4vdqwv10g151rc3rswbwln1z";
--  };
+-  buildInputs = [ libyaml ];
 -
--  nativeBuildInputs = [
--    cmake
--    pkg-config
--    python3Minimal
--  ];
--  buildInputs = [
--    (lib.getDev launchd)
--    libdispatch
--    libxml2
--    objc4
--    icu
--  ];
--
--  patches = [
--    ./0001-Add-missing-TARGET_OS_-defines.patch
--    # CFMessagePort.h uses `bootstrap_check_in` without declaring it, which is defined in the launchd headers.
--    ./0002-Add-missing-launchd-header.patch
--    # CFURLComponents fails to build with clang 16 due to an invalid pointer conversion. This is fixed upstream.
--    ./0003-Fix-incompatible-pointer-conversion.patch
--    # Fix `CMakeLists.txt` to allow it to be used instead of `build.py` to build on Darwin.
--    ./0004-Fix-Darwin-cmake-build.patch
--    # Install CF framework in `$out/Library/Frameworks` instead of `$out/System/Frameworks`.
--    ./0005-Fix-framework-installation-path.patch
--    # Build a framework that matches the contents of the system CoreFoundation. This patch adds
--    # versioning and drops the prefix and suffix, so the dynamic library is named `CoreFoundation`
--    # instead of `libCoreFoundation.dylib`.
--    ./0006-System-CF-framework-compatibility.patch
--    # Link against the nixpkgs ICU instead of using Apple’s vendored version.
--    ./0007-Use-nixpkgs-icu.patch
--    # Don’t link against libcurl. This breaks a cycle between CF and curl, which depends on CF and
--    # uses the SystemConfiguration framework to support NAT64.
--    # This is safe because the symbols provided in CFURLSessionInterface are not provided by the
--    # system CoreFoundation. They are meant to be used by the implementation of `NSURLSession` in
--    # swift-corelibs-foundation, which is not built because it is not fully compatible with the
--    # system Foundation used on Darwin.
--    ./0008-Dont-link-libcurl.patch
--  ];
--
--  postPatch = ''
--    cd CoreFoundation
--
--    cp ${sysdir-free-system-directories} Base.subproj/CFSystemDirectories.c
--
--    # Includes xpc for some initialization routine that they don't define anyway, so no harm here
--    substituteInPlace PlugIn.subproj/CFBundlePriv.h \
--      --replace '#if (TARGET_OS_MAC' '#if (0'
--
--    # Why do we define __GNU__? Is that normal?
--    substituteInPlace Base.subproj/CFAsmMacros.h \
--      --replace '#if defined(__GNU__) ||' '#if 0 &&'
--
--    # The MIN macro doesn't seem to be defined sensibly for us. Not sure if our stdenv or their bug
--    substituteInPlace Base.subproj/CoreFoundation_Prefix.h \
--      --replace '#if DEPLOYMENT_TARGET_WINDOWS || DEPLOYMENT_TARGET_LINUX' '#if 1'
+-  buildPhase = ''
+-    $CC -lyaml -o print-reexports main.c
 -  '';
 -
--  env.NIX_CFLAGS_COMPILE = toString [
--    # Silence warnings regarding other targets
--    "-Wno-error=undef-prefix"
--    # Avoid redefinitions when including objc headers
--    "-DINCLUDE_OBJC=1"
--  ];
--
--  cmakeFlags = [
--    "-DBUILD_SHARED_LIBS=ON"
--    "-DCF_ENABLE_LIBDISPATCH=OFF"
--  ];
--
--  enableParallelBuilding = true;
--
--  postInstall = ''
--    install_name_tool -id '@rpath/CoreFoundation.framework/Versions/A/CoreFoundation' \
--      "$out/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation"
--
--    mkdir -p "$out/nix-support"
+-  installPhase = ''
+-    mkdir -p $out/bin
+-    mv print-reexports $out/bin
 -  '';
+-  meta.mainProgram = "print-reexports";
 -}
-diff --git a/pkgs/os-specific/darwin/swift-corelibs/libdispatch.nix b/pkgs/os-specific/darwin/swift-corelibs/libdispatch.nix
+diff --git a/pkgs/os-specific/darwin/print-reexports/main.c b/pkgs/os-specific/darwin/print-reexports/main.c
 deleted file mode 100644
-index c0299e390836..000000000000
---- a/pkgs/os-specific/darwin/swift-corelibs/libdispatch.nix
+index e6ff527da966..000000000000
+--- a/pkgs/os-specific/darwin/print-reexports/main.c
 +++ /dev/null
-@@ -1,20 +0,0 @@
+@@ -1,213 +0,0 @@
+-/**
+- * Display the list of re-exported libraries from a TAPI v2 .tbd file, one per
+- * line on stdout.
+- *
+- * TAPI files are the equivalent of library files for the purposes of linking.
+- * Like dylib files, they may re-export other libraries. In upstream usage
+- * these refer to the absolute paths of dylibs, and are resolved to .tbd files
+- * in combination with the syslibroot option. In nixpkgs, the .tbd files refer
+- * directly to other .tbd files without a syslibroot. Note that each .tbd file
+- * contains an install name, so the re-exported path does not affect the final
+- * result.
+- *
+- * In nixpkgs each framework is a distinct store path and some frameworks
+- * re-export other frameworks. The re-exported names are rewritten to refer to
+- * the store paths of dependencies via textual substitution. This utility is
+- * used to emit every file that is listed as a re-exported library, which
+- * allows the framework builder to verify their existence.
+- */
+-
+-#include <stdio.h>
+-#include <sys/errno.h>
+-#include <yaml.h>
+-
+-#define LOG(str, ...) fprintf(stderr, "%s", str)
+-
+-#define LOGF(...) fprintf(stderr, __VA_ARGS__)
+-
+-static yaml_node_t *get_mapping_entry(yaml_document_t *document, yaml_node_t *mapping, const char *name) {
+-  if (!mapping) {
+-    fprintf(stderr, "get_mapping_entry: mapping is null\n");
+-    return NULL;
+-  }
+-
+-  for (
+-      yaml_node_pair_t *pair = mapping->data.mapping.pairs.start;
+-      pair < mapping->data.mapping.pairs.top;
+-      ++pair
+-  ) {
+-    yaml_node_t *key = yaml_document_get_node(document, pair->key);
+-
+-    if (!key) {
+-      LOGF("key (%d) is null\n", pair->key);
+-      return NULL;
+-    }
+-
+-    if (key->type != YAML_SCALAR_NODE) {
+-      LOG("get_mapping_entry: key is not a scalar\n");
+-      return NULL;
+-    }
+-
+-    if (strncmp((const char *)key->data.scalar.value, name, key->data.scalar.length) != 0) {
+-      continue;
+-    }
+-
+-    return yaml_document_get_node(document, pair->value);
+-  }
+-
+-  return NULL;
+-}
+-
+-static int emit_reexports_v2(yaml_document_t *document) {
+-  yaml_node_t *root = yaml_document_get_root_node(document);
+-
+-  yaml_node_t *exports = get_mapping_entry(document, root, "exports");
+-
+-  if (!exports) {
+-    return 1;
+-  }
+-
+-  if (exports->type != YAML_SEQUENCE_NODE) {
+-    LOG("value is not a sequence\n");
+-    return 0;
+-  }
+-
+-  for (
+-      yaml_node_item_t *export = exports->data.sequence.items.start;
+-      export < exports->data.sequence.items.top;
+-      ++export
+-  ) {
+-    yaml_node_t *export_node = yaml_document_get_node(document, *export);
+-
+-    yaml_node_t *reexports = get_mapping_entry(document, export_node, "re-exports");
+-
+-    if (!reexports) {
+-      continue;
+-    }
+-
+-    if (reexports->type != YAML_SEQUENCE_NODE) {
+-      LOG("re-exports is not a sequence\n");
+-      return 0;
+-    }
+-
+-    for (
+-        yaml_node_item_t *reexport = reexports->data.sequence.items.start;
+-        reexport < reexports->data.sequence.items.top;
+-        ++reexport
+-    ) {
+-      yaml_node_t *val = yaml_document_get_node(document, *reexport);
+-
+-      if (val->type != YAML_SCALAR_NODE) {
+-        LOG("item is not a scalar\n");
+-        return 0;
+-      }
+-
+-      fwrite(val->data.scalar.value, val->data.scalar.length, 1, stdout);
+-      putchar('\n');
+-    }
+-  }
+-
+-  return 1;
+-}
+-
+-static int emit_reexports_v4(yaml_document_t *document) {
+-  yaml_node_t *root = yaml_document_get_root_node(document);
+-  yaml_node_t *reexports = get_mapping_entry(document, root, "reexported-libraries");
+-
+-  if (!reexports) {
+-    return 1;
+-  }
+-
+-  if (reexports->type != YAML_SEQUENCE_NODE) {
+-    LOG("value is not a sequence\n");
+-    return 0;
+-  }
+-
+-  for (
+-      yaml_node_item_t *entry = reexports->data.sequence.items.start;
+-      entry < reexports->data.sequence.items.top;
+-      ++entry
+-  ) {
+-    yaml_node_t *entry_node = yaml_document_get_node(document, *entry);
+-
+-    yaml_node_t *libs = get_mapping_entry(document, entry_node, "libraries");
+-
+-    if (!libs) {
+-      continue;
+-    }
+-
+-    if (libs->type != YAML_SEQUENCE_NODE) {
+-      LOG("libraries is not a sequence\n");
+-      return 0;
+-    }
+-
+-    for (
+-        yaml_node_item_t *lib = libs->data.sequence.items.start;
+-        lib < libs->data.sequence.items.top;
+-        ++lib
+-    ) {
+-      yaml_node_t *val = yaml_document_get_node(document, *lib);
+-
+-      if (val->type != YAML_SCALAR_NODE) {
+-        LOG("item is not a scalar\n");
+-        return 0;
+-      }
+-
+-      fwrite(val->data.scalar.value, val->data.scalar.length, 1, stdout);
+-      putchar('\n');
+-    }
+-  }
+-
+-  return 1;
+-}
+-
+-int main(int argc, char **argv) {
+-  int result = 0;
+-
+-  if (argc != 2) {
+-    fprintf(stderr, "Invalid usage\n");
+-    result = 2;
+-    goto done;
+-  }
+-
+-  FILE *f = fopen(argv[1], "r");
+-  if (!f) {
+-    perror("opening input file");
+-    result = errno;
+-    goto done;
+-  }
+-
+-  yaml_parser_t yaml_parser;
+-  if (!yaml_parser_initialize(&yaml_parser)) {
+-    fprintf(stderr, "Failed to initialize yaml parser\n");
+-    result = 1;
+-    goto err_file;
+-  }
+-
+-  yaml_parser_set_input_file(&yaml_parser, f);
+-
+-  yaml_document_t yaml_document;
+-
+-  if(!yaml_parser_load(&yaml_parser, &yaml_document)) {
+-    fprintf(stderr, "Failed to load yaml file\n");
+-    result = 1;
+-    goto err_yaml;
+-  }
+-
+-  // Try both, only fail if one reports an error.  A lack of re-exports is not
+-  // considered an error.
+-  int ok = 1;
+-  ok = ok && emit_reexports_v2(&yaml_document);
+-  ok = ok && emit_reexports_v4(&yaml_document);
+-
+-  result = !ok;
+-
+-err_yaml:
+-  yaml_parser_delete(&yaml_parser);
+-
+-err_file:
+-  fclose(f);
+-
+-done:
+-  return result;
+-}
+diff --git a/pkgs/os-specific/darwin/print-reexports/setup-hook.sh b/pkgs/os-specific/darwin/print-reexports/setup-hook.sh
+deleted file mode 100644
+index 9efb00aeb4dc..000000000000
+--- a/pkgs/os-specific/darwin/print-reexports/setup-hook.sh
++++ /dev/null
+@@ -1,19 +0,0 @@
+-fixupOutputHooks+=('checkTbdReexports')
+-
+-checkTbdReexports() {
+-  local dir="$1"
+-
+-  while IFS= read -r -d $'\0' tbd; do
+-    echo "checkTbdRexports: checking re-exports in $tbd"
+-    while read -r target; do
+-      local expected="${target%.dylib}.tbd"
+-      if ! [ -e "$expected" ]; then
+-        echo -e "Re-export missing:\n\t'$target'\n\t(expected '$expected')"
+-        echo -e "While processing\n\t'$tbd'"
+-        exit 1
+-      else
+-        echo "Re-exported target '$target' ok"
+-      fi
+-    done < <(print-reexports "$tbd")
+-  done < <(find $prefix -type f -name '*.tbd' -print0)
+-}
+diff --git a/pkgs/os-specific/darwin/rewrite-tbd/default.nix b/pkgs/os-specific/darwin/rewrite-tbd/default.nix
+deleted file mode 100644
+index 1026d9a8983a..000000000000
+--- a/pkgs/os-specific/darwin/rewrite-tbd/default.nix
++++ /dev/null
+@@ -1,41 +0,0 @@
 -{
 -  stdenv,
+-  lib,
 -  fetchFromGitHub,
--  cmake,
--  xnu-new,
+-  libyaml,
 -}:
 -
--stdenv.mkDerivation rec {
--  name = "swift-corelibs-libdispatch";
+-stdenv.mkDerivation {
+-  pname = "rewrite-tbd";
+-  version = "unstable-2023-03-27";
+-
 -  src = fetchFromGitHub {
--    owner = "apple";
--    repo = name;
--    rev = "f83b5a498bad8e9ff8916183cf6e8ccf677c346b";
--    sha256 = "1czkyyc9llq2mnqfp19mzcfsxzas0y8zrk0gr5hg60acna6jkz2l";
+-    owner = "thefloweringash";
+-    repo = "rewrite-tbd";
+-    rev = "d7852691762635028d237b7d00c3dc6a6613de79";
+-    hash = "sha256-syxioFiGvEv4Ypk5hlIjLQth5YmdFdr+NC+aXSXzG4k=";
 -  };
--  nativeBuildInputs = [ cmake ];
--  buildInputs = [
--    xnu-new
+-
+-  # Nix takes care of these paths. Avoiding the use of `pkg-config` prevents an infinite recursion.
+-  postPatch = ''
+-    substituteInPlace Makefile.boot \
+-      --replace '$(shell pkg-config --cflags yaml-0.1)' "" \
+-      --replace '$(shell pkg-config --libs yaml-0.1)' "-lyaml"
+-  '';
+-
+-  buildInputs = [ libyaml ];
+-
+-  makeFlags = [
+-    "-f"
+-    "Makefile.boot"
+-    "PREFIX=${placeholder "out"}"
 -  ];
+-
+-  meta = with lib; {
+-    homepage = "https://github.com/thefloweringash/rewrite-tbd/";
+-    description = "Rewrite filepath in .tbd to Nix applicable format";
+-    mainProgram = "rewrite-tbd";
+-    platforms = platforms.unix;
+-    license = licenses.mit;
+-  };
 -}
 diff --git a/pkgs/top-level/darwin-aliases.nix b/pkgs/top-level/darwin-aliases.nix
-index 2004fb743a96..9532dbf83749 100644
+index 9532dbf83749..108ccdd0cdd0 100644
 --- a/pkgs/top-level/darwin-aliases.nix
 +++ b/pkgs/top-level/darwin-aliases.nix
-@@ -94,4 +94,5 @@ mapAliases ({
+@@ -90,6 +90,11 @@ mapAliases ({
+ 
+   ### P ###
+   postLinkSignHook = throw "'darwin.postLinkSignHook' has been removed because it is obsolete"; # added 2025-02-23
++  print-reexports = throw "'darwin.print-reexports' has been removed as it was unused"; # added 2025-04-20
++
++  ### R ###
++
++  rewrite-tbd = throw "'darwin.rewrite-tbd' has been removed, as it was unused and replaced by `llvm-readtapi(1)`"; # added 2025-04-20
+ 
    ### S ###
  
-   stubs = throw "'darwin.stubs.*' have been removed as they were unused"; # added 2025-04-20
-+  swift-corelibs-foundation = throw "'darwin.swift-corelibs-foundation' has been removed, as it was broken and is no longer used"; # added 2025-04-20
- })
 diff --git a/pkgs/top-level/darwin-packages.nix b/pkgs/top-level/darwin-packages.nix
-index 7a5a5ed7cd99..c17b9bbe948d 100644
+index c17b9bbe948d..3a9bd59fa668 100644
 --- a/pkgs/top-level/darwin-packages.nix
 +++ b/pkgs/top-level/darwin-packages.nix
-@@ -263,12 +263,6 @@ makeScopeWithSplicing' {
-         propagatedBuildInputs = [ pkgs.pkgsBuildHost.openssl ];
-       } ../os-specific/darwin/xcode-project-check-hook/setup-hook.sh;
+@@ -174,15 +174,6 @@ makeScopeWithSplicing' {
  
--      # Formerly the CF attribute. Use this is you need the open source release.
--      swift-corelibs-foundation = callPackage ../os-specific/darwin/swift-corelibs/corefoundation.nix { };
+       DarwinTools = callPackage ../os-specific/darwin/DarwinTools { };
+ 
+-      print-reexports = callPackage ../os-specific/darwin/print-reexports { };
 -
--      # As the name says, this is broken, but I don't want to lose it since it's a direction we want to go in
--      # libdispatch-broken = callPackage ../os-specific/darwin/swift-corelibs/libdispatch.nix { };
+-      rewrite-tbd = callPackage ../os-specific/darwin/rewrite-tbd { };
 -
-       # See doc/packages/darwin-builder.section.md
-       linux-builder = lib.makeOverridable (
-         { modules }:
+-      checkReexportsHook = pkgs.makeSetupHook {
+-        name = "darwin-check-reexports-hook";
+-        propagatedBuildInputs = [ pkgs.darwin.print-reexports ];
+-      } ../os-specific/darwin/print-reexports/setup-hook.sh;
+-
+       libunwind = callPackage ../os-specific/darwin/libunwind { };
+ 
+       sigtool = callPackage ../os-specific/darwin/sigtool { };

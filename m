@@ -1,35 +1,31 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "nicolas-goudry" <nicolas-goudry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ueviewer: add missing deps
-Date: Sun, 20 Apr 2025 00:21:32 +0000
-Message-ID: <400202.c2816918262@nixpkgs.nixlore.dev>
-In-Reply-To: <400202@nixpkgs.nixlore.dev>
-References: <400202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gitkraken: setup auto-update script
+Date: Sun, 20 Apr 2025 00:22:56 +0000
+Message-ID: <400203.c2816918730@nixpkgs.nixlore.dev>
+In-Reply-To: <400203@nixpkgs.nixlore.dev>
+References: <400203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400202#issuecomment-2816918262
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400203#issuecomment-2816918730
+X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+I tested the update script manually by running it:
 
-Generated using [`nixpkgs-review-gha`](https://github.com/Defelo/nixpkgs-review-gha)
+```
+./pkgs/by-name/gi/gitkraken/update.sh
+```
 
-Command: `nixpkgs-review pr 400202`
+…and by running `nix-update`…
 
-Logs: https://github.com/awwpotato/nixpkgs-review-gha/actions/runs/14554115626
+```bash
+nix-update gitkraken -u
+```
 
----
-### `x86_64-linux`
+…and `nixpkgs-update`:
 
-  :white_check_mark: 1 package built:
-
-- ueviewer
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- ueviewer
+```bash
+nixpkgs-update update 'gitkraken 10.8.0 11.0.0'
+```

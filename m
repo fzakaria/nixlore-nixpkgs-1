@@ -1,28 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] home-assistant: 2025.4.2 -> 2025.4.3
-Date: Sun, 20 Apr 2025 14:19:38 +0000
-Message-ID: <400270.rc2051734751@nixpkgs.nixlore.dev>
-In-Reply-To: <400270.patch.19254bd10a1e@nixpkgs.nixlore.dev>
-References: <400270@nixpkgs.nixlore.dev> <400270.patch.19254bd10a1e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] SDL2_image_2_0: drop
+Date: Sun, 20 Apr 2025 14:19:54 +0000
+Message-ID: <400338.rc2051734800@nixpkgs.nixlore.dev>
+In-Reply-To: <400338.patch.8a6d7844ef50@nixpkgs.nixlore.dev>
+References: <400338@nixpkgs.nixlore.dev> <400338.patch.8a6d7844ef50@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400270#discussion_r2051734751
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400338#discussion_r2051734800
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix b/pkgs/servers/home-assistant/pytest-homeassistant-custom-component.nix
-> @@ -18,7 +18,7 @@
->  
->  buildPythonPackage rec {
->    pname = "pytest-homeassistant-custom-component";
-> -  version = "0.13.233";
-> +  version = "0.13.235";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.12";
+> diff --git a/pkgs/by-name/sd/SDL2_image/package.nix b/pkgs/by-name/sd/SDL2_image/package.nix
+> @@ -36,16 +37,20 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    libwebp
+> -    zlib
+> -  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ Foundation ];
+> +  buildInputs =
+> +    [
+> +      SDL2
+> +      giflib
+> +      libXpm
 
-```suggestion
-  disabled = pythonOlder "3.13";
-```
+While we are here: `libXpm` and `giflib` are being flagged by my `nix-check-deps` tool - are they actually required?

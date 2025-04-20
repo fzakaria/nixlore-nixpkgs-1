@@ -1,17 +1,23 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dino: 0.4.5 -> 0.5.0
-Date: Sun, 20 Apr 2025 17:39:55 +0000
-Message-ID: <398018.r2780299081@nixpkgs.nixlore.dev>
-In-Reply-To: <398018@nixpkgs.nixlore.dev>
-References: <398018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] qmmp: 2.1.8 -> 2.2.5, move to by-name
+Date: Sun, 20 Apr 2025 22:58:45 +0000
+Message-ID: <397854.c2817377703@nixpkgs.nixlore.dev>
+In-Reply-To: <397854@nixpkgs.nixlore.dev>
+References: <397854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398018#pullrequestreview-2780299081
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397854#issuecomment-2817377703
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> >   * We can probably avoid rebuilding soxr by using similar tricks as found in `git grep -- "-D.*getDev .*include"`.
+> 
+> Which part? I tried, but it didn't work.
 
-Reviewed-by: 0xda157 <0xda157@users.noreply.github.com>
+The part(s) where the path to a (working) include dir gets passed in cmakeFlags?
+
+Anyway, I found the root cause being a combination of Nixpkgs using multiple-outputs, soxr not using GNUInstallDirs and soxr.pc not using `includedir=` variable (which the Nixpkgs setup hook handles). In total, that results in soxr.pc containing a bad include directory path.
+
+Fix here: https://github.com/NixOS/nixpkgs/pull/400411

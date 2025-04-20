@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuitka: 2.2.3 -> 2.6.9
-Date: Sun, 20 Apr 2025 11:11:53 +0000
-Message-ID: <398866.merged.1745147513@nixpkgs.nixlore.dev>
-In-Reply-To: <398866@nixpkgs.nixlore.dev>
-References: <398866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: drop uses of `libsoup_2_4` where possible
+Date: Sun, 20 Apr 2025 11:22:21 +0000
+Message-ID: <398783.c2817123337@nixpkgs.nixlore.dev>
+In-Reply-To: <398783@nixpkgs.nixlore.dev>
+References: <398783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398866
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398783#issuecomment-2817123337
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f63ace05c60e653fc34a4d086dd8a96aca12aa85.
+I am hoping to get this in before 25.05 gets blocked (https://github.com/NixOS/nixpkgs/issues/393359)

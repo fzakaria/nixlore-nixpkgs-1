@@ -1,26 +1,19 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mise: 2025.4.1 -> 2025.4.5
-Date: Sun, 20 Apr 2025 18:23:35 +0000
-Message-ID: <399985.c2817283741@nixpkgs.nixlore.dev>
-In-Reply-To: <399985@nixpkgs.nixlore.dev>
-References: <399985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] doc: add dark mode and other styling improvements
+Date: Sun, 20 Apr 2025 19:51:20 +0000
+Message-ID: <400012.r2780319728@nixpkgs.nixlore.dev>
+In-Reply-To: <400012@nixpkgs.nixlore.dev>
+References: <400012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399985#issuecomment-2817283741
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400012#pullrequestreview-2780319728
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+LGTM on cursory review. (I personally prefer a screenshot of what it should be like, but this looks innocuous enough of a change that I trust it will be alright.)
 
-Command: `nixpkgs-review pr 399985`
-
----
-### `x86_64-darwin`
-
-  :x: 1 package failed to build:
-
-- mise
+Reviewed-by: fricklerhandwerk <fricklerhandwerk@users.noreply.github.com>

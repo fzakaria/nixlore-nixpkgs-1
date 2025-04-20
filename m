@@ -1,19 +1,17 @@
-From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnuchess: 6.2.9 -> 6.2.11
-Date: Sun, 20 Apr 2025 02:00:52 +0000
-Message-ID: <400209.r2780126924@nixpkgs.nixlore.dev>
-In-Reply-To: <400209@nixpkgs.nixlore.dev>
-References: <400209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.neo: 0.14.0 -> 0.14.1
+Date: Sun, 20 Apr 2025 02:03:54 +0000
+Message-ID: <400224.r2780127198@nixpkgs.nixlore.dev>
+In-Reply-To: <400224@nixpkgs.nixlore.dev>
+References: <400224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400209#pullrequestreview-2780126924
-X-GitHub-Login: ethancedwards8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400224#pullrequestreview-2780127198
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Approved automatically following the successful run of `nixpkgs-review`.
-
-Reviewed-by: ethancedwards8 <ethancedwards8@users.noreply.github.com>
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

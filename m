@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] posting: 2.5.4 -> 2.6.0
-Date: Sun, 20 Apr 2025 00:23:11 +0000
-Message-ID: <398881.merged.1745108591@nixpkgs.nixlore.dev>
-In-Reply-To: <398881@nixpkgs.nixlore.dev>
-References: <398881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove usage of deprecated apple_sdk frameworks
+Date: Sun, 20 Apr 2025 00:46:03 +0000
+Message-ID: <398707.merged.1745109963@nixpkgs.nixlore.dev>
+In-Reply-To: <398707@nixpkgs.nixlore.dev>
+References: <398707@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398881
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398707
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c1d67e2e13e4d859aa895fa13d1eb38f6e4764e0.
+Merged into staging as b59337b837c46ff8406594d630096a6b2a39f889.

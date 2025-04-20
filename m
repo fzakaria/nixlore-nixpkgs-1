@@ -1,57 +1,23 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python313Packages.agate: 1.11.0 -> 1.13.0
-Date: Sun, 20 Apr 2025 15:15:13 +0000
-Message-ID: <400348.patch.c4ca44dff3f2@nixpkgs.nixlore.dev>
-In-Reply-To: <400348@nixpkgs.nixlore.dev>
-References: <400348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] home-assistant: 2025.4.2 -> 2025.4.3
+Date: Sun, 20 Apr 2025 15:19:23 +0000
+Message-ID: <400270.rc2051746432@nixpkgs.nixlore.dev>
+In-Reply-To: <400270.rc2051745682@nixpkgs.nixlore.dev>
+References: <400270@nixpkgs.nixlore.dev> <400270.rc2051745682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400348/commits/c4ca44dff3f23b51796d66603728fb96d61b4fd0
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400270#discussion_r2051746432
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/wireservice/agate/compare/refs/tags/1.11.0...refs/tags/1.13.0
+> diff --git a/pkgs/servers/home-assistant/tests.nix b/pkgs/servers/home-assistant/tests.nix
+> @@ -78,6 +78,12 @@ let
+>    };
+>  
+>    extraPytestFlagsArray = {
+> +    backup = [
+> +      "--snapshot-update"
 
-Changelog: https://github.com/wireservice/agate/blob/1.13.0/CHANGELOG.rst
----
- pkgs/development/python-modules/agate/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/development/python-modules/agate/default.nix b/pkgs/development/python-modules/agate/default.nix
-index 629bf40b52b2..d1f44b39eb9a 100644
---- a/pkgs/development/python-modules/agate/default.nix
-+++ b/pkgs/development/python-modules/agate/default.nix
-@@ -19,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "agate";
--  version = "1.11.0";
-+  version = "1.13.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "wireservice";
-     repo = "agate";
-     tag = version;
--    hash = "sha256-JVBf21as4DNmGT84dSG+54RIU6PbRBoLPSsWj2FGXxc=";
-+    hash = "sha256-jDeme5eOuX9aQ+4A/pLnH/SuCOztyZzKdSBYKVC63Bk=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -52,11 +52,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "agate" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Python data analysis library that is optimized for humans instead of machines";
-     homepage = "https://github.com/wireservice/agate";
-     changelog = "https://github.com/wireservice/agate/blob/${version}/CHANGELOG.rst";
--    license = with licenses; [ mit ];
-+    license = with lib.licenses; [ mit ];
-     maintainers = [ ];
-   };
- }
+Fair.

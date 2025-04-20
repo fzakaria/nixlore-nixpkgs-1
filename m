@@ -1,15 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2025.418.1 -> 2025.420.0
-Date: Sun, 20 Apr 2025 09:59:06 +0000
-Message-ID: <400273.merged.1745143146@nixpkgs.nixlore.dev>
-In-Reply-To: <400273@nixpkgs.nixlore.dev>
-References: <400273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-caps-viewer: 4.00 -> 4.01
+Date: Sun, 20 Apr 2025 10:02:31 +0000
+Message-ID: <400215.r2780203042@nixpkgs.nixlore.dev>
+In-Reply-To: <400215@nixpkgs.nixlore.dev>
+References: <400215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400273
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400215#pullrequestreview-2780203042
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ab4616363fb0f95aaa49b59e3dc3d35e6592a7e1.
+Approved.
+
+Changelog looks good.
+
+Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>

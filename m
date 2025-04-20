@@ -1,23 +1,27 @@
-From: "Majiir" <Majiir@users.noreply.github.com>
+From: "plietar" <plietar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: wireguard fails with useNetworkd = true if ipv6 is disabled
-Date: Sun, 20 Apr 2025 17:23:14 +0000
-Message-ID: <367370.c2817263518@nixpkgs.nixlore.dev>
-In-Reply-To: <367370@nixpkgs.nixlore.dev>
-References: <367370@nixpkgs.nixlore.dev>
+Subject: Re: `writeShellApplication` does not quote `runtimeEnv` strings, triggering SC2209
+Date: Sun, 20 Apr 2025 21:16:02 +0000
+Message-ID: <367288.c2817343518@nixpkgs.nixlore.dev>
+In-Reply-To: <367288@nixpkgs.nixlore.dev>
+References: <367288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367370#issuecomment-2817263518
-X-GitHub-Login: Majiir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/367288#issuecomment-2817343518
+X-GitHub-Login: plietar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also `fwMark` option is broken with `networkd`: type mismatch.
+I've run into a similar situation in a case, albeit with a different shell check code, where the environment variable value contains a dollar sign:
+```nix
+runtimeEnv.TEST_VAR = "$abc";
+```
 
-@jpathy Please open a separate issue for this.
+```
+> TEST_VAR='$abc'
+>          ^----^ SC2016 (info): Expressions don't expand in single quotes, use double quotes for that.
+```
 
----
+Disabling those checks (SC2209, SC2016, maybe others) for the `toShellVar` lines seems like the best option. Changing the quoting behaviour wouldn't fix the SC2016 usecase.
 
-> Finally, I re-enabled ipv6 and put the build back on the master branch: this one appears to be working, so I surmise something is going wrong when ipv6 is disabled.
-
-@pwaller I'm unable to reproduce this for now. Can you reproduce this with a NixOS test? You can start with `nixos/tests/wireguard/networkd.nix` and modify it to match your IPv6 configuration. You can run that test with `nix build .#nixosTests.wireguard.wireguard-networkd-linux-latest`.
+EDIT: some more checks that I've hit, SC2089 and SC2090, from using `runtimeEnv.TEST_VAR = "\"";`

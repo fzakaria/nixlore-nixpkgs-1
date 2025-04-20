@@ -1,120 +1,39 @@
 From: "Nicolas Goudry" <goudry.nicolas@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] gitkraken: order attributes alphabetically
-Date: Sun, 20 Apr 2025 00:18:01 +0000
-Message-ID: <400203.patch.04db8541906d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] gitkraken: remove scoped lib usage
+Date: Sun, 20 Apr 2025 00:18:02 +0000
+Message-ID: <400203.patch.1d83124971ca@nixpkgs.nixlore.dev>
 In-Reply-To: <400203@nixpkgs.nixlore.dev>
 References: <400203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400203/commits/04db8541906db5e2e0e1594203882ffd37c525dc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400203/commits/1d83124971cafcdb9820bfbdd37ddd2e8537b7f0
 X-GitHub-Login: nicolas-goudry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gi/gitkraken/package.nix | 78 +++++++++++++--------------
- 1 file changed, 39 insertions(+), 39 deletions(-)
+ pkgs/by-name/gi/gitkraken/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/gi/gitkraken/package.nix b/pkgs/by-name/gi/gitkraken/package.nix
-index 8f3d34548a38..a3b747682e9a 100644
+index a3b747682e9a..6478f127006b 100644
 --- a/pkgs/by-name/gi/gitkraken/package.nix
 +++ b/pkgs/by-name/gi/gitkraken/package.nix
-@@ -1,58 +1,58 @@
- {
-   lib,
-   stdenv,
--  libXcomposite,
--  libgnome-keyring,
-+  buildPackages,
-+  copyDesktopItems,
-+  fetchzip,
-+  makeDesktopItem,
-   makeWrapper,
--  udev,
--  curlWithGnuTls,
-+  nix-update-script,
-+  adwaita-icon-theme,
-   alsa-lib,
--  libXfixes,
-+  at-spi2-atk,
-+  at-spi2-core,
-   atk,
--  gtk3,
--  libXrender,
--  pango,
--  adwaita-icon-theme,
-+  cacert,
-   cairo,
--  freetype,
--  fontconfig,
--  libX11,
--  libXi,
--  libxcb,
--  libXext,
--  libXcursor,
--  glib,
--  libXScrnSaver,
--  libxkbfile,
--  libXtst,
--  nss,
--  nspr,
-   cups,
--  fetchzip,
-+  curlWithGnuTls,
-+  dbus,
-+  e2fsprogs,
-   expat,
-+  fontconfig,
-+  freetype,
-   gdk-pixbuf,
-+  git,
-+  glib,
-+  gtk3,
-+  krb5,
-+  libGL,
-+  libX11,
-+  libXScrnSaver,
-+  libXcomposite,
-+  libXcursor,
-   libXdamage,
-+  libXext,
-+  libXfixes,
-+  libXi,
-   libXrandr,
--  dbus,
--  makeDesktopItem,
--  openssl,
--  wrapGAppsHook3,
--  buildPackages,
--  at-spi2-atk,
--  at-spi2-core,
--  libuuid,
--  e2fsprogs,
--  krb5,
-+  libXrender,
-+  libXtst,
-   libdrm,
-   libgbm,
--  unzip,
--  copyDesktopItems,
--  libxshmfence,
-+  libgnome-keyring,
-+  libuuid,
-+  libxcb,
-   libxkbcommon,
--  git,
--  libGL,
-+  libxkbfile,
-+  libxshmfence,
-+  nspr,
-+  nss,
-+  openssl,
-+  pango,
-+  udev,
-+  unzip,
-   zlib,
--  cacert,
- }:
+@@ -80,13 +80,13 @@ let
  
- let
+   src = srcs.${stdenv.hostPlatform.system} or throwSystem;
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.gitkraken.com/git-client";
+     description = "Simplifying Git for any OS";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+-    license = licenses.unfree;
++    license = lib.licenses.unfree;
+     platforms = builtins.attrNames srcs;
+-    maintainers = with maintainers; [
++    maintainers = with lib.maintainers; [
+       nicolas-goudry
+       Rishik-Y
+     ];

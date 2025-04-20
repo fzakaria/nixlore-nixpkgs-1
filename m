@@ -1,17 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: disable autoPatchelf on $debug
-Date: Sun, 20 Apr 2025 22:48:20 +0000
-Message-ID: <400347.r2780352823@nixpkgs.nixlore.dev>
-In-Reply-To: <400347@nixpkgs.nixlore.dev>
-References: <400347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soxr: fix include directory in pkgconfig file
+Date: Sun, 20 Apr 2025 22:53:49 +0000
+Message-ID: <400409.closed.1745189629@nixpkgs.nixlore.dev>
+In-Reply-To: <400409@nixpkgs.nixlore.dev>
+References: <400409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400347#pullrequestreview-2780352823
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400409
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wegank <wegank@users.noreply.github.com>
+Closed without merging.

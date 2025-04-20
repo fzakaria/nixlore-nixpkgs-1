@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "74k1" <74k1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.speechrecognition: 3.14.1 -> 3.14.2
-Date: Sat, 19 Apr 2025 23:03:03 +0000
-Message-ID: <392599.closed.1745103783@nixpkgs.nixlore.dev>
-In-Reply-To: <392599@nixpkgs.nixlore.dev>
-References: <392599@nixpkgs.nixlore.dev>
+Subject: Re: Package request: remark42
+Date: Sun, 20 Apr 2025 15:51:33 +0000
+Message-ID: <392724.c2817230727@nixpkgs.nixlore.dev>
+In-Reply-To: <392724@nixpkgs.nixlore.dev>
+References: <392724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/392599
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/392724#issuecomment-2817230727
+X-GitHub-Login: 74k1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I found an alternative that I'll be using. - I personally have no need for remark42 anymore and it doesnt seem like anyone else would need/want it in nixos. Therefore I'll be closing this issue to minimize open issues for NixOS. :)
+
+The alternative I'm using now: https://giscus.app/

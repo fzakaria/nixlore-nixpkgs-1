@@ -1,15 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.11] Kernel updates for 2025-04-20
-Date: Sun, 20 Apr 2025 15:38:07 +0000
-Message-ID: <400352.merged.1745163487@nixpkgs.nixlore.dev>
-In-Reply-To: <400352@nixpkgs.nixlore.dev>
-References: <400352@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixVersions.nix_2_28: 2.28.1 -> 2.28.2
+Date: Sun, 20 Apr 2025 15:38:58 +0000
+Message-ID: <400262.r2780274955@nixpkgs.nixlore.dev>
+In-Reply-To: <400262@nixpkgs.nixlore.dev>
+References: <400262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400352
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400262#pullrequestreview-2780274955
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.11 as bcd63d97f901f23b9081f4ab5286b4a967d42038.
+Approved.
+
+LGTM if ofborg passes.
+No changes in upstream packaging.
+
+Reviewed-by: roberth <roberth@users.noreply.github.com>

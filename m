@@ -1,19 +1,24 @@
-From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mautrix-signal: 0.8.1 -> 0.8.2
-Date: Sun, 20 Apr 2025 14:44:14 +0000
-Message-ID: <400087.c2817199575@nixpkgs.nixlore.dev>
-In-Reply-To: <400087@nixpkgs.nixlore.dev>
-References: <400087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] home-assistant-custom-components.benqprojector: init at 0.1.3
+Date: Sun, 20 Apr 2025 14:50:10 +0000
+Message-ID: <400094.rc2051740609@nixpkgs.nixlore.dev>
+In-Reply-To: <400094.patch.44dd157b6fdd@nixpkgs.nixlore.dev>
+References: <400094@nixpkgs.nixlore.dev> <400094.patch.44dd157b6fdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400087#issuecomment-2817199575
-X-GitHub-Login: SchweGELBin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094#discussion_r2051740609
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Keep in mind that `libsignal-ffi` also needs an update and it needs to match exactly what mautrix-signal is using. Otherwise we're subject to unexpected bugs.
-> 
-> I did it myself this time since I only noticed after deploying this to my own setup for testing 🙈
+> diff --git a/nixos/modules/services/home-automation/home-assistant.nix b/nixos/modules/services/home-automation/home-assistant.nix
+> @@ -111,7 +111,9 @@ let
+>      hasAttrByPath (splitString "." component) cfg.config
+>      || useComponentPlatform component
+>      || useExplicitComponent component
+> -    || builtins.elem component (cfg.extraComponents ++ cfg.defaultIntegrations);
+> +    || builtins.elem component (
+> +      cfg.extraComponents ++ cfg.defaultIntegrations ++ map (getAttr "domain") cfg.customComponents
 
-Alright thanks. I didn't know this.
+inherit getAttr from lib in L23.

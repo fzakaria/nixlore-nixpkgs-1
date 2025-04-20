@@ -1,96 +1,94 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/24] libarchive-qt: use qt6
-Date: Sun, 20 Apr 2025 01:21:51 +0000
-Message-ID: <400220.patch.818e61aad032@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/24] CuboCore.corefm: 4.5.0 -> 5.0.0
+Date: Sun, 20 Apr 2025 01:21:52 +0000
+Message-ID: <400220.patch.4a9574916ddc@nixpkgs.nixlore.dev>
 In-Reply-To: <400220@nixpkgs.nixlore.dev>
 References: <400220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400220/commits/818e61aad032624bf6a556e72826cc3278d07d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400220/commits/4a9574916ddc136301acf77fb7f40264f358f1ca
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://gitlab.com/cubocore/coreapps/corefm/-/compare/v4.5.0...v5.0.0
 ---
- .../libraries/libarchive-qt/default.nix       | 23 +++++++++++--------
- pkgs/top-level/all-packages.nix               |  2 +-
- 2 files changed, 15 insertions(+), 10 deletions(-)
+ .../misc/cubocore-packages/corefm/default.nix | 27 ++++++++++---------
+ pkgs/top-level/cubocore-packages.nix          |  2 +-
+ 2 files changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/libraries/libarchive-qt/default.nix b/pkgs/development/libraries/libarchive-qt/default.nix
-index 1ed4e92e5b9b..74b7f79a11d1 100644
---- a/pkgs/development/libraries/libarchive-qt/default.nix
-+++ b/pkgs/development/libraries/libarchive-qt/default.nix
-@@ -1,6 +1,6 @@
+diff --git a/pkgs/applications/misc/cubocore-packages/corefm/default.nix b/pkgs/applications/misc/cubocore-packages/corefm/default.nix
+index 1bdf0f104dee..43407b104869 100644
+--- a/pkgs/applications/misc/cubocore-packages/corefm/default.nix
++++ b/pkgs/applications/misc/cubocore-packages/corefm/default.nix
+@@ -1,42 +1,43 @@
  {
 -  mkDerivation,
    lib,
 +  stdenv,
    fetchFromGitLab,
-   libarchive,
-   xz,
-@@ -9,16 +9,17 @@
-   meson,
-   pkg-config,
-   ninja,
+-  qtbase,
 +  qt6,
+   cmake,
+   ninja,
+   libcprime,
+   libcsys,
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "libarchive-qt";
-   version = "2.0.8";
+   pname = "corefm";
+-  version = "4.5.0";
++  version = "5.0.0";
  
    src = fetchFromGitLab {
-     owner = "marcusbritanicus";
+     owner = "cubocore/coreapps";
 -    repo = pname;
 -    rev = "v${version}";
-+    repo = "libarchive-qt";
+-    hash = "sha256-mCFFT/vHzfC4jl1I8SkgaX8qu+AFNNcwUZx4eJeE+i4=";
++    repo = "corefm";
 +    tag = "v${finalAttrs.version}";
-     hash = "sha256-31a6DsxObSJWyLfT6mVtyjloT26IwFHpH53iuyC2mco=";
++    hash = "sha256-VsnbWknkMJp/2MDXbJuEQomotGqTXhZcUvu+ODJOjdM=";
    };
  
-@@ -26,6 +27,7 @@ mkDerivation rec {
-     meson
+   nativeBuildInputs = [
+     cmake
      ninja
-     pkg-config
-+    qt6.wrapQtAppsNoGuiHook
++    qt6.wrapQtAppsHook
    ];
  
    buildInputs = [
-@@ -33,14 +35,17 @@ mkDerivation rec {
-     bzip2
-     zlib
-     xz
+-    qtbase
 +    qt6.qtbase
+     libcprime
+     libcsys
    ];
  
 -  meta = with lib; {
-+  mesonFlags = [ "-Duse_qt_version=qt6" ];
-+
 +  meta = {
-     description = "Qt based archiving solution with libarchive backend";
-     mainProgram = "archiver";
-     homepage = "https://gitlab.com/marcusbritanicus/libarchive-qt";
--    license = licenses.lgpl3Plus;
+     description = "Lightwight filemanager from the C Suite";
+     mainProgram = "corefm";
+     homepage = "https://gitlab.com/cubocore/coreapps/corefm";
+-    license = licenses.gpl3Plus;
 -    maintainers = with maintainers; [ dan4ik605743 ];
 -    platforms = platforms.linux;
-+    license = lib.licenses.lgpl3Plus;
++    license = lib.licenses.gpl3Plus;
 +    maintainers = with lib.maintainers; [ dan4ik605743 ];
 +    platforms = lib.platforms.linux;
    };
 -}
 +})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index bc0e13af2e01..97746d8cf8a4 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -9947,7 +9947,7 @@ with pkgs;
+diff --git a/pkgs/top-level/cubocore-packages.nix b/pkgs/top-level/cubocore-packages.nix
+index 79397e844dc8..fbb6a23fbdd8 100644
+--- a/pkgs/top-level/cubocore-packages.nix
++++ b/pkgs/top-level/cubocore-packages.nix
+@@ -23,7 +23,7 @@ let
+         inherit libcprime libcsys;
+       };
  
-   libappindicator-gtk2 = libappindicator.override { gtkVersion = "2"; };
-   libappindicator-gtk3 = libappindicator.override { gtkVersion = "3"; };
--  libarchive-qt = libsForQt5.callPackage ../development/libraries/libarchive-qt { };
-+  libarchive-qt = callPackage ../development/libraries/libarchive-qt { };
+-      corefm = libsForQt5.callPackage ../applications/misc/cubocore-packages/corefm {
++      corefm = callPackage ../applications/misc/cubocore-packages/corefm {
+         inherit libcprime libcsys;
+       };
  
-   libaribcaption = callPackage ../by-name/li/libaribcaption/package.nix {
-     inherit (darwin.apple_sdk.frameworks)

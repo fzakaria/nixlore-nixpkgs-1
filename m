@@ -1,22 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic-rest-server: add htpasswd-file setting
-Date: Sun, 20 Apr 2025 02:54:07 +0000
-Message-ID: <398536.rc2051621963@nixpkgs.nixlore.dev>
-In-Reply-To: <398536.rc2051586065@nixpkgs.nixlore.dev>
-References: <398536@nixpkgs.nixlore.dev> <398536.rc2051586065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cryptsetup: provide explicit tmpfiles.d directory
+Date: Sun, 20 Apr 2025 04:17:38 +0000
+Message-ID: <398347.r2780141893@nixpkgs.nixlore.dev>
+In-Reply-To: <398347@nixpkgs.nixlore.dev>
+References: <398347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398536#discussion_r2051621963
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398347#pullrequestreview-2780141893
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/backup/restic-rest-server.nix b/nixos/modules/services/backup/restic-rest-server.nix
-> @@ -84,6 +90,7 @@ in
->          ExecStart = ''
->            ${cfg.package}/bin/rest-server \
->            --path ${cfg.dataDir} \
-> +          --htpasswd-file ${cfg.htpasswd-file} \
+Approved.
 
-Already fixed on master.
+Reviewed-by: numinit <numinit@users.noreply.github.com>

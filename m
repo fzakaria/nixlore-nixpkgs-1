@@ -1,15 +1,17 @@
-From: "adam248" <adam248@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tdarr-server: init at 2.25.01
-Date: Sat, 19 Apr 2025 06:47:36 +0000
-Message-ID: <344525.c2816574679@nixpkgs.nixlore.dev>
-In-Reply-To: <344525@nixpkgs.nixlore.dev>
-References: <344525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] igvm-tooling: fix update script
+Date: Sun, 20 Apr 2025 15:57:37 +0000
+Message-ID: <344190.r2780278299@nixpkgs.nixlore.dev>
+In-Reply-To: <344190@nixpkgs.nixlore.dev>
+References: <344190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344525#issuecomment-2816574679
-X-GitHub-Login: adam248
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/344190#pullrequestreview-2780278299
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Peronia sorry mb I miss read that completely :disappointed:
+Approved.
+
+Reviewed-by: katexochen <katexochen@users.noreply.github.com>

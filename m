@@ -1,15 +1,26 @@
-From: "prusnak" <prusnak@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coreutils: skip ls with acl test
-Date: Sun, 20 Apr 2025 19:50:57 +0000
-Message-ID: <399751.merged.1745178657@nixpkgs.nixlore.dev>
-In-Reply-To: <399751@nixpkgs.nixlore.dev>
-References: <399751@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supermodel: 0-unstable-2024-11-07 -> 0-unstable-2025-04-17, fix libGL
+Date: Sun, 20 Apr 2025 20:25:57 +0000
+Message-ID: <399861.c2817326385@nixpkgs.nixlore.dev>
+In-Reply-To: <399861@nixpkgs.nixlore.dev>
+References: <399861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399751
-X-GitHub-Login: prusnak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399861#issuecomment-2817326385
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1c48435dce5ac3dcdc54f086f7bf0a96c592b605.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 399861`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- supermodel

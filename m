@@ -1,17 +1,29 @@
-From: "ddogfoodd" <ddogfoodd@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gfbgraph: drop
-Date: Sun, 20 Apr 2025 11:11:07 +0000
-Message-ID: <400310.r2780216192@nixpkgs.nixlore.dev>
-In-Reply-To: <400310@nixpkgs.nixlore.dev>
-References: <400310@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] treewide: remove incorrect duplicate libsoup dependencies
+Date: Sun, 20 Apr 2025 11:18:59 +0000
+Message-ID: <400316.c2817122198@nixpkgs.nixlore.dev>
+In-Reply-To: <400316@nixpkgs.nixlore.dev>
+References: <400316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400310#pullrequestreview-2780216192
-X-GitHub-Login: ddogfoodd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400316#issuecomment-2817122198
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+## `nixpkgs-review` result
 
-Reviewed-by: ddogfoodd <ddogfoodd@users.noreply.github.com>
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400316`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 4 packages built:
+
+- aonsoku
+- neohtop
+- rclone-ui
+- yaak

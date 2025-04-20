@@ -1,17 +1,19 @@
-From: "FliegendeWurst" <FliegendeWurst@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.11] {tor,mullvad}-browser: 14.0.9 -> 14.5
-Date: Sun, 20 Apr 2025 20:56:54 +0000
-Message-ID: <399417.c2817336759@nixpkgs.nixlore.dev>
-In-Reply-To: <399417@nixpkgs.nixlore.dev>
-References: <399417@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygame: mark as broken on darwin
+Date: Sun, 20 Apr 2025 21:22:49 +0000
+Message-ID: <399467.c2817345641@nixpkgs.nixlore.dev>
+In-Reply-To: <399467@nixpkgs.nixlore.dev>
+References: <399467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399417#issuecomment-2817336759
-X-GitHub-Login: FliegendeWurst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399467#issuecomment-2817345641
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The change has been merged and is now propagating to the release channels. https://nixpk.gs/pr-tracker.html?pr=399417 gives an overview.
+`font_test` was the one that the original `pygame` was segfaulting on. Sounds to me like `pygame-ce` has both that issue _and_ the `surface_test` double-free one.
 
-It already reached the nixos-24.11-small channel, and I would expect it to hit the main nixos-24.11 channel tomorrow.
+**Edit**: Still working on tracking down the issue - `git bisect` is being weird and returning a commit that does nothing but bump the version numbers, even though I can confirm that a previous commit has the issue too. ~~I think the merges are confusing it or something…~~
+
+**Edit 2**: Nope, it was just failing earlier than I thought. This may take a while…

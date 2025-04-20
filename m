@@ -1,47 +1,76 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] alan_2: unbreak on gcc 14, modernize; alan: modernize
-Date: Sun, 20 Apr 2025 03:18:10 +0000
-Message-ID: <400242@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] alan: modernize
+Date: Sun, 20 Apr 2025 03:18:11 +0000
+Message-ID: <400242.patch.1b3e9d962903@nixpkgs.nixlore.dev>
+In-Reply-To: <400242@nixpkgs.nixlore.dev>
+References: <400242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400242
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400242/commits/1b3e9d962903ce14aab822349cc122f47df51046
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of #388196
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/alan/default.nix | 20 ++++++++++++--------
+ 1 file changed, 12 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400242
-base-commit: 55e8dc37a34678bb4da6347ee72f8b3fd8759b7c
+diff --git a/pkgs/development/compilers/alan/default.nix b/pkgs/development/compilers/alan/default.nix
+index 3a3fcfef81f2..7e60a031a796 100644
+--- a/pkgs/development/compilers/alan/default.nix
++++ b/pkgs/development/compilers/alan/default.nix
+@@ -8,15 +8,15 @@
+   which,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "alan";
+   version = "3.0beta8";
+ 
+   src = fetchFromGitHub {
+     owner = "alan-if";
+     repo = "alan";
+-    rev = "v${version}";
+-    sha256 = "0zfg1frmb4yl39hk8h733bmlwk4rkikzfhvv7j34cxpdpsp7spzl";
++    rev = "v${finalAttrs.version}";
++    sha256 = "sha256-9F99rr7tdkaGPHtD92ecmUxO6xrjQDRhGtSTVbMLz30=";
+   };
+ 
+   postPatch = ''
+@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
+   '';
+ 
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/bin $out/share/alan/examples
+     # Build the release tarball
+     make package
+@@ -37,6 +39,8 @@ stdenv.mkDerivation rec {
+     mv $out/share/alan/{alan,arun} $out/bin
+     # a2a3 isn't included in the release tarball
+     cp bin/a2a3 $out/bin
++
++    runHook postInstall
+   '';
+ 
+   nativeBuildInputs = [
+@@ -46,11 +50,11 @@ stdenv.mkDerivation rec {
+     which
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.alanif.se/";
+     description = "Alan interactive fiction language";
+-    license = licenses.artistic2;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ neilmayhew ];
++    license = lib.licenses.artistic2;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ neilmayhew ];
+   };
+-}
++})

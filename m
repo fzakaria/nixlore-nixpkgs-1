@@ -1,74 +1,49 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] orthanc-plugin-dicomweb: remove custom patch, cleanup
-Date: Sun, 20 Apr 2025 21:46:49 +0000
-Message-ID: <400396.patch.6af61c930144@nixpkgs.nixlore.dev>
-In-Reply-To: <400396@nixpkgs.nixlore.dev>
-References: <400396@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] mise: 2025.4.1 -> 2025.4.11
+Date: Sun, 20 Apr 2025 21:47:10 +0000
+Message-ID: <400397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400396/commits/6af61c930144bd11ac118aa851e9f8067b096f0e
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400397
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- ...fix-orthanc-framework-headers-detection.patch | 16 ----------------
- .../or/orthanc-plugin-dicomweb/package.nix       |  7 +------
- 2 files changed, 1 insertion(+), 22 deletions(-)
- delete mode 100644 pkgs/by-name/or/orthanc-plugin-dicomweb/fix-orthanc-framework-headers-detection.patch
+- updated
+- disabled failing x86_64-darwin tests
+- removed one no longer needed test skip
 
-diff --git a/pkgs/by-name/or/orthanc-plugin-dicomweb/fix-orthanc-framework-headers-detection.patch b/pkgs/by-name/or/orthanc-plugin-dicomweb/fix-orthanc-framework-headers-detection.patch
-deleted file mode 100644
-index 87c92ed94d1b..000000000000
---- a/pkgs/by-name/or/orthanc-plugin-dicomweb/fix-orthanc-framework-headers-detection.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--diff -r ad41d16f36b1 Resources/Orthanc/CMake/DownloadOrthancFramework.cmake
----- a/Resources/Orthanc/CMake/DownloadOrthancFramework.cmake	Fri Jan 17 12:24:54 2025 +0100
--+++ b/Resources/Orthanc/CMake/DownloadOrthancFramework.cmake	Thu Mar 20 17:45:59 2025 +0100
--@@ -552,9 +552,10 @@
--     set(ORTHANC_FRAMEWORK_INCLUDE_DIR ${ORTHANC_FRAMEWORK_ROOT})
--   else()
--     find_path(ORTHANC_FRAMEWORK_INCLUDE_DIR OrthancFramework.h
---      /usr/include/orthanc-framework
---      /usr/local/include/orthanc-framework
--+      /usr/
--+      /usr/local/
--       ${ORTHANC_FRAMEWORK_ROOT}
--+      PATH_SUFFIXES include include/orthanc-framework
--       )
--   endif()
-- 
-diff --git a/pkgs/by-name/or/orthanc-plugin-dicomweb/package.nix b/pkgs/by-name/or/orthanc-plugin-dicomweb/package.nix
-index 160d7bb47949..40e0cdf16ce1 100644
---- a/pkgs/by-name/or/orthanc-plugin-dicomweb/package.nix
-+++ b/pkgs/by-name/or/orthanc-plugin-dicomweb/package.nix
-@@ -13,7 +13,6 @@
-   pugixml,
-   libuuid,
-   zlib,
--  pkg-config,
- }:
- 
- let
-@@ -48,11 +47,6 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-ee271Fcu8yi1gZpTWrCuqhsBdFcPR/JK/fsnJg8PwIc=";
-   };
- 
--  patches = [
--    # Fix Orthanc Framework headers files detection
--    ./fix-orthanc-framework-headers-detection.patch
--  ];
--
-   postPatch = ''
-     mkdir -p ThirdPartyDownloads
-     ln -s ${bootstrap} ThirdPartyDownloads/bootstrap-5.3.3.zip
-@@ -92,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "-DCMAKE_BUILD_TYPE=Release"
-     "-DSTATIC_BUILD=OFF"
-     "-DORTHANC_FRAMEWORK_SOURCE=system"
-+    "-DORTHANC_FRAMEWORK_ROOT=${orthanc.framework}/include/orthanc-framework"
-   ];
- 
-   meta = {
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400397
+base-commit: e3523076f3a06e62ed683ca81792f0db6e4edff9

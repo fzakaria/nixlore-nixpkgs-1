@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.weasyprint: 65.0 -> 65.1
-Date: Sun, 20 Apr 2025 08:24:41 +0000
-Message-ID: <400292.patch.19c4cd9ebe00@nixpkgs.nixlore.dev>
-In-Reply-To: <400292@nixpkgs.nixlore.dev>
-References: <400292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: patch out advertisement in --help message
+Date: Sun, 20 Apr 2025 08:25:31 +0000
+Message-ID: <400183.c2817060281@nixpkgs.nixlore.dev>
+In-Reply-To: <400183@nixpkgs.nixlore.dev>
+References: <400183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400292/commits/19c4cd9ebe0046ecc7c76a744265ffcc2b2315a6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400183#issuecomment-2817060281
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/weasyprint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I'm not familiar with any other open-source package in nixpkgs that has an advertisement like this; this usually only happens in binary-only redistributable software where it's expected to be very difficult to change it's behaviour
 
-diff --git a/pkgs/development/python-modules/weasyprint/default.nix b/pkgs/development/python-modules/weasyprint/default.nix
-index 38984142d4bd..057cfd1a5421 100644
---- a/pkgs/development/python-modules/weasyprint/default.nix
-+++ b/pkgs/development/python-modules/weasyprint/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "weasyprint";
--  version = "65.0";
-+  version = "65.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -33,7 +33,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     inherit version;
-     pname = "weasyprint";
--    hash = "sha256-PGed6Wp8hxrgDwjNHncgDzPipJ014gnHIRWTJ1eN+Yg=";
-+    hash = "sha256-EgKBvb1C/6p9flztvjGCos7zbqWtl/6fNX5DvmoeWOo=";
-   };
- 
-   patches = [
+However, nixpkgs does regularly patch out other user-hostile behaviours like telemetry ([ex](https://github.com/NixOS/nixpkgs/blob/31dac92988dd79d638feaa70569c2a4d56c40356/pkgs/by-name/se/selenium-manager/disable-telemetry.patch)) and auto-updates or update reminders ([ex](https://github.com/NixOS/nixpkgs/blob/31dac92988dd79d638feaa70569c2a4d56c40356/pkgs/by-name/py/pyradio/package.nix#L33)).

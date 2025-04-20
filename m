@@ -1,15 +1,15 @@
-From: "oluceps" <oluceps@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mieru: 3.13.1 -> 3.14.0
-Date: Sun, 20 Apr 2025 15:43:08 +0000
-Message-ID: <400223.c2817227927@nixpkgs.nixlore.dev>
+Date: Sun, 20 Apr 2025 15:43:17 +0000
+Message-ID: <400223.merged.1745163797@nixpkgs.nixlore.dev>
 In-Reply-To: <400223@nixpkgs.nixlore.dev>
 References: <400223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400223#issuecomment-2817227927
-X-GitHub-Login: oluceps
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400223
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as ee496a45150ef785acdd77dd2a380c4e8450f671.

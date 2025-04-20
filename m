@@ -1,16 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_NixOS_25.05_=E2=80=93_Feature_Freeze_&_Release_Blockers?=
-Date: Sun, 20 Apr 2025 08:09:47 +0000
-Message-ID: <393359.c2817054883@nixpkgs.nixlore.dev>
-In-Reply-To: <393359@nixpkgs.nixlore.dev>
-References: <393359@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] deskflow: 1.19.0 -> 1.20.1
+Date: Sun, 20 Apr 2025 08:57:14 +0000
+Message-ID: <393400.c2817071883@nixpkgs.nixlore.dev>
+In-Reply-To: <393400@nixpkgs.nixlore.dev>
+References: <393400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/393359#issuecomment-2817054883
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/393400#issuecomment-2817071883
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, having removals merged soon would be very good. There may be exceptions, but especially if it's been known for a while anyway, it's really not meant for that.
-And @vcunat is right, time for that is until EOD AoE 2025-04-23.
+Done in #394769, where flacks is added as a maintainer.

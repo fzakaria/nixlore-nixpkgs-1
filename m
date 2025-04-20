@@ -1,19 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] box2d-lite: init at 1.0.1
-Date: Sun, 20 Apr 2025 16:26:28 +0000
-Message-ID: <400336.c2817243116@nixpkgs.nixlore.dev>
-In-Reply-To: <400336@nixpkgs.nixlore.dev>
-References: <400336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] copier: 9.4.1 -> 9.6.0
+Date: Sun, 20 Apr 2025 16:27:09 +0000
+Message-ID: <400206.rc2051760507@nixpkgs.nixlore.dev>
+In-Reply-To: <400206.patch.49b871aab8fa@nixpkgs.nixlore.dev>
+References: <400206@nixpkgs.nixlore.dev> <400206.patch.49b871aab8fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400336#issuecomment-2817243116
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400206#discussion_r2051760507
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closing, as this upstream is not maintaining this anymore. We have no users of this library either.
-Prefer using `box2d_2` corresponding to `box2d`'s latest 2.x release.
-See: https://github.com/NixOS/nixpkgs/pull/340470#issuecomment-2817242234
+> diff --git a/pkgs/by-name/co/copier/package.nix b/pkgs/by-name/co/copier/package.nix
+> @@ -49,16 +49,14 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+>  
+> -  makeWrapperArgs = [
+> -    "--suffix PATH : ${lib.makeBinPath [ git ]}"
+> -  ];
+> +  makeWrapperArgs = [ "--suffix PATH : ${lib.makeBinPath [ git ]}" ];
+>  
+> -  meta = with lib; {
+> +  meta = {
 
-Feel free to re-use this work.
+I'm surious why these changes here.

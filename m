@@ -1,42 +1,68 @@
 From: "provokateurin" <kate@provokateurin.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nextcloud29: 29.0.15 -> 29.0.16
-Date: Sun, 20 Apr 2025 22:21:59 +0000
-Message-ID: <400407.patch.6ab6ad84bf23@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nextcloud30: 30.0.9 -> 30.0.10
+Date: Sun, 20 Apr 2025 22:22:00 +0000
+Message-ID: <400407.patch.a1a04c270b8a@nixpkgs.nixlore.dev>
 In-Reply-To: <400407@nixpkgs.nixlore.dev>
 References: <400407@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400407/commits/6ab6ad84bf23e763079f22f6b0b640c1faba5a7b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400407/commits/a1a04c270b8a25419681633175e0587b1ce58e68
 X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 97552fc956c42922823971b6730abf84ba5c9a04)
+(cherry picked from commit b8d5f9fd62f8a7c05c37c7f176adcafc20b22bfa)
 ---
  pkgs/servers/nextcloud/default.nix      |  4 ++--
- pkgs/servers/nextcloud/packages/29.json | 14 +++++++-------
- 2 files changed, 9 insertions(+), 9 deletions(-)
+ pkgs/servers/nextcloud/packages/30.json | 26 ++++++++++++-------------
+ 2 files changed, 15 insertions(+), 15 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/default.nix b/pkgs/servers/nextcloud/default.nix
-index 3939a4756150..065eae8d295d 100644
+index 065eae8d295d..96473765149d 100644
 --- a/pkgs/servers/nextcloud/default.nix
 +++ b/pkgs/servers/nextcloud/default.nix
-@@ -67,8 +67,8 @@ in
+@@ -73,8 +73,8 @@ in
    };
  
-   nextcloud29 = generic {
--    version = "29.0.15";
--    hash = "sha256-iqvCDILYxxJk7oxAmXaaBbwzUWKAAd5aNHAswRKBfMA=";
-+    version = "29.0.16";
-+    hash = "sha256-SZv2GrGe3NTlQq+GYJJDxbT0QOtbsGwrp9oML6pSUyI=";
-     packages = nextcloud29Packages;
+   nextcloud30 = generic {
+-    version = "30.0.9";
+-    hash = "sha256-gkWL1whsCCqHrR8UldkjuJ4jMRCajZXosA5jm70OHxY=";
++    version = "30.0.10";
++    hash = "sha256-40ldF8X1yRZFQtk/Y21pasyPOLYL7HDPGtLnnHbZlbo=";
+     packages = nextcloud30Packages;
    };
  
-diff --git a/pkgs/servers/nextcloud/packages/29.json b/pkgs/servers/nextcloud/packages/29.json
-index 00739d611789..9b77d3e2409d 100644
---- a/pkgs/servers/nextcloud/packages/29.json
-+++ b/pkgs/servers/nextcloud/packages/29.json
+diff --git a/pkgs/servers/nextcloud/packages/30.json b/pkgs/servers/nextcloud/packages/30.json
+index e069e7b5cfe3..2ebf9c40cfae 100644
+--- a/pkgs/servers/nextcloud/packages/30.json
++++ b/pkgs/servers/nextcloud/packages/30.json
+@@ -40,9 +40,9 @@
+     ]
+   },
+   "contacts": {
+-    "hash": "sha256-suiKZfa+nL9xMFkkZwlrrGiicoIf5zyxpNXS3q7nCC8=",
+-    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v7.0.5/contacts-v7.0.5.tar.gz",
+-    "version": "7.0.5",
++    "hash": "sha256-3G1di/PnOAIML2vwKglmuMApvn8+nXYjdqnySSSoLDI=",
++    "url": "https://github.com/nextcloud-releases/contacts/releases/download/v7.0.6/contacts-v7.0.6.tar.gz",
++    "version": "7.0.6",
+     "description": "The Nextcloud contacts app is a user interface for Nextcloud's CardDAV server. Easily sync contacts from various devices with your Nextcloud and edit them online.\n\n* 🚀 **Integration with other Nextcloud apps!** Currently Mail and Calendar – more to come.\n* 🎉 **Never forget a birthday!** You can sync birthdays and other recurring events with your Nextcloud Calendar.\n* 👥 **Sharing of Adressbooks!** You want to share your contacts with your friends or coworkers? No problem!\n* 🙈 **We’re not reinventing the wheel!** Based on the great and open SabreDAV library.",
+     "homepage": "https://github.com/nextcloud/contacts#readme",
+     "licenses": [
+@@ -190,9 +190,9 @@
+     ]
+   },
+   "mail": {
+-    "hash": "sha256-PeDfYIaU1HNONCI/aNwsMv0gBUArATj/dXKUW52ejW8=",
+-    "url": "https://github.com/nextcloud-releases/mail/releases/download/v4.3.6/mail-v4.3.6.tar.gz",
+-    "version": "4.3.6",
++    "hash": "sha256-AV0vrDU4zeg7AQQpJkj5mHQatxCa2RMON5tY4Q/OjyM=",
++    "url": "https://github.com/nextcloud-releases/mail/releases/download/v5.0.0/mail-v5.0.0.tar.gz",
++    "version": "5.0.0",
+     "description": "**💌 A mail app for Nextcloud**\n\n- **🚀 Integration with other Nextcloud apps!** Currently Contacts, Calendar & Files – more to come.\n- **📥 Multiple mail accounts!** Personal and company account? No problem, and a nice unified inbox. Connect any IMAP account.\n- **🔒 Send & receive encrypted mails!** Using the great [Mailvelope](https://mailvelope.com) browser extension.\n- **🙈 We’re not reinventing the wheel!** Based on the great [Horde](https://horde.org) libraries.\n- **📬 Want to host your own mail server?** We do not have to reimplement this as you could set up [Mail-in-a-Box](https://mailinabox.email)!\n\n## Ethical AI Rating\n\n### Priority Inbox\n\nPositive:\n* The software for training and inferencing of this model is open source.\n* The model is created and trained on-premises based on the user's own data.\n* The training data is accessible to the user, making it possible to check or correct for bias or optimise the performance and CO2 usage.\n\n### Thread Summaries (opt-in)\n\n**Rating:** 🟢/🟡/🟠/🔴\n\nThe rating depends on the installed text processing backend. See [the rating overview](https://docs.nextcloud.com/server/latest/admin_manual/ai/index.html) for details.\n\nLearn more about the Nextcloud Ethical AI Rating [in our blog](https://nextcloud.com/blog/nextcloud-ethical-ai-rating/).",
+     "homepage": "https://github.com/nextcloud/mail#readme",
+     "licenses": [
 @@ -240,10 +240,10 @@
      ]
    },

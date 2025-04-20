@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] animeko: 4.8.2 -> 4.9.0
-Date: Sun, 20 Apr 2025 11:56:10 +0000
-Message-ID: <400279.c2817135504@nixpkgs.nixlore.dev>
-In-Reply-To: <400279@nixpkgs.nixlore.dev>
-References: <400279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.11] mautrix-whatsapp: 0.11.4 -> 0.12.0
+Date: Sun, 20 Apr 2025 12:00:54 +0000
+Message-ID: <400132.merged.1745150454@nixpkgs.nixlore.dev>
+In-Reply-To: <400132@nixpkgs.nixlore.dev>
+References: <400132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400279#issuecomment-2817135504
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400132
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into release-24.11 as 8b772536af270a10df3926933c693df2f38c8d7d.

@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Rhys-T" <Rhys-T@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] python312Packages.jax[lib]: 0.5.3 -> 0.6.0
-Date: Sun, 20 Apr 2025 17:53:37 +0000
-Message-ID: <399406.merged.1745171617@nixpkgs.nixlore.dev>
-In-Reply-To: <399406@nixpkgs.nixlore.dev>
-References: <399406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygame: mark as broken on darwin
+Date: Sun, 20 Apr 2025 19:35:57 +0000
+Message-ID: <399467.c2817309137@nixpkgs.nixlore.dev>
+In-Reply-To: <399467@nixpkgs.nixlore.dev>
+References: <399467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399406
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399467#issuecomment-2817309137
+X-GitHub-Login: Rhys-T
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 94f7e04454b043412fbd86428bf83f098fa8b39f.
+It looks like the `pygame-ce` package needs this as well.
+
+I'm currently bisecting `pygame` to try and figure out what's going on with this.

@@ -1,57 +1,80 @@
-From: "andersk" <andersk@users.noreply.github.com>
+From: "Anders Kaseorg" <andersk@mit.edu>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_mozillavpn:_2.26.0_=E2=86=92_2.27.0,_patch_for_Qt_6?= =?utf-8?q?.9_compatibility?=
-Date: Sun, 20 Apr 2025 08:57:55 +0000
-Message-ID: <400297@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_mozillavpn:_2.26.0_=E2=86=92_2.27.0,_patch_for_Qt_6?= =?utf-8?q?.9_compatibility?=
+Date: Sun, 20 Apr 2025 08:57:56 +0000
+Message-ID: <400297.patch.914deb3f9930@nixpkgs.nixlore.dev>
+In-Reply-To: <400297@nixpkgs.nixlore.dev>
+References: <400297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400297
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400297/commits/914deb3f993001aca67a705b2bb2963e8c1421fa
 X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upgrade the Mozilla VPN client from 2.26.0 to 2.27.0:
-
-- https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.27.0
-- https://github.com/mozilla-mobile/mozilla-vpn-client/compare/v2.26.0...v2.27.0
-
-And apply these upstream patches for Qt 6.9 compatibility:
-
-- mozilla-mobile/mozilla-vpn-client#10420
-- mozilla-mobile/mozilla-vpn-client#10422
-- mozilla-mobile/mozilla-vpn-client#10425
-- mozilla-mobile/mozilla-vpn-client#10424
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Anders Kaseorg <andersk@mit.edu>
 ---
+ pkgs/by-name/mo/mozillavpn/package.nix | 30 ++++++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400297
-base-commit: 6c7f89912b2def36ab931c681cc3a56132a10261
+diff --git a/pkgs/by-name/mo/mozillavpn/package.nix b/pkgs/by-name/mo/mozillavpn/package.nix
+index e9890e4fcbdd..22487b17c307 100644
+--- a/pkgs/by-name/mo/mozillavpn/package.nix
++++ b/pkgs/by-name/mo/mozillavpn/package.nix
+@@ -4,6 +4,7 @@
+   cargo,
+   cmake,
+   fetchFromGitHub,
++  fetchpatch,
+   go,
+   lib,
+   libcap,
+@@ -22,15 +23,36 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mozillavpn";
+-  version = "2.26.0";
++  version = "2.27.0";
+   src = fetchFromGitHub {
+     owner = "mozilla-mobile";
+     repo = "mozilla-vpn-client";
+     tag = "v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-BKD8X4nPLyTtY0x06nCSRRK36XKucpnhvjJN8aZssUs=";
++    hash = "sha256-TfiEc5Lptr0ntp4buEEWbQTvNkVjZbdMWDv8CEZa6IM=";
+   };
+-  patches = [ ];
++  patches = [
++    # Provide default args for LottieStatus::changed so moc can call it (#10420)
++    (fetchpatch {
++      url = "https://github.com/mozilla-mobile/mozilla-vpn-client/commit/e5abe5714a5b506e398c088d21672f00d6f93240.patch";
++      hash = "sha256-DU5wQ1DDF8DbmMIlohoEIDJ7/9+9GVwrvsr51T9bGx8=";
++    })
++    # Remove Qt.labls.qmlmodels usage (#10422)
++    (fetchpatch {
++      url = "https://github.com/mozilla-mobile/mozilla-vpn-client/commit/4497972b1bf7b7f215dc6c1227d76d6825f5b958.patch";
++      hash = "sha256-RPRdARM/jXSHmTGGjiOrfJ7KVejp3JmUfsN5pmKYPuY=";
++    })
++    # Qt compat: Make sure to include what we use
++    (fetchpatch {
++      url = "https://github.com/mozilla-mobile/mozilla-vpn-client/commit/0909d43447a7ddbc6ec20d108637524552848bd6.patch";
++      hash = "sha256-Hpn69hQxa269XH+Ku/MYD2GwdFhfCX4yoVRCEDfIOKc=";
++    })
++    # Use QDesktopUnixServices after qt 6.9.0
++    (fetchpatch {
++      url = "https://github.com/mozilla-mobile/mozilla-vpn-client/pull/10424/commits/81e66044388459ffe2b08804ab5a326586ac7113.patch";
++      hash = "sha256-+v3NoTAdkjKEyBPbbJZQ2d11hJMyE3E4B9uYUerVa7c=";
++    })
++  ];
+ 
+   netfilter = buildGoModule {
+     pname = "${finalAttrs.pname}-netfilter";
+@@ -45,7 +67,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cargoDeps = rustPlatform.fetchCargoVendor {
+     inherit (finalAttrs) src patches;
+-    hash = "sha256-tVTXlGO969qPR9/TbOJbDdOiwOI1PT11MvNYdLqgDlo=";
++    hash = "sha256-SGC+YT5ATV/ZaP/wrm3c31OQBw6Pk8ZSXjxEPFdP2f8=";
+   };
+ 
+   buildInputs = [

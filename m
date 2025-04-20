@@ -1,17 +1,19 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.11] mattermostLatest: 10.4.4 -> 10.6.1
-Date: Sun, 20 Apr 2025 19:54:04 +0000
-Message-ID: <398293.r2780320088@nixpkgs.nixlore.dev>
-In-Reply-To: <398293@nixpkgs.nixlore.dev>
-References: <398293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] postgresqlPackages: add "asserts" option to postgresqlTestExtensions
+Date: Sun, 20 Apr 2025 21:28:47 +0000
+Message-ID: <398205.r2780335443@nixpkgs.nixlore.dev>
+In-Reply-To: <398205@nixpkgs.nixlore.dev>
+References: <398205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398293#pullrequestreview-2780320088
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398205#pullrequestreview-2780335443
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+The removed VM tests need to be removed from `nixos/tests/postgresql/default.nix`.
+
+Other than that, I do think it's a step into the right direction (when having more tests we'll see if we need more), so I'd merge after that is resolved.

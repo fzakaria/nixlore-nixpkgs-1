@@ -1,15 +1,20 @@
-From: "pillowtrucker" <pillowtrucker@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lib/types: check paths in pathWith with hasStorePathPrefix
-Date: Sun, 20 Apr 2025 12:11:29 +0000
-Message-ID: <387304.c2817141974@nixpkgs.nixlore.dev>
+Date: Sun, 20 Apr 2025 14:28:03 +0000
+Message-ID: <387304.r2780258660@nixpkgs.nixlore.dev>
 In-Reply-To: <387304@nixpkgs.nixlore.dev>
 References: <387304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387304#issuecomment-2817141974
-X-GitHub-Login: pillowtrucker
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/387304#pullrequestreview-2780258660
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@robeth @infinisil @hsjobeki unless there are issues with the style, could someone please OK this? I've built several generations of a full desktop system with this and it seems fine.
+Changes requested.
+
+> Is it acceptable to check the path with `hasStorePathPrefix`, which involves converting the option value to a path, or should I try to find an alternative solution that only operates on strings?
+
+Hm, this could be a small regression. Using `discardStringContext` now would discard the context if it's a store-path. Which then means you can no longer nix-build it.
+Where this was possible before. I'd like to keep `isString` unless some concrete example can be shown why we need to discard the context.

@@ -1,22 +1,47 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "ethancedwards8" <ethancedwards8@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ouch: 0.5.1 -> 0.6.1
-Date: Sun, 20 Apr 2025 02:09:37 +0000
-Message-ID: <399938.rc2051616759@nixpkgs.nixlore.dev>
-In-Reply-To: <399938.patch.5187ecc76d79@nixpkgs.nixlore.dev>
-References: <399938@nixpkgs.nixlore.dev> <399938.patch.5187ecc76d79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] your_spotify: 1.12.0 -> 1.13.0
+Date: Sun, 20 Apr 2025 02:10:02 +0000
+Message-ID: <400008.c2816947659@nixpkgs.nixlore.dev>
+In-Reply-To: <400008@nixpkgs.nixlore.dev>
+References: <400008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399938#discussion_r2051616759
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400008#issuecomment-2816947659
+X-GitHub-Login: ethancedwards8
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ou/ouch/package.nix b/pkgs/by-name/ou/ouch/package.nix
-> @@ -58,6 +63,7 @@ rustPlatform.buildRustPackage rec {
->      maintainers = with maintainers; [
->        figsoda
->        psibi
-> +      krovuxdev
+```
+error: builder for '/nix/store/4c3hn8ydfdnfq1071kvmmp9a4d86lh46-your_spotify_server-1.13.0.drv' failed with exit code 2;
+       last 25 log lines:
+       >                 Type '((name: string) => any) & IRouterMatcher<Application<Record<string, any>>, any>' is not assignable to type 'IRouterMatcher<Application<Record<string, any>>, any>'.
+       >                   Types of parameters 'name' and 'path' are incompatible.
+       >                     Type 'PathParams' is not assignable to type 'string'.
+       >                       Type 'RegExp' is not assignable to type 'string'.
+       >
+       > 70   upload.array("imports", 50),
+       >      ~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       >
+       >   ../../node_modules/@types/express/node_modules/@types/express-serve-static-core/index.d.ts:153:5
+       >     153     <
+       >             ~
+       >     154         P = ParamsDictionary,
+       >         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       >     ...
+       >     162         ...handlers: Array<RequestHandlerParams<P, ResBody, ReqBody, ReqQuery, LocalsObj>>
+       >         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+       >     163     ): T;
+       >         ~~~~~~~~~
+       >     The last overload is declared here.
+       >
+       >
+       > Found 2 errors in the same file, starting at: src/routes/importer.ts:30
+       >
+       > error Command failed with exit code 2.
+       > info Visit https://yarnpkg.com/en/docs/cli/run for documentation about this command.
+       For full logs, run:
+         nix log /nix/store/4c3hn8ydfdnfq1071kvmmp9a4d86lh46-your_spotify_server-1.13.0.drv
+error: 1 dependencies of derivation '/nix/store/66q3ndw14vzs42wp6my8qq72hjq3hgwr-review-shell.drv' failed to build
 
-You should add yourself as a maintainer in a separate commit (same pull request is fine) as per https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions.
+```

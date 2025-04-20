@@ -1,17 +1,15 @@
-From: "GZGavinZhao" <GZGavinZhao@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rocmPackages_6.rocm-runtime: fix shebangs correctly for strictDeps
-Date: Sun, 20 Apr 2025 00:27:38 +0000
-Message-ID: <399730.r2780117282@nixpkgs.nixlore.dev>
-In-Reply-To: <399730@nixpkgs.nixlore.dev>
-References: <399730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rPackages.BayesChange: fixed build
+Date: Sun, 20 Apr 2025 00:37:37 +0000
+Message-ID: <399778.merged.1745109457@nixpkgs.nixlore.dev>
+In-Reply-To: <399778@nixpkgs.nixlore.dev>
+References: <399778@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399730#pullrequestreview-2780117282
-X-GitHub-Login: GZGavinZhao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399778
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GZGavinZhao <GZGavinZhao@users.noreply.github.com>
+Merged into r-updates as 6eae058c6fd99d53b2483461b796e99a56ba4dfe.

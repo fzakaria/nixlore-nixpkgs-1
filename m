@@ -1,19 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.types-s3transfer: 0.11.4 -> 0.11.5
-Date: Sun, 20 Apr 2025 07:52:23 +0000
-Message-ID: <400267.r2780176293@nixpkgs.nixlore.dev>
+Date: Sun, 20 Apr 2025 07:52:28 +0000
+Message-ID: <400267.merged.1745135548@nixpkgs.nixlore.dev>
 In-Reply-To: <400267@nixpkgs.nixlore.dev>
 References: <400267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400267#pullrequestreview-2780176293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400267
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Change looks good to me.
-
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+Merged into master as 31c3fb35b39b32c81dd17967e25f7a239c078d64.

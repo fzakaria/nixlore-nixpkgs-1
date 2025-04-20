@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spicetify-cli: 2.39.6 -> 2.39.7
-Date: Sun, 20 Apr 2025 12:22:55 +0000
-Message-ID: <400289.c2817146138@nixpkgs.nixlore.dev>
-In-Reply-To: <400289@nixpkgs.nixlore.dev>
-References: <400289@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gfbgraph: drop
+Date: Sun, 20 Apr 2025 12:31:58 +0000
+Message-ID: <400310.merged.1745152318@nixpkgs.nixlore.dev>
+In-Reply-To: <400310@nixpkgs.nixlore.dev>
+References: <400310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400289#issuecomment-2817146138
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400310
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed (#306934)
+Merged into master as 04c54e949113feea7d9377ea2cbebc02e140ad28.

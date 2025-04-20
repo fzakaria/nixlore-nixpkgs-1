@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cpp-utilities: 5.28.0 -> 5.28.1
-Date: Sun, 20 Apr 2025 14:18:09 +0000
-Message-ID: <400222.merged.1745158689@nixpkgs.nixlore.dev>
-In-Reply-To: <400222@nixpkgs.nixlore.dev>
-References: <400222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] SDL2_image_2_0: drop
+Date: Sun, 20 Apr 2025 14:18:27 +0000
+Message-ID: <400338.rc2051734525@nixpkgs.nixlore.dev>
+In-Reply-To: <400338.patch.837546493395@nixpkgs.nixlore.dev>
+References: <400338@nixpkgs.nixlore.dev> <400338.patch.837546493395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400222
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400338#discussion_r2051734525
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cf84e0f8ef15bfa54d9053698d00d00484b14e5a.
+> diff --git a/pkgs/by-name/sd/SDL2_image_2_0/package.nix b/pkgs/by-name/sd/SDL2_image_2_0/package.nix
+> @@ -1,17 +0,0 @@
+> -# Dependency of pygame, toppler
+
+Thanks for dropping this! This should however get an entry in `pkgs/top-level/aliases.nix`

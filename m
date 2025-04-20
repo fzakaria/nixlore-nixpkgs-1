@@ -1,17 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mattermost: correct file upload directory
-Date: Sun, 20 Apr 2025 02:55:24 +0000
-Message-ID: <400221.r2780133494@nixpkgs.nixlore.dev>
-In-Reply-To: <400221@nixpkgs.nixlore.dev>
-References: <400221@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: patch out advertisement in --help message
+Date: Sun, 20 Apr 2025 02:56:06 +0000
+Message-ID: <400183.c2816963406@nixpkgs.nixlore.dev>
+In-Reply-To: <400183@nixpkgs.nixlore.dev>
+References: <400183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400221#pullrequestreview-2780133494
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400183#issuecomment-2816963406
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>
+Is there precedent in nixpkgs for doing this? I don't want the ad either but it's very non-intrusive and we don't want to have a bad relationship with upstream.

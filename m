@@ -1,45 +1,93 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] textadept: modernize, move to by-name
-Date: Sun, 20 Apr 2025 02:47:51 +0000
-Message-ID: <400233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] textadept: modernize
+Date: Sun, 20 Apr 2025 02:47:52 +0000
+Message-ID: <400233.patch.9642abde7596@nixpkgs.nixlore.dev>
+In-Reply-To: <400233@nixpkgs.nixlore.dev>
+References: <400233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400233/commits/9642abde75968308074c4c8f28766f198a1bf322
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/textadept/default.nix             | 25 ++++++++++---------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 14 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400233
-base-commit: 9bb2f0704c403b6b2fbc30a07b5cc7ad7ed29622
+diff --git a/pkgs/applications/editors/textadept/default.nix b/pkgs/applications/editors/textadept/default.nix
+index da5ffb192a3f..44632c5797dd 100644
+--- a/pkgs/applications/editors/textadept/default.nix
++++ b/pkgs/applications/editors/textadept/default.nix
+@@ -5,12 +5,11 @@
+   fetchurl,
+   cmake,
+   withQt ? true,
+-  qtbase,
+-  wrapQtAppsHook,
++  libsForQt5,
+   withCurses ? false,
+   ncurses,
+ }:
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   version = "12.4";
+   pname = "textadept";
+ 
+@@ -18,13 +17,13 @@ stdenv.mkDerivation rec {
+     name = "textadept11";
+     owner = "orbitalquark";
+     repo = "textadept";
+-    rev = "textadept_${version}";
+-    sha256 = "sha256-nPgpQeBq5Stv2o0Ke4W2Ltnx6qLe5TIC5a8HSYVkmfI=";
++    tag = "textadept_${finalAttrs.version}";
++    hash = "sha256-nPgpQeBq5Stv2o0Ke4W2Ltnx6qLe5TIC5a8HSYVkmfI=";
+   };
+ 
+-  nativeBuildInputs = [ cmake ] ++ lib.optionals withQt [ wrapQtAppsHook ];
++  nativeBuildInputs = [ cmake ] ++ lib.optionals withQt [ libsForQt5.wrapQtAppsHook ];
+ 
+-  buildInputs = lib.optionals withQt [ qtbase ] ++ lib.optionals withCurses ncurses;
++  buildInputs = lib.optionals withQt [ libsForQt5.qtbase ] ++ lib.optionals withCurses ncurses;
+ 
+   cmakeFlags =
+     lib.optional withQt [ "-DQT=ON" ]
+@@ -44,16 +43,18 @@ stdenv.mkDerivation rec {
+       ) (import ./deps.nix)
+     );
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Extensible text editor based on Scintilla with Lua scripting";
+     homepage = "http://foicica.com/textadept";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [
++    downloadPage = "https://github.com/orbitalquark/textadept";
++    changelog = "https://github.com/orbitalquark/textadept/releases/tag/textadept_${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [
+       raskin
+       mirrexagon
+       arcuru
+     ];
+-    platforms = platforms.linux;
++    platforms = lib.platforms.linux;
+     mainProgram = "textadept";
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 548a6291147d..a26aeb132c88 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -5307,7 +5307,7 @@ with pkgs;
+ 
+   texmaker = qt6Packages.callPackage ../applications/editors/texmaker { };
+ 
+-  textadept = libsForQt5.callPackage ../applications/editors/textadept { };
++  textadept = callPackage ../applications/editors/textadept { };
+ 
+   texworks = qt6Packages.callPackage ../applications/editors/texworks { };
+ 

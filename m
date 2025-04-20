@@ -1,47 +1,118 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] python313Packages.sentry-sdk: 1.45.1 -> 2.25.0
-Date: Sun, 20 Apr 2025 21:25:26 +0000
-Message-ID: <400392@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] python313Packages.sentry-sdk: 1.45.1 -> 2.25.0
+Date: Sun, 20 Apr 2025 21:25:27 +0000
+Message-ID: <400392.patch.24bb48919bd9@nixpkgs.nixlore.dev>
+In-Reply-To: <400392@nixpkgs.nixlore.dev>
+References: <400392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400392
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400392/commits/24bb48919bd9710e0b942ba16355fa873d3a002f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://docs.sentry.io/platforms/python/migration/1.x-to-2.x.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/au/authentik/package.nix                | 2 +-
+ pkgs/by-name/pr/pretix/package.nix                   | 2 --
+ pkgs/by-name/we/weblate/package.nix                  | 1 -
+ pkgs/development/python-modules/swh-core/default.nix | 4 ++--
+ pkgs/development/python-modules/wandb/default.nix    | 4 ++--
+ pkgs/top-level/python-packages.nix                   | 2 +-
+ 6 files changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400392
-base-commit: 2cd78e8e6b9766c963944928a3563cdf7d164f69
+diff --git a/pkgs/by-name/au/authentik/package.nix b/pkgs/by-name/au/authentik/package.nix
+index b6b1a3b465da..c8c7410d8d4c 100644
+--- a/pkgs/by-name/au/authentik/package.nix
++++ b/pkgs/by-name/au/authentik/package.nix
+@@ -278,7 +278,7 @@ let
+             pyyaml
+             requests-oauthlib
+             scim2-filter-parser
+-            sentry-sdk_2
++            sentry-sdk
+             service-identity
+             setproctitle
+             structlog
+diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
+index cb6a67f343f2..e107b60f95be 100644
+--- a/pkgs/by-name/pr/pretix/package.nix
++++ b/pkgs/by-name/pr/pretix/package.nix
+@@ -46,8 +46,6 @@ let
+       };
+ 
+       pretix-plugin-build = self.callPackage ./plugin-build.nix { };
+-
+-      sentry-sdk = super.sentry-sdk_2;
+     };
+   };
+ 
+diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+index d0ba6ade99bb..08eff3ae9e67 100644
+--- a/pkgs/by-name/we/weblate/package.nix
++++ b/pkgs/by-name/we/weblate/package.nix
+@@ -17,7 +17,6 @@ let
+   python = python3.override {
+     packageOverrides = final: prev: {
+       django = prev.django_5;
+-      sentry-sdk = prev.sentry-sdk_2;
+       djangorestframework = prev.djangorestframework.overridePythonAttrs (old: {
+         # https://github.com/encode/django-rest-framework/discussions/9342
+         disabledTests = (old.disabledTests or [ ]) ++ [ "test_invalid_inputs" ];
+diff --git a/pkgs/development/python-modules/swh-core/default.nix b/pkgs/development/python-modules/swh-core/default.nix
+index aa0ca05d0318..c56bbba926f7 100644
+--- a/pkgs/development/python-modules/swh-core/default.nix
++++ b/pkgs/development/python-modules/swh-core/default.nix
+@@ -9,7 +9,7 @@
+   python-magic,
+   pyyaml,
+   requests,
+-  sentry-sdk_2,
++  sentry-sdk,
+   tenacity,
+   setuptools,
+   setuptools-scm,
+@@ -65,7 +65,7 @@ buildPythonPackage rec {
+     python-magic
+     pyyaml
+     requests
+-    sentry-sdk_2
++    sentry-sdk
+     tenacity
+   ];
+ 
+diff --git a/pkgs/development/python-modules/wandb/default.nix b/pkgs/development/python-modules/wandb/default.nix
+index ff06d4e43051..524f49e5a7ef 100644
+--- a/pkgs/development/python-modules/wandb/default.nix
++++ b/pkgs/development/python-modules/wandb/default.nix
+@@ -28,7 +28,7 @@
+   pydantic,
+   pyyaml,
+   requests,
+-  sentry-sdk_2,
++  sentry-sdk,
+   setproctitle,
+   setuptools,
+   pythonOlder,
+@@ -188,7 +188,7 @@ buildPythonPackage rec {
+       pydantic
+       pyyaml
+       requests
+-      sentry-sdk_2
++      sentry-sdk
+       setproctitle
+       # setuptools is necessary since pkg_resources is required at runtime.
+       setuptools
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0245f230c105..edd7cda0d495 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15579,7 +15579,7 @@ self: super: with self; {
+ 
+   sentinels = callPackage ../development/python-modules/sentinels { };
+ 
+-  sentry-sdk = sentry-sdk_1;
++  sentry-sdk = sentry-sdk_2;
+ 
+   sentry-sdk_1 = callPackage ../development/python-modules/sentry-sdk/1.nix { };
+ 

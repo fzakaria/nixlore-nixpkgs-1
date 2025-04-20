@@ -1,43 +1,54 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] automatic-timezoned: 2.0.72 -> 2.0.73
-Date: Sun, 20 Apr 2025 10:35:21 +0000
-Message-ID: <400307.patch.57f23821e117@nixpkgs.nixlore.dev>
-In-Reply-To: <400307@nixpkgs.nixlore.dev>
-References: <400307@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] telepathy-{logger, gabble}: drop
+Date: Sun, 20 Apr 2025 10:36:07 +0000
+Message-ID: <400308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400307/commits/57f23821e117e39ae298635dfd42a83cc74b4600
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400308
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/automatic-timezoned/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+`telepathy-*` packages are largely unused and unmaintained.
+`telepathy-gabble` will never work again until it updates to `libsoup_3` due to symbol collisions.
+`telepathy-logger` broke on Gcc 14 update and is not used in anything.
 
-diff --git a/pkgs/by-name/au/automatic-timezoned/package.nix b/pkgs/by-name/au/automatic-timezoned/package.nix
-index 5aa617445dd0..8cf4136e3816 100644
---- a/pkgs/by-name/au/automatic-timezoned/package.nix
-+++ b/pkgs/by-name/au/automatic-timezoned/package.nix
-@@ -6,17 +6,17 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "automatic-timezoned";
--  version = "2.0.72";
-+  version = "2.0.73";
- 
-   src = fetchFromGitHub {
-     owner = "maxbrunet";
-     repo = "automatic-timezoned";
-     rev = "v${version}";
--    sha256 = "sha256-q4Z4NcgHWcl+w7+7e1QWwGsxrQVbyHGUuJxWfzEm5bM=";
-+    sha256 = "sha256-QVWfdeGYMW/BKzgQD191vmEaRZLWi2QOtuOdDyQgwf8=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-lTn4UCBuGc0eJ5CgRdpDSGmPxzRQ4wHQ1oseKRjRKR8=";
-+  cargoHash = "sha256-E3qnOMiyPGMXCldmRQVEQVssx7aRHddVPQzt5B+i4Ko=";
- 
-   meta = with lib; {
-     description = "Automatically update system timezone based on location";
+part of https://github.com/NixOS/nixpkgs/pull/398783
+part of https://github.com/NixOS/nixpkgs/issues/388196
+part of https://github.com/NixOS/nixpkgs/issues/371265
+closes https://github.com/NixOS/nixpkgs/pull/384284
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400308
+base-commit: 935c7fa85093e20417b7874cd0ce53e8f9fda9a8

@@ -1,30 +1,43 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tailscale: 1.82.0 -> 1.82.5
-Date: Sat, 19 Apr 2025 23:37:16 +0000
-Message-ID: <399849.c2816906088@nixpkgs.nixlore.dev>
-In-Reply-To: <399849@nixpkgs.nixlore.dev>
-References: <399849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/virtualization: add boolean option isVmVariant
+Date: Sun, 20 Apr 2025 00:00:19 +0000
+Message-ID: <399883.rc2051602917@nixpkgs.nixlore.dev>
+In-Reply-To: <399883.rc2051464160@nixpkgs.nixlore.dev>
+References: <399883@nixpkgs.nixlore.dev> <399883.rc2051464160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399849#issuecomment-2816906088
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399883#discussion_r2051602917
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/nixos/modules/virtualisation/build-vm.nix b/nixos/modules/virtualisation/build-vm.nix
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I'm not entirely convinced `isVmVariant` is worth introducing more `specialArgs`, it would also open the door for a `currentSpecialization` str to get added as well. There is also like you mention the fact that documenting the feature in a way that is discoverable for users becomes a lot harder.
 
-Command: `nixpkgs-review pr 399849`
+I've used the proposed option to condition whole files like so:
 
----
-### `x86_64-linux`
+```nix
+{ config, pkgs, lib, ... }:
 
-  :white_check_mark: 5 packages built:
+lib.mkIf (!config.virtualisation.isVmVariant)
 
-- tailscale
-- tailscale-gitops-pusher
-- tailscale-nginx-auth
-- tailscale.derper
-- trayscale
+{
+  ...
+}
+```
+
+or 
+
+```nix
+{ config, pkgs, lib, ... }:
+
+{
+  config = lib.mkIf (!config.virtualisation.isVmVariant) {
+    ...
+  };
+}
+```
+
+this is a higher eval cost compared to a the `specialArgs` approach, but the ergonomics are just fine.

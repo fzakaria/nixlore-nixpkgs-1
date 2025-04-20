@@ -1,13 +1,13 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] docbook2x: fix strictDeps
-Date: Sat, 19 Apr 2025 16:36:42 +0000
-Message-ID: <358347.rc2051523047@nixpkgs.nixlore.dev>
-In-Reply-To: <358347.patch.52cdd2a1dd6f@nixpkgs.nixlore.dev>
-References: <358347@nixpkgs.nixlore.dev> <358347.patch.52cdd2a1dd6f@nixpkgs.nixlore.dev>
+Date: Sun, 20 Apr 2025 11:05:03 +0000
+Message-ID: <358347.rc2051696908@nixpkgs.nixlore.dev>
+In-Reply-To: <358347.rc2051523047@nixpkgs.nixlore.dev>
+References: <358347@nixpkgs.nixlore.dev> <358347.rc2051523047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358347#discussion_r2051523047
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/358347#discussion_r2051696908
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > -  buildInputs = [ groff libxml2 opensp libiconv iconv bash ]
 > +  strictDpes = true;
 
-`strictDeps = true;`
-
-There is a typo there!
+Ooops, sorry, and thank you for spotting this. Fix: https://github.com/NixOS/nixpkgs/pull/400315

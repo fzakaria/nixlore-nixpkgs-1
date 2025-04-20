@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "TheCataliasTNT2k" <TheCataliasTNT2k@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dns-root-data: add missing homepage
-Date: Sun, 20 Apr 2025 08:48:03 +0000
-Message-ID: <396613.merged.1745138883@nixpkgs.nixlore.dev>
-In-Reply-To: <396613@nixpkgs.nixlore.dev>
-References: <396613@nixpkgs.nixlore.dev>
+Subject: Re: nixos/acme: defaults are mostly ignored
+Date: Sun, 20 Apr 2025 13:22:47 +0000
+Message-ID: <396949.c2817168483@nixpkgs.nixlore.dev>
+In-Reply-To: <396949@nixpkgs.nixlore.dev>
+References: <396949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/396613
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/396949#issuecomment-2817168483
+X-GitHub-Login: TheCataliasTNT2k
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6c7f89912b2def36ab931c681cc3a56132a10261.
+Thank you for your help.
+I copied another configuration I use, which works without this setting 🤷‍♀ 
+So now, it works with the setting, and I use that.

@@ -1,22 +1,15 @@
-From: "juliadin" <juliadin@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x2gokdriveclient: init at 0.0.0.1-unstable-2025-09-10
-Date: Sun, 20 Apr 2025 07:03:07 +0000
-Message-ID: <400046.c2817032603@nixpkgs.nixlore.dev>
-In-Reply-To: <400046@nixpkgs.nixlore.dev>
-References: <400046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vgmstream: disable CELT support on non-x86_64
+Date: Sun, 20 Apr 2025 07:43:26 +0000
+Message-ID: <399984.c2817045723@nixpkgs.nixlore.dev>
+In-Reply-To: <399984@nixpkgs.nixlore.dev>
+References: <399984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400046#issuecomment-2817032603
-X-GitHub-Login: juliadin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399984#issuecomment-2817045723
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is my first contribution as the label mentions and it might be a bit clumsy.
-
-I took inspiration from the `x2goclient` dev and because of that:
-- introduced the Qt build in `applications/network/remote` instead of `by-name/x2`
-- defined it in `top-level/all-packages.nix`
-- used `rec` as the `x2goclient` dev does.  
-
-Following the documentation and hello world example didn't work for me with the standard `callPackage` call when I tried so I took what `x2goclient` did and used `libsForQt5.callPackage` in `all-packages.nix`. I didn't find firstie guidance on this either so ... if there is any, i'd appreciate you to point me in that direction.
+I disabled celt support completely outside of x86_64-linux. due to how outdated the vendored copy of autotools is, it is surprising it works at all even on the at the time very recent x86_64 platform

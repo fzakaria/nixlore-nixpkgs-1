@@ -1,17 +1,24 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] box2d: 2.4.2 -> 3.1.0
-Date: Sun, 20 Apr 2025 12:49:35 +0000
-Message-ID: <340470.c2817156247@nixpkgs.nixlore.dev>
-In-Reply-To: <340470@nixpkgs.nixlore.dev>
-References: <340470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nginx: add plainRedirectExtraConfig
+Date: Sun, 20 Apr 2025 12:52:12 +0000
+Message-ID: <340170.rc2051717702@nixpkgs.nixlore.dev>
+In-Reply-To: <340170.patch.7e58bfdf3819@nixpkgs.nixlore.dev>
+References: <340170@nixpkgs.nixlore.dev> <340170.patch.7e58bfdf3819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340470#issuecomment-2817156247
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340170#discussion_r2051717702
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Libreoffice fails to build with this new box2d version.
+> diff --git a/nixos/modules/services/web-servers/nginx/vhost-options.nix b/nixos/modules/services/web-servers/nginx/vhost-options.nix
+> @@ -320,6 +320,15 @@ with lib;
+>        '';
+>      };
+>  
+> +    extraConfigForceSSL = mkOption {
 
-Do you have any information about this @7c6f434c?
+Hrm... I'm not a big fan of the naming. At first this sounded like "extraConfig, but only added if forceSSL" (which isn't a reasonable addition at all, but anyways).
+
+`extraConfigForPlainRedirectServer` is a bit chunky though. Any better ideas?

@@ -1,27 +1,23 @@
-From: "scd31" <scd31@users.noreply.github.com>
+From: "tomjnixon" <tomjnixon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tile-downloader: init at 0.1.0
-Date: Sun, 20 Apr 2025 02:16:35 +0000
-Message-ID: <400095.rc2051617424@nixpkgs.nixlore.dev>
-In-Reply-To: <400095.rc2051614664@nixpkgs.nixlore.dev>
-References: <400095@nixpkgs.nixlore.dev> <400095.rc2051614664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] opencamlib: init at 2023.01.11, and use in freecad
+Date: Sun, 20 Apr 2025 02:20:49 +0000
+Message-ID: <400063.c2816953100@nixpkgs.nixlore.dev>
+In-Reply-To: <400063@nixpkgs.nixlore.dev>
+References: <400063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400095#discussion_r2051617424
-X-GitHub-Login: scd31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400063#issuecomment-2816953100
+X-GitHub-Login: tomjnixon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tile-downloader/package.nix b/pkgs/by-name/ti/tile-downloader/package.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    pkg-config
-> +  ];
-> +  buildInputs = [
-> +    openssl
-> +  ];
-> +
+Just found the debian package metadata, which marks it as LGPL 2.1 plus, so let's go with that:
 
-done :3
+https://github.com/aewallin/opencamlib/blob/2023.01.11/src/deb/debian_copyright.txt
+
+I'll fix it tomorow.
+
+> Here is a list of exectable under $out/bin
+
+This looks like the output of a different package; i guess it was intended for #400133.

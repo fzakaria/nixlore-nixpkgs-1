@@ -1,29 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "sephalon" <sephalon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] home-assistant-custom-components.benqprojector: init at 0.1.3
-Date: Sun, 20 Apr 2025 03:29:10 +0000
-Message-ID: <400094.rc2051625695@nixpkgs.nixlore.dev>
-In-Reply-To: <400094.patch.27eab49a9e75@nixpkgs.nixlore.dev>
-References: <400094@nixpkgs.nixlore.dev> <400094.patch.27eab49a9e75@nixpkgs.nixlore.dev>
+Date: Sun, 20 Apr 2025 06:11:01 +0000
+Message-ID: <400094.rc2051644428@nixpkgs.nixlore.dev>
+In-Reply-To: <400094.rc2051622861@nixpkgs.nixlore.dev>
+References: <400094@nixpkgs.nixlore.dev> <400094.rc2051622861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094#discussion_r2051625695
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094#discussion_r2051644428
+X-GitHub-Login: sephalon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/benqprojector/package.nix b/pkgs/servers/home-assistant/custom-components/benqprojector/package.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/development/python-modules/benqprojector/default.nix b/pkgs/development/python-modules/benqprojector/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    inherit owner;
-> +    repo = "homeassistant-benqprojector";
-> +    tag = version;
-> +    hash = "sha256-iAFmXL10QqudECsS9u9w7KBETzu9aWCg1EBbFR1ff+o=";
-> +  };
+> +}:
 > +
-> +  propagatedBuildInputs = [ benqprojector ];
+> +buildPythonPackage rec {
+> +  pname = "benqprojector";
+> +  version = "0.1.6";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-```suggestion
-  dependencies = [ benqprojector ];
-```
+@dotlambda For what reason, performance? If that's a general rule, it could be mentioned here: https://nixos.org/manual/nixpkgs/stable/#contributing-guidelines

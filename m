@@ -1,52 +1,120 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "qbisi" <qbisicwate@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Pacakges.fenics-dolfinx: init at 0.9.0.post1
-Date: Sun, 20 Apr 2025 17:02:10 +0000
-Message-ID: <400358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.fenics-basix: init at 0.9.0
+Date: Sun, 20 Apr 2025 17:02:11 +0000
+Message-ID: <400358.patch.2ccf50c73f0f@nixpkgs.nixlore.dev>
+In-Reply-To: <400358@nixpkgs.nixlore.dev>
+References: <400358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400358/commits/2ccf50c73f0f47b13e8b125f8dbcf786df34513f
 X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Components:
-
-1. fenics-ufl 2025.1.0: Unified Form Language for declaration of finite element discretizations of variational forms
-2. fenics-basix 0.9.0: FEniCSx finite element basis evaluation library
-3. fenics-ffcx 0.9.0: Next generation FEniCS Form Compiler for finite element forms
-4. fenics-dolfnix 0.9.0: Next generation FEniCS problem solving environment
-
-0.10.0 will be available by the end of April.
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/fenics-basix/default.nix   | 81 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 83 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fenics-basix/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400358
-base-commit: 694814ad5ded753c4d266d60950d5687d77d58c0
+diff --git a/pkgs/development/python-modules/fenics-basix/default.nix b/pkgs/development/python-modules/fenics-basix/default.nix
+new file mode 100644
+index 000000000000..d48c7082805d
+--- /dev/null
++++ b/pkgs/development/python-modules/fenics-basix/default.nix
+@@ -0,0 +1,81 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  scikit-build-core,
++  nanobind,
++  cmake,
++  ninja,
++  pkg-config,
++  blas,
++  lapack,
++  numpy,
++  sympy,
++  scipy,
++  matplotlib,
++  fenics-ufl,
++  pytest-xdist,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "fenics-basix";
++  version = "0.9.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "fenics";
++    repo = "basix";
++    tag = "v${version}";
++    hash = "sha256-jLQMDt6zdl+oixd5Qevn4bvxBsXpTNcbH2Os6TC9sRQ=";
++  };
++
++  dontUseCmakeConfigure = true;
++
++  build-system = [
++    scikit-build-core
++    nanobind
++  ];
++
++  nativeBuildInputs = [
++    cmake
++    ninja
++    pkg-config
++  ];
++
++  dependencies = [
++    numpy
++  ];
++
++  buildInputs = [
++    blas
++    lapack
++  ];
++
++  # Prefer finding BLAS and LAPACK via pkg-config.
++  # Avoid using the Accelerate.framework from the Darwin SDK.
++  # Also, avoid mistaking BLAS for LAPACK.
++  env.CMAKE_ARGS = lib.cmakeBool "BLA_PREFER_PKGCONFIG" true;
++
++  pythonImportsCheck = [
++    "basix"
++  ];
++
++  nativeCheckInputs = [
++    sympy
++    scipy
++    matplotlib
++    fenics-ufl
++    pytest-xdist
++    pytestCheckHook
++  ];
++
++  meta = {
++    homepage = "https://fenicsproject.org";
++    downloadPage = "https://github.com/fenics/basix";
++    description = "Finite element definition and tabulation runtime library";
++    changelog = "https://github.com/fenics/basix/releases/tag/${src.tag}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ qbisi ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 353e1f53da5e..1c6b53fd74df 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4855,6 +4855,8 @@ self: super: with self; {
+ 
+   fenics = callPackage ../development/python-modules/fenics { hdf5 = pkgs.hdf5_1_10; };
+ 
++  fenics-basix = callPackage ../development/python-modules/fenics-basix { };
++
+   fenics-ufl = callPackage ../development/python-modules/fenics-ufl { };
+ 
+   ffcv = callPackage ../development/python-modules/ffcv { };

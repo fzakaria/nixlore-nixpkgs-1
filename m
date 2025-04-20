@@ -1,15 +1,26 @@
-From: "0xda157" <0xda157@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ilmbase: fix meta.description
-Date: Sun, 20 Apr 2025 01:31:45 +0000
-Message-ID: <398224.c2816937816@nixpkgs.nixlore.dev>
-In-Reply-To: <398224@nixpkgs.nixlore.dev>
-References: <398224@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] luau: 0.667 -> 0.670
+Date: Sun, 20 Apr 2025 01:59:22 +0000
+Message-ID: <398128.c2816944612@nixpkgs.nixlore.dev>
+In-Reply-To: <398128@nixpkgs.nixlore.dev>
+References: <398128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398224#issuecomment-2816937816
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398128#issuecomment-2816944612
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Aleksanaa that commit msg is definitely not formatted correctly, and there's defiantly no reason to push a commit and merge this without waiting for the pr author.
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 398128`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 1 package built:
+
+- luau

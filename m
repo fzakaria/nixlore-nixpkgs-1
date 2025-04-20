@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pglast: 7.5 -> 7.6
-Date: Sat, 19 Apr 2025 23:07:37 +0000
-Message-ID: <395830.closed.1745104057@nixpkgs.nixlore.dev>
-In-Reply-To: <395830@nixpkgs.nixlore.dev>
-References: <395830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] animeko: init at 4.8.2
+Date: Sun, 20 Apr 2025 01:25:07 +0000
+Message-ID: <395941.r2780123265@nixpkgs.nixlore.dev>
+In-Reply-To: <395941@nixpkgs.nixlore.dev>
+References: <395941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395830
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/395941#pullrequestreview-2780123265
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

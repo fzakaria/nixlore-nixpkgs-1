@@ -1,15 +1,19 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starlark: 0-unstable-2025-03-18 -> 0-unstable-2025-04-17
-Date: Sun, 20 Apr 2025 12:53:21 +0000
-Message-ID: <399825.merged.1745153601@nixpkgs.nixlore.dev>
-In-Reply-To: <399825@nixpkgs.nixlore.dev>
-References: <399825@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] upgrade nodejs_18 dependents in prevision for upcoming EOL
+Date: Sun, 20 Apr 2025 13:01:59 +0000
+Message-ID: <399749.r2780240542@nixpkgs.nixlore.dev>
+In-Reply-To: <399749@nixpkgs.nixlore.dev>
+References: <399749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399825
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399749#pullrequestreview-2780240542
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 53edfaca105e172d16ef698c091b096474abf80f.
+Approved.
+
+:+1: for wiki-js & meshcentral.
+
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

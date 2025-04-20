@@ -1,17 +1,15 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] redu: init at 0.2.12
-Date: Sun, 20 Apr 2025 00:25:16 +0000
-Message-ID: <400198.r2780117036@nixpkgs.nixlore.dev>
-In-Reply-To: <400198@nixpkgs.nixlore.dev>
-References: <400198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qmmp: 2.1.8 -> 2.2.4
+Date: Sun, 20 Apr 2025 00:29:03 +0000
+Message-ID: <400205.c2816921648@nixpkgs.nixlore.dev>
+In-Reply-To: <400205@nixpkgs.nixlore.dev>
+References: <400205@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400198#pullrequestreview-2780117036
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400205#issuecomment-2816921648
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ghost <ghost@users.noreply.github.com>
+~hmmm jack needs to updated~ actually it's fine, cmake is just being mean

@@ -1,19 +1,27 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zammad: 6.4.1 -> 6.5.0
+Subject: Re: [PATCH 0/7] python312Packages.jax[lib]: 0.5.3 -> 0.6.0
 Date: Sun, 20 Apr 2025 08:28:28 +0000
-Message-ID: <399278.r2780183734@nixpkgs.nixlore.dev>
-In-Reply-To: <399278@nixpkgs.nixlore.dev>
-References: <399278@nixpkgs.nixlore.dev>
+Message-ID: <399406.rc2051668154@nixpkgs.nixlore.dev>
+In-Reply-To: <399406.rc2051614037@nixpkgs.nixlore.dev>
+References: <399406@nixpkgs.nixlore.dev> <399406.rc2051614037@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399278#pullrequestreview-2780183734
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399406#discussion_r2051668154
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/rlax/default.nix b/pkgs/development/python-modules/rlax/default.nix
+> @@ -36,14 +36,35 @@ buildPythonPackage rec {
+> [...]
+> +      url = "https://github.com/google-deepmind/rlax/commit/461b4cf9b4239d6b1b83aad6e5946f68d8402b93.patch";
+> +      hash = "sha256-uPMpm4IcoBWJwnyuIRjQEfo0F9HIW/lrwecxGW/Yw38=";
+> +    })
+>    ];
+> +  # postPatch = ''
+> +  #   substituteInPlace rlax/_src/tree_util.py \
+> +  #     --replace-fail "jax.tree_flatten(" "jax.tree.flatten("
+> +  # '';
 
-`nixosTests.zammad` passes for me
-
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+Indeed! Removed.

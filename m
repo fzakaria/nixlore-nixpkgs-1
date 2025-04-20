@@ -1,49 +1,133 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "azahi" <azat@bahawi.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] qzdl: unstable-2023-04-04 -> 3.3.0.0-unstable-2025-01-04
-Date: Sun, 20 Apr 2025 22:15:09 +0000
-Message-ID: <400405@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] qzdl: unstable-2023-04-04 -> unstable-2025-01-04
+Date: Sun, 20 Apr 2025 22:15:10 +0000
+Message-ID: <400405.patch.8391765d6f09@nixpkgs.nixlore.dev>
+In-Reply-To: <400405@nixpkgs.nixlore.dev>
+References: <400405@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400405/commits/8391765d6f098af6dced2eda7a2753b34d24a4cd
 X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- **qzdl: unstable-2023-04-04 -> unstable-2025-01-04**
-- **qzdl: move to by-name**
-- **qzdl: refactor**
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/qzdl/cmake.patch            | 37 ++++++++++++++++++++++++++
+ pkgs/games/qzdl/default.nix            |  8 +++---
+ pkgs/games/qzdl/non-bundled-inih.patch | 36 -------------------------
+ 3 files changed, 41 insertions(+), 40 deletions(-)
+ create mode 100644 pkgs/games/qzdl/cmake.patch
+ delete mode 100644 pkgs/games/qzdl/non-bundled-inih.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400405
-base-commit: d9ee7a72184cd21559fcf344a679a2bc6bb44967
+diff --git a/pkgs/games/qzdl/cmake.patch b/pkgs/games/qzdl/cmake.patch
+new file mode 100644
+index 000000000000..cdb4a451f37d
+--- /dev/null
++++ b/pkgs/games/qzdl/cmake.patch
+@@ -0,0 +1,37 @@
++diff --git i/CMakeLists.txt w/CMakeLists.txt
++index 364f72b..2d5070d 100644
++--- i/CMakeLists.txt
+++++ w/CMakeLists.txt
++@@ -7,16 +7,8 @@ project(qzdl LANGUAGES C CXX)
++ find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core Widgets)
++ find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Core Widgets REQUIRED)
++ 
++-include(FetchContent)
++-FetchContent_Declare(
++-	inih
++-	GIT_REPOSITORY https://github.com/benhoyt/inih.git
++-	GIT_TAG r44
++-)
++-FetchContent_GetProperties(inih)
++-if (NOT inih_POPULATED)
++-	FetchContent_MakeAvailable(inih)
++-endif()
+++find_package(PkgConfig)
+++pkg_check_modules(INIH inih)
++ 
++ add_executable(
++ 	zdl
++@@ -46,9 +38,9 @@ add_executable(
++ 	libwad.cpp
++ 	qzdl.cpp
++ 	${PROJECT_SOURCE_DIR}/zdlconf/zdlconf.cpp
++-	${inih_SOURCE_DIR}/ini.c
++ )
++ 
++-target_include_directories(zdl PRIVATE ${PROJECT_SOURCE_DIR}/zdlconf)
++-target_include_directories(zdl PRIVATE ${inih_SOURCE_DIR})
++-target_link_libraries(zdl Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Widgets)
+++target_include_directories(zdl PRIVATE ${PROJECT_SOURCE_DIR}/zdlconf ${inih_INCLUDE_DIR})
+++target_link_libraries(zdl Qt${QT_VERSION_MAJOR}::Core Qt${QT_VERSION_MAJOR}::Widgets ${INIH_LDFLAGS})
+++
+++install(TARGETS zdl RUNTIME DESTINATION "bin")
+diff --git a/pkgs/games/qzdl/default.nix b/pkgs/games/qzdl/default.nix
+index e7cbc238d5b7..a2f0dac3a385 100644
+--- a/pkgs/games/qzdl/default.nix
++++ b/pkgs/games/qzdl/default.nix
+@@ -14,17 +14,17 @@
+ 
+ stdenv.mkDerivation {
+   pname = "qzdl";
+-  version = "unstable-2023-04-04";
++  version = "unstable-2025-01-04";
+ 
+   src = fetchFromGitHub {
+     owner = "qbasicer";
+     repo = "qzdl";
+-    rev = "44aaec0182e781a3cef373e5c795c9dbd9cd61bb";
+-    hash = "sha256-K/mJQb7uO2H94krWJIJtFRYd6BAe2TX1xBt6fGBb1tA=";
++    rev = "a03191777152b932b9bf15f45d439bf38e8c7679";
++    hash = "sha256-YRWJBuYY1QI/liiGw5zYFqsrK+DyvW1Lpava6CkmVnQ=";
+   };
+ 
+   patches = [
+-    ./non-bundled-inih.patch
++    ./cmake.patch
+   ];
+ 
+   nativeBuildInputs = [
+diff --git a/pkgs/games/qzdl/non-bundled-inih.patch b/pkgs/games/qzdl/non-bundled-inih.patch
+deleted file mode 100644
+index 7e47dd8c2017..000000000000
+--- a/pkgs/games/qzdl/non-bundled-inih.patch
++++ /dev/null
+@@ -1,36 +0,0 @@
+-diff --git i/CMakeLists.txt w/CMakeLists.txt
+-index 10a8fb6..dcab540 100644
+---- i/CMakeLists.txt
+-+++ w/CMakeLists.txt
+-@@ -6,16 +6,8 @@ set(CMAKE_AUTOMOC ON)
+- project(qzdl LANGUAGES C CXX)
+- find_package(Qt5 COMPONENTS Core Widgets REQUIRED)
+- 
+--include(FetchContent)
+--FetchContent_Declare(
+--	inih
+--	GIT_REPOSITORY https://github.com/benhoyt/inih.git
+--	GIT_TAG r44
+--)
+--FetchContent_GetProperties(inih)
+--if (NOT inih_POPULATED)
+--	FetchContent_Populate(inih)
+--endif()
+-+find_package(PkgConfig)
+-+pkg_check_modules(INIH inih)
+- 
+- add_executable(
+- 	zdl
+-@@ -45,9 +37,8 @@ add_executable(
+- 	libwad.cpp
+- 	qzdl.cpp
+- 	${PROJECT_SOURCE_DIR}/zdlconf/zdlconf.cpp
+--	${inih_SOURCE_DIR}/ini.c
+- )
+- 
+--target_include_directories(zdl PRIVATE ${PROJECT_SOURCE_DIR}/zdlconf)
+--target_include_directories(zdl PRIVATE ${inih_SOURCE_DIR})
+--target_link_libraries(zdl Qt5::Core Qt5::Widgets)
+-+target_include_directories(zdl PRIVATE ${PROJECT_SOURCE_DIR}/zdlconf ${INIH_INCLUDEDIR})
+-+target_link_libraries(zdl Qt5::Core Qt5::Widgets ${INIH_LDFLAGS})
+-+install(TARGETS zdl RUNTIME DESTINATION "bin")

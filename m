@@ -1,28 +1,28 @@
 From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] CuboCore.corefm: 4.5.0 -> 5.0.0
-Date: Sun, 20 Apr 2025 01:21:52 +0000
-Message-ID: <400220.patch.4a9574916ddc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] CuboCore.coregarage: 4.5.0 -> 5.0.0
+Date: Sun, 20 Apr 2025 01:21:53 +0000
+Message-ID: <400220.patch.959ceb0f74a9@nixpkgs.nixlore.dev>
 In-Reply-To: <400220@nixpkgs.nixlore.dev>
 References: <400220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400220/commits/4a9574916ddc136301acf77fb7f40264f358f1ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400220/commits/959ceb0f74a9cc9d5f82f65b3afe4edcc95946a8
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/cubocore/coreapps/corefm/-/compare/v4.5.0...v5.0.0
+Diff: https://gitlab.com/cubocore/coreapps/coregarage/-/compare/v4.5.0...v5.0.0
 ---
- .../misc/cubocore-packages/corefm/default.nix | 27 ++++++++++---------
+ .../cubocore-packages/coregarage/default.nix  | 27 ++++++++++---------
  pkgs/top-level/cubocore-packages.nix          |  2 +-
  2 files changed, 15 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/applications/misc/cubocore-packages/corefm/default.nix b/pkgs/applications/misc/cubocore-packages/corefm/default.nix
-index 1bdf0f104dee..43407b104869 100644
---- a/pkgs/applications/misc/cubocore-packages/corefm/default.nix
-+++ b/pkgs/applications/misc/cubocore-packages/corefm/default.nix
-@@ -1,42 +1,43 @@
+diff --git a/pkgs/applications/misc/cubocore-packages/coregarage/default.nix b/pkgs/applications/misc/cubocore-packages/coregarage/default.nix
+index 32ab1063a04b..279026051549 100644
+--- a/pkgs/applications/misc/cubocore-packages/coregarage/default.nix
++++ b/pkgs/applications/misc/cubocore-packages/coregarage/default.nix
+@@ -1,8 +1,8 @@
  {
 -  mkDerivation,
    lib,
@@ -30,15 +30,16 @@ index 1bdf0f104dee..43407b104869 100644
    fetchFromGitLab,
 -  qtbase,
 +  qt6,
+   libarchive,
+   libarchive-qt,
    cmake,
-   ninja,
-   libcprime,
+@@ -11,36 +11,37 @@
    libcsys,
  }:
  
 -mkDerivation rec {
 +stdenv.mkDerivation (finalAttrs: {
-   pname = "corefm";
+   pname = "coregarage";
 -  version = "4.5.0";
 +  version = "5.0.0";
  
@@ -46,10 +47,10 @@ index 1bdf0f104dee..43407b104869 100644
      owner = "cubocore/coreapps";
 -    repo = pname;
 -    rev = "v${version}";
--    hash = "sha256-mCFFT/vHzfC4jl1I8SkgaX8qu+AFNNcwUZx4eJeE+i4=";
-+    repo = "corefm";
+-    hash = "sha256-WCSc3ppYaktj9WnPb4n7SmSNWxT2HiXNmPKS3md3ST4=";
++    repo = "coregarage";
 +    tag = "v${finalAttrs.version}";
-+    hash = "sha256-VsnbWknkMJp/2MDXbJuEQomotGqTXhZcUvu+ODJOjdM=";
++    hash = "sha256-boe7z8KPnMaoWekBFS4g/Ay98rpREeLMAsHOr2olYws=";
    };
  
    nativeBuildInputs = [
@@ -61,15 +62,17 @@ index 1bdf0f104dee..43407b104869 100644
    buildInputs = [
 -    qtbase
 +    qt6.qtbase
+     libarchive
+     libarchive-qt
      libcprime
      libcsys
    ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Lightwight filemanager from the C Suite";
-     mainProgram = "corefm";
-     homepage = "https://gitlab.com/cubocore/coreapps/corefm";
+     description = "Settings manager for the C Suite";
+     mainProgram = "coregarage";
+     homepage = "https://gitlab.com/cubocore/coreapps/coregarage";
 -    license = licenses.gpl3Plus;
 -    maintainers = with maintainers; [ dan4ik605743 ];
 -    platforms = platforms.linux;
@@ -80,15 +83,15 @@ index 1bdf0f104dee..43407b104869 100644
 -}
 +})
 diff --git a/pkgs/top-level/cubocore-packages.nix b/pkgs/top-level/cubocore-packages.nix
-index 79397e844dc8..fbb6a23fbdd8 100644
+index fbb6a23fbdd8..923d866ec315 100644
 --- a/pkgs/top-level/cubocore-packages.nix
 +++ b/pkgs/top-level/cubocore-packages.nix
-@@ -23,7 +23,7 @@ let
+@@ -27,7 +27,7 @@ let
          inherit libcprime libcsys;
        };
  
--      corefm = libsForQt5.callPackage ../applications/misc/cubocore-packages/corefm {
-+      corefm = callPackage ../applications/misc/cubocore-packages/corefm {
+-      coregarage = libsForQt5.callPackage ../applications/misc/cubocore-packages/coregarage {
++      coregarage = callPackage ../applications/misc/cubocore-packages/coregarage {
          inherit libcprime libcsys;
        };
  

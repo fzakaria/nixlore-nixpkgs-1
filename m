@@ -1,97 +1,23 @@
-From: "AkinoKaede" <AkinoKaede@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nodejs_23
-Date: Sun, 20 Apr 2025 02:50:21 +0000
-Message-ID: <400235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] glitchtip: add symbolic to packageOverrides
+Date: Sun, 20 Apr 2025 02:53:32 +0000
+Message-ID: <400159.rc2051621602@nixpkgs.nixlore.dev>
+In-Reply-To: <400159.patch.330b4b942ef4@nixpkgs.nixlore.dev>
+References: <400159@nixpkgs.nixlore.dev> <400159.patch.330b4b942ef4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400235
-X-GitHub-Login: AkinoKaede
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400159#discussion_r2051621602
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Nixpkgs version
+> diff --git a/pkgs/by-name/gl/glitchtip/package.nix b/pkgs/by-name/gl/glitchtip/package.nix
+> @@ -12,7 +14,24 @@ let
+>    python = python313.override {
+>      packageOverrides = final: prev: {
 
-- Stable (24.11)
-
-### Steps to reproduce
-
-Just run on macOS
-```bash
-nix-shell -p nodejs_23
+```suggestion
+    self = python;
+    packageOverrides = final: prev: {
 ```
-
-### Can Hydra reproduce this build failure?
-
-Yes, Hydra can reproduce this build failure.
-
-### Link to Hydra build job
-
-https://hydra.nixos.org/build/294468001
-
-### Relevant log output
-
-```console
-Failed tests:
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/a>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --tls-max-v1.3 --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node->
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
-make: *** [Makefile:581: test-ci-js] Error 1
-```
-
-### Additional context
-
-_No response_
-
-### System metadata
-
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.3.0, macOS 15.3.2`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.24.12`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/store/k1k0r36d57n907z0x0a9fvhrhl63wkm3-source`
-
-### Notify maintainers
-
-
-
----
-
-**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
-
-
-### I assert that this issue is relevant for Nixpkgs
-
-- [x] I assert that this is a bug and not a support request.
-- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+build+failure%22). 
-- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
-
-### Is this issue important to you?
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/400235

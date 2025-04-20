@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cro-mag-rally: 3.0.0 -> 3.0.1
-Date: Sun, 20 Apr 2025 14:47:14 +0000
-Message-ID: <400344@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cro-mag-rally: 3.0.0 -> 3.0.1
+Date: Sun, 20 Apr 2025 14:47:15 +0000
+Message-ID: <400344.patch.7ded7b5bf051@nixpkgs.nixlore.dev>
+In-Reply-To: <400344@nixpkgs.nixlore.dev>
+References: <400344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400344
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400344/commits/7ded7b5bf05137091906b5677457ae3a2e009749
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,80 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/jorio/CroMagRally/compare/refs/tags/3.0.0...refs/tags/3.0.1
 
 Changelog: https://github.com/jorio/CroMagRally/releases
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cr/cro-mag-rally/package.nix | 37 ++++++++++++-----------
+ 1 file changed, 20 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400344
-base-commit: 67495f6797d5fd8161f6c7109b673a429c82e728
+diff --git a/pkgs/by-name/cr/cro-mag-rally/package.nix b/pkgs/by-name/cr/cro-mag-rally/package.nix
+index bce0efdf5515..15096c8bd0e9 100644
+--- a/pkgs/by-name/cr/cro-mag-rally/package.nix
++++ b/pkgs/by-name/cr/cro-mag-rally/package.nix
+@@ -5,25 +5,26 @@
+   SDL2,
+   libGL,
+   cmake,
+-  makeWrapper,
++  makeBinaryWrapper,
+ }:
+ 
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "CroMagRally";
+-  version = "3.0.0-unstable-2023-05-21";
++  version = "3.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "jorio";
+     repo = "CroMagRally";
+-    rev = "5983de40c180b50bbbec8b04f5f5f1ceccd1901b";
+-    hash = "sha256-QbUkrNY7DZQts8xaimE83yXpCweKvnn0uDb1CawLfEE=";
++    tag = finalAttrs.version;
++    hash = "sha256-6KmvILl5tZYxbDYg58LVstmtqoCogc6TV11oagKvqcg=";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+-    makeWrapper
++    makeBinaryWrapper
+   ];
++
+   buildInputs = [
+     SDL2
+     libGL
+@@ -31,22 +32,24 @@ stdenv.mkDerivation {
+ 
+   installPhase = ''
+     runHook preInstall
+-    mkdir -p "$out/share/CroMagRally"
+-    mv Data ReadMe.txt "$out/share/CroMagRally/"
+-    install -Dm755 {.,$out/bin}/CroMagRally
+-    wrapProgram $out/bin/CroMagRally --chdir "$out/share/CroMagRally"
+-    install -Dm644 $src/packaging/cromagrally.desktop $out/share/applications/cromagrally.desktop
+-    install -Dm644 $src/packaging/cromagrally-desktopicon.png $out/share/pixmaps/cromagrally-desktopicon.png
++
++    mkdir -p $out/share/CroMagRally
++    mv Data ReadMe.txt $out/share/CroMagRally/
++    install -Dm755 CroMagRally $out/bin/CroMagRally
++    wrapProgram $out/bin/CroMagRally --chdir $out/share/CroMagRally
++    install -Dm644 ${finalAttrs.src}/packaging/io.jor.cromagrally.desktop $out/share/applications/cromagrally.desktop
++    install -Dm644 ${finalAttrs.src}/packaging/io.jor.cromagrally.png $out/share/pixmaps/io.jor.cromagrally.png
++
+     runHook postInstall
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Port of Cro-Mag Rally, a 2000 Macintosh game by Pangea Software, for modern operating systems";
+     homepage = "https://github.com/jorio/CroMagRally";
+     changelog = "https://github.com/jorio/CroMagRally/releases";
+-    license = licenses.cc-by-sa-40;
+-    maintainers = with maintainers; [ lux ];
+-    platforms = platforms.linux;
++    license = lib.licenses.cc-by-sa-40;
++    maintainers = with lib.maintainers; [ lux ];
++    platforms = lib.platforms.linux;
+     mainProgram = "CroMagRally";
+   };
+-}
++})

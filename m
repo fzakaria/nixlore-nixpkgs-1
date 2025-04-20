@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] box2d: 2.4.2 -> 3.1.0
-Date: Sun, 20 Apr 2025 16:24:18 +0000
-Message-ID: <340470.c2817242234@nixpkgs.nixlore.dev>
-In-Reply-To: <340470@nixpkgs.nixlore.dev>
-References: <340470@nixpkgs.nixlore.dev>
+Date: Sun, 20 Apr 2025 16:36:06 +0000
+Message-ID: <340470.rc2051761893@nixpkgs.nixlore.dev>
+In-Reply-To: <340470.patch.a19141a6d034@nixpkgs.nixlore.dev>
+References: <340470@nixpkgs.nixlore.dev> <340470.patch.a19141a6d034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340470#issuecomment-2817242234
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/340470#discussion_r2051761893
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have ended up opening a PR adding [box2d-lite](https://github.com/erincatto/box2d-lite): https://github.com/NixOS/nixpkgs/pull/400336.
-However, it seems unmaintained (last commit is from 6 years ago) and **it does not correspond to the latest 2.x box2d release anyway**.
-Indeed, [box2d v2.4.2](https://github.com/erincatto/box2d/releases/tag/v2.4.2) has been released on Aug. 2024 and named _"Final release of version 2"_.
+> diff --git a/pkgs/by-name/bo/box2d_2/package.nix b/pkgs/by-name/bo/box2d_2/package.nix
 
-In the end, I have added `box2d_2` (targeting v2.4.2) in this PR.
-It was actually necessary to get LibreOffice building (which is [incompatible with Box2d >=3.0](https://ask.libreoffice.org/t/after-upgrading-24-2-5-2-to-24-8-0-3-links-in-a-line-with-an-initial-hebrew-characters-are-not-shown/109814/2)).
+My personal opinion is that whenever we can we should be maintaining just one Nix expression `callPackage`-d or `overrideAttrs`-ed with different arguments, because this way we implicitly test their stability wrto overrides. Ofc there's no consensus around that and this comment is not blocking

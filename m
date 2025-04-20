@@ -1,19 +1,19 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "SchweGELBin" <SchweGELBin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3-image: add option to disable stb and modernize
-Date: Sun, 20 Apr 2025 14:43:40 +0000
-Message-ID: <400078.r2780262104@nixpkgs.nixlore.dev>
-In-Reply-To: <400078@nixpkgs.nixlore.dev>
-References: <400078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mautrix-signal: 0.8.1 -> 0.8.2
+Date: Sun, 20 Apr 2025 14:44:14 +0000
+Message-ID: <400087.c2817199575@nixpkgs.nixlore.dev>
+In-Reply-To: <400087@nixpkgs.nixlore.dev>
+References: <400087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400078#pullrequestreview-2780262104
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400087#issuecomment-2817199575
+X-GitHub-Login: SchweGELBin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Keep in mind that `libsignal-ffi` also needs an update and it needs to match exactly what mautrix-signal is using. Otherwise we're subject to unexpected bugs.
+> 
+> I did it myself this time since I only noticed after deploying this to my own setup for testing 🙈
 
-Thanks for adding the option :)
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Alright thanks. I didn't know this.

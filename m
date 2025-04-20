@@ -1,31 +1,34 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] gdbm: disable strictflexarrays3 hardening flag
-Date: Sun, 20 Apr 2025 22:25:13 +0000
-Message-ID: <400408.patch.3d49f61e8acb@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] unzip: disable strictflexarrays3 hardening flag
+Date: Sun, 20 Apr 2025 22:25:14 +0000
+Message-ID: <400408.patch.ea933260d4ea@nixpkgs.nixlore.dev>
 In-Reply-To: <400408@nixpkgs.nixlore.dev>
 References: <400408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408/commits/3d49f61e8acba7dece6828465972521e79f32dcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400408/commits/ea933260d4ea090613e60e6f6966118796d3b098
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gd/gdbm/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/by-name/un/unzip/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/gd/gdbm/package.nix b/pkgs/by-name/gd/gdbm/package.nix
-index 45707a5a4d4b..c707a23cfeaf 100644
---- a/pkgs/by-name/gd/gdbm/package.nix
-+++ b/pkgs/by-name/gd/gdbm/package.nix
-@@ -24,6 +24,8 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/by-name/un/unzip/package.nix b/pkgs/by-name/un/unzip/package.nix
+index a5b84b813538..7a2f8fc8bd33 100644
+--- a/pkgs/by-name/un/unzip/package.nix
++++ b/pkgs/by-name/un/unzip/package.nix
+@@ -16,7 +16,10 @@ stdenv.mkDerivation rec {
+     sha256 = "0dxx11knh3nk95p2gg2ak777dd11pr7jx5das2g49l262scrcv83";
+   };
  
-   nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
+-  hardeningDisable = [ "format" ];
++  hardeningDisable = [
++    "format"
++    "strictflexarrays3"
++  ];
  
-+  hardeningDisable = [ "strictflexarrays3" ];
-+
-   configureFlags = [ (lib.enableFeature true "libgdbm-compat") ];
- 
-   outputs = [
+   patchFlags = [
+     "-p1"

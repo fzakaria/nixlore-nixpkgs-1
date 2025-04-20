@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "tobifroe" <tobifroe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-custom-components.benqprojector: init at 0.1.3
-Date: Sun, 20 Apr 2025 06:12:05 +0000
-Message-ID: <400094.rc2051644634@nixpkgs.nixlore.dev>
-In-Reply-To: <400094.rc2051622861@nixpkgs.nixlore.dev>
-References: <400094@nixpkgs.nixlore.dev> <400094.rc2051622861@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gefyra: init at 2.3.1
+Date: Sun, 20 Apr 2025 07:44:19 +0000
+Message-ID: <400103.rc2051659505@nixpkgs.nixlore.dev>
+In-Reply-To: <400103.rc2051616132@nixpkgs.nixlore.dev>
+References: <400103@nixpkgs.nixlore.dev> <400103.rc2051616132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400094#discussion_r2051644634
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400103#discussion_r2051659505
+X-GitHub-Login: tobifroe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/benqprojector/default.nix b/pkgs/development/python-modules/benqprojector/default.nix
-> @@ -0,0 +1,43 @@
+> diff --git a/pkgs/by-name/ge/gefyra/package.nix b/pkgs/by-name/ge/gefyra/package.nix
+> @@ -0,0 +1,42 @@
 > [...]
-> +}:
+> +  pname = "gefyra";
+> +  version = "2.3.1";
 > +
-> +buildPythonPackage rec {
-> +  pname = "benqprojector";
-> +  version = "0.1.6";
-> +  pyproject = true;
-> +
-> +  src = fetchPypi {
+> +  src = fetchzip {
+> +    url = "https://github.com/gefyrahq/gefyra/releases/download/${version}/gefyra-${version}-linux-amd64.zip";
+> +    sha256 = "sha256-piF/h2g9NeLbSVC5YjfcN1Hq+LWXe+Ib3LolA/vOZdw=";
+> +    stripRoot = false;
+> +  };
 
-E.g. because of the xz disaster.
+Changed to fetchFromGitHub

@@ -1,39 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.weblate-schemas: 2024.2 -> 2025.1
-Date: Sun, 20 Apr 2025 05:56:10 +0000
-Message-ID: <400266.patch.8d3bfbe8b8ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] weblate: relax constraints on weblate-schemas
+Date: Sun, 20 Apr 2025 05:56:11 +0000
+Message-ID: <400266.patch.c7835760b27e@nixpkgs.nixlore.dev>
 In-Reply-To: <400266@nixpkgs.nixlore.dev>
 References: <400266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400266/commits/8d3bfbe8b8ae01a26737dc0e400b4585eafe6db0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400266/commits/c7835760b27ec819e539b7015c2bf086b4b05033
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/weblate-schemas/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/we/weblate/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/weblate-schemas/default.nix b/pkgs/development/python-modules/weblate-schemas/default.nix
-index b08c60fe350d..ac974171355b 100644
---- a/pkgs/development/python-modules/weblate-schemas/default.nix
-+++ b/pkgs/development/python-modules/weblate-schemas/default.nix
-@@ -13,14 +13,14 @@
+diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+index d0ba6ade99bb..de9ced6af2e5 100644
+--- a/pkgs/by-name/we/weblate/package.nix
++++ b/pkgs/by-name/we/weblate/package.nix
+@@ -156,6 +156,7 @@ python.pkgs.buildPythonApplication rec {
+   pythonRelaxDeps = [
+     "celery"
+     "rapidfuzz"
++    "weblate-schemas"
+   ];
  
- buildPythonPackage rec {
-   pname = "weblate-schemas";
--  version = "2024.2";
-+  version = "2025.1";
- 
-   pyproject = true;
- 
-   src = fetchPypi {
-     pname = "weblate_schemas";
-     inherit version;
--    hash = "sha256-Y7hWqfv1gZ2sT2fNbWLVDzwbVdB/1rT/oND9p/mkYAs=";
-+    hash = "sha256-R2G5s51XmZfc3qewNGv5D9K03pvCFeod4RH4VtY9cAA=";
-   };
- 
-   build-system = [ setuptools ];
+   # We don't just use wrapGAppsNoGuiHook because we need to expose GI_TYPELIB_PATH

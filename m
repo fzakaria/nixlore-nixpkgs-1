@@ -1,39 +1,39 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] home-assistant-custom-components.daikin_onecta: 4.2.3 -> 4.2.6
-Date: Sun, 20 Apr 2025 06:04:03 +0000
-Message-ID: <400270.patch.85c407678c56@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] home-assistant-custom-components.midea_ac: 2025.3.1 -> 2025.4.0
+Date: Sun, 20 Apr 2025 06:04:04 +0000
+Message-ID: <400270.patch.9da854359327@nixpkgs.nixlore.dev>
 In-Reply-To: <400270@nixpkgs.nixlore.dev>
 References: <400270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400270/commits/85c407678c5659c52930750487c3361fd3816687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400270/commits/9da85435932708b0eeebddd30aef94e6f7427795
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/jwillemsen/daikin_onecta/tag/v4.2.6
+https://github.com/mill1000/midea-ac-py/compare/refs/tags/2025.3.1...refs/tags/2025.4.0
 ---
- .../custom-components/daikin_onecta/package.nix               | 4 ++--
+ .../home-assistant/custom-components/midea_ac/package.nix     | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-index be9ae7010515..a3e7f431134a 100644
---- a/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-+++ b/pkgs/servers/home-assistant/custom-components/daikin_onecta/package.nix
-@@ -7,13 +7,13 @@
+diff --git a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
+index 9befc39ade5e..848ff9370fc6 100644
+--- a/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
++++ b/pkgs/servers/home-assistant/custom-components/midea_ac/package.nix
+@@ -8,13 +8,13 @@
  buildHomeAssistantComponent rec {
-   owner = "jwillemsen";
-   domain = "daikin_onecta";
--  version = "4.2.3";
-+  version = "4.2.6";
+   owner = "mill1000";
+   domain = "midea_ac";
+-  version = "2025.3.1";
++  version = "2025.4.0";
  
    src = fetchFromGitHub {
-     owner = "jwillemsen";
-     repo = "daikin_onecta";
-     tag = "v${version}";
--    hash = "sha256-ylVHgmE6zDLE73KpuIag0iUx77w6ujp3cF/+x2bJiA8=";
-+    hash = "sha256-JBo2205wHeC+5+kontzqgRLTss2Naht/TbkuEAs2nSQ=";
+     owner = "mill1000";
+     repo = "midea-ac-py";
+     tag = version;
+-    hash = "sha256-oO+t0my72PwWWUAzr8blA3Q8uJyICZNcfoOHsLFL3MQ=";
++    hash = "sha256-ZkLC0GhfN+jp1DWv30LNVCP+NEZywt9Pxycs2RWBzrM=";
    };
  
-   meta = {
+   dependencies = [ msmart-ng ];

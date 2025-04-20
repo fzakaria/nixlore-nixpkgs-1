@@ -1,22 +1,47 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Aaron Jheng" <wentworth@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/mattermost: correct file upload directory
+Subject: [PATCH 2/2] mysql-shell-innovation: 9.2.0 -> 9.3.0
 Date: Sun, 20 Apr 2025 02:28:30 +0000
-Message-ID: <400221.rc2051618948@nixpkgs.nixlore.dev>
-In-Reply-To: <400221.rc2051616947@nixpkgs.nixlore.dev>
-References: <400221@nixpkgs.nixlore.dev> <400221.rc2051616947@nixpkgs.nixlore.dev>
+Message-ID: <400229.patch.86f10e2a9615@nixpkgs.nixlore.dev>
+In-Reply-To: <400229@nixpkgs.nixlore.dev>
+References: <400229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400221#discussion_r2051618948
-X-GitHub-Login: numinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400229/commits/86f10e2a961506a0f984d1b721d10c99243d5329
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
-> @@ -34,7 +34,6 @@
->    - `services.mattermost.listenAddress` has been split into {option}`services.mattermost.host` and {option}`services.mattermost.port`. If your `listenAddress` contained a port, you will need to edit your configuration.
->    - Mattermost now supports peer authentication on both MySQL and Postgres database backends. Updating {option}`system.stateVersion` to 25.05 or later will result in peer authentication being used by default if the Mattermost server would otherwise be connecting to localhost. This is the recommended configuration.
->    - The Mattermost module will produce eval warnings if a database password would end up in the Nix store, and recommend alternatives such as peer authentication or using the environment file.
-> -  - Mattermost's entire test suite is now enabled by default, which will extend build time from sources by up to an hour. A `withoutTests` passthru has been added in case you want to skip it.
+---
+ pkgs/development/tools/mysql-shell/innovation.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-No, it's just in passthru.tests now, to avoid an hour-long build (since it depends on both mysql and postgres). It was good for stabilizing unstable, but any changes to it can be made separately.
+diff --git a/pkgs/development/tools/mysql-shell/innovation.nix b/pkgs/development/tools/mysql-shell/innovation.nix
+index dcd4b9fc764d..177992ca170b 100644
+--- a/pkgs/development/tools/mysql-shell/innovation.nix
++++ b/pkgs/development/tools/mysql-shell/innovation.nix
+@@ -38,8 +38,8 @@ let
+     pyyaml
+   ];
+ 
+-  mysqlShellVersion = "9.2.0";
+-  mysqlServerVersion = "9.2.0";
++  mysqlShellVersion = "9.3.0";
++  mysqlServerVersion = "9.3.0";
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mysql-shell-innovation";
+@@ -48,11 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
+   srcs = [
+     (fetchurl {
+       url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor mysqlServerVersion}/mysql-${mysqlServerVersion}.tar.gz";
+-      hash = "sha256-o50R/fbPjRsDtwjVN6kTLeS5mp601hApOTfwaHzTehI=";
++      hash = "sha256-Gj7iNvHarF74l8YyXJsOCq5IY4m+G4AB3rP/d85oLWA=";
+     })
+     (fetchurl {
+       url = "https://dev.mysql.com/get/Downloads/MySQL-Shell/mysql-shell-${finalAttrs.version}-src.tar.gz";
+-      hash = "sha256-xuKXV8YllhDo7+6i5UYHAH7m7Jn5E/k0YdeN5MZSzl8=";
++      hash = "sha256-26bhtMNuaEnsW/TygbyhejlHbtSnh+EwrEdHaDqyv5s=";
+     })
+   ];
+ 

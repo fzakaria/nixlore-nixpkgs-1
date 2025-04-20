@@ -1,56 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "sven-of-cord" <sven-of-cord@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gui-for-singbox: 1.9.4 -> 1.9.6
-Date: Sun, 20 Apr 2025 14:48:29 +0000
-Message-ID: <400345.patch.e3ed69008a7b@nixpkgs.nixlore.dev>
-In-Reply-To: <400345@nixpkgs.nixlore.dev>
-References: <400345@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] spr: update GitHub url and maintainer's GitHub account
+Date: Sun, 20 Apr 2025 14:51:01 +0000
+Message-ID: <400346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400345/commits/e3ed69008a7b8972f26dcfebce4a0a14a055277f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400346
+X-GitHub-Login: sven-of-cord
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gu/gui-for-singbox/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+I am the creator and maintainer of spr. I started the project while employed at Cord (who at the time owned the cord.com domain), and Cord allowed me to spend some time at work maintaining spend. I have since left Cord, and later Cord ceased operations. The spr repository was then transferred to my personal GitHub account.
 
-diff --git a/pkgs/by-name/gu/gui-for-singbox/package.nix b/pkgs/by-name/gu/gui-for-singbox/package.nix
-index 980455e65c77..8c5c2557367d 100644
---- a/pkgs/by-name/gu/gui-for-singbox/package.nix
-+++ b/pkgs/by-name/gu/gui-for-singbox/package.nix
-@@ -17,13 +17,13 @@
- 
- let
-   pname = "gui-for-singbox";
--  version = "1.9.4";
-+  version = "1.9.6";
- 
-   src = fetchFromGitHub {
-     owner = "GUI-for-Cores";
-     repo = "GUI.for.SingBox";
-     tag = "v${version}";
--    hash = "sha256-v6bx1nIIL5SpPsiUNbU35w7vh+1Zgl+d0Y6sG5XfEB8=";
-+    hash = "sha256-qmYZWLzGAjUlbORhr67KqhTTeOxskAb7/HO+pPZ6uQE=";
-   };
- 
-   metaCommon = {
-@@ -45,7 +45,7 @@ let
-     pnpmDeps = pnpm_9.fetchDeps {
-       inherit (finalAttrs) pname version src;
-       sourceRoot = "${finalAttrs.src.name}/frontend";
--      hash = "sha256-5SVu8eCyN89k6BvNEqgs4hOrP5IjvjUZrzrVuDwtYCk=";
-+      hash = "sha256-RIkdnDyHjl5C0+Hdtne1NYEh46+yylW7Q/agT7AtDBo=";
-     };
- 
-     sourceRoot = "${finalAttrs.src.name}/frontend";
-@@ -81,7 +81,7 @@ buildGoModule {
-       --replace-fail '@basepath@' "$out"
-   '';
- 
--  vendorHash = "sha256-Zt3We+Ai8oEqof2eQvcaIkocH85goeldmPf4mmDX17o=";
-+  vendorHash = "sha256-4MPKAI1/F/sgfUORulhcpKJYHX7LpLknlzZx4DqnCfY=";
- 
-   nativeBuildInputs = [
-     wails
+This commit updates the GitHub URL of spr, and also changes the maintainer from my Cord-related GitHub account (sven-of-cord) to my personal one (spacedentist).
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400346
+base-commit: 2f36571c4a17ef3c711d1c50c96b586095fc8e44

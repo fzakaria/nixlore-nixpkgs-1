@@ -1,17 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] just-lsp: init at 0.2.0
-Date: Sun, 20 Apr 2025 02:10:23 +0000
-Message-ID: <400009.c2816947909@nixpkgs.nixlore.dev>
-In-Reply-To: <400009@nixpkgs.nixlore.dev>
-References: <400009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] primus: move to by-name
+Date: Sun, 20 Apr 2025 02:42:23 +0000
+Message-ID: <399935.merged.1745116943@nixpkgs.nixlore.dev>
+In-Reply-To: <399935@nixpkgs.nixlore.dev>
+References: <399935@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400009#issuecomment-2816947909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399935
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, someone went earlier: https://github.com/NixOS/nixpkgs/pull/400185
-
-You can rebase on master and append yourself to maintainer.
+Merged into master as acf67202cf2075b00d9380a57857af1432bc2c2c.

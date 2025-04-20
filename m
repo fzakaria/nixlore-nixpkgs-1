@@ -1,174 +1,46 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <nix@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python313Packages.sentry-sdk_1: drop
-Date: Sun, 20 Apr 2025 21:25:30 +0000
-Message-ID: <400392.patch.02658aa368b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python313Packages.sentry-sdk_2: turn into alias
+Date: Sun, 20 Apr 2025 21:25:31 +0000
+Message-ID: <400392.patch.a9e79b0f3c00@nixpkgs.nixlore.dev>
 In-Reply-To: <400392@nixpkgs.nixlore.dev>
 References: <400392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400392/commits/02658aa368b96d3b4b1387057b315c05ba5ceac1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400392/commits/a9e79b0f3c00ac2f5ca9a9e772c3f1b39ae9af10
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sentry-sdk/1.nix           | 135 ------------------
- pkgs/top-level/python-packages.nix            |   2 -
- 2 files changed, 137 deletions(-)
- delete mode 100644 pkgs/development/python-modules/sentry-sdk/1.nix
+ pkgs/top-level/python-aliases.nix  | 1 +
+ pkgs/top-level/python-packages.nix | 4 +---
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/1.nix b/pkgs/development/python-modules/sentry-sdk/1.nix
-deleted file mode 100644
-index a5b722ef1816..000000000000
---- a/pkgs/development/python-modules/sentry-sdk/1.nix
-+++ /dev/null
-@@ -1,135 +0,0 @@
--{
--  lib,
--  stdenv,
--  aiohttp,
--  apache-beam,
--  asttokens,
--  blinker,
--  bottle,
--  buildPythonPackage,
--  celery,
--  certifi,
--  chalice,
--  django,
--  executing,
--  falcon,
--  fetchFromGitHub,
--  flask,
--  gevent,
--  httpx,
--  jsonschema,
--  mock,
--  pure-eval,
--  pyrsistent,
--  pyspark,
--  pysocks,
--  pytest-forked,
--  pytest-localserver,
--  pytest-watch,
--  pytestCheckHook,
--  pythonOlder,
--  quart,
--  rq,
--  sanic,
--  setuptools,
--  sqlalchemy,
--  tornado,
--  urllib3,
--}:
--
--buildPythonPackage rec {
--  pname = "sentry-sdk";
--  version = "1.45.1";
--  pyproject = true;
--
--  disabled = pythonOlder "3.7";
--
--  src = fetchFromGitHub {
--    owner = "getsentry";
--    repo = "sentry-python";
--    rev = "refs/tags/${version}";
--    hash = "sha256-ZNJsxbQcW5g/bKqN18z+BspKyI34+vkj6vQ9akE1Ook=";
--  };
--
--  build-system = [ setuptools ];
--
--  dependencies = [
--    certifi
--    urllib3
--  ];
--
--  optional-dependencies = {
--    aiohttp = [ aiohttp ];
--    beam = [ apache-beam ];
--    bottle = [ bottle ];
--    celery = [ celery ];
--    chalice = [ chalice ];
--    django = [ django ];
--    falcon = [ falcon ];
--    flask = [
--      flask
--      blinker
--    ];
--    httpx = [ httpx ];
--    pyspark = [ pyspark ];
--    pure_eval = [
--      asttokens
--      executing
--      pure-eval
--    ];
--    quart = [
--      quart
--      blinker
--    ];
--    rq = [ rq ];
--    sanic = [ sanic ];
--    sqlalchemy = [ sqlalchemy ];
--    tornado = [ tornado ];
--  };
--
--  nativeCheckInputs = [
--    asttokens
--    executing
--    gevent
--    jsonschema
--    mock
--    pure-eval
--    pyrsistent
--    pysocks
--    pytest-forked
--    pytest-localserver
--    pytest-watch
--    pytestCheckHook
--  ];
--
--  doCheck = pythonOlder "3.13" && !stdenv.hostPlatform.isDarwin;
--
--  disabledTests = [
--    # Issue with the asseration
--    "test_auto_enabling_integrations_catches_import_error"
--    "test_default_release"
--  ];
--
--  disabledTestPaths =
--    [
--      # Various integration tests fail every once in a while when we
--      # upgrade dependencies, so don't bother testing them.
--      "tests/integrations/"
--    ]
--    ++ lib.optionals (stdenv.buildPlatform != "x86_64-linux") [
--      # test crashes on aarch64
--      "tests/test_transport.py"
--    ];
--
--  pythonImportsCheck = [ "sentry_sdk" ];
--
--  meta = with lib; {
--    description = "Python SDK for Sentry.io";
--    homepage = "https://github.com/getsentry/sentry-python";
--    changelog = "https://github.com/getsentry/sentry-python/blob/${version}/CHANGELOG.md";
--    license = licenses.bsd2;
--    maintainers = with maintainers; [
--      fab
--    ];
--  };
--}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 43c91f01609a..44cef4e10582 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -694,6 +694,7 @@ mapAliases ({
+   scikits-samplerate = throw "scikits-samplerate has been removed, it was unsed and unmaintained since 2015"; # added 2024-05-23
+   selectors2 = throw "selectors2 has been removed: archived by upstream."; # added 2024-07-27
+   selectors34 = throw "selectors34 has been removed: functionality provided by Python itself; archived by upstream."; # added 2021-06-10
++  sentry-sdk_2 = sentry-sdk; # added 2025-04-20
+   sequoia = throw "python3Packages.sequoia was replaced by pysequoia - built from a dedicated repository, with a new API."; # added 2023-06-24
+   setuptools_dso = setuptools-dso; # added 2024-03-03
+   setuptools_scm = setuptools-scm; # added 2021-06-03
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index edd7cda0d495..3e1704457b2d 100644
+index 3e1704457b2d..ab486878f17f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15581,8 +15581,6 @@ self: super: with self; {
+@@ -15579,9 +15579,7 @@ self: super: with self; {
  
-   sentry-sdk = sentry-sdk_2;
+   sentinels = callPackage ../development/python-modules/sentinels { };
  
--  sentry-sdk_1 = callPackage ../development/python-modules/sentry-sdk/1.nix { };
+-  sentry-sdk = sentry-sdk_2;
 -
-   sentry-sdk_2 = callPackage ../development/python-modules/sentry-sdk/default.nix { };
+-  sentry-sdk_2 = callPackage ../development/python-modules/sentry-sdk/default.nix { };
++  sentry-sdk = callPackage ../development/python-modules/sentry-sdk/default.nix { };
  
    sepaxml = callPackage ../development/python-modules/sepaxml { };
+ 

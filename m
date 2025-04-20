@@ -1,15 +1,15 @@
-From: "R1kaB3rN" <R1kaB3rN@users.noreply.github.com>
+From: "Henry-Hiles" <Henry-Hiles@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_Request:_tailscale_1.82.0_=E2=86=92_1.82.5?=
-Date: Sun, 20 Apr 2025 17:07:00 +0000
-Message-ID: <399815.closed.1745168820@nixpkgs.nixlore.dev>
-In-Reply-To: <399815@nixpkgs.nixlore.dev>
-References: <399815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/livekit: init, nixos/lk-jwt-service: init
+Date: Sun, 20 Apr 2025 17:11:48 +0000
+Message-ID: <399627.c2817259789@nixpkgs.nixlore.dev>
+In-Reply-To: <399627@nixpkgs.nixlore.dev>
+References: <399627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399815
-X-GitHub-Login: R1kaB3rN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399627#issuecomment-2817259789
+X-GitHub-Login: Henry-Hiles
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@mweinelt are you stuck on having a test now? Should I see if i can get it done today? As if not, it'll be a couple of weeks. Even today it's gonna rush my day, but I'd like to have this merged and done.

@@ -1,167 +1,143 @@
 From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] alan: move to by-name
-Date: Sun, 20 Apr 2025 03:18:14 +0000
-Message-ID: <400242.patch.9656f3ca923a@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] alan_2: move to by-name
+Date: Sun, 20 Apr 2025 03:18:15 +0000
+Message-ID: <400242.patch.f5d30316a7be@nixpkgs.nixlore.dev>
 In-Reply-To: <400242@nixpkgs.nixlore.dev>
 References: <400242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400242/commits/9656f3ca923aa1c5123c3a12b303f66c0ad80e14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400242/commits/f5d30316a7be7796fb3509f4942f69026b1e1cd0
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/al/alan/package.nix            | 60 +++++++++++++++++++++
- pkgs/development/compilers/alan/default.nix | 60 ---------------------
- pkgs/top-level/all-packages.nix             |  2 -
- 3 files changed, 60 insertions(+), 62 deletions(-)
- create mode 100644 pkgs/by-name/al/alan/package.nix
- delete mode 100644 pkgs/development/compilers/alan/default.nix
+ pkgs/by-name/al/alan_2/package.nix    | 48 +++++++++++++++++++++++++++
+ pkgs/development/compilers/alan/2.nix | 48 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 48 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/al/alan_2/package.nix
+ delete mode 100644 pkgs/development/compilers/alan/2.nix
 
-diff --git a/pkgs/by-name/al/alan/package.nix b/pkgs/by-name/al/alan/package.nix
+diff --git a/pkgs/by-name/al/alan_2/package.nix b/pkgs/by-name/al/alan_2/package.nix
 new file mode 100644
-index 000000000000..7e60a031a796
+index 000000000000..fe6530446584
 --- /dev/null
-+++ b/pkgs/by-name/al/alan/package.nix
-@@ -0,0 +1,60 @@
++++ b/pkgs/by-name/al/alan_2/package.nix
+@@ -0,0 +1,48 @@
 +{
 +  stdenv,
 +  lib,
 +  fetchFromGitHub,
-+  cgreen,
-+  openjdk,
-+  pkg-config,
-+  which,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "alan";
-+  version = "3.0beta8";
++stdenv.mkDerivation {
++  pname = "alan2";
++  version = "2.8.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "alan-if";
 +    repo = "alan";
-+    rev = "v${finalAttrs.version}";
-+    sha256 = "sha256-9F99rr7tdkaGPHtD92ecmUxO6xrjQDRhGtSTVbMLz30=";
++    rev = "71f23ec79f7f5d66aa5ae9fd3f9b8dae41a89f15";
++    hash = "sha256-lqrMnfANgQtXTAmzxzHaJMAyqHNOdrerjtrs8LGd0hg=";
 +  };
 +
-+  postPatch = ''
-+    patchShebangs --build bin
-+    # The Makefiles have complex CFLAGS that don't allow separate control of optimization
-+    sed -i 's/-O0/-O2/g' compiler/Makefile.common
-+    sed -i 's/-Og/-O2/g' interpreter/Makefile.common
-+  '';
++  makefile = "Makefile.unix";
++
++  env.NIX_CFLAGS_COMPILE = toString [
++    # Add a workaround for -fno-common toolchains like upstream gcc-10.
++    # alan-3 is already fixed, but the backport is nontrivial.
++    "-fcommon"
++    # smScSema.c:142:11: error: assignment to 'unsigned char *' from incompatible pointer type 'unsigned char **' [-Wincompatible-pointer-types]
++    "-Wno-error=incompatible-pointer-types"
++    # smScSema.c:183:10: error: implicit declaration of function 'read'; did you mean 'fread'? [-Wimplicit-function-declaration]
++    "-Wno-error=implicit-function-declaration"
++  ];
 +
 +  installPhase = ''
 +    runHook preInstall
 +
-+    mkdir -p $out/bin $out/share/alan/examples
-+    # Build the release tarball
-+    make package
-+    # The release tarball isn't split up into subdirectories
-+    tar -xf alan*.tgz --strip-components=1 -C $out/share/alan
-+    mv $out/share/alan/*.alan $out/share/alan/examples
-+    chmod a-x $out/share/alan/examples/*.alan
-+    mv $out/share/alan/{alan,arun} $out/bin
-+    # a2a3 isn't included in the release tarball
-+    cp bin/a2a3 $out/bin
++    mkdir -p $out/bin $out/share/alan2
++    cp compiler/alan $out/bin/alan2
++    cp interpreter/arun $out/bin/arun2
++    cp alan.readme ChangeLog $out/share/alan2
 +
 +    runHook postInstall
 +  '';
 +
-+  nativeBuildInputs = [
-+    cgreen
-+    openjdk
-+    pkg-config
-+    which
-+  ];
-+
 +  meta = {
 +    homepage = "https://www.alanif.se/";
-+    description = "Alan interactive fiction language";
++    description = "Alan interactive fiction language (legacy version)";
 +    license = lib.licenses.artistic2;
 +    platforms = lib.platforms.linux;
 +    maintainers = with lib.maintainers; [ neilmayhew ];
 +  };
-+})
-diff --git a/pkgs/development/compilers/alan/default.nix b/pkgs/development/compilers/alan/default.nix
++}
+diff --git a/pkgs/development/compilers/alan/2.nix b/pkgs/development/compilers/alan/2.nix
 deleted file mode 100644
-index 7e60a031a796..000000000000
---- a/pkgs/development/compilers/alan/default.nix
+index fe6530446584..000000000000
+--- a/pkgs/development/compilers/alan/2.nix
 +++ /dev/null
-@@ -1,60 +0,0 @@
+@@ -1,48 +0,0 @@
 -{
 -  stdenv,
 -  lib,
 -  fetchFromGitHub,
--  cgreen,
--  openjdk,
--  pkg-config,
--  which,
 -}:
 -
--stdenv.mkDerivation (finalAttrs: {
--  pname = "alan";
--  version = "3.0beta8";
+-stdenv.mkDerivation {
+-  pname = "alan2";
+-  version = "2.8.7";
 -
 -  src = fetchFromGitHub {
 -    owner = "alan-if";
 -    repo = "alan";
--    rev = "v${finalAttrs.version}";
--    sha256 = "sha256-9F99rr7tdkaGPHtD92ecmUxO6xrjQDRhGtSTVbMLz30=";
+-    rev = "71f23ec79f7f5d66aa5ae9fd3f9b8dae41a89f15";
+-    hash = "sha256-lqrMnfANgQtXTAmzxzHaJMAyqHNOdrerjtrs8LGd0hg=";
 -  };
 -
--  postPatch = ''
--    patchShebangs --build bin
--    # The Makefiles have complex CFLAGS that don't allow separate control of optimization
--    sed -i 's/-O0/-O2/g' compiler/Makefile.common
--    sed -i 's/-Og/-O2/g' interpreter/Makefile.common
--  '';
+-  makefile = "Makefile.unix";
+-
+-  env.NIX_CFLAGS_COMPILE = toString [
+-    # Add a workaround for -fno-common toolchains like upstream gcc-10.
+-    # alan-3 is already fixed, but the backport is nontrivial.
+-    "-fcommon"
+-    # smScSema.c:142:11: error: assignment to 'unsigned char *' from incompatible pointer type 'unsigned char **' [-Wincompatible-pointer-types]
+-    "-Wno-error=incompatible-pointer-types"
+-    # smScSema.c:183:10: error: implicit declaration of function 'read'; did you mean 'fread'? [-Wimplicit-function-declaration]
+-    "-Wno-error=implicit-function-declaration"
+-  ];
 -
 -  installPhase = ''
 -    runHook preInstall
 -
--    mkdir -p $out/bin $out/share/alan/examples
--    # Build the release tarball
--    make package
--    # The release tarball isn't split up into subdirectories
--    tar -xf alan*.tgz --strip-components=1 -C $out/share/alan
--    mv $out/share/alan/*.alan $out/share/alan/examples
--    chmod a-x $out/share/alan/examples/*.alan
--    mv $out/share/alan/{alan,arun} $out/bin
--    # a2a3 isn't included in the release tarball
--    cp bin/a2a3 $out/bin
+-    mkdir -p $out/bin $out/share/alan2
+-    cp compiler/alan $out/bin/alan2
+-    cp interpreter/arun $out/bin/arun2
+-    cp alan.readme ChangeLog $out/share/alan2
 -
 -    runHook postInstall
 -  '';
 -
--  nativeBuildInputs = [
--    cgreen
--    openjdk
--    pkg-config
--    which
--  ];
--
 -  meta = {
 -    homepage = "https://www.alanif.se/";
--    description = "Alan interactive fiction language";
+-    description = "Alan interactive fiction language (legacy version)";
 -    license = lib.licenses.artistic2;
 -    platforms = lib.platforms.linux;
 -    maintainers = with lib.maintainers; [ neilmayhew ];
 -  };
--})
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 548a6291147d..dd67fee295a4 100644
+index dd67fee295a4..acab188bb29e 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
 @@ -5803,8 +5803,6 @@ with pkgs;
      jdk = jdk8;
    };
  
--  alan = callPackage ../development/compilers/alan { };
+-  alan_2 = callPackage ../development/compilers/alan/2.nix { };
 -
-   alan_2 = callPackage ../development/compilers/alan/2.nix { };
- 
    armips = callPackage ../development/compilers/armips {
+     stdenv = gcc10Stdenv;
+   };

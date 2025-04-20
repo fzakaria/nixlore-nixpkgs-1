@@ -1,19 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/exwm: add option to specify Emacs package
-Date: Sun, 20 Apr 2025 10:50:19 +0000
-Message-ID: <399840.r2780212111@nixpkgs.nixlore.dev>
-In-Reply-To: <399840@nixpkgs.nixlore.dev>
-References: <399840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rbspy: 0.32.0 -> 0.33.0
+Date: Sun, 20 Apr 2025 11:27:36 +0000
+Message-ID: <399925.merged.1745148456@nixpkgs.nixlore.dev>
+In-Reply-To: <399925@nixpkgs.nixlore.dev>
+References: <399925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399840#pullrequestreview-2780212111
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399925
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.  Thanks!
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Merged into master as 7b403515ecadb19fb1b0b8ab411bf331b0d106b4.

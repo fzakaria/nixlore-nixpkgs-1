@@ -1,16 +1,31 @@
-From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] your_spotify: fix broken symlinks
-Date: Sun, 20 Apr 2025 12:56:49 +0000
-Message-ID: <382320.c2817158778@nixpkgs.nixlore.dev>
-In-Reply-To: <382320@nixpkgs.nixlore.dev>
-References: <382320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] pythonRelaxBuildDepsHook: init
+Date: Sun, 20 Apr 2025 18:03:14 +0000
+Message-ID: <382125.rc2051779016@nixpkgs.nixlore.dev>
+In-Reply-To: <382125.rc1956658253@nixpkgs.nixlore.dev>
+References: <382125@nixpkgs.nixlore.dev> <382125.rc1956658253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382320#issuecomment-2817158778
-X-GitHub-Login: PatrickDaG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/382125#discussion_r2051779016
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Cause I'm not completely sure they are guaranteed to be unused. And deleting them specifically feels like a short term fix, that might bite us in the future.
-But also shipping them if they are seemingly not needed currently is wasted storage, so if wished I can make the fix delete the symlinks instead.
+> diff --git a/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py b/pkgs/development/interpreters/python/hooks/python-relax-build-deps-hook.py
+> @@ -0,0 +1,42 @@
+> [...]
+> +        r = Requirement(name)
+> +        r.specifier = SpecifierSet(spec)
+> +        return r
+> +
+> +    relaxDeps = {
+> +        name: requirementWithSpec(name, spec)
+> +        for name, spec in relexDeps.items()
+> +    }
+
+> While I like the idea of going `relaxBuildDeps.foo = ">1, <2";` or such, especially if version constraints need to be (in part) programatically generated
+
+Sounds great!
+
+For such interface, are you planning to handle `pythonRelaxBuildDeps.foo = null` as a way to "cancel" `foo`'s relaxation?

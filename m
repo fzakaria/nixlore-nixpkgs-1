@@ -1,47 +1,82 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "typedrat" <typedrat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mysql-shell-innovation: 9.2.0 -> 9.3.0
-Date: Sun, 20 Apr 2025 02:28:30 +0000
-Message-ID: <400229.patch.86f10e2a9615@nixpkgs.nixlore.dev>
-In-Reply-To: <400229@nixpkgs.nixlore.dev>
-References: <400229@nixpkgs.nixlore.dev>
+Subject: kdePackages.merkuro: calendar segfaults on launch
+Date: Sun, 20 Apr 2025 02:28:41 +0000
+Message-ID: <400230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400229/commits/86f10e2a961506a0f984d1b721d10c99243d5329
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400230
+X-GitHub-Login: typedrat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/mysql-shell/innovation.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+### Nixpkgs version
 
-diff --git a/pkgs/development/tools/mysql-shell/innovation.nix b/pkgs/development/tools/mysql-shell/innovation.nix
-index dcd4b9fc764d..177992ca170b 100644
---- a/pkgs/development/tools/mysql-shell/innovation.nix
-+++ b/pkgs/development/tools/mysql-shell/innovation.nix
-@@ -38,8 +38,8 @@ let
-     pyyaml
-   ];
- 
--  mysqlShellVersion = "9.2.0";
--  mysqlServerVersion = "9.2.0";
-+  mysqlShellVersion = "9.3.0";
-+  mysqlServerVersion = "9.3.0";
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mysql-shell-innovation";
-@@ -48,11 +48,11 @@ stdenv.mkDerivation (finalAttrs: {
-   srcs = [
-     (fetchurl {
-       url = "https://dev.mysql.com/get/Downloads/MySQL-${lib.versions.majorMinor mysqlServerVersion}/mysql-${mysqlServerVersion}.tar.gz";
--      hash = "sha256-o50R/fbPjRsDtwjVN6kTLeS5mp601hApOTfwaHzTehI=";
-+      hash = "sha256-Gj7iNvHarF74l8YyXJsOCq5IY4m+G4AB3rP/d85oLWA=";
-     })
-     (fetchurl {
-       url = "https://dev.mysql.com/get/Downloads/MySQL-Shell/mysql-shell-${finalAttrs.version}-src.tar.gz";
--      hash = "sha256-xuKXV8YllhDo7+6i5UYHAH7m7Jn5E/k0YdeN5MZSzl8=";
-+      hash = "sha256-26bhtMNuaEnsW/TygbyhejlHbtSnh+EwrEdHaDqyv5s=";
-     })
-   ];
- 
+- Unstable (25.05)
+
+### Describe the bug
+
+Merkuro Calendar segfaults on non-KDE systems.
+
+### Steps to reproduce
+
+1. Install `merkuro` and `akonadi` on a system that does not otherwise have KDE installed.
+2. Launch `merkuro-calendar`
+
+### Expected behaviour
+
+The program should launch correctly
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+
+```console
+❯ merkuro-calendar
+qt.multimedia.symbolsresolver: Couldn't load pipewire-0.3 library
+qt.multimedia.symbolsresolver: Couldn't resolve pipewire-0.3 symbols
+qrc:/main.qml:663:9: QML ScheduleView: Created graphical object was not placed in the graphics scene.
+qt.core.qobject.connect: QObject::disconnect: Unexpected nullptr parameter
+qt.core.qobject.connect: QObject::disconnect: Unexpected nullptr parameter
+zsh: segmentation fault (core dumped)  merkuro-calendar
+```
+
+### Additional context
+
+_No response_
+
+### System metadata
+
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.12.23-xanmod1, NixOS, 25.05 (Warbler), 25.05.20250417.b024ced`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.28.1`
+ - nixpkgs: `/nix/store/isfbldda5j8j6x3nbv1zim0c0dpf90v8-source`
+
+### Notify maintainers
+
+@ilya-fedin @K900 @LunNova @mjm @NickCao @SuperSandro2000 @ttuegel
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+-label%3A%226.topic%3A+darwin%22+-label%3A%226.topic%3A+nixos%22). 
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/400230

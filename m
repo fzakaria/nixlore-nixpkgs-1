@@ -1,42 +1,143 @@
 From: "awwpotato" <awwpotato@voidq.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] moon: 1.34.3 -> 1.35.0
-Date: Sun, 20 Apr 2025 05:04:31 +0000
-Message-ID: <400259.patch.5e17b5123db7@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] moon: move to by-name
+Date: Sun, 20 Apr 2025 05:04:32 +0000
+Message-ID: <400259.patch.6ef24f9e900d@nixpkgs.nixlore.dev>
 In-Reply-To: <400259@nixpkgs.nixlore.dev>
 References: <400259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400259/commits/5e17b5123db7e826b7dd72abceac6ed94eb0824b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400259/commits/6ef24f9e900d0b9d55119fc15f091fd95ff0d72c
 X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/build-managers/moon/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/mo/moon/package.nix              | 48 +++++++++++++++++++
+ .../tools/build-managers/moon/default.nix     | 48 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 48 insertions(+), 50 deletions(-)
+ create mode 100644 pkgs/by-name/mo/moon/package.nix
+ delete mode 100644 pkgs/development/tools/build-managers/moon/default.nix
 
-diff --git a/pkgs/development/tools/build-managers/moon/default.nix b/pkgs/development/tools/build-managers/moon/default.nix
-index ab997d4bbfb0..8e5f78af5ee1 100644
---- a/pkgs/development/tools/build-managers/moon/default.nix
-+++ b/pkgs/development/tools/build-managers/moon/default.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage (finalAttrs: {
-   pname = "moon";
--  version = "1.34.3";
+diff --git a/pkgs/by-name/mo/moon/package.nix b/pkgs/by-name/mo/moon/package.nix
+new file mode 100644
+index 000000000000..8e5f78af5ee1
+--- /dev/null
++++ b/pkgs/by-name/mo/moon/package.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  openssl,
++  pkg-config,
++  versionCheckHook,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage (finalAttrs: {
++  pname = "moon";
 +  version = "1.35.0";
- 
-   src = fetchFromGitHub {
-     owner = "moonrepo";
-     repo = "moon";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-LLKHRybTSUhz5YfaV7scVASa6TJqkHDbpVfzL2bANtQ=";
++
++  src = fetchFromGitHub {
++    owner = "moonrepo";
++    repo = "moon";
++    tag = "v${finalAttrs.version}";
 +    hash = "sha256-pUHmkO+OB29njWY3KGUVikRQ7gb3Jf3ht7RohHHFu14=";
++  };
++
++  cargoHash = "sha256-5bj3K7OoeJfb17OD7jLi5/7Y6j8Q8DA0oH4J+ahLz2U=";
++
++  env = {
++    RUSTFLAGS = "-C strip=symbols";
++    OPENSSL_NO_VENDOR = 1;
++  };
++
++  buildInputs = [ openssl ];
++  nativeBuildInputs = [ pkg-config ];
++
++  # Some tests fail, because test using internet connection and install NodeJS by example
++  doCheck = false;
++
++  doInstallCheck = true;
++  nativeInstallCheckInputs = [ versionCheckHook ];
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Task runner and repo management tool for the web ecosystem, written in Rust";
++    mainProgram = "moon";
++    homepage = "https://github.com/moonrepo/moon";
++    changelog = "https://github.com/moonrepo/moon/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ flemzord ];
++  };
++})
+diff --git a/pkgs/development/tools/build-managers/moon/default.nix b/pkgs/development/tools/build-managers/moon/default.nix
+deleted file mode 100644
+index 8e5f78af5ee1..000000000000
+--- a/pkgs/development/tools/build-managers/moon/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  rustPlatform,
+-  fetchFromGitHub,
+-  openssl,
+-  pkg-config,
+-  versionCheckHook,
+-  nix-update-script,
+-}:
+-
+-rustPlatform.buildRustPackage (finalAttrs: {
+-  pname = "moon";
+-  version = "1.35.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "moonrepo";
+-    repo = "moon";
+-    tag = "v${finalAttrs.version}";
+-    hash = "sha256-pUHmkO+OB29njWY3KGUVikRQ7gb3Jf3ht7RohHHFu14=";
+-  };
+-
+-  cargoHash = "sha256-5bj3K7OoeJfb17OD7jLi5/7Y6j8Q8DA0oH4J+ahLz2U=";
+-
+-  env = {
+-    RUSTFLAGS = "-C strip=symbols";
+-    OPENSSL_NO_VENDOR = 1;
+-  };
+-
+-  buildInputs = [ openssl ];
+-  nativeBuildInputs = [ pkg-config ];
+-
+-  # Some tests fail, because test using internet connection and install NodeJS by example
+-  doCheck = false;
+-
+-  doInstallCheck = true;
+-  nativeInstallCheckInputs = [ versionCheckHook ];
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    description = "Task runner and repo management tool for the web ecosystem, written in Rust";
+-    mainProgram = "moon";
+-    homepage = "https://github.com/moonrepo/moon";
+-    changelog = "https://github.com/moonrepo/moon/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.mit;
+-    maintainers = with lib.maintainers; [ flemzord ];
+-  };
+-})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 548a6291147d..0eb0e1a781bd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8516,8 +8516,6 @@ with pkgs;
+     '';
    };
  
--  cargoHash = "sha256-Rx6g+J7Sh1G8ZrUP55oxrUwCyBp0WV67yG6+ql9J5QI=";
-+  cargoHash = "sha256-5bj3K7OoeJfb17OD7jLi5/7Y6j8Q8DA0oH4J+ahLz2U=";
+-  moon = callPackage ../development/tools/build-managers/moon/default.nix { };
+-
+   mopsa = ocamlPackages.mopsa.bin;
  
-   env = {
-     RUSTFLAGS = "-C strip=symbols";
+   haskell-ci =

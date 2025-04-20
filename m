@@ -1,40 +1,29 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "qbisi" <qbisi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot: disable autoPatchelf on $debug
-Date: Sun, 20 Apr 2025 16:03:15 +0000
-Message-ID: <400347.c2817234668@nixpkgs.nixlore.dev>
-In-Reply-To: <400347@nixpkgs.nixlore.dev>
-References: <400347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kahip: init at 3.18
+Date: Sun, 20 Apr 2025 16:04:39 +0000
+Message-ID: <400133.rc2051756498@nixpkgs.nixlore.dev>
+In-Reply-To: <400133.rc2051755757@nixpkgs.nixlore.dev>
+References: <400133@nixpkgs.nixlore.dev> <400133.rc2051755757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400347#issuecomment-2817234668
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400133#discussion_r2051756498
+X-GitHub-Login: qbisi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+> diff --git a/pkgs/by-name/ka/kahip/package.nix b/pkgs/by-name/ka/kahip/package.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  fetchpatch2,
+> +  cmake,
+> +  mpi,
+> +  metis,
+> +  python3,
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+I am satisfied with less inputs. 
 
-Command: `nixpkgs-review pr 400347`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 15 packages built:
-
-- find-billy
-- godot (godot_4, godot_4_4)
-- godot-mono (godot_4-mono, godot_4_4-mono)
-- godot-mono.debug (godot_4-mono.debug, godot_4_4-mono.debug)
-- godot-mono.man (godot_4-mono.man, godot_4_4-mono.man)
-- godot.debug (godot_4.debug, godot_4_4.debug)
-- godot.man (godot_4.man, godot_4_4.man)
-- godot_4_3
-- godot_4_3-mono
-- godot_4_3-mono.debug
-- godot_4_3-mono.man
-- godot_4_3.debug
-- godot_4_3.man
-- opengamepadui
-- pixelorama
+Is this a common convention, any issue or discussion on this.

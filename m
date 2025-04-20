@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] orc: 0.4.40 -> 0.4.41
-Date: Sat, 19 Apr 2025 22:31:47 +0000
-Message-ID: <383104.closed.1745101907@nixpkgs.nixlore.dev>
-In-Reply-To: <383104@nixpkgs.nixlore.dev>
-References: <383104@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] excalidraw_export: bump nan version to fix build
+Date: Sun, 20 Apr 2025 22:18:17 +0000
+Message-ID: <383101.merged.1745187497@nixpkgs.nixlore.dev>
+In-Reply-To: <383101@nixpkgs.nixlore.dev>
+References: <383101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383104
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383101
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as c6afedccd372cf8215c90482e7d1146981a11284.

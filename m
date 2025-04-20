@@ -1,47 +1,83 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cplay-ng: 5.3.1 -> 5.4.0
-Date: Sun, 20 Apr 2025 13:55:46 +0000
-Message-ID: <400334@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cplay-ng: 5.3.1 -> 5.4.0
+Date: Sun, 20 Apr 2025 13:55:47 +0000
+Message-ID: <400334.patch.4c32e3b0c071@nixpkgs.nixlore.dev>
+In-Reply-To: <400334@nixpkgs.nixlore.dev>
+References: <400334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400334
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400334/commits/4c32e3b0c071661a5830fc395e58b929768a7987
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/xi/cplay-ng/compare/5.3.1...5.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cp/cplay-ng/package.nix | 27 +++++++++++----------------
+ 1 file changed, 11 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400334
-base-commit: 04f5ad7e6212e247ff2342f2e47d1598be5e2b92
+diff --git a/pkgs/by-name/cp/cplay-ng/package.nix b/pkgs/by-name/cp/cplay-ng/package.nix
+index 82b331616607..5a1b7919c349 100644
+--- a/pkgs/by-name/cp/cplay-ng/package.nix
++++ b/pkgs/by-name/cp/cplay-ng/package.nix
+@@ -1,32 +1,27 @@
+ {
+   lib,
+-  python3,
++  python3Packages,
+   fetchFromGitHub,
+   makeWrapper,
+   mpv,
+   pulseaudio,
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python3Packages.buildPythonApplication rec {
+   pname = "cplay-ng";
+-  version = "5.3.1";
++  version = "5.4.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "xi";
+     repo = "cplay-ng";
+-    rev = version;
+-    hash = "sha256-6mphhoLDkGZ2r+elzLlPl3B8fNz3loqrQB8x8276AHI=";
++    tag = version;
++    hash = "sha256-ob5wX+Q5XKB/fTYG5phLU61imonpk2A/fk5cg/dfr1Y=";
+   };
+ 
+-  nativeBuildInputs = [
+-    makeWrapper
+-  ];
+-
+-  build-system = [
+-    python3.pkgs.setuptools
+-  ];
++  nativeBuildInputs = [ makeWrapper ];
+ 
+-  pyproject = true;
++  build-system = [ python3Packages.setuptools ];
+ 
+   postInstall = ''
+     wrapProgram $out/bin/cplay-ng \
+@@ -38,7 +33,7 @@ python3.pkgs.buildPythonApplication rec {
+       }
+   '';
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/xi/cplay-ng";
+     description = "Simple curses audio player";
+     mainProgram = "cplay-ng";
+@@ -55,7 +50,7 @@ python3.pkgs.buildPythonApplication rec {
+       maintained. This is a rewrite that aims to stay true to the original
+       design while evolving with a shifting environment.
+     '';
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ fgaz ];
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ fgaz ];
+   };
+ }

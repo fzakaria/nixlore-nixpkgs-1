@@ -1,32 +1,17 @@
-From: "keenanweaver" <keenanweaver@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eduke32: 0-unstable-2024-07-26 -> 0-unstable-2025-04-11
-Date: Sun, 20 Apr 2025 15:02:20 +0000
-Message-ID: <400255.r2780265875@nixpkgs.nixlore.dev>
-In-Reply-To: <400255@nixpkgs.nixlore.dev>
-References: <400255@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] home-assistant: 2025.4.2 -> 2025.4.3
+Date: Sun, 20 Apr 2025 15:08:23 +0000
+Message-ID: <400270.c2817208956@nixpkgs.nixlore.dev>
+In-Reply-To: <400270@nixpkgs.nixlore.dev>
+References: <400270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400255#pullrequestreview-2780265875
-X-GitHub-Login: keenanweaver
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400270#issuecomment-2817208956
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+e3e8b45fef11ec5af42973cbfc8ad4f8d30ccd16
 
-Playing as expected.
-
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400255`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- eduke32
-
-Reviewed-by: keenanweaver <keenanweaver@users.noreply.github.com>
+missing hash bump when moving to 0.10.1

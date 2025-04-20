@@ -1,47 +1,56 @@
-From: "josh" <josh@users.noreply.github.com>
+From: "Joshua Peek" <josh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catppuccin: add alacritty source
-Date: Sun, 20 Apr 2025 20:45:48 +0000
-Message-ID: <400387@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catppuccin: add alacritty source
+Date: Sun, 20 Apr 2025 20:45:49 +0000
+Message-ID: <400387.patch.7970ca6bd2bd@nixpkgs.nixlore.dev>
+In-Reply-To: <400387@nixpkgs.nixlore.dev>
+References: <400387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400387/commits/7970ca6bd2bd59e06ce6e10e4f03208cc71e2e00
 X-GitHub-Login: josh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adds [catppuccin/alacritty](https://github.com/catppuccin/alacritty) to set of available catppuccin theme sources.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/catppuccin/package.nix | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400387
-base-commit: 8f77f3600f1ee775b85dc2c72fd842768e486ec9
+diff --git a/pkgs/by-name/ca/catppuccin/package.nix b/pkgs/by-name/ca/catppuccin/package.nix
+index fd168c3021ab..32914fe6da4b 100644
+--- a/pkgs/by-name/ca/catppuccin/package.nix
++++ b/pkgs/by-name/ca/catppuccin/package.nix
+@@ -1,5 +1,6 @@
+ let
+   validThemes = [
++    "alacritty"
+     "bat"
+     "bottom"
+     "btop"
+@@ -55,6 +56,14 @@ let
+ 
+   selectedSources = map (themeName: builtins.getAttr themeName sources) themeList;
+   sources = {
++    alacritty = fetchFromGitHub {
++      name = "alacritty";
++      owner = "catppuccin";
++      repo = "alacritty";
++      rev = "f6cb5a5c2b404cdaceaff193b9c52317f62c62f7";
++      hash = "sha256-H8bouVCS46h0DgQ+oYY8JitahQDj0V9p2cOoD4cQX+Q=";
++    };
++
+     bat = fetchFromGitHub {
+       name = "bat";
+       owner = "catppuccin";
+@@ -222,6 +231,11 @@ lib.checkListOfEnum "${pname}: variant" validVariants [ variant ] lib.checkListO
+         local capitalizedVariant=$(sed 's/^\(.\)/\U\1/' <<< "${variant}")
+         local capitalizedAccent=$(sed 's/^\(.\)/\U\1/' <<< "${accent}")
+ 
++      ''
++      + lib.optionalString (lib.elem "alacritty" themeList) ''
++        mkdir -p "$out/alacritty"
++        cp "${sources.alacritty}/catppuccin-${variant}.toml" "$out/alacritty/"
++
+       ''
+       + lib.optionalString (lib.elem "bat" themeList) ''
+         mkdir -p "$out/bat"

@@ -1,297 +1,100 @@
-From: "awwpotato" <awwpotato@voidq.com>
+From: "AkinoKaede" <AkinoKaede@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] textadept: move to by-name
-Date: Sun, 20 Apr 2025 02:47:53 +0000
-Message-ID: <400233.patch.a291b0d57257@nixpkgs.nixlore.dev>
-In-Reply-To: <400233@nixpkgs.nixlore.dev>
-References: <400233@nixpkgs.nixlore.dev>
+Subject: nodejs_23: build failure
+Date: Sun, 20 Apr 2025 02:48:00 +0000
+Message-ID: <400234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400233/commits/a291b0d572578731460b8fad0d84f3bee39463da
-X-GitHub-Login: 0xda157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400234
+X-GitHub-Login: AkinoKaede
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/textadept/default.nix             | 60 -------------------
- pkgs/applications/editors/textadept/deps.nix  | 57 ------------------
- pkgs/by-name/te/textadept/deps.nix            | 57 ++++++++++++++++++
- pkgs/by-name/te/textadept/package.nix         | 60 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 5 files changed, 117 insertions(+), 119 deletions(-)
- delete mode 100644 pkgs/applications/editors/textadept/default.nix
- delete mode 100644 pkgs/applications/editors/textadept/deps.nix
- create mode 100644 pkgs/by-name/te/textadept/deps.nix
- create mode 100644 pkgs/by-name/te/textadept/package.nix
+### Nixpkgs version
 
-diff --git a/pkgs/applications/editors/textadept/default.nix b/pkgs/applications/editors/textadept/default.nix
-deleted file mode 100644
-index 44632c5797dd..000000000000
---- a/pkgs/applications/editors/textadept/default.nix
-+++ /dev/null
-@@ -1,60 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchFromGitHub,
--  fetchurl,
--  cmake,
--  withQt ? true,
--  libsForQt5,
--  withCurses ? false,
--  ncurses,
--}:
--stdenv.mkDerivation (finalAttrs: {
--  version = "12.4";
--  pname = "textadept";
--
--  src = fetchFromGitHub {
--    name = "textadept11";
--    owner = "orbitalquark";
--    repo = "textadept";
--    tag = "textadept_${finalAttrs.version}";
--    hash = "sha256-nPgpQeBq5Stv2o0Ke4W2Ltnx6qLe5TIC5a8HSYVkmfI=";
--  };
--
--  nativeBuildInputs = [ cmake ] ++ lib.optionals withQt [ libsForQt5.wrapQtAppsHook ];
--
--  buildInputs = lib.optionals withQt [ libsForQt5.qtbase ] ++ lib.optionals withCurses ncurses;
--
--  cmakeFlags =
--    lib.optional withQt [ "-DQT=ON" ]
--    ++ lib.optional withCurses [
--      "-DCURSES=ON"
--      "-DQT=OFF"
--    ];
--
--  preConfigure =
--    ''
--      mkdir -p $PWD/build/_deps
--
--    ''
--    + lib.concatStringsSep "\n" (
--      lib.mapAttrsToList (
--        name: params: "ln -s ${fetchurl params} $PWD/build/_deps/${name}"
--      ) (import ./deps.nix)
--    );
--
--  meta = {
--    description = "Extensible text editor based on Scintilla with Lua scripting";
--    homepage = "http://foicica.com/textadept";
--    downloadPage = "https://github.com/orbitalquark/textadept";
--    changelog = "https://github.com/orbitalquark/textadept/releases/tag/textadept_${finalAttrs.version}";
--    license = lib.licenses.mit;
--    maintainers = with lib.maintainers; [
--      raskin
--      mirrexagon
--      arcuru
--    ];
--    platforms = lib.platforms.linux;
--    mainProgram = "textadept";
--  };
--})
-diff --git a/pkgs/applications/editors/textadept/deps.nix b/pkgs/applications/editors/textadept/deps.nix
-deleted file mode 100644
-index 0018eb15849a..000000000000
---- a/pkgs/applications/editors/textadept/deps.nix
-+++ /dev/null
-@@ -1,57 +0,0 @@
--{
--  # scintilla
--  "scintilla550.tgz" = {
--    url = "https://www.scintilla.org/scintilla550.tgz";
--    sha256 = "sha256-5VPpVQnwH5KqFX+gLQanEmQuE9aaEewaAqfd8ixAYjE=";
--  };
--  # lexilla
--  "lexilla510.tgz" = {
--    url = "https://www.scintilla.org/lexilla510.tgz";
--    sha256 = "sha256-azWVJ0AFSYZxuFTPV73uwiVJZvNxcS/POnFtl6p/P9g=";
--  };
--  # scinterm
--  "scinterm_5.0.zip" = {
--    url = "https://github.com/orbitalquark/scinterm/archive/scinterm_5.0.zip";
--    sha256 = "sha256-l1qeLMCrhyoZA/GfmXFR20rY5EsUoO5e+1vZJtYdb24=";
--  };
--  # scintillua
--  "scintillua_6.3.zip" = {
--    url = "https://github.com/orbitalquark/scintillua/archive/scintillua_6.3.zip";
--    sha256 = "sha256-SAFmu3q8T1UtVjdUcFy9NPu0DOLqewvU/Vb9b7XjgQM=";
--  };
--  # lua
--  "lua-5.4.6.tar.gz" = {
--    url = "http://www.lua.org/ftp/lua-5.4.6.tar.gz";
--    sha256 = "sha256-fV6huctqoLWco93hxq3LV++DobqOVDLA7NBr9DmzrYg=";
--  };
--  # lpeg
--  "lpeg-1.1.0.tar.gz" = {
--    url = "http://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz";
--    sha256 = "sha256-SxVdZ9IkbB/6ete8RmweqJm7xA/vAlfMnAPOy67UNSo=";
--  };
--  # luafilesystem
--  "v1_8_0.zip" = {
--    url = "https://github.com/keplerproject/luafilesystem/archive/v1_8_0.zip";
--    sha256 = "sha256-46a+ynqKkFIu7THbbM3F7WWkM4JlAMaGJ4TidnG54Yo=";
--  };
--  # cdk
--  "t20200923.tar.gz" = {
--    url = "http://github.com/ThomasDickey/cdk-snapshots/archive/refs/tags/t20200923.tar.gz";
--    sha256 = "sha256-rjL4oMSDJZWAZJ8pG8FApfpvrVNJvY+6D8ZV+gwvDnI=";
--  };
--  # libtermkey
--  "libtermkey-0.22.tar.gz" = {
--    url = "http://www.leonerd.org.uk/code/libtermkey/libtermkey-0.22.tar.gz";
--    sha256 = "sha256-aUW9PEqqg9qD2AoEXFVj2k7dfQN0xiwNNa7AnrMBRgA=";
--  };
--  # lua-std-regex
--  "1.0.zip" = {
--    url = "https://github.com/orbitalquark/lua-std-regex/archive/1.0.zip";
--    sha256 = "sha256-W2hKHOfqYyo3qk+YvPJlzZfZ1wxZmMVphSlcaql+dOE=";
--  };
--  # singleapp
--  "v3.4.0.zip" = {
--    url = "https://github.com/itay-grudev/SingleApplication/archive/refs/tags/v3.4.0.zip";
--    sha256 = "sha256-FwyzM+R9ALpGH9u2RXab4Sqi4Q+p3Qs+8EdfhjPGcXY=";
--  };
--}
-diff --git a/pkgs/by-name/te/textadept/deps.nix b/pkgs/by-name/te/textadept/deps.nix
-new file mode 100644
-index 000000000000..0018eb15849a
---- /dev/null
-+++ b/pkgs/by-name/te/textadept/deps.nix
-@@ -0,0 +1,57 @@
-+{
-+  # scintilla
-+  "scintilla550.tgz" = {
-+    url = "https://www.scintilla.org/scintilla550.tgz";
-+    sha256 = "sha256-5VPpVQnwH5KqFX+gLQanEmQuE9aaEewaAqfd8ixAYjE=";
-+  };
-+  # lexilla
-+  "lexilla510.tgz" = {
-+    url = "https://www.scintilla.org/lexilla510.tgz";
-+    sha256 = "sha256-azWVJ0AFSYZxuFTPV73uwiVJZvNxcS/POnFtl6p/P9g=";
-+  };
-+  # scinterm
-+  "scinterm_5.0.zip" = {
-+    url = "https://github.com/orbitalquark/scinterm/archive/scinterm_5.0.zip";
-+    sha256 = "sha256-l1qeLMCrhyoZA/GfmXFR20rY5EsUoO5e+1vZJtYdb24=";
-+  };
-+  # scintillua
-+  "scintillua_6.3.zip" = {
-+    url = "https://github.com/orbitalquark/scintillua/archive/scintillua_6.3.zip";
-+    sha256 = "sha256-SAFmu3q8T1UtVjdUcFy9NPu0DOLqewvU/Vb9b7XjgQM=";
-+  };
-+  # lua
-+  "lua-5.4.6.tar.gz" = {
-+    url = "http://www.lua.org/ftp/lua-5.4.6.tar.gz";
-+    sha256 = "sha256-fV6huctqoLWco93hxq3LV++DobqOVDLA7NBr9DmzrYg=";
-+  };
-+  # lpeg
-+  "lpeg-1.1.0.tar.gz" = {
-+    url = "http://www.inf.puc-rio.br/~roberto/lpeg/lpeg-1.1.0.tar.gz";
-+    sha256 = "sha256-SxVdZ9IkbB/6ete8RmweqJm7xA/vAlfMnAPOy67UNSo=";
-+  };
-+  # luafilesystem
-+  "v1_8_0.zip" = {
-+    url = "https://github.com/keplerproject/luafilesystem/archive/v1_8_0.zip";
-+    sha256 = "sha256-46a+ynqKkFIu7THbbM3F7WWkM4JlAMaGJ4TidnG54Yo=";
-+  };
-+  # cdk
-+  "t20200923.tar.gz" = {
-+    url = "http://github.com/ThomasDickey/cdk-snapshots/archive/refs/tags/t20200923.tar.gz";
-+    sha256 = "sha256-rjL4oMSDJZWAZJ8pG8FApfpvrVNJvY+6D8ZV+gwvDnI=";
-+  };
-+  # libtermkey
-+  "libtermkey-0.22.tar.gz" = {
-+    url = "http://www.leonerd.org.uk/code/libtermkey/libtermkey-0.22.tar.gz";
-+    sha256 = "sha256-aUW9PEqqg9qD2AoEXFVj2k7dfQN0xiwNNa7AnrMBRgA=";
-+  };
-+  # lua-std-regex
-+  "1.0.zip" = {
-+    url = "https://github.com/orbitalquark/lua-std-regex/archive/1.0.zip";
-+    sha256 = "sha256-W2hKHOfqYyo3qk+YvPJlzZfZ1wxZmMVphSlcaql+dOE=";
-+  };
-+  # singleapp
-+  "v3.4.0.zip" = {
-+    url = "https://github.com/itay-grudev/SingleApplication/archive/refs/tags/v3.4.0.zip";
-+    sha256 = "sha256-FwyzM+R9ALpGH9u2RXab4Sqi4Q+p3Qs+8EdfhjPGcXY=";
-+  };
-+}
-diff --git a/pkgs/by-name/te/textadept/package.nix b/pkgs/by-name/te/textadept/package.nix
-new file mode 100644
-index 000000000000..44632c5797dd
---- /dev/null
-+++ b/pkgs/by-name/te/textadept/package.nix
-@@ -0,0 +1,60 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  fetchurl,
-+  cmake,
-+  withQt ? true,
-+  libsForQt5,
-+  withCurses ? false,
-+  ncurses,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  version = "12.4";
-+  pname = "textadept";
-+
-+  src = fetchFromGitHub {
-+    name = "textadept11";
-+    owner = "orbitalquark";
-+    repo = "textadept";
-+    tag = "textadept_${finalAttrs.version}";
-+    hash = "sha256-nPgpQeBq5Stv2o0Ke4W2Ltnx6qLe5TIC5a8HSYVkmfI=";
-+  };
-+
-+  nativeBuildInputs = [ cmake ] ++ lib.optionals withQt [ libsForQt5.wrapQtAppsHook ];
-+
-+  buildInputs = lib.optionals withQt [ libsForQt5.qtbase ] ++ lib.optionals withCurses ncurses;
-+
-+  cmakeFlags =
-+    lib.optional withQt [ "-DQT=ON" ]
-+    ++ lib.optional withCurses [
-+      "-DCURSES=ON"
-+      "-DQT=OFF"
-+    ];
-+
-+  preConfigure =
-+    ''
-+      mkdir -p $PWD/build/_deps
-+
-+    ''
-+    + lib.concatStringsSep "\n" (
-+      lib.mapAttrsToList (
-+        name: params: "ln -s ${fetchurl params} $PWD/build/_deps/${name}"
-+      ) (import ./deps.nix)
-+    );
-+
-+  meta = {
-+    description = "Extensible text editor based on Scintilla with Lua scripting";
-+    homepage = "http://foicica.com/textadept";
-+    downloadPage = "https://github.com/orbitalquark/textadept";
-+    changelog = "https://github.com/orbitalquark/textadept/releases/tag/textadept_${finalAttrs.version}";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      raskin
-+      mirrexagon
-+      arcuru
-+    ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "textadept";
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a26aeb132c88..bd36fb61ce1a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -5307,8 +5307,6 @@ with pkgs;
- 
-   texmaker = qt6Packages.callPackage ../applications/editors/texmaker { };
- 
--  textadept = callPackage ../applications/editors/textadept { };
--
-   texworks = qt6Packages.callPackage ../applications/editors/texworks { };
- 
-   theLoungePlugins =
+- Stable (24.11)
+
+### Describe the bug
+
+The unit tests failed to run when building NodeJS 23.
+
+### Steps to reproduce
+
+Just run
+```bash
+nix-shell -p nodejs_23
+```
+### Expected behaviour
+
+Success to build it.
+
+### Screenshots
+
+_No response_
+
+### Relevant log output
+```console
+Failed tests:
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/a>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --tls-max-v1.3 --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node->
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+out/Release/node --test-reporter=./test/common/test-error-reporter.js --test-reporter-destination=stdout /private/tmp/nix-build-nodejs-23.11.0.drv-0/node-v23.11.0/test/p>
+make: *** [Makefile:581: test-ci-js] Error 1
+```
+### Additional context
+
+It has also failed to build on Hydra.
+<https://hydra.nixos.org/build/294468001#tabs-summary>
+
+### System metadata
+
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 24.3.0, macOS 15.3.2`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.24.12`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/store/k1k0r36d57n907z0x0a9fvhrhl63wkm3-source`
+
+### Are you using nix-darwin?
+
+Yes, I am using nix-darwin.
+
+### Notify maintainers
+
+---
+
+**Note for maintainers:** Please tag this issue in your pull request description. (i.e. `Resolves #ISSUE`.)
+
+### I assert that this issue is relevant for Nixpkgs
+
+- [x] I assert that this is a bug and not a support request.
+- [x] I assert that this is not a [duplicate of an existing issue](https://github.com/NixOS/nixpkgs/issues?q=is%3Aopen+is%3Aissue+label%3A%220.kind%3A+bug%22+label%3A%226.topic%3A+darwin%22).
+- [x] I assert that I have read the [NixOS Code of Conduct](https://github.com/NixOS/.github/blob/master/CODE_OF_CONDUCT.md) and agree to abide by it.
+
+### Is this issue important to you?
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/400234

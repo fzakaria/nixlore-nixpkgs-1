@@ -1,36 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bluez: 5.80 -> 5.83
-Date: Sun, 20 Apr 2025 09:31:50 +0000
-Message-ID: <400303.patch.5c1b00a90b69@nixpkgs.nixlore.dev>
-In-Reply-To: <400303@nixpkgs.nixlore.dev>
-References: <400303@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] teams/haskell: add wolfgangwalther
+Date: Sun, 20 Apr 2025 09:37:26 +0000
+Message-ID: <400304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400303/commits/5c1b00a90b6944b041e1da1bdf24dc6aae01f704
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400304
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bl/bluez/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+As discussed @maralorn, so that I am notified about PRs etc as well.
 
-diff --git a/pkgs/by-name/bl/bluez/package.nix b/pkgs/by-name/bl/bluez/package.nix
-index f9d8d0cadba9..44f191511fac 100644
---- a/pkgs/by-name/bl/bluez/package.nix
-+++ b/pkgs/by-name/bl/bluez/package.nix
-@@ -27,11 +27,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bluez";
--  version = "5.80";
-+  version = "5.83";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/bluetooth/bluez-${finalAttrs.version}.tar.xz";
--    hash = "sha256-pNC8oymWkfBtW9l3O4VGOCBKUaUCbEKwrX8cbPFrRZo=";
-+    hash = "sha256-EIUi2QnSIFgTmb/sk9qrYgNVOc7vPdo+eZcHhcY70kw=";
-   };
- 
-   buildInputs = [
+## Things done
+
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400304
+base-commit: 0ebcd36a55ca4502b6f71380a14a5a507704eb0b

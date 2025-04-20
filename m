@@ -1,58 +1,36 @@
-From: "DimitarNestorov" <DimitarNestorov@users.noreply.github.com>
+From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] daisydisk: 4.30 -> 4.31
-Date: Sun, 20 Apr 2025 08:30:36 +0000
-Message-ID: <400293@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] daisydisk: 4.30 -> 4.31
+Date: Sun, 20 Apr 2025 08:30:37 +0000
+Message-ID: <400293.patch.3a55b657d26e@nixpkgs.nixlore.dev>
+In-Reply-To: <400293@nixpkgs.nixlore.dev>
+References: <400293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400293/commits/3a55b657d26ebf588c4bfa38a6c93a5785a582ba
 X-GitHub-Login: DimitarNestorov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-```sh
-> NIXPKGS_ALLOW_UNFREE=1 nix-build -A daisydisk
-this derivation will be built:
-  /nix/store/9kqajsi7003504llmv7zrmgchq3kvwmy-daisydisk-4.31.drv
-building '/nix/store/9kqajsi7003504llmv7zrmgchq3kvwmy-daisydisk-4.31.drv'...
-Running phase: unpackPhase
-unpacking source archive /nix/store/4427rbw9z2q3ygfsbhf9fhbfgg5li3y1-source
-source root is source
-Running phase: updateAutotoolsGnuConfigScriptsPhase
-Running phase: installPhase
-/nix/store/d7qrr1jv2rvs1k646p1lgdwg9zpi1zwx-daisydisk-4.31
-```
-https://github.com/user-attachments/assets/fdd89f51-e6a8-4859-ac50-e27e3369bcf5
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/da/daisydisk/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400293
-base-commit: a8ab6a03ef15ec274d130af9e2aa061f66e9c473
+diff --git a/pkgs/by-name/da/daisydisk/package.nix b/pkgs/by-name/da/daisydisk/package.nix
+index 9ee74970ce10..c6309a84d5c0 100644
+--- a/pkgs/by-name/da/daisydisk/package.nix
++++ b/pkgs/by-name/da/daisydisk/package.nix
+@@ -11,11 +11,11 @@
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+   pname = "daisydisk";
+-  version = "4.30";
++  version = "4.31";
+ 
+   src = fetchzip {
+     url = "https://daisydiskapp.com/download/DaisyDisk.zip";
+-    hash = "sha256-4nVD5FXj0Ol+QQ7NYUxGH3DzkXEpTawJoZpUgdIUNVY=";
++    hash = "sha256-z0F1sHihmXR5hN/AwrxLr9ZxfcCN+OSeWvWBe+qwWMU=";
+     stripRoot = false;
+   };
+ 

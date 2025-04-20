@@ -1,56 +1,24 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL2_gfx: fix underlinking against `-lm`
-Date: Sun, 20 Apr 2025 10:13:09 +0000
-Message-ID: <400295.c2817099850@nixpkgs.nixlore.dev>
-In-Reply-To: <400295@nixpkgs.nixlore.dev>
-References: <400295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] osu-lazer{,-bin}: 2025.418.1 -> 2025.420.0
+Date: Sun, 20 Apr 2025 10:23:47 +0000
+Message-ID: <400273.c2817103304@nixpkgs.nixlore.dev>
+In-Reply-To: <400273@nixpkgs.nixlore.dev>
+References: <400273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400295#issuecomment-2817099850
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400273#issuecomment-2817103304
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Backport failed for `release-24.11`, because it was unable to cherry-pick the commit(s).
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400295`
-
----
-### `x86_64-linux`
-
-  :x: 2 packages failed to build:
-
-- freeciv_sdl2
-- lincity_ng
-
-  :white_check_mark: 26 packages built:
-
-- SDL2_gfx
-- SDL2_gfx.dev
-- freeciv
-- freeciv_qt
-- manaplus
-- mepo
-- principia
-- python312Packages.pysdl2
-- python312Packages.pysdl2.dist
-- python312Packages.pytmx
-- python312Packages.pytmx.dist
-- python312Packages.vulkan
-- python312Packages.vulkan.dist
-- python313Packages.pysdl2
-- python313Packages.pysdl2.dist
-- python313Packages.pytmx
-- python313Packages.pytmx.dist
-- python313Packages.vulkan
-- python313Packages.vulkan.dist
-- steamos-devkit
-- steamos-devkit.dist
-- tauon
-- tauon.dist
-- tuxpaint
-- ultrastardx
-- upscaler
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.11
+git worktree add -d .worktree/backport-400273-to-release-24.11 origin/release-24.11
+cd .worktree/backport-400273-to-release-24.11
+git switch --create backport-400273-to-release-24.11
+git cherry-pick -x 85fb737d02a14eaee116ca9c853343600b89ab3d 836df3324ea1a2ef4e4519a15b361308310f040d
+```

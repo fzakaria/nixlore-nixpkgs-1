@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inxi: 3.3.37-1 -> 3.3.38-1
-Date: Sat, 19 Apr 2025 23:10:46 +0000
-Message-ID: <398106.merged.1745104246@nixpkgs.nixlore.dev>
-In-Reply-To: <398106@nixpkgs.nixlore.dev>
-References: <398106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tautulli: 2.15.1 -> 2.15.2
+Date: Sun, 20 Apr 2025 00:16:26 +0000
+Message-ID: <398475.merged.1745108186@nixpkgs.nixlore.dev>
+In-Reply-To: <398475@nixpkgs.nixlore.dev>
+References: <398475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398475
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90060b300254a114294e5178e817b555fda76780.
+Merged into master as 933732b8133056cc1fc9c58cd6c5c90351cf8a43.

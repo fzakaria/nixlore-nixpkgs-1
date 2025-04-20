@@ -1,19 +1,27 @@
-From: "qbisi" <qbisi@users.noreply.github.com>
+From: "scd31" <scd31@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] opencamlib: init at 2023.01.11, and use in freecad
-Date: Sun, 20 Apr 2025 10:41:09 +0000
-Message-ID: <400063.r2780210346@nixpkgs.nixlore.dev>
-In-Reply-To: <400063@nixpkgs.nixlore.dev>
-References: <400063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tile-downloader: init at 0.1.0
+Date: Sun, 20 Apr 2025 10:48:43 +0000
+Message-ID: <400095.rc2051693829@nixpkgs.nixlore.dev>
+In-Reply-To: <400095.rc2051585372@nixpkgs.nixlore.dev>
+References: <400095@nixpkgs.nixlore.dev> <400095.rc2051585372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400063#pullrequestreview-2780210346
-X-GitHub-Login: qbisi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400095#discussion_r2051693829
+X-GitHub-Login: scd31
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ti/tile-downloader/package.nix b/pkgs/by-name/ti/tile-downloader/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +  pname = "tile-downloader";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitLab {
+> +    domain = "gitlab.scd31.com";
+> +    owner = "stephen";
+> +    repo = "tile-downloader";
+> +    tag = "v${version}";
 
-DLGM. @NickCao have the right to merge this.
-
-Reviewed-by: qbisi <qbisi@users.noreply.github.com>
+aaaaaaaaaaaaaaaaa

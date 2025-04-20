@@ -1,15 +1,15 @@
-From: "rhendric" <rhendric@users.noreply.github.com>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam: conditional enabling of services
-Date: Sun, 20 Apr 2025 17:23:01 +0000
-Message-ID: <399051.merged.1745169781@nixpkgs.nixlore.dev>
-In-Reply-To: <399051@nixpkgs.nixlore.dev>
-References: <399051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mkdocs: fix cross build
+Date: Sun, 20 Apr 2025 17:48:02 +0000
+Message-ID: <398862.merged.1745171282@nixpkgs.nixlore.dev>
+In-Reply-To: <398862@nixpkgs.nixlore.dev>
+References: <398862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399051
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/398862
+X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 317c972e8af2092c95e1f30028f8b7366b4ab4b9.
+Merged into master as 843c644f604f6b52790327e8d134400f144fd643.

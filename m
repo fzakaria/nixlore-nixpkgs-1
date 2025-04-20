@@ -1,27 +1,34 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gancio: fix quotes and indentation, exec into configured user
-Date: Sun, 20 Apr 2025 01:10:16 +0000
-Message-ID: <397194.rc2051610931@nixpkgs.nixlore.dev>
-In-Reply-To: <397194.patch.b760ece2bfc8@nixpkgs.nixlore.dev>
-References: <397194@nixpkgs.nixlore.dev> <397194.patch.b760ece2bfc8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ultrastardx: 2025.3.0 -> 2025.4.0
+Date: Sun, 20 Apr 2025 17:33:45 +0000
+Message-ID: <397369.r2780298052@nixpkgs.nixlore.dev>
+In-Reply-To: <397369@nixpkgs.nixlore.dev>
+References: <397369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397194#discussion_r2051610931
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397369#pullrequestreview-2780298052
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/gancio.nix b/nixos/modules/services/web-apps/gancio.nix
-> @@ -174,10 +168,14 @@ in
-> [...]
-> +        echo '#!${pkgs.runtimeShell}
-> +        cd /var/lib/gancio/
-> +        sudo=exec
-> +        if [[ "$USER" != ${cfg.user} ]]; then
-> +          sudo="exec /run/wrappers/bin/sudo -u ${cfg.user}"
-> +        fi
-> +        $sudo ${lib.getExe cfg.package} ''${1:--help}
-> +        ' > $out/bin/gancio
+Approved.
 
-It would be better to use EOF, but fine
+Tested locally, seems to be working fine
+
+Additionally, I propose myself as maintainer for this package: #400361
+
+## `nixpkgs-review` result
+
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 397369`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- ultrastardx
+
+Reviewed-by: diogotcorreia <diogotcorreia@users.noreply.github.com>

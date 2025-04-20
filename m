@@ -1,70 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pybind11-protobuf: 0-unstable-2024-11-01 -> 0-unstable-2025-02-10
-Date: Sun, 20 Apr 2025 17:47:36 +0000
-Message-ID: <400350.c2817271629@nixpkgs.nixlore.dev>
-In-Reply-To: <400350@nixpkgs.nixlore.dev>
-References: <400350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 4.14.0-3.25164.3 -> 5.0.0-1.25204.1
+Date: Sun, 20 Apr 2025 17:58:08 +0000
+Message-ID: <400162.r2780301951@nixpkgs.nixlore.dev>
+In-Reply-To: <400162@nixpkgs.nixlore.dev>
+References: <400162@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400350#issuecomment-2817271629
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400162#pullrequestreview-2780301951
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Approved.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+tested and works, builds on macos
 
-Command: `nixpkgs-review pr 400350`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 6 packages built:
-
-- openroad
-- or-tools
-- or-tools.python (python312Packages.ortools, python312Packages.ortools.python)
-- python312Packages.pybind11-protobuf
-- python313Packages.ortools (python313Packages.ortools.python)
-- python313Packages.pybind11-protobuf
-
----
-### `aarch64-linux`
-
-  :x: 1 package failed to build:
-
-- openroad
-
-  :white_check_mark: 5 packages built:
-
-- or-tools
-- or-tools.python (python312Packages.ortools, python312Packages.ortools.python)
-- python312Packages.pybind11-protobuf
-- python313Packages.ortools (python313Packages.ortools.python)
-- python313Packages.pybind11-protobuf
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- openroad
-- or-tools
-- or-tools.python (python312Packages.ortools, python312Packages.ortools.python)
-- python312Packages.pybind11-protobuf
-- python313Packages.ortools (python313Packages.ortools.python)
-- python313Packages.pybind11-protobuf
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 6 packages built:
-
-- openroad
-- or-tools
-- or-tools.python (python312Packages.ortools, python312Packages.ortools.python)
-- python312Packages.pybind11-protobuf
-- python313Packages.ortools (python313Packages.ortools.python)
-- python313Packages.pybind11-protobuf
+Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>

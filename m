@@ -1,38 +1,110 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jitterentropy: 3.6.2 -> 3.6.3
-Date: Mon, 21 Apr 2025 13:53:27 +0000
-Message-ID: <400537.patch.ee75e581f10f@nixpkgs.nixlore.dev>
-In-Reply-To: <400537@nixpkgs.nixlore.dev>
-References: <400537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins: update on 2025-04-21
+Date: Mon, 21 Apr 2025 13:54:05 +0000
+Message-ID: <400531.c2818455930@nixpkgs.nixlore.dev>
+In-Reply-To: <400531@nixpkgs.nixlore.dev>
+References: <400531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400537/commits/ee75e581f10f59d1f6f8fa78702020037ea1a241
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400531#issuecomment-2818455930
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ji/jitterentropy/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/ji/jitterentropy/package.nix b/pkgs/by-name/ji/jitterentropy/package.nix
-index c86203432849..bf5a6409a6f5 100644
---- a/pkgs/by-name/ji/jitterentropy/package.nix
-+++ b/pkgs/by-name/ji/jitterentropy/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jitterentropy";
--  version = "3.6.2";
-+  version = "3.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "smuellerDD";
-     repo = "jitterentropy-library";
-     rev = "v${version}";
--    hash = "sha256-A1Y+7CqzoQ6xoTwWU8gfq+dYJ+PiIpqtOOZSL0uVby4=";
-+    hash = "sha256-A7a0kg9JRiNNKJbLJu5Fbu6ZgCwv3+3oDhZr3jwNXmM=";
-   };
- 
-   nativeBuildInputs = [ cmake ];
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400531`
+
+---
+### `x86_64-linux`
+
+  :x: 4 packages failed to build:
+
+- lua51Packages.fzf-lua
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- lua53Packages.fzf-lua
+- lua54Packages.fzf-lua
+
+  :white_check_mark: 12 packages built:
+
+- lua51Packages.grug-far-nvim
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.grug-far-nvim
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.syntax-tree-surfer
+
+---
+### `aarch64-linux`
+
+  :white_check_mark: 16 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.syntax-tree-surfer
+
+---
+### `x86_64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.syntax-tree-surfer
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 16 packages built:
+
+- lua51Packages.fzf-lua
+- lua51Packages.grug-far-nvim
+- luaPackages.fzf-lua (lua52Packages.fzf-lua)
+- luaPackages.grug-far-nvim (lua52Packages.grug-far-nvim)
+- lua53Packages.fzf-lua
+- lua53Packages.grug-far-nvim
+- lua54Packages.fzf-lua
+- lua54Packages.grug-far-nvim
+- luajitPackages.fzf-lua
+- luajitPackages.grug-far-nvim
+- vimPlugins.avante-nvim
+- vimPlugins.barbecue-nvim
+- vimPlugins.corePlugins
+- vimPlugins.fzf-lua
+- vimPlugins.grug-far-nvim
+- vimPlugins.syntax-tree-surfer

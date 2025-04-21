@@ -1,15 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "prusnak" <prusnak@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libfprint-tod-1.90.7
-Date: Mon, 21 Apr 2025 16:25:16 +0000
-Message-ID: <389620.closed.1745252716@nixpkgs.nixlore.dev>
-In-Reply-To: <389620@nixpkgs.nixlore.dev>
-References: <389620@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ollama with cuda acceleration
+Date: Mon, 21 Apr 2025 19:19:14 +0000
+Message-ID: <389661.c2819306889@nixpkgs.nixlore.dev>
+In-Reply-To: <389661@nixpkgs.nixlore.dev>
+References: <389661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389620
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/389661#issuecomment-2819306889
+X-GitHub-Login: prusnak
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+cannot reproduce with current master

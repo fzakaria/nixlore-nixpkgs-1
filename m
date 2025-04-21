@@ -1,27 +1,29 @@
-From: "Guelakais" <Guelakais@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.colcon-cargo: init at 0.1.3
-Date: Mon, 21 Apr 2025 20:06:02 +0000
-Message-ID: <397298.rc2052935587@nixpkgs.nixlore.dev>
-In-Reply-To: <397298.rc2049791074@nixpkgs.nixlore.dev>
-References: <397298@nixpkgs.nixlore.dev> <397298.rc2049791074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.colcon-argcomplete: init at 0.3.3
+Date: Mon, 21 Apr 2025 20:24:42 +0000
+Message-ID: <397139.rc2052954056@nixpkgs.nixlore.dev>
+In-Reply-To: <397139.patch.7ebc598a9695@nixpkgs.nixlore.dev>
+References: <397139@nixpkgs.nixlore.dev> <397139.patch.7ebc598a9695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397298#discussion_r2052935587
-X-GitHub-Login: Guelakais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/397139#discussion_r2052954056
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/colcon-cargo/default.nix b/pkgs/development/python-modules/colcon-cargo/default.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/development/python-modules/colcon-argcomplete/default.nix b/pkgs/development/python-modules/colcon-argcomplete/default.nix
+> @@ -0,0 +1,54 @@
 > [...]
-> +  build-system = [ setuptools ];
+> +  pname = "colcon-argcomplete";
+> +  version = "0.3.3";
+> +  pyproject = true;
 > +
-> +  dependencies = [
-> +    colcon
-> +    toml
-> +  ];
-> +
-> +  nativeCheckInputs = [ pytestCheckHook ];
+> +  src = fetchFromGitHub {
+> +    owner = "colcon";
+> +    repo = "colcon-argcomplete";
+> +    tag = "0.3.3";
 
-I think it's working now. I was able to build it without any problems.
+```suggestion
+    tag = version;
+```

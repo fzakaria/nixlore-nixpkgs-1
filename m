@@ -1,30 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "LoganBarnett" <LoganBarnett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.volvo_cars: init at 1.5.1
-Date: Mon, 21 Apr 2025 15:09:58 +0000
-Message-ID: <400542.rc2052558912@nixpkgs.nixlore.dev>
-In-Reply-To: <400542.patch.d6c52547f8fd@nixpkgs.nixlore.dev>
-References: <400542@nixpkgs.nixlore.dev> <400542.patch.d6c52547f8fd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] signal-desktop-bin (darwin): 7.47.0 -> 7.51.0
+Date: Mon, 21 Apr 2025 15:15:48 +0000
+Message-ID: <400444.c2818733181@nixpkgs.nixlore.dev>
+In-Reply-To: <400444@nixpkgs.nixlore.dev>
+References: <400444@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400542#discussion_r2052558912
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400444#issuecomment-2818733181
+X-GitHub-Login: LoganBarnett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix b/pkgs/servers/home-assistant/custom-components/volvo_cars/package.nix
-> @@ -0,0 +1,28 @@
-> [...]
-> +    owner = "thomasddn";
-> +    repo = "ha-volvo-cars";
-> +    tag = "v${version}";
-> +    hash = "sha256-UG/anp9ThEOQsRWraTayuyx6kS9r2vTH/8Bak4ZzYzo";
-> +  };
-> +
-> +  dependencies = [ ];
-> +
-
-```suggestion
-```
-
-The list is empty by default.
+@nickhu you're listed as a maintainer for this package.  Sorry it didn't get called out earlier - I thought the maintainer pings were auto populated for some reason.

@@ -1,15 +1,15 @@
-From: "NobbZ" <NobbZ@users.noreply.github.com>
+From: "quyse" <quyse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib/strings:_Zero=E2=80=90pad_hex_digits_in_esc?= =?utf-8?q?apeC?=
-Date: Mon, 21 Apr 2025 15:12:55 +0000
-Message-ID: <399722.merged.1745248375@nixpkgs.nixlore.dev>
-In-Reply-To: <399722@nixpkgs.nixlore.dev>
-References: <399722@nixpkgs.nixlore.dev>
+Subject: Re: wine: wineWowPackages.stable consistently crashes on startup with Unhandled page fault
+Date: Mon, 21 Apr 2025 17:33:44 +0000
+Message-ID: <399714.c2819087563@nixpkgs.nixlore.dev>
+In-Reply-To: <399714@nixpkgs.nixlore.dev>
+References: <399714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399722
-X-GitHub-Login: NobbZ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399714#issuecomment-2819087563
+X-GitHub-Login: quyse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2f1b6b8f02b7fbff4096e2c9732175dc1018327.
+I ran git bisect and it returned 102f4b0e09a3e4bd68046253ca058d2c229bb6ec as the first bad commit (belongs to PR #390052).

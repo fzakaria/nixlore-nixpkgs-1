@@ -1,44 +1,31 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.equinox: disable failing test
-Date: Mon, 21 Apr 2025 01:32:41 +0000
-Message-ID: <400435.patch.41dfd84a3afa@nixpkgs.nixlore.dev>
-In-Reply-To: <400435@nixpkgs.nixlore.dev>
-References: <400435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cortex-command-community-project: init at 6.2.2
+Date: Mon, 21 Apr 2025 01:34:48 +0000
+Message-ID: <400403.rc2051862620@nixpkgs.nixlore.dev>
+In-Reply-To: <400403.patch.617b982c46a1@nixpkgs.nixlore.dev>
+References: <400403@nixpkgs.nixlore.dev> <400403.patch.617b982c46a1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400435/commits/41dfd84a3afa971d14f074e1ee86c3cedb100c6e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400403#discussion_r2051862620
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/patrick-kidger/equinox/issues/1008
----
- .../development/python-modules/equinox/default.nix | 14 ++++++++++----
- 1 file changed, 10 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/by-name/co/cortex-command-community-project/package.nix b/pkgs/by-name/co/cortex-command-community-project/package.nix
+> @@ -0,0 +1,79 @@
+> [...]
+> +stdenv.mkDerivation rec {
+> +  pname = "cortex-command-community-project";
+> +  version = "6.2.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cortex-command-community";
+> +    repo = "Cortex-Command-Community-Project";
+> +    rev = "v${version}";
 
-diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
-index 0b99125f4fc1..e6b3f9f6f108 100644
---- a/pkgs/development/python-modules/equinox/default.nix
-+++ b/pkgs/development/python-modules/equinox/default.nix
-@@ -56,10 +56,16 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = lib.optionals stdenv.hostPlatform.isDarwin [
--    # SystemError: nanobind::detail::nb_func_error_except(): exception could not be translated!
--    "test_filter"
--  ];
-+  disabledTests =
-+    [
-+      # AssertionError: assert '<function te...n.<locals>.f>' == '<function f>'
-+      # https://github.com/patrick-kidger/equinox/issues/1008
-+      "test_function"
-+    ]
-+    ++ lib.optionals stdenv.hostPlatform.isDarwin [
-+      # SystemError: nanobind::detail::nb_func_error_except(): exception could not be translated!
-+      "test_filter"
-+    ];
- 
-   pythonImportsCheck = [ "equinox" ];
- 
+```suggestion
+    tag = "v${version}";
+```
+
+There is a chance that upstream will name a tag with the same name as a `git` HEAD, which can cause issues with this fetcher's fixed output derivation if upstream pushes to that branch. Since we want the tags, which are usually less prone to change, we can use the `tag` attribute that automatically prefixes the value with `refs/tags`, preventing the fetcher from fetching anything that's not a tag.

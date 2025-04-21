@@ -1,17 +1,17 @@
-From: "Ben9986" <Ben9986@users.noreply.github.com>
+From: "Red-M" <Red-M@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kdePackages.krohnkite: 0.9.8.5 -> 0.9.9.0 and others
-Date: Mon, 21 Apr 2025 08:52:50 +0000
-Message-ID: <400485.c2817969748@nixpkgs.nixlore.dev>
-In-Reply-To: <400485@nixpkgs.nixlore.dev>
-References: <400485@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_znc:_1.8.2_=E2=86=92_1.9.1?=
+Date: Mon, 21 Apr 2025 08:54:05 +0000
+Message-ID: <400492.c2817971600@nixpkgs.nixlore.dev>
+In-Reply-To: <400492@nixpkgs.nixlore.dev>
+References: <400492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400485#issuecomment-2817969748
-X-GitHub-Login: Ben9986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400492#issuecomment-2817971600
+X-GitHub-Login: Red-M
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey thanks for doing this, I've been very busy with uni for a while.
+If I need to do something here, please let me know.
 
-I'll not be able to test this myself any time soon so I'll not give it my review but your changes look good to me.
+I've also been using this for a while now as I have my own out of tree nixpkgs which lets me test these before submitting them.

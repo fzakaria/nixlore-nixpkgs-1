@@ -1,17 +1,15 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] sdl3-image: add option to disable stb and modernize
-Date: Sun, 20 Apr 2025 23:50:06 +0000
-Message-ID: <400078.r2780362293@nixpkgs.nixlore.dev>
-In-Reply-To: <400078@nixpkgs.nixlore.dev>
-References: <400078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kalker: fix build by patching cargo lock
+Date: Mon, 21 Apr 2025 02:15:34 +0000
+Message-ID: <400068.merged.1745201734@nixpkgs.nixlore.dev>
+In-Reply-To: <400068@nixpkgs.nixlore.dev>
+References: <400068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400078#pullrequestreview-2780362293
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400068
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: GrimmTheShrimp <GrimmTheShrimp@users.noreply.github.com>
+Merged into master as 72ec8cb32711ac2af0ec0486218c886e2c2d5b40.

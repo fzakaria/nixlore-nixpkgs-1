@@ -1,19 +1,17 @@
-From: "shymega" <shymega@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: input-leap
-Date: Mon, 21 Apr 2025 16:16:10 +0000
-Message-ID: <400513.c2818921940@nixpkgs.nixlore.dev>
-In-Reply-To: <400513@nixpkgs.nixlore.dev>
-References: <400513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: patch out advertisement in --help message
+Date: Mon, 21 Apr 2025 16:17:12 +0000
+Message-ID: <400183.c2818923924@nixpkgs.nixlore.dev>
+In-Reply-To: <400183@nixpkgs.nixlore.dev>
+References: <400183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400513#issuecomment-2818921940
-X-GitHub-Login: shymega
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400183#issuecomment-2818923924
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is related to Input Leap itself. I think it's to do with the Qt6 package in Nixpkgs.
+> It's a three-line patch, likely easier to maintain than many other patches that are regularly done in nixpkgs.
 
-There's #353774, but that one is only reproducible at runtime.
-
-Voting to close this issue as invalid, and propose opening a new issue to track the Qt6 package input.
+Any patch, however small, might keep @r-ryantm from being able to automatically update.

@@ -1,37 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ahirner" <ahirner@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pylsqpack: 0.3.19 -> 0.3.20
-Date: Mon, 21 Apr 2025 02:12:50 +0000
-Message-ID: <400447.patch.1521ec7ffe9d@nixpkgs.nixlore.dev>
-In-Reply-To: <400447@nixpkgs.nixlore.dev>
-References: <400447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gel: 7.0.3 -> 7.2.0
+Date: Mon, 21 Apr 2025 02:16:19 +0000
+Message-ID: <400314.rc2051879308@nixpkgs.nixlore.dev>
+In-Reply-To: <400314.patch.8e9f0dc3f65d@nixpkgs.nixlore.dev>
+References: <400314@nixpkgs.nixlore.dev> <400314.patch.8e9f0dc3f65d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400447/commits/1521ec7ffe9da85676e8949b607a0ac88478b894
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400314#discussion_r2051879308
+X-GitHub-Login: ahirner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pylsqpack/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ge/gel/package.nix b/pkgs/by-name/ge/gel/package.nix
+> @@ -16,19 +16,19 @@
+> [...]
+> +  version = "7.2.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "geldata";
+>      repo = "gel-cli";
+>      tag = "v${version}";
+> -    hash = "sha256-QP4LtLgF2OWCsPCFzpLR8k/RetfEevSd8Uv/PciHCwk=";
+> +    hash = "sha256-dqBXtCLES7k8sj7ZJ8igo/RCnZQyL/MuXRtLgTJ/H8E=";
 
-diff --git a/pkgs/development/python-modules/pylsqpack/default.nix b/pkgs/development/python-modules/pylsqpack/default.nix
-index ec9aa62cd5eb..fd9de0a6b2cc 100644
---- a/pkgs/development/python-modules/pylsqpack/default.nix
-+++ b/pkgs/development/python-modules/pylsqpack/default.nix
-@@ -8,12 +8,12 @@
- 
- buildPythonPackage rec {
-   pname = "pylsqpack";
--  version = "0.3.19";
-+  version = "0.3.20";
-   pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Up+j49bxsO7JK0NFA8DsVRy3FAI8wXEJEfZl+raobr0=";
-+    hash = "sha256-4tgSjvH0VcGYzo6tnXD4rKklM6bqUTSB8eXrVGoruDQ=";
-   };
- 
-   build-system = [ setuptools ];
+I confirmed this src change in locally.
+```suggestion
+    hash = "sha256-HqMfReKt1Gl2c7ectgcW514ARCgfNi8PaykvKJUZirY=";
+```
+also see: https://github.com/NixOS/nixpkgs/pull/400314/checks?check_run_id=40849820314

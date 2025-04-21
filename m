@@ -1,19 +1,20 @@
-From: "smaret" <smaret@users.noreply.github.com>
+From: "nixpkgs-ci" <nixpkgs-ci@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gildas: add an update script
-Date: Mon, 21 Apr 2025 17:28:25 +0000
-Message-ID: <400568.c2819077863@nixpkgs.nixlore.dev>
-In-Reply-To: <400568@nixpkgs.nixlore.dev>
-References: <400568@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.11] paretosecurity: 0.1.3 -> 0.1.9
+Date: Mon, 21 Apr 2025 17:28:53 +0000
+Message-ID: <400574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400568#issuecomment-2819077863
-X-GitHub-Login: smaret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400574
+X-GitHub-Login: nixpkgs-ci
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.11`, triggered by a label in #397890.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Command: `nixpkgs-review pr 400568`
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400574
+base-commit: c16961fda203155a314b0c75c13961c29e9ea7b0

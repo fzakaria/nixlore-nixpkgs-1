@@ -1,95 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.xnd: cleanup, fix
-Date: Mon, 21 Apr 2025 17:15:58 +0000
-Message-ID: <400567.patch.e3dc87871910@nixpkgs.nixlore.dev>
-In-Reply-To: <400567@nixpkgs.nixlore.dev>
-References: <400567@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gildas: add an update script
+Date: Mon, 21 Apr 2025 17:18:18 +0000
+Message-ID: <400568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400567/commits/e3dc87871910672be0e9a0a078e062bced378313
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400568
+X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Nick Cao <nickcao@nichi.co>
----
- .../python-modules/xnd/default.nix            | 44 ++++++++++++-------
- 1 file changed, 29 insertions(+), 15 deletions(-)
+This PR adds an update script to the gildas package.
 
-diff --git a/pkgs/development/python-modules/xnd/default.nix b/pkgs/development/python-modules/xnd/default.nix
-index 8317f30e462b..e3145bacc539 100644
---- a/pkgs/development/python-modules/xnd/default.nix
-+++ b/pkgs/development/python-modules/xnd/default.nix
-@@ -2,32 +2,42 @@
-   lib,
-   stdenv,
-   buildPythonPackage,
--  python,
-+  libxnd,
-+  setuptools,
-   ndtypes,
-   libndtypes,
--  libxnd,
--  isPy27,
-+  pythonAtLeast,
-+  python,
- }:
- 
- buildPythonPackage {
-   pname = "xnd";
--  format = "setuptools";
--  disabled = isPy27;
-   inherit (libxnd) version src meta;
-+  pyproject = true;
-+
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [ ndtypes ];
-+  dependencies = [ ndtypes ];
- 
-   buildInputs = [ libndtypes ];
- 
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace 'include_dirs = ["libxnd", "ndtypes/python/ndtypes"] + INCLUDES' \
--                'include_dirs = ["${libndtypes}/include", "${ndtypes}/include", "${libxnd}/include"]' \
--      --replace 'library_dirs = ["libxnd", "ndtypes/libndtypes"] + LIBS' \
--                'library_dirs = ["${libndtypes}/lib", "${libxnd}/lib"]' \
--      --replace 'runtime_library_dirs = ["$ORIGIN"]' \
--                'runtime_library_dirs = ["${libndtypes}/lib", "${libxnd}/lib"]' \
--  '';
-+  postPatch =
-+    ''
-+      substituteInPlace setup.py \
-+        --replace-fail \
-+          'include_dirs = ["libxnd", "ndtypes/python/ndtypes"] + INCLUDES' \
-+          'include_dirs = ["${libndtypes}/include", "${ndtypes}/include", "${libxnd}/include"]' \
-+        --replace-fail \
-+          'library_dirs = ["libxnd", "ndtypes/libndtypes"] + LIBS' \
-+          'library_dirs = ["${libndtypes}/lib", "${libxnd}/lib"]' \
-+        --replace-fail \
-+          'runtime_library_dirs = ["$ORIGIN"]' \
-+          'runtime_library_dirs = ["${libndtypes}/lib", "${libxnd}/lib"]'
-+    ''
-+    + lib.optionalString (pythonAtLeast "3.12") ''
-+      substituteInPlace python/xnd/util.h \
-+        --replace-fail '->ob_digit[i]' '->long_value.ob_digit[i]'
-+    '';
- 
-   postInstall =
-     ''
-@@ -39,9 +49,13 @@ buildPythonPackage {
-     '';
- 
-   checkPhase = ''
-+    runHook preCheck
-+
-     pushd python
-     mv xnd _xnd
-     python test_xnd.py
-     popd
-+
-+    runHook postCheck
-   '';
- }
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400568
+base-commit: 1ae77f4f5c4cb907882ec25585909ef5c958ecb0

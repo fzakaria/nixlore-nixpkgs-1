@@ -1,27 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixpkgs-manual: enable Markdown formatting with Prettier
-Date: Mon, 21 Apr 2025 20:27:30 +0000
-Message-ID: <400369.rc2052957247@nixpkgs.nixlore.dev>
-In-Reply-To: <400369.rc2051794552@nixpkgs.nixlore.dev>
-References: <400369@nixpkgs.nixlore.dev> <400369.rc2051794552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gollama: 1.28.5 -> 1.33.0
+Date: Mon, 21 Apr 2025 20:31:18 +0000
+Message-ID: <400439.rc2052962126@nixpkgs.nixlore.dev>
+In-Reply-To: <400439.patch.dd75e3fb9c59@nixpkgs.nixlore.dev>
+References: <400439@nixpkgs.nixlore.dev> <400439.patch.dd75e3fb9c59@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400369#discussion_r2052957247
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400439#discussion_r2052962126
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/README.md b/doc/README.md
-> @@ -283,35 +289,35 @@ For example:
+> diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
+> @@ -2,42 +2,36 @@
 > [...]
->  : The name of the resulting image.
->  
-> -*`config`* (Attribute set)
-> +_`config`_ (Attribute set)
->  
->  : Introduce the parameter. Maybe you have a test to make sure `{ }` is a sensible default; then you can say: these attributes are optional; `{ }` is a valid argument.
->  
-> -  `outputHash` (String; _optional_)
+> -  ];
+> -
+> -  versionCheckProgramArg = "-v";
+> +  passthru.updateScript = nix-update-script {
+> +    extraArgs = [
+> +      "--version-regex"
+> +      "v(.*)"
+> +    ];
 
-I guess I can mark this as resolved as I updated the current documentation before doing the formatting so that this issue won't happen again. Hope it's OK now.
+Isn't that the default behavior?

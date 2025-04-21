@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] min-ed-launcher: init at 0.11.3
-Date: Mon, 21 Apr 2025 02:12:29 +0000
-Message-ID: <386645.merged.1745201549@nixpkgs.nixlore.dev>
-In-Reply-To: <386645@nixpkgs.nixlore.dev>
-References: <386645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trakkr: init at 0.1.7
+Date: Mon, 21 Apr 2025 09:58:47 +0000
+Message-ID: <386708.c2818078933@nixpkgs.nixlore.dev>
+In-Reply-To: <386708@nixpkgs.nixlore.dev>
+References: <386708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386645
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/386708#issuecomment-2818078933
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a87225b8c8c1b32924b3acd631de38f789170cca.
+Alright then, since it's working for you as well I'll squash the commits after lunch to make this fully ready to merge.

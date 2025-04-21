@@ -1,47 +1,99 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] featherpad: 1.4.1 -> 1.6.1
-Date: Mon, 21 Apr 2025 23:17:04 +0000
-Message-ID: <400684@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] featherpad: 1.4.1 -> 1.6.1
+Date: Mon, 21 Apr 2025 23:17:05 +0000
+Message-ID: <400684.patch.e59b8ef3397b@nixpkgs.nixlore.dev>
+In-Reply-To: <400684@nixpkgs.nixlore.dev>
+References: <400684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400684
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400684/commits/e59b8ef3397b433efa81c8f5fd2484dfa95d92fb
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Diff: https://github.com/tsujan/FeatherPad/compare/V1.4.1...V1.6.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/featherpad/default.nix            | 36 +++++++++----------
+ pkgs/top-level/all-packages.nix               |  2 +-
+ 2 files changed, 18 insertions(+), 20 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400684
-base-commit: 0cf5897859fd3746a86b02b449a93429d324bb1e
+diff --git a/pkgs/applications/editors/featherpad/default.nix b/pkgs/applications/editors/featherpad/default.nix
+index 72fd7d1dac87..76bb4b510fc1 100644
+--- a/pkgs/applications/editors/featherpad/default.nix
++++ b/pkgs/applications/editors/featherpad/default.nix
+@@ -1,44 +1,42 @@
+ {
+   lib,
+-  mkDerivation,
++  stdenv,
++  fetchFromGitHub,
+   cmake,
++  qt6,
+   hunspell,
+   pkg-config,
+-  qttools,
+-  qtbase,
+-  qtsvg,
+-  qtx11extras,
+-  fetchFromGitHub,
+ }:
+ 
+-mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "featherpad";
+-  version = "1.4.1";
++  version = "1.6.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tsujan";
+     repo = "FeatherPad";
+-    rev = "V${version}";
+-    sha256 = "sha256-8IT/PxLz6BsLHzY5pM0bTlAO0xvfC7/aI7+Gbw2LyME=";
++    tag = "V${finalAttrs.version}";
++    hash = "sha256-uI/XKBBoKsbABQWvTQbqFLStXFeiJI2u0DA+Injxon0=";
+   };
+ 
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+-    qttools
++    qt6.qttools
++    qt6.wrapQtAppsHook
+   ];
++
+   buildInputs = [
+     hunspell
+-    qtbase
+-    qtsvg
+-    qtx11extras
++    qt6.qtbase
++    qt6.qtsvg
+   ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Lightweight Qt5 Plain-Text Editor for Linux";
+     homepage = "https://github.com/tsujan/FeatherPad";
+-    platforms = platforms.linux;
+-    maintainers = [ maintainers.flosse ];
+-    license = licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
++    maintainers = [ lib.maintainers.flosse ];
++    license = lib.licenses.gpl3Plus;
+   };
+-}
++})
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ff5ca45f8a92..e8433d1111c0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3371,7 +3371,7 @@ with pkgs;
+ 
+   fcitx5-table-other = callPackage ../tools/inputmethods/fcitx5/fcitx5-table-other.nix { };
+ 
+-  featherpad = qt5.callPackage ../applications/editors/featherpad { };
++  featherpad = callPackage ../applications/editors/featherpad { };
+ 
+   ffsend = callPackage ../tools/misc/ffsend {
+     inherit (darwin.apple_sdk.frameworks) Security AppKit;

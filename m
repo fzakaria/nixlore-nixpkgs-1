@@ -1,30 +1,19 @@
-From: "quasigod" <quasigod-io@proton.me>
+From: "shymega" <shymega@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers/team-list: add michaelBelsanti to cosmic team
-Date: Mon, 21 Apr 2025 16:16:06 +0000
-Message-ID: <400552.patch.ee1944c485e6@nixpkgs.nixlore.dev>
-In-Reply-To: <400552@nixpkgs.nixlore.dev>
-References: <400552@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: input-leap
+Date: Mon, 21 Apr 2025 16:16:10 +0000
+Message-ID: <400513.c2818921940@nixpkgs.nixlore.dev>
+In-Reply-To: <400513@nixpkgs.nixlore.dev>
+References: <400513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400552/commits/ee1944c485e61d71cf8767b7fe04a3473cef9bc1
-X-GitHub-Login: michaelBelsanti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400513#issuecomment-2818921940
+X-GitHub-Login: shymega
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/team-list.nix | 1 +
- 1 file changed, 1 insertion(+)
+I don't think this is related to Input Leap itself. I think it's to do with the Qt6 package in Nixpkgs.
 
-diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
-index c35493850e35..3cf63125f0e7 100644
---- a/maintainers/team-list.nix
-+++ b/maintainers/team-list.nix
-@@ -227,6 +227,7 @@ with lib.maintainers;
-       pandapip1
-       qyliss
-       thefossguy
-+      michaelBelsanti
-     ];
-     githubTeams = [ "cosmic" ];
-     shortName = "cosmic";
+There's #353774, but that one is only reproducible at runtime.
+
+Voting to close this issue as invalid, and propose opening a new issue to track the Qt6 package input.

@@ -1,45 +1,49 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] renpy: drop `RENPY_DEPS_INSTALL`
-Date: Mon, 21 Apr 2025 00:48:17 +0000
-Message-ID: <400427.patch.d151e48c63c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] snes9x: use `libGLX`
+Date: Mon, 21 Apr 2025 00:48:18 +0000
+Message-ID: <400427.patch.7f1865a5632b@nixpkgs.nixlore.dev>
 In-Reply-To: <400427@nixpkgs.nixlore.dev>
 References: <400427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400427/commits/d151e48c63c36ee9b4ec5eb3d07e1cda9cae9b55
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400427/commits/7f1865a5632bb447e787d42a2fe2e0a4a8891679
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This was removed by upstream in
-<https://github.com/renpy/renpy/commit/f2d3e0d20e2e4267bf9ff0bd0d482f1fd4a5a2fc>.
+This isn’t used by the X11 backend anyway, which is the only one
+we build for macOS. Even though it has a native macOS frontend. But
+I don’t want to spend more time on this.
 ---
- pkgs/by-name/re/renpy/package.nix | 14 --------------
- 1 file changed, 14 deletions(-)
+ pkgs/by-name/sn/snes9x/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/re/renpy/package.nix b/pkgs/by-name/re/renpy/package.nix
-index dc72a086f7e0..bdc76102fdc4 100644
---- a/pkgs/by-name/re/renpy/package.nix
-+++ b/pkgs/by-name/re/renpy/package.nix
-@@ -65,20 +65,6 @@ stdenv.mkDerivation (finalAttrs: {
-       tkinter
-     ]);
+diff --git a/pkgs/by-name/sn/snes9x/package.nix b/pkgs/by-name/sn/snes9x/package.nix
+index 970f4a48ee26..77fdf7877922 100644
+--- a/pkgs/by-name/sn/snes9x/package.nix
++++ b/pkgs/by-name/sn/snes9x/package.nix
+@@ -5,7 +5,7 @@
+   cmake,
+   fetchFromGitHub,
+   gtkmm3,
+-  libGL,
++  libGLX,
+   libX11,
+   libXdmcp,
+   libXext,
+@@ -91,11 +91,11 @@ stdenv.mkDerivation (finalAttrs: {
+       "--enable-avx2"
+     ];
  
--  RENPY_DEPS_INSTALL = lib.concatStringsSep "::" [
--    ffmpeg.lib
--    freetype
--    fribidi
--    glew.dev
--    harfbuzz.dev
--    libGL
--    libGLU
--    libpng
--    SDL2
--    (lib.getDev SDL2)
--    zlib
--  ];
--
-   enableParallelBuilding = true;
+-  postPatch = ''
++  postPatch = lib.optionalString withGtk ''
+     substituteInPlace external/glad/src/egl.c \
+-      --replace-fail libEGL.so.1 "${lib.getLib libGL}/lib/libEGL.so.1"
++      --replace-fail libEGL.so.1 "${lib.getLib libGLX}/lib/libEGL.so.1"
+     substituteInPlace external/glad/src/glx.c \
+-      --replace-fail libGL.so.1 ${lib.getLib libGL}/lib/libGL.so.1
++      --replace-fail libGL.so.1 ${lib.getLib libGLX}/lib/libGL.so.1
+   '';
  
-   patches = [
+   preConfigure = ''

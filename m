@@ -1,10 +1,12 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "emaryn" <emaryn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] detox: 1.4.5 -> 2.0.0
-Date: Mon, 21 Apr 2025 17:57:13 +0000
-Message-ID: <400587@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] detox: 1.4.5 -> 2.0.0
+Date: Mon, 21 Apr 2025 17:57:14 +0000
+Message-ID: <400587.patch.587a8698a426@nixpkgs.nixlore.dev>
+In-Reply-To: <400587@nixpkgs.nixlore.dev>
+References: <400587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400587
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400587/commits/587a8698a42687e7ccf81be6c6cc5792c21531ef
 X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,37 +15,68 @@ Content-Transfer-Encoding: 8bit
 Diff: https://github.com/dharple/detox/compare/v1.4.5...v2.0.0
 
 Changelog: https://github.com/dharple/detox/blob/v2.0.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/de/detox/package.nix | 26 +++++++++++++++++---------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400587
-base-commit: 22005dd1da8d12059e3415a37dce6a3c89cabf3c
+diff --git a/pkgs/by-name/de/detox/package.nix b/pkgs/by-name/de/detox/package.nix
+index 8ce5c3496ccb..aa4aa5db4ef2 100644
+--- a/pkgs/by-name/de/detox/package.nix
++++ b/pkgs/by-name/de/detox/package.nix
+@@ -4,39 +4,47 @@
+   fetchFromGitHub,
+   flex,
+   autoreconfHook,
++  automake,
++  autoconf-archive,
++  libtool,
++  pkg-config,
+ }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "detox";
+-  version = "1.4.5";
++  version = "2.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "dharple";
+     repo = "detox";
+-    rev = "v${version}";
+-    hash = "sha256-cTuK5EIimRVZ1nfuTa1ds6xrawYIAbwNNIkNONd9y4Q=";
++    tag = "v${finalAttrs.version}";
++    hash = "sha256-MMzkUh3xyyChOI1Y/mQKjnxL439mntKiMVYXuW8cPWI=";
+   };
+ 
+   nativeBuildInputs = [
+     flex
+     autoreconfHook
++    automake
++    autoconf-archive
++    libtool
++    pkg-config
+   ];
+ 
+   hardeningDisable = [ "format" ];
+ 
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/dharple/detox";
+     description = "Utility designed to clean up filenames";
+-    changelog = "https://github.com/dharple/detox/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/dharple/detox/blob/v${finalAttrs.version}/CHANGELOG.md";
+     longDescription = ''
+       Detox is a utility designed to clean up filenames. It replaces
+       difficult to work with characters, such as spaces, with standard
+       equivalents. It will also clean up filenames with UTF-8 or Latin-1
+       (or CP-1252) characters in them.
+     '';
+-    license = licenses.bsd3;
+-    platforms = platforms.linux;
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.linux;
+     maintainers = [ ];
+     mainProgram = "detox";
+   };
+-}
++})

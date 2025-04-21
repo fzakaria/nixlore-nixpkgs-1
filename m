@@ -1,42 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nwg-dock-hyprland: 0.4.4 -> 0.4.5
-Date: Mon, 21 Apr 2025 01:59:38 +0000
-Message-ID: <400443.patch.993d3da7127e@nixpkgs.nixlore.dev>
-In-Reply-To: <400443@nixpkgs.nixlore.dev>
-References: <400443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher-unwrapped: backport Qt 6.9 fix for darwin
+Date: Mon, 21 Apr 2025 02:00:40 +0000
+Message-ID: <400306.c2817480356@nixpkgs.nixlore.dev>
+In-Reply-To: <400306@nixpkgs.nixlore.dev>
+References: <400306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400443/commits/993d3da7127e8cc8d5b46f9bec43cceb8039ba75
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400306#issuecomment-2817480356
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/nw/nwg-dock-hyprland/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+```
+--------- Report for 'aarch64-darwin' ---------
+2 packages failed to build:
+prismlauncher prismlauncher-unwrapped
+```
 
-diff --git a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-index 3cf0161f6354..90eaa3c6b0fc 100644
---- a/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-+++ b/pkgs/by-name/nw/nwg-dock-hyprland/package.nix
-@@ -10,16 +10,16 @@
- 
- buildGoModule rec {
-   pname = "nwg-dock-hyprland";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "nwg-piotr";
-     repo = "nwg-dock-hyprland";
-     tag = "v${version}";
--    hash = "sha256-mkwUDPBMpFxr+W5bRSQFevYVhZ949intKRU+KNo0/Gc=";
-+    hash = "sha256-zpQou/ABWIYg5QRynfrzPI3YOuNzpU5wHYZwutXwFc0=";
-   };
- 
--  vendorHash = "sha256-6qgUvTByq4mkJoG38pI8eVe5o0pVI9O+/y/ZTDS5hw8=";
-+  vendorHash = "sha256-ZR/vF7ogOEhyKQr35ew3OmYLVeudt51W8b734SZXvC0=";
- 
-   ldflags = [
-     "-s"
+```
+FAIL!  : ResourceFolderModelTest::test_removeResource() 'expire_timer.isActive()' returned FALSE. (Timer has expired. The update never finished.)
+   Loc: [/tmp/nix-build-prismlauncher-unwrapped-9.4.drv-0/source/tests/ResourceFolderModel_test.cpp(171)]
+```

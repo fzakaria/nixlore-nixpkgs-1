@@ -1,49 +1,51 @@
-From: "Kenichi Kamiya" <kachick1@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] crystalline: add version test
-Date: Mon, 21 Apr 2025 16:44:34 +0000
-Message-ID: <400558.patch.3c3ff53fbcd7@nixpkgs.nixlore.dev>
-In-Reply-To: <400558@nixpkgs.nixlore.dev>
-References: <400558@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pince: init at 0.4.4
+Date: Mon, 21 Apr 2025 16:49:05 +0000
+Message-ID: <400559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400558/commits/3c3ff53fbcd76d089031c9b7ec325be049ca8f7d
-X-GitHub-Login: kachick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400559
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-When enabled doInstallCheck, it causes following error
+Closes https://github.com/NixOS/nixpkgs/issues/208981
 
-```
-stdenv-linux/setup: line 1763
-"unary operator expected"
-```
+I've not used this program before, so testing is much appreciated.
+
+I will keep this in draft until I find someone who actually uses this software and is willing to help co-maintain this package.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../tools/language-servers/crystalline/default.nix         | 7 +++++++
- 1 file changed, 7 insertions(+)
 
-diff --git a/pkgs/development/tools/language-servers/crystalline/default.nix b/pkgs/development/tools/language-servers/crystalline/default.nix
-index da09b48bf735..dee3a3f7de2a 100644
---- a/pkgs/development/tools/language-servers/crystalline/default.nix
-+++ b/pkgs/development/tools/language-servers/crystalline/default.nix
-@@ -11,6 +11,8 @@
-   runCommand,
-   writeShellScript,
-   gitUpdater,
-+  testers,
-+  crystalline,
- }:
- 
- let
-@@ -76,6 +78,11 @@ crystal.buildCrystalPackage rec {
-     shardLock = runCommand "shard.lock" { inherit src; } ''
-       cp $src/shard.lock $out
-     '';
-+
-+    # Since doInstallCheck causes another test error, versionCheckHook is avoided.
-+    tests.version = testers.testVersion {
-+      package = crystalline;
-+    };
-   };
- 
-   meta = {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400559
+base-commit: a0c659fc3e032fd33760b3fe785c3578d90ab5e2

@@ -1,19 +1,19 @@
-From: "panchoh" <panchoh@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/exwm: add option to specify Emacs package
-Date: Mon, 21 Apr 2025 05:52:05 +0000
-Message-ID: <399840.r2780589981@nixpkgs.nixlore.dev>
-In-Reply-To: <399840@nixpkgs.nixlore.dev>
-References: <399840@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: godot_4
+Date: Mon, 21 Apr 2025 07:03:32 +0000
+Message-ID: <399818.c2817798029@nixpkgs.nixlore.dev>
+In-Reply-To: <399818@nixpkgs.nixlore.dev>
+References: <399818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399840#pullrequestreview-2780589981
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399818#issuecomment-2817798029
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bisect result: https://github.com/NixOS/nixpkgs/commit/6b9c4bbe1b2ab64767cda7b1a50 (#388157)
 
-I learned a lot with this one. Ah, what a beautiful community we have here.
+![Image](https://github.com/user-attachments/assets/3fce7d01-c81a-4e06-bb43-77d4c1ba1f5e)
 
-Reviewed-by: panchoh <panchoh@users.noreply.github.com>
+I did check building [this commit](https://github.com/NixOS/nixpkgs/commit/6b9c4bbe1b2ab64767cda7b1a506cc1e870fa0d3) and [previous commit](https://github.com/NixOS/nixpkgs/commit/16d17a34e1d711dd08411a8a07a698ba4bb33065) and it confirms. Hope it proves useful.

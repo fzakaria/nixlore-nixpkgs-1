@@ -1,27 +1,26 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apparmor: 4.0.3 -> 4.1.0, rewrite
-Date: Mon, 21 Apr 2025 10:06:27 +0000
-Message-ID: <400430.rc2052217903@nixpkgs.nixlore.dev>
-In-Reply-To: <400430.rc2052199881@nixpkgs.nixlore.dev>
-References: <400430@nixpkgs.nixlore.dev> <400430.rc2052199881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] winbox4: 4.0beta16 -> 4.0beta18
+Date: Mon, 21 Apr 2025 10:11:02 +0000
+Message-ID: <400502.c2818098850@nixpkgs.nixlore.dev>
+In-Reply-To: <400502@nixpkgs.nixlore.dev>
+References: <400502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#discussion_r2052217903
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400502#issuecomment-2818098850
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apparmor-pam/package.nix b/pkgs/by-name/ap/apparmor-pam/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  sourceRoot = "${libapparmor.src.name}/changehat/pam_apparmor";
-> +
-> +  makeFlags = [ "USE_SYSTEM=1" ];
-> +  installFlags = [ "DESTDIR=$(out)" ];
-> +
-> +  meta = libapparmor.meta // {
-> +    description = "Mandatory access control system - PAM service";
-> +    broken = stdenv.hostPlatform != stdenv.buildPlatform;
+## `nixpkgs-review` result
 
-That did it, thank you so much!
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400502`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- winbox4

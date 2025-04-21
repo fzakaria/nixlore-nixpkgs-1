@@ -1,47 +1,77 @@
-From: "josephst" <josephst@users.noreply.github.com>
+From: "Joseph Stahl" <1269177+josephst@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gollama: 1.28.5 -> 1.33.0
-Date: Mon, 21 Apr 2025 01:42:32 +0000
-Message-ID: <400439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gollama: 1.28.5 -> 1.33.0
+Date: Mon, 21 Apr 2025 01:42:33 +0000
+Message-ID: <400439.patch.dd75e3fb9c59@nixpkgs.nixlore.dev>
+In-Reply-To: <400439@nixpkgs.nixlore.dev>
+References: <400439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400439/commits/dd75e3fb9c59f31ccff8e8b6ba39f6f72851de64
 X-GitHub-Login: josephst
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ldflags` changed from `ldFlags`, in line with `nixpkgs/pkgs/build-support/go/module.nix`. This fixes the update errors from [nixpkgs-update bot](https://nixpkgs-update-logs.nix-community.org/gollama/2025-04-14.log). `nix-update-script` added to update package, keeping the preceding `v` out of the version string.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+`ldflags` changed from `ldFlags`, in line with `nixpkgs/pkgs/build-support/go/module.nix`.
+Adds `nix-update-script` for updating the package.
+`versionCheckHook` has been removed; it was not used because `doInstallCheck=false`.
+Using `versionCheckHook` (or `testers.testVersion`) not possible, since `gollama` needs $HOME set
+and returns a non-zero exit code if $HOME is not set or not writable.
 ---
+ pkgs/by-name/go/gollama/package.nix | 25 +++++++------------------
+ 1 file changed, 7 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400439
-base-commit: d514c326834844cb7c388123c820876be7f195ed
+diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
+index 6f34784912ca..6441a569cdd1 100644
+--- a/pkgs/by-name/go/gollama/package.nix
++++ b/pkgs/by-name/go/gollama/package.nix
+@@ -2,42 +2,31 @@
+   lib,
+   fetchFromGitHub,
+   buildGoModule,
+-  versionCheckHook,
++  nix-update-script,
+ }:
+ 
+ buildGoModule rec {
+   pname = "gollama";
+-  version = "1.28.5";
++  version = "1.33.0";
+ 
+   src = fetchFromGitHub {
+     owner = "sammcj";
+     repo = "gollama";
+     tag = "v${version}";
+-    hash = "sha256-7wCBflX34prZJl4HhZUU2a2qHxaBs1fMKHpwE0vX1GE=";
++    hash = "sha256-hgIOOBfE9t1/oUmFvmtHyuWaOgftzxCiT3xmEJ6d45I=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace main.go \
+-      --replace-fail 'Version = "1.28.0"' 'Version = "${version}"'
+-  '';
+-
+-  vendorHash = "sha256-Y5yg54em+vqoWXxS3JVQVPEM+fLXgoblmY+48WpxSCQ=";
++  vendorHash = "sha256-AE3uD9Si4Gm1W+jIvwg9kQFqqgJQLAh7eLPs8qtJAGI=";
+ 
+   doCheck = false;
+ 
+-  ldFlags = [
++  ldflags = [
+     "-s"
+     "-w"
++    "-X main.Version=${version}"
+   ];
+ 
+-  # FIXME: error when running `env -i gollama`:
+-  # "Error initializing logging: $HOME is not defined"
+-  doInstallCheck = false;
+-  nativeInstallCheckInputs = [
+-    versionCheckHook
+-  ];
+-
+-  versionCheckProgramArg = "-v";
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     description = "Go manage your Ollama models";

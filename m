@@ -1,35 +1,49 @@
-From: "glitch" <glitch.g3431@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs: Append PATH in wrapper script
-Date: Mon, 21 Apr 2025 22:08:28 +0000
-Message-ID: <400665.patch.4b3686a2c015@nixpkgs.nixlore.dev>
-In-Reply-To: <400665@nixpkgs.nixlore.dev>
-References: <400665@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dolphin-emu: 2503 -> 2503a
+Date: Mon, 21 Apr 2025 22:11:21 +0000
+Message-ID: <400666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400665/commits/4b3686a2c015f29d496a1f2d83a0f6330d7421c8
-X-GitHub-Login: TheGlitch76
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400666
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some packages, like envrc and Doom Emacs, expect to be able to overwrite
-exec-path at will.
-They typically overwrite it with the value of the PATH plus their
-extensions, so adding $out/bin to the PATH as well prevents it from
-disappearing from the exec-path.
----
- pkgs/applications/editors/emacs/build-support/wrapper.nix | 1 +
- 1 file changed, 1 insertion(+)
+https://dolphin-emu.org/blog/2025/03/10/dolphin-progress-report-release-2503/
 
-diff --git a/pkgs/applications/editors/emacs/build-support/wrapper.nix b/pkgs/applications/editors/emacs/build-support/wrapper.nix
-index 7bef6596b62a..3842831a9694 100644
---- a/pkgs/applications/editors/emacs/build-support/wrapper.nix
-+++ b/pkgs/applications/editors/emacs/build-support/wrapper.nix
-@@ -169,6 +169,7 @@ runCommand (lib.appendToName "with-packages" emacs).name
-             (load "$emacs/share/emacs/site-lisp/site-start"))
-           ;; "$out/share/emacs/site-lisp" is added to load-path in wrapper.sh
-           ;; "$out/share/emacs/native-lisp" is added to native-comp-eln-load-path in wrapper.sh
-+          (setenv "PATH" (concat "$out/bin:" (getenv "PATH"))) ; some packages blindly overwrite exec-path with $PATH
-           (add-to-list 'exec-path "$out/bin")
-           ${lib.optionalString withTreeSitter ''
-             (add-to-list 'treesit-extra-load-path "$out/lib/")
+Diff: https://github.com/dolphin-emu/dolphin/compare/refs/tags/2503...refs/tags/2503a
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400666
+base-commit: 402991e38be8fd55368865d97fa8e300ff9dae54

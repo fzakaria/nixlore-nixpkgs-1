@@ -1,27 +1,28 @@
-From: "genga898" <genga898@users.noreply.github.com>
+From: "Frostman" <Frostman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gollama: 1.28.5 -> 1.33.0
-Date: Mon, 21 Apr 2025 15:25:13 +0000
-Message-ID: <400439.rc2052589929@nixpkgs.nixlore.dev>
-In-Reply-To: <400439.rc2051964022@nixpkgs.nixlore.dev>
-References: <400439@nixpkgs.nixlore.dev> <400439.rc2051964022@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_prometheus:_3.1.0_=E2=86=92_3.3.0?=
+Date: Mon, 21 Apr 2025 15:28:34 +0000
+Message-ID: <400517.c2818794841@nixpkgs.nixlore.dev>
+In-Reply-To: <400517@nixpkgs.nixlore.dev>
+References: <400517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400439#discussion_r2052589929
-X-GitHub-Login: genga898
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400517#issuecomment-2818794841
+X-GitHub-Login: Frostman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/gollama/package.nix b/pkgs/by-name/go/gollama/package.nix
-> @@ -7,27 +7,28 @@
-> [...]
-> -  ldFlags = [
-> +  ldflags = [
->      "-s"
->      "-w"
-> +    "-X main.Version=${version}"
-> +  ];
-> +
-> +  patches = [
+## `nixpkgs-review` result
 
-Also you could enable the install check to utilize the `versionCheckHook`. Adding the `nix-update-script` would also be helpful.
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400517 --package prometheus`
+
+---
+### `aarch64-darwin`
+
+  :white_check_mark: 3 packages built:
+
+- prometheus
+- prometheus.cli (prometheus.cli.cli, prometheus.cli.doc)
+- prometheus.doc (prometheus.doc.cli, prometheus.doc.doc)

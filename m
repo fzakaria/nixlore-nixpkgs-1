@@ -1,21 +1,28 @@
-From: "pwaller" <pwaller@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Remove -nostdlibinc flag from clang when building for android-prebuilt
-Date: Sun, 20 Apr 2025 12:45:34 +0000
-Message-ID: <389028.r2780236991@nixpkgs.nixlore.dev>
-In-Reply-To: <389028@nixpkgs.nixlore.dev>
-References: <389028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.unsloth: init at 2025.4.1
+Date: Mon, 21 Apr 2025 00:53:47 +0000
+Message-ID: <388735.rc2051849562@nixpkgs.nixlore.dev>
+In-Reply-To: <388735.rc2050287083@nixpkgs.nixlore.dev>
+References: <388735@nixpkgs.nixlore.dev> <388735.rc2050287083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/389028#pullrequestreview-2780236991
-X-GitHub-Login: pwaller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/388735#discussion_r2051849562
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/cut-cross-entropy/default.nix b/pkgs/development/python-modules/cut-cross-entropy/default.nix
+> @@ -0,0 +1,97 @@
+> [...]
+> +  # build-system
+> +  setuptools,
+> +  setuptools-scm,
+> +
+> +  accelerate,
+> +  build,
+> +  datasets,
+> +  deepspeed ? null,
 
-Not knowing much about the android toolchain and how it is wired in nixpkgs, looks like a reasonable fix to me to get things working again at least.
-
-The with `-nostdlibinc` nix cc wrapper assumes that it is feeding the stdlib paths into the compiler. If that's not the case, as appears here, then `-nostdinc` is not wanted.
-
-Reviewed-by: pwaller <pwaller@users.noreply.github.com>
+No, if you checked you will notice it's partially written in CUDA.
+so there are NVIDIA GPUs that are supported.

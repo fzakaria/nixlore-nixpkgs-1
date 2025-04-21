@@ -1,27 +1,17 @@
-From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
+From: "PatrickDaG" <PatrickDaG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] apparmor: 4.0.3 -> 4.1.0, rewrite
-Date: Mon, 21 Apr 2025 08:29:06 +0000
-Message-ID: <400430.rc2052129394@nixpkgs.nixlore.dev>
-In-Reply-To: <400430.rc2052083684@nixpkgs.nixlore.dev>
-References: <400430@nixpkgs.nixlore.dev> <400430.rc2052083684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] firezone-gateway: 1.4.5 -> 1.4.6
+Date: Mon, 21 Apr 2025 08:29:23 +0000
+Message-ID: <400440.r2780819534@nixpkgs.nixlore.dev>
+In-Reply-To: <400440@nixpkgs.nixlore.dev>
+References: <400440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#discussion_r2052129394
-X-GitHub-Login: GrimmTheShrimp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400440#pullrequestreview-2780819534
+X-GitHub-Login: PatrickDaG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ap/apparmor-teardown/package.nix b/pkgs/by-name/ap/apparmor-teardown/package.nix
-> @@ -0,0 +1,33 @@
-> [...]
-> +    # shellcheck source=/dev/null
-> +    . ${apparmor-parser}/lib/apparmor/rc.apparmor.functions
-> +    remove_profiles
-> +    exit 0
-> +  '';
-> +
-> +  meta = {
-> +    inherit (libapparmor.meta) maintainers;
+Approved.
 
-Problem with that: that would override meta.mainProgram
+Reviewed-by: PatrickDaG <PatrickDaG@users.noreply.github.com>

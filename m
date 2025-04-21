@@ -1,30 +1,17 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cplay-ng: 5.3.1 -> 5.4.0
-Date: Mon, 21 Apr 2025 16:18:27 +0000
-Message-ID: <400334.rc2052671618@nixpkgs.nixlore.dev>
-In-Reply-To: <400334.patch.4c32e3b0c071@nixpkgs.nixlore.dev>
-References: <400334@nixpkgs.nixlore.dev> <400334.patch.4c32e3b0c071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move to by-name
+Date: Mon, 21 Apr 2025 16:19:10 +0000
+Message-ID: <400547.c2818928044@nixpkgs.nixlore.dev>
+In-Reply-To: <400547@nixpkgs.nixlore.dev>
+References: <400547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400334#discussion_r2052671618
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400547#issuecomment-2818928044
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cp/cplay-ng/package.nix b/pkgs/by-name/cp/cplay-ng/package.nix
-> @@ -1,32 +1,27 @@
-> [...]
-> -
-> -  build-system = [
-> -    python3.pkgs.setuptools
-> -  ];
-> +  nativeBuildInputs = [ makeWrapper ];
->  
-> -  pyproject = true;
-> +  build-system = [ python3Packages.setuptools ];
+> pretty sure most of these are because of #398707
 
-As far as I can see `pyproject` should remain `true`
-
-https://nixos.org/manual/nixpkgs/unstable/#buildpythonpackage-parameters
-> As all other formats are deprecated, you are recommended to set [pyproject] to true.
+No, it's still in `staging` now. You can rerun it when it hits master (as I would like to minimize potential merge conflicts when merged into master)

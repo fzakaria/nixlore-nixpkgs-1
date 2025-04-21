@@ -1,29 +1,29 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python313Packages.dockerflow: init at 2024.04.2
-Date: Mon, 21 Apr 2025 16:58:50 +0000
-Message-ID: <400561.patch.5ea2b52efff2@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python313Packages.nested-multipart-parser: init at 1.5.0
+Date: Mon, 21 Apr 2025 16:58:51 +0000
+Message-ID: <400561.patch.2e1b000da39a@nixpkgs.nixlore.dev>
 In-Reply-To: <400561@nixpkgs.nixlore.dev>
 References: <400561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400561/commits/5ea2b52efff2804e2ececcf4d2389b1600de9f67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400561/commits/2e1b000da39a7f679df51db4b8ef6491ac37ef1b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/dockerflow/default.nix     | 104 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 106 insertions(+)
- create mode 100644 pkgs/development/python-modules/dockerflow/default.nix
+ .../nested-multipart-parser/default.nix       | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nested-multipart-parser/default.nix
 
-diff --git a/pkgs/development/python-modules/dockerflow/default.nix b/pkgs/development/python-modules/dockerflow/default.nix
+diff --git a/pkgs/development/python-modules/nested-multipart-parser/default.nix b/pkgs/development/python-modules/nested-multipart-parser/default.nix
 new file mode 100644
-index 000000000000..bad4dede4eb7
+index 000000000000..d83060194d01
 --- /dev/null
-+++ b/pkgs/development/python-modules/dockerflow/default.nix
-@@ -0,0 +1,104 @@
++++ b/pkgs/development/python-modules/nested-multipart-parser/default.nix
+@@ -0,0 +1,45 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -31,113 +31,54 @@ index 000000000000..bad4dede4eb7
 +
 +  # build-system
 +  setuptools,
-+  setuptools-scm,
-+
-+  # optional dependencies
-+  asgiref,
-+  blinker,
-+  django,
-+  fastapi,
-+  flask,
-+  sanic,
 +
 +  # tests
-+  django-redis,
-+  pytest-django,
-+  httpx,
-+  fakeredis,
-+  jsonschema,
++  django,
++  djangorestframework,
 +  pytestCheckHook,
-+  pytest-cov-stub,
-+  pytest-mock,
-+  redis,
-+  redisTestHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "dockerflow";
-+  version = "2024.04.2";
++  pname = "nested-multipart-parser";
++  version = "1.5.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "mozilla-services";
-+    repo = "python-dockerflow";
++    owner = "remigermain";
++    repo = "nested-multipart-parser";
 +    tag = version;
-+    hash = "sha256-5Ov605FyhX+n6vFks2sdtviGqkrgDIMXpcvgqR85jmQ=";
++    hash = "sha256-9IGfYb6mVGkoE/6iDg0ap8c+0vrBDKK1DxzLRyfeWOk=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
-+
-+  optional-dependencies = {
-+    django = [ django ];
-+    flask = [
-+      blinker
-+      flask
-+    ];
-+    sanic = [ sanic ];
-+    fastapi = [
-+      asgiref
-+      fastapi
-+    ];
-+  };
++  build-system = [ setuptools ];
 +
 +  nativeCheckInputs = [
-+    fakeredis
-+    jsonschema
++    django
++    djangorestframework
 +    pytestCheckHook
-+    pytest-cov-stub
-+    pytest-mock
-+    redis
-+    redisTestHook
-+
-+    # django
-+    django-redis
-+    pytest-django
-+
-+    # fastapi
-+    httpx
-+  ] ++ lib.flatten (lib.attrValues optional-dependencies);
-+
-+  disabledTests = [
-+    # AssertionError: assert 'c7a05e2b-8a21-4255-a3ed-92cea1e74a62' is None
-+    "test_mozlog_without_correlation_id_middleware"
 +  ];
-+
-+  disabledTestPaths = [
-+    # missing flask-redis dependency
-+    "tests/flask/test_flask.py"
-+    # missing sanic-redis dependency
-+    "tests/sanic/test_sanic.py"
-+  ];
-+
-+  preCheck = ''
-+    export DJANGO_SETTINGS_MODULE=tests.django.settings
-+  '';
 +
 +  pythonImportsCheck = [
-+    "dockerflow"
++    "nested_multipart_parser"
 +  ];
 +
 +  meta = {
-+    changelog = "https://github.com/mozilla-services/python-dockerflow/releases/tag/${src.tag}";
-+    description = "A Python package to implement tools and helpers for Mozilla Dockerflow";
-+    homepage = "https://github.com/mozilla-services/python-dockerflow";
-+    license = lib.licenses.mpl20;
++    changelog = "https://github.com/remigermain/nested-multipart-parser/releases/tag/${src.tag}";
++    description = "Parser for nested data for 'multipart/form'";
++    homepage = "https://github.com/remigermain/nested-multipart-parser";
++    license = lib.licenses.mit;
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ebcbb4eefda6..62fee6cce4f4 100644
+index 62fee6cce4f4..1ee20dd64f96 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4028,6 +4028,8 @@ self: super: with self; {
+@@ -9747,6 +9747,8 @@ self: super: with self; {
  
-   dockerfile-parse = callPackage ../development/python-modules/dockerfile-parse { };
+   nested-lookup = callPackage ../development/python-modules/nested-lookup { };
  
-+  dockerflow = callPackage ../development/python-modules/dockerflow { };
++  nested-multipart-parser = callPackage ../development/python-modules/nested-multipart-parser { };
 +
-   dockerpty = callPackage ../development/python-modules/dockerpty { };
+   nestedtext = callPackage ../development/python-modules/nestedtext { };
  
-   dockerspawner = callPackage ../development/python-modules/dockerspawner { };
+   netaddr = callPackage ../development/python-modules/netaddr { };

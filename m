@@ -1,41 +1,15 @@
-From: "patka" <patka@patka.dev>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] thc-hydra: upgrade pcre to pcre2
-Date: Mon, 21 Apr 2025 06:45:05 +0000
-Message-ID: <400476.patch.c3831631816e@nixpkgs.nixlore.dev>
-In-Reply-To: <400476@nixpkgs.nixlore.dev>
-References: <400476@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] treewide: switch instances of lib.teams.*.members to the new meta.teams attribute
+Date: Mon, 21 Apr 2025 06:45:56 +0000
+Message-ID: <400458.c2817772375@nixpkgs.nixlore.dev>
+In-Reply-To: <400458@nixpkgs.nixlore.dev>
+References: <400458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400476/commits/c3831631816e94af09a17b17ebbd32bdd4e6e23a
-X-GitHub-Login: patka-123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400458#issuecomment-2817772375
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Upstream upgraded at version 9.4
----
- pkgs/by-name/th/thc-hydra/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/th/thc-hydra/package.nix b/pkgs/by-name/th/thc-hydra/package.nix
-index f65c0428f7c5..5d974aa26ddf 100644
---- a/pkgs/by-name/th/thc-hydra/package.nix
-+++ b/pkgs/by-name/th/thc-hydra/package.nix
-@@ -6,7 +6,7 @@
-   openssl,
-   ncurses,
-   libidn,
--  pcre,
-+  pcre2,
-   libssh,
-   libmysqlclient,
-   libpq,
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-     openssl
-     ncurses
-     libidn
--    pcre
-+    pcre2
-     libssh
-     libmysqlclient
-     libpq
+@numinit, does a positive maintainer diff result mean getting a `{}` result in `./maintainers/scripts/get-maintainer-pings-between.sh 89df43f46b4e1f9ca227bbe337403876b834bbe7 b0afd3c50b170d1b4b4d9b42801edfb301cfedb1`?

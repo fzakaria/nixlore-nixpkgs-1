@@ -1,12 +1,12 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jupysql: 0.10.17 -> 0.11.1
-Date: Mon, 21 Apr 2025 13:02:12 +0000
-Message-ID: <400520.c2818366338@nixpkgs.nixlore.dev>
-In-Reply-To: <400520@nixpkgs.nixlore.dev>
-References: <400520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vectorcode: 0.5.5 -> 0.5.6
+Date: Mon, 21 Apr 2025 13:04:56 +0000
+Message-ID: <400519.c2818370813@nixpkgs.nixlore.dev>
+In-Reply-To: <400519@nixpkgs.nixlore.dev>
+References: <400519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400520#issuecomment-2818366338
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400519#issuecomment-2818370813
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,44 +16,36 @@ Content-Transfer-Encoding: 8bit
 
 Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
 
-Command: `nixpkgs-review pr 400520`
+Command: `nixpkgs-review pr 400519`
 
 ---
 ### `x86_64-linux`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.jupysql
-- python312Packages.jupysql.dist
-- python313Packages.jupysql
-- python313Packages.jupysql.dist
+- vectorcode
+- vectorcode.dist
 
 ---
 ### `aarch64-linux`
 
-  :white_check_mark: 4 packages built:
+  :fast_forward: 2 packages marked as broken and skipped:
 
-- python312Packages.jupysql
-- python312Packages.jupysql.dist
-- python313Packages.jupysql
-- python313Packages.jupysql.dist
+- vectorcode
+- vectorcode.dist
 
 ---
 ### `x86_64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.jupysql
-- python312Packages.jupysql.dist
-- python313Packages.jupysql
-- python313Packages.jupysql.dist
+- vectorcode
+- vectorcode.dist
 
 ---
 ### `aarch64-darwin`
 
-  :white_check_mark: 4 packages built:
+  :white_check_mark: 2 packages built:
 
-- python312Packages.jupysql
-- python312Packages.jupysql.dist
-- python313Packages.jupysql
-- python313Packages.jupysql.dist
+- vectorcode
+- vectorcode.dist

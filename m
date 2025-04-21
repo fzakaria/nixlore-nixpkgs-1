@@ -1,15 +1,15 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] excalidraw_export: bump nan version to fix build
-Date: Sun, 20 Apr 2025 22:18:17 +0000
-Message-ID: <383101.merged.1745187497@nixpkgs.nixlore.dev>
-In-Reply-To: <383101@nixpkgs.nixlore.dev>
-References: <383101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luakit: 2.3.3 -> 2.4.0, add maintainer
+Date: Mon, 21 Apr 2025 20:10:03 +0000
+Message-ID: <383092.merged.1745266203@nixpkgs.nixlore.dev>
+In-Reply-To: <383092@nixpkgs.nixlore.dev>
+References: <383092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383101
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/383092
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6afedccd372cf8215c90482e7d1146981a11284.
+Merged into master as 0649cb97aad48ee6f1c96ec5eb3155a798dfe530.

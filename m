@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "yodaldevoid" <yodaldevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cook-cli: init module
-Date: Mon, 21 Apr 2025 12:57:09 +0000
-Message-ID: <399226.merged.1745240229@nixpkgs.nixlore.dev>
-In-Reply-To: <399226@nixpkgs.nixlore.dev>
-References: <399226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libyang: propagate pcre2 dependency
+Date: Mon, 21 Apr 2025 13:27:50 +0000
+Message-ID: <399217.c2818409954@nixpkgs.nixlore.dev>
+In-Reply-To: <399217@nixpkgs.nixlore.dev>
+References: <399217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399226
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399217#issuecomment-2818409954
+X-GitHub-Login: yodaldevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3bf74f2aa51dd1f3b3ed6ff245bdba2a30aa9aa7.
+> The headers are needed at build time but not at runtime, please split libyang into multiple outputs. The propagatedBuildInputs will automatically go into `dev`
+
+Are you saying that I should modify the `libyang` package to have a separate output just for the collected header files from `libyang` and `pcre2` that a required to link against `libyang`?

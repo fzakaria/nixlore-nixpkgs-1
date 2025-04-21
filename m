@@ -1,62 +1,27 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg-normalize: 1.28.3 -> 1.31.3
-Date: Mon, 21 Apr 2025 23:33:14 +0000
-Message-ID: <400686.patch.12a4a8943386@nixpkgs.nixlore.dev>
-In-Reply-To: <400686@nixpkgs.nixlore.dev>
-References: <400686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gz-cmake: init at 4.1.1
+Date: Mon, 21 Apr 2025 23:33:15 +0000
+Message-ID: <400606.rc2053105992@nixpkgs.nixlore.dev>
+In-Reply-To: <400606.patch.41ec0a61e6ee@nixpkgs.nixlore.dev>
+References: <400606@nixpkgs.nixlore.dev> <400606.patch.41ec0a61e6ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400686/commits/12a4a8943386874b7de20363340d442119993fb2
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400606#discussion_r2053105992
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ff/ffmpeg-normalize/package.nix | 24 +++++++++++++-------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+> diff --git a/pkgs/by-name/gz/gz-cmake/package.nix b/pkgs/by-name/gz/gz-cmake/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "gz-cmake";
+> +  version = "4.1.1";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "gazebosim";
+> +    repo = "gz-cmake";
+> +    tag = "gz-cmake${lib.versions.major finalAttrs.version}_${finalAttrs.version}";
 
-diff --git a/pkgs/by-name/ff/ffmpeg-normalize/package.nix b/pkgs/by-name/ff/ffmpeg-normalize/package.nix
-index bcfc78b66e9c..4ffaeca2b432 100644
---- a/pkgs/by-name/ff/ffmpeg-normalize/package.nix
-+++ b/pkgs/by-name/ff/ffmpeg-normalize/package.nix
-@@ -4,23 +4,31 @@
-   fetchPypi,
-   ffmpeg,
- }:
-+
- python3Packages.buildPythonApplication rec {
-   pname = "ffmpeg-normalize";
--  version = "1.28.3";
-+  version = "1.31.3";
- 
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-8wNPuVRQRQpFK6opgwqdKYMYmAFRqq8p/T5V9kC8QaY=";
-+    inherit version;
-+    pname = "ffmpeg_normalize";
-+    hash = "sha256-sewDSBUX6gCZSIHeRtpx5fQGtOKN8OWZKrtCF2bgI9Y=";
-   };
- 
--  propagatedBuildInputs = [
--    ffmpeg
--    python3Packages.ffmpeg-progress-yield
--  ];
--  dependencies = with python3Packages; [ colorlog ];
-+  dependencies =
-+    with python3Packages;
-+    [
-+      colorlog
-+      ffmpeg-progress-yield
-+    ]
-+    ++ [ ffmpeg ];
- 
-   checkPhase = ''
-+    runHook preCheck
-+
-     $out/bin/ffmpeg-normalize --help > /dev/null
-+
-+    runHook postCheck
-   '';
- 
-   meta = {
+DRY: Please move that logic into an intermediate variable, in a let/in close before calling stdenv.mkDerivation

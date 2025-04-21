@@ -1,15 +1,17 @@
-From: "RamReso" <RamReso@users.noreply.github.com>
+From: "kalbasit" <kalbasit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `prismlauncher`: segfault on launch
-Date: Mon, 21 Apr 2025 05:26:41 +0000
-Message-ID: <399800.c2817665427@nixpkgs.nixlore.dev>
-In-Reply-To: <399800@nixpkgs.nixlore.dev>
-References: <399800@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] charles4: 4.6.4 -> 4.6.8; charles5: init at 5.0
+Date: Mon, 21 Apr 2025 05:35:59 +0000
+Message-ID: <399632.r2780572766@nixpkgs.nixlore.dev>
+In-Reply-To: <399632@nixpkgs.nixlore.dev>
+References: <399632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399800#issuecomment-2817665427
-X-GitHub-Login: RamReso
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399632#pullrequestreview-2780572766
+X-GitHub-Login: kalbasit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Prismlauncher v9.4 from unstable works on my machine. Is Prismlauncher the only package you rolled back?
+Approved.
+
+Reviewed-by: kalbasit <kalbasit@users.noreply.github.com>

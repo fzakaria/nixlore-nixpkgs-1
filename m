@@ -1,34 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.uncertainties: add doronbehar to maintainers
-Date: Mon, 21 Apr 2025 23:17:40 +0000
-Message-ID: <400685.patch.dc339e4c0979@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] python312Packages.uncertainties: update meta.homepage
+Date: Mon, 21 Apr 2025 23:17:41 +0000
+Message-ID: <400685.patch.de9e4cced34b@nixpkgs.nixlore.dev>
 In-Reply-To: <400685@nixpkgs.nixlore.dev>
 References: <400685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400685/commits/dc339e4c09795ed045b3881315c26976bd77563f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400685/commits/de9e4cced34b11fdffe30353812f6171f857222b
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/uncertainties/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/python-modules/uncertainties/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/uncertainties/default.nix b/pkgs/development/python-modules/uncertainties/default.nix
-index 7ca7d6954155..e9215ad54f83 100644
+index e9215ad54f83..89b03edc4b9d 100644
 --- a/pkgs/development/python-modules/uncertainties/default.nix
 +++ b/pkgs/development/python-modules/uncertainties/default.nix
-@@ -42,7 +42,10 @@ buildPythonPackage rec {
+@@ -40,7 +40,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "uncertainties" ];
+ 
    meta = {
-     homepage = "https://pythonhosted.org/uncertainties/";
+-    homepage = "https://pythonhosted.org/uncertainties/";
++    homepage = "https://uncertainties.readthedocs.io/";
      description = "Transparent calculations with uncertainties on the quantities involved (aka error propagation)";
--    maintainers = with lib.maintainers; [ rnhmjoj ];
-+    maintainers = with lib.maintainers; [
-+      rnhmjoj
-+      doronbehar
-+    ];
-     license = lib.licenses.bsd3;
-   };
- }
+     maintainers = with lib.maintainers; [
+       rnhmjoj

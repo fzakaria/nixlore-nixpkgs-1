@@ -1,76 +1,118 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.spacy: cleanup
-Date: Mon, 21 Apr 2025 12:11:29 +0000
-Message-ID: <400518.patch.c7917cca58a1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.spacy: re-order inputs
+Date: Mon, 21 Apr 2025 12:11:30 +0000
+Message-ID: <400518.patch.a74ae33f25ae@nixpkgs.nixlore.dev>
 In-Reply-To: <400518@nixpkgs.nixlore.dev>
 References: <400518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400518/commits/c7917cca58a156ee1a3245c06f28f89ccc70aa9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400518/commits/a74ae33f25ae374d23b9f5d75d6cfb1fdc82c8d7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/spacy/default.nix          | 21 +++++++------------
- 1 file changed, 8 insertions(+), 13 deletions(-)
+ .../python-modules/spacy/default.nix          | 52 +++++++++++--------
+ 1 file changed, 31 insertions(+), 21 deletions(-)
 
 diff --git a/pkgs/development/python-modules/spacy/default.nix b/pkgs/development/python-modules/spacy/default.nix
-index a773e1cb7a93..dfcafdd57ddc 100644
+index dfcafdd57ddc..8389430e1e24 100644
 --- a/pkgs/development/python-modules/spacy/default.nix
 +++ b/pkgs/development/python-modules/spacy/default.nix
-@@ -6,7 +6,7 @@
-   catalogue,
+@@ -2,37 +2,47 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
+-  callPackage,
+-  catalogue,
++  fetchFromGitHub,
++
++  # build-system
    cymem,
    cython_0,
--  fetchPypi,
-+  fetchFromGitHub,
-   git,
-   hypothesis,
-   jinja2,
-@@ -20,7 +20,6 @@
+-  fetchFromGitHub,
+-  git,
+-  hypothesis,
+-  jinja2,
+-  langcodes,
+-  mock,
+   murmurhash,
+-  nix-update,
+-  nix,
+   numpy,
+-  packaging,
    preshed,
++  thinc,
++
++  # dependencies
++  catalogue,
++  jinja2,
++  langcodes,
++  packaging,
    pydantic,
-   pytestCheckHook,
--  pythonOlder,
+-  pytestCheckHook,
    requests,
    setuptools,
    spacy-legacy,
-@@ -41,17 +40,13 @@ buildPythonPackage rec {
-   version = "3.8.5";
-   pyproject = true;
+   spacy-loggers,
+-  spacy-lookups-data,
+-  spacy-transformers,
+   srsly,
+-  thinc,
+   tqdm,
+   typer,
+   wasabi,
+   weasel,
++
++  # optional-dependencies
++  spacy-transformers,
++  spacy-lookups-data,
++
++  # tests
++  pytestCheckHook,
++  hypothesis,
++  mock,
++
++  # passthru
+   writeScript,
++  git,
++  nix,
++  nix-update,
++  callPackage,
+ }:
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-OLyLh3+yT0FJBf8XliADFgfNMf5vkA1noGcwFCcVZRw=";
-+  src = fetchFromGitHub {
-+    owner = "explosion";
-+    repo = "spaCy";
-+    tag = "release-v${version}";
-+    hash = "sha256-rgMstGSscUBACA5+veXD9H/lHuvWKs7hJ6hz6aKOB/0=";
-   };
+ buildPythonPackage rec {
+@@ -80,17 +90,17 @@ buildPythonPackage rec {
+     weasel
+   ];
  
--  postPatch = ''
--    # unpin numpy, cannot use pythonRelaxDeps because it's in build-system
--    substituteInPlace pyproject.toml setup.cfg \
--      --replace-fail ",<2.1.0" ""
--  '';
++  optional-dependencies = {
++    transformers = [ spacy-transformers ];
++    lookups = [ spacy-lookups-data ];
++  };
++
+   nativeCheckInputs = [
+     pytestCheckHook
+     hypothesis
+     mock
+   ];
+ 
+-  optional-dependencies = {
+-    transformers = [ spacy-transformers ];
+-    lookups = [ spacy-lookups-data ];
+-  };
 -
-   build-system = [
-     cymem
-     cython_0
-@@ -132,11 +127,11 @@ buildPythonPackage rec {
-     tests.annotation = callPackage ./annotation-test { };
-   };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Industrial-strength Natural Language Processing (NLP)";
-     homepage = "https://github.com/explosion/spaCy";
-     changelog = "https://github.com/explosion/spaCy/releases/tag/release-v${version}";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-     maintainers = [ ];
-     mainProgram = "spacy";
-   };
+   # Fixes ModuleNotFoundError when running tests on Cythonized code. See #255262
+   preCheck = ''
+     cd $out
+@@ -113,8 +123,8 @@ buildPythonPackage rec {
+       set -eou pipefail
+       PATH=${
+         lib.makeBinPath [
+-          nix
+           git
++          nix
+           nix-update
+         ]
+       }

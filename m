@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "MisileLab" <MisileLab@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: cryptsetup
-Date: Tue, 15 Apr 2025 03:26:36 +0000
-Message-ID: <384015.c2803673759@nixpkgs.nixlore.dev>
-In-Reply-To: <384015@nixpkgs.nixlore.dev>
-References: <384015@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] harfbuzz: 10.2.0 -> 11.0.1
+Date: Mon, 21 Apr 2025 13:22:50 +0000
+Message-ID: <384004.c2818401757@nixpkgs.nixlore.dev>
+In-Reply-To: <384004@nixpkgs.nixlore.dev>
+References: <384004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/384015#issuecomment-2803673759
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/384004#issuecomment-2818401757
+X-GitHub-Login: MisileLab
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It does fail. The chain is `pkgsLLVM.gcr` -> `wrap-gapps-hooks` -> `gtk+3-3.24.49` -> `at-spi2-core-2.54.1` -> `systemd-257.3` -> `cryptsetup-2.7.5`.
+https://github.com/NixOS/nixpkgs/pull/399662

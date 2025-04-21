@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RamReso" <RamReso@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] puredata: fix pd-gui by providing tk path
-Date: Mon, 21 Apr 2025 03:11:42 +0000
-Message-ID: <399718.merged.1745205102@nixpkgs.nixlore.dev>
-In-Reply-To: <399718@nixpkgs.nixlore.dev>
-References: <399718@nixpkgs.nixlore.dev>
+Subject: Re: `prismlauncher`: segfault on launch
+Date: Mon, 21 Apr 2025 05:26:41 +0000
+Message-ID: <399800.c2817665427@nixpkgs.nixlore.dev>
+In-Reply-To: <399800@nixpkgs.nixlore.dev>
+References: <399800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/399718
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/399800#issuecomment-2817665427
+X-GitHub-Login: RamReso
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a138374b66c33b0240c46e55db98307b6492691f.
+Prismlauncher v9.4 from unstable works on my machine. Is Prismlauncher the only package you rolled back?

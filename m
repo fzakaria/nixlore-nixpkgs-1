@@ -1,42 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "siraben" <siraben@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] firezone-gateway: 1.4.5 -> 1.4.6
-Date: Mon, 21 Apr 2025 01:44:52 +0000
-Message-ID: <400440.patch.83453744d22c@nixpkgs.nixlore.dev>
-In-Reply-To: <400440@nixpkgs.nixlore.dev>
-References: <400440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fq: 0.14.0 -> 0.15.0
+Date: Mon, 21 Apr 2025 01:45:50 +0000
+Message-ID: <400216.c2817468581@nixpkgs.nixlore.dev>
+In-Reply-To: <400216@nixpkgs.nixlore.dev>
+References: <400216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400440/commits/83453744d22cb678ba72aa033e63477ddd635aa1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400216#issuecomment-2817468581
+X-GitHub-Login: siraben
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/firezone-gateway/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## `nixpkgs-review` result
 
-diff --git a/pkgs/by-name/fi/firezone-gateway/package.nix b/pkgs/by-name/fi/firezone-gateway/package.nix
-index 0e6010b3b92d..5157879a57d1 100644
---- a/pkgs/by-name/fi/firezone-gateway/package.nix
-+++ b/pkgs/by-name/fi/firezone-gateway/package.nix
-@@ -6,16 +6,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "firezone-gateway";
--  version = "1.4.5";
-+  version = "1.4.6";
-   src = fetchFromGitHub {
-     owner = "firezone";
-     repo = "firezone";
-     tag = "gateway-${version}";
--    hash = "sha256-2MDQyMCQIqV1Kbem53jnE8DGUZ6SrZqp2LpGJXvLBgA=";
-+    hash = "sha256-ra5ZWPwNhyZEc9pBkcITvQyomgQ22yiWI16dnv1Fm3E=";
-   };
- 
-   useFetchCargoVendor = true;
--  cargoHash = "sha256-Yz9xuH8Eph1pzv0siTpvdSXZLj/AjS5PR06CitK9NdE=";
-+  cargoHash = "sha256-5B9nvFanHXZV8p8m2vsRLC5pSzwL2lX+V651oV8joJs=";
-   sourceRoot = "${src.name}/rust";
-   buildAndTestSubdir = "gateway";
-   RUSTFLAGS = "--cfg system_certs";
+Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
+
+Command: `nixpkgs-review pr 400216`
+
+---
+### `x86_64-linux`
+
+  :white_check_mark: 1 package built:
+
+- fq

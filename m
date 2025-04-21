@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "GrimmTheShrimp" <GrimmTheShrimp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.wadler-lindig: 0.1.4 -> 0.1.5
-Date: Mon, 21 Apr 2025 11:38:25 +0000
-Message-ID: <400435.merged.1745235505@nixpkgs.nixlore.dev>
-In-Reply-To: <400435@nixpkgs.nixlore.dev>
-References: <400435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] apparmor: 4.0.3 -> 4.1.0, rewrite
+Date: Mon, 21 Apr 2025 12:01:25 +0000
+Message-ID: <400430.rc2052312221@nixpkgs.nixlore.dev>
+In-Reply-To: <400430.rc2052243699@nixpkgs.nixlore.dev>
+References: <400430@nixpkgs.nixlore.dev> <400430.rc2052243699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400435
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430#discussion_r2052312221
+X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as beb11d38bf46d8156b23859fdab9d7eedda73e05.
+> diff --git a/pkgs/by-name/li/libapparmor/package.nix b/pkgs/by-name/li/libapparmor/package.nix
+> @@ -0,0 +1,144 @@
+> [...]
+> +  '';
+> +
+> +  strictDeps = true;
+> +
+> +  nativeBuildInputs =
+> +    [
+> +      buildPackages.perl540Packages.PodChecker # validate manuals (on build machine)
+> +      buildPackages.perl540Packages.podlators # build manuals (on build machine)
+
+Indeed no longer needed with the other changes, fixed

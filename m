@@ -1,15 +1,17 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] distgen: 1.18 -> 2.1
-Date: Mon, 21 Apr 2025 19:54:02 +0000
-Message-ID: <400592.merged.1745265242@nixpkgs.nixlore.dev>
-In-Reply-To: <400592@nixpkgs.nixlore.dev>
-References: <400592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.dailies-nvim: init at 2025-04-15
+Date: Mon, 21 Apr 2025 19:55:19 +0000
+Message-ID: <400577.r2782126673@nixpkgs.nixlore.dev>
+In-Reply-To: <400577@nixpkgs.nixlore.dev>
+References: <400577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400592
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400577#pullrequestreview-2782126673
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 689c17d2e21687e7b4695fef3be5f150911dd77a.
+Approved.
+
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

@@ -1,50 +1,52 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "Acid Bong" <acidbong@tilde.club>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nh: some refactoring
-Date: Mon, 21 Apr 2025 09:12:21 +0000
-Message-ID: <400493@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] nh: make use of finalAttrs
+Date: Mon, 21 Apr 2025 09:12:22 +0000
+Message-ID: <400493.patch.8ff62b67ae8f@nixpkgs.nixlore.dev>
+In-Reply-To: <400493@nixpkgs.nixlore.dev>
+References: <400493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400493
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400493/commits/8ff62b67ae8fcc912ab0632ed8273ad9a1caf5d4
 X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- reflected the repo move to Nix-Community
-  - the source hash hasn't changed
-- used `finalAttrs` format
-- made completion generation use cross-emulator whenever possible
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/nh/nh/package.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/400493
-base-commit: b5918a6dac2a6ba6afc46dbabd4bb417f2776c89
+diff --git a/pkgs/by-name/nh/nh/package.nix b/pkgs/by-name/nh/nh/package.nix
+index aeef324f1a0b..e6b94b1ea05e 100644
+--- a/pkgs/by-name/nh/nh/package.nix
++++ b/pkgs/by-name/nh/nh/package.nix
+@@ -11,20 +11,19 @@
+   nix-output-monitor,
+ }:
+ let
+-  version = "3.6.0";
+   runtimeDeps = [
+     nvd
+     nix-output-monitor
+   ];
+ in
+-rustPlatform.buildRustPackage {
+-  inherit version;
++rustPlatform.buildRustPackage (finalAttrs: {
+   pname = "nh";
++  version = "3.6.0";
+ 
+   src = fetchFromGitHub {
+     owner = "viperML";
+     repo = "nh";
+-    tag = "v${version}";
++    tag = "v${finalAttrs.version}";
+     hash = "sha256-k8rz5RF1qi7RXzQYWGbw5pJRNRFIdX85SIYN+IHiVL4=";
+   };
+ 
+@@ -68,4 +67,4 @@ rustPlatform.buildRustPackage {
+       viperML
+     ];
+   };
+-}
++})

@@ -1,17 +1,19 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "0xda157" <0xda157@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: move extra-cmake-modules to nativeBuildInputs
-Date: Mon, 21 Apr 2025 16:53:04 +0000
-Message-ID: <400168.c2819009345@nixpkgs.nixlore.dev>
-In-Reply-To: <400168@nixpkgs.nixlore.dev>
-References: <400168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: move to by-name
+Date: Mon, 21 Apr 2025 16:54:27 +0000
+Message-ID: <400547.c2819011746@nixpkgs.nixlore.dev>
+In-Reply-To: <400547@nixpkgs.nixlore.dev>
+References: <400547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400168#issuecomment-2819009345
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400547#issuecomment-2819011746
+X-GitHub-Login: 0xda157
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Needs to go to staging, though
+> > pretty sure most of these are because of #398707
+> 
+> No, it's still in `staging` now. You can rerun it when it hits master (as I would like to minimize potential merge conflicts when merged into master)
 
-👍retargeted to staging
+didn’t notice it was targeting staging, sounds good

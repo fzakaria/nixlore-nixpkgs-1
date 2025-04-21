@@ -1,31 +1,39 @@
 From: "Grimmauld" <Grimmauld@grimmauld.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] nixos/apparmor: don't hardcode glibc for logprof
-Date: Mon, 21 Apr 2025 01:03:26 +0000
-Message-ID: <400430.patch.f8a3ea075a98@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] maintainers/team-list: apparmor: init
+Date: Mon, 21 Apr 2025 01:03:27 +0000
+Message-ID: <400430.patch.5bfcedeb9183@nixpkgs.nixlore.dev>
 In-Reply-To: <400430@nixpkgs.nixlore.dev>
 References: <400430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430/commits/f8a3ea075a9892a27d0f73848bdfd4ce50118a64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400430/commits/5bfcedeb918337e766095ab1f374a64b6195afc5
 X-GitHub-Login: GrimmTheShrimp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/security/apparmor.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ maintainers/team-list.nix | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-diff --git a/nixos/modules/security/apparmor.nix b/nixos/modules/security/apparmor.nix
-index e0b768b60af4..79e6b6b474a8 100644
---- a/nixos/modules/security/apparmor.nix
-+++ b/nixos/modules/security/apparmor.nix
-@@ -172,7 +172,7 @@ in
-               logfiles = /dev/stdin
+diff --git a/maintainers/team-list.nix b/maintainers/team-list.nix
+index c35493850e35..61ecc339ca68 100644
+--- a/maintainers/team-list.nix
++++ b/maintainers/team-list.nix
+@@ -68,6 +68,16 @@ with lib.maintainers;
+     ];
+   };
  
-               parser = ${pkgs.apparmor-parser}/bin/apparmor_parser
--              ldd = ${pkgs.glibc.bin}/bin/ldd
-+              ldd = ${lib.getExe' pkgs.stdenv.cc.libc "ldd"}
-               logger = ${pkgs.util-linux}/bin/logger
- 
-               # customize how file ownership permissions are presented
++  apparmor = {
++    scope = "AppArmor-related modules, userspace tool packages and profiles";
++    shortName = "apparmor";
++    members = [
++      julm
++      thoughtpolice
++      grimmauld
++    ];
++  };
++
+   bazel = {
+     members = [
+       mboes

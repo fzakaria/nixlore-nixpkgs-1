@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "acid-bong" <acid-bong@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.wadler-lindig: 0.1.4 -> 0.1.5
-Date: Mon, 21 Apr 2025 10:42:05 +0000
-Message-ID: <400435.r2781013166@nixpkgs.nixlore.dev>
-In-Reply-To: <400435@nixpkgs.nixlore.dev>
-References: <400435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] elf-info, geteduroam-cli: use finalAttrs instead of rec
+Date: Mon, 21 Apr 2025 10:43:15 +0000
+Message-ID: <400499.c2818152936@nixpkgs.nixlore.dev>
+In-Reply-To: <400499@nixpkgs.nixlore.dev>
+References: <400499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400435#pullrequestreview-2781013166
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400499#issuecomment-2818152936
+X-GitHub-Login: acid-bong
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+@viperml Borgo failed to assign you

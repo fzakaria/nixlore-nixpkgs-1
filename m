@@ -1,38 +1,54 @@
-From: "mitchmindtree" <mail@mitchellnordine.com>
+From: =?utf-8?q?Carl_Thom=C3=A9?= <carlthome@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] puredata: 0.54-1 -> 0.55-2
-Date: Mon, 21 Apr 2025 16:26:16 +0000
-Message-ID: <400553.patch.53c6bb54710f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] puredata: use system portmidi
+Date: Mon, 21 Apr 2025 16:26:17 +0000
+Message-ID: <400553.patch.232a9e935704@nixpkgs.nixlore.dev>
 In-Reply-To: <400553@nixpkgs.nixlore.dev>
 References: <400553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400553/commits/53c6bb54710ff349ee6526d4803e0064da662908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400553/commits/232a9e935704a64ea1813f2dcabbd850a07ceb19
 X-GitHub-Login: carlthome
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release includes a patch that fixes `pd` when running with GUI on
-`aarch64-linux`.
 ---
- pkgs/applications/audio/puredata/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/puredata/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/audio/puredata/default.nix b/pkgs/applications/audio/puredata/default.nix
-index 7f49c31fd38c..49bd23656291 100644
+index 49bd23656291..fba7caf619a6 100644
 --- a/pkgs/applications/audio/puredata/default.nix
 +++ b/pkgs/applications/audio/puredata/default.nix
-@@ -14,11 +14,11 @@
+@@ -10,6 +10,7 @@
+   tk,
+   fftw,
+   portaudio,
++  portmidi,
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "puredata";
--  version = "0.54-1";
-+  version = "0.55-2";
+@@ -41,12 +42,12 @@ stdenv.mkDerivation rec {
+       alsa-lib
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      portmidi
+       portaudio
+     ];
  
-   src = fetchurl {
-     url = "http://msp.ucsd.edu/Software/pd-${version}.src.tar.gz";
--    hash = "sha256-hcPUvTYgtAHntdWEeHoFIIKylMTE7us1g9dwnZP9BMI=";
-+    hash = "sha256-EIKX+NHdGQ346LtKSsNIeSrM9wT5ogUtk8uoybi7Wls=";
-   };
- 
-   patches = [
+   configureFlags =
+     [
+-      "--enable-universal"
+       "--enable-fftw"
+       "--enable-jack"
+     ]
+@@ -55,7 +56,9 @@ stdenv.mkDerivation rec {
+     ]
+     ++ lib.optionals stdenv.hostPlatform.isDarwin [
+       "--enable-portaudio"
++      "--enable-portmidi"
+       "--without-local-portaudio"
++      "--without-local-portmidi"
+       "--disable-jack-framework"
+       "--with-wish=${tk}/bin/wish8.6"
+     ];

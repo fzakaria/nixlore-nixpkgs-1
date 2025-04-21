@@ -1,61 +1,47 @@
-From: "emaryn" <emaryn@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] libcifpp: 7.0.9 -> 8.0.0
-Date: Mon, 21 Apr 2025 21:44:48 +0000
-Message-ID: <400656.patch.90f263953759@nixpkgs.nixlore.dev>
-In-Reply-To: <400656@nixpkgs.nixlore.dev>
-References: <400656@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313Packages.bosch-alarm-mode2: 0.4.3 -> 0.4.6
+Date: Mon, 21 Apr 2025 21:46:45 +0000
+Message-ID: <400657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400656/commits/90f26395375932e7c2b31de1d121f8fd8bde9c11
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400657
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libcifpp/package.nix | 16 +++++++---------
- 1 file changed, 7 insertions(+), 9 deletions(-)
+Diff: https://github.com/mag1024/bosch-alarm-mode2/compare/refs/tags/v0.4.3...refs/tags/v0.4.6
 
-diff --git a/pkgs/by-name/li/libcifpp/package.nix b/pkgs/by-name/li/libcifpp/package.nix
-index 6e1385feaa09..2b7eab77f104 100644
---- a/pkgs/by-name/li/libcifpp/package.nix
-+++ b/pkgs/by-name/li/libcifpp/package.nix
-@@ -10,18 +10,16 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "libcifpp";
--  version = "7.0.9";
-+  version = "8.0.0";
- 
-   src = fetchFromGitHub {
-     owner = "PDB-REDO";
-     repo = "libcifpp";
-     tag = "v${finalAttrs.version}";
--    hash = "sha256-wV4YvQmtpbj+mOiMeSr9gBpZzFPygkAOkj74vv4pA4U=";
-+    hash = "sha256-t1ovrrKu+QSSdwgTp2Nag4SsAJeU9aRizJccd+u+dVI=";
-   };
- 
--  nativeBuildInputs = [
--    cmake
--  ];
-+  nativeBuildInputs = [ cmake ];
- 
-   cmakeFlags = [
-     # disable network access
-@@ -39,12 +37,12 @@ stdenv.mkDerivation (finalAttrs: {
-     mkdir -p $out/share/libcifpp
-   '';
- 
--  meta = with lib; {
-+  meta = {
-     description = "Manipulate mmCIF and PDB files";
-     homepage = "https://github.com/PDB-REDO/libcifpp";
-     changelog = "https://github.com/PDB-REDO/libcifpp/releases/tag/v${finalAttrs.version}";
--    license = licenses.bsd2;
--    maintainers = with maintainers; [ natsukium ];
--    platforms = platforms.unix;
-+    license = lib.licenses.bsd2;
-+    maintainers = with lib.maintainers; [ natsukium ];
-+    platforms = lib.platforms.unix;
-   };
- })
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#linking-nixos-module-tests-to-a-package) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [25.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) (or backporting [24.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) and [25.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2505.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/400657
+base-commit: 8f256d7af1a7f758f12925e0bffd91103abf2810

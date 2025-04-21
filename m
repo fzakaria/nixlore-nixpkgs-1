@@ -1,49 +1,33 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/8] snes9x: use `libGLX`
-Date: Mon, 21 Apr 2025 00:48:18 +0000
-Message-ID: <400427.patch.7f1865a5632b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/8] kdePackages.mkKdeDerivation: handle `null` build inputs
+Date: Mon, 21 Apr 2025 00:48:19 +0000
+Message-ID: <400427.patch.c97f8bef72c0@nixpkgs.nixlore.dev>
 In-Reply-To: <400427@nixpkgs.nixlore.dev>
 References: <400427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400427/commits/7f1865a5632bb447e787d42a2fe2e0a4a8891679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400427/commits/c97f8bef72c04eecc71dc4f035bde081dffb9c1c
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This isn’t used by the X11 backend anyway, which is the only one
-we build for macOS. Even though it has a native macOS frontend. But
-I don’t want to spend more time on this.
 ---
- pkgs/by-name/sn/snes9x/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/kde/lib/mk-kde-derivation.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/sn/snes9x/package.nix b/pkgs/by-name/sn/snes9x/package.nix
-index 970f4a48ee26..77fdf7877922 100644
---- a/pkgs/by-name/sn/snes9x/package.nix
-+++ b/pkgs/by-name/sn/snes9x/package.nix
-@@ -5,7 +5,7 @@
-   cmake,
-   fetchFromGitHub,
-   gtkmm3,
--  libGL,
-+  libGLX,
-   libX11,
-   libXdmcp,
-   libXext,
-@@ -91,11 +91,11 @@ stdenv.mkDerivation (finalAttrs: {
-       "--enable-avx2"
-     ];
- 
--  postPatch = ''
-+  postPatch = lib.optionalString withGtk ''
-     substituteInPlace external/glad/src/egl.c \
--      --replace-fail libEGL.so.1 "${lib.getLib libGL}/lib/libEGL.so.1"
-+      --replace-fail libEGL.so.1 "${lib.getLib libGLX}/lib/libEGL.so.1"
-     substituteInPlace external/glad/src/glx.c \
--      --replace-fail libGL.so.1 ${lib.getLib libGL}/lib/libGL.so.1
-+      --replace-fail libGL.so.1 ${lib.getLib libGLX}/lib/libGL.so.1
-   '';
- 
-   preConfigure = ''
+diff --git a/pkgs/kde/lib/mk-kde-derivation.nix b/pkgs/kde/lib/mk-kde-derivation.nix
+index 510d6f19a722..0f7797e9fdc2 100644
+--- a/pkgs/kde/lib/mk-kde-derivation.nix
++++ b/pkgs/kde/lib/mk-kde-derivation.nix
+@@ -98,7 +98,9 @@ let
+     attrName: attrValue:
+     let
+       pretty = lib.generators.toPretty { };
+-      duplicates = builtins.filter (dep: (builtins.elem (lib.getName dep) filteredDepNames)) attrValue;
++      duplicates = builtins.filter (
++        dep: dep != null && builtins.elem (lib.getName dep) filteredDepNames
++      ) attrValue;
+     in
+     if duplicates != [ ] then
+       lib.warn "Duplicate dependencies in ${attrName} of package ${pname}: ${pretty duplicates}"

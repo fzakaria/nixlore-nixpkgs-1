@@ -1,47 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "shelvacu" <shelvacu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.cmp-async-path: 0-unstable-2024-10-21 -> 0-unstable-2025-04-13
-Date: Mon, 21 Apr 2025 07:40:30 +0000
-Message-ID: <400422.c2817855258@nixpkgs.nixlore.dev>
-In-Reply-To: <400422@nixpkgs.nixlore.dev>
-References: <400422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-cli: patch out advertisement in --help message
+Date: Mon, 21 Apr 2025 07:41:34 +0000
+Message-ID: <400183.c2817856933@nixpkgs.nixlore.dev>
+In-Reply-To: <400183@nixpkgs.nixlore.dev>
+References: <400183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400422#issuecomment-2817855258
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400183#issuecomment-2817856933
+X-GitHub-Login: shelvacu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
-
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 400422`
-
----
-### `x86_64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.cmp-async-path
-
----
-### `aarch64-linux`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.cmp-async-path
-
----
-### `x86_64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.cmp-async-path
-
----
-### `aarch64-darwin`
-
-  :white_check_mark: 1 package built:
-
-- vimPlugins.cmp-async-path
+I don't understand what we are trying to balance. Why does it matter how "intrusive" it is? If I asked every single user of nixpkgs, "do you want this package with the ad, or without the ad?", the answer is without the ad. It's a three-line patch, likely easier to maintain than many other patches that are regularly done in nixpkgs. What's the holdup?

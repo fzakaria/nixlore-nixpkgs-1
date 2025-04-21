@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pygame-ce: mark as broken on darwin
-Date: Mon, 21 Apr 2025 20:18:16 +0000
-Message-ID: <400379.r2782166401@nixpkgs.nixlore.dev>
-In-Reply-To: <400379@nixpkgs.nixlore.dev>
-References: <400379@nixpkgs.nixlore.dev>
+Subject: Re: Module Request: nixos/continuwuity
+Date: Mon, 21 Apr 2025 20:18:23 +0000
+Message-ID: <400550.c2819422585@nixpkgs.nixlore.dev>
+In-Reply-To: <400550@nixpkgs.nixlore.dev>
+References: <400550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/400379#pullrequestreview-2782166401
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/400550#issuecomment-2819422585
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+> "*We have Grapevine at home*"
